@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Journey | HD Research Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased">
+
+<header class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm flex items-center justify-between px-6 h-16  sticky top-0 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm z-50">
+  <a href="index.html" class="font-bold text-stone-900 flex items-center gap-2"><span class="material-symbols-outlined text-amber-700">arrow_back</span> HD Research Hub</a>
+  <div id="google_translate_element"></div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-12">
+
+  <div class="mb-12">
+    <h1 class="text-3xl font-extrabold text-stone-900 mb-3">Journey</h1>
+    <p class="text-stone-600">How the project evolved from a curiosity-driven build into a more useful research workspace.</p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="relative">
+    <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-amber-200"></div>
+
+    <!-- 1: Research + Build -->
+    <div class="relative flex gap-5 mb-10">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center z-10">
+          <span class="material-symbols-outlined text-white text-lg">build</span>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-1">Milestone 1</div>
+        <h3 class="text-lg font-bold text-stone-900 mb-2">Started with the question: can open tools make HD research easier to follow?</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">The first step was not model prompting. It was landscape work: understanding the HD pipeline, the public data sources, and what was missing for non-specialists and builders. That led to a stack for papers, trials, hypotheses, and site generation running locally on a Jetson.</p>
+      </div>
+    </div>
+
+    <!-- 2: Experiment #1 -->
+    <div class="relative flex gap-5 mb-10">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center z-10">
+          <span class="material-symbols-outlined text-white text-lg">science</span>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs text-green-700 font-bold uppercase tracking-wider mb-1">Milestone 2</div>
+        <h3 class="text-lg font-bold text-stone-900 mb-2">Moved from collection to experiments</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">Once the data pipeline existed, the next step was to test what LLMs were actually good for: extracting structure from papers, surfacing targets, and proposing hypotheses worth human review. The important part was publishing both the outputs and their limitations.</p>
+        <a href="experiment-1.html" class="inline-flex items-center gap-1 mt-2 text-amber-700 text-sm font-medium hover:underline">Read the report <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+      </div>
+    </div>
+
+    <!-- 3: Shipped -->
+    <div class="relative flex gap-5 mb-10">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center z-10">
+          <span class="material-symbols-outlined text-white text-lg">rocket_launch</span>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-1">Milestone 3</div>
+        <h3 class="text-lg font-bold text-stone-900 mb-2">Turned the experiments into a usable interface</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">The project became more than a backend once the dashboard, chat interface, learning path, and automation loop started working together. That changed the purpose of the site: not just running experiments, but helping someone learn the field, inspect the evidence, and stay current.</p>
+      </div>
+    </div>
+
+    <!-- What's ahead -->
+    <div class="relative flex gap-5">
+      <div class="w-10 flex-shrink-0 flex justify-center">
+        <div class="w-10 h-10 bg-stone-200 rounded-full flex items-center justify-center z-10 border-2 border-dashed border-stone-400">
+          <span class="material-symbols-outlined text-stone-500 text-lg">arrow_forward</span>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs text-stone-500 font-bold uppercase tracking-wider mb-1">Next</div>
+        <h3 class="text-lg font-bold text-stone-900 mb-2">What needs to get better next</h3>
+        <ul class="text-sm text-stone-600 space-y-1">
+          <li>Make chat more visibly source-grounded and easier to verify</li>
+          <li>Improve the learning path so newcomers can ramp faster</li>
+          <li>Strengthen automated gathering and hypothesis provenance</li>
+          <li>Add more validation around what gets published to the site</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="mt-16 bg-amber-50 border border-amber-200 rounded-xl p-6 text-center">
+    <h2 class="text-lg font-bold text-stone-900 mb-2">Everything Is Open Source</h2>
+    <p class="text-stone-600 text-sm mb-4">All code, data, and experiments are MIT-licensed.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="https://github.com/jravinder/hd-research-agent" target="_blank" class="px-4 py-2 bg-stone-900 text-white rounded-lg text-sm font-medium hover:bg-stone-800">GitHub</a>
+      <a href="chat.html" class="px-4 py-2 bg-amber-500 text-white rounded-lg text-sm font-medium hover:bg-amber-600">Ask HD Research</a>
+    </div>
+  </div>
+
+  <p class="text-center text-sm text-stone-400 mt-8 italic">Build the loop. Make it legible. Improve it in public.</p>
+
+</main>
+
+<footer class="border-t border-stone-200 py-6 px-4 text-center">
+  <a href="index.html" class="text-amber-700 text-sm font-medium">Back to HD Research Hub</a>
+</footer>
+<script src="shared.js"></script>
+<div class="text-center py-4 px-4"><p class="text-xs text-stone-400">This is a research and educational tool, not medical advice. For HD support, visit <a href="https://hdsa.org" class="text-stone-500 underline">hdsa.org</a>.</p></div>
+</body></html>
