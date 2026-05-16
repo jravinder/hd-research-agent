@@ -14,7 +14,7 @@ The Health & Sciences track asks two things: *bridge humans and data*, and *demo
 
 ### 1. Understand the disease and navigate it
 
-Anyone — patient, caregiver, newly-diagnosed family member, curious clinician — can land on [hd-research-agent.vercel.app/chat.html](https://hd-research-agent.vercel.app/chat.html) and ask plain-language questions ("what is somatic CAG expansion?", "what trials are open?", "what's the state of HTT lowering?"). Every answer is grounded in real PubMed papers and cites the PMID inline. Available in **22 Indian languages** via Sarvam AI plus English.
+Anyone — patient, caregiver, newly-diagnosed family member, curious clinician — can land on [the live chatbot on Google Cloud Run](https://hd-research-hub-29376102730.us-central1.run.app/chat.html) and ask plain-language questions ("what is somatic CAG expansion?", "what trials are open?", "what's the state of HTT lowering?"). Every answer is grounded in real PubMed papers and cites the PMID inline. Available in **22 Indian languages** via Sarvam AI plus English.
 
 When the question crosses into personal medical territory — "should I take X?", "should I get tested?", an uploaded brain scan — Gemma 4 catches it (text patterns + a vision classifier on uploads) and redirects to **HDSA, HDBuzz, HDYO, and the user's neurologist or genetic counselor**. We're a research tool, not a clinic, and the guardrail is hard.
 
@@ -57,17 +57,18 @@ User question → Gemma 4 emits a tool call → we execute → results feed back
 
 ```
        +-------------------+        +-----------------------+
-       |   Jetson AGX Orin |        |  Vercel Serverless    |
-       |  Ollama gemma4    |        |  api/chat.py          |
-       |  HD_LLM_BACKEND=  |        |  HD_LLM_BACKEND=      |
-       |  ollama           |        |  aistudio             |
+       |   Jetson AGX Orin |        |  Google Cloud Run     |
+       |  Ollama gemma4    |        |  api/chat.py +        |
+       |  HD_LLM_BACKEND=  |        |  static site          |
+       |  ollama           |        |  HD_LLM_BACKEND=      |
+       |                   |        |  aistudio             |
        +---------+---------+        +-----------+-----------+
                  |                              |
                  v                              v
        +---------------------+        +-----------------------+
-       | Daily agents:       |        |  Gemma 4 via Google   |
-       | paper_scout         |        |  AI Studio / Gemini   |
-       | paper_analyzer      |        |  gemma-4-31b-it       |
+       | Daily agents:       |        |  Google AI Studio /   |
+       | paper_scout         |        |  Gemini API           |
+       | paper_analyzer      |        |  gemma-4-26b-a4b-it   |
        | repurposing_scanner |        +-----------+-----------+
        | hypothesis_refiner  |                    |
        | target_tracker      |                    |
@@ -87,9 +88,12 @@ User question → Gemma 4 emits a tool call → we execute → results feed back
 
   Reproducible: notebooks/gemma4_hd_research.ipynb
                 runs the same src/llm.py on Kaggle GPU
+
+  Backup mirror: same code also runs on Vercel serverless at
+                 hd-research-agent.vercel.app
 ```
 
-One `src/llm.py` switched by `HD_LLM_BACKEND` (`ollama` for the edge pipeline, `aistudio` for the serverless chatbot). The Kaggle notebook imports the same module.
+One `src/llm.py` switched by `HD_LLM_BACKEND` (`ollama` for the edge pipeline, `aistudio` for the Cloud Run chatbot). The Kaggle notebook imports the same module.
 
 ## Why this wins the Health & Sciences track
 
@@ -135,18 +139,22 @@ Other entries in the competition aim at clinical decision support. We deliberate
 
 ## Stack
 
-- **Vercel** — serverless Python for the live chatbot
-- **Google AI Studio / Gemini API** — `gemma-4-31b-it` for hosted inference
-- **Ollama on Jetson AGX Orin** — `gemma4:latest` (8B Q4_K_M) for edge inference
-- **Upstash Vector** — embeddings for `search_papers`
-- **Sarvam AI** — 22 Indian languages
-- **GitHub Actions** — daily pipeline at 08:00 UTC
-- **PubMed, ClinicalTrials.gov, HDBuzz, Open Targets** — all free public APIs
+- **Google Cloud Run** — containerized Python server hosting the live chatbot + static site (primary). Same Google network as AI Studio → ~36% faster than the Vercel mirror on agentic tool questions (27.9 s vs 43.6 s on the same prompt).
+- **Vercel** — second deployment kept live as a backup mirror.
+- **Google AI Studio / Gemini API** — `gemma-4-26b-a4b-it` for hosted Gemma 4 inference (MoE, high-throughput).
+- **Ollama on Jetson AGX Orin** — `gemma4:latest` (8B Q4_K_M) for edge inference, same `src/llm.py` switched via `HD_LLM_BACKEND=ollama`.
+- **Upstash Vector** — embeddings for `search_papers`.
+- **Sarvam AI** — 22 Indian languages.
+- **GitHub Actions** — daily pipeline at 08:00 UTC.
+- **PubMed, ClinicalTrials.gov, HDBuzz, Open Targets** — all free public APIs.
+
+Google-on-Google: Gemma 4 (model) → Google AI Studio (API) → Google Cloud Run (host). One company, one stack.
 
 ## Links
 
-- Live demo: [hd-research-agent.vercel.app](https://hd-research-agent.vercel.app)
-- Chatbot: [hd-research-agent.vercel.app/chat.html](https://hd-research-agent.vercel.app/chat.html)
+- Live demo (Cloud Run): [hd-research-hub-29376102730.us-central1.run.app](https://hd-research-hub-29376102730.us-central1.run.app)
+- Chatbot (Cloud Run): [hd-research-hub-29376102730.us-central1.run.app/chat.html](https://hd-research-hub-29376102730.us-central1.run.app/chat.html)
+- Backup mirror (Vercel): [hd-research-agent.vercel.app](https://hd-research-agent.vercel.app)
 - GitHub: [github.com/jravinder/hd-research-agent](https://github.com/jravinder/hd-research-agent)
 - Notebook: `notebooks/gemma4_hd_research.ipynb`
 - Video: `media/demo.mp4`

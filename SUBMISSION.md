@@ -21,12 +21,13 @@ The only Huntington's Disease entry in the competition. The only research-accele
 
 | Artifact | Link |
 |---|---|
-| Live demo (dashboard) | https://hd-research-agent.vercel.app |
-| Live chatbot (Gemma 4 agentic + image upload) | https://hd-research-agent.vercel.app/chat.html |
+| **Live demo (Google Cloud Run)** | https://hd-research-hub-29376102730.us-central1.run.app |
+| **Live chatbot** (Gemma 4 agentic + image upload, Cloud Run) | https://hd-research-hub-29376102730.us-central1.run.app/chat.html |
+| Backup mirror (Vercel) | https://hd-research-agent.vercel.app/chat.html |
 | GitHub repo | https://github.com/jravinder/hd-research-agent |
 | Kaggle notebook (reproducible) | `notebooks/gemma4_hd_research.ipynb` — to be uploaded to Kaggle |
 | Technical write-up | [`docs/HACKATHON.md`](docs/HACKATHON.md) |
-| Video walkthrough | [`media/demo.mp4`](media/demo.mp4) — silent screen capture of the live agentic chatbot demonstrating function calling, multimodal figure upload, and the medical-advice guardrail |
+| Video walkthrough | [`media/demo.mp4`](media/demo.mp4) — silent screen capture of the agentic chatbot demonstrating function calling, multimodal figure upload, and the medical-advice guardrail |
 | Design spec | [`docs/superpowers/specs/2026-05-14-gemma4-hackathon-design.md`](docs/superpowers/specs/2026-05-14-gemma4-hackathon-design.md) |
 | Execution plan | [`docs/superpowers/plans/2026-05-15-gemma4-hackathon.md`](docs/superpowers/plans/2026-05-15-gemma4-hackathon.md) |
 

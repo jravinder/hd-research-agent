@@ -1,0 +1,25 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PORT=8080 \
+    HD_LLM_BACKEND=aistudio
+
+WORKDIR /app
+
+# Install Python deps first so we cache that layer.
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy only what the runtime needs (.dockerignore strips the heavy stuff).
+COPY src ./src
+COPY api ./api
+COPY data ./data
+COPY scripts ./scripts
+COPY *.html shared.css shared.js vercel.json ./
+
+EXPOSE 8080
+
+CMD ["python3", "scripts/cloud_run_server.py"]
