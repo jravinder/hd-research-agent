@@ -284,8 +284,8 @@ def build_page(data):
   </div>
 </nav>
 
-<!-- Hero — Sunrise Hope (Stitch design) -->
-<section class="relative rounded-xl overflow-hidden min-h-[500px] flex items-center justify-center text-center p-8 md:p-12 mx-4 md:mx-6 mt-6">
+<!-- Hero — Sunrise Hope, helping-people first -->
+<section class="relative rounded-xl overflow-hidden min-h-[540px] flex items-center justify-center text-center p-8 md:p-12 mx-4 md:mx-6 mt-6">
   <div class="absolute inset-0 z-0">
     <img class="w-full h-full object-cover" alt="Mountain peaks at sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEYiOi0pH5LZMmy4KRxZQNonDjeLvrSzXozMeypp9TCRTCXrUapIE0udef6db-3imY_EdeTF7JDrBTgTMbqliVA1JlD1QGTK9AdmAPgkqb6VIa9zkLXJd8NQ9FX4RuNPApn9hWcN7GYMU0tacM2S0zNnRob-j1wxkEQmhqRjj6oJv3e32mpsppjqqzgMJqjxFOnZauLMK_YQMJiJhz7kVvkAROwL-_qVnTzT5i1tPWLpdsN2Hyp9bdMfak2U5fLU1Hf1rJE2o880s"/>
     <div class="absolute inset-0 bg-gradient-to-br from-amber-500/30 via-amber-900/20 to-rose-500/20 mix-blend-multiply"></div>
@@ -293,24 +293,196 @@ def build_page(data):
   </div>
   <div class="relative z-10 space-y-6 max-w-3xl">
     <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm">
-      Public HD Research
+      A welcoming home for HD research
     </div>
-    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-tight">
-      Make Huntington's disease legible.
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.05]">
+      Helping people make sense of Huntington's disease.
     </h1>
-    <p class="text-lg md:text-xl text-white/90 font-medium max-w-2xl mx-auto leading-relaxed">
-      Learn the landscape, inspect the evidence, and work directly against the HD corpus. This is a public research workspace for turning a messy disease area into something people can actually study.
+    <p class="text-lg md:text-xl text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
+      For families navigating a new diagnosis, caregivers looking for plain-language answers, researchers chasing the next hypothesis, and curious builders who want to see how AI can actually help. We pull the latest HD research every day, ground every answer in real papers, and link out to the people who know best.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
-      <a href="chat.html" class="bg-amber-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Work the Corpus</a>
-      <a href="learn.html" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">Learn the Landscape</a>
+      <a href="chat.html" class="bg-amber-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
+      <a href="#how-it-works" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">See how the Hub works</a>
+    </div>
+    <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
+  </div>
+</section>
+
+<!-- How the Hub works — guided product tour -->
+<section id="how-it-works" class="py-16 px-4 md:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every HD topic on this page works the same way. Start with one that catches your eye, read the plain-language version, then jump straight into the papers, the hypotheses, or the open trials. Nothing here is a dead end.</p>
+    </div>
+
+    <!-- 1 / 2 / 3 step rail -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 mb-10">
+      <div class="rounded-2xl bg-white border border-amber-200 p-5 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">1</div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700 mb-1">Pick a topic</div>
+          <p class="text-sm text-stone-700 leading-relaxed">Choose one of the live HD topics below. These are the ideas the field is actually arguing about right now.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white border border-orange-200 p-5 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shrink-0">2</div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700 mb-1">See what it means</div>
+          <p class="text-sm text-stone-700 leading-relaxed">Read a short, plain-language explanation: what it is, why it matters, what the evidence says, and what is still unclear.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white border border-rose-200 p-5 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold shrink-0">3</div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-rose-600 mb-1">Take an action</div>
+          <p class="text-sm text-stone-700 leading-relaxed">Show me papers, see AI hypotheses, find clinical trials, fetch more research. Every button is a real link, not a placeholder.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="somatic">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-red-700 mb-3">Mechanism</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Somatic CAG expansion</h3>
+          <p class="text-sm text-stone-700">Why the CAG repeat can keep growing inside cells after birth, and why that may shape when and how symptoms appear.</p>
+        </button>
+        <button type="button" class="topic-node active text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="htt-lowering">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-purple-700 mb-3">Therapeutic strategy</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Huntingtin-lowering (ASOs and gene therapy)</h3>
+          <p class="text-sm text-stone-700">Programs that try to turn down the source of the trouble: the mutant huntingtin protein itself.</p>
+        </button>
+        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="msh3">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-3">Target</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">MSH3 and DNA repair</h3>
+          <p class="text-sm text-stone-700">A DNA repair gene that has quietly become one of the most interesting therapeutic targets in HD.</p>
+        </button>
+        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="biomarkers">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-3">Readout</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers (NfL and friends)</h3>
+          <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
+        </button>
+      </div>
+      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-200 bg-white shadow-sm p-6 md:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+          <div>
+            <div id="topic-kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">Therapeutic strategy</div>
+            <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900">Huntingtin-lowering (ASOs and gene therapy)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span id="topic-stage" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">A strategy worth watching</span>
+            <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">Closest the field has come to disease-modifying</span>
+          </div>
+        </div>
+        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-6">If the mutant huntingtin protein causes the damage, can we just make less of it? That is the simple question behind a whole family of HD programs, from antisense oligonucleotides delivered into the spinal fluid to one-time AAV gene therapies aimed at the striatum.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-5">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">What it is</div>
+            <p id="topic-what" class="text-sm text-stone-700 leading-relaxed">A set of therapies designed to reduce how much huntingtin protein the brain makes, using either ASOs, AAV gene therapy, or small molecules.</p>
+          </div>
+          <div class="rounded-2xl bg-orange-50 border border-orange-100 p-5">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-orange-700 mb-2">Why it matters</div>
+            <p id="topic-why" class="text-sm text-stone-700 leading-relaxed">It targets HD upstream of symptoms. If it works, the same approach could slow the disease for many people rather than treating one symptom at a time.</p>
+          </div>
+          <div class="rounded-2xl bg-green-50 border border-green-100 p-5">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-2">What the evidence says</div>
+            <p id="topic-evidence" class="text-sm text-stone-700 leading-relaxed">Early human data from AMT-130 has been encouraging enough for uniQure to plan regulatory filings, and several other programs are following close behind.</p>
+          </div>
+          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-5">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-2">What is still unclear</div>
+            <p id="topic-open" class="text-sm text-stone-700 leading-relaxed">How durable the effect is, which patients benefit most, and whether allele-selective approaches will end up safer than total HTT knockdown.</p>
+          </div>
+        </div>
+
+        <!-- Action grid -->
+        <div class="rounded-3xl bg-[#fdf9e9] border border-stone-200 p-5 md:p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-3">Do something with it</div>
+          <div id="topic-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
+            <!-- Filled dynamically by the topic-explorer script -->
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Stats -->
+<!-- Four ways the Hub helps people -->
+<section id="pillars" class="py-16 px-4 md:px-8 bg-[#f8f4e4]">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What this hub does</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Four ways the Hub helps people</h2>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">One website, one knowledge base, four different kinds of help. Whatever brought you here, there is a place to start.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <div class="bg-white border border-amber-200 rounded-3xl p-6 md:p-7 hover:shadow-md transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">forum</span>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">For families and curious learners</div>
+        </div>
+        <h3 class="text-xl font-bold text-stone-900 mb-2">Understand the disease and navigate it</h3>
+        <p class="text-stone-700 text-sm leading-relaxed mb-4">Ask plain-language questions and get answers grounded in real papers, with sources you can open and read. Available in English and 22 Indian languages. The moment a question crosses into personal medical territory, the system steps back and redirects to HDSA, HDBuzz, HDYO, and your own neurologist. We are not a clinic, on purpose.</p>
+        <a href="chat.html" class="text-amber-700 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Open the chatbot <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+      </div>
+
+      <div class="bg-white border border-orange-200 rounded-3xl p-6 md:p-7 hover:shadow-md transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-orange-500 rounded-2xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">code</span>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">For data scientists and builders</div>
+        </div>
+        <h3 class="text-xl font-bold text-stone-900 mb-2">Run the data and the papers yourself</h3>
+        <p class="text-stone-700 text-sm leading-relaxed mb-4">Everything is open source and reproducible. The Kaggle notebook runs the same pipeline you see live, top-to-bottom on a fresh GPU in under ten minutes. Read real PubMed full text, parse figures, swap models, and add your own experiments. Apache 2.0 licensed.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://github.com/jravinder/hd-research-agent/blob/main/notebooks/gemma4_hd_research.ipynb" target="_blank" rel="noopener noreferrer" class="text-orange-600 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Open the notebook <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+          <a href="https://github.com/jravinder/hd-research-agent" target="_blank" rel="noopener noreferrer" class="text-stone-700 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">View the repo <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+        </div>
+      </div>
+
+      <div class="bg-white border border-rose-200 rounded-3xl p-6 md:p-7 hover:shadow-md transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-rose-400 rounded-2xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">lightbulb</span>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-rose-600">For researchers and reviewers</div>
+        </div>
+        <h3 class="text-xl font-bold text-stone-900 mb-2">Generate new hypotheses, then stress-test them</h3>
+        <p class="text-stone-700 text-sm leading-relaxed mb-4">An overnight loop walks 16 HD targets, nominates drug-repurposing candidates with explicit rationales, and scores them. Five experiments have shipped so far, each with an honest writeup of what worked and what did not. Spot the bad ideas. Champion the good ones.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="targets.html" class="text-rose-500 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">Browse the targets <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+          <a href="landscape.html" class="text-stone-700 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">See the landscape <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        </div>
+      </div>
+
+      <div class="bg-white border border-green-200 rounded-3xl p-6 md:p-7 hover:shadow-md transition-all">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-white">sync</span>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-green-700">For everyone, working in the background</div>
+        </div>
+        <h3 class="text-xl font-bold text-stone-900 mb-2">Scout new data automatically, every 24 hours</h3>
+        <p class="text-stone-700 text-sm leading-relaxed mb-4">GitHub Actions runs the pipeline every morning. New PubMed papers, new ClinicalTrials.gov entries, fresh HDBuzz stories, refreshed Open Targets scores. The knowledge base gets a little sharper every day, without anyone having to remember to press refresh.</p>
+        <a href="research.html" class="text-green-700 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">See the latest refresh <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Stats (moved below pillars so the human story leads) -->
 <section class="py-12 px-4 md:px-6">
   <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-6">
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600">What the Hub is tracking today</div>
+    </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-amber-100">
         <div class="text-2xl md:text-3xl font-extrabold text-amber-600">{stats.get('papers_count', 0)}</div>
@@ -329,147 +501,7 @@ def build_page(data):
         <div class="text-xs text-stone-700 font-medium mt-1">Known Targets</div>
       </div>
     </div>
-    <p class="text-xs text-stone-600 text-center mt-4">Updated {updated_str} — auto-refreshed daily from PubMed, ClinicalTrials.gov, HDBuzz, Open Targets</p>
-  </div>
-</section>
-
-<!-- Field Map -->
-<section id="field-map" class="py-16 px-4 md:px-8">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">Explore The Field</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a rabbit hole. Zoom in.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">This is the fun part: start with one live HD topic, get the plain-English version first, then move into trials, targets, and open questions without losing the thread.</p>
-    </div>
-    <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <button type="button" class="topic-node active text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="somatic">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-red-700 mb-3">Mechanism</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Somatic Expansion</h3>
-          <p class="text-sm text-stone-700">Why the CAG repeat can keep growing inside cells after birth, and why that may drive timing and severity.</p>
-        </button>
-        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="amt130">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-purple-700 mb-3">Program</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">AMT-130</h3>
-          <p class="text-sm text-stone-700">The gene-therapy program that gets people to ask whether HD might finally have a real disease-modifying signal.</p>
-        </button>
-        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="msh3">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-3">Target</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">MSH3</h3>
-          <p class="text-sm text-stone-700">A DNA repair gene that has become central to the somatic expansion story and to several therapeutic bets.</p>
-        </button>
-        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="biomarkers">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-3">Readout</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers</h3>
-          <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real before long clinical outcomes arrive.</p>
-        </button>
-      </div>
-      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-200 bg-white shadow-sm p-6 md:p-8">
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
-          <div>
-            <div id="topic-kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">Mechanism</div>
-            <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900">Somatic Expansion</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span id="topic-stage" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Field-defining idea</span>
-            <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">A good place to start</span>
-          </div>
-        </div>
-        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-6">Some cells in HD seem to keep adding extra CAG repeats over time. That means the mutation you inherit may not be the full story; the repeat can become more dangerous inside the tissues that matter most.</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">What It Is</div>
-            <p id="topic-what" class="text-sm text-stone-700 leading-relaxed">A process where the HTT repeat gets longer in some cells, especially in the brain, after a person is already born.</p>
-          </div>
-          <div class="rounded-2xl bg-orange-50 border border-orange-100 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-orange-700 mb-2">Why It Matters</div>
-            <p id="topic-why" class="text-sm text-stone-700 leading-relaxed">If this process drives damage, slowing it could change disease timing instead of only treating downstream symptoms.</p>
-          </div>
-          <div class="rounded-2xl bg-green-50 border border-green-100 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-2">What The Evidence Says</div>
-            <p id="topic-evidence" class="text-sm text-stone-700 leading-relaxed">Genetics, model systems, and new therapeutic programs all point in the same direction: somatic expansion is no longer a side story.</p>
-          </div>
-          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-2">What Is Still Unclear</div>
-            <p id="topic-open" class="text-sm text-stone-700 leading-relaxed">Researchers still need stronger proof linking a slowed repeat-expansion signal to clinical benefit in people.</p>
-          </div>
-        </div>
-        <div class="rounded-3xl bg-[#fdf9e9] border border-stone-200 p-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-2">Try This Next</div>
-              <p id="topic-next" class="text-sm text-stone-700 leading-relaxed">Open the corpus and ask which companies are building programs around somatic expansion, then compare that to the latest papers and trials.</p>
-            </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-              <a id="topic-source" href="https://pubmed.ncbi.nlm.nih.gov/?term=huntington+somatic+expansion" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm font-semibold text-stone-900 hover:border-amber-300 transition-colors">Read the source <span class="material-symbols-outlined text-sm">open_in_new</span></a>
-              <a id="topic-chat" href="chat.html" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600 transition-colors">Take it to chat <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Core product pillars -->
-<section id="pillars" class="py-16 px-4 md:px-8">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-12">
-      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How To Use It</div>
-      <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Three Ways This Becomes Useful</h2>
-      <p class="text-stone-700 mt-2 max-w-2xl mx-auto">The point is not to sound like a biotech platform. The point is to help someone understand HD faster, ask better questions, and stay anchored to real evidence.</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-gradient-to-br from-amber-50 to-amber-100/50 border border-amber-200 rounded-2xl p-6">
-        <div class="w-11 h-11 bg-amber-500 rounded-xl flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-white">school</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2">Learn the Landscape</h3>
-        <p class="text-stone-700 text-sm">The learning app turns HD into a navigable field map: mechanisms, targets, biomarkers, trials, and current therapeutic bets without forcing people to start from raw literature.</p>
-        <a href="learn.html" class="text-amber-700 text-sm font-medium mt-3 inline-flex items-center gap-1">Open the field map <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-      </div>
-      <div class="bg-gradient-to-br from-orange-50 to-orange-100/50 border border-orange-200 rounded-2xl p-6">
-        <div class="w-11 h-11 bg-orange-500 rounded-xl flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-white">chat</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2">Work the Corpus</h3>
-        <p class="text-stone-700 text-sm">The chat app acts like a research interface over the corpus: ask about AMT-130, somatic expansion, or trial signals and get answers that stay attached to sources and current context.</p>
-        <a href="chat.html" class="text-orange-600 text-sm font-medium mt-3 inline-flex items-center gap-1">Work the corpus <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-      </div>
-      <div class="bg-gradient-to-br from-green-50 to-green-100/50 border border-green-200 rounded-2xl p-6">
-        <div class="w-11 h-11 bg-green-500 rounded-xl flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-white">sync</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2">Built on Live Research Data</h3>
-        <p class="text-stone-700 text-sm">Under both apps is the real differentiator: a refresh pipeline pulling papers, trials, feeds, and experiment outputs into an inspectable HD evidence layer instead of a black-box demo.</p>
-        <a href="research.html" class="text-green-700 text-sm font-medium mt-3 inline-flex items-center gap-1">Inspect the engine <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Guided value section -->
-<section class="py-12 px-4 md:px-8">
-  <div class="max-w-5xl mx-auto">
-    <div class="bg-gradient-to-br from-white to-amber-50 border border-amber-200 rounded-3xl p-6 md:p-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-[#fdf9e9] rounded-2xl border border-stone-200 p-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">For Orientation</div>
-          <h3 class="text-lg font-bold text-stone-900 mb-2">Use Learning to Get Oriented Fast</h3>
-          <p class="text-sm text-stone-700">Start with the field map when you need the disease model, major programs, and vocabulary before diving into specific papers.</p>
-        </div>
-        <div class="bg-[#fdf9e9] rounded-2xl border border-stone-200 p-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">For Investigation</div>
-          <h3 class="text-lg font-bold text-stone-900 mb-2">Use Chat to Work the Corpus</h3>
-          <p class="text-sm text-stone-700">Ask about a mechanism, treatment, or trial, then use the linked sources and reports to verify the answer against the corpus.</p>
-        </div>
-        <div class="bg-[#fdf9e9] rounded-2xl border border-stone-200 p-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-green-700 mb-2">For Currency</div>
-          <h3 class="text-lg font-bold text-stone-900 mb-2">Ground Everything in Refreshing Data</h3>
-          <p class="text-sm text-stone-700">The automation layer keeps the papers, trials, and experiment outputs current so both apps have something defensible to stand on.</p>
-        </div>
-      </div>
-    </div>
+    <p class="text-xs text-stone-600 text-center mt-4">Updated {updated_str}. Auto-refreshed daily from <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">PubMed</a>, <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HDBuzz</a>, and <a href="https://platform.opentargets.org" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Open Targets</a>.</p>
   </div>
 </section>
 
@@ -744,60 +776,109 @@ def build_page(data):
 const HD_TOPIC_EXPLORER = {{
   somatic: {{
     kicker: 'Mechanism',
-    title: 'Somatic Expansion',
+    title: 'Somatic CAG expansion',
     stage: 'Field-defining idea',
-    funfact: 'This is the rabbit hole',
-    intro: 'Some cells in HD seem to keep adding extra CAG repeats over time. That means the mutation you inherit may not be the full story; the repeat can become more dangerous inside the tissues that matter most.',
+    funfact: 'A great rabbit hole to start with',
+    intro: 'Some cells in HD seem to keep adding extra CAG repeats over time. The mutation a person inherits is only the starting point; the repeat can keep growing inside the tissues that matter most, and that may shape when and how the disease shows up.',
     what: 'A process where the HTT repeat gets longer in some cells, especially in the brain, after a person is already born.',
-    why: 'If this process drives damage, slowing it could change disease timing instead of only treating downstream symptoms.',
+    why: 'If this process drives the damage, slowing it could change disease timing rather than only treating downstream symptoms.',
     evidence: 'Genetics, model systems, and new therapeutic programs all point in the same direction: somatic expansion is no longer a side story.',
     open: 'Researchers still need stronger proof linking a slowed repeat-expansion signal to clinical benefit in people.',
-    next: 'Open the corpus and ask which companies are building programs around somatic expansion, then compare that to the latest papers and trials.',
-    source: 'https://pubmed.ncbi.nlm.nih.gov/?term=huntington+somatic+expansion'
+    actions: [
+      {{ label: 'Show me papers on somatic expansion', href: 'chat.html?q=What%20does%20the%20latest%20research%20say%20about%20somatic%20CAG%20expansion%20in%20HD%3F', icon: 'article', kind: 'primary' }},
+      {{ label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' }},
+      {{ label: 'Fetch more papers from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=huntington+somatic+expansion', icon: 'open_in_new', kind: 'external' }},
+      {{ label: 'See AI hypotheses on this mechanism', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }},
+      {{ label: 'Find clinical trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }}
+    ]
   }},
-  amt130: {{
-    kicker: 'Program',
-    title: 'AMT-130',
-    stage: 'Watch closely',
-    funfact: 'Not a cure, but important',
-    intro: 'AMT-130 is the program most likely to make newcomers ask whether HD is finally entering a genuinely disease-modifying era.',
-    what: 'A one-time AAV5 gene therapy designed to lower huntingtin expression in the striatum through direct brain delivery.',
-    why: 'It targets the root gene product rather than only downstream effects, which is why every data update gets so much attention.',
-    evidence: 'The early signal is promising enough to keep the whole field watching, but regulators still want stronger, more controlled evidence before treating it as established.',
-    open: 'How durable the effect is, how much benefit translates to patients, and what the risk-benefit profile looks like in broader use are still unresolved.',
-    next: 'Use chat to compare AMT-130 with SPK-10001, SKY-0515, and other HD programs so the tradeoffs become visible.',
-    source: 'https://clinicaltrials.gov/search?term=AMT-130%20Huntington'
+  'htt-lowering': {{
+    kicker: 'Therapeutic strategy',
+    title: 'Huntingtin-lowering (ASOs and gene therapy)',
+    stage: 'A strategy worth watching',
+    funfact: 'Closest the field has come to disease-modifying',
+    intro: 'If the mutant huntingtin protein causes the damage, can we just make less of it? That is the simple question behind a whole family of HD programs, from antisense oligonucleotides delivered into the spinal fluid to one-time AAV gene therapies aimed at the striatum.',
+    what: 'A set of therapies designed to reduce how much huntingtin protein the brain makes, using either ASOs, AAV gene therapy, or small molecules.',
+    why: 'It targets HD upstream of symptoms. If it works, the same approach could slow the disease for many people rather than treating one symptom at a time.',
+    evidence: 'Early human data from AMT-130 has been encouraging enough for uniQure to plan regulatory filings, and several other programs are following close behind.',
+    open: 'How durable the effect is, which patients benefit most, and whether allele-selective approaches will end up safer than total HTT knockdown.',
+    actions: [
+      {{ label: 'Show me papers on HTT lowering', href: 'chat.html?q=What%20is%20the%20latest%20on%20huntingtin-lowering%20therapies%20like%20AMT-130%20and%20tominersen%3F', icon: 'article', kind: 'primary' }},
+      {{ label: 'Explore the HD landscape', href: 'landscape.html', icon: 'explore', kind: 'secondary' }},
+      {{ label: 'See AI hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }},
+      {{ label: 'Find HTT-lowering trials', href: 'https://clinicaltrials.gov/search?term=AMT-130%20OR%20tominersen%20Huntington', icon: 'open_in_new', kind: 'external' }},
+      {{ label: 'Read the latest HDBuzz story', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }}
+    ]
   }},
   msh3: {{
     kicker: 'Target',
-    title: 'MSH3',
+    title: 'MSH3 and DNA repair',
     stage: 'High-interest target',
-    funfact: 'DNA repair can be a therapy angle',
+    funfact: 'A DNA repair gene used as a therapy lever',
     intro: 'MSH3 matters because it turns an abstract genetics story into a concrete drug target. Once that clicks, a lot of current HD strategy starts to make sense.',
     what: 'A DNA mismatch repair gene strongly implicated in driving somatic CAG repeat expansion in Huntington\\'s disease.',
     why: 'If lowering MSH3 activity can reduce repeat expansion, it could intervene upstream of multiple downstream disease features.',
     evidence: 'Human genetics and mechanistic work have pushed MSH3 into the center of the conversation, especially in programs focused on modifying disease course.',
     open: 'The hard part is finding ways to modulate the pathway precisely enough to help without introducing new problems from tampering with DNA repair.',
-    next: 'Ask the corpus how MSH3, PMS1, and FAN1 differ, then compare which ones look most druggable right now.',
-    source: 'https://pubmed.ncbi.nlm.nih.gov/?term=MSH3+Huntington+disease'
+    actions: [
+      {{ label: 'Ask the corpus about MSH3', href: 'chat.html?q=Why%20is%20MSH3%20such%20an%20important%20HD%20target%2C%20and%20how%20does%20it%20compare%20to%20FAN1%20and%20PMS1%3F', icon: 'article', kind: 'primary' }},
+      {{ label: 'Browse all 16 HD targets', href: 'targets.html', icon: 'view_list', kind: 'secondary' }},
+      {{ label: 'Fetch more papers from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=MSH3+Huntington+disease', icon: 'open_in_new', kind: 'external' }},
+      {{ label: 'See AI hypotheses on DNA repair', href: 'landscape.html', icon: 'lightbulb', kind: 'secondary' }},
+      {{ label: 'Find clinical trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }}
+    ]
   }},
   biomarkers: {{
     kicker: 'Readout',
-    title: 'Biomarkers',
+    title: 'Biomarkers (NfL and friends)',
     stage: 'How researchers measure progress',
     funfact: 'Useful does not mean causal',
-    intro: 'Biomarkers make trials legible. They help researchers see whether a therapy is touching the biology before waiting years for long clinical outcomes.',
+    intro: 'Biomarkers make trials legible. They help researchers see whether a therapy is touching the biology before waiting years for long clinical outcomes to land.',
     what: 'Observable measures such as NfL, imaging changes, digital measures, or molecular readouts that help track disease state or treatment effect.',
     why: 'Without biomarkers, it is much harder to tell whether a program is doing something real or whether the field is just waiting in the dark.',
     evidence: 'Biomarkers are everywhere in HD trials now, but good researchers treat them as decision tools rather than automatic proof of patient benefit.',
-    open: 'The central question is which biomarkers are most predictive of meaningful clinical change, and which ones are merely correlated with disease activity.',
-    next: 'Start with NfL in chat, then ask where it helps, where it misleads, and which other biomarkers might matter more for disease-modifying trials.',
-    source: 'https://pubmed.ncbi.nlm.nih.gov/?term=Huntington+disease+biomarkers'
+    open: 'Which biomarkers are most predictive of meaningful clinical change, and which ones are merely correlated with disease activity.',
+    actions: [
+      {{ label: 'Ask about NfL and HD biomarkers', href: 'chat.html?q=What%20do%20we%20know%20about%20NfL%20as%20a%20biomarker%20in%20Huntington%27s%20disease%3F', icon: 'article', kind: 'primary' }},
+      {{ label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' }},
+      {{ label: 'Fetch more papers from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=Huntington+disease+biomarkers', icon: 'open_in_new', kind: 'external' }},
+      {{ label: 'Find biomarker trials', href: 'https://clinicaltrials.gov/search?term=biomarker+Huntington', icon: 'open_in_new', kind: 'external' }},
+      {{ label: 'See AI hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }}
+    ]
   }}
+}};
+
+const TOPIC_ACTION_STYLES = {{
+  primary: 'inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600 transition-colors',
+  secondary: 'inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm font-semibold text-stone-900 hover:border-amber-300 transition-colors',
+  external: 'inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm font-semibold text-stone-900 hover:border-amber-300 transition-colors'
 }};
 
 const topicPanel = document.getElementById('topic-panel');
 const topicNodes = Array.from(document.querySelectorAll('.topic-node'));
+
+function renderTopicActions(actions) {{
+  const container = document.getElementById('topic-actions');
+  if (!container) return;
+  container.innerHTML = '';
+  (actions || []).forEach((action) => {{
+    const a = document.createElement('a');
+    a.href = action.href;
+    a.className = TOPIC_ACTION_STYLES[action.kind] || TOPIC_ACTION_STYLES.secondary;
+    if (action.kind === 'external' || /^https?:/.test(action.href)) {{
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }}
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = action.label;
+    a.appendChild(labelSpan);
+    const icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined text-sm';
+    icon.textContent = action.icon || 'arrow_forward';
+    a.appendChild(icon);
+    container.appendChild(a);
+  }});
+}}
 
 function renderTopic(topicKey) {{
   const topic = HD_TOPIC_EXPLORER[topicKey];
@@ -813,8 +894,7 @@ function renderTopic(topicKey) {{
     document.getElementById('topic-why').textContent = topic.why;
     document.getElementById('topic-evidence').textContent = topic.evidence;
     document.getElementById('topic-open').textContent = topic.open;
-    document.getElementById('topic-next').textContent = topic.next;
-    document.getElementById('topic-source').href = topic.source;
+    renderTopicActions(topic.actions);
     topicNodes.forEach((node) => {{
       const isActive = node.dataset.topic === topicKey;
       node.classList.toggle('active', isActive);
@@ -827,6 +907,9 @@ function renderTopic(topicKey) {{
 topicNodes.forEach((node) => {{
   node.addEventListener('click', () => renderTopic(node.dataset.topic));
 }});
+
+// Initial render of the default topic so the action grid is populated.
+renderTopic('htt-lowering');
 </script>
 <script>
 function googleTranslateElementInit() {{
