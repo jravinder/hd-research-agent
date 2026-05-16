@@ -14,7 +14,7 @@ The Health & Sciences track asks two things: *bridge humans and data*, and *demo
 
 ### 1. Understand the disease and navigate it
 
-Anyone — patient, caregiver, newly-diagnosed family member, curious clinician — can land on [the live chatbot on Google Cloud Run](https://hd-research-hub-29376102730.us-central1.run.app/chat.html) and ask plain-language questions ("what is somatic CAG expansion?", "what trials are open?", "what's the state of HTT lowering?"). Every answer is grounded in real PubMed papers and cites the PMID inline. Available in **22 Indian languages** via Sarvam AI plus English.
+Anyone — patient, caregiver, newly-diagnosed family member, curious clinician — can land on [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) and ask plain-language questions ("what is somatic CAG expansion?", "what trials are open?", "what's the state of HTT lowering?"). Every answer is grounded in real PubMed papers and cites the PMID inline. Available in **22 Indian languages** via Sarvam AI plus English.
 
 When the question crosses into personal medical territory — "should I take X?", "should I get tested?", an uploaded brain scan — Gemma 4 catches it (text patterns + a vision classifier on uploads) and redirects to **HDSA, HDBuzz, HDYO, and the user's neurologist or genetic counselor**. We're a research tool, not a clinic, and the guardrail is hard.
 
@@ -152,9 +152,9 @@ Google-on-Google: Gemma 4 (model) → Google AI Studio (API) → Google Cloud Ru
 
 ## Links
 
-- Live demo (Cloud Run): [hd-research-hub-29376102730.us-central1.run.app](https://hd-research-hub-29376102730.us-central1.run.app)
-- Chatbot (Cloud Run): [hd-research-hub-29376102730.us-central1.run.app/chat.html](https://hd-research-hub-29376102730.us-central1.run.app/chat.html)
-- Backup mirror (Vercel): [hd-research-agent.vercel.app](https://hd-research-agent.vercel.app)
+- Live demo: [hdresearch.xyz](https://hdresearch.xyz)
+- Chatbot: [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html)
+- Cloud Run direct (latency-optimized): [hd-research-hub-29376102730.us-central1.run.app](https://hd-research-hub-29376102730.us-central1.run.app)
 - GitHub: [github.com/jravinder/hd-research-agent](https://github.com/jravinder/hd-research-agent)
 - Notebook: `notebooks/gemma4_hd_research.ipynb`
 - Video: to be recorded via `scripts/record_demo.py` (Playwright walkthrough)
