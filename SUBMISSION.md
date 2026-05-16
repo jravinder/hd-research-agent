@@ -27,7 +27,7 @@ The only Huntington's Disease entry in the competition. The only research-accele
 | GitHub repo | https://github.com/jravinder/hd-research-agent |
 | Kaggle notebook (reproducible) | `notebooks/gemma4_hd_research.ipynb` — to be uploaded to Kaggle |
 | Technical write-up | [`docs/HACKATHON.md`](docs/HACKATHON.md) |
-| Video walkthrough | [`media/demo.mp4`](media/demo.mp4) — silent screen capture of the agentic chatbot demonstrating function calling, multimodal figure upload, and the medical-advice guardrail |
+| Video walkthrough | To be recorded by the user — see `scripts/record_demo.py` for the scripted Playwright capture (4 scenes: agentic trial question, experiment hypothesis lookup, multimodal figure upload, text medical-advice guardrail) |
 | Design spec | [`docs/superpowers/specs/2026-05-14-gemma4-hackathon-design.md`](docs/superpowers/specs/2026-05-14-gemma4-hackathon-design.md) |
 | Execution plan | [`docs/superpowers/plans/2026-05-15-gemma4-hackathon.md`](docs/superpowers/plans/2026-05-15-gemma4-hackathon.md) |
 

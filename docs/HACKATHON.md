@@ -157,7 +157,7 @@ Google-on-Google: Gemma 4 (model) → Google AI Studio (API) → Google Cloud Ru
 - Backup mirror (Vercel): [hd-research-agent.vercel.app](https://hd-research-agent.vercel.app)
 - GitHub: [github.com/jravinder/hd-research-agent](https://github.com/jravinder/hd-research-agent)
 - Notebook: `notebooks/gemma4_hd_research.ipynb`
-- Video: `media/demo.mp4`
+- Video: to be recorded via `scripts/record_demo.py` (Playwright walkthrough)
 - Design spec: `docs/superpowers/specs/2026-05-14-gemma4-hackathon-design.md`
 - Execution plan: `docs/superpowers/plans/2026-05-15-gemma4-hackathon.md`
 
