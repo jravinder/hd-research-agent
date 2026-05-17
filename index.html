@@ -20,6 +20,15 @@
   .topic-node.active { border-color: #d97706; background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(255, 255, 255, 0.95)); box-shadow: 0 18px 48px rgba(217, 119, 6, 0.16); transform: translateY(-4px) scale(1.015); }
   .topic-panel { transition: transform 0.3s ease, opacity 0.3s ease; transform-origin: top center; }
   .topic-panel.is-swapping { opacity: 0.45; transform: scale(0.985); }
+  .persona-toggle { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: #fffaf0; border: 1px solid #f5deb3; box-shadow: 0 4px 14px rgba(146, 64, 14, 0.06); flex-wrap: wrap; justify-content: center; }
+  .persona-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #57534e; background: transparent; border: 0; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+  .persona-btn:hover { color: #92400e; background: rgba(251, 191, 36, 0.12); }
+  .persona-btn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28); transform: translateY(-1px); }
+  .persona-btn .persona-emoji { font-size: 16px; line-height: 1; }
+  @media (max-width: 640px) {
+    .persona-toggle { flex-direction: column; width: 100%; max-width: 320px; }
+    .persona-btn { justify-content: center; width: 100%; }
+  }
   @media (max-width: 768px) {
     .mobile-menu { display: none; }
     .mobile-menu.active { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fdf9e9; padding: 16px; border-bottom: 1px solid #d8c3ad; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 100; }
@@ -80,10 +89,27 @@
 <!-- How the Hub works — guided product tour -->
 <section id="how-it-works" class="py-16 px-4 md:px-8">
   <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-10">
+    <div class="text-center mb-8">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every HD topic on this page works the same way. Start with one that catches your eye, read the plain-language version, then jump straight into the papers, the hypotheses, or the open trials. Nothing here is a dead end.</p>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every HD topic on this page works the same way. Start with one that catches your eye, read it at the depth that suits you, then jump straight into the papers, the hypotheses, or the open trials. Nothing here is a dead end.</p>
+    </div>
+
+    <!-- Persona toggle: scales each topic from entry-level to research-level -->
+    <div class="flex flex-col items-center gap-3 mb-10">
+      <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600">Read this hub as</div>
+      <div id="persona-toggle" class="persona-toggle" role="tablist" aria-label="Reading level">
+        <button type="button" class="persona-btn active" data-persona="learner" role="tab" aria-selected="true">
+          <span class="persona-emoji" aria-hidden="true">🌱</span><span>Just learning</span>
+        </button>
+        <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false">
+          <span class="persona-emoji" aria-hidden="true">💙</span><span>Patient or caregiver</span>
+        </button>
+        <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false">
+          <span class="persona-emoji" aria-hidden="true">🔬</span><span>Researcher</span>
+        </button>
+      </div>
+      <p id="persona-hint" class="text-xs text-stone-600 max-w-md text-center">Plain language, no biology background assumed. We will swap in analogies and skip the jargon.</p>
     </div>
 
     <!-- 1 / 2 / 3 step rail -->
@@ -134,7 +160,7 @@
           <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
         </button>
       </div>
-      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-200 bg-white shadow-sm p-6 md:p-8">
+      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-200 bg-white shadow-sm p-6 md:p-8" data-topic-key="htt-lowering" data-persona="learner">
         <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
             <div id="topic-kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">Therapeutic strategy</div>
@@ -142,26 +168,26 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <span id="topic-stage" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">A strategy worth watching</span>
-            <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">Closest the field has come to disease-modifying</span>
+            <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">A simple idea, big stakes</span>
           </div>
         </div>
-        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-6">If the mutant huntingtin protein causes the damage, can we just make less of it? That is the simple question behind a whole family of HD programs, from antisense oligonucleotides delivered into the spinal fluid to one-time AAV gene therapies aimed at the striatum.</p>
+        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-6">Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div class="rounded-2xl bg-amber-50 border border-amber-100 p-5">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">What it is</div>
-            <p id="topic-what" class="text-sm text-stone-700 leading-relaxed">A set of therapies designed to reduce how much huntingtin protein the brain makes, using either ASOs, AAV gene therapy, or small molecules.</p>
+            <p id="topic-what" class="text-sm text-stone-700 leading-relaxed">A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.</p>
           </div>
           <div class="rounded-2xl bg-orange-50 border border-orange-100 p-5">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-orange-700 mb-2">Why it matters</div>
-            <p id="topic-why" class="text-sm text-stone-700 leading-relaxed">It targets HD upstream of symptoms. If it works, the same approach could slow the disease for many people rather than treating one symptom at a time.</p>
+            <p id="topic-why" class="text-sm text-stone-700 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
           </div>
           <div class="rounded-2xl bg-green-50 border border-green-100 p-5">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-2">What the evidence says</div>
-            <p id="topic-evidence" class="text-sm text-stone-700 leading-relaxed">Early human data from AMT-130 has been encouraging enough for uniQure to plan regulatory filings, and several other programs are following close behind.</p>
+            <p id="topic-evidence" class="text-sm text-stone-700 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
           </div>
           <div class="rounded-2xl bg-stone-50 border border-stone-200 p-5">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-2">What is still unclear</div>
-            <p id="topic-open" class="text-sm text-stone-700 leading-relaxed">How durable the effect is, which patients benefit most, and whether allele-selective approaches will end up safer than total HTT knockdown.</p>
+            <p id="topic-open" class="text-sm text-stone-700 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
           </div>
         </div>
 
@@ -780,74 +806,210 @@ const HD_TOPIC_EXPLORER = {
     kicker: 'Mechanism',
     title: 'Somatic CAG expansion',
     stage: 'Field-defining idea',
-    funfact: 'A great rabbit hole to start with',
-    intro: 'Some cells in HD seem to keep adding extra CAG repeats over time. The mutation a person inherits is only the starting point; the repeat can keep growing inside the tissues that matter most, and that may shape when and how the disease shows up.',
-    what: 'A process where the HTT repeat gets longer in some cells, especially in the brain, after a person is already born.',
-    why: 'If this process drives the damage, slowing it could change disease timing rather than only treating downstream symptoms.',
-    evidence: 'Genetics, model systems, and new therapeutic programs all point in the same direction: somatic expansion is no longer a side story.',
-    open: 'Researchers still need stronger proof linking a slowed repeat-expansion signal to clinical benefit in people.',
-    actions: [
-      { label: 'Show me papers on somatic expansion', href: 'chat.html?q=What%20does%20the%20latest%20research%20say%20about%20somatic%20CAG%20expansion%20in%20HD%3F', icon: 'article', kind: 'primary' },
-      { label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' },
-      { label: 'Fetch more papers from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=huntington+somatic+expansion', icon: 'open_in_new', kind: 'external' },
-      { label: 'See AI hypotheses on this mechanism', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' },
-      { label: 'Find clinical trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }
-    ]
+    learner: {
+      funfact: 'A great rabbit hole to start with',
+      intro: 'Think of the HD gene as a sentence with a stutter at one word. Everyone with HD is born with a stutter that is already a little too long. In some brain cells, that stutter keeps adding extra repeats as the years go by, and those are the cells that end up struggling the most.',
+      what: 'A slow process where one stretch of the HD gene gets a bit longer over time, only in certain cells, especially in the brain.',
+      why: 'If we can slow down that slow stretching, we might delay when symptoms show up, instead of only treating them once they arrive.',
+      evidence: 'Studies in people and in lab models keep pointing to the same picture: the longer that stretch grows in brain cells, the more those cells suffer. This idea now sits at the center of a lot of HD research.',
+      open: 'Researchers still need to show that slowing this stretching in the brain actually translates into people feeling better for longer.',
+      actions: [
+        { label: 'See research on this in plain language', href: 'chat.html?q=Explain%20somatic%20CAG%20expansion%20in%20HD%20in%20simple%20terms.', icon: 'article', kind: 'primary' },
+        { label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' },
+        { label: 'Fresh articles from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=huntington+somatic+expansion', icon: 'open_in_new', kind: 'external' },
+        { label: 'AI ideas on this mechanism', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' },
+        { label: 'Find clinical trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }
+      ]
+    },
+    patient: {
+      funfact: 'Why age of onset is not destiny',
+      intro: 'Many families wonder why HD can show up at different ages even within one family. Somatic expansion is part of that answer. The CAG number you were born with is only a starting line; what happens inside certain brain cells over the years also matters. That is also part of why slowing this process is one of the most hopeful directions in HD research today.',
+      what: 'A natural process where the HD-related stretch of DNA grows longer in some brain cells over time, on top of the length someone was born with.',
+      why: 'If a therapy can slow this growth, it could help push back when symptoms appear or how fast they progress, giving families more good years.',
+      evidence: 'Across studies in people and in lab models, slowing this expansion shows up as one of the most promising levers researchers have. It is a major reason several programs are now in clinical trials.',
+      open: 'Researchers are still working out exactly how much slowing is needed and how soon in life that slowing has to start to help.',
+      actions: [
+        { label: 'Ask in plain language about somatic expansion', href: 'chat.html?q=What%20does%20somatic%20CAG%20expansion%20mean%20for%20someone%20living%20with%20HD%3F', icon: 'article', kind: 'primary' },
+        { label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' },
+        { label: 'Find a clinical trial', href: '#trials', icon: 'medical_services', kind: 'secondary' },
+        { label: 'HDSA care and support', href: 'https://hdsa.org/find-help/', icon: 'open_in_new', kind: 'external' },
+        { label: 'HDBuzz family-friendly news', href: 'https://en.hdbuzz.net', icon: 'open_in_new', kind: 'external' }
+      ]
+    },
+    researcher: {
+      funfact: 'GeM-HD modifiers point at DNA repair machinery',
+      intro: 'Somatic instability of the HTT CAG tract, particularly in MSNs of the caudate and putamen, has emerged as a primary driver of HD pathogenesis rather than a downstream curiosity. The GeM-HD modifier studies (Lee et al., Cell 2015; 2019) implicated MSH3, FAN1, MLH1, PMS1 and other MMR components in age-of-onset variance, reframing somatic expansion as a tractable therapeutic axis upstream of mHTT toxicity.',
+      what: 'Tissue- and cell-type-selective continued expansion of the HTT CAG tract beyond the inherited allele length, driven by mismatch repair components and shaped by sequence interruptions and chromatin context.',
+      why: 'Modifier genetics, single-cell sequencing of striatal MSNs (e.g. Pressl et al. 2024) and animal-model data all converge on expansion-driven thresholds for neuronal vulnerability, making expansion modulation a mechanism-first strategy distinct from total HTT lowering.',
+      evidence: 'Multiple programs now target MMR proteins or expansion biology directly, including PTC-518 / votoplam splice modulation data (PIVOT-HD extension, 2026), MSH3-directed ASOs, and emerging gene-editing approaches. Single-cell work continues to show that the most expanded MSN populations correlate with degeneration timing.',
+      open: 'Open questions: dose-response between somatic expansion rate, mHTT proteoform burden and clinical onset; allele- and tissue-selectivity of MMR modulation; long-term safety of perturbing global mismatch repair; and reliable peripheral readouts of CNS expansion dynamics.',
+      actions: [
+        { label: 'Query the corpus on somatic expansion', href: 'chat.html?q=Summarize%20the%20mechanistic%20case%20for%20somatic%20CAG%20expansion%20as%20the%20primary%20HD%20driver%2C%20citing%20MSH3%2C%20FAN1%2C%20PMS1%20and%20MSN%20single-cell%20data.', icon: 'article', kind: 'primary' },
+        { label: 'Latest PubMed scrape', href: 'research.html', icon: 'science', kind: 'secondary' },
+        { label: 'PubMed: somatic expansion + HTT', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=huntington+somatic+expansion', icon: 'open_in_new', kind: 'external' },
+        { label: 'AI-generated repurposing hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' },
+        { label: 'Active expansion-modifying trials', href: 'https://clinicaltrials.gov/search?term=Huntington+somatic+expansion+OR+MSH3+OR+PTC-518', icon: 'open_in_new', kind: 'external' }
+      ]
+    }
   },
   'htt-lowering': {
     kicker: 'Therapeutic strategy',
     title: 'Huntingtin-lowering (ASOs and gene therapy)',
     stage: 'A strategy worth watching',
-    funfact: 'Closest the field has come to disease-modifying',
-    intro: 'If the mutant huntingtin protein causes the damage, can we just make less of it? That is the simple question behind a whole family of HD programs, from antisense oligonucleotides delivered into the spinal fluid to one-time AAV gene therapies aimed at the striatum.',
-    what: 'A set of therapies designed to reduce how much huntingtin protein the brain makes, using either ASOs, AAV gene therapy, or small molecules.',
-    why: 'It targets HD upstream of symptoms. If it works, the same approach could slow the disease for many people rather than treating one symptom at a time.',
-    evidence: 'Early human data from AMT-130 has been encouraging enough for uniQure to plan regulatory filings, and several other programs are following close behind.',
-    open: 'How durable the effect is, which patients benefit most, and whether allele-selective approaches will end up safer than total HTT knockdown.',
-    actions: [
-      { label: 'Show me papers on HTT lowering', href: 'chat.html?q=What%20is%20the%20latest%20on%20huntingtin-lowering%20therapies%20like%20AMT-130%20and%20tominersen%3F', icon: 'article', kind: 'primary' },
-      { label: 'Explore the HD landscape', href: 'landscape.html', icon: 'explore', kind: 'secondary' },
-      { label: 'See AI hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' },
-      { label: 'Find HTT-lowering trials', href: 'https://clinicaltrials.gov/search?term=AMT-130%20OR%20tominersen%20Huntington', icon: 'open_in_new', kind: 'external' },
-      { label: 'Read the latest HDBuzz story', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }
-    ]
+    learner: {
+      funfact: 'A simple idea, big stakes',
+      intro: 'Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.',
+      what: 'A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.',
+      why: 'It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.',
+      evidence: 'Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.',
+      open: 'Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.',
+      actions: [
+        { label: 'Explain HTT lowering in simple terms', href: 'chat.html?q=Explain%20what%20%22huntingtin%20lowering%22%20means%20in%20simple%20terms.', icon: 'article', kind: 'primary' },
+        { label: 'Explore the HD landscape', href: 'landscape.html', icon: 'explore', kind: 'secondary' },
+        { label: 'AI ideas worth a look', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' },
+        { label: 'See trials in this space', href: 'https://clinicaltrials.gov/search?term=AMT-130%20OR%20tominersen%20Huntington', icon: 'open_in_new', kind: 'external' },
+        { label: 'Friendly news on this from HDBuzz', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }
+      ]
+    },
+    patient: {
+      funfact: 'The closest the field has come to a disease-modifying option',
+      intro: 'Huntingtin-lowering is the line of research most families ask about, and for good reason. It is the closest the HD field has come to a treatment aimed at the cause of the disease rather than only the symptoms. Several programs are now in human trials, and one has crossed a major milestone toward potential approval.',
+      what: 'A set of treatments designed to reduce the amount of the harmful huntingtin protein in the brain, using either a one-time gene therapy or medicines given through the spine over time.',
+      why: 'If these work, they could slow the disease itself, not just ease a symptom here and there. That is exactly the kind of news the HD community has been waiting for.',
+      evidence: 'A gene therapy program called AMT-130 has shown encouraging early signals in people, enough that the company is now talking to regulators. Other oral and injected approaches are following close behind, so options may keep growing.',
+      open: 'It is still early to say how long the benefits last, who benefits most, and how to lower just the harmful version without affecting healthy huntingtin too much.',
+      actions: [
+        { label: 'Ask the chatbot about treatment options', href: 'chat.html?q=What%20HD%20treatments%20are%20in%20trials%20right%20now%20and%20how%20do%20I%20learn%20about%20them%3F', icon: 'article', kind: 'primary' },
+        { label: 'Find recruiting HD trials', href: '#trials', icon: 'medical_services', kind: 'secondary' },
+        { label: 'HDSA: find help near you', href: 'https://hdsa.org/find-help/', icon: 'open_in_new', kind: 'external' },
+        { label: 'AMT-130 update in plain language', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' },
+        { label: 'HDYO support for young people', href: 'https://en.hdyo.org', icon: 'open_in_new', kind: 'external' }
+      ]
+    },
+    researcher: {
+      funfact: 'AMT-130 long-term data has reframed the field after the GENERATION HD1 setback',
+      intro: 'HTT-lowering remains the most clinically advanced disease-modifying axis in HD, despite the GENERATION HD1 tominersen Phase III pause. The current frontier spans CSF-delivered ASOs (tominersen reprised in GENERATION HD2 at lower doses, WVE-003 allele-selective), AAV5-miRNA gene therapy (uniQure AMT-130), oral splice modulators (PTC-518 / votoplam), and emerging zinc-finger and CRISPR approaches.',
+      what: 'A heterogeneous portfolio of modalities reducing mHTT or total HTT expression via post-transcriptional knockdown (ASO, siRNA, AAV-miRNA), splice modulation (PTC-518), allele-selective targeting of SNP haplotypes, and one-time AAV-delivered gene-editing or RNAi.',
+      why: 'Reducing the upstream proteotoxic burden is one of two mechanism-first strategies in HD (alongside expansion modulation). It allows convergent endpoints across CAG ranges and disease stages and is currently the only strategy with multi-year human evidence of clinical-trajectory effect.',
+      evidence: 'uniQure announced intent to file AMT-130 in 2026 based on three-year follow-up showing dose-dependent slowing on cUHDRS vs propensity-matched natural-history controls and sustained NfL reductions (uniQure Q1 2026 update; HDBuzz May 2026). PIVOT-HD long-term extension for votoplam reported continued separation in motor and functional measures (PTC, 2026). WVE-003 (SNP3 allele-selective) reported mHTT lowering with preserved wtHTT.',
+      open: 'Open questions: durability of AAV expression and immune response beyond five years; whether allele-selective approaches translate to better safety than pan-HTT lowering at clinically meaningful knockdown; CSF mHTT and NfL as surrogate endpoints in a regulatory filing; combinatorial logic with expansion-modulating agents; and pediatric / premanifest dosing windows.',
+      actions: [
+        { label: 'Query corpus on HTT-lowering trials', href: 'chat.html?q=Compare%20AMT-130%2C%20tominersen%2C%20WVE-003%20and%20PTC-518%20by%20mechanism%2C%20modality%2C%20latest%20clinical%20readout%20and%20biomarker%20effect.', icon: 'article', kind: 'primary' },
+        { label: 'Landscape view', href: 'landscape.html', icon: 'explore', kind: 'secondary' },
+        { label: 'AI repurposing hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' },
+        { label: 'CT.gov: HTT-lowering programs', href: 'https://clinicaltrials.gov/search?term=AMT-130%20OR%20tominersen%20OR%20WVE-003%20OR%20PTC-518%20Huntington', icon: 'open_in_new', kind: 'external' },
+        { label: 'HDBuzz: AMT-130 UK filing intent', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }
+      ]
+    }
   },
   msh3: {
     kicker: 'Target',
     title: 'MSH3 and DNA repair',
     stage: 'High-interest target',
-    funfact: 'A DNA repair gene used as a therapy lever',
-    intro: 'MSH3 matters because it turns an abstract genetics story into a concrete drug target. Once that clicks, a lot of current HD strategy starts to make sense.',
-    what: 'A DNA mismatch repair gene strongly implicated in driving somatic CAG repeat expansion in Huntington\'s disease.',
-    why: 'If lowering MSH3 activity can reduce repeat expansion, it could intervene upstream of multiple downstream disease features.',
-    evidence: 'Human genetics and mechanistic work have pushed MSH3 into the center of the conversation, especially in programs focused on modifying disease course.',
-    open: 'The hard part is finding ways to modulate the pathway precisely enough to help without introducing new problems from tampering with DNA repair.',
-    actions: [
-      { label: 'Ask the corpus about MSH3', href: 'chat.html?q=Why%20is%20MSH3%20such%20an%20important%20HD%20target%2C%20and%20how%20does%20it%20compare%20to%20FAN1%20and%20PMS1%3F', icon: 'article', kind: 'primary' },
-      { label: 'Browse all 16 HD targets', href: 'targets.html', icon: 'view_list', kind: 'secondary' },
-      { label: 'Fetch more papers from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=MSH3+Huntington+disease', icon: 'open_in_new', kind: 'external' },
-      { label: 'See AI hypotheses on DNA repair', href: 'landscape.html', icon: 'lightbulb', kind: 'secondary' },
-      { label: 'Find clinical trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }
-    ]
+    learner: {
+      funfact: 'A DNA proofreader, used as a lever',
+      intro: 'Your cells have proofreading helpers that fix little errors in DNA. One of them, called MSH3, seems to also help that stuck stretch in the HD gene grow longer over time. Turning MSH3 down a notch might slow that growth, and that has become a hot research idea.',
+      what: 'MSH3 is a DNA proofreader. In HD, it appears to also help the harmful stretch of the gene get longer in certain cells.',
+      why: 'If we can dial MSH3 down carefully, the harmful stretch may grow more slowly, which could delay or soften how HD shows up.',
+      evidence: 'Big genetic studies in people with HD keep flagging MSH3 as one of the biggest natural influences on when symptoms show up. That has put MSH3 near the top of the to-try list for drug developers.',
+      open: 'The trick is to nudge MSH3 just enough to help without leaving cells unable to fix their normal everyday DNA mistakes.',
+      actions: [
+        { label: 'See research on MSH3 in simple terms', href: 'chat.html?q=What%20is%20MSH3%20and%20why%20do%20HD%20researchers%20care%20about%20it%3F%20Explain%20simply.', icon: 'article', kind: 'primary' },
+        { label: 'Browse 16 HD targets', href: 'targets.html', icon: 'view_list', kind: 'secondary' },
+        { label: 'Fresh articles from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=MSH3+Huntington+disease', icon: 'open_in_new', kind: 'external' },
+        { label: 'AI ideas on DNA repair', href: 'landscape.html', icon: 'lightbulb', kind: 'secondary' },
+        { label: 'Find clinical trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }
+      ]
+    },
+    patient: {
+      funfact: 'A target that came from listening to families',
+      intro: 'MSH3 is one of the most exciting names in HD research right now, and it is exciting partly because of HD families themselves. Genetic studies across thousands of people with HD revealed that MSH3 shapes when symptoms start. That insight has now turned into real drug programs aimed at this gene.',
+      what: 'MSH3 is a gene that helps repair DNA. In HD, it also helps the harmful stretch in the HD gene grow over time, especially in brain cells.',
+      why: 'Lowering MSH3 activity a little may slow that growth and delay the cascade of changes that lead to symptoms. That is the kind of upstream goal families have been hoping for.',
+      evidence: 'Repeated studies show MSH3 is one of the strongest natural modifiers of when HD symptoms appear. That is why companies have started designing medicines aimed precisely at it.',
+      open: 'Researchers are still figuring out how to fine-tune MSH3 so it helps with HD without disrupting normal DNA repair in the rest of the body.',
+      actions: [
+        { label: 'Ask the chatbot about MSH3 in plain language', href: 'chat.html?q=What%20does%20MSH3%20mean%20for%20someone%20in%20an%20HD%20family%3F', icon: 'article', kind: 'primary' },
+        { label: 'Find recruiting HD trials', href: '#trials', icon: 'medical_services', kind: 'secondary' },
+        { label: 'HDSA: find help near you', href: 'https://hdsa.org/find-help/', icon: 'open_in_new', kind: 'external' },
+        { label: 'HDBuzz on modifier genes', href: 'https://en.hdbuzz.net', icon: 'open_in_new', kind: 'external' },
+        { label: 'AI ideas around DNA repair', href: 'landscape.html', icon: 'lightbulb', kind: 'secondary' }
+      ]
+    },
+    researcher: {
+      funfact: 'A genetics-led target with explicit MMR biology',
+      intro: 'MSH3, the smaller MutSbeta partner, sits at the intersection of HD modifier genetics and somatic-expansion biology. GeM-HD GWAS hits at MSH3 (and PMS1, FAN1, MLH1) reframed mismatch repair as the dominant onset modifier. The therapeutic question has shifted from "is this a target?" to "what is the tolerable knockdown window and which modality respects it?".',
+      what: 'A gene encoding the MutSbeta-partner MSH3, required for mismatch repair on insertion/deletion loops and central to (CAG)n / (CTG)n somatic instability in HD MSNs.',
+      why: 'Mendelian randomization-style modifier evidence (Lee et al., Cell 2015; 2019; GeM-HD 2024 updates) and mechanistic work in HD iPSC-MSNs implicate MSH3 in driving the cell-autonomous expansion that precedes overt neurodegeneration, making it arguably the most genetically validated HD target outside HTT itself.',
+      evidence: 'MSH3-directed ASOs are in active preclinical / early-clinical development; complementary FAN1 stabilization and PMS1 inhibition programs are emerging. Recent single-cell work (Pressl et al. 2024) plus zebrafish and mouse MSH3-knockdown data show clear reduction in somatic expansion rate without overt MMR-deficiency phenotypes at partial knockdown.',
+      open: 'Open questions: minimal knockdown threshold for slowing expansion vs. ceiling for genome-stability risk and microsatellite instability; allele- and tissue-selectivity (CSF delivery to striatum vs. systemic exposure); biomarker for on-target MMR engagement; and translational reliability of preclinical expansion-rate endpoints.',
+      actions: [
+        { label: 'Query corpus on MSH3 vs FAN1 vs PMS1', href: 'chat.html?q=Compare%20MSH3%2C%20FAN1%20and%20PMS1%20as%20HD%20therapeutic%20targets%3A%20genetic%20evidence%2C%20mechanism%2C%20modality%2C%20and%20safety%20windows.', icon: 'article', kind: 'primary' },
+        { label: 'Tracked HD targets', href: 'targets.html', icon: 'view_list', kind: 'secondary' },
+        { label: 'PubMed: MSH3 + HD', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=MSH3+Huntington+disease', icon: 'open_in_new', kind: 'external' },
+        { label: 'Landscape: DNA repair axis', href: 'landscape.html', icon: 'lightbulb', kind: 'secondary' },
+        { label: 'CT.gov: MMR / expansion-modulating', href: 'https://clinicaltrials.gov/search?term=MSH3+OR+FAN1+OR+PMS1+Huntington', icon: 'open_in_new', kind: 'external' }
+      ]
+    }
   },
   biomarkers: {
     kicker: 'Readout',
     title: 'Biomarkers (NfL and friends)',
     stage: 'How researchers measure progress',
-    funfact: 'Useful does not mean causal',
-    intro: 'Biomarkers make trials legible. They help researchers see whether a therapy is touching the biology before waiting years for long clinical outcomes to land.',
-    what: 'Observable measures such as NfL, imaging changes, digital measures, or molecular readouts that help track disease state or treatment effect.',
-    why: 'Without biomarkers, it is much harder to tell whether a program is doing something real or whether the field is just waiting in the dark.',
-    evidence: 'Biomarkers are everywhere in HD trials now, but good researchers treat them as decision tools rather than automatic proof of patient benefit.',
-    open: 'Which biomarkers are most predictive of meaningful clinical change, and which ones are merely correlated with disease activity.',
-    actions: [
-      { label: 'Ask about NfL and HD biomarkers', href: 'chat.html?q=What%20do%20we%20know%20about%20NfL%20as%20a%20biomarker%20in%20Huntington%27s%20disease%3F', icon: 'article', kind: 'primary' },
-      { label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' },
-      { label: 'Fetch more papers from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=Huntington+disease+biomarkers', icon: 'open_in_new', kind: 'external' },
-      { label: 'Find biomarker trials', href: 'https://clinicaltrials.gov/search?term=biomarker+Huntington', icon: 'open_in_new', kind: 'external' },
-      { label: 'See AI hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }
-    ]
+    learner: {
+      funfact: 'The dashboard, not the engine',
+      intro: 'Imagine driving a car with no speedometer. You would know you are moving, but not whether you are speeding up or slowing down. Biomarkers are the speedometers and warning lights of HD research. They help researchers tell, much sooner, whether a treatment is doing something real in the brain.',
+      what: 'Simple measurements, like a blood test for a protein called NfL, that can hint at how the brain is doing without waiting years for outward changes.',
+      why: 'They help researchers spot promising treatments faster, and they help avoid keeping people on something that is not actually helping.',
+      evidence: 'Almost every HD trial now collects biomarkers like NfL or brain scans. They are not the final word on whether a treatment works, but they help researchers steer in the right direction.',
+      open: 'Researchers are still working out which biomarkers really track what people feel and live, and which ones only look interesting on paper.',
+      actions: [
+        { label: 'See research on NfL and HD in simple terms', href: 'chat.html?q=What%20is%20NfL%20and%20why%20do%20HD%20researchers%20use%20it%3F%20Explain%20simply.', icon: 'article', kind: 'primary' },
+        { label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' },
+        { label: 'Fresh articles from PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=Huntington+disease+biomarkers', icon: 'open_in_new', kind: 'external' },
+        { label: 'Trials measuring biomarkers', href: 'https://clinicaltrials.gov/search?term=biomarker+Huntington', icon: 'open_in_new', kind: 'external' },
+        { label: 'AI ideas around readouts', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }
+      ]
+    },
+    patient: {
+      funfact: 'Why the first signs of a working treatment may not be how you feel',
+      intro: 'When a new HD treatment is being tested, the first signs that it might be helping often appear in lab measurements, well before anyone feels different. That is what biomarkers are. They are part of why the HD community can have real, evidence-based hope even before symptoms change.',
+      what: 'Measurements like a protein called NfL in blood or spinal fluid, brain scans, or digital tools that track movement and thinking. They give researchers early hints about brain health.',
+      why: 'For families, biomarkers mean researchers can spot promising treatments sooner and stop pursuing the ones that are not actually helping, which means trials can ask the right questions faster.',
+      evidence: 'Most modern HD trials now include biomarkers like NfL and brain imaging. Recent updates from programs like AMT-130 lean on these measurements alongside clinical scores.',
+      open: 'Biomarkers are very useful, but they are not a guarantee. Researchers are still learning which ones best predict the things that matter to families, like staying independent for longer.',
+      actions: [
+        { label: 'Ask the chatbot about biomarkers and HD', href: 'chat.html?q=What%20do%20biomarkers%20like%20NfL%20mean%20for%20someone%20in%20an%20HD%20family%3F', icon: 'article', kind: 'primary' },
+        { label: 'Find recruiting HD trials', href: '#trials', icon: 'medical_services', kind: 'secondary' },
+        { label: 'HDSA: find help near you', href: 'https://hdsa.org/find-help/', icon: 'open_in_new', kind: 'external' },
+        { label: 'HDBuzz news on trial readouts', href: 'https://en.hdbuzz.net', icon: 'open_in_new', kind: 'external' },
+        { label: 'Latest research dashboard', href: 'research.html', icon: 'science', kind: 'secondary' }
+      ]
+    },
+    researcher: {
+      funfact: 'NfL is now a near-default secondary endpoint in HD trials',
+      intro: 'HD biomarker work has matured from exploratory to decision-grade in the last five years. Plasma and CSF NfL have become near-default secondary endpoints, mHTT in CSF persists as a target-engagement readout, volumetric MRI (caudate, putamen, white matter) remains the structural workhorse, and digital phenotyping is finally generating signals at premanifest stages (HD-CLARITY, HDClarity-DM, Roche / CHDI digital extensions).',
+      what: 'Quantitative biological and behavioral readouts, including CSF and plasma NfL, CSF mHTT and total HTT, caudate / putamen MRI volumetrics, DTI white-matter integrity, FDG-PET, smartphone-derived motor and cognitive composites, and emerging YH2AX / MMR-engagement assays.',
+      why: 'In a slow-progressing genetic disease with a multi-decade premanifest phase, fit-for-purpose biomarkers are the only practical path to trials that read out in years rather than decades, especially for premanifest enrichment, dose-finding, and surrogate-endpoint conversations with regulators.',
+      evidence: 'AMT-130 long-term extensions report sustained NfL reduction in higher-dose cohorts alongside cUHDRS separation (uniQure 2026). HD-ISS staging (Tabrizi et al. 2022) and HD-YAS / HD-CLARITY data continue to validate NfL trajectory differences at HD-ISS Stage 1. mHTT in CSF remains the gold-standard target-engagement biomarker for HTT-lowering modalities.',
+      open: 'Open questions: regulatory acceptance of NfL as a surrogate vs. supportive endpoint; biomarker development for expansion-modifying programs (CSF expansion-product readouts, MMR-engagement PD markers); harmonization of digital endpoints across sponsors; and how to handle biomarker-clinical decoupling, as seen historically with GENERATION HD1.',
+      actions: [
+        { label: 'Query corpus on HD biomarker landscape', href: 'chat.html?q=Summarize%20the%20HD%20biomarker%20landscape%3A%20NfL%2C%20mHTT%2C%20MRI%20volumetrics%2C%20digital%20phenotyping%2C%20and%20MMR-engagement%20markers%2C%20with%20regulatory%20status.', icon: 'article', kind: 'primary' },
+        { label: 'Latest PubMed scrape', href: 'research.html', icon: 'science', kind: 'secondary' },
+        { label: 'PubMed: HD biomarkers', href: 'https://pubmed.ncbi.nlm.nih.gov/?term=Huntington+disease+biomarkers', icon: 'open_in_new', kind: 'external' },
+        { label: 'CT.gov: biomarker-driven HD trials', href: 'https://clinicaltrials.gov/search?term=biomarker+Huntington', icon: 'open_in_new', kind: 'external' },
+        { label: 'AI repurposing hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }
+      ]
+    }
   }
+};
+
+const PERSONA_DEFAULT = 'learner';
+const PERSONA_STORAGE_KEY = 'hd-research-hub:persona';
+const PERSONA_HINTS = {
+  learner: 'Plain language, no biology background assumed. We will swap in analogies and skip the jargon.',
+  patient: 'Short, supportive, and focused on what this means for living with HD and where to find more help.',
+  researcher: 'Full domain vocabulary, mechanism-level detail, and references to real programs and recent readouts.'
 };
 
 const TOPIC_ACTION_STYLES = {
@@ -858,6 +1020,25 @@ const TOPIC_ACTION_STYLES = {
 
 const topicPanel = document.getElementById('topic-panel');
 const topicNodes = Array.from(document.querySelectorAll('.topic-node'));
+const personaButtons = Array.from(document.querySelectorAll('#persona-toggle .persona-btn'));
+const personaHint = document.getElementById('persona-hint');
+
+function getStoredPersona() {
+  try {
+    const stored = window.localStorage.getItem(PERSONA_STORAGE_KEY);
+    if (stored && PERSONA_HINTS[stored]) return stored;
+  } catch (_) { /* localStorage may be unavailable */ }
+  return PERSONA_DEFAULT;
+}
+
+function storePersona(persona) {
+  try {
+    window.localStorage.setItem(PERSONA_STORAGE_KEY, persona);
+  } catch (_) { /* ignore */ }
+}
+
+let activePersona = getStoredPersona();
+let activeTopic = (topicPanel && topicPanel.dataset.topicKey) || 'htt-lowering';
 
 function renderTopicActions(actions) {
   const container = document.getElementById('topic-actions');
@@ -882,21 +1063,27 @@ function renderTopicActions(actions) {
   });
 }
 
-function renderTopic(topicKey) {
+function renderTopic(topicKey, personaKey) {
   const topic = HD_TOPIC_EXPLORER[topicKey];
   if (!topic || !topicPanel) return;
+  const persona = (personaKey && topic[personaKey]) ? personaKey : (topic[activePersona] ? activePersona : 'learner');
+  const variant = topic[persona] || topic.learner;
+  activeTopic = topicKey;
+  activePersona = persona;
+  topicPanel.dataset.topicKey = topicKey;
+  topicPanel.dataset.persona = persona;
   topicPanel.classList.add('is-swapping');
   window.setTimeout(() => {
     document.getElementById('topic-kicker').textContent = topic.kicker;
     document.getElementById('topic-title').textContent = topic.title;
     document.getElementById('topic-stage').textContent = topic.stage;
-    document.getElementById('topic-funfact').textContent = topic.funfact;
-    document.getElementById('topic-intro').textContent = topic.intro;
-    document.getElementById('topic-what').textContent = topic.what;
-    document.getElementById('topic-why').textContent = topic.why;
-    document.getElementById('topic-evidence').textContent = topic.evidence;
-    document.getElementById('topic-open').textContent = topic.open;
-    renderTopicActions(topic.actions);
+    document.getElementById('topic-funfact').textContent = variant.funfact;
+    document.getElementById('topic-intro').textContent = variant.intro;
+    document.getElementById('topic-what').textContent = variant.what;
+    document.getElementById('topic-why').textContent = variant.why;
+    document.getElementById('topic-evidence').textContent = variant.evidence;
+    document.getElementById('topic-open').textContent = variant.open;
+    renderTopicActions(variant.actions);
     topicNodes.forEach((node) => {
       const isActive = node.dataset.topic === topicKey;
       node.classList.toggle('active', isActive);
@@ -906,12 +1093,29 @@ function renderTopic(topicKey) {
   }, 110);
 }
 
+function setPersona(persona, options) {
+  if (!PERSONA_HINTS[persona]) persona = PERSONA_DEFAULT;
+  activePersona = persona;
+  personaButtons.forEach((btn) => {
+    const isActive = btn.dataset.persona === persona;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+  if (personaHint) personaHint.textContent = PERSONA_HINTS[persona];
+  if (!options || options.persist !== false) storePersona(persona);
+  renderTopic(activeTopic, persona);
+}
+
 topicNodes.forEach((node) => {
-  node.addEventListener('click', () => renderTopic(node.dataset.topic));
+  node.addEventListener('click', () => renderTopic(node.dataset.topic, activePersona));
 });
 
-// Initial render of the default topic so the action grid is populated.
-renderTopic('htt-lowering');
+personaButtons.forEach((btn) => {
+  btn.addEventListener('click', () => setPersona(btn.dataset.persona));
+});
+
+// Initial render: honor stored persona, default topic.
+setPersona(activePersona, { persist: false });
 </script>
 <script>
 function googleTranslateElementInit() {
