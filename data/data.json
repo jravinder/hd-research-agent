@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-05-16T09:26:03.451043",
+  "last_updated": "2026-05-17T09:41:56.132414",
   "papers": [
     {
       "pmid": "42035261",
@@ -37,24 +37,6 @@
       ],
       "hd_relevance_score": 25,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42109206/"
-    },
-    {
-      "pmid": "41946359",
-      "title": "Distinct autophagy impairment mechanisms of huntingtin aggregates with different polyQ lengths.",
-      "abstract": "Huntington's disease (HD) is characterized by the aggregation of mutant huntingtin (mHTT) containing elongated polyglutamine (polyQ) tracts. mHTT aggregates that fail to be cleared by autophagy cause neurotoxicity. While the polyQ length in patients with HD ranges from 40 to over 90 repeats, how these varying polyQ lengths affect autophagy impairment remains unclear. Using polyQ aggregation sensors based on bimolecular fluorescence complementation (BiFC), we uncovered distinct autophagy impairme",
-      "journal": "Cell chemical biology",
-      "pub_date": "2026 Apr",
-      "authors": "Kim H, Lee HN, Kim S",
-      "keywords": [
-        "BiFC",
-        "Huntington\u2019s disease",
-        "SQSTM1/p62",
-        "autophagy",
-        "optineurin",
-        "polyQ lengths"
-      ],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41946359/"
     },
     {
       "pmid": "42048072",
@@ -321,6 +303,22 @@
       ],
       "hd_relevance_score": 11,
       "url": "https://pubmed.ncbi.nlm.nih.gov/41997719/"
+    },
+    {
+      "pmid": "41796789",
+      "title": "Effects of different exercise modalities on four major neurodegenerative diseases and their molecular mechanisms.",
+      "abstract": "Neurodegenerative diseases are marked by progressive neuronal damage and currently lack a cure. Recently, exercise has emerged as a promising non-pharmacological approach to potentially slow disease progression and enhance cognitive function. This narrative review summarizes the effects of various exercise modalities-including aerobic exercise, resistance training, and balance training-on four major neurodegenerative diseases (Alzheimer's disease, Parkinson's disease, Huntington's disease, and s",
+      "journal": "Neuroscience",
+      "pub_date": "2026 May",
+      "authors": "Wang S, Wei Y, Li Y",
+      "keywords": [
+        "Aerobic exercise",
+        "Cognitive function",
+        "Neurodegenerative diseases",
+        "Resistance training"
+      ],
+      "hd_relevance_score": 10,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41796789/"
     }
   ],
   "trials": [
