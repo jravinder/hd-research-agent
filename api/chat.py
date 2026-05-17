@@ -31,8 +31,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(Path(__file__).parent))
 
-# Force aistudio backend on the deployed serverless function.
-os.environ.setdefault("HD_LLM_BACKEND", "aistudio")
+# Force aistudio backend on the deployed serverless function. Use direct
+# assignment, NOT setdefault — a stale HD_LLM_BACKEND=ollama in the Vercel
+# env would otherwise make the serverless function try to reach a LAN host.
+os.environ["HD_LLM_BACKEND"] = "aistudio"
 
 from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
 from src.llm import ask, ask_vision, ask_with_tools  # type: ignore
@@ -136,54 +138,47 @@ _REASONING_PATTERNS = [
 _REASONING_RE = [re.compile(p, re.IGNORECASE) for p in _REASONING_PATTERNS]
 
 
-_STRIP_VERSION = "v4-belt-and-suspenders"  # bump to force Vercel build cache invalidation
+_STRIP_VERSION = "v5-rfind"  # bump to force Vercel build cache invalidation
 
 
 def strip_reasoning(text: str) -> str:
-    """Strip Gemma 4's inner-monologue preamble using plain string operations
-    (no regex DOTALL — that misbehaves on Vercel's Python for some inputs).
+    """Strip Gemma 4's inner-monologue preamble using plain string operations.
 
     Order of operations:
-    0. If '<answer>' appears anywhere, drop everything before it (inclusive)
-       and everything from a later '</answer>' onward. This handles the
-       common 'preamble. <answer>... ' shape and the truncated-close case.
-    1. If a horizontal-rule divider ('***' or '---' on its own line) is
-       present, keep only the segment after the last one.
-    2. Otherwise, drop leading bullet/'I should…'/'The user is asking…'
-       lines until we hit something that looks like an answer.
+    1. If '<answer>' appears anywhere, take the content of the LAST
+       <answer> block (rfind), because the reasoning preamble often
+       *mentions* the tag literally before emitting the real one. Trim a
+       closing </answer> if present, otherwise treat as open-ended (Gemma 4
+       frequently truncates before the closing tag).
+    2. Otherwise (no tag in the response), drop leading lines that look
+       like reasoning (bullets, 'The user is asking…', 'I should…'). Do
+       NOT split on '---' / '***' dividers — valid responses use them
+       between Summary / Evidence / Limits / Where-to-look-next sections,
+       and the previous heuristic was truncating real answers.
     """
     if not text:
         return text
     s = text.strip()
     lower = s.lower()
 
-    # 0. Answer-tag stripper (case-insensitive search via lower index)
-    idx = lower.find("<answer>")
+    # 1. Last <answer> tag wins.
+    idx = lower.rfind("<answer>")
     if idx != -1:
-        s = s[idx + len("<answer>"):].lstrip()
-        end = s.lower().find("</answer>")
+        body = s[idx + len("<answer>"):].lstrip()
+        end = body.lower().find("</answer>")
         if end != -1:
-            s = s[:end].rstrip()
-        if s:
-            return s
+            body = body[:end].rstrip()
+        # Even if body is short ("Yes.", "No."), trust it — the tag is an
+        # explicit author signal. No safety-floor revert.
+        return body
 
-    # 1. Divider
-    for div in ("\n***\n", "\n---\n"):
-        if div in s:
-            s = s.rsplit(div, 1)[-1].strip()
-            break
-
-    # 2. Strip leading reasoning lines
+    # 2. No tag — strip leading reasoning lines.
     lines = s.splitlines()
     while lines and any(p.match(lines[0]) for p in _REASONING_RE):
         lines.pop(0)
     while lines and not lines[0].strip():
         lines.pop(0)
     cleaned = "\n".join(lines).strip()
-    # Safety floor: if stripping removed almost everything, the original was
-    # already a short clean answer (e.g. "Hello there"). Don't return empty.
-    if len(cleaned) < 8 and len(s) >= 8:
-        return s
     return cleaned or s
 
 
@@ -269,13 +264,18 @@ def run_agentic(user_question: str) -> dict:
         )
         text, calls = ask_with_tools(follow_up, TOOLS, system=SYSTEM_PROMPT, temperature=0.3)
 
-    # If the model produced no text but had tool results, compose one from results.
-    if not text and tool_results:
+    # After the loop ends, force a final composition turn in two cases:
+    #   a) the model returned no text (only tool calls) — we need *something*
+    #   b) the model still wants more tool calls but we've hit MAX_TOOL_TURNS,
+    #      so its 'text' is likely an unfinished tool-request fragment.
+    if tool_results and (not text or calls):
         compose = (
             f"USER QUESTION: {user_question}\n\nTool results:\n"
             + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"])
                           for r in tool_results)
-            + "\n\nWrite the final answer now, citing [PMID] where applicable."
+            + "\n\nWrite the final answer now using these results, citing "
+              "[PMID] where applicable. Do not request additional tools — "
+              "answer from the data above."
         )
         text = ask(compose, system=SYSTEM_PROMPT, temperature=0.3)
 
@@ -394,9 +394,11 @@ class handler(BaseHTTPRequestHandler):
 
             # Belt-and-suspenders: nuke any surviving <answer> tags right before
             # serialization, regardless of what strip_reasoning did upstream.
+            # Use rfind so a reasoning preamble that *mentions* <answer> before
+            # emitting the real block doesn't accidentally win.
             if isinstance(response_text, str) and "<answer>" in response_text.lower():
                 _lower = response_text.lower()
-                _i = _lower.find("<answer>")
+                _i = _lower.rfind("<answer>")
                 response_text = response_text[_i + len("<answer>"):].lstrip()
                 _li = response_text.lower().find("</answer>")
                 if _li != -1:
