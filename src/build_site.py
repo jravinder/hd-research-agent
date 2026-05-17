@@ -252,10 +252,11 @@ def build_page(data):
   .topic-node.active {{ border-color: #d97706; background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(255, 255, 255, 0.95)); box-shadow: 0 18px 48px rgba(217, 119, 6, 0.16); transform: translateY(-4px) scale(1.015); }}
   .topic-panel {{ transition: transform 0.3s ease, opacity 0.3s ease; transform-origin: top center; }}
   .topic-panel.is-swapping {{ opacity: 0.45; transform: scale(0.985); }}
-  .persona-toggle {{ display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: #fffaf0; border: 1px solid #f5deb3; box-shadow: 0 4px 14px rgba(146, 64, 14, 0.06); flex-wrap: wrap; justify-content: center; }}
-  .persona-btn {{ display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #57534e; background: transparent; border: 0; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease; }}
-  .persona-btn:hover {{ color: #92400e; background: rgba(251, 191, 36, 0.12); }}
-  .persona-btn.active {{ background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28); transform: translateY(-1px); }}
+  .persona-toggle {{ display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fffaf0; border: 1px solid #f5deb3; box-shadow: inset 0 1px 2px rgba(146, 64, 14, 0.05); flex-wrap: wrap; justify-content: center; }}
+  .persona-btn {{ display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #57534e; background: transparent; border: 0; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }}
+  .persona-btn:hover {{ color: #92400e; background: #fbf3df; }}
+  .persona-btn.active {{ background: #f59e0b; color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.22); }}
+  .persona-btn.active:hover {{ background: #d97706; color: #ffffff; }}
   .persona-btn .persona-emoji {{ font-size: 16px; line-height: 1; }}
   @media (max-width: 640px) {{
     .persona-toggle {{ flex-direction: column; width: 100%; max-width: 320px; }}
@@ -294,20 +295,20 @@ def build_page(data):
 </nav>
 
 <!-- Hero — Sunrise Hope, helping-people first -->
-<section class="relative rounded-xl overflow-hidden min-h-[540px] flex items-center justify-center text-center p-8 md:p-12 mx-4 md:mx-6 mt-6">
+<section class="relative rounded-xl overflow-hidden min-h-[600px] md:min-h-[620px] flex items-center justify-center text-center p-8 md:p-12 mx-4 md:mx-6 mt-6">
   <div class="absolute inset-0 z-0">
     <img class="w-full h-full object-cover" alt="Mountain peaks at sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEYiOi0pH5LZMmy4KRxZQNonDjeLvrSzXozMeypp9TCRTCXrUapIE0udef6db-3imY_EdeTF7JDrBTgTMbqliVA1JlD1QGTK9AdmAPgkqb6VIa9zkLXJd8NQ9FX4RuNPApn9hWcN7GYMU0tacM2S0zNnRob-j1wxkEQmhqRjj6oJv3e32mpsppjqqzgMJqjxFOnZauLMK_YQMJiJhz7kVvkAROwL-_qVnTzT5i1tPWLpdsN2Hyp9bdMfak2U5fLU1Hf1rJE2o880s"/>
     <div class="absolute inset-0 bg-gradient-to-br from-amber-500/30 via-amber-900/20 to-rose-500/20 mix-blend-multiply"></div>
     <div class="absolute inset-0 bg-black/15"></div>
   </div>
-  <div class="relative z-10 space-y-6 max-w-3xl">
+  <div class="relative z-10 space-y-8 max-w-3xl">
     <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm">
       A welcoming home for HD research
     </div>
-    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.05]">
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.15]">
       Helping people make sense of Huntington's disease.
     </h1>
-    <p class="text-lg md:text-xl text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
+    <p class="text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
       For families navigating a new diagnosis, caregivers looking for plain-language answers, researchers chasing the next hypothesis, and curious builders who want to see how AI can actually help. We pull the latest HD research every day, ground every answer in real papers, and link out to the people who know best.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
@@ -329,7 +330,7 @@ def build_page(data):
 
     <!-- Persona toggle: scales each topic from entry-level to research-level -->
     <div class="flex flex-col items-center gap-3 mb-10">
-      <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600">Read this hub as</div>
+      <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-stone-500">Read the hub as</div>
       <div id="persona-toggle" class="persona-toggle" role="tablist" aria-label="Reading level">
         <button type="button" class="persona-btn active" data-persona="learner" role="tab" aria-selected="true">
           <span class="persona-emoji" aria-hidden="true">🌱</span><span>Just learning</span>
@@ -395,31 +396,30 @@ def build_page(data):
       <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-200 bg-white shadow-sm p-6 md:p-8" data-topic-key="htt-lowering" data-persona="learner">
         <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
-            <div id="topic-kicker" class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">Therapeutic strategy</div>
-            <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900">Huntingtin-lowering (ASOs and gene therapy)</h3>
+            <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900 tracking-tight">Huntingtin-lowering (ASOs and gene therapy)</h3>
           </div>
           <div class="flex flex-wrap gap-2">
             <span id="topic-stage" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">A strategy worth watching</span>
             <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">A simple idea, big stakes</span>
           </div>
         </div>
-        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-6">Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-2">What it is</div>
-            <p id="topic-what" class="text-sm text-stone-700 leading-relaxed">A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.</p>
+        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-7">Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.</p>
+        <div class="topic-blocks divide-y divide-stone-100 mb-6">
+          <div class="py-4">
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5">What it is</div>
+            <p id="topic-what" class="text-[15px] text-stone-800 leading-relaxed">A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.</p>
           </div>
-          <div class="rounded-2xl bg-orange-50 border border-orange-100 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-orange-700 mb-2">Why it matters</div>
-            <p id="topic-why" class="text-sm text-stone-700 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
+          <div class="py-4">
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-orange-700 mb-1.5">Why it matters</div>
+            <p id="topic-why" class="text-[15px] text-stone-800 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
           </div>
-          <div class="rounded-2xl bg-green-50 border border-green-100 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-2">What the evidence says</div>
-            <p id="topic-evidence" class="text-sm text-stone-700 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
+          <div class="py-4">
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800 mb-1.5">What the evidence says</div>
+            <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
           </div>
-          <div class="rounded-2xl bg-stone-50 border border-stone-200 p-5">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-2">What is still unclear</div>
-            <p id="topic-open" class="text-sm text-stone-700 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
+          <div class="py-4">
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-1.5">Still unclear</div>
+            <p id="topic-open" class="text-[15px] text-stone-500 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
           </div>
         </div>
 
@@ -889,8 +889,8 @@ const HD_TOPIC_EXPLORER = {{
       intro: 'HTT-lowering remains the most clinically advanced disease-modifying axis in HD, despite the GENERATION HD1 tominersen Phase III pause. The current frontier spans CSF-delivered ASOs (tominersen reprised in GENERATION HD2 at lower doses, WVE-003 allele-selective), AAV5-miRNA gene therapy (uniQure AMT-130), oral splice modulators (PTC-518 / votoplam), and emerging zinc-finger and CRISPR approaches.',
       what: 'A heterogeneous portfolio of modalities reducing mHTT or total HTT expression via post-transcriptional knockdown (ASO, siRNA, AAV-miRNA), splice modulation (PTC-518), allele-selective targeting of SNP haplotypes, and one-time AAV-delivered gene-editing or RNAi.',
       why: 'Reducing the upstream proteotoxic burden is one of two mechanism-first strategies in HD (alongside expansion modulation). It allows convergent endpoints across CAG ranges and disease stages and is currently the only strategy with multi-year human evidence of clinical-trajectory effect.',
-      evidence: 'uniQure announced intent to file AMT-130 in 2026 based on three-year follow-up showing dose-dependent slowing on cUHDRS vs propensity-matched natural-history controls and sustained NfL reductions (uniQure Q1 2026 update; HDBuzz May 2026). PIVOT-HD long-term extension for votoplam reported continued separation in motor and functional measures (PTC, 2026). WVE-003 (SNP3 allele-selective) reported mHTT lowering with preserved wtHTT.',
-      open: 'Open questions: durability of AAV expression and immune response beyond five years; whether allele-selective approaches translate to better safety than pan-HTT lowering at clinically meaningful knockdown; CSF mHTT and NfL as surrogate endpoints in a regulatory filing; combinatorial logic with expansion-modulating agents; and pediatric / premanifest dosing windows.',
+      evidence: 'uniQure announced intent to file AMT-130 in 2026 based on three-year follow-up showing dose-dependent cUHDRS slowing vs propensity-matched natural-history controls and sustained NfL reductions (uniQure Q1 2026; HDBuzz May 2026). PIVOT-HD long-term extension for votoplam reported continued motor and functional separation. WVE-003 (SNP3 allele-selective) showed mHTT lowering with preserved wtHTT.',
+      open: 'Durability of AAV expression and immune response beyond five years; whether allele-selective approaches improve safety over pan-HTT lowering at meaningful knockdown; CSF mHTT and NfL as surrogate endpoints in a filing; and combinatorial logic with expansion-modulating agents.',
       actions: [
         {{ label: 'Query corpus on HTT-lowering trials', href: 'chat.html?q=Compare%20AMT-130%2C%20tominersen%2C%20WVE-003%20and%20PTC-518%20by%20mechanism%2C%20modality%2C%20latest%20clinical%20readout%20and%20biomarker%20effect.', icon: 'article', kind: 'primary' }},
         {{ label: 'Landscape view', href: 'landscape.html', icon: 'explore', kind: 'secondary' }},
@@ -1072,7 +1072,6 @@ function renderTopic(topicKey, personaKey) {{
   topicPanel.dataset.persona = persona;
   topicPanel.classList.add('is-swapping');
   window.setTimeout(() => {{
-    document.getElementById('topic-kicker').textContent = topic.kicker;
     document.getElementById('topic-title').textContent = topic.title;
     document.getElementById('topic-stage').textContent = topic.stage;
     document.getElementById('topic-funfact').textContent = variant.funfact;
