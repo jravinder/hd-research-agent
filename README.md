@@ -1,13 +1,13 @@
 # HD Research Hub
 
-> **Gemma 4 Good Hackathon submission** — agentic Huntington's Disease research assistant powered by **Google Gemma 4** (native function calling + multimodal vision). The only HD entry in the field. [Live demo](https://hd-research-agent.vercel.app/chat.html) · [Technical write-up](docs/HACKATHON.md) · [Notebook](notebooks/gemma4_hd_research.ipynb)
+> **Gemma 4 Good Hackathon submission (Health & Sciences track)** — agentic Huntington's Disease research assistant powered by **Google Gemma 4** (native function calling + multimodal vision). The only HD entry in the field. [Live demo](https://hdresearch.xyz/chat.html) · [Technical write-up](docs/HACKATHON.md) · [Notebook](notebooks/gemma4_hd_research.ipynb)
 
 An open research infrastructure project for Huntington's Disease: part literature tracker, part trial monitor, part AI-assisted hypothesis workspace.
 
 We're exploring whether autonomous agents, LLMs, and public datasets can make early-stage HD research exploration more legible, reviewable, and useful. This is research infrastructure, not a medical product.
 
-**Live site:** [hd-research-agent.vercel.app](https://hd-research-agent.vercel.app)
-**Chatbot:** [hd-research-agent.vercel.app/chat.html](https://hd-research-agent.vercel.app/chat.html) — chat with the actual research, upload paper figures, ask Gemma 4.
+**Live site:** [hdresearch.xyz](https://hdresearch.xyz) (primary, Google Cloud Run · backup mirror at [hd-research-agent.vercel.app](https://hd-research-agent.vercel.app))
+**Chatbot:** [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) — chat with the actual research, upload paper figures, ask Gemma 4.
 
 > **Note:** This project is for research and educational purposes. For medical information about HD, please visit [HDSA](https://hdsa.org), [HDBuzz](https://en.hdbuzz.net), or consult your healthcare provider. AI-generated hypotheses here are triage artifacts, not medical advice or validated findings.
 
