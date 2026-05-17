@@ -208,6 +208,305 @@ def build_hypotheses_html(hypotheses):
     return "\n".join(cards)
 
 
+def _relative_time(iso_or_ts):
+    """Return a short relative string like 'today at 09:41 UTC' or '12 days ago'."""
+    try:
+        if isinstance(iso_or_ts, (int, float)):
+            dt = datetime.fromtimestamp(iso_or_ts)
+        else:
+            dt = datetime.fromisoformat(str(iso_or_ts).replace("Z", ""))
+    except Exception:
+        return text(str(iso_or_ts))
+    now = datetime.now()
+    delta = now - dt
+    days = delta.days
+    if days <= 0 and dt.date() == now.date():
+        return f"today at {dt.strftime('%H:%M')} UTC"
+    if days == 1:
+        return "yesterday"
+    if days < 14:
+        return f"{days} days ago"
+    return dt.strftime("%b %-d")
+
+
+def _load_json_safe(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def build_live_activity(data):
+    """Build the 'Live activity' section: top-line, event cards, status pills.
+
+    Reads:
+      data/data.json (last_updated, stats)
+      data/pipeline_log.json (latest deep run)
+      data/hypotheses_tracker.json (last_run, total)
+      data/target_rankings.json (target count)
+      data/experiment_*_report.md (mtime + filename)
+      git log (recent auto/data-refresh commits)
+    """
+    data_dir = ROOT / "data"
+
+    # Top-line numbers — from data.json with sensible fallbacks
+    stats = data.get("stats", {}) or {}
+    last_updated = data.get("last_updated", "")
+    refreshed_str = _relative_time(last_updated) if last_updated else "recently"
+    papers_count = stats.get("papers_count") or len(data.get("papers", []) or [])
+    trials_count = stats.get("trials_count") or len(data.get("trials", []) or [])
+
+    target_rankings = _load_json_safe(data_dir / "target_rankings.json") or {}
+    targets_count = stats.get("targets_count") or len(target_rankings.get("targets", []) or [])
+    hdbuzz_count = stats.get("hdbuzz_count") or len(data.get("hdbuzz", []) or [])
+
+    # Gather events
+    events = []  # each: (sort_dt, icon, title, agent, time_str)
+
+    # 1) Latest pipeline run
+    pipeline = _load_json_safe(data_dir / "pipeline_log.json") or []
+    if isinstance(pipeline, list) and pipeline:
+        last_run = pipeline[-1]
+        ts = last_run.get("timestamp")
+        try:
+            run_dt = datetime.fromisoformat(str(ts).replace("Z", ""))
+        except Exception:
+            run_dt = datetime.fromtimestamp((data_dir / "pipeline_log.json").stat().st_mtime)
+        results = last_run.get("results", {}) or {}
+        ok_count = sum(1 for v in results.values() if v == "ok")
+        agent_count = len(results)
+        new_papers = last_run.get("new_papers_found", 0)
+        if new_papers:
+            events.append((
+                run_dt,
+                "menu_book",
+                f"Paper scout ingested {new_papers} papers",
+                "paper_scout",
+            ))
+        events.append((
+            run_dt,
+            "graph_4",
+            f"Full pipeline run · {ok_count}/{agent_count} agents ok" if agent_count else "Full pipeline run",
+            "autoresearch",
+        ))
+        papers_analyzed = last_run.get("papers_analyzed", 0)
+        if papers_analyzed:
+            events.append((
+                run_dt,
+                "experiment",
+                f"Paper analyzer scored {papers_analyzed} abstracts",
+                "paper_analyzer",
+            ))
+        targets_tracked = last_run.get("targets_tracked", 0)
+        if targets_tracked:
+            events.append((
+                run_dt,
+                "track_changes",
+                f"Target tracker re-ranked {targets_tracked} HD targets",
+                "target_tracker",
+            ))
+
+    # 2) Hypothesis refiner
+    hypotheses_tracker = _load_json_safe(data_dir / "hypotheses_tracker.json") or {}
+    hyp_last_run = hypotheses_tracker.get("last_run")
+    hyp_list = hypotheses_tracker.get("hypotheses", []) or []
+    if hyp_last_run:
+        try:
+            hyp_dt = datetime.fromisoformat(str(hyp_last_run).replace("Z", ""))
+        except Exception:
+            hyp_dt = datetime.fromtimestamp((data_dir / "hypotheses_tracker.json").stat().st_mtime)
+        events.append((
+            hyp_dt,
+            "biotech",
+            f"Hypothesis refiner reviewed {len(hyp_list)} drug ideas",
+            "hypothesis_refiner",
+        ))
+
+    # 3) Recent experiments (by mtime of report files)
+    exp_reports = sorted(
+        data_dir.glob("experiment_*_report.md"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    all_exp_numbers = set()
+    carded_numbers = set()
+    for rep in exp_reports:
+        name = rep.stem
+        parts = name.split("_")
+        num = None
+        for part in parts:
+            if part.isdigit():
+                num = int(part)
+                break
+        if num is None:
+            continue
+        all_exp_numbers.add(num)
+        if num in carded_numbers or len(carded_numbers) >= 3:
+            continue
+        carded_numbers.add(num)
+        exp_dt = datetime.fromtimestamp(rep.stat().st_mtime)
+        events.append((
+            exp_dt,
+            "science",
+            f"Experiment #{num:03d} published",
+            "experiment_runner",
+        ))
+
+    # 4) Recent daily data-refresh commits (best effort, via git log)
+    try:
+        result = subprocess.run(
+            [
+                "git", "log",
+                "--since=14 days ago",
+                "--pretty=format:%H|%cI|%s",
+                "main",
+            ],
+            cwd=str(ROOT),
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        refresh_seen = 0
+        for line in (result.stdout or "").splitlines():
+            if "data-refresh" not in line and "data refresh" not in line:
+                continue
+            try:
+                _, iso_dt, msg = line.split("|", 2)
+                git_dt = datetime.fromisoformat(iso_dt.replace("Z", "").split("+")[0])
+            except Exception:
+                continue
+            events.append((
+                git_dt,
+                "cloud_sync",
+                "Daily data refresh landed on main",
+                "data_fetcher",
+            ))
+            refresh_seen += 1
+            if refresh_seen >= 3:
+                break
+    except Exception:
+        pass
+
+    # Fallback: if no git, use data.json mtime
+    if not any(e[3] == "data_fetcher" for e in events):
+        try:
+            df_dt = datetime.fromtimestamp((data_dir / "data.json").stat().st_mtime)
+            events.append((
+                df_dt,
+                "cloud_sync",
+                "Daily data refresh wrote new data.json",
+                "data_fetcher",
+            ))
+        except Exception:
+            pass
+
+    # Sort newest first, dedupe by title, cap at 7
+    events.sort(key=lambda e: e[0], reverse=True)
+    seen_titles = set()
+    deduped = []
+    for ev in events:
+        if ev[2] in seen_titles:
+            continue
+        seen_titles.add(ev[2])
+        deduped.append(ev)
+        if len(deduped) >= 7:
+            break
+
+    # Build chip HTML
+    chip_html = []
+    for dt, icon, title, agent in deduped:
+        rel = _relative_time(dt)
+        chip_html.append(f'''
+        <article class="snap-start shrink-0 w-[260px] md:w-[280px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3 flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 text-amber-700">
+            <span class="material-symbols-outlined text-[18px]">{text(icon)}</span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em]">{text(agent)}</span>
+          </div>
+          <div class="text-sm font-semibold text-stone-900 leading-snug">{text(title)}</div>
+          <div class="text-xs text-stone-500">{text(rel)}</div>
+        </article>''')
+    chips = "".join(chip_html) or '<div class="text-sm text-stone-500 px-2">No recent activity recorded.</div>'
+
+    # Status pills
+    # Daily refresh: green if data.json refreshed within last 36h
+    try:
+        df_age_h = (datetime.now() - datetime.fromisoformat(str(last_updated).replace("Z", ""))).total_seconds() / 3600
+    except Exception:
+        df_age_h = 999
+    daily_color, daily_label = ("green", "running") if df_age_h <= 36 else ("amber", "stale")
+
+    # Edge pipeline: green if pipeline_log within 7 days, else amber 'paused'
+    edge_dt = None
+    if isinstance(pipeline, list) and pipeline:
+        try:
+            edge_dt = datetime.fromisoformat(str(pipeline[-1].get("timestamp", "")).replace("Z", ""))
+        except Exception:
+            edge_dt = None
+    if edge_dt and (datetime.now() - edge_dt).days <= 7:
+        edge_color, edge_label = "green", "running"
+    elif edge_dt:
+        edge_color, edge_label = "amber", "runs weekly"
+    else:
+        edge_color, edge_label = "amber", "paused"
+
+    exp_count = len(all_exp_numbers) if all_exp_numbers else len(exp_reports)
+    # Active hypotheses: non-deprioritized
+    active_hyp = sum(1 for h in hyp_list if h.get("status") not in {"deprioritized"})
+
+    pills = [
+        ("Daily refresh", daily_color, daily_label),
+        ("Edge pipeline", edge_color, edge_label),
+        ("Experiments shipped", "green", str(exp_count)),
+        ("Active hypotheses", "green" if active_hyp else "amber", str(active_hyp)),
+    ]
+    pill_palette = {
+        "green": ("#16a34a", "#dcfce7", "#166534"),
+        "amber": ("#d97706", "#fef3c7", "#92400e"),
+    }
+    pill_html = []
+    for label, color, value in pills:
+        dot, bg, fg = pill_palette.get(color, pill_palette["amber"])
+        pill_html.append(
+            f'<span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" '
+            f'style="background:{bg};color:{fg};">'
+            f'<span style="width:7px;height:7px;border-radius:9999px;background:{dot};display:inline-block;"></span>'
+            f'{text(label)} · {text(value)}</span>'
+        )
+    pills_html = "".join(pill_html)
+
+    topline = (
+        f"Refreshed {refreshed_str}: {papers_count} papers in the latest pull, "
+        f"{trials_count} HD trials tracked, {targets_count} targets ranked."
+    )
+
+    section = f'''
+<!-- Live activity — real signals from the autonomous pipeline -->
+<section id="live-activity" class="px-4 md:px-6 mt-6">
+  <div class="max-w-6xl mx-auto rounded-2xl border border-amber-200/70 bg-[#fffbf0] px-5 md:px-7 py-5 md:py-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">Live activity</span>
+      </div>
+      <div class="text-xs text-stone-500">Pulled at build time from the JSON logs in <code class="text-[11px] text-stone-600">data/</code>.</div>
+    </div>
+    <p class="text-sm md:text-base text-stone-800 leading-relaxed mb-4">{text(topline)}</p>
+    <div class="-mx-1 overflow-x-auto" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+      <div class="flex gap-3 px-1 pb-2">
+        {chips}
+      </div>
+    </div>
+    <div class="mt-4 pt-3 border-t border-amber-200/60 flex flex-wrap gap-2 items-center">
+      {pills_html}
+    </div>
+  </div>
+</section>
+'''
+    return section
+
+
 def build_page(data):
     """Generate the full index.html from data."""
     stats = data.get("stats", {})
@@ -217,6 +516,7 @@ def build_page(data):
     targets = data.get("targets", [])
     hypotheses = load_hypotheses()
     last_updated = data.get("last_updated", "")
+    live_activity_html = build_live_activity(data)
 
     try:
         updated_str = datetime.fromisoformat(last_updated).strftime("%B %d, %Y at %I:%M %p")
@@ -262,6 +562,20 @@ def build_page(data):
     .persona-toggle {{ flex-direction: column; width: 100%; max-width: 320px; }}
     .persona-btn {{ justify-content: center; width: 100%; }}
   }}
+  /* Inline persona line under topic body */
+  .persona-inline {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 13px; color: #78716c; margin-top: 10px; }}
+  .persona-inline .persona-inline-label {{ color: #78716c; font-weight: 500; }}
+  .persona-inline .persona-inline-btn {{ background: transparent; border: 0; padding: 0; cursor: pointer; font-size: 13px; font-weight: 500; color: #78716c; transition: color 0.15s ease; }}
+  .persona-inline .persona-inline-btn:hover {{ color: #92400e; }}
+  .persona-inline .persona-inline-btn.active {{ color: #b45309; font-weight: 700; }}
+  .persona-inline .persona-inline-btn:focus-visible {{ outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 4px; }}
+  .persona-inline .persona-inline-sep {{ color: #d6d3d1; }}
+  /* Read-more collapse for topic extras */
+  .topic-extras {{ overflow: hidden; max-height: 0; transition: max-height 0.25s ease; }}
+  .topic-extras.is-open {{ max-height: 2000px; }}
+  .topic-readmore {{ background: transparent; border: 0; padding: 0; margin-top: 6px; color: #b45309; font-size: 14px; font-weight: 600; cursor: pointer; }}
+  .topic-readmore:hover {{ color: #92400e; }}
+  .topic-readmore:focus-visible {{ outline: 2px solid #f59e0b; outline-offset: 3px; border-radius: 4px; }}
   @media (max-width: 768px) {{
     .mobile-menu {{ display: none; }}
     .mobile-menu.active {{ display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fdf9e9; padding: 16px; border-bottom: 1px solid #d8c3ad; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 100; }}
@@ -309,7 +623,7 @@ def build_page(data):
       Helping people make sense of Huntington's disease.
     </h1>
     <p class="text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
-      For families navigating a new diagnosis, caregivers looking for plain-language answers, researchers chasing the next hypothesis, and curious builders who want to see how AI can actually help. We pull the latest HD research every day, ground every answer in real papers, and link out to the people who know best.
+      An open AI research home for people touched by Huntington's. Patients, families, caregivers, researchers, chat with the actual papers, in your language.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="chat.html" class="bg-amber-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
@@ -318,31 +632,14 @@ def build_page(data):
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
-
+{live_activity_html}
 <!-- How the Hub works — guided product tour -->
 <section id="how-it-works" class="py-16 px-4 md:px-8">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-8">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every HD topic on this page works the same way. Start with one that catches your eye, read it at the depth that suits you, then jump straight into the papers, the hypotheses, or the open trials. Nothing here is a dead end.</p>
-    </div>
-
-    <!-- Persona toggle: scales each topic from entry-level to research-level -->
-    <div class="flex flex-col items-center gap-3 mb-10">
-      <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-stone-500">Read the hub as</div>
-      <div id="persona-toggle" class="persona-toggle" role="tablist" aria-label="Reading level">
-        <button type="button" class="persona-btn active" data-persona="learner" role="tab" aria-selected="true">
-          <span class="persona-emoji" aria-hidden="true">🌱</span><span>Just learning</span>
-        </button>
-        <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false">
-          <span class="persona-emoji" aria-hidden="true">💙</span><span>Patient or caregiver</span>
-        </button>
-        <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false">
-          <span class="persona-emoji" aria-hidden="true">🔬</span><span>Researcher</span>
-        </button>
-      </div>
-      <p id="persona-hint" class="text-xs text-stone-600 max-w-md text-center">Plain language, no biology background assumed. We will swap in analogies and skip the jargon.</p>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Three steps. Start anywhere.</p>
     </div>
 
     <!-- 1 / 2 / 3 step rail -->
@@ -351,24 +648,33 @@ def build_page(data):
         <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">1</div>
         <div>
           <div class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700 mb-1">Pick a topic</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Choose one of the live HD topics below. These are the ideas the field is actually arguing about right now.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Click one of the four below.</p>
         </div>
       </div>
       <div class="rounded-2xl bg-white border border-orange-200 p-5 flex items-start gap-4">
         <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shrink-0">2</div>
         <div>
           <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700 mb-1">See what it means</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Read a short, plain-language explanation: what it is, why it matters, what the evidence says, and what is still unclear.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Read a plain-language summary.</p>
         </div>
       </div>
       <div class="rounded-2xl bg-white border border-rose-200 p-5 flex items-start gap-4">
         <div class="w-10 h-10 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold shrink-0">3</div>
         <div>
           <div class="text-xs font-bold uppercase tracking-[0.18em] text-rose-600 mb-1">Take an action</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Show me papers, see AI hypotheses, find clinical trials, fetch more research. Every button is a real link, not a placeholder.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Open a paper, an idea, or a trial. Every button is a real link.</p>
         </div>
       </div>
     </div>
+
+    <!-- Hidden persona toggle: kept off-screen so existing renderTopic / setPersona JS keeps working.
+         The visible control is the inline ".persona-inline" line under each topic's WHAT IT IS block. -->
+    <div id="persona-toggle" class="sr-only" role="tablist" aria-label="Reading level" aria-hidden="true" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">
+      <button type="button" class="persona-btn active" data-persona="learner" role="tab" aria-selected="true" tabindex="-1">Just learning</button>
+      <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false" tabindex="-1">Patient or caregiver</button>
+      <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false" tabindex="-1">Researcher</button>
+    </div>
+    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Plain language, no biology background assumed. We will swap in analogies and skip the jargon.</p>
 
     <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -393,7 +699,7 @@ def build_page(data):
           <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
         </button>
       </div>
-      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-200 bg-white shadow-sm p-6 md:p-8" data-topic-key="htt-lowering" data-persona="learner">
+      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-100 bg-white p-6 md:p-8" data-topic-key="htt-lowering" data-persona="learner">
         <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
             <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900 tracking-tight">Huntingtin-lowering (ASOs and gene therapy)</h3>
@@ -404,22 +710,34 @@ def build_page(data):
           </div>
         </div>
         <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-7">Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.</p>
-        <div class="topic-blocks divide-y divide-stone-100 mb-6">
+        <div class="topic-blocks mb-6">
           <div class="py-4">
             <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5">What it is</div>
             <p id="topic-what" class="text-[15px] text-stone-800 leading-relaxed">A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.</p>
+            <!-- Inline persona line: visible control for reading level -->
+            <div id="persona-inline" class="persona-inline" role="group" aria-label="Reading level">
+              <span class="persona-inline-label">Read this at:</span>
+              <button type="button" class="persona-inline-btn active" data-persona="learner" aria-pressed="true">Just learning</button>
+              <span class="persona-inline-sep" aria-hidden="true">·</span>
+              <button type="button" class="persona-inline-btn" data-persona="patient" aria-pressed="false">Patient or caregiver</button>
+              <span class="persona-inline-sep" aria-hidden="true">·</span>
+              <button type="button" class="persona-inline-btn" data-persona="researcher" aria-pressed="false">Researcher</button>
+            </div>
+            <button type="button" id="topic-readmore" class="topic-readmore" aria-expanded="false" aria-controls="topic-extras">Read more &rarr;</button>
           </div>
-          <div class="py-4">
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-orange-700 mb-1.5">Why it matters</div>
-            <p id="topic-why" class="text-[15px] text-stone-800 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
-          </div>
-          <div class="py-4">
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800 mb-1.5">What the evidence says</div>
-            <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
-          </div>
-          <div class="py-4">
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-1.5">Still unclear</div>
-            <p id="topic-open" class="text-[15px] text-stone-500 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
+          <div id="topic-extras" class="topic-extras divide-y divide-stone-100" aria-hidden="true">
+            <div class="py-4">
+              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-orange-700 mb-1.5">Why it matters</div>
+              <p id="topic-why" class="text-[15px] text-stone-800 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
+            </div>
+            <div class="py-4">
+              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800 mb-1.5">What the evidence says</div>
+              <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
+            </div>
+            <div class="py-4">
+              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-1.5">Still unclear</div>
+              <p id="topic-open" class="text-[15px] text-stone-500 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
+            </div>
           </div>
         </div>
 
@@ -1019,7 +1337,29 @@ const TOPIC_ACTION_STYLES = {{
 const topicPanel = document.getElementById('topic-panel');
 const topicNodes = Array.from(document.querySelectorAll('.topic-node'));
 const personaButtons = Array.from(document.querySelectorAll('#persona-toggle .persona-btn'));
+const personaInlineButtons = Array.from(document.querySelectorAll('#persona-inline .persona-inline-btn'));
 const personaHint = document.getElementById('persona-hint');
+const topicExtras = document.getElementById('topic-extras');
+const topicReadMoreBtn = document.getElementById('topic-readmore');
+const READMORE_OPEN_LABEL = 'Show less ↑';
+const READMORE_CLOSED_LABEL = 'Read more →';
+
+function setTopicExtrasOpen(isOpen) {{
+  if (!topicExtras || !topicReadMoreBtn) return;
+  topicExtras.classList.toggle('is-open', isOpen);
+  topicExtras.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  topicReadMoreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  topicReadMoreBtn.textContent = isOpen ? READMORE_OPEN_LABEL : READMORE_CLOSED_LABEL;
+}}
+
+function toggleTopicExtras() {{
+  if (!topicExtras) return;
+  setTopicExtrasOpen(!topicExtras.classList.contains('is-open'));
+}}
+
+if (topicReadMoreBtn) {{
+  topicReadMoreBtn.addEventListener('click', toggleTopicExtras);
+}}
 
 function getStoredPersona() {{
   try {{
@@ -1098,16 +1438,29 @@ function setPersona(persona, options) {{
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
   }});
+  personaInlineButtons.forEach((btn) => {{
+    const isActive = btn.dataset.persona === persona;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  }});
   if (personaHint) personaHint.textContent = PERSONA_HINTS[persona];
   if (!options || options.persist !== false) storePersona(persona);
   renderTopic(activeTopic, persona);
 }}
 
 topicNodes.forEach((node) => {{
-  node.addEventListener('click', () => renderTopic(node.dataset.topic, activePersona));
+  node.addEventListener('click', () => {{
+    // Session-only: reset the read-more collapse on every topic swap.
+    setTopicExtrasOpen(false);
+    renderTopic(node.dataset.topic, activePersona);
+  }});
 }});
 
 personaButtons.forEach((btn) => {{
+  btn.addEventListener('click', () => setPersona(btn.dataset.persona));
+}});
+
+personaInlineButtons.forEach((btn) => {{
   btn.addEventListener('click', () => setPersona(btn.dataset.persona));
 }});
 
