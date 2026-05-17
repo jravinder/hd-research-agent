@@ -64,6 +64,12 @@ function googleTranslateElementInit() {
   var path = window.location.pathname;
   if (path === '/' || path.endsWith('/index.html') || path.endsWith('index.html')) return;
   if (document.querySelector('[data-skip-universal-nav]')) return;
+  // On chat.html, swap the "Ask HD Research" CTA for a "Home" link so the
+  // top-right click doesn't reload chat.html and wipe the in-memory history.
+  var isChat = path.endsWith('/chat.html') || path.endsWith('chat.html');
+  var ctaHtml = isChat
+    ? '<a href="index.html" class="bg-amber-500 text-white px-5 py-2 rounded-lg font-semibold text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95" style="text-decoration:none;">Home</a>'
+    : '<a href="chat.html" class="bg-amber-500 text-white px-5 py-2 rounded-lg font-semibold text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95" style="text-decoration:none;">Ask HD Research</a>';
 
   // The injected nav mirrors the rich nav on index.html (max-w-7xl, gold CTA,
   // mobile hamburger), with anchor links rewritten to absolute paths so they
@@ -89,7 +95,7 @@ function googleTranslateElementInit() {
       '</div>' +
       '<div class="flex items-center gap-4">' +
         '<div id="google_translate_element"></div>' +
-        '<a href="chat.html" class="bg-amber-500 text-white px-5 py-2 rounded-lg font-semibold text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95" style="text-decoration:none;">Ask HD Research</a>' +
+        ctaHtml +
       '</div>' +
     '</div>';
 

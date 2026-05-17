@@ -69,6 +69,27 @@ def _image_to_b64(image: Any) -> str:
     raise TypeError(f"unsupported image type: {type(image)}")
 
 
+def _detect_image_mime(b64_str: str) -> str:
+    """Return the MIME type by sniffing the magic bytes at the start of the
+    decoded image. Falls back to image/png if the bytes don't match a known
+    format (Gemini API tolerates a mismatched hint better for PNG than JPEG)."""
+    try:
+        head = base64.b64decode((b64_str or "")[:32], validate=False)[:12]
+    except Exception:
+        return "image/png"
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if head.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "image/webp"
+    if head.startswith(b"GIF8"):
+        return "image/gif"
+    if head.startswith(b"BM"):
+        return "image/bmp"
+    return "image/png"
+
+
 def _strip_code_fence(text: str) -> str:
     text = text.strip()
     if text.startswith("```"):
@@ -235,7 +256,11 @@ def _aistudio_vision(prompt: str, images: list[Any], system: str = "",
     parts: list[dict] = [{"text": prompt}]
     for im in images:
         b64 = _image_to_b64(im)
-        parts.append({"inlineData": {"mimeType": "image/png", "data": b64}})
+        # Detect the real format from the bytes — the upstream UI accepts
+        # PNG, JPEG, and WebP, so hard-coding image/png would corrupt JPG/WebP
+        # uploads in Gemini's image parser.
+        mime = _detect_image_mime(b64)
+        parts.append({"inlineData": {"mimeType": mime, "data": b64}})
     contents = [{"role": "user", "parts": parts}]
     data = _aistudio_generate(contents, system=system, temperature=temperature, model=model)
     return _aistudio_text_from_response(data)
