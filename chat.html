@@ -26,6 +26,10 @@ tailwind.config = { theme: { extend: { colors: {
   .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
   .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
   @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+  /* Hide native scrollbar on chip rail */
+  .chip-rail::-webkit-scrollbar { display: none; }
+  .chip-rail { scrollbar-width: none; -ms-overflow-style: none; }
+  .hero-input { box-shadow: inset 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(149, 83, 0, 0.06); }
 </style>
 </head>
 <body class="bg-surface text-on-surface min-h-screen flex flex-col" style="font-size:18px;">
@@ -46,110 +50,91 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 </header>
 
+<!-- Sticky input + chips + disclaimer (the hero) -->
+<div class="sticky top-16 z-40 bg-surface/95 backdrop-blur-xl border-b border-outline-variant/20">
+  <div class="max-w-4xl mx-auto px-6 pt-4 pb-3">
+
+    <!-- One-line welcome -->
+    <p class="text-sm text-on-surface-variant font-medium mb-2">Ask anything against the HD research corpus.</p>
+
+    <!-- Selected image preview (hidden until an image is picked) -->
+    <div id="image-preview" class="hidden mb-2 flex items-center gap-2">
+      <img id="image-preview-thumb" class="h-14 w-14 rounded-lg object-cover border border-outline-variant/30" alt="selected figure"/>
+      <span id="image-preview-name" class="text-xs text-on-surface-variant flex-grow truncate"></span>
+      <button type="button" id="image-clear" class="text-xs text-secondary hover:text-secondary/70 font-medium px-2 py-1 rounded-md hover:bg-secondary/5">remove</button>
+    </div>
+
+    <!-- Hero input row -->
+    <form id="chat-form" class="relative">
+      <div class="bg-white rounded-2xl flex items-center p-2 hero-input border-2 border-primary-container/30 gap-1">
+        <input id="chat-image" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"/>
+        <button type="button" id="image-btn" title="Upload a research figure" class="text-secondary hover:text-secondary/80 w-11 h-11 rounded-xl flex items-center justify-center hover:bg-surface-high transition-all active:scale-90">
+          <span class="material-symbols-outlined">add_photo_alternate</span>
+        </button>
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask about HD papers, trials, targets, or experiments..."
+          class="flex-grow bg-transparent border-none focus:ring-0 px-2 py-3 text-on-surface font-medium placeholder:text-on-surface-variant/50 text-lg"
+          autocomplete="off"
+        />
+        <button type="submit" id="send-btn" class="bg-primary-container hover:bg-primary-container/90 text-on-primary-container w-11 h-11 rounded-xl flex items-center justify-center transition-all active:scale-90 shadow-lg shadow-primary-container/20 disabled:opacity-50">
+          <span class="material-symbols-outlined">send</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Quick-start chip rail -->
+    <div id="chip-rail" class="chip-rail flex gap-2 overflow-x-auto mt-3 pb-1 -mx-1 px-1">
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>Latest on AMT-130</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>Active HD trials</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>What is somatic CAG expansion?</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>Top drug-repurposing hypothesis</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>Compare experiment #1 and #2</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>Recent biorxiv preprints on huntingtin</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>MSH3 in HD</span>
+      </button>
+      <button onclick="askSuggestion(this)" class="shrink-0 px-3 py-1.5 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95">
+        <span>Biomarkers we track</span>
+      </button>
+    </div>
+
+    <!-- Muted disclaimer line -->
+    <p class="mt-2 text-[11px] text-on-surface-variant/70 leading-snug">
+      Not medical advice. For HD support:
+      <a href="https://hdsa.org" target="_blank" class="underline hover:text-secondary">HDSA</a>,
+      <a href="https://en.hdbuzz.net" target="_blank" class="underline hover:text-secondary">HDBuzz</a>,
+      <a href="https://hdyo.org" target="_blank" class="underline hover:text-secondary">HDYO</a>.
+      Personal medical questions get redirected to your neurologist.
+    </p>
+
+    <!-- Collapsible provenance / meta -->
+    <details class="mt-1 text-[11px] text-on-surface-variant/70">
+      <summary class="cursor-pointer hover:text-secondary select-none">Where these answers come from</summary>
+      <p class="mt-1 leading-snug">
+        Grounded in <span id="corpus-count">1,571</span> chunks from 46 HD papers, plus experiment outputs, 30 active trials, and 16 tracked targets. Answers cite PubMed IDs when available. Powered by Gemma 4. Languages: English, Hindi, Tamil, Telugu, Bengali, Kannada, Malayalam.
+      </p>
+    </details>
+  </div>
+</div>
+
 <!-- Chat Area -->
 <div class="flex-1 flex flex-col max-w-4xl mx-auto w-full">
-
   <!-- Messages -->
-  <div id="messages" class="flex-1 overflow-y-auto px-6 py-8 space-y-6">
-
-    <!-- Welcome Card -->
-    <div class="chat-bubble">
-      <div class="bg-white p-8 rounded-xl editorial-shadow relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary-container to-transparent opacity-10 -mr-20 -mt-20 rounded-full blur-3xl"></div>
-        <div class="flex items-start gap-5 relative z-10">
-          <div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center shadow-lg shadow-primary-container/20 flex-shrink-0">
-            <span class="material-symbols-outlined text-on-primary-container text-2xl">science</span>
-          </div>
-          <div>
-            <h2 class="text-xl font-bold tracking-tight text-on-surface mb-2">Research Interface</h2>
-            <p class="text-on-surface-variant font-medium leading-relaxed">Ask questions against the HD corpus, experiment outputs, and current trial data. This interface is meant to help you inspect evidence faster, not replace expert judgment.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Disclaimer -->
-    <div class="bg-secondary/5 border-l-4 border-secondary p-4 rounded-r-xl flex items-center gap-3">
-      <span class="material-symbols-outlined text-secondary">warning</span>
-      <p class="text-secondary text-sm font-medium">This interface cannot give personal medical advice. For support, contact <a href="https://hdsa.org" target="_blank" class="font-bold underline">HDSA</a> (1-800-345-HDSA).</p>
-    </div>
-
-    <!-- Provenance -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-      <div class="bg-surface-low border border-outline-variant/20 rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/60 mb-2">Corpus</div>
-        <p class="text-sm text-on-surface font-medium">1,571 research chunks from 46 HD papers</p>
-      </div>
-      <div class="bg-surface-low border border-outline-variant/20 rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/60 mb-2">Also Uses</div>
-        <p class="text-sm text-on-surface font-medium">Experiment outputs and current trial statistics</p>
-      </div>
-      <div class="bg-surface-low border border-outline-variant/20 rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/60 mb-2">Expect</div>
-        <p class="text-sm text-on-surface font-medium">PubMed IDs in answers when relevant</p>
-      </div>
-    </div>
-
-    <!-- Suggestions -->
-    <div>
-      <h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 mb-4">Evidence-Shaped Prompts</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <button onclick="askSuggestion(this)" class="text-left p-4 bg-surface-low hover:bg-surface-high transition-all rounded-xl group border border-transparent hover:border-outline-variant/30 flex justify-between items-center active:scale-[0.98]">
-          <span class="text-on-surface font-semibold text-sm">Summarize the latest evidence in this corpus on AMT-130 and cite the relevant papers.</span>
-          <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
-        </button>
-        <button onclick="askSuggestion(this)" class="text-left p-4 bg-surface-low hover:bg-surface-high transition-all rounded-xl group border border-transparent hover:border-outline-variant/30 flex justify-between items-center active:scale-[0.98]">
-          <span class="text-on-surface font-semibold text-sm">Explain somatic CAG expansion in plain language, then point me to the strongest papers in the corpus.</span>
-          <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
-        </button>
-        <button onclick="askSuggestion(this)" class="text-left p-4 bg-surface-low hover:bg-surface-high transition-all rounded-xl group border border-transparent hover:border-outline-variant/30 flex justify-between items-center active:scale-[0.98]">
-          <span class="text-on-surface font-semibold text-sm">Which neuroinflammation-related hypotheses are in the tracker, and what evidence is missing?</span>
-          <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
-        </button>
-        <button onclick="askSuggestion(this)" class="text-left p-4 bg-surface-low hover:bg-surface-high transition-all rounded-xl group border border-transparent hover:border-outline-variant/30 flex justify-between items-center active:scale-[0.98]">
-          <span class="text-on-surface font-semibold text-sm">Compare what Experiment #1 and Experiment #2 were testing, and tell me what changed with full-text analysis.</span>
-          <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom Input -->
-  <div class="sticky bottom-0 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/20">
-    <div class="max-w-4xl mx-auto px-6 py-2 flex items-center justify-center gap-3">
-      <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant opacity-50">Languages</span>
-      <span class="text-[11px] text-secondary font-medium">English . Hindi . Tamil . Telugu . Bengali . Kannada . Malayalam</span>
-    </div>
-    <div class="max-w-4xl mx-auto px-6 pb-6 pt-1">
-      <!-- Selected image preview (hidden until an image is picked) -->
-      <div id="image-preview" class="hidden mb-2 flex items-center gap-2">
-        <img id="image-preview-thumb" class="h-14 w-14 rounded-lg object-cover border border-outline-variant/30" alt="selected figure"/>
-        <span id="image-preview-name" class="text-xs text-on-surface-variant flex-grow truncate"></span>
-        <button type="button" id="image-clear" class="text-xs text-secondary hover:text-secondary/70 font-medium px-2 py-1 rounded-md hover:bg-secondary/5">remove</button>
-      </div>
-      <form id="chat-form" class="relative">
-        <div class="bg-surface-highest rounded-2xl flex items-center p-2 shadow-inner gap-1">
-          <input id="chat-image" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"/>
-          <button type="button" id="image-btn" title="Upload a research figure" class="text-secondary hover:text-secondary/80 w-11 h-11 rounded-xl flex items-center justify-center hover:bg-surface-high transition-all active:scale-90">
-            <span class="material-symbols-outlined">add_photo_alternate</span>
-          </button>
-          <input
-            id="chat-input"
-            type="text"
-            placeholder="Ask about HD papers, trials, targets, or experiment results..."
-            class="flex-grow bg-transparent border-none focus:ring-0 px-2 py-3 text-on-surface font-medium placeholder:text-on-surface-variant/40 text-base"
-            autocomplete="off"
-          />
-          <button type="submit" id="send-btn" class="bg-primary-container hover:bg-primary-container/90 text-on-primary-container w-11 h-11 rounded-xl flex items-center justify-center transition-all active:scale-90 shadow-lg shadow-primary-container/20 disabled:opacity-50">
-            <span class="material-symbols-outlined">send</span>
-          </button>
-        </div>
-      </form>
-      <p class="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant opacity-30">
-        Powered by <span class="text-primary">Gemma 4</span> · grounded in <span id="corpus-count">46</span> papers plus trials, targets, and experiment hypotheses · upload a paper figure to interpret
-      </p>
-    </div>
-  </div>
+  <div id="messages" class="flex-1 overflow-y-auto px-6 py-8 space-y-6"></div>
 </div>
 
 <script>
@@ -284,7 +269,7 @@ function clearPendingImage() {
   imageInput.value = '';
   imagePreview.classList.add('hidden');
   imagePreview.classList.remove('flex');
-  chatInput.placeholder = 'Ask about HD papers, trials, targets, or experiment results...';
+  chatInput.placeholder = 'Ask about HD papers, trials, targets, or experiments...';
 }
 
 imageClear.addEventListener('click', clearPendingImage);
