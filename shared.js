@@ -323,7 +323,7 @@ function _hdBuildPersonaSwitcher() {
         '</div>' +
       '</div>' +
       '<div class="flex items-center gap-2 md:gap-4 shrink-0">' +
-        '<div id="hd-persona-slot"></div>' +
+        '<div id="hd-persona-slot" class="hidden lg:block"></div>' +
         '<div id="google_translate_element" class="hidden sm:block"></div>' +
         ctaHtml +
       '</div>' +
