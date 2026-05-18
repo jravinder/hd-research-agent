@@ -1,0 +1,116 @@
+{
+  "preprints": {
+    "10.64898/2026.04.14.718590": {
+      "doi": "10.64898/2026.04.14.718590",
+      "title": "Sexual dimorphism in the homeostasis of the gut microbiome-immune axis",
+      "authors": "Diambra, L.",
+      "abstract": "The gut microbiome is a key regulator of host immunity; however, microbial factors defining basal immune homeostasis remain poorly understood. While large-scale multi-omics have mapped microbial influences on stimulated immune responses, the fundamental dialogue maintaining resting inflammatory tone is often obscured by systemic confounders. In this study, we demonstrate that failing to account for sex leads to a Simpsons paradox. Using a multivariate framework, we reveal a profound sexual dimorphism in the gut-immune homeostatic axis. In women not using oral contraceptives, we identified consistent homeostatic anchors, including Bacteroides ovatus, Faecalitalea cylindroides, and Firmicutes bacterium CAG:83, which correlate negatively with TNF- and IL-1{beta} levels. This regulatory network is virtually abolished in women using oral contraceptives, revealing an associative silencing where exogenous synthetic hormones uncouple the microbiome from host immune sentinels. Furthermore, taxa such as Butyricimonas virosa exhibit sign reversals in cytokine associations depending on hormonal context, highlighting the plasticity of microbial immunomodulation. Our findings establish that basa",
+      "posted_date": "2026-04-17",
+      "server": "biorxiv",
+      "category": "immunology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.14.718590v1",
+      "ingested_at": "2026-05-17T12:40:42.801750"
+    },
+    "10.64898/2026.04.20.719575": {
+      "doi": "10.64898/2026.04.20.719575",
+      "title": "ZDHHC13 is a likely pseudoenzyme protein S-acyltransferase that functions via a non-canonical mechanism",
+      "authors": "Petropavlovskiy, A. A.; Church, A. M.; Doerksen, A. H.; Bakhareva, D. A.; Sellar, E. P.; Herath, N. N.; Sanders, S. S.",
+      "abstract": "S-acylation is the addition of fatty acids to cysteine residues to regulate protein function and localization. S-acylation is catalyzed by the ZDHHC (Asp-His-His-Cys) family of protein S-acyltransferases (PATs), which S-acylate protein substrates by first auto-S-acylating the catalytic cysteine of the DHHC active site followed by transfer to the substrate. ZDHHC13 and ZDHHC17 are related ankyrin repeat domain (ANK) PATs that S-acylate multiple neuronal proteins, including huntingtin (HTT), the protein mutated in Huntington disease. However, unlike ZDHHC17 and other human PATs, ZDHHC13 possesses a non-canonical DQHC active site. As the first histidine is essential for auto-S-acylation, it is unclear if ZDHHC13 is catalytically active. Our phylogenetic analysis of eukaryotic ANK-containing PATs shows that ZDHHC13 orthologues are more divergent compared to ZDHHC17. While the ZDHHC17 DHHC is highly conserved, the motif varies among ZDHHC13 orthologues, with some vertebrate lineages containing a serine in place of the catalytic cysteine. Interestingly, we found that the ZDHHC13 S-acylation is lower than that of ZDHHC17, but the ZDHHC13 catalytic cysteine is indeed S-acylated. While expr",
+      "posted_date": "2026-04-22",
+      "server": "biorxiv",
+      "category": "biochemistry",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.20.719575v1",
+      "ingested_at": "2026-05-17T12:41:32.926748"
+    },
+    "10.64898/2026.04.20.719674": {
+      "doi": "10.64898/2026.04.20.719674",
+      "title": "Pathogenic human huntingtin expression causes prolific intramuscular aggregation, leading to nuclear, metabolic, and physiological dysregulation in striated muscle.",
+      "authors": "Hana, T. A.; Ormerod, K. G.",
+      "abstract": "Huntingtons disease is caused by expansion of a CAG repeat in the human HTT gene, producing a mutant huntingtin protein that misfolds and forms intracellular aggregates. Although Huntingtons disease is primarily characterized as a neurodegenerative disorder, mutant huntingtin is ubiquitously expressed, and peripheral tissues such as skeletal muscle exhibit pathological abnormalities. To define the muscle-intrinsic consequences of pathogenic huntingtin expression, we expressed caspase-6 truncated pathogenic human huntingtin in body wall muscle of Drosophila melanogaster larvae and performed quantitative structural and functional analyses. Aggregate analysis revealed that fluorescence intensity increased with aggregate size while aggregate morphology became more irregular. Delaying transgene expression until later stages of larval development dramatically reduced aggregate number, demonstrating a strong temporal dependence of aggregate formation. Myonuclei were enlarged, misshapen, and exhibited significantly reduced fluorescence intensity, consistent with altered chromatin organization. Notably, huntingtin aggregates were observed within the nucleus, indicating that nuclear proteost",
+      "posted_date": "2026-04-22",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.20.719674v1",
+      "ingested_at": "2026-05-17T12:41:38.489566"
+    },
+    "10.64898/2026.04.26.720902": {
+      "doi": "10.64898/2026.04.26.720902",
+      "title": "Pharmacodynamic profiles inform systematization, efficacy and whole-brain drug distribution profiles in 18 antidepressants",
+      "authors": "Ha\u0308nisch, B.; Valk, S. L.",
+      "abstract": "Although empirical evidence shows that antidepressants are effective and superior to placebo in treating depressive disorders, their mechanisms of action are still unclear. In this study, we examine the multidimensional molecular affinities of 18 commonly used antidepressants. Clustering analyses consistently generate three distinct clusters, providing a broader taxonomy that groups SSRIs and SNRIs together. Correlational analyses cautiously indicate a relationship between the affinity to metabotropic serotonin receptors and antidepressant efficacy. Next, we generate anatomical distribution profiles of drug action strengths by combining positron emission tomography-derived maps of cerebral neurotransmitter receptor and transporter densities from an open-access repository of healthy participants with the drugs affinity profiles. We then relate these profiles to functional and structural neuroanatomical measures in health and disease. Our results reveal distinct, mechanistically interpretable differences between antidepressants with high 5-HTT affinity and atypical antidepressants. These differences could inform personalized drug selection and development.",
+      "posted_date": "2026-04-29",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.26.720902v1",
+      "ingested_at": "2026-05-17T12:42:47.526030"
+    },
+    "10.64898/2026.05.08.723329": {
+      "doi": "10.64898/2026.05.08.723329",
+      "title": "C57BL/6 BAC-CAG Huntingtons disease mice show somatic CAG expansion and responses to small interfering RNAs comparable to the FVB strain",
+      "authors": "Belgrad, J.; Summers, A.; Hildebrand, S.; Sapp, E.; Luu, E.; Yamada, N.; O'Reilly, D.; Vogt, T. F.; Howland, D.; Yang, X. W.; DiFiglia, M.; Aronin, N.; Khvorova, A.",
+      "abstract": "Huntingtons disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion in the huntingtin (HTT) gene, with longer repeats linked to earlier onset. Somatic CAG expansion, particularly in the striatum, contributes to disease progression and is influenced by HTT biology and genetic modifiers. Modulating somatic expansion is emerging as a promising approach to slow or prevent HD, and mouse models have been crucial for preclinical testing of different therapeutic strategies. The BAC-CAG model, developed on the FVB strain, has been used to study somatic expansion of human expanded HTT. However, comparisons with other key HD mouse models have been limited by differences in genetic background, as many other models are on the C57BL/6 strain. The BAC-CAG model has now been developed on a C57BL/6 background. To determine whether the C57BL/6 BAC-CAG model can be used to study and modulate somatic expansion, we compared CAG expansion in mice on C57BL/6 or FVB backgrounds, with and without intraventricular divalent small interfering RNAs (siRNA) targeting HD modifiers MutS homolog 3 (MSH3) and HTT. Both strains exhibited robust, comparable somatic expansion over two months, which",
+      "posted_date": "2026-05-12",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.08.723329v1",
+      "ingested_at": "2026-05-17T12:45:40.655079"
+    },
+    "10.64898/2026.05.13.724856": {
+      "doi": "10.64898/2026.05.13.724856",
+      "title": "Physiological levels of 3-hydroxykynurenine alter mitochondrial function and morphology in neuronal cells",
+      "authors": "Cassidy, J.; Collier, M. E. W.; Giorgini, F.",
+      "abstract": "Mitochondrial morphology and function are critical determinants of neuronal function and survival, with disruptions in mitochondrial dynamics often preceding the overt neuronal dysfunction seen in neurodegenerative diseases such as Alzheimers disease, Huntingtons disease and Parkinsons disease. The kynurenine pathway accounts for 95% of dietary tryptophan catabolism and many of the metabolites are neuroactive, including redox-active 3-hydroxykynurenine (3-HK). 3-HK is present under normal physiological conditions in the central nervous system (CNS) and is elevated during inflammation. While supraphysiological levels of 3-HK have been associated with neurotoxicity, the effects of physiological concentrations on neuronal cells, and specifically their mitochondria, remain poorly understood. Here we assessed viability, ATP levels and redox status to determine cellular health and function in neuronal cells exposed to physiological levels of 3-HK, alongside confocal imaging and transcriptomic profiling, finding significant alterations in mitochondrial function and morphology. Interestingly, a biphasic influence of 3-HK on mitochondrial morphology was observed, with an elongated network a",
+      "posted_date": "2026-05-13",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.13.724856v1",
+      "ingested_at": "2026-05-17T12:46:14.794631"
+    },
+    "10.64898/2026.05.11.724289": {
+      "doi": "10.64898/2026.05.11.724289",
+      "title": "PolyA/polyQ-mediated conformational rewiring regulates DNA engagement and drives aggregation in the neuronal transcription factor Ascl1",
+      "authors": "Mitra, S.; Ruidiaz, S. F.; Laufeyjardottir, A.; Voutsinos, V.; Nitsenko, K.; Guala, A.; Zaret, K. S.; Hartmann-Petersen, R.; Heidarsson, P. O.",
+      "abstract": "Ascl1 is a pioneer transcription factor that drives neuronal fate decisions, yet the structural basis of its activity remains elusive. Besides the basic helix-loop-helix (bHLH) domain which dimerizes with other transcription factors and binds DNA, Ascl1 contains long low-complexity intrinsically disordered regions (IDRs), including a polyA/polyQ tract of unknown function. Here we apply single-molecule FRET to generate a conformational map of full-length Ascl1 across different functional states that reveals how the polyA/polyQ tract finely tunes molecular properties. Monomeric Ascl1 is largely disordered but displays sensitive interdomain coupling between the N-terminal IDR and the bHLH domain where the polyA/polyQ tract destabilizes the latter. Heterodimerization with the transcription factor E12 not only promotes folding of the bHLH domain and high-affinity DNA binding but also relieves interdomain interactions including the low complexity polyA/polyQ tract, increasing both its extension and chain dynamics. Remarkably, deletion of the polyA/polyQ tract not only dramatically reduces non-specific DNA binding but also abolishes aggregation in vitro and increases Ascl1 abundance in hu",
+      "posted_date": "2026-05-14",
+      "server": "biorxiv",
+      "category": "biophysics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.11.724289v1",
+      "ingested_at": "2026-05-17T12:46:18.820434"
+    },
+    "10.64898/2026.05.12.724482": {
+      "doi": "10.64898/2026.05.12.724482",
+      "title": "HUNTINGTON DISEASE ALTERS THE PATTERNING OF NEOCORTICAL AREA IN MICE",
+      "authors": "Lafage, C.; Ratie, L.; Agasse, F.; Humbert, S.",
+      "abstract": "BackgroundHuntington disease (HD) is a neurological disorder caused by an aberrant CAG expansion in the HTT gene, producing a mutant protein (mHTT). Although HD is classically characterized by adult-onset cortical and striatal degeneration, accumulating evidence suggests that altered cortical development may also contribute to disease pathogenesis.\n\nObjectiveWe sought to investigate the impact of mHTT on neocortical patterning, which is a largely unexplored aspect of HD.\n\nMethodsUsing the HdhQ140 HD knock-in mouse model, we performed immunofluorescence and in situ hybridization to analyze the patterning of the cortex from embryonic day 10 to postnatal day 7.\n\nResultsDuring embryogenesis, HTT expression exhibited a high medial-to-low lateral gradient in the neocortex, like that observed for key transcription factors involved in cortical patterning. Notably, HTT expression was absent from the cortical hem, a critical patterning center. In HD, the protein gradient remained unchanged whereas the expression in medial pallium seemed increased. During the early development of the cerebral hemispheres, the expression of morphogens and signaling pathways, including Shh, Fgf8, and Wnt/BMP ge",
+      "posted_date": "2026-05-14",
+      "server": "biorxiv",
+      "category": "pathology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.12.724482v1",
+      "ingested_at": "2026-05-17T12:46:28.106980"
+    },
+    "10.64898/2026.05.12.724624": {
+      "doi": "10.64898/2026.05.12.724624",
+      "title": "Comparative Evaluation of Adeno-Associated Virus and Lentivirus Mediated Gene Transfer in Adult Rat Optic Nerve",
+      "authors": "Kinane, C.; Koilkonda, R.; Gomez, J.; Khuu, T.; Talla, V.; Panchal, M.; Park, K. K.",
+      "abstract": "Background: The optic nerve serves as a vital conduit for visual signaling, and its degeneration in optic neuropathy results in irreversible vision loss. It is also a widely used model for studying central nervous system (CNS) injury and repair. Although adeno-associated virus (AAV) and lentivirus are extensively applied in CNS research, their transduction efficiency and cell type specificity within the optic nerve remain poorly characterized. This study aimed to identify the most effective viral vector, serotype, and promoter for direct gene delivery to the adult rat optic nerve. Methods: Sprague Dawley rats (up to 10 weeks) received intraoptic nerve injections of lentiviral or AAV vectors encoding GFP under different promoters (CAG, CMV, or GFAP). Two to three weeks post-injection, optic nerves were collected for immunohistochemistry with markers of oligodendrocytes (Olig2), astrocytes (GFAP, Sox9), and microglia (IBA1). Transduction efficiency and cell-type specificity were assessed using confocal microscopy. Results: AAV2, AAV5, and lentivirus showed minimal transduction, with only sparse GFP positive cells observed near injection sites. In contrast, AAV.PHP.eB carrying the CAG",
+      "posted_date": "2026-05-14",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.12.724624v1",
+      "ingested_at": "2026-05-17T12:46:30.277141"
+    },
+    "10.64898/2026.05.08.26352223": {
+      "doi": "10.64898/2026.05.08.26352223",
+      "title": "Huntingtin CAG repeat is a continuous modifier of brain structure and health vulnerability",
+      "authors": "Cullen, H.; Clarkson, C.; Nascimento, H.; Zanovello, M.; Long, J.; Caulfield, M.; Simpson, M.; Tabrizi, S.; Tucci, A.",
+      "abstract": "Huntingtons disease is caused by a CAG repeat expansion in the Huntingtin gene (HTT) above a pathogenic threshold; however, the biological consequences of repeat-length variation below this threshold remain poorly understood. Using whole-genome sequencing and linked phenotypic data from UK Biobank participants, we show that repeat-length variation within the normal and intermediate range is associated with measurable differences in brain volume, neuropsychiatric risk, and cognitive processing, and that only one third of pathogenic allele carriers have a recorded clinical diagnosis.\n\nAnalyses were performed in 474,446 UK Biobank participants, including 30,052 with intermediate repeats (27-35), 873 with reduced-penetrance repeats (36-39), and 155 with pathogenic repeats ([&ge;]40); 48,378 individuals had structural MRI. For quantitative phenotypes (brain volumes and cognition), associations with continuous repeat length were modelled using linear regression within the normal and intermediate range ([&le;]35 repeats); deviation at [&ge;]36 repeats was defined as departure from the extrapolated linear trend. For clinical outcomes (depression, anxiety, dementia, and delirium), repeat le",
+      "posted_date": "2026-05-12",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.05.08.26352223v1",
+      "ingested_at": "2026-05-17T12:47:48.817351"
+    }
+  },
+  "last_run": "2026-05-17T12:47:58.511688",
+  "total_preprints": 10
+}
