@@ -109,9 +109,8 @@
         <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
         <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">Live activity</span>
       </div>
-      <div class="text-xs text-stone-500">Pulled at build time from the JSON logs in <code class="text-[11px] text-stone-600">data/</code>.</div>
+      <div class="text-xs text-stone-500">Refreshed today at 09:41 UTC · 20 papers · 30 trials · 20 targets</div>
     </div>
-    <p class="text-sm md:text-base text-stone-800 leading-relaxed mb-4">Refreshed today at 09:41 UTC: 20 papers in the latest pull, 30 HD trials tracked, 20 targets ranked.</p>
     <div class="-mx-1 overflow-x-auto" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
       <div class="flex gap-3 px-1 pb-2">
         
@@ -182,35 +181,9 @@
 <!-- How the Hub works — guided product tour -->
 <section id="how-it-works" class="py-16 px-4 md:px-8">
   <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-8">
+    <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Three steps. Start anywhere.</p>
-    </div>
-
-    <!-- 1 / 2 / 3 step rail -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 mb-10">
-      <div class="rounded-2xl bg-white border border-amber-200 p-5 flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">1</div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700 mb-1">Pick a topic</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Click one of the four below.</p>
-        </div>
-      </div>
-      <div class="rounded-2xl bg-white border border-orange-200 p-5 flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shrink-0">2</div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700 mb-1">See what it means</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Read a plain-language summary.</p>
-        </div>
-      </div>
-      <div class="rounded-2xl bg-white border border-rose-200 p-5 flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold shrink-0">3</div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-rose-600 mb-1">Take an action</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Open a paper, an idea, or a trial. Every button is a real link.</p>
-        </div>
-      </div>
     </div>
 
     <!-- Hidden persona toggle: kept off-screen so existing renderTopic / setPersona JS keeps working.
@@ -220,7 +193,7 @@
       <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false" tabindex="-1">Patient or caregiver</button>
       <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false" tabindex="-1">Researcher</button>
     </div>
-    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Plain language, no biology background assumed. We will swap in analogies and skip the jargon.</p>
+    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);"></p>
 
     <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -381,7 +354,7 @@
           <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">EXP-001</span>
           <span class="text-xs text-stone-500 font-medium">Mar 27, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">What Can an LLM Learn from 22 HD Research Papers Overnight?</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">First-look LLM triage: 22 HD abstracts on Llama 3.1</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">Post-translational modifications of huntingtin (phosphorylation, SUMOylation, O-GlcNAcylation) are getting significant research attention as potential drug targets.</p>
         <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
           <span class="text-xs text-stone-600">Model: llama3.1:8b</span>
@@ -394,7 +367,7 @@
           <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">EXP-002</span>
           <span class="text-xs text-stone-500 font-medium">Mar 30, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Experiment #2: Deep Full-Text Analysis of HD Research Papers</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Full-text deep read: 16 HD papers on Llama 3.1</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">The K845N variant of LIG1 confers enhanced substrate discrimination and increased repair fidelity, suppressing somatic CAG expansion in mice.</p>
         <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
           <span class="text-xs text-stone-600">Model: llama3.1:8b</span>
@@ -407,7 +380,7 @@
           <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">EXP-003</span>
           <span class="text-xs text-stone-500 font-medium">Apr 02, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Experiment #3: Deep Full-Text Analysis of HD Research Papers</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Model comparison: qwen3.5 vs Llama 3.1 on the EXP-002 corpus</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">A model-comparison run: re-analyzed the Experiment #2 corpus with qwen3.5:27b. Writeup available with the raw results and reproducibility notes.</p>
         <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
           <span class="text-xs text-stone-600">Model: qwen3.5:27b</span>
@@ -420,7 +393,7 @@
           <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">EXP-003-GEMMA</span>
           <span class="text-xs text-stone-500 font-medium">Apr 02, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Experiment #3: Deep Full-Text Analysis of HD Research Papers</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Gemma 4 finds what Llama missed: multi-mechanism HD pathology</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">Neurodegeneration is not attributable to a single mechanism but results from a complex, interacting pathogenic network involving protein misfolding/aggregation, mitochondrial dysfunction, neuroinflammation, metabolic dysregulation, and gut dysbiosis, necess...</p>
         <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
           <span class="text-xs text-stone-600">Model: gemma4:latest</span>
@@ -433,7 +406,7 @@
           <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">EXP-004</span>
           <span class="text-xs text-stone-500 font-medium">Apr 07, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Experiment #4: Somatic CAG Expansion Drug Screen</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Somatic CAG expansion drug screen (75-paper sweep)</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">Screened 75 papers across MSH3, FAN1, PMS1, MLH1, LIG1, the MutSbeta to MutLgamma to LIG1 pathway now driving HD drug development at LoQus23, Harness, Skyhawk, and Rgenta.</p>
         <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
           <span class="text-xs text-stone-600">Model: gemma4:latest</span>
@@ -446,7 +419,7 @@
           <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">EXP-005</span>
           <span class="text-xs text-stone-500 font-medium">Apr 19, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Experiment #5: Expanded Corpus Analysis</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Expanded corpus: the two-track HD pathology model</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">&quot;Two-Track&quot; Pathology Model: HD is increasingly seen as a confluence of two distinct processes: Track 1 (primary genetic/structural damage to HTT) and Track 2 (secondary metabolic and immune failure).</p>
         <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
           <span class="text-xs text-stone-600">Model: gemma4:latest</span>
