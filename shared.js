@@ -177,7 +177,7 @@ function _hdBuildPersonaSwitcher() {
   desk.className = 'hd-persona-switcher';
   desk.setAttribute('role', 'group');
   desk.setAttribute('aria-label', 'Reading level');
-  desk.innerHTML = '<span class="hd-persona-label">Reading as:</span>';
+  desk.innerHTML = '<span class="hd-persona-label">Read as:</span>';
   var order = window.HDPersona.ORDER;
   for (var i = 0; i < order.length; i++) {
     var p = order[i];
@@ -186,7 +186,7 @@ function _hdBuildPersonaSwitcher() {
     btn.className = 'hd-persona-btn';
     btn.setAttribute('data-persona', p);
     btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = window.HDPersona.LABELS[p];
+    btn.textContent = window.HDPersona.SHORT[p];
     desk.appendChild(btn);
     if (i < order.length - 1) {
       var sep = document.createElement('span');
@@ -217,7 +217,7 @@ function _hdBuildPersonaSwitcher() {
     b2.className = 'hd-persona-btn';
     b2.setAttribute('data-persona', p2);
     b2.setAttribute('aria-pressed', 'false');
-    b2.textContent = window.HDPersona.LABELS[p2];
+    b2.textContent = window.HDPersona.SHORT[p2];
     opts.appendChild(b2);
   }
   mob.appendChild(trigger);
