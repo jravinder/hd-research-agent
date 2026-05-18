@@ -50,12 +50,9 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 </header>
 
-<!-- Sticky input + chips + disclaimer (the hero) -->
-<div class="sticky top-16 z-40 bg-white/95 backdrop-blur-xl border-y border-amber-200/40 shadow-[0_2px_12px_rgba(149,83,0,0.04)]">
-  <div class="max-w-4xl mx-auto px-6 pt-4 pb-4">
-
-    <!-- One-line welcome -->
-    <p class="text-sm text-on-surface-variant font-medium mb-2">Ask anything against the HD research corpus.</p>
+<!-- Sticky input + chips (the hero) -->
+<div class="sticky top-16 z-40 bg-surface/90 backdrop-blur-xl border-b border-amber-200/30">
+  <div class="max-w-3xl mx-auto px-6 pt-5 pb-4">
 
     <!-- Selected image preview (hidden until an image is picked) -->
     <div id="image-preview" class="hidden mb-2 flex items-center gap-2">
@@ -112,87 +109,50 @@ tailwind.config = { theme: { extend: { colors: {
       </button>
     </div>
 
-    <!-- Compact disclaimer chip — visible but not screaming -->
-    <div class="mt-3 flex items-start gap-2 rounded-lg bg-secondary/5 border border-secondary/20 px-3 py-2">
-      <span class="material-symbols-outlined text-secondary text-[18px] leading-none mt-[2px]">verified_user</span>
-      <p class="text-[12px] text-secondary leading-snug">
-        <span class="font-semibold">Research tool, not a clinic.</span>
-        Personal medical questions get redirected to your neurologist and to
-        <a href="https://hdsa.org" target="_blank" class="underline hover:no-underline">HDSA</a>,
-        <a href="https://en.hdbuzz.net" target="_blank" class="underline hover:no-underline">HDBuzz</a>,
-        <a href="https://hdyo.org" target="_blank" class="underline hover:no-underline">HDYO</a>. Image uploads of personal scans get refused.
-      </p>
-    </div>
   </div>
 </div>
 
-<!-- Chat Area — sits as a card on the parchment background, visually distinct from the nav -->
-<div class="flex-1 flex flex-col max-w-4xl mx-auto w-full px-4 md:px-6 py-6">
-  <div class="flex-1 flex flex-col bg-white rounded-2xl border border-amber-200/40 shadow-[0_8px_30px_rgba(149,83,0,0.05)] overflow-hidden">
+<!-- Chat Area — no card-on-card, just the flow -->
+<div class="flex-1 flex flex-col max-w-3xl mx-auto w-full px-4 md:px-6 py-8">
 
-  <!-- Starter panel — shown when no messages yet. Auto-hides on first send. -->
-  <div id="starter-panel" class="px-6 py-8">
+  <!-- Starter — looks like the assistant already greeted you. Hides on first send. -->
+  <div id="starter-panel" class="space-y-5">
 
-    <!-- 3 compact info tiles -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-      <div class="bg-surface-low border border-outline-variant/20 rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/60 mb-1">Corpus</div>
-        <p class="text-sm text-on-surface font-semibold leading-snug">
-          <span id="corpus-count">1,571</span> full-text chunks from 46 HD papers
-        </p>
-        <p class="text-[11px] text-on-surface-variant/70 mt-1">
-          Chunked by section. Answers cite the PubMed ID and section.
-        </p>
+    <!-- Greeting bubble: capabilities + the disclaimer woven in -->
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-sm">
+        <span class="material-symbols-outlined text-white text-[18px]">science</span>
       </div>
-      <div class="bg-surface-low border border-outline-variant/20 rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/60 mb-1">Live data</div>
-        <p class="text-sm text-on-surface font-semibold leading-snug">
-          30 active HD trials &middot; 16 tracked targets &middot; 5 experiments shipped
+      <div class="flex-1 max-w-[640px]">
+        <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1">HD Research Hub assistant</div>
+        <p class="text-on-surface leading-relaxed">
+          Hi. Ask me anything about Huntington's Disease research. I read <strong><span id="corpus-count">1,571</span> full-text chunks</strong> from 46 PubMed papers, track <strong>30 active trials</strong>, score <strong>16 HD targets</strong>, and just indexed <strong>10 fresh biorxiv preprints</strong>. Every answer cites its sources.
         </p>
-        <p class="text-[11px] text-on-surface-variant/70 mt-1">
-          Refreshed daily from ClinicalTrials.gov, Open Targets, our pipeline.
+        <p class="text-on-surface-variant mt-3 leading-relaxed text-[15px]">
+          I am <strong>not a clinician</strong>. Questions about taking or changing medications, your symptoms, test results, or uploaded personal scans get politely refused and redirected to <a href="https://hdsa.org" target="_blank" class="underline text-secondary hover:no-underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" class="underline text-secondary hover:no-underline">HDBuzz</a>, <a href="https://hdyo.org" target="_blank" class="underline text-secondary hover:no-underline">HDYO</a>, and your own neurologist.
         </p>
-      </div>
-      <div class="bg-surface-low border border-outline-variant/20 rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/60 mb-1">Languages</div>
-        <p class="text-sm text-on-surface font-semibold leading-snug">
-          English plus 22 Indian languages
-        </p>
-        <p class="text-[11px] text-on-surface-variant/70 mt-1">
-          Sarvam AI translates your question, Gemma 4 answers, you read in your language.
+        <p class="text-on-surface-variant/80 mt-3 text-[13px]">
+          Powered by <span class="font-semibold text-primary">Gemma 4</span> via Google AI Studio. Edge research pipeline on a Jetson AGX Orin. Speaks 22 Indian languages plus English. Apache 2.0 — <a href="https://github.com/jravinder/hd-research-agent" target="_blank" class="underline hover:no-underline">source on GitHub</a>.
         </p>
       </div>
     </div>
 
-    <!-- Safety / scope card — denser than the chip, less screaming than a banner -->
-    <div class="mt-3 rounded-xl border border-amber-200/60 bg-amber-50/40 p-4">
-      <div class="flex items-start gap-3">
-        <span class="material-symbols-outlined text-amber-700 text-[20px] leading-none mt-[2px]">shield_person</span>
-        <div class="flex-1">
-          <p class="text-sm font-semibold text-stone-900">Hard medical-advice guardrail.</p>
-          <p class="text-[12px] text-on-surface-variant/85 leading-snug mt-1">
-            Questions about taking, stopping, or changing medications &middot; about your personal symptoms,
-            diagnosis, or test results &middot; or uploaded personal medical imagery (MRI, scans, photos,
-            genetic test reports) are refused and redirected to HDSA, HDBuzz, HDYO, or your own
-            neurologist or genetic counselor. We are data scientists, not doctors. Every answer
-            disclaims.
-          </p>
-        </div>
+    <!-- Try-something nudge bubble -->
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-full bg-amber-500/60 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-white text-[18px]">lightbulb</span>
+      </div>
+      <div class="flex-1 max-w-[640px]">
+        <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700/80 mb-1">Try one of these</div>
+        <p class="text-on-surface-variant leading-relaxed text-[15px]">
+          Tap a chip above, type your own question, or upload a paper figure and ask what it shows.
+        </p>
       </div>
     </div>
-
-    <!-- Model + provenance footer -->
-    <p class="mt-4 text-center text-[11px] text-on-surface-variant/60">
-      Powered by <span class="font-semibold text-primary">Gemma 4</span> via Google AI Studio &middot;
-      Edge inference on a Jetson AGX Orin for the research pipeline &middot;
-      Apache 2.0 &middot;
-      <a href="https://github.com/jravinder/hd-research-agent" target="_blank" class="underline hover:text-secondary">source on GitHub</a>
-    </p>
   </div>
 
   <!-- Messages -->
-  <div id="messages" class="flex-1 overflow-y-auto px-6 py-8 space-y-6"></div>
-  </div>
+  <div id="messages" class="flex-1 px-0 py-6 space-y-6"></div>
 </div>
 
 <script>
