@@ -22,6 +22,10 @@ jobs:
       - name: Install dependencies
         run: pip install requests rich
 
+      - name: Scout HD preprints (biorxiv + medrxiv)
+        run: python src/agents/preprint_scout.py --days 30
+        continue-on-error: true
+
       - name: Build site
         run: python src/build_site.py --no-deploy --refresh-data
 
@@ -29,7 +33,7 @@ jobs:
         run: |
           git config user.name "HD Research Bot"
           git config user.email "bot@hdresearchhub.dev"
-          git add data/data.json index.html
+          git add data/data.json data/preprints.json index.html
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
