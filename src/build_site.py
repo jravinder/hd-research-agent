@@ -349,7 +349,8 @@ def build_experiments_html():
             "model": "llama3.1:8b",
             "md": ROOT / "data" / "experiment_001_report.md",
             "page": "experiment-1.html",
-            "fallback_title": "What Can an LLM Learn from 22 HD Research Papers Overnight?",
+            "override_title": "First-look LLM triage: 22 HD abstracts on Llama 3.1",
+            "fallback_title": "First-look LLM triage: 22 HD abstracts on Llama 3.1",
             "fallback_headline": "Post-translational modifications of huntingtin (phosphorylation, SUMOylation, O-GlcNAcylation) are getting significant research attention as potential drug targets.",
         },
         {
@@ -358,7 +359,8 @@ def build_experiments_html():
             "model": "llama3.1:8b",
             "md": ROOT / "data" / "experiment_002_report.md",
             "page": "experiment-2.html",
-            "fallback_title": "Deep Full-Text Analysis of HD Research Papers",
+            "override_title": "Full-text deep read: 16 HD papers on Llama 3.1",
+            "fallback_title": "Full-text deep read: 16 HD papers on Llama 3.1",
             "fallback_headline": "The K845N variant of LIG1 confers enhanced substrate discrimination and increased repair fidelity, suppressing somatic CAG expansion in mice.",
         },
         {
@@ -367,7 +369,8 @@ def build_experiments_html():
             "model": "qwen3.5:27b",
             "md": ROOT / "data" / "experiment_003_report.md",
             "page": "experiment-3.html",
-            "fallback_title": "Same 16 papers, bigger model: qwen3.5 vs llama3.1",
+            "override_title": "Model comparison: qwen3.5 vs Llama 3.1 on the EXP-002 corpus",
+            "fallback_title": "Model comparison: qwen3.5 vs Llama 3.1 on the EXP-002 corpus",
             "fallback_headline": "A model-comparison run: re-analyzed the Experiment #2 corpus with qwen3.5:27b. Writeup available with the raw results and reproducibility notes.",
         },
         {
@@ -376,7 +379,8 @@ def build_experiments_html():
             "model": "gemma4:latest",
             "md": ROOT / "data" / "experiment_003_gemma4_report.md",
             "page": None,  # no dedicated HTML page → falls back to GitHub
-            "fallback_title": "Re-running Experiment #3 with Gemma 4",
+            "override_title": "Gemma 4 finds what Llama missed: multi-mechanism HD pathology",
+            "fallback_title": "Gemma 4 finds what Llama missed: multi-mechanism HD pathology",
             "fallback_headline": "Neurodegeneration results from a complex pathogenic network: protein misfolding, mitochondrial dysfunction, neuroinflammation, metabolic dysregulation, and gut dysbiosis.",
         },
         {
@@ -385,7 +389,8 @@ def build_experiments_html():
             "model": "gemma4:latest",
             "md": ROOT / "data" / "experiment_004_somatic_cag_report.md",
             "page": "experiment-4.html",
-            "fallback_title": "Somatic CAG Expansion Drug Screen",
+            "override_title": "Somatic CAG expansion drug screen (75-paper sweep)",
+            "fallback_title": "Somatic CAG expansion drug screen (75-paper sweep)",
             "fallback_headline": "Screened 75 papers across MSH3, FAN1, PMS1, MLH1, LIG1, the MutSbeta to MutLgamma to LIG1 pathway now driving HD drug development at LoQus23, Harness, Skyhawk, and Rgenta.",
         },
         {
@@ -394,7 +399,8 @@ def build_experiments_html():
             "model": "gemma4:latest",
             "md": ROOT / "data" / "experiment_005_report.md",
             "page": None,  # experiment-5.html does not exist yet (stretch)
-            "fallback_title": "Expanded Corpus Analysis",
+            "override_title": "Expanded corpus: the two-track HD pathology model",
+            "fallback_title": "Expanded corpus: the two-track HD pathology model",
             "fallback_headline": "HD is increasingly seen as a confluence of two distinct processes: primary genetic damage to HTT, and secondary metabolic and immune failure. Copper dysregulation links them.",
         },
     ]
@@ -403,7 +409,9 @@ def build_experiments_html():
     for exp in experiments:
         try:
             parsed = _parse_experiment_report(exp["md"])
-            title = parsed.get("title") or exp["fallback_title"]
+            # override_title always wins (when present) so duplicate parsed H1s
+            # like "Experiment #N: Deep Full-Text Analysis…" don't collide.
+            title = exp.get("override_title") or parsed.get("title") or exp["fallback_title"]
             headline = parsed.get("headline") or exp["fallback_headline"]
             # If the parsed headline is just a markdown noise line, fall back.
             if headline.startswith("|") or headline.startswith("##"):
@@ -706,8 +714,8 @@ def build_live_activity(data):
     pills_html = "".join(pill_html)
 
     topline = (
-        f"Refreshed {refreshed_str}: {papers_count} papers in the latest pull, "
-        f"{trials_count} HD trials tracked, {targets_count} targets ranked."
+        f"Refreshed {refreshed_str} · {papers_count} papers · "
+        f"{trials_count} trials · {targets_count} targets"
     )
 
     section = f'''
@@ -719,9 +727,8 @@ def build_live_activity(data):
         <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
         <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">Live activity</span>
       </div>
-      <div class="text-xs text-stone-500">Pulled at build time from the JSON logs in <code class="text-[11px] text-stone-600">data/</code>.</div>
+      <div class="text-xs text-stone-500">{text(topline)}</div>
     </div>
-    <p class="text-sm md:text-base text-stone-800 leading-relaxed mb-4">{text(topline)}</p>
     <div class="-mx-1 overflow-x-auto" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
       <div class="flex gap-3 px-1 pb-2">
         {chips}
@@ -865,35 +872,9 @@ def build_page(data):
 <!-- How the Hub works — guided product tour -->
 <section id="how-it-works" class="py-16 px-4 md:px-8">
   <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-8">
+    <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Three steps. Start anywhere.</p>
-    </div>
-
-    <!-- 1 / 2 / 3 step rail -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5 mb-10">
-      <div class="rounded-2xl bg-white border border-amber-200 p-5 flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">1</div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700 mb-1">Pick a topic</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Click one of the four below.</p>
-        </div>
-      </div>
-      <div class="rounded-2xl bg-white border border-orange-200 p-5 flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shrink-0">2</div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700 mb-1">See what it means</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Read a plain-language summary.</p>
-        </div>
-      </div>
-      <div class="rounded-2xl bg-white border border-rose-200 p-5 flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-rose-400 text-white flex items-center justify-center font-bold shrink-0">3</div>
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-rose-600 mb-1">Take an action</div>
-          <p class="text-sm text-stone-700 leading-relaxed">Open a paper, an idea, or a trial. Every button is a real link.</p>
-        </div>
-      </div>
     </div>
 
     <!-- Hidden persona toggle: kept off-screen so existing renderTopic / setPersona JS keeps working.
@@ -903,7 +884,7 @@ def build_page(data):
       <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false" tabindex="-1">Patient or caregiver</button>
       <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false" tabindex="-1">Researcher</button>
     </div>
-    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Plain language, no biology background assumed. We will swap in analogies and skip the jargon.</p>
+    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);"></p>
 
     <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
