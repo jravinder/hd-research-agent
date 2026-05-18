@@ -81,33 +81,8 @@ tailwind.config = { theme: { extend: { colors: {
       </div>
     </form>
 
-    <!-- Quick-start chip rail -->
-    <div id="chip-rail" class="chip-rail flex gap-2 overflow-x-auto mt-3 pb-1 -mx-1 px-1">
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>Latest on AMT-130</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>Active HD trials</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>What is somatic CAG expansion?</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>Top drug-repurposing hypothesis</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>Compare experiment #1 and #2</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>Recent biorxiv preprints on huntingtin</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>MSH3 in HD</span>
-      </button>
-      <button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]">
-        <span>Biomarkers we track</span>
-      </button>
-    </div>
+    <!-- Quick-start chip rail (re-rendered when persona changes) -->
+    <div id="chip-rail" class="chip-rail flex gap-2 overflow-x-auto mt-3 pb-1 -mx-1 px-1"></div>
 
     <!-- Model badge — always visible so the user knows what's running -->
     <div class="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-on-surface-variant/70">
@@ -138,8 +113,9 @@ tailwind.config = { theme: { extend: { colors: {
       </div>
       <div class="flex-1 max-w-[640px]">
         <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1">HD Research Hub assistant</div>
+        <p id="greeting-lead" class="text-on-surface leading-relaxed font-medium mb-2">Curious about HD? Ask anything in plain language and I will keep the jargon to a minimum.</p>
         <p class="text-on-surface leading-relaxed">
-          Hi. Ask me anything about Huntington's Disease research. I read <strong><span id="corpus-count">1,571</span> full-text chunks</strong> from 46 PubMed papers, track <strong>30 active trials</strong>, score <strong>16 HD targets</strong>, and just indexed <strong>10 fresh biorxiv preprints</strong>. Every answer cites its sources.
+          I read <strong><span id="corpus-count">1,571</span> full-text chunks</strong> from 46 PubMed papers, track <strong>30 active trials</strong>, score <strong>16 HD targets</strong>, and just indexed <strong>10 fresh biorxiv preprints</strong>. Every answer cites its sources.
         </p>
         <p class="text-on-surface-variant mt-3 leading-relaxed text-[15px]">
           I am <strong>not a clinician</strong>. Questions about taking or changing medications, your symptoms, test results, or uploaded personal scans get politely refused and redirected to <a href="https://hdsa.org" target="_blank" class="underline text-secondary hover:no-underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" class="underline text-secondary hover:no-underline">HDBuzz</a>, <a href="https://hdyo.org" target="_blank" class="underline text-secondary hover:no-underline">HDYO</a>, and your own neurologist.
@@ -175,7 +151,84 @@ const chatInput = document.getElementById('chat-input');
 const sendBtn = document.getElementById('send-btn');
 const statusEl = document.getElementById('status');
 const corpusCountEl = document.getElementById('corpus-count');
+const chipRailEl = document.getElementById('chip-rail');
+const greetingLeadEl = document.getElementById('greeting-lead');
 let history = [];
+
+/* Persona — read from shared.js's single source of truth. Default 'learner'
+   if shared.js hasn't loaded yet (defensive). */
+function getPersona() {
+  try {
+    if (window.HDPersona && typeof window.HDPersona.get === 'function') return window.HDPersona.get();
+    var v = window.localStorage.getItem('hd-research-hub:persona');
+    return (v === 'patient' || v === 'researcher') ? v : 'learner';
+  } catch (_) { return 'learner'; }
+}
+
+const GREETING_LEAD = {
+  learner: "Curious about HD? Ask anything in plain language and I will keep the jargon to a minimum.",
+  patient: "You are not alone navigating HD. Ask about trials, support, or what the research is saying.",
+  researcher: "The corpus is yours. Ask about mechanism, programs, hypotheses, or trial logistics."
+};
+
+const CHIPS = {
+  learner: [
+    "What is Huntington's Disease?",
+    "How is it inherited?",
+    "What are the early signs?",
+    "What does CAG repeat mean in plain English?",
+    "How does AI help here?",
+    "Where can I learn more?",
+    "Why do families get tested?",
+    "Latest HD news"
+  ],
+  patient: [
+    "What HD trials are recruiting?",
+    "Where do I find support?",
+    "What is HDSA / HDBuzz / HDYO?",
+    "What is progressing fastest in HD treatment?",
+    "How do I get a genetic counselor?",
+    "What is AMT-130?",
+    "What is huntingtin lowering?",
+    "Latest HDBuzz article"
+  ],
+  researcher: [
+    "Latest on AMT-130",
+    "MSH3 in HD",
+    "Top scored drug-repurposing hypotheses",
+    "Recent biorxiv preprints on huntingtin",
+    "Somatic CAG expansion mechanism",
+    "PTC-518 / votoplam status",
+    "Compare Experiment #1 and #2",
+    "Biomarkers we track"
+  ]
+};
+
+function renderChips(persona) {
+  if (!chipRailEl) return;
+  const labels = CHIPS[persona] || CHIPS.learner;
+  chipRailEl.innerHTML = labels.map(l =>
+    `<button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
+  ).join('');
+}
+
+function renderGreeting(persona) {
+  if (greetingLeadEl) greetingLeadEl.textContent = GREETING_LEAD[persona] || GREETING_LEAD.learner;
+}
+
+function applyPersona(persona) {
+  renderChips(persona);
+  renderGreeting(persona);
+}
+
+// Initial render — runs before shared.js may have fully wired, but
+// getPersona reads localStorage directly so it works either way.
+applyPersona(getPersona());
+
+document.addEventListener('hd:persona-changed', (e) => {
+  const p = (e && e.detail && e.detail.persona) || getPersona();
+  applyPersona(p);
+});
 
 function renderSources(sources) {
   if (!sources || !sources.length) return '';
@@ -361,7 +414,7 @@ async function sendMessage(message) {
   statusEl.textContent = pendingImageB64 ? 'Reading figure' : 'Calling tools';
   addTyping();
 
-  const payload = { message, history: history.slice(-6) };
+  const payload = { message, history: history.slice(-6), persona: getPersona() };
   if (pendingImageB64) payload.image_b64 = pendingImageB64;
   const sentImage = pendingImageB64;
   clearPendingImage();
