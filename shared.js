@@ -137,150 +137,135 @@ window.HDPersona = (function() {
   return { get: get, set: set, KEY: KEY, LABELS: LABELS, SHORT: SHORT, ORDER: ORDER };
 })();
 
-/* Inject persona switcher styles once. Kept inline so the picker works
-   even if shared.css fails to load. */
+/* Inject persona-dropdown + Google-Translate styling once.
+   Both controls render as warm-amber pill triggers in the nav, with
+   matching dropdown menus below. */
 (function() {
   if (document.getElementById('hd-persona-switcher-styles')) return;
-  var css =
-    '.hd-persona-switcher{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;color:#78716c;white-space:nowrap;flex-wrap:nowrap;}' +
-    '.hd-persona-switcher .hd-persona-label{color:#78716c;font-weight:500;margin-right:2px;}' +
-    '.hd-persona-switcher .hd-persona-btn{background:transparent;border:0;padding:2px 4px;cursor:pointer;font-size:13px;font-weight:500;color:#78716c;transition:color .15s ease;line-height:1.3;border-radius:4px;}' +
-    '.hd-persona-switcher .hd-persona-btn:hover{color:#92400e;}' +
-    '.hd-persona-switcher .hd-persona-btn[aria-pressed="true"]{color:#b45309;font-weight:600;}' +
-    '.hd-persona-switcher .hd-persona-btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;}' +
-    '.hd-persona-switcher .hd-persona-sep{color:#d6d3d1;}' +
-    /* Mobile: collapse to a single chip that expands the three options inline */
-    '.hd-persona-mobile{display:none;}' +
-    '.hd-persona-mobile-trigger{display:inline-flex;align-items:center;gap:4px;background:#fbf3df;border:1px solid #f5deb3;color:#92400e;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;}' +
-    '.hd-persona-mobile-trigger:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;}' +
-    '.hd-persona-mobile-trigger .hd-persona-caret{font-size:14px;line-height:1;color:#b45309;}' +
-    '.hd-persona-mobile.is-open .hd-persona-mobile-options{display:inline-flex;}' +
-    '.hd-persona-mobile-options{display:none;gap:6px;margin-left:6px;align-items:center;}' +
-    '.hd-persona-mobile-options .hd-persona-btn{padding:2px 6px;}' +
-    '@media (max-width:767px){' +
-      '.hd-persona-switcher{display:none;}' +
-      '.hd-persona-mobile{display:inline-flex;align-items:center;}' +
-    '}';
+  var css = [
+    /* --- Persona dropdown --- */
+    '.hd-persona-dd{position:relative;display:inline-block;}',
+    '.hd-persona-trigger{display:inline-flex;align-items:center;gap:6px;background:#fef6e0;border:1px solid #f5deb3;color:#92400e;padding:6px 10px 6px 12px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease;white-space:nowrap;}',
+    '.hd-persona-trigger:hover{background:#fbecc1;border-color:#e9c97a;}',
+    '.hd-persona-trigger:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;}',
+    '.hd-persona-trigger .hd-persona-icon{font-size:14px;line-height:1;}',
+    '.hd-persona-trigger .hd-persona-caret{font-size:14px;line-height:1;color:#b45309;transition:transform .15s ease;}',
+    '.hd-persona-dd.is-open .hd-persona-trigger .hd-persona-caret{transform:rotate(180deg);}',
+    '.hd-persona-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:#fff;border:1px solid #f5deb3;border-radius:14px;box-shadow:0 12px 36px rgba(146,64,14,0.14);padding:6px;z-index:60;display:none;}',
+    '.hd-persona-dd.is-open .hd-persona-menu{display:block;}',
+    '.hd-persona-option{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;color:#44403c;cursor:pointer;text-align:left;transition:background .12s ease,color .12s ease;}',
+    '.hd-persona-option:hover{background:#fef3c7;color:#92400e;}',
+    '.hd-persona-option:focus-visible{outline:2px solid #f59e0b;outline-offset:0;}',
+    '.hd-persona-option[aria-selected="true"]{color:#b45309;font-weight:700;}',
+    '.hd-persona-option .hd-persona-check{margin-left:auto;color:#b45309;font-size:18px;line-height:1;opacity:0;}',
+    '.hd-persona-option[aria-selected="true"] .hd-persona-check{opacity:1;}',
+    '.hd-persona-option .hd-persona-opt-icon{font-size:18px;line-height:1;}',
+    /* --- Google Translate select polish --- */
+    '#google_translate_element .goog-te-combo{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-color:#fef6e0;background-image:url("data:image/svg+xml;utf8,<svg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'12\\\' height=\\\'8\\\' viewBox=\\\'0 0 12 8\\\'><path fill=\\\'%23b45309\\\' d=\\\'M6 8 0 0h12L6 8z\\\'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:9px 6px;border:1px solid #f5deb3 !important;border-radius:999px !important;padding:6px 26px 6px 12px !important;font-size:13px !important;font-weight:600 !important;color:#92400e !important;cursor:pointer;line-height:1;transition:background-color .15s ease,border-color .15s ease;}',
+    '#google_translate_element .goog-te-combo:hover{background-color:#fbecc1;border-color:#e9c97a !important;}',
+    '#google_translate_element .goog-te-combo:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;}',
+  ].join('');
   var style = document.createElement('style');
   style.id = 'hd-persona-switcher-styles';
   style.textContent = css;
   document.head.appendChild(style);
 })();
 
-/* Build the persona switcher node (used by the injected nav). */
+/* Build the persona switcher as a single dropdown. Same trigger/menu pattern
+   at every viewport (desktop and mobile both get the dropdown — simpler than
+   the previous inline-vs-collapsed split). */
 function _hdBuildPersonaSwitcher() {
-  var wrap = document.createElement('div');
-  wrap.className = 'hd-persona-switcher-wrap flex items-center';
-
-  // Desktop / tablet: full inline switcher.
-  var desk = document.createElement('div');
-  desk.className = 'hd-persona-switcher';
-  desk.setAttribute('role', 'group');
-  desk.setAttribute('aria-label', 'Reading level');
-  desk.innerHTML = '';  // No prefix — the three buttons read as a toggle on their own
+  var ICONS = { learner: '🌱', patient: '💙', researcher: '🔬' };
   var order = window.HDPersona.ORDER;
-  for (var i = 0; i < order.length; i++) {
-    var p = order[i];
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'hd-persona-btn';
-    btn.setAttribute('data-persona', p);
-    btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = window.HDPersona.SHORT[p];
-    desk.appendChild(btn);
-    if (i < order.length - 1) {
-      var sep = document.createElement('span');
-      sep.className = 'hd-persona-sep';
-      sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '·';
-      desk.appendChild(sep);
-    }
-  }
 
-  // Mobile: collapsed trigger that expands inline.
-  var mob = document.createElement('div');
-  mob.className = 'hd-persona-mobile';
-  mob.setAttribute('role', 'group');
-  mob.setAttribute('aria-label', 'Reading level');
+  var wrap = document.createElement('div');
+  wrap.className = 'hd-persona-dd';
+
+  // Trigger
   var trigger = document.createElement('button');
   trigger.type = 'button';
-  trigger.className = 'hd-persona-mobile-trigger';
+  trigger.className = 'hd-persona-trigger';
+  trigger.setAttribute('aria-haspopup', 'listbox');
   trigger.setAttribute('aria-expanded', 'false');
-  trigger.setAttribute('aria-label', 'Change reading level');
-  trigger.innerHTML = '<span class="material-symbols-outlined" style="font-size:14px;line-height:1;" translate="no">menu_book</span><span class="hd-persona-mobile-current">Learner</span><span class="hd-persona-caret" aria-hidden="true">▾</span>';
-  var opts = document.createElement('span');
-  opts.className = 'hd-persona-mobile-options';
-  for (var j = 0; j < order.length; j++) {
-    var p2 = order[j];
-    var b2 = document.createElement('button');
-    b2.type = 'button';
-    b2.className = 'hd-persona-btn';
-    b2.setAttribute('data-persona', p2);
-    b2.setAttribute('aria-pressed', 'false');
-    b2.textContent = window.HDPersona.SHORT[p2];
-    opts.appendChild(b2);
-  }
-  mob.appendChild(trigger);
-  mob.appendChild(opts);
+  trigger.setAttribute('aria-label', 'Reading level');
+  trigger.innerHTML =
+    '<span class="hd-persona-icon" translate="no">📖</span>' +
+    '<span class="hd-persona-current">Learner</span>' +
+    '<span class="hd-persona-caret" aria-hidden="true">▾</span>';
+  wrap.appendChild(trigger);
 
-  trigger.addEventListener('click', function() {
-    var open = mob.classList.toggle('is-open');
-    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  // Menu
+  var menu = document.createElement('div');
+  menu.className = 'hd-persona-menu';
+  menu.setAttribute('role', 'listbox');
+  for (var i = 0; i < order.length; i++) {
+    var p = order[i];
+    var opt = document.createElement('button');
+    opt.type = 'button';
+    opt.className = 'hd-persona-option';
+    opt.setAttribute('role', 'option');
+    opt.setAttribute('data-persona', p);
+    opt.setAttribute('aria-selected', 'false');
+    opt.innerHTML =
+      '<span class="hd-persona-opt-icon" translate="no">' + ICONS[p] + '</span>' +
+      '<span>' + window.HDPersona.LABELS[p] + '</span>' +
+      '<span class="hd-persona-check material-symbols-outlined" translate="no">check</span>';
+    menu.appendChild(opt);
+  }
+  wrap.appendChild(menu);
+
+  function isOpen() { return wrap.classList.contains('is-open'); }
+  function openMenu() {
+    wrap.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKey);
+  }
+  function closeMenu() {
+    wrap.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', onDocClick);
+    document.removeEventListener('keydown', onDocKey);
+  }
+  function onDocClick(e) { if (!wrap.contains(e.target)) closeMenu(); }
+  function onDocKey(e) {
+    if (e.key === 'Escape') { closeMenu(); trigger.focus(); }
+  }
+
+  trigger.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (isOpen()) closeMenu(); else openMenu();
   });
 
-  wrap.appendChild(desk);
-  wrap.appendChild(mob);
-
-  function syncUI(active) {
-    var btns = wrap.querySelectorAll('.hd-persona-btn');
-    for (var k = 0; k < btns.length; k++) {
-      var isActive = btns[k].getAttribute('data-persona') === active;
-      btns[k].setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      btns[k].classList.toggle('font-semibold', isActive);
-      btns[k].classList.toggle('text-amber-700', isActive);
-      btns[k].classList.toggle('text-stone-500', !isActive);
-      btns[k].classList.toggle('hover:text-amber-700', !isActive);
-      btns[k].classList.toggle('cursor-pointer', !isActive);
-    }
-    var cur = wrap.querySelector('.hd-persona-mobile-current');
-    if (cur) cur.textContent = window.HDPersona.SHORT[active] || 'Learner';
-  }
-
-  wrap.addEventListener('click', function(e) {
+  menu.addEventListener('click', function(e) {
     var t = e.target;
-    while (t && t !== wrap && !(t.classList && t.classList.contains('hd-persona-btn'))) t = t.parentNode;
-    if (!t || t === wrap) return;
+    while (t && t !== menu && !(t.classList && t.classList.contains('hd-persona-option'))) t = t.parentNode;
+    if (!t || t === menu) return;
     var p = t.getAttribute('data-persona');
     if (!p) return;
     window.HDPersona.set(p, { source: 'nav-switcher' });
     syncUI(p);
-    // Auto-collapse mobile after pick.
-    if (mob.classList.contains('is-open')) {
-      mob.classList.remove('is-open');
-      trigger.setAttribute('aria-expanded', 'false');
+    closeMenu();
+    trigger.focus();
+  });
+
+  function syncUI(active) {
+    var opts = menu.querySelectorAll('.hd-persona-option');
+    for (var k = 0; k < opts.length; k++) {
+      var isActive = opts[k].getAttribute('data-persona') === active;
+      opts[k].setAttribute('aria-selected', isActive ? 'true' : 'false');
     }
-  });
+    var cur = wrap.querySelector('.hd-persona-current');
+    if (cur) cur.textContent = window.HDPersona.SHORT[active] || 'Learner';
+    var ic = wrap.querySelector('.hd-persona-trigger .hd-persona-icon');
+    if (ic) ic.textContent = ICONS[active] || '📖';
+  }
 
-  // Keyboard arrows: roving focus across the three buttons (desktop only;
-  // mobile is one chip + collapse).
-  desk.addEventListener('keydown', function(e) {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var btns = desk.querySelectorAll('.hd-persona-btn');
-    var idx = -1;
-    for (var k = 0; k < btns.length; k++) if (btns[k] === document.activeElement) idx = k;
-    if (idx === -1) return;
-    e.preventDefault();
-    var next = e.key === 'ArrowRight' ? (idx + 1) % btns.length : (idx - 1 + btns.length) % btns.length;
-    btns[next].focus();
-  });
-
-  // Honor any later changes to the persona (e.g. homepage topic toggle).
   document.addEventListener('hd:persona-changed', function(e) {
     var p = e && e.detail && e.detail.persona;
     if (p) syncUI(p);
   });
 
-  // Initial sync.
   syncUI(window.HDPersona.get());
 
   return wrap;
@@ -323,7 +308,7 @@ function _hdBuildPersonaSwitcher() {
         '</div>' +
       '</div>' +
       '<div class="flex items-center gap-2 md:gap-4 shrink-0">' +
-        '<div id="hd-persona-slot" class="hidden lg:block"></div>' +
+        '<div id="hd-persona-slot" class="hidden md:block"></div>' +
         '<div id="google_translate_element" class="hidden sm:block"></div>' +
         ctaHtml +
       '</div>' +

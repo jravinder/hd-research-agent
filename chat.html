@@ -91,7 +91,7 @@ tailwind.config = { theme: { extend: { colors: {
   </form>
 
   <!-- Quick-start chip rail (re-rendered when persona changes) -->
-  <div id="chip-rail" class="chip-rail flex gap-2 overflow-x-auto mt-4 pb-1 -mx-1 px-1"></div>
+  <div id="chip-rail" class="flex flex-wrap gap-2 mt-4 justify-center"></div>
 
   <!-- Fine print row — quiet model badge + tiny disclaimer -->
   <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-stone-500">
@@ -164,33 +164,33 @@ const GREETING_LEAD = {
 
 const CHIPS = {
   learner: [
-    "What is Huntington's Disease?",
+    "What is HD?",
     "How is it inherited?",
-    "What are the early signs?",
-    "What does CAG repeat mean in plain English?",
-    "How does AI help here?",
-    "Where can I learn more?",
-    "Why do families get tested?",
+    "Early signs",
+    "What is a CAG repeat?",
+    "How does AI help?",
+    "Where to learn more",
+    "Genetic testing basics",
     "Latest HD news"
   ],
   patient: [
-    "What HD trials are recruiting?",
-    "Where do I find support?",
-    "What is HDSA / HDBuzz / HDYO?",
-    "What is progressing fastest in HD treatment?",
-    "How do I get a genetic counselor?",
+    "Recruiting trials",
+    "Where to find support",
+    "Support organizations",
+    "What's progressing fastest?",
+    "Find a genetic counselor",
     "What is AMT-130?",
-    "What is huntingtin lowering?",
-    "Latest HDBuzz article"
+    "Huntingtin lowering",
+    "Latest from HDBuzz"
   ],
   researcher: [
     "Latest on AMT-130",
     "MSH3 in HD",
-    "Top scored drug-repurposing hypotheses",
-    "Recent biorxiv preprints on huntingtin",
-    "Somatic CAG expansion mechanism",
-    "PTC-518 / votoplam status",
-    "Compare Experiment #1 and #2",
+    "Top drug hypotheses",
+    "Recent preprints",
+    "Somatic CAG expansion",
+    "PTC-518 / votoplam",
+    "Compare experiments #1 and #2",
     "Biomarkers we track"
   ]
 };
@@ -199,7 +199,7 @@ function renderChips(persona) {
   if (!chipRailEl) return;
   const labels = CHIPS[persona] || CHIPS.learner;
   chipRailEl.innerHTML = labels.map(l =>
-    `<button onclick="askSuggestion(this)" class="shrink-0 px-3.5 py-2 bg-surface-low hover:bg-surface-high border border-outline-variant/30 rounded-full text-sm font-medium text-on-surface transition-all active:scale-95 min-h-[36px]"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
+    `<button onclick="askSuggestion(this)" class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-amber-200/60 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
   ).join('');
 }
 
