@@ -309,7 +309,7 @@ function _hdBuildPersonaSwitcher() {
   nav.innerHTML =
     '<div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-3">' +
       '<div class="flex items-center gap-3 md:gap-8 min-w-0">' +
-        '<a href="index.html" class="text-lg md:text-2xl font-bold tracking-tighter text-amber-700 truncate" style="text-decoration:none;">HD Research Hub</a>' +
+        '<a href="index.html" class="text-lg md:text-2xl font-bold tracking-tighter text-amber-700 shrink-0 whitespace-nowrap" style="text-decoration:none;"><span class="hidden md:inline">HD Research Hub</span><span class="md:hidden">HD Hub</span></a>' +
         '<button onclick="document.getElementById(\'mobile-nav\').classList.toggle(\'active\')" class="md:hidden p-2" aria-label="Open menu">' +
           '<span class="material-symbols-outlined">menu</span>' +
         '</button>' +
