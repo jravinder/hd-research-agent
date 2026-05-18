@@ -37,6 +37,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 os.environ["HD_LLM_BACKEND"] = "aistudio"
 
 from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
+
+# Translation routing. Default: Gemma 4 handles language end-to-end (one call,
+# no separate detect/translate-in/translate-out roundtrip — Gemma reads the
+# question in the source language and answers in the same language).
+# Set HD_USE_SARVAM=1 to re-enable the Sarvam-AI translate sandwich for
+# tail-of-distribution Indian languages where dedicated translation is
+# stronger than Gemma 4's multilingual capability.
+USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
 from src.llm import ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
 
@@ -78,7 +86,15 @@ FORMAT for research questions:
   **Limits / uncertainty** — bullets.
   **Where to look next** — pointers to specific trials, hypotheses, or sources.
 
-TONE: warm, careful, honest. A librarian helping someone navigate research, not a doctor."""
+TONE: warm, careful, honest. A librarian helping someone navigate research, not a doctor.
+
+LANGUAGE (this is your translation layer — there is no separate translator):
+- The user may write in any language. English plus 22 Indian languages are common (Hindi, Tamil, Telugu, Bengali, Marathi, Kannada, Malayalam, Gujarati, Punjabi, Urdu, Odia, Assamese, and others).
+- Detect the language they used and ANSWER IN THAT SAME LANGUAGE. Hindi in, Hindi out. Tamil in, Tamil out. English in, English out.
+- The <answer> tag, [PMID] citation format, and structural markdown headings (**Summary**, **Evidence**, **Limits**, **Where to look next**) stay the same regardless of language — translate the prose around them, not the tags or PMIDs.
+- If the user's question crosses into personal medical territory (medication changes, personal symptoms, diagnosis, test-result interpretation, uploaded personal scans), refuse + redirect IN THEIR LANGUAGE using this template, translated naturally:
+    "I am a research tool, not a doctor. For your personal health questions please contact your neurologist or HDSA (hdsa.org / 1-800-345-HDSA), HDBuzz (en.hdbuzz.net), or HDYO (hdyo.org). I'm here for the research side."
+- If unsure what language they wrote in, use English."""
 
 
 # Persona-specific style notes appended to SYSTEM_PROMPT per request.
@@ -375,17 +391,29 @@ class handler(BaseHTTPRequestHandler):
             if not user_message and image_b64:
                 user_message = "What does this figure show? Extract any quantitative findings."
 
-            # Language detection / translation
+            # Language routing.
+            #   - Default (USE_SARVAM=False): pass the message straight to Gemma 4.
+            #     Gemma reads it in the source language and answers in the same
+            #     language via the SYSTEM_PROMPT's LANGUAGE block. One HTTP call
+            #     to AI Studio, no separate translate round-trip.
+            #   - HD_USE_SARVAM=1: classic detect → translate-in → English-to-model
+            #     → translate-out. Kept available for tail-of-distribution Indian
+            #     languages where Sarvam is stronger.
             user_lang = detect_language(user_message)
-            query_for_model = user_message
-            if user_lang != "en-IN":
+            if USE_SARVAM and user_lang != "en-IN":
                 query_for_model = sarvam_translate(user_message, user_lang, "en-IN")
+            else:
+                query_for_model = user_message
 
-            # Text guardrail
-            msg_lower = query_for_model.lower()
-            if any(p in msg_lower for p in MEDICAL_ADVICE_PATTERNS):
+            # Text guardrail — pre-emptive regex catches obvious English cases.
+            # Non-English / Sarvam-translated cases also pass through this check
+            # because query_for_model is English under USE_SARVAM. For the
+            # default (Gemma-only) flow on non-English input, the system prompt
+            # itself enforces the same redirect IN the user's language.
+            check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
+            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
                 redirect = MEDICAL_REDIRECT
-                if user_lang != "en-IN":
+                if USE_SARVAM and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)
                 self._respond(200, {
                     "response": redirect,
@@ -404,7 +432,7 @@ class handler(BaseHTTPRequestHandler):
                 label = classify_uploaded_image(image_b64)
                 if label == "PERSONAL_MEDICAL":
                     redirect = IMAGE_MEDICAL_REDIRECT
-                    if user_lang != "en-IN":
+                    if USE_SARVAM and user_lang != "en-IN":
                         redirect = sarvam_translate(IMAGE_MEDICAL_REDIRECT, "en-IN", user_lang)
                     self._respond(200, {
                         "response": redirect,
@@ -418,7 +446,10 @@ class handler(BaseHTTPRequestHandler):
                     })
                     return
 
-            # Route: image present → vision call, else → agentic tool loop
+            # Route: image present → vision call, else → agentic tool loop.
+            # query_for_model is either the original (Gemma-only path) or the
+            # Sarvam-translated English (USE_SARVAM path); either way Gemma 4
+            # handles it.
             if image_b64:
                 bundle = run_vision(query_for_model, image_b64, persona=persona)
             else:
@@ -438,10 +469,15 @@ class handler(BaseHTTPRequestHandler):
                 if _li != -1:
                     response_text = response_text[:_li].rstrip()
 
-            response_lang = "en-IN"
-            if user_lang != "en-IN":
+            # Output language:
+            #   - USE_SARVAM path: model answered in English, Sarvam translates back.
+            #   - Default path: Gemma already answered in the user's language thanks
+            #     to the SYSTEM_PROMPT's LANGUAGE block. Pass through.
+            if USE_SARVAM and user_lang != "en-IN":
                 response_text = sarvam_translate(response_text, "en-IN", user_lang)
                 response_lang = user_lang
+            else:
+                response_lang = user_lang  # may be en-IN or the detected non-English code
 
             self._respond(200, {
                 "response": response_text,
