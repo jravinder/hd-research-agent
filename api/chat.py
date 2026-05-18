@@ -81,6 +81,36 @@ FORMAT for research questions:
 TONE: warm, careful, honest. A librarian helping someone navigate research, not a doctor."""
 
 
+# Persona-specific style notes appended to SYSTEM_PROMPT per request.
+PERSONA_NOTES = {
+    "learner": (
+        "Reader profile: a curious non-biologist. Define any jargon you use. "
+        "Prefer short sentences and one concrete analogy when it helps."
+    ),
+    "patient": (
+        "Reader profile: a patient or caregiver navigating HD. Warm, practical tone. "
+        "When appropriate, point them to HDSA (hdsa.org / 1-800-345-HDSA), HDBuzz, or HDYO. "
+        "Never give personal medical advice."
+    ),
+    "researcher": (
+        "Reader profile: an HD researcher. Use field-standard terminology. "
+        "Cite programs and PubMed IDs. Mechanism-level detail is welcome."
+    ),
+}
+
+
+def _persona_prompt(persona: str) -> str:
+    """Return SYSTEM_PROMPT augmented with the persona style note."""
+    note = PERSONA_NOTES.get(persona) or PERSONA_NOTES["learner"]
+    return SYSTEM_PROMPT + "\n\n" + note
+
+
+def _normalize_persona(value) -> str:
+    if isinstance(value, str) and value in PERSONA_NOTES:
+        return value
+    return "learner"
+
+
 # -------- Guardrails (text + image) --------------------------------------- #
 
 MEDICAL_ADVICE_PATTERNS = [
@@ -228,14 +258,15 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
 
 
-def run_agentic(user_question: str) -> dict:
+def run_agentic(user_question: str, persona: str = "learner") -> dict:
     """Run the Gemma 4 agentic loop. Returns dict with response, tools_used,
     sources."""
     tools_used: list[str] = []
     tool_results: list[dict] = []
+    system_prompt = _persona_prompt(persona)
 
     prompt = user_question
-    text, calls = ask_with_tools(prompt, TOOLS, system=SYSTEM_PROMPT, temperature=0.3)
+    text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3)
 
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
@@ -262,7 +293,7 @@ def run_agentic(user_question: str) -> dict:
             f"If you need to call more tools, do so. Otherwise, write the final "
             f"answer for the user, citing [PMID] when you use a paper."
         )
-        text, calls = ask_with_tools(follow_up, TOOLS, system=SYSTEM_PROMPT, temperature=0.3)
+        text, calls = ask_with_tools(follow_up, TOOLS, system=system_prompt, temperature=0.3)
 
     # After the loop ends, force a final composition turn in two cases:
     #   a) the model returned no text (only tool calls) — we need *something*
@@ -277,7 +308,7 @@ def run_agentic(user_question: str) -> dict:
               "[PMID] where applicable. Do not request additional tools — "
               "answer from the data above."
         )
-        text = ask(compose, system=SYSTEM_PROMPT, temperature=0.3)
+        text = ask(compose, system=system_prompt, temperature=0.3)
 
     text = strip_reasoning(text)
     sources = _prioritize_cited(text, _collect_sources(tool_results))
@@ -288,7 +319,7 @@ def run_agentic(user_question: str) -> dict:
     }
 
 
-def run_vision(user_question: str, image_b64: str) -> dict:
+def run_vision(user_question: str, image_b64: str, persona: str = "learner") -> dict:
     """Single vision call — used when the user uploads a research figure.
     We also fetch a small text context via search_papers to ground the answer."""
     # Quick context lookup so the figure interpretation is grounded.
@@ -307,7 +338,7 @@ def run_vision(user_question: str, image_b64: str) -> dict:
         f"numeric values (effect size, p-values, sample sizes) you can read off it. "
         f"Be honest if you cannot read a value cleanly."
     )
-    text = ask_vision(prompt, [image_b64], system=SYSTEM_PROMPT, temperature=0.3)
+    text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3)
     text = strip_reasoning(text)
 
     sources: list[dict] = []
@@ -334,6 +365,7 @@ class handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(content_length))
             user_message = (body.get("message") or "").strip()
             image_b64 = (body.get("image_b64") or "").strip()
+            persona = _normalize_persona(body.get("persona"))
 
             if not user_message and not image_b64:
                 self._respond(400, {"error": "No message or image provided"})
@@ -363,6 +395,7 @@ class handler(BaseHTTPRequestHandler):
                     "guardrail": "medical_advice_redirect",
                     "language": user_lang,
                     "language_name": SUPPORTED_LANGS.get(user_lang, "English"),
+                    "persona": persona,
                 })
                 return
 
@@ -381,14 +414,15 @@ class handler(BaseHTTPRequestHandler):
                         "guardrail": "image_medical_redirect",
                         "language": user_lang,
                         "language_name": SUPPORTED_LANGS.get(user_lang, "English"),
+                        "persona": persona,
                     })
                     return
 
             # Route: image present → vision call, else → agentic tool loop
             if image_b64:
-                bundle = run_vision(query_for_model, image_b64)
+                bundle = run_vision(query_for_model, image_b64, persona=persona)
             else:
-                bundle = run_agentic(query_for_model)
+                bundle = run_agentic(query_for_model, persona=persona)
 
             response_text = bundle["response"]
 
@@ -418,6 +452,7 @@ class handler(BaseHTTPRequestHandler):
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
                 "model": os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it"),
+                "persona": persona,
                 "_strip_version": _STRIP_VERSION,
             })
 

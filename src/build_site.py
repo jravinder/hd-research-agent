@@ -1687,6 +1687,13 @@ function storePersona(persona) {{
   try {{
     window.localStorage.setItem(PERSONA_STORAGE_KEY, persona);
   }} catch (_) {{ /* ignore */ }}
+  // Notify the rest of the app (chat.html, the shared.js nav switcher) so
+  // every page that cares about reading level can react in real time.
+  try {{
+    document.dispatchEvent(new CustomEvent('hd:persona-changed', {{
+      detail: {{ persona: persona, source: 'topic-explorer' }}
+    }}));
+  }} catch (_) {{ /* ignore */ }}
 }}
 
 let activePersona = getStoredPersona();
@@ -1776,6 +1783,16 @@ personaButtons.forEach((btn) => {{
 
 personaInlineButtons.forEach((btn) => {{
   btn.addEventListener('click', () => setPersona(btn.dataset.persona));
+}});
+
+// External persona changes (e.g. from a sibling tab, or — once we navigate
+// to a subpage and back — the shared.js nav switcher writing localStorage)
+// should re-sync the topic explorer without re-storing (to avoid loops).
+document.addEventListener('hd:persona-changed', (e) => {{
+  const p = e && e.detail && e.detail.persona;
+  if (!p || p === activePersona) return;
+  if (e.detail && e.detail.source === 'topic-explorer') return; // self-fired
+  setPersona(p, {{ persist: false }});
 }});
 
 // Initial render: honor stored persona, default topic.
