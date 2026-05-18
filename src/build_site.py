@@ -237,6 +237,213 @@ def _load_json_safe(path):
         return None
 
 
+def _parse_experiment_report(md_path):
+    """Defensively parse an experiment markdown report.
+
+    Returns a dict: { 'title', 'date', 'model', 'headline' }.
+    Falls back to a minimal stub if the file is missing or unparseable.
+    """
+    result = {"title": "", "date": "", "model": "", "headline": ""}
+    try:
+        with open(md_path) as f:
+            text_blob = f.read()
+    except Exception:
+        return result
+
+    lines = text_blob.splitlines()
+    # First H1
+    for line in lines:
+        s = line.strip()
+        if s.startswith("# ") and not s.startswith("## "):
+            result["title"] = s[2:].strip()
+            break
+
+    # Metadata: **Date:** ... and **Model:** ...
+    for line in lines[:30]:
+        low = line.lower()
+        if "*date:*" in low or "**date:**" in low:
+            result["date"] = line.split("**Date:**")[-1].split("*Date:*")[-1].strip().rstrip("*").strip()
+        if "**model:**" in low or "*model:*" in low:
+            result["model"] = line.split("**Model:**")[-1].split("*Model:*")[-1].strip().rstrip("*").strip()
+        # Experiment #1 puts date inline: "*HD Research Hub — Experiment #1 | March 27, 2026*"
+        if not result["date"] and "experiment #" in low and "|" in line:
+            part = line.split("|")[-1].strip().rstrip("*").strip()
+            if part:
+                result["date"] = part
+
+    # Headline: prefer first quotable bullet under a findings-style header.
+    headline_sections = [
+        "## Top Findings",
+        "## Key Findings",
+        "## Key Result",
+    ]
+    headline = ""
+
+    def _clean(s):
+        # Strip leading bullet/number markers and surrounding markdown emphasis.
+        s = s.lstrip("-*0123456789. ").strip()
+        # Drop markdown bold/italic markers without losing inner text.
+        for marker in ("**", "__", "`"):
+            s = s.replace(marker, "")
+        # Collapse inline math/escaped LaTeX leftovers.
+        s = s.replace("$\\text{", "").replace("}$", "")
+        # Strip leading "Foo:" callouts ("Two-Track Pathology Model: ...")
+        if ":" in s and len(s.split(":", 1)[0]) < 60 and not s.startswith("http"):
+            head, rest = s.split(":", 1)
+            if rest.strip():
+                s = (head + ": " + rest.strip()).strip()
+        return s.strip()
+
+    def _is_quotable(s):
+        if not s:
+            return False
+        if s.startswith("|") or s.startswith("#") or s.startswith("$"):
+            return False
+        # Reject "X out of Y papers were successfully analyzed" meta lines.
+        meta_signals = (
+            "papers were successfully",
+            "out of ", "papers analyzed", "papers read",
+            "total characters", "total sections",
+        )
+        low = s.lower()
+        if any(sig in low for sig in meta_signals):
+            return False
+        return True
+
+    for header in headline_sections:
+        idx = text_blob.find(header)
+        if idx < 0:
+            continue
+        rest = text_blob[idx + len(header):]
+        next_h = rest.find("\n## ")
+        section = rest[:next_h] if next_h > 0 else rest
+        for raw in section.splitlines():
+            cleaned = _clean(raw)
+            if _is_quotable(cleaned):
+                headline = cleaned
+                break
+        if headline:
+            break
+
+    # Cap length so cards stay tidy
+    if headline and len(headline) > 260:
+        headline = headline[:257].rstrip() + "..."
+    result["headline"] = headline
+    return result
+
+
+def build_experiments_html():
+    """Build the 'Experiments we've shipped' section markup.
+
+    Reads the six experiment_*_report.md files at build time, extracts a
+    headline finding from each, and renders 6 warm cream cards. Pages that
+    don't have a dedicated HTML writeup fall back to the raw markdown on
+    GitHub. Never crashes the build — defensive on every parse.
+    """
+    GH_RAW = "https://github.com/jravinder/hd-research-agent/blob/main"
+
+    experiments = [
+        {
+            "id": "EXP-001",
+            "date_display": "Mar 27, 2026",
+            "model": "llama3.1:8b",
+            "md": ROOT / "data" / "experiment_001_report.md",
+            "page": "experiment-1.html",
+            "fallback_title": "What Can an LLM Learn from 22 HD Research Papers Overnight?",
+            "fallback_headline": "Post-translational modifications of huntingtin (phosphorylation, SUMOylation, O-GlcNAcylation) are getting significant research attention as potential drug targets.",
+        },
+        {
+            "id": "EXP-002",
+            "date_display": "Mar 30, 2026",
+            "model": "llama3.1:8b",
+            "md": ROOT / "data" / "experiment_002_report.md",
+            "page": "experiment-2.html",
+            "fallback_title": "Deep Full-Text Analysis of HD Research Papers",
+            "fallback_headline": "The K845N variant of LIG1 confers enhanced substrate discrimination and increased repair fidelity, suppressing somatic CAG expansion in mice.",
+        },
+        {
+            "id": "EXP-003",
+            "date_display": "Apr 02, 2026",
+            "model": "qwen3.5:27b",
+            "md": ROOT / "data" / "experiment_003_report.md",
+            "page": "experiment-3.html",
+            "fallback_title": "Same 16 papers, bigger model: qwen3.5 vs llama3.1",
+            "fallback_headline": "A model-comparison run: re-analyzed the Experiment #2 corpus with qwen3.5:27b. Writeup available with the raw results and reproducibility notes.",
+        },
+        {
+            "id": "EXP-003-GEMMA",
+            "date_display": "Apr 02, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_003_gemma4_report.md",
+            "page": None,  # no dedicated HTML page → falls back to GitHub
+            "fallback_title": "Re-running Experiment #3 with Gemma 4",
+            "fallback_headline": "Neurodegeneration results from a complex pathogenic network: protein misfolding, mitochondrial dysfunction, neuroinflammation, metabolic dysregulation, and gut dysbiosis.",
+        },
+        {
+            "id": "EXP-004",
+            "date_display": "Apr 07, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_004_somatic_cag_report.md",
+            "page": "experiment-4.html",
+            "fallback_title": "Somatic CAG Expansion Drug Screen",
+            "fallback_headline": "Screened 75 papers across MSH3, FAN1, PMS1, MLH1, LIG1, the MutSbeta to MutLgamma to LIG1 pathway now driving HD drug development at LoQus23, Harness, Skyhawk, and Rgenta.",
+        },
+        {
+            "id": "EXP-005",
+            "date_display": "Apr 19, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_005_report.md",
+            "page": None,  # experiment-5.html does not exist yet (stretch)
+            "fallback_title": "Expanded Corpus Analysis",
+            "fallback_headline": "HD is increasingly seen as a confluence of two distinct processes: primary genetic damage to HTT, and secondary metabolic and immune failure. Copper dysregulation links them.",
+        },
+    ]
+
+    cards = []
+    for exp in experiments:
+        try:
+            parsed = _parse_experiment_report(exp["md"])
+            title = parsed.get("title") or exp["fallback_title"]
+            headline = parsed.get("headline") or exp["fallback_headline"]
+            # If the parsed headline is just a markdown noise line, fall back.
+            if headline.startswith("|") or headline.startswith("##"):
+                headline = exp["fallback_headline"]
+        except Exception:
+            title = exp["fallback_title"]
+            headline = exp["fallback_headline"]
+
+        # Decide link: prefer dedicated HTML page; else GitHub raw markdown.
+        if exp["page"] and (ROOT / exp["page"]).exists():
+            href = exp["page"]
+            link_target = ""
+            link_rel = ""
+            link_label = "Read the writeup"
+            link_icon = "arrow_forward"
+        else:
+            href = f"{GH_RAW}/data/{exp['md'].name}"
+            link_target = ' target="_blank"'
+            link_rel = ' rel="noopener noreferrer"'
+            link_label = "Read on GitHub"
+            link_icon = "open_in_new"
+
+        cards.append(
+            f'''      <a href="{escape(href)}"{link_target}{link_rel} class="block bg-amber-50/50 border border-amber-200/50 rounded-2xl p-5 hover:shadow-md hover:-translate-y-0.5 hover:border-amber-300 transition-all">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">{escape(exp["id"])}</span>
+          <span class="text-xs text-stone-500 font-medium">{escape(exp["date_display"])}</span>
+        </div>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">{escape(title)}</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mb-4">{escape(headline)}</p>
+        <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
+          <span class="text-xs text-stone-600">Model: {escape(exp["model"])}</span>
+          <span class="text-amber-700 text-xs font-semibold inline-flex items-center gap-1">{link_label} <span class="material-symbols-outlined text-sm">{link_icon}</span></span>
+        </div>
+      </a>'''
+        )
+
+    return "\n\n".join(cards)
+
+
 def build_live_activity(data):
     """Build the 'Live activity' section: top-line, event cards, status pills.
 
@@ -307,7 +514,29 @@ def build_live_activity(data):
                 "target_tracker",
             ))
 
-    # 2) Hypothesis refiner
+    # 2a) Preprint scout (biorxiv + medrxiv)
+    preprints_data = _load_json_safe(data_dir / "preprints.json") or {}
+    pp_last_run = preprints_data.get("last_run")
+    pp_total = preprints_data.get("total_preprints", 0)
+    if pp_last_run and pp_total:
+        try:
+            pp_dt = datetime.fromisoformat(str(pp_last_run).replace("Z", ""))
+        except Exception:
+            pp_dt = datetime.fromtimestamp((data_dir / "preprints.json").stat().st_mtime)
+        # Count per server for the chip text
+        by_server = {}
+        for p in (preprints_data.get("preprints") or {}).values():
+            srv = p.get("server", "?")
+            by_server[srv] = by_server.get(srv, 0) + 1
+        servers_str = " + ".join(by_server.keys()) if by_server else "biorxiv + medrxiv"
+        events.append((
+            pp_dt,
+            "draft",
+            f"Preprint scout indexed {pp_total} HD preprints from {servers_str}",
+            "preprint_scout",
+        ))
+
+    # 2b) Hypothesis refiner
     hypotheses_tracker = _load_json_safe(data_dir / "hypotheses_tracker.json") or {}
     hyp_last_run = hypotheses_tracker.get("last_run")
     hyp_list = hypotheses_tracker.get("hypotheses", []) or []
@@ -817,6 +1046,20 @@ def build_page(data):
         <a href="research.html" class="text-green-700 text-sm font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">See the latest refresh <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- Experiments we've shipped — five honest writeups, reproducible runs -->
+<section id="experiments" class="py-16 px-4 md:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Five experiments. Honest writeups. Reproducible.</h2>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Each one asks one question, runs Gemma 4 or its predecessors over real PubMed papers, and ships the result, including what didn't work.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+{build_experiments_html()}
     </div>
   </div>
 </section>
