@@ -1,5 +1,46 @@
 /* HD Research Studio — shared across all pages */
 
+/* Stop Google Translate from translating Material Symbols icon names
+   ("add_photo_alternate" -> "Optional Add Photo" etc). When the icon font
+   hasn't painted, the raw string is visible to Google Translate; even after
+   the font paints, Translate may still re-tag the element. Three-layer
+   defense: shield the static DOM now, shield again after DOMContentLoaded
+   for late nodes, and watch with MutationObserver for runtime additions
+   (chat messages, injected nav, async cards). */
+(function() {
+  function shieldIcons(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var els = scope.querySelectorAll('.material-symbols-outlined');
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].hasAttribute('translate')) els[i].setAttribute('translate', 'no');
+      els[i].classList.add('notranslate');
+    }
+  }
+  shieldIcons();
+
+  function startObserver() {
+    if (typeof MutationObserver === 'undefined' || !document.body) return;
+    var observer = new MutationObserver(function(mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var added = mutations[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType === 1) shieldIcons(added[j]);
+        }
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      shieldIcons();
+      startObserver();
+    });
+  } else {
+    startObserver();
+  }
+})();
+
 /* Hide page chrome when loaded inside workspace iframe */
 (function() {
   if (window.self !== window.top) {
