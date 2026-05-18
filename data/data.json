@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-05-17T09:41:56.132414",
+  "last_updated": "2026-05-18T11:47:43.039268",
   "papers": [
     {
       "pmid": "42035261",
@@ -56,6 +56,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42048072/"
     },
     {
+      "pmid": "42031349",
+      "title": "Propagation of gut-injected AAV2/1-Htt171-82Q to the brain induces Huntington's disease-like pathology.",
+      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder that leads to thbe production of pathogenic mutant huntingtin (mHtt) protein and is characterized by motor and psychiatric symptoms. While HD has classically been studied as a brain-centered condition, emerging research indicates that the gut-brain axis may play a role in disease initiation and progression. However, direct experimental evidence demonstrating a peripheral-to-central route for mHtt propagation remains limited an",
+      "journal": "Neurobiology of disease",
+      "pub_date": "2026 Jun",
+      "authors": "Islam J, Kc E, Chaudhary PK",
+      "keywords": [
+        "Gut-brain axis",
+        "Gut-to-brain propagation",
+        "Huntington's disease",
+        "Mutant huntingtin",
+        "Vagus nerve"
+      ],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42031349/"
+    },
+    {
       "pmid": "42007924",
       "title": "Towards AI-driven prediction of HTT CAG size in super-expanded human spiny projection neurons from Huntington disease donors.",
       "abstract": "Somatic instability (SI) of the CAG tract in HTT is a major driver of neurodegeneration of Spiny Projection Neurons (SPNs), the primary neuronal subtype affected in Huntington's disease (HD). SPNs can accumulate hundreds of CAG repeats during a patient's lifetime, and once the expansion exceeds \u223c150 CAGs, they acquire distinct, cell-autonomous transcriptional alterations that ultimately contribute to degeneration. Here, we developed the \"HD-Phase-Model\", a mathematical framework designed to iden",
@@ -71,23 +88,6 @@
       ],
       "hd_relevance_score": 21,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42007924/"
-    },
-    {
-      "pmid": "42031349",
-      "title": "Propagation of gut-injected AAV2/1-Htt171-82Q to the brain induces Huntington's disease-like pathology.",
-      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder that leads to thbe production of pathogenic mutant huntingtin (mHtt) protein and is characterized by motor and psychiatric symptoms. While HD has classically been studied as a brain-centered condition, emerging research indicates that the gut-brain axis may play a role in disease initiation and progression. However, direct experimental evidence demonstrating a peripheral-to-central route for mHtt propagation remains limited an",
-      "journal": "Neurobiology of disease",
-      "pub_date": "2026 Apr",
-      "authors": "Islam J, Kc E, Chaudhary PK",
-      "keywords": [
-        "Gut-brain axis",
-        "Gut-to-brain propagation",
-        "Huntington's disease",
-        "Mutant huntingtin",
-        "Vagus nerve"
-      ],
-      "hd_relevance_score": 21,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42031349/"
     },
     {
       "pmid": "42091595",
@@ -288,37 +288,38 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42030987/"
     },
     {
-      "pmid": "41997719",
-      "title": "Relapsing-remitting multiple sclerosis in a patient with Huntington's disease.",
-      "abstract": "A woman in her 50s with genetically confirmed Huntington's disease presented with right-sided arm sensory symptoms that evolved over days and persisted for at least 1\u2009month. Neurological examination revealed mild right arm hypoesthesia and mild generalised choreiform movements. Brain MRI demonstrated multiple supratentorial and infratentorial lesions suggestive of demyelination, along with a short-segment, contrast-enhancing cervical spinal cord lesion. Cerebrospinal fluid analysis revealed type",
-      "journal": "BMJ case reports",
-      "pub_date": "2026 Apr",
-      "authors": "Appiani FE, Ruiz Miyares FJ, Miraval Marquez FK",
+      "pmid": "42070762",
+      "title": "Agmatine interaction with imidazoline receptor inhibits manifestation of depression-like behavior in 3-Nitropropionic acid-induced Huntington's disease-like phenotype in rats.",
+      "abstract": "Huntington's disease (HD)-associated depression is a prevalent psychiatric symptom affecting between one-third and over two-thirds of patients, significantly impacting their quality of life. Agmatine, a biogenic amine produced by the decarboxylation of L-arginine, has recently garnered attention for its antidepressant-like effects by modulating imidazoline receptors in neurodegenerative and mood disorders. This study aimed to investigate the effect of agmatine in attenuating depression-like beha",
+      "journal": "European journal of pharmacology",
+      "pub_date": "2026 May",
+      "authors": "Katariya R, Jari S, Dhaigude P",
       "keywords": [
-        "Genetic screening / counselling",
-        "Movement disorders (other than Parkinsons)",
-        "Multiple sclerosis",
-        "Neuroimaging",
-        "Spinal cord"
+        "3-Nitropropionic acid",
+        "Agmatine",
+        "Depression-like behavior",
+        "Huntington's disease",
+        "Imidazoline receptors"
       ],
       "hd_relevance_score": 11,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41997719/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42070762/"
     },
     {
-      "pmid": "41796789",
-      "title": "Effects of different exercise modalities on four major neurodegenerative diseases and their molecular mechanisms.",
-      "abstract": "Neurodegenerative diseases are marked by progressive neuronal damage and currently lack a cure. Recently, exercise has emerged as a promising non-pharmacological approach to potentially slow disease progression and enhance cognitive function. This narrative review summarizes the effects of various exercise modalities-including aerobic exercise, resistance training, and balance training-on four major neurodegenerative diseases (Alzheimer's disease, Parkinson's disease, Huntington's disease, and s",
-      "journal": "Neuroscience",
-      "pub_date": "2026 May",
-      "authors": "Wang S, Wei Y, Li Y",
+      "pmid": "42044699",
+      "title": "The human olfactory bulb in Huntington's disease: sex-specific differences in volume and gliosis.",
+      "abstract": "Huntington's disease is a multisystemic neurodegenerative disorder for which increasing evidence suggests early involvement of brain regions beyond the primarily affected motor areas of the brain, such as the olfactory bulb, which is affected by multiple neurodegenerative diseases. However, the involvement of the olfactory bulb in Huntington's disease and the possible effects of sex on olfactory bulb characteristics in Huntington's disease patients remain poorly understood. In this study, volume",
+      "journal": "Neurobiology of disease",
+      "pub_date": "2026 Jun",
+      "authors": "Flores-Thomas AP, Retamosa-Sanchez E, Alonso-Gomez A",
       "keywords": [
-        "Aerobic exercise",
-        "Cognitive function",
-        "Neurodegenerative diseases",
-        "Resistance training"
+        "Astroglia",
+        "Microglia",
+        "Olfaction",
+        "Stereology",
+        "Vonsattel grades"
       ],
-      "hd_relevance_score": 10,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41796789/"
+      "hd_relevance_score": 11,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42044699/"
     }
   ],
   "trials": [
