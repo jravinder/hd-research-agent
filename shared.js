@@ -177,7 +177,7 @@ function _hdBuildPersonaSwitcher() {
   desk.className = 'hd-persona-switcher';
   desk.setAttribute('role', 'group');
   desk.setAttribute('aria-label', 'Reading level');
-  desk.innerHTML = '<span class="hd-persona-label">Read as:</span>';
+  desk.innerHTML = '';  // No prefix — the three buttons read as a toggle on their own
   var order = window.HDPersona.ORDER;
   for (var i = 0; i < order.length; i++) {
     var p = order[i];
@@ -313,13 +313,13 @@ function _hdBuildPersonaSwitcher() {
         '<button onclick="document.getElementById(\'mobile-nav\').classList.toggle(\'active\')" class="md:hidden p-2" aria-label="Open menu">' +
           '<span class="material-symbols-outlined">menu</span>' +
         '</button>' +
-        '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">' +
+        '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium whitespace-nowrap">' +
           '<a href="index.html#how-it-works" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>' +
-          '<a href="index.html#pillars" class="text-stone-800 hover:text-amber-700 transition-colors">How It Helps</a>' +
+          '<a href="index.html#pillars" class="text-stone-800 hover:text-amber-700 transition-colors hidden lg:inline">How It Helps</a>' +
           '<a href="index.html#trials" class="text-stone-800 hover:text-amber-700 transition-colors">Trials</a>' +
           '<a href="index.html#ideas" class="text-stone-800 hover:text-amber-700 transition-colors">Ideas</a>' +
-          '<a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors">Our Work</a>' +
-          '<a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors">About</a>' +
+          '<a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors hidden lg:inline">Our Work</a>' +
+          '<a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors hidden xl:inline">About</a>' +
         '</div>' +
       '</div>' +
       '<div class="flex items-center gap-2 md:gap-4 shrink-0">' +
