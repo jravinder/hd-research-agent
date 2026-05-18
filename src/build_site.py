@@ -651,20 +651,105 @@ def build_live_activity(data):
         if len(deduped) >= 7:
             break
 
-    # Build chip HTML
+    # Build chip HTML — agent name up top in mono, action below
     chip_html = []
     for dt, icon, title, agent in deduped:
         rel = _relative_time(dt)
         chip_html.append(f'''
-        <article class="snap-start shrink-0 w-[260px] md:w-[280px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3 flex flex-col gap-1.5">
+        <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
-            <span class="material-symbols-outlined text-[18px]">{text(icon)}</span>
-            <span class="text-[10px] font-bold uppercase tracking-[0.18em]">{text(agent)}</span>
+            <span class="material-symbols-outlined text-[20px]">{text(icon)}</span>
+            <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">{text(agent)}</span>
           </div>
-          <div class="text-sm font-semibold text-stone-900 leading-snug">{text(title)}</div>
+          <div class="text-[15px] font-semibold text-stone-900 leading-snug">{text(title)}</div>
           <div class="text-xs text-stone-500">{text(rel)}</div>
         </article>''')
     chips = "".join(chip_html) or '<div class="text-sm text-stone-500 px-2">No recent activity recorded.</div>'
+
+    # Synthesis block — "What the agents pulled this week"
+    synthesis_lines = []
+    # Papers (PubMed) — most recent from corpus.json
+    try:
+        corpus = _load_json_safe(data_dir / "corpus.json") or {}
+        cpapers = corpus.get("papers") or {}
+        if isinstance(cpapers, dict):
+            citems = list(cpapers.values())
+        else:
+            citems = list(cpapers)
+        citems.sort(key=lambda p: (p.get("discovered") or p.get("date") or ""), reverse=True)
+        if citems:
+            top = citems[0]
+            pmid = str(top.get("pmid") or "").strip()
+            ptitle = (top.get("title") or "").strip()
+            purl = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "https://pubmed.ncbi.nlm.nih.gov"
+            if ptitle:
+                synthesis_lines.append(("Papers (PubMed)", "menu_book", ptitle, "paper_scout", purl))
+    except Exception:
+        pass
+
+    # Preprints (biorxiv + medrxiv) — most recent from preprints.json
+    try:
+        pp = _load_json_safe(data_dir / "preprints.json") or {}
+        ppd = pp.get("preprints") or {}
+        if isinstance(ppd, dict):
+            ppitems = list(ppd.values())
+        else:
+            ppitems = list(ppd)
+        ppitems.sort(key=lambda p: (p.get("ingested_at") or p.get("posted_date") or ""), reverse=True)
+        if ppitems:
+            top = ppitems[0]
+            ttitle = (top.get("title") or "").strip()
+            doi = (top.get("doi") or "").strip()
+            url = (top.get("url") or "").strip()
+            if not url and doi:
+                url = f"https://doi.org/{doi}"
+            if not url:
+                url = "https://www.biorxiv.org"
+            if ttitle:
+                synthesis_lines.append(("Preprints (biorxiv + medrxiv)", "draft", ttitle, "preprint_scout", url))
+    except Exception:
+        pass
+
+    # HD news (HDBuzz) — most recent from data.json.hdbuzz
+    try:
+        hdbuzz_items = data.get("hdbuzz") or []
+        hdbuzz_sorted = sorted(
+            hdbuzz_items,
+            key=lambda x: (x.get("pub_date") or x.get("date") or x.get("published") or ""),
+            reverse=True,
+        )
+        if hdbuzz_sorted:
+            top = hdbuzz_sorted[0]
+            ttitle = (top.get("title") or "").strip()
+            url = (top.get("link") or top.get("url") or "https://en.hdbuzz.net").strip()
+            if ttitle:
+                synthesis_lines.append(("HD news (HDBuzz)", "newspaper", ttitle, "data_fetcher", url))
+    except Exception:
+        pass
+
+    if synthesis_lines:
+        rows_html = []
+        for label, icon, title, agent, url in synthesis_lines:
+            rows_html.append(f'''
+        <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 py-2.5">
+          <div class="flex items-center gap-1.5 sm:w-[200px] shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-amber-700">{text(icon)}</span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">{text(label)}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <a href="{text(url)}" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">{text(title)}</a>
+            <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via {text(agent)}</span>
+          </div>
+        </li>''')
+        synthesis_html = f'''
+    <div class="mt-5 pt-4 border-t border-amber-200/60">
+      <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-2">What the agents pulled this week</div>
+      <ul class="divide-y divide-amber-200/40">
+        {"".join(rows_html)}
+      </ul>
+    </div>'''
+    else:
+        synthesis_html = ""
 
     # Status pills
     # Daily refresh: green if data.json refreshed within last 36h
@@ -719,13 +804,13 @@ def build_live_activity(data):
     )
 
     section = f'''
-<!-- Live activity — real signals from the autonomous pipeline -->
+<!-- Autonomous research agents — real signals from the swarm -->
 <section id="live-activity" class="px-4 md:px-6 mt-6">
   <div class="max-w-6xl mx-auto rounded-2xl border border-amber-200/70 bg-[#fffbf0] px-5 md:px-7 py-5 md:py-6">
     <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">Live activity</span>
+        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">Autonomous research agents</span>
       </div>
       <div class="text-xs text-stone-500">{text(topline)}</div>
     </div>
@@ -733,7 +818,7 @@ def build_live_activity(data):
       <div class="flex gap-3 px-1 pb-2">
         {chips}
       </div>
-    </div>
+    </div>{synthesis_html}
     <div class="mt-4 pt-3 border-t border-amber-200/60 flex flex-wrap gap-2 items-center">
       {pills_html}
     </div>
@@ -822,147 +907,53 @@ def build_page(data):
 
 <!-- Nav -->
 <nav class="bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm">
-  <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
-    <div class="flex items-center gap-4 md:gap-8">
-      <span class="text-2xl font-bold tracking-tighter text-amber-700">HD Research Hub</span>
-      <button onclick="document.getElementById('mobile-nav').classList.toggle('active')" class="md:hidden p-2">
+  <div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-2">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <span class="text-xl md:text-2xl font-bold tracking-tighter text-amber-700 truncate">HD Research Hub</span>
+      <button onclick="document.getElementById('mobile-nav').classList.toggle('active')" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-label="Open menu">
         <span class="material-symbols-outlined">menu</span>
       </button>
       <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
-        <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>
-        <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors">Trials</a>
-        <a href="#ideas" class="text-stone-800 hover:text-amber-700 transition-colors">Ideas</a>
-        <a href="#resources" class="text-stone-800 hover:text-amber-700 transition-colors">Resources</a>
-        <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors">Our Work</a>
-        <a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors">About</a>
+        <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
+        <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
+        <a href="#ideas" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Ideas</a>
+        <a href="#resources" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Resources</a>
+        <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Our Work</a>
+        <a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">About</a>
       </div>
     </div>
-    <div class="flex items-center gap-4">
-      <div id="google_translate_element"></div>
-      <a href="chat.html" class="bg-amber-500 text-white px-5 py-2 rounded-lg font-semibold text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95">Ask HD Research</a>
+    <div class="flex items-center gap-2 md:gap-4 shrink-0">
+      <div id="google_translate_element" class="hidden sm:block"></div>
+      <a href="chat.html" class="bg-amber-500 text-white px-3 md:px-5 py-2.5 rounded-lg font-semibold text-xs md:text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95 whitespace-nowrap">Ask HD Research</a>
     </div>
   </div>
 </nav>
 
 <!-- Hero — Sunrise Hope, helping-people first -->
-<section class="relative rounded-xl overflow-hidden min-h-[600px] md:min-h-[620px] flex items-center justify-center text-center p-8 md:p-12 mx-4 md:mx-6 mt-6">
+<section class="relative rounded-xl overflow-hidden min-h-[520px] md:min-h-[620px] flex items-center justify-center text-center p-6 md:p-12 mx-3 md:mx-6 mt-6">
   <div class="absolute inset-0 z-0">
     <img class="w-full h-full object-cover" alt="Mountain peaks at sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEYiOi0pH5LZMmy4KRxZQNonDjeLvrSzXozMeypp9TCRTCXrUapIE0udef6db-3imY_EdeTF7JDrBTgTMbqliVA1JlD1QGTK9AdmAPgkqb6VIa9zkLXJd8NQ9FX4RuNPApn9hWcN7GYMU0tacM2S0zNnRob-j1wxkEQmhqRjj6oJv3e32mpsppjqqzgMJqjxFOnZauLMK_YQMJiJhz7kVvkAROwL-_qVnTzT5i1tPWLpdsN2Hyp9bdMfak2U5fLU1Hf1rJE2o880s"/>
     <div class="absolute inset-0 bg-gradient-to-br from-amber-500/30 via-amber-900/20 to-rose-500/20 mix-blend-multiply"></div>
     <div class="absolute inset-0 bg-black/15"></div>
   </div>
-  <div class="relative z-10 space-y-8 max-w-3xl">
-    <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm">
+  <div class="relative z-10 space-y-6 md:space-y-8 max-w-3xl">
+    <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm">
       A welcoming home for HD research
     </div>
-    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.15]">
+    <h1 class="text-[2rem] sm:text-4xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.15]">
       Helping people make sense of Huntington's disease.
     </h1>
-    <p class="text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
+    <p class="text-sm sm:text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
       An open AI research home for people touched by Huntington's. Patients, families, caregivers, researchers, chat with the actual papers, in your language.
     </p>
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="chat.html" class="bg-amber-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
-      <a href="#how-it-works" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">See how the Hub works</a>
+    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 sm:gap-4">
+      <a href="chat.html" class="bg-amber-500 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
+      <a href="#how-it-works" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-white/20 transition-all">See how the Hub works</a>
     </div>
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
 {live_activity_html}
-<!-- How the Hub works — guided product tour -->
-<section id="how-it-works" class="py-16 px-4 md:px-8">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
-    </div>
-
-    <!-- Hidden persona toggle: kept off-screen so existing renderTopic / setPersona JS keeps working.
-         The visible control is the inline ".persona-inline" line under each topic's WHAT IT IS block. -->
-    <div id="persona-toggle" class="sr-only" role="tablist" aria-label="Reading level" aria-hidden="true" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">
-      <button type="button" class="persona-btn active" data-persona="learner" role="tab" aria-selected="true" tabindex="-1">Just learning</button>
-      <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false" tabindex="-1">Patient or caregiver</button>
-      <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false" tabindex="-1">Researcher</button>
-    </div>
-    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);"></p>
-
-    <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="somatic">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-red-700 mb-3">Mechanism</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Somatic CAG expansion</h3>
-          <p class="text-sm text-stone-700">Why the CAG repeat can keep growing inside cells after birth, and why that may shape when and how symptoms appear.</p>
-        </button>
-        <button type="button" class="topic-node active text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="htt-lowering">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-purple-700 mb-3">Therapeutic strategy</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Huntingtin-lowering (ASOs and gene therapy)</h3>
-          <p class="text-sm text-stone-700">Programs that try to turn down the source of the trouble: the mutant huntingtin protein itself.</p>
-        </button>
-        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="msh3">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-3">Target</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">MSH3 and DNA repair</h3>
-          <p class="text-sm text-stone-700">A DNA repair gene that has quietly become one of the most interesting therapeutic targets in HD.</p>
-        </button>
-        <button type="button" class="topic-node text-left rounded-3xl border border-amber-200 bg-white/90 p-5" data-topic="biomarkers">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-3">Readout</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers (NfL and friends)</h3>
-          <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
-        </button>
-      </div>
-      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-100 bg-white p-6 md:p-8" data-topic-key="htt-lowering" data-persona="learner">
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
-          <div>
-            <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900 tracking-tight">Huntingtin-lowering (ASOs and gene therapy)</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span id="topic-stage" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">A strategy worth watching</span>
-            <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">A simple idea, big stakes</span>
-          </div>
-        </div>
-        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-7">Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.</p>
-        <div class="topic-blocks mb-6">
-          <div class="py-4">
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5">What it is</div>
-            <p id="topic-what" class="text-[15px] text-stone-800 leading-relaxed">A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.</p>
-            <!-- Inline persona line: visible control for reading level -->
-            <div id="persona-inline" class="persona-inline" role="group" aria-label="Reading level">
-              <span class="persona-inline-label">Read this at:</span>
-              <button type="button" class="persona-inline-btn active" data-persona="learner" aria-pressed="true">Just learning</button>
-              <span class="persona-inline-sep" aria-hidden="true">·</span>
-              <button type="button" class="persona-inline-btn" data-persona="patient" aria-pressed="false">Patient or caregiver</button>
-              <span class="persona-inline-sep" aria-hidden="true">·</span>
-              <button type="button" class="persona-inline-btn" data-persona="researcher" aria-pressed="false">Researcher</button>
-            </div>
-            <button type="button" id="topic-readmore" class="topic-readmore" aria-expanded="false" aria-controls="topic-extras">Read more &rarr;</button>
-          </div>
-          <div id="topic-extras" class="topic-extras divide-y divide-stone-100" aria-hidden="true">
-            <div class="py-4">
-              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-orange-700 mb-1.5">Why it matters</div>
-              <p id="topic-why" class="text-[15px] text-stone-800 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
-            </div>
-            <div class="py-4">
-              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800 mb-1.5">What the evidence says</div>
-              <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
-            </div>
-            <div class="py-4">
-              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-1.5">Still unclear</div>
-              <p id="topic-open" class="text-[15px] text-stone-500 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Action grid -->
-        <div class="rounded-3xl bg-[#fdf9e9] border border-stone-200 p-5 md:p-6">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-3">Do something with it</div>
-          <div id="topic-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
-            <!-- Filled dynamically by the topic-explorer script -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Four ways the Hub helps people -->
 <section id="pillars" class="py-16 px-4 md:px-8 bg-[#f8f4e4]">
   <div class="max-w-6xl mx-auto">
@@ -1028,6 +1019,11 @@ def build_page(data):
       </div>
 
     </div>
+
+    <p class="text-center text-sm text-stone-600 mt-10">
+      Want to dive into specific HD topics?
+      <a href="#how-it-works" class="text-amber-700 font-semibold hover:text-amber-800 underline-offset-2 hover:underline">Jump to &ldquo;How the Hub works&rdquo; &darr;</a>
+    </p>
   </div>
 </section>
 
@@ -1041,6 +1037,100 @@ def build_page(data):
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 {build_experiments_html()}
+    </div>
+  </div>
+</section>
+
+<!-- How the Hub works — guided product tour (deep dive after experiments) -->
+<section id="how-it-works" class="py-16 px-4 md:px-8 bg-[#f8f4e4]">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">How the Hub works</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Pick a topic. Read what it means. Then do something with it.</h2>
+    </div>
+
+    <!-- Hidden persona toggle: kept off-screen so existing renderTopic / setPersona JS keeps working.
+         The visible control is the inline ".persona-inline" line under each topic's WHAT IT IS block. -->
+    <div id="persona-toggle" class="sr-only" role="tablist" aria-label="Reading level" aria-hidden="true" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">
+      <button type="button" class="persona-btn active" data-persona="learner" role="tab" aria-selected="true" tabindex="-1">Just learning</button>
+      <button type="button" class="persona-btn" data-persona="patient" role="tab" aria-selected="false" tabindex="-1">Patient or caregiver</button>
+      <button type="button" class="persona-btn" data-persona="researcher" role="tab" aria-selected="false" tabindex="-1">Researcher</button>
+    </div>
+    <p id="persona-hint" class="sr-only" aria-hidden="true" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);"></p>
+
+    <div class="grid grid-cols-1 xl:grid-cols-[1.05fr_1.35fr] gap-6 items-start">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" class="topic-node block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="somatic">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-red-700 mb-3">Mechanism</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Somatic CAG expansion</h3>
+          <p class="text-sm text-stone-700">Why the CAG repeat can keep growing inside cells after birth, and why that may shape when and how symptoms appear.</p>
+        </button>
+        <button type="button" class="topic-node active block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="htt-lowering">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-purple-700 mb-3">Therapeutic strategy</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Huntingtin-lowering (ASOs and gene therapy)</h3>
+          <p class="text-sm text-stone-700">Programs that try to turn down the source of the trouble: the mutant huntingtin protein itself.</p>
+        </button>
+        <button type="button" class="topic-node block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="msh3">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 mb-3">Target</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">MSH3 and DNA repair</h3>
+          <p class="text-sm text-stone-700">A DNA repair gene that has quietly become one of the most interesting therapeutic targets in HD.</p>
+        </button>
+        <button type="button" class="topic-node block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="biomarkers">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-3">Readout</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers (NfL and friends)</h3>
+          <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
+        </button>
+      </div>
+      <div id="topic-panel" class="topic-panel rounded-[2rem] border border-stone-100 bg-white p-6 md:p-8" data-topic-key="htt-lowering" data-persona="learner">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+          <div>
+            <h3 id="topic-title" class="text-2xl md:text-3xl font-bold text-stone-900 tracking-tight">Huntingtin-lowering (ASOs and gene therapy)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span id="topic-stage" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">A strategy worth watching</span>
+            <span id="topic-funfact" class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-semibold">A simple idea, big stakes</span>
+          </div>
+        </div>
+        <p id="topic-intro" class="text-base md:text-lg text-stone-800 leading-relaxed mb-7">Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.</p>
+        <div class="topic-blocks mb-6">
+          <div class="py-4">
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5">What it is</div>
+            <p id="topic-what" class="text-[15px] text-stone-800 leading-relaxed">A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.</p>
+            <!-- Inline persona line: visible control for reading level -->
+            <div id="persona-inline" class="persona-inline" role="group" aria-label="Reading level">
+              <span class="persona-inline-label">Read this at:</span>
+              <button type="button" class="persona-inline-btn active" data-persona="learner" aria-pressed="true">Just learning</button>
+              <span class="persona-inline-sep" aria-hidden="true">·</span>
+              <button type="button" class="persona-inline-btn" data-persona="patient" aria-pressed="false">Patient or caregiver</button>
+              <span class="persona-inline-sep" aria-hidden="true">·</span>
+              <button type="button" class="persona-inline-btn" data-persona="researcher" aria-pressed="false">Researcher</button>
+            </div>
+            <button type="button" id="topic-readmore" class="topic-readmore" aria-expanded="false" aria-controls="topic-extras">Read more &rarr;</button>
+          </div>
+          <div id="topic-extras" class="topic-extras divide-y divide-stone-100" aria-hidden="true">
+            <div class="py-4">
+              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-orange-700 mb-1.5">Why it matters</div>
+              <p id="topic-why" class="text-[15px] text-stone-800 leading-relaxed">It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.</p>
+            </div>
+            <div class="py-4">
+              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800 mb-1.5">What the evidence says</div>
+              <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
+            </div>
+            <div class="py-4">
+              <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-1.5">Still unclear</div>
+              <p id="topic-open" class="text-[15px] text-stone-500 leading-relaxed">Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action grid -->
+        <div class="rounded-3xl bg-[#fdf9e9] border border-stone-200 p-5 md:p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-stone-600 mb-3">Do something with it</div>
+          <div id="topic-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
+            <!-- Filled dynamically by the topic-explorer script -->
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
