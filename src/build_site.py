@@ -1137,15 +1137,15 @@ def build_page(data):
     <p class="text-sm sm:text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
       An open AI research home for people touched by Huntington's. Patients, families, caregivers, researchers, chat with the actual papers, in your language.
     </p>
-    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 sm:gap-4">
-      <a href="chat.html" class="bg-amber-500 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
-      <a href="#how-it-works" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-white/20 transition-all">See how the Hub works</a>
-    </div>
+    <a href="#pillars" class="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm sm:text-base font-semibold underline-offset-4 hover:underline transition-all">
+      Start by telling us who you are
+      <span class="material-symbols-outlined" translate="no">arrow_downward</span>
+    </a>
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
-{live_activity_html}
 {persona_picker_html}
+{live_activity_html}
 
 <!-- Experiments we've shipped — five honest writeups, reproducible runs -->
 <section id="experiments" class="py-16 px-4 md:px-8">
