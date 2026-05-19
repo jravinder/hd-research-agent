@@ -838,123 +838,10 @@ def build_page(data):
     hypotheses = load_hypotheses()
     last_updated = data.get("last_updated", "")
     live_activity_html = build_live_activity(data)
-
-    try:
-        updated_str = datetime.fromisoformat(last_updated).strftime("%B %d, %Y at %I:%M %p")
-    except Exception:
-        updated_str = last_updated
-
-    targets_html = ""
-    if targets:
-        targets_html = "".join(
-            f'<div class="border border-stone-200 rounded-lg p-3 hover:border-purple-300 transition-colors"><span class="font-bold text-stone-900">{text(t.get("symbol", ""))}</span><div class="text-xs text-stone-600 mt-1">{text(t.get("name", "")[:35])}</div><div class="text-xs text-purple-500 font-medium mt-1">Score: {text(t.get("score", 0))}</div></div>'
-            for t in targets[:16]
-        )
-
-    html = f'''<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>HD Research Hub — AI-Powered Huntington's Disease Research</title>
-<meta name="description" content="Open-source AI research dashboard exploring how data science and machine learning can accelerate Huntington's Disease drug discovery."/>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="shared.css" rel="stylesheet"/>
-<style>
-  .text-shadow-hero {{ text-shadow: 0 2px 8px rgba(0,0,0,0.3); }}
-  .stat-card {{ transition: transform 0.2s, box-shadow 0.2s; }}
-  .stat-card:hover {{ transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }}
-  .topic-node {{ transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }}
-  .topic-node:hover {{ transform: translateY(-3px) scale(1.01); box-shadow: 0 16px 40px rgba(146, 64, 14, 0.10); }}
-  .topic-node.active {{ border-color: #d97706; background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(255, 255, 255, 0.95)); box-shadow: 0 18px 48px rgba(217, 119, 6, 0.16); transform: translateY(-4px) scale(1.015); }}
-  .topic-panel {{ transition: transform 0.3s ease, opacity 0.3s ease; transform-origin: top center; }}
-  .topic-panel.is-swapping {{ opacity: 0.45; transform: scale(0.985); }}
-  .persona-toggle {{ display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fffaf0; border: 1px solid #f5deb3; box-shadow: inset 0 1px 2px rgba(146, 64, 14, 0.05); flex-wrap: wrap; justify-content: center; }}
-  .persona-btn {{ display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #57534e; background: transparent; border: 0; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }}
-  .persona-btn:hover {{ color: #92400e; background: #fbf3df; }}
-  .persona-btn.active {{ background: #f59e0b; color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.22); }}
-  .persona-btn.active:hover {{ background: #d97706; color: #ffffff; }}
-  .persona-btn .persona-emoji {{ font-size: 16px; line-height: 1; }}
-  @media (max-width: 640px) {{
-    .persona-toggle {{ flex-direction: column; width: 100%; max-width: 320px; }}
-    .persona-btn {{ justify-content: center; width: 100%; }}
-  }}
-  /* Inline persona line under topic body */
-  .persona-inline {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 13px; color: #78716c; margin-top: 10px; }}
-  .persona-inline .persona-inline-label {{ color: #78716c; font-weight: 500; }}
-  .persona-inline .persona-inline-btn {{ background: transparent; border: 0; padding: 0; cursor: pointer; font-size: 13px; font-weight: 500; color: #78716c; transition: color 0.15s ease; }}
-  .persona-inline .persona-inline-btn:hover {{ color: #92400e; }}
-  .persona-inline .persona-inline-btn.active {{ color: #b45309; font-weight: 700; }}
-  .persona-inline .persona-inline-btn:focus-visible {{ outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 4px; }}
-  .persona-inline .persona-inline-sep {{ color: #d6d3d1; }}
-  /* Read-more collapse for topic extras */
-  .topic-extras {{ overflow: hidden; max-height: 0; transition: max-height 0.25s ease; }}
-  .topic-extras.is-open {{ max-height: 2000px; }}
-  .topic-readmore {{ background: transparent; border: 0; padding: 0; margin-top: 6px; color: #b45309; font-size: 14px; font-weight: 600; cursor: pointer; }}
-  .topic-readmore:hover {{ color: #92400e; }}
-  .topic-readmore:focus-visible {{ outline: 2px solid #f59e0b; outline-offset: 3px; border-radius: 4px; }}
-  @media (max-width: 768px) {{
-    .mobile-menu {{ display: none; }}
-    .mobile-menu.active {{ display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fdf9e9; padding: 16px; border-bottom: 1px solid #d8c3ad; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 100; }}
-  }}
-</style>
-</head>
-<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased" style="font-size:18px;">
-
-<!-- Nav -->
-<nav class="bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm">
-  <div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-2">
-    <div class="flex items-center gap-2 md:gap-8 min-w-0">
-      <span class="text-xl md:text-2xl font-bold tracking-tighter text-amber-700 truncate">HD Research Hub</span>
-      <button onclick="document.getElementById('mobile-nav').classList.toggle('active')" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-label="Open menu">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
-      <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
-        <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
-        <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
-        <a href="#ideas" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Ideas</a>
-        <a href="#resources" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Resources</a>
-        <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Our Work</a>
-        <a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">About</a>
-      </div>
-    </div>
-    <div class="flex items-center gap-2 md:gap-4 shrink-0">
-      <div id="google_translate_element" class="hidden sm:block"></div>
-      <a href="chat.html" class="bg-amber-500 text-white px-3 md:px-5 py-2.5 rounded-lg font-semibold text-xs md:text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95 whitespace-nowrap">Ask HD Research</a>
-    </div>
-  </div>
-</nav>
-
-<!-- Hero — Sunrise Hope, helping-people first -->
-<section class="relative rounded-xl overflow-hidden min-h-[520px] md:min-h-[620px] flex items-center justify-center text-center p-6 md:p-12 mx-3 md:mx-6 mt-6">
-  <div class="absolute inset-0 z-0">
-    <img class="w-full h-full object-cover" alt="Mountain peaks at sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEYiOi0pH5LZMmy4KRxZQNonDjeLvrSzXozMeypp9TCRTCXrUapIE0udef6db-3imY_EdeTF7JDrBTgTMbqliVA1JlD1QGTK9AdmAPgkqb6VIa9zkLXJd8NQ9FX4RuNPApn9hWcN7GYMU0tacM2S0zNnRob-j1wxkEQmhqRjj6oJv3e32mpsppjqqzgMJqjxFOnZauLMK_YQMJiJhz7kVvkAROwL-_qVnTzT5i1tPWLpdsN2Hyp9bdMfak2U5fLU1Hf1rJE2o880s"/>
-    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/30 via-amber-900/20 to-rose-500/20 mix-blend-multiply"></div>
-    <div class="absolute inset-0 bg-black/15"></div>
-  </div>
-  <div class="relative z-10 space-y-6 md:space-y-8 max-w-3xl">
-    <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm">
-      A welcoming home for HD research
-    </div>
-    <h1 class="text-[2rem] sm:text-4xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.15]">
-      Helping people make sense of Huntington's disease.
-    </h1>
-    <p class="text-sm sm:text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
-      An open AI research home for people touched by Huntington's. Patients, families, caregivers, researchers, chat with the actual papers, in your language.
-    </p>
-    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 sm:gap-4">
-      <a href="chat.html" class="bg-amber-500 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
-      <a href="#how-it-works" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-white/20 transition-all">See how the Hub works</a>
-    </div>
-    <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
-  </div>
-</section>
-{live_activity_html}
-<!-- Who are you — persona picker + per-group value block -->
+    # Persona-picker + per-group value blocks. Kept OUT of the html f-string
+    # below so its inline JS object literals do not collide with f-string
+    # placeholder braces.
+    persona_picker_html = r"""<!-- Who are you — persona picker + per-group value block -->
 <section id="pillars" class="py-14 md:py-20 px-4 md:px-8 bg-[#f8f4e4]">
   <div class="max-w-4xl mx-auto">
 
@@ -1141,6 +1028,124 @@ def build_page(data):
   });
 })();
 </script>
+"""
+
+    try:
+        updated_str = datetime.fromisoformat(last_updated).strftime("%B %d, %Y at %I:%M %p")
+    except Exception:
+        updated_str = last_updated
+
+    targets_html = ""
+    if targets:
+        targets_html = "".join(
+            f'<div class="border border-stone-200 rounded-lg p-3 hover:border-purple-300 transition-colors"><span class="font-bold text-stone-900">{text(t.get("symbol", ""))}</span><div class="text-xs text-stone-600 mt-1">{text(t.get("name", "")[:35])}</div><div class="text-xs text-purple-500 font-medium mt-1">Score: {text(t.get("score", 0))}</div></div>'
+            for t in targets[:16]
+        )
+
+    html = f'''<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HD Research Hub — AI-Powered Huntington's Disease Research</title>
+<meta name="description" content="Open-source AI research dashboard exploring how data science and machine learning can accelerate Huntington's Disease drug discovery."/>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>
+  .text-shadow-hero {{ text-shadow: 0 2px 8px rgba(0,0,0,0.3); }}
+  .stat-card {{ transition: transform 0.2s, box-shadow 0.2s; }}
+  .stat-card:hover {{ transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }}
+  .topic-node {{ transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }}
+  .topic-node:hover {{ transform: translateY(-3px) scale(1.01); box-shadow: 0 16px 40px rgba(146, 64, 14, 0.10); }}
+  .topic-node.active {{ border-color: #d97706; background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(255, 255, 255, 0.95)); box-shadow: 0 18px 48px rgba(217, 119, 6, 0.16); transform: translateY(-4px) scale(1.015); }}
+  .topic-panel {{ transition: transform 0.3s ease, opacity 0.3s ease; transform-origin: top center; }}
+  .topic-panel.is-swapping {{ opacity: 0.45; transform: scale(0.985); }}
+  .persona-toggle {{ display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fffaf0; border: 1px solid #f5deb3; box-shadow: inset 0 1px 2px rgba(146, 64, 14, 0.05); flex-wrap: wrap; justify-content: center; }}
+  .persona-btn {{ display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #57534e; background: transparent; border: 0; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }}
+  .persona-btn:hover {{ color: #92400e; background: #fbf3df; }}
+  .persona-btn.active {{ background: #f59e0b; color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.22); }}
+  .persona-btn.active:hover {{ background: #d97706; color: #ffffff; }}
+  .persona-btn .persona-emoji {{ font-size: 16px; line-height: 1; }}
+  @media (max-width: 640px) {{
+    .persona-toggle {{ flex-direction: column; width: 100%; max-width: 320px; }}
+    .persona-btn {{ justify-content: center; width: 100%; }}
+  }}
+  /* Inline persona line under topic body */
+  .persona-inline {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 13px; color: #78716c; margin-top: 10px; }}
+  .persona-inline .persona-inline-label {{ color: #78716c; font-weight: 500; }}
+  .persona-inline .persona-inline-btn {{ background: transparent; border: 0; padding: 0; cursor: pointer; font-size: 13px; font-weight: 500; color: #78716c; transition: color 0.15s ease; }}
+  .persona-inline .persona-inline-btn:hover {{ color: #92400e; }}
+  .persona-inline .persona-inline-btn.active {{ color: #b45309; font-weight: 700; }}
+  .persona-inline .persona-inline-btn:focus-visible {{ outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 4px; }}
+  .persona-inline .persona-inline-sep {{ color: #d6d3d1; }}
+  /* Read-more collapse for topic extras */
+  .topic-extras {{ overflow: hidden; max-height: 0; transition: max-height 0.25s ease; }}
+  .topic-extras.is-open {{ max-height: 2000px; }}
+  .topic-readmore {{ background: transparent; border: 0; padding: 0; margin-top: 6px; color: #b45309; font-size: 14px; font-weight: 600; cursor: pointer; }}
+  .topic-readmore:hover {{ color: #92400e; }}
+  .topic-readmore:focus-visible {{ outline: 2px solid #f59e0b; outline-offset: 3px; border-radius: 4px; }}
+  @media (max-width: 768px) {{
+    .mobile-menu {{ display: none; }}
+    .mobile-menu.active {{ display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fdf9e9; padding: 16px; border-bottom: 1px solid #d8c3ad; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 100; }}
+  }}
+</style>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased" style="font-size:18px;">
+
+<!-- Nav -->
+<nav class="bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm">
+  <div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-2">
+    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+      <span class="text-xl md:text-2xl font-bold tracking-tighter text-amber-700 truncate">HD Research Hub</span>
+      <button onclick="document.getElementById('mobile-nav').classList.toggle('active')" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-label="Open menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
+        <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
+        <a href="#ideas" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Ideas</a>
+        <a href="#resources" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Resources</a>
+        <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Our Work</a>
+        <a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">About</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 md:gap-4 shrink-0">
+      <div id="google_translate_element" class="hidden sm:block"></div>
+      <a href="chat.html" class="bg-amber-500 text-white px-3 md:px-5 py-2.5 rounded-lg font-semibold text-xs md:text-sm hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all active:scale-95 whitespace-nowrap">Ask HD Research</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero — Sunrise Hope, helping-people first -->
+<section class="relative rounded-xl overflow-hidden min-h-[520px] md:min-h-[620px] flex items-center justify-center text-center p-6 md:p-12 mx-3 md:mx-6 mt-6">
+  <div class="absolute inset-0 z-0">
+    <img class="w-full h-full object-cover" alt="Mountain peaks at sunrise" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEYiOi0pH5LZMmy4KRxZQNonDjeLvrSzXozMeypp9TCRTCXrUapIE0udef6db-3imY_EdeTF7JDrBTgTMbqliVA1JlD1QGTK9AdmAPgkqb6VIa9zkLXJd8NQ9FX4RuNPApn9hWcN7GYMU0tacM2S0zNnRob-j1wxkEQmhqRjj6oJv3e32mpsppjqqzgMJqjxFOnZauLMK_YQMJiJhz7kVvkAROwL-_qVnTzT5i1tPWLpdsN2Hyp9bdMfak2U5fLU1Hf1rJE2o880s"/>
+    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/30 via-amber-900/20 to-rose-500/20 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-black/15"></div>
+  </div>
+  <div class="relative z-10 space-y-6 md:space-y-8 max-w-3xl">
+    <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-sm">
+      A welcoming home for HD research
+    </div>
+    <h1 class="text-[2rem] sm:text-4xl md:text-7xl font-extrabold tracking-tighter text-white text-shadow-hero leading-[1.15]">
+      Helping people make sense of Huntington's disease.
+    </h1>
+    <p class="text-sm sm:text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
+      An open AI research home for people touched by Huntington's. Patients, families, caregivers, researchers, chat with the actual papers, in your language.
+    </p>
+    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 sm:gap-4">
+      <a href="chat.html" class="bg-amber-500 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all">Ask a question, in your language</a>
+      <a href="#how-it-works" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-white/20 transition-all">See how the Hub works</a>
+    </div>
+    <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
+  </div>
+</section>
+{live_activity_html}
+{persona_picker_html}
 
 <!-- Experiments we've shipped — five honest writeups, reproducible runs -->
 <section id="experiments" class="py-16 px-4 md:px-8">
