@@ -456,6 +456,24 @@ function askSuggestion(btn) {
 
 chatForm.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(chatInput.value); });
 chatInput.focus();
+
+// Home-page persona cards link in here as chat.html?q=<question>.
+// Prefill the input and auto-submit so the user lands mid-conversation.
+(function() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('q');
+    if (q && q.trim()) {
+      chatInput.value = q;
+      // Tiny delay so the welcome bubble paints first, then the question fires.
+      setTimeout(function() { sendMessage(q); }, 150);
+      // Clean the URL so refreshing doesn't re-fire.
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    }
+  } catch (_) { /* ignore */ }
+})();
 </script>
 <script src="shared.js"></script>
 </body></html>
