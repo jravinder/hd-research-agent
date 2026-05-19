@@ -1,6 +1,22 @@
 {
-  "last_updated": "2026-05-18T11:47:43.039268",
+  "last_updated": "2026-05-19T11:04:44.992408",
   "papers": [
+    {
+      "pmid": "42152675",
+      "title": "Understanding Huntington's Disease: Epidemiology, Mechanisms, and Modeling Approaches.",
+      "abstract": "Huntington's disease (HD) is a monogenic, autosomal dominant neurodegenerative disorder. Huntington's disease is caused by a CAG trinucleotide repeat expansion in exon 1 of the huntingtin gene, which is located on the short arm of chromosome 4. Although HD has a well-defined genetic cause, the underlying molecular and cellular mechanisms remain complex and incompletely understood. This review examines the established functions of normal huntingtin protein and discusses the harmful consequences o",
+      "journal": "CNS & neurological disorders drug targets",
+      "pub_date": "2026 May",
+      "authors": "Prakash S, Kumari N, Singh L",
+      "keywords": [
+        "Huntington disease",
+        "animal model.",
+        "clinical trials",
+        "pathophysiology"
+      ],
+      "hd_relevance_score": 30,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42152675/"
+    },
     {
       "pmid": "42035261",
       "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
@@ -116,6 +132,22 @@
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/41363816/"
+    },
+    {
+      "pmid": "42150232",
+      "title": "Sleep in Huntington's disease gene expansion carriers: A systematic review.",
+      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder characterized by an abnormal CAG repeat expansion in the huntingtin gene, resulting in motor, cognitive, and psychiatric impairments. Sleep disturbances are a prevalent yet underexplored feature in both premanifest gene carriers and individuals with manifest disease. Given their potential as early disease markers and their significant impact on quality of life, understanding these sleep alterations is clinically critical. This",
+      "journal": "Sleep medicine",
+      "pub_date": "2026 May",
+      "authors": "Sassi KLM, Rocha NP, Teixeira AL",
+      "keywords": [
+        "CAG repeat expansion",
+        "Circadian rhythms",
+        "Neurodegeneration",
+        "Prodromal markers"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42150232/"
     },
     {
       "pmid": "42079048",
@@ -286,339 +318,19 @@
       ],
       "hd_relevance_score": 12,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42030987/"
-    },
-    {
-      "pmid": "42070762",
-      "title": "Agmatine interaction with imidazoline receptor inhibits manifestation of depression-like behavior in 3-Nitropropionic acid-induced Huntington's disease-like phenotype in rats.",
-      "abstract": "Huntington's disease (HD)-associated depression is a prevalent psychiatric symptom affecting between one-third and over two-thirds of patients, significantly impacting their quality of life. Agmatine, a biogenic amine produced by the decarboxylation of L-arginine, has recently garnered attention for its antidepressant-like effects by modulating imidazoline receptors in neurodegenerative and mood disorders. This study aimed to investigate the effect of agmatine in attenuating depression-like beha",
-      "journal": "European journal of pharmacology",
-      "pub_date": "2026 May",
-      "authors": "Katariya R, Jari S, Dhaigude P",
-      "keywords": [
-        "3-Nitropropionic acid",
-        "Agmatine",
-        "Depression-like behavior",
-        "Huntington's disease",
-        "Imidazoline receptors"
-      ],
-      "hd_relevance_score": 11,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42070762/"
-    },
-    {
-      "pmid": "42044699",
-      "title": "The human olfactory bulb in Huntington's disease: sex-specific differences in volume and gliosis.",
-      "abstract": "Huntington's disease is a multisystemic neurodegenerative disorder for which increasing evidence suggests early involvement of brain regions beyond the primarily affected motor areas of the brain, such as the olfactory bulb, which is affected by multiple neurodegenerative diseases. However, the involvement of the olfactory bulb in Huntington's disease and the possible effects of sex on olfactory bulb characteristics in Huntington's disease patients remain poorly understood. In this study, volume",
-      "journal": "Neurobiology of disease",
-      "pub_date": "2026 Jun",
-      "authors": "Flores-Thomas AP, Retamosa-Sanchez E, Alonso-Gomez A",
-      "keywords": [
-        "Astroglia",
-        "Microglia",
-        "Olfaction",
-        "Stereology",
-        "Vonsattel grades"
-      ],
-      "hd_relevance_score": 11,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42044699/"
     }
   ],
   "trials": [
     {
-      "nct_id": "NCT06774443",
-      "title": "Hinting Task for Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University Medical Center Groningen",
-      "intervention": "Neuropsychological assessment",
-      "enrollment": 52,
-      "url": "https://clinicaltrials.gov/study/NCT06774443",
-      "start_date": "2025-09-01"
-    },
-    {
-      "nct_id": "NCT07213648",
-      "title": "Modification of Threat Interpretation Bias to Reduce Anxiety in Neurodegenerative Movement Disorders (Aim 3)",
+      "nct_id": "NCT06807892",
+      "title": "Comparison of Two Cognitive-Motor Rehabilitation Approaches Via Exergames: a Study of Cognitive, Motor and Behavioral Functions in Huntington's Disease Patients",
       "status": "RECRUITING",
       "phase": "NA",
-      "sponsor": "University of Virginia",
-      "intervention": "MindTrails-Movement; Waitlist Control",
-      "enrollment": 136,
-      "url": "https://clinicaltrials.gov/study/NCT07213648",
-      "start_date": "2025-11-20"
-    },
-    {
-      "nct_id": "NCT04012411",
-      "title": "Study of BDNF Pathway Biomarkers in the Cerebrospinal Fluid in Patients With Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "NA",
-      "sponsor": "University Hospital, Montpellier",
-      "intervention": "Brain MRI; Lumbar Punction; Blood sample",
-      "enrollment": 135,
-      "url": "https://clinicaltrials.gov/study/NCT04012411",
-      "start_date": "2020-03-03"
-    },
-    {
-      "nct_id": "NCT07339514",
-      "title": "A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington's Disease.",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE1, PHASE2",
-      "sponsor": "ExoRNA Bioscience",
-      "intervention": "ER2001 intravenous injection; Placebo",
-      "enrollment": 27,
-      "url": "https://clinicaltrials.gov/study/NCT07339514",
-      "start_date": "2025-02-11"
-    },
-    {
-      "nct_id": "NCT02252380",
-      "title": "ExAblate Transcranial MRgFUS for the Management of Treatment-Refractory Movement Disorders",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "NA",
-      "sponsor": "InSightec",
-      "intervention": "Transcranial ExAblate System",
-      "enrollment": 10,
-      "url": "https://clinicaltrials.gov/study/NCT02252380",
-      "start_date": "2015-05"
-    },
-    {
-      "nct_id": "NCT07246941",
-      "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RG6496 in Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE1",
-      "sponsor": "Hoffmann-La Roche",
-      "intervention": "RG6496; Placebo",
+      "sponsor": "University Hospital, Angers",
+      "intervention": "Synergistic management; Sequential management",
       "enrollment": 40,
-      "url": "https://clinicaltrials.gov/study/NCT07246941",
-      "start_date": "2025-11-19"
-    },
-    {
-      "nct_id": "NCT02855476",
-      "title": "HDClarity: a Multi-site Cerebrospinal Fluid Collection Initiative to Facilitate Therapeutic Development for Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University College, London",
-      "intervention": "",
-      "enrollment": 2500,
-      "url": "https://clinicaltrials.gov/study/NCT02855476",
-      "start_date": "2017-01-01"
-    },
-    {
-      "nct_id": "NCT06941662",
-      "title": "Huntington's Disease Biobank: Advancing Remote Monitoring and Deep Phenotyping",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Stanford University",
-      "intervention": "computer vision, remote monitoring, blood, urine, wrist bands, mobile-app",
-      "enrollment": 200,
-      "url": "https://clinicaltrials.gov/study/NCT06941662",
-      "start_date": "2024-06-01"
-    },
-    {
-      "nct_id": "NCT06546488",
-      "title": "Cognitive Assessment Tools for Huntington's Disease.",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Ohio State University",
-      "intervention": "Assessments",
-      "enrollment": 76,
-      "url": "https://clinicaltrials.gov/study/NCT06546488",
-      "start_date": "2025-06-20"
-    },
-    {
-      "nct_id": "NCT01574053",
-      "title": "Enroll -HD: A Prospective Registry Study in a Global Huntington's Disease Cohort",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "CHDI Foundation, Inc.",
-      "intervention": "",
-      "enrollment": 35000,
-      "url": "https://clinicaltrials.gov/study/NCT01574053",
-      "start_date": "2012-07"
-    },
-    {
-      "nct_id": "NCT05707663",
-      "title": "Longitudinal Assessment of Brain Structure and Function in Juvenile-onset Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University of Iowa",
-      "intervention": "",
-      "enrollment": 37,
-      "url": "https://clinicaltrials.gov/study/NCT05707663",
-      "start_date": "2020-01-01"
-    },
-    {
-      "nct_id": "NCT06254482",
-      "title": "An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington's Disease (HD)",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE2",
-      "sponsor": "Novartis Pharmaceuticals",
-      "intervention": "Votoplam",
-      "enrollment": 144,
-      "url": "https://clinicaltrials.gov/study/NCT06254482",
-      "start_date": "2023-08-25"
-    },
-    {
-      "nct_id": "NCT07503743",
-      "title": "Biology-Driven Cognitive Profiling in Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Fundaci\u00f3 Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau",
-      "intervention": "",
-      "enrollment": 90,
-      "url": "https://clinicaltrials.gov/study/NCT07503743",
-      "start_date": "2021-09-01"
-    },
-    {
-      "nct_id": "NCT07010705",
-      "title": "Digital Measures for Clinical Trial Endpoints in Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University of Rochester",
-      "intervention": "ActiGraph LEAP; Axivity AX6",
-      "enrollment": 100,
-      "url": "https://clinicaltrials.gov/study/NCT07010705",
-      "start_date": "2025-06-20"
-    },
-    {
-      "nct_id": "NCT07451613",
-      "title": "Safety and Tolerability Study of Human Neural Stem Cells for Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE1, PHASE2",
-      "sponsor": "Leslie Thompson",
-      "intervention": "hNSC-01",
-      "enrollment": 21,
-      "url": "https://clinicaltrials.gov/study/NCT07451613",
-      "start_date": "2026-04-06"
-    },
-    {
-      "nct_id": "NCT02994719",
-      "title": "Gait Analysis in Neurological Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Beth Israel Deaconess Medical Center",
-      "intervention": "Anti-Parkinson medication; Deep Brain Stimulation",
-      "enrollment": 120,
-      "url": "https://clinicaltrials.gov/study/NCT02994719",
-      "start_date": "2016-03-01"
-    },
-    {
-      "nct_id": "NCT05541627",
-      "title": "A Study to Evaluate AB-1001 Striatal Administration in Adults With Early Manifest Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE1, PHASE2",
-      "sponsor": "AskBio France, SAS, a subsidiary of AskBio Inc.",
-      "intervention": "AB-1001 Gene Therapy",
-      "enrollment": 5,
-      "url": "https://clinicaltrials.gov/study/NCT05541627",
-      "start_date": "2022-10-12"
-    },
-    {
-      "nct_id": "NCT06448546",
-      "title": "Gut Microbiomes in HD",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University of Central Florida",
-      "intervention": "",
-      "enrollment": 36,
-      "url": "https://clinicaltrials.gov/study/NCT06448546",
-      "start_date": "2025-06"
-    },
-    {
-      "nct_id": "NCT06147414",
-      "title": "Development of Non-Invasive Prenatal Diagnosis for Single Gene Disorders",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Assistance Publique - H\u00f4pitaux de Paris",
-      "intervention": "Blood sample",
-      "enrollment": 550,
-      "url": "https://clinicaltrials.gov/study/NCT06147414",
-      "start_date": "2024-10-23"
-    },
-    {
-      "nct_id": "NCT06209515",
-      "title": "Sociodemographic Factors and Criminal Behaviour Preceding Neurodegenerative Disease - Retrospective Register Study",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Kuopio University Hospital",
-      "intervention": "",
-      "enrollment": 61292,
-      "url": "https://clinicaltrials.gov/study/NCT06209515",
-      "start_date": "2022-01-01"
-    },
-    {
-      "nct_id": "NCT07513844",
-      "title": "Optimizing Parameters of Low-Intensity Focused Ultrasound for Pallidal Modulation in Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "NA",
-      "sponsor": "First Affiliated Hospital of Fujian Medical University",
-      "intervention": "Low-Intensity Focused Ultrasound Stimulation\uff08LIFU\uff09",
-      "enrollment": 24,
-      "url": "https://clinicaltrials.gov/study/NCT07513844",
-      "start_date": "2026-04-20"
-    },
-    {
-      "nct_id": "NCT04713982",
-      "title": "Impact of Deutetrabenazine on Functional Speech and Gait Dynamics in Huntington Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE2, PHASE3",
-      "sponsor": "Vanderbilt University Medical Center",
-      "intervention": "Deutetrabenazine",
-      "enrollment": 30,
-      "url": "https://clinicaltrials.gov/study/NCT04713982",
-      "start_date": "2021-11-19"
-    },
-    {
-      "nct_id": "NCT06782230",
-      "title": "ScATtEred Rare Disease Biobanks: a Model of Sample/Data Collection With susTainablE and Shared Criteria",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "IRCCS Policlinico S. Donato",
-      "intervention": "",
-      "enrollment": 800,
-      "url": "https://clinicaltrials.gov/study/NCT06782230",
-      "start_date": "2024-08-31"
-    },
-    {
-      "nct_id": "NCT06873334",
-      "title": "Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE2, PHASE3",
-      "sponsor": "Skyhawk Therapeutics, Inc.",
-      "intervention": "SKY-0515; SKY-0515 Placebo",
-      "enrollment": 120,
-      "url": "https://clinicaltrials.gov/study/NCT06873334",
-      "start_date": "2025-05-27"
-    },
-    {
-      "nct_id": "NCT06876857",
-      "title": "University of Central Florida CereBank",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University of Central Florida",
-      "intervention": "",
-      "enrollment": 50000,
-      "url": "https://clinicaltrials.gov/study/NCT06876857",
-      "start_date": "2025-02-25"
-    },
-    {
-      "nct_id": "NCT07326709",
-      "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE3",
-      "sponsor": "Novartis Pharmaceuticals",
-      "intervention": "Votoplam (blinded); Placebo",
-      "enrollment": 770,
-      "url": "https://clinicaltrials.gov/study/NCT07326709",
-      "start_date": "2026-03-24"
-    },
-    {
-      "nct_id": "NCT06414967",
-      "title": "Study to Evaluate Music Therapy on Irritability and Impulsivity in Patients With Huntington's Disease (MUSIC-HD)",
-      "status": "RECRUITING",
-      "phase": "NA",
-      "sponsor": "Poitiers University Hospital",
-      "intervention": "Music Intervention",
-      "enrollment": 15,
-      "url": "https://clinicaltrials.gov/study/NCT06414967",
-      "start_date": "2024-10-15"
+      "url": "https://clinicaltrials.gov/study/NCT06807892",
+      "start_date": "2025-07-31"
     },
     {
       "nct_id": "NCT05686551",
@@ -632,6 +344,226 @@
       "start_date": "2023-02-03"
     },
     {
+      "nct_id": "NCT06203106",
+      "title": "NYSCF Scientific Discovery Biobank",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "New York Stem Cell Foundation Research Institute",
+      "intervention": "Biological Sample Collection",
+      "enrollment": 10000,
+      "url": "https://clinicaltrials.gov/study/NCT06203106",
+      "start_date": "2022-11-10"
+    },
+    {
+      "nct_id": "NCT06941662",
+      "title": "Huntington's Disease Biobank: Advancing Remote Monitoring and Deep Phenotyping",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Stanford University",
+      "intervention": "computer vision, remote monitoring, blood, urine, wrist bands, mobile-app",
+      "enrollment": 200,
+      "url": "https://clinicaltrials.gov/study/NCT06941662",
+      "start_date": "2024-06-01"
+    },
+    {
+      "nct_id": "NCT05402488",
+      "title": "Exploring the Recovery Function of Sleep in Neurodegeneration",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "University of Zurich",
+      "intervention": "Auditory stimulation",
+      "enrollment": 200,
+      "url": "https://clinicaltrials.gov/study/NCT05402488",
+      "start_date": "2022-03-14"
+    },
+    {
+      "nct_id": "NCT06254482",
+      "title": "An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington's Disease (HD)",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE2",
+      "sponsor": "Novartis Pharmaceuticals",
+      "intervention": "Votoplam",
+      "enrollment": 144,
+      "url": "https://clinicaltrials.gov/study/NCT06254482",
+      "start_date": "2023-08-25"
+    },
+    {
+      "nct_id": "NCT02252380",
+      "title": "ExAblate Transcranial MRgFUS for the Management of Treatment-Refractory Movement Disorders",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "NA",
+      "sponsor": "InSightec",
+      "intervention": "Transcranial ExAblate System",
+      "enrollment": 10,
+      "url": "https://clinicaltrials.gov/study/NCT02252380",
+      "start_date": "2015-05"
+    },
+    {
+      "nct_id": "NCT06209515",
+      "title": "Sociodemographic Factors and Criminal Behaviour Preceding Neurodegenerative Disease - Retrospective Register Study",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Kuopio University Hospital",
+      "intervention": "",
+      "enrollment": 61292,
+      "url": "https://clinicaltrials.gov/study/NCT06209515",
+      "start_date": "2022-01-01"
+    },
+    {
+      "nct_id": "NCT03233646",
+      "title": "Retinal Imaging in Neurodegenerative Disease",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Duke University",
+      "intervention": "Retinal and Choroidal Imaging",
+      "enrollment": 2000,
+      "url": "https://clinicaltrials.gov/study/NCT03233646",
+      "start_date": "2017-07-20"
+    },
+    {
+      "nct_id": "NCT05243017",
+      "title": "Safety and Efficacy of AMT-130 in European Adults With Early Manifest Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE1, PHASE2",
+      "sponsor": "UniQure Biopharma B.V.",
+      "intervention": "intra-striatal rAAV5-miHTT",
+      "enrollment": 14,
+      "url": "https://clinicaltrials.gov/study/NCT05243017",
+      "start_date": "2021-10-07"
+    },
+    {
+      "nct_id": "NCT06828471",
+      "title": "Social Cognition Training in Individuals With Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "Rush University Medical Center",
+      "intervention": "Social Cognition Training",
+      "enrollment": 20,
+      "url": "https://clinicaltrials.gov/study/NCT06828471",
+      "start_date": "2025-11-15"
+    },
+    {
+      "nct_id": "NCT06876857",
+      "title": "University of Central Florida CereBank",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University of Central Florida",
+      "intervention": "",
+      "enrollment": 50000,
+      "url": "https://clinicaltrials.gov/study/NCT06876857",
+      "start_date": "2025-02-25"
+    },
+    {
+      "nct_id": "NCT06774443",
+      "title": "Hinting Task for Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University Medical Center Groningen",
+      "intervention": "Neuropsychological assessment",
+      "enrollment": 52,
+      "url": "https://clinicaltrials.gov/study/NCT06774443",
+      "start_date": "2025-09-01"
+    },
+    {
+      "nct_id": "NCT07136844",
+      "title": "Gait Analysis Parameter and Upper Limb Evaluation in Adult Patients With Neurological or Metabolic Pathology",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "Centre Hospitalier Universitaire de Liege",
+      "intervention": "Syde; Dynamometric measurements of muscle strength; The 6-minute walk test (6MWT)",
+      "enrollment": 300,
+      "url": "https://clinicaltrials.gov/study/NCT07136844",
+      "start_date": "2024-03-29"
+    },
+    {
+      "nct_id": "NCT06782230",
+      "title": "ScATtEred Rare Disease Biobanks: a Model of Sample/Data Collection With susTainablE and Shared Criteria",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "IRCCS Policlinico S. Donato",
+      "intervention": "",
+      "enrollment": 800,
+      "url": "https://clinicaltrials.gov/study/NCT06782230",
+      "start_date": "2024-08-31"
+    },
+    {
+      "nct_id": "NCT06626308",
+      "title": "Early Biomarkers in Premanifest Huntington's Disease Gene Carriers: a Pilot Study",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "University Hospital, Grenoble",
+      "intervention": "brain functional MRI",
+      "enrollment": 20,
+      "url": "https://clinicaltrials.gov/study/NCT06626308",
+      "start_date": "2025-02-20"
+    },
+    {
+      "nct_id": "NCT07339514",
+      "title": "A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington's Disease.",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE1, PHASE2",
+      "sponsor": "ExoRNA Bioscience",
+      "intervention": "ER2001 intravenous injection; Placebo",
+      "enrollment": 27,
+      "url": "https://clinicaltrials.gov/study/NCT07339514",
+      "start_date": "2025-02-11"
+    },
+    {
+      "nct_id": "NCT06546488",
+      "title": "Cognitive Assessment Tools for Huntington's Disease.",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Ohio State University",
+      "intervention": "Assessments",
+      "enrollment": 76,
+      "url": "https://clinicaltrials.gov/study/NCT06546488",
+      "start_date": "2025-06-20"
+    },
+    {
+      "nct_id": "NCT07213648",
+      "title": "Modification of Threat Interpretation Bias to Reduce Anxiety in Neurodegenerative Movement Disorders (Aim 3)",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "University of Virginia",
+      "intervention": "MindTrails-Movement; Waitlist Control",
+      "enrollment": 136,
+      "url": "https://clinicaltrials.gov/study/NCT07213648",
+      "start_date": "2025-11-20"
+    },
+    {
+      "nct_id": "NCT02994719",
+      "title": "Gait Analysis in Neurological Disease",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Beth Israel Deaconess Medical Center",
+      "intervention": "Anti-Parkinson medication; Deep Brain Stimulation",
+      "enrollment": 120,
+      "url": "https://clinicaltrials.gov/study/NCT02994719",
+      "start_date": "2016-03-01"
+    },
+    {
+      "nct_id": "NCT01574053",
+      "title": "Enroll -HD: A Prospective Registry Study in a Global Huntington's Disease Cohort",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "CHDI Foundation, Inc.",
+      "intervention": "",
+      "enrollment": 35000,
+      "url": "https://clinicaltrials.gov/study/NCT01574053",
+      "start_date": "2012-07"
+    },
+    {
+      "nct_id": "NCT07010705",
+      "title": "Digital Measures for Clinical Trial Endpoints in Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University of Rochester",
+      "intervention": "ActiGraph LEAP; Axivity AX6",
+      "enrollment": 100,
+      "url": "https://clinicaltrials.gov/study/NCT07010705",
+      "start_date": "2025-06-20"
+    },
+    {
       "nct_id": "NCT00874783",
       "title": "Development of IPS from Donated Somatic Cells of Patients with Neurological Diseases",
       "status": "RECRUITING",
@@ -643,18 +575,90 @@
       "start_date": "2009-04"
     },
     {
-      "nct_id": "NCT05808153",
-      "title": "Innovative Imaging and Cognitive BIOmarkers to Predict Huntington's Disease Progression",
+      "nct_id": "NCT07344519",
+      "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection Repetitive Treatment in Adults With Early Manifest Huntington's Disease.",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "EARLY_PHASE1",
+      "sponsor": "ExoRNA Bioscience",
+      "intervention": "ER2001 injection",
+      "enrollment": 9,
+      "url": "https://clinicaltrials.gov/study/NCT07344519",
+      "start_date": "2024-06-25"
+    },
+    {
+      "nct_id": "NCT06843252",
+      "title": "Home-based TDCS (Transcranial Direct Current Stimulation) for Cognitive and Behavioral Symptoms in Huntington's Disease",
       "status": "RECRUITING",
       "phase": "NA",
-      "sponsor": "Assistance Publique - H\u00f4pitaux de Paris",
-      "intervention": "radiotracer injection",
-      "enrollment": 80,
-      "url": "https://clinicaltrials.gov/study/NCT05808153",
-      "start_date": "2024-03-21"
+      "sponsor": "The University of Texas Health Science Center at San Antonio",
+      "intervention": "Transcranial direct current stimulation (tDCS); Sham tDCS",
+      "enrollment": 16,
+      "url": "https://clinicaltrials.gov/study/NCT06843252",
+      "start_date": "2025-09-02"
+    },
+    {
+      "nct_id": "NCT06444217",
+      "title": "Gene Therapy Development and Validation for Huntington's Disease Fibro TG-HD",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "University Hospital, Angers",
+      "intervention": "skin biopsy",
+      "enrollment": 20,
+      "url": "https://clinicaltrials.gov/study/NCT06444217",
+      "start_date": "2024-09-23"
+    },
+    {
+      "nct_id": "NCT02855476",
+      "title": "HDClarity: a Multi-site Cerebrospinal Fluid Collection Initiative to Facilitate Therapeutic Development for Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University College, London",
+      "intervention": "",
+      "enrollment": 2500,
+      "url": "https://clinicaltrials.gov/study/NCT02855476",
+      "start_date": "2017-01-01"
+    },
+    {
+      "nct_id": "NCT06082713",
+      "title": "Extracellular Vesicles for HD",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University of Central Florida",
+      "intervention": "",
+      "enrollment": 100,
+      "url": "https://clinicaltrials.gov/study/NCT06082713",
+      "start_date": "2023-10-25"
+    },
+    {
+      "nct_id": "NCT05541627",
+      "title": "A Study to Evaluate AB-1001 Striatal Administration in Adults With Early Manifest Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE1, PHASE2",
+      "sponsor": "AskBio France, SAS, a subsidiary of AskBio Inc.",
+      "intervention": "AB-1001 Gene Therapy",
+      "enrollment": 5,
+      "url": "https://clinicaltrials.gov/study/NCT05541627",
+      "start_date": "2022-10-12"
+    },
+    {
+      "nct_id": "NCT06873334",
+      "title": "Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE2, PHASE3",
+      "sponsor": "Skyhawk Therapeutics, Inc.",
+      "intervention": "SKY-0515; SKY-0515 Placebo",
+      "enrollment": 120,
+      "url": "https://clinicaltrials.gov/study/NCT06873334",
+      "start_date": "2025-05-27"
     }
   ],
   "hdbuzz": [
+    {
+      "title": "Prilenia\u2019s Application for European Approval of Pridopidine Withdrawn",
+      "link": "https://en.hdbuzz.net/prilenias-application-for-european-approval-of-pridopidine-withdrawn/",
+      "pub_date": "Mon, 18 May 2026 13:00:00 +0000",
+      "description": "\u23f1\ufe0f 5 min read &#124; Prilenia's application for European approval of pridopidine was quietly withdrawn 6 months ago, in November 2025, after the EMA had already recommended refusing the drug. Here's what happened, and why you're only hearing about it now."
+    },
     {
       "title": "Intruders in the Brain: What a Pig Model Reveals about Immune Cells in HD",
       "link": "https://en.hdbuzz.net/intruders-in-the-brain-what-a-pig-model-reveals-about-immune-cells-in-hd/",
@@ -708,12 +712,6 @@
       "link": "https://en.hdbuzz.net/cutting-to-the-chase-with-crispr/",
       "pub_date": "Thu, 16 Apr 2026 12:00:00 +0000",
       "description": "\u23f1\ufe0f 6 min read &#124; A new study uses \u201cself-switching\u201d genetic scissors to target the root cause of Huntington\u2019s disease in mice - even after symptoms begin.\n"
-    },
-    {
-      "title": "Artificial Intelligence enters the HD space as a diagnostic tool",
-      "link": "https://en.hdbuzz.net/artificial-intelligence-enters-the-hd-space-as-a-diagnostic-tool/",
-      "pub_date": "Mon, 13 Apr 2026 09:52:01 +0000",
-      "description": "\u23f1\ufe0f9 min read &#124; From predicting symptom onset to tracking movement changes via smartwatch, artificial intelligence tools are being used in research. Here's where we are, and why Huntington\u2019s disease is a strong candidate for these approaches.\n"
     }
   ],
   "targets": [],
@@ -722,7 +720,7 @@
     "trials_count": 30,
     "hdbuzz_count": 10,
     "targets_count": 0,
-    "total_enrollment": 152831,
-    "recruiting_count": 20
+    "total_enrollment": 163742,
+    "recruiting_count": 21
   }
 }
