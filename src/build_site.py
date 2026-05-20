@@ -1135,7 +1135,7 @@ def build_page(data):
       Helping people make sense of Huntington's disease.
     </h1>
     <p class="text-sm sm:text-base md:text-lg text-white/95 font-medium max-w-2xl mx-auto leading-relaxed">
-      An open AI research home for people touched by Huntington's. Patients, families, caregivers, researchers, chat with the actual papers, in your language.
+      An open AI research home for people touched by Huntington's disease. Chat with the actual papers, in plain language, in any of 22 languages.
     </p>
     <a href="#pillars" class="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm sm:text-base font-semibold underline-offset-4 hover:underline transition-all">
       Start by telling us who you are
