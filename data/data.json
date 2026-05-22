@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-05-21T11:24:47.590808",
+  "last_updated": "2026-05-22T10:51:25.378544",
   "papers": [
     {
       "pmid": "42152675",
@@ -53,6 +53,24 @@
       ],
       "hd_relevance_score": 25,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42109206/"
+    },
+    {
+      "pmid": "42165998",
+      "title": "Inhibition of the mitochondrial pyruvate carrier attenuates the integrated stress response activation in a cellular model of Huntington's disease.",
+      "abstract": "Mitochondrial pyruvate carrier (MPC) inhibition was found protective in models of neurodegenerative diseases, such as Alzheimer's and Parkinson's. However, little is known about MPC as a potential therapeutic target in Huntington's disease (HD), a neurodegenerative disorder with dysregulation of the pro-survival pathway integrated stress response (ISR). Here, we investigate if MPC inhibition modulates the ISR and mitigates mutant huntingtin (mut-Htt) proteotoxicity in a cellular HD model. We tre",
+      "journal": "Molecular and cellular biochemistry",
+      "pub_date": "2026 May",
+      "authors": "Oliveira \u00c2, Almeida LM, Oliveira JMA",
+      "keywords": [
+        "Aggregation",
+        "Huntingtin",
+        "Huntington\u2019s disease",
+        "Integrated stress response",
+        "Metabolism",
+        "Mitochondrial pyruvate carrier"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42165998/"
     },
     {
       "pmid": "41865407",
@@ -142,10 +160,10 @@
       "pub_date": "2026 May",
       "authors": "Wiprich MT, Pereira WD, Colonetti T",
       "keywords": [
+        "Cognitive function",
+        "Dopamine agents",
         "Huntington disease",
-        "cognitive function",
-        "dopamine agents",
-        "quality of life"
+        "Quality of life"
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42162688/"
@@ -303,22 +321,6 @@
       ],
       "hd_relevance_score": 13,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42080424/"
-    },
-    {
-      "pmid": "42012723",
-      "title": "Longitudinal trajectories of apathy in Huntington's disease: a 6-year follow-up study.",
-      "abstract": "Apathy is a common and debilitating neuropsychiatric symptom in Huntington's disease (HD), yet its long-term trajectory remains poorly characterized. This study examined changes in apathy in HD gene expansion carriers (HDGECs) over 6\u00a0years, using a multidimensional measure, and investigated associations with cognition, motor symptoms and depression. Eighty-two HDGECs (premanifest and manifest) completed assessments at Time 0 and Time 1 with a mean follow-up interval of 6\u00a0years. Apathy was measur",
-      "journal": "Journal of neurology",
-      "pub_date": "2026 Apr",
-      "authors": "Poulsen E, Hendel RK, \u00c1sbj\u00f6rnsd\u00f3ttir B",
-      "keywords": [
-        "Apathy",
-        "Huntington\u2019s disease",
-        "Longitudinal study",
-        "Neuropsychiatric symptoms"
-      ],
-      "hd_relevance_score": 13,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42012723/"
     }
   ],
   "trials": [
@@ -655,6 +657,12 @@
   ],
   "hdbuzz": [
     {
+      "title": "Tagging the Trash: Turnover of Toxic Huntingtin\u00a0",
+      "link": "https://en.hdbuzz.net/tagging-the-trash-turnover-of-toxic-huntingtin/",
+      "pub_date": "Thu, 21 May 2026 13:00:00 +0000",
+      "description": "\u23f1\ufe0f 5 min read &#124; A recent study suggests that strengthening the brain's own clean-up system could slow Huntington\u2019s disease.\n"
+    },
+    {
       "title": "Prilenia\u2019s Application for European Approval of Pridopidine Withdrawn",
       "link": "https://en.hdbuzz.net/prilenias-application-for-european-approval-of-pridopidine-withdrawn/",
       "pub_date": "Mon, 18 May 2026 13:00:00 +0000",
@@ -707,12 +715,6 @@
       "link": "https://en.hdbuzz.net/fund-the-buzz-the-8000-reason-hdbuzz-can-tell-you-the-truth/",
       "pub_date": "Mon, 20 Apr 2026 13:00:00 +0000",
       "description": "\u23f1\ufe0f 6 min read &#124; HDBuzz is launching Fund the Buzz, our spring fundraising campaign! We're independent, pharma funding-free, and run by scientists who know HD. Help us keep the lights on (and stay lawsuit-free)."
-    },
-    {
-      "title": "Cutting to the chase with CRISPR",
-      "link": "https://en.hdbuzz.net/cutting-to-the-chase-with-crispr/",
-      "pub_date": "Thu, 16 Apr 2026 12:00:00 +0000",
-      "description": "\u23f1\ufe0f 6 min read &#124; A new study uses \u201cself-switching\u201d genetic scissors to target the root cause of Huntington\u2019s disease in mice - even after symptoms begin.\n"
     }
   ],
   "targets": [],
