@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-05-24T09:56:09.808790",
+  "last_updated": "2026-05-25T11:54:42.267846",
   "papers": [
     {
       "pmid": "42152675",
@@ -16,25 +16,6 @@
       ],
       "hd_relevance_score": 30,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42152675/"
-    },
-    {
-      "pmid": "42035261",
-      "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
-      "abstract": "Huntington's disease (HD) is an inherited neurodegenerative disorder caused by an expansion of a CAG trinucleotide repeat in the huntingtin (HTT) gene, which leads to a mutant protein that destroys neurons in the brain. Despite intense effort, there remains no approved disease-modifying therapy for HD. Here, we develop a pan-HTT-targeting CRISPR-Cas9 system that, when delivered to the striatum of R6/2 and YAC128 mice by adeno-associated virus serotype 5 (AAV5), lowered mutant HTT mRNA and protei",
-      "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
-      "pub_date": "2026 Apr",
-      "authors": "Tan K, Del Bosque Siller D, Xiong AY",
-      "keywords": [
-        "AAV",
-        "CRISPR",
-        "Cas9",
-        "HTT",
-        "Huntington\u2019s disease",
-        "genome editing",
-        "neurodegeneration"
-      ],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42035261/"
     },
     {
       "pmid": "41926221",
@@ -152,22 +133,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42091595/"
     },
     {
-      "pmid": "42162688",
-      "title": "Beyond motor symptoms: efficacy of pharmacotherapies on motor, functional, and cognitive domains in Huntington's disease - a systematic review.",
-      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder characterized by motor, neuropsychiatric, cognitive, and peripheral alterations impairing functional capacity and quality of life (QoL). Pharmacotherapies, including dopaminergic and glutamatergic drugs, primarily target motor symptoms, while cholinergic modulators address cognitive decline. However, the literature lacks comprehensive reviews evaluating the combination of these three drug classes across a broad spectrum of cli",
-      "journal": "European journal of pharmacology",
-      "pub_date": "2026 May",
-      "authors": "Wiprich MT, Pereira WD, Colonetti T",
-      "keywords": [
-        "Cognitive function",
-        "Dopamine agents",
-        "Huntington disease",
-        "Quality of life"
-      ],
-      "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42162688/"
-    },
-    {
       "pmid": "41363816",
       "title": "Discovery and Targeted Proteomic Studies Reveal Striatal Markers Validated for Huntington's Disease.",
       "abstract": "Clinical trials for Huntington's disease (HD) enrolling persons before clinical motor diagnosis (CMD) lack validated biomarkers. This study aimed to conduct an unbiased discovery analysis and a targeted examination of proteomic biomarkers scrutinized by clinical validation. Cerebrospinal fluid was obtained from PREDICT-HD and ancillary studies. Cohorts included HD family members who were gene-tested and considered prodromal following neuroexam. An initial unbiased mass spectrometry proteomics an",
@@ -183,6 +148,22 @@
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/41363816/"
+    },
+    {
+      "pmid": "42162688",
+      "title": "Beyond motor symptoms: efficacy of pharmacotherapies on motor, functional, and cognitive domains in Huntington's disease - a systematic review.",
+      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder characterized by motor, neuropsychiatric, cognitive, and peripheral alterations impairing functional capacity and quality of life (QoL). Pharmacotherapies, including dopaminergic and glutamatergic drugs, primarily target motor symptoms, while cholinergic modulators address cognitive decline. However, the literature lacks comprehensive reviews evaluating the combination of these three drug classes across a broad spectrum of cli",
+      "journal": "European journal of pharmacology",
+      "pub_date": "2026 May",
+      "authors": "Wiprich MT, Pereira WD, Colonetti T",
+      "keywords": [
+        "Cognitive function",
+        "Dopamine agents",
+        "Huntington disease",
+        "Quality of life"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42162688/"
     },
     {
       "pmid": "42150232",
@@ -326,6 +307,23 @@
       ],
       "hd_relevance_score": 13,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42080424/"
+    },
+    {
+      "pmid": "42070762",
+      "title": "Agmatine interaction with imidazoline receptor inhibits manifestation of depression-like behavior in 3-Nitropropionic acid-induced Huntington's disease-like phenotype in rats.",
+      "abstract": "Huntington's disease (HD)-associated depression is a prevalent psychiatric symptom affecting between one-third and over two-thirds of patients, significantly impacting their quality of life. Agmatine, a biogenic amine produced by the decarboxylation of L-arginine, has recently garnered attention for its antidepressant-like effects by modulating imidazoline receptors in neurodegenerative and mood disorders. This study aimed to investigate the effect of agmatine in attenuating depression-like beha",
+      "journal": "European journal of pharmacology",
+      "pub_date": "2026 May",
+      "authors": "Katariya R, Jari S, Dhaigude P",
+      "keywords": [
+        "3-Nitropropionic acid",
+        "Agmatine",
+        "Depression-like behavior",
+        "Huntington's disease",
+        "Imidazoline receptors"
+      ],
+      "hd_relevance_score": 11,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42070762/"
     }
   ],
   "trials": [
