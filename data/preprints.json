@@ -109,8 +109,41 @@
       "category": "genetic and genomic medicine",
       "url": "https://www.medrxiv.org/content/10.64898/2026.05.08.26352223v1",
       "ingested_at": "2026-05-17T12:47:48.817351"
+    },
+    "10.64898/2026.05.19.726440": {
+      "doi": "10.64898/2026.05.19.726440",
+      "title": "A Small-Molecule Mitochondrial Complex I Modulator Improves Behavioral and Mitochondrial Dysfunction in Schizophrenia",
+      "authors": "Kambali, M.; Trushin, S.; Wang, M.; Nagarajan, R.; Lyu, J.; Trushina, E.; Rudolph, U.",
+      "abstract": "Weak inhibition of mitochondrial complex I (mtCI) has been shown to have neuroprotective effects in cellular and animal models of Alzheimers and Huntingtons diseases, at least in part by enhancing mitochondrial biogenesis and function. Mitochondrial dysfunction has also been demonstrated in schizophrenia patients and mouse models of schizophrenia. We tested whether weak inhibition of mtCI would ameliorate mitochondrial and behavioral phenotypes in a mouse model of schizophrenia. In mice with four copies of the Gldc gene, 8 weeks of treatment with the weak mtCI inhibitor, the small-molecule tricyclic pyrone compound CP2, reversed spontaneous alternation deficits in the Y maze, startle habituation deficits, and social novelty deficits in the three-chamber social interaction test. Consistent with the mechanism of action, Western blots revealed that CP2 reverses the reduced expression of PGC-1alpha, a master regulator of mitochondrial biogenesis, and of the VDAC1, a primary gatekeeper for the exchange of metabolites, ions, and ATP between mitochondria and the cytosol. These findings suggest that the improvement of mitochondrial function may represent a novel strategy to reverse pathoph",
+      "posted_date": "2026-05-21",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.19.726440v1",
+      "ingested_at": "2026-05-22T10:50:31.689879"
+    },
+    "10.64898/2026.05.19.26353619": {
+      "doi": "10.64898/2026.05.19.26353619",
+      "title": "Low-frequency Oscillations in Postural Sway Reflect Sensory Reweighting but Become Decoupled from Postural Output as Huntington ' s Disease Progresses",
+      "authors": "Meyer Vega, M.; Wadlington, T.; Gunning, K. T.; Lytle, A. J.; Murcia, J. P.; Percuoco, A. J.; Baweja, N.; Goble, D. J.; Gilbert, P. E.; Baweja, H. S.",
+      "abstract": "Background: Huntington ' s disease (HD) causes progressive postural control deficits, but how sensory reweighting mechanisms degrade across disease stages remains poorly understood. Objective: To determine whether objective markers of postural sway track disease severity and altered sensory reweighting across the HD spectrum. Methods: Ninety-seven adults (46 {+/-} 14 yrs) were categorized into four groups: 29 with HD, 27 pre-manifest (PM), 28 not at risk (AR-), and 13 age-matched healthy controls (HC). Participants performed three trials of quiet standing with eyes open and eyes closed on a force plate. Results: Manifest HD individuals exhibited greater AP, ML, and total COP sway displacement compared with the PM, AR-, and HC groups. HD and PM groups demonstrated greater instability with eyes closed. COP wavelet power was concentrated below 1 Hz across all groups. The eyes-open to eyes-closed change in 0-1 Hz power predicted total COP sway in HC (68%), AR- (45%), and PM (46%), but this relation was substantially weaker in HD. Conclusions: Progressive weakening of oscillatory-sway coupling distinguishes manifest HD from premanifest stages. PM individuals demonstrate early sensory re",
+      "posted_date": "2026-05-21",
+      "server": "medrxiv",
+      "category": "rehabilitation medicine and physical therapy",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.05.19.26353619v1",
+      "ingested_at": "2026-05-22T10:51:23.242770"
+    },
+    "10.64898/2026.05.21.726908": {
+      "doi": "10.64898/2026.05.21.726908",
+      "title": "Brain shuttle target expression levels vary by individual, not by brain region, disease, age, or sex",
+      "authors": "Santa Maria, A. R. P.; Shahriar, S.; Chandrasekhar, V.; Luteijn, E.; Horber, R.; Hornstein, S.; Tkachev, S.; Levy, T.; Gregoretti, I.; Simpson, C.; Ariss, M.; Menon, V.; Ingber, D. E.; Gorman, J.",
+      "abstract": "Therapeutics fused to brain shuttles that exploit endogenous receptor-mediated transport at the blood brain barrier (BBB) offer a promising strategy to deliver large molecule drugs and biologics to the CNS. A fundamental but untested assumption underlying their clinical development is that their endothelial receptor targets are consistently expressed between individuals and between patient populations. Here, we analyzed gene and protein expression of eleven canonical brain shuttle targets in isolated human brain microvascular endothelial cells and brain microvessels from 11 large cohorts, using single-cell and single-nucleus transcriptomics and quantitative proteomics. Expression was remarkably stable between brain regions, sexes, ages, and normal health versus four major neurodegenerative conditions, Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis, with 612 of 631 comparisons (97%) showing no significant difference. Regional heterogeneity of brain shuttle targets previously reported in rodent models was not observed in human tissue, and disease states had minimal impact in all diseases examined. In striking contrast, target abundan",
+      "posted_date": "2026-05-23",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.21.726908v1",
+      "ingested_at": "2026-05-24T09:55:22.536569"
     }
   },
-  "last_run": "2026-05-19T11:04:44.756601",
-  "total_preprints": 10
+  "last_run": "2026-05-27T11:40:22.253519",
+  "total_preprints": 13
 }
