@@ -142,8 +142,30 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.05.21.726908v1",
       "ingested_at": "2026-05-24T09:55:22.536569"
+    },
+    "10.64898/2026.04.10.717648": {
+      "doi": "10.64898/2026.04.10.717648",
+      "title": "Full-Length Structural Modeling of Mitofusins with AlphaFold Reveals a Novel Cross-Type Dimerization and Insights into Oligomerization",
+      "authors": "Versini, R.; Baaden, M.; Bonvin, A.; Fuchs, P.; Taly, A.",
+      "abstract": "Mitochondrial dynamics, involving fission and fusion, are critical for the maintenance, function, distribution, and inheritance of mitochondria, allowing their morphology to adapt to the cell's physiological needs. Mitofusins, large GTPase transmembrane proteins, play a role in this process by driving the tethering and fusion of mitochondrial outer membranes. Dysfunction in mitofusins has been associated with neurodegenerative diseases such as Parkinson's, Alzheimer's, Huntington's, and Charcot-Marie-Tooth type 2A, as well as various cancers, where their dysregulated expression influences cell proliferation, invasion, and chemotherapy resistance. Despite their importance, the precise molecular mechanisms underlying mitofusin-mediated fusion remain unclear and require further structural elucidation. In fact, no complete high-resolution structures exist for mitofusins, including their yeast homolog, Fzo1. Here, we generated and analyzed full-length structural models of mitofusins using AlphaFold. Monomeric, dimeric, and tetrameric assemblies were produced, including complexes with fusion partners Ugo1 and SLC25A46. While AlphaFold predicted limited conformational diversity for isolat",
+      "posted_date": "2026-05-27",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.10.717648v1",
+      "ingested_at": "2026-05-28T11:39:54.740304"
+    },
+    "10.64898/2026.01.26.26344842": {
+      "doi": "10.64898/2026.01.26.26344842",
+      "title": "HD-DRUM rhythmic training in Huntington's disease: feasibility, motor, and brain microstructural pilot signals.",
+      "authors": "Luque Laguna, P.; Ioakeimidis, V.; Drew, C.; Pallmann, P.; Busse-Morris, M.; Watson, G.; Schubert, R.; Rosser, A.; Metzler-Baddeley, C.",
+      "abstract": "Background: Rhythmic movement training may benefit cognitive and motor functions in Huntington' disease (HD). HD-DRUM is a tablet-based application for the training of paced movements. Feasibility of 8 weeks at-home HD-DRUM compared with usual-activity control was assessed in a two-arm, pilot randomised controlled trial (RCT) in people with HD. HD-DRUM-related changes in motor and cognitive functions, mood, and brain microstructure were explored. Objectives: Primary outcomes were feasibility (recruitment, retention, adherence, acceptability) rates for an effectiveness RCT. Secondary outcomes were estimates of HD-DRUM-related effect sizes on motor functions, cognition, mood, and brain microstructure to explore training mechanisms. Methods: Fifty-five individuals with HD were randomised into either HD-DRUM (n = 32, 1 excluded) or usual-activity control (n = 23) groups. Participants underwent Quantitative-Motor, executive function and mood assessments and diffusion-weighted MRI at baseline and 8 weeks follow-up. Recruitment, retention, and adherence (frequency and duration of HD-DRUM engagement) rates were recorded, and HD-DRUM acceptability was assessed with a self-report questionnai",
+      "posted_date": "2026-05-27",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.01.26.26344842v1",
+      "ingested_at": "2026-05-28T11:40:57.597094"
     }
   },
-  "last_run": "2026-05-27T11:40:22.253519",
-  "total_preprints": 13
+  "last_run": "2026-05-28T11:40:59.809853",
+  "total_preprints": 15
 }
