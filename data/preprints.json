@@ -164,8 +164,19 @@
       "category": "neurology",
       "url": "https://www.medrxiv.org/content/10.64898/2026.01.26.26344842v1",
       "ingested_at": "2026-05-28T11:40:57.597094"
+    },
+    "10.64898/2026.05.26.727928": {
+      "doi": "10.64898/2026.05.26.727928",
+      "title": "Superpixel-ComBat multi-site harmonization of unpaired T1W MRI data in Huntingtons disease",
+      "authors": "Coleman, A.; Chen, C.-L.; Hanson-Baiden, J.; Minhas, D. S.; Torbati, M. E.; Laymon, C. M.; Tabrizi, S. J.; Wild, E. J.; Tudorascu, D. L.; Scahill, R. I.; Byrne, L. M.",
+      "abstract": "Background: Pooling multi-site MRI data is essential for well-powered neuroimaging analyses, particularly in Huntingtons disease (HD), where large cohorts are needed to study disease-stage heterogeneity and subtle progressive neuroanatomical change. However, scanner-related variability hinders direct data pooling, confounding image-level methods such as voxel-based morphometry (VBM). Superpixel-ComBat (SP-ComBat), a voxel-level image-harmonization framework, effectively removes scanner effects but depends on traveling-subject data that are rarely available retrospectively. We extend SP-ComBat to unpaired multi-site T1-weighted MRI by introducing a pseudo-pairing framework that leverages demographically matched controls across scanners as surrogate traveling subjects. Methods: Two pipelines were developed to estimate scanner effects under retrospective constraints: pipeline1 used a small set of well-matched pseudo-pairs (n=4) with bootstrap resampling to address scanners with limited sample sizes, while pipeline2 used the recommended number of pseudo-pairs (n=16) without resampling. Pseudo-pair images were parcellated into 3D-superpixels, and ComBat was applied within clusters to es",
+      "posted_date": "2026-05-29",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.05.26.727928v1",
+      "ingested_at": "2026-05-30T10:00:47.157621"
     }
   },
-  "last_run": "2026-05-29T11:30:10.553883",
-  "total_preprints": 15
+  "last_run": "2026-05-30T10:02:15.452473",
+  "total_preprints": 16
 }
