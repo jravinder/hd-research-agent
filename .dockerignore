@@ -1,0 +1,34 @@
+# Keep the Cloud Run build context small and predictable.
+.git
+.github
+.venv*
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+# Heavy local-only stuff
+.vercel
+.claude
+.idea
+.vscode
+node_modules
+
+# Big binary outputs not needed at runtime
+media/*.webm
+media/*.mp4
+notebooks
+docs
+wiki
+txgnn_lib
+
+# Pull-down secrets — must never end up in an image
+.env
+.env.*
+*.env
+
+# Tests and dev tooling
+tests
+*.ipynb_checkpoints

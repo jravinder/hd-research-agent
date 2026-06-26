@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+runs/
+*.egg-info/
+dist/
+build/
+.venv/
+.vercel
+.vercel_python_packages/
+.venv-txgnn/
+txgnn_lib/
+public/
