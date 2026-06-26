@@ -175,8 +175,162 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.05.26.727928v1",
       "ingested_at": "2026-05-30T10:00:47.157621"
+    },
+    "10.64898/2026.06.02.729325": {
+      "doi": "10.64898/2026.06.02.729325",
+      "title": "Macrocyclic Peptide Tools for Huntingtin-bound HAP40",
+      "authors": "Wolf, E. Z.; Fanti, R.; Ikenoue, T.; Leung, R.; Chandrasekaran, R.; Alteen, M. G.; Kieth, B. A.; Ackloo, S.; Edwards, A. M.; Wilson, D.; Suga, H.; Harding, R. J.",
+      "abstract": "Huntingtons disease is a fatal neurodegenerative disorder caused by expansion of a cytosine-adenosine-guanine repeat in exon 1 of the Huntingtin (HTT) gene, resulting in a polyglutamine-expanded HTT protein. Although the genetic cause of Huntingtons is well defined, the molecular functions of HTT and the mechanisms linking polyglutamine expansion to neurodegeneration remain incompletely understood. Huntingtin Associated Protein 40 kDa (HAP40) is a key HTT interaction partner that forms a stable complex with HTT and is increasingly recognized as an important player in the HTT structure-function paradigm. However, investigation of HAP40 biology has been limited by a lack of tools capable of directly targeting endogenous protein. Here, we report the discovery and characterization of a panel of nanomolar-affinity macrocyclic peptides targeting HAP40 identified using Random nonstandard Peptide Integrated discovery platform. We characterized macrocycle binding in vitro using surface plasmon resonance, fluorescence polarization, and hydrogen-deuterium exchange mass spectrometry, revealing selective, high-affinity engagement of distinct epitopes on HAP40. We further demonstrate that these ",
+      "posted_date": "2026-06-02",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.02.729325v1",
+      "ingested_at": "2026-06-26T10:47:41.617932"
+    },
+    "10.1101/2025.01.06.631535": {
+      "doi": "10.1101/2025.01.06.631535",
+      "title": "Population-scale variability at short tandem repeat loci reveals pathogenicity signature",
+      "authors": "Danzi, M. C.; Xu, I. R. L.; Fazal, S.; Dolzhenko, E.; Pellerin, D.; Weisburd, B.; Van de Vondel, L.; Reuter, C.; Sampson, J. B.; Folland, C.; Scriba, C. K.; Monahan, G.; Lamont, P. J.; Wertz, J.; Rebelo, A.; Gibson, S. B.; Calame, D. G.; Rafehi, H.; Snell, P.; Kotschet, K.; Davies, K. C.; Stevanovski, I.; Deveson, I. W.; Miller, D. E.; Weisburd, C.-L.; Grimwood, J.; Muzny, D. M.; Lennon, N.; Bahlo, M.; Lockhart, P. J.; Wheeler, M.; O'Donnell-Luria, A.; Wuchty, S.; Ravenscroft, G.; Eberle, M. A.; Garimella, K. V.; Sedlazeck, F. J.; Talkowski, M. E.; Schatz, M. C.; Eichler, E. E.; All of Us Rese",
+      "abstract": "Short tandem repeat (STR) instability is a major cause of disease association, yet their full length-distributions and sequence content have been difficult to resolve with short-read sequencing. By analyzing long-read sequencing genomes from 2,645 participants of the All of Us Research Program, we establish a comprehensive STR resource of 23 billion alleles covering a catalog of 4.4 million loci. We find that known disease-associated STR loci exhibit markedly elevated allelic variability relative to genome-wide distributions, which is most pronounced when based on the length of uninterrupted, pure repeat motifs (Odds Ratio: 244, p=1.62e-29). We establish the Pure Length Variability Index (PLVI) as a measure of this instability, which is robust across ancestries and replicated in 500 samples from the 1000 Genomes Project (Odds Ratio: 84, p=2.72e-28). To illustrate, we identify 55 unstable coding CAG and 5-UTR CGG STR loci with this metric, 60% of which have not been associated with disease. From this set, we document potential pathogenic repeat expansions for FAM193B and EP400 by integrating PLVI with single-genome length outlier analysis. These data establish a population-scale fra",
+      "posted_date": "2026-06-05",
+      "server": "biorxiv",
+      "category": "genomics",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.01.06.631535v1",
+      "ingested_at": "2026-06-26T10:48:25.369944"
+    },
+    "10.64898/2026.06.03.729778": {
+      "doi": "10.64898/2026.06.03.729778",
+      "title": "The huntingtin-HAP40 complex is a bidirectional cellular rheostat",
+      "authors": "Seefelder, M.; Klein, F. A. C.; Calzia, E.; Muqaku, B.; Oeckl, P.; Kochanek, S.",
+      "abstract": "Huntingtin-associated protein 40 (HAP40) is an obligate structural subunit of huntingtin (HTT) and is rapidly degraded when unbound, yet has been conserved across eukaryotes for over a billion years. Combining interactomics, quantitative respirometry, and transcriptomics, we show that the HTT-HAP40 complex functions as a bidirectional stoichiometric rheostat: unbuffered apo-HAP40 activates the Integrated Stress Response via ATF4 and DDIT3/CHOP, whereas unbuffered apo-HTT reciprocally drives cholesterol and fatty-acid biosynthesis through SREBF1/2. We identify the ER-mitochondria tether RMDN3 (PTPIP51) as a key HAP40 interactor, placing mitochondria-associated ER membranes (MAMs) at the rheostats convergence point, and demonstrate that HAP40 depletion specifically impairs respiratory complexes II/IV. Loss of rheostat balance reproduces transcriptional signatures of Huntingtons disease patient tissues, supporting a \"dual failure\" model in which collapse of stoichiometric buffering -- rather than aggregation toxicity alone -- drives pathogenesis. To our knowledge, this is the first obligate complex in which both unbound partners carry out distinct essential functions, defining stoichi",
+      "posted_date": "2026-06-08",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.03.729778v1",
+      "ingested_at": "2026-06-26T10:48:44.101378"
+    },
+    "10.64898/2026.06.08.730157": {
+      "doi": "10.64898/2026.06.08.730157",
+      "title": "Identification and small molecule rescue of mitochondrial dysfunction phenotype which converges across Leigh Syndrome and Huntington's Disease patient fibroblasts.",
+      "authors": "Hartopp, N.; Ellis, L.; Hughes, R.; Mossman, E.; Simmonite, E.; Thoma, A.; Errachidi, F.-e.; Bhosale, G.; Pristera, A.; Allen, S.; Ferraiuolo, L.; Shaw, P.; Bandmann, O.; Mortiboys, H. J.",
+      "abstract": "Mitochondrial dysfunction is implicated in a variety of complex neurological disorders. Primary mitochondrial diseases are caused directly by mutations in genes encoding mitochondrial proteins, leading to mitochondrial dysfunction and disease. Mitochondrial dysfunction is also a key contributor to pathogenesis in multiple neurodegenerative diseases. Rescue of mitochondrial function is therefore an attractive therapeutic target in both groups of diseases. In this study, we used primary fibroblasts derived from patients with the primary mitochondrial disease Leigh syndrome (LS) and the neurodegenerative disease Huntingtons disease (HD) to investigate mitochondrial phenotypes in these patients. We used these to identify modifiable measures of mitochondrial phenotype using a high content imaging screen. Despite having distinct underlying disease causes, different mitochondrial phenotypes in LS and HD patient derived cells converged on an imbalance between functional and dysfunctional mitochondria. Through multi-parameter screening of the mitochondrial phenotype we identified the AMPK activator A769662 as a small molecule able to rescue this imbalance in both LS and HD patient derived f",
+      "posted_date": "2026-06-08",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.08.730157v1",
+      "ingested_at": "2026-06-26T10:48:52.048305"
+    },
+    "10.64898/2026.06.08.730940": {
+      "doi": "10.64898/2026.06.08.730940",
+      "title": "Somatic CRISPR editing of Msh3 mitigates Huntington's disease pathology in mice",
+      "authors": "Oliver, E.; Kovalenko, M.; Louca, M.; Jiang, A.; Westerdahl, J.; Correia, K.; Jones, B.; Saif, F.; Romano, N.; Sidhu, A.; Gillis, T.; Elezi, E.; Murtha, R.; Mouro Pinto, R.; Wheeler, V. C.",
+      "abstract": "Huntingtons disease (HD) is a fatal, dominantly inherited neurodegenerative disorder caused by a CAG repeat expansion in Huntingtin (HTT) exon 1. Further progressive CAG repeat expansion occurs in somatic cells, particularly in neurons, and drives the timing of clinical onset. Therefore, therapeutic strategies to slow somatic expansion are predicted to be disease-modifying. Somatic CAG expansion is driven by mismatch repair protein MSH3, a leading therapeutic target supported by human genetic data. To gain insight into the impact of targeting MSH3 at different stages of the disease process we used somatic CRISPR-Cas9 editing to knock out Msh3 in HttQ111 mice at ages of 6, 16, 24 weeks exhibiting progressively increasing somatic expansion. Intervention at all three ages slowed striatal CAG expansion, reduced nuclear huntingtin pathology and suppressed transcriptional dysregulation, with earlier intervention having greater impact. Msh3 knockout also suppressed the production of the exon 1 Htt1a transcript. The results of our study provide important preclinical information relevant to an MSH3 therapeutic in humans that would be expected to impact a subset of cells in the brain, provid",
+      "posted_date": "2026-06-10",
+      "server": "biorxiv",
+      "category": "genetics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.08.730940v1",
+      "ingested_at": "2026-06-26T10:49:35.404517"
+    },
+    "10.64898/2026.06.11.731670": {
+      "doi": "10.64898/2026.06.11.731670",
+      "title": "The CYP27A1 - VDR Feedback Rheostat Controls Mitochondrial Protein Homeostasis and Preserves Hippocampal - Striatal Network Integrity to rescue Cognitive impairment in HD condition",
+      "authors": "Kumar, V.; Kodam, P.; Kunja, C.; Brahmandam, G.; Balasubramanyam, S. N.; Patel, S.; Manjari, S.; Chakravarty, S.; Sanyal, A.; Komal, P.; Maity, S.",
+      "abstract": "Emerging evidence links vitamin D (VD) deficiency to cognitive and motor dysfunction in Huntingtons disease (HD), yet the underlying mechanism remains unclear. Here, we combine in vitro genetic and 3-nitropropionic acid (3-NP)-induced in vivo models of HD to define the mechanistic basis of VD-mediated neuroprotection. We demonstrate that VD supplementation restores cognitive and motor deficits while improving mitochondrial function and cellular survival. Mechanistically, VD enhances mitochondrial fusion and rescues complex II expression, a key defect in HD pathology. We identify the mitochondrial enzyme CYP27A1 as a critical mediator of this effect, as its expression is reduced in HD models but restored upon VD treatment. Overexpression of CYP27A1 recapitulates the protective effects of VD, confirming its central role in maintaining mitochondrial integrity. Furthermore, VD promotes vitamin D receptor (VDR)-dependent transcriptional activation of CYP27A1 and additional nuclear- and mitochondrial-encoded genes, establishing a regulatory feedback loop that supports mitochondrial biogenesis and function. VD supplementation also improves proteostasis via attenuating endoplasmic reticulu",
+      "posted_date": "2026-06-16",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.11.731670v1",
+      "ingested_at": "2026-06-26T10:50:28.213411"
+    },
+    "10.64898/2026.06.16.732424": {
+      "doi": "10.64898/2026.06.16.732424",
+      "title": "Q-DOAS: A Proximity Quenching Assay for Real-Time Detection of Early Protein Aggregation Events",
+      "authors": "Kleczko, K. M.; Gestaut, D.; Dobbins, S.; Abramovich, J.; Sitron, C. S.; Li, L.; Chan, R.; Wang, N.; Yang, X. W.; Hartl, F.-U.; Frydman, J.",
+      "abstract": "Accurate measurement of protein aggregation is essential for studying neurodegenerative diseases. The standard ThT assay reports on amyloid formation but is blind to early oligomers and is prone to interference. We describe Q-DOAS, a plate-reader assay that quantifies protein self-assembly in real time via proximity-quenching of a single, site-specifically conjugated dye (BODIPY-TMR). Using mutant Huntingtin-exon 1 (mHTT-Ex1) and -Synuclein A53T, we show Q-DOAS detects pre-amyloid oligomers, yielding quantitative kinetic data compatible with mechanistic analysis. We demonstrate its utility to dissect mutational effects, screen for protein and small-molecule inhibitors, and quantify amyloid seeding activity in cellular and mouse models of Huntingtons disease. Q-DOAS also detects seeds in cerebrospinal fluid from Parkinsons disease patients without amplification. Q-DOAS provides a sensitive, robust, and scalable tool for studying the earliest events in amyloid pathologies and for advancing therapeutic development.",
+      "posted_date": "2026-06-17",
+      "server": "biorxiv",
+      "category": "biochemistry",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.16.732424v1",
+      "ingested_at": "2026-06-26T10:50:48.006535"
+    },
+    "10.64898/2026.06.15.732313": {
+      "doi": "10.64898/2026.06.15.732313",
+      "title": "FeatureMSEA: Metabolic Feature-based Metabolite Set Enrichment Analysis",
+      "authors": "Liu, Y.; Wang, Y.; Huan, T.; Shen, X.",
+      "abstract": "Liquid chromatography-mass spectrometry (LC-MS) untargeted metabolomics detects thousands of metabolic features, but converting these chemical signals into metabolite set-level biological knowledge remains challenging. This is because most features lack unambiguous metabolite identities. Conventional metabolite set enrichment analysis (MSEA) generally requires identified metabolites and metabolite-level ranked inputs, leaving much of the untargeted feature space unused. Here, we present FeatureMSEA, a feature rank-based framework for metabolite set enrichment directly from metabolic features with ambiguous annotations. FeatureMSEA integrates multi-evidence feature-to-metabolite annotation, feature rank-based enrichment scoring, permutation-based inference, and iterative leading-edge-guided annotation refinement, with an optional LLM-assisted module for post-enrichment interpretation. In null comparisons of randomly split healthy samples, FeatureMSEA detected no significant metabolite sets, whereas metabolite-set spike-in simulations showed recovery of implanted signals. In a cerebrospinal fluid metabolomics study of Huntingtons disease, FeatureMSEA identified dysregulated metabolit",
+      "posted_date": "2026-06-19",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.15.732313v1",
+      "ingested_at": "2026-06-26T10:51:08.727272"
+    },
+    "10.64898/2026.06.19.733377": {
+      "doi": "10.64898/2026.06.19.733377",
+      "title": "Cell-specific transcription dysregulation in human Huntington's disease-positive developing striatum",
+      "authors": "Precious, S. V.; Bartley, O. J.; Linehan, P.; Aston, A. N.; Hills, R.; McGorrian, A.-M.; Dion, V.; Rosser, A. E.",
+      "abstract": "Huntingtons disease (HD) is an autosomal dominant neurodegenerative disorder caused by a CAG-repeat expansion in the HTT gene. Progressive loss of striatal projection neurons leads to cognitive, psychiatric, and motor impairments that typically manifest in midlife, despite the presence of the expansion from conception. Increasing evidence supports a neurodevelopmental component to HD; however, authentic human developing HD striatal tissue has not previously been characterised.\n\nWe analysed an HD positive human fetal striatal sample alongside an age- and sex-matched control. CAG-repeat length was determined, and single-cell RNA sequencing was used to investigate gene expression. We compared the fetal HD transcriptional signature with publicly available datasets from postmortem adult HD brain tissue.\n\nWe identified 2,032 differentially expressed genes and defined nine cellular clusters, each exhibiting distinct transcriptional profiles. Gene enrichment analysis revealed disruption of key biological processes across the developing HD striatum, with pathway-level dysregulation varying between clusters. There was overlap in gene expression changes between fetal and adult HD striatal tis",
+      "posted_date": "2026-06-19",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.19.733377v1",
+      "ingested_at": "2026-06-26T10:51:14.229464"
+    },
+    "10.64898/2026.06.19.733435": {
+      "doi": "10.64898/2026.06.19.733435",
+      "title": "Mismatch repair dissection by in vivo RNAi reveals dose-dependent modulators of somatic instability and proteome remodeling in Huntingtons disease",
+      "authors": "Belgrad, J.; Greco, T. M.; Sapp, E.; Summers, A.; O'Reilly, D.; Luu, E.; Hutton, J. E.; Yamada, N.; Fakih, H. H.; Furgal, R.; Echeverria, D.; McHugh, N.; Bramato, B.; Ferguson, C.; Hildebrand, S.; Allen, S.; Gaston, N.; Cooper, D.; Maebius, A.; Gross, K. Y.; Vogt, T. F.; Finley, M.; Prasad, B.; DiFiglia, M.; Cristea, I. M.; Aronin, N.; Khvorova, A.",
+      "abstract": "Human and mouse genetics have established mismatch repair (MMR) as a central mediator of somatic repeat expansion, a key pathogenic process in Huntington's disease (HD) and related disorders. How individual MMR components function within the intact mammalian brain and interact with broader cellular networks remains poorly understood. We screened more than 500 chemically stabilized siRNAs targeting 10 MMR genes and used interventional RNAi in the Q111 HD mouse model to systematically dissect MMR function in vivo. MSH3 and PMS1 emerged as the most dose-sensitive regulators of somatic expansion but displayed markedly different effects on proteome stability. Quantitative proteomics generated an in vivo atlas of MMR component abundance and cross-regulation in the mammalian CNS, uncovering extensive connectivity between DNA repair, transcriptional regulation, chromatin remodeling, and mitochondrial biology. Together, these findings establish a systems-level framework linking MMR biology to neuronal function and offer mechanistic insight into selective neuronal vulnerability in HD.",
+      "posted_date": "2026-06-25",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.19.733435v1",
+      "ingested_at": "2026-06-26T10:52:01.527294"
+    },
+    "10.64898/2026.06.04.26354648": {
+      "doi": "10.64898/2026.06.04.26354648",
+      "title": "A single-nucleus transcriptomic atlas of human basal ganglia during development forwarding diagnosis and therapy of pediatric movement disorders",
+      "authors": "Lange, B. K. A.; Graceffo, E.; Stenzel, W.; Biebermann, H.; Schuelke, M.; Wilpert, N.-M.",
+      "abstract": "Gene therapy is rapidly emerging as a transformative treatment for monogenic neurological disorders, including pediatric movement disorders such as aromatic L-amino acid decarboxylase (AADC) deficiency. However, its success critically depends on defining target cells and windows for therapeutic intervention. Here, we present an open-access single-nucleus transcriptomic atlas of the human basal ganglia spanning a therapy-relevant window from second/third trimester to the perinatal period and adulthood. Across 35,755 nuclei, we identify major (non-)neuronal cell types, retrace developmental trajectories, and characterize gene-regulatory networks. We identify so far unrecognized human-specific expression of key neuronal signaling genes, including GNAO1 and ADCY5, and discuss the implications for targeted gene replacement therapies. Unexpectedly, we found that the Huntingtin gene (HTT) is already expressed during prenatal stages of human brain development, supporting a previously proposed neurodevelopmental component of Huntingtons disease, which should be considered in diagnostic and therapeutic strategies. Moreover, FOXG1 expression and regulon activity are predominantly located in a",
+      "posted_date": "2026-06-04",
+      "server": "medrxiv",
+      "category": "nephrology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.06.04.26354648v1",
+      "ingested_at": "2026-06-26T10:52:32.003918"
+    },
+    "10.64898/2026.06.16.26355789": {
+      "doi": "10.64898/2026.06.16.26355789",
+      "title": "Genetic modifiers of psychiatric, motor, and cognitive symptoms in Huntington's disease",
+      "authors": "Li, Q. S.; Regeneron Genetic Center,  ; Kwak, S.; Sampaio, C.; Vogt, T. F.; Rosinski, J.",
+      "abstract": "The Enroll-HD natural history platform provides rich longitudinal phenotypes enabling genome-wide analyses across diverse clinical domains. Psychiatric symptoms are a major source of morbidity in Huntingtons disease (HD), yet the genetic architecture underlying their onset is poorly understood. We analyzed [~]18,000 people with HD (PwHD) to define genetic determinants of ages at psychiatric, motor, and cognitive symptom onset, and HD diagnosis. GWAS meta-analysis recapitulated 11 established modifiers of motor onset and identified a novel locus spanning RAB3B/ZFYVE9 associated with age at violent/aggressive behavior onset. Exome-wide analyses in Enroll-HD participants implicated rare variants in FAN1, PMS1, POLD1, and HTT. Several HD modifiers of motor and cognitive symptom onset (MSH3, FAN1, HTT) also influenced psychiatric symptom onset, whereas PMS1 and POLD1 showed significant association with motor symptom onset. Psychiatric polygenic scores predicted psychiatric symptom onset, revealing a hybrid architecture combining psychiatric liability in general population with HD- or repeat expansion disease (RED)-specific pathways.",
+      "posted_date": "2026-06-22",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.06.16.26355789v1",
+      "ingested_at": "2026-06-26T10:53:05.518711"
+    },
+    "10.64898/2026.06.16.26354747": {
+      "doi": "10.64898/2026.06.16.26354747",
+      "title": "Rare loss-of-function variants in POLD1, PMS1 and FAN1 modify age at onset of motor symptoms in Huntington's disease",
+      "authors": "Gelfman, S.; Wang, R.; Campos, A. I.; Sul, J.-H.; Li, Q. S.; Alvarez, S.; Pounjara, V. K.; Wang, C.; Ali, T.; Zou, Y.; Marcketta, A.; Ghosh, A.; Watanabe, K.; Lachmann, A.; Adhikari, K.; Ziyatdinov, A.; Yu, S.; Averitt, A.; Paynter, A.; LeBlanc, M.; Jones, M.; Marchini, J.; Abecasis, G. R.; Lotta, L. A.; Baras, A.; Kwak, S.; Rosinski, J.; Vogt, T. F.; Ferreira, M. A. R.; Stahl, E. A.; Coppola, G.",
+      "abstract": "Huntingtons disease is a rare neurodegenerative disease whose primary risk factors are inherited expansions of a CAG repeat tract in the HTT gene. Somatic expansion of these tracts leads to neuronal toxicity, neuronal death and clinical disease progression. To identify genetic factors with a major impact on disease onset and progression, we genome sequenced 18,825 individuals for the ENROLL-HD study. Our results show rare inactivating mutations in three genes, all involved in DNA damage repair, are major determinants of age of onset for motor symptoms (n=10,610) and other clinical manifestations. Heterozygote carriers of predicted loss-of-function (pLoF) variants in POLD1 and PMS1 developed motor symptoms an average 20 years (n=3; P=1x10-5) and 7 years (n=6; P=2x10-3) later than non-carriers, respectively. Conversely, heterozygote carriers of pLoF variants in FAN1 (n=30) developed symptoms 10 years earlier (P=2x10-10). Our findings highlight therapeutic strategies and help predict age of onset for at-risk individuals.",
+      "posted_date": "2026-06-22",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.06.16.26354747v1",
+      "ingested_at": "2026-06-26T10:53:05.519434"
+    },
+    "10.64898/2026.06.12.26354932": {
+      "doi": "10.64898/2026.06.12.26354932",
+      "title": "Repeat expansions in Parkinson's disease and parkinsonism across ancestries: insights from a global genetic cohort",
+      "authors": "Lange, L. M.; Cerquera-Cleves, C.; Tan, A.-H.; Lim, S.-Y.; Okubadejo, N. U.; Lin, C.-H.; Chen, P.-S.; Shin, J. H.; Ahmad-Annuar, A.; Screven, L.; Chelban, V.; Dilliott, A. A.; Fienemann, A.; Ghosh Galvelis, K.; Houlden, H. A.; Iwaki, H.; Jaunmuktane, Z.; Cullinane, P. W.; Warner, T.; Junker, J.; Kanana, Y.; Keller Sarmiento, I. J.; Klein, C.; Kung, P.-J.; Leonard, H. L.; Mencacci, N. E.; Nalls, M. A.; Real, R.; Ben Sassi, S.; Trinh, J.; Vitale, D.; Westenberger, A.; Wu, L.; Singleton, A. B.; Morris, H.; Lohmann, K.; Blauwendraat, C.; Heutink, P.; Fang, Z.-H.; the Global Parkinson's Genetics Pr",
+      "abstract": "Expanded short tandem repeats contribute to a broad spectrum of neurodegenerative diseases, yet their roles in Parkinsons disease (PD) and parkinsonism remain incompletely characterized, especially across diverse ancestries. We analyzed short-read whole-genome (WGS) and clinical exome sequencing (CES) data from 38,365 individuals (28,861 WGS; 9,504 CES), encompassing 23,242 patients with PD, 4,729 patients with atypical parkinsonism and 10,394 healthy controls from 11 genetic ancestries. To determine carrier frequencies and characterize repeat structures across diverse ancestries, we genotyped 12 established pathogenic loci where normal, intermediate, and pathogenic alleles can be reliably differentiated using short-read sequencing data. Additionally, we conducted threshold-based associations to determine the minimum threshold associated with increased PD risk in 15,995 individuals (8,591 PD, 7,404 controls) of European ancestry.\n\nPathogenic repeat expansions were detected in 62 patients (56 PD and 6 atypical parkinsonism) and 5 controls across seven loci (AR, ATXN1, ATXN2, ATXN3, CACNA1A, HTT and THAP11), spanning seven ancestries. Among these, ATXN2 expansions were the most frequ",
+      "posted_date": "2026-06-22",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.06.12.26354932v1",
+      "ingested_at": "2026-06-26T10:53:05.519442"
     }
   },
-  "last_run": "2026-05-30T10:02:15.452473",
-  "total_preprints": 16
+  "last_run": "2026-06-26T10:53:14.656753",
+  "total_preprints": 30
 }
