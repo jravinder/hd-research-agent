@@ -7,5 +7,7 @@ dist/
 build/
 .venv/
 .vercel
+.vercel_python_packages/
 .venv-txgnn/
 txgnn_lib/
+public/

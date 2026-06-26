@@ -1,0 +1,30 @@
+name: Site Smoke Check
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate static links
+        run: python scripts/check_site_links.py --local .
+
+      - name: Validate Vercel static output
+        run: |
+          python scripts/prepare_vercel_static.py
+          python scripts/check_site_links.py --local public --skip-api
+
+      - name: Smoke-test production routes
+        run: python scripts/check_site_links.py --base-url https://hdresearch.xyz --retries 12 --retry-delay 10

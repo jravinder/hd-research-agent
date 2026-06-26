@@ -29,6 +29,14 @@ jobs:
       - name: Build site
         run: python src/build_site.py --no-deploy --refresh-data
 
+      - name: Validate static links
+        run: python scripts/check_site_links.py --local .
+
+      - name: Validate Vercel static output
+        run: |
+          python scripts/prepare_vercel_static.py
+          python scripts/check_site_links.py --local public --skip-api
+
       - name: Create PR with changes
         run: |
           git config user.name "HD Research Bot"
