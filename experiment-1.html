@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Experiment #1 | HD Research Hub</title>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+<meta name="description" content="AI analysis of 22 Huntington's Disease research papers using Llama 3.1 on NVIDIA Jetson."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>.editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.06); }</style>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+
+<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
+  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
+    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
+      <span class="material-symbols-outlined text-amber-700">arrow_back</span> HD Research Hub
+    </a>
+    <div class="flex items-center gap-3">
+      <div id="google_translate_element"></div>
+      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat</span> Ask HD Research</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 pb-20">
+
+  <section class="py-12 md:py-20">
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">What Can an LLM Learn from 22 HD Research Papers?</h1>
+    <p class="text-lg text-stone-500">Experiment #1</p>
+  </section>
+
+  <!-- Experiment Card (ML Reproducibility Standard) -->
+  <section class="mb-16">
+    <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
+      <div class="bg-amber-50 px-6 py-3 border-b border-amber-100">
+        <h2 class="text-sm font-bold text-amber-800 uppercase tracking-widest">Experiment Card</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-stone-100">
+        <div class="bg-white p-5">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Experiment ID</div>
+          <div class="text-stone-900 font-medium">EXP-001</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Date / Time</div>
+          <div class="text-stone-900 font-medium">2026-03-27T23:25:23Z (UTC-5)</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Type</div>
+          <div class="text-stone-900 font-medium">Exploratory / Hypothesis Generation</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Status</div>
+          <div class="text-stone-900 font-medium"><span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1"></span> Complete</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Hypothesis</div>
+          <div class="text-stone-900 font-medium">An open-source LLM can identify cross-paper patterns and generate drug repurposing starting points from HD research abstracts</div>
+        </div>
+        <div class="bg-white p-5">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Outcome</div>
+          <div class="text-stone-900 font-medium">Partially confirmed. Cross-paper patterns found (TDP-43, PTMs). But model lacks clinical trial history knowledge.</div>
+        </div>
+        <div class="bg-white p-5 md:col-span-2 border-t border-stone-100">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Infrastructure</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+            <div><span class="text-stone-400">Model:</span> <span class="text-stone-900 font-medium">Llama 3.1 8B</span></div>
+            <div><span class="text-stone-400">Runtime:</span> <span class="text-stone-900 font-medium">Ollama 0.16.1</span></div>
+            <div><span class="text-stone-400">Hardware:</span> <span class="text-stone-900 font-medium">NVIDIA Jetson AGX Orin 64GB</span></div>
+            <div><span class="text-stone-400">GPU:</span> <span class="text-stone-900 font-medium">Ampere, 2048 CUDA cores</span></div>
+            <div><span class="text-stone-400">OS:</span> <span class="text-stone-900 font-medium">Ubuntu 22.04 / JetPack 6.2.2</span></div>
+            <div><span class="text-stone-400">Duration:</span> <span class="text-stone-900 font-medium">~25 minutes total</span></div>
+            <div><span class="text-stone-400">Cost:</span> <span class="text-stone-900 font-medium">$0 (local inference)</span></div>
+            <div><span class="text-stone-400">Cloud:</span> <span class="text-stone-900 font-medium">None</span></div>
+          </div>
+        </div>
+        <div class="bg-white p-5 md:col-span-2 border-t border-stone-100">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Data</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+            <div><span class="text-stone-400">Source:</span> <span class="text-stone-900 font-medium">PubMed E-utilities API</span></div>
+            <div><span class="text-stone-400">Queries:</span> <span class="text-stone-900 font-medium">5 search terms</span></div>
+            <div><span class="text-stone-400">Window:</span> <span class="text-stone-900 font-medium">90 days (2026-01 to 2026-03)</span></div>
+            <div><span class="text-stone-400">Input:</span> <span class="text-stone-900 font-medium">22 paper abstracts</span></div>
+            <div><span class="text-stone-400">Parsed:</span> <span class="text-stone-900 font-medium">20/22 (2 failed)</span></div>
+            <div><span class="text-stone-400">Output:</span> <span class="text-stone-900 font-medium">JSON + Markdown report</span></div>
+            <div><span class="text-stone-400">Data license:</span> <span class="text-stone-900 font-medium">Public domain (NIH)</span></div>
+            <div><span class="text-stone-400">Code license:</span> <span class="text-stone-900 font-medium">MIT</span></div>
+          </div>
+        </div>
+        <div class="bg-white p-5 md:col-span-2 border-t border-stone-100">
+          <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Reproducibility</div>
+          <div class="text-sm text-stone-700">
+            <code class="bg-stone-50 px-2 py-1 rounded text-xs">git clone https://github.com/jravinder/hd-research-agent && cd hd-research-agent && pip install -r requirements.txt && python src/run_experiment.py</code>
+            <div class="mt-2 text-stone-500">Commit: <a href="https://github.com/jravinder/hd-research-agent/commit/1df14fe" target="_blank" class="text-amber-700 underline">1df14fe</a> | Raw data: <a href="https://github.com/jravinder/hd-research-agent/blob/main/data/experiment_001_results.json" target="_blank" class="text-amber-700 underline">experiment_001_results.json</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f8f4e4] py-12 px-8 rounded-2xl mb-16 text-center">
+    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-6">The Question</span>
+    <p class="text-xl md:text-2xl font-medium text-stone-800 leading-relaxed max-w-3xl mx-auto">If we feed recent HD research papers to an open-source LLM running on a $1,000 edge device, what patterns does it find?</p>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">What We Did</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-6 rounded-xl editorial-shadow"><div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 mb-4"><span class="material-symbols-outlined">library_books</span></div><h3 class="font-bold text-lg mb-2">1. Pull Papers</h3><p class="text-stone-600 text-sm">22 papers from PubMed across 5 queries: treatment, AI/ML, somatic expansion, repurposing, biomarkers.</p></div>
+      <div class="bg-white p-6 rounded-xl editorial-shadow"><div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-700 mb-4"><span class="material-symbols-outlined">memory</span></div><h3 class="font-bold text-lg mb-2">2. Run LLM</h3><p class="text-stone-600 text-sm">Llama 3.1 8B on NVIDIA Jetson AGX Orin 64GB via Ollama. Local inference, zero cloud cost.</p></div>
+      <div class="bg-white p-6 rounded-xl editorial-shadow"><div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center text-green-700 mb-4"><span class="material-symbols-outlined">biotech</span></div><h3 class="font-bold text-lg mb-2">3. Extract</h3><p class="text-stone-600 text-sm">Targets, compounds, key findings, and repurposing signals from each abstract.</p></div>
+      <div class="bg-white p-6 rounded-xl editorial-shadow"><div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center text-purple-700 mb-4"><span class="material-symbols-outlined">lightbulb</span></div><h3 class="font-bold text-lg mb-2">4. Hypothesize</h3><p class="text-stone-600 text-sm">Which FDA-approved drugs might work for HD?</p></div>
+    </div>
+  </section>
+
+  <section class="bg-[#f8f4e4] py-12 px-8 rounded-2xl mb-16">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">Results</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-8 rounded-xl text-center"><span class="text-4xl font-extrabold text-amber-600">20</span><div class="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-2">Analyzed</div></div>
+      <div class="bg-white p-8 rounded-xl text-center"><span class="text-4xl font-extrabold text-amber-600">17</span><div class="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-2">High Relevance</div></div>
+      <div class="bg-white p-8 rounded-xl text-center border-t-4 border-amber-500"><span class="text-4xl font-extrabold text-amber-600">7</span><div class="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-2">Novel Targets</div></div>
+      <div class="bg-white p-8 rounded-xl text-center"><span class="text-4xl font-extrabold text-amber-600">5</span><div class="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-2">Hypotheses</div></div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">Top Hypotheses</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl p-6 editorial-shadow"><h4 class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">IL-6 Pathway</h4><h3 class="text-xl font-bold mb-4">Tocilizumab</h3><div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">80/100</span></div><div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:80%"></div></div><p class="text-stone-600 text-sm">IL-6 receptor blocker (arthritis drug). May reduce neuroinflammation from mutant huntingtin.</p></div>
+      <div class="bg-white rounded-xl p-6 editorial-shadow"><h4 class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">Glutamate</h4><h3 class="text-xl font-bold mb-4">Riluzole</h3><div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">60/100</span></div><div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:60%"></div></div><p class="text-stone-600 text-sm">Already tested in HD with modest results. Model didn't know this. AI needs human verification.</p></div>
+      <div class="bg-white rounded-xl p-6 editorial-shadow"><h4 class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">TDP-43 / GSK-3β</h4><h3 class="text-xl font-bold mb-4">Lithium</h3><div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">55/100</span></div><div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:55%"></div></div><p class="text-stone-600 text-sm">Novel TDP-43/HD connection. Cross-paper insight that's hard for humans to spot quickly.</p></div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <div class="grid grid-cols-1 gap-6">
+      <div><h2 class="text-xl font-bold flex items-center gap-3 mb-6"><span class="w-2 h-8 bg-green-500 rounded-full"></span> What Worked</h2>
+        <ul class="space-y-4">
+          <li class="flex gap-3"><span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span><div><h4 class="font-bold text-stone-900">Cross-paper patterns</h4><p class="text-stone-600 text-sm">Found TDP-43/HD connection and post-translational modification targets.</p></div></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span><div><h4 class="font-bold text-stone-900">Categorization</h4><p class="text-stone-600 text-sm">Correctly categorized 20/22 papers by research type.</p></div></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span><div><h4 class="font-bold text-stone-900">Zero cost</h4><p class="text-stone-600 text-sm">Ran on a Jetson in a home office. Repeatable nightly.</p></div></li>
+        </ul>
+      </div>
+      <div><h2 class="text-xl font-bold flex items-center gap-3 mb-6"><span class="w-2 h-8 bg-rose-400 rounded-full"></span> What Didn't</h2>
+        <ul class="space-y-4">
+          <li class="flex gap-3"><span class="material-symbols-outlined text-rose-400 shrink-0">cancel</span><div><h4 class="font-bold text-stone-900">No trial history</h4><p class="text-stone-600 text-sm">Suggested Riluzole without knowing it was already tested.</p></div></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-rose-400 shrink-0">cancel</span><div><h4 class="font-bold text-stone-900">Biomarker confusion</h4><p class="text-stone-600 text-sm">Confused NfL (biomarker) with a causal target.</p></div></li>
+          <li class="flex gap-3"><span class="material-symbols-outlined text-rose-400 shrink-0">cancel</span><div><h4 class="font-bold text-stone-900">2 parse failures</h4><p class="text-stone-600 text-sm">Abstracts too short for the model.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <div class="bg-amber-50 border-l-8 border-amber-500 p-8 rounded-xl">
+      <div class="flex items-center gap-3 mb-4"><span class="material-symbols-outlined text-amber-600 text-2xl" style="font-variation-settings:'FILL' 1;">warning</span><h2 class="text-xl font-extrabold text-amber-800">Limitations</h2></div>
+      <ul class="space-y-2 text-stone-700 text-sm">
+        <li>• Not reviewed by HD domain experts or clinicians</li>
+        <li>• No experimental validation</li>
+        <li>• Abstracts only, not full texts</li>
+        <li>• Single model (Llama 3.1 8B), single run</li>
+        <li>• Scores reflect model self-assessment, not clinical probability</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mb-16 border-t border-stone-200 pt-12">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">Methodology</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">01</span><div><h4 class="font-bold mb-1">Data</h4><p class="text-stone-600 text-sm">PubMed E-utilities API, 5 queries, 90-day window</p></div></div>
+      <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">02</span><div><h4 class="font-bold mb-1">Model</h4><p class="text-stone-600 text-sm">Llama 3.1 8B, Ollama, NVIDIA Jetson AGX Orin 64GB</p></div></div>
+      <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">03</span><div><h4 class="font-bold mb-1">Analysis</h4><p class="text-stone-600 text-sm">Structured JSON extraction per paper, cross-paper synthesis</p></div></div>
+      <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">04</span><div><h4 class="font-bold mb-1">Code</h4><p class="text-stone-600 text-sm"><a href="https://github.com/jravinder/hd-research-agent" target="_blank" class="text-amber-700 underline">github.com/jravinder/hd-research-agent</a></p></div></div>
+    </div>
+  </section>
+
+  <section class="border-t border-stone-200 pt-8 text-center text-sm text-stone-500">
+    <p><a href="https://github.com/jravinder/hd-research-agent/commits/main" target="_blank" class="text-amber-700 underline">View commit history on GitHub</a></p>
+    <p class="mt-4"><a href="index.html" class="text-amber-700 font-medium">Back to HD Research Hub</a></p>
+  </section>
+
+</main>
+
+<script src="shared.js"></script>
+</body></html>
