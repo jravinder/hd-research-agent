@@ -329,8 +329,19 @@
       "category": "genetic and genomic medicine",
       "url": "https://www.medrxiv.org/content/10.64898/2026.06.12.26354932v1",
       "ingested_at": "2026-06-26T10:53:05.519442"
+    },
+    "10.64898/2026.06.25.734611": {
+      "doi": "10.64898/2026.06.25.734611",
+      "title": "Expression-linked promoter selection (ELiPS) engineers short, strong ubiquitous promoters for gene therapy applications",
+      "authors": "Oraskovich, S. V.; Lewis, K. K.; van Haasteren, J.; Lee, H.; Chu, E.; Schaffer, D.",
+      "abstract": "Adeno-associated virus (AAV)-based gene therapy has made steady progress towards efficient delivery to numerous target cell populations, yet the virus's 5 kb packaging limit remains a challenge for effective and in some cases cell-selective cargo expression. Here, we introduce Expression-Linked Promoter Selection (ELiPS), a high-throughput platform for generating and functionally screening >106 engineered, short promoter variants using an AAV expression platform. ELiPS relies on a Golden Gate cloning method to build random oligomers of selected transcription factor binding sites (TFBSs) upstream of a minimal promoter, GFP, and a unique 3' barcode. As a proof of concept, to engineer short (~250 bp), synthetic, ubiquitous promoters, we applied ELiPS to build two libraries composed of TFBSs for ubiquitously expressed transcription factors (TFs) and screened them via AAV-mediated transduction in vitro. This strategy identified promoters with expression surpassing human cytomegalovirus (CMV) and CAG in vitro, and one variant was capable of driving therapeutic expression of B-domain-deleted Factor VIII (BDDFVIII) in vivo at levels comparable to a liver-specific promoter benchmark. ELiPS ",
+      "posted_date": "2026-06-26",
+      "server": "biorxiv",
+      "category": "bioengineering",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.25.734611v1",
+      "ingested_at": "2026-06-27T10:04:46.926993"
     }
   },
-  "last_run": "2026-06-26T10:53:14.656753",
-  "total_preprints": 30
+  "last_run": "2026-06-27T10:05:46.193807",
+  "total_preprints": 31
 }
