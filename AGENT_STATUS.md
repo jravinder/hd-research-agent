@@ -52,3 +52,25 @@ gh workflow run daily-update.yml --repo jravinder/hd-research-agent
 - Monitor next daily run (2026-06-28 ~8am UTC) to confirm workflow fix holds
 - Consider Experiment #7 based on Exp 6 recommendation (see report)
 - Deploy PR #137 to Vercel once merged
+
+---
+
+## Session Update — 2026-06-27 (PR #138)
+
+### Improvements shipped
+- **EXP-007-LIPID-PROTEOSTASIS**: 30 papers, verdict = lipid disruption first (85% confidence)
+  - Cascade: mHTT → lipid raft disruption → mitochondrial/copper stress → proteostasis collapse
+  - Best intervention: early, pre-aggregation (CYP46A1 activation)
+- **hypotheses_tracker.json**: 3 new candidates (h012–h014)
+  - h012: CYP46A1 activators / efavirenz [88/100]
+  - h013: Somatic CRISPR Msh3 editing [82/100]
+  - h014: HTT1a-selective ASO [85/100]
+- **experiment-7.html**: site page with cascade diagram, drugs by stage, Exp 8 recommendation
+
+### Cloud routine running
+- `trig_01TLB5vDDNm7dfLTtbNoce66` — every 6h, improves app + updates issues + loop log
+- https://claude.ai/code/routines/trig_01TLB5vDDNm7dfLTtbNoce66
+
+### Next
+- Merge PR #138
+- Experiment #8: CYP46A1 × copper × proteostasis cascade
