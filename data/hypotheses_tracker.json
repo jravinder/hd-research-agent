@@ -76,6 +76,65 @@
       "evidence_against": [
         "Already tested in HD clinical trials with modest results"
       ]
+    },
+    {
+      "id": "h009",
+      "drug": "anle138b",
+      "target": "mHTT oligomers / lipid raft disruption",
+      "rationale": "Oligomer inhibitor shown to ameliorate HD pathology in mouse and cellular models. Exp 6 signal: mHTT hijacks neuronal lipid rafts; anle138b stabilizes oligomer conformation before raft association. Preclinical confidence 90/100.",
+      "scores": [
+        90
+      ],
+      "dates": [
+        "2026-06-27T17:33:39.568078"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Exp 6: anle138b ameliorates pathological phenotypes in mouse/cellular HD models (PMID in Exp 6 corpus)",
+        "Lipid composition drives mHTT dimerization and membrane association"
+      ],
+      "evidence_against": [],
+      "source": "EXP-006-JUNE2026"
+    },
+    {
+      "id": "h010",
+      "drug": "Tcid (UCHL3 inhibitor)",
+      "target": "UCHL3 / deubiquitinase / proteostasis",
+      "rationale": "UCHL3 loss-of-function precedes major neuronal decline in HD. Inhibiting UCHL3 may paradoxically restore proteostasis balance by redirecting ubiquitin flux toward mHTT clearance. Concept stage, 75/100 confidence.",
+      "scores": [
+        75
+      ],
+      "dates": [
+        "2026-06-27T17:33:39.568078"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Exp 6: UCHL3 identified as key DUB whose failure contributes to proteostasis collapse in HD neurons"
+      ],
+      "evidence_against": [
+        "Mechanism is counterintuitive \u2014 inhibiting a DUB to restore clearance needs more validation"
+      ],
+      "source": "EXP-006-JUNE2026"
+    },
+    {
+      "id": "h011",
+      "drug": "Lipid modulators / cholesterol regulators",
+      "target": "Membrane lipid composition / mHTT-membrane association",
+      "rationale": "mHTT dimerization is driven by specific lipid composition. Drugs that alter membrane cholesterol or phospholipid ratios (e.g. statins, cyclodextrins) may prevent mHTT from achieving the membrane-associated conformation required for toxicity.",
+      "scores": [
+        70
+      ],
+      "dates": [
+        "2026-06-27T17:33:39.568078"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Exp 6: lipid composition drives mHTT dimerization and membrane association (new June 2026 paper)"
+      ],
+      "evidence_against": [
+        "Membrane lipid modulation is pleiotropic \u2014 off-target effects likely"
+      ],
+      "source": "EXP-006-JUNE2026"
     }
   ],
   "last_run": "2026-05-05T15:46:10.285420",
