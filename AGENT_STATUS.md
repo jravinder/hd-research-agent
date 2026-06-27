@@ -2,23 +2,53 @@
 
 ## Active
 
-- Main commit: `2375d8938730fad73aa2e35c24202b40bc18e9b4`
-- Merged PR: https://github.com/jravinder/hd-research-agent/pull/133
-- Production deploy: `dpl_23VNojPa1LdXJFn2AMeGofSdDauq`
+- PR: https://github.com/jravinder/hd-research-agent/pull/137
+- Branch: `codex/update-agent-status-after-deploy`
+- Session: 2026-06-27
 
-## Last Verified
+## What Landed (PR #137)
 
-- `https://hdresearch.xyz/experiment-2.html` returns `HTTP/2 200`.
-- `https://hdresearch.xyz/api/chat` answers `OPTIONS` with `HTTP/2 200`.
-- `python3 scripts/check_site_links.py --base-url https://hdresearch.xyz --retries 1` passed.
-- Local source and generated `public/` link checks passed before merge.
+### Data refresh
+- `data/data.json` updated: 20 papers, 30 trials (21 recruiting), 10 HDBuzz articles
+- Was stale since 2026-05-30; now current as of 2026-06-27
 
-## Notes
+### Experiment #6 (EXP-006-JUNE2026)
+- Script: `src/run_experiment_6_june2026.py`
+- Results: `data/experiment_006_june2026_results.json`
+- Report: `data/experiment_006_june2026_report.md`
+- 28 papers analyzed, 713,607 chars read via Gemma 4 local
+- Top hypothesis: mHTT lipid raft hijacking [95/100] — new vs Exp 5
+- Top drug candidate: anle138b (oligomer inhibitor, preclinical, 90/100)
 
-- Root cause: GitHub `main` had been force-updated to `c00e39e` and only contained `index.html`, `data/data.json`, and `data/preprints.json`. The production homepage loaded, but linked pages were absent.
-- Live production was repaired manually first, then PR #133 merged and produced the Git-backed production deploy.
-- PR #133 was large because it restored missing site/app files on top of the true remote `main`; the smoke-check change itself was small.
+### Workflow fixes (`.github/workflows/daily-update.yml`)
+- `continue-on-error` on all non-critical steps
+- PR step: deletes stale branch + closes duplicate PRs before re-creating
+- Node.js 20 → 24 (deprecation fix)
+- Monthly keep-alive job: commits `.github/keepalive` on 1st of month
+- Root cause of May 23 failure + Apr cluster: "Create PR" step failing on
+  stale branch / duplicate PR; now handled explicitly
+
+## Verification
+
+```bash
+# Confirm data freshness
+python3 -c "import json; d=json.load(open('data/data.json')); print(d['last_updated'])"
+# → 2026-06-27T...
+
+# Confirm Exp 6 results exist
+ls -lh data/experiment_006_june2026_results.json data/experiment_006_june2026_report.md
+
+# Trigger workflow manually to test fixes
+gh workflow run daily-update.yml --repo jravinder/hd-research-agent
+```
+
+## GitHub Issues Updated
+
+- #43 (HF ML Intern): commented — blocked on litellm CVE, parked
+- #29 (disease-research-agent template): commented — M1 is next step
 
 ## Next Step
 
-- Watch the scheduled `Site Smoke Check` workflow. If it fails, start with `scripts/check_site_links.py`.
+- Monitor next daily run (2026-06-28 ~8am UTC) to confirm workflow fix holds
+- Consider Experiment #7 based on Exp 6 recommendation (see report)
+- Deploy PR #137 to Vercel once merged
