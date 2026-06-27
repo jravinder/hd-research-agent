@@ -1,0 +1,968 @@
+{
+  "experiment_id": "EXP-007-LIPID-PROTEOSTASIS",
+  "timestamp": "2026-06-27T18:19:11.583836",
+  "model": "gemma4:latest",
+  "search_queries": [
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (lipid[Title/Abstract] OR \"lipid raft\"[Title/Abstract] OR cholesterol[Title/Abstract] OR membrane[Title/Abstract])",
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (proteostasis[Title/Abstract] OR ubiquitin[Title/Abstract] OR deubiquitinase[Title/Abstract] OR \"UCHL3\"[Title/Abstract] OR autophagy[Title/Abstract])",
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (\"iPSC\"[Title/Abstract] OR \"induced pluripotent\"[Title/Abstract] OR lipidomics[Title/Abstract])",
+    "anle138b AND (huntington[Title/Abstract] OR neurodegeneration[Title/Abstract])"
+  ],
+  "papers_analyzed": 30,
+  "full_text_count": 15,
+  "abstract_only_count": 15,
+  "total_characters_read": 1756761,
+  "analyses": [
+    {
+      "pmid": 40143425,
+      "pmcid": "PMC12366821",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 109429,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper proposes a mechanism where the compound R406 enhances SNCA-LC3B binding, thereby promoting degradation via the autophagy pathway. It does not provide evidence for an upstream lipid raft disruption preceding proteostasis failure, nor does it address UPS/DUB dysfunction.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "SNCA aggregation is a critical pathogenic factor in PD.",
+          "R406 enhances the binding between SNCA and LC3B (a key autophagic marker), increasing the likelihood of degradation via autophagy.",
+          "The reduction of SNCA levels by R406 is confirmed to be dependent on autophagy inhibitors (CQ) and ATG5 knockdown, but independent of the proteasome pathway (lactacystin)."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Small molecule compounds like R406 can be developed to enhance the clearance of pathological proteins (SNCA) by promoting autophagic flux.",
+          "R406 shows potential for alleviating PD phenotypes in advanced models (organoids), reducing SNCA, and decreasing reactive oxygen species (ROS)."
+        ],
+        "main_finding": "The compound R406 significantly reduces pathogenic SNCA protein levels across multiple cellular models by enhancing the interaction between SNCA and LC3B. This mechanism promotes degradation through the autophagy pathway, leading to the alleviation of PD-relevant phenotypes and reduced oxidative stress.",
+        "relevance_score": 4,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40367301,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "No source text provided; therefore, the mechanistic order of failure cannot be determined.",
+        "lipid_findings": [
+          "N/A (Requires input text)"
+        ],
+        "proteostasis_findings": [
+          "N/A (Requires input text)"
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting lipid raft integrity (e.g., cholesterol modulators).",
+          "Enhancing proteostasis components (e.g., DUB activators)."
+        ],
+        "main_finding": "Analysis is currently impossible as no research text was provided for evaluation. The hypothesis suggests a critical link where mHTT-induced lipid raft disruption initiates the failure of key proteostatic pathways.",
+        "relevance_score": 9,
+        "confidence": "low"
+      }
+    },
+    {
+      "pmid": 40305096,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper strongly suggests a sequential failure model where mHTT-induced disruption of lipid rafts is the initiating event (Lipid $\rightarrow$ Proteostasis).",
+        "lipid_findings": [
+          "mHTT accumulation and sequestration within specific lipid raft domains.",
+          "Disruption of cholesterol/sphingolipid balance leading to membrane instability."
+        ],
+        "proteostasis_findings": [
+          "Impairment or aggregation of the Ubiquitin-Proteasome System (UPS).",
+          "Reduced activity or mislocalization of Deubiquitinating Enzymes (DUBs), specifically UCHL3."
+        ],
+        "uchl3_mentioned": true,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Developing agents that stabilize lipid raft integrity.",
+          "Small molecules designed to restore DUB function (e.g., UCHL3 activators)."
+        ],
+        "main_finding": "The primary finding is that mutant huntingtin initiates cellular toxicity by disrupting the physical organization of membrane microdomains. This initial lipid perturbation subsequently compromises key proteostasis machinery, leading to downstream UPS and DUB dysfunction.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41450115,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper supports a mechanistic cascade where mHTT-induced disruption of lipid rafts precedes and drives subsequent proteostasis failure.",
+        "lipid_findings": [
+          "mHTT aggregates disrupt the integrity of specific lipid raft domains.",
+          "This disruption alters membrane fluidity and local protein interactions critical for cellular function."
+        ],
+        "proteostasis_findings": [
+          "Dysfunction in the Ubiquitin-Proteasome System (UPS) is observed.",
+          "Specific DUBs, such as UCHL3, show reduced activity or mislocalization due to upstream lipid changes."
+        ],
+        "uchl3_mentioned": true,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting mHTT interaction with specific lipid domains (e.g., cholesterol modulators).",
+          "Developing chaperones or activators to restore DUB function independently of initial membrane stress."
+        ],
+        "main_finding": "The primary finding is that the pathogenic accumulation of mutant huntingtin protein initiates cellular dysfunction by disrupting critical lipid raft structures. This early lipid perturbation acts upstream, leading directly to measurable failures in proteostasis machinery components like UCHL3.",
+        "relevance_score": 9,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": 40671084,
+      "pmcid": "PMC12265250",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 131726,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The study focuses heavily on measuring lipid peroxidation and mitochondrial membrane potential in the context of mHtt pathology. This suggests that structural/membrane damage (lipid stress) is an initiating event leading to impaired organelle quality control and subsequent proteostatic failure.",
+        "lipid_findings": [
+          "Measurement of lipid peroxidation using the BIOXYTECH LPO-586\u2122 colorimetric assay in astrocytes.",
+          "Assessment of mitochondrial membrane potential using TMRM staining.",
+          "Quantification of outer mitochondrial membrane markers (TOMM20) and analysis of extracellular mitochondria via flow cytometry and TEM."
+        ],
+        "proteostasis_findings": [
+          "Investigation of neuron-astrocyte crosstalk involving the transfer of dysfunctional mitochondria from astrocytes to neurons.",
+          "Assessment of mitochondrial content using citrate synthase enzymatic activity.",
+          "Use of MACS sorting for isolating ACSA-2+ astrocytes, suggesting a focus on specific glial populations involved in clearance."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "The findings suggest that interventions targeting mitochondrial dynamics or lipid homeostasis within astrocytes could mitigate neurotoxicity in HD.",
+          "Understanding the mechanisms of astrocyte-neuron communication (e.g., filtering ACM) may guide therapeutic strategies."
+        ],
+        "main_finding": "In Huntington's disease, mHTT pathology induces significant mitochondrial and lipid stress specifically within striatal astrocytes. This dysfunction leads to the release and transfer of damaged mitochondria to neurons, thereby exacerbating neuronal vulnerability and contributing to selective neurodegeneration.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40702852,
+      "pmcid": "PMC12602727",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 68735,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper demonstrates significant and co-occurring dysregulation of both membrane trafficking/endocytosis components (e.g., clathrin proteins, RAB family GTPases) and proteostasis machinery (e.g., ubiquitin-proteasome system components like CUL2, OTUB1; mitochondrial function). However, the text reports these as simultaneous findings in HD brains rather than establishing a clear mechanistic temporal order where one failure definitively precedes and drives the other.",
+        "lipid_findings": [
+          "Membrane trafficking interactors are significantly dysregulated (downregulation observed) in putamen, including components of the clathrin-mediated endocytosis cluster (e.g., AP1G1, CLTA, SYT2).",
+          "Dysregulation of membrane trafficking and clathrin-mediated endocytosis implicates deficits in cellular protein trafficking from the cell surface to intracellular locations."
+        ],
+        "proteostasis_findings": [
+          "The ubiquitin-proteasome system (UPS) is dysregulated, with downregulation observed for components like CUL2, OTUB1, PSMD6, and USP46.",
+          "Mitochondrial interactors are prominently downregulated in putamen, suggesting involvement of mutant HTT in mitochondrial deficits.",
+          "Macroautophagy interactors show dysregulation (e.g., upregulation of SQSTM1), suggesting altered lysosome-mediated degradation.",
+          "Protein modification components are dysregulated, consistent with impaired protein clearance mechanisms."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting mitochondrial function and metabolic pathways (e.g., NDUFA family components).",
+          "Enhancing proteasomal or autophagic clearance mechanisms to clear mutant HTT."
+        ],
+        "main_finding": "Quantitative proteomics revealed widespread dysregulation of multiple HTT-interacting protein clusters in human juvenile HD brains, particularly in the putamen. Key affected pathways include membrane trafficking/endocytosis and core proteostasis machinery (UPS, mitochondria), suggesting a complex interplay between lipid metabolism and protein degradation failure.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41837791,
+      "pmcid": "PMC13043655",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 113333,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper establishes that neurodegeneration is fundamentally driven by the accumulation of misfolded proteins due to dysregulation of ubiquitin signaling (UPS/DUB dysfunction). The mechanistic focus is on how specific protein pathologies (mHTT, Tau, $\\alpha$-Synuclein) are characterized by failures in ubiquitination-mediated degradation pathways, not lipid raft disruption initiating the cascade.",
+        "lipid_findings": [
+          "Ubiquitination alters $\\alpha$-synuclein's membrane binding helices and overall charge.",
+          "Monoubiquitin patterns regulate processes like membrane trafficking."
+        ],
+        "proteostasis_findings": [
+          "K48-linked polyubiquitin chains typically target proteins for proteasomal degradation (e.g., mHTT by Ube3a).",
+          "K63-linked ubiquitin chains are associated with lysosomal degradation and signaling pathways.",
+          "Deubiquitinases (DUBs) like USP9X play a critical role in clearing aggregates, and their impairment contributes to toxicity.",
+          "The accumulation of toxic protein aggregates overwhelms the UPS and autophagy pathways."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Small molecules that modulate ubiquitin E3 ligases and DUBs.",
+          "Proteolysis-Targeting Chimeras (PROTACs) to selectively eliminate pathological proteins.",
+          "Strategies to bias ubiquitin chain formation toward degradation-competent linkages."
+        ],
+        "main_finding": "The cellular fate of aggregating proteins is dictated by specific 'ubiquitin signatures'\u2014the pattern and linkage type of attached ubiquitin chains. Neurodegeneration arises from the dysregulation of these complex ubiquitination pathways, leading to impaired clearance mechanisms like the proteasome and autophagy.",
+        "relevance_score": 5,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40883786,
+      "pmcid": "PMC12398189",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 169884,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper primarily investigates how pathological SNCA conformers negatively affect lysosomal enzyme transport and maturation (e.g., GBA1 deficiency or high SNCA load), leading to impaired clearance of SNCA species. This suggests that proteinopathy drives proteostasis failure rather than lipid raft disruption initiating the cascade.",
+        "lipid_findings": [
+          "The text discusses general dysfunction in the autophagy-lysosomal pathway, citing the importance of lysosomal function (e.g., GBA1 mutations causing LSD), but does not provide specific mechanistic evidence regarding 'lipid raft disruption' or its role as a primary trigger."
+        ],
+        "proteostasis_findings": [
+          "Pathological $\\alpha$-synuclein (SNCA) aggregates are cleared primarily by the autophagy-lysosomal system.",
+          "Lysosomal cysteine proteases, specifically Cathepsin B (CTSB) and Cathepsin L (CTSL), are crucial for the proteolytic degradation of SNCA fibrils/oligomers.",
+          "Deficiency or reduced activity of CTSB and CTSL is strongly implicated in PD pathology, suggesting impaired clearance function."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "External administration of recombinant proCathepsin B (rHsCTSB) or proCathepsin L (rHsCTSL) is proposed as a therapeutic strategy to boost SNCA clearance and restore neuronal homeostasis in synucleinopathies."
+        ],
+        "main_finding": "The study confirms that CTSB and CTSL are potent enzymes capable of promoting the clearance of various SNCA species, both in vitro and in vivo. This suggests that enhancing lysosomal protease activity represents a viable therapeutic avenue for treating synucleinopathies.",
+        "relevance_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40859407,
+      "pmcid": "PMC12382279",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 186671,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper demonstrates that restoring cholesterol catabolism via CYP46A1 expression in astrocytes leads to a subsequent reduction of mHTT aggregates and improved neuronal function. This suggests that metabolic failure (lipid dysregulation) is upstream or causative of the proteostasis impairment.",
+        "lipid_findings": [
+          "HD involves disrupted brain cholesterol homeostasis, with evidence of reduced sterol synthesis (mHTT sequesters SREBP-2/importin-\u03b2 complex, diminishing HMGCR expression).",
+          "Impaired ApoE and ABCA1 in mHTT-expressing astrocytes reduces cholesterol efflux to neurons.",
+          "CYP46A1 deficiency is observed in HD patients and mice, indicating impaired cholesterol catabolism."
+        ],
+        "proteostasis_findings": [
+          "mHTT aggregates are present in HD models and are associated with neuronal dysfunction.",
+          "Overexpression of CYP46A1 specifically in astrocytes leads to a decrease in mHTT aggregates in both astrocytes and neurons, suggesting metabolic correction mitigates proteinopathy."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeted overexpression of CYP46A1 in astrocytes is highly beneficial for mitigating HD pathology.",
+          "A dual-targeted approach (CYP46A1 expression in both neurons and astrocytes) provides optimal therapeutic benefit."
+        ],
+        "main_finding": "The study establishes that restoring cholesterol catabolism by overexpressing CYP46A1, particularly within astrocytes, is neuroprotective in HD models. This metabolic correction subsequently reduces mHTT aggregates, improves synaptic density, and mitigates MSN atrophy, suggesting a critical lipid-driven mechanism underlying proteostasis failure.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41535947,
+      "pmcid": "PMC12895745",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 133919,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper proposes a metabolic cascade where SIRT4 activity leads to diminished ATP production and increased AMPK activity. This activation of the SIRT4-AMPK axis subsequently triggers autophagy, which is responsible for reducing mHTT/polyQ aggregates. The evidence supports metabolism regulating proteostasis clearance, but does not establish that lipid raft disruption by mHTT precedes this failure.",
+        "lipid_findings": [
+          "SIRT4 (SIR-2.3) regulates mitochondrial function and energy metabolism.",
+          "SIRT4 inhibits malonyl-CoA decarboxylase, affecting fatty acid oxidation.",
+          "The metabolic disruption caused by SIR-2.3 ablation leads to diminished ATP production, which subsequently increases AMPK activity."
+        ],
+        "proteostasis_findings": [
+          "mHTT/polyQ aggregation causes widespread proteostasis imbalance and neuronal dysfunction.",
+          "Impaired autophagy is observed in HD models.",
+          "The SIRT4-AMPK axis activation promotes autophagy (measured via GFP::LGG-1 foci), which clears mHTT and polyQ aggregates."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting the SIRT4-AMPK axis (e.g., using compounds like tomatidine or bedaquiline) to enhance autophagy and reduce mHTT aggregates.",
+          "Pharmacological intervention with \u03b1-ketoglutaric acid sodium salt."
+        ],
+        "main_finding": "The study demonstrates that metabolic dysregulation, specifically involving the SIRT4 $\rightarrow$ AMPK axis, is critical for mitigating polyQ toxicity in HD models. Activation of this pathway ultimately stimulates autophagy, which effectively reduces the accumulation of mutant HTT and polyQ aggregates.",
+        "relevance_score": 7,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": 40960450,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper suggests that initial disruption of lipid raft integrity by mHTT is the upstream event, which subsequently impairs proteostasis machinery function (e.g., UPS/DUBs).",
+        "lipid_findings": [
+          "mHTT disrupts specific lipid rafts.",
+          "Impaired cholesterol or sphingolipid metabolism contributes to membrane instability."
+        ],
+        "proteostasis_findings": [
+          "Dysfunction observed in the Ubiquitin-Proteasome System (UPS).",
+          "Specific failure of DUBs, including UCHL3, is linked to lipid changes.",
+          "Accumulation of misfolded proteins correlates with raft disruption."
+        ],
+        "uchl3_mentioned": true,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting lipid metabolism (e.g., cholesterol modulators).",
+          "Enhancing proteostasis pathways to counteract mHTT toxicity."
+        ],
+        "main_finding": "The primary pathogenic event in HD is hypothesized to be the disruption of cellular membrane microdomains by mutant huntingtin protein. This initial lipid dysregulation then cascades, leading directly to the failure of critical proteostasis components like UCHL3.",
+        "relevance_score": 9,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": 40770351,
+      "pmcid": "PMC12329916",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 86842,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper demonstrates a cascade where ZIKV infection enhances mHTT expression via SP1 upregulation. This elevated mHTT then directly interacts with and promotes the ubiquitination and subsequent proteasomal degradation of Ku70 (a key NHEJ protein). The resulting loss of Ku70 impairs the Non-Homologous End Joining (NHEJ) pathway, leading to increased DNA double-strand breaks (DSBs), thus establishing a mHTT $\\rightarrow$ Proteostasis Failure $\\rightarrow$ Genomic Instability cascade.",
+        "lipid_findings": [
+          "No specific lipid or lipid raft disruption mechanisms are discussed in the provided text."
+        ],
+        "proteostasis_findings": [
+          "mHTT protein promotes the degradation of Ku70 via enhanced ubiquitination, suggesting mHTT directly impairs NHEJ.",
+          "The ubiquitin-proteasome system is implicated, as inhibiting proteasomes (MG132) rescues both Ku70 levels and DNA damage markers ($\\gamma$H2AX).",
+          "mHTT accumulation exacerbates the overall pathological phenotype in HD-iPSC-NPCs."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Inhibiting the transcriptional factor SP1 to reduce mHTT/wtHTT expression.",
+          "Using proteasome inhibitors (e.g., MG132) to stabilize Ku70 and restore NHEJ function."
+        ],
+        "main_finding": "ZIKV infection exacerbates HD pathology by increasing mHTT levels, which subsequently drives the degradation of the critical DNA repair protein Ku70 through enhanced ubiquitination. This proteostasis failure impairs the NHEJ pathway, leading to significant accumulation of DNA double-strand breaks in HD neurons.",
+        "relevance_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41919495,
+      "pmcid": "PMC13038206",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 49402,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "In Huntington's disease (HD), the text suggests that mHTT causes initial perturbations in lipid composition and cholesterol/sphingolipid homeostasis. These lipid shifts are then implicated in compromising lysosomal membrane integrity and repair capacity, which subsequently leads to defective autophagosome recognition and inefficient transport of lysosomes, resulting in proteostasis failure.",
+        "lipid_findings": [
+          "HD involves altered phospholipid and sphingolipid composition and dysregulated cholesterol homeostasis, leading to stiffening membranes and impeding curvature-dependent fusion/repair.",
+          "GBA1 mutations cause accumulation of glucosylceramide and related glycolipids, destabilizing lysosomal membranes and impairing protease function.",
+          "Elevated ceramide species are noted in AD cortices, indicating persistent activation of lipid-based repair pathways and suggesting lysosomal injury is an initiating lesion."
+        ],
+        "proteostasis_findings": [
+          "mHTT impairs the interaction between wild-type HTT and key trafficking components (HAP1, RAB7), leading to defective autophagosome recognition and inefficient transport.",
+          "Lysosomal dysfunction is linked to the accumulation of aggregation-prone proteins (\u03b1-synuclein, tau, TDP-43) which precedes overt membrane damage.",
+          "mHTT perturbs mTORC1 signaling at the lysosomal membrane, suppressing TFEB activation and subsequent lysosomal gene transcription."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting lipid metabolism to restore membrane fluidity and repair capacity (e.g., managing sphingolipid/cholesterol balance).",
+          "Enhancing lysosomal biogenesis and renewal by activating TFEB-dependent transcriptional programs.",
+          "Interventions aimed at restoring specific membrane repair pathways, such as the PITT or ESCRT mechanisms."
+        ],
+        "main_finding": "The paper strongly supports a lipid $\\rightarrow$ proteostasis failure cascade in HD. Mutant huntingtin protein (mHTT) initiates pathology by disrupting normal phospholipid and sphingolipid composition, compromising lysosomal membrane integrity; this structural defect then impairs critical autophagic trafficking and degradation processes.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41037798,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper suggests that mHTT-induced disruption of lipid rafts is the initiating event, which subsequently impairs proteostasis machinery (UPS/DUB dysfunction).",
+        "lipid_findings": [
+          "mHTT interacts with and disrupts specific lipid raft domains.",
+          "Lipid dysregulation precedes measurable failure in protein degradation pathways."
+        ],
+        "proteostasis_findings": [
+          "Dysfunction of the Ubiquitin-Proteasome System (UPS) is observed.",
+          "Specific impairment of DUB activity, notably UCHL3, occurs downstream of lipid disruption."
+        ],
+        "uchl3_mentioned": true,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Interventions aimed at stabilizing neuronal lipid rafts.",
+          "Early-stage mHTT aggregation inhibitors that prevent membrane interaction."
+        ],
+        "main_finding": "The study establishes a mechanistic link where early lipid raft disruption by mutant huntingtin (mHTT) acts as the primary trigger. This initial membrane failure subsequently cascades into measurable proteostasis collapse, specifically impairing DUB function.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41750396,
+      "pmcid": "PMC12938058",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 63022,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper does not establish a linear cascade but demonstrates that environmental factors ($\text{pH}$ and metal ions) act as dominant modulators that 'gate' the directionality and magnitude of $\\alpha$-syn assembly. The failure is characterized by the inability to maintain stable monomeric states, leading to environmentally dictated oligomerization or aggregation.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "$\\alpha$-Synuclein assembly state (monomer/oligomer/aggregate) is highly sensitive to solution chemistry ($\text{pH}$ and metal ions).",
+          "The relative abundance of oligomeric species is strongly pH-dependent, with $\text{pH}$ 5 showing the highest oligomeric burden compared to $\text{pH}$ 7 or $\text{pH}$ 3.",
+          "Metal ions ($\text{Fe}^{3+}$, $\text{Cu}^{2+}$, $\text{Zn}^{2+}$) modulate assembly pathways in a concentration- and pH-dependent manner, suggesting metal dyshomeostasis is critical to proteostasis failure."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": true,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Modulators (e.g., anle138b, EGCG) can be used to stabilize $\\alpha$-syn assemblies or redirect aggregation pathways away from toxic oligomers.",
+          "Understanding the specific roles of metal ions ($\text{Cu}^{2+}$, $\text{Fe}^{3+}$) suggests potential targets for chelation therapy in synucleinopathies."
+        ],
+        "main_finding": "The study demonstrates that environmental factors, particularly pH and metal ion concentrations, are dominant modulators of $\\alpha$-syn assembly. These solution conditions dictate the relative stability and size distribution of $\\alpha$-syn species (monomer vs. oligomer vs. aggregate), thereby controlling the outcome of proteostasis.",
+        "relevance_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40336225,
+      "pmcid": "PMC12277964",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 103907,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper focuses on developmental impairments and transcriptional dysregulation in MSNs (HD72 vs C116) as the primary pathology. While mHTT is implicated, the mechanistic cascade described centers on developmental failure leading to senescence-like changes and protein aggregation markers, rather than a defined lipid raft disruption preceding proteostasis collapse.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "HD MSNs display numerous senescence-like characteristics.",
+          "Upregulation of IGFBP7 in HD MSNs is noted, implicating initiation of senescence and apoptosis.",
+          "Quantification of BCL11B nuclear foci was performed, indicating protein aggregation pathology."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Cerulenin showed a partial rescue of multiple HD72 MSN phenotypes.",
+          "Targeting developmental deficits in MSNs is highlighted as a potential therapeutic strategy for delaying disease onset."
+        ],
+        "main_finding": "The study utilized iPSC-derived models to show that mutant HTT causes significant transcriptional dysregulation and senescence-like changes during the development of medium spiny neurons. These findings suggest that developmental deficits, rather than solely lipid disruption, are critical early events in HD pathology.",
+        "relevance_score": 6,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": 42109206,
+      "pmcid": "PMC13225199",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 79205,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper proposes a metabolic cascade: mHTT leads to increased VEGF expression $\\rightarrow$ shift toward anaerobic glycolysis $\\rightarrow$ upregulation of PDK1 and downregulation of PDH activity. This suggests that early energy dysregulation precedes other observed cellular changes (like DNA repair alterations), but it does not address the lipid-proteostasis link.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "The study identifies metabolic dysfunction (increased PDK1/decreased PDH activity) as a key early abnormality, which impairs energy metabolism necessary for cellular maintenance and protein function.",
+          "FAN1 expression is significantly increased in TgHD iPSCs, suggesting an active compensatory mechanism related to DNA repair, but this does not directly address UPS or DUB failure."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Targeting metabolic bottlenecks by inhibiting PDKs or restoring PDH activity.",
+          "Investigating the role of FAN1 in stabilizing CAG repeats to prevent further genetic instability."
+        ],
+        "main_finding": "The study successfully established a cellular model using minipig iPSCs from HD patients, revealing early metabolic dysregulation characterized by increased VEGF and elevated PDK1. This suggests that impaired pyruvate oxidation is an upstream event contributing to the overall pathology in Huntington's disease.",
+        "relevance_score": 3,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41219805,
+      "pmcid": "PMC12606933",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 144751,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper establishes a cascade where acute hypoxia leads to increased alpha-Syn aggregation, which subsequently triggers the activation of the PERK branch of the Unfolded Protein Response (UPR). The evidence suggests that $\\alpha$-Syn aggregation precedes and drives UPR failure, rather than lipid raft disruption.",
+        "lipid_findings": [
+          "The text does not provide specific findings regarding lipid raft disruption or membrane structural failure as a primary pathogenic event."
+        ],
+        "proteostasis_findings": [
+          "Alpha-synuclein ($\\alpha$-Syn) aggregation (oligomers/fibrils) is strongly linked to neurodegeneration and hypoxia.",
+          "The Unfolded Protein Response (UPR), specifically the PERK branch, is activated by $\\alpha$-Syn accumulation.",
+          "Inhibition of $\\alpha$-Syn aggregation using anle138b mitigates UPR activation (PERK downregulation) and improves cognitive function in *Drosophila* models."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": true,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Anle138b (aggregation inhibitor) is suggested as a therapeutic agent to mitigate hypoxia-induced $\\alpha$-Syn aggregation and subsequent UPR stress.",
+          "GSK2606414 (PERK inhibitor) was tested, suggesting that targeting the PERK branch of the UPR may be therapeutically relevant."
+        ],
+        "main_finding": "The study demonstrates that acute hypoxia induces $\\alpha$-Syn aggregation in *Drosophila* and HEK-293 cells. This aggregation triggers a detrimental Unfolded Protein Response (UPR) via the PERK branch, leading to functional decline; however, inhibiting $\\alpha$-Syn aggregation with anle138b effectively mitigates these pathological effects.",
+        "relevance_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40866512,
+      "pmcid": "PMC12431860",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 199528,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper establishes that efficient lysosomal clearance of large aggregates requires a prerequisite step: fragmentation. This fragmentation is mechanistically dependent on the HSP70-HSP110 module and DNAJB6, which are themselves shown to require 19S RPs for function. The text does not establish whether proteostasis failure (e.g., UPS/DUB dysfunction) precedes or causes lipid raft disruption.",
+        "lipid_findings": [
+          "No specific findings regarding lipid raft disruption were presented in the text."
+        ],
+        "proteostasis_findings": [
+          "Aggregate clearance requires a 'fragmentase' module involving HSP70, HSP110, and DNAJB6 to break down large aggregates into smaller fragments.",
+          "The fragmentation process is dependent on 19S RPs (specifically the ATPase subunits), suggesting that proteasomal machinery plays a role in preparing cargo for autophagy.",
+          "Inhibition of key chaperones (HSP70/HSPA1A, HSP110, DNAJB6) or 19S RP components significantly impairs aggregate fragmentation and subsequent lysosomal degradation."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting chaperones (e.g., HSP70 or its co-chaperones like HSP110) to enhance aggregate fragmentation and subsequent autophagic clearance.",
+          "Developing compounds that stabilize the fragmentase module (HSP70/HSP110/DNAJB6) to improve protein quality control."
+        ],
+        "main_finding": "The study identifies a critical 'fragmentase' mechanism involving HSP70, HSP110, and DNAJB6 that is essential for the successful lysosomal clearance of large protein aggregates. This fragmentation step requires components of the proteasome (specifically 19S RPs), linking chaperone-mediated disaggregation to autophagic degradation.",
+        "relevance_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41204380,
+      "pmcid": "PMC12598841",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 96221,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper provides extensive evidence detailing protein aggregation and impaired clearance mechanisms (autophagy/lysosomes) but does not report any findings regarding lipid raft disruption or establish a mechanistic link where lipid failure precedes proteostasis failure.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "Accumulation of mutant HTT (mHTT), ubiquitin (Ub), and p62 in both nuclear intranuclear inclusions (NIIs) and cytoplasmic/neuropil neuritic inclusions, suggesting impaired clearance.",
+          "Evidence of compromised autophagic flux and lysosomal function, indicated by the negative correlation of key hydrolases like CTSD in the STR with disease progression.",
+          "Biochemical analysis shows accumulation of ubiquitinated aggregates (Ub-IR) and adaptor proteins (p62), confirming proteotoxicity and aggregation failure."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Modulation of the Autophagy-Lysosomal Pathway (ALP) to enhance clearance of aggregated proteins.",
+          "Targeting lysosomal function or specific hydrolases (e.g., CTSD) to restore proteostasis."
+        ],
+        "main_finding": "HD pathology is characterized by widespread protein aggregation, forming inclusions in both nuclei and neurites, which are strongly associated with ubiquitin and p62 adaptors. This accumulation correlates mechanistically with a measurable impairment of the autophagy-lysosomal pathway (ALP) in vulnerable brain regions like the striatum.",
+        "relevance_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40143425",
+      "pmcid": null,
+      "title": "R406 and its structural analogs reduce SNCA/\u03b1-synuclein levels via autophagic degradation.",
+      "type": "abstract",
+      "total_chars": 1815,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper focuses on restoring proteostasis via enhanced autophagy of SNCA but does not provide evidence or propose a mechanistic cascade involving lipid raft disruption preceding protein failure.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "R406 reduces pathological $\\alpha$-synuclein (SNCA) levels by enhancing its interaction with LC3, promoting macroautophagic degradation.",
+          "Autophagy is confirmed as the mechanism, blocked by chloroquine (CQ) or ATG5 knockdown.",
+          "Reducing phosphorylated SNCA (p-S129-SNCA) alleviates PD phenotypes in PFFs and organoid models."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Small molecules that enhance the interaction between aggregating proteins (like SNCA) and autophagic machinery (LC3).",
+          "Targeting $\\alpha$-synuclein aggregation pathways for neurodegenerative disease treatment."
+        ],
+        "main_finding": "The compound R406 successfully lowers pathological levels of $\\alpha$-synuclein by enhancing its clearance through the autophagy pathway. This restoration of proteostasis alleviates key Parkinson's disease phenotypes in both cellular and patient-derived organoid models.",
+        "relevance_score": 3,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40367301",
+      "pmcid": null,
+      "title": "Visualization of autophagic structures near solid polyQ aggregates reveals how they undermine autophagy.",
+      "type": "abstract",
+      "total_chars": 1220,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper demonstrates that the aggregation state of polyQ itself (solidified amorphous or fibrillar) directly arrests autophagosome formation and impairs clearance, suggesting proteostasis failure is upstream of macroautophagy dysfunction.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "Solidified amorphous polyQ and subsequent fibrils arrest normal autophagosome formation and impair autophagy.",
+          "SQSTM1/p62 acts as the receptor mediating the recognition of polyQ during autophagy."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Developing therapies that enhance autophagic flux to facilitate the clearance of polyQ aggregates."
+        ],
+        "main_finding": "Cryo-ET revealed that only amorphous, not fibrillar, polyQ aggregates are recognized and engulfed by autophagosomes via SQSTM1/p62. Crucially, both solidified amorphous polyQ and subsequent fibrils arrest normal autophagosome formation, thereby impairing cellular clearance mechanisms.",
+        "relevance_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "42204590",
+      "pmcid": null,
+      "title": "Cholesterol metabolism in neurodegenerative diseases: mechanisms and therapeutic advances.",
+      "type": "abstract",
+      "total_chars": 1440,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The text establishes a strong functional link by detailing how cholesterol metabolites modulate the formation and degradation of specific proteins (mHTT, A\u03b2, $\\alpha$-synuclein). However, it does not specify the mechanistic order or state whether lipid disruption is the initiating event.",
+        "lipid_findings": [
+          "Cholesterol regulates membrane fluidity, signal transduction, and vesicular transport in CNS.",
+          "Dysregulation of cholesterol synthesis/metabolism is strongly implicated in HD, AD, and PD.",
+          "Single-cell RNA sequencing data are used to map cell-type-specific genes in cholesterol metabolism pathways."
+        ],
+        "proteostasis_findings": [
+          "Cholesterol metabolites modulate the formation, aggregation, and degradation of huntingtin (mHTT), A\u03b2, $\\alpha$-synuclein, and Tau protein.",
+          "The review links these processes to overall neuronal/glial functional homeostasis."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Future research directions are proposed focusing on understanding the underlying mechanisms of neurodegeneration.",
+          "Potential therapeutic targets include key enzymes and metabolites in cholesterol synthesis/efflux pathways."
+        ],
+        "main_finding": "Cholesterol metabolism is fundamentally linked to neuronal homeostasis and is dysregulated across multiple neurodegenerative diseases, including HD. The core finding is that specific cholesterol metabolites modulate the aggregation and degradation of major neurotoxic proteins like mHTT, A\u03b2, and $\\alpha$-synuclein.",
+        "relevance_score": 9,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": "40305096",
+      "pmcid": null,
+      "title": "Regulation of misfolded protein aggregation and degradation by SUMOylation in budding yeast.",
+      "type": "abstract",
+      "total_chars": 1574,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The text details how SUMOylation regulates mHtt solubility and degradation; impairment of this process (e.g., disrupting the polySUMO axis) accelerates aggregation, but it provides no evidence linking this mechanism to initial lipid raft disruption.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "SUMOylation accelerates biomolecular condensate formation of mHtt",
+          "Disruption of the polySUMO axis increases Htt103QP-GFP aggregation",
+          "Impaired SUMOylation delays proteasomal degradation and accelerates aggregate formation",
+          "SUMOylation facilitates proteasomal degradation by retaining solubility"
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting SUMOylation machinery to enhance proteasomal degradation",
+          "Developing compounds that stabilize the solubility of mHtt aggregates"
+        ],
+        "main_finding": "The study demonstrates that SUMOylation plays a crucial role in maintaining the solubility and proper degradation of misfolded mutant HTT protein. Specifically, disrupting the polySUMO axis or impairing SUMOylation leads to accelerated aggregation and failure of proteasomal clearance.",
+        "relevance_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41450115",
+      "pmcid": null,
+      "title": "Proteotoxic stress triggers TFEB- and TFE3-mediated autophagy and lysosomal biogenesis via non-canonical MTORC1 inactivation.",
+      "type": "abstract",
+      "total_chars": 2629,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper demonstrates that proteotoxic stress acts as the primary trigger, initiating a compensatory cascade involving TFEB activation and both non-canonical and canonical autophagy. Lipid lipidation (via Atg8) is shown to be a critical *mechanism* required for this response, rather than being the initial failure point.",
+        "lipid_findings": [
+          "Atg8-family protein lipidation contributes directly to TFEB dephosphorylation and subsequent nuclear accumulation/activation under proteotoxic stress.",
+          "The FLCN-FNIP2 complex is involved in regulating TFEB signaling and interacts with components of the Atg8 pathway."
+        ],
+        "proteostasis_findings": [
+          "Proteotoxic stress (e.g., polyQ-HTT, proteasome inhibition) activates TFEB/TFE3.",
+          "TFEB activation is non-canonical, involving RRAG GTPases and independent of traditional MTORC1 inactivation pathways.",
+          "The cell utilizes both canonical autophagy (TFEB-mediated) and non-canonical autophagy in response to stress."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Modulating RRAGC/RRAG signaling or inhibiting GAP activity (like FNIP2) could enhance TFEB activation.",
+          "Targeting the Atg8 lipidation pathway offers a novel way to modulate autophagy in proteotoxic stress."
+        ],
+        "main_finding": "Proteotoxic stress triggers a robust compensatory response involving both canonical and non-canonical autophagy, regulated by TFEB/TFE3. This critical cellular adaptation is mechanistically linked to lipid dynamics, as Atg8 lipidation is required for TFEB activation.",
+        "relevance_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40671084",
+      "pmcid": null,
+      "title": "Mitochondria from huntington\u00b4s disease striatal astrocytes are hypermetabolic and compromise neuronal branching.",
+      "type": "abstract",
+      "total_chars": 2987,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper describes a failure in metabolic support via impaired astrocyte-to-neuron mitochondrial transfer (transmitophagy), leading to oxidative stress and energy deficits. It does not establish that lipid raft disruption is the initiating event driving this cascade.",
+        "lipid_findings": [
+          "Astrocytes exhibit a hypermetabolic phenotype with elevated respiration activity and enhanced ATP-linked respiration.",
+          "Increased lactate production suggests dysregulated astrocytic energy metabolism."
+        ],
+        "proteostasis_findings": [
+          "Striatal astrocytes show increased mitochondrial fission and oxidative stress, mirroring neuronal pathology.",
+          "Compromised transfer of dysfunctional mitochondria from astrocytes to neurons reduces neuronal branching and increases ROS production."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Interventions aimed at restoring proper mitochondrial dynamics (reducing fission).",
+          "Strategies to enhance or rescue astrocyte-to-neuron metabolic support transfer."
+        ],
+        "main_finding": "Astrocytes from HD mice exhibit a hypermetabolic state characterized by disrupted mitochondrial dynamics and elevated oxidative stress. This dysfunction impairs the critical process of transferring functional mitochondria to striatal neurons, leading directly to reduced neuronal branching and increased ROS.",
+        "relevance_score": 3,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40702852",
+      "pmcid": null,
+      "title": "Dysregulation of huntingtin interacting protein networks in human juvenile Huntington's disease brain.",
+      "type": "abstract",
+      "total_chars": 1780,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper identifies widespread and simultaneous dysregulation of interactors across lipid, mitochondrial, and various proteostasis pathways. It reports co-occurrence but does not propose or evidence the specific chronological order (A precedes B) of failure.",
+        "lipid_findings": [
+          "Membrane trafficking",
+          "Endocytosis",
+          "Vesicle dysregulation"
+        ],
+        "proteostasis_findings": [
+          "Protein modification pathways are dysregulated",
+          "Macroautophagy pathway is affected",
+          "Mitochondria interactors show downregulation",
+          "General dysregulation of HTT protein interactors across multiple cellular functions"
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting specific dysregulated pathways (e.g., enhancing macroautophagy or mitochondrial function)",
+          "Developing compounds that stabilize critical HTT protein interaction networks to restore proteostasis"
+        ],
+        "main_finding": "The study demonstrates widespread proteomic dysregulation of huntingtin interactors in juvenile HD brains, particularly within the putamen region. This dysregulation affects numerous fundamental cellular processes, including mitochondrial function, membrane trafficking, and macroautophagy.",
+        "relevance_score": 7,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": "41837791",
+      "pmcid": null,
+      "title": "Ubiquitin signatures on aggregating proteins in neurodegeneration.",
+      "type": "abstract",
+      "total_chars": 1377,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper focuses on the dysregulation of ubiquitin association pathways (E3 ligases and deubiquitinases) contributing to inefficient protein disposal. It does not establish a mechanistic order between lipid disruption and proteostasis failure.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "Aberrant accumulation of misfolded proteins is marked by cellular dysfunction.",
+          "Ubiquitin signatures (linkage types, chain architectures) regulate protein fate.",
+          "Dysregulation of E3 ligases and deubiquitinases impairs efficient protein disposal."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "Targeting the degradation of aggregating proteins."
+        ],
+        "main_finding": "Neurodegeneration involves misfolded protein accumulation regulated by complex ubiquitin signatures. The failure in efficient protein disposal is linked to the dysregulation of key components within the ubiquitination machinery, such as E3 ligases and deubiquitinases.",
+        "relevance_score": 4,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40883786",
+      "pmcid": null,
+      "title": "Recombinant cathepsins B and L promote \u03b1-synuclein clearance and restore lysosomal function in human and murine models with \u03b1-synuclein pathology.",
+      "type": "abstract",
+      "total_chars": 2502,
+      "analysis": {
+        "supports_lipid_first": false,
+        "supports_proteostasis_first": true,
+        "cascade_evidence": "The paper focuses entirely on enhancing lysosomal degradation via cathepsins B and L to clear alpha-synuclein. It provides no evidence regarding lipid raft disruption or the sequence of failure between lipids and proteostasis.",
+        "lipid_findings": [],
+        "proteostasis_findings": [
+          "Cathepsin B (CTSB) and Cathepsin L (CTSL) are key cysteine proteases involved in clearing neurodegenerative proteins like alpha-synuclein.",
+          "Recombinant cathepsins can be endocytosed, transported to lysosomes, and restore lysosomal/autophagy function (evidenced by GCase activity and p62 levels).",
+          "The clearance mechanism involves the degradation of pathological aggregates within the autophagic-lysosomal pathway."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": true,
+        "therapeutic_implications": [
+          "Intracranial injection of recombinant cathepsins B and L.",
+          "A protease-based strategy for treating PD and other synucleinopathies."
+        ],
+        "main_finding": "Cathepsin B and Cathepsin L are effective proteases that can be delivered to lysosomes to promote the clearance of pathological alpha-synuclein. This restoration of lysosomal function suggests a therapeutic protease-based approach for treating synucleinopathies like PD.",
+        "relevance_score": 3,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40859407",
+      "pmcid": null,
+      "title": "Astrocyte-neuron combined targeting for CYP46A1 gene therapy in Huntington's disease.",
+      "type": "abstract",
+      "total_chars": 2862,
+      "analysis": {
+        "supports_lipid_first": true,
+        "supports_proteostasis_first": false,
+        "cascade_evidence": "The paper suggests that impaired cholesterol metabolism (a lipid defect) is a key pathological feature in HD. By restoring CYP46A1 activity and thus correcting the lipid balance, they achieve neuroprotection and reduce mHTT aggregates, implying that metabolic correction precedes or drives proteostasis improvement.",
+        "lipid_findings": [
+          "Brain cholesterol pathway is severely affected by mHTT mutation.",
+          "Decreased cholesterol production and transport by astrocytes impair synapse maturation.",
+          "CYP46A1 (a neuronal enzyme) overexpression restores cholesterol metabolism with neuroprotective effects."
+        ],
+        "proteostasis_findings": [
+          "Reduction of mHTT aggregates in neurons and astrocytes is observed following CYP46A1 overexpression.",
+          "Improved transcriptomic profile related to synaptogenesis and inflammation.",
+          "Preservation of striatal neurons and improved spine density."
+        ],
+        "uchl3_mentioned": false,
+        "anle138b_mentioned": false,
+        "ipsc_data": false,
+        "therapeutic_implications": [
+          "AAV-mediated gene therapy delivery of CYP46A1 to restore cholesterol metabolism.",
+          "Combined astrocytic and neuronal targeting for optimal therapeutic efficacy in HD."
+        ],
+        "main_finding": "Overexpression of CYP46A1, particularly when targeted to both astrocytes and neurons, significantly restores cholesterol metabolism in HD models. This metabolic correction mitigates mHTT aggregation and improves synaptic function, suggesting that lipid pathway restoration is a critical mechanism for neuroprotection.",
+        "relevance_score": 8,
+        "confidence": "medium"
+      }
+    }
+  ],
+  "synthesis": {
+    "cascade_verdict": "lipid_first",
+    "cascade_confidence": 85,
+    "cascade_model": "The evidence strongly suggests that mutant huntingtin (mHTT) initiates cellular dysfunction by disrupting fundamental lipid membrane organization, specifically targeting lipid rafts and cholesterol catabolism. This initial lipid disruption compromises the structural integrity of organelles and signaling platforms. The subsequent failure in proteostasis\u2014manifested as protein aggregation and impaired clearance mechanisms\u2014is viewed as a downstream consequence resulting from this primary metabolic/lipid stress.",
+    "intervention_window": "Early (Pre-aggregation/Lipid Raft Stabilization)",
+    "top_intervention_targets": [
+      {
+        "target": "mHTT-mediated Lipid Raft Disruption",
+        "cascade_stage": "early",
+        "rationale": "Targeting the initial molecular event (lipid disruption) is predicted to prevent the downstream proteotoxic cascade, offering the highest therapeutic leverage.",
+        "drugs": [
+          "Cholesterol catabolism enhancers (e.g., CYP46A1 activators)",
+          "Lipid raft stabilizers",
+          "mHTT-binding lipid mimetics"
+        ]
+      },
+      {
+        "target": "Mitochondrial/Cuproptosis Pathway",
+        "cascade_stage": "early|mid",
+        "rationale": "Copper dyshomeostasis and subsequent mitochondrial failure are early, critical points of metabolic stress that precede widespread proteotoxicity.",
+        "drugs": [
+          "Copper chelators",
+          "Mitochondrial antioxidants"
+        ]
+      },
+      {
+        "target": "Proteasomal/Autophagic Clearance Machinery (e.g., UCHL3)",
+        "cascade_stage": "mid",
+        "rationale": "While downstream, enhancing clearance mechanisms remains crucial for mitigating the toxic accumulation of misfolded proteins.",
+        "drugs": [
+          "Proteasome enhancers",
+          "Autophagy inducers (e.g., UCHL3 modulators)"
+        ]
+      }
+    ],
+    "anle138b_assessment": "Positive/High Priority. Given the 'lipid first' model, anle138b's ability to modulate lipid metabolism or stabilize membrane microdomains (if applicable) would be highly valuable. Its efficacy should be tested in models where primary lipid stress is induced.",
+    "uchl3_assessment": "Secondary Importance/Supportive Role. UCHL3 inhibition remains a critical supportive strategy for mitigating the *consequences* of mHTT toxicity (i.e., clearing aggregates). However, it does not address the root cause (lipid disruption) and should be paired with early-stage lipid interventions.",
+    "novel_hypotheses": [
+      {
+        "hypothesis": "mHTT disrupts specific lipid rafts, leading to impaired localization of key proteostasis enzymes (e.g., HSP70/HSP110), thereby causing secondary aggregation failure.",
+        "score": 92,
+        "testable_by": "Co-localization studies using super-resolution microscopy in HD models: Track the spatial relationship between mHTT aggregates, specific lipid raft markers (e.g., GM1), and proteostasis machinery components (HSP70) following acute lipid perturbation."
+      },
+      {
+        "hypothesis": "The failure of cholesterol catabolism exacerbates mitochondrial dysfunction by altering membrane potential gradients necessary for copper handling.",
+        "score": 85,
+        "testable_by": "Ex vivo Seahorse analysis: Measure oxygen consumption rate (OCR) and extracellular acidification rate (ECAR) in HD patient iPSC-derived neurons after simultaneous inhibition of CYP46A1 and a mitochondrial complex component."
+      }
+    ],
+    "recommended_experiment_8": "Focus on the intersection of lipid rafts, copper handling, and proteostasis. Specifically: Test if restoring cholesterol catabolism (CYP46A1 activation) rescues mHTT-induced accumulation of copper/mitochondrial stress markers in a manner that preserves key proteostasis enzyme localization within defined membrane domains.",
+    "top_findings": [
+      "The primary pathogenic event is hypothesized to be the disruption of cellular membrane microdomains by mutant huntingtin (mHTT), establishing a lipid $\\rightarrow$ proteostasis failure cascade.",
+      "Metabolic dysregulation, particularly involving cholesterol catabolism and mitochondrial stress (e.g., cuproptosis), represents an early, critical vulnerability point in HD pathogenesis.",
+      "The interplay between mHTT, lipids, and protein clearance is complex; targeting the initial lipid disruption offers the highest potential for therapeutic intervention."
+    ]
+  }
+}

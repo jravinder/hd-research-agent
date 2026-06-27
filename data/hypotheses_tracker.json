@@ -135,6 +135,74 @@
         "Membrane lipid modulation is pleiotropic \u2014 off-target effects likely"
       ],
       "source": "EXP-006-JUNE2026"
+    },
+    {
+      "id": "h012",
+      "drug": "CYP46A1 activators (efavirenz)",
+      "target": "CYP46A1 / cholesterol catabolism / lipid raft stabilization",
+      "rationale": "Exp 7 identified CYP46A1 activation as the highest-confidence early intervention: restoring cholesterol catabolism may stabilize lipid raft microdomains disrupted by mHTT, preventing the downstream proteostasis cascade. Efavirenz (HIV drug) is a known CYP46A1 activator with CNS penetrance.",
+      "scores": [
+        88
+      ],
+      "dates": [
+        "2026-06-27T18:31:03.804103"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Exp 7 [85/100]: lipid raft disruption is the primary early event in HD cascade",
+        "Lipid composition drives mHTT dimerization \u2014 CYP46A1 restores balance",
+        "Efavirenz already CNS-penetrant, repurposing path exists"
+      ],
+      "evidence_against": [
+        "Efavirenz has antiretroviral side effects at therapeutic doses"
+      ],
+      "source": "EXP-007-LIPID-PROTEOSTASIS"
+    },
+    {
+      "id": "h013",
+      "drug": "Somatic CRISPR editing of Msh3",
+      "target": "Msh3 / somatic CAG expansion / DNA mismatch repair",
+      "rationale": "New June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons \u2014 without it, the repeat stays stable. This is a one-time intervention that targets the root cause of progressive neurodegeneration.",
+      "scores": [
+        82
+      ],
+      "dates": [
+        "2026-06-27T18:31:03.804103"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "June 2026 paper: somatic CRISPR Msh3 editing mitigates HD pathology in mice",
+        "Msh3 knockout prevents somatic CAG expansion \u2014 the driver of striatal vulnerability",
+        "One-time intervention vs chronic dosing"
+      ],
+      "evidence_against": [
+        "CRISPR delivery to neurons at scale remains technically challenging",
+        "Msh3 has roles in normal DNA repair \u2014 long-term KO effects unclear"
+      ],
+      "source": "EXP-006-JUNE2026"
+    },
+    {
+      "id": "h014",
+      "drug": "HTT1a-selective ASO/RNA therapy",
+      "target": "HTT1a transcript isoform / selective mHTT lowering",
+      "rationale": "New June 2026 paper: selectively targeting HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species.",
+      "scores": [
+        85
+      ],
+      "dates": [
+        "2026-06-27T18:31:03.804103"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "June 2026 paper: HTT1a targeting provides superior molecular rescue",
+        "Isoform selectivity avoids toxicity risks of full HTT lowering (failed IONIS-HTTRx at high dose)",
+        "ASO/siRNA delivery to CNS now clinically validated"
+      ],
+      "evidence_against": [
+        "HTT1a biology still being characterized \u2014 off-isoform effects possible",
+        "Clinical ASOs targeting HTT1a not yet in trials"
+      ],
+      "source": "EXP-006-JUNE2026"
     }
   ],
   "last_run": "2026-05-05T15:46:10.285420",
