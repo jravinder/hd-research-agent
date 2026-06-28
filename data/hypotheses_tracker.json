@@ -18,8 +18,8 @@
     {
       "id": "h002",
       "drug": "Lithium",
-      "target": "TDP-43 / GSK-3\u03b2",
-      "rationale": "May reduce TDP-43 phosphorylation and aggregation via GSK-3\u03b2 inhibition, relevant to newly discovered HD-TDP-43 connection",
+      "target": "TDP-43 / GSK-3β",
+      "rationale": "May reduce TDP-43 phosphorylation and aggregation via GSK-3β inhibition, relevant to newly discovered HD-TDP-43 connection",
       "scores": [
         55
       ],
@@ -76,8 +76,77 @@
       "evidence_against": [
         "Already tested in HD clinical trials with modest results"
       ]
+    },
+    {
+      "id": "h006",
+      "drug": "anle138b (emrusolmin)",
+      "target": "HTT oligomers / aggregate nucleation",
+      "rationale": "Oligomer-modifying small molecule that ameliorates multiple HD pathological phenotypes in cell culture and two independent mouse models. Published in EMBO Molecular Medicine June 2026 (PMID 42362792). Strong multi-model preclinical validation.",
+      "scores": [
+        85
+      ],
+      "dates": [
+        "2026-06-28T12:02:07.623615"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Improved multiple HD disease phenotypes in cell culture (PMID 42362792)",
+        "Validated in two independent HD mouse models (PMID 42362792)",
+        "Targets oligomer formation upstream of large aggregate deposition"
+      ],
+      "evidence_against": [],
+      "source_pmids": ["42362792"],
+      "added_by": "auto-loop-2026-06-28"
+    },
+    {
+      "id": "h007",
+      "drug": "UCHL3 inhibitor (e.g., Tcid)",
+      "target": "UCHL3 / deubiquitinating enzyme / proteostasis",
+      "rationale": "UCHL3 is a novel negative regulator of neuronal health in HD. Targeting this deubiquitinase attenuates pathological markers in iPSC-derived neuronal models of HD. Published in Brain June 2026 (PMID 41578740). More precise than general proteasome enhancement.",
+      "scores": [
+        72
+      ],
+      "dates": [
+        "2026-06-28T12:02:07.623615"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "UCHL3 identified as negative regulator of neuronal health in HD (PMID 41578740)",
+        "Validated in iPSC-derived neuronal models",
+        "Specific DUB inhibition offers precision advantage over general proteasome targeting"
+      ],
+      "evidence_against": [
+        "Concept stage - no in vivo validation yet",
+        "Risk of off-target deubiquitinase effects"
+      ],
+      "source_pmids": ["41578740"],
+      "added_by": "auto-loop-2026-06-28"
+    },
+    {
+      "id": "h008",
+      "drug": "Cholesterol / lipid modulators (e.g., statins, 25-HC)",
+      "target": "Neuronal membrane lipid composition / mHTT membrane association",
+      "rationale": "Lipid composition (POPC/POPE ratio) drives mHTT dimerization and membrane association in a quantitatively characterized manner. Modulating neuronal cholesterol or phospholipid balance could reduce mHTT pathological membrane interactions and downstream toxicity. Two independent biophysics papers June 2026 (PMID 42280266, 42132143).",
+      "scores": [
+        65
+      ],
+      "dates": [
+        "2026-06-28T12:02:07.623615"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Lipid composition quantitatively drives early mHTT membrane association steps (PMID 42132143)",
+        "Cholesterol-dependent modulation of mHTT dimerization confirmed by MD simulation (PMID 42280266)",
+        "Cholesterol-lowering is clinically established with safe drug classes (statins)"
+      ],
+      "evidence_against": [
+        "Translational gap: biophysical in vitro data not yet linked to in vivo efficacy",
+        "Statins already used widely but HD-specific benefit unproven clinically"
+      ],
+      "source_pmids": ["42280266", "42132143"],
+      "added_by": "auto-loop-2026-06-28"
     }
   ],
-  "last_run": "2026-05-05T15:46:10.285420",
-  "total_refinements": 3
+  "last_run": "2026-06-28T12:02:07.623615",
+  "total_refinements": 4
 }
