@@ -67,6 +67,16 @@
   }
 })();
 
+/* Favicon — inject once so no page 404s on /favicon.ico */
+(function() {
+  if (document.querySelector('link[rel="icon"]')) return;
+  var link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/svg+xml';
+  link.href = 'favicon.svg';
+  document.head.appendChild(link);
+})();
+
 /* Google Analytics */
 (function() {
   var GA_ID = 'G-N8BMJ7ZG5V'; // Replace with real measurement ID
