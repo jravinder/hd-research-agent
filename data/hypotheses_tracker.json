@@ -18,8 +18,8 @@
     {
       "id": "h002",
       "drug": "Lithium",
-      "target": "TDP-43 / GSK-3\u03b2",
-      "rationale": "May reduce TDP-43 phosphorylation and aggregation via GSK-3\u03b2 inhibition, relevant to newly discovered HD-TDP-43 connection",
+      "target": "TDP-43 / GSK-3β",
+      "rationale": "May reduce TDP-43 phosphorylation and aggregation via GSK-3β inhibition, relevant to newly discovered HD-TDP-43 connection",
       "scores": [
         55
       ],
@@ -76,8 +76,98 @@
       "evidence_against": [
         "Already tested in HD clinical trials with modest results"
       ]
+    },
+    {
+      "id": "h006",
+      "drug": "anle138b (emrusolmin)",
+      "target": "mHTT oligomers / aggregation",
+      "rationale": "Oligomer-modifying small molecule demonstrated improvement of multiple disease phenotypes in cell culture and two HD mouse models (EMBO Mol Med, 2026). Reduces mHTT aggregate burden and ameliorates basal ganglia neurodegeneration.",
+      "scores": [
+        90
+      ],
+      "dates": [
+        "2026-06-28T06:01:00.000000"
+      ],
+      "status": "preclinical",
+      "source_pmids": ["42362792"],
+      "evidence_for": [
+        "Ameliorates multiple pathological phenotypes in two independent HD mouse models (EMBO Mol Med 2026, PMID 42362792)",
+        "Active in cell culture models; oligomer modulation is a mechanism-validated approach",
+        "INN name 'emrusolmin' suggests clinical development pathway is underway"
+      ],
+      "evidence_against": [
+        "No human trial data yet; preclinical-only at this stage"
+      ]
+    },
+    {
+      "id": "h007",
+      "drug": "UCHL3 inhibitor (e.g., Tcid)",
+      "target": "UCHL3 / DUB proteostasis",
+      "rationale": "UCHL3 (ubiquitin C-terminal hydrolase L3) is a deubiquitinating enzyme newly identified as a negative regulator of neuronal health in HD models. Its inhibition attenuates pathological markers including mHTT aggregation and impaired proteostasis (Brain, 2026).",
+      "scores": [
+        75
+      ],
+      "dates": [
+        "2026-06-28T06:01:00.000000"
+      ],
+      "status": "concept",
+      "source_pmids": ["41578740"],
+      "evidence_for": [
+        "UCHL3 inhibition attenuates HD pathological markers in neuronal iPSC models (Brain 2026, PMID 41578740)",
+        "More precise than general proteasome inhibition; targets a specific failure point in the DUB cascade",
+        "Autophagy upregulation is a validated benefit of clearing aggregate-prone proteins"
+      ],
+      "evidence_against": [
+        "UCHL3 inhibitors not yet validated in vivo for HD; selectivity and CNS penetration unknown"
+      ]
+    },
+    {
+      "id": "h008",
+      "drug": "Lipid modulators / cholesterol regulators",
+      "target": "Neuronal membrane lipids (POPC/POPE) / mHTT membrane association",
+      "rationale": "Lipid composition quantitatively controls mHTT exon-1 membrane binding and dimerization, which drives early aggregation (Protein Sci 2026; Molecules 2026). Stabilizing or remodeling the neuronal lipid environment could block the first step of pathological mHTT self-assembly.",
+      "scores": [
+        68
+      ],
+      "dates": [
+        "2026-06-28T06:01:00.000000"
+      ],
+      "status": "concept",
+      "source_pmids": ["42280266", "42132143"],
+      "evidence_for": [
+        "Multiple quantitative biophysical studies link POPC/POPE lipid ratio directly to mHTT binding affinity and dimerization kinetics (2026)",
+        "Cholesterol-modulating drugs (e.g., statins) already have CNS penetration data and safety profiles",
+        "Addresses the earliest molecular step in mHTT aggregation cascade before proteostasis overload"
+      ],
+      "evidence_against": [
+        "Lipid composition is difficult to modulate selectively in neurons in vivo",
+        "Translational gap between in vitro biophysical data and in vivo efficacy not yet bridged"
+      ]
+    },
+    {
+      "id": "h009",
+      "drug": "MSH3 inhibitor / somatic CAG expansion blocker",
+      "target": "MSH3 / mismatch repair / somatic CAG expansion",
+      "rationale": "Somatic CAG repeat expansion in neurons drives earlier onset. MSH3 (mismatch repair protein) is the key driver of this expansion. Somatic CRISPR editing of Msh3 in HD mice successfully mitigated pathology (bioRxiv 2026), validating MSH3 inhibition as a disease-modifying target that buys time before mHTT accumulates.",
+      "scores": [
+        72
+      ],
+      "dates": [
+        "2026-06-28T06:01:00.000000"
+      ],
+      "status": "concept",
+      "source_pmids": ["42327018"],
+      "evidence_for": [
+        "Somatic CRISPR Msh3 knockout mitigates HD pathology in mouse models (bioRxiv 2026, PMID 42327018)",
+        "Human genetic evidence supports MSH3 as a modifier of HD onset age",
+        "Disease-modifying mechanism: slowing CAG expansion delays symptom onset without needing to clear existing mHTT"
+      ],
+      "evidence_against": [
+        "CRISPR approach in humans faces major delivery and safety hurdles",
+        "Small-molecule MSH3 inhibitors not yet identified with good CNS penetration"
+      ]
     }
   ],
-  "last_run": "2026-05-05T15:46:10.285420",
-  "total_refinements": 3
+  "last_run": "2026-06-28T06:01:00.000000",
+  "total_refinements": 4
 }
