@@ -659,8 +659,10 @@ def build_live_activity(data):
         except Exception:
             pass
 
-    # Sort newest first, dedupe by title, cap at 7
-    events.sort(key=lambda e: e[0], reverse=True)
+    # Sort newest first, dedupe by title, cap at 7.
+    # Coerce every datetime to naive so a stray timezone-aware timestamp
+    # (e.g. one that kept a "+00:00" offset) can't crash the comparison.
+    events.sort(key=lambda e: e[0].replace(tzinfo=None), reverse=True)
     seen_titles = set()
     deduped = []
     for ev in events:
@@ -1127,7 +1129,8 @@ def build_page(data):
       <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
-        <a href="#ideas" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Ideas</a>
+        <a href="#experiments" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
+        <a href="hypotheses.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Drug Ideas</a>
         <a href="#resources" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Resources</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Our Work</a>
         <a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">About</a>

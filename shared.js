@@ -300,9 +300,9 @@ function _hdBuildPersonaSwitcher() {
         '</button>' +
         '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium whitespace-nowrap">' +
           '<a href="index.html#how-it-works" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>' +
-          '<a href="index.html#pillars" class="text-stone-800 hover:text-amber-700 transition-colors hidden lg:inline">How It Helps</a>' +
           '<a href="index.html#trials" class="text-stone-800 hover:text-amber-700 transition-colors">Trials</a>' +
-          '<a href="index.html#ideas" class="text-stone-800 hover:text-amber-700 transition-colors">Ideas</a>' +
+          '<a href="index.html#experiments" class="text-stone-800 hover:text-amber-700 transition-colors">Experiments</a>' +
+          '<a href="hypotheses.html" class="text-stone-800 hover:text-amber-700 transition-colors">Drug Ideas</a>' +
           '<a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors hidden lg:inline">Our Work</a>' +
           '<a href="about.html" class="text-stone-800 hover:text-amber-700 transition-colors hidden xl:inline">About</a>' +
         '</div>' +
