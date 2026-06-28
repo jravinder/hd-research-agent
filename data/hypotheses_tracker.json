@@ -146,7 +146,61 @@
       "source_pmids": ["42280266", "42132143"],
       "added_by": "auto-loop-2026-06-28"
     }
+    ,
+    {
+      "id": "h009",
+      "drug": "Votoplam (PTC518)",
+      "target": "HTT pre-mRNA splicing / mutant HTT protein reduction",
+      "rationale": "Votoplam is an oral small-molecule splicing modifier that reduces HTT pre-mRNA production, lowering mutant huntingtin protein. Currently in Phase 2 extension trial (NCT06254482, Novartis, 144 patients, ACTIVE). Most clinically advanced new drug candidate in the tracker; direct protein-lowering approach with human safety/efficacy data emerging.",
+      "scores": [
+        88
+      ],
+      "dates": [
+        "2026-06-28T18:00:00.000000"
+      ],
+      "status": "clinical_trial",
+      "evidence_for": [
+        "Phase 2 extension trial underway (NCT06254482, Novartis, 144 patients)",
+        "Oral administration — CNS bioavailability demonstrated",
+        "Mechanism: reduces HTT pre-mRNA → lowers mHTT protein at source",
+        "Splicing modifier class has established precedent (risdiplam in SMA)"
+      ],
+      "evidence_against": [
+        "Phase 2 efficacy results not yet published",
+        "Reduces both mutant and wild-type HTT — full-length HTT loss-of-function risk"
+      ],
+      "source_pmids": [],
+      "source_trials": ["NCT06254482"],
+      "added_by": "auto-loop-2026-06-28-18h"
+    },
+    {
+      "id": "h010",
+      "drug": "TET1 activators / ascorbate (vitamin C)",
+      "target": "TET1 / DNA methylation / epigenetic restoration",
+      "rationale": "mHTT binds TBP more strongly, blocking TBP from the TET1 promoter and reducing TET1 expression before symptom onset. TET1 loss causes aberrant DNA hypermethylation of neural genes. Restoring TET1 activity (via TET1-activating compounds or ascorbate, a TET enzyme cofactor) could correct this epigenetic disruption upstream of neurodegeneration. Validated in HD knock-in pig model (PMID 42322611, Cell Reports June 2026) — pig TBP-site architecture matches humans, not mice, increasing translational confidence.",
+      "scores": [
+        70
+      ],
+      "dates": [
+        "2026-06-28T18:00:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "TET1 decreases before symptom onset in HD pig model (PMID 42322611)",
+        "Mechanism: mHTT sequesters TBP → TBP cannot bind TET1 promoter → TET1 loss",
+        "Pig TBP-site architecture matches humans (not mice) — high translational relevance",
+        "Ascorbate is a known TET enzyme cofactor, safe, CNS-penetrant, widely available",
+        "Epigenetic window: intervening before aggregates form is disease-modifying"
+      ],
+      "evidence_against": [
+        "No therapeutic intervention tested yet in this model",
+        "TET1 biology complex — off-target demethylation risks",
+        "Ascorbate concentrations needed in CNS may be challenging to achieve"
+      ],
+      "source_pmids": ["42322611"],
+      "added_by": "auto-loop-2026-06-28-18h"
+    }
   ],
-  "last_run": "2026-06-28T12:02:07.623615",
-  "total_refinements": 4
+  "last_run": "2026-06-28T18:00:00.000000",
+  "total_refinements": 5
 }

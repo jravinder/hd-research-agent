@@ -75,3 +75,61 @@ Each entry records what was found, what was implemented, and what to try next.
 - **RG6496 (Roche)**: Phase 1 recruiting (NCT07246941) — unknown mechanism, worth monitoring
 
 ---
+
+---
+
+## 2026-06-28 18:00 UTC — Run #2 (6h cycle)
+
+### Data State
+- `data/data.json` last updated: 2026-06-28T10:22:55 UTC (< 8h, no re-fetch needed)
+- Working on branch: `auto/improve-20260628-120207` (PR #143)
+- Hypotheses tracker before this run: 8 entries (h001–h008)
+- Open auto-improvement PRs found: 5 (>= 2 threshold) → added to existing PR #143
+
+### New Signals Found
+
+1. **Votoplam / PTC518** — NCT06254482, Phase 2 extension, Novartis, 144 patients
+   - Oral small-molecule splicing modifier; reduces HTT pre-mRNA production directly
+   - Most clinically advanced new candidate in the tracker: human safety+efficacy data in progress
+   - Already present in `data.json` trials section; recommended as h009 in previous run's loop_log
+   - Scored 88/100 — highest after anle138b (85) among new additions
+
+2. **TET1 epigenetic disruption** — PMID 42322611, Cell Reports June 2026
+   - mHTT abnormally sequesters TBP, blocking it from binding the TET1 promoter
+   - TET1 (5mC→5hmC demethylase) declines **before symptom onset** in HD pig brain
+   - Pig model is more translatable than mice: TBP-binding sites present in human/pig TET1 promoter
+   - TET1 activators or ascorbate (TET cofactor) could restore epigenetic balance upstream of neurodegeneration
+   - Scored 70/100 — mechanistically novel; no therapeutic intervention tested yet
+
+### What Was Implemented
+
+- **File:** `data/hypotheses_tracker.json`
+  - Added h009: Votoplam (PTC518) — score 88, status `clinical_trial`, source NCT06254482
+  - Added h010: TET1 activators / ascorbate — score 70, status `exploring`, source PMID 42322611
+  - Updated `last_run` and `total_refinements` (→ 5)
+- **File:** `data/loop_log.md` (this entry)
+- **Branch:** `auto/improve-20260628-120207` (PR #143, added commit)
+
+### Top Drug Candidates (All Hypotheses on this Branch, Ranked by Score)
+
+| Rank | ID | Drug | Target | Score | Status |
+|------|----|------|--------|-------|--------|
+| 1 | h009 | Votoplam (PTC518) | HTT pre-mRNA splicing | 88 | clinical_trial |
+| 2 | h006 | anle138b (emrusolmin) | HTT oligomers | 85 | exploring |
+| 3 | h001 | Tocilizumab | IL-6 / neuroinflammation | 80 | exploring |
+| 4 | h003 | Metformin | mTOR/AMPK/autophagy | 72 | exploring |
+| 5 | h007 | UCHL3 inhibitor | DUB / proteostasis | 72 | exploring |
+| 6 | h010 | TET1 activators | TET1 / DNA methylation | 70 | exploring |
+| 7 | h004 | Rapamycin | mTOR | 68 | exploring |
+| 8 | h008 | Cholesterol modulators | Neuronal membrane lipids | 65 | exploring |
+| 9 | h005 | Riluzole | Glutamate excitotoxicity | 60 | known_tested |
+| 10 | h002 | Lithium | TDP-43 / GSK-3β | 55 | exploring |
+
+### What to Try Next (Run #3)
+
+- **RG6496 (Roche)**: NCT07246941 Phase 1 recruiting — mechanism unknown; if published add as h011
+- **HTT1a-specific ASO**: PMID 42265016 suggests HTT1a transcript coverage is a key variable in RNA therapeutics; add h011 for HTT1a-selective siRNA/ASO strategies
+- **TBP-mHTT interaction blocker**: The TET1 story (PMID 42322611) reveals mHTT-TBP as a specific protein-protein interaction upstream of epigenetic collapse — could PPI inhibitors targeting this interface be therapeutic?
+- **Experiment #8**: Cross the Votoplam (splicing modifier) mechanism with TET1 epigenetic data — test whether HTT mRNA reduction also rescues TET1 expression levels
+
+---
