@@ -32,7 +32,7 @@ def main() -> None:
     for html in ROOT.glob("*.html"):
         copy_file(html, PUBLIC / html.name)
 
-    for asset_name in ("shared.css", "shared.js"):
+    for asset_name in ("shared.css", "shared.js", "favicon.svg"):
         copy_file(ROOT / asset_name, PUBLIC / asset_name)
 
     copy_tree(ROOT / "data", PUBLIC / "data")
