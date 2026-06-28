@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-06-27T10:05:46.516144",
+  "last_updated": "2026-06-28T10:22:55.301166",
   "papers": [
     {
       "pmid": "41578740",
@@ -298,26 +298,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42231151/"
     },
     {
-      "pmid": "42210302",
-      "title": "Temporal single-cell atlas of full-length Huntington's disease mouse model defines stage-specific signatures of corticostriatal dysfunction.",
-      "abstract": "Huntington's disease (HD) involves progressive corticostriatal dysfunction, yet the temporal dynamics and cell type-specific vulnerability patterns remain incompletely understood. While recent single-cell studies in rapidly progressing models have revealed early developmental and regional changes, temporal profiling distinguishing pathogenic mechanisms from normal aging in full-length HTT models remains lacking. Resolving stage-specific temporal dynamics across interconnected striatal and cortic",
-      "journal": "Molecular neurodegeneration",
-      "pub_date": "2026 May",
-      "authors": "Robbins AB, Ranum PT, Huerta-Ocampo I",
-      "keywords": [
-        "CAG repeat expansion",
-        "Huntington\u2019s disease",
-        "Motor cortex",
-        "Neurodegeneration",
-        "Neuronal vulnerability",
-        "Omics",
-        "Single-nucleus RNA sequencing",
-        "Striatum"
-      ],
-      "hd_relevance_score": 18,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42210302/"
-    },
-    {
       "pmid": "42265016",
       "title": "Which HTT transcript to lower?",
       "abstract": "Huntington's disease (HD) RNA therapeutics have focused on lowering canonical huntingtin (HTT), yet clinical benefit remains uncertain. Papadopoulou et al. and Bragg et al. suggest that HTT1a-engaging strategies can produce stronger molecular rescue than full-length HTT lowering that spares HTT1a, highlighting transcript-species coverage as a key variable in HTT-lowering pharmacology.",
@@ -333,6 +313,23 @@
       ],
       "hd_relevance_score": 18,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42265016/"
+    },
+    {
+      "pmid": "41937711",
+      "title": "Dual Oscillatory Signatures in Pallidal Circuits Underlie Symptom Complexity in Huntington's Disease Patients.",
+      "abstract": "Huntington's disease (HD) presents a unique clinical challenge with coexisting hyperkinetic and hypokinetic symptoms, yet the underlying neural oscillatory mechanisms remain poorly understood. The aim of this study was to characterize pathological pallidal neural activity in HD and identify biomarkers for therapeutic optimization. We investigated pallidal oscillatory patterns in 15 patients with HD undergoing deep brain stimulation, recording video-synchronized local field potentials during symp",
+      "journal": "Movement disorders : official journal of the Movement Disorder Society",
+      "pub_date": "2026 Jun",
+      "authors": "Xu Y, Yin Z, Fan H",
+      "keywords": [
+        "Huntington's disease",
+        "deep brain stimulation",
+        "direct and indirect pathway",
+        "globus pallidus",
+        "local field potential"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41937711/"
     }
   ],
   "trials": [
