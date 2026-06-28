@@ -66,15 +66,18 @@
       "target": "Glutamate excitotoxicity",
       "rationale": "Glutamate release inhibitor, may reduce excitotoxicity in HD",
       "scores": [
-        60
+        60,
+        45
       ],
       "dates": [
-        "2026-03-29T00:31:43.411337"
+        "2026-03-29T00:31:43.411337",
+        "2026-06-28T00:31:45.662161"
       ],
       "status": "known_tested",
       "evidence_for": [],
       "evidence_against": [
-        "Already tested in HD clinical trials with modest results"
+        "Already tested in HD clinical trials with modest results",
+        "2026 systematic review: glutamatergic drugs show limited evidence for cognitive/functional outcomes in HD, primarily motor only"
       ]
     },
     {
@@ -203,6 +206,53 @@
         "Clinical ASOs targeting HTT1a not yet in trials"
       ],
       "source": "EXP-006-JUNE2026"
+    },
+    {
+      "id": "h015",
+      "drug": "Axonal transport restorers (kinesin/dynein modulators)",
+      "target": "Kinesin-1 / dynein / BDNF vesicle axonal transport",
+      "rationale": "June 2026 paper: mHTT misdirects BDNF vesicle transport toward distal neuronal tips under neuroinflammatory stress, depleting BDNF from cell bodies. Drugs that restore kinesin/dynein recruitment to BDNF endosomes could rescue striatal neuron survival.",
+      "scores": [
+        72
+      ],
+      "dates": [
+        "2026-06-28T00:31:45.662161"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42181265: polyQ expansions alter BDNF endosome motor/adaptor stoichiometry in HD neurons",
+        "BDNF deficiency is a well-validated HD survival signal",
+        "Axonal transport modulators in clinical trials for other neurodegeneration"
+      ],
+      "evidence_against": [
+        "Kinesin/dynein are pleiotropic \u2014 systemic modulation risks wide off-target effects",
+        "No HD-specific axonal transport drug in clinical pipeline yet"
+      ],
+      "source": "PMID-42181265-JUNE2026"
+    },
+    {
+      "id": "h016",
+      "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
+      "target": "Extracellular matrix / extracellular mHTT propagation",
+      "rationale": "New 2026 perspective: mHTT is detected in CSF, plasma, and brain ECM \u2014 and may propagate between cells via the ECM like prion-like spread. ECM-targeting agents could prevent mHTT seeding and cell-to-cell propagation, a mechanism parallel to anti-amyloid approaches in Alzheimer's.",
+      "scores": [
+        65
+      ],
+      "dates": [
+        "2026-06-28T00:31:45.662161"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42361862: extracellular mHTT biologically active in ECM; parallels prion/amyloid spread",
+        "CSF/plasma mHTT detection validates extracellular presence",
+        "Anti-amyloid ECM approaches validated in AD (lecanemab mechanism parallels)"
+      ],
+      "evidence_against": [
+        "ECM-targeted delivery to CNS is technically challenging",
+        "Propagation hypothesis for HD is still early-stage \u2014 not yet consensus",
+        "Risk of disrupting normal ECM function"
+      ],
+      "source": "PMID-42361862-JUNE2026"
     }
   ],
   "last_run": "2026-05-05T15:46:10.285420",

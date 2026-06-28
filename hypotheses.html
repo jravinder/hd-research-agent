@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Drug Hypotheses | HD Research Hub</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>
+.editorial-shadow { box-shadow: 0 20px 40px rgba(30,41,59,0.04); }
+.score-bar { transition: width 0.6s ease; }
+</style>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+
+<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
+  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
+    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
+      <span class="material-symbols-outlined text-amber-700">arrow_back</span> HD Research Hub
+    </a>
+    <div class="flex items-center gap-3">
+      <div id="google_translate_element"></div>
+      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat</span> Ask HD Research</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 pb-20">
+
+  <section class="py-12 md:py-16">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength. Updated as new experiments run.</p>
+  </section>
+
+  <!-- Score legend -->
+  <div class="flex flex-wrap gap-4 mb-10 text-sm">
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span><span class="text-stone-600">85–100 Strong signal</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400"></span><span class="text-stone-600">70–84 Promising</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">&lt;70 Early exploration</span></div>
+  </div>
+
+  <!-- Stage filter tabs -->
+  <div class="flex flex-wrap gap-2 mb-8" id="filters">
+    <button onclick="filterStage('all')" data-stage="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All</button>
+    <button onclick="filterStage('early')" data-stage="early" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Early (Lipid/Membrane)</button>
+    <button onclick="filterStage('mid')" data-stage="mid" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Mid (Proteostasis)</button>
+    <button onclick="filterStage('downstream')" data-stage="downstream" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Downstream (Symptoms)</button>
+    <button onclick="filterStage('genetic')" data-stage="genetic" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Genetic / Root Cause</button>
+  </div>
+
+  <!-- Hypotheses list -->
+  <div class="space-y-4" id="hypotheses-list">
+
+    <!-- h014: HTT1a ASO -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="genetic" data-score="85">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-amber-700">85</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:85%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">HTT1a-selective ASO / RNA therapy</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold">Genetic</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Exploring</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: HTT1a transcript isoform / selective mHTT lowering</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Selectively targeting the HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species — avoiding the safety concerns that limited IONIS-HTTRx at high doses.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Superior rescue vs canonical HTT lowering</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ ASO CNS delivery clinically validated</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No clinical trials yet on HTT1a</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h009: anle138b -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="early" data-score="90">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-amber-700">90</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:90%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">anle138b</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">Early stage</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Preclinical</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: mHTT oligomers / lipid raft disruption</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Oligomer inhibitor that ameliorates pathological phenotypes in HD mouse and cellular models. Exp 7 (lipid-proteostasis cascade) suggests anle138b may also stabilize membrane microdomains — making it potentially active at Stage 1 of the cascade, not just aggregate clearance.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ HD mouse model data (June 2026 paper)</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Dual mechanism: oligomers + lipid rafts</span>
+            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Preclinical only, no HD Phase 1 yet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h012: CYP46A1 -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="early" data-score="88">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-amber-700">88</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:88%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">CYP46A1 activators <span class="font-normal text-stone-500">(efavirenz)</span></h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">Early stage</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: CYP46A1 / cholesterol catabolism / lipid raft stabilization</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Exp 7 identified CYP46A1 activation as the top early-stage intervention: restoring cholesterol catabolism stabilizes lipid raft microdomains disrupted by mHTT, potentially preventing the entire downstream proteostasis cascade. Efavirenz (HIV drug) is a known CYP46A1 activator with existing CNS penetrance data.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ #1 early intervention from Exp 7 (85% confidence)</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Efavirenz already CNS-penetrant</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Antiretroviral side effects at therapeutic doses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h013: Msh3 CRISPR -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="genetic" data-score="82">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-amber-700">82</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:82%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Somatic CRISPR editing of Msh3</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold">Genetic</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Preclinical</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: Msh3 / somatic CAG expansion / DNA mismatch repair</p>
+          <p class="text-stone-700 leading-relaxed text-sm">June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons — without it, the repeat stays stable. One-time intervention targeting the root cause of progressive neurodegeneration, not symptoms.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Mitigates HD pathology in mice (2026)</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Prevents CAG expansion — root cause</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Neuronal CRISPR delivery at scale unsolved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h001: Tocilizumab -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="downstream" data-score="80">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-yellow-600">80</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:80%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Tocilizumab</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-semibold">Downstream</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: IL-6 / neuroinflammation</p>
+          <p class="text-stone-700 leading-relaxed text-sm">IL-6 receptor blockade may reduce neuroinflammation driven by mHTT aggregation. NLRP3 inflammasome activation (Exp 5 signal) produces IL-6 as a downstream effector. Tocilizumab is approved for RA/cytokine storm and has CNS penetrance data in other conditions.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Approved drug, safety profile known</span>
+            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Addresses downstream inflammation, not cascade root</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h007: UCHL3 inhibitor -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="mid" data-score="75">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-yellow-600">75</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:75%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Tcid <span class="font-normal text-stone-500">(UCHL3 inhibitor)</span></h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-semibold">Mid stage</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Concept</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: UCHL3 / deubiquitinase / proteostasis</p>
+          <p class="text-stone-700 leading-relaxed text-sm">UCHL3 loss-of-function precedes major neuronal decline in HD. Modulating UCHL3 may redirect ubiquitin flux toward mHTT clearance. Exp 7: best used as mid-stage rescue alongside early lipid interventions — doesn't address root cause alone.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ UCHL3 knockdown attenuates HD markers in neurons</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Counterintuitive mechanism needs validation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h015: Axonal transport -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="mid" data-score="72">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-yellow-600">72</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:72%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Axonal transport restorers</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-semibold">Mid stage</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Exploring</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: Kinesin-1 / dynein / BDNF vesicle transport</p>
+          <p class="text-stone-700 leading-relaxed text-sm">June 2026: polyQ expansions misdirect BDNF vesicle transport toward distal neuronal tips, depleting BDNF from cell bodies under neuroinflammatory stress. Restoring motor/adaptor stoichiometry on BDNF endosomes could rescue striatal neuron survival.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ BDNF deficit well-validated in HD</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No HD-specific axonal transport drug in pipeline</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h003: Metformin -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="mid" data-score="72">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-yellow-600">72</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:72%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Metformin</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-semibold">Mid stage</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: mTOR / AMPK / autophagy</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Promotes autophagy which may help clear mutant HTT aggregates. AMPK activation also intersects with mitochondrial biogenesis — relevant to the Stage 2 copper/energy failure identified in Exp 7. Well-tolerated, cheap, widely available.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Excellent safety profile</span>
+            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Downstream — addresses aggregates, not root cause</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h016: ECM -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="downstream" data-score="65">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">65</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:65%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">ECM-targeting agents</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-semibold">Downstream</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Early concept</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: Extracellular matrix / extracellular mHTT propagation</p>
+          <p class="text-stone-700 leading-relaxed text-sm">New 2026 perspective: mHTT is biologically active in the ECM outside cells and may propagate prion-like between neurons. ECM-targeting agents (matrix metalloproteases, hyaluronidase) could prevent mHTT seeding — a mechanism parallel to lecanemab's approach in Alzheimer's.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Supported by CSF/plasma mHTT detection</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Propagation hypothesis still early-stage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h004: Rapamycin -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="mid" data-score="68">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">68</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:68%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Rapamycin</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-semibold">Mid stage</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: mTOR / autophagy induction</p>
+          <p class="text-stone-700 leading-relaxed text-sm">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models. Autophagy induction helps clear aggregates. Same Stage 3 cascade position as Metformin — but less tolerable for chronic use.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Preclinical mHTT clearance data</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Immunosuppression risk at chronic doses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- h002: Lithium -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="downstream" data-score="55">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">55</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:55%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Lithium</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-semibold">Downstream</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: TDP-43 / GSK-3β</p>
+          <p class="text-stone-700 leading-relaxed text-sm">May reduce TDP-43 phosphorylation and aggregation via GSK-3β inhibition. TDP-43 pathology has been observed in some HD cases. Lithium has a long clinical history but narrow therapeutic window.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- h005: Riluzole -->
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-stage="downstream" data-score="45">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">45</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:45%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Riluzole</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-semibold">Downstream</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Known tested</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: Glutamate excitotoxicity</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Glutamate release inhibitor, may reduce excitotoxicity in HD. Score downgraded: 2026 systematic review confirms glutamatergic drugs show limited evidence for cognitive/functional outcomes in HD, primarily motor symptom management only.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Already tested in HD — limited efficacy</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Symptom management only, no disease modification</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Disclaimer -->
+  <section class="border-t border-stone-200 pt-8 mt-12">
+    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature — not clinical trial evidence. Sources: Experiments 1–7, PubMed, ClinicalTrials.gov. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates.</p>
+  </section>
+
+</main>
+
+<script>
+function filterStage(stage) {
+  document.querySelectorAll('.hyp-card').forEach(card => {
+    if (stage === 'all' || card.dataset.stage === stage) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    const isActive = btn.dataset.stage === stage;
+    btn.className = isActive
+      ? 'stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white'
+      : 'stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200';
+  });
+}
+
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'hi,bn,te,mr,ta,ur,gu,kn,ml,pa',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body></html>
