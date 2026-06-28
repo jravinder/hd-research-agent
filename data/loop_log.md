@@ -19,7 +19,7 @@ From experiment #6 (June 27, 2026) cross-referenced against hypotheses_tracker.j
 - **data/hypotheses_tracker.json** — Added 4 new drug candidates (h006–h009). Previous tracker had 5 entries from March 2026; now 9 total with source PMIDs and structured evidence_for/evidence_against.
 - **data/loop_log.md** — This file (created).
 - **Branch:** auto/improve-20260628-060000
-- **PR:** see PR link in commit
+- **PR:** https://github.com/jravinder/hd-research-agent/pull/141
 
 ### Top Drug Candidates (Ranked)
 | Rank | Drug | Target | Score | Stage |
