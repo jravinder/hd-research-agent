@@ -18,8 +18,8 @@
     {
       "id": "h002",
       "drug": "Lithium",
-      "target": "TDP-43 / GSK-3\u03b2",
-      "rationale": "May reduce TDP-43 phosphorylation and aggregation via GSK-3\u03b2 inhibition, relevant to newly discovered HD-TDP-43 connection",
+      "target": "TDP-43 / GSK-3β",
+      "rationale": "May reduce TDP-43 phosphorylation and aggregation via GSK-3β inhibition, relevant to newly discovered HD-TDP-43 connection",
       "scores": [
         55
       ],
@@ -76,8 +76,74 @@
       "evidence_against": [
         "Already tested in HD clinical trials with modest results"
       ]
+    },
+    {
+      "id": "h006",
+      "drug": "anle138b",
+      "target": "mHTT oligomers / pathological aggregation",
+      "rationale": "Demonstrated ability to ameliorate multiple pathological phenotypes in both mouse and C. elegans HD models, suggesting broad efficacy against aggregated species. Quantitative biophysical data from June 2026 papers links mHTT membrane binding (POPC/POPE lipids) to early pathology — anle138b targets the oligomeric intermediates in this cascade.",
+      "scores": [
+        90
+      ],
+      "dates": [
+        "2026-06-28T00:06:00.000000"
+      ],
+      "status": "exploring",
+      "source_experiment": "EXP-006-JUNE2026",
+      "evidence_for": [
+        "Preclinical efficacy in mouse and C. elegans HD models (June 2026 papers)",
+        "Targets oligomeric species upstream of membrane disruption",
+        "Broad phenotypic rescue suggests mechanism-agnostic neuroprotection"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "h007",
+      "drug": "Lipid Modulators / Cholesterol Regulators",
+      "target": "Membrane lipid composition (POPC, POPE) / mHTT membrane binding",
+      "rationale": "Quantitative biophysical studies from June 2026 show that lipid composition (specifically POPC/POPE balance) directly dictates the early steps of Httex1 membrane binding. Counteracting mHTT's pathological membrane association by stabilizing neuronal plasma lipid composition could interrupt the earliest step of pathology — upstream of aggregation, DUB failure, and neuronal death.",
+      "scores": [
+        72
+      ],
+      "dates": [
+        "2026-06-28T00:06:00.000000"
+      ],
+      "status": "exploring",
+      "source_experiment": "EXP-006-JUNE2026",
+      "evidence_for": [
+        "Multiple quantitative biophysics papers link specific lipid species to mHTT membrane binding",
+        "Lipid metabolism is druggable — statins, LXR agonists, fatty acid modulators all available",
+        "Targets the earliest step in pathology cascade (before oligomerization)"
+      ],
+      "evidence_against": [
+        "Translational gap: in vitro biophysical data not yet confirmed in vivo therapeutic efficacy",
+        "Brain lipid delivery is a known challenge"
+      ]
+    },
+    {
+      "id": "h008",
+      "drug": "Msh3 Pathway Modulators",
+      "target": "DNA mismatch repair / somatic CAG repeat expansion (Msh3)",
+      "rationale": "Somatic CRISPR editing of Msh3 successfully mitigates HD pathology in mouse models by preventing somatic CAG repeat expansion. Experiment #4 (somatic CAG focus) identified this pathway; Experiment #6 provides additional mechanistic detail. Pharmacological enhancement of mismatch repair fidelity (or inhibition of Msh3-driven expansion) could slow disease progression without requiring ongoing gene therapy.",
+      "scores": [
+        68
+      ],
+      "dates": [
+        "2026-06-28T00:06:00.000000"
+      ],
+      "status": "exploring",
+      "source_experiment": "EXP-006-JUNE2026",
+      "evidence_for": [
+        "Direct rescue in mouse models upon Msh3 modification (June 2026)",
+        "Addresses root cause of expansion rather than downstream effects",
+        "Validated by Experiment #4 somatic CAG focus"
+      ],
+      "evidence_against": [
+        "Msh3 inhibition may impair normal DNA repair in dividing cells",
+        "No pharmacological Msh3 modulators currently approved"
+      ]
     }
   ],
-  "last_run": "2026-05-05T15:46:10.285420",
-  "total_refinements": 3
+  "last_run": "2026-06-28T00:06:00.000000",
+  "total_refinements": 4
 }
