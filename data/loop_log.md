@@ -38,7 +38,7 @@ Proposed cascade (from Exp 6 synthesis):
 | `data/hypotheses_tracker.json` | Updated | Added h006 (anle138b, 90/100), h007 (Lipid Modulators, 72/100), h008 (Msh3 modulators, 68/100) from Exp 6 findings |
 | `src/run_experiment_7_lipid_dub.py` | Created | Experiment #7 script — tests the lipid→DUB→proteostasis cascade hypothesis with 5 targeted PubMed queries |
 
-PR opened against main (see GitHub for number).
+PR #139 opened against main: https://github.com/jravinder/hd-research-agent/pull/139
 
 ### Top Drug Candidates (All-Time)
 
