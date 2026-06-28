@@ -403,6 +403,26 @@ def build_experiments_html():
             "fallback_title": "Expanded corpus: the two-track HD pathology model",
             "fallback_headline": "HD is increasingly seen as a confluence of two distinct processes: primary genetic damage to HTT, and secondary metabolic and immune failure. Copper dysregulation links them.",
         },
+        {
+            "id": "EXP-006",
+            "date_display": "Jun 27, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_006_june2026_report.md",
+            "page": None,  # falls back to GitHub markdown
+            "override_title": "June 2026 fresh papers: mHTT hijacks neuronal lipid rafts",
+            "fallback_title": "June 2026 fresh papers: mHTT hijacks neuronal lipid rafts",
+            "fallback_headline": "28 papers, 713K characters. Top new signal: mutant huntingtin hijacks neuronal lipid rafts (95/100 hypothesis). New candidate: anle138b. UCHL3 proteostasis failure precedes neuronal decline.",
+        },
+        {
+            "id": "EXP-007",
+            "date_display": "Jun 27, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_007_lipid_proteostasis_report.md",
+            "page": "experiment-7.html",
+            "override_title": "The lipid-proteostasis cascade: what breaks first in HD?",
+            "fallback_title": "The lipid-proteostasis cascade: what breaks first in HD?",
+            "fallback_headline": "30 papers analyzed. Verdict: lipid raft disruption comes FIRST (85% confidence), driving downstream mitochondrial stress and proteostasis collapse. Best intervention window is early, via CYP46A1 activation.",
+        },
     ]
 
     cards = []
@@ -1197,16 +1217,21 @@ def build_page(data):
 {persona_picker_html}
 {live_activity_html}
 
-<!-- Experiments we've shipped — five honest writeups, reproducible runs -->
+<!-- Experiments we've shipped — honest writeups, reproducible runs -->
 <section id="experiments" class="py-16 px-4 md:px-8">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Five experiments. Honest writeups. Reproducible.</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Seven experiments. Honest writeups. Reproducible.</h2>
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Each one asks one question, runs Gemma 4 or its predecessors over real PubMed papers, and ships the result, including what didn't work.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 {build_experiments_html()}
+    </div>
+    <div class="text-center mt-8">
+      <a href="hypotheses.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-700 text-white rounded-lg text-sm font-semibold hover:bg-amber-800 transition-colors">
+        See all 13 drug hypotheses, scored <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </a>
     </div>
   </div>
 </section>
