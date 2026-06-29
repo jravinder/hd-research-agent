@@ -259,19 +259,26 @@
       "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
       "target": "TET1 / DNA methylation / epigenetic gene silencing",
       "rationale": "New June 2026 knock-in pig study (PMID 42322611): mHTT disrupts TBP binding to the TET1 promoter, silencing TET1 transcription before symptom onset. TET1 converts 5mC to 5hmC (DNA demethylation); its loss causes aberrant hypermethylation and silencing of neural genes. Restoring TET1 activity via ascorbate (TET cofactor), or blocking DNMT-driven hypermethylation with decitabine, may reopen silenced neuroprotective genes.",
-      "scores": [78],
-      "dates": ["2026-06-29T00:00:00.000000"],
+      "scores": [
+        78,
+        90
+      ],
+      "dates": [
+        "2026-06-29T00:00:00.000000",
+        "2026-06-29T06:32:06.795993"
+      ],
       "status": "exploring",
       "evidence_for": [
-        "PMID 42322611: TET1 decreases prior to symptom onset in HD knock-in pig — pre-symptomatic epigenetic window",
-        "TET1 loss linked to 5mC/5hmC imbalance in neural genes in HD pigs (not seen in HD mice — pig model closer to human)",
-        "Ascorbate (vitamin C) is an established TET enzyme cofactor — safe, CNS-penetrant, repurposing path clear",
-        "Decitabine (DNMT inhibitor) approved for hematologic malignancies — mechanism validated"
+        "PMID 42322611: TET1 decreases prior to symptom onset in HD knock-in pig \u2014 pre-symptomatic epigenetic window",
+        "TET1 loss linked to 5mC/5hmC imbalance in neural genes in HD pigs (not seen in HD mice \u2014 pig model closer to human)",
+        "Ascorbate (vitamin C) is an established TET enzyme cofactor \u2014 safe, CNS-penetrant, repurposing path clear",
+        "Decitabine (DNMT inhibitor) approved for hematologic malignancies \u2014 mechanism validated",
+        "Exp 8 [85/100 cascade]: TET1 suppression is pre-symptomatic (PMID 42322611); ascorbate is a direct TET cofactor \u2014 most mechanistically sound, low-risk candidate (90/100)"
       ],
       "evidence_against": [
-        "TET1 biology in HD still early-stage — causality vs. consequence needs validation",
-        "DNMT inhibitors are broadly pleiotropic — genome-wide demethylation risks",
-        "Finding not replicated in mouse models — pig-specific or species difference unclear"
+        "TET1 biology in HD still early-stage \u2014 causality vs. consequence needs validation",
+        "DNMT inhibitors are broadly pleiotropic \u2014 genome-wide demethylation risks",
+        "Finding not replicated in mouse models \u2014 pig-specific or species difference unclear"
       ],
       "source": "PMID-42322611-JUNE2026"
     },
@@ -280,17 +287,21 @@
       "drug": "HD-specific kinase inhibitors (MXRA8 pathway modulators)",
       "target": "Aberrant phosphorylation / MXRA8 / autophagy-kinase dysregulation",
       "rationale": "First phosphoproteomic analysis of HD patient-derived neurons (PMID 42231151) identifies widespread post-translational phosphorylation dysregulation including MXRA8 as a novel node. Aberrant kinase activity upstream of autophagy failure may be druggable; targeted kinase inhibitors matching the HD phosphoproteome signature could restore normal signaling without global autophagy induction.",
-      "scores": [68],
-      "dates": ["2026-06-29T00:00:00.000000"],
+      "scores": [
+        68
+      ],
+      "dates": [
+        "2026-06-29T00:00:00.000000"
+      ],
       "status": "exploring",
       "evidence_for": [
-        "PMID 42231151: first HD patient-derived neuron phosphoproteomics — MXRA8 and autophagy-pathway kinases dysregulated",
-        "PTM dysregulation is upstream of protein aggregation — intervening here is early-stage",
-        "Multiple kinase inhibitors already FDA-approved — repurposing screen against HD phosphoproteome is feasible"
+        "PMID 42231151: first HD patient-derived neuron phosphoproteomics \u2014 MXRA8 and autophagy-pathway kinases dysregulated",
+        "PTM dysregulation is upstream of protein aggregation \u2014 intervening here is early-stage",
+        "Multiple kinase inhibitors already FDA-approved \u2014 repurposing screen against HD phosphoproteome is feasible"
       ],
       "evidence_against": [
-        "MXRA8 role in neurons is poorly characterized — target validation needed",
-        "Phosphoproteomics captures a snapshot — dynamic changes over disease progression unknown",
+        "MXRA8 role in neurons is poorly characterized \u2014 target validation needed",
+        "Phosphoproteomics captures a snapshot \u2014 dynamic changes over disease progression unknown",
         "Kinase inhibitors with CNS penetrance are limited"
       ],
       "source": "PMID-42231151-JUNE2026"
