@@ -433,6 +433,16 @@ def build_experiments_html():
             "fallback_title": "Does HD's damage start in the epigenome, before symptoms?",
             "fallback_headline": "34 papers, 2M characters. TET1 (DNA-demethylation) suppression is an early, pre-symptomatic hit running parallel to lipid disruption. Ascorbate (Vitamin C), a direct TET cofactor, scores 90/100 as a low-risk candidate.",
         },
+        {
+            "id": "EXP-010",
+            "date_display": "Jun 29, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_010_nad_metabolic_report.md",
+            "page": None,
+            "override_title": "Is NAD+ depletion starving HD neurons before symptoms appear?",
+            "fallback_title": "Is NAD+ depletion starving HD neurons before symptoms appear?",
+            "fallback_headline": "HD neurons have impaired DNA repair (PARP1 hyperactivation depletes NAD+). Minipig model shows early metabolic changes pre-onset. Phase 2 clinical trial of Nicotinamide Riboside (NR) underway in HD (NCT06853743, 120 patients). NAD+ restoration activates SIRT1 — converging with the TET1 epigenetic rescue axis.",
+        },
     ]
 
     cards = []

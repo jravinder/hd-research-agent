@@ -305,8 +305,35 @@
         "Kinase inhibitors with CNS penetrance are limited"
       ],
       "source": "PMID-42231151-JUNE2026"
+    },
+    {
+      "id": "h021",
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "target": "NAD+ metabolism / PARP1-SIRT1 axis / mitochondrial bioenergetics",
+      "rationale": "HD neurons show early metabolic dysfunction before symptom onset (PMID 42109206: minipig iPSC model reveals mitochondrial bioenergetic changes). HTT interactome analysis (PMID 41850723) shows that HD neurons have impaired DSB repair, leading to PARP1 hyperactivation that depletes cellular NAD+. NAD+ depletion silences SIRT1-mediated neuroprotection, creating a metabolic-epigenetic collapse cycle. NR (nicotinamide riboside) is an orally bioavailable NAD+ precursor that restores NAD+ pools, reactivates SIRT1/SIRT3, and improves mitochondrial function. Crosses BBB. Now in Phase 2 clinical trial for HD (NCT06853743, Oslo University Hospital, 120 patients). Converges with TET1-epigenetic angle (h017): SIRT1 activates TET enzymes.",
+      "scores": [
+        76
+      ],
+      "dates": [
+        "2026-06-29T12:00:00.000000"
+      ],
+      "status": "in_trials",
+      "evidence_for": [
+        "NCT06853743: Phase 2 RCT of NR in HD, 120 patients, Oslo University Hospital (recruiting 2025)",
+        "PMID 42109206: HD minipig iPSC model shows early mitochondrial metabolic changes before symptom onset",
+        "PMID 41850723: HD neurons have impaired DSB repair — PARP1 hyperactivation depletes NAD+",
+        "SIRT1 reactivation by NR converges with TET1 epigenetic rescue (h017) — complementary axis",
+        "NR is safe, orally bioavailable, BBB-penetrant, FDA GRAS; NMN analogue used safely in aging studies",
+        "Proven NAD+ restoration in other neurodegeneration (ALS, Parkinson's) models"
+      ],
+      "evidence_against": [
+        "Phase 2 results for NR in HD not yet published — efficacy unproven in humans",
+        "NAD+ restoration alone may be insufficient if structural DNA damage is primary driver",
+        "PARP1 hyperactivation may be a consequence rather than driver of HD neurodegeneration"
+      ],
+      "source": "NCT06853743-PMID-42109206-PMID-41850723"
     }
   ],
-  "last_run": "2026-06-29T00:00:00.000000",
-  "total_refinements": 4
+  "last_run": "2026-06-29T12:00:00.000000",
+  "total_refinements": 5
 }
