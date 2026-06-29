@@ -340,8 +340,30 @@
       "category": "bioengineering",
       "url": "https://www.biorxiv.org/content/10.64898/2026.06.25.734611v1",
       "ingested_at": "2026-06-27T10:04:46.926993"
+    },
+    "10.64898/2026.06.24.734331": {
+      "doi": "10.64898/2026.06.24.734331",
+      "title": "WWOX contributes to DNA damage, but not somatic instability in Huntington s disease",
+      "authors": "Petrozziello, T.; McLean, Z. L.; Boudi, A.; Huntress, S. S.; Granucci, E. J.; Field, G. A.; Monsanto, R. Z. B.; Castillo Torres, A. L.; Roy, J. C. L.; Kesavan, M.; Wu, M.; Doherty, N.; Sapp, E.; Pouladi, M. A.; Kegel-Gleason, K. B.; DiFiglia, M.; Gusella, J. F.; Mouro Pinto, R.; Sadri-Vakili, G.",
+      "abstract": "Huntington s disease (HD), caused by a CAG repeat expansion in the huntingtin (HTT) gene, is characterized by progressive neurodegeneration and accumulation of DNA damage with multiple disease-modifier genes involved in DNA repair pathways. Previous studies have implicated ataxia telangiectasia mutated (ATM) signaling in the regulation of genomic stability and DNA damage repair (DDR) pathways in HD. ATM has also been linked to the WW domain-containing oxidoreductase (WWOX), a protein involved in DNA repair and maintenance of genomic stability, through the E3 ubiquitin ligase ITCH. However, whether this signaling pathway contributes to HD pathogenesis remains unknown. Here, we investigated the role of ATM-ITCH-WWOX signaling in HD. Our results revealed no significant alterations in total ATM, phosphorylated ATM (pATM-S1981), or ITCH in HD post-mortem prefrontal cortex (PFC) compared to controls. Although treatment of human neuroblastoma SH-SY5Y cells with HD PFC lysates did not alter pATM-S1981 levels, it increased histone H2AX phosphorylation at S139 (pH2AX), a marker of DNA double-strand breaks. This finding suggested the presence of persistent DNA damage signaling independent of ",
+      "posted_date": "2026-06-26",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.24.734331v1",
+      "ingested_at": "2026-06-29T12:30:54.020047"
+    },
+    "10.64898/2026.04.20.717759": {
+      "doi": "10.64898/2026.04.20.717759",
+      "title": "scVIP: personalized modeling of single-cell transcriptomes for developmental and disease phenotypes",
+      "authors": "Lai, H.-Y.; Yoo, Y.; Tjaernberg, A.; Li, R.; He, Z.; Travaglini, K. J.; Qiao, Q.; Agrawal, A.; Kana, O.; van Velthoven, C.; Carroll, J. B.; Gillespie, M.; Mukherjee, S.; Fardo, D. W.; Li, X.-j.; Lein, E.; Gabitto, M. I.",
+      "abstract": "Single-cell transcriptomics resolves cellular heterogeneity within individuals, but connecting molecular states to individual-level phenotypes requires frameworks that explicitly bridge these scales. We present scVIP, a generative model that links gene expression, cell-type composition, and phenotypic measurements within a single probabilistic model, which enables accurate phenotype prediction and interpretable trajectory inference. A cell-type-aware multi-instance learning architecture learns donor embeddings that capture progression while localizing phenotype-associated signals to specific cell populations. Applied across four settings, scVIP accurately predicts cortical developmental age (Pearson r = 0.95), characterizes Huntington's disease progression (concordance correlation coefficient = 0.90), integrates two Alzheimer's disease cohorts recovering disease-relevant microglial and astrocytic programs, and distinguishes healthy from ACPA-positive individuals and non-progressors from early RA individuals, identifying inflammatory T cell programs associated with disease. scVIP enables principled analysis of how cellular states collectively shape organism-level phenotypes across d",
+      "posted_date": "2026-06-27",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.20.717759v1",
+      "ingested_at": "2026-06-29T12:30:58.671992"
     }
   },
-  "last_run": "2026-06-28T10:22:55.062679",
-  "total_preprints": 31
+  "last_run": "2026-06-29T12:31:50.415876",
+  "total_preprints": 33
 }
