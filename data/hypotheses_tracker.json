@@ -294,8 +294,50 @@
         "Kinase inhibitors with CNS penetrance are limited"
       ],
       "source": "PMID-42231151-JUNE2026"
+    },
+    {
+      "id": "h019",
+      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
+      "target": "Gut-brain axis / enteric mHTT propagation / intestinal barrier",
+      "rationale": "First direct experimental evidence (PMID 42031349) that mHTT can propagate from gut to brain via the vagal/enteric route in mice. AAV2/1-Htt171-82Q injected into gut induces HD-like brain pathology. This opens a peripheral-to-central intervention window: gut-specific drugs that reduce intestinal inflammation, restore microbiome balance, or block mHTT seeding in the enteric nervous system before it reaches the brain. Rifaximin (FDA-approved gut antibiotic for hepatic encephalopathy — another gut-brain axis condition) is the most tractable repurposing candidate.",
+      "scores": [71],
+      "dates": ["2026-06-29T06:00:00.000000"],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42031349: first direct demonstration of gut-to-brain mHTT propagation in mice — peripheral-to-central route confirmed",
+        "Rifaximin already FDA-approved for hepatic encephalopathy (gut-brain axis) — CNS effect via gut mechanism",
+        "Sodium butyrate: gut microbiome metabolite with HDAC inhibitor properties, crosses BBB, neuroprotective in HD mouse models",
+        "PD gut-brain axis well-established — analogous mechanism now shown for HD"
+      ],
+      "evidence_against": [
+        "Gut-to-brain propagation shown with AAV vector overexpression — physiological relevance in human HD unclear",
+        "Rifaximin minimal systemic absorption — may not affect CNS mHTT directly",
+        "Gut microbiome interventions are variable across individuals"
+      ],
+      "source": "PMID-42031349-JUNE2026"
+    },
+    {
+      "id": "h020",
+      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
+      "target": "Striatal projection neuron (SPN) excitability / HTT loss-of-function / potassium channel homeostasis",
+      "rationale": "PMID 42209021 (June 2026) establishes that HTT loss-of-function — not just toxic gain-of-function — directly reduces SPN excitability in the adult brain. Haploinsufficiency of wild-type HTT is sufficient to impair SPN firing. SPNs are the neurons most vulnerable to degeneration in HD. Drugs that restore SPN excitability (KATP channel openers to control hyperpolarization, or AMPA receptor positive allosteric modulators to boost depolarization) could compensate for HTT haploinsufficiency and delay SPN loss.",
+      "scores": [66],
+      "dates": ["2026-06-29T06:00:00.000000"],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42209021: HTT loss-of-function alone reduces SPN excitability in adult mouse brain — first in vivo demonstration",
+        "SPN excitability loss precedes degeneration — excitability restoration is an early intervention target",
+        "AMPA PAMs (ampakines) in clinical development for neurological conditions — CNS-penetrant, tolerated",
+        "KATP channel modulators well-characterized in striatum — diazoxide, levcromakalim have CNS activity"
+      ],
+      "evidence_against": [
+        "SPN hypoexcitability vs. hyperexcitability in HD is debated — some models show increased excitotoxic firing",
+        "AMPA PAM approach risks excitotoxicity if neurons are already stressed",
+        "Wild-type HTT haploinsufficiency effect may be model-specific (heterozygous KO vs CAG knockin differ)"
+      ],
+      "source": "PMID-42209021-JUNE2026"
     }
   ],
-  "last_run": "2026-06-29T00:00:00.000000",
-  "total_refinements": 4
+  "last_run": "2026-06-29T06:00:00.000000",
+  "total_refinements": 6
 }

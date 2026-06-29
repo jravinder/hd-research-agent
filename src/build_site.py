@@ -423,6 +423,26 @@ def build_experiments_html():
             "fallback_title": "The lipid-proteostasis cascade: what breaks first in HD?",
             "fallback_headline": "30 papers analyzed. Verdict: lipid raft disruption comes FIRST (85% confidence), driving downstream mitochondrial stress and proteostasis collapse. Best intervention window is early, via CYP46A1 activation.",
         },
+        {
+            "id": "EXP-008",
+            "date_display": "Jun 29, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_008_epigenetic_tet1_report.md",
+            "page": None,
+            "override_title": "Epigenetic intervention window: TET1 silenced before HD symptoms appear",
+            "fallback_title": "Epigenetic intervention window: TET1 silenced before HD symptoms appear",
+            "fallback_headline": "mHTT disrupts TBP binding to the TET1 promoter before symptom onset, silencing DNA demethylation in HD pig neurons. Ascorbate (TET cofactor) and decitabine (DNMT inhibitor) are the top repurposing candidates for pre-symptomatic epigenetic rescue.",
+        },
+        {
+            "id": "EXP-009",
+            "date_display": "Jun 29, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_009_gut_brain_axis_report.md",
+            "page": None,
+            "override_title": "Gut-brain axis: mHTT can travel from gut to brain — a new intervention point",
+            "fallback_title": "Gut-brain axis: mHTT can travel from gut to brain — a new intervention point",
+            "fallback_headline": "First direct evidence that mHTT propagates from gut to brain in mice (PMID 42031349). New hypothesis: rifaximin and sodium butyrate as gut-targeted HD interventions, upstream of CNS pathology. SPN excitability modulation (AMPA PAMs) added as a complementary angle.",
+        },
     ]
 
     cards = []
