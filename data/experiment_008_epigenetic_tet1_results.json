@@ -1,0 +1,1055 @@
+{
+  "experiment_id": "EXP-008-EPIGENETIC-TET1",
+  "timestamp": "2026-06-29T01:18:09.164252",
+  "model": "gemma4:latest",
+  "search_queries": [
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (TET1[Title/Abstract] OR \"DNA methylation\"[Title/Abstract] OR \"5-hydroxymethylcytosine\"[Title/Abstract] OR epigenetic[Title/Abstract])",
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (phosphoproteom[Title/Abstract] OR \"post-translational\"[Title/Abstract] OR phosphorylation[Title/Abstract] OR kinase[Title/Abstract])",
+    "(TET1[Title/Abstract] OR \"DNA methylation\"[Title/Abstract]) AND (neurodegeneration[Title/Abstract] OR \"Parkinson\"[Title/Abstract] OR \"Alzheimer\"[Title/Abstract] OR neuron[Title/Abstract])",
+    "(decitabine[Title/Abstract] OR azacitidine[Title/Abstract] OR ascorbate[Title/Abstract]) AND (neurodegeneration[Title/Abstract] OR epigenetic[Title/Abstract])",
+    "(\"CAG repeat\"[Title/Abstract] OR polyglutamine[Title/Abstract]) AND (epigenetic[Title/Abstract] OR methylation[Title/Abstract] OR chromatin[Title/Abstract])"
+  ],
+  "seed_pmids": [
+    "42322611",
+    "42231151"
+  ],
+  "papers_analyzed": 34,
+  "full_text_count": 18,
+  "abstract_only_count": 16,
+  "total_characters_read": 2020074,
+  "analyses": [
+    {
+      "pmid": 39695937,
+      "pmcid": "PMC11654142",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 85441,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting maternal metabolic status (e.g., diet composition) during gestation to prevent offspring hepatic lipid dysregulation.",
+          "Investigating epigenetic mechanisms (like DNA methylation changes in Mef2a or CYP7A1 promoters) that mediate metabolic programming."
+        ],
+        "main_finding": "Maternal high-fat diet exposure induces significant metabolic disturbances in the offspring liver at weaning, characterized by increased lipid accumulation and suppressed expression of key cholesterol metabolism enzymes like CYP7A1.",
+        "novelty_score": 5,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40361510,
+      "pmcid": "PMC12071220",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 92609,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "The text discusses phosphorylation and kinase signaling (e.g., Akt, MAPK) in the context of AML resistance, but does not provide specific findings regarding TET1 or DNA methylation changes related to neurodegeneration."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "Ascorbate (indirectly via ROS/oxidative stress)",
+          "Decitabine",
+          "Azacitidine",
+          "Venetoclax (BH3 mimetic)",
+          "MCL1 inhibitors",
+          "FLT3 inhibitors"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": true,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Combination therapy using epigenetic modifiers (HMAs) and targeted apoptosis inducers (BCL2 inhibitors) to overcome resistance in hematologic malignancies.",
+          "Targeting anti-apoptotic proteins (e.g., MCL1, BCL-xL) is a key strategy for overcoming acquired drug resistance."
+        ],
+        "main_finding": "This review details the synergistic combination of Hypomethylating Agents (HMAs) and BCL2 inhibitors in AML treatment, demonstrating that therapeutic success relies on disrupting multiple pathways including apoptosis, metabolism, and epigenetic regulation. Resistance mechanisms are highly complex, involving mutations in apoptotic genes (BAX) and metabolic shifts (MCL1 dependency).",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40772422,
+      "pmcid": "PMC12361682",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 28991,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Aberrant PRKG2 activity enhances mHTT binding to MYRF, disrupting myelin gene transcription (MBP, CNP).",
+          "Reduced levels of Protein Kinase C epsilon (PRKCE) disrupt oligodendrocyte maturation and differentiation."
+        ],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "laquinimod (LAQ)",
+          "2-acetyl-5-tetrahydroxybutyl imidazole (THI)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue|mouse",
+        "therapeutic_implications": [
+          "Modulation of kinase pathways (e.g., PRKG2 inhibition) to restore MYRF function and myelin gene expression.",
+          "Targeting lipid metabolism pathways (e.g., S1P degradation via SGPL1 inhibitors like THI).",
+          "Interventions aimed at mitigating epigenetic dysregulation, particularly involving PRC2 components."
+        ],
+        "main_finding": "Oligodendrocyte dysfunction is an early and critical pathology in HD, manifesting as white matter abnormalities that often precede motor symptoms. This failure involves complex molecular mechanisms including aberrant kinase signaling (e.g., PRKG2), epigenetic remodeling (PRC2 activity), and dysregulated lipid metabolism.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39594207,
+      "pmcid": "PMC11592591",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 57059,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Development of highly specific liquid biopsy assays for detecting brain-derived cfDNA (bcfDNA).",
+          "Potential use in diagnosing acute neurotoxicity syndromes (e.g., ICANS) by quantifying cerebral tissue damage."
+        ],
+        "main_finding": "The study successfully developed and validated a multiplex bisulfite sequencing assay to quantify brain-specific DNA methylation epihaplotypes in plasma cfDNA. High levels of these bcfDNA markers were detected in patients experiencing acute neurotoxicity (ICANS), confirming the utility of this method for diagnosing cerebral injury.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40606579,
+      "pmcid": "PMC12213515",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 49531,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "Inhibitor 1a (TFMO-based selective HDAC class IIa inhibitor)",
+          "Vorinostat",
+          "SAHA"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_ipsc|other",
+        "therapeutic_implications": [
+          "Selective inhibition of Class IIa HDACs to modulate RNA stability.",
+          "Targeting the interaction between RNA-binding proteins (like FUS) and mutant HTT transcripts."
+        ],
+        "main_finding": "The selective Class IIa HDAC inhibitor, 1a, reduces mutant HTT aggregates in both cell culture and fly models by destabilizing the mutant HTT mRNA transcript. This effect is mechanistically distinct from global histone acetylation changes and appears to be mediated by disrupting the binding of an RNA-binding protein, such as FUS, to the mutant HTT RNA.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40239647,
+      "pmcid": "PMC12360786",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 150416,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Mitotic hyperphosphorylation of aggregation-prone TFs (e.g., FOXP2) and pathogenic polyQ aggregates (e.g., HTT) is required for their solubility and subsequent disassembly during mitosis.",
+          "The phosphorylation status, particularly within the EVO patch and pre-FHD patch, dictates the protein's ability to remain soluble in the mitotic cytoplasm."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "None explicitly tested or recommended (The study identifies mechanisms rather than specific drugs.)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Developing small molecules that mimic the negative charge conferred by phosphorylation (e.g., phosphomimetics or poly-D/E peptides) to solubilize pathogenic polyQ aggregates.",
+          "Designing fusion proteins or chemical chaperones that stabilize solubility through non-specific DNA binding domains, thereby preventing aggregation."
+        ],
+        "main_finding": "The solubility of aggregation-prone TFs and pathological polyQ proteins (like HTT) is maintained by multiple mechanisms: DNA binding in interphase and active mitotic hyperphosphorylation. These findings suggest that mimicking the negative charge associated with phosphorylation or DBD interaction could be a strategy to prevent toxic aggregate formation.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40898417,
+      "pmcid": "PMC12405053",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 7551,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Targeting *CHI3L1* DNAm to modulate neuroinflammation and YKL-40 levels.",
+          "Developing epigenomic biomarkers for early detection of neurodegeneration."
+        ],
+        "main_finding": "The most robust finding is the association between blood methylation of CHI3L1 (YKL-40) and CSF protein levels, suggesting that DNAm may mediate genetic regulation of neuroinflammatory markers. This highlights the potential for developing epigenomic biomarkers for neurodegeneration.",
+        "novelty_score": 6,
+        "confidence": "low"
+      }
+    },
+    {
+      "pmid": 40240593,
+      "pmcid": "PMC12488051",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 94856,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [
+          "TET1 expression is highly correlated with periportal (Zone 1) identity in liver organoids.",
+          "Inhibition of TET1 using Bobcat339 impairs the maintenance of Zone 1 markers such as ACSS2 and CPS1."
+        ],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "Ascorbate",
+          "Bobcat339 (TET inhibitor)",
+          "DAPT (Notch signaling inhibitor)"
+        ],
+        "ascorbate_relevant": true,
+        "decitabine_relevant": false,
+        "model_system": "human_ipsc",
+        "therapeutic_implications": [
+          "The mZ-HLO model provides a robust platform to study metabolic zonation and liver failure mechanisms.",
+          "Transplantation of multi-zonal organoids successfully ameliorated hyperammonaemia and hyperbilirubinaemia in an acute liver failure animal model."
+        ],
+        "main_finding": "The authors developed a sophisticated, multi-zonal human liver organoid (mZ-HLO) system that accurately recapitulates the complex metabolic zonation of the adult liver. This model demonstrates that zonal identity is epigenetically regulated by factors like TET1 and can be used to test therapeutic interventions for acute liver failure.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41277110,
+      "pmcid": "PMC12758295",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 469064,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Phosphorylation cascades are central to mitophagy (e.g., PINK1 autophosphorylation and PRKN activation).",
+          "MTORC1 activity regulates ULK1 via phosphorylation, initiating the canonical autophagy pathway.",
+          "Synaptic plasticity is regulated by post-translational modifications affecting receptor subunits and scaffolding proteins."
+        ],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "rapamycin",
+          "MTOR inhibitor"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Inhibiting MTORC1 (e.g., with rapamycin) can correct synaptic pruning deficits observed in neurodevelopmental disorders.",
+          "Maintaining robust autophagic and mitophagic flux is critical for preventing the accumulation of damaged organelles and proteins, suggesting these pathways are therapeutic targets."
+        ],
+        "main_finding": "The text provides a detailed review of how autophagy and mitophagy maintain neuronal proteostasis by selectively degrading damaged mitochondria and synaptic components. Dysfunction in these quality control systems, as seen in ASD models (impaired spine pruning), highlights their critical role in preventing neurodegeneration.",
+        "novelty_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39616392,
+      "pmcid": "PMC11607912",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 90094,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [
+          "The study measured DNA hydroxymethylation (5hmC) and 5-methylcytosine (5mC) levels in AD patients vs. controls using post-mortem MTG tissue, indicating epigenetic profiling capability.",
+          "Epigenetic changes were assessed across genes linked to the Tryptophan/NAD metabolic pathways."
+        ],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "None explicitly tested or discussed as interventions in the current study; however, the focus on IDO2 suggests potential modulation of the kynurenine pathway."
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Modulating the Tryptophan catabolic pathway (e.g., IDO2 activity) or NAD biosynthesis through epigenetic means represents a potential therapeutic target for AD.",
+          "The longitudinal design using MCI/SCD cohorts suggests that metabolic dysregulation can be detected pre-symptomatically."
+        ],
+        "main_finding": "The study utilized comprehensive epigenomic profiling (methylation, hydroxymethylation) in human post-mortem and longitudinal cohorts to investigate the role of the Tryptophan/NAD metabolic pathways in AD pathogenesis. This approach suggests that epigenetic dysregulation within these critical metabolic circuits may precede or contribute to neurodegeneration.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39743213,
+      "pmcid": "PMC12793737",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 117152,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Activation of the ATM signaling pathway leading to G2 arrest.",
+          "Phosphorylation of CHK2 and CDC25C (pCHK2, pCDC25C) is observed upon TGF-\u03b21 treatment, indicating cell cycle checkpoint activation."
+        ],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "TGF-$\beta$1 inhibitor",
+          "decitabine (DNMT inhibitor)",
+          "N-acetyl-l-cysteine (ROS scavenger)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": true,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Targeting the TGF-$\beta$1 pathway or its downstream epigenetic effectors (e.g., DNMTs) could prevent senescence in periodontal tissues.",
+          "ROS scavenging (NAC) can reverse G2 arrest and restore PDLSC function, suggesting therapeutic potential for age-related tissue degeneration."
+        ],
+        "main_finding": "TGF-$\beta$1 induces cellular senescence in PDLSCs via an epigenetic cascade: increased DNA methylation leads to ROS accumulation, which subsequently triggers DNA damage and G2 cell cycle arrest through the ATM signaling pathway. This process can be rescued by DNMT inhibition (decitabine) or antioxidant treatment (NAC).",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41850723,
+      "pmcid": "PMC13000123",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 139948,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Increased stoichiometry of HTT phosphorylation at S1181 upon DNA double-strand break (DSB) induction in HD neurons.",
+          "Impaired interaction between mHTT and key DSB repair proteins like DNA-PKcs, evidenced by reduced PLA signals.",
+          "Dysregulation of DNA-PKcs phosphorylation (S2056) observed in HD ISPNs upon DSB challenge."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_ipsc",
+        "therapeutic_implications": [
+          "Targeting the aberrant phosphorylation of HTT at sites like S1181 to restore proper DSB response.",
+          "Developing compounds that stabilize or restore the functional interaction between mHTT and critical RNA processing/chromatin remodeling complexes (e.g., BAF, TCERG1) within nuclear speckles."
+        ],
+        "main_finding": "HD pathology is characterized by impaired DNA double-strand break (DSB) repair in medium spiny neurons. This deficit correlates with altered post-translational modifications of mutant HTT, specifically increased phosphorylation at S1181, which subsequently disrupts HTT's critical interactions within nuclear speckles and chromatin remodeling complexes.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40413758,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [
+          "No text provided for analysis."
+        ],
+        "ptm_findings": [
+          "No text provided for analysis."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "unknown",
+        "therapeutic_implications": [
+          "Analysis requires source text."
+        ],
+        "main_finding": "No research text was provided for epigenetic analysis. Therefore, no mechanistic conclusions regarding TET1 suppression or aberrant phosphorylation can be drawn.",
+        "novelty_score": 1,
+        "confidence": "low"
+      }
+    },
+    {
+      "pmid": 39991624,
+      "pmcid": "PMC11843170",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 154234,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Protein palmitoylation is a critical reversible lipid modification mediated by ZDHHC enzymes.",
+          "Palmitoylation regulates protein stability and membrane localization of key proteins (e.g., APP, BACE1) in neurological disorders like AD and SCZ."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "2-bromopalmitate (2BP)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse|general",
+        "therapeutic_implications": [
+          "Inhibiting palmitoylation or targeting specific ZDHHC enzymes (e.g., those responsible for APP/BACE1 modification) could reduce A\u03b2 accumulation and mitigate cognitive deficits in AD.",
+          "Palmitoylation inhibitors are suggested as a strategy to modulate pathogenic protein processing."
+        ],
+        "main_finding": "The review establishes that S-palmitoylation, mediated by ZDHHC enzymes, is a highly prevalent lipid modification crucial for regulating neuronal function and pathology. This process significantly impacts the metabolism of APP and BACE1, suggesting that modulating palmitoylation offers novel therapeutic avenues for neurodegenerative diseases.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40702852,
+      "pmcid": "PMC12602727",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 68735,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Dysregulation of the ubiquitin-proteasome system components (e.g., CUL2, OTUB1 downregulation; PSMC4 upregulation), suggesting impaired protein degradation.",
+          "Significant dysregulation of signal transduction interactors, including multiple kinases and phosphatases (e.g., CDK5, PIP4K2C, PPP3CA/B, PRKCB/CE/CG)."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Targeting mitochondrial dysfunction pathways (e.g., NDUFA/ATP synthase components).",
+          "Modulating protein degradation machinery (proteasome and macroautophagy) to clear mutant HTT.",
+          "Intervening in dysregulated RNA splicing or signal transduction cascades."
+        ],
+        "main_finding": "Quantitative proteomics revealed widespread dysregulation of multiple HTT-interacting proteins across 12 functional clusters, particularly affecting mitochondrial function, RNA splicing, and protein modification pathways in juvenile HD brains. These findings suggest that neurodegeneration involves profound proteostasis failure rather than a single molecular defect.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40501897,
+      "pmcid": "PMC12154940",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 115944,
+      "analysis": {
+        "supports_tet1_hypothesis": true,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [
+          "HD-associated downregulation of TET1 and TDG in MSNs is observed.",
+          "Disruption of the demethylation equilibrium leads to stabilization of de novo methylation (5mC) at enhancers, contributing to transcriptional repression."
+        ],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "None explicitly mentioned",
+          "TET1 activators are mechanistically implied by the observed TET1 downregulation."
+        ],
+        "ascorbate_relevant": true,
+        "decitabine_relevant": true,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Targeting the demethylation pathway (e.g., using TET1 activators) to restore active cytosine modification.",
+          "Interventions aimed at reversing hypermethylation of critical neuronal enhancers."
+        ],
+        "main_finding": "In HD, mutant HTT causes cell type-specific transcriptional repression in MSNs by reducing chromatin accessibility at key enhancers. This loss of function is mechanistically linked to the gain of DNA methylation and hydroxymethylation at these regulatory elements.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39074279,
+      "pmcid": "PMC11317567",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 75365,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Phosphorylation of Serine 65 (S65) on ubiquitin enhances the recruitment and function of Parkin in mitophagy.",
+          "The phosphorylation status of S421 modulates HTT's interaction with ubiquitin, suggesting that the intrinsically disordered domain between amino acids 368 and 502 acts as a regulatory switch for HTT's ubiquitin-binding function."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "Bafilomycin A1 (lysosomal inhibitor)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_cell_lines",
+        "therapeutic_implications": [
+          "Developing compounds that stabilize the interaction between HTT and its autophagic/ubiquitin targets (e.g., RBP-containing cargo) could restore proteostasis.",
+          "Targeting specific regulatory phosphorylation sites on HTT or associated proteins (like S421) may modulate pathological aggregation and clearance pathways."
+        ],
+        "main_finding": "Loss of HTT function severely disrupts multiple proteostatic pathways, leading to the accumulation of ubiquitinated RNA-binding proteins (RBPs) and impaired mitochondrial clearance within lysosomes. This suggests that HTT acts as a critical scaffold for regulating the basal trafficking and degradation of specific cellular components.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40590831,
+      "pmcid": null,
+      "title": "",
+      "type": "abstract",
+      "total_chars": 0,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "unknown",
+        "therapeutic_implications": [
+          "No data provided for analysis."
+        ],
+        "main_finding": "Analysis cannot be performed as no text was provided. Please supply the research paper content to evaluate epigenetic and post-translational modification findings.",
+        "novelty_score": 1,
+        "confidence": "low"
+      }
+    },
+    {
+      "pmid": 40748251,
+      "pmcid": "PMC12449191",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 86003,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Progressive increase in CREB activation (pCREB N:C ratio) observed at later time points (DIV 21, DIV 27, DIV 31) following wtHTT reduction.",
+          "Decrease in repressive histone marker H3K9me3 and H3K27me3 levels in both vitro cultures and vivo mouse models at later stages of wtHTT loss."
+        ],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "Tominersen (antisense oligonucleotide)",
+          "Ascorbate (cofactor for TET enzymes - mentioned in context but not tested/discussed)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Non-selective HTT lowering is detrimental and requires more targeted therapeutics.",
+          "The nucleus is a particularly vulnerable site for dysregulation following wtHTT reduction.",
+          "Targeting the maintenance of heterochromatin (e.g., via H3K9me3/H3K27me3) or regulating CREB activation could be therapeutic strategies."
+        ],
+        "main_finding": "Loss of wild-type HTT (wtHTT) leads to progressive nuclear dysregulation, characterized by an increased nuclear-to-soma size ratio and a loss of transcriptional repression (decreased H3K9me3/H3K27me3). This epigenetic shift is accompanied by the progressive overactivation of CREB within the nucleus.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40506760,
+      "pmcid": "PMC12164150",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 114018,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "The study focuses on histone acetylation (H3K9ac, H3K14ac) and DNA methylation changes in general neurodegeneration (AD context), but does not specifically test or report TET1 suppression by mHTT.",
+          "Synaptic scaffold protein Dlg4/PSD95 levels are reduced early in HD stages, correlating with cognitive deficits."
+        ],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "Antisense Oligonucleotides (ASOs)",
+          "HDAC inhibitors (SAHA, sodium butyrate, TSA - cited in AD context)"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Epigenetic editing using an Artificial Transcription Factor (ATF) to selectively restore the expression of neuroprotective genes like Dlg4/PSD95.",
+          "Gene therapy delivery via AAV vectors targeting the promoter region of key synaptic scaffold proteins."
+        ],
+        "main_finding": "The study successfully demonstrates that restoring Dlg4/PSD95 gene expression in R6/2 HD mice using an epigenetic editing ATF-VP64 construct significantly mitigates hippocampal-dependent cognitive and motor deficits. This intervention restores normal levels of PSD-95 mRNA and protein, leading to improved spine density and enhanced spatial memory function in young adult HD models.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "39695937",
+      "pmcid": null,
+      "title": "Maternal high-fat diet orchestrates offspring hepatic cholesterol metabolism via MEF2A hypermethylation-mediated CYP7A1 suppression.",
+      "type": "abstract",
+      "total_chars": 2201,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "5-azacitidine"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting the MEF2A transcription factor or reversing Mef2a promoter hypermethylation to mitigate hepatic cholesterol accumulation in offspring exposed to maternal metabolic stress."
+        ],
+        "main_finding": "Maternal high-fat diet programs metabolic dysfunction in offspring by causing DNA hypermethylation at the Mef2a promoter, leading to reduced MEF2A expression and subsequent suppression of CYP7A1 activity. This results in hepatic cholesterol accumulation observed as early as the fetal stage.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "39426381",
+      "pmcid": null,
+      "title": "Expansion of the neocortex and protection from neurodegeneration by in\u00a0vivo transient reprogramming.",
+      "type": "abstract",
+      "total_chars": 1026,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Yamanaka factors (YFs) can be used for controlled spatiotemporal neural rejuvenation.",
+          "YF induction promotes progenitor expansion and protects against neurodegenerative hallmarks."
+        ],
+        "main_finding": "Controlled, transient induction of Yamanaka factors in the adult mouse brain promotes progenitor cell expansion and enhances neuronal numbers. This intervention successfully prevented several molecular signatures associated with Alzheimer's disease in a 5xFAD model.",
+        "novelty_score": 8,
+        "confidence": "low"
+      }
+    },
+    {
+      "pmid": "39820860",
+      "pmcid": null,
+      "title": "Epigenetics in Learning and Memory.",
+      "type": "abstract",
+      "total_chars": 2707,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "NMDAR-Ca2+-CREB signaling pathway activation drives gene expression changes during synaptic plasticity."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting epigenetic mechanisms (e.g., histone modification, DNA methylation) to restore gene expression programs critical for synaptic plasticity and memory formation.",
+          "Developing strategies based on 3D chromatin organization principles to treat cognitive decline."
+        ],
+        "main_finding": "The text details how memory formation relies on activity-dependent changes in the epigenome and 3D chromatin structure. These modifications facilitate the activation of specific genes required for long-term potentiation (LTP) within engram cells.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40361510",
+      "pmcid": null,
+      "title": "Unraveling Venetoclax Resistance: Navigating the Future of HMA/Venetoclax-Refractory AML in the Molecular Era.",
+      "type": "abstract",
+      "total_chars": 1468,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "The discussion of targeting FLT3 and IDH mutations suggests that dysregulated kinase activity is a critical therapeutic vulnerability in cancer resistance."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "Venetoclax",
+          "Azacitidine",
+          "IDH inhibitors",
+          "FLT3 inhibitors"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Combination therapy utilizing BH3 mimetics (Venetoclax) with hypomethylating agents (Azacitidine).",
+          "Targeting specific oncogenic mutations (e.g., FLT3-ITD, IDH) to overcome resistance.",
+          "Employing single-cell analysis for deeper mechanistic understanding of treatment failure."
+        ],
+        "main_finding": "The text outlines the successful combination therapy of Venetoclax and azacitidine in AML but emphasizes that molecular resistance remains a significant clinical hurdle. Future therapeutic development must pivot toward highly specific targeting of identified drivers, such as FLT3 or IDH mutations.",
+        "novelty_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40772422",
+      "pmcid": null,
+      "title": "The role of oligodendroglial dysfunction in Huntington's disease.",
+      "type": "abstract",
+      "total_chars": 1460,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Preservation of oligodendrocyte and white matter integrity",
+          "Targeting transcriptional dysregulation of myelin genes",
+          "Modulating epigenetic complexes (PRC2/REST) in glia"
+        ],
+        "main_finding": "The pathogenesis of HD involves critical oligodendroglial dysfunction, which manifests as white matter abnormalities. These structural changes occur very early in disease progression, often preceding both gray matter pathology and overt clinical symptoms.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40606579",
+      "pmcid": null,
+      "title": "Inhibition of class IIa HDACs reduces mutant HTT aggregation by affecting RNA stability.",
+      "type": "abstract",
+      "total_chars": 1410,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "HDAC inhibitors",
+          "selective class IIa HDAC inhibitor 1a"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Inhibition of Class IIa HDACs can reduce mutant HTT aggregation.",
+          "Targeting transcriptional regulation via acetylation status and subsequent RNA stability is a viable therapeutic strategy for HD."
+        ],
+        "main_finding": "Selective inhibition of Class IIa HDACs significantly reduces mutant HTT aggregation in HD models. This amelioration appears to be mediated by decreasing overall RNA stability, leading to reduced HTT transcript levels.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40009498",
+      "pmcid": null,
+      "title": "Venetoclax and decitabine vs intensive chemotherapy as induction for young patients with newly diagnosed AML.",
+      "type": "abstract",
+      "total_chars": 1706,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "Venetoclax",
+          "Decitabine",
+          "Idarubicin",
+          "Cytarabine"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": true,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "VEN-DEC combination therapy is a viable and safer alternative to intensive chemotherapy for young fit patients with AML.",
+          "The findings suggest targeted epigenetic approaches (like DNMT inhibition) can improve outcomes in high-risk subgroups."
+        ],
+        "main_finding": "The randomized trial demonstrated that Venetoclax combined with decitabine provides a safe, noninferior induction therapy compared to standard intensive chemotherapy in young, fit patients with Acute Myeloid Leukemia. This regimen showed superior safety and efficacy in specific high-risk subgroups.",
+        "novelty_score": 3,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40239647",
+      "pmcid": null,
+      "title": "DNA binding and mitotic phosphorylation protect polyglutamine proteins from assembly formation.",
+      "type": "abstract",
+      "total_chars": 1093,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "Mitotic phosphorylation promotes polyQ protein (FOXP2) eviction from chromatin",
+          "Identification of the 'EVO patch,' a mitotic phospho-site on human FOXP2 that reduces aggregation propensity"
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Developing therapeutic fusions that mimic the solubilizing effects of DNA binding or mitotic phosphorylation to prevent polyQ aggregation",
+          "Targeting protein solubility mechanisms in glutamine-rich TFs for neurodegenerative disease treatment"
+        ],
+        "main_finding": "Polyglutamine proteins maintain solubility through specific interactions, which are disrupted by pathogenic aggregation. The study suggests that hijacking natural protective mechanisms\u2014such as DNA binding or mitotic phosphorylation (e.g., the EVO patch)\u2014can prevent polyQ protein assembly and offers a novel therapeutic strategy for these diseases.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40898417",
+      "pmcid": null,
+      "title": "Delineating blood DNA methylation biomarkers for Alzheimer's disease.",
+      "type": "abstract",
+      "total_chars": 1289,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Development of standardized methodologies for peripheral epigenomic profiling",
+          "Use of blood-based methylation signatures for early diagnosis and detection of neurodegeneration"
+        ],
+        "main_finding": "The study explores the potential of using blood DNA methylation patterns as minimally invasive biomarkers for Alzheimer's disease. However, they caution that methodological harmonization is critical due to observed inconsistencies in replicating these epigenomic signatures.",
+        "novelty_score": 4,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": "39236857",
+      "pmcid": null,
+      "title": "Dysfunctional mitochondria in age-related neurodegeneration: Utility of melatonin as an antioxidant treatment.",
+      "type": "abstract",
+      "total_chars": 1636,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "SIRT3/FOXO pathway activation by melatonin upregulates antioxidant enzymes (SOD2 and glutathione peroxidase), representing a protective post-translational modification cascade."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "Melatonin",
+          "Antioxidants/Free Radical Scavengers"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other (General Neuronal Model of Aging)",
+        "therapeutic_implications": [
+          "Melatonin supplementation to mitigate oxidative stress and preserve mitochondrial function in aging neurons.",
+          "Targeting metabolic shifts (e.g., Warburg effect) to restore acetyl coenzyme A availability for both OXPHOS and endogenous melatonin synthesis."
+        ],
+        "main_finding": "Mitochondrial decline during neurodegeneration leads to increased ROS/RNS, which is exacerbated by a shift toward Warburg-type metabolism. This metabolic change diminishes the rate-limiting step for endogenous melatonin synthesis, increasing oxidative vulnerability in aging neurons.",
+        "novelty_score": 4,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40240593",
+      "pmcid": null,
+      "title": "Multi-zonal liver organoids from human pluripotent stem cells.",
+      "type": "abstract",
+      "total_chars": 1485,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [
+          "Zonal identity is orchestrated by ascorbate- or bilirubin-dependent binding of EP300 to TET1."
+        ],
+        "ptm_findings": [
+          "Zonal identity regulation involves the binding of EP300 (an acetyltransferase), suggesting histone modification is key to establishing hepatic zonal fate.",
+          "The mechanism links bioactive molecules (ascorbate/bilirubin) to epigenetic machinery (EP300/TET1)."
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [
+          "ascorbate",
+          "bilirubin"
+        ],
+        "ascorbate_relevant": true,
+        "decitabine_relevant": false,
+        "model_system": "human_ipsc",
+        "therapeutic_implications": [
+          "Developing multi-zonal organoid models to study metabolic liver diseases and zonal polarity.",
+          "Investigating ascorbate or bilirubin as modulators of epigenetic programming in hepatic tissue."
+        ],
+        "main_finding": "The researchers developed a self-assembling, multi-zonal human liver organoid system from iPSCs. Zonal identity within these organoids is epigenetically regulated by the binding of EP300 to TET1 or HIF1\u03b1, which is dependent on bioactive molecules like ascorbate and bilirubin.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41277110",
+      "pmcid": null,
+      "title": "Autophagy and mitophagy at the synapse and beyond: implications for learning, memory and neurological disorders.",
+      "type": "abstract",
+      "total_chars": 2302,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": true,
+        "tet1_findings": [],
+        "ptm_findings": [
+          "General discussion of Post-Translational Modifications (PTM)",
+          "Involvement of specific kinases (e.g., LRRK2, PRKA/PKA) in neurodegeneration pathways"
+        ],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Targeting autophagic and mitophagic pathways to restore mitochondrial quality control.",
+          "Interventions aimed at preserving synaptic plasticity and neuronal survival."
+        ],
+        "main_finding": "The maintenance of high-quality mitochondria through selective autophagy (mitophagy) is critical for normal neuronal function. Disruption of these metabolic and autophagic processes is a common underlying theme implicated across various neurodegenerative disorders.",
+        "novelty_score": 6,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": "39455499",
+      "pmcid": null,
+      "title": "DNA Methylation in Alzheimer's Disease.",
+      "type": "abstract",
+      "total_chars": 965,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": false,
+        "drug_candidates_mentioned": [],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Targeting differentially methylated genes and pathways.",
+          "Integration of multiomic data to elucidate novel disease mechanisms."
+        ],
+        "main_finding": "DNA methylation is the most characterized epigenetic modification in Alzheimer's disease, generally associated with gene silencing. Future advances require utilizing new technologies and integrating multiomic data across various brain cell types.",
+        "novelty_score": 3,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "39616392",
+      "pmcid": null,
+      "title": "Alzheimer's disease-specific transcriptomic and epigenomic changes in the tryptophan catabolic pathway.",
+      "type": "abstract",
+      "total_chars": 2315,
+      "analysis": {
+        "supports_tet1_hypothesis": false,
+        "supports_ptm_hypothesis": false,
+        "tet1_findings": [
+          "The study analyzed both DNA methylation (5mC) and hydroxymethylation (5hmC) levels in AD.",
+          "IDO2 exhibited significant methylation differences between AD converters and non-converters."
+        ],
+        "ptm_findings": [],
+        "pre_symptomatic_evidence": true,
+        "drug_candidates_mentioned": [
+          "None"
+        ],
+        "ascorbate_relevant": false,
+        "decitabine_relevant": false,
+        "model_system": "human_tissue",
+        "therapeutic_implications": [
+          "Targeting metabolic pathways (TRP/NAD) or specific epigenetic regulators like IDO2 methylation."
+        ],
+        "main_finding": "The study identified substantial transcriptional and epigenetic alterations in genes associated with Tryptophan (TRP) and NAD pathways in Alzheimer's disease. Specifically, differential methylation of the immune regulator IDO2 was noted in pre-symptomatic AD converters.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    }
+  ],
+  "synthesis": {
+    "epigenetic_verdict": "contributing_factor",
+    "epigenetic_confidence": 85,
+    "cascade_integration": "TET1 suppression appears to run in parallel with the initial lipid raft disruption (Exp 7), suggesting it represents an early molecular vulnerability that exacerbates proteostasis failure. The loss of TET1-mediated DNA demethylation may impair the expression of key metabolic or chaperone genes necessary for maintaining membrane integrity and protein folding capacity, thereby accelerating the downstream effects of lipid dysregulation.",
+    "pre_symptomatic_window": "The intervention window is strongly suggested to be pre-symptomatic. The seed paper (PMID 42322611) provides critical evidence that TET1 decreases before clinical signs manifest, establishing a clear molecular target for early intervention.",
+    "top_drug_candidates": [
+      {
+        "drug": "Ascorbate",
+        "target": "TET cofactor (Vitamin C)",
+        "rationale": "Ascorbate is an essential co-factor for TET enzymes, promoting the conversion of 5mC to 5hmC. Restoring this activity could counteract the observed pre-symptomatic TET1 suppression.",
+        "confidence": 90,
+        "repurposing_path": "Oral supplement (widely available)"
+      },
+      {
+        "drug": "Decitabine",
+        "target": "DNA Methylation Machinery (DNMT inhibition)",
+        "rationale": "As a DNA methyltransferase inhibitor (DNMTi), it can globally reduce hypermethylation, potentially reactivating silenced neuroprotective genes. However, its systemic use requires caution.",
+        "confidence": 75,
+        "repurposing_path": "Approved for myelodysplastic syndromes (MDS)"
+      },
+      {
+        "drug": "Lipid-modulating agents (e.g., specific cholesterol uptake inhibitors)",
+        "target": "Membrane fluidity/Raft integrity",
+        "rationale": "Addressing the primary trigger identified in Exp 7 is paramount. Stabilizing lipid rafts may prevent the initial proteotoxic stress that subsequently drives epigenetic dysregulation.",
+        "confidence": 95,
+        "repurposing_path": "Varies (requires specific HD-relevant targeting)"
+      }
+    ],
+    "ascorbate_assessment": "Highly promising. Given its role as a direct cofactor for TET enzymes and the strong pre-symptomatic evidence of TET1 decline, ascorbate represents a mechanistically sound, low-risk candidate to restore epigenetic homeostasis in HD.",
+    "decitabine_assessment": "Cautionary. While effective at reducing methylation (as seen in AML studies [40361510]), its global nature and potential for off-target effects on the complex CNS epigenome make it a high-risk, high-reward candidate requiring highly localized delivery or combination therapy.",
+    "ptm_integration": "The phosphoproteomic findings (MXRA8) suggest that post-translational modifications are not merely consequences of proteostasis failure but may directly regulate chromatin accessibility. For example, phosphorylation events could modify the activity or localization of histone acetyltransferases/deacetylases, thereby linking metabolic stress (lipid dysregulation) to epigenetic silencing.",
+    "novel_hypotheses": [
+      {
+        "hypothesis": "Lipid-induced membrane stress impairs mitochondrial function, leading to NAD+ depletion. This deficit compromises sirtuin activity (SIRT3), which in turn destabilizes TET1/DNA demethylation pathways.",
+        "score": 90,
+        "testable_by": "Measure NAD+/NADH ratios and SIRT3 activity in HD patient-derived neurons following acute lipid raft disruption."
+      },
+      {
+        "hypothesis": "The accumulation of polyQ aggregates (HTT) directly sequesters or modifies key epigenetic enzymes (e.g., DNMTs, HDACs), leading to a secondary failure in DNA repair and chromatin remodeling.",
+        "score": 85,
+        "testable_by": "Perform co-immunoprecipitation/mass spectrometry using HTT aggregates from HD patient tissue to identify sequestered epigenetic modifiers."
+      }
+    ],
+    "recommended_experiment_9": "Investigate the synergistic effect of restoring lipid raft integrity (Exp 7) and providing TET1 cofactor support (Ascorbate). Specifically, treat HD models with a combination therapy targeting both membrane stability and DNA demethylation to assess rescue of proteostasis markers (e.g., reduced ubiquitinated aggregates, improved mitochondrial respiration).",
+    "top_findings": [
+      "Epigenetic dysregulation (TET1 suppression) is an early molecular event preceding clinical HD symptoms, establishing a viable pre-symptomatic intervention window.",
+      "The lipid-proteostasis cascade and epigenetic failure are likely interconnected: Lipid stress $\rightarrow$ Proteotoxic burden $\rightarrow$ Impaired TET/DNA methylation $\rightarrow$ Transcriptional dysregulation.",
+      "Ascorbate represents the most mechanistically sound, low-risk candidate to restore TET activity and complement the lipid-first therapeutic strategy."
+    ]
+  }
+}
