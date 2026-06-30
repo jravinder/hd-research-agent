@@ -36,6 +36,26 @@
     <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength. Updated as new experiments run.</p>
   </section>
 
+  <!-- Clinical reality check — populated from data/clinical_validation.json -->
+  <section id="clinical-reality-check" class="mb-12 hidden">
+    <div class="bg-white rounded-2xl editorial-shadow overflow-hidden border border-green-100">
+      <div class="bg-green-50 px-6 py-4 border-b border-green-100 flex items-center gap-2">
+        <span class="material-symbols-outlined text-green-700">fact_check</span>
+        <h2 class="font-bold text-green-900">Clinical reality check</h2>
+        <span class="text-xs text-green-700 ml-auto" id="crc-source"></span>
+      </div>
+      <div class="p-6">
+        <p class="text-stone-600 text-sm mb-5">We cross-reference every AI hypothesis against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a> — real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-center">
+          <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-xs text-stone-600 mt-1">in real HD trials</div></div>
+          <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-xs text-stone-600 mt-1">in trials for other diseases<br/>(repurposing-ready)</div></div>
+          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500" id="crc-none">–</div><div class="text-xs text-stone-600 mt-1">no trials yet<br/>(speculative)</div></div>
+        </div>
+        <div id="crc-hd-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Score legend -->
   <div class="flex flex-wrap gap-4 mb-10 text-sm">
     <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span><span class="text-stone-600">85–100 Strong signal</span></div>
@@ -368,6 +388,59 @@ function filterStage(stage) {
       : 'stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200';
   });
 }
+
+// Clinical reality check — load real trial validation and render the banner.
+(function () {
+  fetch('data/clinical_validation.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.results) return;
+      var results = data.results;
+      var counts = { in_hd_trials: 0, drug_in_other_trials: 0, no_trials_found: 0 };
+      var hdList = [];
+      Object.keys(results).forEach(function (hid) {
+        var r = results[hid];
+        if (counts[r.verdict] !== undefined) counts[r.verdict]++;
+        if (r.verdict === 'in_hd_trials' && r.trials && r.trials.length) {
+          hdList.push(r);
+        }
+      });
+      document.getElementById('crc-hd').textContent = counts.in_hd_trials;
+      document.getElementById('crc-other').textContent = counts.drug_in_other_trials;
+      document.getElementById('crc-none').textContent = counts.no_trials_found;
+      if (data.validated_at) {
+        document.getElementById('crc-source').textContent =
+          'Checked ' + data.validated_at.slice(0, 10);
+      }
+      var listEl = document.getElementById('crc-hd-list');
+      if (hdList.length) {
+        var header = document.createElement('div');
+        header.className = 'text-xs font-bold text-stone-400 uppercase tracking-wider mb-1';
+        header.textContent = 'Already in Huntington’s trials';
+        listEl.appendChild(header);
+      }
+      hdList.forEach(function (r) {
+        var t = r.trials[0];
+        var row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center gap-2 text-sm bg-green-50 rounded-lg px-3 py-2';
+        var name = document.createElement('span');
+        name.className = 'font-semibold text-stone-900';
+        name.textContent = (r.drug.split('/')[0].split('(')[0]).trim();
+        var phase = document.createElement('span');
+        phase.className = 'text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full';
+        phase.textContent = (t.phase || 'N/A') + ' · ' + (t.status || '');
+        var link = document.createElement('a');
+        link.href = 'https://clinicaltrials.gov/study/' + t.nct_id;
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.className = 'text-amber-700 underline text-xs ml-auto';
+        link.textContent = t.nct_id;
+        row.appendChild(name); row.appendChild(phase); row.appendChild(link);
+        listEl.appendChild(row);
+      });
+      document.getElementById('clinical-reality-check').classList.remove('hidden');
+    })
+    .catch(function () { /* banner stays hidden if validation data is absent */ });
+})();
 </script>
 <script src="shared.js"></script>
 </body></html>
