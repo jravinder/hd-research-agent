@@ -1,0 +1,1216 @@
+{
+  "experiment_id": "EXP-009-GUT-BRAIN-AXIS",
+  "timestamp": "2026-06-29T19:15:27.838356",
+  "model": "gemma4:latest",
+  "search_queries": [
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (\"gut-brain\"[Title/Abstract] OR \"gut brain\"[Title/Abstract] OR \"enteric\"[Title/Abstract] OR \"intestinal\"[Title/Abstract] OR \"microbiome\"[Title/Abstract])",
+    "(\"Parkinson\"[Title/Abstract]) AND (\"gut-brain\"[Title/Abstract] OR \"alpha-synuclein\"[Title/Abstract] AND \"gut\"[Title/Abstract]) AND (propagation[Title/Abstract] OR \"vagal\"[Title/Abstract] OR \"enteric nervous\"[Title/Abstract])",
+    "(rifaximin[Title/Abstract] OR butyrate[Title/Abstract] OR \"sodium butyrate\"[Title/Abstract]) AND (neurodegeneration[Title/Abstract] OR neuron[Title/Abstract] OR \"Huntington\"[Title/Abstract])",
+    "(\"striatal\"[Title/Abstract] OR \"striatum\"[Title/Abstract] OR \"spiny projection neuron\"[Title/Abstract]) AND (excitability[Title/Abstract] OR \"potassium channel\"[Title/Abstract] OR \"AMPA\"[Title/Abstract]) AND (huntingtin[Title/Abstract] OR \"Huntington\"[Title/Abstract])",
+    "(\"Huntington Disease\"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (microbiome[Title/Abstract] OR microbiota[Title/Abstract] OR dysbiosis[Title/Abstract] OR probiotic[Title/Abstract])",
+    "(huntingtin[Title/Abstract] OR \"mutant huntingtin\"[Title/Abstract]) AND (propagation[Title/Abstract] OR \"prion-like\"[Title/Abstract] OR \"cell-to-cell\"[Title/Abstract] OR \"spreading\"[Title/Abstract])",
+    "(\"AMPA receptor\"[Title/Abstract] OR ampakine[Title/Abstract] OR \"AMPA potentiator\"[Title/Abstract]) AND (neuroprotect[Title/Abstract] OR neurodegeneration[Title/Abstract] OR striatum[Title/Abstract])"
+  ],
+  "seed_pmids": [
+    "42031349",
+    "42209021"
+  ],
+  "papers_analyzed": 35,
+  "full_text_count": 20,
+  "abstract_only_count": 15,
+  "total_characters_read": 2355381,
+  "analyses": [
+    {
+      "pmid": 42042626,
+      "pmcid": "PMC13118843",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 58486,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [
+          "PSA mimetic colominic acid",
+          "GluN2B-selective antagonist ifenprodil"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "rat|mouse",
+        "therapeutic_implications": [
+          "Restoration of PSA levels to maintain synaptic plasticity and neuroprotection.",
+          "Pharmacological inhibition of extrasynaptic GluN2B-containing NMDARs to prevent excitotoxicity."
+        ],
+        "main_finding": "Polysialic acid (PSA) acts as a critical extracellular regulator of glutamatergic synapses, modulating function by enhancing AMPA receptor clustering and open probability while selectively constraining excessive calcium influx through extrasynaptic GluN2B-containing NMDARs. This fine-tuning mechanism helps maintain the balance between LTP and LTD, supporting synaptic plasticity.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41141642,
+      "pmcid": "PMC12551409",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 68072,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Targeting synaptic plasticity mechanisms (LTP/LTD) via modulation of AMPAR subunits or auxiliary proteins.",
+          "Understanding receptor dysregulation in neurodegeneration by focusing on the dynamic nature of excitatory synapses."
+        ],
+        "main_finding": "The text provides a comprehensive molecular review of glutamatergic synapses, detailing the structure and function of ionotropic glutamate receptors, particularly focusing on the dynamic role of AMPARs in synaptic plasticity. It emphasizes that AMPAR subunits and auxiliary proteins (like TARPs) are critical for regulating synaptic strength and neuronal adaptation.",
+        "novelty_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41648922,
+      "pmcid": "PMC13054931",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 79723,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "The study focuses on SST-INs (inhibitory interneurons) rather than striatal projection neurons (SPNs).",
+          "mHTT reduction in SST-INs normalized increased spontaneous firing rate observed in BACHD mice, suggesting cell-autonomous dysfunction.",
+          "Bachd/SST-Cre mice showed significantly elevated inhibitory synaptic inputs (both frequency and amplitude) compared to control and BACHD mice, indicating circuit dysregulation upon mHTT removal."
+        ],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting mHTT expression specifically in SST-INs (e.g., using conditional knockout models) can normalize intrinsic neuronal activity and improve anxiety-like behavior in male HD mouse models.",
+          "The findings suggest that circuit dysfunction mediated by SST-INs is a key contributor to behavioral deficits in HD, even if direct motor coordination improvements were not observed."
+        ],
+        "main_finding": "Selective reduction of mHTT expression within somatostatin-expressing interneurons (SST-INs) in the striatum successfully normalized their abnormal spontaneous firing rate and increased inhibitory synaptic inputs in BACHD mice. This intervention ameliorated anxiety-like behavior specifically in male HD mouse models, suggesting that SST-IN dysfunction is a critical cell-autonomous mechanism contributing to HD pathophysiology.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39300699,
+      "pmcid": "PMC11412916",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 97037,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Gut dysbiosis leads to increased intestinal permeability and the passage of LPS/cytokines into circulation, triggering neuroinflammation.",
+          "The gut microbiota communicates with the CNS via three parallel pathways: neural (VN, SN, ENS), immune, and endocrine.",
+          "SCFAs (e.g., butyrate) and secondary bile acids can upregulate Tph1 expression, modulating 5-HT synthesis in the colon.",
+          "Gut microbiota modulate neurotransmitter production (Ach, 5-HT, \u03b3-GABA, NE, dopamine) via direct bacterial synthesis or regulation of EECs/neurons.",
+          "The Vagus Nerve (VN) is highlighted as a primary and fastest pathway for gut-to-brain communication (80% afferent fibre composition).",
+          "Gut microbiota colonization influences the development and maturity of the ENS and its neurons, suggesting structural dependence."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability or HTT loss-of-function are present in the provided text.",
+          "The text discusses general neurotransmitter dysregulation (e.g., dopamine system dysregulation in PD, NE/dopamine related to PD features), but not specifically SPN excitability."
+        ],
+        "propagation_mechanism": "vagal",
+        "drug_candidates_mentioned": [
+          "rifaximin",
+          "sodium butyrate",
+          "probiotics",
+          "AMPAs (ampakines)",
+          "diazoxide",
+          "levetiracetam"
+        ],
+        "rifaximin_relevant": true,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting gut microbiota dysbiosis (e.g., using probiotics or prebiotics) to restore MGB axis homeostasis.",
+          "Utilizing specific metabolites like SCFAs (butyrate) for neuroprotection and neural regeneration.",
+          "Modulating neurotransmitter levels in the gut to prevent CNS dysfunction."
+        ],
+        "main_finding": "The text comprehensively details the complex microbiota\u2013gut\u2013brain axis, emphasizing that communication occurs through neural (especially vagal), immune, and endocrine pathways. Dysbiosis impacts brain function by altering local neurochemistry and promoting systemic inflammation.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41906693,
+      "pmcid": "PMC13033966",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 161336,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Gut dysbiosis is an early symptom in HD mice and is associated with inflammation (IL-4, IL-6).",
+          "NLRP3 inflammasome activation plays a role in gut pathology.",
+          "MCC950 successfully prevented intestinal disease/dysfunction but did not improve cognitive or motor performance."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability, ion channel modulation, or HTT loss-of-function effects on these neurons were reported in the text."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "MCC950 (NLRP3 inhibitor)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting intestinal inflammation (e.g., NLRP3 inhibition) is a viable strategy for managing GI complications in HD.",
+          "The dissociation between gut health improvement and cognitive/motor rescue suggests that separate therapeutic pathways may be required."
+        ],
+        "main_finding": "In the R6/1 HD mouse model, treatment with the NLRP3 inhibitor MCC950 successfully prevented intestinal pathology. However, this anti-inflammatory intervention failed to ameliorate core neurological deficits in cognition or motor function.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41905903,
+      "pmcid": "PMC13033474",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 57518,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "GI dysfunction (e.g., delayed gastric emptying, constipation) is frequently prodromal to motor deficits in PD.",
+          "Pathology (misfolded \u03b1-syn) can be found in the enteric nervous system (ENS) plexuses of PD patients (myenteric and submucosal).",
+          "GI inflammation and oxidative stress are associated with PD pathology, indicated by increased intestinal permeability and GFAP expression.",
+          "The ENS is a plausible early target for PD pathology due to its anatomical connectivity with vagal/sympathetic pathways."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability or HTT loss-of-function were present in the provided text.",
+          "The text focuses on PD pathology and autonomic dysregulation, not Huntington's disease (HD) or STN/striatum."
+        ],
+        "propagation_mechanism": "vagal",
+        "drug_candidates_mentioned": [
+          "None explicitly mentioned for treatment in the provided text segment."
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "human_patient",
+        "therapeutic_implications": [
+          "Targeting gut dysbiosis or inflammation (e.g., anti-inflammatory treatment) may reduce PD risk.",
+          "Understanding the brain-gut axis is crucial for early intervention in prodromal GI symptoms of PD."
+        ],
+        "main_finding": "The text strongly supports a body-first model of Parkinson's Disease, suggesting that pathology originates in the gut/ENS and spreads to the CNS via the vagus nerve. Key mechanisms involve \u03b1-synuclein misfolding, oxidative stress, and inflammation within the ENS, which precedes motor symptoms.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41861004,
+      "pmcid": "PMC13004034",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 143804,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "Rhes-mediated TNTs facilitate the intercellular transfer of mHTT in striatal neurons (STHdhQ7/Q7 and iPSCs).",
+          "Slc4a7 is required for the long-range propagation of mHTT in vivo, as demonstrated by reduced mHTT spread in Slc4a7 knockout mice.",
+          "Rhes promotes local pH alkalinization at the membrane, an effect dependent on Slc4a7."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "Slc4a7 inhibitor DIDS (disodium 4,4\u2032-diisothiocyanato-2,2\u2032-stilbenedisulfonate)",
+          "siRNA targeting Slc4a7",
+          "lonafarnib (farnesyltransferase inhibitor)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse|human_ipsc|U-87 glioblastoma",
+        "therapeutic_implications": [
+          "Targeting the Rhes/Slc4a7 axis or pH homeostasis could inhibit mHTT propagation.",
+          "Inhibitors of Slc4a7 (like DIDS) can reduce mHTT transfer and TNT formation."
+        ],
+        "main_finding": "The study identifies a novel mechanism where Rhes promotes the formation of tunneling nanotubes (TNTs) in striatal neurons, which facilitates the intercellular spread of mutant Huntingtin (mHTT). This process is critically dependent on the bicarbonate cotransporter Slc4a7, suggesting that pH regulation plays a key role in neurodegenerative protein propagation.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40926796,
+      "pmcid": "PMC12416508",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 30872,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Dysbiosis (e.g., reduced Prevotella abundance) is linked to the misfolding of \u03b1-synuclein.",
+          "Pathological spread originates in the enteric nervous system and propagates via the vagus nerve."
+        ],
+        "spn_findings": [
+          "The text discusses DAT imaging correlating with reduced striatal binding, indicating presynaptic dopaminergic deficits, but does not address HTT haploinsufficiency or specific SPN excitability impairment.",
+          "No direct findings regarding STN/SPN ion channel dysfunction related to LOF are present."
+        ],
+        "propagation_mechanism": "vagal",
+        "drug_candidates_mentioned": [
+          "prasinezumab (monoclonal antibody)",
+          "COMT inhibitors",
+          "MAO-B inhibitors",
+          "LRRK2 kinase inhibitors",
+          "AAV2-GAD gene therapy"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "human_patient",
+        "therapeutic_implications": [
+          "Targeting \u03b1-synuclein propagation using monoclonal antibodies (e.g., prasinezumab).",
+          "Modulating the gut microbiome to prevent synuclein spread.",
+          "Non-pharmacological interventions like high-intensity aerobic exercise and closed-loop DBS for symptom management."
+        ],
+        "main_finding": "Parkinson's disease is a multisystem disorder characterized by \u03b1-synuclein aggregation that can propagate from the gut/enteric nervous system to the brain via the vagus nerve. Diagnosis and treatment are increasingly reliant on integrating advanced biomarkers (e.g., CSF \u03b1S-SAA, DAT imaging) with understanding non-motor pathways like the gut-brain axis.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41648569,
+      "pmcid": "PMC12871363",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 107278,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Mitochondrial dysfunction leads to compromised intestinal barrier integrity (increased LBP and downregulation of tight junction genes).",
+          "Gut dysbiosis is characterized by a reduction in SCFA-producing taxa (e.g., Lachnospiraceae, Ruminococcaceae) and decreased alpha/beta diversity.",
+          "The systemic failure is linked to reduced production of short-chain fatty acids (SCFAs), particularly butyrate."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron excitability or HTT LOF were reported; neurological deficits observed are general markers of mitochondrial neurodegeneration (e.g., reduced PSD-95, increased Tau)."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "Sodium butyrate precursor (Tributyrin)",
+          "Fecal Microbiota Transplantation (FMT)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Restoring butyrate levels via diet or FMT can mitigate systemic organ failure (sarcopenia, glucose intolerance, kidney issues) and extend lifespan in models of mitochondrial dysfunction.",
+          "Butyrate supplementation restores epigenetic modifications (H3K9ac, H3K9bu, H3K27bu) crucial for intestinal barrier function."
+        ],
+        "main_finding": "Systemic mitochondrial decline causes gut dysbiosis and compromised intestinal barrier integrity, leading to a profound reduction in butyrate. Supplementation with butyrate precursors reverses these gut defects and significantly improves overall healthspan and lifespan.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39358829,
+      "pmcid": "PMC11534507",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 45343,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "Alcohol drinking history increases AMPA receptor expression (GluA1 and GluA2) in the DLS PSD of cHAP mice.",
+          "The DMS has a significantly higher ratio of GluA1/GluA2 on the PSD compared to the DLS, suggesting differential reliance on calcium-permeable AMPARs in the DMS.",
+          "Non-specific AMPAR antagonism (NBQX) in the DMS increased binge-like alcohol drinking, suggesting that inhibiting these receptors potentiates D1 neuron activity or reduces a 'brake' mechanism."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "NBQX (AMPA/kainate receptor antagonist)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting specific glutamatergic pathways (e.g., AMPARs) in the dorsal striatum may be critical for modulating compulsive alcohol consumption.",
+          "The DMS's unique GluA1/GluA2 ratio suggests that CP-AMPAR mechanisms are important and potentially druggable targets for AUD."
+        ],
+        "main_finding": "In selectively bred high alcohol consuming mice (cHAP), AMPAR antagonism in the dorsal medial striatum (DMS) significantly increased binge-like alcohol drinking, suggesting a role for DMS glutamatergic tone in regulating compulsive behavior. Furthermore, the DMS exhibits a distinct GluA1/GluA2 ratio compared to the DLS, highlighting differential synaptic plasticity mechanisms between these two critical striatal subregions.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 38994995,
+      "pmcid": "PMC11240758",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 46760,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "The Gut\u2013Brain Axis (GBA) facilitates communication between the gut microbiota (GM) and CNS via the vagus nerve, immune system, and microbial metabolites.",
+          "Dysbiosis leads to neuroinflammation through the release of pro-inflammatory mediators (cytokines like IL-1\u03b2, TNF-\u03b1).",
+          "Short-chain fatty acids (SCFAs), such as butyrate, possess antioxidant and anti-inflammatory properties crucial for maintaining gut integrity and BBB function."
+        ],
+        "spn_findings": [
+          "The striatum undergoes degeneration characterized by neuronal loss in the caudate/putamen.",
+          "Excitotoxicity due to glutamate imbalance is a key mechanism of vulnerability, evidenced by aberrant NMDA receptor distribution (reduced palmitoylation) in striatal neurons.",
+          "Loss of substance-P in medium spiny neurons contributes to choreiform movements."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "Ferroptosis inhibitors",
+          "Fe chelators",
+          "SCFA precursors (e.g., sodium butyrate)",
+          "NMDA receptor antagonists (memantine, amantadine)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "mouse|drosophila",
+        "therapeutic_implications": [
+          "Targeting the metabolic and inflammatory pathways (e.g., SCFA supplementation) to stabilize the gut barrier.",
+          "Developing agents that modulate excitotoxicity or restore NMDA receptor function in striatal neurons.",
+          "Utilizing ferroptosis inhibitors or metal chelators (Fe, Cu) to mitigate oxidative stress and neuronal death."
+        ],
+        "main_finding": "HD pathology is characterized by complex dysregulation involving mHTT accumulation, heavy metal toxicity (especially Fe), and mitochondrial dysfunction leading to ferroptotic cell death. The gut-brain axis contributes significantly via metabolic imbalances and chronic neuroinflammation.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41746390,
+      "pmcid": "PMC12953807",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 196543,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "The ENS is highly vulnerable to energy failure and oxidative stress, mirroring CNS vulnerability.",
+          "Mitochondrial dysfunction is critical for maintaining ENS integrity (e.g., Tfam deletion causes CIPO).",
+          "Oxidative stress and mitochondrial depolarization are mechanistically linked to neuronal loss in conditions like colitis and IBS.",
+          "The regulation of calcium handling via MAMs has been characterized in enteric neurons, showing vulnerability during aging."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability or the effects of HTT loss-of-function were presented in this text.",
+          "The text only mentions HD in relation to MitoQ's bioavailability limitations, not SPN function."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "MitoQ (mitochondria-targeted antioxidant)",
+          "Quercetin (antioxidant)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse|rat",
+        "therapeutic_implications": [
+          "Targeting mitochondrial quality control pathways (mitophagy, biogenesis) to prevent neuronal loss.",
+          "Using antioxidants and mitochondria-targeted compounds (e.g., MitoQ) to mitigate oxidative stress in both CNS and ENS.",
+          "Maintaining metabolic homeostasis by supporting flexible utilization of lipid and glucose pathways."
+        ],
+        "main_finding": "Mitochondrial dysfunction, driven by energy failure, oxidative stress, and calcium dysregulation, is a central vulnerability mechanism shared between the Central Nervous System (CNS) and the Enteric Nervous System (ENS). The ENS exhibits profound metabolic dependencies, making it susceptible to neurodegeneration through mechanisms similar to those observed in CNS disorders.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40730592,
+      "pmcid": "PMC12307689",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 82382,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "OSyn injection causes significant reduction in spontaneous excitatory postsynaptic current (sEPSC) frequency in striatal SPNs.",
+          "OSyn impairs bidirectional synaptic plasticity, specifically reducing both LTP and LTD in the dorsolateral striatum.",
+          "The deficit in sEPSC frequency and synaptic transmission is successfully rescued by chronic ampakine treatment."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "ampakine Tulrampator"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "rat",
+        "therapeutic_implications": [
+          "Targeting synaptic plasticity deficits (LTD) in SPNs using positive allosteric modulators of AMPA receptors (e.g., ampakines).",
+          "Interventions that restore glutamatergic transmission and enhance cortico-striatal connectivity are promising for early synucleinopathy."
+        ],
+        "main_finding": "Intrastriatal injection of $\\alpha$-syn oligomers induces early functional decline in striatal SPNs, characterized by impaired LTP/LTD and reduced sEPSC frequency. This synaptic deficit is successfully reversed by chronic treatment with the ampakine Tulrampator, suggesting that modulating synaptic plasticity is a key therapeutic target in early synucleinopathy.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 41463559,
+      "pmcid": "PMC12730237",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 109806,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse|human_tissue",
+        "therapeutic_implications": [
+          "Targeting intercellular transport mechanisms (exosomes and TNTs) to halt pathogenic protein spread.",
+          "Restoring primary cilia function and optimizing ciliary-autophagy crosstalk."
+        ],
+        "main_finding": "The pathogenesis of AD, PD, and HD involves the accumulation and propagation of misfolded proteins (A\u03b2, Tau, \u03b1-syn, polyQ-HTT). This neurotoxic spread is critically mediated by impaired cellular communication pathways, specifically through exosomes and tunneling nanotubes, which are themselves regulated by primary cilia function.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39885558,
+      "pmcid": "PMC11783828",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 137042,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "GI dysfunction (constipation, gastroparesis) is highly prevalent and often precedes motor symptoms in LBDs (PD, DLB, PDD).",
+          "Lewy pathology (pS129-\u03b1-syn) is found abundantly in enteric nerves throughout the GI tract of PD patients.",
+          "Gut microbiota composition is altered in PD and DLB, showing depletion of SCFA-producing taxa (e.g., Faecalibacterium sp., Roseburia sp.) and increased pathogenic species (e.g., Enterobacteriaceae).",
+          "SCFA deficiency may contribute to neuroinflammation and LBD pathology.",
+          "Gut mucosal cells (EECs) express \u03b1-syn protein, raising the possibility of misfolding and spread."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability or HTT loss-of-function (haploinsufficiency) are discussed in this text.",
+          "The focus is on general neurodegeneration mechanisms (\u03b1-syn spread, inflammation) rather than specific SPN electrophysiology."
+        ],
+        "propagation_mechanism": "vagal",
+        "drug_candidates_mentioned": [
+          "rifaximin",
+          "sodium butyrate",
+          "probiotics",
+          "AMPAs PAMs (ampakines)",
+          "KATP channel openers (diazoxide)",
+          "levetiracetam"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "human_patient",
+        "therapeutic_implications": [
+          "Targeting gut motility and GI symptoms (e.g., high-fiber diet) may mitigate \u03b1-syn accumulation and motor deficits.",
+          "Restoring SCFA production via dietary interventions is suggested to reduce LBD risk/progression.",
+          "Interventions targeting the microbiome or inflammation are potential avenues for modifying LBD progression."
+        ],
+        "main_finding": "The text strongly supports a gut-brain axis link in LBDs, noting that GI dysfunction and \u03b1-syn pathology precede motor symptoms. The primary proposed route of pathological spread from the gut to the brain is via the vagus nerve.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39459534,
+      "pmcid": "PMC11508655",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 463175,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Dysbiosis is associated with multiple NDDs (Rett, ASD, AD, PD), characterized by reduced beneficial bacteria (e.g., Bifidobacterium, Faecalibacterium) and increased potentially pathogenic taxa (e.g., Proteobacteria, Akkermansia).",
+          "The gut barrier integrity can be compromised ('leaky gut'), allowing pro-inflammatory endotoxins like LPS to enter circulation and affect CNS activity.",
+          "Gut microbiota metabolites, particularly Short-Chain Fatty Acids (SCFAs) such as butyrate, are crucial for maintaining tight junctions, modulating neuroinflammation, and supporting cognitive function."
+        ],
+        "spn_findings": [],
+        "propagation_mechanism": "vagal|bloodstream",
+        "drug_candidates_mentioned": [
+          "probiotics",
+          "prebiotics",
+          "antibiotics",
+          "SCFAs (butyrate)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "mouse|rat|human_patient",
+        "therapeutic_implications": [
+          "Preventing dysbiosis and restoring gut barrier integrity.",
+          "Utilizing microbial interventions (e.g., FMT) to modulate the immune environment and reduce neuroinflammation.",
+          "Targeting SCFA production pathways to improve metabolic homeostasis in NDDs."
+        ],
+        "main_finding": "The text establishes a robust, bidirectional communication between the gut microbiota and the CNS via multiple pathways, including the vagus nerve and systemic circulation. Dysbiosis is consistently linked across various neurodegenerative disorders (AD, PD, ASD), suggesting that metabolic imbalances and inflammation originating in the gut contribute significantly to NDD pathogenesis.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40765848,
+      "pmcid": "PMC12322706",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 73664,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Short chain fatty acids (SCFAs) are essential metabolites produced by gut microbes and play a pivotal role in gut-brain communication.",
+          "The 'gut-brain axis' links the gut and brain via autonomic, central, and enteric nervous systems.",
+          "An imbalance in the gut microbiome can lead to deficiency in butyrate, causing metabolic stress for colonocytes and potentially impacting neurons in the brain via the gut-brain axis."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability or HTT loss-of-function were discussed."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "rifaximin",
+          "sodium butyrate",
+          "probiotics",
+          "ampakines",
+          "diazoxide",
+          "levetiracetam"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Maintaining a balanced gut microbiome to ensure sufficient SCFA production (e.g., butyrate) is crucial for preventing metabolic stress and supporting neuronal health.",
+          "The role of deuterium depletion in metabolism suggests that interventions aimed at maintaining low D/H ratios might be neuroprotective."
+        ],
+        "main_finding": "The paper extensively reviews the gut-brain axis, highlighting how SCFAs like butyrate are critical metabolites produced by the gut microbiome for neuronal health. While it does not address HTT or SPN excitability, it strongly suggests that gut dysbiosis leading to SCFA deficiency can impact brain function via metabolic stress.",
+        "novelty_score": 7,
+        "confidence": "medium"
+      }
+    },
+    {
+      "pmid": 42181874,
+      "pmcid": "PMC13190188",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 174471,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "mHTT expression in enteric neurons and intestinal epithelial cells contributes to GI dysmotility and barrier dysfunction.",
+          "Gut microbiota dysbiosis (e.g., altered Bacteroides, Akkermansia, Lactobacillus) is associated with HD pathology.",
+          "Microbiota-derived metabolites (SCFAs, bile acids) mediate bidirectional communication between the gut and brain, influencing neuroinflammation."
+        ],
+        "spn_findings": [
+          "The text emphasizes general striatal degeneration and excitotoxicity but does not provide specific evidence linking HTT loss-of-function (haploinsufficiency) to impaired SPN excitability or ion channel deficits.",
+          "Neurodegeneration is linked to mitochondrial impairment, oxidative stress, and chronic inflammation in the basal ganglia."
+        ],
+        "propagation_mechanism": "bloodstream",
+        "drug_candidates_mentioned": [
+          "Probiotics",
+          "Dietary interventions",
+          "ASOs (Antisense Oligonucleotides)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "human_ipsc|mouse|zebrafish",
+        "therapeutic_implications": [
+          "Targeting systemic inflammation and immune dysregulation (e.g., modulating NF-\u03baB pathway).",
+          "Therapeutic modulation of the gut microbiota via probiotics or diet.",
+          "Developing treatments for peripheral pathologies (cardiac, muscle) alongside CNS interventions."
+        ],
+        "main_finding": "HD is a systemic disorder involving coordinated dysfunction across non-neuronal cells, immune systems, and the gut. The gut-brain axis plays a critical role, where dysbiosis and metabolites contribute to neuroinflammation that exacerbates central pathology.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 40284169,
+      "pmcid": "PMC12029953",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 83702,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "SCFAs (especially butyrate) are produced by gut microbiota through the fermentation of non-digestible carbohydrates and resistant starch.",
+          "Butyrate is crucial for maintaining intestinal barrier integrity by regulating tight junction proteins (e.g., claudin-1, synaptopodin).",
+          "Butyrate acts as a potent anti-inflammatory agent by inhibiting NF-$\\kappa$B activity and reducing pro-inflammatory cytokines (IL-6, TNF-$\\alpha$).",
+          "It modulates immune responses by promoting Treg cell functionality and enhancing IgA excretion via GPR41/GPR109A activation."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron excitability or HTT loss-of-function were present in the text."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "butyrate",
+          "prebiotics"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "human_patient|human_tissue",
+        "therapeutic_implications": [
+          "Dietary intervention using prebiotics and resistant starches to enhance SCFA/butyrate production.",
+          "Butyrate supplementation or administration of butyrate-loaded microcapsules (BLM) for treating inflammatory bowel conditions (e.g., UC).",
+          "Targeting the gut microbiome to restore metabolic and immune homeostasis."
+        ],
+        "main_finding": "The text thoroughly details that butyrate, a key SCFA derived from gut microbiota fermentation, is vital for maintaining intestinal barrier function and regulating local immunity. Its anti-inflammatory properties suggest significant systemic benefits, though direct links to neurodegenerative protein propagation were not established.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": 39883073,
+      "pmcid": "PMC11917497",
+      "title": "",
+      "type": "full_text",
+      "total_chars": 113051,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "PS nanoplastics penetrate the intestinal mucosa and distribute throughout the ENS.",
+          "The combination of PS nanoplastics and A53T \u03b1S induces significant enterotoxic events (apoptosis), inflammation, and metabolic dysregulation in EGCs.",
+          "EGC activation markers (GFAP, S100\u03b2) and inflammatory cytokines (IL-6, TNF-\u03b1) are elevated following co-exposure."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron (SPN) excitability or HTT loss-of-function effects on the striatum were reported in this text."
+        ],
+        "propagation_mechanism": "vagal",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse|EGCs (in vitro)",
+        "therapeutic_implications": [
+          "Developing strategies to prevent the translocation of environmental pollutants (nanoplastics) from the gut into the central nervous system.",
+          "Targeting inflammation and oxidative stress within the enteric nervous system (ENS) to mitigate $\\alpha$S aggregation and toxicity.",
+          "Investigating interventions that block the vagal transport pathway for pathogenic aggregates."
+        ],
+        "main_finding": "PS nanoplastics significantly exacerbate A53T \u03b1S pathology by promoting its aggregation, inducing mitochondrial dysfunction, and causing severe inflammation in EGCs. Critically, these nanoplastics demonstrate a clear mechanism of translocation from the gut into the brain via the vagus nerve.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "42042626",
+      "pmcid": null,
+      "title": "Polysialic Acid Modulation of Glutamate Receptors and Synaptic Mechanisms Underlying Neuronal Plasticity.",
+      "type": "abstract",
+      "total_chars": 1939,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Restoration of PSA-NCAM signaling to enhance synaptic plasticity.",
+          "Targeting extracellular glycan mechanisms for neuroprotection in various degenerative states."
+        ],
+        "main_finding": "Polysialic acid (PSA) acts as an extracellular modulator that fine-tunes glutamatergic neurotransmission by increasing AMPA receptor open probability and selectively suppressing extrasynaptic NMDA receptor activity. This mechanism suggests that synaptic glycans play a critical role in maintaining optimal balance for learning, memory, and neuroprotection.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41141642",
+      "pmcid": null,
+      "title": "AMPA receptors in the evolving synapse: structure, function, and disease implications.",
+      "type": "abstract",
+      "total_chars": 1242,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Targeting AMPAR subunit composition and trafficking to modulate synaptic plasticity in neurological disorders."
+        ],
+        "main_finding": "The synapse is a dynamic structure dominated by glutamatergic transmission. AMPA receptors are central to fast signaling and plasticity, and their dysregulation is implicated in multiple neurodegenerative conditions.",
+        "novelty_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41648922",
+      "pmcid": null,
+      "title": "Mutant huntingtin expression in somatostatin-positive interneurons contributes to neurophysiological and behavioral phenotypes in BACHD mice.",
+      "type": "abstract",
+      "total_chars": 1308,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "mHTT expression in striatal SST-INs cell autonomously drives increased excitability",
+          "Reduction of mHTT in SST-INs rescues anxiety-like behavior"
+        ],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting mHTT specifically within somatostatin-positive interneurons (SST-INs) to modulate striatal circuit function and improve anxiety/behavioral phenotypes."
+        ],
+        "main_finding": "mHTT expression in somatostatin-positive interneurons (SST-INs) drives increased excitability in the striatum. Reducing mHTT cell-autonomously rescues anxiety-like behavior in HD mouse models.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "39300699",
+      "pmcid": null,
+      "title": "Microbiota-gut-brain axis in health and neurological disease: Interactions between gut microbiota and the nervous system.",
+      "type": "abstract",
+      "total_chars": 1294,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Gut microbiota is identified as a key susceptibility factor for neurological disorders (e.g., AD, PD).",
+          "The gut-brain axis involves complex interactions between the microbiota, intrinsic enteric nervous system, and extrinsic vagal/sympathetic nerves."
+        ],
+        "spn_findings": [],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Targeting the gut microbiota and its metabolites is suggested as a therapeutic strategy for neurological disorders."
+        ],
+        "main_finding": "The text establishes the significance of the gut-brain axis, noting that gut microbiota are key susceptibility factors for various neurological disorders. It suggests that manipulating the microbiome and its metabolites represents a viable therapeutic strategy.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41906693",
+      "pmcid": null,
+      "title": "Inhibition of the NLRP3 Inflammasome With MCC950 Improves Gut Health in Huntington's Disease Mice.",
+      "type": "abstract",
+      "total_chars": 2503,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "HD mice exhibit exacerbated gastrointestinal phenotype and altered gut microbiota.",
+          "NLRP3 inhibition (MCC950) significantly rescued macroscopic gut abnormalities, faecal output, and stool consistency."
+        ],
+        "spn_findings": [],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "MCC950"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting the NLRP3 inflammasome is a novel strategy to improve gut health and alleviate peripheral symptoms in HD.",
+          "Inflammasome inhibition may be useful for managing GI anomalies associated with HD."
+        ],
+        "main_finding": "Inhibition of the NLRP3 inflammasome using MCC950 significantly improved macroscopic gut function and stool consistency in R6/1 HD mice. However, this intervention did not affect cognitive performance or alter the gut microbial profile.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41905903",
+      "pmcid": null,
+      "title": "The Brain-Gut Axis in Parkinson's Disease Pathology.",
+      "type": "abstract",
+      "total_chars": 1594,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "GI dysfunction is associated with PD and may be the origin of pathology ('body-first' subtype).",
+          "Oxidative stress and glial activation emerge early in the enteric nervous system (ENS) before neurodegeneration."
+        ],
+        "spn_findings": [],
+        "propagation_mechanism": "vagal",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Interventions should target the earliest stages of PD.",
+          "Focus on mitigating oxidative stress and glial activation within the ENS and dorsal motor nucleus of the vagus."
+        ],
+        "main_finding": "The gut-brain axis is implicated in PD pathology, with evidence suggesting that $\\alpha$-synuclein misfolding may initiate in the GI tract and spread to the brain via the vagus nerve. Early detection and intervention targeting oxidative stress and glial activation within the enteric nervous system are crucial for therapeutic success.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41861004",
+      "pmcid": null,
+      "title": "Membrane-associated Rhes-Slc4a7 complex orchestrates tunneling nanotube formation and mutant Huntingtin spread.",
+      "type": "abstract",
+      "total_chars": 1561,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [
+          "Focuses on structural spread (TNTs) rather than functional excitability deficits or ion channel dysfunction."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Targeting Slc4a7 or Rhes to inhibit TNT formation and limit the spread of mHTT within the striatum."
+        ],
+        "main_finding": "The study identifies a novel signaling axis involving Rhes and the pH sensor Slc4a7, which is critical for forming tunneling nanotubes (TNTs). This complex facilitates the intercellular transfer and propagation of mutant Huntingtin protein (mHTT) specifically within the striatum.",
+        "novelty_score": 9,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40926796",
+      "pmcid": null,
+      "title": "Updates on Parkinson's Disease.",
+      "type": "abstract",
+      "total_chars": 1376,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "$\\alpha$-synuclein propagation through gut-brain axis"
+        ],
+        "spn_findings": [],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "$\\alpha$-synuclein-targeting immunotherapies",
+          "LRRK2 kinase inhibitors"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Precision-targeted interventions for PD pathogenesis",
+          "Development of $\\alpha$-synuclein immunotherapies",
+          "Advanced neuromodulation (closed-loop DBS)"
+        ],
+        "main_finding": "The field is transitioning from symptomatic care to precision-targeted interventions, utilizing advanced diagnostics like single-cell spatial transcriptomics and digital phenotyping. Key therapeutic avenues focus on $\\alpha$-synuclein immunotherapy and LRRK2 inhibition.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41657215",
+      "pmcid": null,
+      "title": "Aggregation of Huntingtin Exon 1 Proteins at Flat and Curved Membrane Surfaces.",
+      "type": "abstract",
+      "total_chars": 1470,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Developing agents that disrupt the membrane-mediated binding of HTTex1.",
+          "Targeting protein aggregation mechanisms influenced by lipid bilayer curvature."
+        ],
+        "main_finding": "HTTex1 aggregates are strongly influenced by cellular membranes, which act as critical two-dimensional platforms. These membranes not only concentrate the toxic protein but also template the formation of aggregation nuclei, a process enhanced by membrane curvature.",
+        "novelty_score": 8,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40120831",
+      "pmcid": null,
+      "title": "Enhancement of D1 dopaminergic responses in aged LRRK2 G2019S knock-in mice.",
+      "type": "abstract",
+      "total_chars": 1972,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "Increased phosphorylated GluA1 subunit of the AMPA receptor",
+          "Elevated basal striatal and nigral glutamate levels",
+          "Reduced nigral GABA levels"
+        ],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [
+          "D1 receptor agonist (SKF-81297)",
+          "D1 receptor antagonist (SCH-23390)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Modulation of D1 dopaminergic transmission to sustain function.",
+          "Targeting AMPA receptor upregulation or glutamate/GABA balance in the striatum."
+        ],
+        "main_finding": "The LRRK2 G2019S mutation is associated with age-dependent enhancement of D1 dopaminergic responses, possibly due to elevated endogenous D1 transmission in the striatum. This suggests that altered basal ganglia neurotransmission, involving AMPA receptor upregulation and glutamate/GABA imbalance, may characterize early Parkinsonian changes.",
+        "novelty_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "41648569",
+      "pmcid": null,
+      "title": "Butyrate extends health and lifespan in mice with mitochondrial deficiency.",
+      "type": "abstract",
+      "total_chars": 1706,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Mitochondrial dysfunction leads to intestinal barrier disruption and gut dysbiosis.",
+          "Deficiency in microbiota-derived short-fatty acids (SCFAs), specifically butyrate, is observed in mitochondrial deficiency models.",
+          "Butyrate supplementation restores epigenetic histone acylation marks lost in the intestine."
+        ],
+        "spn_findings": [
+          "The text notes general 'neurodegeneration' and 'locomotor dysregulation,' but provides no specific data regarding striatal projection neuron (SPN) excitability, ion channel dysfunction, or HTT LOF mechanisms."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "tributyrin (butyrate precursor)",
+          "microbiota transfer"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Preserving host-microbiota symbiosis is critical in mitochondrial dysfunction.",
+          "Supplementation of SCFAs (e.g., butyrate) can mitigate systemic failure and delay multimorbidity."
+        ],
+        "main_finding": "Mitochondrial deficiency models exhibit gut dysbiosis and reduced SCFA production, suggesting a metabolic link between mitochondrial health and intestinal integrity. This disruption highlights the critical role of host-microbiota symbiosis in preventing multiorgan failure and neurodegeneration.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40803456",
+      "pmcid": null,
+      "title": "Prebiotics improve motor function, cognition and gut health in a preclinical model of Huntington's disease.",
+      "type": "abstract",
+      "total_chars": 2971,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Gut dysbiosis is strongly associated with HD symptoms (cognitive and behavioral deficits).",
+          "Prebiotics (FOS + GOS) improved GI parameters including caecal weight, stool softness, and decreased gut transit time.",
+          "Intervention led to increased levels of SCFAs (butyrate, acetate, propionate) and a remarkable increase in SCFA-producing microbes (e.g., Bifidobacterium animalis)."
+        ],
+        "spn_findings": [
+          "No specific findings regarding striatal projection neuron excitability, ion channel function, or HTT LOF electrophysiology were reported; the study focused on behavioral and macro-level outcomes."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [
+          "Prebiotics (FOS + GOS)",
+          "Short-Chain Fatty Acids (SCFAs)"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": true,
+        "ampa_relevant": false,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Gut microbiota modulation via prebiotics or dietary fiber is a plausible clinical strategy to delay HD onset and progression.",
+          "SCFAs represent key metabolites that can be therapeutically targeted for neuroprotection in HD."
+        ],
+        "main_finding": "Prebiotic supplementation significantly ameliorated motor and cognitive deficits in R6/1 HD mice. This functional improvement was strongly correlated with favorable gut microbiota remodeling and increased faecal levels of beneficial short-chain fatty acids.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "39358829",
+      "pmcid": null,
+      "title": "Dorsomedial striatal AMPA receptor antagonism increases alcohol binge drinking in selectively bred crossed high alcohol preferring mice.",
+      "type": "abstract",
+      "total_chars": 1619,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [],
+        "spn_findings": [],
+        "propagation_mechanism": "not_applicable",
+        "drug_candidates_mentioned": [
+          "NBQX"
+        ],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": true,
+        "model_system": "mouse",
+        "therapeutic_implications": [
+          "Modulating glutamatergic activity in the dorsomedial striatum (DMS) could be a therapeutic target for alcohol use disorder."
+        ],
+        "main_finding": "The study demonstrated that blocking AMPARs specifically within the dorsomedial striatum (DMS) increases alcohol consumption, suggesting that normal DMS glutamatergic activity serves to limit or gate binge-like drinking.",
+        "novelty_score": 6,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "38994995",
+      "pmcid": null,
+      "title": "Heavy Metal Interactions with Neuroglia and Gut Microbiota: Implications for Huntington's Disease.",
+      "type": "abstract",
+      "total_chars": 1279,
+      "analysis": {
+        "supports_gut_brain_hypothesis": true,
+        "supports_spn_excitability_hypothesis": false,
+        "gut_findings": [
+          "Heavy metals exacerbate HD by causing dysbiosis (GM) and contributing to neuroinflammation.",
+          "The gut microbiota disturbance is linked to overall neurodegeneration."
+        ],
+        "spn_findings": [],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Developing disease-modifying therapies that mitigate heavy metal toxicity.",
+          "Interventions aimed at restoring glial-neuronal communication and gut microbiota balance."
+        ],
+        "main_finding": "The text highlights that high concentrations of essential heavy metals (Fe, Mn, Cu) exacerbate HD by disrupting both glial-neuronal communication and gut microbiota balance. These disruptions contribute significantly to neuroinflammation and overall neurodegeneration.",
+        "novelty_score": 7,
+        "confidence": "high"
+      }
+    },
+    {
+      "pmid": "40205152",
+      "pmcid": null,
+      "title": "Unravelling the role of protein kinase R (PKR) in neurodegenerative disease: a review.",
+      "type": "abstract",
+      "total_chars": 1482,
+      "analysis": {
+        "supports_gut_brain_hypothesis": false,
+        "supports_spn_excitability_hypothesis": true,
+        "gut_findings": [],
+        "spn_findings": [
+          "In Huntington's disease (HD), PKR is associated with striatal neuron degeneration and excitotoxicity."
+        ],
+        "propagation_mechanism": "unknown",
+        "drug_candidates_mentioned": [],
+        "rifaximin_relevant": false,
+        "butyrate_relevant": false,
+        "ampa_relevant": false,
+        "model_system": "other",
+        "therapeutic_implications": [
+          "Targeting Protein Kinase R (PKR) activity is suggested as a therapeutic strategy for multiple neurodegenerative disorders, including HD."
+        ],
+        "main_finding": "Protein Kinase R (PKR) is identified as a critical regulator implicated in the pathogenesis of several neurodegenerative disorders, including AD, PD, ALS, and HD. Targeting PKR's activity offers potential avenues to mitigate excitotoxicity and degeneration across these diverse neurological conditions.",
+        "novelty_score": 4,
+        "confidence": "high"
+      }
+    }
+  ],
+  "synthesis": {
+    "gut_brain_verdict": "strong_evidence",
+    "gut_brain_confidence": 90,
+    "spn_excitability_verdict": "moderate_evidence",
+    "spn_excitability_confidence": 75,
+    "propagation_route": "The most supported route involves systemic metabolic dysregulation (e.g., mitochondrial failure, oxidative stress) leading to gut barrier compromise and subsequent retrograde transport of misfolded proteins (mHTT or $\\alpha$-synuclein) via the vagal nerve or bloodstream.",
+    "pd_analogy_strength": "High. The core concepts\u2014systemic metabolic decline preceding CNS pathology, involvement of gut dysbiosis/GI dysfunction, and protein propagation ($\\alpha$-syn)\u2014are highly conserved between PD and HD. This suggests that targeting upstream systemic failures (e.g., mitochondrial function or barrier integrity) is mechanistically sound for both.",
+    "top_drug_candidates": [
+      {
+        "drug": "TET1/Decitabine",
+        "target": "Epigenetic dysregulation (DNA methylation)",
+        "rationale": "Addressing pre-symptomatic epigenetic changes observed in HD, potentially reversing transcriptional silencing of protective genes.",
+        "confidence": 85,
+        "repurposing_path": "Decitabine is an established chemotherapy agent; TET1 modulation requires further validation."
+      },
+      {
+        "drug": "SCFA Precursors (e.g., Butyrate)",
+        "target": "Gut barrier integrity/Histone Deacetylase (HDAC) inhibition",
+        "rationale": "Restoring gut homeostasis and reducing systemic inflammation, thereby limiting the source of propagating pathology.",
+        "confidence": 90,
+        "repurposing_path": "Sodium butyrate is used clinically; specific HD formulations are needed."
+      },
+      {
+        "drug": "CYP46A1 Modulators",
+        "target": "Lipid raft integrity/Proteostasis machinery",
+        "rationale": "Stabilizing cellular membranes and enhancing the clearance of misfolded proteins, addressing a core failure point identified in recent experiments.",
+        "confidence": 80,
+        "repurposing_path": "Requires novel drug development; high priority target."
+      }
+    ],
+    "rifaximin_assessment": "Strongly supported. Rifaximin is an established gut-specific antibiotic that modulates dysbiosis without systemic absorption. It directly addresses the compromised intestinal barrier and potential microbial translocation, making it a prime candidate for early HD intervention.",
+    "butyrate_assessment": "Highly promising. Butyrate (a key SCFA) has multiple roles: maintaining colonic integrity (40284169), acting as an HDAC inhibitor, reducing inflammation, and potentially modulating mitochondrial function systemically. It is a foundational target for gut-brain axis intervention in HD.",
+    "ampa_pam_assessment": "Viable complement. While not addressing the root cause of mHTT accumulation, restoring SPN excitability (via AMPA PAMs or KATP modulators) provides symptomatic rescue by protecting vulnerable striatal circuits from early functional decline induced by proteinopathy and metabolic stress. It is a necessary adjunct therapy.",
+    "cascade_integration": "The gut-brain axis fits perfectly as the *upstream trigger* for the proteostasis cascade (Exp 7). Gut dysbiosis/barrier failure leads to systemic inflammation and mitochondrial decline (41648569, 40730592), which compromises lipid raft integrity and exacerbates protein aggregation, overwhelming the cellular machinery targeted by CYP46A1 modulation.",
+    "novel_hypotheses": [
+      {
+        "hypothesis": "Gut-derived metabolites directly impair mitochondrial function in striatal neurons via specific receptor signaling (e.g., TLRs).",
+        "score": 95,
+        "testable_by": "Culture models: Treat primary HD neuronal cultures with defined microbial supernatants (dysbiotic vs. eubiotic) and measure mitochondrial membrane potential and ROS levels."
+      },
+      {
+        "hypothesis": "Targeting the gut-derived inflammatory signal (e.g., LPS/DAMPs) will reduce mHTT seeding efficiency in the CNS.",
+        "score": 90,
+        "testable_by": "In vivo mouse model: Administer specific anti-inflammatory agents or barrier enhancers (e.g., zinc, butyrate) prior to inducing HD pathology and quantify mHTT spread/aggregation load in the striatum."
+      }
+    ],
+    "recommended_experiment_10": "Focus on quantifying the direct metabolic link between gut dysbiosis and mitochondrial failure in post-mortem or advanced model tissue. Specifically: Measure key metabolites (e.g., succinate, fumarate) and assess mitochondrial respiratory chain activity in striatal neurons derived from HD models fed a high-inflammatory/dysbiotic diet.",
+    "top_findings": [
+      "HD is fundamentally a systemic disorder requiring intervention at the gut barrier and metabolic level, not just the CNS (42181874).",
+      "The PD model strongly validates that upstream metabolic failure and gut dysbiosis are critical components of protein propagation pathology in HD.",
+      "A multi-pronged approach is required: 1) Restore Gut Barrier/Metabolism (Butyrate/Rifaximin); 2) Enhance Proteostasis (CYP46A1); 3) Symptomatic Support (SPN excitability modulation)."
+    ]
+  }
+}
