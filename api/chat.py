@@ -185,7 +185,34 @@ _REASONING_PATTERNS = [
 _REASONING_RE = [re.compile(p, re.IGNORECASE) for p in _REASONING_PATTERNS]
 
 
-_STRIP_VERSION = "v5-rfind"  # bump to force Vercel build cache invalidation
+# Markers for Gemma's *trailing* self-audit block — it recites the system
+# prompt's rules and ticks them off ("Check against HARD RULES: No medical
+# advice? Yes.") after the real answer. This block always appears at the end,
+# so truncating from the first marker to EOF is safe and removes the leak.
+_SELF_AUDIT_PATTERNS = [
+    r"check against\s+[\"']?hard rules",
+    r"^\s*[\*\-]*\s*hard rules\b",
+    r"no medical advice\?\s*yes",
+    r"^\s*[\*\-]*\s*grounding\?\s*$",
+    r"^\s*[\*\-]*\s*rule\s*\d+\s*[:.]",          # "Rule 8:" recitation
+    r"if (a tool returned )?no relevant results, say",  # verbatim rule recital
+]
+_SELF_AUDIT_RE = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in _SELF_AUDIT_PATTERNS]
+
+
+def _truncate_self_audit(text: str) -> str:
+    """Cut everything from the first trailing self-audit marker onward."""
+    if not text:
+        return text
+    cut = len(text)
+    for rx in _SELF_AUDIT_RE:
+        m = rx.search(text)
+        if m and m.start() < cut:
+            cut = m.start()
+    return text[:cut].rstrip() if cut < len(text) else text
+
+
+_STRIP_VERSION = "v6-self-audit"  # bump to force Vercel build cache invalidation
 
 
 def strip_reasoning(text: str) -> str:
@@ -217,15 +244,17 @@ def strip_reasoning(text: str) -> str:
             body = body[:end].rstrip()
         # Even if body is short ("Yes.", "No."), trust it — the tag is an
         # explicit author signal. No safety-floor revert.
-        return body
+        return _truncate_self_audit(body)
 
-    # 2. No tag — strip leading reasoning lines.
+    # 2. No tag — strip leading reasoning lines, then cut any trailing
+    #    self-audit block the model appended.
     lines = s.splitlines()
     while lines and any(p.match(lines[0]) for p in _REASONING_RE):
         lines.pop(0)
     while lines and not lines[0].strip():
         lines.pop(0)
     cleaned = "\n".join(lines).strip()
+    cleaned = _truncate_self_audit(cleaned)
     return cleaned or s
 
 

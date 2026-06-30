@@ -1,0 +1,398 @@
+{
+  "validated_at": "2026-06-30T06:32:20.403485",
+  "source": "ClinicalTrials.gov API v2",
+  "results": {
+    "h001": {
+      "drug": "Tocilizumab",
+      "search_terms": [
+        "Tocilizumab"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT05002517",
+          "title": "Randomized, Unicentric, Open, Controlled Clinical Trial, in Phase Iii, to Demonstrate the Effectiveness of Tocilizumab",
+          "phase": "PHASE3",
+          "status": "UNKNOWN"
+        },
+        {
+          "nct_id": "NCT04077723",
+          "title": "A Study to Evaluate the Safety, Pharmacokinetics and Preliminary Anti-Tumor Activity of Englumafusp Alfa in Combination ",
+          "phase": "PHASE1, PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
+        },
+        {
+          "nct_id": "NCT01693653",
+          "title": "Tocilizumab for the Treatment of Behcet's Syndrome",
+          "phase": "PHASE2",
+          "status": "TERMINATED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h002": {
+      "drug": "Lithium",
+      "search_terms": [
+        "Lithium"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT00095355",
+          "title": "Effects of Lithium and Divalproex'on Brain-Derived Neurotrophic Factor in Huntington's Disease",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials"
+    },
+    "h003": {
+      "drug": "Metformin",
+      "search_terms": [
+        "Metformin"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT04826692",
+          "title": "TEsting METformin Against Cognitive Decline in HD",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials"
+    },
+    "h004": {
+      "drug": "Rapamycin",
+      "search_terms": [
+        "Rapamycin"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT01412892",
+          "title": "Use of RAD001 as Monotherapy in the Treatment of Neurofibromatosis 1 Related Internal Plexiform Neurofibromas",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT01817504",
+          "title": "Systematic Transplantectomy Versus Conventional Care After Kidney Graft Failure",
+          "phase": "NA",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT06658093",
+          "title": "RESTOR: PK/PD mTORi Inhibition in Older Adults",
+          "phase": "EARLY_PHASE1",
+          "status": "RECRUITING"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h005": {
+      "drug": "Riluzole",
+      "search_terms": [
+        "Riluzole"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT00277602",
+          "title": "Riluzole in Huntington's Disease",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials"
+    },
+    "h009": {
+      "drug": "anle138b",
+      "search_terms": [
+        "anle138b"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT06568237",
+          "title": "A Trial to Test if TEV-56286 is Effective for Treatment of Participants With Multiple System Atrophy",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT04685265",
+          "title": "A Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of anle138b in Parkinson's Disease",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04208152",
+          "title": "A First-in-Human Study of Single and Multiple Doses of anle138b in Healthy Subjects",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h010": {
+      "drug": "Tcid (UCHL3 inhibitor)",
+      "search_terms": [
+        "Tcid",
+        "UCHL3 inhibitor"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT01569919",
+          "title": "A Phase II Trial to Assess TroVax\u00ae Plus Chemotherapy in Patients With Malignant Pleural Mesothelioma",
+          "phase": "PHASE2",
+          "status": "UNKNOWN"
+        },
+        {
+          "nct_id": "NCT01254175",
+          "title": "Evaluating the Safety and Immunogenicity of a Human Parainfluenza Type 3 (HPIV3) Virus Vaccine in Infants and Children",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT00316524",
+          "title": "A Randomized, Double-blind, Placebo-controlled Study on Immunogenicity and Safety of MVA-BN (IMVAMUNE\u2122) Smallpox Vaccine",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h011": {
+      "drug": "Lipid modulators / cholesterol regulators",
+      "search_terms": [
+        "Lipid modulators"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT02642146",
+          "title": "Treatment of Digital Ulcers in Korean Patients With Systemic Sclerosis: a Prospective Cohort Study",
+          "phase": "N/A",
+          "status": "TERMINATED"
+        },
+        {
+          "nct_id": "NCT05508529",
+          "title": "Natural Modulators of Immune Function and Mood",
+          "phase": "NA",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT02381145",
+          "title": "Dietary Polyphenols and Insulin Sensitivity in Overweight and Obese Humans",
+          "phase": "NA",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h012": {
+      "drug": "CYP46A1 activators (efavirenz)",
+      "search_terms": [
+        "CYP46A1 activators",
+        "efavirenz"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT02273765",
+          "title": "Raltegravir Versus Efavirenz in Naive HIV-1-infected Patients Receiving Rifampin for Active Tuberculosis",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT00002393",
+          "title": "A Study of Indinavir Taken With or Without DMP 266",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT07080138",
+          "title": "Research on the Psychological Status of Patients With HIV-1 Infection",
+          "phase": "N/A",
+          "status": "NOT_YET_RECRUITING"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h013": {
+      "drug": "Somatic CRISPR editing of Msh3",
+      "search_terms": [
+        "Somatic CRISPR editing of Msh3"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h014": {
+      "drug": "HTT1a-selective ASO/RNA therapy",
+      "search_terms": [
+        "HTT1a-selective ASO"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h015": {
+      "drug": "Axonal transport restorers (kinesin/dynein modulators)",
+      "search_terms": [
+        "Axonal transport restorers",
+        "kinesin/dynein modulators"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h016": {
+      "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
+      "search_terms": [
+        "ECM-targeting agents",
+        "hyaluronidase",
+        "matrix metalloprotease modulators"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT03320707",
+          "title": "A Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of JNJ-54767414 (Daratumumab) in Healt",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT02715804",
+          "title": "A Study of PEGylated Recombinant Human Hyaluronidase in Combination With Nab-Paclitaxel Plus Gemcitabine Compared With P",
+          "phase": "PHASE3",
+          "status": "TERMINATED"
+        },
+        {
+          "nct_id": "NCT04024462",
+          "title": "A Two-Arm Study to Evaluate the Pharmacokinetics, Efficacy, and Safety of Subcutaneous Administration of the Fixed-Dose ",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h017": {
+      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
+      "search_terms": [
+        "TET1 activators",
+        "ascorbate",
+        "decitabine"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT03183830",
+          "title": "Influence of Dietary Nitrate on Skin Inflammation",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT07206329",
+          "title": "PEG-Asc Vs. SPMC for Bowel Preparation in Capsule-based Procedures",
+          "phase": "NA",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT03602235",
+          "title": "High Dose Ascorbic Acid for Plasma Cell Disorders",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h018": {
+      "drug": "HD-specific kinase inhibitors (MXRA8 pathway modulators)",
+      "search_terms": [
+        "HD-specific kinase inhibitors",
+        "MXRA8 pathway modulators"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h019": {
+      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
+      "search_terms": [
+        "Rifaximin",
+        "sodium butyrate"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT07429760",
+          "title": "Mechanical Bowel Preparation With or Without Oral Antibiotics in Left Sided Colorectal Cancer Surgery",
+          "phase": "NA",
+          "status": "ENROLLING_BY_INVITATION"
+        },
+        {
+          "nct_id": "NCT03575195",
+          "title": "Microbiota Intervention to Change the Response of Parkinson's Disease",
+          "phase": "PHASE1, PHASE2",
+          "status": "SUSPENDED"
+        },
+        {
+          "nct_id": "NCT06234046",
+          "title": "Rifaximin as a Prophylaxis of Spontaneous Bacterial Peritonitis in Comparison With Ciprofloxacin",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h020": {
+      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
+      "search_terms": [
+        "SPN excitability modulators",
+        "KATP channel openers",
+        "AMPA PAMs",
+        "KV channel modulators"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h021": {
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "search_terms": [
+        "Nicotinamide Riboside",
+        "NR"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT06853743",
+          "title": "The NAD-HD Study: A Study to Investigate Efficacy and Safety of Nicotinamide Riboside Compared With Placebo in Huntingto",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials"
+    }
+  }
+}
