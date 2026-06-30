@@ -1,0 +1,12 @@
+PASS audit removed (tag)
+PASS content kept (tag)
+PASS legit 'check' kept (tag)
+PASS audit removed (no tag)
+PASS disclaimer kept
+PASS content kept (no tag)
+PASS rule recitation removed
+PASS content kept (rule)
+PASS clean answer preserved
+PASS noop on clean
+
+All strip_reasoning regression tests passed.
