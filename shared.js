@@ -67,6 +67,43 @@
   }
 })();
 
+/* Accessibility: skip-to-content link.
+   Keyboard and screen-reader users (relevant for HD patients with motor
+   impairment) otherwise have to tab through the whole nav on every page.
+   Injected once, hidden until focused, jumps to <main>. Skipped inside the
+   workspace iframe shell (which provides its own chrome). */
+(function() {
+  if (window.self !== window.top) return;  // inside workspace shell
+  function addSkipLink() {
+    if (document.getElementById('hd-skip-link')) return;
+    var main = document.querySelector('main');
+    if (main && !main.id) main.id = 'main-content';
+    var targetId = (main && main.id) || 'main-content';
+    var a = document.createElement('a');
+    a.id = 'hd-skip-link';
+    a.href = '#' + targetId;
+    a.textContent = 'Skip to main content';
+    // Visually hidden until keyboard focus, then a clear amber pill top-left.
+    a.style.cssText = [
+      'position:absolute', 'left:-9999px', 'top:8px', 'z-index:9999',
+      'background:#92400e', 'color:#fff', 'padding:10px 16px',
+      'border-radius:8px', 'font:600 14px/1 Inter,system-ui,sans-serif',
+      'text-decoration:none'
+    ].join(';');
+    a.addEventListener('focus', function () { a.style.left = '8px'; });
+    a.addEventListener('blur', function () { a.style.left = '-9999px'; });
+    a.addEventListener('click', function () {
+      if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
+    });
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addSkipLink);
+  } else {
+    addSkipLink();
+  }
+})();
+
 /* Favicon — inject once so no page 404s on /favicon.ico */
 (function() {
   if (document.querySelector('link[rel="icon"]')) return;
