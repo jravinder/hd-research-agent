@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#fdf9e9"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#F59E0B"/>
+  <g transform="translate(80, 120)">
+    <rect width="96" height="96" rx="22" fill="#92400E"/>
+    <text x="48" y="52" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="44" fill="#F59E0B" letter-spacing="-2">HD</text>
+  </g>
+  <text x="80" y="300" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="72" fill="#1c1c13" letter-spacing="-2">HD Research Hub</text>
+  <text x="80" y="370" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="36" fill="#78716c">AI-powered Huntington's Disease research</text>
+  <text x="80" y="470" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="28" fill="#92400E">Chat with the actual papers · Scored drug hypotheses · Open experiments</text>
+  <text x="80" y="560" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="24" fill="#a8a29e">Educational, open-source. Not medical advice.</text>
+</svg>

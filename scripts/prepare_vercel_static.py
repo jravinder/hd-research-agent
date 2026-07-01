@@ -24,7 +24,17 @@ def copy_tree(source: Path, destination: Path, *, skip_names: set[str] | None = 
         copy_file(path, destination / path.relative_to(source))
 
 
+def _regenerate_seo() -> None:
+    """Refresh sitemap.xml + robots.txt from the current page set."""
+    try:
+        import generate_seo  # same scripts/ dir
+        generate_seo.main()
+    except Exception as exc:  # never block the build on SEO
+        print(f"SEO regen skipped: {exc}")
+
+
 def main() -> None:
+    _regenerate_seo()
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)
     PUBLIC.mkdir()
@@ -32,8 +42,11 @@ def main() -> None:
     for html in ROOT.glob("*.html"):
         copy_file(html, PUBLIC / html.name)
 
-    for asset_name in ("shared.css", "shared.js", "favicon.svg"):
-        copy_file(ROOT / asset_name, PUBLIC / asset_name)
+    for asset_name in ("shared.css", "shared.js", "favicon.svg", "og-image.svg",
+                       "sitemap.xml", "robots.txt"):
+        src = ROOT / asset_name
+        if src.exists():
+            copy_file(src, PUBLIC / asset_name)
 
     copy_tree(ROOT / "data", PUBLIC / "data")
     copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
