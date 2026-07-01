@@ -362,8 +362,19 @@
       "category": "bioinformatics",
       "url": "https://www.biorxiv.org/content/10.64898/2026.04.20.717759v1",
       "ingested_at": "2026-06-29T12:30:58.671992"
+    },
+    "10.64898/2026.06.27.26355575": {
+      "doi": "10.64898/2026.06.27.26355575",
+      "title": "Dynamic Graph Representation Learning for Data-Driven Huntington's Disease Staging: Evaluation Against Existing Embedding Methods and State-Space Models",
+      "authors": "Abu Zohair, L. M.; Zantout, H.; Gow, A. J.; Woodward, J.; Lones, M.; Vallejo, M.",
+      "abstract": "Huntington's disease (HD) presents a heterogeneous neurodegenerative course, with motor, cognitive, and functional symptoms progressing differently across individuals. This atypical progression complicates the definition of discrete disease stages, hindering understanding of disease trajectories, timely pa- tient care, and therapy development. Consequently, current clinical staging systems rely heavily on clinician-defined, domain-specific criteria and fixed clinical measurement boundaries for stage assignment, reducing objectivity and often leading to overlapping clinical measurements across stages. While machine learning methods can help, existing approaches cannot fully capture complex temporal relationships within and across patients. We propose URL- STFN, a dynamic graph-based representation learning model that encodes both inter- and intra-patient temporal patterns from longitudinal clinical measures. We then evaluate disease stages formed through clustering and stability analysis of URL-STFN latent representations, and compare them with representations obtained from conventional embedding approaches. We further benchmark these clustering-based stages against states derived f",
+      "posted_date": "2026-06-30",
+      "server": "medrxiv",
+      "category": "health informatics",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.06.27.26355575v1",
+      "ingested_at": "2026-07-01T11:24:57.378802"
     }
   },
-  "last_run": "2026-06-30T10:58:25.790159",
-  "total_preprints": 33
+  "last_run": "2026-07-01T11:24:58.810712",
+  "total_preprints": 34
 }
