@@ -373,8 +373,19 @@
       "category": "health informatics",
       "url": "https://www.medrxiv.org/content/10.64898/2026.06.27.26355575v1",
       "ingested_at": "2026-07-01T11:24:57.378802"
+    },
+    "10.64898/2026.06.30.26356906": {
+      "doi": "10.64898/2026.06.30.26356906",
+      "title": "Mapping Digital and Assistive Technologies for Dementia and Related Neurodegenerative Conditions: A Scoping Review",
+      "authors": "Birgen, S.; Fan, M.; Chimbaiwala, S.; Jeyasingh-Jacob, J.; Fox, C.; Dawes, H.; Haar, S.",
+      "abstract": "Neurodegenerative conditions increasingly adopt digital and assistive technologies in community and home-based settings to support independence, symptom management and quality of life. This registered scoping review followed Joanna Briggs Institute methodology and PRISMA-ScR reporting guidelines to map the evidence base and assess technology adoption, methodological maturity and translational readiness. We identified 23,453 records published between 2001 and 2025, of which 325 studies met the inclusion criteria. Parkinson's disease represented 49.5% of studies, followed by Alzheimer's and other dementias (33.6%), whereas Huntington's disease and motor neuron disease were rarely represented. The evidence base expanded rapidly over the last decade but was dominated by small, short-duration, prototype-based evaluations. Mobility and Health Monitoring comprised 73.5% of studies, while Communication and Activities of Daily Living support were comparatively underrepresented. Greater convergence around validated platforms and evaluation pathways may be required to improve translation and real-world impact.",
+      "posted_date": "2026-07-01",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.06.30.26356906v1",
+      "ingested_at": "2026-07-02T10:39:06.867444"
     }
   },
-  "last_run": "2026-07-01T11:24:58.810712",
-  "total_preprints": 34
+  "last_run": "2026-07-02T10:39:09.634606",
+  "total_preprints": 35
 }
