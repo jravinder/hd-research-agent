@@ -10,12 +10,13 @@ An open research-and-education platform for Huntington's Disease. One URL serves
 
 > This project is for research and education. AI-generated hypotheses here are triage artifacts, not medical advice or validated findings. For medical information about HD, please visit [HDSA](https://hdsa.org), [HDBuzz](https://en.hdbuzz.net), [HDYO](https://hdyo.org), or your healthcare provider.
 
-## Four ways the Hub helps people
+## Five ways the Hub helps people
 
 1. **Understand the disease and navigate it.** Plain-language chatbot grounded in real PubMed papers. Available in English plus 22 Indian languages via Sarvam AI. Hard medical-redirect guardrail on both text and image input.
 2. **Run the data and the papers yourself.** Reproducible Kaggle notebook + open repo. Anyone re-executes the full pipeline on a Kaggle GPU.
-3. **Generate new hypotheses.** Autoresearch loop on a Jetson AGX Orin proposes and scores drug-repurposing candidates. Five experiments shipped, each with an honest writeup.
-4. **Scout new data automatically.** Daily GitHub Actions pipeline ingests PubMed, ClinicalTrials.gov, HDBuzz, Open Targets, and now biorxiv + medrxiv preprints.
+3. **Generate new hypotheses.** Autoresearch loop on a Jetson AGX Orin proposes and scores drug-repurposing candidates. Eight-plus experiments shipped, each with an honest writeup — building a unified HD cascade model (gut-brain → metabolic/NAD+ → lipid rafts → proteostasis → epigenetic).
+4. **Ground every hypothesis in reality.** Each AI drug candidate is cross-referenced against live ClinicalTrials.gov data (`clinical_validation.json`), so readers can tell clinical momentum (e.g. metformin, nicotinamide riboside — both in real HD trials) from pure speculation.
+5. **Scout new data automatically.** Daily GitHub Actions pipeline ingests PubMed, ClinicalTrials.gov, HDBuzz, Open Targets, and biorxiv + medrxiv preprints.
 
 ## What it does (autonomous agent stack)
 
