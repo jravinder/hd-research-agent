@@ -1,0 +1,28 @@
+PASS keeps primary drug
+PASS keeps parenthetical agent
+PASS drops generic word
+======================================================================
+Cross-experiment convergence (top 8):
+drug                                     conv  exps trial
+anle138b                                 63.0     2 drug_in_other_trials
+Lithium                                  58.5     1 in_hd_trials
+Riluzole                                 55.5     1 in_hd_trials
+Nicotinamide Riboside (NR) / NMN         52.8     0 in_hd_trials
+Metformin                                51.6     0 in_hd_trials
+TET1 activators / DNMT inhibitors (a     51.0     1 drug_in_other_trials
+CYP46A1 activators (efavirenz)           50.4     1 drug_in_other_trials
+Tocilizumab                              48.0     1 drug_in_other_trials
+
+Wrote /Users/red/Documents/github/hd-research-agent/data/convergence.json
+======================================================================
+PASS has ranked list
+PASS method documented
+PASS entry has drug
+PASS entry has convergence_score
+PASS entry has experiment_count
+PASS entry has clinical_verdict
+PASS sorted descending
+PASS HD-trial bonus > other
+PASS other > none
+
+All convergence tests passed.
