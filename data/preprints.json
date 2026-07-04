@@ -384,8 +384,19 @@
       "category": "neurology",
       "url": "https://www.medrxiv.org/content/10.64898/2026.06.30.26356906v1",
       "ingested_at": "2026-07-02T10:39:06.867444"
+    },
+    "10.64898/2026.07.01.735865": {
+      "doi": "10.64898/2026.07.01.735865",
+      "title": "Shared and disease-specific human brain vascular signatures in Alzheimer's disease, frontotemporal dementia, and Huntington's disease",
+      "authors": "Forster, P. M.; Bracko, O.; Rust, R.",
+      "abstract": "The blood-brain barrier (BBB) plays a central role in brain function and is increasingly implicated in neurodegenerative disease. Major neurodegenerative disorders, including Alzheimer's disease (AD), frontotemporal dementia (FTD), and Huntington's disease (HD), share overlapping pathological features. Yet, the extent to which these diseases converge or diverge at the level of BBB-associated cell types remains poorly understood. Here, we performed a comparative analysis of vessel-enriched human brain transcriptomic datasets across AD, FTD, and HD to define shared and disease-specific neurovascular alterations. We identify a partially conserved transcriptional signature of vascular dysfunction across all three diseases, alongside disease-specific changes in endothelial, pericyte, and perivascular cell populations. Endothelial remodeling was most prominent in capillary and venous segments, highlighting segment-specific vulnerability along the arteriovenous axis. Notably, we identified two molecularly distinct human pericyte subtypes across all three datasets and found a consistent reduction in the matrix-type pericytes (M-peri) fraction, suggesting a selective decline. Cell-cell comm",
+      "posted_date": "2026-07-03",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735865v1",
+      "ingested_at": "2026-07-04T10:08:31.600770"
     }
   },
-  "last_run": "2026-07-03T10:36:42.210592",
-  "total_preprints": 35
+  "last_run": "2026-07-04T10:09:26.681909",
+  "total_preprints": 36
 }

@@ -1,22 +1,6 @@
 {
-  "last_updated": "2026-07-03T10:36:42.472698",
+  "last_updated": "2026-07-04T10:09:26.927800",
   "papers": [
-    {
-      "pmid": "41578740",
-      "title": "Targeting UCHL3 attenuates pathological markers in neuronal models of Huntington's disease.",
-      "abstract": "Huntington's disease is an autosomal dominant neurodegenerative disease with a well-characterized genetic aetiology of a CAG expansion mutation in the huntingtin (HTT) gene, yet it remains without a cure. The hallmark of Huntington's disease is the accumulation of intraneuronal aggregates of mutant HTT protein and polyglutamine (polyQ)-containing fragments, which causes impaired proteostasis and is an important Huntington's disease therapeutic target. Aggregate-prone protein clearance primarily ",
-      "journal": "Brain : a journal of neurology",
-      "pub_date": "2026 Jun",
-      "authors": "Ishtayeh H, Battistoni E, Pochtar S",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "aggregate-prone proteins",
-        "autophagy",
-        "induced pluripotent stem cells"
-      ],
-      "hd_relevance_score": 28,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41578740/"
-    },
     {
       "pmid": "42362792",
       "title": "Anle138b ameliorates pathological phenotypes in mouse and cellular models of Huntington's disease.",
@@ -107,6 +91,17 @@
       ],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42322611/"
+    },
+    {
+      "pmid": "42395553",
+      "title": "WWOX contributes to DNA damage, but not somatic instability in Huntington's disease.",
+      "abstract": "Huntington's disease (HD), caused by a CAG repeat expansion in the huntingtin ( HTT ) gene, is characterized by progressive neurodegeneration and accumulation of DNA damage with multiple disease-modifier genes involved in DNA repair pathways. Previous studies have implicated ataxia telangiectasia mutated (ATM) signaling in the regulation of genomic stability and DNA damage repair (DDR) pathways in HD. ATM has also been linked to the WW domain-containing oxidoreductase (WWOX), a protein involved ",
+      "journal": "bioRxiv : the preprint server for biology",
+      "pub_date": "2026 Jun",
+      "authors": "Petrozziello T, McLean ZL, Boudi A",
+      "keywords": [],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42395553/"
     },
     {
       "pmid": "42031349",
