@@ -1,0 +1,103 @@
+========================================================================
+Evidence brief — candidates by tier (triangulated):
+Axes available: hypothesis_score, clinical_trials
+  [C] Metformin                              axes=2/4 trial=in_hd_trials
+  [C] Nicotinamide Riboside (NR) / NMN       axes=2/4 trial=in_hd_trials
+  [C] Lithium                                axes=1/4 trial=in_hd_trials
+  [C] Riluzole                               axes=1/4 trial=in_hd_trials
+  [D] anle138b                               axes=2/4 trial=drug_in_other_trials
+  [D] CYP46A1 activators (efavirenz)         axes=2/4 trial=drug_in_other_trials
+  [D] TET1 activators / DNMT inhibitors (asc axes=2/4 trial=drug_in_other_trials
+  [D] Tocilizumab                            axes=2/4 trial=drug_in_other_trials
+
+Wrote data/evidence_brief.json + .md
+========================================================================
+PASS has candidates
+PASS axes_available reported
+PASS json written
+PASS md written
+PASS keeps parenthetical drug
+========================================================================
+Evidence brief — candidates by tier (triangulated):
+Axes available: hypothesis_score, clinical_trials
+  [C] Metformin                              axes=2/4 trial=in_hd_trials
+  [C] Nicotinamide Riboside (NR) / NMN       axes=2/4 trial=in_hd_trials
+  [C] Lithium                                axes=1/4 trial=in_hd_trials
+  [C] Riluzole                               axes=1/4 trial=in_hd_trials
+  [D] anle138b                               axes=2/4 trial=drug_in_other_trials
+  [D] CYP46A1 activators (efavirenz)         axes=2/4 trial=drug_in_other_trials
+  [D] TET1 activators / DNMT inhibitors (asc axes=2/4 trial=drug_in_other_trials
+  [D] Tocilizumab                            axes=2/4 trial=drug_in_other_trials
+
+Wrote data/evidence_brief.json + .md
+========================================================================
+PASS h003 has 4 axes
+PASS h003 has tier letter
+PASS h021 has 4 axes
+PASS h021 has tier letter
+PASS h002 has 4 axes
+PASS h002 has tier letter
+PASS h005 has 4 axes
+PASS h005 has tier letter
+PASS h009 has 4 axes
+PASS h009 has tier letter
+PASS h012 has 4 axes
+PASS h012 has tier letter
+PASS h017 has 4 axes
+PASS h017 has tier letter
+PASS h001 has 4 axes
+PASS h001 has tier letter
+PASS h010 has 4 axes
+PASS h010 has tier letter
+PASS h011 has 4 axes
+PASS h011 has tier letter
+PASS h019 has 4 axes
+PASS h019 has tier letter
+PASS h014 has 4 axes
+PASS h014 has tier letter
+PASS h004 has 4 axes
+PASS h004 has tier letter
+PASS h016 has 4 axes
+PASS h016 has tier letter
+PASS h013 has 4 axes
+PASS h013 has tier letter
+PASS h015 has 4 axes
+PASS h015 has tier letter
+PASS h018 has 4 axes
+PASS h018 has tier letter
+PASS h020 has 4 axes
+PASS h020 has tier letter
+========================================================================
+Evidence brief — candidates by tier (triangulated):
+Axes available: hypothesis_score, clinical_trials
+  [C] Metformin                              axes=2/4 trial=in_hd_trials
+  [C] Nicotinamide Riboside (NR) / NMN       axes=2/4 trial=in_hd_trials
+  [C] Lithium                                axes=1/4 trial=in_hd_trials
+  [C] Riluzole                               axes=1/4 trial=in_hd_trials
+  [D] anle138b                               axes=2/4 trial=drug_in_other_trials
+  [D] CYP46A1 activators (efavirenz)         axes=2/4 trial=drug_in_other_trials
+  [D] TET1 activators / DNMT inhibitors (asc axes=2/4 trial=drug_in_other_trials
+  [D] Tocilizumab                            axes=2/4 trial=drug_in_other_trials
+
+Wrote data/evidence_brief.json + .md
+========================================================================
+PASS metformin is C-or-better
+PASS nicotinamide riboside (n is C-or-better
+========================================================================
+Evidence brief — candidates by tier (triangulated):
+Axes available: hypothesis_score, clinical_trials
+  [C] Metformin                              axes=2/4 trial=in_hd_trials
+  [C] Nicotinamide Riboside (NR) / NMN       axes=2/4 trial=in_hd_trials
+  [C] Lithium                                axes=1/4 trial=in_hd_trials
+  [C] Riluzole                               axes=1/4 trial=in_hd_trials
+  [D] anle138b                               axes=2/4 trial=drug_in_other_trials
+  [D] CYP46A1 activators (efavirenz)         axes=2/4 trial=drug_in_other_trials
+  [D] TET1 activators / DNMT inhibitors (asc axes=2/4 trial=drug_in_other_trials
+  [D] Tocilizumab                            axes=2/4 trial=drug_in_other_trials
+
+Wrote data/evidence_brief.json + .md
+========================================================================
+PASS hypothesis axis always available
+PASS axis flags are bools
+
+All evidence_synthesizer tests passed.
