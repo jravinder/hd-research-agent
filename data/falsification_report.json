@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-07-04T18:34:21.873425",
+  "model": "gemma4:latest",
+  "method": "Adversarial: for each top hypothesis, search PubMed with disconfirming terms, then ask a skeptical reviewer if the evidence challenges the claim. Corrects the confirm-only bias.",
+  "results": [
+    {
+      "id": "h009",
+      "drug": "anle138b",
+      "search_term": "anle138b",
+      "disconfirming_hits": 5,
+      "counter_papers_examined": 5,
+      "verdict": "weakened",
+      "summary": "The evidence shifts the focus of anle138b from Huntington's Disease (mHTT) to synucleinopathies like Parkinson's disease ($\\alpha$-syn). While [42362792] supports the HD claim, the other relevant studies suggest that the drug may be a general oligomer modulator for $\\alpha$-syn, potentially undermining the specificity of its mechanism or efficacy in mHTT-related pathology.",
+      "counter_pmids": [
+        "[35500536]"
+      ]
+    },
+    {
+      "id": "h017",
+      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
+      "search_term": "ascorbate",
+      "disconfirming_hits": 118,
+      "counter_papers_examined": 5,
+      "verdict": "weakened",
+      "summary": "The evidence does not directly challenge the TET1/methylation mechanism but highlights that ascorbate's role is broad, suggesting it acts as a powerful antioxidant and cofactor rather than solely relying on DNA demethylation. This weakens the specificity of the claim by implying multiple potential mechanisms for therapeutic benefit.",
+      "counter_pmids": [
+        "22116696"
+      ]
+    },
+    {
+      "id": "h012",
+      "drug": "CYP46A1 activators (efavirenz)",
+      "search_term": "efavirenz",
+      "disconfirming_hits": 6,
+      "counter_papers_examined": 5,
+      "verdict": "weakened",
+      "summary": "The evidence primarily highlights general risks associated with ARV use (hepatotoxicity, dysmetria) and drug repurposing for neurodegeneration, raising significant safety concerns regarding efavirenz's systemic toxicity. However, none of the retrieved studies directly challenge the proposed mechanism\u2014that CYP46A1 activation stabilizes lipid rafts in HD\u2014making them only weakly disconfirming.",
+      "counter_pmids": [
+        "[32569723]",
+        "[25393995]"
+      ]
+    },
+    {
+      "id": "h014",
+      "drug": "HTT1a-selective ASO/RNA therapy",
+      "search_term": "HTT1a-selective ASO",
+      "disconfirming_hits": 42,
+      "counter_papers_examined": 5,
+      "verdict": "weakened",
+      "summary": "The evidence primarily discusses general principles of HD pathogenesis (full-length toxicity) and ASO use in other neurodegenerative diseases, failing to address the core claim of isoform selectivity or functional preservation. While these papers confirm HTT toxicity is a major issue, they do not provide data supporting the superior therapeutic window offered by selective HTT1a targeting.",
+      "counter_pmids": [
+        "[35716694]",
+        "[38861215]"
+      ]
+    },
+    {
+      "id": "h013",
+      "drug": "Somatic CRISPR editing of Msh3",
+      "search_term": "Somatic CRISPR editing of Msh3",
+      "disconfirming_hits": 0,
+      "counter_papers_examined": 0,
+      "verdict": "no_counter_evidence_found",
+      "summary": "No disconfirming papers retrieved for this candidate."
+    },
+    {
+      "id": "h001",
+      "drug": "Tocilizumab",
+      "search_term": "Tocilizumab",
+      "disconfirming_hits": 5,
+      "counter_papers_examined": 5,
+      "verdict": "weakened",
+      "summary": "The evidence primarily shows IL-6 blockade is relevant to other inflammatory/neurodegenerative conditions (PD, nerve injury) or general systemic inflammation, but none directly address its efficacy or safety profile specifically in Huntington's Disease. The lack of direct HD data and the focus on non-HD models weaken the translational confidence in this hypothesis.",
+      "counter_pmids": [
+        "38329129",
+        "38493757"
+      ]
+    },
+    {
+      "id": "h021",
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "search_term": "NR",
+      "disconfirming_hits": 149,
+      "counter_papers_examined": 5,
+      "verdict": "weakened",
+      "summary": "The evidence primarily focuses on alternative mechanisms of neurodegeneration (AD, immune dysfunction) or general metabolic interventions (exercise/myokines). Most critically, the only direct clinical trial involving NR [37994989] is a pilot study in MCI, which does not provide definitive proof of efficacy for HD and suggests that NAD+ restoration alone may be insufficient to halt neurodegeneration.",
+      "counter_pmids": [
+        "37994989",
+        "41315874",
+        "37749326"
+      ]
+    },
+    {
+      "id": "h010",
+      "drug": "Tcid (UCHL3 inhibitor)",
+      "search_term": "UCHL3 inhibitor",
+      "disconfirming_hits": 1,
+      "counter_papers_examined": 1,
+      "verdict": "survives",
+      "summary": "This evidence directly supports the core premise of the hypothesis by showing that targeting UCHL3 attenuates pathological markers in HD neuronal models. While this finding is encouraging, it only confirms the mechanism's potential benefit and does not challenge the proposed role of ubiquitin flux redirection.",
+      "counter_pmids": []
+    }
+  ]
+}
