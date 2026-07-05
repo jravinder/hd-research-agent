@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-04T10:09:26.927800",
+  "last_updated": "2026-07-05T10:10:55.321635",
   "papers": [
     {
       "pmid": "42362792",
@@ -119,23 +119,6 @@
       ],
       "hd_relevance_score": 21,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42031349/"
-    },
-    {
-      "pmid": "41926793",
-      "title": "Extensive transcriptomic changes in cellular and animal models of Huntington's disease depending on the length of CAG repeats in the exon 1 of the HTT gene.",
-      "abstract": "Although Huntington's disease - a severe, inherited, neurodegenerative disorder - is primarily caused by a pathological variant of the HTT gene (encoding huntingtin protein) which is characterized by the extension of CAG repeats in the 1st exon exceeding 36 triplets, the biochemical mechanisms underlying the disease remain poorly understood. Mutant huntingtin forms toxic aggregates in cells; however, the clinical symptoms usually appear in adulthood. Recent reports suggested that somatic expansi",
-      "journal": "Biochemical and biophysical research communications",
-      "pub_date": "2026 Jun",
-      "authors": "Szulc A, Walter BM, Gaffke L",
-      "keywords": [
-        "CAG extension",
-        "Cellular models",
-        "Huntington's disease",
-        "Mouse model",
-        "Transcriptomic analyses"
-      ],
-      "hd_relevance_score": 21,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41926793/"
     },
     {
       "pmid": "42209021",
@@ -299,6 +282,24 @@
       ],
       "hd_relevance_score": 17,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42383165/"
+    },
+    {
+      "pmid": "42268521",
+      "title": "Mitochondrial Dysfunction as a Driver of Neurodegeneration in Parkinson's and Huntington's Disease: Molecular Insights and Emerging Interventions.",
+      "abstract": "Mitochondrial dysfunction has emerged as a central contributor to the pathogenesis of major neurodegenerative disorders, such as Parkinson's and Huntington's disease. In Parkinson's disease, mitochondrial abnormalities are often linked to mutations in genes like PINK1 and Parkin, which regulate mitochondrial quality control, while \u03b1-synuclein aggregation further exacerbates mitochondrial damage. In Huntington's disease, mutant huntingtin protein impairs mitochondrial dynamics, transport, and ATP",
+      "journal": "Molecular neurobiology",
+      "pub_date": "2026 Jun",
+      "authors": "Kuwar OK, Khan S, Maloo A",
+      "keywords": [
+        "Antioxidants",
+        "Huntington\u2019s disease",
+        "Mitochondrial dysfunction",
+        "Neuroinflammation",
+        "Neuronal loss",
+        "Parkinson\u2019s disease"
+      ],
+      "hd_relevance_score": 16,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42268521/"
     }
   ],
   "trials": [

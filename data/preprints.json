@@ -395,8 +395,19 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735865v1",
       "ingested_at": "2026-07-04T10:08:31.600770"
+    },
+    "10.64898/2026.06.30.735662": {
+      "doi": "10.64898/2026.06.30.735662",
+      "title": "iPSC Neurodegenerative Disease Initiative isogenic CAG repeat iPSC line for Huntingtons disease",
+      "authors": "Salazar, L.; Burns, M. S.; Stocksdale, J. T.; Wang, K. Q.; Cao, G.; Miramontes, R.; McClure, N. R.; Ho, L.; Keith, A. R.; Sutherland, M.; Cookson, M. R.; Ward, M.; Skarnes, W. C.; Thompson, L. M.",
+      "abstract": "STRUCTURED ABSTRACT Purpose of Research: The generation of iPSC lines expressing 21, 56 and 79 glutamine repeats within the HTT protein and homozygous KO of HTT in the KOLF2.1J background as an additional disease series within the iPSC Neurodegenerative Disease Initiative (iNDI) collection. Major Findings: All iPSCs, even those expressing long repeats of 79Q or HTT KO, were capable of differentiating to striatal and cortical neurons, astrocytes and microglia using established protocols. General quality control stains and morphological analyses are described for each differentiation. A selected set of assays were carried out on differentiated cells; expanded repeat expressing astrocytes showed altered expression of astrocyte protein markers and morphological characteristics, and striatal neurons showed altered DARPP-32/CTIP2 colocalization. mRNAseq carried out for striatal neurons showed high similarities in gene expression changes between 79Q and KO lines compared to the unexpanded repeat. Conclusions: The KOLF2.1J isogenic CAG repeat series serves as a community resource to study HD mechanisms with the potential for direct comparison across other neurodegenerative diseases through",
+      "posted_date": "2026-07-04",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.06.30.735662v1",
+      "ingested_at": "2026-07-05T10:10:10.102024"
     }
   },
-  "last_run": "2026-07-04T10:09:26.681909",
-  "total_preprints": 36
+  "last_run": "2026-07-05T10:10:55.052667",
+  "total_preprints": 37
 }
