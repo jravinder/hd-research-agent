@@ -40,8 +40,20 @@ GOOD_ANSWER = (
 )
 
 
+# A SECOND real leak pattern captured live (the "which trials can I join?" case):
+# the model narrates its own tool calls and process instead of answering.
+REAL_LEAK_2 = (
+    "I have already called `get_clinical_trials(status=\"recruiting\")` and received a list.\n"
+    "The user's question is about trials they might join.\n"
+    "This is a research-facing question, but it touches on personal involvement.\n"
+    "I must avoid giving medical advice. I should provide the list and direct them to professionals.\n"
+    "The tool results show: 1. NCT06414967 ..."
+)
+
+
 def test_detector():
     check("detects real leak", chat.looks_like_leaked_reasoning(REAL_LEAK) is True)
+    check("detects 2nd real leak (tool-narration)", chat.looks_like_leaked_reasoning(REAL_LEAK_2) is True)
     check("passes good answer", chat.looks_like_leaked_reasoning(GOOD_ANSWER) is False)
     check("passes short redirect", chat.looks_like_leaked_reasoning(
         "I am a research tool, not a doctor. Please contact HDSA.") is False)

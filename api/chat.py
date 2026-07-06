@@ -269,17 +269,29 @@ def strip_reasoning(text: str) -> str:
 # because the phrasing varies; when it fires we return a clean, warm fallback
 # instead of ever showing the deliberation.
 _LEAK_MARKERS = (
+    # guardrail deliberation
     'hard rules',
-    'the user is asking',
-    'the user mentioned',
-    "let's look at the prompt",
-    "let's try to balance",
     'refuse + redirect',
     'personal medical territory',
-    'i will provide',
-    'i should redirect',
     'the instruction says',
     'the rule says',
+    'i must avoid giving medical advice',
+    'give medical advice',
+    # meta narration of its own process (leaked chain-of-thought)
+    'the user is asking',
+    'the user mentioned',
+    "the user's question is",
+    'this is a research-facing question',
+    'i have already called',
+    'i should provide the list',
+    'i should redirect',
+    'i will provide',
+    'i need to avoid',
+    "let's look at the prompt",
+    "let's look at the",
+    "let's try to balance",
+    'tool results show',
+    'the tool results',
 )
 
 
