@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-05T10:10:55.321635",
+  "last_updated": "2026-07-06T12:05:22.457878",
   "papers": [
     {
       "pmid": "42362792",
@@ -11,25 +11,6 @@
       "keywords": [],
       "hd_relevance_score": 26,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42362792/"
-    },
-    {
-      "pmid": "42280266",
-      "title": "Lipid Composition Drives Mutant Huntingtin Dimerization and Membrane Association: Insights from Computational Simulations.",
-      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by the expansion of the CAG trinucleotide in the exon 1 of the huntingtin gmodellerene. This abnormal expansion produces a mutant huntingtin (mHTT) protein with extended polyglutamine (polyQ) tracts. Although the molecular mechanisms underlying HD onset and progression remain poorly understood, aberrant folding, aggregation, and membrane interactions of mHTT are considered central to disease pathogenesis. In this study, we used mol",
-      "journal": "Molecules (Basel, Switzerland)",
-      "pub_date": "2026 Jun",
-      "authors": "Nicoara C, Criscuolo E, De Cristofaro A",
-      "keywords": [
-        "cholesterol-dependent modulation",
-        "molecular dynamics",
-        "mutant huntingtin exon 1",
-        "neurodegenerative diseases",
-        "polyglutamine misfolding",
-        "protein dimerization",
-        "protein\u2013membrane interactions"
-      ],
-      "hd_relevance_score": 26,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42280266/"
     },
     {
       "pmid": "42371730",
@@ -139,24 +120,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42209021/"
     },
     {
-      "pmid": "42361862",
-      "title": "Mutant huntingtin in the extracellular matrix: A new perspective on Huntington's disease pathology.",
-      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder characterized by extensive brain pathology. While its underlying cause has been attributed to intracellular mutant huntingtin (mHTT), growing evidence reveals that mHTT is also present, and biologically active, outside cells. Detected in cerebrospinal fluid, plasma, and brain tissue, extracellular mHTT can induce toxicity and spread between cells. This commentary explores a challenging, yet the largely overlooked possibility tha",
-      "journal": "Neurobiology of disease",
-      "pub_date": "2026 Jun",
-      "authors": "Trabolsi C, Cicchetti F",
-      "keywords": [
-        "Aggregates",
-        "Extracellular matrix",
-        "Huntington's disease",
-        "Mutant huntingtin protein",
-        "Perineuronal nets",
-        "Proteoglycans"
-      ],
-      "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42361862/"
-    },
-    {
       "pmid": "42373817",
       "title": "Nuclear RNA clusters are dynamic structural entities in Huntington's disease.",
       "abstract": "Huntington's disease research has focused on either loss of normal huntingtin function or toxic gain-of-function of the mutant huntingtin protein as a key driver of pathology. The role of mutant HTT mRNA in vivo has been only partially studied and remains largely unexplored. Recently, we discovered that full-length human HTT mRNA is retained, together with the alternatively processed HTT1a transcript, in RNA nuclear clusters in YAC128 mouse brains. Here, we demonstrate that these clusters were p",
@@ -182,6 +145,24 @@
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42162688/"
+    },
+    {
+      "pmid": "42361862",
+      "title": "Mutant huntingtin in the extracellular matrix: A new perspective on Huntington's disease pathology.",
+      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder characterized by extensive brain pathology. While its underlying cause has been attributed to intracellular mutant huntingtin (mHTT), growing evidence reveals that mHTT is also present, and biologically active, outside cells. Detected in cerebrospinal fluid, plasma, and brain tissue, extracellular mHTT can induce toxicity and spread between cells. This commentary explores a challenging, yet the largely overlooked possibility tha",
+      "journal": "Neurobiology of disease",
+      "pub_date": "2026 Jun",
+      "authors": "Trabolsi C, Cicchetti F",
+      "keywords": [
+        "Aggregates",
+        "Extracellular matrix",
+        "Huntington's disease",
+        "Mutant huntingtin protein",
+        "Perineuronal nets",
+        "Proteoglycans"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42361862/"
     },
     {
       "pmid": "42288682",
@@ -300,6 +281,23 @@
       ],
       "hd_relevance_score": 16,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42268521/"
+    },
+    {
+      "pmid": "42277397",
+      "title": "Development and validation of the first needs-based quality of life measure for individuals with manifest Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a progressive, hereditary neurodegenerative disorder currently without curative treatments, thus making quality of life (QoL) an important outcome for clinical care and therapeutic evaluation. Existing HD-specific patient-reported outcome measures (PROMs) do not adequately capture the experiences of individuals with manifest HD. This study presents the multinational development and validation of the Huntington's Disease Manifest Quality of Life measure (HD-mQoL), the",
+      "journal": "Journal of neurology",
+      "pub_date": "2026 Jun",
+      "authors": "Spray I, Grzeda MT, Thorpe J",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "Needs-based QoL",
+        "Patient value",
+        "Patient-reported outcome measures (PROM)",
+        "Quality of life (QoL)"
+      ],
+      "hd_relevance_score": 16,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42277397/"
     }
   ],
   "trials": [
