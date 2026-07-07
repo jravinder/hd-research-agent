@@ -311,16 +311,18 @@ def looks_like_leaked_reasoning(text: str) -> bool:
     if not text:
         return False
     low = text.lower()
-    # A composed answer has our section headings or the closing disclaimer.
-    has_answer_shape = ('**summary' in low or 'what the evidence' in low
-                        or 'not medical advice' in low)
-    if has_answer_shape:
-        return False
-    # (a) guardrail / meta deliberation markers.
-    if sum(1 for m in _LEAK_MARKERS if m in low) >= 2:
-        return True
-    # (b) tool-call narration: the model listed its own tool function names.
+    # (a) Tool-call narration is DEFINITIVE: a composed answer never writes its
+    # own tool function names (`get_clinical_trials`). This overrides everything
+    # — the model sometimes dumps its scratchpad AND appends the disclaimer, so
+    # the disclaimer alone can't clear it.
     if any(t in low for t in _TOOL_NAMES):
+        return True
+    # (b) Guardrail / meta deliberation markers, unless the text is a genuinely
+    # composed answer (has a real section heading — the bare disclaimer does not
+    # count, since it can be appended to scratchpad).
+    has_answer_heading = ('**summary' in low or 'what the evidence' in low
+                          or 'limits /' in low or 'where to look' in low)
+    if not has_answer_heading and sum(1 for m in _LEAK_MARKERS if m in low) >= 2:
         return True
     return False
 
