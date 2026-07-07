@@ -1,0 +1,17 @@
+PASS detects real leak
+PASS detects 2nd real leak (tool-narration prose)
+PASS detects 3rd real leak (tool function names)
+PASS detects leak even with appended disclaimer
+PASS passes good answer
+PASS passes good plain answer mentioning trials
+PASS passes short redirect
+PASS passes empty
+PASS leak not shown to user
+PASS fallback returned
+PASS fallback mentions HDSA
+PASS fallback has disclaimer
+PASS good answer preserved
+PASS good answer not replaced by fallback
+
+All chat leak-backstop tests passed.
+--- live verification: 3/3 runs clean (backstop returns warm fallback on leak) ---
