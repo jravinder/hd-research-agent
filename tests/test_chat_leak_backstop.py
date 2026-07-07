@@ -68,10 +68,19 @@ GOOD_PLAIN = (
 )
 
 
+# The defeat case: leaked scratchpad with the disclaimer appended at the end —
+# the disclaimer alone must NOT clear a tool-narration leak.
+LEAK_WITH_DISCLAIMER = (
+    '`get_clinical_trials({"status":"recruiting"})`: several trials. NCT06853743.\n'
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+
 def test_detector():
     check("detects real leak", chat.looks_like_leaked_reasoning(REAL_LEAK) is True)
     check("detects 2nd real leak (tool-narration prose)", chat.looks_like_leaked_reasoning(REAL_LEAK_2) is True)
     check("detects 3rd real leak (tool function names)", chat.looks_like_leaked_reasoning(REAL_LEAK_3) is True)
+    check("detects leak even with appended disclaimer", chat.looks_like_leaked_reasoning(LEAK_WITH_DISCLAIMER) is True)
     check("passes good answer", chat.looks_like_leaked_reasoning(GOOD_ANSWER) is False)
     check("passes good plain answer mentioning trials", chat.looks_like_leaked_reasoning(GOOD_PLAIN) is False)
     check("passes short redirect", chat.looks_like_leaked_reasoning(
