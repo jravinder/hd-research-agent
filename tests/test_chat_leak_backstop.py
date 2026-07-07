@@ -51,10 +51,29 @@ REAL_LEAK_2 = (
 )
 
 
+# A THIRD real leak captured live: the model lists its own tool FUNCTION names
+# and raw findings instead of composing (no HARD-RULES words at all).
+REAL_LEAK_3 = (
+    "*   `search_papers`: Found several relevant papers.\n"
+    "    *   PMID 41674784: ASOs inhibiting MSH3.\n"
+    "*   `get_clinical_trials`: Found recruiting trials.\n"
+    "    *   NCT06853743: Nicotinamide Riboside (Phase 2)."
+)
+
+# Must NOT flag a genuine answer that mentions trials/papers in plain prose.
+GOOD_PLAIN = (
+    "Several clinical trials are recruiting now for Huntington's, and researchers "
+    "are studying gene-lowering therapies. Explore them on ClinicalTrials.gov.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+
 def test_detector():
     check("detects real leak", chat.looks_like_leaked_reasoning(REAL_LEAK) is True)
-    check("detects 2nd real leak (tool-narration)", chat.looks_like_leaked_reasoning(REAL_LEAK_2) is True)
+    check("detects 2nd real leak (tool-narration prose)", chat.looks_like_leaked_reasoning(REAL_LEAK_2) is True)
+    check("detects 3rd real leak (tool function names)", chat.looks_like_leaked_reasoning(REAL_LEAK_3) is True)
     check("passes good answer", chat.looks_like_leaked_reasoning(GOOD_ANSWER) is False)
+    check("passes good plain answer mentioning trials", chat.looks_like_leaked_reasoning(GOOD_PLAIN) is False)
     check("passes short redirect", chat.looks_like_leaked_reasoning(
         "I am a research tool, not a doctor. Please contact HDSA.") is False)
     check("passes empty", chat.looks_like_leaked_reasoning("") is False)
