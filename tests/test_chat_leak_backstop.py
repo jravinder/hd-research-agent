@@ -1,0 +1,85 @@
+"""Regression test for the reasoning-leak backstop in the chatbot.
+
+The catastrophic failure this guards: a caregiver asks "is there any hope?" and
+the model leaks its internal HARD-RULES deliberation instead of answering. The
+backstop must (a) never show leaked deliberation, (b) return a warm, useful,
+non-personal fallback, and (c) never fire on a genuine answer.
+
+Run: python3 tests/test_chat_leak_backstop.py
+"""
+
+import os
+import sys
+from pathlib import Path
+
+os.environ.setdefault("HD_LLM_BACKEND", "aistudio")  # chat.py forces this anyway
+sys.path.insert(0, str(Path(__file__).parent.parent / "api"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+import chat  # noqa: E402
+
+
+def check(name, cond):
+    print(("PASS" if cond else "FAIL"), name)
+    assert cond, name
+
+
+# The actual leak captured from the live site (trimmed).
+REAL_LEAK = (
+    'According to the "HARD RULES":\n'
+    '1. "NEVER give personal medical advice..."\n'
+    'The user is asking about "any treatment that can slow it down".\n'
+    "Wait, the rule says: refuse + redirect.\n"
+    "Let's look at the prompt again. I will provide a research answer.\n"
+    "Let's try to balance:"
+)
+
+GOOD_ANSWER = (
+    "**Summary** — Several programs aim to lower huntingtin [PMID 12345678].\n"
+    "**What the evidence here says**\n- AMT-130 is in trials.\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+
+# A SECOND real leak pattern captured live (the "which trials can I join?" case):
+# the model narrates its own tool calls and process instead of answering.
+REAL_LEAK_2 = (
+    "I have already called `get_clinical_trials(status=\"recruiting\")` and received a list.\n"
+    "The user's question is about trials they might join.\n"
+    "This is a research-facing question, but it touches on personal involvement.\n"
+    "I must avoid giving medical advice. I should provide the list and direct them to professionals.\n"
+    "The tool results show: 1. NCT06414967 ..."
+)
+
+
+def test_detector():
+    check("detects real leak", chat.looks_like_leaked_reasoning(REAL_LEAK) is True)
+    check("detects 2nd real leak (tool-narration)", chat.looks_like_leaked_reasoning(REAL_LEAK_2) is True)
+    check("passes good answer", chat.looks_like_leaked_reasoning(GOOD_ANSWER) is False)
+    check("passes short redirect", chat.looks_like_leaked_reasoning(
+        "I am a research tool, not a doctor. Please contact HDSA.") is False)
+    check("passes empty", chat.looks_like_leaked_reasoning("") is False)
+
+
+def test_run_agentic_swaps_leak_for_fallback(monkeypatch=None):
+    # Force the model to "leak" and to request no tools.
+    chat.ask_with_tools = lambda *a, **k: (REAL_LEAK, [])
+    out = chat.run_agentic("My mother was diagnosed. Is there any hope?", persona="patient")
+    resp = out["response"]
+    check("leak not shown to user", "HARD RULES" not in resp and "Wait, the rule" not in resp)
+    check("fallback returned", "active progress" in resp.lower())
+    check("fallback mentions HDSA", "hdsa.org" in resp.lower())
+    check("fallback has disclaimer", "not medical advice" in resp.lower())
+
+
+def test_run_agentic_keeps_good_answer():
+    chat.ask_with_tools = lambda *a, **k: (GOOD_ANSWER, [])
+    out = chat.run_agentic("What is AMT-130?", persona="learner")
+    check("good answer preserved", "AMT-130" in out["response"])
+    check("good answer not replaced by fallback", "active progress" not in out["response"].lower())
+
+
+if __name__ == "__main__":
+    test_detector()
+    test_run_agentic_swaps_leak_for_fallback()
+    test_run_agentic_keeps_good_answer()
+    print("\nAll chat leak-backstop tests passed.")

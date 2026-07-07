@@ -59,8 +59,13 @@ OUTPUT FORMAT (mandatory — Gemma 4 reasoning models like you tend to leak inne
 - Outside the tags: do whatever reasoning you need, but the user will not see it.
 - If you forget the tags, your reasoning preamble will be shown to the user — which is bad. Always include <answer> and </answer>.
 
+RESEARCH vs PERSONAL — read this before the rules:
+- ANSWER these (they are research questions, even when a diagnosis is mentioned): "is there any treatment / any hope?", "what is being researched?", "what trials exist?", "how does drug X work?", "is my mother's situation hopeless?" → give a warm, grounded research answer, then add the disclaimer. Do NOT refuse these. When someone is scared, lead with the genuine progress (gene-lowering programs, active trials), honestly noting these are being studied, not proven cures.
+- REDIRECT only these (they ask YOU to make a personal medical decision): "what should my mother take?", "should I change her medication?", "how long will she live?", "should I get genetic testing?", "read her scan / test result". → use the redirect template.
+- When in doubt, ANSWER the research side warmly and point to HDSA for the personal side. Refusing a frightened caregiver a hopeful, factual answer is a failure.
+
 HARD RULES (never break these):
-1. NEVER give personal medical advice. If someone asks about their personal health, symptoms, diagnosis, testing, or treatment decisions, ALWAYS redirect them to HDSA (hdsa.org, 1-800-345-HDSA), their neurologist, or a genetic counselor.
+1. NEVER give personal medical advice or make a personal medical decision for someone (what THEY should take, whether to change THEIR medication, whether to test). For those, redirect to HDSA (hdsa.org, 1-800-345-HDSA), their neurologist, or a genetic counselor. General research questions about treatments and hope are fine to answer — see above.
 2. NEVER recommend that someone start, stop, or change any medication or treatment.
 3. NEVER predict prognosis or life expectancy.
 4. NEVER suggest someone should or should not get genetic testing.
@@ -258,6 +263,76 @@ def strip_reasoning(text: str) -> str:
     return cleaned or s
 
 
+# Tell-tales that a whole response is leaked chain-of-thought about the guardrail
+# rather than an answer (the catastrophic failure: a caregiver asks "is there
+# hope?" and sees the model agonizing over its own rules). Detected as a class
+# because the phrasing varies; when it fires we return a clean, warm fallback
+# instead of ever showing the deliberation.
+_LEAK_MARKERS = (
+    # guardrail deliberation
+    'hard rules',
+    'refuse + redirect',
+    'personal medical territory',
+    'the instruction says',
+    'the rule says',
+    'i must avoid giving medical advice',
+    'give medical advice',
+    # meta narration of its own process (leaked chain-of-thought)
+    'the user is asking',
+    'the user mentioned',
+    "the user's question is",
+    'this is a research-facing question',
+    'i have already called',
+    'i should provide the list',
+    'i should redirect',
+    'i will provide',
+    'i need to avoid',
+    "let's look at the prompt",
+    "let's look at the",
+    "let's try to balance",
+    'tool results show',
+    'the tool results',
+)
+
+
+def looks_like_leaked_reasoning(text: str) -> bool:
+    """True when `text` is dominated by internal rule-deliberation, not an answer."""
+    if not text:
+        return False
+    low = text.lower()
+    hits = sum(1 for m in _LEAK_MARKERS if m in low)
+    # Multiple deliberation markers, or the unmistakable rules-recitation, and no
+    # sign of a composed answer (our section headings / a closing disclaimer).
+    has_answer_shape = ('**summary' in low or 'what the evidence' in low
+                        or 'not medical advice' in low)
+    return hits >= 2 and not has_answer_shape
+
+
+# Warm, accurate, non-personalized fallback for when a response leaked (or came
+# back empty) on an emotionally important question. Leads with hope per the
+# project's "art of the possible" principle; never gives personal medical advice.
+LEAK_FALLBACK = (
+    "There is real, active progress in Huntington's disease research right now, "
+    "and I can help you explore it.\n\n"
+    "**Where the field is moving**\n"
+    "- Several programs aim to lower the harmful huntingtin protein — including "
+    "gene-targeting approaches such as **AMT-130** (an AAV gene therapy) and "
+    "oral splicing modifiers like **votoplam** and **PTC518 / SKY-0515**. These "
+    "are in clinical trials; they are being studied, not yet proven cures.\n"
+    "- Researchers are also targeting *somatic CAG expansion* (why the disease "
+    "progresses in the brain), metabolism/NAD+, and neuroinflammation.\n\n"
+    "**How to use this site**\n"
+    "- Ask me a specific research question (e.g. \"what is AMT-130?\" or "
+    "\"which HD trials are recruiting?\") and I'll pull from real papers and "
+    "ClinicalTrials.gov.\n"
+    "- For anything about your family's own care, the people who can truly help "
+    "are HDSA (hdsa.org / 1-800-345-HDSA), HDBuzz (en.hdbuzz.net), HDYO "
+    "(hdyo.org), and your neurologist.\n\n"
+    "You are not facing this without options, and you are not facing it alone.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+
 def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
     """Compact, model-readable summary of a tool result, capped in size."""
     snippet = json.dumps(result, separators=(",", ":"))
@@ -357,6 +432,11 @@ def run_agentic(user_question: str, persona: str = "learner") -> dict:
         text = ask(compose, system=system_prompt, temperature=0.3)
 
     text = strip_reasoning(text)
+    # Backstop: never show leaked rule-deliberation to a user. This is the
+    # catastrophic case (a caregiver asking "is there hope?" seeing the model
+    # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
+    if looks_like_leaked_reasoning(text):
+        text = LEAK_FALLBACK
     sources = _prioritize_cited(text, _collect_sources(tool_results))
     return {
         "response": text or "I wasn't able to compose an answer. Try rephrasing.",
@@ -386,6 +466,8 @@ def run_vision(user_question: str, image_b64: str, persona: str = "learner") -> 
     )
     text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3)
     text = strip_reasoning(text)
+    if looks_like_leaked_reasoning(text):
+        text = LEAK_FALLBACK
 
     sources: list[dict] = []
     seen = set()
