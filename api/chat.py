@@ -295,17 +295,34 @@ _LEAK_MARKERS = (
 )
 
 
+# Internal tool FUNCTION names. A composed, user-facing answer says "clinical
+# trials" or "the research" — it never writes `get_clinical_trials`. So the
+# literal function names appearing at all means the model dumped its scratchpad
+# (tool-call narration) instead of composing. Strong, low-false-positive signal.
+_TOOL_NAMES = (
+    'search_papers', 'get_clinical_trials', 'get_target_info',
+    'get_experiment_findings', 'get_latest_papers', 'check_drug_trials',
+)
+
+
 def looks_like_leaked_reasoning(text: str) -> bool:
-    """True when `text` is dominated by internal rule-deliberation, not an answer."""
+    """True when `text` is model scratchpad (rule-deliberation or tool-call
+    narration), not a composed answer."""
     if not text:
         return False
     low = text.lower()
-    hits = sum(1 for m in _LEAK_MARKERS if m in low)
-    # Multiple deliberation markers, or the unmistakable rules-recitation, and no
-    # sign of a composed answer (our section headings / a closing disclaimer).
+    # A composed answer has our section headings or the closing disclaimer.
     has_answer_shape = ('**summary' in low or 'what the evidence' in low
                         or 'not medical advice' in low)
-    return hits >= 2 and not has_answer_shape
+    if has_answer_shape:
+        return False
+    # (a) guardrail / meta deliberation markers.
+    if sum(1 for m in _LEAK_MARKERS if m in low) >= 2:
+        return True
+    # (b) tool-call narration: the model listed its own tool function names.
+    if any(t in low for t in _TOOL_NAMES):
+        return True
+    return False
 
 
 # Warm, accurate, non-personalized fallback for when a response leaked (or came
