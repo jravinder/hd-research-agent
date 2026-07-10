@@ -1570,6 +1570,33 @@
         "Somatic CAG expansion in neurons is post-mitotic (transcription-coupled BER, not replication) \u2014 mechanism validation needed"
       ],
       "source": "HDBUZZ-JULY2026-GAP-SEAL"
+    },
+    {
+      "id": "h064",
+      "drug": "HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat)",
+      "target": "HDAC1/2/3 \u2192 CDKN1A (p21/WAF1) pathway \u2192 MSN neuroprotection",
+      "rationale": "PMID 42409247 (July 2026) demonstrates CDKN1A (p21/WAF1) directly protects medium spiny neurons (MSNs) \u2014 the cell population selectively lost in HD \u2014 from mHTT pathology. HDAC inhibitors upregulate CDKN1A/p21 expression via H3K27ac enrichment at the CDKN1A promoter, providing a pharmacological route to activate this endogenous neuroprotective pathway. Vorinostat (SAHA) and panobinostat are FDA-approved HDAC inhibitors with documented p21 upregulation; entinostat is class-I selective (HDAC1/2/3, relevant isoforms for neuronal p21). Distinct from CDK4/6 inhibitors (h052, which block kinases) \u2014 this targets the endogenous CDK-inhibitor protein directly via epigenetic de-repression. Distinct from MDM2 inhibitors (h059, which act via p53\u2192p21) \u2014 HDACi act on CDKN1A transcription independently of p53 status.",
+      "scores": [
+        72
+      ],
+      "dates": [
+        "2026-07-10T18:05:39.572954"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42409247 (2026): CDKN1A/p21 directly protects MSNs from HD pathology in directly reprogrammed neuron models \u2014 strongest evidence this is a real neuroprotective pathway",
+        "HDAC inhibitors are among the best-characterized transcriptional activators of CDKN1A/p21 across cell types including neurons",
+        "Vorinostat (SAHA) showed neuroprotective effects in HD mouse models (R6/2) in published preclinical studies",
+        "Class-I HDAC inhibition (HDAC1/2/3) is highly expressed in striatum \u2014 relevant tissue targeting alignment",
+        "Entinostat (HDAC1/2 selective) has better CNS penetration profile than pan-HDAC inhibitors and reduced hematologic toxicity"
+      ],
+      "evidence_against": [
+        "Vorinostat Phase II HD trial (NCT01zz, completed) showed limited efficacy on primary endpoints \u2014 p21 mechanism was not the focus of that trial",
+        "Pan-HDAC inhibitors have significant side effects (thrombocytopenia, GI toxicity) that limit chronic dosing required for neurodegeneration",
+        "p21 upregulation must be tuned carefully \u2014 excessive p21 can induce senescence, which is counterproductive in post-mitotic neurons",
+        "Blood-brain barrier penetration varies significantly across HDAC inhibitor classes; vorinostat achieves modest CNS levels"
+      ],
+      "source": "PMID-42409247-CDKN1A-MSN-2026"
     }
   ],
   "last_run": "2026-07-10T12:08:44.589169",

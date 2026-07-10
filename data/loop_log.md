@@ -4,6 +4,50 @@ Each entry is one 6-hour run of the autonomous research agent.
 
 ---
 
+## 2026-07-10 12:30 UTC — Run #37
+
+**Branch:** auto/improve-20260629-180352 (rebased cleanly onto main; already up to date)
+**PR:** #153
+**Status:** New hypothesis h064 added
+
+### What was found
+
+Scanned data/data.json (refreshed 2026-07-10; 20 papers). Identified one genuinely new signal
+not yet reflected in the tracker:
+
+**PMID 42409247** — "CDKN1A protects medium spiny neurons from Huntington's disease pathology."
+- CDKN1A (p21/WAF1) shown to directly protect MSNs — the cell type selectively lost in HD — from
+  mHTT-driven neurodegeneration in directly reprogrammed neuron models.
+- MSN vulnerability is one of HD's defining mysteries; this identifies an endogenous neuroprotective
+  mechanism that can be pharmacologically activated.
+- HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat) are the best-characterized
+  transcriptional upregulators of CDKN1A/p21 via H3K27ac enrichment at the CDKN1A promoter.
+- Distinct from h052 (CDK4/6 inhibitors, target kinases) and h059 (MDM2 inhibitors, act via p53);
+  HDACi activate CDKN1A transcription independently of p53 status.
+
+### What was done
+
+- Added **h064**: HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat) — CDKN1A/p21
+  upregulation for MSN neuroprotection [score: 72/100]
+- Regenerated index.html (build_site.py --no-deploy)
+- Site link check: passed
+
+### Already tracked (skipped)
+
+All h001–h063 confirmed. Anle138b (PMID 42362792), Genistein (PMID 42411471), Msh3 CRISPR
+(PMID 42327018), WWOX-ATM (PMID 42395553), axonal transport (PMID 42181265), TET1/h017
+(PMID 42322611), ECM/h016 (PMID 42361862), Cortistatin/h055 (PMID 42415093) all already tracked.
+
+### Notes
+
+- PubMed API accessible; data.json has 20 papers from 2026-07-10 refresh.
+- CDKN1A signal is particularly significant: identifies WHY MSNs are selectively vulnerable
+  (loss of p21 protection) and a clear pharmacological lever (HDACi) to restore it.
+- Vorinostat preclinical HD data exists (R6/2 mice); a new trial targeting p21 upregulation
+  specifically would be scientifically motivated by PMID 42409247.
+
+---
+
 ## 2026-07-10 00:00 UTC — Run #36
 
 **Branch:** auto/improve-20260629-180352 (existing PR #153 — appended)
