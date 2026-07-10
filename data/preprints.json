@@ -406,8 +406,30 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.06.30.735662v1",
       "ingested_at": "2026-07-05T10:10:10.102024"
+    },
+    "10.64898/2026.07.01.735827": {
+      "doi": "10.64898/2026.07.01.735827",
+      "title": "Masking phosphatidylserine prevents neuronal loss in two distinct Drosophila models of neurodegeneration",
+      "authors": "Khateb, N.; Shwartsburd, M.; Grig, E.; Vogelesang-Ganon, S.; Fauzi, T.; Ayoub, M.; Hakim-Mishnaevski, K.; Kurant, E.",
+      "abstract": "Neuronal loss is a hallmark of neurodegenerative diseases. Phosphatidylserine (PS), a key  eat me signal, is exposed on stressed viable neurons, triggering their premature phagocytosis by activated glia. We investigated whether PS masking could serve as a universal strategy to prevent neuronal loss in two distinct Drosophila models of neurodegeneration: an adult-stage-specific knockdown of skpA and a Huntingtons disease model initiated during embryogenesis. Both models exhibit neuronal loss, motor dysfunction, and reduced lifespan. To mask PS, we used a truncated form of MFG-E8, a glycoprotein that binds PS without promoting engulfment. PS masking preserved two neuronal populations in both models, indicating that these neurons were eliminated alive via phagoptosis. Motor function and lifespan were improved to varying degrees, depending on the timing and severity of neuronal damage. These findings reveal that aberrant glial phagocytosis contributes to neuronal vulnerability and identify PS masking as a promising therapeutic approach for neurodegenerative diseases.\n\nSignificance StatementNeuronal loss is a defining feature of neurodegenerative diseases, yet its underlying mechanisms ",
+      "posted_date": "2026-07-09",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735827v1",
+      "ingested_at": "2026-07-10T10:53:13.755684"
+    },
+    "10.64898/2026.07.06.736704": {
+      "doi": "10.64898/2026.07.06.736704",
+      "title": "A meta-analysis resolves the huntingtin interactome into coactivator losses and a robust proteostatic and synaptic gain network",
+      "authors": "Seefelder, M.",
+      "abstract": "Transcriptional dysregulation and proteostatic collapse are cardinal yet mechanistically separate features of Huntington disease (HD), and how the polyglutamine (polyQ) expansion in huntingtin (HTT) rewires its interactome to produce both remains unresolved. We integrated four published HTT affinity-proteomics datasets and contrasted wild-type and polyQexpanded HTT within one Bayesian model (BayesInteractomics). Of 4,338 proteins, 275 were condition-dependent: the expansion strips HTT of the transcription-activation machinery (Mediator, the ASCOM H3K4-methyltransferase, CREBBP, CDK9) while gaining contacts with the 26S proteasome, HSP70 chaperones and a synaptic and actin-cytoskeletal network, around an intact chaperonin-HAP40 core. This picture emerges only from integration: the datasets overlap so little that a reproducible in at least 2 studies consensus would recover approximately 21% of the high-confidence interactors. By reconciling the transcriptional and proteotoxic arms of HD within one quantitative interactome, this loss-plus-gain model recasts two historically separate disease mechanisms as complementary and nominates prioritised interfaces (HTT-Mediator/ASCOM, HTT-prote",
+      "posted_date": "2026-07-09",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.06.736704v1",
+      "ingested_at": "2026-07-10T10:53:23.603434"
     }
   },
-  "last_run": "2026-07-09T10:54:44.575848",
-  "total_preprints": 37
+  "last_run": "2026-07-10T10:54:40.383372",
+  "total_preprints": 39
 }
