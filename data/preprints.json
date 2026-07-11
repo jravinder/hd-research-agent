@@ -428,8 +428,19 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.07.06.736704v1",
       "ingested_at": "2026-07-10T10:53:23.603434"
+    },
+    "10.64898/2026.07.09.737473": {
+      "doi": "10.64898/2026.07.09.737473",
+      "title": "Actin nucleation promoting factors drive Arp2/3 dependent endosomal microautophagy",
+      "authors": "Surabhi, S.; Jenny, A.",
+      "abstract": "Autophagy is a catabolic process that degrades damaged organelles and aggregation-prone proteins and plays key roles during development and in maintaining cellular homeostasis. It can be induced by stress including starvation, oxidative stress, or accumulation of misfolded proteins. Autophagy declines with age and there is great interest in manipulating autophagy to improve neurodegenerative diseases, as its stimulation shows promise to improve diseases including Huntington, Alzheimer, and Parkinson. Endosomal microautophagy (e-MI) is a type of autophagy in which cytosolic proteins are delivered to late endosomes and degraded upon incorporation into intraluminal vesicles of multivesicular bodies. Here, we report that the actin nucleation-promoting factors (NPFs) known to activate the Arp2/3 complex to promote branched actin assembly can alter the dynamics of e-MI. We found that upon stress exposure, overexpression of the NPFs WASp, Wash, or SCAR results in an expedited induction of e-MI. Strikingly, Wash is uniquely required for physiological e-MI induction implying that NPFs are not functionally redundant for e-MI. We show that the WASH complex regulates e-MI on late endosomes act",
+      "posted_date": "2026-07-10",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.09.737473v1",
+      "ingested_at": "2026-07-11T09:29:20.000931"
     }
   },
-  "last_run": "2026-07-10T10:54:40.383372",
-  "total_preprints": 39
+  "last_run": "2026-07-11T09:30:53.356270",
+  "total_preprints": 40
 }
