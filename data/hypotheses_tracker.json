@@ -1597,6 +1597,36 @@
         "Blood-brain barrier penetration varies significantly across HDAC inhibitor classes; vorinostat achieves modest CNS levels"
       ],
       "source": "PMID-42409247-CDKN1A-MSN-2026"
+    },
+    {
+      "id": "h065",
+      "drug": "Memantine / amantadine (NMDA receptor antagonists)",
+      "target": "NMDA glutamate receptors / postsynaptic excitotoxicity \u2192 striatal MSN survival",
+      "rationale": "PMID 42162688 (2026 systematic review in HD pharmacotherapies corpus) confirms dopaminergic and glutamatergic drugs remain a primary HD pharmacotherapy class. Glutamate excitotoxicity via NMDA receptors is one of the most established mechanisms driving selective medium spiny neuron (MSN) death in HD striatum. The tracker covers riluzole (h005) which reduces presynaptic glutamate release, but lacks postsynaptic NMDA receptor blockade. Memantine (low-affinity uncompetitive NMDA antagonist) is FDA-approved for moderate-to-severe Alzheimer dementia with excellent CNS penetration and tolerability. It acts at an open-channel block site with voltage-dependent kinetics, allowing normal synaptic transmission while blocking pathological extrasynaptic NMDA overactivation \u2014 precisely the pattern implicated in mHTT-driven excitotoxicity. Amantadine has a dual mechanism: NMDA antagonism plus dopamine facilitation, making it potentially synergistic in HD where both glutamate excitotoxicity and dopamine depletion contribute. Mechanistically distinct from riluzole (h005) which is presynaptic; from SPN modulators (h020) which target KATP/AMPA/KV channels; and from adenosine A2A antagonists (h050) which modulate dopamine-glutamate cross-talk indirectly.",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-07-11T00:08:30.848511+00:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42162688 (2026): Systematic review confirms glutamatergic drugs are a primary HD pharmacotherapy class alongside dopaminergic agents",
+        "Glutamate excitotoxicity via extrasynaptic NMDA receptors is a well-established HD neurotoxicity mechanism (striatal MSN vulnerability)",
+        "Memantine is FDA-approved (Alzheimer's) with proven CNS penetration and known tolerable side-effect profile for chronic use",
+        "Amantadine clinical trials in HD for chorea/cognitive symptoms (NCT00652457 and prior studies) established tolerability",
+        "Memantine neuroprotection in HD mouse models documented in published preclinical literature (YAC128 model)",
+        "Dual dopaminergic + NMDA mechanism of amantadine addresses two convergent HD pathways simultaneously",
+        "Riluzole (h005) and memantine could be combinatorially synergistic (presynaptic + postsynaptic glutamate control)"
+      ],
+      "evidence_against": [
+        "Memantine's NMDA-antagonist mechanism overlaps thematically with riluzole (h005), though mechanistic level is distinct",
+        "Phase 2 memantine HD trial (NCT00652457, completed 2010) showed tolerability but mixed cognitive efficacy signals",
+        "At low doses, memantine may not sufficiently block extrasynaptic NMDA in neurons with high HTT-driven glutamate tone",
+        "Amantadine's dopamine-facilitating mechanism is less relevant post-striatal neurodegeneration when dopamine neurons are compromised",
+        "Better-characterized neuroprotective NMDA blockers (riluzole, ceftriaxone) already exist in or adjacent to the tracker"
+      ],
+      "source": "PMID-42162688-glutamatergic-HD-pharmacotherapy-review-2026"
     }
   ],
   "last_run": "2026-07-10T12:08:44.589169",

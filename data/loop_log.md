@@ -1993,3 +1993,44 @@ All h001–h062 confirmed; no duplicates added. AMT-130/ER2001/REGEN4HD neural s
 - Roche programme terminations are the most significant news in the HD pipeline in months — the non-allele-selective HTT-lowering strategy has now failed twice (Phase 3 + Phase 2)
 - AMT-130 FDA filing would be a landmark event — first gene therapy for HD. Watch NCT04120493 / NCT05243017 for efficacy data
 
+
+---
+
+## 2026-07-11 — Run #27
+
+**Branch:** auto/improve-20260629-180352 (existing rolling PR #153, rebased onto main)
+**PR:** #153
+**Status:** New hypothesis h065 added
+
+### Context
+
+External APIs (PubMed, ClinicalTrials.gov, HDBuzz) blocked by proxy (403). Worked from papers already in the repo corpus.
+
+### What was found
+
+Reviewed data.json (20 papers) and papers_full.json (22 papers) for signals not yet in the tracker. Key observations:
+
+- PMID 42409247 (CDKN1A/p21 MSN protection) already used for h064 (HDAC inhibitors) by prior run
+- PMID 41553597 (ML transcriptomics) identifies HTR1D, ADRB1, TXNIP as novel HD targets (not tracked yet)
+- PMID 42162688 (systematic review, 2026) explicitly confirms **glutamatergic and dopaminergic drugs** are the primary HD pharmacotherapy class — but the tracker lacks postsynaptic NMDA antagonists despite having riluzole (h005) for presynaptic glutamate reduction
+
+### What was added
+
+- **h065**: Memantine / amantadine (NMDA receptor antagonists) — postsynaptic excitotoxicity dampening, distinct from riluzole's presynaptic mechanism
+  - Score: 62/100
+  - Target: NMDA glutamate receptors → extrasynaptic excitotoxicity → MSN survival
+  - Status: exploring
+  - Key distinction: h005 (riluzole) = presynaptic; h065 = postsynaptic NMDA blockade
+  - FDA-approved drugs (memantine for Alzheimer's, amantadine for flu/Parkinson's) with known CNS safety
+  - Source: PMID-42162688, glutamate excitotoxicity mechanism well-established in HD
+
+### Already tracked (skipped)
+
+All h001–h064 confirmed; no duplicates added. CDKN1A angle (h064), RNA clusters (h036), and axonal transport (h015) all already covered.
+
+### Notes
+
+- data.json refreshed but returned 0 papers (API blocked) → restored from git HEAD
+- loop_log and hypotheses_tracker committed to rolling PR #153
+- No experiment report exists for NMDA antagonists yet (Ollama not available in cloud)
+
