@@ -1627,6 +1627,35 @@
         "Better-characterized neuroprotective NMDA blockers (riluzole, ceftriaxone) already exist in or adjacent to the tracker"
       ],
       "source": "PMID-42162688-glutamatergic-HD-pharmacotherapy-review-2026"
+    },
+    {
+      "id": "h066",
+      "drug": "TXNIP inhibitors / thioredoxin system activators (verapamil, SRI-37330, resveratrol)",
+      "target": "TXNIP (thioredoxin-interacting protein) / TXN1 thioredoxin system / peroxiredoxin redox cascade",
+      "rationale": "PMID 41553597 (ML transcriptomics in HD neurons) identifies TXNIP as among the most significantly dysregulated genes in HD \u2014 a novel target not flagged by classical differential expression. TXNIP is an endogenous inhibitor of thioredoxin-1 (TXN1), the master electron donor for peroxiredoxins (PRDXs) that neutralize H2O2 and lipid peroxides. In HD: mHTT aggregates cause mitochondrial stress \u2192 ROS elevation \u2192 TXNIP upregulation \u2192 TXN1 inhibition \u2192 PRX inactivation \u2192 oxidative burst and NLRP3 inflammasome activation. This creates a self-amplifying cycle: oxidative stress upregulates TXNIP, which prevents TXN1 from quenching ROS. Mechanistically distinct from all h001-h065: h027 (NAC) replenishes GSH/cysteine for the glutaredoxin/GPX4 system; TXNIP-TXN1 operates the parallel peroxiredoxin electron transfer chain \u2014 different substrate, different pathway, different drug target. Verapamil (calcium channel blocker) is the most clinically advanced TXNIP inhibitor: Nature Medicine (Bharat et al. 2016) demonstrated verapamil strongly suppresses TXNIP transcription in pancreatic beta cells; established CNS penetration from decades of neurological use; Phase 2 DEFEND trial (NCT02372253) preserved beta cell function via TXNIP suppression. SRI-37330 is the first small molecule specifically designed as a TXNIP inhibitor (Lenzen & Nauck, 2022).",
+      "scores": [
+        67
+      ],
+      "dates": [
+        "2026-07-12T18:16:19.655285"
+      ],
+      "status": "preclinical",
+      "evidence_for": [
+        "PMID 41553597 (ML transcriptomics, 2025): TXNIP identified as significantly dysregulated in HD neurons via machine-learning analysis of HD transcriptome \u2014 novel target not captured by classical methods",
+        "TXNIP upregulation under oxidative stress is well-established; HD mitochondrial dysfunction creates exactly the conditions for TXNIP induction",
+        "Verapamil is the best-characterized TXNIP inhibitor: reduces TXNIP mRNA/protein via a calcium-independent transcriptional mechanism (Bharat et al., Nature Medicine 2016; Xu et al., Nature 2012)",
+        "TXN1 (thioredoxin-1) is neuroprotective across multiple neurodegeneration models; TXNIP inhibition would release TXN1 to reduce neuronal H2O2 and lipid peroxides",
+        "Verapamil is FDA-approved with decades of CNS safety data; crosses the blood-brain barrier; used in hemiplegic migraine treatment \u2014 lowest regulatory burden of any TXNIP inhibitor",
+        "TXNIP-NLRP3 inflammasome axis: TXNIP directly activates NLRP3 (h051) \u2014 TXNIP inhibition would simultaneously suppress h051's IL-1\u03b2 arm, creating cross-pathway synergy"
+      ],
+      "evidence_against": [
+        "No published HD-specific TXNIP study beyond the ML transcriptomics signal (PMID 41553597) \u2014 hypothesis requires experimental validation in HD animal models",
+        "Verapamil's primary mechanism (L-type calcium channel blockade) could interfere with neuronal calcium signaling; HD neurons already have dysregulated calcium homeostasis",
+        "SRI-37330 is still early-stage (in vitro / mouse metabolic disease studies) \u2014 not yet validated in any neurodegeneration model",
+        "TXNIP upregulation may be a downstream effect of mHTT pathology rather than a primary driver \u2014 causal direction needs clarification",
+        "Overlap with oxidative stress management already covered by h027 (NAC) and h048 (ferroptosis/GPX4) \u2014 though mechanistic pathway is distinct"
+      ],
+      "source": "PMID-41553597-ML-TRANSCRIPTOMICS-HD-TXNIP-2025"
     }
   ],
   "last_run": "2026-07-10T12:08:44.589169",

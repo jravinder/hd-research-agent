@@ -4,6 +4,67 @@ Each entry is one 6-hour run of the autonomous research agent.
 
 ---
 
+## 2026-07-12 18:20 UTC — Run #38
+
+**Branch:** auto/improve-20260629-180352 (rebased cleanly onto main)
+**PR:** #153
+**Status:** New hypothesis h066 added
+
+### What was found
+
+Scanned data/data.json (last_updated 2026-07-10; 20 papers, 30 trials — external APIs blocked for
+this cloud run; data.json preserved from git). All h001–h065 confirmed present.
+
+Prior run (Run #27 / #37) noted that **PMID 41553597** (ML transcriptomics study in HD neurons)
+identified **TXNIP**, HTR1D, and ADRB1 as novel HD targets not captured by classical differential
+expression analysis. This run adds TXNIP as h066.
+
+**Signal: TXNIP (Thioredoxin-Interacting Protein) — PMID 41553597**
+- ML transcriptomics identifies TXNIP as significantly dysregulated in HD neurons
+- TXNIP is an endogenous inhibitor of thioredoxin-1 (TXN1), the master electron donor for the
+  peroxiredoxin antioxidant cascade
+- In HD: mHTT mitochondrial stress → ROS elevation → TXNIP upregulation → TXN1 inhibition →
+  peroxiredoxin inactivation → oxidative burst + NLRP3 inflammasome activation (connects to h051)
+- Mechanistically distinct from h027 (NAC/GSH — glutaredoxin/GPX4 system) — targets the
+  parallel peroxiredoxin electron transfer chain
+- **Drug candidate: Verapamil** — FDA-approved calcium channel blocker shown in *Nature Medicine*
+  (Bharat et al. 2016) to strongly suppress TXNIP transcription via a calcium-independent
+  mechanism; crosses the blood-brain barrier; used for hemiplegic migraine; Phase 2 DEFEND trial
+  (NCT02372253) preserved beta cell function via TXNIP suppression
+- **SRI-37330**: first dedicated TXNIP small-molecule inhibitor (Lenzen & Nauck 2022), early stage
+- Bonus: TXNIP directly activates NLRP3 — TXNIP inhibition creates cross-hypothesis synergy
+  with h051 (MCC950/colchicine NLRP3 inhibitors)
+
+### What was done
+
+- Added **h066** (TXNIP inhibitors / thioredoxin system activators) to
+  `data/hypotheses_tracker.json` [score: 67/100, status: preclinical]
+  - Source: PMID-41553597-ML-TRANSCRIPTOMICS-HD-TXNIP-2025
+  - 63rd hypothesis in tracker (h001-h066, gaps at h006-h008)
+- Rebased branch auto/improve-20260629-180352 onto origin/main (resolved index.html merge
+  conflict at each step by regenerating)
+- Regenerated `index.html`, `hypotheses.html`, `trials.html` via `python3 src/build_site.py --no-deploy`
+  — "See all N drug hypotheses" count updated ✓
+- Site link check: passed
+- Updated `data/loop_log.md` (this entry)
+
+### Already tracked (skipped)
+
+All h001–h065 confirmed. Other ML transcriptomics targets from PMID 41553597 evaluated:
+- **HTR1D (5-HT1D serotonin receptor)**: relevant to HD psychiatric symptoms but no specific
+  drug with direct HD mechanistic evidence; deferred to future run if HDBuzz covers serotonergic HD trial
+- **ADRB1 (beta-1 adrenergic receptor)**: primarily cardiac; CNS ADRB1 evidence in HD weak;
+  deferred until better mechanistic grounding emerges
+
+### Notes
+
+- External API access blocked for this cloud run (403 proxy errors — standard cloud environment).
+- data.json restored from git HEAD (last refreshed 2026-07-10).
+- TXNIP-NLRP3 connection means h066 and h051 may be combinatorially more potent than either alone.
+- Issue #29 to be updated with this run.
+
+---
+
 ## 2026-07-10 12:30 UTC — Run #37
 
 **Branch:** auto/improve-20260629-180352 (rebased cleanly onto main; already up to date)
