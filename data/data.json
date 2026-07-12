@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-11T09:30:53.774754",
+  "last_updated": "2026-07-12T09:52:25.073373",
   "papers": [
     {
       "pmid": "42413168",
@@ -48,6 +48,25 @@
       ],
       "hd_relevance_score": 24,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42411471/"
+    },
+    {
+      "pmid": "42435587",
+      "title": "Precision therapeutics and innovative clinical trial design in neurodegenerative diseases.",
+      "abstract": "Neurodegenerative diseases are biologically heterogeneous disorders characterized by progressive neuronal dysfunction, overlapping molecular pathologies, and limited disease-modifying therapies. Advances in biomarker development, molecular staging, and precision medicine are reshaping therapeutic strategies and clinical trial design across Parkinson's disease, Alzheimer's disease, frontotemporal dementia, amyotrophic lateral sclerosis, Huntington's disease, and related disorders. This review sum",
+      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
+      "pub_date": "2026 Jul",
+      "authors": "Dom\u00ednguez-Garc\u00eda A, Delgado-Uriarte JC, Cervantes-Arriaga A",
+      "keywords": [
+        "Antisense oligonucleotide",
+        "CAG repeat",
+        "Disease-modifying therapy",
+        "Huntingtin",
+        "Huntington's disease",
+        "Neurofilament light",
+        "Somatic instability"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42435587/"
     },
     {
       "pmid": "42409247",
@@ -254,6 +273,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42415093/"
     },
     {
+      "pmid": "42436050",
+      "title": "Targeting DNA mismatch repair in Huntington's disease.",
+      "abstract": "Somatic expansion of the HTT CAG repeat is a key feature of Huntington's disease (HD) pathogenesis. Mismatch repair (MMR) enzymes drive this process through erroneous DNA repair, with variants in MMR genes modifying the onset and progression of disease features. Cell-type-specific CAG repeat sizing recently confirmed that elevated somatic expansion underlies the selective vulnerability of HD medium spiny neurons, with expansion beyond certain CAG thresholds associated with distinct stages of cel",
+      "journal": "Trends in neurosciences",
+      "pub_date": "2026 Jul",
+      "authors": "Bunting EL, Panhale A, McColgan P",
+      "keywords": [
+        "genetic modifiers",
+        "microsatellite instability",
+        "polyposis",
+        "somatic expansion",
+        "therapeutic targets",
+        "transcriptionopathy"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42436050/"
+    },
+    {
       "pmid": "42265016",
       "title": "Which HTT transcript to lower?",
       "abstract": "Huntington's disease (HD) RNA therapeutics have focused on lowering canonical huntingtin (HTT), yet clinical benefit remains uncertain. Papadopoulou et al. and Bragg et al. suggest that HTT1a-engaging strategies can produce stronger molecular rescue than full-length HTT lowering that spares HTT1a, highlighting transcript-species coverage as a key variable in HTT-lowering pharmacology.",
@@ -280,34 +317,6 @@
       "keywords": [],
       "hd_relevance_score": 18,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42348656/"
-    },
-    {
-      "pmid": "42380167",
-      "title": "Topological modeling of gene expression in the brain with Huntington's disease reveals selective disruption of co-expression network.",
-      "abstract": "We applied transcriptome tomography to create a whole-brain model of early-stage Huntington's disease (HD) in R6/2 mice, which ubiquitously express truncated human mutant HTT containing approximately 150 CAG repeats. Medium spiny neuron (MSN)-related genes showed abnormal expression in the HD brain, in terms of expression similarity to wild-type Htt. Bdnf was the most probable upstream regulator of these genes. Smarca4, the Bdnf-regulator, was similarly expressed to wild-type Htt in the control ",
-      "journal": "Scientific reports",
-      "pub_date": "2026 Jun",
-      "authors": "Okamura-Oho Y, Shimokawa K, Oota S",
-      "keywords": [],
-      "hd_relevance_score": 17,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42380167/"
-    },
-    {
-      "pmid": "42417599",
-      "title": "The experiences of partners of individuals with pre-symptomatic Huntington's disease: a reflexive thematic analysis.",
-      "abstract": "Individuals with the Huntington disease gene can often remain symptom free until their mid-40s. While the experiences of partners of individuals at the symptomatic stage of Huntington's disease have been explored, the experiences of the partner in this pre-symptomatic stage have been largely ignored. This qualitative study explores the experiences of partners of individuals with pre-symptomatic Huntington's disease to provide new insights into the perspectives of and challenges to partners durin",
-      "journal": "Psychology & health",
-      "pub_date": "2026 Jul",
-      "authors": "Pares L, Eccles F, Dale M",
-      "keywords": [
-        "Huntington\u2019s Disease",
-        "chronic illness",
-        "experience",
-        "partner",
-        "qualitative"
-      ],
-      "hd_relevance_score": 17,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42417599/"
     }
   ],
   "trials": [
