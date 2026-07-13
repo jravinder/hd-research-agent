@@ -1829,8 +1829,37 @@
         "Long lead time: NHP data to IND to Phase 1 to Phase 2 efficacy readout is likely 2027-2031 timeline"
       ],
       "source": "RGENTA-RGT0474060-CHDI2026-PRESSER-FEB2026"
+    },
+    {
+      "id": "h073",
+      "drug": "MLH3 (MutL\u03b3) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors)",
+      "target": "MLH3 / MutL\u03b3 (MLH1-MLH3 complex) nick-endonuclease activity \u2014 the enzyme that makes the first incision in CAG repeat loop structures during aberrant MMR, physically initiating somatic CAG repeat expansion in HD neurons",
+      "status": "exploring",
+      "scores": [
+        71
+      ],
+      "dates": [
+        "2026-07-13T06:06:38.971386"
+      ],
+      "source": "PMID-42436050-TARGETING-MMR-HD-2026-REVIEW; GeM-HD-CONSORTIUM-MLH3-GWAS; NTRC-MLH3-INHIBITOR-SERIES-CHDI",
+      "rationale": "MLH3 forms MutL\u03b3 (the MLH1-MLH3 heterodimer), which provides the critical nick-endonuclease activity that initiates somatic CAG repeat expansion in HD. After the MSH2-MSH3 (MutS\u03b2) complex recognizes a CAG repeat loop, MutL\u03b3 (MLH1-MLH3) is recruited and nicks the complementary strand. This nick is then used as a primer for gap-fill synthesis by POLD1 (polymerase delta) \u2014 physically extending the CAG repeat by one or more units per cycle. Without MLH3-mediated nicking, the downstream gap-fill/ligation cycle cannot occur, and somatic expansion is blocked at the incision step. MLH3 genetic variants are significant modifiers of HD age at onset in GeM-HD GWAS data (2019, 2023), directly implicating MLH3 endonuclease activity in disease timing. The Netherlands Cancer Institute / CHDI Foundation developed the NTRC compound series as first-generation selective MLH3 endonuclease inhibitors (chemical probe stage). This is mechanistically distinct from all five other MMR-targeting hypotheses in the tracker: h013 (MSH3 CRISPR \u2014 recognition complex, upstream); h062 (FAN1 stabilizers \u2014 counteracting nuclease, opposite effect direction); h063 (Pol\u03b2/BER inhibitors \u2014 short-patch gap-fill synthesis, different polymerase); h067 (POLD1/PMS1 \u2014 long-patch gap-fill and MutL\u03b2); h072 (RGT-0474060 \u2014 oral PMS1 RNA splicing modifier, different MutL subunit). MLH3 inhibitors target the nick-initiation step specifically, a node not addressed by any existing hypothesis. The 2026 review PMID 42436050 directly names MLH3 inhibition as a near-term therapeutic strategy for preventing somatic expansion in HD.",
+      "evidence_for": [
+        "PMID 42436050 (2026 review, 'Targeting DNA mismatch repair in Huntington's disease'): directly identifies MLH3/MutL\u03b3 inhibition as a therapeutic strategy for blocking somatic CAG expansion",
+        "GeM-HD Consortium GWAS (Nature Genetics 2019, 2023): MLH3 variants significantly modify HD age at onset independently of CAG length \u2014 genetic validation of the target in human patients",
+        "MLH3 endonuclease activity shown required for somatic CAG expansion in HD mouse models (Pinto et al., Loupe et al.); MLH3-deficient mice show dramatically reduced somatic expansion",
+        "NTRC compound series (CHDI-supported, Netherlands Cancer Institute): first-generation selective MLH3 endonuclease inhibitors published as chemical probes; demonstrate target engagement and reduction of somatic expansion in HD cell models",
+        "MLH3 targets the nick-initiation step \u2014 the gating event for the somatic expansion cycle; upstream of POLD1 gap-fill (h067) and downstream of MSH3 recognition (h013), making it an independent intervention point",
+        "Mechanistically complementary to all existing MMR hypotheses: can be combined with MSH3 reduction (h013), FAN1 enhancement (h062), or POLD1 inhibition (h067) for additive effect on somatic expansion"
+      ],
+      "evidence_against": [
+        "MLH3 is essential for meiotic recombination (crossing-over during meiosis) \u2014 systemic MLH3 inhibition could impair fertility; would require CNS-specific delivery or tissue-selective approach for safe chronic dosing",
+        "MLH3 also participates in canonical MMR of replication errors \u2014 long-term inhibition could theoretically increase microsatellite instability and cancer risk (same concern as MSH3 targeting)",
+        "NTRC compounds are chemical probes, not drug candidates; significant optimization required for drug-like properties (bioavailability, selectivity, CNS penetration)",
+        "No HD clinical trial; earliest feasible FIH timeline is 2028-2030 pending probe-to-lead development",
+        "Selectivity challenge: inhibiting MLH3 nick-endonuclease without affecting MLH1-PMS2 (MutL\u03b1) canonical MMR function requires careful structure-guided design"
+      ]
     }
   ],
   "last_run": "2026-07-13T00:05:47.000000",
-  "total_refinements": 44
+  "total_refinements": 45
 }

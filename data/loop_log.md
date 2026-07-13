@@ -1,6 +1,41 @@
 
 ---
 
+## 2026-07-13 — Run #45
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h073 added (MLH3/MutLγ endonuclease inhibitors)
+
+### Source signal
+
+PMID 42436050 (2026, in data.json): "Targeting DNA mismatch repair in Huntington's disease" — a dedicated review naming MLH3 / MutLγ endonuclease inhibition as a near-term therapeutic strategy. MLH3 is the nick endonuclease that initiates the somatic CAG expansion cycle, and GeM-HD GWAS data show MLH3 variants significantly modify HD onset age. NTRC compound series (Netherlands Cancer Institute / CHDI Foundation) provides first-generation selective MLH3 inhibitors as chemical probes.
+
+### What was added
+
+- **h073**: MLH3 (MutLγ) endonuclease inhibitors (NTRC compound series) [score: 71/100, status: exploring]
+  - Target: MLH3 / MutLγ (MLH1-MLH3 complex) nick-endonuclease — makes the first strand incision in CAG repeat loops, gating the somatic expansion cycle
+  - Mechanistic step covered: nick-initiation — distinct from MSH3 recognition (h013), FAN1 counteraction (h062), Polβ short-patch gap-fill (h063), POLD1/PMS1 long-patch synthesis (h067), and RGT-0474060 PMS1 RNA depletion (h072)
+  - Drug candidates: NTRC chemical probe series; future optimized MLH3-selective inhibitors
+  - Key risk: MLH3 is required for meiotic recombination → fertility concern; CNS-selective delivery preferred
+  - Source: PMID-42436050-TARGETING-MMR-HD-2026-REVIEW; GeM-HD-CONSORTIUM-MLH3-GWAS
+
+### Already tracked (verified not duplicated)
+
+- h013 (MSH3 CRISPR): MMR recognition step (MutSβ), upstream of MLH3 nicking
+- h062 (FAN1): competing endonuclease that counteracts expansion (opposite direction from MLH3)
+- h063 (Polβ/BER): polymerase beta short-patch gap-fill, different polymerase class
+- h067 (POLD1/PMS1): polymerase delta (POLD1) long-patch gap-fill; PMS1 = MutLβ subunit (not MLH3 = MutLγ)
+- h072 (RGT-0474060): oral small molecule depleting PMS1 RNA — different protein, different mechanism class
+
+### Notes
+
+- External APIs still blocked via proxy (403); signal identified from PMID 42436050 already in data.json
+- 70 unique hypotheses now tracked (h001-h073, with h006-h008 as legacy gaps)
+- Site built cleanly; link check passed
+
+---
+
 ## 2026-07-13 — Run #44
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
