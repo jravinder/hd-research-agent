@@ -1,6 +1,38 @@
 
 ---
 
+## 2026-07-13 — Run #44
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h072 added (RGT-0474060, oral PMS1 splicing modifier, Rgenta Therapeutics)
+
+### Source signal
+
+CHDI 21st Annual HD Therapeutics Conference, February 25 2026: Rgenta Therapeutics presented NHP data for RGT-0474060, an oral small molecule that knocks down PMS1 via pre-mRNA splicing modulation. NHP data show sustained PMS1 knockdown in brain and peripheral tissues at well-tolerated doses. IND-enabling studies ongoing; targeting 2027 first-in-human.
+
+### What was added
+
+- **h072**: RGT-0474060 (Rgenta Therapeutics oral PMS1 splicing modifier) [score: 80/100, status: preclinical]
+  - Target: PMS1 (MMR-driven somatic CAG expansion) via pre-mRNA splicing modulation
+  - Mechanism: oral small molecule introduces splicing change in PMS1 pre-mRNA → sustained mRNA/protein knockdown in striatum → slows somatic CAG expansion
+  - Stage: NHP data, IND-enabling studies, 2027 FIH target
+  - Key advantage: ORAL delivery (vs. intrathecal ASOs for all other anti-expansion approaches)
+  - Source: RGENTA-RGT0474060-CHDI2026-PRESSER-FEB2026
+
+### Already tracked (verified not duplicated)
+
+- h062 (FAN1 pathway stabilizers) — different target, counteracting expansion via competing nuclease
+- h067 (POLD1/PMS1 pathway modulators: aphidicolin, MLH1-PMS1 complex disruptors) — protein-level disruption, not RNA knockdown; RGT-0474060 is a distinct chemical class and mechanism
+
+### Notes
+
+- External APIs (PubMed, ClinicalTrials.gov) blocked via proxy (403); sourced from web search + GlobeNewswire/BioSpace press release
+- 69 unique hypotheses now tracked (h001-h072, gaps at h006-h008)
+- Site built cleanly; link check passed
+
+---
+
 ## 2026-07-12 — Run #43
 
 **Branch:** auto/improve-20260629-180352 (existing rolling PR #153, rebased onto main)
