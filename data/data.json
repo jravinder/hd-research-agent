@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-12T09:52:25.073373",
+  "last_updated": "2026-07-13T11:02:37.868935",
   "papers": [
     {
       "pmid": "42413168",
@@ -48,6 +48,23 @@
       ],
       "hd_relevance_score": 24,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42411471/"
+    },
+    {
+      "pmid": "42436982",
+      "title": "Development of an in vivo, screenable, split-luciferase based model of huntingtin multimerization.",
+      "abstract": "Huntington's disease is a neurodegenerative disorder caused by a polyglutamine (polyQ) expansion in exon one of the gene that encodes for the protein huntingtin (HTT). PolyQ expansion drives HTT aggregation into multimeric species that range from soluble oligomers to fibrillar, insoluble inclusion bodies. Cellular mechanisms facilitating HTT aggregation are incompletely understood, hindering efforts to develop strategies that prevent inclusion body formation or promote clearance of misfolded pro",
+      "journal": "iScience",
+      "pub_date": "2026 Jul",
+      "authors": "Thomas MG, Levy SA, Jenkins MH",
+      "keywords": [
+        "Drosophila",
+        "Huntington\u2019s disease",
+        "huntingtin",
+        "polyglutamine",
+        "split-luciferase"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42436982/"
     },
     {
       "pmid": "42435587",
@@ -306,17 +323,6 @@
       ],
       "hd_relevance_score": 18,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42265016/"
-    },
-    {
-      "pmid": "42348656",
-      "title": "Childhood to Adult Neurodevelopment in Gene-Expanded Huntington's Disease (ChANGE-HD): A prospective longitudinal neurodevelopmental study of Huntington's disease.",
-      "abstract": "Although adult Huntington's disease (HD) studies have significantly advanced our understanding of the course of degeneration, they may underrepresent critical neurodevelopmental aspects of the disease. Significant gaps remain in understanding how mutant huntingtin affects early neurodevelopment, its long-term impact, as well as potential implications for treatment outcomes. The Childhood to Adult Neurodevelopment in Gene-Expanded Huntington's Disease (ChANGE-HD; NCT01951588) study aims to evalua",
-      "journal": "PloS one",
-      "pub_date": "2026",
-      "authors": "Neema M, Halabi N, Freedberg MV",
-      "keywords": [],
-      "hd_relevance_score": 18,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42348656/"
     }
   ],
   "trials": [
