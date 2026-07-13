@@ -2331,3 +2331,36 @@ All h001-h070 confirmed present (68 entries total with gaps at h006-h008). No st
 - Tracker combined from local h001-h021 base + h022-h070 from PR branch diff + new h071.
 - PR #153 continues rolling. Issue #29 updated with this run.
 - Cell replacement is an orthogonal mechanism to all existing small-molecule and ASO approaches in the tracker.
+
+---
+
+## 2026-07-13 12:00 UTC — Run #46
+
+**Branch:** auto/improve-20260629-180352 (existing rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h074 added (PKC-α/β1 inhibitors — GO6976 / Enzastaurin)
+
+### Source signal
+
+bioRxiv preprint (September 2025, Jiang et al., doi: 2025.09.18.677178): kinase inhibitor library screen in human HD iPSC-derived striatal precursor neurons identified PKC-α/β1 inhibition as neuroprotective. Found via WebSearch since PubMed API was blocked by proxy.
+
+### What was added
+
+- **h074**: PKC-α/β1 inhibitors (GO6976 / Enzastaurin) [score: 72/100, status: preclinical]
+  - Target: PKC-α / PKC-β1 / huntingtin-kinase interaction / striatal neuroprotection
+  - Mechanism: PKC-α and PKC-β1 phosphorylation is elevated in HD cells and brain tissue; both interact and colocalize with huntingtin protein; overexpression is toxic, knockdown protective; GO6976 confirmed neuroprotective in dose-dependent screen; Enzastaurin (CNS-penetrant PKCβ inhibitor with Phase 2/3 data in glioblastoma) is the repurposing candidate
+  - Distinct from all 73 preceding hypotheses: first entry targeting the PKC-α/β1 kinase-huntingtin interaction axis
+  - Source: BIORXIV-2025.09.18.677178-JIANG-PKC-HD-IPSC-SCREEN
+
+### Already tracked (verified not duplicated)
+
+All h001-h073 confirmed present (71 entries total with gaps at h006-h008). No PKC-α/β1 or protein kinase C hypothesis previously tracked. MXRA8 kinase inhibitors (h018) are different — phosphoproteomics-derived, autophagy pathway, not PKC isoforms. h052 (CDK4/6 inhibitors) and h059 (MDM2 inhibitors) are cell-cycle kinase axes, not PKC.
+
+### Notes
+
+- External APIs (PubMed, ClinicalTrials.gov) blocked via proxy. Used WebSearch tool instead.
+- data.json was last updated 2026-07-12 (within 30h, acceptable).
+- Rebase onto origin/main succeeded cleanly (index.html conflict resolved via --theirs + regeneration).
+- 71 total hypotheses now tracked (h001-h074, gaps at h006-h008).
+- h074 score of 72 is below top-6 threshold for dashboard display cards; appears in full tracker JSON.
+- index.html regenerated with build_site.py --no-deploy.

@@ -1858,8 +1858,33 @@
         "No HD clinical trial; earliest feasible FIH timeline is 2028-2030 pending probe-to-lead development",
         "Selectivity challenge: inhibiting MLH3 nick-endonuclease without affecting MLH1-PMS2 (MutL\u03b1) canonical MMR function requires careful structure-guided design"
       ]
+    },
+    {
+      "id": "h074",
+      "drug": "PKC-\u03b1/\u03b21 inhibitors (GO6976 / Enzastaurin)",
+      "target": "PKC-\u03b1 / PKC-\u03b21 protein kinase C / huntingtin-PKC interaction / striatal neuroprotection",
+      "rationale": "A kinase inhibitor library screen in human HD iPSC-derived striatal precursor neurons \u2014 the most disease-relevant human cellular model \u2014 identified selective PKC-\u03b1/\u03b21 inhibition as neuroprotective (Jiang et al., bioRxiv Sep 2025). PKC-\u03b1 and PKC-\u03b21 phosphorylation is elevated in HD cells and HD brain tissue; overexpression of either isoform alone is toxic to HD neurons; knockdown of PKC-\u03b1 or PKC-\u03b21 is protective; and both PKC isoforms physically interact and colocalize with huntingtin protein. The lead screen hit GO6976 (a staurosporine analog selective for PKC-\u03b1 IC50 ~2.3 nM, PKC-\u03b21 IC50 ~6.2 nM) confirmed neuroprotective efficacy dose-dependently. For clinical translation, Enzastaurin (LY317615, Eli Lilly) \u2014 a PKC\u03b2-selective inhibitor that reached Phase 2/3 trials for glioblastoma and DLBCL \u2014 provides a drug-like, CNS-penetrant repurposing candidate with an established human safety profile. This target is mechanistically distinct from all 73 preceding hypotheses: no existing tracker entry addresses the PKC-\u03b1/\u03b21 kinase-huntingtin interaction axis. This fills a gap between upstream mHTT production (ASO/PROTAC approaches) and downstream proteostasis/mitochondrial rescue \u2014 targeting the aberrant kinase signaling at the HTT protein interaction interface.",
+      "scores": [72],
+      "dates": ["2026-07-13T12:00:00.000000"],
+      "status": "preclinical",
+      "evidence_for": [
+        "bioRxiv 2025.09.18.677178 (Jiang et al.): kinase inhibitor library screen in human HD iPSC-derived striatal neurons \u2014 neuroprotective effect of PKC-\u03b1/\u03b21 inhibition confirmed in dose-dependent manner",
+        "PKC-\u03b1 and PKC-\u03b21 phosphorylation elevated in HD cells and HD brain tissue (biochemical validation of the target in disease-relevant material)",
+        "Overexpression of PKC-\u03b1 or PKC-\u03b21 is toxic to HD neurons; siRNA knockdown of either isoform is protective \u2014 genetic validation of target essentiality",
+        "Both PKC-\u03b1 and PKC-\u03b21 physically interact and colocalize with huntingtin protein \u2014 direct mechanistic connection between kinase and the HD-causing protein",
+        "Enzastaurin (LY317615): CNS-penetrant PKC\u03b2 inhibitor with Phase 2/3 clinical data in glioblastoma and DLBCL; established safety profile; brain-penetrant; repurposing path exists",
+        "PKC-\u03b1/\u03b21 is mechanistically orthogonal to all 73 preceding tracker hypotheses \u2014 fills the HTT-kinase-interaction gap"
+      ],
+      "evidence_against": [
+        "GO6976 is a tool compound; significant medicinal chemistry needed to develop drug candidates with drug-like properties, selectivity, and CNS penetrance",
+        "PKC family comprises 12+ isoforms (cPKC, nPKC, aPKC) with broad cellular roles; isoform-selective inhibition of \u03b1/\u03b21 over \u03b4, \u03b5, \u03b8, \u03b6 is essential to avoid toxicity",
+        "Data is currently at iPSC screen stage only \u2014 no HD animal model confirmation published yet; validation in HD mice/rats required before IND",
+        "Enzastaurin's clinical program was in oncology (DLBCL, glioblastoma); HD dosing/duration requirements may differ substantially",
+        "HD-specific PKC-\u03b1/\u03b21 activation mechanism (why these isoforms are preferentially activated by mHTT) not yet elucidated \u2014 target biology is early"
+      ],
+      "source": "BIORXIV-2025.09.18.677178-JIANG-PKC-HD-IPSC-SCREEN"
     }
   ],
-  "last_run": "2026-07-13T00:05:47.000000",
-  "total_refinements": 45
+  "last_run": "2026-07-13T12:00:00.000000",
+  "total_refinements": 46
 }
