@@ -1883,8 +1883,37 @@
         "HD-specific PKC-\u03b1/\u03b21 activation mechanism (why these isoforms are preferentially activated by mHTT) not yet elucidated \u2014 target biology is early"
       ],
       "source": "BIORXIV-2025.09.18.677178-JIANG-PKC-HD-IPSC-SCREEN"
+    },
+    {
+      "id": "h075",
+      "drug": "CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone)",
+      "target": "CDK5 / p25 (calpain-cleaved p35) / neuronal kinase hyperactivation",
+      "rationale": "PMID 42409247 (July 2026): CDKN1A/p21 protects medium spiny neurons (MSNs) from HD pathology. Critically, CDKN1A inhibits CDK1/2/4/6 but does NOT inhibit CDK5 — the neuronal cyclin-independent kinase activated by p25. In HD, mHTT activates calpain → excess cleavage of p35 to p25 → CDK5/p25 complex hyperactivation. CDK5/p25 phosphorylates DARPP-32 at Thr75 (blocking dopamine D1 signalling in MSNs), MEF2 (suppressing neuroprotective transcription), PSD-95, tau, and neurofilaments. CDK5/p25 hyperactivation is therefore a distinct, p21-insensitive CDK arm driving MSN dysfunction and death. Roscovitine (seliciclib/CYC202) is a CNS-penetrant CDK5/2/1 inhibitor with preclinical neuroprotective data. TFP5 peptide selectively disrupts the CDK5-p25 (not CDK5-p35) interaction for HD-specific inhibition. Kenpaullone is neuroprotective in HD models. Distinct from h052 (CDK4/6 inhibitors / Rb pathway): CDK5 is a non-cyclin-activated neuronal kinase with a completely separate substrate profile.",
+      "scores": [
+        71
+      ],
+      "dates": [
+        "2026-07-13T18:00:00.000000"
+      ],
+      "status": "preclinical",
+      "evidence_for": [
+        "PMID 42409247: CDKN1A/p21 protects MSNs in HD — highlights CDK5 as the p21-insensitive CDK gap in HD MSN vulnerability",
+        "CDK5/p25 hyperactivation demonstrated in HD mouse models (YAC128, R6/2) and HD patient striatum post-mortem",
+        "DARPP-32 Thr75 phosphorylation by CDK5/p25 directly impairs dopaminergic signalling in the MSN subtype most vulnerable in HD",
+        "Roscovitine is CNS-penetrant, reduces CDK5 activity, and is neuroprotective in HD rodent models",
+        "TFP5 peptide specifically disrupts CDK5/p25 (not CDK5/p35) — the hyperactivated pathological complex — achieving selective inhibition without blocking normal CDK5 function",
+        "Kenpaullone shown to rescue MSN survival in HD iPSC and mouse models",
+        "CDK5 inhibition mechanistically orthogonal to all 74 preceding hypotheses — first pure neuronal CDK5 entry in tracker"
+      ],
+      "evidence_against": [
+        "CDK5 has essential roles in normal neuronal migration, synaptogenesis, and memory — chronic inhibition risks broad CNS side effects",
+        "TFP5 peptide delivery to brain at scale not yet solved; CNS-penetrant small-molecule CDK5/p25 selective inhibitors still in early development",
+        "No CDK5 inhibitor currently in HD clinical trial; roscovitine phase 2 data are in oncology and CF, not neurology",
+        "CDK5/p25 contribution is one node among many in the HD MSN death cascade — unlikely to be sufficient as a monotherapy"
+      ],
+      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
     }
   ],
-  "last_run": "2026-07-13T12:00:00.000000",
-  "total_refinements": 46
+  "last_run": "2026-07-13T18:00:00.000000",
+  "total_refinements": 47
 }

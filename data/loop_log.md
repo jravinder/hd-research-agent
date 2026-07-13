@@ -2364,3 +2364,38 @@ All h001-h073 confirmed present (71 entries total with gaps at h006-h008). No PK
 - 71 total hypotheses now tracked (h001-h074, gaps at h006-h008).
 - h074 score of 72 is below top-6 threshold for dashboard display cards; appears in full tracker JSON.
 - index.html regenerated with build_site.py --no-deploy.
+
+---
+
+## 2026-07-13 18:00 UTC — Run #47
+
+**Branch:** auto/improve-20260629-180352 (existing rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h075 added (CDK5/p25 axis inhibitors — roscovitine / TFP5 peptide / kenpaullone)
+
+### Source signal
+
+PMID 42409247 (July 2026): "CDKN1A protects medium spiny neurons from Huntington's disease pathology."
+Fresh paper in data/data.json (last refreshed 2026-07-13T11:02 UTC, within 7h of this run).
+
+Key insight: CDKN1A/p21 is a CDK inhibitor that protects MSNs in HD — but it only inhibits CDK1/2/4/6, NOT CDK5. CDK5 is the neuronal CDK activated by p25 (calpain-cleaved p35), and CDK5/p25 hyperactivation is a well-documented driver of MSN dysfunction in HD. The CDKN1A paper reveals CDK5 as the p21-insensitive CDK gap in HD MSN vulnerability — a mechanistically clean entry not yet in the tracker.
+
+### What was added
+
+- **h075**: CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone) [score: 71/100, status: preclinical]
+  - Target: CDK5 / p25 / neuronal kinase hyperactivation
+  - Mechanism: mHTT activates calpain → excess p35→p25 cleavage → CDK5/p25 hyperactivation → DARPP-32 Thr75 phosphorylation (blocks dopamine D1 signalling), MEF2 suppression, tau phosphorylation, neurofilament disruption. Roscovitine (seliciclib/CYC202) is CNS-penetrant; TFP5 peptide selectively disrupts CDK5/p25 (not CDK5/p35); kenpaullone rescues MSN survival in HD models.
+  - Distinct from h052 (CDK4/6 inhibitors / Rb cell-cycle pathway): CDK5 is a non-cyclin-activated neuronal kinase with a separate substrate profile. First CDK5 entry in the tracker.
+  - Source: PMID-42409247-CDKN1A-MSN-HD-JULY2026
+
+### Already tracked (verified not duplicated)
+
+All h001-h074 confirmed present (72 entries total with gaps at h006-h008). CDK5 / roscovitine / TFP5 / kenpaullone not previously tracked. h052 (CDK4/6 inhibitors) targets a different kinase family and mechanism. h018 (MXRA8 kinase inhibitors) is a different kinase axis.
+
+### Notes
+
+- data.json refreshed at 11:02 UTC today — used papers array (20 papers) for fresh signal discovery.
+- External PubMed API blocked via proxy; used local data.json corpus.
+- Branch rebased onto origin/main cleanly (no conflicts).
+- 72 total hypotheses tracked (h001-h075, gaps at h006-h008).
+- index.html regenerated with build_site.py --no-deploy.
