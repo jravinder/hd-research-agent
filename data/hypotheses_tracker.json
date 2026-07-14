@@ -2003,8 +2003,35 @@
         "BDNF restoration via LSD1 inhibition may partially overlap with h037 (BDNF transcriptional de-repression) and h064 (HDAC1/2 inhibition partially disrupts CoREST) \u2014 additive but not fully orthogonal"
       ],
       "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
+    },
+    {
+      "id": "h079",
+      "drug": "Neuroprotective flavonoids (quercetin / luteolin) as CDKN1A/p21 MSN protectors",
+      "target": "CDKN1A (p21) / non-canonical neuronal survival / striatal MSN neuroprotection",
+      "rationale": "PMID 42409247 establishes that CDKN1A (p21) has a non-canonical, cell-cycle-independent neuroprotective function specifically in medium spiny neurons (MSNs) \u2014 the striatal neurons most vulnerable to mHTT toxicity. CDKN1A loss accelerates MSN death under mHTT challenge; CDKN1A upregulation is protective. Quercetin and luteolin are flavonoids with established CDKN1A/p21 transcriptional activation activity via Sp1 (p53-independent pathway), CNS penetrance, and strong safety records. Unlike CDK4/6 inhibitors (h052, downstream CDK blocking) or MDM2 inhibitors (h059, p53-mediated indirect p21 induction), this approach directly activates CDKN1A as a survival factor in post-mitotic neurons.",
+      "scores": [
+        71
+      ],
+      "dates": [
+        "2026-07-14T18:05:39.130467"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42409247: CDKN1A/p21 directly protects MSNs from HD pathology \u2014 loss accelerates degeneration, gain is protective",
+        "Quercetin and luteolin activate CDKN1A promoter via Sp1 transcription factor (p53-independent) in post-mitotic cells",
+        "Both flavonoids are CNS-penetrant, orally bioavailable, and in human use with excellent safety profiles",
+        "Luteolin already under investigation in neurodegeneration (AD/PD models); HD-specific application is novel",
+        "Complementary to existing pipeline: does not overlap with CDK4/6 inhibitors (h052) or MDM2 inhibitors (h059)"
+      ],
+      "evidence_against": [
+        "Quercetin/luteolin have notoriously low oral bioavailability \u2014 CNS levels from oral dosing may be insufficient",
+        "CDKN1A paper establishes mechanism in MSNs but does not test flavonoids as the activating drug",
+        "Risk: p21 induction in mHTT-stressed neurons could trigger apoptotic signaling rather than survival",
+        "Flavonoid mechanisms are pleiotropic \u2014 specific CDKN1A contribution vs. other effects would need dissection"
+      ],
+      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
     }
   ],
-  "last_run": "2026-07-14T06:00:00.000000",
-  "total_refinements": 49
+  "last_run": "2026-07-14T18:05:39.130506",
+  "total_refinements": 50
 }

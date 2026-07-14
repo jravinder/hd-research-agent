@@ -2503,3 +2503,36 @@ All h001-h075 confirmed present (73 entries total with gaps at h006-h008). CP2 /
 - 73 total hypotheses tracked (h001-h076, gaps at h006-h008).
 - h076 score of 66 is below the top-display threshold for the dashboard; appears in full tracker JSON.
 - index.html regenerated with build_site.py --no-deploy; link check passes.
+
+---
+
+## 2026-07-14 — Run #51
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h079 added (CDKN1A/p21 neuroprotective flavonoids for MSN protection)
+
+### Source signal
+
+PMID 42409247 (July 2026): "CDKN1A protects medium spiny neurons from Huntington's disease pathology."
+- CDKN1A (p21) has a non-canonical, cell-cycle-independent neuroprotective function specifically in MSNs (the striatal neurons most vulnerable to mHTT toxicity).
+- CDKN1A loss accelerates MSN degeneration under mHTT challenge; CDKN1A upregulation is protective.
+- Drug angle: quercetin and luteolin (flavonoids) activate CDKN1A transcription via Sp1 (p53-independent), are CNS-penetrant, and have strong safety records.
+- Distinct from h052 (CDK4/6 inhibitors, downstream CDK blocking), h059 (MDM2 inhibitors, p53→p21), and h075 (CDK5/p25, CDK5-specific).
+
+### What was done
+- Added **h079** (Quercetin/luteolin as CDKN1A/p21 MSN protectors) to data/hypotheses_tracker.json [score: 71]
+- Regenerated index.html via build_site.py --no-deploy
+- Rebased branch onto origin/main (already current)
+- Total hypotheses: 76
+
+### Already tracked (verified not duplicated)
+
+All h001-h078 confirmed. Quercetin, luteolin, CDKN1A/p21, flavonoids not previously tracked.
+CDKN1A paper (PMID 42409247) cited in h075 source but only as supporting CDK5 role; CDKN1A as primary neuroprotective mechanism and flavonoid activators are new here.
+
+### Notes
+
+- data.json last updated 2026-07-14T10:02 UTC (fresh, within run window).
+- External APIs accessible through fresh data.json (20 papers, 30 trials, fetched today).
+- 76 total hypotheses tracked (h001-h079, gaps at h006-h008).
