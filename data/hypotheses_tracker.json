@@ -1945,8 +1945,37 @@
         "Overlap concern: the mitohormesis pathway is partially addressed by exercise recommendations already in HD care"
       ],
       "source": "DOI-10.64898-2026.05.19.726440-CP2-MITOHORMESIS-COMPLEX-I"
+    },
+    {
+      "id": "h077",
+      "drug": "ZDHHC17 (HIP14) activators / neuronal palmitoylation restorers",
+      "target": "ZDHHC17 / HIP14 protein S-acyltransferase / huntingtin palmitoylation / neuronal substrate palmitoylome (SNAP25, PSD-95, SYT1)",
+      "rationale": "ZDHHC17 (Huntingtin Interacting Protein 14 / HIP14) is the palmitoyl acyltransferase (PAT) named for its physical interaction with huntingtin (HTT). It catalyzes S-acylation (palmitoylation) of HTT at Cys214 and of dozens of critical neuronal substrates including SNAP25, PSD-95, CDKL5, and SYT1. In HD, the polyQ expansion in mHTT progressively reduces its interaction with ZDHHC17 in a CAG-length-dependent manner, collaterally reducing ZDHHC17 activity across its entire substrate palmitoylome. ZDHHC17 hypomorphic mice develop striatal neurodegeneration with HD-like neuropathology; ZDHHC17 overexpression in YAC128 HD mice is neuroprotective. Preprint 10.64898/2026.04.20.719575 (2026) characterizes ZDHHC13 and ZDHHC17 molecular palmitoylation mechanisms: ZDHHC17 carries a highly conserved DHHC active site (primary HTT PAT), while ZDHHC13 has a non-canonical DQHC motif. This structural resolution enables rational drug design against ZDHHC17. The palmitoylation axis is mechanistically distinct from all h001–h076: no prior hypothesis targets the S-acylation/palmitoylation enzymatic machinery. Approach: (1) allosteric ZDHHC17 activators boosting catalytic throughput; (2) molecular glues restoring the mHTT–ZDHHC17 binding interface; (3) AAV-ZDHHC17 gene supplementation for advanced HD.",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-07-14T06:00:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "ZDHHC17 (HIP14) hypomorphic mice develop progressive striatal neurodegeneration and HD-like neuropathology — establishes ZDHHC17 loss-of-function as a direct HD contributor",
+        "ZDHHC17 overexpression in YAC128 HD mouse model is neuroprotective (Sutton et al. J Neurosci 2013) — direct proof that restoring palmitoylation rescues HD pathology",
+        "mHTT polyQ expansion reduces ZDHHC17 binding in a CAG-length-dependent manner, explaining progressive palmitoylation deficiency as disease advances",
+        "Preprint 10.64898/2026.04.20.719575 (2026): ZDHHC17 carries a conserved canonical DHHC active site — provides structural basis for selective activator drug design",
+        "ZDHHC17 substrate palmitoylome includes SNAP25, PSD-95, SYT1, CDKL5 — all critical for striatal synaptic function; collateral palmitoylation loss mechanistically explains HD synaptic dysfunction independently of mHTT toxicity",
+        "S-acylation is the only lipid modification not yet targeted by any of h001–h076 — fills a genuine mechanism gap in the tracker"
+      ],
+      "evidence_against": [
+        "No ZDHHC17-selective pharmacological activators currently exist — the target is validated but without clinical-stage compounds",
+        "ZDHHC17 palmitoylome breadth (hundreds of substrates) creates off-target risk if systemic ZDHHC17 is activated non-selectively",
+        "Therapeutic direction is not fully settled: gain-of-palmitoylation for all substrates may not be uniformly beneficial if some substrate over-palmitoylation is detrimental",
+        "Palmitoylation rescue alone likely insufficient without mHTT lowering — addresses a downstream consequence, not the upstream cause",
+        "AAV-ZDHHC17 gene delivery inherits all CNS gene therapy challenges (delivery, immunogenicity, tropism) shared with h028, h033, and h034"
+      ],
+      "source": "BIORXIV-10.64898-2026.04.20.719575-ZDHHC13-ZDHHC17-HD-PALMITOYLATION-2026"
     }
   ],
-  "last_run": "2026-07-14T00:07:27.000000",
-  "total_refinements": 48
+  "last_run": "2026-07-14T06:00:00.000000",
+  "total_refinements": 49
 }

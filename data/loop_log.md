@@ -1,6 +1,41 @@
 
 ---
 
+## 2026-07-14 — Run #49
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h077 added (ZDHHC17/HIP14 palmitoylation restorers)
+
+### Source signal
+
+Preprint 10.64898/2026.04.20.719575 (2026): "ZDHHC13 is a likely pseudoenzyme protein S-acyltransferase that functions via a non-canonical mechanism." ZDHHC13 and ZDHHC17 both S-acylate huntingtin (HTT); ZDHHC17 carries a conserved canonical DHHC active site and is the primary HTT palmitoylating enzyme. In HD, the polyQ expansion in mHTT reduces its interaction with ZDHHC17 in a CAG-length-dependent manner, collaterally depleting palmitoylation of critical neuronal substrates (SNAP25, PSD-95, SYT1, CDKL5). ZDHHC17 loss-of-function in mice causes HD-like striatal neurodegeneration; ZDHHC17 overexpression rescues YAC128 HD models.
+
+### What was added
+
+- **h077**: ZDHHC17 (HIP14) activators / neuronal palmitoylation restorers [score: 62/100, status: exploring]
+  - Target: ZDHHC17 protein S-acyltransferase / huntingtin palmitoylation / neuronal palmitoylome (SNAP25, PSD-95, SYT1)
+  - Mechanism: mHTT sequesters ZDHHC17 from its substrate palmitoylome → collateral palmitoylation deficiency of synaptic proteins → striatal dysfunction. Restoring ZDHHC17 activity addresses the palmitoylation gap.
+  - Drug candidates: allosteric ZDHHC17 activators (no clinical compounds yet); molecular glues restoring ZDHHC17-mHTT interface; AAV-ZDHHC17 gene supplementation
+  - Score 62 reflects: validated HD target with rescue data in mouse models (Sutton 2013), but no clinical-stage compounds and broad substrate pleiotropy concern
+  - Source: BIORXIV-10.64898-2026.04.20.719575-ZDHHC13-ZDHHC17-HD-PALMITOYLATION-2026
+
+### Already tracked (verified not duplicated)
+
+- h011 (lipid modulators): membrane lipid composition broadly — not palmitoylation enzymes
+- h012 (CYP46A1/efavirenz): cholesterol catabolism — not S-acylation
+- h064 (HDAC inhibitors): H3K27ac histone acetylation — not protein palmitoylation
+- No prior hypothesis in h001–h076 targets the S-acylation/palmitoylation machinery
+
+### Notes
+
+- External APIs still blocked via proxy (403); signal identified from preprints.json (ingested data)
+- Runs #46 (h074 PKC-α/β1), #47 (h075 CDK5/p25), #48 (h076 CP2) occurred without loop_log updates — those are reflected in the tracker/commits but not in prior log entries
+- 74 unique hypotheses now tracked (h001–h077, with h006–h008 as legacy gaps)
+- Site built cleanly (python3 src/build_site.py --no-deploy); link check passed
+
+---
+
 ## 2026-07-13 — Run #45
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
