@@ -1,6 +1,42 @@
 
 ---
 
+## 2026-07-14 — Run #50
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h078 added (LSD1/KDM1A inhibitors — REST/CoREST de-repression)
+
+### Source signal
+
+Zuccato et al., Science 2003 (PMID 14563922): mHTT sequesters the REST/NRSF (RE1 Silencing Transcription Factor) co-repressor complex away from BDNF and neuronal gene promoters in HD striatal neurons — the most replicated transcriptional deregulation mechanism in HD. LSD1 (KDM1A, lysine demethylase 1) is the H3K4me1/me2 demethylase catalytic subunit of the CoREST complex; its inhibition specifically de-represses BDNF and other REST target genes. Clinical-stage LSD1 inhibitors (iadademstat/ORY-1001, pulrodemstat/CC-90011) from oncology provide a ready repurposing pipeline.
+
+### What was added
+
+- **h078**: LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) — REST/CoREST de-repression [score: 65/100, status: exploring]
+  - Target: LSD1 (KDM1A) histone H3K4 demethylase — catalytic subunit of the REST/CoREST co-repressor complex that silences BDNF and striatal neuroprotective gene programs in HD neurons
+  - Mechanism: mHTT sequesters the REST/CoREST complex from neuronal gene promoters → LSD1-mediated H3K4 demethylation establishes repressive chromatin → transcriptional silencing of BDNF, c-Fos, NSE. LSD1 inhibitors relieve this epigenetic repression specifically at REST target sites.
+  - Drug candidates: iadademstat (ORY-1001, Phase 2 AML/MDS), pulrodemstat (CC-90011, Phase 1/2 oncology), tranylcypromine (MAO inhibitor with off-target LSD1 activity), GSK2879552 (Phase 1 AML)
+  - Score 65 reflects: foundational HD mechanism (Science 2003), clinical LSD1 inhibitors available, CNS penetration of current compounds not well-established, no HD-specific trial yet
+  - Mechanistic distinction: h037 (Smarca4/BAF chromatin opening → BDNF transcription from the activation side), h064 (HDAC1/2 inhibitors for CDKN1A/p21 — HDAC subunits of CoREST but different substrate/endpoint), h070 (CBP/CREBBP H3K27ac writer — adds activation mark rather than removing repression mark)
+  - Source: PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003
+
+### Already tracked (verified not duplicated)
+
+- h037 (BDNF-TrkB/Smarca4-BAF): BDNF transcriptional activation via chromatin opening (SWI/SNF complex) and receptor agonism (TrkB) — activation side, not repressor removal
+- h064 (HDAC inhibitors): H3K27ac for CDKN1A/p21 in MSN neuroprotection — HDAC1/2 partially overlaps CoREST but target is different (CDKN1A vs BDNF)
+- h070 (CBP/CREBBP activators): H3K27ac writer, not H3K4me demethylase; no REST/NRSF mechanism involved
+- No prior hypothesis in h001–h077 targets LSD1, KDM1A, REST, or NRSF
+
+### Notes
+
+- External APIs still blocked (403 proxy); signal identified from established HD mechanistic literature (Zuccato 2003 Science, PMID 14563922 — foundational, no API access needed)
+- 75 unique hypotheses now tracked (h001–h078, with h006–h008 as legacy gaps)
+- index.html regenerated; site link check passed (python3 src/build_site.py --no-deploy)
+- Branch rebased cleanly onto origin/main (17 commits; -X theirs for index.html conflicts; regenerated at end)
+
+---
+
 ## 2026-07-14 — Run #49
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
