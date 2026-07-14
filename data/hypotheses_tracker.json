@@ -1950,7 +1950,7 @@
       "id": "h077",
       "drug": "ZDHHC17 (HIP14) activators / neuronal palmitoylation restorers",
       "target": "ZDHHC17 / HIP14 protein S-acyltransferase / huntingtin palmitoylation / neuronal substrate palmitoylome (SNAP25, PSD-95, SYT1)",
-      "rationale": "ZDHHC17 (Huntingtin Interacting Protein 14 / HIP14) is the palmitoyl acyltransferase (PAT) named for its physical interaction with huntingtin (HTT). It catalyzes S-acylation (palmitoylation) of HTT at Cys214 and of dozens of critical neuronal substrates including SNAP25, PSD-95, CDKL5, and SYT1. In HD, the polyQ expansion in mHTT progressively reduces its interaction with ZDHHC17 in a CAG-length-dependent manner, collaterally reducing ZDHHC17 activity across its entire substrate palmitoylome. ZDHHC17 hypomorphic mice develop striatal neurodegeneration with HD-like neuropathology; ZDHHC17 overexpression in YAC128 HD mice is neuroprotective. Preprint 10.64898/2026.04.20.719575 (2026) characterizes ZDHHC13 and ZDHHC17 molecular palmitoylation mechanisms: ZDHHC17 carries a highly conserved DHHC active site (primary HTT PAT), while ZDHHC13 has a non-canonical DQHC motif. This structural resolution enables rational drug design against ZDHHC17. The palmitoylation axis is mechanistically distinct from all h001–h076: no prior hypothesis targets the S-acylation/palmitoylation enzymatic machinery. Approach: (1) allosteric ZDHHC17 activators boosting catalytic throughput; (2) molecular glues restoring the mHTT–ZDHHC17 binding interface; (3) AAV-ZDHHC17 gene supplementation for advanced HD.",
+      "rationale": "ZDHHC17 (Huntingtin Interacting Protein 14 / HIP14) is the palmitoyl acyltransferase (PAT) named for its physical interaction with huntingtin (HTT). It catalyzes S-acylation (palmitoylation) of HTT at Cys214 and of dozens of critical neuronal substrates including SNAP25, PSD-95, CDKL5, and SYT1. In HD, the polyQ expansion in mHTT progressively reduces its interaction with ZDHHC17 in a CAG-length-dependent manner, collaterally reducing ZDHHC17 activity across its entire substrate palmitoylome. ZDHHC17 hypomorphic mice develop striatal neurodegeneration with HD-like neuropathology; ZDHHC17 overexpression in YAC128 HD mice is neuroprotective. Preprint 10.64898/2026.04.20.719575 (2026) characterizes ZDHHC13 and ZDHHC17 molecular palmitoylation mechanisms: ZDHHC17 carries a highly conserved DHHC active site (primary HTT PAT), while ZDHHC13 has a non-canonical DQHC motif. This structural resolution enables rational drug design against ZDHHC17. The palmitoylation axis is mechanistically distinct from all h001\u2013h076: no prior hypothesis targets the S-acylation/palmitoylation enzymatic machinery. Approach: (1) allosteric ZDHHC17 activators boosting catalytic throughput; (2) molecular glues restoring the mHTT\u2013ZDHHC17 binding interface; (3) AAV-ZDHHC17 gene supplementation for advanced HD.",
       "scores": [
         62
       ],
@@ -1959,21 +1959,50 @@
       ],
       "status": "exploring",
       "evidence_for": [
-        "ZDHHC17 (HIP14) hypomorphic mice develop progressive striatal neurodegeneration and HD-like neuropathology — establishes ZDHHC17 loss-of-function as a direct HD contributor",
-        "ZDHHC17 overexpression in YAC128 HD mouse model is neuroprotective (Sutton et al. J Neurosci 2013) — direct proof that restoring palmitoylation rescues HD pathology",
+        "ZDHHC17 (HIP14) hypomorphic mice develop progressive striatal neurodegeneration and HD-like neuropathology \u2014 establishes ZDHHC17 loss-of-function as a direct HD contributor",
+        "ZDHHC17 overexpression in YAC128 HD mouse model is neuroprotective (Sutton et al. J Neurosci 2013) \u2014 direct proof that restoring palmitoylation rescues HD pathology",
         "mHTT polyQ expansion reduces ZDHHC17 binding in a CAG-length-dependent manner, explaining progressive palmitoylation deficiency as disease advances",
-        "Preprint 10.64898/2026.04.20.719575 (2026): ZDHHC17 carries a conserved canonical DHHC active site — provides structural basis for selective activator drug design",
-        "ZDHHC17 substrate palmitoylome includes SNAP25, PSD-95, SYT1, CDKL5 — all critical for striatal synaptic function; collateral palmitoylation loss mechanistically explains HD synaptic dysfunction independently of mHTT toxicity",
-        "S-acylation is the only lipid modification not yet targeted by any of h001–h076 — fills a genuine mechanism gap in the tracker"
+        "Preprint 10.64898/2026.04.20.719575 (2026): ZDHHC17 carries a conserved canonical DHHC active site \u2014 provides structural basis for selective activator drug design",
+        "ZDHHC17 substrate palmitoylome includes SNAP25, PSD-95, SYT1, CDKL5 \u2014 all critical for striatal synaptic function; collateral palmitoylation loss mechanistically explains HD synaptic dysfunction independently of mHTT toxicity",
+        "S-acylation is the only lipid modification not yet targeted by any of h001\u2013h076 \u2014 fills a genuine mechanism gap in the tracker"
       ],
       "evidence_against": [
-        "No ZDHHC17-selective pharmacological activators currently exist — the target is validated but without clinical-stage compounds",
+        "No ZDHHC17-selective pharmacological activators currently exist \u2014 the target is validated but without clinical-stage compounds",
         "ZDHHC17 palmitoylome breadth (hundreds of substrates) creates off-target risk if systemic ZDHHC17 is activated non-selectively",
         "Therapeutic direction is not fully settled: gain-of-palmitoylation for all substrates may not be uniformly beneficial if some substrate over-palmitoylation is detrimental",
-        "Palmitoylation rescue alone likely insufficient without mHTT lowering — addresses a downstream consequence, not the upstream cause",
+        "Palmitoylation rescue alone likely insufficient without mHTT lowering \u2014 addresses a downstream consequence, not the upstream cause",
         "AAV-ZDHHC17 gene delivery inherits all CNS gene therapy challenges (delivery, immunogenicity, tropism) shared with h028, h033, and h034"
       ],
       "source": "BIORXIV-10.64898-2026.04.20.719575-ZDHHC13-ZDHHC17-HD-PALMITOYLATION-2026"
+    },
+    {
+      "id": "h078",
+      "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) \u2014 REST/CoREST de-repression",
+      "target": "LSD1 (KDM1A) histone H3K4 demethylase / REST (RE1 Silencing Transcription Factor) / CoREST co-repressor complex / BDNF and striatal neuroprotective gene programs",
+      "rationale": "mHTT sequesters the REST/NRSF (RE1 Silencing Transcription Factor) co-repressor complex away from neuronal gene promoters in HD striatal neurons (Zuccato et al., Science 2003, PMID 14563922). Under normal conditions, REST/CoREST is excluded from mature neurons; in HD, the REST complex accumulates at BDNF, c-Fos, NSE, and other neuroprotective gene promoters, driving their transcriptional silencing. LSD1 (KDM1A, lysine demethylase 1) is the chromatin-modifying enzymatic subunit of the CoREST complex: it demethylates H3K4me1/me2 at REST target gene promoters, establishing and maintaining a repressive histone state. LSD1 inhibitors prevent this epigenetic silencing, de-repressing BDNF and other striatal neuroprotective programs. Clinical-stage LSD1 inhibitors include iadademstat (ORY-1001, Phase 2 AML/MDS) and pulrodemstat (CC-90011, Phase 1/2 oncology). Tranylcypromine (an MAO inhibitor) has off-target LSD1 activity. Mechanistic distinction from h037 (Smarca4/BAF complex \u2014 chromatin opening from the activation side), h064 (HDAC1/2 inhibitors \u2014 prevents histone deacetylation, distinct from H3K4 demethylation), and h070 (CBP/CREBBP acetyltransferase activation \u2014 adds H3K27ac rather than preventing H3K4me removal). LSD1 inhibition is the only approach that specifically targets the REST co-repressor enzymatic arm responsible for epigenetic silencing of striatal neuroprotective programs in HD.",
+      "scores": [
+        65
+      ],
+      "dates": [
+        "2026-07-14T12:00:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 14563922 (Zuccato et al., Science 2003): mHTT sequesters REST/NRSF co-repressor complex from BDNF promoter \u2014 the most replicated transcriptional deregulation mechanism in HD",
+        "LSD1 (KDM1A) is the histone H3K4me1/me2 demethylase catalytic subunit of the REST/CoREST complex; its inhibition de-represses REST target genes including BDNF, c-Fos, and NSE in striatal neurons",
+        "Iadademstat (ORY-1001, Oryzon Genomics) is a selective CNS-penetrant LSD1 inhibitor in Phase 2 clinical trials (AML: NCT02842736; small-cell lung cancer: NCT03086459) demonstrating safety and target engagement",
+        "Pulrodemstat (CC-90011, Bristol Myers Squibb) is a selective LSD1 inhibitor in Phase 1/2 trials for hematologic malignancies with oral bioavailability and nanomolar potency",
+        "Preclinical: LSD1 inhibition with tranylcypromine induces neuronal differentiation programs \u2014 mechanistic proof that LSD1 suppresses neuronal gene expression and its inhibition de-represses them",
+        "REST/CoREST complex is mechanistically distinct from SWI/SNF (h037), HDAC1/2 for CDKN1A (h064), and CBP acetyltransferase (h070) \u2014 fills the epigenetic repressor arm not covered by any h001-h077"
+      ],
+      "evidence_against": [
+        "Clinical LSD1 inhibitors (iadademstat, pulrodemstat) are developed for hematologic malignancies \u2014 CNS penetrance and neuronal tolerability not yet established at therapeutic doses",
+        "LSD1 is a global chromatin regulator; pleiotropic inhibition could disrupt chromatin programs beyond REST targets in neurons and glia",
+        "REST/NRSF upregulation in HD neurons may be a secondary epigenetic response rather than a primary driver \u2014 addressing it may not substantially slow neurodegeneration",
+        "No HD-specific LSD1 clinical trial currently exists \u2014 translational gap between oncology phase 1/2 data and neurodegenerative disease application",
+        "BDNF restoration via LSD1 inhibition may partially overlap with h037 (BDNF transcriptional de-repression) and h064 (HDAC1/2 inhibition partially disrupts CoREST) \u2014 additive but not fully orthogonal"
+      ],
+      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
     }
   ],
   "last_run": "2026-07-14T06:00:00.000000",
