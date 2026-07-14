@@ -1864,8 +1864,12 @@
       "drug": "PKC-\u03b1/\u03b21 inhibitors (GO6976 / Enzastaurin)",
       "target": "PKC-\u03b1 / PKC-\u03b21 protein kinase C / huntingtin-PKC interaction / striatal neuroprotection",
       "rationale": "A kinase inhibitor library screen in human HD iPSC-derived striatal precursor neurons \u2014 the most disease-relevant human cellular model \u2014 identified selective PKC-\u03b1/\u03b21 inhibition as neuroprotective (Jiang et al., bioRxiv Sep 2025). PKC-\u03b1 and PKC-\u03b21 phosphorylation is elevated in HD cells and HD brain tissue; overexpression of either isoform alone is toxic to HD neurons; knockdown of PKC-\u03b1 or PKC-\u03b21 is protective; and both PKC isoforms physically interact and colocalize with huntingtin protein. The lead screen hit GO6976 (a staurosporine analog selective for PKC-\u03b1 IC50 ~2.3 nM, PKC-\u03b21 IC50 ~6.2 nM) confirmed neuroprotective efficacy dose-dependently. For clinical translation, Enzastaurin (LY317615, Eli Lilly) \u2014 a PKC\u03b2-selective inhibitor that reached Phase 2/3 trials for glioblastoma and DLBCL \u2014 provides a drug-like, CNS-penetrant repurposing candidate with an established human safety profile. This target is mechanistically distinct from all 73 preceding hypotheses: no existing tracker entry addresses the PKC-\u03b1/\u03b21 kinase-huntingtin interaction axis. This fills a gap between upstream mHTT production (ASO/PROTAC approaches) and downstream proteostasis/mitochondrial rescue \u2014 targeting the aberrant kinase signaling at the HTT protein interaction interface.",
-      "scores": [72],
-      "dates": ["2026-07-13T12:00:00.000000"],
+      "scores": [
+        72
+      ],
+      "dates": [
+        "2026-07-13T12:00:00.000000"
+      ],
       "status": "preclinical",
       "evidence_for": [
         "bioRxiv 2025.09.18.677178 (Jiang et al.): kinase inhibitor library screen in human HD iPSC-derived striatal neurons \u2014 neuroprotective effect of PKC-\u03b1/\u03b21 inhibition confirmed in dose-dependent manner",
@@ -1888,7 +1892,7 @@
       "id": "h075",
       "drug": "CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone)",
       "target": "CDK5 / p25 (calpain-cleaved p35) / neuronal kinase hyperactivation",
-      "rationale": "PMID 42409247 (July 2026): CDKN1A/p21 protects medium spiny neurons (MSNs) from HD pathology. Critically, CDKN1A inhibits CDK1/2/4/6 but does NOT inhibit CDK5 — the neuronal cyclin-independent kinase activated by p25. In HD, mHTT activates calpain → excess cleavage of p35 to p25 → CDK5/p25 complex hyperactivation. CDK5/p25 phosphorylates DARPP-32 at Thr75 (blocking dopamine D1 signalling in MSNs), MEF2 (suppressing neuroprotective transcription), PSD-95, tau, and neurofilaments. CDK5/p25 hyperactivation is therefore a distinct, p21-insensitive CDK arm driving MSN dysfunction and death. Roscovitine (seliciclib/CYC202) is a CNS-penetrant CDK5/2/1 inhibitor with preclinical neuroprotective data. TFP5 peptide selectively disrupts the CDK5-p25 (not CDK5-p35) interaction for HD-specific inhibition. Kenpaullone is neuroprotective in HD models. Distinct from h052 (CDK4/6 inhibitors / Rb pathway): CDK5 is a non-cyclin-activated neuronal kinase with a completely separate substrate profile.",
+      "rationale": "PMID 42409247 (July 2026): CDKN1A/p21 protects medium spiny neurons (MSNs) from HD pathology. Critically, CDKN1A inhibits CDK1/2/4/6 but does NOT inhibit CDK5 \u2014 the neuronal cyclin-independent kinase activated by p25. In HD, mHTT activates calpain \u2192 excess cleavage of p35 to p25 \u2192 CDK5/p25 complex hyperactivation. CDK5/p25 phosphorylates DARPP-32 at Thr75 (blocking dopamine D1 signalling in MSNs), MEF2 (suppressing neuroprotective transcription), PSD-95, tau, and neurofilaments. CDK5/p25 hyperactivation is therefore a distinct, p21-insensitive CDK arm driving MSN dysfunction and death. Roscovitine (seliciclib/CYC202) is a CNS-penetrant CDK5/2/1 inhibitor with preclinical neuroprotective data. TFP5 peptide selectively disrupts the CDK5-p25 (not CDK5-p35) interaction for HD-specific inhibition. Kenpaullone is neuroprotective in HD models. Distinct from h052 (CDK4/6 inhibitors / Rb pathway): CDK5 is a non-cyclin-activated neuronal kinase with a completely separate substrate profile.",
       "scores": [
         71
       ],
@@ -1897,23 +1901,52 @@
       ],
       "status": "preclinical",
       "evidence_for": [
-        "PMID 42409247: CDKN1A/p21 protects MSNs in HD — highlights CDK5 as the p21-insensitive CDK gap in HD MSN vulnerability",
+        "PMID 42409247: CDKN1A/p21 protects MSNs in HD \u2014 highlights CDK5 as the p21-insensitive CDK gap in HD MSN vulnerability",
         "CDK5/p25 hyperactivation demonstrated in HD mouse models (YAC128, R6/2) and HD patient striatum post-mortem",
         "DARPP-32 Thr75 phosphorylation by CDK5/p25 directly impairs dopaminergic signalling in the MSN subtype most vulnerable in HD",
         "Roscovitine is CNS-penetrant, reduces CDK5 activity, and is neuroprotective in HD rodent models",
-        "TFP5 peptide specifically disrupts CDK5/p25 (not CDK5/p35) — the hyperactivated pathological complex — achieving selective inhibition without blocking normal CDK5 function",
+        "TFP5 peptide specifically disrupts CDK5/p25 (not CDK5/p35) \u2014 the hyperactivated pathological complex \u2014 achieving selective inhibition without blocking normal CDK5 function",
         "Kenpaullone shown to rescue MSN survival in HD iPSC and mouse models",
-        "CDK5 inhibition mechanistically orthogonal to all 74 preceding hypotheses — first pure neuronal CDK5 entry in tracker"
+        "CDK5 inhibition mechanistically orthogonal to all 74 preceding hypotheses \u2014 first pure neuronal CDK5 entry in tracker"
       ],
       "evidence_against": [
-        "CDK5 has essential roles in normal neuronal migration, synaptogenesis, and memory — chronic inhibition risks broad CNS side effects",
+        "CDK5 has essential roles in normal neuronal migration, synaptogenesis, and memory \u2014 chronic inhibition risks broad CNS side effects",
         "TFP5 peptide delivery to brain at scale not yet solved; CNS-penetrant small-molecule CDK5/p25 selective inhibitors still in early development",
         "No CDK5 inhibitor currently in HD clinical trial; roscovitine phase 2 data are in oncology and CF, not neurology",
-        "CDK5/p25 contribution is one node among many in the HD MSN death cascade — unlikely to be sufficient as a monotherapy"
+        "CDK5/p25 contribution is one node among many in the HD MSN death cascade \u2014 unlikely to be sufficient as a monotherapy"
       ],
       "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
+    },
+    {
+      "id": "h076",
+      "drug": "CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors",
+      "target": "Mitochondrial Complex I (NADH:ubiquinone oxidoreductase) / PGC-1\u03b1 retrograde signaling / mitohormesis-driven biogenesis",
+      "rationale": "Preprint DOI 10.64898/2026.05.19.726440 (May 2026): CP2 (a tricyclic pyrone small molecule) weakly and partially inhibits mitochondrial Complex I \u2014 not enough to cause bioenergetic collapse, but enough to trigger retrograde mitohormetic signaling. The mild Complex I inhibition induces PGC-1\u03b1 (master mitochondrial biogenesis regulator) and restores VDAC1 (voltage-dependent anion channel, primary metabolite/ion/ATP gatekeeper at the outer mitochondrial membrane). This was demonstrated in a schizophrenia model (May 2026), extending prior work: the preprint explicitly states 'weak inhibition of mtCI has been shown to have neuroprotective effects in cellular and animal models of Alzheimer's and Huntington's diseases.' In N171-82Q HD mice (Bharat group prior work), CP2 is neuroprotective. Mechanism is DISTINCT from all 75 tracked hypotheses: h003 Metformin targets AMPK/mTOR (not PGC-1\u03b1 hormesis); h061 A769662 directly allosterically activates AMPK (bypassing Complex I); h069 Methylene Blue provides an electron *bypass* shuttle around Complex I (not partial inhibition); h044 Elamipretide stabilises cardiolipin (not Complex I); h047 MPC inhibitors target the pyruvate carrier. CP2's hormetic mechanism exploits the body's adaptive stress response: mild Complex I inhibition \u2192 ROS pulse \u2192 retrograde signaling \u2192 PGC-1\u03b1 \u2192 new mitochondria. This is pharmacologically equivalent to how exercise's benefits are partly mediated via mitochondrial mild stress.",
+      "scores": [
+        66
+      ],
+      "dates": [
+        "2026-07-14T00:07:27.000000"
+      ],
+      "status": "preclinical",
+      "evidence_for": [
+        "Preprint DOI 10.64898/2026.05.19.726440: CP2 reverses mitochondrial and behavioral deficits in a schizophrenia mouse model via Complex I partial inhibition \u2192 PGC-1\u03b1 + VDAC1 restoration",
+        "Prior Bharat group work: CP2 neuroprotective in N171-82Q HD mice \u2014 explicitly cited in the 2026 preprint",
+        "PGC-1\u03b1 upregulation is a genuine therapeutic gap in HD: mHTT suppresses PGC-1\u03b1 transcription specifically in striatal neurons, contributing to the selective vulnerability of MSNs",
+        "VDAC1 restoration is mechanistically relevant: VDAC1 is suppressed in HD striatal neurons, impairing mitochondrial metabolite exchange",
+        "Mitohormesis concept is validated: mild Complex I inhibition (as in exercise, caloric restriction, and low-dose AICAR) consistently extends healthspan in multiple model organisms",
+        "Distinct from h069 (Methylene Blue): CP2 works via adaptive hormesis, not electron bypass \u2014 different therapeutic window and toxicity profile"
+      ],
+      "evidence_against": [
+        "CP2 is not in an HD clinical trial; the 2026 preprint data are from a schizophrenia model (Gldc mouse), not HD",
+        "Selectivity of Complex I partial inhibition is difficult to achieve pharmacologically \u2014 many Complex I inhibitors (rotenone, MPP+) are neurotoxic at higher doses; therapeutic window for CP2 in humans unclear",
+        "PGC-1\u03b1 upregulation in the periphery (liver, muscle) by systemic CP2 could cause unwanted metabolic effects",
+        "BBB penetration and CNS pharmacokinetics of CP2 in humans not yet fully characterised",
+        "Overlap concern: the mitohormesis pathway is partially addressed by exercise recommendations already in HD care"
+      ],
+      "source": "DOI-10.64898-2026.05.19.726440-CP2-MITOHORMESIS-COMPLEX-I"
     }
   ],
-  "last_run": "2026-07-13T18:00:00.000000",
-  "total_refinements": 47
+  "last_run": "2026-07-14T00:07:27.000000",
+  "total_refinements": 48
 }

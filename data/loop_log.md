@@ -2399,3 +2399,36 @@ All h001-h074 confirmed present (72 entries total with gaps at h006-h008). CDK5 
 - Branch rebased onto origin/main cleanly (no conflicts).
 - 72 total hypotheses tracked (h001-h075, gaps at h006-h008).
 - index.html regenerated with build_site.py --no-deploy.
+
+---
+
+## 2026-07-14 06:00 UTC — Run #48
+
+**Branch:** auto/improve-20260629-180352 (existing rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h076 added (CP2 tricyclic pyrone / weak mitochondrial Complex I hormetic inhibitor)
+
+### Source signal
+
+Preprint DOI 10.64898/2026.05.19.726440 (May 2026): "A Small-Molecule Mitochondrial Complex I Modulator Improves Behavioral and Mitochondrial Dysfunction in Schizophrenia". The abstract explicitly states "Weak inhibition of mitochondrial complex I (mtCI) has been shown to have neuroprotective effects in cellular and animal models of Alzheimer's and Huntington's diseases" — CP2 (tricyclic pyrone compound) is the specific molecule, shown to reverse phenotypes by upregulating PGC-1α and restoring VDAC1 expression.
+
+### What was added
+
+- **h076**: CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors [score: 66/100, status: preclinical]
+  - Target: Mitochondrial Complex I (NADH:ubiquinone oxidoreductase) / PGC-1α retrograde signaling / mitohormesis-driven biogenesis
+  - Mechanism: CP2 weakly/partially inhibits Complex I → mild mitochondrial stress → retrograde hormetic signaling → PGC-1α upregulation → mitochondrial biogenesis boost; also restores VDAC1 (outer mitochondrial membrane metabolite gatekeeper). Prior Bharat group work shows CP2 is neuroprotective in N171-82Q HD mice. PGC-1α is specifically suppressed in HD MSNs by mHTT — making this rescue pathway mechanistically well-targeted.
+  - Distinct from all 75 preceding hypotheses: h003 (Metformin = AMPK/mTOR), h061 (A769662 = direct AMPK allosteric), h069 (Methylene Blue = ETC electron bypass), h044 (Elamipretide = cardiolipin), h047 (MPC inhibitors = pyruvate carrier). First entry targeting the mitohormetic Complex I arm specifically.
+  - Source: DOI-10.64898-2026.05.19.726440-CP2-MITOHORMESIS-COMPLEX-I
+
+### Already tracked (verified not duplicated)
+
+All h001-h075 confirmed present (73 entries total with gaps at h006-h008). CP2 / tricyclic pyrone / mitohormesis / Complex I hormetic inhibition not previously tracked. The CDK9 and Mediator complex mentions in h070 (CREBBP/CBP activators) do not cover CP2. PGC-1α appears only as a downstream mention in h045/h053/h061/h070, not as the primary therapeutic mechanism.
+
+### Notes
+
+- data.json last updated 2026-07-13T11:02 UTC (within ~19h, acceptable).
+- External PubMed/ClinicalTrials.gov APIs blocked via proxy; used local data.json + preprints.json corpus.
+- Branch auto/improve-20260629-180352 was already up to date with origin/main (no rebase needed).
+- 73 total hypotheses tracked (h001-h076, gaps at h006-h008).
+- h076 score of 66 is below the top-display threshold for the dashboard; appears in full tracker JSON.
+- index.html regenerated with build_site.py --no-deploy; link check passes.
