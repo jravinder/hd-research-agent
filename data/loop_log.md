@@ -1,6 +1,38 @@
 
 ---
 
+## 2026-07-15 — Run #53
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h081 added (CDK8/19 Mediator kinase module inhibitors)
+
+### Source signal
+
+Preprint 10.64898/2026.07.06.736704 (Seefelder, July 2026): "A meta-analysis resolves the huntingtin interactome into coactivator losses and a robust proteostatic and synaptic gain network."
+- Bayesian integration of 4 HTT affinity-proteomics datasets identifies 275 condition-dependent interactors
+- mHTT LOSES: Mediator complex, ASCOM H3K4-methyltransferase (KMT2D), CREBBP, CDK9 — stripping the transcription-activation machinery from mHTT
+- mHTT GAINS: 26S proteasome, HSP70 chaperones, synaptic/actin network (sequestration of proteostasis machinery)
+- Nominates "HTT-Mediator/ASCOM interface" as a high-priority therapeutic interface
+
+### What was done
+- Added **h081** (CDK8/19 Mediator kinase module inhibitors: BI-1347, cortistatin A, SEL120-34A) to data/hypotheses_tracker.json [score: 62]
+- Mechanism: CDK8 inhibition de-represses super-enhancer-driven striatal identity genes silenced by Mediator tail loss in HD
+- Regenerated index.html via build_site.py --no-deploy (78 drug hypotheses total)
+- Link check passes
+- Issue #29 updated
+
+### Already tracked (verified not duplicated)
+All h001-h080 confirmed. CDK8/19 Mediator kinase module not tracked in any prior hypothesis.
+Distinct from: h052 (CDK4/6 — cell cycle), h075 (CDK5/p25 — tau-like), h064 (HDAC inhibitors), h070 (CREBBP/CBP activators).
+
+### Notes
+- External PubMed API blocked (403 via proxy); used data.json local corpus (20 papers) + preprints.json (40 preprints).
+- data.json last updated 2026-07-14T10:02 UTC — within acceptable window.
+- 78 total hypotheses tracked (h001-h081, gaps at h006-h008).
+
+---
+
 ## 2026-07-14 — Run #50
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
