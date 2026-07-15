@@ -1,0 +1,12 @@
+PASS in TOOLS
+PASS in dispatch
+PASS metformin matched
+PASS metformin verdict in_hd_trials
+PASS metformin has NCT link
+PASS NR matched
+PASS plain verdict text present
+PASS unknown drug -> no matches
+PASS note points to ClinicalTrials.gov
+PASS empty drug -> error
+
+All check_drug_trials tests passed.

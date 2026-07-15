@@ -144,6 +144,53 @@ def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
             "summary_stats": stats}
 
 
+# -------- Tool: check_drug_trials ----------------------------------------- #
+
+def check_drug_trials(drug: str) -> dict:
+    """Is a specific drug actually being studied in Huntington's Disease?
+
+    Reads data/clinical_validation.json — a cross-reference of the project's
+    tracked drug hypotheses against ClinicalTrials.gov. Lets the chatbot answer
+    'is metformin in an HD trial?' with a real verdict + NCT links instead of
+    just pointing users at ClinicalTrials.gov.
+    """
+    q = (drug or "").strip().lower()
+    if not q:
+        return {"error": "no drug provided"}
+    validation = _load("clinical_validation.json") or {}
+    results = (validation.get("results") or {}) if isinstance(validation, dict) else {}
+
+    VERDICT_TEXT = {
+        "in_hd_trials": "Yes — studied in one or more real Huntington's Disease trials.",
+        "drug_in_other_trials": "Not in an HD trial in our data, but it does appear in trials for other conditions (so human safety data exists).",
+        "no_trials_found": "No clinical trials found for this drug in our cross-reference.",
+    }
+
+    matches = []
+    for hid, r in results.items():
+        label = (r.get("drug", "") or "").lower()
+        terms = [t.lower() for t in (r.get("search_terms") or [])]
+        if q in label or any(q in t or t in q for t in terms):
+            matches.append({
+                "hypothesis_id": hid,
+                "drug": r.get("drug", ""),
+                "verdict": r.get("verdict", ""),
+                "verdict_plain": VERDICT_TEXT.get(r.get("verdict", ""), ""),
+                "hd_trial_count": r.get("hd_trial_count", 0),
+                "hd_trials": r.get("trials", [])[:3],
+            })
+
+    return {
+        "query": drug,
+        "validated_at": validation.get("validated_at", ""),
+        "source": validation.get("source", "ClinicalTrials.gov cross-reference"),
+        "matches": matches,
+        "note": ("Cross-reference covers the project's tracked drug hypotheses. "
+                 "If a drug isn't listed, it isn't in our tracked set — "
+                 "ClinicalTrials.gov is the authoritative source."),
+    }
+
+
 # -------- Tool: get_target_info ------------------------------------------- #
 
 def get_target_info(gene: str) -> dict:
@@ -264,6 +311,24 @@ TOOLS: list[dict] = [
         },
     },
     {
+        "name": "check_drug_trials",
+        "description": (
+            "Check whether a SPECIFIC drug is actually being studied in "
+            "Huntington's Disease clinical trials. Use this when the user asks "
+            "if a named drug (e.g. metformin, lithium, nicotinamide riboside) "
+            "is in an HD trial. Returns a real verdict and NCT trial links from "
+            "a ClinicalTrials.gov cross-reference of the project's drug hypotheses."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "drug": {"type": "string",
+                         "description": "The drug name to check (e.g. 'metformin')."},
+            },
+            "required": ["drug"],
+        },
+    },
+    {
         "name": "get_target_info",
         "description": (
             "Look up an HD target (gene/protein symbol such as HTT, IL-6, mHTT) "
@@ -317,6 +382,7 @@ TOOLS: list[dict] = [
 _DISPATCH = {
     "search_papers": search_papers,
     "get_clinical_trials": get_clinical_trials,
+    "check_drug_trials": check_drug_trials,
     "get_target_info": get_target_info,
     "get_experiment_findings": get_experiment_findings,
     "get_latest_papers": get_latest_papers,
