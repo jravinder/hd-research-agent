@@ -2086,8 +2086,36 @@
         "HTT-Mediator coactivator loss is one of multiple converging HD mechanisms; restoring super-enhancer targets alone may be insufficient without also addressing proteostasis and excitotoxicity"
       ],
       "source": "preprint-10.64898-2026.07.06.736704-HTT-interactome-meta-JULY2026"
+    },
+    {
+      "id": "h082",
+      "drug": "m6A RNA modification enhancers (FTO/ALKBH5 inhibitors \u2014 FB23-2, IOX3)",
+      "target": "m6A (N6-methyladenosine) RNA modification / FTO demethylase / ALKBH5 / nuclear HTT mRNA retention",
+      "rationale": "PMID 42373817 (July 2026) establishes that full-length HTT mRNA is abnormally retained in nuclear RNA clusters in HD brains \u2014 a distinct pathological mechanism beyond protein aggregation. N6-methyladenosine (m6A) modification is the master regulator of mRNA nuclear export: m6A marks are read in the nucleus by YTHDC1, which recruits the TREX export complex. FTO and ALKBH5 are the two major m6A-erasing demethylases active in the nucleus; their inhibition increases m6A density on retained mRNAs, promoting YTHDC1-mediated nuclear export. Applied to HD: FTO/ALKBH5 inhibitors would increase m6A on nuclear-retained HTT mRNA, promote export to the cytoplasm where YTHDF2 (a cytoplasmic m6A reader) targets the mRNA for decay \u2014 reducing both nuclear RNA cluster burden and cytoplasmic mHTT protein load via a single epitranscriptomic mechanism. Distinct from h036 (CAG-repeat RNA condensate modulators \u2014 targets repeat RNA hairpin structure, not full-length mRNA nuclear retention) and h014/h056 (ASO/siRNA that lower all HTT mRNA globally, not epitranscriptomic modulators).",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-07-15T12:06:45.504981"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42373817: first direct demonstration that full-length HTT mRNA is retained in nuclear RNA clusters in YAC128 HD mouse brains and HD iPSC-derived striatal neurons \u2014 establishes the biological target",
+        "m6A modification via YTHDC1 is the principal nuclear mRNA export regulator \u2014 well established in RNA biology (m6A-YTHDC1-TREX axis)",
+        "FTO inhibitor FB23-2 crosses the blood-brain barrier (CNS-active pharmacokinetics published)",
+        "m6A-mediated nuclear export selectively acts on nuclear-retained mRNAs \u2014 inherent selectivity for abnormal nuclear clusters vs normal cytoplasmic mRNA pool",
+        "Increased m6A also recruits cytoplasmic YTHDF2 for mRNA degradation \u2014 dual mechanism reduces mHTT burden"
+      ],
+      "evidence_against": [
+        "Direct m6A modification of HTT mRNA in HD neurons has not yet been measured \u2014 the m6A-HTT link is inferred from PMID 42373817, not directly demonstrated",
+        "FTO is expressed broadly (originally identified as adiposity gene) \u2014 systemic FTO inhibition risks metabolic and weight-related off-target effects",
+        "Nuclear RNA cluster dissolution by m6A modulation not yet shown in any HD model",
+        "mHTT reduction via this pathway would be partial (nuclear export + YTHDF2 decay, not targeted degradation like PROTACs)",
+        "ALKBH5 inhibitors are early-stage compounds without established CNS PK data"
+      ],
+      "source": "PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026"
     }
   ],
-  "last_run": "2026-07-14T18:05:39.130506",
-  "total_refinements": 50
+  "last_run": "2026-07-15T12:06:45.505009",
+  "total_refinements": 51
 }

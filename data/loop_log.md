@@ -1,6 +1,43 @@
 
 ---
 
+## 2026-07-15 — Run #54
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h082 added (m6A RNA modification enhancers — FTO/ALKBH5 inhibitors)
+
+### Source signal
+
+PMID 42373817 (July 2026): "Nuclear RNA clusters are dynamic structural entities in Huntington's disease."
+- First demonstration that full-length HTT mRNA is retained in nuclear RNA clusters in YAC128 HD mouse brains AND HD iPSC-derived striatal neurons
+- The clusters contain both full-length HTT mRNA and the alternatively processed HTT1a transcript
+- These clusters are dynamic (not static aggregates) — present in striatal-like neurons and brain organoids; reduced in the R6/2 model
+
+### What was added
+
+- **h082**: m6A RNA modification enhancers / FTO-ALKBH5 inhibitors (FB23-2, IOX3) [score: 62/100, status: exploring]
+  - Target: m6A (N6-methyladenosine) RNA modification / FTO demethylase / nuclear HTT mRNA retention
+  - Mechanism: HTT mRNA is abnormally retained in nuclear RNA clusters in HD neurons (PMID 42373817). m6A modification on nuclear-retained mRNAs is read by YTHDC1, which recruits the TREX export complex — promoting nuclear export. FTO/ALKBH5 are the nuclear m6A erasers; inhibiting them increases m6A density on HTT mRNA → promotes YTHDC1-mediated nuclear export → cytoplasmic YTHDF2 targets the exported mHTT mRNA for decay. Net effect: dissolution of nuclear RNA clusters + reduction in cytoplasmic mHTT protein.
+  - Drug candidates: FB23-2 (CNS-penetrant FTO inhibitor, nanomolar Kd), IOX3 (ALKBH5 inhibitor), CHTB
+  - Score 62 reflects: novel biological target (PMID 42373817), mechanistic logic is sound, CNS-active FTO inhibitor exists; moderated by indirect m6A-HTT link (not yet directly measured in HD) and lack of HD model efficacy data
+  - Distinct from h036 (CAG-repeat RNA condensate modulators — targets repeat RNA hairpin structure, not nuclear retention of full-length mRNA), h014/h056 (global HTT lowering via ASO/siRNA, not epitranscriptomic modulators)
+  - Source: PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026
+
+### Already tracked (verified not duplicated)
+
+All h001-h081 confirmed present (78 entries with gaps at h006-h008). m6A, FTO, ALKBH5, METTL3, METTL14, YTHDC1, YTHDF2, epitranscriptomic — none present in any prior hypothesis drug name, target, or rationale.
+
+### Notes
+
+- External APIs blocked (403 proxy); signal identified from data.json local corpus (PMID 42373817 already ingested)
+- data.json last updated 2026-07-15T10:01 UTC (fresh, within run window)
+- Branch rebased onto origin/main (22 commits; index.html conflict resolved via --theirs + regeneration)
+- 79 total hypotheses tracked (h001-h082, gaps at h006-h008)
+- index.html regenerated; site link check passed
+
+---
+
 ## 2026-07-15 — Run #53
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
