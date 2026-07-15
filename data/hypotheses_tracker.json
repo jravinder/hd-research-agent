@@ -2058,6 +2058,34 @@
         "mHTT oligomers may be protective scaffolds in some contexts; complete multimerization blockade requires careful dose-titration"
       ],
       "source": "PMID-42436982-HTT-multimerization-model-JULY2026"
+    },
+    {
+      "id": "h081",
+      "drug": "CDK8/CycC (Mediator kinase module) inhibitors (BI-1347 / cortistatin A / SEL120-34A)",
+      "target": "CDK8/19\u2013CycC module of Mediator coactivator complex / super-enhancer-driven transcription at HD neuron identity genes",
+      "rationale": "Preprint 10.64898/2026.07.06.736704 (Seefelder, July 2026) integrates four HTT affinity-proteomics datasets via Bayesian meta-analysis and establishes that polyQ expansion in mHTT strips it of the transcription-activation machinery: Mediator complex subunits, ASCOM H3K4-methyltransferase (KMT2D), CREBBP, and CDK9 all lose contact with mHTT. The Mediator Tail/Head modules bridge transcription factors to RNA Pol II at super-enhancers; their loss explains the well-documented silencing of striatal neuron identity genes in HD. CDK8 and CDK19 are a regulatory kinase pair (the 'Mediator kinase module') that SUPPRESS super-enhancer-driven gene expression by phosphorylating and destabilising transcriptional activators. CDK8 inhibition de-represses the same super-enhancer targets that are lost when the positive Mediator tail is displaced by mHTT \u2014 providing an indirect pharmacological rescue of the transcription program. CDK8 inhibitors are in oncology trials (BI-1347 Phase 1; SEL120-34A); cortistatin A is the defining natural-product tool compound. Mechanistically orthogonal to: CREBBP activators (h070, write acetyl marks), HDAC inhibitors (h064, erase deacetyl marks), CDK4/6 inhibitors (h052, cell cycle), CDK5/p25 inhibitors (h075, tau-like neurodegeneration). CDK8 inhibition specifically de-represses Pol II pause-release at Mediator-dependent enhancers.",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-07-15T06:07:14.492047+00:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Preprint 10.64898/2026.07.06.736704 (Seefelder Jul 2026): Bayesian meta-analysis of 4 HTT interactomes; mHTT loses Mediator, ASCOM, CREBBP, CDK9 contacts \u2014 directly implicates loss of coactivator-mediated transcription as a primary HD mechanism",
+        "CDK8 kinase module (CDK8/CycC + MED12/MED13) suppresses super-enhancer-driven gene programs; inhibition de-represses the same enhancer targets that Mediator tail loss silences in HD striatum",
+        "Super-enhancers control many striatal identity genes (DARPP-32/PPP1R1B, PDE10A, DRD2) that are selectively silenced in HD medium spiny neurons \u2014 CDK8 inhibition is a transcription-based rescue strategy",
+        "BI-1347 (Boehringer Ingelheim) and SEL120-34A have completed Phase 1 oncology trials, establishing human PK/safety framework for CDK8 inhibitors",
+        "Cortistatin A (tool compound) achieves CNS-relevant concentrations in rodent models; CDK8 kinase module is druggable with small molecules (nanomolar IC50s)"
+      ],
+      "evidence_against": [
+        "CDK8 has broad transcriptional regulatory roles beyond HD-relevant targets; super-enhancer de-repression may activate oncogenic or inflammatory gene programs in non-neuronal cells",
+        "Current oncology-optimised CDK8 inhibitors may have insufficient CNS penetration and will require CNS-adapted formulation for neurodegenerative use",
+        "No direct HD model validation of CDK8 inhibition yet published; mechanistic rationale is derived from interactome data + oncology CDK8 biology, not HD-specific cell/animal data",
+        "CDK8 and CDK19 are paralogs with overlapping roles; dual CDK8/19 inhibition is needed but may increase toxicity over CDK8-selective agents",
+        "HTT-Mediator coactivator loss is one of multiple converging HD mechanisms; restoring super-enhancer targets alone may be insufficient without also addressing proteostasis and excitotoxicity"
+      ],
+      "source": "preprint-10.64898-2026.07.06.736704-HTT-interactome-meta-JULY2026"
     }
   ],
   "last_run": "2026-07-14T18:05:39.130506",
