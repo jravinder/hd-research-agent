@@ -1,0 +1,20 @@
+SEO/social verification — 2026-07-01T11:36:18Z
+--- index.html OG/canonical tags ---
+og:image
+og:title
+rel="canonical"
+twitter:card
+--- sitemap url count ---
+19
+--- robots.txt ---
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /studio.html
+Disallow: /workspace.html
+
+Sitemap: https://hd-research-agent.vercel.app/sitemap.xml
+--- public/ serves the new assets ---
+public/og-image.svg
+public/robots.txt
+public/sitemap.xml

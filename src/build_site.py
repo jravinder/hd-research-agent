@@ -1081,6 +1081,18 @@ def build_page(data):
 <title>HD Research Hub — AI-Powered Huntington's Disease Research</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta name="description" content="Open-source AI research dashboard exploring how data science and machine learning can accelerate Huntington's Disease drug discovery."/>
+<link rel="canonical" href="https://hd-research-agent.vercel.app/"/>
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="HD Research Hub"/>
+<meta property="og:title" content="HD Research Hub — AI-Powered Huntington's Disease Research"/>
+<meta property="og:description" content="Chat with the actual research papers, explore scored drug hypotheses grounded in real clinical trials, and read open reproducible experiments. Educational, not medical advice."/>
+<meta property="og:url" content="https://hd-research-agent.vercel.app/"/>
+<meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="HD Research Hub — AI for Huntington's Disease research"/>
+<meta name="twitter:description" content="Chat with real HD papers, scored drug hypotheses grounded in clinical trials, open experiments. Educational, not medical advice."/>
+<meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
