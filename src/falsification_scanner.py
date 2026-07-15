@@ -1,0 +1,180 @@
+"""Falsification scanner — actively hunt for evidence AGAINST each hypothesis.
+
+The rest of the pipeline is built to confirm: it searches for support and finds
+it. That's the core methodological weakness called out in
+docs/METHODOLOGY_LIMITATIONS.md. This is the corrective — an adversarial pass
+that, for each top drug hypothesis, searches PubMed *specifically* for
+disconfirming evidence (failed trials, negative results, no-effect studies,
+safety signals) and asks the model whether that evidence actually challenges the
+hypothesis.
+
+A hypothesis that survives a genuine attempt to break it is stronger than one
+that was only ever asked to confirm itself.
+
+Writes data/falsification_report.json + .md:
+  per hypothesis -> {disconfirming_hits, verdict (challenged/weakened/survives),
+                     summary, counter_pmids}
+
+Uses Gemma via Ollama for the assessment; degrades to retrieval-only if the LLM
+is unavailable. Run: python3 src/falsification_scanner.py
+"""
+
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+DATA = ROOT / "data"
+OUT_JSON = DATA / "falsification_report.json"
+OUT_MD = DATA / "falsification_report.md"
+
+OLLAMA = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+MODEL = os.environ.get("HD_AGENT_MODEL", "gemma4:latest")
+ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+
+TOP_N = 8
+DISCONFIRM = "(negative OR failed OR ineffective OR \"no effect\" OR \"no benefit\" OR worsened OR adverse OR toxicity OR contradict)"
+
+
+def _primary_term(label: str) -> str:
+    """Best single search term for a messy hypothesis label."""
+    m = re.findall(r"\(([^)]*)\)", label)
+    if m:
+        first = re.split(r"[,;]", m[0])[0].strip()
+        if first and len(first.split()) <= 3:
+            return first
+    return re.split(r"[/(]", label)[0].strip()
+
+
+def esearch(term: str, max_results: int = 5) -> list[str]:
+    q = f'{term} AND (huntington OR neurodegeneration) AND {DISCONFIRM}'
+    url = f"{ESEARCH}?db=pubmed&term={urllib.parse.quote(q)}&retmax={max_results}&retmode=json&sort=relevance"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            d = json.loads(r.read())
+        return d.get("esearchresult", {}).get("idlist", []), int(d.get("esearchresult", {}).get("count", 0))
+    except Exception:
+        return [], 0
+
+
+def fetch_abstracts(pmids: list[str]) -> list[dict]:
+    if not pmids:
+        return []
+    url = f"{EFETCH}?db=pubmed&id={','.join(pmids)}&retmode=xml&rettype=abstract"
+    try:
+        with urllib.request.urlopen(url, timeout=25) as r:
+            root = ET.fromstring(r.read())
+    except Exception:
+        return []
+    out = []
+    for art in root.findall(".//PubmedArticle"):
+        pid = art.findtext(".//PMID") or ""
+        title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
+        abst = " ".join("".join(a.itertext()) for a in art.findall(".//AbstractText"))
+        out.append({"pmid": pid, "title": title, "abstract": abst[:1200]})
+    return out
+
+
+def _llm_available() -> bool:
+    try:
+        urllib.request.urlopen(f"{OLLAMA}/api/tags", timeout=5)
+        return True
+    except Exception:
+        return False
+
+
+def assess(drug: str, rationale: str, counter: list[dict]) -> dict:
+    if not counter:
+        return {"verdict": "no_counter_evidence_found",
+                "summary": "No disconfirming papers retrieved for this candidate."}
+    ev = "\n".join(f"- [{c['pmid']}] {c['title']}: {c['abstract'][:300]}" for c in counter)
+    prompt = f"""You are a skeptical reviewer trying to FALSIFY a drug hypothesis for Huntington's Disease.
+
+HYPOTHESIS: {drug}
+RATIONALE (what we claim): {rationale[:500]}
+
+RETRIEVED POTENTIALLY DISCONFIRMING EVIDENCE:
+{ev}
+
+Does this evidence genuinely challenge the hypothesis? Be honest and specific.
+Return JSON only:
+{{"verdict": "challenged|weakened|survives|not_relevant",
+  "summary": "2 sentences: what the counter-evidence says and whether it undermines the claim",
+  "counter_pmids": ["pmids that actually challenge it"]}}"""
+    try:
+        resp = urllib.request.urlopen(urllib.request.Request(
+            f"{OLLAMA}/api/chat",
+            data=json.dumps({"model": MODEL, "stream": False,
+                             "messages": [{"role": "user", "content": prompt}],
+                             "options": {"temperature": 0.1}}).encode(),
+            headers={"Content-Type": "application/json"}, method="POST"), timeout=600)
+        text = json.loads(resp.read())["message"]["content"].strip()
+        text = re.sub(r"^```(json)?|```$", "", text, flags=re.MULTILINE).strip()
+        return json.loads(text)
+    except Exception as e:
+        return {"verdict": "assessment_unavailable",
+                "summary": f"Retrieved {len(counter)} potential counter-papers; LLM assessment failed ({e}).",
+                "counter_pmids": [c["pmid"] for c in counter]}
+
+
+def run():
+    tracker = json.load(open(DATA / "hypotheses_tracker.json"))
+    hyps = sorted(tracker.get("hypotheses", []),
+                  key=lambda h: (h.get("scores") or [0])[-1], reverse=True)[:TOP_N]
+    have_llm = _llm_available()
+    print(f"Falsification pass over top {len(hyps)} hypotheses (LLM: {'yes' if have_llm else 'no'})\n")
+
+    results = []
+    for h in hyps:
+        drug = h["drug"]
+        term = _primary_term(drug)
+        pmids, total = esearch(term)
+        time.sleep(0.34)
+        counter = fetch_abstracts(pmids)
+        time.sleep(0.34)
+        assessment = assess(drug, h.get("rationale", ""), counter) if have_llm else {
+            "verdict": "retrieval_only",
+            "summary": f"{total} disconfirming-query hits; {len(counter)} fetched. Enable Ollama for assessment.",
+            "counter_pmids": [c["pmid"] for c in counter]}
+        print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment.get('verdict')}")
+        results.append({
+            "id": h["id"], "drug": drug, "search_term": term,
+            "disconfirming_hits": total, "counter_papers_examined": len(counter),
+            **assessment,
+        })
+
+    payload = {
+        "generated_at": datetime.now().isoformat(),
+        "model": MODEL if have_llm else None,
+        "method": ("Adversarial: for each top hypothesis, search PubMed with "
+                   "disconfirming terms, then ask a skeptical reviewer if the "
+                   "evidence challenges the claim. Corrects the confirm-only bias."),
+        "results": results,
+    }
+    json.dump(payload, open(OUT_JSON, "w"), indent=2)
+
+    lines = ["# Falsification Report", "",
+             f"_Generated {datetime.now().strftime('%Y-%m-%d')}. An adversarial pass that "
+             "actively searched for evidence AGAINST each top hypothesis._", "",
+             "| Drug | Disconfirming hits | Verdict | Summary |",
+             "|------|--------------------|---------|---------|"]
+    for r in results:
+        lines.append(f"| {r['drug'][:38]} | {r['disconfirming_hits']} | "
+                     f"{r.get('verdict','')} | {str(r.get('summary',''))[:90]} |")
+    lines += ["", "*Verdict: challenged = strong counter-evidence; weakened = partial; "
+              "survives = counter-evidence didn't undermine it; not_relevant = off-target hits.*",
+              "*AI-assisted, educational. Not medical advice.*"]
+    OUT_MD.write_text("\n".join(lines))
+
+    print(f"\nWrote {OUT_JSON.name} + {OUT_MD.name}")
+
+
+if __name__ == "__main__":
+    run()

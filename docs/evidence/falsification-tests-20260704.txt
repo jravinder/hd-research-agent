@@ -1,0 +1,12 @@
+PASS parenthetical drug wins
+PASS plain label falls back
+PASS slash split
+PASS disconfirm query includes 'negative'
+PASS disconfirm query includes 'failed'
+PASS disconfirm query includes 'adverse'
+PASS disconfirm query includes 'no effect'
+PASS empty counter -> no_counter_evidence_found
+PASS esearch returns an int count
+PASS esearch returns id list
+
+All falsification_scanner tests passed.
