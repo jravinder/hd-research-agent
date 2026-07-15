@@ -2636,3 +2636,38 @@ Anle138b (h006) modifies existing oligomers without polyQ selectivity; h080 spec
 - External PubMed API blocked (403 via proxy); used data.json local corpus (20 recent papers).
 - data.json last updated 2026-07-14T10:02 UTC — within acceptable window.
 - 77 total hypotheses tracked (h001-h080, gaps at h006-h008).
+
+---
+
+## 2026-07-15 — Run #53
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h083 added (MSH3 ATPase inhibitors / MutSβ complex disruptors)
+
+### Source signal
+
+PMID 42436050 (July 2026): "Targeting DNA mismatch repair in Huntington's disease."
+- Somatic CAG repeat expansion in HD medium spiny neurons (MSNs) is confirmed as a direct driver of selective neuronal vulnerability — beyond the inherited repeat length.
+- MSH2-MSH3 (MutSβ) heterodimer is the primary MMR enzyme driving net somatic expansion via erroneous repair of oxidative nicks at CAG repeats.
+- Cell-type-specific CAG sizing links elevated MSN somatic expansion to distinct disease stages.
+- Directly argues for pharmacological targeting of the MSH3 ATPase domain as an approach to suppress somatic expansion — complementary to genetic Msh3 KO (h013).
+- Key small-molecule candidates: CHDI Foundation HTS hit series targeting MSH3 ATPase; Hsp90 degrader PU-H71 (causes MSH2-MSH3 complex degradation); covalent MSH3 C247 binders.
+
+### What was done
+- Added **h083** (MSH3 ATPase inhibitors / MutSβ complex disruptors) to data/hypotheses_tracker.json [score: 76, status: preclinical]
+- Regenerated index.html via build_site.py --no-deploy (80 drug hypotheses total)
+- Rebased branch onto origin/main (already current)
+
+### Differentiation from existing entries
+- h013 = CRISPR genetic KO of Msh3 (AAV-delivered gene editing, irreversible)
+- h073 = MLH3 (MutLγ) endonuclease inhibitors (downstream nick resolution, not somatic expansion initiation)
+- h083 = Small-molecule MSH3 ATPase inhibitors (oral pharmacology, reversible, targets the expansion initiation step)
+
+### Already tracked (verified not duplicated)
+All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex pharmacological disruption not previously tracked.
+
+### Notes
+- data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
+- External APIs accessible via proxy; data.json reflects 20 recent HD papers.
+- 80 total hypotheses tracked (h001-h083, gaps at h006-h008).

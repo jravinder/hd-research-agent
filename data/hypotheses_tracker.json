@@ -2114,6 +2114,35 @@
         "ALKBH5 inhibitors are early-stage compounds without established CNS PK data"
       ],
       "source": "PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026"
+    },
+    {
+      "id": "h083",
+      "drug": "MSH3 ATPase inhibitors / MutS\u03b2 (MSH2-MSH3) complex disruptors",
+      "target": "MSH2-MSH3 (MutS\u03b2) heterodimer ATPase \u2014 somatic CAG expansion driver",
+      "rationale": "Somatic CAG repeat expansion in HD neurons drives disease progression independent of the inherited repeat length. The MSH2-MSH3 (MutS\u03b2) heterodimer is the primary genetic modifier of HD age of onset and the key enzyme that converts oxidative DNA nicks into net CAG expansions via erroneous mismatch repair. Small-molecule inhibitors targeting the MSH3 ATPase domain block the expansion cycle pharmacologically \u2014 the complement to CRISPR Msh3 KO (h013). Cell-type-specific CAG sizing (PMID 42436050, Jul 2026) confirmed expanded MSNs correlate directly with selective neuronal vulnerability, making MutS\u03b2 suppression a high-confidence neuroprotective strategy. Key candidates: CHDI Foundation HTS MSH3 ATPase hit series; Hsp90 degrader PU-H71 (degrades MSH2-MSH3 complex); covalent MSH3 C247 binders. Distinct from h013 (CRISPR/genetic) and h073 (MLH3/MutL\u03b3, downstream endonuclease).",
+      "scores": [
+        76
+      ],
+      "dates": [
+        "2026-07-15T18:04:56.361259"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42436050"
+      ],
+      "evidence_for": [
+        "MSH3 is the #1 genetic modifier of HD CAG-instability age-of-onset (multiple GWAS)",
+        "MSH3 KO mouse models show >90% suppression of somatic expansion (genetic proof-of-concept)",
+        "PMID 42436050 (Jul 2026): cell-type CAG sizing links MSN somatic expansion to selective vulnerability",
+        "Druggable Walker-B ATPase domain; precedent from MMR-inhibitor oncology programs",
+        "Pharmacological approach avoids immunogenicity issues of AAV-CRISPR (h013)"
+      ],
+      "evidence_against": [
+        "No clinical MSH3 ATPase inhibitor exists yet \u2014 early discovery stage",
+        "MSH3 has roles in normal DNA repair; on-target toxicity risk in dividing tissues",
+        "Need CNS penetrance validation for any small-molecule hit",
+        "Mechanism suppresses expansion but does not remove existing mHTT protein"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
