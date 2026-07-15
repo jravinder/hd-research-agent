@@ -2030,6 +2030,34 @@
         "Flavonoid mechanisms are pleiotropic \u2014 specific CDKN1A contribution vs. other effects would need dissection"
       ],
       "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
+    },
+    {
+      "id": "h080",
+      "drug": "HTT polyQ multimerization inhibitors / TG2 crosslinking blockers (C2-8, cystamine, Z-DON / KCC009)",
+      "target": "HTT polyQ domain self-association / transglutaminase-2 (TGM2) crosslinking of mHTT aggregates",
+      "rationale": "PMID 42436982 (July 2026) establishes a new in vivo, screenable split-luciferase model of HTT multimerization, confirming polyQ-driven HTT self-association as an active drug target and enabling systematic small-molecule screening. The cascade: polyQ expansion drives HTT into soluble oligomers -> TGM2 covalently crosslinks aggregates (epsilon-(gamma-glutamyl)lysine bonds) -> insoluble, toxic inclusions. C2-8 (Bhattacharya lab) is the most characterized small molecule that blocks polyQ aggregation in cell and C. elegans HD models without affecting wild-type HTT. Cystamine (a TGM2 inhibitor) additionally reduces polyQ aggregation by two mechanisms and reached Phase 2 HD trials. This is mechanistically upstream and pharmacologically distinct from: anle138b (h006 - modifies pre-existing oligomers, not polyQ-specific), PROTACs (h019 - degrades formed mHTT protein), and ASOs/splicing modifiers (h011/h023 - act at RNA level).",
+      "scores": [
+        67
+      ],
+      "dates": [
+        "2026-07-15T00:05:58.549681+00:00"
+      ],
+      "status": "preclinical",
+      "evidence_for": [
+        "PMID 42436982 (2026): new split-luciferase in vivo screening platform specifically designed to identify HTT multimerization blockers -- confirms target tractability",
+        "C2-8 reduces HTT aggregation in cell-based and C. elegans HD models without affecting WT HTT; polyQ-selective mechanism is differentiated from generic protein quality control",
+        "TGM2 covalently crosslinks mHTT aggregates via epsilon-(gamma-glutamyl)lysine bonds; TGM2 inhibition (cystamine, Z-DON, KCC009) reduces aggregate toxicity in mouse HD models",
+        "Cystamine Phase 2 HD trial demonstrated tolerability; combined anti-aggregation and TGM2 inhibition mechanism is dual-action",
+        "Blocking the earliest aggregation step (monomer -> oligomer) may have greater downstream impact than targeting formed fibrils"
+      ],
+      "evidence_against": [
+        "C2-8 and related compounds lack CNS-optimized pharmacokinetics for brain penetrance at therapeutic concentrations",
+        "TGM2 has physiological roles in brain (synaptic plasticity, apoptosis) -- systemic inhibition carries off-target risks",
+        "Cystamine Phase 2 trial was inconclusive for clinical benefit despite favorable tolerability",
+        "Selectivity challenge: blocking mHTT multimerization without disrupting wild-type HTT function is not yet achieved by any clinical-stage compound",
+        "mHTT oligomers may be protective scaffolds in some contexts; complete multimerization blockade requires careful dose-titration"
+      ],
+      "source": "PMID-42436982-HTT-multimerization-model-JULY2026"
     }
   ],
   "last_run": "2026-07-14T18:05:39.130506",

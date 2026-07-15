@@ -2536,3 +2536,34 @@ CDKN1A paper (PMID 42409247) cited in h075 source but only as supporting CDK5 ro
 - data.json last updated 2026-07-14T10:02 UTC (fresh, within run window).
 - External APIs accessible through fresh data.json (20 papers, 30 trials, fetched today).
 - 76 total hypotheses tracked (h001-h079, gaps at h006-h008).
+
+---
+
+## 2026-07-15 — Run #52
+
+**Branch:** auto/improve-20260629-180352 (rolling PR #153)
+**PR:** #153
+**Status:** New hypothesis h080 added (HTT polyQ multimerization inhibitors / TG2 crosslinking blockers)
+
+### Source signal
+
+PMID 42436982 (July 2026): "Development of an in vivo, screenable, split-luciferase based model of huntingtin multimerization."
+- Establishes a new screening platform specifically for HTT polyQ self-association (monomer → oligomer → fibril cascade)
+- Confirms polyQ-driven HTT multimerization as an active drug discovery target amenable to systematic small-molecule screening
+- Drug candidates: C2-8 (polyQ-selective aggregation inhibitor), cystamine (TGM2 inhibitor + aggregation blocker, reached Phase 2), Z-DON/KCC009 (selective TGM2 inhibitors)
+- Mechanistically upstream of anle138b (h006, modifies formed oligomers), PROTACs (h019, degrades mHTT), and ASOs (h011/h023, RNA level)
+
+### What was done
+- Added **h080** (HTT polyQ multimerization inhibitors / TG2 crosslinking blockers) to data/hypotheses_tracker.json [score: 67]
+- Regenerated index.html via build_site.py --no-deploy (77 drug hypotheses total)
+- Rebased branch onto origin/main (already current)
+- Link check passes
+
+### Already tracked (verified not duplicated)
+All h001-h079 confirmed. C2-8, cystamine, Z-DON, transglutaminase-2 (TGM2) not previously tracked.
+Anle138b (h006) modifies existing oligomers without polyQ selectivity; h080 specifically targets the polyQ multimerization initiation step and TGM2 crosslinking.
+
+### Notes
+- External PubMed API blocked (403 via proxy); used data.json local corpus (20 recent papers).
+- data.json last updated 2026-07-14T10:02 UTC — within acceptable window.
+- 77 total hypotheses tracked (h001-h080, gaps at h006-h008).
