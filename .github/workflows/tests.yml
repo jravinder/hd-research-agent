@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests rich
+
+      - name: Syntax check (compile all Python)
+        run: |
+          python -m py_compile $(git ls-files '*.py')
+
+      - name: Run test suite
+        run: |
+          shopt -s nullglob
+          failed=0
+          for t in tests/test_*.py; do
+            echo "::group::$t"
+            if python "$t"; then
+              echo "$t OK"
+            else
+              echo "::error::$t FAILED"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $failed
+
+      - name: Validate static site links
+        run: python scripts/check_site_links.py --local .
+        continue-on-error: true
