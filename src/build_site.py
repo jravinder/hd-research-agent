@@ -433,6 +433,16 @@ def build_experiments_html():
             "fallback_title": "Does HD's damage start in the epigenome, before symptoms?",
             "fallback_headline": "34 papers, 2M characters. TET1 (DNA-demethylation) suppression is an early, pre-symptomatic hit running parallel to lipid disruption. Ascorbate (Vitamin C), a direct TET cofactor, scores 90/100 as a low-risk candidate.",
         },
+        {
+            "id": "EXP-009",
+            "date_display": "Jun 29, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_009_gut_brain_axis_report.md",
+            "page": "experiment-9.html",
+            "override_title": "Does Huntington's start in the gut?",
+            "fallback_title": "Does Huntington's start in the gut?",
+            "fallback_headline": "35 papers, 2.4M characters. Strong evidence (90%) that the gut-brain axis is the upstream trigger feeding the lipid (Exp 7) and epigenetic (Exp 8) cascades. Butyrate and rifaximin emerge as gut-targeted early-intervention candidates.",
+        },
     ]
 
     cards = []
@@ -1248,7 +1258,7 @@ def build_page(data):
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Eight experiments. Honest writeups. Reproducible.</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Nine experiments. Honest writeups. Reproducible.</h2>
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Each one asks one question, runs Gemma 4 or its predecessors over real PubMed papers, and ships the result, including what didn't work.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
