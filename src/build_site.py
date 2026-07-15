@@ -434,6 +434,7 @@ def build_experiments_html():
             "fallback_headline": "34 papers, 2M characters. TET1 (DNA-demethylation) suppression is an early, pre-symptomatic hit running parallel to lipid disruption. Ascorbate (Vitamin C), a direct TET cofactor, scores 90/100 as a low-risk candidate.",
         },
         {
+<<<<<<< HEAD
             "id": "EXP-009",
             "date_display": "Jun 29, 2026",
             "model": "gemma4:latest",
@@ -442,6 +443,16 @@ def build_experiments_html():
             "override_title": "Does Huntington's start in the gut?",
             "fallback_title": "Does Huntington's start in the gut?",
             "fallback_headline": "35 papers, 2.4M characters. Strong evidence (90%) that the gut-brain axis is the upstream trigger feeding the lipid (Exp 7) and epigenetic (Exp 8) cascades. Butyrate and rifaximin emerge as gut-targeted early-intervention candidates.",
+=======
+            "id": "EXP-010",
+            "date_display": "Jul 02, 2026",
+            "model": "gemma4:latest",
+            "md": ROOT / "data" / "experiment_010_nad_metabolic_report.md",
+            "page": "experiment-10.html",
+            "override_title": "The NAD+ bottleneck: an energy crisis before symptoms",
+            "fallback_title": "The NAD+ bottleneck: an energy crisis before symptoms",
+            "fallback_headline": "81 papers analyzed. Impaired DNA repair over-activates PARP1, which burns NAD+ and starves mitochondria. Nicotinamide Riboside scores 95/100 — and is already in a Phase 2 HD trial (NCT06853743).",
+>>>>>>> 522d8b2 (feat: Experiment #10 (NAD+ metabolic bottleneck) + reachable page)
         },
     ]
 
@@ -1258,7 +1269,11 @@ def build_page(data):
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
+<<<<<<< HEAD
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Nine experiments. Honest writeups. Reproducible.</h2>
+=======
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Ten experiments. Honest writeups. Reproducible.</h2>
+>>>>>>> 522d8b2 (feat: Experiment #10 (NAD+ metabolic bottleneck) + reachable page)
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Each one asks one question, runs Gemma 4 or its predecessors over real PubMed papers, and ships the result, including what didn't work.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
