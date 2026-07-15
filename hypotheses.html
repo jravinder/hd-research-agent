@@ -34,9 +34,10 @@
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
     <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength. Updated as new experiments run.</p>
+    <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
-  <!-- Clinical reality check — populated from data/clinical_validation.json -->
+  <!-- Clinical reality check, populated from data/clinical_validation.json -->
   <section id="clinical-reality-check" class="mb-12 hidden">
     <div class="bg-white rounded-2xl editorial-shadow overflow-hidden border border-green-100">
       <div class="bg-green-50 px-6 py-4 border-b border-green-100 flex items-center gap-2">
@@ -45,7 +46,7 @@
         <span class="text-xs text-green-700 ml-auto" id="crc-source"></span>
       </div>
       <div class="p-6">
-        <p class="text-stone-600 text-sm mb-5">We cross-reference every AI hypothesis against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a> — real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation.</p>
+        <p class="text-stone-600 text-sm mb-5">We cross-reference every AI hypothesis against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation.</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-center">
           <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-xs text-stone-600 mt-1">in real HD trials</div></div>
           <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-xs text-stone-600 mt-1">in trials for other diseases<br/>(repurposing-ready)</div></div>
@@ -67,7 +68,7 @@
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
     <button onclick="filterStage('all')" data-stage="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All</button>
     <button onclick="filterStage('early')" data-stage="early" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Early (Lipid/Membrane)</button>
-    <button onclick="filterStage('mid')" data-stage="mid" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Mid (Proteostasis)</button>
+    <button onclick="filterStage('mid')" data-stage="mid" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Mid (Protein Clearance)</button>
     <button onclick="filterStage('downstream')" data-stage="downstream" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Downstream (Symptoms)</button>
     <button onclick="filterStage('genetic')" data-stage="genetic" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Genetic / Root Cause</button>
   </div>
@@ -90,7 +91,7 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Exploring</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: HTT1a transcript isoform / selective mHTT lowering</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Selectively targeting the HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species — avoiding the safety concerns that limited IONIS-HTTRx at high doses.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Selectively targeting the HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species, avoiding the safety concerns that limited IONIS-HTTRx at high doses.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Superior rescue vs canonical HTT lowering</span>
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ ASO CNS delivery clinically validated</span>
@@ -115,7 +116,7 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Preclinical</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: mHTT oligomers / lipid raft disruption</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Oligomer inhibitor that ameliorates pathological phenotypes in HD mouse and cellular models. Exp 7 (lipid-proteostasis cascade) suggests anle138b may also stabilize membrane microdomains — making it potentially active at Stage 1 of the cascade, not just aggregate clearance.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Oligomer inhibitor that ameliorates pathological phenotypes in HD mouse and cellular models. Exp 7 (lipid-proteostasis cascade) suggests anle138b may also stabilize membrane microdomains, making it potentially active at Stage 1 of the cascade, not just aggregate clearance.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ HD mouse model data (June 2026 paper)</span>
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Dual mechanism: oligomers + lipid rafts</span>
@@ -165,10 +166,10 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Preclinical</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: Msh3 / somatic CAG expansion / DNA mismatch repair</p>
-          <p class="text-stone-700 leading-relaxed text-sm">June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons — without it, the repeat stays stable. One-time intervention targeting the root cause of progressive neurodegeneration, not symptoms.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons, without it, the repeat stays stable. One-time intervention targeting the root cause of progressive neurodegeneration, not symptoms.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Mitigates HD pathology in mice (2026)</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Prevents CAG expansion — root cause</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Prevents CAG expansion, root cause</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Neuronal CRISPR delivery at scale unsolved</span>
           </div>
         </div>
@@ -214,7 +215,7 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Concept</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: UCHL3 / deubiquitinase / proteostasis</p>
-          <p class="text-stone-700 leading-relaxed text-sm">UCHL3 loss-of-function precedes major neuronal decline in HD. Modulating UCHL3 may redirect ubiquitin flux toward mHTT clearance. Exp 7: best used as mid-stage rescue alongside early lipid interventions — doesn't address root cause alone.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">UCHL3 loss-of-function precedes major neuronal decline in HD. Modulating UCHL3 may redirect ubiquitin flux toward mHTT clearance. Exp 7: best used as mid-stage rescue alongside early lipid interventions, doesn't address root cause alone.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ UCHL3 knockdown attenuates HD markers in neurons</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Counterintuitive mechanism needs validation</span>
@@ -262,10 +263,10 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: mTOR / AMPK / autophagy</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Promotes autophagy which may help clear mutant HTT aggregates. AMPK activation also intersects with mitochondrial biogenesis — relevant to the Stage 2 copper/energy failure identified in Exp 7. Well-tolerated, cheap, widely available.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Promotes autophagy which may help clear mutant HTT aggregates. AMPK activation also intersects with mitochondrial biogenesis, relevant to the Stage 2 copper/energy failure identified in Exp 7. Well-tolerated, cheap, widely available.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Excellent safety profile</span>
-            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Downstream — addresses aggregates, not root cause</span>
+            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Downstream, addresses aggregates, not root cause</span>
           </div>
         </div>
       </div>
@@ -286,7 +287,7 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Early concept</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: Extracellular matrix / extracellular mHTT propagation</p>
-          <p class="text-stone-700 leading-relaxed text-sm">New 2026 perspective: mHTT is biologically active in the ECM outside cells and may propagate prion-like between neurons. ECM-targeting agents (matrix metalloproteases, hyaluronidase) could prevent mHTT seeding — a mechanism parallel to lecanemab's approach in Alzheimer's.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">New 2026 perspective: mHTT is biologically active in the ECM outside cells and may propagate prion-like between neurons. ECM-targeting agents (matrix metalloproteases, hyaluronidase) could prevent mHTT seeding, a mechanism parallel to lecanemab's approach in Alzheimer's.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Supported by CSF/plasma mHTT detection</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Propagation hypothesis still early-stage</span>
@@ -310,7 +311,7 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: mTOR / autophagy induction</p>
-          <p class="text-stone-700 leading-relaxed text-sm">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models. Autophagy induction helps clear aggregates. Same Stage 3 cascade position as Metformin — but less tolerable for chronic use.</p>
+          <p class="text-stone-700 leading-relaxed text-sm">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models. Autophagy induction helps clear aggregates. Same Stage 3 cascade position as Metformin, but less tolerable for chronic use.</p>
           <div class="mt-3 flex flex-wrap gap-2">
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Preclinical mHTT clearance data</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Immunosuppression risk at chronic doses</span>
@@ -356,7 +357,7 @@
           <p class="text-stone-500 text-sm mb-3">Target: Glutamate excitotoxicity</p>
           <p class="text-stone-700 leading-relaxed text-sm">Glutamate release inhibitor, may reduce excitotoxicity in HD. Score downgraded: 2026 systematic review confirms glutamatergic drugs show limited evidence for cognitive/functional outcomes in HD, primarily motor symptom management only.</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Already tested in HD — limited efficacy</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Already tested in HD, limited efficacy</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Symptom management only, no disease modification</span>
           </div>
         </div>
@@ -367,7 +368,7 @@
 
   <!-- Disclaimer -->
   <section class="border-t border-stone-200 pt-8 mt-12">
-    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature — not clinical trial evidence. Sources: Experiments 1–7, PubMed, ClinicalTrials.gov. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates.</p>
+    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature, not clinical trial evidence. Sources: Experiments 1–7, PubMed, ClinicalTrials.gov. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates.</p>
   </section>
 
 </main>
@@ -389,7 +390,7 @@ function filterStage(stage) {
   });
 }
 
-// Clinical reality check — load real trial validation and render the banner.
+// Clinical reality check, load real trial validation and render the banner.
 (function () {
   fetch('data/clinical_validation.json')
     .then(function (r) { return r.ok ? r.json() : null; })

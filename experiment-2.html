@@ -89,7 +89,7 @@
       </div>
       <div class="bg-white p-6 rounded-xl editorial-shadow border-l-4 border-purple-500">
         <h3 class="font-bold text-stone-900 mb-2">Mitochondrial dysfunction drives neuroinflammation across HD, AD, PD</h3>
-        <p class="text-stone-600">Cross-disease pattern: mitochondrial DNA release triggers cGAS-STING pathway, causing neuroinflammation. This connection appeared in 3 papers and only became clear from reading the Discussion sections.</p>
+        <p class="text-stone-600">Cross-disease pattern: mitochondrial DNA release triggers cGAS-STING pathway (an immune sensor that drives inflammation), causing neuroinflammation. This connection appeared in 3 papers and only became clear from reading the Discussion sections.</p>
       </div>
     </div>
   </section>
@@ -110,7 +110,7 @@
         <h3 class="text-xl font-bold mb-4">LIG1 K845N Target</h3>
         <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">80/100</span></div>
         <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:80%"></div></div>
-        <p class="text-stone-600 text-sm">The LIG1 K845N variant suppresses somatic CAG expansion and improves mitochondrial function. Potential therapeutic target for HD.</p>
+        <p class="text-stone-600 text-sm">The LIG1 K845N variant suppresses somatic CAG expansion (the DNA repeat that grows and worsens HD) and improves mitochondrial function. Potential therapeutic target for HD.</p>
       </div>
       <div class="bg-white rounded-xl p-6 editorial-shadow">
         <h4 class="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">Gene Therapy</h4>
@@ -135,7 +135,7 @@
         <tbody class="divide-y divide-stone-100">
           <tr><td class="py-3 px-5 font-medium">HTT CAG repeat</td><td class="py-3 px-5">4</td><td class="py-3 px-5 text-stone-600">Root cause. Multiple therapeutic approaches targeting it directly.</td></tr>
           <tr><td class="py-3 px-5 font-medium">cGAS</td><td class="py-3 px-5">3</td><td class="py-3 px-5 text-stone-600">Mediates mtDNA-driven neuroinflammation. Cross-disease target (HD, AD, PD).</td></tr>
-          <tr><td class="py-3 px-5 font-medium">DNJC7</td><td class="py-3 px-5">2</td><td class="py-3 px-5 text-stone-600">Potent modifier of polyQ protein aggregation.</td></tr>
+          <tr><td class="py-3 px-5 font-medium">DNJC7</td><td class="py-3 px-5">2</td><td class="py-3 px-5 text-stone-600">Potent modifier of polyQ (polyglutamine, the toxic protein clump in HD) aggregation.</td></tr>
           <tr><td class="py-3 px-5 font-medium">LIG1</td><td class="py-3 px-5">1</td><td class="py-3 px-5 text-stone-600">K845N variant suppresses somatic expansion. Novel finding from full text.</td></tr>
         </tbody>
       </table>
@@ -167,7 +167,7 @@
         <li>Only open-access papers (paywalled papers excluded)</li>
         <li>Single model (Llama 3.1 8B), single run</li>
         <li>Not reviewed by HD domain experts</li>
-        <li>Context window limited very long papers</li>
+        <li>Context window limited by very long papers</li>
         <li>AI-generated hypotheses are unvalidated starting points</li>
       </ul>
     </div>
@@ -180,13 +180,15 @@
       <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">01</span><div><h4 class="font-bold mb-1">Data</h4><p class="text-stone-600 text-sm">Full text from PubMed Central (open access only)</p></div></div>
       <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">02</span><div><h4 class="font-bold mb-1">Model</h4><p class="text-stone-600 text-sm">Llama 3.1 8B, 64K context, Ollama on Jetson AGX Orin</p></div></div>
       <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">03</span><div><h4 class="font-bold mb-1">Analysis</h4><p class="text-stone-600 text-sm">Each full paper sent to LLM. Deep extraction + cross-paper synthesis.</p></div></div>
-      <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">04</span><div><h4 class="font-bold mb-1">Code</h4><p class="text-stone-600 text-sm"><a href="https://github.com/jravinder/hd-research-agent" target="_blank" class="text-amber-700 underline">github.com/jravinder/hd-research-agent</a></p></div></div>
+      <div class="flex gap-4"><span class="text-3xl font-extrabold text-amber-200">04</span><div><h4 class="font-bold mb-1">Code</h4><p class="text-stone-600 text-sm"><a href="https://github.com/jravinder/hd-research-agent" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">github.com/jravinder/hd-research-agent</a></p></div></div>
     </div>
   </section>
 
   <section class="border-t border-stone-200 pt-8 text-center text-sm text-stone-500">
     <p><a href="experiment-1.html" class="text-amber-700 font-medium">Read Experiment #1 (abstracts)</a> | <a href="research.html" class="text-amber-700 font-medium">Research Tracker</a> | <a href="index.html" class="text-amber-700 font-medium">Dashboard</a></p>
   </section>
+
+  <p class="disclaimer text-center text-xs text-stone-400 mt-8 pb-4">AI-generated content. Not medical advice. For medical concerns, consult a qualified physician.</p>
 
 </main>
 
