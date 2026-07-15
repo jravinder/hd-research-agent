@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-07-03T18:31:35.252109",
+  "source": "NIH RePORTER v2",
+  "fiscal_years": [
+    2025,
+    2024
+  ],
+  "total_projects": 14,
+  "total_award_amount": 18325696,
+  "top_projects": [
+    {
+      "title": "Growth and development of Striatal-Cerebellum circuitry in subjects at risk for Huntington\u2019s Disease",
+      "fiscal_year": 2024,
+      "award_amount": 4265980,
+      "organization": "University Of Iowa",
+      "pi": "PEGGY C NOPOULOS",
+      "project_num": "5U01NS055903-13"
+    },
+    {
+      "title": "Growth and development of Striatal-Cerebellum circuitry in subjects at risk for Huntington\u2019s Disease",
+      "fiscal_year": 2025,
+      "award_amount": 1765450,
+      "organization": "University Of Iowa",
+      "pi": "PEGGY C NOPOULOS",
+      "project_num": "5U01NS055903-14"
+    },
+    {
+      "title": "Modeling Huntingtons disease in iPSC-derived astrocytes",
+      "fiscal_year": 2025,
+      "award_amount": 1600421,
+      "organization": "National Center For Advancing Translational Sciences",
+      "pi": "Carlos  Tristan",
+      "project_num": "1ZIATR000553-01"
+    },
+    {
+      "title": "Research Project I: AAV-CRISPR to Treat Huntington's Disease",
+      "fiscal_year": 2024,
+      "award_amount": 1396185,
+      "organization": "University Of California Berkeley",
+      "pi": "Russell  Lonser",
+      "project_num": "5U19NS132303-02"
+    },
+    {
+      "title": "Molecular Mechanisms of Pathogenesis in Huntington\u2019s disease",
+      "fiscal_year": 2025,
+      "award_amount": 1172286,
+      "organization": "University Of California-Irvine",
+      "pi": "Leslie Michels Thompson",
+      "project_num": "5R35NS116872-06"
+    },
+    {
+      "title": "Molecular Mechanisms of Pathogenesis in Huntington\u2019s disease",
+      "fiscal_year": 2024,
+      "award_amount": 1137118,
+      "organization": "University Of California-Irvine",
+      "pi": "Leslie Michels Thompson",
+      "project_num": "5R35NS116872-05"
+    },
+    {
+      "title": "A Wearable Sensor Platform for Remote Monitoring of Motor Impairment in Huntingtons Disease and Prodromal Huntingtons Disease",
+      "fiscal_year": 2025,
+      "award_amount": 1064194,
+      "organization": "Biosensics, Llc",
+      "pi": "Jamie Lynn Adams",
+      "project_num": "1R44TR005381-01A1"
+    },
+    {
+      "title": "Advancing RNA Therapeutics for Huntington\u2019s Disease",
+      "fiscal_year": 2024,
+      "award_amount": 1063015,
+      "organization": "Univ Of Massachusetts Med Sch Worcester",
+      "pi": "NEIL  ARONIN",
+      "project_num": "5U01NS114098-05"
+    },
+    {
+      "title": "Genetic Mechanisms Controlling Resilience to Huntington's Disease",
+      "fiscal_year": 2024,
+      "award_amount": 1048222,
+      "organization": "University Of Michigan At Ann Arbor",
+      "pi": "JAMES F GUSELLA",
+      "project_num": "5R01NS125742-04"
+    },
+    {
+      "title": "Identifying Factors Regulating Medium Spiny Neuron Differentiation or Maintenance as Therapeutic Targets for Huntington's Disease using Induced Pluripotent Stem Cells",
+      "fiscal_year": 2024,
+      "award_amount": 809186,
+      "organization": "Buck Institute For Research On Aging",
+      "pi": "Lisa M Ellerby",
+      "project_num": "2R01NS100529-06A1"
+    },
+    {
+      "title": "Genetic Mechanisms Controlling Resilience to Huntington's Disease",
+      "fiscal_year": 2025,
+      "award_amount": 794548,
+      "organization": "University Of Michigan At Ann Arbor",
+      "pi": "JAMES F GUSELLA",
+      "project_num": "5R01NS125742-05"
+    },
+    {
+      "title": "Identifying Factors Regulating Medium Spiny Neuron Differentiation or Maintenance as Therapeutic Targets for Huntington's Disease using Induced Pluripotent Stem Cells",
+      "fiscal_year": 2025,
+      "award_amount": 785686,
+      "organization": "Buck Institute For Research On Aging",
+      "pi": "Lisa M Ellerby",
+      "project_num": "5R01NS100529-07"
+    },
+    {
+      "title": "Correlating molecular behavioral phenotypes in a marmoset model of Huntingtons disease",
+      "fiscal_year": 2025,
+      "award_amount": 731857,
+      "organization": "Rockefeller University",
+      "pi": "ALI H BRIVANLOU",
+      "project_num": "5U01DA054182-05"
+    },
+    {
+      "title": "Interneurons as Early Drivers of Huntington\u00b4s Disease Progression",
+      "fiscal_year": 2025,
+      "award_amount": 691548,
+      "organization": "Albert Einstein College Of Medicine",
+      "pi": "Mark F Mehler",
+      "project_num": "5R01NS125260-04"
+    }
+  ],
+  "top_organizations": [
+    {
+      "name": "University Of Iowa",
+      "project_count": 2,
+      "total_amount": 6031430
+    },
+    {
+      "name": "University Of California-Irvine",
+      "project_count": 2,
+      "total_amount": 2309404
+    },
+    {
+      "name": "University Of Michigan At Ann Arbor",
+      "project_count": 2,
+      "total_amount": 1842770
+    },
+    {
+      "name": "National Center For Advancing Translational Sciences",
+      "project_count": 1,
+      "total_amount": 1600421
+    },
+    {
+      "name": "Buck Institute For Research On Aging",
+      "project_count": 2,
+      "total_amount": 1594872
+    },
+    {
+      "name": "University Of California Berkeley",
+      "project_count": 1,
+      "total_amount": 1396185
+    },
+    {
+      "name": "Biosensics, Llc",
+      "project_count": 1,
+      "total_amount": 1064194
+    },
+    {
+      "name": "Univ Of Massachusetts Med Sch Worcester",
+      "project_count": 1,
+      "total_amount": 1063015
+    }
+  ],
+  "note": "HD-specific NIH-funded projects (title-filtered). Grant funding is a leading indicator of research direction, complementing the published-paper feeds. Public data, educational use."
+}
