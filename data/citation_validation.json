@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-07-04T06:32:21.390576",
+  "sources_scanned": [
+    "experiment_001_report.md",
+    "experiment_002_report.md",
+    "experiment_003_gemma4_report.md",
+    "experiment_003_report.md",
+    "experiment_004_somatic_cag_report.md",
+    "experiment_005_report.md",
+    "experiment_006_june2026_report.md",
+    "experiment_007_lipid_proteostasis_report.md",
+    "experiment_008_epigenetic_tet1_report.md",
+    "hypotheses_tracker.json"
+  ],
+  "total_cited": 9,
+  "resolved": 9,
+  "unresolved": 0,
+  "network_unknown": 0,
+  "integrity_pct": 100.0,
+  "unresolved_pmids": [],
+  "note": "Each cited PMID is checked against the live PubMed API. integrity_pct = resolved / (resolved + unresolved). Unresolved PMIDs are potential hallucinations or typos and should be fixed."
+}

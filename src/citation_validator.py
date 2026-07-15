@@ -1,0 +1,118 @@
+"""Citation integrity validator — do the cited PMIDs actually exist?
+
+Hallucinated citations are the classic LLM failure mode and the most basic
+trust question for any AI research tool: are the papers it cites real? This
+extracts every PMID cited across the experiment reports and the hypothesis
+tracker, checks each against the live PubMed API, and reports integrity.
+
+A clean run is a trust signal ("every citation resolves to a real paper"). A
+dirty run is a genuine finding to fix. Either way it's honest instrumentation
+of the pipeline's reliability.
+
+Writes data/citation_validation.json:
+  { checked_at, total_cited, resolved, unresolved, integrity_pct,
+    unresolved_pmids: [...], sources_scanned: [...] }
+
+Pure stdlib. Free PubMed API, no key. Run: python3 src/citation_validator.py
+"""
+
+import json
+import re
+import time
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+DATA = ROOT / "data"
+OUT = DATA / "citation_validation.json"
+
+ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+
+# PMIDs are 7-8 digit numbers. Exclude NCT trial ids (NCTxxxxxxxx) and years.
+PMID_RE = re.compile(r"(?<![A-Za-z0-9])(\d{7,8})(?![0-9])")
+NCT_RE = re.compile(r"NCT\d+", re.IGNORECASE)
+
+
+def _extract_pmids(text: str) -> set[str]:
+    # Blank out NCT ids first so their digits aren't mistaken for PMIDs.
+    cleaned = NCT_RE.sub(" ", text)
+    return set(PMID_RE.findall(cleaned))
+
+
+def collect_cited() -> tuple[set[str], list[str]]:
+    pmids: set[str] = set()
+    scanned: list[str] = []
+    for md in sorted(DATA.glob("experiment_*_report.md")):
+        pmids |= _extract_pmids(md.read_text())
+        scanned.append(md.name)
+    tracker = DATA / "hypotheses_tracker.json"
+    if tracker.exists():
+        pmids |= _extract_pmids(tracker.read_text())
+        scanned.append(tracker.name)
+    return pmids, scanned
+
+
+def validate_pmids(pmids: list[str]) -> dict[str, bool]:
+    """Return {pmid: exists} via PubMed esummary, batched."""
+    resolved: dict[str, bool] = {}
+    for i in range(0, len(pmids), 100):
+        batch = pmids[i:i + 100]
+        url = f"{ESUMMARY}?db=pubmed&id={','.join(batch)}&retmode=json"
+        try:
+            with urllib.request.urlopen(url, timeout=25) as r:
+                data = json.loads(r.read())
+            result = data.get("result", {})
+            for pid in batch:
+                rec = result.get(pid) or {}
+                # A real record has a title and no top-level 'error'.
+                resolved[pid] = bool(rec.get("title")) and "error" not in rec
+        except Exception:
+            # On network failure, mark unknown as None (don't falsely flag).
+            for pid in batch:
+                resolved.setdefault(pid, None)
+        time.sleep(0.34)  # be polite to NCBI (<3 req/s)
+    return resolved
+
+
+def main():
+    pmids, scanned = collect_cited()
+    pmid_list = sorted(pmids)
+    resolved = validate_pmids(pmid_list)
+
+    real = [p for p in pmid_list if resolved.get(p) is True]
+    fake = [p for p in pmid_list if resolved.get(p) is False]
+    unknown = [p for p in pmid_list if resolved.get(p) is None]
+
+    checked = len(real) + len(fake)
+    integrity = round(100 * len(real) / checked, 1) if checked else 100.0
+
+    payload = {
+        "checked_at": datetime.now().isoformat(),
+        "sources_scanned": scanned,
+        "total_cited": len(pmid_list),
+        "resolved": len(real),
+        "unresolved": len(fake),
+        "network_unknown": len(unknown),
+        "integrity_pct": integrity,
+        "unresolved_pmids": fake,
+        "note": ("Each cited PMID is checked against the live PubMed API. "
+                 "integrity_pct = resolved / (resolved + unresolved). Unresolved "
+                 "PMIDs are potential hallucinations or typos and should be fixed."),
+    }
+    json.dump(payload, open(OUT, "w"), indent=2)
+
+    print("=" * 68)
+    print(f"Citation integrity — {len(scanned)} sources scanned")
+    print(f"  Cited PMIDs:  {len(pmid_list)}")
+    print(f"  Resolved:     {len(real)}")
+    print(f"  Unresolved:   {len(fake)}  {fake if fake else ''}")
+    if unknown:
+        print(f"  Network-unknown (not counted): {len(unknown)}")
+    print(f"  Integrity:    {integrity}%")
+    print(f"\nWrote {OUT}")
+    print("=" * 68)
+
+
+if __name__ == "__main__":
+    main()
