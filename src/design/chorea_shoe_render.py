@@ -1,0 +1,167 @@
+"""Parametric concept renders for the chorea-stability footwear DESIGN STUDY.
+
+NOT a manufacturing spec and NOT a validated device. These are annotated
+concept diagrams that visualize evidence-derived design principles (see
+data/experiment_011_chorea_footwear_report.md). All geometry is parametric —
+edit PARAMS and re-run. Output: media/experiment-11/*.png
+
+Design principles visualized (each grounded in the report's citations):
+  - Widened, beveled/flared base -> larger reactive-balance recovery polygon
+  - Firm, thin, low midsole -> lower CoM + plantar proprioception
+  - High semi-rigid heel collar -> resist involuntary ankle inversion
+  - Secure midfoot strap -> keep foot located during involuntary movement
+  - Rockered outsole + rear rollbar -> guide variable/bradykinetic stride
+  - (Speculative, flagged) distal mass pocket -> possible movement damping
+
+Run: python3 src/design/chorea_shoe_render.py
+"""
+
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle, Ellipse, FancyArrowPatch
+import numpy as np
+
+OUT = Path(__file__).resolve().parent.parent.parent / "media" / "experiment-11"
+OUT.mkdir(parents=True, exist_ok=True)
+
+# ---- Sunrise Hope palette ----
+BG = "#fdf9e9"; INK = "#1c1c13"; AMBER = "#f59e0b"; AMBER_D = "#92400e"
+STONE = "#78716c"; CORAL = "#fb7185"; CREAM = "#f8f4e4"; GREEN = "#16a34a"
+
+# ---- Parametric dimensions (mm, illustrative) ----
+PARAMS = dict(
+    shoe_len=270, collar_h=110, midsole_h=18, base_flare=22,
+    std_base_w=95, wide_base_w=138, strap_y=70,
+)
+
+
+def _style(ax):
+    ax.set_facecolor(BG)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_xticks([]); ax.set_yticks([])
+
+
+def fig_side_profile():
+    """Annotated side view with the chorea-specific feature callouts."""
+    fig, ax = plt.subplots(figsize=(9, 6)); fig.patch.set_facecolor(BG); _style(ax)
+    L = PARAMS["shoe_len"]; ms = PARAMS["midsole_h"]; ch = PARAMS["collar_h"]
+
+    # Firm thin midsole with rockered toe + rear bevel (flared for wider base).
+    fl = PARAMS["base_flare"]
+    sole = Polygon([
+        (-fl, 0), (L + fl*0.7, 0),            # flared ground contact (wide base)
+        (L, ms), (L*0.62, ms), (L*0.30, ms*1.4),
+        (18, ms), (-fl*0.4, ms*0.8),
+    ], closed=True, facecolor=AMBER_D, edgecolor=INK, lw=1.5, zorder=2)
+    ax.add_patch(sole)
+    # thin textured insole line
+    ax.plot([10, L*0.9], [ms+2, ms+2], color=CREAM, lw=3, zorder=3)
+
+    # Upper + high semi-rigid heel collar
+    upper = Polygon([
+        (18, ms), (L*0.30, ms*1.4), (L*0.62, ms), (L*0.9, ms),
+        (L*0.9, ms+38), (L*0.5, ms+52), (30, ms+ch*0.55), (18, ms+ch),
+        (2, ms+ch*0.9), (6, ms+40),
+    ], closed=True, facecolor=AMBER, edgecolor=INK, lw=1.5, alpha=0.92, zorder=1)
+    ax.add_patch(upper)
+    # heel counter (semi-rigid) highlight
+    ax.add_patch(Polygon([(2, ms+ch*0.9),(18, ms+ch),(30, ms+ch*0.55),(24, ms+30),(8,ms+35)],
+                 closed=True, facecolor="none", edgecolor=CORAL, lw=2.4, zorder=4))
+
+    # Midfoot strap
+    sy = PARAMS["strap_y"]
+    ax.add_patch(FancyBboxPatch((L*0.34, ms+sy-6), L*0.22, 13, boxstyle="round,pad=1,rounding_size=6",
+                 facecolor=INK, edgecolor="none", zorder=5))
+
+    # Distal mass pocket (speculative) — dashed
+    ax.add_patch(Rectangle((L*0.60, 2), 42, ms-5, facecolor="none", edgecolor=STONE, lw=1.6, ls=(0,(4,3)), zorder=6))
+
+    # Callouts
+    def call(x, y, tx, ty, txt, color=INK):
+        ax.add_patch(FancyArrowPatch((tx, ty), (x, y), arrowstyle='-', color=color, lw=1.2, zorder=8))
+        ax.text(tx, ty, txt, fontsize=10.5, color=INK, ha="left" if tx>x else "right",
+                va="center", zorder=9, fontweight="medium")
+    call(10, ms+ch, -70, ms+ch+6, "High semi-rigid collar\n(resists involuntary\nankle inversion)", CORAL)
+    call(L*0.45, ms+sy, L*0.15, ms+ch+18, "Secure midfoot strap\n(keeps foot located)")
+    call(L+fl*0.5, 1, L+30, 40, "Flared, beveled base\n(larger recovery polygon\nfor reactive balance)", AMBER_D)
+    call(L*0.7, ms+2, L+30, ms+70, "Firm, thin, low midsole\n(lower CoM + plantar\nproprioception)")
+    call(L*0.62, 6, L*0.60, -34, "Distal mass pocket — SPECULATIVE,\nunproven (optional, removable)", STONE)
+    call(6, 2, -70, 30, "Rockered + rear rollbar\n(guides variable stride)")
+
+    ax.set_xlim(-95, L+95); ax.set_ylim(-55, ms+ch+40)
+    ax.set_aspect("equal")
+    ax.set_title("Chorea-stability footwear — concept side profile",
+                 color=INK, fontsize=14, fontweight="bold", loc="left")
+    ax.text(-95, ms+ch+34, "Design concept only. Not a medical device. Not for wear.",
+            fontsize=9, color=CORAL, style="italic")
+    fig.tight_layout(); fig.savefig(OUT/"fig1_side_profile.png", dpi=150, facecolor=BG); plt.close(fig)
+
+
+def fig_recovery_base():
+    """Top-down: standard footprint vs widened+flared -> larger recovery area."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 5)); fig.patch.set_facecolor(BG)
+    L = PARAMS["shoe_len"]
+    for ax, w, label, col, flare in [
+        (a1, PARAMS["std_base_w"], "Standard stability shoe", STONE, 0),
+        (a2, PARAMS["wide_base_w"], "Chorea concept: flared base", AMBER_D, 1),
+    ]:
+        _style(ax)
+        # foot outline
+        foot = Ellipse((0, L*0.45), w*0.72, L*0.9, facecolor=AMBER, alpha=0.85, edgecolor=INK, lw=1.4)
+        ax.add_patch(foot)
+        # ground-contact base (flared adds lateral outrigger)
+        base = Polygon([(-w/2 - flare*18, -6),(w/2 + flare*18, -6),
+                        (w/2*0.75, L*0.9),(-w/2*0.75, L*0.9)], closed=True,
+                       facecolor=col, alpha=0.18, edgecolor=col, lw=1.6, ls=(0,(5,3)))
+        ax.add_patch(base)
+        # recovery polygon (approx support area) shaded
+        rp = Polygon([(-w/2 - flare*18, -6),(w/2 + flare*18, -6),
+                      (w/2*0.7, L),(-w/2*0.7, L)], closed=True, facecolor=GREEN, alpha=0.10)
+        ax.add_patch(rp)
+        area = (w + flare*36)  # illustrative width proxy
+        ax.set_title(label, color=INK, fontsize=12, fontweight="bold")
+        ax.text(0, -40, f"effective base width ≈ {int(area)} mm", ha="center", color=col, fontsize=10.5)
+        ax.set_xlim(-140, 140); ax.set_ylim(-55, L+20); ax.set_aspect("equal")
+    fig.suptitle("Larger base of support = more room to recover from a sudden movement",
+                 color=INK, fontsize=13, fontweight="bold", y=0.99)
+    fig.text(0.5, 0.02, "Illustrative geometry, not measured. Widening a base can also raise trip risk — a real trade-off for lab testing.",
+             ha="center", fontsize=8.5, color=CORAL, style="italic")
+    fig.tight_layout(rect=[0,0.04,1,0.95]); fig.savefig(OUT/"fig2_recovery_base.png", dpi=150, facecolor=BG); plt.close(fig)
+
+
+def fig_sole_section():
+    """Cross-section: firm thin low sole (concept) vs thick soft sole."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.6)); fig.patch.set_facecolor(BG)
+    for ax, h, soft, label, note in [
+        (a1, 42, True, "Typical cushioned sole", "thick + soft → higher CoM,\nblunts foot feedback"),
+        (a2, 18, False, "Concept: firm, thin, low", "low CoM + plantar\nproprioception, flared edge"),
+    ]:
+        _style(ax)
+        col = STONE if soft else AMBER_D
+        flare = 0 if soft else 20
+        ax.add_patch(Polygon([(-60-flare,0),(60+flare,0),(55,h),(-55,h)], closed=True,
+                     facecolor=col, alpha=0.35 if soft else 0.9, edgecolor=INK, lw=1.4))
+        # tread
+        for x in range(-50, 55, 12):
+            ax.add_patch(Rectangle((x, -6), 7, 6, facecolor=INK))
+        # textured insole (concept only)
+        if not soft:
+            ax.plot(np.linspace(-52,52,40), h+2+1.4*np.sin(np.linspace(0,10,40)), color=GREEN, lw=2)
+            ax.text(0, h+10, "textured insole", ha="center", color=GREEN, fontsize=9)
+        ax.text(0, -22, note, ha="center", color=col, fontsize=9.5)
+        ax.set_title(label, color=INK, fontsize=12, fontweight="bold")
+        ax.set_xlim(-95,95); ax.set_ylim(-30, 70); ax.set_aspect("equal")
+    fig.suptitle("Sole cross-section — firmer & lower favors balance (grounded in footwear-balance evidence)",
+                 color=INK, fontsize=12, fontweight="bold")
+    fig.tight_layout(); fig.savefig(OUT/"fig3_sole_section.png", dpi=150, facecolor=BG); plt.close(fig)
+
+
+if __name__ == "__main__":
+    fig_side_profile(); fig_recovery_base(); fig_sole_section()
+    print("Wrote 3 concept renders to", OUT)
+    for p in sorted(OUT.glob("*.png")):
+        print("  ", p.name, p.stat().st_size, "bytes")
