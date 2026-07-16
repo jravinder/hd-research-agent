@@ -53,13 +53,59 @@ off-the-shelf shoes don't help.
 | 6 | Slip-resistant high-friction tread | Established fall-prevention feature [PMID 38838650] | High (already standard) |
 | 7 | *Distal mass pocket (optional, removable)* | Limb loading *may* damp involuntary movement amplitude in some movement disorders | **Low — speculative, evidence mixed. Flagged as unproven.** |
 
+## A quantitative, testable claim (the core result)
+
+Rather than assert "a wider base helps," we compute the effect using the standard
+biomechanical definition of dynamic stability — Hof's *extrapolated center of
+mass* (XcoM) and margin of stability [PMID 15519333; PMID 38484652]:
+
+> XcoM = x_CoM + v_CoM / ω0,  where ω0 = √(g / L)
+
+A fall (in this first-order single-inverted-pendulum sense) begins when the XcoM
+crosses the lateral edge of the base of support. We compute only the **marginal**
+contribution of the outsole flare to that lateral edge (leg/CoM height L = 1.0 m,
+ω0 ≈ 3.13 s⁻¹):
+
+| Base | Lateral half-width | Max recoverable lateral CoM velocity |
+|------|--------------------|--------------------------------------|
+| Standard (95 mm) | 47.5 mm | **≈ 15 cm/s** |
+| Flared (174 mm) | 87 mm | **≈ 27 cm/s** |
+
+**Result: the flare raises the maximum recoverable lateral perturbation velocity
+by ≈ 83% (≈ 12 cm/s), equivalent to tolerating ≈ 39 mm more CoM offset per side
+before the fall threshold** (`fig4_margin_of_stability.png`). This is the design's
+central quantitative bet.
+
+Honesty about the model: it is a *first-order* estimate of the outsole flare's
+contribution only. It ignores stepping responses, the ankle strategy, real foot
+pressure distribution, and the fact that a chorea perturbation is impulsive and
+multi-directional. So treat 83% as an **upper-bound illustrative figure**, not a
+predicted clinical effect — its value is that it makes the claim *falsifiable*.
+
+## Falsifiable prediction
+
+On a lateral perturbation platform (or treadmill-belt lateral translation), a
+within-subject comparison of this flared-base concept against a proven standard
+stability shoe (e.g., New Balance 928v3) as control should show:
+
+- a **higher maximum recoverable perturbation velocity** (model upper bound
+  +83%; a real, meaningful effect would be far smaller), and/or
+- a **lower fall/step-out rate at a fixed perturbation magnitude** in people with HD.
+
+If it does **not** move these measures, the flare hypothesis is wrong and should be
+dropped — which is exactly the point of stating it numerically. The trip-risk
+trade-off (a wider base can catch during swing) must be measured in the *same*
+protocol, because it could cancel any stability gain.
+
 ## The concept
 
-Three parametric concept renders (edit `PARAMS` and re-run):
+Four parametric renders (edit `PARAMS` and re-run):
 - `fig1_side_profile.png` — feature callouts on a side profile.
 - `fig2_recovery_base.png` — standard vs flared base and the larger recovery area
   (with the trip-risk trade-off called out).
 - `fig3_sole_section.png` — firm/thin/low sole vs typical cushioned sole.
+- `fig4_margin_of_stability.png` — the quantitative model above: margin of stability
+  vs perturbation velocity for both bases, with the fall threshold marked.
 
 The concept is deliberately *additive*: items 2–6 are refinements of features
 that already work; only the flared recovery base (1) and the distal mass (7) are

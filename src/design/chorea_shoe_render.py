@@ -160,8 +160,66 @@ def fig_sole_section():
     fig.tight_layout(); fig.savefig(OUT/"fig3_sole_section.png", dpi=150, facecolor=BG); plt.close(fig)
 
 
+# ---- Quantitative model: Hof (2005) margin of stability ----
+# XcoM = x_CoM + v_CoM/omega0 ; omega0 = sqrt(g/L). A fall (in this first-order
+# single-inverted-pendulum sense) begins when XcoM passes the lateral edge of the
+# base of support. We compute only the MARGINAL contribution of the outsole flare
+# to that lateral edge — not a clinical prediction.
+G = 9.81
+COM_HEIGHT = 1.00           # m, pendulum length
+OMEGA0 = (G / COM_HEIGHT) ** 0.5
+STD_HALF = 0.0475           # m, half of a 95 mm standard base
+FLARE_HALF = 0.087          # m, half of a 174 mm flared base
+
+
+def margin_model():
+    """Return (dict of key numbers) for the flare's marginal stability gain."""
+    v_std = STD_HALF * OMEGA0
+    v_flare = FLARE_HALF * OMEGA0
+    return {
+        "omega0": OMEGA0,
+        "v_recoverable_std_cms": v_std * 100,
+        "v_recoverable_flare_cms": v_flare * 100,
+        "pct_gain": (v_flare / v_std - 1) * 100,
+        "extra_offset_mm": (FLARE_HALF - STD_HALF) * 1000,
+    }
+
+
+def fig_margin_of_stability():
+    """MoS vs lateral perturbation velocity for standard vs flared base."""
+    fig, ax = plt.subplots(figsize=(9, 5.2)); fig.patch.set_facecolor(BG); _style(ax)
+    v = np.linspace(0, 40, 200)                 # cm/s lateral CoM velocity
+    for half, col, name in [(STD_HALF, STONE, "Standard base (95 mm)"),
+                            (FLARE_HALF, AMBER_D, "Flared base (174 mm)")]:
+        mos = half * 100 - v / OMEGA0           # cm; MoS = b - v/omega0
+        ax.plot(v, mos, color=col, lw=3, label=name)
+        vx = half * OMEGA0 * 100                 # zero-crossing (cm/s)
+        ax.scatter([vx], [0], color=col, zorder=5)
+        ax.annotate(f"{vx:.0f} cm/s", (vx, 0), textcoords="offset points",
+                    xytext=(6, 10), color=col, fontsize=10, fontweight="bold")
+    ax.axhline(0, color=CORAL, lw=1.4, ls=(0, (5, 3)))
+    ax.text(1, 0.6, "MoS = 0  → fall threshold", color=CORAL, fontsize=10, va="bottom")
+    ax.fill_between(v, -6, 0, color=CORAL, alpha=0.06)
+    ax.set_xlabel("Lateral center-of-mass velocity from a perturbation (cm/s)", fontsize=11, color=INK)
+    ax.set_ylabel("Margin of stability (cm)", fontsize=11, color=INK)
+    ax.set_xlim(0, 40); ax.set_ylim(-6, 10)
+    ax.legend(frameon=False, fontsize=11, loc="upper right")
+    ax.set_title("First-order model: the flared base tolerates a larger sudden movement before a fall",
+                 color=INK, fontsize=12.5, fontweight="bold", loc="left")
+    m = margin_model()
+    ax.text(0, -5.0, f"Hof (2005) XcoM model, omega0={m['omega0']:.2f}/s, CoM height 1.0 m.\n"
+            f"Illustrative marginal estimate of the outsole flare only — ignores stepping\n"
+            f"and ankle strategy. A testable hypothesis, not a clinical claim.",
+            fontsize=8.6, color=STONE, style="italic")
+    fig.tight_layout(); fig.savefig(OUT/"fig4_margin_of_stability.png", dpi=150, facecolor=BG); plt.close(fig)
+
+
 if __name__ == "__main__":
-    fig_side_profile(); fig_recovery_base(); fig_sole_section()
+    fig_side_profile(); fig_recovery_base(); fig_sole_section(); fig_margin_of_stability()
+    m = margin_model()
+    print(f"Model: recoverable lateral CoM velocity {m['v_recoverable_std_cms']:.1f} -> "
+          f"{m['v_recoverable_flare_cms']:.1f} cm/s (+{m['pct_gain']:.0f}%), "
+          f"+{m['extra_offset_mm']:.0f} mm offset/side")
     print("Wrote 3 concept renders to", OUT)
     for p in sorted(OUT.glob("*.png")):
         print("  ", p.name, p.stat().st_size, "bytes")
