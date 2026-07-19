@@ -1,25 +1,6 @@
 {
-  "last_updated": "2026-07-18T09:29:33.124901",
+  "last_updated": "2026-07-19T09:57:53.818064",
   "papers": [
-    {
-      "pmid": "42413168",
-      "title": "Huntington's disease in the era of somatic instability, biomarkers, and targeted therapies: A narrative review.",
-      "abstract": "Huntington's disease (HD) is a progressive, autosomal dominant neurodegenerative disorder caused by cytosine-adenine-guanine (CAG) trinucleotide repeat expansion in the huntingtin gene (HTT), resulting in mutant huntingtin (mHTT) with toxic gain-of-function and partial loss of normal huntingtin function. This narrative review summarizes recent advances in genetics, pathophysiology, clinical features, diagnostic assessment, biomarkers, and therapeutic development. Genetic testing demonstrating an",
-      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
-      "pub_date": "2026 Jul",
-      "authors": "Cervantes-Arriaga A, Beltr\u00e1n-Torres AX, Romero-Garc\u00eda D",
-      "keywords": [
-        "Antisense oligonucleotide",
-        "CAG repeat",
-        "Disease-modifying therapy",
-        "Huntingtin",
-        "Huntington's disease",
-        "Neurofilament light",
-        "Somatic instability"
-      ],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42413168/"
-    },
     {
       "pmid": "42439976",
       "title": "CRISPR-Cas9-based therapies for Huntington's disease and Friedreich's ataxia: mechanisms, advances, and future perspectives.",
@@ -38,6 +19,25 @@
       ],
       "hd_relevance_score": 27,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42439976/"
+    },
+    {
+      "pmid": "42413168",
+      "title": "Huntington's disease in the era of somatic instability, biomarkers, and targeted therapies: A narrative review.",
+      "abstract": "Huntington's disease (HD) is a progressive, autosomal dominant neurodegenerative disorder caused by cytosine-adenine-guanine (CAG) trinucleotide repeat expansion in the huntingtin gene (HTT), resulting in mutant huntingtin (mHTT) with toxic gain-of-function and partial loss of normal huntingtin function. This narrative review summarizes recent advances in genetics, pathophysiology, clinical features, diagnostic assessment, biomarkers, and therapeutic development. Genetic testing demonstrating an",
+      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
+      "pub_date": "2026 Jul",
+      "authors": "Cervantes-Arriaga A, Beltr\u00e1n-Torres AX, Romero-Garc\u00eda D",
+      "keywords": [
+        "Antisense oligonucleotide",
+        "CAG repeat",
+        "Disease-modifying therapy",
+        "Huntingtin",
+        "Huntington's disease",
+        "Neurofilament light",
+        "Somatic instability"
+      ],
+      "hd_relevance_score": 27,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42413168/"
     },
     {
       "pmid": "42362792",
@@ -88,23 +88,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42435587/"
     },
     {
-      "pmid": "42409247",
-      "title": "CDKN1A protects medium spiny neurons from Huntington's disease pathology.",
-      "abstract": "Huntington's disease (HD) arises from abnormal expansion of CAG trinucleotide repeats within the HTT gene, leading to mutant huntingtin (mHTT) aggregation, progressive loss of striatal medium spiny neurons (MSNs), and progressive neurodegeneration. While the genetic cause is established, the mechanisms that confer selective MSN vulnerability, particularly those linked to aging, remain unclear. We employed a combination of miR-9/9*-124-driven reprogramming and MSN-specific transcription factors t",
-      "journal": "Neurobiology of disease",
-      "pub_date": "2026 Jul",
-      "authors": "Lee SW, Upshaw TJ, Bailey DJ",
-      "keywords": [
-        "CDKN1A",
-        "Directly reprogrammed neurons",
-        "Huntington's disease",
-        "Medium spiny neurons",
-        "Neurodegeneration"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
-    },
-    {
       "pmid": "42436982",
       "title": "Development of an in vivo, screenable, split-luciferase based model of huntingtin multimerization.",
       "abstract": "Huntington's disease is a neurodegenerative disorder caused by a polyglutamine (polyQ) expansion in exon one of the gene that encodes for the protein huntingtin (HTT). PolyQ expansion drives HTT aggregation into multimeric species that range from soluble oligomers to fibrillar, insoluble inclusion bodies. Cellular mechanisms facilitating HTT aggregation are incompletely understood, hindering efforts to develop strategies that prevent inclusion body formation or promote clearance of misfolded pro",
@@ -138,6 +121,23 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42165998/"
+    },
+    {
+      "pmid": "42409247",
+      "title": "CDKN1A protects medium spiny neurons from Huntington's disease pathology.",
+      "abstract": "Huntington's disease (HD) arises from abnormal expansion of CAG trinucleotide repeats within the HTT gene, leading to mutant huntingtin (mHTT) aggregation, progressive loss of striatal medium spiny neurons (MSNs), and progressive neurodegeneration. While the genetic cause is established, the mechanisms that confer selective MSN vulnerability, particularly those linked to aging, remain unclear. We employed a combination of miR-9/9*-124-driven reprogramming and MSN-specific transcription factors t",
+      "journal": "Neurobiology of disease",
+      "pub_date": "2026 Jul",
+      "authors": "Lee SW, Upshaw TJ, Bailey DJ",
+      "keywords": [
+        "CDKN1A",
+        "Directly reprogrammed neurons",
+        "Huntington's disease",
+        "Medium spiny neurons",
+        "Neurodegeneration"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
     },
     {
       "pmid": "42181265",

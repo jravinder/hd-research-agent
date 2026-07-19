@@ -439,8 +439,19 @@
       "category": "cell biology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.07.09.737473v1",
       "ingested_at": "2026-07-11T09:29:20.000931"
+    },
+    "10.1101/2025.10.08.25337337": {
+      "doi": "10.1101/2025.10.08.25337337",
+      "title": "24S-Hydroxycholesterol: A potential brain-derived biomarker of Huntington's Disease",
+      "authors": "Ali Asgari, M.; Langbehn, D. R.; Skibinski, D. O. F.; Lee, R.; Griffiths, W. J.; Wang, Y.",
+      "abstract": "Huntington's disease (HD) arises from of an expanded polyglutamine-coding trinucleotide repeat in exon 1 of the huntingtin gene. Despite considerable research, a successful disease modifying therapy has yet to be confirmed. Cholesterol homeostasis in brain is considered one of the biological processes to be disturbed in HD. In the current study we have shown, using liquid chromatography - mass spectrometry with multistage fragmentation - based sterolomics, that non-esterified 24S-hydroxycholesterol (24S-HC), the stereo-specific brain-derived cholesterol metabolite that can cross the blood brain barrier, is at a lower concentration in plasma of a group of people with manifest HD than in groups of people with premanifest HD or healthy controls. Although our data does not indicate that 24S-HC is a prognostic biomarker at the individual level, it could potentially be used to monitor a pharmacodynamic response for groups of patients, or perhaps of disease progression in individuals. In addition, by exploiting binary classification techniques we show that a diagnostic model can be developed giving a good to very good performance according to the area under the curve (AUC) in receiver ope",
+      "posted_date": "2026-07-18",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.1101/2025.10.08.25337337v1",
+      "ingested_at": "2026-07-19T09:57:52.034101"
     }
   },
-  "last_run": "2026-07-18T09:29:32.972618",
-  "total_preprints": 40
+  "last_run": "2026-07-19T09:57:53.630030",
+  "total_preprints": 41
 }
