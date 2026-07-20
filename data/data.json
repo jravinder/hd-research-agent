@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-19T09:57:53.818064",
+  "last_updated": "2026-07-20T10:59:44.794902",
   "papers": [
     {
       "pmid": "42439976",
@@ -69,25 +69,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42411471/"
     },
     {
-      "pmid": "42435587",
-      "title": "Precision therapeutics and innovative clinical trial design in neurodegenerative diseases.",
-      "abstract": "Neurodegenerative diseases are biologically heterogeneous disorders characterized by progressive neuronal dysfunction, overlapping molecular pathologies, and limited disease-modifying therapies. Advances in biomarker development, molecular staging, and precision medicine are reshaping therapeutic strategies and clinical trial design across Parkinson's disease, Alzheimer's disease, frontotemporal dementia, amyotrophic lateral sclerosis, Huntington's disease, and related disorders. This review sum",
-      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
-      "pub_date": "2026 Jul",
-      "authors": "Dom\u00ednguez-Garc\u00eda A, Delgado-Uriarte JC, Cervantes-Arriaga A",
-      "keywords": [
-        "Antisense oligonucleotide",
-        "CAG repeat",
-        "Disease-modifying therapy",
-        "Huntingtin",
-        "Huntington's disease",
-        "Neurofilament light",
-        "Somatic instability"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42435587/"
-    },
-    {
       "pmid": "42436982",
       "title": "Development of an in vivo, screenable, split-luciferase based model of huntingtin multimerization.",
       "abstract": "Huntington's disease is a neurodegenerative disorder caused by a polyglutamine (polyQ) expansion in exon one of the gene that encodes for the protein huntingtin (HTT). PolyQ expansion drives HTT aggregation into multimeric species that range from soluble oligomers to fibrillar, insoluble inclusion bodies. Cellular mechanisms facilitating HTT aggregation are incompletely understood, hindering efforts to develop strategies that prevent inclusion body formation or promote clearance of misfolded pro",
@@ -123,6 +104,25 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42165998/"
     },
     {
+      "pmid": "42435587",
+      "title": "Precision therapeutics and innovative clinical trial design in neurodegenerative diseases.",
+      "abstract": "Neurodegenerative diseases are biologically heterogeneous disorders characterized by progressive neuronal dysfunction, overlapping molecular pathologies, and limited disease-modifying therapies. Advances in biomarker development, molecular staging, and precision medicine are reshaping therapeutic strategies and clinical trial design across Parkinson's disease, Alzheimer's disease, frontotemporal dementia, amyotrophic lateral sclerosis, Huntington's disease, and related disorders. This review sum",
+      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
+      "pub_date": "2026 Jul",
+      "authors": "Dom\u00ednguez-Garc\u00eda A, Delgado-Uriarte JC, Cervantes-Arriaga A",
+      "keywords": [
+        "Antisense oligonucleotide",
+        "CAG repeat",
+        "Disease-modifying therapy",
+        "Huntingtin",
+        "Huntington's disease",
+        "Neurofilament light",
+        "Somatic instability"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42435587/"
+    },
+    {
       "pmid": "42409247",
       "title": "CDKN1A protects medium spiny neurons from Huntington's disease pathology.",
       "abstract": "Huntington's disease (HD) arises from abnormal expansion of CAG trinucleotide repeats within the HTT gene, leading to mutant huntingtin (mHTT) aggregation, progressive loss of striatal medium spiny neurons (MSNs), and progressive neurodegeneration. While the genetic cause is established, the mechanisms that confer selective MSN vulnerability, particularly those linked to aging, remain unclear. We employed a combination of miR-9/9*-124-driven reprogramming and MSN-specific transcription factors t",
@@ -138,41 +138,6 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
-    },
-    {
-      "pmid": "42181265",
-      "title": "Huntingtin polyglutamine expansions misdirect axonal transport by perturbing motor and adaptor recruitment.",
-      "abstract": "Huntington's disease is caused by polyglutamine (polyQ) expansions in huntingtin (HTT). PolyQ lengths >35Q lead to neurodegeneration, and longer repeats correspond to earlier onset of symptoms. HTT scaffolds kinesin-1 and dynein to organelles directly and through adaptors. We tracked BDNF vesicles, mitochondria, and lysosomes in stem-cell-derived neurons engineered to express HTT with polyQ lengths of 30, 45, 65, and 81. BDNF endosomes were more motile in HTT-45Q and HTT-65Q neurons and misdirec",
-      "journal": "iScience",
-      "pub_date": "2026 Jun",
-      "authors": "Prowse ENP, Turkalj BA, S\u00e9bastien M",
-      "keywords": [
-        "Cellular neuroscience",
-        "Molecular network",
-        "Molecular neuroscience"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42181265/"
-    },
-    {
-      "pmid": "42322611",
-      "title": "Mutant huntingtin disrupts TET1 transcription and alters DNA methylation in a Huntington's disease knock-in pig model.",
-      "abstract": "Abnormal DNA methylation occurs in Huntington's disease (HD, but the underlying mechanisms remain unclear. Using a knock-in pig model, we identify significant alterations in 5mC and 5hmC levels linked to neural genes. TET1, which converts 5mC to 5hmC, decreases prior to symptom onset in pigs-a change not observed in HD mice. TBP binding sites are abundant in the porcine and human TET1 promoter, but scarce in mice. Mutant huntingtin (mHTT) binds more strongly to TBP in HD pig brains, blocking TBP",
-      "journal": "Cell reports",
-      "pub_date": "2026 Jun",
-      "authors": "Xie L, Liu X, Zhang C",
-      "keywords": [
-        "5-hydroxymethylcytosine",
-        "5-methylcytosine",
-        "CP: molecular biology",
-        "CP: neuroscience",
-        "DNA methylation",
-        "TBP",
-        "TET1",
-        "huntingtin"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42322611/"
     },
     {
       "pmid": "42371730",
@@ -255,17 +220,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42155211/"
     },
     {
-      "pmid": "42430835",
-      "title": "Glymphatic dysfunction in neurodegeneration: From impaired clearance to mechanism-driven therapeutic innovation.",
-      "abstract": "Glymphatic system refers to a system that involves perivascular clearance mechanisms within the brain, which are crucial for the elimination of neurotoxic proteins such as amyloid-\u03b2 (A\u03b2) and tau proteins in Alzheimer's disease (AD), \u03b1-synuclein in Parkinson's disease (PD), and mutant huntingtin (mHTT) in Huntington's disease (HD). There is mounting evidence suggesting that glymphatic dysfunction is an important cause of neurodegenerative diseases, characterized by failure of cerebrospinal fluid-",
-      "journal": "Current opinion in pharmacology",
-      "pub_date": "2026 Jun",
-      "authors": "Kalra P, Grewal AK",
-      "keywords": [],
-      "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42430835/"
-    },
-    {
       "pmid": "42361862",
       "title": "Mutant huntingtin in the extracellular matrix: A new perspective on Huntington's disease pathology.",
       "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder characterized by extensive brain pathology. While its underlying cause has been attributed to intracellular mutant huntingtin (mHTT), growing evidence reveals that mHTT is also present, and biologically active, outside cells. Detected in cerebrospinal fluid, plasma, and brain tissue, extracellular mHTT can induce toxicity and spread between cells. This commentary explores a challenging, yet the largely overlooked possibility tha",
@@ -313,6 +267,17 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42436050/"
     },
     {
+      "pmid": "42463580",
+      "title": "Mutant Huntingtin disrupts neurogenic and astroglial programs via the EZH2-Let-7g-LIN28 axis with rescue by epigenetic modulators.",
+      "abstract": "The molecular mechanisms by which mutant huntingtin (mHTT) drives pathogenesis in Huntington's disease (HD) remain incompletely defined. Here we show that neurogenesis is disrupted at multiple stages of lineage progression in both rodent and human neural stem cell (NSC) models of HD. We identify a previously unrecognized phenotype characterized by aberrant expansion of early multipotent progenitors coupled to a profound defect in astrogliogenesis, whereby HD astrocytes fail to express glial fibr",
+      "journal": "Cell death and differentiation",
+      "pub_date": "2026 Jul",
+      "authors": "Rosati JD, Casamassa A, Ruotolo G",
+      "keywords": [],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42463580/"
+    },
+    {
       "pmid": "42415093",
       "title": "Cortistatin as a modulator of inflammatory and mitochondrial dysfunction in Huntington\u00b4s disease.",
       "abstract": "Huntington's disease (HD) is an inherited, fatal neurodegenerative disorder caused by expanded CAG repeats in the Huntingtin gene, leading to progressive motor, cognitive and psychiatric impairment. Despite its monogenic origin, HD pathogenesis is multifactorial, with convergent contributions from mitochondrial dysfunction, oxidative stress, synaptic failure, and chronic neuroinflammation, which drive neuronal vulnerability and degeneration, particularly within the striatum. Current clinical man",
@@ -330,6 +295,34 @@
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42415093/"
+    },
+    {
+      "pmid": "42265016",
+      "title": "Which HTT transcript to lower?",
+      "abstract": "Huntington's disease (HD) RNA therapeutics have focused on lowering canonical huntingtin (HTT), yet clinical benefit remains uncertain. Papadopoulou et al. and Bragg et al. suggest that HTT1a-engaging strategies can produce stronger molecular rescue than full-length HTT lowering that spares HTT1a, highlighting transcript-species coverage as a key variable in HTT-lowering pharmacology.",
+      "journal": "Trends in pharmacological sciences",
+      "pub_date": "2026 Jul",
+      "authors": "Zhang M",
+      "keywords": [
+        "HTT1a",
+        "Huntington\u2019s disease",
+        "RNA therapeutics",
+        "antisense oligonucleotide",
+        "siRNA"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42265016/"
+    },
+    {
+      "pmid": "42348656",
+      "title": "Childhood to Adult Neurodevelopment in Gene-Expanded Huntington's Disease (ChANGE-HD): A prospective longitudinal neurodevelopmental study of Huntington's disease.",
+      "abstract": "Although adult Huntington's disease (HD) studies have significantly advanced our understanding of the course of degeneration, they may underrepresent critical neurodevelopmental aspects of the disease. Significant gaps remain in understanding how mutant huntingtin affects early neurodevelopment, its long-term impact, as well as potential implications for treatment outcomes. The Childhood to Adult Neurodevelopment in Gene-Expanded Huntington's Disease (ChANGE-HD; NCT01951588) study aims to evalua",
+      "journal": "PloS one",
+      "pub_date": "2026",
+      "authors": "Neema M, Halabi N, Freedberg MV",
+      "keywords": [],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42348656/"
     }
   ],
   "trials": [
