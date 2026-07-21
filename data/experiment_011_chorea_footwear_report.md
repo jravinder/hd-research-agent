@@ -123,9 +123,32 @@ patient's measured gait variability." The trade-off curve is conceptual
 (normalized units, not fitted) — its role is to make the trade-off explicit and
 testable, and to warn against over-widening.
 
+## A grounded moonshot: who could actually build it
+
+The ambition is a **patient-tunable stability shoe** — each person's measured gait
+variability sets the outsole flare (the fig-5 optimum), realized as a 3D-printed
+zoned midsole. That sounds like a moonshot, but it is *grounded*: every capability
+already exists commercially or institutionally. Nobody has connected them for HD
+(`fig6_collab_pipeline.png`).
+
+| Stage | What it needs | Real organizations with the capability (examples) |
+|-------|---------------|---------------------------------------------------|
+| **Measure** | Quantify each patient's gait variability | **Enroll-HD** already runs wearable-sensor gait/postural studies in HD at scale (~25k participants), funded by the **CHDI Foundation**; **Huntington Study Group** provides clinical-CRO services |
+| **Tune + print** | Flare set to the patient optimum; zoned parametric midsole | **Adidas 4D / Futurecraft** (Carbon Digital Light Synthesis prints zoned "stability/shock/propulsion" midsoles); **New Balance + 3D Systems** (TripleCell); **Materialise Phits** (custom orthotics from foot scans + dynamic gait data) |
+| **Validate** | Perturbation-platform trial vs a control shoe; trip-risk + fall outcomes; IRB | A movement-disorder gait lab + the Enroll-HD HD cohort; a pre-registered, falsifiable protocol |
+
+**Why it's a *grounded* moonshot, not sci-fi:** parametric 3D-printed midsoles with
+regional stiffness zones are already in production footwear; scan-to-print custom
+orthotics driven by gait data already ship; and the HD field already measures gait
+variability with wearables at scale under CHDI/Enroll-HD. The bet is *assembling
+existing pieces* around one falsifiable prediction — not inventing new technology.
+
+This is an illustrative capability map, **not an endorsement or partnership**, and
+none of it is licensed to make a claim until the step-3 validation runs.
+
 ## The concept
 
-Five parametric renders (edit `PARAMS` and re-run):
+Six parametric renders (edit `PARAMS` and re-run):
 - `fig1_side_profile.png` — feature callouts on a side profile.
 - `fig2_recovery_base.png` — standard vs flared base and the larger recovery area
   (with the trip-risk trade-off called out).

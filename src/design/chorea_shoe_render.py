@@ -251,8 +251,45 @@ def fig_flare_tradeoff():
     fig.tight_layout(); fig.savefig(OUT/"fig5_flare_tradeoff.png", dpi=150, facecolor=BG); plt.close(fig)
 
 
+def fig_collab_pipeline():
+    """A grounded moonshot: three stages, each using capabilities that already
+    exist commercially/institutionally. The bet is assembling them, not inventing."""
+    fig, ax = plt.subplots(figsize=(12, 6.2)); fig.patch.set_facecolor(BG); _style(ax)
+    stages = [
+        ("1. MEASURE", "Quantify each patient's\ngait variability\n(the fig-5 input)",
+         "Enroll-HD wearable\ngait studies in HD\n(funded by CHDI);\nHSG clinical CRO"),
+        ("2. TUNE + PRINT", "Set flare to that\npatient's optimum;\n3D-print a zoned\nparametric midsole",
+         "Adidas 4D / Carbon DLS\nzoned midsoles;\nNew Balance + 3D Systems;\nMaterialise Phits\n(scan-to-print)"),
+        ("3. VALIDATE", "Perturbation-platform\ntest vs a control shoe;\ntrip-risk + fall\noutcomes; IRB",
+         "Movement-disorder\ngait lab + Enroll-HD\nHD cohort; pre-\nregistered protocol"),
+    ]
+    W, H, gap = 3.4, 4.9, 0.55
+    x0 = 0.4
+    for i, (title, what, who) in enumerate(stages):
+        x = x0 + i * (W + gap)
+        ax.add_patch(FancyBboxPatch((x, 0.7), W, H, boxstyle="round,pad=0.04,rounding_size=0.18",
+                     facecolor="#ffffff", edgecolor=AMBER, lw=1.8))
+        ax.text(x + W/2, 5.05, title, ha="center", fontsize=13, fontweight="bold", color=AMBER_D)
+        ax.text(x + W/2, 4.15, what, ha="center", va="center", fontsize=9.8, color=INK, linespacing=1.35)
+        # partner sub-panel
+        ax.add_patch(FancyBboxPatch((x+0.2, 0.95), W-0.4, 2.05, boxstyle="round,pad=0.02,rounding_size=0.1",
+                     facecolor=CREAM, edgecolor="none"))
+        ax.text(x + W/2, 2.75, "Real partners with this capability", ha="center", fontsize=8,
+                color=AMBER_D, fontweight="bold")
+        ax.text(x + W/2, 1.85, who, ha="center", va="center", fontsize=8.6, color=STONE, linespacing=1.4)
+        if i < 2:
+            ax.add_patch(FancyArrowPatch((x+W+0.05, 3.1), (x+W+gap-0.05, 3.1), arrowstyle='-|>',
+                         mutation_scale=20, color=AMBER_D, lw=2.2))
+    ax.set_xlim(0, x0 + 3*(W+gap)); ax.set_ylim(0, 5.6)
+    ax.set_title("A grounded moonshot: every capability already exists — the bet is connecting them",
+                 color=INK, fontsize=12.5, fontweight="bold", loc="left", pad=12)
+    ax.text(0.4, 0.2, "Illustrative collaboration map — not an endorsement or partnership. Named organizations are examples of existing capability.\nThe shoe is still an untested concept; step 3 must come before any claim.",
+            fontsize=8.4, color=CORAL, style="italic", linespacing=1.3)
+    fig.tight_layout(); fig.savefig(OUT/"fig6_collab_pipeline.png", dpi=150, facecolor=BG); plt.close(fig)
+
+
 if __name__ == "__main__":
-    fig_side_profile(); fig_recovery_base(); fig_sole_section(); fig_margin_of_stability(); fig_flare_tradeoff()
+    fig_side_profile(); fig_recovery_base(); fig_sole_section(); fig_margin_of_stability(); fig_flare_tradeoff(); fig_collab_pipeline()
     m = margin_model()
     print(f"Model: recoverable lateral CoM velocity {m['v_recoverable_std_cms']:.1f} -> "
           f"{m['v_recoverable_flare_cms']:.1f} cm/s (+{m['pct_gain']:.0f}%), "
