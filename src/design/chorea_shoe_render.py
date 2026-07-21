@@ -214,8 +214,45 @@ def fig_margin_of_stability():
     fig.tight_layout(); fig.savefig(OUT/"fig4_margin_of_stability.png", dpi=150, facecolor=BG); plt.close(fig)
 
 
+def fig_flare_tradeoff():
+    """Benefit vs trip-cost of outsole flare -> an optimum that shrinks as gait
+    variability rises. CONCEPTUAL trade-off (normalized units), not fitted data.
+
+    Benefit(f) = stability margin gain, ~linear in flare half-width f (MoS model).
+    Cost(f)    = trip risk, super-linear: a wider outsole encroaches on the
+                 medio-lateral swing path; HD's increased step-width variability
+                 [PMID 28851209] makes a catch happen at a smaller flare.
+    Net(f) = Benefit - Cost has an interior optimum f* that moves LEFT with
+    higher gait variability.
+    """
+    fig, ax = plt.subplots(figsize=(9, 5.2)); fig.patch.set_facecolor(BG); _style(ax)
+    f = np.linspace(0, 60, 200)          # outsole flare per side (mm)
+    benefit = 0.10 * f                    # normalized stability gain (linear)
+    ax.plot(f, benefit, color=GREEN, lw=2.5, label="Stability benefit (~linear)")
+    for var, col, lab in [(1.0, STONE, "typical variability"),
+                          (1.9, CORAL, "high HD gait variability")]:
+        cost = (var * 0.0016) * f**2       # trip cost, super-linear; steeper if variable
+        net = benefit - cost
+        ax.plot(f, cost, color=col, lw=1.8, ls=(0, (4, 3)), alpha=0.8)
+        ax.plot(f, net, color=col, lw=3, label=f"Net benefit ({lab})")
+        fstar = f[np.argmax(net)]
+        ax.axvline(fstar, color=col, lw=1, ls=":", alpha=0.6)
+        ax.annotate(f"optimum ~ {fstar:.0f} mm", (fstar, np.max(net)),
+                    textcoords="offset points", xytext=(6, 6), color=col, fontsize=10, fontweight="bold")
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.set_xlabel("Outsole flare per side (mm)", fontsize=11, color=INK)
+    ax.set_ylabel("Normalized benefit (stability gain - trip cost)", fontsize=11, color=INK)
+    ax.set_xlim(0, 60); ax.set_ylim(-1.4, 3.2)
+    ax.legend(frameon=True, facecolor=BG, edgecolor="none", fontsize=9.5, loc="upper right")
+    ax.set_title("The flare has an optimum, and it shrinks as gait variability rises",
+                 color=INK, fontsize=12.5, fontweight="bold", loc="left")
+    ax.text(0, -1.28, "Conceptual trade-off, normalized units (not fitted). Predicts a patient-specific\noptimal flare: steadier gait tolerates a wider base; more variable HD gait needs a narrower one.",
+            fontsize=8.6, color=STONE, style="italic")
+    fig.tight_layout(); fig.savefig(OUT/"fig5_flare_tradeoff.png", dpi=150, facecolor=BG); plt.close(fig)
+
+
 if __name__ == "__main__":
-    fig_side_profile(); fig_recovery_base(); fig_sole_section(); fig_margin_of_stability()
+    fig_side_profile(); fig_recovery_base(); fig_sole_section(); fig_margin_of_stability(); fig_flare_tradeoff()
     m = margin_model()
     print(f"Model: recoverable lateral CoM velocity {m['v_recoverable_std_cms']:.1f} -> "
           f"{m['v_recoverable_flare_cms']:.1f} cm/s (+{m['pct_gain']:.0f}%), "
