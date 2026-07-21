@@ -24,6 +24,12 @@ The HD gait/balance signature is specific:
   just anticipatory balance [PMID 30482318].
 - Notably, fall history did **not** track with disease severity [PMID 24677581],
   which means *modifiable* factors (including equipment) plausibly matter.
+- Crucially, quantitative gait analysis shows people with HD **spontaneously
+  increase their base of support** (wider stance), alongside shorter, more
+  variable steps and slower velocity [PMID 28851209]. The body is *already*
+  widening the base to compensate — so a shoe that safely extends the effective
+  base works *with* that strategy rather than against it. But it also implies a
+  ceiling: the wider the base, the more it can catch during a variable swing.
 
 ## Prior art — what already exists, and the gap
 
@@ -97,15 +103,37 @@ dropped — which is exactly the point of stating it numerically. The trip-risk
 trade-off (a wider base can catch during swing) must be measured in the *same*
 protocol, because it could cancel any stability gain.
 
+## Both sides: the flare has an optimum (the honest counter-force)
+
+A stability gain is only half the story. A wider outsole encroaches on the
+medio-lateral swing path and can **catch and cause a trip** — and HD gait has
+*increased step-width variability* [PMID 28851209], so a catch happens at a
+smaller flare than in steady gait. Modeling both effects (stability benefit
+roughly linear in flare; trip cost super-linear) yields a net benefit with an
+**interior optimum** (`fig5_flare_tradeoff.png`):
+
+- With typical variability, net benefit peaks around a moderate flare.
+- With high HD gait variability, the optimum **shifts smaller** — a steadier
+  walker can tolerate a wider base than a very variable one.
+
+**This is the study's most useful prediction: the optimal flare is
+patient-specific and shrinks as gait variability rises.** It reframes the design
+from "wider is better" (wrong) to "there is a personal sweet spot, tunable to a
+patient's measured gait variability." The trade-off curve is conceptual
+(normalized units, not fitted) — its role is to make the trade-off explicit and
+testable, and to warn against over-widening.
+
 ## The concept
 
-Four parametric renders (edit `PARAMS` and re-run):
+Five parametric renders (edit `PARAMS` and re-run):
 - `fig1_side_profile.png` — feature callouts on a side profile.
 - `fig2_recovery_base.png` — standard vs flared base and the larger recovery area
   (with the trip-risk trade-off called out).
 - `fig3_sole_section.png` — firm/thin/low sole vs typical cushioned sole.
-- `fig4_margin_of_stability.png` — the quantitative model above: margin of stability
+- `fig4_margin_of_stability.png` — the quantitative model: margin of stability
   vs perturbation velocity for both bases, with the fall threshold marked.
+- `fig5_flare_tradeoff.png` — the benefit/trip-cost trade-off and the patient-
+  specific optimal flare (which shrinks as gait variability rises).
 
 The concept is deliberately *additive*: items 2–6 are refinements of features
 that already work; only the flared recovery base (1) and the distal mass (7) are
