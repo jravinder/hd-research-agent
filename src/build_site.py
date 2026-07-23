@@ -141,14 +141,47 @@ def build_trials_html(trials):
     return "\n".join(rows)
 
 
+def _feed_dt(item):
+    """Parse a feed item's publish date into a sortable datetime.
+
+    Handles HDBuzz RSS (RFC-822, 'Mon, 20 Jul 2026 13:00:00 +0000') and paper
+    formats ('2026 Jul', ISO). Returns datetime.min if unparseable so undated
+    items sink to the bottom instead of corrupting the order. This fixes the bug
+    where sorting the raw RFC-822 string sorted by weekday name, not real date.
+    """
+    from email.utils import parsedate_to_datetime
+    s = (item.get("pub_date") or item.get("date") or item.get("published") or "").strip()
+    if not s:
+        return datetime.min
+    try:
+        dt = parsedate_to_datetime(s)
+        return dt.replace(tzinfo=None) if dt else datetime.min
+    except Exception:
+        pass
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%Y %b", "%Y %B", "%Y"):
+        try:
+            return datetime.strptime(s[:len(datetime.now().strftime(fmt)) + 4], fmt)
+        except Exception:
+            continue
+    return datetime.min
+
+
+def _fmt_feed_date(item):
+    """Human-friendly date like '20 Jul 2026', or the raw string if unparseable."""
+    dt = _feed_dt(item)
+    if dt != datetime.min:
+        return dt.strftime("%-d %b %Y")
+    return (item.get("pub_date") or "")[:16]
+
+
 def build_hdbuzz_html(articles):
-    """Build HTML for HDBuzz news."""
+    """Build HTML for HDBuzz news, newest first."""
     if not articles:
         return ""
     items = []
-    for a in articles[:5]:
+    for a in sorted(articles, key=_feed_dt, reverse=True)[:5]:
         link = sanitize_url(a.get("link", "#"))
-        pub_date = text(a.get("pub_date", "")[:16])
+        pub_date = text(_fmt_feed_date(a))
         title = text(a.get("title", ""))
         items.append(f'''
       <a href="{link}" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
@@ -775,11 +808,7 @@ def build_live_activity(data):
     # HD news (HDBuzz) — most recent from data.json.hdbuzz
     try:
         hdbuzz_items = data.get("hdbuzz") or []
-        hdbuzz_sorted = sorted(
-            hdbuzz_items,
-            key=lambda x: (x.get("pub_date") or x.get("date") or x.get("published") or ""),
-            reverse=True,
-        )
+        hdbuzz_sorted = sorted(hdbuzz_items, key=_feed_dt, reverse=True)
         if hdbuzz_sorted:
             top = hdbuzz_sorted[0]
             ttitle = (top.get("title") or "").strip()
