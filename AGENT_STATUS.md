@@ -2,9 +2,20 @@
 
 ## Active
 
-- PR: https://github.com/jravinder/hd-research-agent/pull/137
-- Branch: `codex/update-agent-status-after-deploy`
-- Session: 2026-06-27
+- PR: https://github.com/jravinder/hd-research-agent/pull/207 (merged + live)
+- Session: 2026-07-23
+
+## What Landed (PR #207) — Outlook + Collaborate pages, nav trim
+
+- `outlook.html` — opinionated-but-grounded "State of HD research" (ranked good science, skeptic's ceiling-check, confidence-tagged predictions, "not a prognosis")
+- `collaborate.html` — concrete open-R&D collaboration paths for researchers (reproduce/critique, test a falsifiable hypothesis, contribute data/agent, co-design, validate in lab/cohort) + how-it-works + real channels (GitHub Discussions + LinkedIn)
+- Nav trimmed 7 → 5 in both homepage (`src/build_site.py`) and universal (`shared.js`): Start Here / Trials / Experiments / Outlook / Collaborate
+- Dropped items (Drug Ideas, Resources, Our Work, About) still reachable via CTAs/sections/footer
+- Verified: `build_site.py --no-deploy` clean, `scripts/check_site_links.py --local .` passed, Playwright screenshots, live curl 200 on both pages
+
+---
+
+## Prior (PR #137)
 
 ## What Landed (PR #137)
 
