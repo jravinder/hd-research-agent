@@ -450,8 +450,19 @@
       "category": "neurology",
       "url": "https://www.medrxiv.org/content/10.1101/2025.10.08.25337337v1",
       "ingested_at": "2026-07-19T09:57:52.034101"
+    },
+    "10.64898/2026.03.11.26348169": {
+      "doi": "10.64898/2026.03.11.26348169",
+      "title": "Dissecting the relationship between haplotypes around ATXN2 CAG repeats and the number of CAA interruptions by long-read sequencing",
+      "authors": "Lee, B. H.; Chan, J.; McMillan, C.; NYGC ALS Consortium,  ; Song, Y.; Amado, D. A.; Wang, K.; Leung, Y. Y.",
+      "abstract": "CAG repeat expansions in ATXN2 are implicated as risk factors for neurological diseases, including amyotrophic lateral sclerosis (ALS) when 27-33 CAG (intermediate) repeats are present. However, how haplotypes around the repeats and CAA interruptions within the repeats are associated with diseases remains poorly understood. Here, we used long-read sequencing on the Oxford Nanopore technologies (ONT) platform to simultaneously infer haplotypes around ATXN2, the number of CAG repeats, and the number of CAA interruptions. We found that haplotypes around ATXN2 and the number of interruptions show ethnicity-specific and ALS-specific distribution. Three CAA interruptions are present at low prevalence (~1%) in control populations in multiple ancestry groups, but high prevalence (~55%) in ALS individuals with intermediate repeats. Furthermore, we examined 159 individuals with ALS (~90% European ancestry) with intermediate ATXN2 repeats and found a unique haplotype in ALS individuals with three CAA interruptions, which can be tagged by an SNV, rs148019457. We further sequenced 41 individuals (EUR = 39) with neurological diseases with intermediate repeats by ONT, and validated that the rs148",
+      "posted_date": "2026-07-22",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.03.11.26348169v1",
+      "ingested_at": "2026-07-23T10:24:03.827372"
     }
   },
-  "last_run": "2026-07-22T10:37:49.781111",
-  "total_preprints": 41
+  "last_run": "2026-07-23T10:24:07.580730",
+  "total_preprints": 42
 }
