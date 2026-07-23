@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>State of HD Research — an honest outlook | HD Research Hub</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<meta name="description" content="An opinionated, grounded outlook on Huntington's disease research: what's genuinely promising, what's overhyped, and where it's heading. Not established fact, not a prognosis."/>
+<link rel="canonical" href="https://hd-research-agent.vercel.app/outlook.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="HD Research Hub"/>
+<meta property="og:title" content="State of HD Research — an honest outlook"/>
+<meta property="og:description" content="What's genuinely good in HD research, what's overhyped, and where it's heading. Grounded in the live pipeline; labeled as opinion, not fact."/>
+<meta property="og:url" content="https://hd-research-agent.vercel.app/outlook.html"/>
+<meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>.editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }</style>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+
+<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
+  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
+    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
+      <span class="material-symbols-outlined text-amber-700" aria-hidden="true">arrow_back</span> HD Research Hub
+    </a>
+    <div class="flex items-center gap-3">
+      <div id="google_translate_element"></div>
+      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm" aria-hidden="true">chat</span> Ask HD Research</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 pb-20">
+
+  <section class="py-12 md:py-16">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">State of HD research: an honest outlook</h1>
+    <p class="text-lg text-stone-500 max-w-2xl">What's genuinely promising, what's overhyped, and where this is heading. Grounded in the live pipeline on this site.</p>
+  </section>
+
+  <section class="mb-10">
+    <div class="bg-white rounded-2xl editorial-shadow border border-amber-100 p-5 flex items-start gap-3">
+      <span class="material-symbols-outlined text-amber-700 mt-0.5" aria-hidden="true">lightbulb</span>
+      <p class="text-sm text-stone-600 leading-relaxed">This page is an <strong>opinionated outlook, not established fact</strong>. It reflects a data scientist's read of the field, with confidence noted. Predictions are guesses and timelines slip. Nothing here is a prognosis for any individual, that is a conversation for an HD neurologist.</p>
+    </div>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">What's actually good (ranked, with why)</h2>
+    <div class="space-y-4">
+      <div class="bg-white rounded-xl editorial-shadow p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <h3 class="font-bold text-stone-900 text-lg">1. Somatic-instability targeting (MSH3, FAN1, PMS1)</h3>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold">best science</span>
+        </div>
+        <p class="text-stone-700 text-sm leading-relaxed">Rated highest on <em>evidence quality</em>. Human genetics (GWAS) shows natural variation in these DNA-repair genes shifts HD onset by years, the strongest kind of evidence, because nature already ran the experiment. The idea: the CAG repeat keeps expanding in neurons over life; stop that and you slow the disease at its root. <span class="text-stone-500">Confidence the mechanism is real and druggable: high. That a drug works soon: medium (early stage).</span></p>
+      </div>
+      <div class="bg-white rounded-xl editorial-shadow p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <h3 class="font-bold text-stone-900 text-lg">2. Huntingtin-lowering with real delivery — AMT-130</h3>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">furthest along</span>
+        </div>
+        <p class="text-stone-700 text-sm leading-relaxed">A one-time gene therapy delivered to the brain to lower the toxic protein, with some encouraging early Phase 1/2 signals. If it holds up, it's the first proof a single treatment can bend the curve. <span class="text-stone-500">Confidence it lowers HTT: high. That it meaningfully helps patients: medium, which is exactly what the next readouts test.</span></p>
+      </div>
+      <div class="bg-white rounded-xl editorial-shadow p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <h3 class="font-bold text-stone-900 text-lg">3. Biomarkers — the quiet, highest-leverage bet</h3>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold">enabler</span>
+        </div>
+        <p class="text-stone-700 text-sm leading-relaxed">Neurofilament light (a blood marker of neuron damage) plus wearable and digital gait sensors (via Enroll-HD, ~25k participants). Unglamorous, but this is what makes trials smaller, faster, and possible in gene carriers <em>before</em> symptoms. It multiplies the value of everything above. <span class="text-stone-500">Confidence it reshapes the field: high.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Where I'm more skeptical (the honest ceiling check)</h2>
+    <div class="bg-white rounded-xl editorial-shadow p-6 space-y-3 text-sm text-stone-700 leading-relaxed">
+      <p><strong>Oral splice modifiers (PTC518/votoplam, SKY-0515):</strong> promising and convenient (a pill), but so far they show they lower HTT <em>in blood</em>. Lower blood protein is an improvement metric, not proof of brain benefit. Watch the clinical readout, not the biomarker.</p>
+      <p><strong>ASOs (tominersen):</strong> the high-dose trial harmed patients; the low-dose restart is "prove it," not "it's working."</p>
+      <p><strong>In-vivo CRISPR and stem cells:</strong> exciting, but delivering to enough of the right neurons is unsolved, a decade-scale problem.</p>
+      <p><strong>AI drug-repurposing hypotheses (including this hub's):</strong> triage aids, not evidence. Cross-experiment convergence is interesting, not validated. We rate these lowest on the evidence ladder, and want to be the first to say so.</p>
+      <p><strong>The honest counterweight:</strong> Roche recently ended two HD programmes. Huntingtin-lowering is not a slam dunk, and more failures are coming.</p>
+    </div>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Predictions (with confidence)</h2>
+    <div class="space-y-3">
+      <div class="bg-white rounded-xl editorial-shadow p-5"><span class="font-bold text-amber-800">1–2 years:</span> <span class="text-sm text-stone-700">More mixed-to-negative readouts alongside pivotal AMT-130 data. NfL becomes a standard trial endpoint. At least one more program pauses. <em class="text-stone-500">(High on the mix; low on which wins.)</em></span></div>
+      <div class="bg-white rounded-xl editorial-shadow p-5"><span class="font-bold text-amber-800">3–5 years:</span> <span class="text-sm text-stone-700">First credible evidence a therapy <em>slows</em> HD, most likely from gene therapy or a somatic-instability drug. Trials shift toward pre-symptomatic gene carriers guided by biomarkers. <em class="text-stone-500">(Medium.)</em></span></div>
+      <div class="bg-white rounded-xl editorial-shadow p-5"><span class="font-bold text-amber-800">5–10 years:</span> <span class="text-sm text-stone-700">HD managed by a <em>combination</em>, not a magic bullet: lower the protein, stop the somatic expansion, support neurons. Plausibly a first approval for slowing, not curing. <em class="text-stone-500">(Medium-low; timelines slip.)</em></span></div>
+      <div class="bg-[#f8f4e4] rounded-xl p-5"><span class="font-bold text-amber-800">The structural bet I'm most confident in:</span> <span class="text-sm text-stone-700">somatic instability becomes the dominant target class of the next decade. The genetics point there too strongly to ignore.</span></div>
+      <div class="bg-white rounded-xl editorial-shadow p-5"><span class="font-bold text-amber-800">Wildcards:</span> <span class="text-sm text-stone-700">a cheap repurposed drug (an NAD+ booster or metformin-class) shows a modest, real signal; AI-designed ASOs/splice-modulators compress discovery timelines.</span></div>
+    </div>
+  </section>
+
+  <section class="mb-14 bg-amber-700 text-white rounded-2xl p-8">
+    <h2 class="text-2xl font-extrabold mb-3">The one-line synthesis</h2>
+    <p class="text-amber-100 leading-relaxed">HD has quietly become one of the best-understood, most "druggable" neurodegenerative diseases, with multiple independent shots in the air. For the first time, "slowing it" is a realistic few-year prospect, not a fantasy. The honest caveats: setbacks are part of this, the biomarker infrastructure matters more than any single drug, and none of this is a prognosis for a specific person.</p>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <a href="index.html#trials" class="inline-flex items-center gap-2 bg-white text-amber-800 font-semibold px-5 py-2.5 rounded-lg hover:bg-amber-50 transition-colors"><span class="material-symbols-outlined text-base" aria-hidden="true">science</span> See recruiting trials</a>
+      <a href="chat.html" class="inline-flex items-center gap-2 bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-amber-500 transition-colors"><span class="material-symbols-outlined text-base" aria-hidden="true">chat</span> Ask about any of this</a>
+    </div>
+  </section>
+
+  <section class="border-t border-stone-200 pt-8">
+    <p class="text-sm text-stone-400 leading-relaxed">An opinionated outlook for education, grounded in the live pipeline on this site (papers, trials, news). Not established fact, not medical advice, and not a prognosis for any individual. We are data scientists, not doctors. For HD care, contact HDSA (<a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="text-amber-600 underline">hdsa.org</a>) or your clinician.</p>
+  </section>
+
+</main>
+
+<script src="shared.js"></script>
+</body></html>
