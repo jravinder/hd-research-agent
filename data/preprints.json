@@ -461,8 +461,19 @@
       "category": "genetic and genomic medicine",
       "url": "https://www.medrxiv.org/content/10.64898/2026.03.11.26348169v1",
       "ingested_at": "2026-07-23T10:24:03.827372"
+    },
+    "10.64898/2026.07.17.738914": {
+      "doi": "10.64898/2026.07.17.738914",
+      "title": "Cognitive impairments in a mouse model for Huntington's disease correlate with presymptomatic locomotion and number of CAG repeats",
+      "authors": "Jung, O.; Hoffmeister-Ullerich, S.; Omriouate, A.; Plumhoff, J.; Kreutz, M. R.; Grochowska, K. M.; Morellini, F.",
+      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder caused by an expanded CAG repeat in the huntingtin (HTT) gene. The disease is characterized by movement disorders, and it also presents with personality changes, including apathy and aggression, along with cognitive decline. While most animal models for HD have been validated for motor deficits, less is known about alterations in other behavioral functions. Here, we performed a longitudinal study to analyze the behavior of a knock-in mouse model of HD with a chimeric mouse/human exon 1 containing 140 CAG repeats inserted in the murine huntingtin gene. We specifically inquired about the onset of cognitive impairments in knock-in mice and whether changes in various behavioral functions such as locomotion, anxiety, and cognition correlate at the individual level. Our data indicate that female and male knock-in mice exhibit reductions in body weight, novelty-induced locomotion, and remote spatial memory retrieval. However, social behavior, working, and short-term memory remain unaffected. Within knock-in mice, lower open-field activity correlated with poorer remote memory performance. Moreover, CAG repeat length nega",
+      "posted_date": "2026-07-22",
+      "server": "biorxiv",
+      "category": "animal behavior and cognition",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.17.738914v1",
+      "ingested_at": "2026-07-24T10:23:16.757514"
     }
   },
-  "last_run": "2026-07-23T10:24:07.580730",
-  "total_preprints": 42
+  "last_run": "2026-07-24T10:25:26.279649",
+  "total_preprints": 43
 }
