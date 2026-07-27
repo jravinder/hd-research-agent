@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-26T10:09:04.116255",
+  "last_updated": "2026-07-27T11:13:29.701289",
   "papers": [
     {
       "pmid": "42413168",
@@ -49,24 +49,6 @@
       "keywords": [],
       "hd_relevance_score": 26,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42362792/"
-    },
-    {
-      "pmid": "42411471",
-      "title": "Genistein (5,7-dihydroxy-3-(4-hydroxyphenyl)-4H-1-benzopyran-4-one) Is Effective in Reducing Symptoms of Huntington's Disease in Females of the R6/1 Mouse Model.",
-      "abstract": "Huntington's disease (HD) is an inherited (autosomal dominant) disorder caused by the occurrence of a pathogenic variant of the HTT gene. The genetic defect consists of an expansion of CAG repeats in exon 1, resulting in the production of a toxic misfolded huntingtin protein that forms aggregates. Currently, there is no registered therapy for this severe, neurodegenerative disease. Recent studies have demonstrated that treatment with genistein (4',5,7-trihydroxyisoflavone or 5,7-dihydroxy-3-(4-h",
-      "journal": "Frontiers in bioscience (Landmark edition)",
-      "pub_date": "2026 Jun",
-      "authors": "Gaffke L, Rintz E, My\u015bli\u0144ska D",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "behavioral tests",
-        "genistein",
-        "hormones",
-        "laboratory mice",
-        "reactive oxygen species"
-      ],
-      "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42411471/"
     },
     {
       "pmid": "42409247",
@@ -207,17 +189,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42474598/"
     },
     {
-      "pmid": "42395553",
-      "title": "WWOX contributes to DNA damage, but not somatic instability in Huntington's disease.",
-      "abstract": "Huntington's disease (HD), caused by a CAG repeat expansion in the huntingtin ( HTT ) gene, is characterized by progressive neurodegeneration and accumulation of DNA damage with multiple disease-modifier genes involved in DNA repair pathways. Previous studies have implicated ataxia telangiectasia mutated (ATM) signaling in the regulation of genomic stability and DNA damage repair (DDR) pathways in HD. ATM has also been linked to the WW domain-containing oxidoreductase (WWOX), a protein involved ",
-      "journal": "bioRxiv : the preprint server for biology",
-      "pub_date": "2026 Jun",
-      "authors": "Petrozziello T, McLean ZL, Boudi A",
-      "keywords": [],
-      "hd_relevance_score": 21,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42395553/"
-    },
-    {
       "pmid": "42446188",
       "title": "Practical recommendations for the treatment of chorea associated with Huntington's disease: An expert consensus.",
       "abstract": "Huntington's disease (HD) is a rare, autosomal dominant neurodegenerative disorder caused by a pathogenic CAG expansion in the huntingtin gene, classically characterized by a triad of cognitive, psychiatric, and motor symptoms. Involuntary movements known as chorea are the most notable feature of HD. Despite the negative impact chorea can have on many aspects of day-to-day life, pharmacologic treatment remains underutilized in clinical practice. Barriers include anosognosia, a complex treatment ",
@@ -272,24 +243,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42155211/"
     },
     {
-      "pmid": "42361862",
-      "title": "Mutant huntingtin in the extracellular matrix: A new perspective on Huntington's disease pathology.",
-      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder characterized by extensive brain pathology. While its underlying cause has been attributed to intracellular mutant huntingtin (mHTT), growing evidence reveals that mHTT is also present, and biologically active, outside cells. Detected in cerebrospinal fluid, plasma, and brain tissue, extracellular mHTT can induce toxicity and spread between cells. This commentary explores a challenging, yet the largely overlooked possibility tha",
-      "journal": "Neurobiology of disease",
-      "pub_date": "2026 Sep",
-      "authors": "Trabolsi C, Cicchetti F",
-      "keywords": [
-        "Aggregates",
-        "Extracellular matrix",
-        "Huntington's disease",
-        "Mutant huntingtin protein",
-        "Perineuronal nets",
-        "Proteoglycans"
-      ],
-      "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42361862/"
-    },
-    {
       "pmid": "42373817",
       "title": "Nuclear RNA clusters are dynamic structural entities in Huntington's disease.",
       "abstract": "Huntington's disease research has focused on either loss of normal huntingtin function or toxic gain-of-function of the mutant huntingtin protein as a key driver of pathology. The role of mutant HTT mRNA in vivo has been only partially studied and remains largely unexplored. Recently, we discovered that full-length human HTT mRNA is retained, together with the alternatively processed HTT1a transcript, in RNA nuclear clusters in YAC128 mouse brains. Here, we demonstrate that these clusters were p",
@@ -336,6 +289,50 @@
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42415093/"
+    },
+    {
+      "pmid": "42463580",
+      "title": "Mutant Huntingtin disrupts neurogenic and astroglial programs via the EZH2-Let-7g-LIN28 axis with rescue by epigenetic modulators.",
+      "abstract": "The molecular mechanisms by which mutant huntingtin (mHTT) drives pathogenesis in Huntington's disease (HD) remain incompletely defined. Here we show that neurogenesis is disrupted at multiple stages of lineage progression in both rodent and human neural stem cell (NSC) models of HD. We identify a previously unrecognized phenotype characterized by aberrant expansion of early multipotent progenitors coupled to a profound defect in astrogliogenesis, whereby HD astrocytes fail to express glial fibr",
+      "journal": "Cell death and differentiation",
+      "pub_date": "2026 Jul",
+      "authors": "Rosati JD, Casamassa A, Ruotolo G",
+      "keywords": [],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42463580/"
+    },
+    {
+      "pmid": "42265016",
+      "title": "Which HTT transcript to lower?",
+      "abstract": "Huntington's disease (HD) RNA therapeutics have focused on lowering canonical huntingtin (HTT), yet clinical benefit remains uncertain. Papadopoulou et al. and Bragg et al. suggest that HTT1a-engaging strategies can produce stronger molecular rescue than full-length HTT lowering that spares HTT1a, highlighting transcript-species coverage as a key variable in HTT-lowering pharmacology.",
+      "journal": "Trends in pharmacological sciences",
+      "pub_date": "2026 Jul",
+      "authors": "Zhang M",
+      "keywords": [
+        "HTT1a",
+        "Huntington\u2019s disease",
+        "RNA therapeutics",
+        "antisense oligonucleotide",
+        "siRNA"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42265016/"
+    },
+    {
+      "pmid": "42500999",
+      "title": "Prevention of appearance of severe Huntington's disease symptoms in the R6/1 mouse model by early administration of 4',5,7-trihydroxyisoflavone.",
+      "abstract": "BackgroundRecent reports indicated that 4',5,7-trihydroxyisoflavone (genistein) can improve biochemical disorders and correct behavioral disturbances in cellular and animal models of Huntington's disease (HD), acting thorough stimulation of autophagy-dependent degradation of mutant huntingtin aggregates. Effects in the mouse HD model was tested previously only after appearance of symptoms of HD.ObjectiveThe aim of this work was to assess the efficacy of genistein in preventing the appearance of ",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Jul",
+      "authors": "Gaffke L, Rintz E, Podlacha M",
+      "keywords": [
+        "Huntington's disease mouse model",
+        "behavioral tests",
+        "biochemical and hematological markers",
+        "genistein (4\u2032,5,7-trihydroxyisoflavone)"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42500999/"
     }
   ],
   "trials": [
