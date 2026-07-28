@@ -472,8 +472,52 @@
       "category": "animal behavior and cognition",
       "url": "https://www.biorxiv.org/content/10.64898/2026.07.17.738914v1",
       "ingested_at": "2026-07-24T10:23:16.757514"
+    },
+    "10.64898/2026.07.23.739298": {
+      "doi": "10.64898/2026.07.23.739298",
+      "title": "Targeted sequencing of expanded tandem repeats: Identifying interruptions and errors",
+      "authors": "Heuchan, A. E. R.; Peter Durairaj, R. R.; Aston, A. N.; Randall, E. L.; Heraty, L.; Smith, C.; Taylor, A. S.; Massey, T. H.; Tome, S. H.; Dion, V.",
+      "abstract": "Expanded repeat disorders remain without a disease modifying treatment. Some of the most important modifiers of disease severity include inherited repeat size, their somatic mosaicism, and whether they contain interruptions. Targeted sequencing approaches are becoming the gold standard on how these parameters are measured despite repeats being notoriously challenging to sequence. Here we developed CHARLIE (Comprehensive High-throughput Analysis of Repeat Length, Interruptions and Expansions) to identify and position interruptions within expanded repeats. We used samples from Huntington's disease and myotonic dystrophy type 1 sequenced with Illumina MiSeq and PacBio's Single-Molecule Real-Time Sequencing. We validated the pipeline against previous methods for identifying germline-inherited interruptions. One challenge that can potentially mask the identification of true interruptions and sequence variation is the accuracy of sequencing platforms, which, when applied to expanded repeats, is largely unknown. Our results suggest that each sequencing platform produces a distinct error profile and we show that PCR-free library preparation for SMRT sequencing improves sequencing accuracy.",
+      "posted_date": "2026-07-26",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.23.739298v1",
+      "ingested_at": "2026-07-28T10:38:16.154061"
+    },
+    "10.64898/2026.07.22.740122": {
+      "doi": "10.64898/2026.07.22.740122",
+      "title": "Huntingtin is a cell-autonomous regulator of neuropeptide trafficking and clock output",
+      "authors": "Bruno-Vignolo, A.; Arnaiz, C.; Fernandez-Chiappe, F.; Ricciuti, A.; Duarte, L. A.; Ducrey, I.; Linenberg, I. M.; Pollak, C. N.; Ballestero, P. L.; Propato-Lots, M.; Falzone, C. S.; Beckwith, E. J.; Falzone, T. L.; Muraro, N. I.",
+      "abstract": "Huntington's disease is a severe neurodegenerative condition arising from an abnormal CAG repeat expansion in the HTT gene, which leads to the production of a mutant Huntingtin protein carrying an extended polyglutamine stretch. Although the field has largely centred on the toxic effects gained by this mutant protein, growing evidence points to the loss of normal wild-type Huntingtin function as an additional contributor to disease progression. Despite this, the cell-intrinsic roles of wild-type Huntingtin in neuronal biology remain poorly defined, in part because disentangling its specific contributions from broader network-level effects has proven technically challenging. To address this knowledge gap, we took advantage of the Drosophila huntingtin homolog (htt) and selectively manipulated its expression in the small lateral ventral neurons (sLNvs), a discrete cluster of just eight circadian pacemaker neurons that govern behavioral rhythmicity and sleep. Through targeted genetic knock-down, we show that reducing htt levels in sLNvs weakens the robustness of free-running circadian rhythms and substantially increases sleep in female flies. These behavioral changes are not rooted in",
+      "posted_date": "2026-07-26",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.22.740122v1",
+      "ingested_at": "2026-07-28T10:38:19.520089"
+    },
+    "10.64898/2026.07.22.739294": {
+      "doi": "10.64898/2026.07.22.739294",
+      "title": "Common Dysregulated Pathways and Genes in Alzheimer's, Parkinson's, and Huntington's Diseases: A Computational Analysis to Nominate Candidate Gene Targets for Drug Repurposing",
+      "authors": "Abdelsalam, N. A.; Elsadany, M.; Badr, E.",
+      "abstract": "Neurodegenerative diseases are a major threat to older adults and represent a growing global health burden as the elderly population continues to expand. The complexity of neurodegenerative diseases and the incomplete understanding of their pathophysiology limit the development of effective therapeutics. To study common neurodegenerative mechanisms and accordingly potential drug targets across Alzheimer's, Parkinson's, and Huntington's diseases, transcriptomic profiles of patients with each disease were analyzed to detect common differentially expressed genes and common enriched pathways. Common differentially expressed genes involved in the shared pathways were identified as key drug targets and validated in silico to study the impact of their dysregulation. Three pathways were enriched and upregulated across the three diseases, along with 274 common differentially expressed genes. Two of the shared pathways were involved in activation of the transcription factor nuclear factor kappa B (NF-{kappa}B), indicating inflammatory signaling. The third pathway involved regulation of BCL2L11 transcription by RUNX3, which contributes to the protective effect of neurodegenerative diseases ag",
+      "posted_date": "2026-07-25",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.22.739294v1",
+      "ingested_at": "2026-07-28T10:38:23.704394"
+    },
+    "10.64898/2026.07.23.740298": {
+      "doi": "10.64898/2026.07.23.740298",
+      "title": "Structure-function dissection of huntingtin exon 1 identifies a PRD-driven modifier of neuronal toxicity in Huntington's disease",
+      "authors": "Cattaneo, E.; Iennaco, R.; Maffezzini, C.; Maestri, S.; Scolz, A.; Moia, L.; Cattaneo, A.; Murgia, A.; Trovesi, C.; Cammarota, E.; Cordiglieri, C.; Vezzoli, E.; Falqui, A.; Felsenfeld, D. P.; Vogt, T. F.; Bachi, A.; Zuccato, C.",
+      "abstract": "The Huntingtin gene (HTT) contains a conserved, yet expandable CAG repeat within exon 1. While the pathogenic expansion in Huntington's Disease (HD) is well studied, the role of surrounding domains remains unclear. Using genome-edited mini-organoids and neurons, we dissected HTT exon 1 and found species-specific toxicity: the human variant caused more severe deficits than the mouse. Swapping the proline-rich domain (PRD) - the most divergent region - revealed its key role: the mouse PRD mitigated, while the human PRD worsened neuronal phenotypes. Omics profiling showed that pathogenic human exon 1 induced broad protein dysregulation, largely reversed by mouse PRD replacement. Bioinformatics implicated the actin cytoskeleton and transcriptional coactivator MKL2/MRTFB. We validated MKL2/MRTFB dysregulation in HD models and showed that restoring its expression rescued neuronal abnormalities. These findings highlight the PRD's contribution to HD toxicity and point to MKL2/MRTFB and the cytoskeleton as candidate mediators.",
+      "posted_date": "2026-07-27",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.23.740298v1",
+      "ingested_at": "2026-07-28T10:38:48.120870"
     }
   },
-  "last_run": "2026-07-27T11:13:29.238203",
-  "total_preprints": 43
+  "last_run": "2026-07-28T10:39:52.246293",
+  "total_preprints": 47
 }
