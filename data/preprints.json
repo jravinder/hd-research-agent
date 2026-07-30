@@ -516,8 +516,41 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.07.23.740298v1",
       "ingested_at": "2026-07-28T10:38:48.120870"
+    },
+    "10.64898/2026.07.28.741358": {
+      "doi": "10.64898/2026.07.28.741358",
+      "title": "Hepatic huntingtin loss drives an acute phase response and liver injury in multiple mouse models",
+      "authors": "Samstag, C. L.; Bragg, R. M.; Neumann, K.; Mathews, E. W.; Lam, K.; Wu, C. C.; Marchionini, D.; MacCoss, M. J.; Raftery, D.; Carroll, J. B.",
+      "abstract": "Multiple therapeutic strategies are being developed to slow Huntington's disease (HD) progression through targeted reduction of huntingtin (HTT) protein or mRNA. Despite HTT's discovery over 30 years ago, its cellular functions remain incompletely understood, and the long-term consequences of HTT-lowering therapies remain unclear. We previously demonstrated that hepatic HTT loss in mice disrupts hepatocyte zonation and metabolism. Here, we investigate the physiological consequences of hepatic Htt loss. Across multiple models of Htt loss--including ubiquitous and hepatocyte-specific genetic knockouts and a therapeutically relevant Htt-targeting siRNA--there was elevated expression of IL-6/STAT3-driven acute phase response genes. Single-nucleus RNA sequencing reveals a zonal pattern of hepatocyte stress, most highly upregulated in pericentral hepatocytes, and identifies a distinct pericentral cluster of stressed hepatocytes that was enriched ~9.6-fold following Htt knockout. Histological examination reveals that Htt loss results in increased hepatic pathology, including hepatic intranuclear inclusions, apoptosis, and necrosis, as well as prevalence of granulomas. Transcriptomic analy",
+      "posted_date": "2026-07-29",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.28.741358v1",
+      "ingested_at": "2026-07-30T10:28:53.188631"
+    },
+    "10.64898/2026.07.28.741339": {
+      "doi": "10.64898/2026.07.28.741339",
+      "title": "Targeted quantification assays for DNA repair and handling proteins and interactions in Huntington's disease models",
+      "authors": "Greco, T. M.; Hutton, J. E.; Justice, J. L.; Reed, T. J.; Vogt, T. F.; Prasad, B. C.; Cristea, I. M.",
+      "abstract": "Huntington's disease (HD) is a life-altering genetic neurodegenerative disorder, with cognitive, motor, and psycho-social effects that have consequential impacts on the individuals and their families. While current treatments improve disease symptoms, there are no FDA-approved therapies that prevent disease progression. Converging lines of evidence from human GWAS and mouse models point to DNA repair and handling (R/H) proteins as promising therapeutic targets due to their ability to modulate somatic expansion of the CAG repeat of HTT. The roles of DNA R/H HD modulator proteins are incompletely understood, in part, due to their relatively low cellular abundance and technical challenges in quantification. Here, we developed and validated targeted mass spectrometry assays quantifying DNA R/H proteins, spanning functions in mismatch repair, Fanconi anemia, and transcriptional regulation, using complementary workflows for timsTOF and Orbitrap platforms. We built species-specific experiment spectral libraries that outperformed in silico libraries for target detection. Applying this pipeline to an HTT-Q140 knock-in mouse HD model, we observed that DNA R/H protein abundances were largely ",
+      "posted_date": "2026-07-29",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.28.741339v1",
+      "ingested_at": "2026-07-30T10:29:05.984826"
+    },
+    "10.64898/2026.07.29.741355": {
+      "doi": "10.64898/2026.07.29.741355",
+      "title": "Unscheduled DNA synthesis reveals a DNA repair hotspot and biomarker of somatic instability at the expanded-CAG repeat tract in the huntingtin gene",
+      "authors": "Praena Fernandez, J.; Ga\u0308rtner, A.; Perez-Perez, J.; Cumming, S. A.; Feng, J.; van Belois, K.; He, K.; Yang, D.; Castells-Esteve, C.; Berge-Gardenes, M.; Bergander, A. L.; Lubieniecki, K. P.; Miclaus, M.; Fissolo, N.; Comabella, M.; Vogt, A.; Gebauer, L.; Cavaleri, F.; Voelkner, C.; Illarionova, A.; Limbani, H.; Marke, G.; Chen, R. Z.; Prasad, B. C.; Vogt, T. F.; Reid, D. A.; Mouro Pinto, R.; Podlesniy, P.; Kulisevsky, J.; Balmus, G.; Nguyen, H. P.; Pouladi, M. A.; Monckton, D. G.; Brito, V.; Beuzer, P.",
+      "abstract": "Somatic instability (SI) of expanded DNA repeats is a hallmark of repeat expansion disorder (REDs) and drives onset and progression in Huntington's disease (HD) yet the absence of target engagement (TE) biomarkers for SI-modulating therapies represents a critical gap to clinical development. Here, we describe the development of the unscheduled repair synthesis assay (URSA)--combining 5-ethynyl-2'-deoxyuridine (EdU) pulse-labeling with digital PCR or sequencing-- and show that the CAG-expanded huntingtin (HTT) exon 1 allele is a highly active DNA repair hotspot in cells from people with HD (PwHD). Repair activity increases with repeat length, is allele-specific, and depends strongly on MSH3, a central driver of somatic expansion. URSA robustly quantifies MSH3 modulation in preclinical models within days compared to weeks or months required by conventional repeat-length measurements. Critically, substantial repair activity is detectable in peripheral blood mononuclear cells (PBMCs) from PwHD, where signal correlates with CAG length and improves predictive models of somatic expansion (SE) beyond age and CAG length alone. Unlike repeat-length changes, which require years to accumulate ",
+      "posted_date": "2026-07-29",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.29.741355v1",
+      "ingested_at": "2026-07-30T10:29:05.984841"
     }
   },
-  "last_run": "2026-07-29T10:53:11.363407",
-  "total_preprints": 47
+  "last_run": "2026-07-30T10:30:34.865326",
+  "total_preprints": 50
 }
