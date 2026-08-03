@@ -560,8 +560,30 @@
       "category": "developmental biology",
       "url": "https://www.biorxiv.org/content/10.1101/2024.09.23.614496v1",
       "ingested_at": "2026-08-02T10:02:00.414761"
+    },
+    "10.64898/2026.04.05.716148": {
+      "doi": "10.64898/2026.04.05.716148",
+      "title": "ZDHHC17 Links S-Acylation, Huntington Disease, VCP-associated Multisystem Proteinopathy, and Amyotrophic Lateral Sclerosis.",
+      "authors": "Ramzan, F.; Mishra, G. G.; Alshehabi, Y.; Perry, C. M.; Jadon, L. M. Q.; Kumar, A.; Kim, H.; Uy, R. C.; Dang, A.; Fayyad, M.; Ovalekar, R.; Dubinski, A.; Johnson, A. E.; Kimonis, V.; Vande Velde, C.; Martin, D. D. O.",
+      "abstract": "Protein mislocalization is an important contributor to neurodegeneration. We have identified disrupted S-acylation as a driver of mislocalization. S-acylation, the addition of long-chain fatty acids to cysteine residues, is mediated by the ZDHHC family of S-acyltransferases, and regulates protein localization by modulating protein hydrophobicity. Among these enzymes, we have identified ZDHHC17 as a central node in neurodegenerative disease. Although decreased ZDHHC17 activity is correlated with Huntington disease (HD) pathology, its broader contributions to neurodegeneration remain poorly defined. Here, we present new evidence that ZDHHC17 S-acylates or interacts with multiple proteins implicated in amyotrophic lateral sclerosis (ALS), including Valosin-containing protein (VCP) and TAR DNA Binding Protein (TDP-43). We further confirm that VCP, TDP-43, FUS, C9ORF72, and SQSTM1 are S-acylated across rodent models of multiple neurodegenerative diseases, including HD, VCP-associated multisystem proteinopathy, and ALS. Using biochemical S-acylation assays and confocal microscopy, we show that ZDHHC17 S-acylates VCP, depletes the nuclear localization of both VCP and TDP-43, and modulates",
+      "posted_date": "2026-08-03",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.04.05.716148v1",
+      "ingested_at": "2026-08-03T11:29:26.499986"
+    },
+    "10.64898/2026.07.29.741051": {
+      "doi": "10.64898/2026.07.29.741051",
+      "title": "ENAH Binding to the Huntingtin Proline-Rich Domain Modulates HTT1a Assembly",
+      "authors": "Varkey, J.; Rawat, A.; Pandey, P.; Quan, B.; Chou, T.-F.; Langen, R.; Khoshnan, A.",
+      "abstract": "The proline-rich domain (PRD) of huntingtin (HTT), located C-terminal to the polyglutamine tract within the exon 1 region, plays a critical role in modulating the aggregation and toxicity of mutant HTT1a. To identify PRD-interacting proteins, we performed mass spectrometry analysis of PRD peptide pulldowns from human neurons. ENAH, a member of the Ena/VASP family of actin-regulatory proteins, emerged as the top enriched interactor from neuronal membrane fractions. In neurons, ENAH colocalized with HTT1a species, suggesting a biologically relevant interaction. Because the EVH1 domain of ENAH binds polyproline motifs with high affinity, we examined its interaction with HTT1a using recombinant proteins. EVH1 directly bound HTT1a and unexpectedly formed condensate-like assemblies capable of recruiting HTT1a monomers. Remarkably, EVH1 robustly suppressed HTT1a oligomerization and promoted remodeling of preformed HTT1a fibrils in vitro. These findings demonstrate that ENAH-PRD interactions modulate HTT1a aggregation dynamics and identify EVH1 assembly as a potential proteostatic mechanism regulating mutant HTT1a states. More broadly, this work establishes a framework for investigating ho",
+      "posted_date": "2026-08-02",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.07.29.741051v1",
+      "ingested_at": "2026-08-03T11:29:26.500098"
     }
   },
-  "last_run": "2026-08-02T10:04:10.482836",
-  "total_preprints": 51
+  "last_run": "2026-08-03T11:30:39.868114",
+  "total_preprints": 53
 }
