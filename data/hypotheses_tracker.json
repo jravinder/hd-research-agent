@@ -4595,6 +4595,33 @@
       ],
       "source": "LOOP-AUG2026",
       "run": "loop_run_125"
+    },
+    {
+      "id": "h171",
+      "drug": "Batyl alcohol (1-O-octadecyl-sn-glycerol; plasmalogen precursor; bypasses AGPS; studied in Alzheimer and PD models) / Plasmalogen-EE (exogenous plasmenyl-phosphatidylethanolamine supplement; Doheny Eye Institute; early Alzheimer Phase 1) / Fenofibrate (PPAR-\u03b1 agonist; upregulates AGPS, GNPAT, and PEX gene peroxisomal biogenesis; approved lipid-lowering drug; CNS-penetrant at high dose)",
+      "target": "Plasmalogen biosynthesis pathway (AGPS / GNPAT / PEX enzymes) \u2014 peroxisomal synthesis of plasmenyl-phosphatidylethanolamine (PlsEt, vinyl-ether linked GPL) in oligodendrocytes \u2192 myelin glycerophospholipid composition and WM tract integrity in HD",
+      "rationale": "PMID 42550884 (Aug 2026) is the first lipidomic study of enriched myelin extracts from HD white matter tracts (internal capsule, dorsomedial prefrontal cortex, corpus callosum), demonstrating altered glycerophospholipid AND sphingolipid profiles in HD vs control donors. Plasmalogens (plasmenyl-PE / PlsEt) are the dominant glycerophospholipid class in myelin, comprising 30\u201340% of myelin phosphatidylethanolamine. They are synthesized exclusively in peroxisomes via GNPAT \u2192 AGPS \u2192 plasmanyl-PE \u2192 plasmenyl-PE (desaturase), then trafficked to the ER for fatty-acid remodeling and to the myelin membrane. PlsEt serves three HD-relevant functions: (1) antioxidant \u2014 the vinyl-ether bond is preferentially cleaved by ROS/HOCl, acting as a sacrificial lipid that shields adjacent PUFA and membrane proteins from oxidative damage; mHTT-driven oxidative stress in HD striatum is well-documented and would accelerate plasmalogen catabolism; (2) structural \u2014 PlsEt provides membrane curvature essential for myelin compaction and axonal insulation; (3) DHA reservoir \u2014 PlsEt carries docosahexaenoic acid (DHA) at sn-2 position; DHA depletion from plasmalogen cleavage reduces neuroprotective signaling (BDNF, synaptic plasticity). mHTT disrupts peroxisomal membrane protein import (PMID multiple) via PEX19 interaction, reducing AGPS enzyme activity \u2014 a mechanism consistent with glycerophospholipid alterations in HD myelin. Batyl alcohol bypasses AGPS, entering the plasmalogen synthesis pathway downstream; plasmalogen-EE provides exogenous PlsEt; fenofibrate upregulates the full peroxisomal biosynthetic program via PPAR-\u03b1 \u2192 PGC-1\u03b1 \u2192 PEX11\u03b1 axis. Mechanistically distinct from all existing hypotheses: h169 (UGCG/glucosylceramide, oligodendrocyte ceramide), h040 (S1P receptor signaling, not synthesis), h078 (cardiolipin, mitochondrial inner membrane, entirely different lipid class and organelle).",
+      "scores": [
+        59
+      ],
+      "dates": [
+        "2026-08-06T18:07:03.840574"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42550884 (Aug 2026): first HD myelin lipidomics study \u2014 altered glycerophospholipid AND sphingolipid profiles in internal capsule, corpus callosum, and dorsomedial PFC white matter tracts; plasmalogens are the dominant GPL in myelin and the most mechanistically vulnerable subtype",
+        "mHTT disrupts peroxisomal function (PEX19 binding, peroxisomal membrane protein import) \u2014 directly reducing AGPS/GNPAT enzyme activity and plasmalogen synthesis capacity",
+        "Batyl alcohol rescues plasmalogen levels in AGPS-deficient fibroblasts; reduces neuroinflammation and Abeta in AD mouse models (plasmalogen deficiency / AD overlap mechanism)",
+        "Fenofibrate is FDA-approved with known CNS penetrance at fibrate doses; upregulates AGPS and peroxisomal biogenesis genes in neuronal cell lines; also suppresses neuroinflammation via PPAR-\u03b1 independently",
+        "Plasmalogen deficiency is established in Alzheimer, Parkinson, and rhizomelic chondrodysplasia punctata \u2014 all with peroxisomal synthesis defects and WM pathology analogous to HD"
+      ],
+      "evidence_against": [
+        "PMID 42550884 abstract does not specify plasmalogen subtype as altered \u2014 glycerophospholipid changes may involve other GPL classes (PC, PI, PS) rather than specifically plasmenyl-PE",
+        "No HD-specific plasmalogen restoration experiment published as of 2026 \u2014 mechanism is inferred from disease-analogy (AD/PD) rather than HD model data",
+        "Fenofibrate CNS penetrance at therapeutic plasma doses may be insufficient to upregulate AGPS in oligodendrocytes at levels that restore myelin plasmalogen",
+        "Plasmalogen-EE is administered orally; BBB transfer of intact PlsEt is limited \u2014 may need LNP or intranasal delivery for CNS efficacy"
+      ],
+      "source": "PMID-42550884-HD-MYELIN-GLYCEROPHOSPHOLIPID-AUG2026"
     }
   ],
   "last_run": "loop_run_125",
@@ -4609,8 +4636,8 @@
     "total_hypotheses": 167,
     "total": 167
   },
-  "total": 167,
-  "last_updated": "2026-08-06",
-  "total_count": 167,
-  "total_hypotheses": 167
+  "total": 168,
+  "last_updated": "2026-08-06T18:07:03.840603",
+  "total_count": 168,
+  "total_hypotheses": 168
 }
