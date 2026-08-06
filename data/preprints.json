@@ -582,8 +582,19 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.07.29.741051v1",
       "ingested_at": "2026-08-03T11:29:26.500098"
+    },
+    "10.64898/2026.08.05.739854": {
+      "doi": "10.64898/2026.08.05.739854",
+      "title": "Comparative analysis of microglia-targeted AAVs reveals capsid choice drives efficiency in vitro but has limited impact in vivo",
+      "authors": "Jereb, S.; DAlessandro, L. R.; Morshed, N.; Chen, M.; Sartore, R.; Han, Z.; McKinney, J. E.; Brauer, P. P.; Harvey, J. W.; Demers, M.; Cuffe, D.; Rakosi-Schmidt, R.; Leite, L.; Huang, Y.; Zheng, Q.; Lin, C.-Y. L.; Chan, K. Y.; Song, B. J.; Farzan, M. R.; Arlotta, P.; Sheng, M.; Bennett, M. L.; Johnson, M. B.; Stevens, B.; Deverman, B. E.",
+      "abstract": "Microglia play key roles in brain development, homeostasis, and neurodegeneration. Although multiple strategies for viral gene delivery to microglia have been reported, they have not been directly compared. Here, we developed microglia-targeting AAV capsids and benchmarked them against existing approaches. The novel capsids exhibit improved transduction efficiency in cultured mouse and human microglia, as well as neurons and astrocytes. However, when we compared microglial transduction efficiency of the novel capsids with published engineered and naturally occurring capsids after intracranial injection, all capsids achieved efficient and specific transduction when paired with a genome incorporating IBA1 promoter and miR-124 target sites. In contrast, CAG promoter did not support efficient microglial transduction. Moreover, blood-brain barrier-crossing capsids carrying IBA1 promoter and miR-124 target sites efficiently transduced microglia at high doses but exhibited off-target expression. Together, our work provides improved capsids for in vitro manipulation of microglia and establishes viral genome design, not capsid identity, as the principal determinant of efficient in vivo micr",
+      "posted_date": "2026-08-05",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.05.739854v1",
+      "ingested_at": "2026-08-06T10:44:06.639193"
     }
   },
-  "last_run": "2026-08-05T10:46:41.896792",
-  "total_preprints": 53
+  "last_run": "2026-08-06T10:45:52.186599",
+  "total_preprints": 54
 }
