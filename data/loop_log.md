@@ -1,6 +1,40 @@
 
 ---
 
+## Run #114 — 2026-08-06
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** New hypothesis h171 added (plasmalogen biosynthesis / AGPS peroxisomal ether-lipid restoration)
+
+### Source signal
+
+PMID 42550884 (Aug 2026): "Altered myelin sphingolipid and glycerophospholipid profiles in Huntington disease."
+- First lipidomic study of enriched myelin extracts from HD white matter tracts (internal capsule, dorsomedial PFC, corpus callosum)
+- Shows altered glycerophospholipid AND sphingolipid profiles in HD vs controls
+
+### What was added
+
+- **h171**: Plasmalogen restoration via AGPS/peroxisomal pathway [score: 59/100, status: exploring]
+  - Target: AGPS / GNPAT / PEX peroxisomal plasmalogen biosynthesis → plasmenyl-PE (PlsEt) in oligodendrocytes
+  - Mechanism: PlsEt is the dominant GPL in myelin (30–40% of myelin PE); vinyl-ether bond acts as antioxidant and structural component. mHTT disrupts peroxisomal import (PEX19) → AGPS deficiency → PlsEt reduction. Oxidative stress from mHTT further cleaves PlsEt vinyl-ether bonds.
+  - Drug candidates: batyl alcohol (AGPS bypass precursor), plasmalogen-EE (exogenous PlsEt, Alzheimer trials), fenofibrate (PPAR-α / PEX11α upregulator, FDA-approved)
+  - Distinct from h169 (UGCG/ceramide), h040 (S1P receptor), h078 (cardiolipin, mitochondria)
+  - Source: PMID-42550884-HD-MYELIN-GLYCEROPHOSPHOLIPID-AUG2026
+
+### Already tracked (verified not duplicated)
+
+Checked all 170 prior entries: plasmalogen, ether lipid, AGPS, GNPAT, peroxisome, PEX, batyl alcohol — none present in any prior target, drug, or rationale field.
+
+### Notes
+
+- data.json last updated 2026-08-06T10:45 UTC (fresh)
+- Branch already up-to-date with origin/main (no rebase conflicts)
+- index.html regenerated; site link check passed
+- 168 total hypotheses tracked (h001-h171, gaps at h006-h008)
+
+---
+
 ## Run #113 — 2026-08-05
 
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
