@@ -247,7 +247,10 @@ def _relative_time(iso_or_ts):
         if isinstance(iso_or_ts, (int, float)):
             dt = datetime.fromtimestamp(iso_or_ts)
         else:
-            dt = datetime.fromisoformat(str(iso_or_ts).replace("Z", ""))
+            iso_str = str(iso_or_ts).replace("Z", "+00:00")
+            dt = datetime.fromisoformat(iso_str)
+            if dt.tzinfo is not None:
+                dt = dt.replace(tzinfo=None)
     except Exception:
         return text(str(iso_or_ts))
     now = datetime.now()
