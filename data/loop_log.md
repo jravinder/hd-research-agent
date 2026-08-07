@@ -5132,3 +5132,44 @@ Key differentiators vs. existing entries:
 ### Counts
 - Total hypotheses: 170 (h001–h173, with gaps)
 - PR #192 updated
+
+---
+
+## Run #128 — 2026-08-07
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did NOT open a second PR. Checked out branch, merged origin/main (index.html conflict resolved by regenerating via `build_site.py` after merge — rebase was skipped in favor of a single merge commit since the branch and main both touch the auto-generated `index.html` on nearly every commit, and rebasing per-commit through that repeatedly conflicts).
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-07T09:03 UTC — fresh (<6h old). No refetch needed.
+
+### Signal found
+Scanned the 20 cached papers in `data/data.json` against all 170 prior tracked hypotheses. Found genuinely new signal in **PMID 42562736** (Chan, Tung, Chang; *Neurotherapeutics*, Aug 2026): "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease."
+
+Mechanistic rationale:
+- C9orf72 is best known in ALS/FTD via its repeat-expansion, loss-of-function mechanism. This paper reports the opposite direction specific to HD: normal wild-type C9orf72 signaling itself appears to drive pathology, activating Stat1, which transcribes Isg15
+- ISG15 (interferon-stimulated gene 15) is a ubiquitin-like modifier; the proposed mechanism is ISGylation of ubiquitin-proteasome system components, impairing 26S proteasome-mediated clearance of misfolded mHTT
+- Distinct from h095 (JAK2/STAT3 inhibitors — secondary JAK1/STAT1 blockade for glial neuroinflammation) and h131 (cGAS-STING — ISG15 only as a downstream type-I IFN transcriptional readout): h174 targets a cell-autonomous neuronal proteostasis mechanism, not glia-to-neuron inflammatory signaling
+
+**Honest limitation:** this pipeline run had no network access to PubMed/eutils (agent proxy returned `EGRESS_BLOCKED` / 403 on `eutils.ncbi.nlm.nih.gov` and `pubmed.ncbi.nlm.nih.gov` — same cloud network restriction noted in Runs #126-127). The cached abstract in `data/data.json` was truncated mid-sentence. Effect sizes, model system, and directionality of the rescue could not be independently verified before adding this entry — flagged explicitly in the hypothesis and experiment report rather than glossed over.
+
+### What was done
+- Verified "c9orf72", "usp18", "isgylation", "herc5", "ube1l" absent from all 170 prior entries (stat1/isg15 substrings existed only incidentally inside h095/h131 text, not as this axis)
+- Added **h174** to `data/hypotheses_tracker.json` [score: 48, status: exploring]
+  - Drug: Fludarabine (repurposed STAT1 inhibitor) / Nifuroxazide (repurposed dual STAT1/STAT3 inhibitor)
+  - Target: C9orf72 → Stat1 → Isg15 → proteasome ISGylation axis
+  - Evidence_for: 4 items; Evidence_against: 4 items (including the truncated-abstract/no-network limitation)
+- Created `src/run_experiment_110_c9orf72_stat1_isg15.py` — rule-based scoring for 3 upstream strategies (fludarabine, nifuroxazide, USP18/ISGylation target validation)
+- Ran experiment 110 → generated:
+  - `data/experiment_110_c9orf72_stat1_isg15_report.md`
+  - `data/experiment_110_c9orf72_stat1_isg15_results.json`
+  - Best strategy: Nifuroxazide (44.6/100) — all three scores kept honestly modest given single-paper, partially-read source
+- Added EXP-110 card to `src/build_site.py`
+- Regenerated `index.html` via `build_site.py --no-deploy`
+- Ran `scripts/check_site_links.py --local .` — passed
+- Committed, confirmed origin/main already an ancestor of HEAD (via the earlier merge), pushed directly to PR #192
+- Posted summary comment on issue #29
+
+### Counts
+- Total hypotheses: 171 (h001–h174, with gaps)
+- PR #192 updated
