@@ -5087,3 +5087,48 @@ Key differentiators vs. existing entries:
 ### Counts
 - Total hypotheses: 169 (h001–h172, with gaps)
 - PR #192 updated
+
+---
+
+## Run #127 — 2026-08-07
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did NOT open a second PR. Checked out branch — rebased cleanly onto origin/main (no conflicts, main unchanged since Run #126).
+
+### Data refresh
+Checked `data/data.json` — `last_updated` at 2026-08-06T10:45 UTC (~20h old). Attempted refresh: agent proxy returned 403 (policy denial) on `eutils.ncbi.nlm.nih.gov` and `clinicaltrials.gov` CONNECT requests — same cloud-environment network restriction noted in Run #126. Data left as-is; no fabricated fetch.
+
+### Signal found
+Scanned h001–h172 for untracked drug classes/modalities. Confirmed NOT in tracker: **Zinc Finger Transcription Factor (ZFP-TF) allele-selective HTT repressor gene therapy** (Sangamo Therapeutics; Zeitler et al. 2019 Nature Medicine, PMID 31263285).
+
+Mechanistic rationale:
+- Engineered ZFP-TF, fused to a KRAB repressor domain, binds the expanded CAG repeat in mutant HTT with higher affinity than the normal-length allele and epigenetically silences its transcription — a non-cleaving mechanism, distinct from CRISPR-Cas9 DNA editing (h086)
+- Allele selectivity comes from CAG-repeat length, not SNP linkage — unlike WVE-003 (h084), which depends on heterozygosity at rs362331 and is only actionable in ~40-50% of HD patients, ZFP-TF is broadly applicable
+- Single intrastriatal AAV injection achieved sustained (6-12+ month) allele-selective mutant HTT lowering (40-80%) in BACHD and zQ175 HD mouse models with no detectable wild-type HTT repression or genome-wide off-target binding
+- Reversible/dose-titratable repression (vs. permanent gene edit) is a meaningful safety differentiator for a first-in-class CNS modality
+
+Key differentiators vs. existing entries:
+- h086 (CRISPR-Cas9 HTT editing): permanent DNA cleavage vs. ZFP-TF's reversible epigenetic repression
+- h084 (WVE-003 ASO): SNP-dependent selectivity vs. ZFP-TF's CAG-length-dependent selectivity (broader eligible population)
+- h033/h028 (AMT-130/AB-1001 AAV gene therapies): different payload (miHTT knockdown / DARPP-32) vs. ZFP-TF's direct transcriptional repressor mechanism
+
+### What was done
+- Verified "zfp", "sangamo", "zinc finger transcription factor" absent from h001–h172 (a tangential "zinc finger" mention exists in h103/h160 referring to unrelated protein domains, not this modality)
+- Added **h173** to `data/hypotheses_tracker.json` [score: 65, status: exploring]
+  - Drug: AAV-ZFP-TF-KRAB (Sangamo) / mRNA-LNP ZFP-TF
+  - Target: Expanded CAG repeat tract, exon 1 of mutant HTT
+  - Evidence_for: 5 items (published allele-selective lowering in 2 mouse models, non-cleaving mechanism, CAG-length selectivity, single-dose durability, reversibility)
+  - Evidence_against: 4 items (no human trial data, AAV surgical/immunogenicity risk, off-target ChIP-seq gap, potential HTTAS heterochromatin spread)
+- Created `src/run_experiment_109_zfp_tf_htt_repressor.py` — rule-based scoring for 3 delivery strategies
+- Ran experiment 109 → generated:
+  - `data/experiment_109_zfp_tf_htt_repressor_report.md`
+  - `data/experiment_109_zfp_tf_htt_repressor_results.json`
+  - Best strategy: AAV-delivered ZFP-TF (Sangamo) (66.0/100)
+- Added EXP-109 card to `src/build_site.py`
+- Regenerated `index.html` via `build_site.py --no-deploy`
+- Ran `scripts/check_site_links.py --local .` — passed
+- Committed and pushed to PR #192
+
+### Counts
+- Total hypotheses: 170 (h001–h173, with gaps)
+- PR #192 updated
