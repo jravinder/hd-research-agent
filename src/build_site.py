@@ -499,6 +499,16 @@ def build_experiments_html():
             "fallback_title": "A footwear concept for chorea-related instability",
             "fallback_headline": "An AI-assisted design study, not a device. A margin-of-stability model (Hof 2005) computes a flared outsole could raise the recoverable sudden-movement velocity ~83% (15 to 27 cm/s); a trade-off model finds a patient-specific optimal flare; and a grounded-moonshot map shows real partners (Adidas 4D/Carbon, New Balance, Enroll-HD/CHDI) who could build and test it. Falsifiable, disclaimed, unbuilt.",
         },
+        {
+            "id": "EXP-108",
+            "date_display": "Aug 7, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_108_igf1_ser421_report.md",
+            "page": "",
+            "override_title": "Trofinetide / IGF-1 tripeptide: phosphorylating mHTT at Ser421",
+            "fallback_title": "Trofinetide / IGF-1 tripeptide: phosphorylating mHTT at Ser421",
+            "fallback_headline": "3 IGF-1 pathway strategies scored. Best: Trofinetide (DAYBUE, FDA-approved Rett syndrome 2023) — oral GPE analog activates Akt → pS421-mHTT, reducing nuclear import and caspase-6 fragments. A July 2025 NHP preprint establishes pS421-HTT as a measurable CSF pharmacodynamic biomarker for clinical trials.",
+        },
     ]
 
     cards = []

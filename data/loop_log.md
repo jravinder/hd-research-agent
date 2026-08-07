@@ -5041,3 +5041,49 @@ Key differentiators vs. existing entries:
 ### Counts
 - Total hypotheses: 167 (h001–h170, with gaps)
 - PR #192 updated
+
+---
+
+## Run #126 — 2026-08-07
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did NOT open a second PR. Checked out branch — rebased cleanly onto origin/main (no conflicts).
+
+### Data refresh
+Attempted `python3 src/data_fetcher.py` — proxy blocked ClinicalTrials.gov, HDBuzz, and Open Targets (403 Forbidden). Data remains at 2026-08-06 10:45 UTC (21h old). APIs inaccessible from cloud environment.
+
+### Signal found
+Scanned hypotheses h001–h171 for untracked drug classes. Confirmed NOT in tracker: **Trofinetide (DAYBUE, NNZ-2566)** — FDA-approved IGF-1 N-terminal tripeptide (GPE) analog for Rett syndrome (March 2023).
+
+Mechanistic rationale:
+- IGF-1/Akt phosphorylates huntingtin at Ser421 (pS421) → reduces nuclear mHTT import, blocks caspase-6 N586 fragment generation, restores axonal transport in MSNs (PMID 12062094 Dev Cell, PMID 20943919 JNeurosci)
+- pS421 is neuroprotective in hiPSC-HD neurons — improves mitochondrial membrane potential and OXPHOS (PMC7519662)
+- July 2025 preprint (biorxiv 2025.07.18.665500): pharmacological pS421-HTT modulation in HD mice + detectable in NHP CSF → establishes a clinical pharmacodynamic biomarker endpoint
+- Trofinetide (oral GPE analog) activates Akt/ERK1/2 without systemic IGF-1 side effects; FDA-approved in Rett syndrome (rare CNS disease with overlapping MSN dendritic spine pathology)
+- Intranasal rhIGF-1 already rescues YAC128 HD mice (Springer Mol Neurobiol 2013)
+
+Key differentiators vs. existing entries:
+- h003 (Metformin/AMPK): upstream metabolic switch; pS421 is a direct mHTT PTM
+- h004 (Rapamycin/mTOR): autophagy initiation; pS421 is a distinct protective PTM axis
+- h008 (BDNF/TrkB): TrkB signals via MAPK/PLCγ; IGF-1R primarily PI3K/Akt for Ser421
+
+### What was done
+- Verified "trofinetide", "igf-1", "igf1", "mecasermin", "gpe", "ser421" absent from h001–h171
+- Added **h172** to `data/hypotheses_tracker.json` [score: 62, status: exploring]
+  - Drug: Trofinetide (DAYBUE, NNZ-2566) / NNZ-2591 / Intranasal rhIGF-1
+  - Target: IGF-1R/Akt → pS421-mHTT phosphorylation
+  - Evidence_for: 5 items (Akt→pS421 mechanism, pS421 neuroprotection, NHP CSF biomarker, FDA RTT approval, YAC128 intranasal efficacy)
+  - Evidence_against: 4 items (no HD-specific trofinetide data, mTOR tension, bioavailability concern, single PTM limitation)
+- Created `src/run_experiment_108_igf1_ser421_hd.py` — rule-based scoring for 3 IGF-1 pathway strategies
+- Ran experiment 108 → generated:
+  - `data/experiment_108_igf1_ser421_report.md`
+  - `data/experiment_108_igf1_ser421_results.json`
+  - Best strategy: Trofinetide (DAYBUE) (74.0/100)
+- Added EXP-108 card to `src/build_site.py`
+- Regenerated `index.html` via `build_site.py --no-deploy`
+- Ran `scripts/check_site_links.py --local .` — passed
+- Committed and pushed to PR #192
+
+### Counts
+- Total hypotheses: 169 (h001–h172, with gaps)
+- PR #192 updated

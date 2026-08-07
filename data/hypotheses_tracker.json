@@ -4622,9 +4622,37 @@
         "Plasmalogen-EE is administered orally; BBB transfer of intact PlsEt is limited \u2014 may need LNP or intranasal delivery for CNS efficacy"
       ],
       "source": "PMID-42550884-HD-MYELIN-GLYCEROPHOSPHOLIPID-AUG2026"
+    },
+    {
+      "id": "h172",
+      "drug": "Trofinetide (DAYBUE, NNZ-2566; Acadia Pharmaceuticals / Neuren Pharmaceuticals; synthetic GPE [Gly-Pro-Glu] analog, N-terminal IGF-1 tripeptide; MW 302 Da; oral solution 1400 mg/mL; FDA-approved Rett syndrome March 2023; CNS-penetrant small peptide; dose 6 g BID [54 kg+] or 4 g BID [under 45 kg]) / NNZ-2591 (next-gen cyclic GPE analog, Neuren, Phase 2 RTT/PMS, improved stability vs linear GPE) / Cyclic GPE / (1-3)IGF-1",
+      "target": "IGF-1R (insulin-like growth factor 1 receptor) / PI3K-Akt signaling axis \u2192 Akt/SGK kinase-mediated phosphorylation of huntingtin at Ser421 (pS421-HTT) \u2014 reducing nuclear import of mHTT, aggregate accumulation, caspase-6 cleavage fragment generation, and restoring axonal transport in medium spiny neurons",
+      "rationale": "IGF-1 signaling is neuroprotective in HD via a direct post-translational modification of the huntingtin protein: Akt kinase (downstream of IGF-1R/PI3K) phosphorylates huntingtin at Ser421, reducing nuclear localization of mHTT, blocking aggregate-seeding fragment (1-586) generation by caspase-6, and restoring anterograde/retrograde axonal transport (PMID 12062094 Dev Cell, PMID 19014202 HMG). pS421 is neuroprotective in YAC128 neurons against NMDA excitotoxicity (PMID 20943919 JNeurosci) and improves mitochondrial membrane potential and OXPHOS in hiPSC-HD neurons (PMC7519662). A July 2025 preprint (biorxiv 2025.07.18.665500) demonstrates pS421-HTT is modulated pharmacologically in a HD mouse model and is detectable in NHP CSF \u2014 establishing it as a druggable CNS pharmacodynamic biomarker. Trofinetide (DAYBUE) is a synthetic analog of the N-terminal IGF-1 tripeptide GPE; it activates IGF-1 downstream signaling in neurons (Akt, ERK1/2) without engaging the systemic growth hormone axis (no IGF-1R-driven longitudinal bone growth or insulin-like glucose lowering), making it safer than recombinant IGF-1. FDA approved it for Rett syndrome in 2023 \u2014 a rare CNS condition with MSN dendritic spine loss and synaptic dysfunction phenotypes overlapping HD. Dendritic spine loss in HD MSNs is rescued by IGF-1 pathway activation, paralleling trofinetide efficacy in RTT models. Intranasal IGF-1 rescues YAC128 HD mouse phenotypes (Springer Mol Neurobiol 2013). Trofinetide provides a CNS-optimized, clinically validated GPE delivery form.",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-08-07T00:07:26.128239"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Akt phosphorylates mHTT at Ser421 (PMID 12062094): reduces nuclear import, aggregate formation, and caspase-6 cleavage fragments \u2014 established mechanistic chain directly downstream of IGF-1R/PI3K",
+        "pS421 neuroprotective in YAC128 neurons vs NMDA excitotoxicity (PMID 20943919); phosphomimetic S421D reduces HD phenotype severity in hiPSC-HD neurons including mitochondrial improvement (PMC7519662)",
+        "July 2025 preprint (biorxiv 2025.07.18.665500): pharmacological modulation of pS421 in HD mouse model and detection in NHP CSF \u2014 establishes a measurable CNS pharmacodynamic biomarker for trofinetide trials",
+        "FDA-approved for Rett syndrome (DAYBUE, March 2023): rare CNS disease precedent; regulatory pathway and manufacturing established; Phase 3 LAVENDER trial met primary endpoint (CGI-I p<0.0001)",
+        "Intranasal IGF-1 rescues body weight, motor function, and striatal volume in YAC128 HD mice (Springer Mol Neurobiol 2013) \u2014 direct HD efficacy signal for IGF-1 pathway activation"
+      ],
+      "evidence_against": [
+        "No HD-specific clinical or preclinical data for trofinetide specifically \u2014 RTT mechanism (MECP2 loss) differs fundamentally from HD mHTT gain-of-function toxicity; pS421 rescue may be insufficient alone",
+        "Trofinetide oral bioavailability is modest; Cmax in RTT brain studies is relatively low \u2014 CNS exposure may not reach levels needed to meaningfully shift pS421:total-S421 ratio in HD striatum",
+        "IGF-1R activation also stimulates mTOR (via PI3K/Akt/TSC2 inhibition) \u2014 mTOR activation can theoretically reduce autophagy, counteracting mHTT clearance (h004 rapamycin logic); net effect on mHTT burden depends on dose",
+        "Ser421 phosphorylation is one of multiple mHTT post-translational modifications; if S421 is already partially phosphorylated in patients (mHTT may retain some Akt accessibility), the additional therapeutic benefit may be modest"
+      ],
+      "source": "biorxiv-2025.07.18.665500-pS421-NHP-CSF; PMID-12062094; PMID-20943919; trofinetide-FDA-2023",
+      "run": "loop_run_126"
     }
   ],
-  "last_run": "loop_run_125",
+  "last_run": "loop_run_126",
   "total_refinements": 68,
   "metadata": {
     "total_hypotheses": 167,
@@ -4636,8 +4664,8 @@
     "total_hypotheses": 167,
     "total": 167
   },
-  "total": 168,
-  "last_updated": "2026-08-06T18:07:03.840603",
+  "total": 169,
+  "last_updated": "2026-08-07T00:07:26.128268",
   "total_count": 168,
-  "total_hypotheses": 168
+  "total_hypotheses": 169
 }
