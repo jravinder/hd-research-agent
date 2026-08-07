@@ -5173,3 +5173,36 @@ Mechanistic rationale:
 ### Counts
 - Total hypotheses: 171 (h001–h174, with gaps)
 - PR #192 updated
+
+---
+
+## Run #129 — 2026-08-07
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch directly — it already contained `origin/main`'s tip (`49eaa1e`) via the earlier merge commit, so `HEAD..origin/main` was empty and no rebase/merge was needed.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-07T09:03 UTC (~9h old, over the 6h threshold), so ran `python3 data_fetcher.py`. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit `EGRESS_BLOCKED`/403 on the agent proxy — same cloud network restriction as runs #126-128. **Before the fix below, this silently overwrote `data.json` with zero papers/trials/hdbuzz and a fresh (misleadingly "current") `last_updated` timestamp** — caught this in the working tree diff (748 lines removed) and restored the cached file with `git checkout -- data/data.json`.
+
+### Signal found
+Re-scanned all 20 cached papers in `data/data.json` against all 171 tracked hypotheses (h001–h174). Every topic is already covered:
+- PMID 42562736 (C9orf72-Stat1-Isg15) → h174 (added last run)
+- PMID 42463580 (EZH2-Let-7g-LIN28) → h088 / h099
+- CRISPR base editing / nuclease papers → h104 and prior CRISPR entries
+- USP28, IL17A/GSK3B-TFE3, TET1, mismatch repair, HTT1a neoepitope, myelin sphingolipid, multimerization assay → all already tracked
+No genuinely new drug candidate this run.
+
+### What was done instead (option c — pipeline reliability)
+Given no new hypothesis signal, and having just personally reproduced a real data-integrity bug (see above), fixed `src/data_fetcher.py::run()`:
+- On a fetch cycle where a source returns 0 results, it now falls back to that source's last cached values instead of writing an empty list — a 0-result count from `fetch_*()` is indistinguishable between "genuinely nothing new" and "network/proxy failure," and silently wiping cached papers/trials/hdbuzz/targets to empty on every transient outage (including in the daily GitHub Actions cron) was a live bug, not hypothetical.
+- `last_updated` now only advances when at least one source actually returned fresh data; if every source falls back to cache, the timestamp correctly stays at the last real refresh instead of claiming a refresh that didn't happen.
+- Added a `stale_sources` list to the saved JSON naming which sources fell back this run, for debuggability.
+- Verified locally: re-ran `data_fetcher.py` under the same blocked network — `papers`/`trials`/`hdbuzz` preserved at their prior counts (20/30/10), `last_updated` stayed at `2026-08-07T09:03:43`, `stale_sources: ["papers", "trials", "hdbuzz"]` written (targets was already 0 in the prior cache, so no fallback needed there).
+- Regenerated `index.html` via `build_site.py --no-deploy` (cosmetic relative-timestamp diff only)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Committed and pushed directly to PR #192 (no rebase needed, branch already had main's tip)
+- Posted summary comment on issue #29
+
+### Counts
+- Total hypotheses: 171 (h001–h174, with gaps) — unchanged this run
+- PR #192 updated

@@ -313,13 +313,42 @@ def run():
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    data = {
-        "last_updated": datetime.now().isoformat(),
+    previous = {}
+    if DATA_FILE.exists():
+        try:
+            with open(DATA_FILE) as f:
+                previous = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            previous = {}
+
+    fetched = {
         "papers": fetch_pubmed(),
         "trials": fetch_trials(),
         "hdbuzz": fetch_hdbuzz(),
         "targets": fetch_open_targets(),
     }
+
+    # A source returning 0 results usually means the fetch itself failed
+    # (e.g. network/proxy blocked), not that zero new items exist. Falling
+    # back to the last cached values avoids wiping data.json to empty on a
+    # transient outage.
+    data = {}
+    stale_sources = []
+    for key, fresh in fetched.items():
+        prev_items = previous.get(key, [])
+        if not fresh and prev_items:
+            data[key] = prev_items
+            stale_sources.append(key)
+        else:
+            data[key] = fresh
+
+    any_fresh = any(fetched.values())
+    data["last_updated"] = (
+        datetime.now().isoformat() if any_fresh else previous.get("last_updated", datetime.now().isoformat())
+    )
+    if stale_sources:
+        data["stale_sources"] = stale_sources
+        print(f"  WARNING: {stale_sources} returned 0 fresh results — kept cached data instead of overwriting")
 
     # Summary stats
     data["stats"] = {
