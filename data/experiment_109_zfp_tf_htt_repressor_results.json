@@ -1,0 +1,68 @@
+{
+  "experiment": 109,
+  "hypothesis": "h173",
+  "date": "2026-08-07T06:29:54.181653",
+  "target": "Expanded CAG repeat tract, exon 1 of mutant HTT (ZFP-TF)",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "AAV-delivered ZFP-TF (Sangamo) \u2014 durable single-injection repression",
+      "drug": "AAV2/1-ZFP-TF-KRAB (Sangamo Therapeutics; Zeitler et al. 2019 Nat Med)",
+      "rationale": "A single intrastriatal AAV injection delivers a zinc finger protein engineered to bind the expanded CAG repeat with higher affinity than the normal-length allele, fused to a KRAB repressor domain. In BACHD and zQ175 humanized HD mouse models this achieved allele-selective mutant HTT lowering (40-80%) sustained 6-12+ months from one dose, without detectable wild-type HTT repression or genome-wide off-target binding (PMID 31263285).",
+      "mechanism": "AAV2/1 intrastriatal injection \u2192 neuronal transduction \u2192 ZFP-TF expression \u2192 CAG-repeat-length-selective DNA binding \u2192 KRAB domain recruits heterochromatin machinery (SETDB1/HP1) \u2192 transcriptional silencing of mutant HTT allele only",
+      "evidence_score": 70,
+      "feasibility_score": 55,
+      "novelty_score": 72,
+      "scoring_notes": [
+        "+25: Published allele-selective mHTT lowering in two HD mouse models with sustained durability (PMID 31263285)",
+        "+18: Non-cleaving epigenetic mechanism avoids double-strand-break risk of CRISPR nuclease editing (h086)",
+        "+15: Allele selectivity from CAG length, not SNP linkage \u2014 applicable to ~100% of HD patients vs ~40-50% for WVE-003 (h084)",
+        "+12: Single-dose durability reduces redosing burden vs intrathecal ASOs (h014, h032, h056)",
+        "-15: No public human clinical trial data as of this writing \u2014 program trails ASO and AAV-miHTT competitors in clinical stage",
+        "-12: One-time neurosurgical AAV delivery carries the same procedural/immunogenicity risk profile as AMT-130 (h033)",
+        "-8: Comprehensive human genome-wide off-target ChIP-seq/CUT&RUN data not yet published"
+      ],
+      "composite_score": 66.0
+    },
+    {
+      "id": "B",
+      "name": "mRNA-LNP ZFP-TF \u2014 transient, non-integrating, redosable",
+      "drug": "mRNA-LNP-encoded ZFP-TF-KRAB (hypothetical next-gen delivery)",
+      "rationale": "Encoding the same ZFP-TF-KRAB repressor as mRNA delivered via lipid nanoparticle (LNP) trades durability for a fully reversible, redosable, non-integrating alternative \u2014 sidestepping AAV immunogenicity, permanent genome-resident transgene expression, and neurosurgical delivery. This mirrors the strategic logic of mRNA-LNP repurposing already explored for USP28 augmentation (hypothesis h109 in this tracker uses a comparable mRNA-LNP fallback delivery strategy).",
+      "mechanism": "IV or intrathecal LNP administration \u2192 mRNA uptake \u2192 transient ZFP-TF-KRAB translation (days) \u2192 transient CAG-repeat-selective transcriptional repression \u2192 repeat dosing sustains mHTT lowering without permanent genomic transgene",
+      "evidence_score": 42,
+      "feasibility_score": 58,
+      "novelty_score": 80,
+      "scoring_notes": [
+        "+18: LNP-mRNA CNS delivery is clinically validated in other programs (rabies mRNA-LNP intrathecal trials)",
+        "+15: Fully reversible \u2014 eliminates the permanent-transgene safety concern of AAV-ZFP-TF",
+        "+12: Avoids AAV pre-existing immunity exclusion criteria that limit AMT-130/AB-1001 eligible populations",
+        "-20: No published ZFP-TF mRNA-LNP CNS efficacy data in any model \u2014 extrapolated from AAV-ZFP-TF biology only",
+        "-15: CNS LNP delivery efficiency for large mRNA payloads (ZFP-TF-KRAB fusion) is unproven at striatal MSN scale",
+        "-10: Repeat dosing (likely needed every weeks-months) reintroduces the redosing burden ZFP-TF's durability was meant to avoid"
+      ],
+      "composite_score": 56.3
+    },
+    {
+      "id": "C",
+      "name": "ZFP-TF + ASO bridging combination \u2014 acute knockdown while durable repression establishes",
+      "drug": "AAV-ZFP-TF + Tominersen/WVE-003 bridging co-therapy",
+      "rationale": "AAV-ZFP-TF transgene expression and full repressive effect take weeks to months to reach steady state after a single injection. Co-administering an ASO (tominersen, h032, or WVE-003, h084, in SNP-eligible patients) during this ramp-up window provides immediate mHTT lowering, then can be tapered once ZFP-TF-mediated repression is self-sustaining \u2014 combining the acute onset of ASOs with the long-term durability of gene therapy.",
+      "mechanism": "ASO co-administration \u2192 immediate RNase-H-mediated mHTT mRNA knockdown (weeks) concurrent with AAV-ZFP-TF transduction and repressor ramp-up (weeks-months) \u2192 ASO taper once ZFP-TF steady-state repression confirmed by CSF mHTT protein assay",
+      "evidence_score": 48,
+      "feasibility_score": 40,
+      "novelty_score": 68,
+      "scoring_notes": [
+        "+16: Each individual component (ASO, ZFP-TF) has independent preclinical/clinical support",
+        "+14: Bridging strategy addresses a genuine pharmacokinetic gap (AAV transgene ramp-up time) rather than a speculative synergy",
+        "+10: CSF mHTT protein assay already validated as a trial endpoint from tominersen GENERATION HD program",
+        "-22: No combination trial precedent for AAV gene therapy + ASO co-administration in any CNS indication \u2014 regulatory pathway is undefined",
+        "-16: Two independent CNS-delivered biologics (intrathecal ASO + intrastriatal AAV) compounds cost, trial complexity, and adverse-event attribution difficulty",
+        "-8: Simultaneous mHTT lowering from two mechanisms may make it impossible to isolate ZFP-TF's independent effect size in early trials"
+      ],
+      "composite_score": 50.6
+    }
+  ],
+  "best_strategy": "AAV-delivered ZFP-TF (Sangamo) \u2014 durable single-injection repression",
+  "best_score": 66.0
+}

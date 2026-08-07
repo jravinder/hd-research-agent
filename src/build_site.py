@@ -509,6 +509,16 @@ def build_experiments_html():
             "fallback_title": "Trofinetide / IGF-1 tripeptide: phosphorylating mHTT at Ser421",
             "fallback_headline": "3 IGF-1 pathway strategies scored. Best: Trofinetide (DAYBUE, FDA-approved Rett syndrome 2023) — oral GPE analog activates Akt → pS421-mHTT, reducing nuclear import and caspase-6 fragments. A July 2025 NHP preprint establishes pS421-HTT as a measurable CSF pharmacodynamic biomarker for clinical trials.",
         },
+        {
+            "id": "EXP-109",
+            "date_display": "Aug 7, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_109_zfp_tf_htt_repressor_report.md",
+            "page": "",
+            "override_title": "Zinc finger repressors: silencing mutant HTT without cutting DNA",
+            "fallback_title": "Zinc finger repressors: silencing mutant HTT without cutting DNA",
+            "fallback_headline": "3 delivery strategies scored. Best: AAV-delivered ZFP-TF (Sangamo) — a single intrastriatal injection of an engineered zinc finger repressor silences mutant HTT by CAG-repeat length, sparing the healthy allele, without cutting DNA and without depending on a patient's SNP haplotype.",
+        },
     ]
 
     cards = []
