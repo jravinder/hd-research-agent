@@ -519,6 +519,16 @@ def build_experiments_html():
             "fallback_title": "Zinc finger repressors: silencing mutant HTT without cutting DNA",
             "fallback_headline": "3 delivery strategies scored. Best: AAV-delivered ZFP-TF (Sangamo) — a single intrastriatal injection of an engineered zinc finger repressor silences mutant HTT by CAG-repeat length, sparing the healthy allele, without cutting DNA and without depending on a patient's SNP haplotype.",
         },
+        {
+            "id": "EXP-110",
+            "date_display": "Aug 7, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_110_c9orf72_stat1_isg15_report.md",
+            "page": "",
+            "override_title": "A C9orf72–Stat1–Isg15 axis: a proteasome clue borrowed from ALS/FTD biology",
+            "fallback_title": "A C9orf72–Stat1–Isg15 axis: a proteasome clue borrowed from ALS/FTD biology",
+            "fallback_headline": "3 upstream strategies scored, honestly modest (best: 45/100). A fresh paper reports wild-type C9orf72 — not the ALS/FTD repeat-expansion form — driving proteasomal dysfunction via Stat1-Isg15 signaling in HD. No compound directly hits ISGylation yet; fludarabine and nifuroxazide are flagged only as the nearest upstream STAT1 probes.",
+        },
     ]
 
     cards = []

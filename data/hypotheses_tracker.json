@@ -4678,22 +4678,49 @@
       ],
       "source": "PMID-31263285-Zeitler-NatMed-2019; Sangamo-Therapeutics-HD-program",
       "run": "loop_run_127"
+    },
+    {
+      "id": "h174",
+      "drug": "Fludarabine (2-fluoro-ara-AMP, FDA-approved chemotherapeutic, direct STAT1 inhibitor at sub-cytotoxic concentrations, Frank et al. 1999 Nat Med) / Nifuroxazide (FDA/EMA-approved antidiarrheal, dual STAT1/STAT3 inhibitor, Nelson et al. 2008 Mol Cancer Ther) — repurposed upstream STAT1 inhibitors, pending a direct pharmacological tool for ISG15 conjugation (ISGylation) itself, which remains undrugged",
+      "target": "C9orf72 → Stat1 (signal transducer and activator of transcription 1) → Isg15 (interferon-stimulated gene 15, ubiquitin-like modifier) axis — wild-type C9orf72 (not the repeat-expanded, loss-of-function form implicated in ALS/FTD) drives Stat1-dependent transcription of Isg15, promoting ISGylation (covalent ISG15 conjugation) of ubiquitin-proteasome system components and impairing 26S proteasome-mediated clearance of misfolded mutant Huntingtin (mHTT) in HD",
+      "rationale": "A August 2026 Neurotherapeutics paper (Chan, Tung, Chang — PMID 42562736) reports that wild-type C9orf72 (wt-C9orf72) drives proteasomal dysfunction and mHTT aggregate accumulation via a Stat1-Isg15 axis in HD models. This is notable because C9orf72 is best known in ALS/FTD as a repeat-expansion, loss-of-function gene — here the opposite direction applies: normal wt-C9orf72 signaling itself appears to be the pathogenic driver in HD, opening a same-gene, opposite-direction therapeutic rationale specific to HD rather than a repurposed ALS/FTD strategy. The proposed mechanism is that wt-C9orf72 activates Stat1, which transcribes Isg15; ISG15 is then conjugated onto proteasome subunits (ISGylation), degrading their ubiquitin-proteasome clearance capacity and allowing mHTT aggregates to accumulate. This is mechanistically distinct from the neuroinflammatory cytokine-signaling role STAT1 plays in h095 (JAK2/STAT3 inhibitors, secondary JAK1/STAT1 blockade for IFN-γ-driven astrocyte/microglial inflammation) and from the cGAS-STING type-I interferon pathway in h131 (which lists ISG15 only as a downstream transcriptional readout, not as a direct post-translational modifier of the proteasome) — h174 targets a cell-autonomous neuronal proteostasis mechanism, not neuroinflammatory signaling between glia and neurons. No compound directly inhibits ISG15 conjugation (ISGylation) itself in any clinical-stage program; fludarabine and nifuroxazide are proposed only as approved, far-upstream STAT1 inhibitors that could be tested for downstream ISGylation/proteasome effects in HD models as a first pharmacological probe of this axis.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-08-07T12:30:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Title finding: wild-type C9orf72 drives proteasomal dysfunction and mHTT aggregate accumulation via a Stat1-Isg15 axis in HD (PMID 42562736, Neurotherapeutics, Aug 2026)",
+        "Paper keywords explicitly list Isg15, Stat1, Ubiquitin-proteasome system, and Wild-type C9orf72 together, confirming this is a proteostasis (not primarily neuroinflammatory) mechanism",
+        "STAT1 has existing approved-drug inhibitors (fludarabine, oncology; nifuroxazide, antidiarrheal) with precedent for repurposing into other STAT1-driven disease contexts, giving this axis an immediate pharmacological entry point even before an ISGylation-specific tool compound exists",
+        "The wt-C9orf72-as-driver framing is a genuinely distinct angle from the loss-of-function C9orf72 repeat-expansion paradigm dominant in ALS/FTD literature, suggesting an HD-specific (not merely repurposed) therapeutic hypothesis"
+      ],
+      "evidence_against": [
+        "The automated PubMed fetch in this pipeline run returned a truncated abstract (cut off mid-sentence) and this run had no network access to retrieve the full text — effect sizes, the model system used (cell line vs animal), and whether Stat1/Isg15 modulation actually rescues (vs merely correlates with) proteasomal dysfunction could not be independently verified before adding this entry",
+        "Single publication (2026), not yet independently replicated",
+        "No compound directly targets ISG15 conjugation (ISGylation) itself; fludarabine and nifuroxazide act far upstream at STAT1 and would have broad transcriptional effects well beyond this one axis, raising selectivity concerns for chronic CNS use",
+        "Fludarabine carries known myelosuppressive and neurotoxicity risk at oncology dosing; a CNS-safe chronic dosing regimen for HD has not been established"
+      ],
+      "source": "PMID-42562736-C9orf72-STAT1-ISG15-HD-2026",
+      "run": "loop_run_128"
     }
   ],
-  "last_run": "loop_run_127",
-  "total_refinements": 69,
+  "last_run": "loop_run_128",
+  "total_refinements": 70,
   "metadata": {
-    "total_hypotheses": 170,
-    "last_updated": "2026-08-07T06:30:00.000000"
+    "total_hypotheses": 171,
+    "last_updated": "2026-08-07T12:30:00.000000"
   },
   "meta": {
-    "total_count": 170,
+    "total_count": 171,
     "last_updated": "2026-08-07",
-    "total_hypotheses": 170,
-    "total": 170
+    "total_hypotheses": 171,
+    "total": 171
   },
-  "total": 170,
-  "last_updated": "2026-08-07T06:30:00.000000",
-  "total_count": 170,
-  "total_hypotheses": 170
+  "total": 171,
+  "last_updated": "2026-08-07T12:30:00.000000",
+  "total_count": 171,
+  "total_hypotheses": 171
 }
