@@ -593,8 +593,19 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.08.05.739854v1",
       "ingested_at": "2026-08-06T10:44:06.639193"
+    },
+    "10.64898/2026.08.03.742053": {
+      "doi": "10.64898/2026.08.03.742053",
+      "title": "HSF1 controls transcriptional programs that establish thalamostriatal shaft synaptic architecture and preserve cognitive flexibility",
+      "authors": "Rozema, N. B.; Zarate, N.; Mansky, R. H.; Gu, P.; Gerlach, K.; Bhowmik, A.; Cho, J. H.; Zhang, Y.; Hamid, A. A.; Graves, S. M.; Gomez-Pastor, R.",
+      "abstract": "Cognitive flexibility (CF) declines during aging and is further impaired in neurodegenerative diseases such as Huntington's disease (HD), yet the molecular mechanisms underlying these deficits remain poorly understood. Thalamostriatal (T-S) synapses are critical for CF, and we previously identified Heat Shock Factor 1 (HSF1) as a regulator of T-S density in HD. However, how HSF1 regulates T-S synapses and whether it modulates cognitive flexibility (CF) remained unclear. Here, we combined HSF1 ChIP-seq, transcriptomics, synapto-proteomics, targeted genetic manipulations and behavioral analyses to study how HSF1 regulates T-S synapses and CF. We found HSF1 directly controls a transcriptional program governing postsynaptic architecture and actin cytoskeletal dynamics, which are disrupted in aging and HD. Loss of HSF1 drives selective destabilization of actin patches at T-S shaft synapses and impaired CF decline. Our results underscore a novel function for HSF1 in the regulation of striatal neural circuits with essential implications in the neurobiology of cognitive flexibility.",
+      "posted_date": "2026-08-07",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.03.742053v1",
+      "ingested_at": "2026-08-08T08:44:25.953437"
     }
   },
-  "last_run": "2026-08-07T09:03:43.743974",
-  "total_preprints": 54
+  "last_run": "2026-08-08T08:46:04.922863",
+  "total_preprints": 55
 }
