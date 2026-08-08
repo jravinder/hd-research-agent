@@ -5206,3 +5206,39 @@ Given no new hypothesis signal, and having just personally reproduced a real dat
 ### Counts
 - Total hypotheses: 171 (h001–h174, with gaps) — unchanged this run
 - PR #192 updated
+
+---
+
+## Run #130 — 2026-08-08
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR — checked out the branch directly (already had `origin/main`'s tip `49eaa1e` via the earlier merge, so no rebase was needed) and added this run's work to it.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-07T09:03 UTC (~15h old, over the 6h threshold), so ran `python3 data_fetcher.py`. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit `403 Forbidden`/`EGRESS_BLOCKED` on the agent proxy — same restriction as runs #126-129. The run #129 cache-preservation fix worked correctly this time: `papers`/`trials`/`hdbuzz` stayed at their prior counts (20/30/10), `last_updated` correctly stayed unchanged (no source actually refreshed), `stale_sources` recorded the three sources that fell back.
+
+### Signal found
+Re-scanned all 20 cached papers against all 171 tracked hypotheses (h001–h174). Every topic already covered — same conclusion as run #129. No genuinely new drug candidate this run.
+
+### What was done instead (option d — site improvement)
+Found `hypotheses.html` was a hand-authored static page frozen at ~13 hardcoded cards from early in the project (`h001`, `h002`, `h003`, `h004`, `h005`, `h007`, `h009`, `h012`, `h013`, `h014`, `h015`, `h016` — last touched around commit `1050543`/`bccb2c0`), while `data/hypotheses_tracker.json` has grown to 171 hypotheses (h001–h174). 155+ tracked hypotheses were essentially unreachable on the site — visible only in the raw tracker JSON or the homepage's top-6 teaser (`build_hypotheses_html`, which was always designed to be a snippet, not the full list).
+
+Added `build_hypotheses_page()` (plus helper `build_hypotheses_page_cards()` and a `STATUS_META`/`_score_band` lookup) to `src/build_site.py`:
+- Regenerates the full `hypotheses.html` from `data/hypotheses_tracker.json` on every build — all 171 hypotheses, ranked by latest score descending, same card visual design (score bar, evidence chips) as the original hand-authored cards
+- Status filter tabs are now computed dynamically from whatever `status` values actually appear in the tracker. The old page's tabs were `stage`-based (early/mid/downstream/genetic), a field the tracker has never recorded — dead UI that only ever filtered the 13 hardcoded cards. Discovered mid-implementation that the tracker actually has many more status values than the 4 originally assumed (`exploring`, `preclinical`, `in_trials`, `known_tested`, `terminated`, `clinical_trial`, `preclinical_hypothesis`, `regulatory_submission`, `clinical_stage`, `preclinical_IND_track`, `phase3_registrational`) — fixed the filter-button generation to iterate `status_counts` directly instead of a hardcoded tuple, so every status present gets a working tab.
+- Preserved the existing clinical-reality-check banner (`data/clinical_validation.json`), score legend, and page shell/nav/footer styling unchanged
+- Wired into `deploy()`'s `git add` so `hypotheses.html` ships alongside `index.html` on every deploy, not just this one-off run
+
+### Verification
+- `python3 src/build_site.py --no-deploy` → `Generated .../hypotheses.html (171 hypotheses)`
+- `python3 scripts/check_site_links.py --local .` — passed
+- Spot-checked both `h001` (oldest) and `h174` (newest) render correctly in the output
+- `git diff index.html` — only the expected cosmetic relative-timestamp lines changed
+
+### Rebase/push
+`origin/main` was already an ancestor of the branch (no new main commits since the earlier merge), so `git rebase origin/main` correctly found nothing to replay — attempting it anyway hit spurious conflicts from re-applying already-merged historical commits, aborted and pushed directly instead, which is safe since `merge-base --is-ancestor origin/main HEAD` was true.
+
+### Counts
+- Total hypotheses: 171 (h001–h174, with gaps) — unchanged this run
+- `hypotheses.html`: 13 → 171 cards now reachable
+- PR #192 updated
