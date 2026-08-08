@@ -4734,22 +4734,51 @@
       ],
       "source": "Luye Pharma LY03015 pipeline disclosures / Phase 2 China TD trial results / US PK bridging trial enrollment announcements, 2026",
       "run": "loop_run_131"
+    },
+    {
+      "id": "h176",
+      "drug": "Moxonidine / Rilmenidine (FDA/EMA-approved I1-imidazoline receptor agonist antihypertensives, Physiotens/Tenaxum — repurposing candidates) / Agmatine (endogenous I1/I2 ligand, OTC dietary supplement) — imidazoline receptor (IR) activators",
+      "target": "Imidazoline receptors I1 (IRAS/nischarin-associated, ventrolateral medulla + broader CNS distribution) and I2 (allosteric binding site on monoamine oxidase-B, MAO-B) — a non-adrenergic receptor system pharmacologically distinct from the α2-adrenergic sites that older agents like clonidine also engage; I2 activation lowers MAO-B activity, improving electron transport chain efficiency and reducing mitochondrial ROS output; I1 activation modulates neuronal excitability, apoptotic signaling, and neuroinflammation independent of the drugs' blood-pressure-lowering action",
+      "rationale": "A November 2024 preclinical overview (Ageing Research Reviews, PMID 39236858) consolidates evidence that imidazoline receptors (IRs) are an emerging, largely unexplored neuroprotective target in HD. Moxonidine, an I1-preferring agonist already FDA/EMA-approved for hypertension, significantly attenuated locomotor activity deficits, grip strength loss, and learning/memory impairment in a preclinical HD model — a repurposing signal from a drug with decades of human safety data. Mechanistically, I2 receptor activation lowers MAO-B activity, which reduces the ROS byproduct of monoamine catabolism and improves electron transport chain efficiency, addressing the same energy-deficit/oxidative-stress axis as h108 (DRP1 fission), h137 (MFN1/2 fusion), and h138 (MitoQ/SkQ1 direct antioxidants) but through an upstream enzymatic route (lowering ROS production at its MAO-B source) rather than fission/fusion machinery or direct radical scavenging. Agmatine, the endogenous IR ligand and an over-the-counter supplement, has separately been reported to preserve mitochondrial membrane integrity and prevent apoptosis in HD-affected neurons. Rilmenidine (also I1-preferring, approved in Europe for hypertension) additionally has independent published interest as an autophagy inducer via a cAMP-lowering, mTOR-independent pathway, offering a second mechanism of action alongside IR engagement. The combination of an entirely untracked receptor family, two already-approved antihypertensives with known human safety profiles, and a distinct upstream node on the mitochondrial oxidative-stress axis makes this a genuinely new, low-risk repurposing hypothesis not overlapping any of h001-h175.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-08-08"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Ageing Research Reviews 2024 (PMID 39236858): dedicated preclinical overview identifies I1/I2 imidazoline receptors as a new, largely unexplored HD therapeutic target class",
+        "Moxonidine (I1-preferring agonist, approved antihypertensive) significantly attenuated locomotor, grip-strength, learning, and memory deficits in a preclinical HD model",
+        "I2 receptor activation reduces MAO-B activity, lowering ROS production at the enzymatic source and improving electron transport chain efficiency — addresses HD mitochondrial energy deficit via a mechanism upstream of and orthogonal to h108/h137/h138",
+        "Agmatine (endogenous IR ligand) reported to preserve mitochondrial membrane integrity and prevent apoptosis in HD-affected neurons",
+        "Moxonidine and rilmenidine are already FDA/EMA-approved with decades of human safety and pharmacokinetic data, unlike most tracker entries at this exploratory stage — strong repurposing profile",
+        "Rilmenidine has separate published interest as a cAMP-lowering, mTOR-independent autophagy inducer, a second mechanism alongside IR engagement relevant to mHTT clearance (orthogonal angle to h003/h004 mTOR-dependent autophagy)"
+      ],
+      "evidence_against": [
+        "No HD-specific human clinical trial yet — evidence is a 2024 preclinical review plus scattered primary rodent studies, not a coordinated clinical program",
+        "Moxonidine/rilmenidine are dosed for blood pressure control in hypertensive patients; neuroprotective dosing in normotensive premanifest/manifest HD patients risks symptomatic hypotension — therapeutic window for CNS effect vs. BP effect is uncharacterized",
+        "I1/I2 receptor pharmacology in HD striatal neurons specifically (vs. brainstem/cardiovascular tissue where these drugs are best studied) is thinly characterized relative to HTT-lowering or MSH3 somatic-expansion mechanisms",
+        "Agmatine as an OTC supplement lacks regulatory-grade manufacturing, dosing standardization, and CNS bioavailability data needed for a rigorous trial",
+        "Overlaps conceptually with the broader mitochondrial-oxidative-stress hypothesis space (h096 NRF2, h108 DRP1, h137 MFN1/2, h138 MitoQ) — differentiation rests on the specific I1/I2 mechanism and repurposing angle rather than a wholly separate pathway"
+      ],
+      "source": "Ageing Research Reviews 2024 PMID 39236858 (Imidazoline receptors as a new therapeutic target in Huntington's disease: A preclinical overview, DOI 10.1016/j.arr.2024.102482)"
     }
   ],
-  "last_run": "loop_run_131",
+  "last_run": "loop_run_132",
   "total_refinements": 70,
   "metadata": {
-    "total_hypotheses": 172,
-    "last_updated": "2026-08-08T06:30:00.000000"
+    "total_hypotheses": 173,
+    "last_updated": "2026-08-08T09:00:00.000000"
   },
   "meta": {
-    "total_count": 172,
+    "total_count": 173,
     "last_updated": "2026-08-08",
-    "total_hypotheses": 172,
-    "total": 172
+    "total_hypotheses": 173,
+    "total": 173
   },
-  "total": 172,
-  "last_updated": "2026-08-08T06:30:00.000000",
-  "total_count": 172,
-  "total_hypotheses": 172
+  "total": 173,
+  "last_updated": "2026-08-08T09:00:00.000000",
+  "total_count": 173,
+  "total_hypotheses": 173
 }

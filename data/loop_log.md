@@ -5273,3 +5273,34 @@ Verified "LY03015" does not appear anywhere in h001–h174 by scanning all 171 `
 ### Counts
 - Total hypotheses: 172 (h001–h175, with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #132 — 2026-08-08
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR — checked out the branch and rebased onto `origin/main` (13 commits replayed, two real conflicts: `index.html` per its usual auto-generated-content conflict, resolved by taking one side then fully regenerating via `build_site.py`; and `data/data.json`, where the only difference was the `last_updated` timestamp — kept the newer one from main).
+
+### Data refresh
+`data/data.json` `last_updated` was already `2026-08-08T08:46:05` (well under the 6h threshold), so no re-fetch was needed this run.
+
+### Signal found (option a — new drug candidate)
+Scanned all 173 tracked hypotheses (h001–h175 at the start of this run) for drug/target keyword coverage, then used `WebSearch` to look for HD therapeutic signals not yet represented. Two candidates surfaced:
+- **LQT-23** (LoQus23 Therapeutics) — considered, but rejected: it's an allosteric small-molecule MSH3/MutSβ inhibitor, and h112 already tracks "small-molecule MutSβ protein-protein interaction disruptors" generically plus h167 tracks an AAV-delivered MSH3 knockdown — too close to existing coverage to count as genuinely new mechanism, unlike the LY03015 case in run #131 which combined two previously-single-tracked mechanisms in one molecule.
+- **Imidazoline receptors (I1/I2)** — a November 2024 preclinical overview (Ageing Research Reviews, PMID 39236858) identifies this as an entirely untracked HD target class. Verified `moxonidine`, `rilmenidine`, `agmatine`, `mao-b`, and `imidazoline` all return zero hits across the full tracker JSON before adding.
+
+### What was done
+- Added **h176** — Moxonidine / Rilmenidine (both already FDA/EMA-approved antihypertensives — repurposing candidates) / Agmatine (endogenous ligand, OTC supplement), targeting imidazoline receptors I1 and I2. I2 activation lowers MAO-B activity, reducing mitochondrial ROS at its enzymatic source — mechanistically upstream of and distinct from h108 (DRP1 fission), h137 (MFN1/2 fusion), and h138 (MitoQ/SkQ1 direct antioxidants), all of which act downstream on fission/fusion machinery or direct radical scavenging rather than MAO-B enzymatic output. [score: 58, status: `exploring`, 6 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields in `data/hypotheses_tracker.json` (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 172 to 173 — the tracker duplicates this count in five places, all now consistent
+- Regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (173 total; homepage "Active hypotheses" counter and status filter tab counts both updated)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff index.html` confirmed only the expected count/timestamp lines changed; `git diff hypotheses.html` shows only the new h176 card plus the two counter-line updates
+
+### Differentiation from existing entries
+- h108 (Mdivi-1/P110 DRP1 inhibitors), h137 (MFN1/2 fusion activators): act directly on mitochondrial fission/fusion morphology machinery
+- h138 (MitoQ/SkQ1/SS-31/MitoTEMPO): direct chemical ROS scavenging at the inner mitochondrial membrane
+- h176 (moxonidine/rilmenidine/agmatine): acts one step upstream, on MAO-B enzymatic activity itself (via the I2 allosteric site) to reduce ROS production at its source, plus an independent I1-mediated neuronal-excitability/anti-apoptotic arm — and uniquely brings two already-human-approved antihypertensives into the tracker as repurposing candidates
+
+### Counts
+- Total hypotheses: 173 (h001–h176, with gaps)
+- PR #192 updated with this run's changes
