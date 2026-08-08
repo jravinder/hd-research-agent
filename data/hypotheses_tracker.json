@@ -4705,22 +4705,51 @@
       ],
       "source": "PMID-42562736-C9orf72-STAT1-ISG15-HD-2026",
       "run": "loop_run_128"
+    },
+    {
+      "id": "h175",
+      "drug": "LY03015 (Luye Pharma Group; world-first dual-target compound combining VMAT2 inhibition + Sigma-1 receptor (SIGMAR1) agonism in a single oral small molecule; Phase 2 completed in China for tardive dyskinesia with positive topline results; US PK bridging trial enrolling first subjects in 2026 ahead of planned US Phase 2/3, explicitly including Huntington's disease chorea as a target indication)",
+      "target": "VMAT2 (SLC18A2, vesicular monoamine transporter 2 — presynaptic dopamine loading, same validated mechanism as tetrabenazine/deutetrabenazine for HD chorea) + SIGMAR1 (Sigma-1 receptor — ER chaperone/BDNF-release/neuroprotection arm, same receptor class as pridopidine h035 and PRE-084/SA4503 h116)",
+      "rationale": "LY03015 is described by its developer (Luye Pharma) as the world's first VMAT2 inhibitor / Sigma-1 receptor dual-mechanism compound to enter clinical development, with tardive dyskinesia (TD) and Huntington's disease chorea named together as its target indications. The VMAT2 arm reduces presynaptic dopamine release onto hypersensitive striatal D2 receptors, the same symptomatic-chorea mechanism validated by FDA-approved tetrabenazine and deutetrabenazine. The Sigma-1R arm is proposed to add a neuroprotective, BDNF-release-promoting, corticostriatal-synapse-supporting component on top of chorea control, rather than symptomatic control alone. The compound's Phase 2 China trial (in the TD population) met its primary endpoint: all three active-dose groups maintained a clinically meaningful ~2.9-3.9 point improvement after treatment discontinuation (minimal rebound), with no drug-related serious adverse events; common AEs (fatigue, akathisia, dizziness) were mostly mild-to-moderate and resolved. A US PK bridging trial has since begun enrolling to support US development. This is mechanistically distinct from every other tracked VMAT2 or Sigma-1 entry because no other tracked compound combines both mechanisms in one molecule with actual positive human trial data already in hand.",
+      "scores": [
+        76
+      ],
+      "dates": [
+        "2026-08-08T06:30:00.000000"
+      ],
+      "status": "clinical_trial",
+      "evidence_for": [
+        "First-in-class dual VMAT2 inhibitor / Sigma-1 receptor agonist to reach the clinic, with tardive dyskinesia AND Huntington's disease chorea explicitly named as target indications by the developer (Luye Pharma)",
+        "Phase 2 China trial (TD population) completed and met its primary endpoint: minimal symptom rebound after treatment discontinuation (~2.9-3.9 point improvement maintained across all three active-dose arms) and no drug-related serious adverse events",
+        "VMAT2 component uses the same validated chorea-control mechanism as FDA-approved tetrabenazine/deutetrabenazine, giving the symptomatic arm strong precedent",
+        "Sigma-1R component has independent HD-relevant preclinical precedent: PRE-084 (h116) is protective against mutant-huntingtin-induced cell degeneration via the calpastatin/NF-kB pathway, and pridopidine (h035, Sigma-1 agonist) has completed multiple HD clinical trials — Sigma-1 agonism is an already-validated HD mechanism class, now paired with VMAT2 inhibition in a single molecule for the first time",
+        "Active global development: US PK bridging trial enrolling first subjects in 2026 ahead of planned US Phase 2/3, indicating continued sponsor investment rather than a stalled program"
+      ],
+      "evidence_against": [
+        "Positive Phase 2 results reported via company disclosures/press coverage, not yet a peer-reviewed publication with full effect-size and statistical detail",
+        "The completed Phase 2 trial enrolled a tardive dyskinesia population, not a dedicated Huntington's disease chorea cohort — HD-specific efficacy and dosing remain to be established in trial",
+        "VMAT2 inhibition is purely symptomatic (chorea control only); the Sigma-1R neuroprotective/disease-modifying benefit is extrapolated from preclinical Sigma-1 literature and unproven for this specific molecule in HD patients",
+        "Akathisia was among the reported adverse events — a motor side effect that could be poorly tolerated in an HD population already living with involuntary movement symptoms",
+        "No confirmed public trial identifier for a dedicated HD chorea study was found at the time of this write-up; HD-specific trial timeline is announced as planned, not yet started"
+      ],
+      "source": "Luye Pharma LY03015 pipeline disclosures / Phase 2 China TD trial results / US PK bridging trial enrollment announcements, 2026",
+      "run": "loop_run_131"
     }
   ],
-  "last_run": "loop_run_128",
+  "last_run": "loop_run_131",
   "total_refinements": 70,
   "metadata": {
-    "total_hypotheses": 171,
-    "last_updated": "2026-08-07T12:30:00.000000"
+    "total_hypotheses": 172,
+    "last_updated": "2026-08-08T06:30:00.000000"
   },
   "meta": {
-    "total_count": 171,
-    "last_updated": "2026-08-07",
-    "total_hypotheses": 171,
-    "total": 171
+    "total_count": 172,
+    "last_updated": "2026-08-08",
+    "total_hypotheses": 172,
+    "total": 172
   },
-  "total": 171,
-  "last_updated": "2026-08-07T12:30:00.000000",
-  "total_count": 171,
-  "total_hypotheses": 171
+  "total": 172,
+  "last_updated": "2026-08-08T06:30:00.000000",
+  "total_count": 172,
+  "total_hypotheses": 172
 }
