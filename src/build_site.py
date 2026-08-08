@@ -18,6 +18,7 @@ ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
 INDEX_FILE = ROOT / "index.html"
+HYPOTHESES_PAGE_FILE = ROOT / "hypotheses.html"
 
 
 def load_data():
@@ -239,6 +240,262 @@ def build_hypotheses_html(hypotheses):
         </div>
       </div>''')
     return "\n".join(cards)
+
+
+STATUS_META = {
+    "promising": ("green", "Promising"),
+    "exploring": ("amber", "Exploring"),
+    "known_tested": ("stone", "Known/Tested"),
+    "deprioritized": ("red", "Deprioritized"),
+}
+
+
+def _score_band(score):
+    """(text color class, bar color class) for a 0-100 score, matching the legend on hypotheses.html."""
+    if score >= 85:
+        return "text-amber-700", "bg-amber-500"
+    if score >= 70:
+        return "text-yellow-600", "bg-yellow-400"
+    return "text-stone-400", "bg-stone-300"
+
+
+def build_hypotheses_page_cards(hypotheses):
+    """Build a hyp-card for every tracked hypothesis, ranked by latest score.
+
+    Unlike build_hypotheses_html (top-6 homepage teaser), this renders the
+    full tracker so hypotheses.html stops being a hand-curated snapshot that
+    silently stops growing while the tracker does.
+    """
+    ranked = sorted(
+        hypotheses,
+        key=lambda h: (h.get("scores", [0])[-1] if h.get("scores") else 0, h.get("dates", [""])[-1] if h.get("dates") else ""),
+        reverse=True,
+    )
+    cards = []
+    for h in ranked:
+        score = h.get("scores", [0])[-1] if h.get("scores") else 0
+        status_key = h.get("status", "exploring")
+        color, status_label = STATUS_META.get(status_key, ("stone", text(status_key.replace("_", " ").title())))
+        score_text_color, score_bar_color = _score_band(score)
+        drug = text(h.get("drug", "Unknown"))
+        target = text(h.get("target", ""))
+        rationale = text((h.get("rationale") or "")[:320])
+        hid = text(h.get("id", ""))
+
+        chips = []
+        for item in (h.get("evidence_for") or [])[:3]:
+            chips.append(f'<span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ {text(item)[:140]}</span>')
+        for item in (h.get("evidence_against") or [])[:2]:
+            chips.append(f'<span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ {text(item)[:140]}</span>')
+        chips_html = "\n            ".join(chips)
+
+        cards.append(f'''
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="{text(status_key)}" data-score="{score}">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold {score_text_color}">{score}</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full {score_bar_color} rounded-full score-bar" style="width:{score}%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">{drug}</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-{color}-100 text-{color}-700 font-semibold">{status_label}</span>
+            <span class="text-xs text-stone-300 font-mono">{hid}</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: {target}</p>
+          <p class="text-stone-700 leading-relaxed text-sm">{rationale}</p>
+          {f'<div class="mt-3 flex flex-wrap gap-2">{chips_html}</div>' if chips else ""}
+        </div>
+      </div>
+    </div>''')
+    return "\n".join(cards)
+
+
+def build_hypotheses_page(hypotheses):
+    """Regenerate hypotheses.html from the full tracker (all hypotheses, not a fixed snapshot)."""
+    status_counts = {}
+    for h in hypotheses:
+        status_counts[h.get("status", "exploring")] = status_counts.get(h.get("status", "exploring"), 0) + 1
+
+    filter_buttons = ['<button onclick="filterStatus(\'all\')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All ({})</button>'.format(len(hypotheses))]
+    for key, count in sorted(status_counts.items(), key=lambda kv: -kv[1]):
+        _, label = STATUS_META.get(key, ("stone", text(key.replace("_", " ").title())))
+        filter_buttons.append(
+            f'<button onclick="filterStatus(\'{text(key)}\')" data-status="{text(key)}" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">{label} ({count})</button>'
+        )
+    filters_html = "\n    ".join(filter_buttons)
+    cards_html = build_hypotheses_page_cards(hypotheses)
+
+    html = f'''<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Drug Hypotheses | HD Research Hub</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<meta name="description" content="AI-generated Huntington's Disease drug repurposing candidates, each scored and cross-referenced against real ClinicalTrials.gov data."/>
+<link rel="canonical" href="https://hd-research-agent.vercel.app/hypotheses.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="HD Research Hub"/>
+<meta property="og:title" content="Drug Hypotheses — grounded in real clinical trials"/>
+<meta property="og:description" content="AI-scored HD drug candidates, cross-referenced against ClinicalTrials.gov so you can tell clinical momentum from speculation."/>
+<meta property="og:url" content="https://hd-research-agent.vercel.app/hypotheses.html"/>
+<meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>
+.editorial-shadow {{ box-shadow: 0 20px 40px rgba(30,41,59,0.04); }}
+.score-bar {{ transition: width 0.6s ease; }}
+</style>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+
+<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
+  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
+    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
+      <span class="material-symbols-outlined text-amber-700">arrow_back</span> HD Research Hub
+    </a>
+    <div class="flex items-center gap-3">
+      <div id="google_translate_element"></div>
+      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat</span> Ask HD Research</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 pb-20">
+
+  <section class="py-12 md:py-16">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker ({len(hypotheses)} candidates) on every research loop run.</p>
+    <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
+  </section>
+
+  <!-- Clinical reality check, populated from data/clinical_validation.json -->
+  <section id="clinical-reality-check" class="mb-12 hidden">
+    <div class="bg-white rounded-2xl editorial-shadow overflow-hidden border border-green-100">
+      <div class="bg-green-50 px-6 py-4 border-b border-green-100 flex items-center gap-2">
+        <span class="material-symbols-outlined text-green-700">fact_check</span>
+        <h2 class="font-bold text-green-900">Clinical reality check</h2>
+        <span class="text-xs text-green-700 ml-auto" id="crc-source"></span>
+      </div>
+      <div class="p-6">
+        <p class="text-stone-600 text-sm mb-5">We cross-reference every AI hypothesis against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-center">
+          <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-xs text-stone-600 mt-1">in real HD trials</div></div>
+          <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-xs text-stone-600 mt-1">in trials for other diseases<br/>(repurposing-ready)</div></div>
+          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500" id="crc-none">–</div><div class="text-xs text-stone-600 mt-1">no trials yet<br/>(speculative)</div></div>
+        </div>
+        <div id="crc-hd-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Score legend -->
+  <div class="flex flex-wrap gap-4 mb-10 text-sm">
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span><span class="text-stone-600">85–100 Strong signal</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400"></span><span class="text-stone-600">70–84 Promising</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">&lt;70 Early exploration</span></div>
+  </div>
+
+  <!-- Status filter tabs -->
+  <div class="flex flex-wrap gap-2 mb-8" id="filters">
+    {filters_html}
+  </div>
+
+  <!-- Hypotheses list -->
+  <div class="space-y-4" id="hypotheses-list">
+{cards_html}
+  </div>
+
+  <!-- Disclaimer -->
+  <section class="border-t border-stone-200 pt-8 mt-12">
+    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature, not clinical trial evidence. Sources: research experiments, PubMed, ClinicalTrials.gov. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates.</p>
+  </section>
+
+</main>
+
+<script>
+function filterStatus(status) {{
+  document.querySelectorAll('.hyp-card').forEach(card => {{
+    if (status === 'all' || card.dataset.status === status) {{
+      card.style.display = '';
+    }} else {{
+      card.style.display = 'none';
+    }}
+  }});
+  document.querySelectorAll('.stage-btn').forEach(btn => {{
+    const isActive = btn.dataset.status === status;
+    btn.className = isActive
+      ? 'stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white'
+      : 'stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200';
+  }});
+}}
+
+// Clinical reality check, load real trial validation and render the banner.
+(function () {{
+  fetch('data/clinical_validation.json')
+    .then(function (r) {{ return r.ok ? r.json() : null; }})
+    .then(function (data) {{
+      if (!data || !data.results) return;
+      var results = data.results;
+      var counts = {{ in_hd_trials: 0, drug_in_other_trials: 0, no_trials_found: 0 }};
+      var hdList = [];
+      Object.keys(results).forEach(function (hid) {{
+        var r = results[hid];
+        if (counts[r.verdict] !== undefined) counts[r.verdict]++;
+        if (r.verdict === 'in_hd_trials' && r.trials && r.trials.length) {{
+          hdList.push(r);
+        }}
+      }});
+      document.getElementById('crc-hd').textContent = counts.in_hd_trials;
+      document.getElementById('crc-other').textContent = counts.drug_in_other_trials;
+      document.getElementById('crc-none').textContent = counts.no_trials_found;
+      if (data.validated_at) {{
+        document.getElementById('crc-source').textContent =
+          'Checked ' + data.validated_at.slice(0, 10);
+      }}
+      var listEl = document.getElementById('crc-hd-list');
+      if (hdList.length) {{
+        var header = document.createElement('div');
+        header.className = 'text-xs font-bold text-stone-400 uppercase tracking-wider mb-1';
+        header.textContent = 'Already in Huntington’s trials';
+        listEl.appendChild(header);
+      }}
+      hdList.forEach(function (r) {{
+        var t = r.trials[0];
+        var row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center gap-2 text-sm bg-green-50 rounded-lg px-3 py-2';
+        var name = document.createElement('span');
+        name.className = 'font-semibold text-stone-900';
+        name.textContent = (r.drug.split('/')[0].split('(')[0]).trim();
+        var phase = document.createElement('span');
+        phase.className = 'text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full';
+        phase.textContent = (t.phase || 'N/A') + ' · ' + (t.status || '');
+        var link = document.createElement('a');
+        link.href = 'https://clinicaltrials.gov/study/' + t.nct_id;
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.className = 'text-amber-700 underline text-xs ml-auto';
+        link.textContent = t.nct_id;
+        row.appendChild(name); row.appendChild(phase); row.appendChild(link);
+        listEl.appendChild(row);
+      }});
+      document.getElementById('clinical-reality-check').classList.remove('hidden');
+    }})
+    .catch(function () {{ /* banner stays hidden if validation data is absent */ }});
+}})();
+</script>
+<script src="shared.js"></script>
+</body></html>'''
+
+    with open(HYPOTHESES_PAGE_FILE, "w") as f:
+        f.write(html)
+    print(f"Generated {HYPOTHESES_PAGE_FILE} ({len(hypotheses)} hypotheses)")
 
 
 def _relative_time(iso_or_ts):
@@ -2139,12 +2396,14 @@ function googleTranslateElementInit() {{
         f.write(html)
     print(f"Generated {INDEX_FILE}")
 
+    build_hypotheses_page(hypotheses)
+
 
 def deploy():
     """Git commit and push to trigger Vercel auto-deploy."""
     import subprocess
     os.chdir(ROOT)
-    subprocess.run(["git", "add", "data/data.json", "index.html"], check=True)
+    subprocess.run(["git", "add", "data/data.json", "index.html", "hypotheses.html"], check=True)
 
     # Check if there are changes
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
