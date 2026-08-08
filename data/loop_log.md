@@ -5242,3 +5242,34 @@ Added `build_hypotheses_page()` (plus helper `build_hypotheses_page_cards()` and
 - Total hypotheses: 171 (h001–h174, with gaps) — unchanged this run
 - `hypotheses.html`: 13 → 171 cards now reachable
 - PR #192 updated
+
+---
+
+## Run #131 — 2026-08-08
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch and rebased onto `origin/main` (11 commits replayed, one real conflict on `index.html` per commit since it's auto-generated — resolved by taking either side at each step and doing a full `build_site.py` regeneration afterward, per standing guidance for this kind of conflict).
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-07T09:03 UTC (~21h old, over the 6h threshold), so ran `python3 data_fetcher.py`. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit `403 Forbidden`/policy denial on the agent proxy again — confirmed via `curl $HTTPS_PROXY/__agentproxy/status`, which shows `connect_rejected` / "policy denial" for all four hosts, i.e. an explicit environment network policy, not a transient outage. The run #129 cache-preservation fix worked correctly: `papers`/`trials`/`hdbuzz` stayed at prior counts (20/30/10), `last_updated` stayed unchanged, `stale_sources` recorded all three.
+
+### Signal found (option a — new drug candidate)
+With direct PubMed/ClinicalTrials access blocked, used `WebSearch` (which does reach the open web, unlike the direct-request API calls in `data_fetcher.py`) to look for recent 2026 HD therapeutic developments. Found **LY03015** (Luye Pharma) — described by the sponsor as the world's first dual-mechanism compound combining VMAT2 inhibition and Sigma-1 receptor (SIGMAR1) agonism in a single molecule, with tardive dyskinesia and Huntington's disease chorea explicitly named together as target indications. Its Phase 2 China trial (TD population) completed with positive topline results (minimal post-discontinuation rebound, no drug-related SAEs), and a US PK bridging trial has begun enrolling toward a planned US Phase 2/3.
+
+Verified "LY03015" does not appear anywhere in h001–h174 by scanning all 171 `drug`/`target` fields. Existing VMAT2 entries (h029 valbenazine, h168 SOM3355/bevantolol) and existing Sigma-1 entries (h035 pridopidine, h116 PRE-084/SA4503) are each single-mechanism — none combines both in one clinical-stage molecule, so this is a genuinely new, non-duplicate candidate.
+
+### What was done
+- Added **h175** (LY03015) to `data/hypotheses_tracker.json` [score: 76, status: `clinical_trial`, 5 evidence_for, 5 evidence_against]
+- Regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (172 total hypotheses; homepage "Active hypotheses" counter and hypothesis-refiner card both updated)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff --stat -- data/data.json` confirmed empty (cache correctly preserved, no accidental overwrite)
+- Committed to PR #192 branch; rebase already done at the top of this run, so pushed directly
+
+### Differentiation from existing entries
+- h029 (valbenazine) / h168 (SOM3355/bevantolol): VMAT2 (± VMAT1/β1) inhibition only, no Sigma-1 component
+- h035 (pridopidine) / h116 (PRE-084/SA4503): Sigma-1 agonism only, no VMAT2 component
+- h175 (LY03015): first tracked compound pairing both mechanisms in one molecule, and the first VMAT2-class entry in the tracker with completed positive Phase 2 human trial data already in hand
+
+### Counts
+- Total hypotheses: 172 (h001–h175, with gaps)
+- PR #192 updated with this run's changes
