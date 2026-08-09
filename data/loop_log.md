@@ -5341,3 +5341,40 @@ Checked for duplication against h062 ("FAN1 pathway stabilizers"), which is a pu
 - Total hypotheses: 174 (h001–h177, with gaps)
 - Experiments: 111 (with gaps)
 - PR #192 updated with this run's changes (`a0915a1`)
+
+---
+
+## Run #134 — 2026-08-09
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR — checked out the branch. It was already fully up to date with `origin/main` (the branch's merge commit already incorporated the latest `main`, confirmed via `git log --oneline` showing the branch HEAD descends from the same commit as `origin/main`), so no rebase/merge was needed before starting work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-09T08:43:33` (~3.5h old, under the 6h threshold), so no re-fetch was needed this run.
+
+### Signal found (option a — new drug candidate)
+Scanned all 174 tracked hypotheses (h001–h177) for drug/target/mechanism keyword coverage, then used `WebSearch` to look for HD therapeutic signals not yet represented. Checked several 2026 candidates already in the news cycle (LQT-23, AMT-130 BLA filing, SOM3355 Phase 3, SRP-1005, SKY-0515, REGEN4HD/hNSC-01) and confirmed all were already tracked (hNSC-01 = h071) before ruling them out.
+
+Found **a pan-HTT-targeting CRISPR nuclease** (Tan et al., Molecular Therapy, April 2026, doi:10.1016/j.ymthe.2026.04.038; originally bioRxiv 2025.12.20.695720; Gaj Lab, University of Illinois Urbana-Champaign, with Michael Hayden as a co-author). The study screened 101 Cas9:sgRNA combinations against HTT exon 1 and identified a lead nuclease (SaCas9/SpCas9-NG variants) that, delivered intrastriatally via AAV to R6/2 and YAC128 mice, produced frameshift indels lowering mutant HTT mRNA/protein by ~55-80%, with motor, anxiety, clasping, weight-loss, striatal-atrophy, and intranuclear-inclusion rescue.
+
+Checked for duplication against h086 (which already discusses SaCas9/SpCas9 and indel-based approaches generally, including an allele-selective SNP-targeting knockout as "approach 1") and h162 (ABE base editors, DSB-free). Verified `pan-htt`, `sacas9-kkh`, `spcas9-ng`, `gaj`, and the "101 Cas9" screen number return zero prior hits. The key differentiator: h086's approach 1 and h162 are both allele-selective (require patient SNP-typing to spare the wild-type allele); the new nuclease deliberately edits **both** alleles (pan-allelic), trading loss of one wild-type HTT allele for genotype-agnostic reach and concrete published in vivo efficacy/behavioral data — the CRISPR-nuclease analog of the tominersen (non-selective, h032) vs. WVE-003 (allele-selective, h084) trade-off, one level down at the permanent-genome-editing tier.
+
+### What was done
+- Added **h178** (pan-HTT-targeting CRISPR nuclease, Gaj Lab / Hayden collaboration) to `data/hypotheses_tracker.json` [score: 59, status: `preclinical`, 5 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 174 to 175
+- Added `src/run_experiment_112_pan_htt_crispr_nuclease.py` (follows the `run_experiment_111_hrn001_fan1_upregulation.py` pattern) — 3 strategies scored: the pan-HTT nuclease itself (52/100, best), the already-tracked allele-selective SNP-guided knockout (h086) as a comparator, and ABE base editing (h162) as a DSB-free comparator. Ran it to generate `data/experiment_112_pan_htt_crispr_nuclease_report.md` and `_results.json`
+- Wired an `EXP-112` card into `src/build_site.py`, regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (175 total hypotheses)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff --stat -- data/data.json data/preprints.json` confirmed empty (cache correctly preserved, no accidental overwrite)
+- Rebased onto `origin/main` before pushing (no new commits found, so pushed directly)
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h086 (allele-selective SNP-guided HTT knockout, CAG excision, CRISPRi silencing): all preserve or don't touch the wild-type allele
+- h162 (ABE8e base editors): avoid double-strand breaks entirely; mostly SNP-guided for allele selectivity
+- h178 (pan-HTT nuclease): the first tracked CRISPR-nuclease entry that deliberately edits both alleles via NHEJ-driven frameshift indels, sacrificing wild-type HTT function for genotype-agnostic reach and a single published in vivo efficacy dataset across two mouse models
+
+### Counts
+- Total hypotheses: 175 (h001–h178, with gaps)
+- Experiments: 112 (with gaps)
+- PR #192 updated with this run's changes

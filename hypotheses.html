@@ -43,7 +43,7 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (174 candidates) on every research loop run.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (175 candidates) on every research loop run.</p>
     <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
@@ -76,9 +76,9 @@
 
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
-    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (174)</button>
+    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (175)</button>
     <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (114)</button>
-    <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (33)</button>
+    <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (34)</button>
     <button onclick="filterStatus('in_trials')" data-status="in_trials" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">In Trials (13)</button>
     <button onclick="filterStatus('known_tested')" data-status="known_tested" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Known/Tested (3)</button>
     <button onclick="filterStatus('clinical_trial')" data-status="clinical_trial" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Clinical Trial (3)</button>
@@ -3653,6 +3653,30 @@
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ USP28 mechanistic role in ubiquitin recycling / free ubiquitin pool maintenance directly addresses the ubiquitin sequestration defect known </span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Single 2026 study (PMID 42474598) — replication needed; downstream mechanistic consequences in HD not yet fully characterized</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ USP28 stabilizes c-Myc, N-Myc, and MDM2 — chronic augmentation carries theoretical oncology risk if expression is not tightly controlled (ti</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="59">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">59</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:59%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Pan-HTT-targeting CRISPR nuclease (Gaj Lab, UIUC / Hayden lab collaboration) — AAV-delivered SaCas9 or SpCas9-NG programmed against HTT exon 1, producing frameshift indels that knock down BOTH the mutant and wild-type HTT allele (non-allele-selective, permanent genomic editing)</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-semibold">Preclinical</span>
+            <span class="text-xs text-stone-300 font-mono">h178</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: HTT exon 1 (both alleles) — total HTT knockout via NHEJ-mediated frameshift indels, the CRISPR-nuclease analog of non-allele-selective ASOs like tominersen (h032), but at the permanent DNA level rather than transient mRNA lowering</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Published in Molecular Therapy (April 2026; doi 10.1016/j.ymthe.2026.04.038; Tan, Del Bosque Siller, Xiong, Wang, McCallister, Mummadi, St. John, Carrillo, Renshaw, Zhou, Lim, He, Fields, Hayden, Gaj), this study screened 101 Cas9:sgRNA combinations targeting HTT exon 1 and identified a lead nuclease (tested as both Sa</p>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Concrete published in vivo efficacy data (Molecular Therapy, April 2026) in two independent, well-established HD mouse models (R6/2 and YAC1</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Behavioral and histological rescue reported across multiple domains: motor coordination, locomotor activity, anxiety-like behavior, clasping</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Genotype-agnostic: does not require patient-specific SNP haplotyping the way allele-selective approaches (WVE-003 h084, h086 approach 1, h16</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Non-allele-selective: permanently edits the wild-type HTT allele as well as the mutant allele, and HTT has essential developmental and neuro</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Preclinical only — intrastriatal AAV delivery in mice; no IND-enabling toxicology, no human safety, PK, or dosing data</span></div>
         </div>
       </div>
     </div>

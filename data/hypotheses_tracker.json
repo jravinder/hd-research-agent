@@ -4792,22 +4792,51 @@
       ],
       "source": "Harness Therapeutics HRN001 nomination announcement, 2026-02-16 (BioSpace / GlobeNewswire / HDYO / International Huntington Association press coverage)",
       "run": "loop_run_133"
+    },
+    {
+      "id": "h178",
+      "drug": "Pan-HTT-targeting CRISPR nuclease (Gaj Lab, UIUC / Hayden lab collaboration) \u2014 AAV-delivered SaCas9 or SpCas9-NG programmed against HTT exon 1, producing frameshift indels that knock down BOTH the mutant and wild-type HTT allele (non-allele-selective, permanent genomic editing)",
+      "target": "HTT exon 1 (both alleles) \u2014 total HTT knockout via NHEJ-mediated frameshift indels, the CRISPR-nuclease analog of non-allele-selective ASOs like tominersen (h032), but at the permanent DNA level rather than transient mRNA lowering",
+      "rationale": "Published in Molecular Therapy (April 2026; doi 10.1016/j.ymthe.2026.04.038; Tan, Del Bosque Siller, Xiong, Wang, McCallister, Mummadi, St. John, Carrillo, Renshaw, Zhou, Lim, He, Fields, Hayden, Gaj), this study screened 101 Cas9:sgRNA combinations targeting HTT exon 1 and identified a lead nuclease (tested as both SaCas9 and SpCas9-NG variants) that, delivered intrastriatally via AAV to R6/2 and YAC128 mice, produced frameshift indels lowering mutant HTT mRNA and protein by ~55-80%. Treated mice showed improved motor coordination and locomotor activity, decreased anxiety-like behavior, reduced clasping and weight loss, limited striatal atrophy, and fewer mHTT-immunoreactive intranuclear inclusions. Unlike h086's approach 1 (allele-selective HTT knockout using SNP-targeting guide RNAs that distinguish mutant from wild-type allele) or h162's ABE base editors (which use SNP-guided allele selectivity or synonymous CAG\u2192CAA conversion without double-strand breaks), this nuclease deliberately targets HTT exon 1 in a pan-allelic manner \u2014 editing both the mutant and wild-type copies \u2014 trading loss of one functional wild-type HTT allele for a single-treatment, durable, genotype-agnostic (no patient SNP-typing required) reduction in total HTT. This mirrors the strategic trade-off between tominersen (non-selective ASO, h032, discontinued at high dose) and WVE-003 (allele-selective ASO, h084): a permanent nuclease version of the 'lower total HTT and accept partial loss of wild-type function' strategy, now with concrete in vivo efficacy and behavioral rescue data in two independent mouse models (R6/2 and YAC128) rather than a purely conceptual framing. Verified 'pan-HTT', 'SaCas9-KKH', 'SpCas9-NG', 'Gaj', and '101 Cas9' (the compound-screen number) return zero prior hits elsewhere in the tracker; 'SaCas9'/'SpCas9'/'frameshift'/'indel' appear only in h086's general discussion of CRISPR delivery constraints and h162's DSB-avoidance comparison, neither of which reports this specific published dataset or the pan-allelic (non-SNP-dependent) targeting strategy.",
+      "scores": [
+        59
+      ],
+      "dates": [
+        "2026-08-09T12:26:45.000000"
+      ],
+      "status": "preclinical",
+      "evidence_for": [
+        "Concrete published in vivo efficacy data (Molecular Therapy, April 2026) in two independent, well-established HD mouse models (R6/2 and YAC128), not a corporate announcement or purely conceptual hypothesis \u2014 55-80% reduction in mutant HTT mRNA/protein",
+        "Behavioral and histological rescue reported across multiple domains: motor coordination, locomotor activity, anxiety-like behavior, clasping, weight loss, striatal atrophy, and intranuclear inclusion burden",
+        "Genotype-agnostic: does not require patient-specific SNP haplotyping the way allele-selective approaches (WVE-003 h084, h086 approach 1, h162 SNP-guided base editing) do \u2014 broadens the addressable HD patient population",
+        "Single AAV-delivered nuclease treatment offers the same 'one-and-done' durability advantage over repeat-dosed ASO/RNAi therapies that h086 already identifies for CRISPR approaches generally",
+        "Screened 101 Cas9:sgRNA combinations before selecting a lead, and tested multiple nuclease chemistries (SaCas9, SpCas9, SaCas9-KKH, SpCas9-NG) for PAM flexibility and AAV packaging fit \u2014 a rigorous, systematic optimization process rather than a single untested construct"
+      ],
+      "evidence_against": [
+        "Non-allele-selective: permanently edits the wild-type HTT allele as well as the mutant allele, and HTT has essential developmental and neuronal functions \u2014 long-term consequences of partial wild-type HTT loss in adult human brain are unknown",
+        "Preclinical only \u2014 intrastriatal AAV delivery in mice; no IND-enabling toxicology, no human safety, PK, or dosing data",
+        "NHEJ-mediated indel editing carries irreversible off-target genome-editing risk (unlike h162's base-editing approach, which explicitly avoids double-strand breaks) \u2014 no off-target profiling (e.g. GUIDE-seq/CIRCLE-seq) reported in the search results reviewed",
+        "AAV packaging and immunogenicity constraints already flagged generically in h086 apply here too \u2014 SpCas9 requires dual-AAV delivery; bacterial Cas9 immunogenicity is a known barrier to redosing",
+        "No company, program name, or clinical-development timeline has been announced \u2014 this is an academic (Gaj Lab, University of Illinois Urbana-Champaign) publication, not a company pipeline candidate with disclosed IND plans"
+      ],
+      "source": "Tan et al., 'Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease,' Molecular Therapy, April 2026 (doi:10.1016/j.ymthe.2026.04.038; posted as bioRxiv preprint 2025.12.20.695720)",
+      "run": "loop_run_134"
     }
   ],
-  "last_run": "loop_run_133",
+  "last_run": "loop_run_134",
   "total_refinements": 70,
   "metadata": {
-    "total_hypotheses": 174,
+    "total_hypotheses": 175,
     "last_updated": "2026-08-09T09:53:00.000000"
   },
   "meta": {
-    "total_count": 174,
+    "total_count": 175,
     "last_updated": "2026-08-09",
-    "total_hypotheses": 174,
-    "total": 174
+    "total_hypotheses": 175,
+    "total": 175
   },
-  "total": 174,
+  "total": 175,
   "last_updated": "2026-08-08T09:00:00.000000",
-  "total_count": 174,
-  "total_hypotheses": 174
+  "total_count": 175,
+  "total_hypotheses": 175
 }

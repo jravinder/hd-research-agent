@@ -796,6 +796,16 @@ def build_experiments_html():
             "fallback_title": "HRN001: an ASO that turns up FAN1, HD's strongest genetic modifier",
             "fallback_headline": "3 strategies scored. Best: HRN001 (Harness Therapeutics, 54/100) — a microRNA site-blocking ASO nominated Feb 2026 that upregulates FAN1, the genome-wide-significant GeM-HD GWAS modifier that cleaves CAG-hairpin intermediates and counters MutS-beta-driven somatic expansion. Still preclinical; no human data yet.",
         },
+        {
+            "id": "EXP-112",
+            "date_display": "Aug 9, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_112_pan_htt_crispr_nuclease_report.md",
+            "page": "",
+            "override_title": "A pan-HTT CRISPR nuclease: editing both alleles to skip SNP-typing",
+            "fallback_title": "A pan-HTT CRISPR nuclease: editing both alleles to skip SNP-typing",
+            "fallback_headline": "3 strategies scored. Best: pan-HTT CRISPR nuclease (52/100) — a published (Molecular Therapy, Apr 2026) AAV-delivered Cas9 that cut mutant HTT mRNA/protein 55-80% and rescued motor/anxiety/striatal phenotypes in two mouse models, by editing both alleles instead of SNP-selecting the mutant one. No off-target profiling yet published.",
+        },
     ]
 
     cards = []
