@@ -786,6 +786,16 @@ def build_experiments_html():
             "fallback_title": "A C9orf72–Stat1–Isg15 axis: a proteasome clue borrowed from ALS/FTD biology",
             "fallback_headline": "3 upstream strategies scored, honestly modest (best: 45/100). A fresh paper reports wild-type C9orf72 — not the ALS/FTD repeat-expansion form — driving proteasomal dysfunction via Stat1-Isg15 signaling in HD. No compound directly hits ISGylation yet; fludarabine and nifuroxazide are flagged only as the nearest upstream STAT1 probes.",
         },
+        {
+            "id": "EXP-111",
+            "date_display": "Aug 9, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_111_hrn001_fan1_upregulation_report.md",
+            "page": "",
+            "override_title": "HRN001: an ASO that turns up FAN1, HD's strongest genetic modifier",
+            "fallback_title": "HRN001: an ASO that turns up FAN1, HD's strongest genetic modifier",
+            "fallback_headline": "3 strategies scored. Best: HRN001 (Harness Therapeutics, 54/100) — a microRNA site-blocking ASO nominated Feb 2026 that upregulates FAN1, the genome-wide-significant GeM-HD GWAS modifier that cleaves CAG-hairpin intermediates and counters MutS-beta-driven somatic expansion. Still preclinical; no human data yet.",
+        },
     ]
 
     cards = []
