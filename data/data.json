@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-08-08T08:46:05.120659",
+  "last_updated": "2026-08-09T08:43:33.145456",
   "papers": [
     {
       "pmid": "42550884",
@@ -121,6 +121,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42436982/"
     },
     {
+      "pmid": "42562736",
+      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
+      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
+      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+      "pub_date": "2026 Aug",
+      "authors": "Chan SC, Tung CW, Chang CY",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "Isg15",
+        "Stat1",
+        "Ubiquitin-proteasome system",
+        "Wild-type C9orf72"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
+    },
+    {
       "pmid": "42202221",
       "title": "Clinical implications of loss of interruption variants for diagnosis, genetic counselling, and clinical trials in Huntington's disease.",
       "abstract": "Age of onset in Huntington disease (HD) is influenced by cis-acting genetic variants, particularly the loss of interrupting codons in the HTT CAG and CCG repeats (CAG-CCG LOI variant). The CAG-CCG LOI variant is not detectable by current diagnostic assays, leading to underestimation of CAG repeat length, misdiagnosis, and inaccurate prediction of risk of symptom onset in the reduced penetrance range. In clinical trials, unidentified CAG-CCG LOI variants may affect interpretation of results, part",
@@ -141,23 +158,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42202221/"
     },
     {
-      "pmid": "42562736",
-      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
-      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
-      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
-      "pub_date": "2026 Aug",
-      "authors": "Chan SC, Tung CW, Chang CY",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "Isg15",
-        "Stat1",
-        "Ubiquitin-proteasome system",
-        "Wild-type C9orf72"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
-    },
-    {
       "pmid": "42549268",
       "title": "Enhancing the detection of HTT1a with neoepitope antibodies in mouse models of Huntington's disease.",
       "abstract": "Huntington's disease is an inherited neurodegenerative disorder caused by a CAG repeat expansion in exon 1 of the huntingtin (HTT) gene, encoding an expanded polyglutamine tract in the huntingtin (HTT) protein. The pathogenic CAG repeat of HTT is unstable and undergoes progressive somatic expansion in specific brain cells and peripheral tissues throughout life. Genes involved in DNA mismatch repair pathways, which promote repeat expansion, have been identified as genetic modifiers of the disease",
@@ -173,6 +173,23 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42549268/"
+    },
+    {
+      "pmid": "42494065",
+      "title": "IL17A disrupts autophagy-lysosomal function and lysosome reformation through the GSK3B-TFE3 signaling pathway in Huntington disease.",
+      "abstract": "Huntington disease (HD) is a progressive neurodegenerative disease caused by an expanded CAG repeat in the HTT (huntingtin) gene, leading to the accumulation of mutant HTT (mHTT). IL17A (interleukin 17A), a proinflammatory cytokine primarily secreted by Th17 and \u03b3\u03b4 T cells, has been implicated in immune-mediated neurodegeneration. However, the role of IL17A in the pathogenesis of HD remains poorly understood. Here, we identify IL17A as a critical pathogenic factor in HD that promotes neuroinflam",
+      "journal": "Autophagy",
+      "pub_date": "2026 Jul",
+      "authors": "Chen KP, Ju TC",
+      "keywords": [
+        "Autophagy-lysosomal pathway (ALP)",
+        "glycogen synthase kinase 3B (GSK3B)",
+        "huntington disease (HD)",
+        "interleukin 17A (IL17A)",
+        "transcription factor E3 (TFE3)"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42494065/"
     },
     {
       "pmid": "42322611",
@@ -195,23 +212,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42322611/"
     },
     {
-      "pmid": "42494065",
-      "title": "IL17A disrupts autophagy-lysosomal function and lysosome reformation through the GSK3B-TFE3 signaling pathway in Huntington disease.",
-      "abstract": "Huntington disease (HD) is a progressive neurodegenerative disease caused by an expanded CAG repeat in the HTT (huntingtin) gene, leading to the accumulation of mutant HTT (mHTT). IL17A (interleukin 17A), a proinflammatory cytokine primarily secreted by Th17 and \u03b3\u03b4 T cells, has been implicated in immune-mediated neurodegeneration. However, the role of IL17A in the pathogenesis of HD remains poorly understood. Here, we identify IL17A as a critical pathogenic factor in HD that promotes neuroinflam",
-      "journal": "Autophagy",
-      "pub_date": "2026 Jul",
-      "authors": "Chen KP, Ju TC",
-      "keywords": [
-        "Autophagy-lysosomal pathway (ALP)",
-        "glycogen synthase kinase 3B (GSK3B)",
-        "huntington disease (HD)",
-        "interleukin 17A (IL17A)",
-        "transcription factor E3 (TFE3)"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42494065/"
-    },
-    {
       "pmid": "42474598",
       "title": "USP28 Deficiency is Linked to Impaired Ubiquitin-dependent Proteostasis in Huntington's Disease.",
       "abstract": "Huntington's disease (HD) is characterized by mutant huntingtin (mHTT) aggregation and impaired proteostasis; however, upstream regulators of ubiquitin system imbalance remain incompletely understood. This study identified the deubiquitinase USP28 as a potential modulator of ubiquitin-dependent proteostasis in HD. Bulk RNA sequencing of R6/2 mouse brain tissues showed reduced USP28 expression compared with wild-type controls. Consistently, USP28 expression decreased in STHdh striatal cells expre",
@@ -230,21 +230,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42474598/"
     },
     {
-      "pmid": "42371730",
-      "title": "Proteomic Impact of Peripheral Expression of Mutant Huntingtin in C. elegans.",
-      "abstract": "Huntington's Disease (HD), a neurodegenerative disorder, is caused by the expansion of a polyglutamine (polyQ) tract near the N-terminus of the huntingtin protein (HTT), resulting in HTT aggregation. While associated with neurodegeneration, HTT is expressed ubiquitously throughout the body, leading to potential peripheral consequences of aggregation. However, the impact on peripheral tissues remains poorly understood in comparison to the central nervous system. Here, a Caenorhabditis elegans (C.",
-      "journal": "Journal of proteome research",
-      "pub_date": "2026 Aug",
-      "authors": "Ezeigbo E, Stonebraker A, Yuliantoro H",
-      "keywords": [
-        "C. elegans",
-        "DIA-PASEF",
-        "proteomics"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42371730/"
-    },
-    {
       "pmid": "41512049",
       "title": "Molecular diagnosis of Huntington's disease in Trinidadian families via triplet repeat primed PCR, fragment analysis, and nanopore sequencing.",
       "abstract": "BackgroundHuntington's disease (HD) is a neurodegenerative disorder caused by CAG expansions in the Huntingtin (HTT) gene. Due to its non-specific and variable phenotype, diagnosis requires clinical assessments and genetic testing. In the Caribbean, the genetic etiology of HD is underexplored due to the unavailability of genetic testing.ObjectiveWe investigated whether 32 participants from four multigenerational families from Trinidad and Tobago (T&T) presenting with Huntington-like symptoms car",
@@ -260,6 +245,21 @@
       ],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/41512049/"
+    },
+    {
+      "pmid": "42371730",
+      "title": "Proteomic Impact of Peripheral Expression of Mutant Huntingtin in C. elegans.",
+      "abstract": "Huntington's Disease (HD), a neurodegenerative disorder, is caused by the expansion of a polyglutamine (polyQ) tract near the N-terminus of the huntingtin protein (HTT), resulting in HTT aggregation. While associated with neurodegeneration, HTT is expressed ubiquitously throughout the body, leading to potential peripheral consequences of aggregation. However, the impact on peripheral tissues remains poorly understood in comparison to the central nervous system. Here, a Caenorhabditis elegans (C.",
+      "journal": "Journal of proteome research",
+      "pub_date": "2026 Aug",
+      "authors": "Ezeigbo E, Stonebraker A, Yuliantoro H",
+      "keywords": [
+        "C. elegans",
+        "DIA-PASEF",
+        "proteomics"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42371730/"
     },
     {
       "pmid": "42446188",
