@@ -5304,3 +5304,40 @@ Scanned all 173 tracked hypotheses (h001–h175 at the start of this run) for dr
 ### Counts
 - Total hypotheses: 173 (h001–h176, with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #133 — 2026-08-09
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR — checked out the branch and merged (rather than commit-by-commit rebased, since the branch was only 2 commits behind main) `origin/main` into it. Only `index.html` conflicted, as expected since it's fully auto-generated — resolved by taking one side and then fully regenerating via `build_site.py`. `data/data.json` and `data/preprints.json` auto-merged cleanly with no conflict.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-09T08:43:33` (~1h old, well under the 6h threshold), so no re-fetch was needed this run. Confirmed direct PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access is still blocked at the network-policy level (`curl $HTTPS_PROXY/__agentproxy/status` shows no relay failures, but a direct `requests.get` to `eutils.ncbi.nlm.nih.gov` returns `403 Forbidden` from the proxy tunnel) — consistent with recent runs. Used `WebSearch` (which does reach the open web) instead.
+
+### Signal found (option a — new drug candidate)
+Searched for recent 2026 HD therapeutic developments not yet in the tracker. Found **HRN001** (Harness Therapeutics) — nominated Feb 16, 2026 as their lead HD drug candidate, with a Clinical Advisory Board formed to support first-in-human trials targeted for 2027. HRN001 is an antisense oligonucleotide on Harness's proprietary MISBA (microRNA site-blocking ASO) platform, designed to drive controlled upregulation of **FAN1** — a genome-wide-significant GeM-HD GWAS modifier of HD age of onset that cleaves CAG-hairpin intermediates and counteracts MutS-beta (MSH2/MSH3)-driven somatic CAG repeat expansion.
+
+Other 2026 HD signals surfaced by the same search (SRP-1005/Sarepta, SOM3355, votoplam) were all already present in the tracker — verified via full-text keyword scan before ruling them out.
+
+Checked for duplication against h062 ("FAN1 pathway stabilizers"), which is a purely conceptual small-molecule hypothesis with no compound, company, or delivery platform attached — it predates any real FAN1-directed program. HRN001 is the first real, named, platform-based clinical-stage candidate built specifically to upregulate FAN1, so it warranted a distinct entry rather than folding into h062. Verified `hrn001` and `misba` return zero prior hits across the full tracker JSON; the sole prior `harness` text match (in h072) was the unrelated English word "harnesses" in a rationale sentence, not the company name.
+
+### What was done
+- Added **h177** (HRN001) to `data/hypotheses_tracker.json` [score: 61, status: `preclinical`, 5 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 173 to 174
+- Added `src/run_experiment_111_hrn001_fan1_upregulation.py` (follows the `run_experiment_110_c9orf72_stat1_isg15.py` pattern) — 3 strategies scored: HRN001 itself (54/100, best), a hypothetical small-molecule FAN1 stabilizer alternative (mirroring h062's conceptual framing), and a combination with MSH3 suppression (h112). Ran it to generate `data/experiment_111_hrn001_fan1_upregulation_report.md` and `_results.json`
+- Wired an `EXP-111` card into `src/build_site.py`, regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (174 total hypotheses)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff --stat -- data/data.json data/preprints.json` confirmed empty (cache correctly preserved, no accidental overwrite)
+- Committed to PR #192 branch; no new `origin/main` commits appeared before push, so pushed directly without a second rebase
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h062 (FAN1 pathway stabilizers): purely conceptual, no compound/company/platform
+- h013/h086 (CRISPR MSH3 ablation), h112 (MSH3 ASO/small-molecule disruptors): all suppress the expansion-DRIVING MSH3 arm
+- h177 (HRN001): the first real, named, platform-based candidate that instead boosts the expansion-SUPPRESSING FAN1 arm via a microRNA site-blocking ASO mechanism — complementary to, not redundant with, the MSH3-targeting entries
+
+### Counts
+- Total hypotheses: 174 (h001–h177, with gaps)
+- Experiments: 111 (with gaps)
+- PR #192 updated with this run's changes (`a0915a1`)
