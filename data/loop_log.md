@@ -5378,3 +5378,40 @@ Checked for duplication against h086 (which already discusses SaCas9/SpCas9 and 
 - Total hypotheses: 175 (h001–h178, with gaps)
 - Experiments: 112 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #135 — 2026-08-09
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch; confirmed via `git merge-base --is-ancestor origin/main HEAD` that `origin/main` was already an ancestor of the branch (branch HEAD `d7c07fe` already incorporates the latest merged main), so no rebase or merge was needed before starting work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-09T08:43:33` (~10h old, over the 6h threshold), so ran `python3 data_fetcher.py`. All four direct API calls (PubMed E-utilities, ClinicalTrials.gov, HDBuzz RSS, Open Targets GraphQL) hit `403 Forbidden` (`Tunnel connection failed`) at the agent proxy — consistent with every recent run, i.e. a persistent network-policy block rather than a transient outage. The cache-preservation fix (from run #129) worked correctly again: `papers`/`trials`/`hdbuzz` counts stayed unchanged (20/30/10), `stale_sources` recorded `["papers", "trials", "hdbuzz"]`, and only the `last_updated` timestamp changed. Used `WebSearch` (which does reach the open web) for the rest of this run's research, as in recent runs.
+
+### Signal found (option a — new drug candidate)
+Scanned all 175 tracked hypotheses (h001–h178) for drug/target/mechanism keyword coverage, then used `WebSearch` to look for HD therapeutic signals not yet represented. Checked several 2026 candidates already circulating (AMT-130 FDA submission, HRN001, LQT-23, SOM3355 Phase 3, hNSC-01 stem cell trial) and confirmed each was already tracked (HRN001 = h177, hNSC-01 = h071) or previously reviewed and rejected as redundant (LQT-23 was already considered and rejected in run #132 as too close to h112/h167's MSH3-targeting coverage) before ruling them out.
+
+Found **IG-HD01** (Incisive Genetics) — a first-in-class program presented at the Huntington's Disease Clinical Research Congress (2025) by Dr. Blair Leavitt, combining a pre-formed CRISPR ribonucleoprotein (RNP) complex with a proprietary lipid nanoparticle (LNP) delivery platform (using the body's own cholesterol-uptake pathway) to achieve allele-selective excision of the CAG-expanded HTT allele, sparing the wild-type copy. Development is backed by a Huntington Study Group (HSG) collaboration, with a clinical trial targeted for 2027.
+
+Checked for duplication against h086 (which already tracks "allele-selective HTT gene knockout using SNP-targeting guide RNAs" as its approach 1) and h178 (pan-HTT, non-allele-selective nuclease, added last run). The mechanistic target — allele-selective SNP-guided excision — is identical to h086's approach 1, but h086's framing is entirely AAV-based; IG-HD01's genuinely new element is swapping AAV for a transient, non-viral LNP/RNP delivery platform, which changes the risk/benefit profile substantially (no viral packaging-size ceiling or capsid-immunogenicity redosing barrier, but also no durable single-dose guarantee, and materially less-validated CNS/striatal biodistribution than AAV). Verified `IG-HD01`, `Incisive Genetics`, `Leavitt`, `ribonucleoprotein`, and `RNP` all return zero prior hits across the full tracker JSON before adding — the only prior LNP mentions (h109, h162, h171, h173) are for mRNA-LNP or a repressor transcription factor, none for an allele-selective DNA-cutting CRISPR RNP complex.
+
+### What was done
+- Added **h179** (IG-HD01, Incisive Genetics) to `data/hypotheses_tracker.json` [score: 57, status: `preclinical`, 5 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 175 to 176
+- Added `src/run_experiment_113_ig_hd01_lnp_crispr.py` (follows the `run_experiment_112_pan_htt_crispr_nuclease.py` pattern) — 3 strategies scored: IG-HD01 itself (comparator baseline), the already-tracked AAV-delivered allele-selective knockout (h086 approach 1), and the pan-HTT nuclease (h178) as the non-allele-selective comparator. h178 scored highest (48/100) on stronger published evidence; IG-HD01 scored competitively on feasibility/novelty but lower on evidence given its preclinical, company-communications-only disclosure. Ran it to generate `data/experiment_113_ig_hd01_lnp_crispr_report.md` and `_results.json`
+- Wired an `EXP-113` card into `src/build_site.py`, regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (176 total hypotheses, 21 experiments)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff --stat -- data/data.json data/preprints.json` confirmed the only change to `data.json` was the deliberate refresh (timestamp + `stale_sources`); `preprints.json` untouched
+- No new `origin/main` commits appeared before push (confirmed via `git merge-base --is-ancestor`), so committed and pushed directly without a merge
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h086 (allele-selective SNP-guided HTT knockout, AAV-framed): same excision target and allele-selectivity logic, but assumes viral delivery and inherits AAV's packaging-size and redosing-immunogenicity constraints
+- h178 (pan-HTT nuclease, AAV-delivered, non-allele-selective): edits both alleles for genotype-agnostic reach, with published in vivo efficacy data — the opposite end of the allele-selectivity trade-off from IG-HD01, and on a different (viral) delivery platform
+- h179 (IG-HD01): the first tracked entry combining allele-selective CRISPR excision with a non-viral, transient LNP/RNP delivery platform — a genuinely new delivery-modality axis, independent of the allele-selectivity axis already covered by h086/h178
+
+### Counts
+- Total hypotheses: 176 (h001–h179, with gaps)
+- Experiments: 113 (with gaps)
+- PR #192 updated with this run's changes (`5a6e010`)
