@@ -4821,22 +4821,51 @@
       ],
       "source": "Tan et al., 'Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease,' Molecular Therapy, April 2026 (doi:10.1016/j.ymthe.2026.04.038; posted as bioRxiv preprint 2025.12.20.695720)",
       "run": "loop_run_134"
+    },
+    {
+      "id": "h179",
+      "drug": "IG-HD01 (Incisive Genetics) \u2014 pre-formed CRISPR ribonucleoprotein (RNP) complex delivered via a proprietary lipid nanoparticle (LNP) platform, developed with Dr. Blair Leavitt; allele-selective, non-viral genome editing",
+      "target": "Mutant HTT allele (SNP-marked expanded-repeat copy) \u2014 same allele-selective excision concept as h086 approach 1, but delivered as a transient LNP-packaged RNP complex instead of AAV",
+      "rationale": "Incisive Genetics presented IG-HD01 at the Huntington's Disease Clinical Research Congress (2025) and on its public pipeline page as a first-in-class investigational therapeutic combining a pre-formed CRISPR RNP complex with a proprietary LNP delivery platform (using the body's own cholesterol-uptake machinery for cellular entry) to achieve allele-selective excision of the CAG-expanded portion of mutant HTT, sparing the wild-type copy. Development is supported by a collaboration with the Huntington Study Group (HSG), the leading HD clinical trial network, with a clinical trial targeted for 2027. Mechanistically this is the same allele-selective, SNP-guided excision concept already tracked in h086 (approach 1: 'allele-selective HTT gene knockout using SNP-targeting guide RNAs'), which assumes AAV delivery. IG-HD01's genuinely new element is the delivery platform: a transient, non-integrating, non-viral LNP-packaged RNP complex rather than a viral vector. This sidesteps AAV-specific liabilities already flagged in h086 (single-AAV packaging-size limits for SpCas9 + sgRNA, pre-existing/anti-capsid neutralizing antibodies precluding redosing, and long-term viral genome persistence) in exchange for a fundamentally different trade-off: the RNP complex degrades within days rather than persisting, so IG-HD01 will likely need to demonstrate that a single or short course of dosing produces durable editing before the RNP clears, and LNP tropism/biodistribution to striatal neurons is a distinct, less-validated CNS delivery challenge than AAV serotype targeting. Verified 'IG-HD01', 'Incisive Genetics', 'Leavitt', and 'ribonucleoprotein'/'RNP' return zero prior hits anywhere in the tracker; h086's discussion of CRISPR allele-selective knockout is entirely AAV-framed and does not mention LNP or RNP delivery, and h173 (Sangamo ZFP-TF) is the only other tracked entry to mention 'mRNA-LNP' as an alternative delivery route, but for a repressor transcription factor rather than a DNA-cutting nuclease complex \u2014 so IG-HD01 is the first tracked entry combining allele-selective CRISPR gene editing with non-viral LNP/RNP delivery.",
+      "scores": [
+        57
+      ],
+      "dates": [
+        "2026-08-09T18:30:00.000000"
+      ],
+      "status": "preclinical",
+      "evidence_for": [
+        "Named, real company program (Incisive Genetics) with a public pipeline page and a named clinical lead (Dr. Blair Leavitt, a well-established HD genetics researcher), not a purely conceptual hypothesis",
+        "Allele-selective by design \u2014 excises only the CAG-expanded copy of HTT via SNP-targeting guide RNAs, sparing wild-type HTT function, avoiding the pan-allelic safety liability flagged in h178",
+        "Non-viral LNP/RNP delivery avoids AAV-specific liabilities: no viral genome integration/persistence risk, no packaging-size constraint forcing split-intein or smaller Cas variants, and potentially easier manufacturing/scale-up than viral vector production",
+        "Backed by a formal collaboration with the Huntington Study Group (HSG), giving it access to the established HD clinical trial infrastructure and patient registries ahead of a targeted 2027 first-in-human trial",
+        "Uses the body's endogenous cholesterol-uptake pathway for LNP cellular entry \u2014 a delivery mechanism with an established manufacturing and clinical track record from LNP-mRNA vaccines and siRNA therapeutics (e.g. patisiran), lowering platform-level (though not CNS-specific) risk"
+      ],
+      "evidence_against": [
+        "Preclinical stage only \u2014 no published in vivo efficacy, biodistribution, or behavioral data located; company communications and conference presentations are the only sources available, not a peer-reviewed paper",
+        "RNP/LNP delivery to CNS striatal tissue is far less clinically validated than AAV serotype-based CNS delivery; LNPs are proven for liver/systemic and some intrathecal siRNA delivery, but LNP transduction efficiency and cell-type specificity in deep brain structures like the striatum remains a comparatively open question",
+        "Transient RNP exposure means editing must occur within the brief window before RNP degradation \u2014 unclear from public sources whether a single dose achieves sufficient striatal cell coverage, or whether redosing (and its own biodistribution/immunogenicity considerations) will be required",
+        "Same ~50% patient-population ceiling as other SNP-guided allele-selective approaches (h084 WVE-003, h086 approach 1, h162 SNP-guided base editing) \u2014 only actionable in patients carrying a targetable HD-linked SNP",
+        "No disclosed off-target editing profile (e.g. GUIDE-seq/CIRCLE-seq) or IND-enabling toxicology data yet; 2027 clinical trial target is a company-stated goal, not a filed or accepted IND"
+      ],
+      "source": "Incisive Genetics public pipeline page (incisivegenetics.com/science) and Dr. Blair Leavitt presentation at the Huntington's Disease Clinical Research Congress, 2025 (via HDBuzz congress coverage)",
+      "run": "loop_run_135"
     }
   ],
-  "last_run": "loop_run_134",
+  "last_run": "loop_run_135",
   "total_refinements": 70,
   "metadata": {
-    "total_hypotheses": 175,
-    "last_updated": "2026-08-09T09:53:00.000000"
+    "total_hypotheses": 176,
+    "last_updated": "2026-08-09T18:30:00.000000"
   },
   "meta": {
-    "total_count": 175,
+    "total_count": 176,
     "last_updated": "2026-08-09",
-    "total_hypotheses": 175,
-    "total": 175
+    "total_hypotheses": 176,
+    "total": 176
   },
-  "total": 175,
-  "last_updated": "2026-08-08T09:00:00.000000",
-  "total_count": 175,
-  "total_hypotheses": 175
+  "total": 176,
+  "last_updated": "2026-08-09T18:30:00.000000",
+  "total_count": 176,
+  "total_hypotheses": 176
 }

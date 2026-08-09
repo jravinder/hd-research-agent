@@ -43,7 +43,7 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (175 candidates) on every research loop run.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (176 candidates) on every research loop run.</p>
     <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
@@ -76,9 +76,9 @@
 
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
-    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (175)</button>
+    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (176)</button>
     <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (114)</button>
-    <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (34)</button>
+    <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (35)</button>
     <button onclick="filterStatus('in_trials')" data-status="in_trials" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">In Trials (13)</button>
     <button onclick="filterStatus('known_tested')" data-status="known_tested" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Known/Tested (3)</button>
     <button onclick="filterStatus('clinical_trial')" data-status="clinical_trial" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Clinical Trial (3)</button>
@@ -3823,6 +3823,30 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Bhatt 2021 Sci Rep: TIE2 protein and ANGPT1 mRNA downregulated in R6/2 striatal vasculature before overt motor phenotype</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No HD-specific in vivo ANG1/TIE2 rescue experiment published; all rescue data from stroke/retinal/ischemia models</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ M-peri depletion preprint (10.64898/2026.07.01.735865) is unpublished; peer-reviewed confirmation pending</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="57">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">57</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:57%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">IG-HD01 (Incisive Genetics) — pre-formed CRISPR ribonucleoprotein (RNP) complex delivered via a proprietary lipid nanoparticle (LNP) platform, developed with Dr. Blair Leavitt; allele-selective, non-viral genome editing</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-semibold">Preclinical</span>
+            <span class="text-xs text-stone-300 font-mono">h179</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: Mutant HTT allele (SNP-marked expanded-repeat copy) — same allele-selective excision concept as h086 approach 1, but delivered as a transient LNP-packaged RNP complex instead of AAV</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Incisive Genetics presented IG-HD01 at the Huntington&#x27;s Disease Clinical Research Congress (2025) and on its public pipeline page as a first-in-class investigational therapeutic combining a pre-formed CRISPR RNP complex with a proprietary LNP delivery platform (using the body&#x27;s own cholesterol-uptake machinery for cell</p>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Named, real company program (Incisive Genetics) with a public pipeline page and a named clinical lead (Dr. Blair Leavitt, a well-established</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Allele-selective by design — excises only the CAG-expanded copy of HTT via SNP-targeting guide RNAs, sparing wild-type HTT function, avoidin</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Non-viral LNP/RNP delivery avoids AAV-specific liabilities: no viral genome integration/persistence risk, no packaging-size constraint forci</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Preclinical stage only — no published in vivo efficacy, biodistribution, or behavioral data located; company communications and conference p</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ RNP/LNP delivery to CNS striatal tissue is far less clinically validated than AAV serotype-based CNS delivery; LNPs are proven for liver/sys</span></div>
         </div>
       </div>
     </div>

@@ -806,6 +806,16 @@ def build_experiments_html():
             "fallback_title": "A pan-HTT CRISPR nuclease: editing both alleles to skip SNP-typing",
             "fallback_headline": "3 strategies scored. Best: pan-HTT CRISPR nuclease (52/100) — a published (Molecular Therapy, Apr 2026) AAV-delivered Cas9 that cut mutant HTT mRNA/protein 55-80% and rescued motor/anxiety/striatal phenotypes in two mouse models, by editing both alleles instead of SNP-selecting the mutant one. No off-target profiling yet published.",
         },
+        {
+            "id": "EXP-113",
+            "date_display": "Aug 9, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_113_ig_hd01_lnp_crispr_report.md",
+            "page": "",
+            "override_title": "IG-HD01: skipping the virus with LNP-delivered CRISPR",
+            "fallback_title": "IG-HD01: skipping the virus with LNP-delivered CRISPR",
+            "fallback_headline": "3 strategies scored. IG-HD01 (Incisive Genetics) pairs allele-selective CRISPR excision with a non-viral lipid nanoparticle delivery platform, backed by a Huntington Study Group collaboration and targeting a 2027 first-in-human trial. Preclinical only — no published efficacy data yet, so it scores below the peer-reviewed pan-HTT nuclease (h178) on evidence, even though its allele-selective, non-viral design is a genuine engineering advantage.",
+        },
     ]
 
     cards = []
