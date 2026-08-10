@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-08-09T08:43:33.145456",
+  "last_updated": "2026-08-10T09:23:21.934909",
   "papers": [
     {
       "pmid": "42550884",
@@ -121,23 +121,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42436982/"
     },
     {
-      "pmid": "42562736",
-      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
-      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
-      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
-      "pub_date": "2026 Aug",
-      "authors": "Chan SC, Tung CW, Chang CY",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "Isg15",
-        "Stat1",
-        "Ubiquitin-proteasome system",
-        "Wild-type C9orf72"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
-    },
-    {
       "pmid": "42202221",
       "title": "Clinical implications of loss of interruption variants for diagnosis, genetic counselling, and clinical trials in Huntington's disease.",
       "abstract": "Age of onset in Huntington disease (HD) is influenced by cis-acting genetic variants, particularly the loss of interrupting codons in the HTT CAG and CCG repeats (CAG-CCG LOI variant). The CAG-CCG LOI variant is not detectable by current diagnostic assays, leading to underestimation of CAG repeat length, misdiagnosis, and inaccurate prediction of risk of symptom onset in the reduced penetrance range. In clinical trials, unidentified CAG-CCG LOI variants may affect interpretation of results, part",
@@ -156,6 +139,23 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42202221/"
+    },
+    {
+      "pmid": "42562736",
+      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
+      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
+      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+      "pub_date": "2026 Aug",
+      "authors": "Chan SC, Tung CW, Chang CY",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "Isg15",
+        "Stat1",
+        "Ubiquitin-proteasome system",
+        "Wild-type C9orf72"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
     },
     {
       "pmid": "42549268",
