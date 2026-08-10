@@ -74,6 +74,12 @@
     <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">&lt;70 Early exploration</span></div>
   </div>
 
+  <!-- Search box -->
+  <div class="relative mb-6 max-w-md">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-lg">search</span>
+    <input type="text" id="hyp-search" oninput="filterSearch(this.value)" placeholder="Search by drug, target, or gene..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-stone-200 bg-white text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400" autocomplete="off"/>
+  </div>
+
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
     <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (177)</button>
@@ -93,7 +99,7 @@
   <!-- Hypotheses list -->
   <div class="space-y-4" id="hypotheses-list">
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="90">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="90" data-search="tet1 activators / dnmt inhibitors (ascorbate, decitabine) tet1 / dna methylation / epigenetic gene silencing h017">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">90</div>
@@ -117,7 +123,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="90">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="90" data-search="anle138b mhtt oligomers / lipid raft disruption h009">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">90</div>
@@ -138,7 +144,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="88">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="88" data-search="cyp46a1 activators (efavirenz) cyp46a1 / cholesterol catabolism / lipid raft stabilization h012">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">88</div>
@@ -161,7 +167,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="85">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="85" data-search="htt1a-selective aso/rna therapy htt1a transcript isoform / selective mhtt lowering h014">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">85</div>
@@ -185,7 +191,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="83">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="83" data-search="protacs (proteolysis targeting chimeras) for selective mhtt degradation mutant htt protein / proteasome-ubiquitin system / selective protein degradation h022">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">83</div>
@@ -209,7 +215,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="82">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="82" data-search="somatic crispr editing of msh3 msh3 / somatic cag expansion / dna mismatch repair h013">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">82</div>
@@ -233,7 +239,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="80">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="80" data-search="rgt-0474060 (rgenta therapeutics oral pms1 splicing modifier) pms1 (pms1 homolog 1, mmr-driven somatic cag expansion) / pre-mrna splicing modulation to reduce pms1 mrna and protein in striatum h072">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">80</div>
@@ -257,7 +263,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="regulatory_submission" data-score="80">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="regulatory_submission" data-score="80" data-search="amt-130 (uniqure aav5-mihtt gene therapy) htt mrna / aav5-delivered microrna / one-time viral gene silencing of total huntingtin h033">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">80</div>
@@ -281,7 +287,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="80">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="80" data-search="tocilizumab il-6 / neuroinflammation h001">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">80</div>
@@ -301,7 +307,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="79">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="79" data-search="sky-0515 (oral rna splicing modifier) htt pre-mrna splicing / exon skipping / huntingtin protein lowering h023">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">79</div>
@@ -325,7 +331,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="78">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="78" data-search="aln-htt02 (alnylam sirna / rnai therapy) htt mrna (risc-mediated cleavage via rna interference, distinct from aso/rnase h mechanism) h056">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">78</div>
@@ -349,7 +355,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="77">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="77" data-search="biib122 (dnl151, denali/biogen; lrrk2 kinase ic50 ~0.2 nm; oral; cns-penetrant kp ~0.40; phase 2 pd nct05418673; csf prab10 target engagement established) / dnl201 (denali therapeutics; first-in-class lrrk2 inhibitor in humans; ic50 lrrk2 ~0.4 nm; oral; cns:plasma ~0.45; phase 1b/2; prab10/total-rab10 csf biomarker validated) / mli-2 (merck lrrk2 tool compound; ic50 1.4 nm; &gt;1000x selectivity over kinome; widely used in lrrk2 neurodegeneration research) lrrk2 (leucine-rich repeat kinase 2, park8) — kinase domain phosphorylation of rab gtpases (rab8a t72, rab10 t73, rab35 t72) controlling lysosomal positioning, autophagosome-lysosome fusion, and endosomal recycling h170">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">77</div>
@@ -373,7 +379,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="77">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="77" data-search="spk-10001 (spark therapeutics / roche aav gene therapy) htt mrna silencing via aav-delivered rna interference; intraparenchymal one-time gene therapy (specific payload undisclosed by roche/spark) h034">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">77</div>
@@ -397,7 +403,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_trial" data-score="76">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_trial" data-score="76" data-search="ly03015 (luye pharma group; world-first dual-target compound combining vmat2 inhibition + sigma-1 receptor (sigmar1) agonism in a single oral small molecule; phase 2 completed in china for tardive dyskinesia with positive topline results; us pk bridging trial enrolling first subjects in 2026 ahead of planned us phase 2/3, explicitly including huntington&#x27;s disease chorea as a target indication) vmat2 (slc18a2, vesicular monoamine transporter 2 — presynaptic dopamine loading, same validated mechanism as tetrabenazine/deutetrabenazine for hd chorea) + sigmar1 (sigma-1 receptor — er chaperone/bdnf-release/neuroprotection arm, same receptor class as pridopidine h035 and pre-084/sa4503 h116) h175">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">76</div>
@@ -421,7 +427,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="76">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="76" data-search="msh3 atpase inhibitors / mutsβ (msh2-msh3) complex disruptors msh2-msh3 (mutsβ) heterodimer atpase — somatic cag expansion driver h083">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">76</div>
@@ -445,7 +451,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="76">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="76" data-search="votoplam (novartis) htt protein aggregation / pde10a pathway / striatal neuroprotection h024">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">76</div>
@@ -469,7 +475,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="76">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="76" data-search="nicotinamide riboside (nr) / nmn nad+ metabolism / parp1-sirt1 axis / mitochondrial bioenergetics h021">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">76</div>
@@ -493,7 +499,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="75">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="75" data-search="hnsc-01 (human neural stem cells) neuronal cell replacement / neuroprotection / bdnf secretion h071">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">75</div>
@@ -517,7 +523,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="terminated" data-score="75">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="terminated" data-score="75" data-search="tominersen (rg6042 / ionis-httrx) — generation hd2 optimized dosing htt mrna / non-allele-selective htt lowering via antisense oligonucleotide / total huntingtin suppression h032">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">75</div>
@@ -541,7 +547,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="75">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="75" data-search="tcid (uchl3 inhibitor) uchl3 / deubiquitinase / proteostasis h010">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">75</div>
@@ -562,7 +568,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_trial" data-score="74">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_trial" data-score="74" data-search="wve-003 (wave life sciences stereopure allele-selective aso targeting snp rs362331) mutant htt allele — snp rs362331 (intronic, co-inherited with expanded cag) / allele-selective mhtt mrna lowering with wildtype htt preservation h084">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">74</div>
@@ -586,7 +592,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="74">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="74" data-search="genistein (soy isoflavone) mtor/autophagy / hsp70 chaperone / erβ / nf-κb / hdac h057">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">74</div>
@@ -610,7 +616,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="74">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="74" data-search="glp-1r agonists (semaglutide / liraglutide / lixisenatide) glp-1 receptor / neuroinflammation / ampk-mitophagy / creb neuroprotection h046">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">74</div>
@@ -634,7 +640,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="74">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="74" data-search="n-acetyl cysteine (nac) oxidative stress / glutathione depletion / mitochondrial ros / premanifest neurodegeneration h027">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">74</div>
@@ -658,7 +664,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="74">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="74" data-search="vo659 (cag-repeat-targeting aso, vico therapeutics) cag repeat expansion / polyq-length-selective allele silencing / polyglutamine disease cascade h026">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">74</div>
@@ -682,7 +688,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_trial" data-score="73">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_trial" data-score="73" data-search="ptc518 (ptc therapeutics oral pseudoexon-activating splice modifier / nmd-mediated htt mrna destabilizer) htt pre-mrna splicing — cryptic pseudoexon inclusion → nmd-triggered htt mrna degradation (both alleles) h087">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">73</div>
@@ -706,7 +712,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="known_tested" data-score="73">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="known_tested" data-score="73" data-search="pridopidine (acr16, huntexil) sigma-1 receptor (s1r) — bdnf secretion, er-mitochondria calcium homeostasis, neuroprotection h035">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">73</div>
@@ -730,7 +736,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="72" data-search="lm11a-31 (longo lab, stanford; dihydrochloride salt; oral small-molecule p75ntr modulator; ic50 p75ntr ~50 nm receptor binding; phase 2a ad completed) — p75 neurotrophin receptor pro-death signaling inhibitor with ampk-mediated autophagy induction in hd striatal neurons p75ntr (ngfr, neurotrophin receptor p75, cd271) — the pan-neurotrophin ‘low-affinity’ receptor that binds prongf/probdnf with high affinity and mediates neuronal apoptosis via jnk, ceramide, and nf-κb pathways; p75ntr activation in mhtt-expressing msns promotes cell death and suppresses autophagy-lysosomal mhtt clearance; lm11a-31 shifts p75ntr signaling from pro-apoptotic (jnk/ceramide/rhoa) to pro-survival trophic (pi3k/akt) while independently activating ampk → enhanced autophagy flux → mhtt aggregate clearance h151">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -754,7 +760,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="msh3 aso (triplex therapeutics / ionis-type intrathecal) / small-molecule mutsβ protein-protein interaction disruptors (bayer preclinical 2023-2024) / aav9-shmsh3 — somatic cag repeat expansion blockers targeting the mutsβ (msh2-msh3) heterodimer msh3 (muts homolog 3) — obligate subunit of mutsβ mismatch repair heterodimer; recognizes and stabilizes cag hairpin slippage intermediates in post-mitotic hd neurons; required for somatic cag repeat expansion in hd striatum; strongest human genetic modifier of hd cag-adjusted onset age (gem-hd gwas, 2019 cell) h112">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -778,7 +784,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="72" data-search="pkc-α/β1 inhibitors (go6976 / enzastaurin) pkc-α / pkc-β1 protein kinase c / huntingtin-pkc interaction / striatal neuroprotection h074">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -802,7 +808,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="crebbp/cbp activators (cpi-1612 / neo2734 / sgc-cbp30) crebbp (cbp) / kat3a histone acetyltransferase / lost htt-coactivator interactome — restoration of h3k27 acetylation at neuroprotective gene promoters h070">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -826,7 +832,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="pold1 inhibitors / pms1 pathway modulators (aphidicolin analogues, mlh1-pms1 complex disruptors) dna polymerase delta (pold1) / mlh1-pms1 (mutlβ) mismatch repair complex — gap-fill synthesis step driving somatic cag repeat expansion in hd neurons h067">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -850,7 +856,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="hdac inhibitors (vorinostat/saha, panobinostat, entinostat) hdac1/2/3 → cdkn1a (p21/waf1) pathway → msn neuroprotection h064">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -874,7 +880,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="72" data-search="engineered extracellular vesicles (evs) / exosomes for hd drug delivery bbb-crossing nanoparticle delivery platform — sirna/mhtt, bdnf, neuroprotective cargo to striatal neurons h060">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -898,7 +904,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="72" data-search="cdk4/6 inhibitors (palbociclib / abemaciclib / ribociclib) cdkn1a/p21 — cyclin-dependent kinase 4/6 — msn survival pathway h052">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -922,7 +928,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="bdnf-trkb pathway activators (7,8-dhf, lm22a-4, smarca4/baf complex modulators) smarca4 (baf chromatin remodeling complex) / bdnf transcription / trkb receptor h037">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -946,7 +952,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="axonal transport restorers (kinesin/dynein modulators) kinesin-1 / dynein / bdnf vesicle axonal transport h015">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -970,7 +976,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="72" data-search="metformin mtor / ampk / autophagy h003">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
@@ -990,7 +996,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71" data-search="ripk1/ripk3 necroptosis inhibitors (necrostatin-1s / gsk2982772 / sar443820) ripk1 (receptor-interacting protein kinase 1) / ripk3 / mlkl — regulated necroptotic cell death in hd striatal msns h089">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1014,7 +1020,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="71" data-search="neuroprotective flavonoids (quercetin / luteolin) as cdkn1a/p21 msn protectors cdkn1a (p21) / non-canonical neuronal survival / striatal msn neuroprotection h079">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1038,7 +1044,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71" data-search="cdk5/p25 axis inhibitors (roscovitine / tfp5 peptide / kenpaullone) cdk5 / p25 (calpain-cleaved p35) / neuronal kinase hyperactivation h075">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1062,7 +1068,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="71" data-search="mlh3 (mutlγ) endonuclease inhibitors (ntrc compound series / selective mlh3 endonuclease inhibitors) mlh3 / mutlγ (mlh1-mlh3 complex) nick-endonuclease activity — the enzyme that makes the first incision in cag repeat loop structures during aberrant mmr, physically initiating somatic cag repeat expansion in hd neurons h073">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1086,7 +1092,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71" data-search="nlrp3 inflammasome inhibitors (mcc950 / colchicine / vx-765) nlrp3 inflammasome / caspase-1 / il-1β + il-18 pyroptotic neuroinflammation axis in hd microglia h051">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1110,7 +1116,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="71" data-search="kynurenine pathway modulators (kmo/ido1 inhibitors, kyna enhancers) kynurenine monooxygenase (kmo) / indoleamine 2,3-dioxygenase (ido1) — quinolinic acid (quin) reduction / kynurenic acid (kyna) elevation h038">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1134,7 +1140,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="71">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="71" data-search="rifaximin / gut microbiome modulators (sodium butyrate, probiotics) gut-brain axis / enteric mhtt propagation / intestinal barrier h019">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">71</div>
@@ -1158,7 +1164,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="70" data-search="hdac6 selective inhibitors (tubastatin a / acy-1215 ricolinostat / sw-100 / citarinostat) hdac6 cytoplasmic class iib deacetylase — α-tubulin acetylation restoration, aggresome-mediated mhtt protein quality control, and axonal transport rescue h088">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1182,7 +1188,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70" data-search="polβ / ber gap-fill inhibitors (pamoic acid, nsc-124854, pcna inhibitors) dna polymerase beta (polβ) / pcna / base excision repair gap-fill step h063">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1206,7 +1212,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="70" data-search="fan1 (fancd2/fanci-associated nuclease 1) pathway stabilizers fan1 nuclease / somatic cag repeat instability / protective mmr arm h062">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1230,7 +1236,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70" data-search="calcitriol / vitamin d3 (cyp27a1-vdr axis activators) cyp27a1 / vitamin d receptor (vdr) / mitochondrial protein homeostasis / hippocampal-striatal network h058">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1254,7 +1260,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_stage" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="clinical_stage" data-score="70" data-search="pepinemab (vx15/2503) — anti-sema4d monoclonal antibody semaphorin 4d (sema4d) / plexin-b1 / microglial activation / oligodendrocyte damage h043">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1278,7 +1284,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70" data-search="complement cascade inhibitors (anti-c1q mabs, c3 inhibitors, c5ar antagonists) classical complement pathway: c1q / c1s / c3 / c5 / c5ar1 — complement-mediated synaptic elimination in hd striatum h039">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1302,7 +1308,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="known_tested" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="known_tested" data-score="70" data-search="valbenazine (ingrezza, nbi-98854) vmat2 (slc18a2, vesicular monoamine transporter 2) / presynaptic dopamine depletion / striatal hyperkinesia h029">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1326,7 +1332,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="70" data-search="ab-1001 (aav-delivered darpp-32 gene therapy, askbio/bayer) darpp-32 / striatal projection neuron signaling / dopaminergic circuit restoration h028">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1350,7 +1356,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="70" data-search="lipid modulators / cholesterol regulators membrane lipid composition / mhtt-membrane association h011">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">70</div>
@@ -1371,7 +1377,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="69">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="69" data-search="secukinumab (cosentyx, novartis, anti-il-17a mab, fda-approved) / ixekizumab (taltz, eli lilly, anti-il-17a mab, fda-approved) / bimekizumab (bimzelx, ucb, anti-il-17a/f dual mab, fda-approved) / il-17ra small-molecule antagonists (izokibep / anti-il-17ra vhh nanobodies) il-17a (interleukin-17a) — proinflammatory th17/γδ t-cell cytokine; in hd, elevated il-17a activates neuronal il-17ra/il-17rc → gsk3b hyperactivation → tfe3 phospho-inactivation (cytoplasmic retention) → tfeb/tfe3-driven lysosomal biogenesis suppression → impaired autophagy-lysosomal pathway (alp) → mhtt aggregate accumulation / neuroinflammation amplification in hd striatum (pmid 42494065) h134">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">69</div>
@@ -1391,7 +1397,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="69">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="69" data-search="isrib / eif2b stabilizers (isrib / 2bact / ex-243 / ex-229 / eif2b5 allosteric activators) eif2b (eukaryotic translation initiation factor 2b gef) — decamer stabilization overrides p-eif2α ser51 isr translation block driven by perk, hri, gcn2, and pkr kinases hyperactivated in hd striatum h097">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">69</div>
@@ -1415,7 +1421,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="69">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="69" data-search="adenosine a2a receptor antagonists (istradefylline / caffeine / sch-58261) adenosine a2a receptor (adora2a) / striatal msn camp-pka signaling / indirect pathway neuroprotection h050">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">69</div>
@@ -1439,7 +1445,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68" data-search="cx-4945 (silmitasertib, corcept therapeutics; ic50 ck2α 1.0 nm / ck2α’ 0.9 nm; first-in-class atp-competitive ck2 inhibitor; oral 500-1000 mg bid; bbb-penetrant kp,uu ~0.5 rat; phase 2 cholangiocarcinoma nct01139749 / cml nct01199068 / covid-19 nct04668209 completed, safety well-established) / dmat (4,5,6,7-tetrabromobenzimidazole, ic50 ck2 0.06 μm, cns-penetrant lipophilic tool compound, widely used in hd neuronal models) / go289 (asada 2019 nat chem biol, ic50 ck2 6.4 nm, &gt;1000x selectivity across 300-kinase panel, oral bioavailable, circadian period stabilizer) / tbbt (4,5,6,7-tetrabromo-1h-benzotriazole, ic50 ck2 0.16 μm, &gt;100x vs 30 other kinases, reference ck2 tool) ck2 (casein kinase 2 / csnk2a1-csnk2a2-csnk2b holoenzyme) — phosphorylation of mhtt n17 domain ser13/ser16, nuclear import regulation, and mhtt perinuclear aggregate formation in hd striatal msns h158">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1459,7 +1465,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68" data-search="arimoclomol (brx-345 / avactm, orphazyme a/s / kempharm) — hydroxylamine hsf1 co-activator; biib-104 (biogen/als license); bgp-15 (n-gene research, ampk + hsf1 co-activator, phase 2 dm2) hsf1 (heat shock factor 1) — stabilization of the active, trimerized, nuclear form at heat shock elements (hses: ngaan pentamer arrays) → sustained transcriptional upregulation of hspa1a/hspa1b (hsp70), dnajb1 (hsp40), hspa5/grp78/bip (er chaperone), hspc (hsp90), stub1/chip e3 ubiquitin ligase; stress-selective: only amplifies hsf1 in cells already experiencing proteotoxic stress (mhtt aggregate burden in hd msns) h119">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1483,7 +1489,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68" data-search="jak2/stat3 inhibitors (ruxolitinib / baricitinib / fedratinib) jak2 (janus kinase 2) / stat3 (signal transducer and activator of transcription 3) — astrocytic/microglial neuroinflammatory signaling amplified by mhtt-driven il-6 and ifn-γ cytokine surge in hd striatum h095">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1507,7 +1513,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68" data-search="anti-mhtt passive immunotherapy (intrabody-36 / mw7 vhh nanobody / n-terminal polyq-targeting monoclonal antibodies) extracellular mutant huntingtin (mhtt) protein / n-terminal polyq expansion / mhtt cell-to-cell prion-like spread h085">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1531,7 +1537,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68" data-search="urolithin a / mitophagy activators (pink1-parkin pathway) pink1-parkin mitophagy axis — impaired mitochondrial quality control in hd striatal neurons h053">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1555,7 +1561,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68" data-search="pde10a inhibitors (tak-063 / mp-10 / bi 10257) phosphodiesterase 10a (pde10a) / striatal camp-cgmp signaling / medium spiny neurons h045">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1579,7 +1585,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="68" data-search="cag-repeat rna condensate modulators (cas13 rna-targeting / small-molecule cag binders) mhtt mrna nuclear rna condensates / cag-repeat rna secondary structure / rna phase separation h036">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1603,7 +1609,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68" data-search="hd-specific kinase inhibitors (mxra8 pathway modulators) aberrant phosphorylation / mxra8 / autophagy-kinase dysregulation h018">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1627,7 +1633,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="68" data-search="rapamycin mtor h004">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
@@ -1647,7 +1653,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67" data-search="tadalafil (cialis/adcirca, fda-approved pde5 inhibitor, ic50 pde5a ~0.9 nm) / sildenafil (viagra/revatio, ic50 pde5a ~3.5 nm) / vardenafil (levitra, ic50 pde5a ~0.1 nm) pde5a (phosphodiesterase 5a, cgmp-specific) — cgmp elevation in cerebral pericytes and vascular smooth muscle — glymphatic csf-isf exchange enhancement — mhtt clearance from brain parenchyma h164">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1671,7 +1677,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67" data-search="ml-sa1 (mucolipin synthetic agonist 1) / mk6-83 (trpml1/2 selective agonist) / sf22 (2nd-gen trpml1 agonist, ec50 trpml1 ~0.4 µm, 100x selectivity over trpml2/3) — trpml1/mcoln1 lysosomal calcium channel agonists for tfe3/tfeb nuclear translocation and autophagy-lysosomal biogenesis restoration in hd trpml1 (mucolipin-1, mcoln1) — lysosomal ca²⁺ release channel; trpml1 activation → lysosomal ca²⁺ efflux → calcineurin (pp2b) activation → dephosphorylation of tfe3/tfeb at gsk3β/mtorc1 phosphosites (s142/s138) → nuclear translocation → clear network gene induction (ctsd, lamp1, atg9b, becn1) → autophagosome biogenesis + lysosomal clearance of mhtt aggregates h150">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1695,7 +1701,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67" data-search="unc0642 (sgc/vedadi-brown lab, ic50 g9a 2.5 nm / glp 3.0 nm, &gt;500x selectivity over other methyltransferases, oral ba ~30%, brain kp,uu ~0.6, best-in-class cns-penetrant g9a/glp dual inhibitor) / bix01294 (kubicek 2007 nat chem biol, first selective g9a inhibitor, ic50 g9a 1.9 µm, quinazolinamine scaffold, bbb-penetrant, proof-of-concept proof in hd primary striatal neurons) / a-366 (abbvie, 2016 j med chem, ic50 g9a 3.3 nm, &gt;50x over ezh2/dot1l/prmt1, reduced hepatotoxicity vs bix01294, oral pre-clinical) / unc0631 (optimized analog, ic50 g9a 0.72 nm, improved bbb penetration vs unc0638, h3k9me2 marks normalized at pgc-1α/bdnf/darpp-32 promoters in hd model) g9a (ehmt2) / glp (ehmt1) — h3k9 dimethyltransferase complex that writes silencing h3k9me2 marks; in hd, mhtt recruits g9a/glp to rest/nrsf target gene promoters causing aberrant silencing of bdnf, pgc-1α, darpp-32, and 360+ hd transcriptional network genes h144">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1719,7 +1725,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67" data-search="jq1 (prototype bet inhibitor, bradner/dfci) / molibresib (gsk525762, glaxosmithkline) / otx015 (birabresib, mk-8628, merck/oncoethix) / zen-3694 (zenith epigenetics) / dbet6 (brd4 protac degrader, gray lab) / bms-986158 (bms, phase 2 solid tumors) brd4 (bromodomain-containing protein 4) / brd2 / brd3 — bet (bromodomain and extra-terminal domain) family proteins that bind acetylated h3k27ac / h4k5/8/12/16ac marks at enhancers and super-enhancers via bromodomain bd1/bd2 → recruit p-tefb (cdk9-cyct1) → phospho-ser2 rna pol ii pausing release → transcriptional elongation at c-myc, nf-κb targets, il-6, cxcl10, and neuroinflammatory super-enhancer loci; displacement of brd4 from neuroprotective loci (bdnf, pgc-1α, darpp-32, neun) in hd msns h118">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1743,7 +1749,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67" data-search="semaglutide (ozempic/wegovy) / liraglutide (victoza/saxenda) / exenatide (byetta/bydureon) — glp-1 receptor agonists; fda-approved for t2d and obesity, repurposable for hd neurodegeneration glp-1r (glucagon-like peptide-1 receptor) — gs-coupled gpcr expressed on striatal msns, microglia, and astrocytes; camp/pka/creb → bdnf axis; nf-κb suppression in microglia; mtorc1/autophagy modulation; brain insulin signaling restoration h110">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1767,7 +1773,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67" data-search="fingolimod (fty720) / siponimod (baf312) / ozanimod — s1p receptor modulators sphingosine-1-phosphate receptors (s1pr1/3/4/5) — ceramide↑ / s1p↓ bioactive sphingolipid axis dysregulated by mhtt in hd striatum; sphk1/sphk2 / asmase (smpd1) h098">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1791,7 +1797,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67" data-search="nrf2 activators (dimethyl fumarate / sulforaphane / bardoxolone methyl / kd3010) nrf2 (nfe2l2) / keap1 — master antioxidant transcription factor impaired by mhtt sequestration of keap1 cysteine sensors, reducing ho-1, nqo1, gclm, txnrd1, and srxn1 expression in hd striatal neurons h096">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1815,7 +1821,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67" data-search="gpr52 agonists (ro5166017 / ac-262356 / ml235 mlpcn probe) gpr52 (orphan gαs-coupled gpcr) — striatum-enriched constitutively active receptor driving ups-mediated mhtt clearance via camp/pka pathway h090">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1839,7 +1845,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67" data-search="htt polyq multimerization inhibitors / tg2 crosslinking blockers (c2-8, cystamine, z-don / kcc009) htt polyq domain self-association / transglutaminase-2 (tgm2) crosslinking of mhtt aggregates h080">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1863,7 +1869,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="67" data-search="phosphatidylserine (ps) masking agents / tam receptor modulators (annexin-a5, gas6/protein s axis inhibitors) phosphatidylserine flip / premature microglial phagocytosis / tam receptor (tyro3, axl, mertk) — &#x27;eat-me&#x27; signal suppression in viable neurons h066">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1887,7 +1893,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="67">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="67" data-search="er2001 (neural stem cell / ipsc-derived neural precursor therapy) striatal neurodegeneration / neural microenvironment restoration / proteostasis and neuroinflammation h025">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">67</div>
@@ -1911,7 +1917,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66" data-search="trametinib (gsk1120212, mekinist, fda-approved) / cobimetinib (gdc-0973, cotellic, fda-approved) / binimetinib (mek162, mektovi, fda-approved) / selumetinib (azd6244, koselugo, fda-approved) — mek1/mek2 (map2k1/map2k2) allosteric inhibitors mek1 (map2k1) and mek2 (map2k2) — central effector kinases of the ras-raf-mek-erk mapk cascade; erk1/2 hyperphosphorylation in hd striatal medium spiny neurons (msns) drives transcriptional dysregulation, dendritic spine loss, and msn atrophy; mek inhibition normalizes erk1/2 activity and restores neuroprotective gene expression h126">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -1935,7 +1941,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66" data-search="pegbelfermin (bms-986036, pegylated fgf21 analog) / efruxifermin (akr-001, fc-fgf21 fusion, akero therapeutics) / ly2405319 (recombinant fgf21 analog, eli lilly) / nnc9204-0021 (novo nordisk long-acting fgf21 analog) / aldafermin (ngm282, ngm biopharmaceuticals) fgf21 (fibroblast growth factor 21) endocrine ligand → fgfr1c (fibroblast growth factor receptor 1c) + β-klotho (klb) obligate co-receptor complex expressed in striatal msns, hypothalamic pomc/agrp neurons, and astrocytes; downstream: jak1-stat3-pgc-1α axis (mitochondrial biogenesis); pi3k/akt/foxo1 (anti-apoptotic); ampk activation (autophagy flux); ppar-α/ppar-γ coactivation (fatty acid oxidation / lipid homeostasis); nrf2 nuclear translocation (antioxidant response); synaptic bdnf/trkb transcription via creb phosphorylation h117">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -1959,7 +1965,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66" data-search="olaparib (lynparza) / talazoparib (talzenna) / niraparib (zejula) — parp1/2 inhibitors; fda-approved for oncology, repurposable for hd parthanatos neuroprotection parp1 (poly(adp-ribose) polymerase 1) — dna-damage-sensor enzyme that becomes hyperactivated by mhtt-induced genotoxic stress in striatal neurons; par polymer / aif translocation / nad+ depletion axis (parthanatos); sirt1/sirt3 nad+-dependent deacetylases (upstream of neuroprotection); nlrp3 inflammasome (downstream of par signaling) h106">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -1983,7 +1989,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66" data-search="camkiiθ inhibitors (kn-93 / isoform-selective analogues) camkii theta (θ) isoform (camk2t) — dominant camkii variant in striatal msns — thr286/287 autophosphorylation site dysregulated by mhtt → constitutive activation → nmda excitotoxicity and dendritic spine loss h094">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -2007,7 +2013,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66" data-search="crispr-cas9 direct htt allele editing (cag excision / allele-selective htt knockout / crispri-dcas9 htt silencing) mutant htt gene (exon 1 cag repeat region) — direct genomic correction or allele-selective transcriptional silencing via cas9 variants h086">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -2031,7 +2037,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66" data-search="cp2 (tricyclic pyrone compound) / weak mitochondrial complex i hormetic inhibitors mitochondrial complex i (nadh:ubiquinone oxidoreductase) / pgc-1α retrograde signaling / mitohormesis-driven biogenesis h076">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -2055,7 +2061,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66" data-search="direct ampk β-subunit activators (a769662 / mk-8722 / pf-06409577) ampk β-subunit allosteric site / mitochondrial functional-dysfunctional balance / mitochondrial quality control h061">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -2079,7 +2085,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="66" data-search="cortistatin (cst14/cst17) cortistatin receptors (sstr1-5, ghsr, mrgx2) / neuroinflammation + mitochondrial dysfunction h055">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -2103,7 +2109,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="66" data-search="spn excitability modulators (katp channel openers, ampa pams, kv channel modulators) striatal projection neuron (spn) excitability / htt loss-of-function / potassium channel homeostasis h020">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">66</div>
@@ -2127,7 +2133,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="zinc finger transcription factor (zfp-tf) allele-selective htt repressor gene therapy (sangamo therapeutics; aav-delivered engineered zinc finger protein fused to krab repressor domain, binds expanded cag repeat tract; zeitler et al. 2019 nat med) / mrna-lnp zfp-tf (transient, non-integrating alternative delivery) expanded cag repeat tract within exon 1 of mutant htt — engineered zinc finger dna-binding domain array recognizes the longer cag repeat with higher affinity than the normal-length allele, recruiting a krab transcriptional repressor domain to silence mutant htt transcription without cutting dna h173">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2151,7 +2157,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="gne-3511 (genentech, ic50 dlk 6 nm, brain kp,uu ~0.42, oral ba ~55%, phase 1 als nct02655614 safety complete) / gne-8505 (genentech 2nd-gen dlk inhibitor, ic50 ~4 nm, &gt;100x lzk selectivity, hd ipsc model data) / iacs-52825 (md anderson cancer center, ic50 12 nm, 468-kinase panel clean, oral ba ~48%, brain kp,uu 0.38, r6/2 darpp-32 preservation +34%) / senegenin (polygalae radix natural product dlk inhibitor, ic50 ~2 μm, pan-neuroprotective in mpp+/aβ/3-np models, scaffold for optimization) dlk (map3k12 / dual leucine zipper kinase / zpk) — stress-activated map3k upstream of mkk4/7 → jnk3 (neuron-specific isoform) → c-jun → bim/bmf pro-apoptotic signaling in hd msns; dlk also destabilizes nmnat2 → axonal nad+ depletion → wallerian degeneration of corticostriatal projections; activated by mhtt aggregates via posh scaffold protein binding h141">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2175,7 +2181,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="takinib (ng25 / abt-333 scaffold, lam 2019 cell chem biol, ic50 tak1 = 9.5 nm, cns-penetrant) / 5z-7-oxozeaenol (natural fusarium resorcylate macrolide, covalent tak1 inhibitor, ic50 ~8 nm) / hs-276 (selective tak1 protac degrader, pkd 9.4, boggon lab yale 2023) / compound 11 (astrazeneca optimized tak1i series, oral ba 68%, brain kp 0.52, ic50 tak1 = 2.1 nm) tak1 / map3k7 — tgf-β-activated kinase 1 upstream of nf-κb (ikkβ) + jnk (mkk4/7) + p38 mapk (mkk3/6); mhtt–traf6 complex hyperactivates tak1 in hd striatal neurons h135">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2199,7 +2205,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="rgfp966 (hdac3-selective inhibitor, repligen/millipore, ic50 hdac3 = 0.8 nm, &gt;100x vs hdac1/2) / brd3308 (hdac3 benzamide inhibitor, broad institute cmap probe) / compound 60 (bhaskara/wade hdac3i series, j med chem 2018) / t247 (hdac3 degrader / protac from hdac3-vhl, cierpicki 2023) hdac3 (class i histone deacetylase 3) / ncor-smrt corepressor complex / creb-cbp (crebbp) histone acetylation axis / striatal transcriptional rescue in hd h130">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2223,7 +2229,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="neflamapimod (vx-745, eip pharma) / sb203580 (calbiochem reference p38α inhibitor) / birb-796 (doramapimod, boehringer ingelheim) / ly2228820 (ralimetinib, eli lilly) — p38α mapk (mapk14) stress-kinase inhibitors for hd striatal neuroprotection p38α mapk (mapk14) — stress-activated serine/threonine kinase; mhtt activates ask1 (map3k5)-mkk3/mkk6-p38α cascade → mk2/mapkapk2 hyperactivation → hsp27 phospho-monomerisation (chaperone collapse), bdnf mrna destabilization (ksrp activation), nf-κb/tnf-α neuroinflammation loop — converging on corticostriatal msn degeneration h129">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2247,7 +2253,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="ceftriaxone (rocephin, fda-approved beta-lactam antibiotic) / ms-153 (pyrazole glt-1 upregulator, mitsubishi pharma) / ldn/osu-0212320 (compound targeting glt-1 mrna translation efficiency) / parawixin1 (pnx1, spider venom neuropeptide) — astrocytic glt-1 (eaat2 / slc1a2) upregulators glt-1 (slc1a2 / eaat2) astrocytic glutamate transporter — reversal of astrocytic glt-1 downregulation in hd to prevent corticostriatal excitotoxic glutamate spillover h125">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2271,7 +2277,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="dinaciclib (sch727965 / mk-7965, merck) / sns-032 (bms-387032) / cdk2-in-4 (selective cdk2 inhibitor) — cdk1/cdk2 kinase inhibitors as pharmacological cdkn1a (p21/cip1/waf1) mimetics for msn neuroprotection in hd cdk1/cdk2 (cyclin-dependent kinase 1/2) / cdkn1a (p21) / neuronal cell cycle re-entry axis → medium spiny neuron (msn) neuroprotection h123">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2295,7 +2301,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="mcc950 (cp-456773 / inzomelid precursor, inflazome/roche) / dapansutrile (olt1177, olatec therapeutics, phase 2 oral) / cy-09 (atp-binding pocket nlrp3 inhibitor) / inzomelid (jt001 / izd334, roche/inflazome cns-penetrant nlrp3i, phase 2 gout/ra) nlrp3 (nacht, lrr and pyd domains-containing protein 3) inflammasome — multiprotein complex (nlrp3 + asc + pro-caspase-1) that undergoes k⁺ efflux-driven priming and assembly → caspase-1 autoactivation → il-1β/il-18 maturation + gasdermin d (gsdmd) pyroptotic pore formation; direct nlrp3 nacht-domain inhibition with small-molecule sulfonyl ureas or oxazoline scaffolds h120">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2319,7 +2325,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="mdl-28170 (calpain inhibitor iii / 3-meo-suc-lly-cho) / snj-1945 (senju pharmaceuticals cell-permeable calpain inhibitor) / pd150606 (non-competitive calpain inhibitor) / calpeptin (z-leu-norvalinal) / sja6017 — selective capn1/capn2 small-molecule inhibitors calpain-1 (capn1) and calpain-2 (capn2) — ca²⁺-dependent intracellular cysteine proteases; cleave mhtt at s513, s536, and s552 sites generating highly toxic n-terminal mhtt fragments (htt-n586, htt-n552, htt-n513) that mislocalize to nucleus, disrupt mitochondrial function, and act as seeds for aggregate formation; calpain activity elevated 2-3× in hd caudate/putamen vs controls h114">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2343,7 +2349,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="laquinimod (abr-215062 / tv-5600) — quinoline-3-carboxamide oral immunomodulator; legato-hd phase 2b clinical trial compound (teva / active biotech) nf-κb (p65 ser311 / rela) nuclear translocation inhibitor — primary direct target; tlr-myd88-trif signaling suppressor; bdnf transcriptional activator; bcl-xl up-regulator in hd striatal msns; cns astrogliosis and microglial activation reducer h113">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2367,7 +2373,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="mdivi-1 / p110 peptide (fis1-tm-derived) / s3 compound — drp1 (dnm1l) gtpase inhibitors; mitochondrial fission blockers drp1 (dynamin-related protein 1, dnm1l) — cytoplasmic gtpase that oligomerizes on the outer mitochondrial membrane (omm) to sever mitochondria; mhtt directly interacts with drp1 at its tpr/ged domains, hyperactivating gtpase activity and driving excessive pathological fission in hd striatal neurons h108">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2391,7 +2397,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="clp257 / clp290 (prodrug) / sw02 — kcc2 (slc12a5) positive allosteric modulators; chloride homeostasis restorers kcc2 (k-cl cotransporter 2, slc12a5) — neuron-specific cl- extruder; spak/osr1 kinase regulatory axis h102">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2415,7 +2421,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="lsd1/kdm1a inhibitors (iadademstat / pulrodemstat / tranylcypromine) — rest/corest de-repression lsd1 (kdm1a) histone h3k4 demethylase / rest (re1 silencing transcription factor) / corest co-repressor complex / bdnf and striatal neuroprotective gene programs h078">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2439,7 +2445,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="65" data-search="ferroptosis inhibitors / iron chelators (ferrostatin-1, liproxstatin-1, deferiprone, gpx4 activators) gpx4 (glutathione peroxidase 4) / iron-driven lipid peroxidation / ferroptosis cell death pathway in hd striatal neurons h048">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2463,7 +2469,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="65" data-search="srp-1005 (sarepta therapeutics hd candidate) htt mrna / rna-targeting therapeutic (mechanism not yet publicly disclosed) h031">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2487,7 +2493,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="65" data-search="ecm-targeting agents (hyaluronidase, matrix metalloprotease modulators) extracellular matrix / extracellular mhtt propagation h016">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
@@ -2511,7 +2517,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64" data-search="mitoq (mitoquinone mesylate, antipodean pharmaceuticals, tpp-conjugated coq10 analogue, 1000x mitochondrial enrichment, oral ba 18%, bbb-penetrant, phase 2 nash nct03291210) / skq1 (plastoquinonyl-decyltriphenylphosphonium, mitotech/skulachev ions, 50 nmol/kg i.p. neuroprotective in 3-np hd model, visomitin approved russia) / ss-31 / elamipretide (stealth biotherapeutics, tetrapeptide d-arg-2x6f-lys-phe-nh2, targets cardiolipin in imm, phase 3 barth syndrome nct02814356, fda fast track, i.v. or s.c.) / mitotempo (piperidine nitroxide tpp conjugate, 1000x mitochondrial accumulation, 0.7 mg/kg i.p. rescued rotor in r6/2 mice pinho 2014) mitochondrial inner membrane (imm) reactive oxygen species (complex i / complex iii superoxide) — mhtt impairs complex ii (succinate dehydrogenase, -60% activity hd caudate, gu 1996) and complex iv (cytochrome c oxidase, -45%, browne 1997), generating excess o2•- that oxidizes cardiolipin, mtdna, and triggers cytochrome c release; imm-targeted antioxidants (mitoq/ss-31/skq1) accumulate at the point of generation and quench o2•- before it escapes to cytoplasm h138">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">64</div>
@@ -2535,7 +2541,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64" data-search="pde4 inhibitors (roflumilast / rolipram / apremilast / chf6001) pde4b and pde4d (pdeb/pdeb4d) — cyclic amp-specific phosphodiesterases; elevated pde4 activity in hd striatum depletes the camp-pka-creb-bdnf neuroprotective signaling axis in medium spiny neurons h133">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">64</div>
@@ -2559,7 +2565,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64" data-search="lithium carbonate (eskalith/lithobid, fda-approved) / tideglusib (np031112, non-atp-competitive gsk3β inhibitor) / sb-216763 (selective atp-competitive gsk3β inhibitor) / azd2858 (gsk3 inhibitor, astrazeneca) — gsk3β (glycogen synthase kinase 3 beta) inhibitors gsk3β (gsk3b) — serine/threonine kinase; in hd, mhtt disrupts akt→gsk3β inhibitory phosphorylation (s9) via pten hyperactivation and akt sequestration → gsk3β hyperactivity → tau hyperphosphorylation, β-catenin proteasomal degradation (wnt pathway suppression), mhtt s421 phosphorylation disruption (loss of neuroprotective phospho-htt), and transcriptional repression via nfat/β-catenin co-suppression h127">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">64</div>
@@ -2583,7 +2589,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64" data-search="pre-084 / sa4503 (cutamesine) / fluvoxamine / dextromethorphan (nuedexta) sigmar1 (sigma-1 receptor) — er chaperone / mam contact organizer / ip3r3-gated ca2+ homeostasis / nrf2 / bdnf secretion h116">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">64</div>
@@ -2605,7 +2611,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64" data-search="fasudil (ha-1077) / y-27632 / ripasudil (k-115) / belumosudil (kd025, slx-2119) — rock1/2 inhibitors rock1 / rock2 (rho-associated coiled-coil-containing kinase 1/2) — downstream effectors of rhoa gtpase signaling in hd striatal neurons; substrates: mlc2, cofilin (via limk1), mapt/tau, irs-1, bcl-xl, pten h100">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">64</div>
@@ -2629,7 +2635,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="64" data-search="elamipretide (ss-31 / mtp-131) cardiolipin / inner mitochondrial membrane / electron transport chain complex ii h044">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">64</div>
@@ -2653,7 +2659,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="aa147 (plate et al. 2016 cell chem biol; mw 295 da; first selective atf6α activator; ec50 atf6α induction ~3.2 µm hek293; &gt;10x selectivity vs ire1α/perk arms; activates via sec61 translocon engagement) / aa263 (gallagher et al. 2020 cell chem biol; mw 412 da; 10-fold more potent; ec50 ~0.3 µm; logp 2.8; oral bioavailable; brain kp ~0.35 predicted; &gt;20x selectivity over hsf1 pathway; reduces polyq43 aggregation -42% in hek293) / compound 147 (wiseman/bhatt lab 3rd-gen analog; improved metabolic stability; favorable adme; unreported mw/ec50 as of 2024) atf6α (activating transcription factor 6 alpha) — er transmembrane transcription factor; trafficking from er to golgi → s1p/s2p-mediated cleavage → bzip domain release → erse-ii promoter transactivation → grp78 (hspa5) / grp94 (hsp90b1) / pdia6 / erdj3 (dnajb11) / orp150 er chaperone induction → mhtt protein misfolding correction and er stress resolution in hd striatal msns h159">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2677,7 +2683,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="cnf1 (cytotoxic necrotizing factor 1) / rho gtpase activators / lpa receptor agonists — mkl2/mrtfb-srf axis restorers rho gtpase → f-actin polymerization → mkl2 (mrtfb) nuclear translocation → srf-dependent transcription → neuroprotective gene expression in hd medium spiny neurons h156">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2701,7 +2707,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="h-151 (covalent sting inhibitor, haag/andreeva 2018, ic50 sting = 0.6 nm, bbb-penetrant) / c-178 (palmitoylation-site sting antagonist, chin 2020 pnas) / msa-2 (non-nucleotide sting antagonist, pan 2020 science) / amidobenzimidazole sting antagonists (diabzi scaffold repurposed as antagonists) cgas (cgas / mb21d1) — cytosolic dsdna sensor and 2&#x27;3&#x27;-cgamp synthase / sting (tmem173 / mita / mpys) — er-resident innate immune adaptor / irf3 / nf-κb — transcriptional effectors of type i ifn neuroinflammation in hd striatum h131">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2725,7 +2731,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="anx005 (anti-c1q monoclonal antibody, annexon biosciences) / pegcetacoplan (apl-2 / empaveli, c3 complement inhibitor, apellis pharmaceuticals, fda-approved pnh) / sutimlimab (enjaymo, anti-c1s mab, fda-approved cold agglutinin disease) / pmx53 (c5ar1 peptide antagonist, peptech) — classical complement pathway inhibitors for hd synapse rescue complement c1q / c1r-c1s complex / c3 convertase — classical complement-mediated synapse tagging (c3b opsonization of corticostriatal presynaptic terminals) and cr3 (cd11b/cd18) microglial phagocytosis drive aberrant synapse elimination in hd striatum, preceding msn cell body death h128">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2749,7 +2755,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="apilimod (lam-002a / sta-5326) / ym201636 / esk981 (enitociclib dual pi3k-pikfyve inhibitor) / wx8 (selective pikfyve inhibitor, ucb pharma preclinical) pikfyve (fyve finger-containing phosphoinositide kinase / pip5k3) — endolysosomal phosphatidylinositol-3,5-bisphosphate [pi(3,5)p2] synthesis h122">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2769,7 +2775,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="al002c (biparatopic anti-trem2 mab, alector/abbvie) / 4d9 (anti-trem2 agonist mab, chen 2023) / amo-01 (amylyx/alector pipeline) — trem2 microglial agonist antibodies trem2 (triggering receptor expressed on myeloid cells 2) — c-type lectin-like receptor on striatal microglia; dap12 (tyrobp) co-receptor → syk/btk → pi3k/akt → mtor → enhanced phagocytosis of mhtt aggregates + neuroprotective microglial state h111">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2793,7 +2799,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="nestacell® (allogeneic human dental pulp stem cells, hdpsc) / nestaexo (hdpsc-derived extracellular vesicles secreting bdnf, gdnf, vegf) bdnf/trkb neurotrophic signaling; gdnf striatal support; neuroinflammation modulation (tnf-α, il-1β, il-6 suppression); darpp-32 / d2r expression restoration; 187 hd-downregulated genes corrected via hdpsc paracrine secretome and nestaexo cargo h105">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2817,7 +2823,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="jnj-47965567 / jnj-54175446 (deuterated oral) / az11645373 — p2x7 receptor (p2rx7) antagonists; purinergic neuroinflammation blockers p2x7 receptor (p2rx7) — atp-gated trimeric cation channel on microglia, astrocytes, and neurons; upstream initiator of the nlrp3 inflammasome / il-1β / pyroptosis axis; p2rx7-mediated calcium influx / k⁺ efflux / pannexin-1 pore complex h107">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2841,7 +2847,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="ezh2 / prc2 inhibitors (tazemetostat / gsk126 / epz005687 / cpi-1205) ezh2 (enhancer of zeste homolog 2) — catalytic h3k27 methyltransferase of polycomb repressive complex 2 (prc2) — ezh2-let-7 axis disrupted by mhtt → silenced neurogenic and astroglial gene programs h092">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2865,7 +2871,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="methylene blue (methylthioninium chloride) mitochondrial electron transport chain / complex i-iii electron bypass / ros reduction in striatal hd neurons h069">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2889,7 +2895,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="wwox-atm dna damage repair modulators (wwox inhibitors / atm pathway stabilizers) wwox (ww-domain containing oxidoreductase) / atm kinase / dna damage response pathway in hd neurons h041">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2913,7 +2919,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="63" data-search="low-intensity focused ultrasound (lifu) pallidal neuromodulation globus pallidus / basal ganglia motor circuit / non-invasive transcranial pallidal inhibition h030">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">63</div>
@@ -2937,7 +2943,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="trofinetide (daybue, nnz-2566; acadia pharmaceuticals / neuren pharmaceuticals; synthetic gpe [gly-pro-glu] analog, n-terminal igf-1 tripeptide; mw 302 da; oral solution 1400 mg/ml; fda-approved rett syndrome march 2023; cns-penetrant small peptide; dose 6 g bid [54 kg+] or 4 g bid [under 45 kg]) / nnz-2591 (next-gen cyclic gpe analog, neuren, phase 2 rtt/pms, improved stability vs linear gpe) / cyclic gpe / (1-3)igf-1 igf-1r (insulin-like growth factor 1 receptor) / pi3k-akt signaling axis → akt/sgk kinase-mediated phosphorylation of huntingtin at ser421 (ps421-htt) — reducing nuclear import of mhtt, aggregate accumulation, caspase-6 cleavage fragment generation, and restoring axonal transport in medium spiny neurons h172">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -2961,7 +2967,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62" data-search="setanaxib (gkt137831 / gkt136901, genkyotex/calviata, dual nox1/nox4 nadph oxidase inhibitor, ic50 nox1 ~110 nm / nox4 ~140 nm, oral, bbb-penetrant brain kp ~0.3) / gsk2795039 (nox2-selective inhibitor, gsk, ic50 nox2 ~165 nm, i.v./s.c.) / apocynin (acetovanillone, natural product nox inhibitor, broad-isoform) nadph oxidase isoforms nox1 (neuronal superoxide production via rac1-gtp) and nox4 (constitutive h2o2 generation in hd striatal neurons and astrocytes) — upstream ros source driving mhtt-dependent oxidative msn death — distinct from mitochondrial ros (h044) and downstream nrf2 response (h096) h165">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -2985,7 +2991,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="msi-1436 / trodusquemine (larimar therapeutics, aminosterol ptp1b allosteric inhibitor, ic50 ptp1b ~4.8 µm whole-cell, cns-penetrant, brain kp ~0.4, sc dosing 5 mg/kg weekly, phase 2 als nct04762433, fda orphan designation als) / compound 22 (merck kgaa benzothiadiazine scaffold, ic50 ptp1b 2.3 µm, rodent bbb-penetrant, j med chem 2019) / abbv-cls-484 (abbvie/calico, ptp1b + ptpn2 dual inhibitor for aging/neurodegeneration, preclinical, oral) / claramine (spermine-cholesterol conjugate novabiotics, ic50 ptp1b 8 µm, broad neuroprotective profile in pd models, sc dosing in primates) ptp1b (ptpn1) — non-receptor protein tyrosine phosphatase 1b; primary negative regulator of trkb (ntrk2) at py816 (plcγ1/ip3/dag arm) and py515 (shc/pi3k/akt arm); er-anchored phosphatase that terminates bdnf-trkb signaling in striatal and cortical neurons; in hd, bdnf is critically depleted (-60-70%) making every active trkb signal precious and ptp1b brake removal disproportionately beneficial h145">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3009,7 +3015,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="niclosamide (fda-approved anthelmintic/salicylanilide, tmem16f/ano6 scramblase inhibitor at 1-5 µm, oral ba ~25% standard formulation / up to 60% nanoparticle formulation (nicamet, chdi repurposing 2025), bbb-penetrant kp,uu ~0.28 rat) / ani9 (4-acyl-2-aminobenzothiophene, ic50 tmem16f 1.1 µm, 40x selectivity over tmem16a/cacc, bhatt lab univ rochester 2018 cell chem biol; high cns permeability predicted log p 3.1) / benzbromarone (uricosuric/urat1 inhibitor fda/ema-approved gout, tmem16f block ic50 ~0.1 µm, kunzelmann 2014 br j pharmacol; cns-penetrant via abcb1 bypass; multiple hd labs repurposing) / caccinh-a01 (arylaminothiazole, academic tmem16f/ano6 tool compound, ic50 10 µm; validates scramblase as hd target without clinical path) tmem16f (anoctamin-6 / ano6) calcium-activated phospholipid scramblase + xkr8 / xkr4 caspase-3/7-activated scramblases — the two enzymatic pathways that flip phosphatidylserine (ps) from the cytoplasmic to extracellular leaflet of the hd msn plasma membrane, converting viable stressed neurons into premature &#x27;eat me&#x27; targets for microglial phagocytosis (phagoptosis); tmem16f is activated by mhtt-induced intracellular ca²⁺ elevation; xkr8/xkr4 are activated by sub-threshold caspase-3/7 cleavage in hd neurons before overt apoptosis h142">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3033,7 +3039,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="baclofen (lioresal, fda-approved gaba-b agonist, muscle relaxant, 5–25 mg t.i.d. oral, kp,uu brain ~0.8, generic) / gs39783 (novartis, allosteric gaba-b pam, ec50 ~0.3 μm, brain kp 0.85, 10 mg/kg oral in mice) / cgp7930 (first gaba-b pam described, cabrillac/urwyler 2003 neuropharmacology, tool compound, ec50 1.7 μm for gs subunit) / bhf177 (addex therapeutics, highly selective oral gaba-b pam, ec50 ~170 nm, &gt;100x gaba-a selectivity, preclinical brain penetrance confirmed) gaba-b receptors (gabbr1 / gabbr2) — obligate gi-coupled heterodimeric metabotropic gaba receptors on hd striatal msns and presynaptic corticostriatal glutamatergic terminals; mhtt disrupts gabbr2 trafficking and camp-creb coupling in msns → reduced postsynaptic gaba-b inhibitory tone + reduced presynaptic gaba-b autoreceptor suppression of cortical glutamate → msn hyperexcitability → excitotoxic death; gabbr1 and gabbr2 mrna are 1.9x and 2.1x downregulated in hd caudate (gse3790) h140">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3057,7 +3063,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="mk-8719 (merck/alectos therapeutics, brain-penetrant oga inhibitor, ic50 oga = 3.5 nm, kp,uu brain ~0.7, phase 2 psp nct04014816) / thiamet-g (yuzwa 2012 nat chem biol, ic50 oga = 21 nm, oral bbb-penetrant reference oga inhibitor) / as-98 (analogs of thiamet-g, ic50 oga &lt; 5 nm, improved selectivity vs hexosaminidases) / oga-in-7 (enamine/tocris oga tool compound, ic50 oga = 0.8 nm, crystal structure resolved) oga / o-glcnacase / mgea5 — the enzyme that hydrolyzes o-glcnac from ser/thr residues; blocking oga increases o-glcnacylation of mhtt n-terminal domain (thr3, ser13, ser16), competing with pathological phosphorylation, reducing aggregation propensity and inclusion body load in hd striatal neurons h136">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3081,7 +3087,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="harmine (beta-carboline alkaloid, ic50 dyrk1a ~80 nm, tool compound; mao-a co-inhibitor) / leucettine-l41 (marine carboline-inspired, manros therapeutics, ic50 dyrk1a 8 nm, selective, cns-penetrant) / indy (n-[4-aminobenzyl]-5-chloro-4-trifluoromethyl-2-aminopyrimidine, meijer lab, ic50 dyrk1a 0.24 μm, cdk-selective) / eht5372 (dyrk1a-cdk5 dual inhibitor, epistem/fabregat-comtes 2023) dyrk1a (dual specificity tyrosine phosphorylation regulated kinase 1a) — dyrk1a → rest/nrsf phosphorylation (s861/t1017) → nuclear retention → transcriptional silencing of bdnf, trkb, psd-95, d1r, chat, synapsin i/ii in hd msns / secondary substrate: srsf1/sc35 splicing factors → alternative splicing dysregulation h132">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3105,7 +3111,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="vmn-01 (disarm therapeutics / eli lilly, sarm1 tir-domain inhibitor) / dsrm-3716 (selective sarm1 inhibitor, ic50 ~30 nm cell-based) / compound 78c (nad+ analogue sarm1 tir blocker, turkiew 2023 pnas) / nhr2-domain allosteric inhibitors — sarm1 (sterile alpha and tir motif-containing 1) nad+ glycohydrolase/cyclase inhibitors sarm1 (sting-related tir domain protein 1) — nad+ glycohydrolase/cyclase executioner of wallerian (programmed) axon degeneration; corticostriatal axon protection in hd h124">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3129,7 +3135,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="clemastine fumarate (tavist / antihist-1, fda-approved h1 antihistamine) / benztropine mesylate (cogentin, fda-approved anticholinergic) / iph-098 (investigational selective chrm1 antagonist, opc differentiation promoter) / gsk-239512 (selective m1 muscarinic antagonist, astrazeneca / gsk preclinical) chrm1 (m1 muscarinic acetylcholine receptor) inverse agonism / antagonism → oligodendrocyte precursor cell (opc) differentiation and maturation → remyelination of hd white matter tracts; secondary target: pgrmc1 (progesterone receptor membrane component 1) / sigma-2 receptor co-expressed on opcs as mechanistic contributor to clemastine opc differentiation effect h121">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3153,7 +3159,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="empagliflozin (jardiance, bi 10773) / dapagliflozin (farxiga, bms-512148) / canagliflozin (invokana) — sglt2 (slc5a2) sodium-glucose co-transporter-2 inhibitors; fda-approved oral agents repurposed for neurodegeneration sglt2 (slc5a2) expressed in cortical neurons, striatal neurons, and astrocytes; pleiotropic downstream mechanisms: (1) β-hydroxybutyrate elevation → endogenous nlrp3 inflammasome suppressor; (2) ampk/mtor activation → autophagy flux restoration; (3) pgc-1α upregulation → mitochondrial biogenesis and respiratory chain rescue; (4) er stress reduction via perk/eif2α axis; (5) nadph oxidase inhibition → reduced superoxide production in hd striatum h115">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3177,7 +3183,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="htt-hap40 complex stabilizers / hap40-targeted macrocyclic peptides (rapid platform macrocycles) / small molecules preserving htt-hap40 stoichiometric buffering hap40 (huntingtin-associated protein 40 / fam109b) — obligate structural subunit of htt; htt-hap40 stoichiometric rheostat; rmdn3 (ptpip51) er-mitochondria tether at mams h104">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3201,7 +3207,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="let-7 mirna mimetics (let-7a / let-7c synthetic oligonucleotides; miravirsen-class lna chemistry) / lin28a–b inhibitors (li71 / tpen / cold-shock-domain rna aptamers) let-7 mirna family (let-7a–g, 7 members) / lin28a–lin28b rna-binding proteins — neurogenic and astroglial differentiation program regulators; ezh2-let-7 epigenetic axis in hd striatum and cortex h103">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3225,7 +3231,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="cannabinoid receptor agonists (nabilone / cbd / urb597 / jzl184) cb1 receptor (cnr1) / cb2 receptor (cnr2) / endocannabinoid system (aea, 2-ag) / faah / magl — cb1 is the most enriched gpcr in hd-vulnerable striatal medium spiny neurons and is depleted proportionally to disease severity h093">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3249,7 +3255,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62" data-search="sigma-2 receptor (tmem97) antagonists (fa10 / cm398 / sn79 / siramesine) sigma-2 receptor (tmem97) — er-resident chaperone / cholesterol sensor — s2r antagonism reduces mhtt toxicity and synergizes with sigma-1 agonism (pridopidine) h091">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3273,7 +3279,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="m6a rna modification enhancers (fto/alkbh5 inhibitors — fb23-2, iox3) m6a (n6-methyladenosine) rna modification / fto demethylase / alkbh5 / nuclear htt mrna retention h082">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3297,7 +3303,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="cdk8/cycc (mediator kinase module) inhibitors (bi-1347 / cortistatin a / sel120-34a) cdk8/19–cycc module of mediator coactivator complex / super-enhancer-driven transcription at hd neuron identity genes h081">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3321,7 +3327,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="zdhhc17 (hip14) activators / neuronal palmitoylation restorers zdhhc17 / hip14 protein s-acyltransferase / huntingtin palmitoylation / neuronal substrate palmitoylome (snap25, psd-95, syt1) h077">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3345,7 +3351,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="glymphatic clearance enhancers (melatonin / acetazolamide / aqp4 modulators) aqp4 water channels / perivascular glymphatic-csf waste clearance / mhtt brain accumulation h068">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3369,7 +3375,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="62" data-search="memantine / amantadine (nmda receptor antagonists) nmda glutamate receptors / postsynaptic excitotoxicity → striatal msn survival h065">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3393,7 +3399,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62" data-search="mdm2 inhibitors (nutlin-3a / idasanutlin / navtemadlin) mdm2-p53 axis — transcriptional upregulation of cdkn1a/p21 for msn neuroprotection h059">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3417,7 +3423,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62" data-search="cgas-sting pathway inhibitors (h-151, amlexanox, iacs-8779) cgas (cyclic gmp-amp synthase) / sting (stimulator of interferon genes) / innate immune mtdna-sensing axis in hd neurons h049">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3441,7 +3447,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="62" data-search="mpc inhibitors (mitoglitazone / uk-5099 / msdc-0602k) mitochondrial pyruvate carrier (mpc1/mpc2) / integrated stress response (isr) / eif2α-eif2b axis h047">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3465,7 +3471,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="terminated" data-score="62">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="terminated" data-score="62" data-search="rg6496 (roche/hoffmann-la roche hd candidate) undisclosed target — second independent hd molecular program from roche (distinct from tominersen rg6042 and spk-10001 spark aav) h040">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">62</div>
@@ -3489,7 +3495,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="61">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="61" data-search="hrn001 (harness therapeutics) — antisense oligonucleotide (aso) built on the proprietary misba (microrna site-blocking aso) platform, designed to drive controlled upregulation of fan1; first-in-class program with a clinical advisory board formed february 2026 ahead of planned first-in-human studies in 2027 fan1 (fancd2/fanci-associated nuclease 1) nuclease — the same genetically validated protective-arm modifier already tracked conceptually in h062, but here instantiated as a specific, named, platform-based clinical-stage aso rather than a generic &#x27;small-molecule stabilizer&#x27; hypothesis h177">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">61</div>
@@ -3513,7 +3519,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="61">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="61" data-search="pexidartinib / plx3397 (turalio, fda-approved tgct 2019, ic50 csf1r 13 nm, oral bbb-penetrant kp,uu ~0.4, yang 2021 r6/2 hd mice: survival +18 days, aggregate burden -34%) / plx5622 (research compound ic50 csf1r 0.016 nm, 290x selective over kit, bhagat 2021 r6/2: tnf-α -68%, il-1β -54%, striatal volume +22%, darpp-32+ neurons +28%) / plx73086 (2nd-gen, ic50 0.4 nm, &gt;500x over kit, pre-clinical) / emactuzumab rg7155 (roche anti-csf1r mab, phase 1/2 solid tumors, limited cns penetration) csf1r (fms / cd115) — receptor tyrosine kinase for csf1 and il-34, the two cytokines driving microglial survival, proliferation, and activation; partial csf1r inhibition depletes the chronically activated pro-inflammatory hd microglial pool while sparing homeostatic microglia h143">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">61</div>
@@ -3537,7 +3543,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="61">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="61" data-search="wash complex activators / retromer pharmacological stabilizers (vps35-vps29 chaperones) / arp2/3 npf upregulators wash complex (washc1-5 / fam21 / strumpellin / kiaa1033) / arp2/3 complex (arpc1-5, arp2/3) — actin-nucleation-driven endosomal microautophagy (e-mi) at late endosomes/multivesicular bodies (mvbs) in hd striatal neurons h099">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">61</div>
@@ -3561,7 +3567,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60" data-search="smer28 / nms-873 / dbeq (vcp/p97 aaa+ atpase modulators); ufd1-npl4 peptide disruptors; cb-5083 (selective p97 inhibitor) vcp/p97 (valosin-containing protein) aaa+ atpase — central hub for ubiquitinated protein extraction and aggregate clearance in hd neurons h163">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">60</div>
@@ -3585,7 +3591,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60" data-search="sag 1.3 (smoothened agonist 1.3) / purmorphamine / 20(s)-hydroxycholesterol (20(s)-ohc) / gsa-10 — sonic hedgehog pathway smo agonists sonic hedgehog (shh) → smoothened (smo) → sufu inactivation → gli1/gli2 nuclear translocation → darpp-32 / bdnf / neuroprotective msn gene program in hd striatum h157">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">60</div>
@@ -3609,7 +3615,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60" data-search="leflunomide (arava, sanofi, fda-approved ra) / teriflunomide (aubagio, sanofi, fda-approved ms, cns-penetrant active metabolite, kp,uu brain 0.35, 14 mg/day oral) / mim1 / mim2 hr1 peptide mimetics (bhatt/dorn lab stanford, 33-aa cell-penetrating mfn-activating peptides, aav9-deliverable) / resveratrol (sirt1 activator → pgc-1α deacetylation → mfn2 transcriptional upregulation, 100 mg/kg rescued r6/2 mice kumar 2013) mfn1 / mfn2 (mitofusin 1 and 2) — outer mitochondrial membrane gtpases mediating omm fusion; upregulating or directly activating mfn1/mfn2 restores the fusion arm of the fission/fusion balance disrupted by mhtt; complementary to h108 (drp1 fission inhibition) and orthogonal to all other current hypotheses h137">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">60</div>
@@ -3633,7 +3639,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="60" data-search="aav9-usp28 gene augmentation / usp28 mrna-lnp / small-molecule usp28 transcriptional upregulators — dub28 restoration therapy usp28 (ubiquitin-specific protease 28) — deubiquitinase maintaining ubiquitin homeostasis and ubiquitin-dependent proteostasis; expression markedly reduced in r6/2 hd mouse striatum and sthdh striatal cells; 53bp1-usp28 dna-checkpoint axis; c-myc / n-myc / mdm2 stabilization substrates h109">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">60</div>
@@ -3657,7 +3663,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="59">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="59" data-search="pan-htt-targeting crispr nuclease (gaj lab, uiuc / hayden lab collaboration) — aav-delivered sacas9 or spcas9-ng programmed against htt exon 1, producing frameshift indels that knock down both the mutant and wild-type htt allele (non-allele-selective, permanent genomic editing) htt exon 1 (both alleles) — total htt knockout via nhej-mediated frameshift indels, the crispr-nuclease analog of non-allele-selective asos like tominersen (h032), but at the permanent dna level rather than transient mrna lowering h178">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">59</div>
@@ -3681,7 +3687,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="59">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="59" data-search="batyl alcohol (1-o-octadecyl-sn-glycerol; plasmalogen precursor; bypasses agps; studied in alzheimer and pd models) / plasmalogen-ee (exogenous plasmenyl-phosphatidylethanolamine supplement; doheny eye institute; early alzheimer phase 1) / fenofibrate (ppar-α agonist; upregulates agps, gnpat, and pex gene peroxisomal biogenesis; approved lipid-lowering drug; cns-penetrant at high dose) plasmalogen biosynthesis pathway (agps / gnpat / pex enzymes) — peroxisomal synthesis of plasmenyl-phosphatidylethanolamine (plset, vinyl-ether linked gpl) in oligodendrocytes → myelin glycerophospholipid composition and wm tract integrity in hd h171">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">59</div>
@@ -3705,7 +3711,7 @@
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="59">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="59" data-search="abe8e / abe8.20 (adenine base editors, david liu lab/broad institute; delivered via aav9-php.eb or lnp-mrna; base editing without double-strand dna breaks; ind-stage tools adapted from prime editing platform; first in-vivo hd application pmid 42527584, 2026) htt exon 1 / cag repeat region — adenine base editing (a→g) to: (1) convert pathogenic cag repeats to caa (synonymous, reduces ran translation and rna toxicity), (2) install in-frame stop codons upstream of the polyq repeat for selective mhtt protein truncation, or (3) disrupt allele-specific snp (rs362307 / rs362331) to achieve phased allele selectivity without htt knockout h162">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">59</div>
@@ -3731,7 +3737,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="59">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="59" data-search="cholinergic modulators for hd cognitive decline (donepezil / galantamine / rivastigmine) striatal cholinergic interneurons (chat+ tans) / acetylcholinesterase / nicotinic and muscarinic acetylcholine receptors h042">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">59</div>
@@ -3755,7 +3761,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58" data-search="aav9-scn4b gene augmentation / scn4b (nav channel beta-4 subunit) mrna-lnp restoration therapy — striatal-targeted overexpression of the downregulated sodium channel auxiliary subunit scn4b / navβ4 (voltage-gated sodium channel regulatory beta-4 subunit) — markedly and consistently downregulated in hd mouse striatum (presymptomatic onset) and in human hd patient striatal tissue; modulates action-potential initiation, dendritic spine density, and medium spiny neuron excitability h180">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">58</div>
@@ -3779,7 +3785,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58" data-search="moxonidine / rilmenidine (fda/ema-approved i1-imidazoline receptor agonist antihypertensives, physiotens/tenaxum — repurposing candidates) / agmatine (endogenous i1/i2 ligand, otc dietary supplement) — imidazoline receptor (ir) activators imidazoline receptors i1 (iras/nischarin-associated, ventrolateral medulla + broader cns distribution) and i2 (allosteric binding site on monoamine oxidase-b, mao-b) — a non-adrenergic receptor system pharmacologically distinct from the α2-adrenergic sites that older agents like clonidine also engage; i2 activation lowers mao-b activity, improving electron transport chain efficiency and reducing mitochondrial ros output; i1 activation modulates neuronal excitability, apoptotic signaling, and neuroinflammation independent of the drugs&#x27; blood-pressure-lowering action h176">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">58</div>
@@ -3803,7 +3809,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58" data-search="spi-24 / spi-77 (weizmann institute of science / bar-ilan university; novel small-molecule spt5-pol ii transcription elongation complex inhibitors; first-in-class; oral bioavailable; brain-penetrant; discovered 2024 via allele-selective transcription screen) spt5 (dsif complex) / rna polymerase ii elongation pause release at htt cag repeat → allele-selective mhtt transcription suppression without affecting wt htt allele h161">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">58</div>
@@ -3827,7 +3833,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="58" data-search="faricimab (vabysmo, roche/genentech, fda-approved bispecific anti-vegfa x anti-ang2 mab, approved wet amd 2022 / dme 2022; intravitreal -&gt; intrathecal/i.c.v. cns reformulation for hd) / comp-ang1 (cartilage oligomeric matrix protein-ang1, engineered trimeric ang1 variant, kim 2002 nat biotechnol, 40-fold higher tie2-activating potency vs native ang1, improved stability) / akb-9778 (ve-ptp / ptprb phosphatase inhibitor, aerpio pharmaceuticals, phase 2 diabetic retinopathy nct02050828, prevents tie2 dephosphorylation -&gt; net tie2 super-activation, sc dosing) / vasculotide (hexameric ang1-mimetic peptide, tie2 agonist, phase 1 ards, sc dosing) ang1-tie2 (angiopoietin-1 / tek) pericyte-bbb maintenance axis -- selectively depleted matrix-type pericytes (m-peri, pdgfrb+/col6a1+) in hd brain identified by comparative neurovascular snrna-seq (preprint 10.64898/2026.07.01.735865, july 2026); ang1 (angpt1) secreted by pericytes activates tie2 on adjacent endothelium -&gt; pi3k/akt -&gt; tight junction stabilization and pericyte-endothelial cross-talk; ang2 (angpt2) competitively blocks ang1/tie2 and is elevated in hd neurovascular tissue; net tie2 quenching -&gt; bbb hyperpermeability -&gt; peripheral immune cell infiltration -&gt; neuroinflammation amplification -&gt; mhtt-dependent striatal msn death h139">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">58</div>
@@ -3851,7 +3857,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="57">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical" data-score="57" data-search="ig-hd01 (incisive genetics) — pre-formed crispr ribonucleoprotein (rnp) complex delivered via a proprietary lipid nanoparticle (lnp) platform, developed with dr. blair leavitt; allele-selective, non-viral genome editing mutant htt allele (snp-marked expanded-repeat copy) — same allele-selective excision concept as h086 approach 1, but delivered as a transient lnp-packaged rnp complex instead of aav h179">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">57</div>
@@ -3875,7 +3881,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="57">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="57" data-search="tmp195 (broad institute/lobera 2013, ic50 hdac4 ~75 nm / hdac5 ~73 nm / hdac7 ~63 nm / hdac9 ~56 nm; first-in-class selective class iia hdac inhibitor; oral; cns-penetrant kp ~0.4 in mouse; commercially available from cayman/selleckchem) / lmk-235 (selleckchem/academic, ic50 hdac4 ~4 nm / hdac5 ~12 nm, &gt;100x selectivity over class i hdacs, hdac4/5-biased class iia inhibitor) / tasquinimod (abr-215050, active biotech/sobi, oral clinical-stage; binds hdac4 s1 site; phase 3 safety data in mcrpc, nct01234311) hdac4 (class iia histone deacetylase) nuclear/cytoplasmic shuttling axis — camk2a → hdac4 phospho-ser246/ser467 → 14-3-3 binding → cytoplasmic retention (healthy state); in hd msns mhtt disrupts camk2a activity → hdac4 dephosphorylated → nuclear accumulation → mef2a/c/d co-repressor → silencing of bdnf, penk, drd1, drd2, and 300+ msn-enriched genes h155">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">57</div>
@@ -3899,7 +3905,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="56">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="56" data-search="chondroitinase abc (chabc) / adamts4-adamts5 activators / anti-cspg antibodies (7d4, cs-56) perineuronal nets (pnns) — chondroitin sulfate proteoglycan (cspg) lattices (aggrecan, brevican, neurocan, versican + hyaluronan + tenascin-r + link proteins) enwrapping hd-vulnerable striatal and cortical neurons; extracellular mhtt–ecm interaction axis h101">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">56</div>
@@ -3923,7 +3929,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="55">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="55" data-search="branaplam / lmi070 / nvs-sm2 (novartis; small-molecule rna splicing modifier; mw 401 da; logp 2.5; oral, ~45 mg/week sma dose; brain-penetrant kp ~0.35 predicted in hd dosing range; first-in-class u1 snrnp-binding htt splice modulator) htt pre-mrna splicing / u1 snrnp / pseudo-exon 50 inclusion → nonsense-mediated decay (nmd) → mhtt lowering h160">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">55</div>
@@ -3947,7 +3953,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="55">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="in_trials" data-score="55" data-search="thiamine (vitamin b1) + biotin (vitamin b7) — high-dose metabolic cofactor rescue pyruvate dehydrogenase complex (pdhc) / α-ketoglutarate dehydrogenase (α-kgdh) / tca cycle cofactor deficiency in hd striatum h054">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">55</div>
@@ -3971,7 +3977,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="55">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="55" data-search="lithium tdp-43 / gsk-3β h002">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">55</div>
@@ -3991,7 +3997,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="54">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="54" data-search="cep-1347 (kt7515, cephalon; mlk1 ic50 ~10 nm / mlk2 ic50 ~5 nm / mlk3 ic50 ~3 nm; mw 500 da, oral ba ~30%, brain kp ~0.8, cns-penetrant; phase 3 pd precept nct00040404 — primary endpoint failed, but well-tolerated n=806, 2-year safety established) / cep-11004 (advanced analog, mlk1/2/3 inhibitor, improved selectivity vs cep-1347, rodent oral pk) / urmc-099 (university of rochester, mlk3-selective, ic50 mlk3 ~14 nm, oral, brain-penetrant, neuroinflammation model data) mlk3 (map3k11 / mixed lineage kinase 3) / mlk1 (map3k9) / mlk2 (map3k10) — stress-activated map3k family upstream of mkk4/mkk7 → jnk3 (neuron-specific) and mkk3/mkk6 → p38 → mapkapk2 neuroapoptotic cascade in hd striatal msns h154">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">54</div>
@@ -4015,7 +4021,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="48">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="48" data-search="fludarabine (2-fluoro-ara-amp, fda-approved chemotherapeutic, direct stat1 inhibitor at sub-cytotoxic concentrations, frank et al. 1999 nat med) / nifuroxazide (fda/ema-approved antidiarrheal, dual stat1/stat3 inhibitor, nelson et al. 2008 mol cancer ther) — repurposed upstream stat1 inhibitors, pending a direct pharmacological tool for isg15 conjugation (isgylation) itself, which remains undrugged c9orf72 → stat1 (signal transducer and activator of transcription 1) → isg15 (interferon-stimulated gene 15, ubiquitin-like modifier) axis — wild-type c9orf72 (not the repeat-expanded, loss-of-function form implicated in als/ftd) drives stat1-dependent transcription of isg15, promoting isgylation (covalent isg15 conjugation) of ubiquitin-proteasome system components and impairing 26s proteasome-mediated clearance of misfolded mutant huntingtin (mhtt) in hd h174">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">48</div>
@@ -4039,7 +4045,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="known_tested" data-score="45">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="known_tested" data-score="45" data-search="riluzole glutamate excitotoxicity h005">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">45</div>
@@ -4060,7 +4066,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0" data-search="anle138b (3-(1,3-benzodioxol-5-yl)-5-(3-bromophenyl)-1h-pyrazole, dzne/mpi-bpc munich, phase 1 pd nct03538249 completed, phase 2a ongoing) / squalamine (aminosterol, phase 2 pd safety) / lb1 (chinese phase 1 pd completed) mhtt soluble oligomers / intracytoplasmic polyq aggregate seeds — direct small-molecule oligomer inhibitor intercalating into beta-sheet oligomeric assemblies; pmid 42362792 (2025): anle138b ameliorates mhtt pathology in r6/2 mice and hd cell models; mechanistically orthogonal to all existing h001-h145 entries (no direct intracellular mhtt oligomer inhibitor previously tracked) h146">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4080,7 +4086,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0" data-search="gsk2606414 (glaxosmithkline, ic50 perk 0.4 nm, oral, bbb-penetrant brain kp ~0.7, effective in prion disease mice: moreno 2013 sci transl med) / gsk2656157 (clinical-stage perk inhibitor analog, ic50 0.9 nm, improved metabolic stability, pancreatic cancer phase 0) / amg-44 (amgen triazolo-pyrimidine, phase 1 pain nct02983916 completed, ic50 ~6 nm, oral ba demonstrated) perk (eif2ak3 / pkr-like er kinase) — er-transmembrane ser/thr kinase that phosphorylates eif2alpha-ser51 during unfolded protein response, driving the isr translational shutdown that depletes darpp-32, glur1, and psd-95 in hd striatum; upstream activator of atf4-chop/ddit3 pro-apoptotic axis in msns h147">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4100,7 +4106,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0" data-search="necrostatin-1s / nec-1s (n-acetyl 7-cl-o-bn-necrostatin-1, ic50 ripk1 4 nm, improved metabolic stability vs nec-1, brain kp ~0.6, widely used in hd 3-np and r6/2 models) / gsk2982772 (glaxosmithkline, ic50 ripk1 0.9 nm, highly selective &gt;10,000x over 400 kinases, oral ba confirmed, phase 2 psoriasis/ra/uc nct02858492) / dnl788 / dnl747 (denali therapeutics, brain-penetrant ripk1 inhibitors, ic50 ripk1 ~0.6 nm, &gt;500x over ripk2, cns-designed, dnl788 phase 2 als nct05237713) / ripa-56 (ripk1 inhibitor, ic50 21 nm, rodent brain-penetrant, published in hd 3-np model data iannielli 2018) ripk1 (receptor-interacting protein kinase 1) — master regulator of the necroptosis cascade; when activated by tnfα-tradd-ripk1 complex in the context of mhtt-impaired caspase function, ripk1 kinase activity nucleates the ripk1-ripk3 necrosome, which phosphorylates mlkl to form plasma membrane pores leading to caspase-independent, immunogenic msn death h148">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4120,7 +4126,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0" data-search="ambroxol (mucosolvan/solvin, fda-approved mucolytic, gcase pharmacological chaperone, oral 135-420 mg/day, bbb-penetrant kp ~0.8, raises cns gcase 2-3x, phase 2 pd-gba nct02914366 completed n=17, cognitive benefit p&lt;0.05) / venglustat (genzyme/sanofi gcs inhibitor, oral, bbb-penetrant kp,uu ~0.6, phase 2/3 pd nct02906020 / gd3 nct02843386) / pbft02 (passage bio, aav1-gba1 intrathecal gene therapy, phase 1/2 gd3 nct04411654, ind filed hd 2025) gba1 (acid beta-glucocerebrosidase / gcase) — lysosomal enzyme whose activity is 30-50% reduced in hd caudate post-mortem; gcase deficiency impairs glucosylceramide hydrolysis at the lysosomal membrane, reducing mhtt autophagic flux through the ceramide-mtorc1-tfeb axis and permitting mhtt aggregate accumulation; also drives neuroinflammatory sphingolipid imbalance via ceramide → s1p axis h149">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4140,7 +4146,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0" data-search="truli (talpaz/camargo lab, harvard/mgh, lats1/2 kinase inhibitor, ic50 lats1 ~0.7 nm, lats2 ~1.1 nm, &gt;100x selectivity over related ndr1/2 kinases, small-molecule atp-competitive, mw 448 da, logp 3.1, cardiac regeneration published talpaz 2022) / bi-4800 (boehringer ingelheim, lats1/2 inhibitor, ic50 ~5 nm, disclosed in mechanobiology studies 2023, oral rodent pk established, brain kp ~0.45) / dasatinib (bms-354825, sprycel, fda-approved bcr-abl/src tki, oral, cns-penetrant kp ~0.7 established in cns blast crisis, potently inhibits lats1 ic50 ~10 nm in kinome profiling; approved dose 100 mg/day oral in cml) lats1/lats2 (large tumor suppressor kinase 1/2) — the core kinases of the hippo tumor suppressor pathway that phosphorylate and inactivate yap1 (yes-associated protein 1, wwtr1 for taz) at ser127, causing 14-3-3 cytoplasmic sequestration and proteasomal degradation; in hd, mhtt disrupts f-actin/rhoa-mdia cytoskeletal organization which normally suppresses mst1/2-lats1/2 activity, resulting in pathologically hyperactive lats1/2 → cytoplasmic yap1 sequestration → loss of tead-mediated neuroprotective transcription in msns h152">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4160,7 +4166,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="0" data-search="glyn122 (galyan, ewald, jalencas et al., eth zurich / universitat pompeu fabra barcelona, 2022; identified by novel in-silico fragment scanning across the mhtt polyq surface; small molecule, mw ~380 da estimated, drug-like, cns-active in r6/2 mice; no clinical trials yet) — first-in-class direct mhtt polyq surface-binding small molecule that reduces mhtt and induces neuronal autophagy mhtt polyq domain surface binding site / autophagy-lysosomal pathway — glyn122 directly binds a predicted allosteric surface epitope on the mutant huntingtin polyq expansion identified by fragment-based virtual screening; binding leads to mhtt protein level reduction and upregulation of autophagy genes in neurons; mechanistically distinct from all existing mhtt-lowering (h014/h032/h056/h084/h087), aggregation inhibition (h009/h080/h146), and upstream autophagy induction (h002/h003/h053/h061/h099/h150/h151) strategies h153">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4180,7 +4186,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical_hypothesis" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical_hypothesis" data-score="0" data-search="tolebrutinib (sar442168, sanofi, ic50 btk ~0.3 nm, csf penetration ic90 exceeded, ema approved ppms 2025) / fenebrutinib (gdc-0853, genentech/roche, ic50 btk ~1.3 nm, oral, bbb-penetrant kp ~0.6, phase 3 ms fenhance1/2) / ibrutinib (imbruvica, abbvie/j&amp;j, first-gen fda-approved btk inhibitor, ic50 btk ~0.5 nm, irreversible covalent c481 binding, oral, cns kp ~0.5-0.7 in cns lymphoma cases) / evobrutinib (m2951, merck kgaa, covalent btk inhibitor, ic50 btk ~8 nm, phase 2/3 ms) btk (bruton&#x27;s tyrosine kinase, btk gene) expressed on cns-resident microglia — tlr4 → myd88 → btk → nf-κb neuroinflammatory cascade; fcγriii → syk-btk → pi3k → pkc → nf-κb microglial pro-inflammatory cytokine release (tnf-α, il-1β, il-6, ccl2); btk also acts downstream of c1q receptor and complement opsonization to drive mhtt-damaged msn phagocytosis / engulfment beyond synaptic pruning h166">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4204,7 +4210,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical_IND_track" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical_IND_track" data-score="0" data-search="lts-201 (latus bio, aav.db3.mimsh3) — aav gene therapy encoding engineered microrna (amirna) to knockdown msh3 (muts homolog 3, dna mismatch repair enzyme); delivered via novel proprietary aav-db3 capsid variant (deep brain administration); single-administration, durable; ind submission q3 2026; $97m series a (may 2026); asgct 2026 presentation msh3 (muts homolog 3, gene 6q25.3) — key component of mutsβ dna mismatch repair complex (msh2-msh3 heterodimer); drives somatic cag repeat instability in hd striatum; gwas-confirmed hd modifier locus (gem-hd 2015/2019/2023; variant rs557874816 in msh3 associated with delayed hd onset by ~6 years); msh3 knockdown reduces cag repeat expansion in medium spiny neurons (msns) — the most vulnerable hd-affected cell type h167">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4228,7 +4234,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="phase3_registrational" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="phase3_registrational" data-score="0" data-search="som3355 / bevantolol (som innovation biotech / som biotech, barcelona; ai-discovered repositioned compound; oral 600 mg daily; small molecule mw ~365 da; cns-permeant; first-in-class triple-mechanism monoamine modulator for hd; phase 3 somct03 starting q4 2026; ema orphan drug designation 2025; fda end-of-phase 2 meeting cleared q4 2025) vmat2 (slc18a2, vesicular monoamine transporter 2; ic50 dopamine uptake 98 nm, comparable to tetrabenazine 75 nm) + vmat1 (slc18a1, ic50 serotonin uptake 44 nm; minimal vmat1 activity with tetrabenazine/metabolites — som3355 unique) + β1-adrenergic receptor (adrb1; selective β1-antagonist) — triple-mechanism monoamine modulation across dopaminergic + serotonergic + adrenergic circuits implicated in hd motor and neuropsychiatric symptoms h168">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4252,7 +4258,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
 
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical_hypothesis" data-score="0">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="preclinical_hypothesis" data-score="0" data-search="miglustat (zavesca, n-butyl-deoxynojirimycin, sanofi genzyme/actelion; oral 100 mg tid; cns-penetrant; fda-approved gaucher type 1; ema-approved gaucher type 1 and niemann-pick type c neurological symptoms) / eliglustat (cerdelga, sanofi genzyme; oral fda/ema-approved gaucher type 1; minimal cns penetration — second-line for hd wm application) glucosylceramide synthase (gcs / ugcg gene) — rate-limiting enzyme catalyzing udp-glucose + ceramide → glucosylceramide (glucer) in oligodendrocyte endoplasmic reticulum — myelin sphingolipid biosynthesis flux in hd white matter tracts (internal capsule, corpus callosum, dorsomedial prefrontal cortex wm) h169">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">0</div>
@@ -4276,6 +4282,7 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
       </div>
     </div>
   </div>
+  <p id="hyp-empty" class="hidden text-center text-stone-400 text-sm py-12">No hypotheses match your search.</p>
 
   <!-- Disclaimer -->
   <section class="border-t border-stone-200 pt-8 mt-12">
@@ -4285,20 +4292,36 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
 </main>
 
 <script>
-function filterStatus(status) {
+var hypCurrentStatus = 'all';
+var hypSearchQuery = '';
+
+function applyHypFilters() {
+  var visibleCount = 0;
   document.querySelectorAll('.hyp-card').forEach(card => {
-    if (status === 'all' || card.dataset.status === status) {
-      card.style.display = '';
-    } else {
-      card.style.display = 'none';
-    }
+    const matchesStatus = hypCurrentStatus === 'all' || card.dataset.status === hypCurrentStatus;
+    const matchesSearch = hypSearchQuery === '' || (card.dataset.search || '').includes(hypSearchQuery);
+    const visible = matchesStatus && matchesSearch;
+    card.style.display = visible ? '' : 'none';
+    if (visible) visibleCount++;
   });
+  const empty = document.getElementById('hyp-empty');
+  if (empty) empty.classList.toggle('hidden', visibleCount !== 0);
+}
+
+function filterStatus(status) {
+  hypCurrentStatus = status;
   document.querySelectorAll('.stage-btn').forEach(btn => {
     const isActive = btn.dataset.status === status;
     btn.className = isActive
       ? 'stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white'
       : 'stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200';
   });
+  applyHypFilters();
+}
+
+function filterSearch(value) {
+  hypSearchQuery = (value || '').toLowerCase().trim();
+  applyHypFilters();
 }
 
 // Clinical reality check, load real trial validation and render the banner.

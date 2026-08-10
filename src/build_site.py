@@ -281,6 +281,7 @@ def build_hypotheses_page_cards(hypotheses):
         target = text(h.get("target", ""))
         rationale = text((h.get("rationale") or "")[:320])
         hid = text(h.get("id", ""))
+        search_blob = text(f"{h.get('drug', '')} {h.get('target', '')} {h.get('id', '')}".lower())
 
         chips = []
         for item in (h.get("evidence_for") or [])[:3]:
@@ -290,7 +291,7 @@ def build_hypotheses_page_cards(hypotheses):
         chips_html = "\n            ".join(chips)
 
         cards.append(f'''
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="{text(status_key)}" data-score="{score}">
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="{text(status_key)}" data-score="{score}" data-search="{search_blob}">
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold {score_text_color}">{score}</div>
@@ -403,6 +404,12 @@ def build_hypotheses_page(hypotheses):
     <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">&lt;70 Early exploration</span></div>
   </div>
 
+  <!-- Search box -->
+  <div class="relative mb-6 max-w-md">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-lg">search</span>
+    <input type="text" id="hyp-search" oninput="filterSearch(this.value)" placeholder="Search by drug, target, or gene..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-stone-200 bg-white text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400" autocomplete="off"/>
+  </div>
+
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
     {filters_html}
@@ -412,6 +419,7 @@ def build_hypotheses_page(hypotheses):
   <div class="space-y-4" id="hypotheses-list">
 {cards_html}
   </div>
+  <p id="hyp-empty" class="hidden text-center text-stone-400 text-sm py-12">No hypotheses match your search.</p>
 
   <!-- Disclaimer -->
   <section class="border-t border-stone-200 pt-8 mt-12">
@@ -421,20 +429,36 @@ def build_hypotheses_page(hypotheses):
 </main>
 
 <script>
-function filterStatus(status) {{
+var hypCurrentStatus = 'all';
+var hypSearchQuery = '';
+
+function applyHypFilters() {{
+  var visibleCount = 0;
   document.querySelectorAll('.hyp-card').forEach(card => {{
-    if (status === 'all' || card.dataset.status === status) {{
-      card.style.display = '';
-    }} else {{
-      card.style.display = 'none';
-    }}
+    const matchesStatus = hypCurrentStatus === 'all' || card.dataset.status === hypCurrentStatus;
+    const matchesSearch = hypSearchQuery === '' || (card.dataset.search || '').includes(hypSearchQuery);
+    const visible = matchesStatus && matchesSearch;
+    card.style.display = visible ? '' : 'none';
+    if (visible) visibleCount++;
   }});
+  const empty = document.getElementById('hyp-empty');
+  if (empty) empty.classList.toggle('hidden', visibleCount !== 0);
+}}
+
+function filterStatus(status) {{
+  hypCurrentStatus = status;
   document.querySelectorAll('.stage-btn').forEach(btn => {{
     const isActive = btn.dataset.status === status;
     btn.className = isActive
       ? 'stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white'
       : 'stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200';
   }});
+  applyHypFilters();
+}}
+
+function filterSearch(value) {{
+  hypSearchQuery = (value || '').toLowerCase().trim();
+  applyHypFilters();
 }}
 
 // Clinical reality check, load real trial validation and render the banner.
