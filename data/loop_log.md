@@ -5479,3 +5479,38 @@ With the tracker now at 177 hypotheses, `hypotheses.html` only offered status-ta
 - Total hypotheses: 177 (h001–h180, with gaps, unchanged this run)
 - Experiments: 114 (with gaps, unchanged this run)
 - PR #192 updated with this run's changes (`a9288db`)
+
+---
+
+## Run #138 — 2026-08-10
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch; `origin/main` had advanced 2 commits (daily data refreshes) since the branch's last sync, so merged `origin/main` into the branch rather than rebasing 23 commits one-by-one. Only two conflicts surfaced, both in auto-generated files: `data/data.json` (just the `last_updated` timestamp — took `origin/main`'s fresher value) and `index.html` (fully regenerated afterward via `build_site.py`, so either side was fine to take as a placeholder).
+
+### Data refresh
+`data/data.json` `last_updated` was same-day fresh (well under the 6h threshold), so no `data_fetcher.py` run was needed this loop.
+
+### Signal found (option a — new drug candidate/target)
+Scanned all 178 tracked hypotheses (h001–h181 at time of check, h001-h180 before this run) for drug/target/mechanism coverage, then used `WebSearch` for recent HD therapeutic signals. Checked the REGEN4HD/hNSC-01 first-in-human stem cell trial (UC Irvine, dosed July 2026) but confirmed it's an update to the already-tracked h071, not a new candidate. Found a February 2026 *Scientific Reports* paper ("In silico discovery of natural compound-derived multi-target inhibitor for Huntington's disease therapy," doi:10.1038/s41598-026-38430-w): a virtual screen of 695,000+ natural product derivatives, refined by induced-fit docking and ADMET profiling, identified **DTB-acid** as showing stable predicted binding to three HD-relevant targets simultaneously — KMO, Caspase-6, and GSK-3β (GSK-3β the most thermodynamically stable of the three).
+
+Checked for duplication: KMO is already tracked via h038 (KMO/IDO1 inhibitors) and GSK-3β via h127 (GSK3β inhibitors), but Caspase-6 — the protease that cleaves full-length mHTT at D586 to generate the toxic N-terminal fragment implicated in striatal neurodegeneration — appears only as incidental pathway context in h114 and h172, never as a direct drug target in any tracked hypothesis. Verified `DTB-acid`, `DTB acid`, and `caspase-6` (as a primary target) return no prior matching hypothesis across h001–h180 before adding.
+
+### What was done
+- Added **h181** (DTB-acid multi-target inhibitor) to `data/hypotheses_tracker.json` [score: 47, status: `exploring`, 5 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 177 to 178
+- Added `src/run_experiment_115_dtb_acid_multitarget.py` (follows the `run_experiment_114_scn4b_sodium_channel_restoration.py` pattern) — 3 strategies scored: DTB-acid itself (best on novelty, lowest on evidence/feasibility given purely in silico status), KMO inhibition (h038) as a single-target comparator (46/100, best overall), and GSK-3β inhibition (h127) as a second single-target comparator. Ran it to generate `data/experiment_115_dtb_acid_multitarget_report.md` and `_results.json`
+- Wired an `EXP-115` card into `src/build_site.py`, regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (178 total hypotheses)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff --stat -- data/data.json data/preprints.json` confirmed empty (no accidental overwrite from the earlier merge)
+- No new `origin/main` commits appeared before push (confirmed via `git merge-base --is-ancestor`), so pushed directly after the earlier merge without an additional rebase
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h038 (KMO/IDO1 inhibitors): addresses only the kynurenine pathway neurotoxicity arm, not proteolytic mHTT fragmentation or phosphorylation/autophagy
+- h127 (GSK3β inhibitors): addresses only HTT/tau phosphorylation and autophagy impairment, not the kynurenine or proteolytic-fragment arms
+- h181 (DTB-acid): the first tracked entry to directly target Caspase-6-mediated mHTT proteolysis, and the first to combine all three mechanisms (KMO + Caspase-6 + GSK-3β) in a single molecule — a genuinely different polypharmacology strategy from either single-target comparator, though purely computational (no wet-lab validation) so far
+
+### Counts
+- Total hypotheses: 178 (h001–h181, with gaps)
+- Experiments: 115 (with gaps)
+- PR #192 updated with this run's changes (`c5d5e07`)
