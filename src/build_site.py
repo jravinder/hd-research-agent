@@ -816,6 +816,16 @@ def build_experiments_html():
             "fallback_title": "IG-HD01: skipping the virus with LNP-delivered CRISPR",
             "fallback_headline": "3 strategies scored. IG-HD01 (Incisive Genetics) pairs allele-selective CRISPR excision with a non-viral lipid nanoparticle delivery platform, backed by a Huntington Study Group collaboration and targeting a 2027 first-in-human trial. Preclinical only — no published efficacy data yet, so it scores below the peer-reviewed pan-HTT nuclease (h178) on evidence, even though its allele-selective, non-viral design is a genuine engineering advantage.",
         },
+        {
+            "id": "EXP-114",
+            "date_display": "Aug 10, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_114_scn4b_sodium_channel_restoration_report.md",
+            "page": "",
+            "override_title": "SCN4B: a sodium channel subunit that rescues HD deficits both ways",
+            "fallback_title": "SCN4B: a sodium channel subunit that rescues HD deficits both ways",
+            "fallback_headline": "3 strategies scored. Best: AAV9-SCN4B gene augmentation (53/100) — a fresh preprint shows Navβ4 loss alone phenocopies HD-like deficits in healthy mice, while restoring it in an HD mouse model rescues motor and cognitive phenotypes. Rare two-way causal evidence, but preclinical and single-preprint only — no small-molecule route exists yet.",
+        },
     ]
 
     cards = []
