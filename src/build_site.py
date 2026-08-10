@@ -860,6 +860,16 @@ def build_experiments_html():
             "fallback_title": "DTB-acid: one molecule, three HD targets — but only on a screen",
             "fallback_headline": "3 strategies scored. Best: KMO inhibition (46/100) beats the new multi-target compound — DTB-acid was docked against 695,000+ natural compounds to hit KMO, Caspase-6, and GSK-3β at once, the first candidate to target Caspase-6's role in cutting mHTT directly. Purely computational so far, with no wet-lab data yet.",
         },
+        {
+            "id": "EXP-116",
+            "date_display": "Aug 10, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_116_imidazoline_receptor_repurposing_report.md",
+            "page": "",
+            "override_title": "Blood pressure pills for HD? Imidazoline receptors, an untouched target",
+            "fallback_title": "Blood pressure pills for HD? Imidazoline receptors, an untouched target",
+            "fallback_headline": "3 strategies scored. Best: imidazoline receptor agonism (52/100) — moxonidine and rilmenidine, decades-old approved blood pressure drugs, attenuated motor and memory deficits in a preclinical HD model by engaging I1/I2 receptors, an entirely untracked receptor family that also lowers MAO-B-driven ROS production upstream. No HD-specific human trial yet, and the neuroprotective-vs-hypotensive dose window is uncharacterized.",
+        },
     ]
 
     cards = []
