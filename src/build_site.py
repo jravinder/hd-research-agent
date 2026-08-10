@@ -850,6 +850,16 @@ def build_experiments_html():
             "fallback_title": "SCN4B: a sodium channel subunit that rescues HD deficits both ways",
             "fallback_headline": "3 strategies scored. Best: AAV9-SCN4B gene augmentation (53/100) — a fresh preprint shows Navβ4 loss alone phenocopies HD-like deficits in healthy mice, while restoring it in an HD mouse model rescues motor and cognitive phenotypes. Rare two-way causal evidence, but preclinical and single-preprint only — no small-molecule route exists yet.",
         },
+        {
+            "id": "EXP-115",
+            "date_display": "Aug 10, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_115_dtb_acid_multitarget_report.md",
+            "page": "",
+            "override_title": "DTB-acid: one molecule, three HD targets — but only on a screen",
+            "fallback_title": "DTB-acid: one molecule, three HD targets — but only on a screen",
+            "fallback_headline": "3 strategies scored. Best: KMO inhibition (46/100) beats the new multi-target compound — DTB-acid was docked against 695,000+ natural compounds to hit KMO, Caspase-6, and GSK-3β at once, the first candidate to target Caspase-6's role in cutting mHTT directly. Purely computational so far, with no wet-lab data yet.",
+        },
     ]
 
     cards = []

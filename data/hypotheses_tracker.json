@@ -4879,22 +4879,51 @@
         "No clinical or IND-stage program currently exists for this target; purely preclinical academic finding at this stage"
       ],
       "source": "bioRxiv 2026.03.08.708251 (\"Scn4b Modulates Huntington's Disease Phenotype Severity in vivo\"; SCN4B/Navβ4; R6/2 and knock-in HD mouse models; human HD patient striatal tissue; 2026)"
+    },
+    {
+      "id": "h181",
+      "drug": "DTB-acid (natural-compound-derived multi-target small molecule, identified via 695,000+ compound virtual screen + induced-fit docking) — simultaneous inhibitor of KMO, Caspase-6, and GSK-3β",
+      "target": "Three-node combination: Kynurenine 3-Monooxygenase (KMO), Caspase-6 (mHTT proteolytic cleavage at D586), and Glycogen Synthase Kinase 3 Beta (GSK-3β) — the first tracked hypothesis engaging all three targets with a single molecule rather than a single-mechanism agent",
+      "rationale": "A February 2026 Scientific Reports paper (\"In silico discovery of natural compound-derived multi-target inhibitor for Huntington's disease therapy\", doi 10.1038/s41598-026-38430-w) screened over 695,000 natural product derivatives via molecular docking and virtual screening, then applied induced-fit docking (IFD) to top candidates and ADMET profiling. The lead compound, DTB-acid, showed stable binding across all three targets simultaneously, with GSK-3β offering the most thermodynamically stable interaction. The rationale for the multi-target design is that HD pathology is multifactorial — KMO drives the neurotoxic arm of the kynurenine pathway (already partially tracked via h038's KMO/IDO1 inhibitors), GSK-3β hyperactivity contributes to tau/HTT phosphorylation and impaired autophagy (already partially tracked via h127's GSK3β inhibitors), and Caspase-6 cleaves full-length mHTT at D586 to generate the toxic N-terminal fragment implicated in striatal neurodegeneration (mentioned only as pathway context in h114 and h172, never as a direct drug target). No tracked hypothesis before this one targets Caspase-6 directly as the primary mechanism, and none combines KMO, Caspase-6, and GSK-3β engagement in a single molecule — DTB-acid's differentiation is the multi-target polypharmacology itself, not any single node in isolation. Verified 'DTB-acid', 'DTB acid', and 'caspase-6' (as a primary/direct target rather than incidental pathway mention) return no prior matching hypothesis across h001-h180.",
+      "scores": [
+        47
+      ],
+      "dates": [
+        "2026-08-10"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Simultaneously engages three mechanistically distinct, independently HD-relevant pathways (kynurenine neurotoxicity, GSK-3β-driven phosphorylation/autophagy impairment, and caspase-6-mediated mHTT fragmentation) with one molecule — a polypharmacology approach suited to HD's multifactorial pathology",
+        "First tracked hypothesis to directly target Caspase-6, the protease responsible for generating the D586 N-terminal mHTT fragment implicated in striatal toxicity in prior transgenic mouse studies (caspase-6-resistant HTT knock-in mice are protected from neurodegeneration)",
+        "Rigorous computational funnel: virtual screening of 695,000+ natural product derivatives narrowed to top hits refined by induced-fit docking (accounts for target flexibility, more reliable than rigid docking) plus ADMET profiling for drug-likeness",
+        "GSK-3β shows the most thermodynamically stable predicted interaction of the three targets, consistent with GSK-3β's known druggability (multiple clinical-stage inhibitors exist for other indications, e.g. h127's tideglusib)",
+        "Natural-compound origin often correlates with more favorable safety/tolerability profiles than de novo synthetic leads, though this must still be established experimentally for DTB-acid specifically"
+      ],
+      "evidence_against": [
+        "Purely in silico (computational docking + ADMET prediction) — no in vitro binding assay, no cell-based HD model data, no in vivo efficacy or toxicology yet reported",
+        "Multi-target compounds carry compounded off-target and drug-drug-interaction risk relative to single-target agents, and simultaneous engagement of three targets makes dose-response and mechanism attribution harder to interpret in follow-up studies",
+        "No disclosed synthesis route, compound source, or commercial availability confirmed — unclear how readily DTB-acid itself (versus its natural-product analogues) can be sourced or manufactured for wet-lab validation",
+        "KMO and GSK-3β inhibition are already independently tracked (h038, h127) with more advanced single-target compounds in some cases; DTB-acid's incremental value rests on the polypharmacology thesis being real, which is unproven without head-to-head data against single-target comparators",
+        "Caspase-6 inhibition specifically has no clinical precedent in HD or any other indication — higher translational risk than the two already-druggable comparator targets"
+      ],
+      "source": "Scientific Reports, February 2026 (doi:10.1038/s41598-026-38430-w, \"In silico discovery of natural compound-derived multi-target inhibitor for Huntington's disease therapy\")",
+      "run": "loop_run_138"
     }
   ],
-  "last_run": "loop_run_136",
+  "last_run": "loop_run_138",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 177,
+    "total_hypotheses": 178,
     "last_updated": "2026-08-10T00:30:00.000000"
   },
   "meta": {
-    "total_count": 177,
+    "total_count": 178,
     "last_updated": "2026-08-10",
-    "total_hypotheses": 177,
-    "total": 177
+    "total_hypotheses": 178,
+    "total": 178
   },
-  "total": 177,
+  "total": 178,
   "last_updated": "2026-08-10T00:30:00.000000",
-  "total_count": 177,
-  "total_hypotheses": 177
+  "total_count": 178,
+  "total_hypotheses": 178
 }

@@ -1,0 +1,61 @@
+{
+  "experiment": 115,
+  "hypothesis": "h181",
+  "date": "2026-08-10T12:28:33.103381",
+  "target": "KMO, Caspase-6, GSK-3\u03b2 (single-molecule multi-target)",
+  "strategies": [
+    {
+      "id": "B",
+      "name": "KMO inhibition (h038, comparator -- kynurenine pathway single-target)",
+      "drug": "KMO/IDO1 inhibitors (e.g. Ro 61-8048, JM6-class)",
+      "rationale": "The already-tracked single-target comparator: inhibiting KMO alone to shift kynurenine pathway flux away from neurotoxic metabolites, without engaging Caspase-6 or GSK-3\u03b2.",
+      "mechanism": "KMO inhibition -> reduced 3-hydroxykynurenine and quinolinic acid production -> reduced oxidative stress and NMDA receptor-mediated excitotoxicity in striatal MSNs",
+      "evidence_score": 55,
+      "feasibility_score": 50,
+      "novelty_score": 25,
+      "scoring_notes": [
+        "+15: Single-target mechanism with clearer attribution and dose-response interpretation than a three-target compound",
+        "+10: More prior HD-specific pharmacology literature than DTB-acid's brand-new computational discovery",
+        "-15: Addresses only the kynurenine pathway arm, missing the proteolytic-fragment and phosphorylation mechanisms DTB-acid engages simultaneously"
+      ],
+      "composite_score": 46.0
+    },
+    {
+      "id": "C",
+      "name": "GSK-3\u03b2 inhibition (h127, comparator -- phosphorylation/autophagy single-target)",
+      "drug": "Tideglusib / lithium / CHIR-99021 (GSK-3\u03b2 inhibitors)",
+      "rationale": "The already-tracked single-target comparator: inhibiting GSK-3\u03b2 alone, the target DTB-acid binds most stably, but without the additional KMO and Caspase-6 engagement.",
+      "mechanism": "GSK-3\u03b2 inhibition -> reduced pathological HTT/tau phosphorylation -> improved autophagic flux and reduced aggregate burden",
+      "evidence_score": 52,
+      "feasibility_score": 55,
+      "novelty_score": 22,
+      "scoring_notes": [
+        "+15: Clinically precedented modality -- tideglusib has Phase 2 data in other neurodegenerative indications, lithium is a decades-old approved drug",
+        "+10: Single-target selectivity simplifies safety/tolerability characterization relative to a tri-target compound",
+        "-15: Misses the Caspase-6 proteolytic-fragment mechanism entirely -- the one target with no other tracked hypothesis addressing it directly"
+      ],
+      "composite_score": 45.4
+    },
+    {
+      "id": "A",
+      "name": "DTB-acid multi-target inhibitor (h181, KMO + Caspase-6 + GSK-3\u03b2)",
+      "drug": "DTB-acid (natural-compound-derived, virtual-screen-identified small molecule)",
+      "rationale": "A single small molecule simultaneously engaging three independently HD-relevant targets -- KMO (kynurenine pathway), Caspase-6 (mHTT fragment generation), and GSK-3\u03b2 (phosphorylation/autophagy) -- identified via induced-fit docking across a 695,000+ natural product derivative library plus ADMET profiling.",
+      "mechanism": "DTB-acid binding -> KMO inhibition reduces neurotoxic kynurenine pathway metabolites -> Caspase-6 inhibition blocks D586 cleavage of full-length mHTT, reducing toxic N-terminal fragment generation -> GSK-3\u03b2 inhibition (most thermodynamically stable of the three interactions) reduces pathological HTT phosphorylation and restores autophagic flux -- three convergent mechanisms from one compound",
+      "evidence_score": 35,
+      "feasibility_score": 40,
+      "novelty_score": 65,
+      "scoring_notes": [
+        "+15: First tracked hypothesis to directly target Caspase-6, the protease generating the toxic D586 mHTT fragment implicated in striatal neurodegeneration",
+        "+15: Rigorous computational funnel (695,000+ compound virtual screen -> induced-fit docking -> ADMET) rather than a single untested construct",
+        "+10: Polypharmacology addresses three independent HD pathology arms (kynurenine neurotoxicity, proteolytic fragmentation, phosphorylation/autophagy) simultaneously",
+        "-25: Purely in silico -- no in vitro binding assay, no cell-based or in vivo HD model data yet reported",
+        "-15: Multi-target engagement compounds off-target/interaction risk and complicates mechanism attribution relative to single-target comparators",
+        "-10: No disclosed synthesis route or compound sourcing confirmed for wet-lab follow-up"
+      ],
+      "composite_score": 44.0
+    }
+  ],
+  "best_strategy": "KMO inhibition (h038, comparator -- kynurenine pathway single-target)",
+  "best_score": 46.0
+}
