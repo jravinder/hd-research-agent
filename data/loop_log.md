@@ -5514,3 +5514,33 @@ Checked for duplication: KMO is already tracked via h038 (KMO/IDO1 inhibitors) a
 - Total hypotheses: 178 (h001–h181, with gaps)
 - Experiments: 115 (with gaps)
 - PR #192 updated with this run's changes (`c5d5e07`)
+
+---
+
+## Run #139 — 2026-08-10
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch; it was already rebased onto latest `origin/main` from the previous run (loop run #138), so no rebase/merge was needed this loop.
+
+### Data refresh
+`data/data.json` `last_updated` was same-day fresh (well under the 6h threshold), so no `data_fetcher.py` run was needed this loop.
+
+### Signal found (option b — new experiment script)
+Scanned all 178 tracked hypotheses (h001–h181) for coverage gaps rather than searching for a brand-new drug candidate, since the tracker is already dense across nearly every HD mechanism class. Cross-checked hypothesis IDs and drug names against `src/run_experiment_*.py` filenames/contents and found h176 (Moxonidine/Rilmenidine, I1/I2 imidazoline receptor agonists — added run #135/136-era, an entirely untracked receptor family per its own rationale) had no experiment script yet, unlike most other hypotheses added around the same time.
+
+### What was done
+- Added `src/run_experiment_116_imidazoline_receptor_repurposing.py` (follows the `run_experiment_115_dtb_acid_multitarget.py` pattern) — 3 strategies scored: imidazoline receptor agonism (h176) itself, MitoQ/SkQ1 direct antioxidants (h138) as a mitochondrial-oxidative-stress-axis comparator, and NRF2/KEAP1 transcriptional activation (h096) as a second comparator on the same axis. Best strategy: imidazoline receptor agonism (52/100) — wins on repurposing feasibility (moxonidine/rilmenidine are already FDA/EMA-approved antihypertensives with decades of human safety data) and novelty (untouched receptor family), while both comparators outscore it on HD-specific evidence. Ran it to generate `data/experiment_116_imidazoline_receptor_repurposing_report.md` and `_results.json`
+- Wired an `EXP-116` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (178 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push (confirmed via `git merge-base --is-ancestor`), so pushed directly
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h138 (MitoQ/SkQ1): acts downstream, scavenging superoxide directly at the inner mitochondrial membrane after it is already produced
+- h096 (NRF2/KEAP1 activators): acts via a broad transcriptional antioxidant-gene program rather than a single receptor
+- h176 (imidazoline receptors): the only one of the three engaging a dedicated receptor family (I1/I2), and the only one reducing ROS production upstream at its MAO-B enzymatic source rather than scavenging it after the fact or upregulating a downstream gene program
+
+### Counts
+- Total hypotheses: 178 (h001–h181, unchanged this run)
+- Experiments: 116 (with gaps)
+- PR #192 updated with this run's changes (`cba0b9a`)
