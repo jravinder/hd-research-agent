@@ -5415,3 +5415,41 @@ Checked for duplication against h086 (which already tracks "allele-selective HTT
 - Total hypotheses: 176 (h001–h179, with gaps)
 - Experiments: 113 (with gaps)
 - PR #192 updated with this run's changes (`5a6e010`)
+
+---
+
+## Run #136 — 2026-08-10
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch; `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`80790b0`) was already an ancestor of the branch, so no rebase or merge was needed before starting work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-09T08:43:33` (~16h old, over the 6h threshold), so ran `python3 data_fetcher.py`. All four direct API calls (PubMed E-utilities, ClinicalTrials.gov, HDBuzz RSS, Open Targets GraphQL) hit `403 Forbidden` (`Tunnel connection failed`) at the agent proxy — consistent with every recent run. The cache-preservation fix worked correctly: `papers`/`trials`/`hdbuzz` counts stayed unchanged (20/30/10), `stale_sources` recorded `["papers", "trials", "hdbuzz"]`, only the `last_updated` timestamp changed. Used `WebSearch` for the rest of this run's research.
+
+### Signal found (option a — new drug candidate/target)
+Scanned all 176 tracked hypotheses (h001–h179) for drug/target/mechanism coverage, then used `WebSearch` for recent HD therapeutic signals not yet represented. Checked several 2026 leads (SOM3355 Phase 3, SKY-0515, SPK-10001, HRN001, LQT-23, Iris Medicine RNA therapy) and confirmed each was already tracked (SOM3355 = h168, HRN001 = h177) or not yet detailed enough to differentiate from existing entries. Searched bioRxiv for fresh HD therapeutic-target preprints and evaluated two candidates: CXXC4/IDAX (epigenetic regulator restoring DRD1 striatal neuron activity, Dec 2025 preprint) and SCN4B/Navβ4 (sodium channel beta-4 subunit, March 2026 preprint).
+
+Selected **SCN4B/Navβ4** over CXXC4 — the preprint provides rare bidirectional causal evidence (Scn4b knockout in wild-type mice phenocopies HD-like deficits; AAV-mediated Scn4b overexpression in an HD mouse model rescues motor and cognitive phenotypes), plus cross-species validation (downregulated in both HD mouse models and human patient striatal tissue, presymptomatic onset). CXXC4's restoration data is currently limited to human iPSC-derived neurons without the same in vivo loss/gain-of-function rescue pairing.
+
+Checked for duplication against h102 (KCC2 potentiation — chloride/GABA-A reversal potential), h125 (GLT-1/EAAT2 upregulation — astrocytic glutamate clearance), and h094 (CaMKIIθ inhibition — calcium-signaling kinase). Verified `SCN4B`, `Navβ4`, `sodium channel`, `CXXC4`, and `IDAX` all return zero prior hits across the full tracker JSON before adding — no existing hypothesis addresses voltage-gated sodium channel subunit restoration.
+
+### What was done
+- Added **h180** (SCN4B/Navβ4 restoration) to `data/hypotheses_tracker.json` [score: 58, status: `exploring`, 6 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 176 to 177
+- Added `src/run_experiment_114_scn4b_sodium_channel_restoration.py` (follows the `run_experiment_113_ig_hd01_lnp_crispr.py` pattern) — 3 strategies scored: SCN4B restoration itself (53/100, best), KCC2 potentiation (h102) as a chloride-homeostasis comparator, and GLT-1/EAAT2 upregulation (h125) as an astrocytic-glutamate-clearance comparator. Ran it to generate `data/experiment_114_scn4b_sodium_channel_restoration_report.md` and `_results.json`
+- Wired an `EXP-114` card into `src/build_site.py`, regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (177 total hypotheses)
+- Ran `scripts/check_site_links.py --local .` — passed
+- `git diff --stat -- data/data.json data/preprints.json` confirmed empty (cache correctly preserved, no accidental overwrite)
+- No new `origin/main` commits appeared before push (confirmed via `git merge-base --is-ancestor`), so committed and pushed directly without a rebase
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h102 (KCC2 positive allosteric modulation): addresses inhibitory chloride homeostasis, not excitatory sodium-channel kinetics or dendritic spine structure
+- h125 (GLT-1/EAAT2 upregulation): addresses astrocytic glutamate clearance, not neuron-intrinsic channel expression
+- h094 (CaMKIIθ inhibition): targets a kinase downstream of calcium influx, not channel subunit expression itself
+- h180 (SCN4B/Navβ4): the first tracked entry targeting voltage-gated sodium channel auxiliary subunit restoration, with dual mechanistic leverage (action-potential kinetics + dendritic spine density) and rare bidirectional loss/gain-of-function causal evidence
+
+### Counts
+- Total hypotheses: 177 (h001–h180, with gaps)
+- Experiments: 114 (with gaps)
+- PR #192 updated with this run's changes (`b647857`)
