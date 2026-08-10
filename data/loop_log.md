@@ -5453,3 +5453,29 @@ Checked for duplication against h102 (KCC2 potentiation — chloride/GABA-A reve
 - Total hypotheses: 177 (h001–h180, with gaps)
 - Experiments: 114 (with gaps)
 - PR #192 updated with this run's changes (`b647857`)
+
+---
+
+## Run #137 — 2026-08-10
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch and ran `git rebase origin/main` — 21 commits replayed cleanly with the only conflicts on the generated `index.html` (resolved per-commit, regenerated fresh at the end via `build_site.py`). Force-pushed the rebased branch (expected after a rebase of our own rolling automation branch).
+
+### Data refresh
+`data/data.json` `last_updated` was ~22h old, over the 6h threshold, so ran `python3 data_fetcher.py`. All four direct API calls (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit `403 Forbidden` at the agent proxy, consistent with recent runs. Cache-preservation fix worked correctly — `git diff` on `data/data.json` was empty after the run, confirming no accidental overwrite.
+
+### Signal found (option d — site improvement, wired into build_site.py)
+With the tracker now at 177 hypotheses, `hypotheses.html` only offered status-tab filtering (`All`, `Promising`, `Exploring`, ...) — no way to jump straight to a known drug or gene target without scrolling. Scanned `src/build_site.py`'s `build_hypotheses_page`/`build_hypotheses_page_cards` and confirmed there was no search input and no per-card searchable text attribute.
+
+### What was done
+- Added a `data-search` attribute (lowercased drug name + target + hypothesis ID) to every `.hyp-card` in `build_hypotheses_page_cards`
+- Added a search `<input>` above the status filter tabs in `build_hypotheses_page`, plus a "No hypotheses match your search" empty state
+- Refactored the page's inline JS: `filterStatus()` and a new `filterSearch()` both funnel through a shared `applyHypFilters()` so status + text search compose instead of one overriding the other
+- Regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push (confirmed via `git merge-base --is-ancestor`) after the earlier rebase, so pushed directly
+
+### Counts
+- Total hypotheses: 177 (h001–h180, with gaps, unchanged this run)
+- Experiments: 114 (with gaps, unchanged this run)
+- PR #192 updated with this run's changes (`a9288db`)
