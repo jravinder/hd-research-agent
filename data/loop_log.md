@@ -5611,3 +5611,33 @@ Checked for duplication: h175 combines two already-tracked single-target mechani
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 118 (with gaps)
 - PR #192 updated with this run's changes (`9c10479`)
+
+---
+
+## Run #142 — 2026-08-11
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. `origin/main` had advanced (a daily data-refresh merge, `4aea571`), so checked out the branch and rebased onto `origin/main`. The rebase hit conflicts on `index.html` (auto-generated, expected) on nearly every one of the 31 replayed commits, plus one conflict on `data/data.json`; resolved every one by keeping the incoming base version and regenerating `index.html` fresh at the end, per the standard resolution rule for this rolling branch.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05, well inside the 6h threshold (main's daily-refresh workflow had just run), so no `data_fetcher.py` re-run was needed this loop.
+
+### Signal found (option b — new experiment script)
+With 179 hypotheses tracked (h001–h182 with gaps) and 118 experiments already run, re-checked every tracked hypothesis ID against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference to find hypotheses with no dedicated experiment yet. Found 28 such hypotheses (down from 30 last run, since h175 was covered by Experiment #118). Ranked them by clinical maturity (tracker `status` field) and picked **h168 (SOM3355/Bevantolol)** — the only one of the 28 already at `phase3_registrational`, ahead of every other uncovered hypothesis and even ahead of h175 (US PK-bridging stage only).
+
+Checked for duplication: h168 shares its VMAT2 arm with h029 (Valbenazine) and h175 (LY03015), but adds two mechanisms neither of those cover — VMAT1 inhibition and beta1-adrenergic antagonism — so no experiment had scored the triple-mechanism combination against either single- or dual-target comparator.
+
+### What was done
+- Added `src/run_experiment_119_som3355_bevantolol_triple_monoamine.py` (follows the `run_experiment_118_ly03015_dual_vmat2_sigma1.py` pattern) — 3 strategies scored: triple VMAT2+VMAT1+beta1-adrenergic modulation (h168) itself, VMAT2 inhibition alone (h029, Valbenazine) as the minimal symptomatic comparator, and dual VMAT2+Sigma-1 agonism (h175, LY03015) as the comparator pairing VMAT2 with a neuroprotective rather than adrenergic second mechanism. Best strategy: the triple mechanism (64.8/100) — wins primarily on regulatory maturity (registrational Phase 3, EMA orphan drug designation, cleared FDA End-of-Phase-2 meeting), while Valbenazine wins on simplicity/feasibility (already FDA-approved) and LY03015 remains the only strategy pairing VMAT2 with a neuroprotective (non-adrenergic) mechanism. Ran it to generate `data/experiment_119_som3355_bevantolol_triple_monoamine_report.md` and `_results.json`
+- Wired an `EXP-119` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h029 (Valbenazine): VMAT2 inhibition only — no serotonergic (VMAT1) or adrenergic (ADRB1) arm
+- h175 (LY03015): VMAT2 + Sigma-1 (neuroprotective) — no serotonergic or adrenergic arm
+- h168 (SOM3355/Bevantolol): the first tracked molecule combining VMAT2 with both VMAT1 and beta1-adrenergic antagonism, and the most clinically advanced (registrational Phase 3) of any previously-uncovered hypothesis
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 119 (with gaps)
+- PR #192 updated with this run's changes
