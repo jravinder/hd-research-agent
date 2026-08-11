@@ -890,6 +890,16 @@ def build_experiments_html():
             "fallback_title": "One pill, two targets: pairing chorea control with neuroprotection",
             "fallback_headline": "3 strategies scored. Best: dual VMAT2 + Sigma-1 agonism (58.5/100) — LY03015 combines the same VMAT2 mechanism as approved chorea drugs with the neuroprotective Sigma-1 target that pridopidine pursued alone. Phase 2 data so far comes from tardive dyskinesia, not HD, and a US HD program is only just entering PK bridging.",
         },
+        {
+            "id": "EXP-119",
+            "date_display": "Aug 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_119_som3355_bevantolol_triple_monoamine_report.md",
+            "page": "",
+            "override_title": "Three targets, one repurposed blood pressure drug — SOM3355 heads to Phase 3",
+            "fallback_title": "Three targets, one repurposed blood pressure drug — SOM3355 heads to Phase 3",
+            "fallback_headline": "3 strategies scored. Best: triple VMAT2 + VMAT1 + beta1-adrenergic modulation (64.8/100) — SOM3355/Bevantolol, an AI-repositioned beta-blocker, is already in a registrational Phase 3 (SOMCT03) with EMA orphan drug status, the most clinically advanced tracked candidate without a prior experiment. Three mechanisms at once make attributing any future benefit to a single pathway harder.",
+        },
     ]
 
     cards = []

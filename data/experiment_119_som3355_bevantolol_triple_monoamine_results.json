@@ -1,0 +1,62 @@
+{
+  "experiment": 119,
+  "hypothesis": "h168",
+  "date": "2026-08-11T12:28:20.537234",
+  "target": "VMAT2 (SLC18A2) + VMAT1 (SLC18A1) + ADRB1 (beta1-adrenergic receptor), combined",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "Triple VMAT2 + VMAT1 + beta1-adrenergic modulation (h168, SOM3355/Bevantolol)",
+      "drug": "SOM3355 / Bevantolol (SOM Innovation Biotech / SOM Biotech) -- oral small molecule, AI-repositioned triple-mechanism monoamine modulator",
+      "rationale": "A single molecule engaging VMAT2 (the validated chorea mechanism shared with tetrabenazine, deutetrabenazine, and valbenazine), VMAT1 (serotonergic vesicular loading, minimally engaged by other VMAT2-selective agents), and beta1-adrenergic antagonism (adrenergic circuit modulation implicated in HD motor and neuropsychiatric symptoms) is already in a registrational Phase 3 trial, the most advanced regulatory stage of any tracked triple-mechanism candidate.",
+      "mechanism": "VMAT2 inhibition -> reduced presynaptic vesicular dopamine loading -> lowered striatal dopaminergic tone -> reduced chorea, PLUS VMAT1 inhibition -> reduced serotonergic vesicular loading -> possible mood/neuropsychiatric symptom modulation (a VMAT2-selective agents like valbenazine minimally engage), PLUS selective beta1-adrenergic antagonism -> dampened adrenergic circuit contribution to HD motor and neuropsychiatric symptoms -- three mechanisms from one repositioned, previously human-tested small molecule",
+      "evidence_score": 64,
+      "feasibility_score": 75,
+      "novelty_score": 52,
+      "scoring_notes": [
+        "+25: Registrational Phase 3 (SOMCT03) already starting -- the most advanced clinical stage of any tracked monoamine-modulating hypothesis without an existing experiment, ahead of h175 (PK-bridging) and on par with h029's regulatory maturity",
+        "+15: EMA Orphan Drug Designation and a cleared FDA End-of-Phase 2 meeting signal regulatory buy-in specific to HD, not an adjacent indication",
+        "+10: Bevantolol itself has decades of prior human exposure as a beta1-blocker antihypertensive in Japan, giving a known long-term human safety baseline that a de novo molecule would lack",
+        "-15: 'AI-discovered repositioning' claims require independent verification of the underlying computational method and its supporting preclinical data before the mechanism can be taken at face value",
+        "-15: Three simultaneous mechanisms compound the difficulty of attributing any observed clinical benefit (or adverse event) to a single pathway, complicating interpretation of trial results",
+        "-10: Beta1-adrenergic antagonism introduces cardiovascular monitoring requirements (bradycardia, hypotension) not shared by VMAT-selective-only agents like valbenazine"
+      ],
+      "composite_score": 64.8
+    },
+    {
+      "id": "C",
+      "name": "Dual VMAT2 + Sigma-1 comparator (h175, LY03015)",
+      "drug": "LY03015 (Luye Pharma Group) -- oral dual VMAT2 inhibitor + SIGMAR1 agonist",
+      "rationale": "The already-tracked dual-mechanism comparator: pairs the same VMAT2 mechanism with Sigma-1 receptor agonism (a neuroprotective, non-adrenergic arm) rather than VMAT1 and beta1-adrenergic antagonism, giving a direct contrast between two different rationales for combining VMAT2 inhibition with a second mechanism.",
+      "mechanism": "VMAT2 inhibition -> reduced chorea, PLUS Sigma-1 receptor agonism -> BDNF secretion and ER-mitochondria calcium homeostasis at MAM contact sites -> neuroprotection, with no action on VMAT1 or adrenergic circuits",
+      "evidence_score": 58,
+      "feasibility_score": 62,
+      "novelty_score": 55,
+      "scoring_notes": [
+        "+15: Second arm targets a neuroprotective mechanism (Sigma-1) rather than a purely symptomatic one (VMAT1, beta1-adrenergic), a mechanistically distinct rationale from h168's triple-monoamine approach",
+        "-15: Still only in a US PK-bridging stage, behind h168's registrational Phase 3 -- the least clinically mature of the three strategies in HD specifically",
+        "-10: All disclosed clinical data comes from a tardive dyskinesia trial in China, not HD, same limitation noted in Experiment #118"
+      ],
+      "composite_score": 58.7
+    },
+    {
+      "id": "B",
+      "name": "VMAT2 inhibition alone (h029, comparator -- Valbenazine)",
+      "drug": "Valbenazine (INGREZZA, NBI-98854) -- highly selective VMAT2 inhibitor",
+      "rationale": "The already-tracked single-target comparator addressing only the VMAT2 component of h168's triple mechanism: a highly selective, FDA-approved VMAT2 inhibitor with an established human safety and dosing profile.",
+      "mechanism": "VMAT2 inhibition -> reduced vesicular packaging of dopamine into presynaptic terminals -> lowered striatal dopaminergic tone -> reduced chorea severity, with no action on serotonergic (VMAT1) or adrenergic (ADRB1) circuits",
+      "evidence_score": 62,
+      "feasibility_score": 78,
+      "novelty_score": 18,
+      "scoring_notes": [
+        "+25: Already FDA-approved (tardive dyskinesia) with an established human safety and dosing profile -- the most feasible near-term option of the three strategies",
+        "+10: High target selectivity simplifies the mechanistic story and side-effect profile relative to a triple-target molecule",
+        "-25: Purely dopaminergic -- no engagement of the serotonergic or adrenergic circuits implicated in HD's mood and neuropsychiatric symptom burden, which SOM3355 is specifically designed to address",
+        "-10: Overlaps directly with h168's VMAT2 component, offering no differentiation on that third of the mechanism"
+      ],
+      "composite_score": 56.6
+    }
+  ],
+  "best_strategy": "Triple VMAT2 + VMAT1 + beta1-adrenergic modulation (h168, SOM3355/Bevantolol)",
+  "best_score": 64.8
+}
