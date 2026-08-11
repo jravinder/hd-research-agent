@@ -880,6 +880,16 @@ def build_experiments_html():
             "fallback_title": "HX127: blocking an enzyme to get BDNF moving again in HD neurons",
             "fallback_headline": "3 strategies scored. Best: calcineurin inhibition (53/100) — a French biotech's oral candidate HX127 blocks the enzyme that strips a protective phosphate tag off huntingtin, restoring the neuron's ability to ferry BDNF from cortex to striatum. Builds on a 2009 mechanistic study using an older transplant drug as a stand-in; HX127 itself has no published data yet, with Phase 1 planned for 2026.",
         },
+        {
+            "id": "EXP-118",
+            "date_display": "Aug 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_118_ly03015_dual_vmat2_sigma1_report.md",
+            "page": "",
+            "override_title": "One pill, two targets: pairing chorea control with neuroprotection",
+            "fallback_title": "One pill, two targets: pairing chorea control with neuroprotection",
+            "fallback_headline": "3 strategies scored. Best: dual VMAT2 + Sigma-1 agonism (58.5/100) — LY03015 combines the same VMAT2 mechanism as approved chorea drugs with the neuroprotective Sigma-1 target that pridopidine pursued alone. Phase 2 data so far comes from tardive dyskinesia, not HD, and a US HD program is only just entering PK bridging.",
+        },
     ]
 
     cards = []
