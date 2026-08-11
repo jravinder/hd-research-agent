@@ -5641,3 +5641,35 @@ Checked for duplication: h168 shares its VMAT2 arm with h029 (Valbenazine) and h
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 119 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #143 — 2026-08-11
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and fetched `origin/main` — it had not advanced since Run #142's rebase, so no rebase was needed this loop.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05, well inside the 6h threshold, so no `data_fetcher.py` re-run was needed this loop.
+
+### Signal found (option b — new experiment script)
+Re-ran the same coverage scan as Runs #141-142: every tracked hypothesis ID (179 total, h001-h182 with gaps) against every `src/run_experiment_*.py` file for an `hNNN` reference. Found 27 hypotheses with no dedicated experiment (down from 28, since h168 was covered by Experiment #119). Ranked the 27 by tracker `status`/clinical maturity: two were `in_trials` (the most advanced status among the uncovered set) — **h060** (engineered EV/exosome delivery platform) and **h071** (hNSC-01 neural stem cells, REGEN4HD). Picked **h071** — it carries the higher tracked score (75 vs 72) and is the only tracked hypothesis proposing direct neuronal cell replacement rather than a delivery platform, drug, or trophic-support mechanism.
+
+Checked for duplication: h071 (hNSC-01) is mechanistically adjacent to two already-tracked hypotheses — h025 (ER2001, an iPSC-derived neural precursor cell therapy pursuing the same cell-replacement strategy from a different cell source) and h037 (BDNF-TrkB pathway activators, which address only the trophic-support half of hNSC-01's proposed mechanism without any cell delivery). No experiment had scored hNSC-01 against either.
+
+### What was done
+- Added `src/run_experiment_120_hnsc01_neural_stem_cell.py` (follows the `run_experiment_119_som3355_bevantolol_triple_monoamine.py` pattern) — 3 strategies scored: intracranial NSC engraftment (h071) itself, iPSC-derived neural precursor cell therapy (h025, ER2001) as the cell-replacement comparator from a different cell source, and BDNF-TrkB pathway activation (h037) as the trophic-only, non-surgical comparator. Best strategy: NSC engraftment (58.4/100) — wins on novelty (82) as the only strategy proposing direct medium spiny neuron replacement and on being first to dose patients (REGEN4HD, first patient June 23, 2026), while losing the most on feasibility (42) due to stereotactic neurosurgical delivery and unproven human engraftment durability. Ran it to generate `data/experiment_120_hnsc01_neural_stem_cell_report.md` and `_results.json`
+- Wired an `EXP-120` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 28 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push, so pushed directly
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h025 (ER2001): iPSC-derived neural precursor cell replacement — avoids fetal-tissue sourcing constraints but shares the same surgical delivery risk and unproven engraftment profile as hNSC-01, plus a distinct iPSC genomic-instability/tumorigenicity risk profile
+- h037 (BDNF-TrkB activators): systemic/oral trophic support only — no surgery, no engraftment risk, but no path to replacing neurons already lost
+- h071 (hNSC-01): the only tracked hypothesis combining direct medium spiny neuron replacement with endogenous BDNF/GDNF trophic secretion in a single intervention, and the first to begin human dosing (REGEN4HD, June 2026)
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 120 (with gaps)
+- PR #192 updated with this run's changes
