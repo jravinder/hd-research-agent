@@ -5579,3 +5579,35 @@ Checked for duplication: the S421 phosphosite is already touched by h172 (trofin
 - Total hypotheses: 179 (h001–h182, with gaps)
 - Experiments: 117 (with gaps)
 - PR #192 updated with this run's changes (`59dddac`)
+
+---
+
+## Run #141 — 2026-08-11
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch; `origin/main` had not advanced since the branch's last sync (`git merge-base --is-ancestor origin/main HEAD` confirmed main was already an ancestor), so no rebase was needed this loop.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-10T09:23, roughly 21h stale (over the 6h threshold), so ran `data_fetcher.py`. All four external APIs (PubMed E-utilities, ClinicalTrials.gov, HDBuzz RSS, Open Targets GraphQL) returned connection errors — this sandbox's network policy does not allow-list those hosts. The fetcher's built-in fallback kept the existing cached data unmodified, confirmed via an empty `git diff --stat -- data/data.json`.
+
+### Signal found (option b — new experiment script)
+The tracker is already dense (179 hypotheses, h001–h182 with gaps), so rather than risk a marginal or duplicate new drug candidate, scanned all tracked hypothesis IDs against every `src/run_experiment_*.py` file's referenced `hNNN` IDs to find hypotheses with no dedicated experiment yet. Found 30 such hypotheses; among them, **h175 (LY03015)** stood out as the most clinically advanced without one — a Luye Pharma Group compound described as the first dual-target VMAT2 inhibitor + Sigma-1 receptor agonist, with completed Phase 2 data (tardive dyskinesia, China, positive topline) and a US PK bridging trial enrolling in 2026 ahead of a planned Phase 2/3 that explicitly names HD chorea as a target indication.
+
+Checked for duplication: h175 combines two already-tracked single-target mechanisms — VMAT2 inhibition (h029, Valbenazine) and Sigma-1 receptor agonism (h035, Pridopidine) — but no experiment had scored the combined molecule against either single-target comparator.
+
+### What was done
+- Added `src/run_experiment_118_ly03015_dual_vmat2_sigma1.py` (follows the `run_experiment_117_hx127_calcineurin_bdnf_transport.py` pattern) — 3 strategies scored: dual VMAT2+Sigma-1 agonism (h175) itself, VMAT2 inhibition alone (h029, Valbenazine) as the symptomatic-mechanism comparator, and Sigma-1 agonism alone (h035, Pridopidine) as the neuroprotective-mechanism comparator. Best strategy: the dual mechanism (58.5/100) — wins on combining two independently-validated mechanisms in one molecule and on already having Phase 2 clinical data (albeit from a different indication), while Valbenazine wins on feasibility (already FDA-approved) and Pridopidine is the only one with completed HD-specific Phase 3 outcome data. Ran it to generate `data/experiment_118_ly03015_dual_vmat2_sigma1_report.md` and `_results.json`
+- Wired an `EXP-118` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push, so pushed directly
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h029 (Valbenazine): VMAT2 inhibition only — purely symptomatic chorea control, no neuroprotective arm
+- h035 (Pridopidine): Sigma-1 agonism only — neuroprotective/functional-capacity signal but no direct chorea mechanism, and missed its Phase 3 primary motor endpoint
+- h175 (LY03015): the first tracked molecule combining both mechanisms in a single oral agent, removing the need for combination dosing of two separate drugs
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 118 (with gaps)
+- PR #192 updated with this run's changes (`9c10479`)
