@@ -870,6 +870,16 @@ def build_experiments_html():
             "fallback_title": "Blood pressure pills for HD? Imidazoline receptors, an untouched target",
             "fallback_headline": "3 strategies scored. Best: imidazoline receptor agonism (52/100) — moxonidine and rilmenidine, decades-old approved blood pressure drugs, attenuated motor and memory deficits in a preclinical HD model by engaging I1/I2 receptors, an entirely untracked receptor family that also lowers MAO-B-driven ROS production upstream. No HD-specific human trial yet, and the neuroprotective-vs-hypotensive dose window is uncharacterized.",
         },
+        {
+            "id": "EXP-117",
+            "date_display": "Aug 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_117_hx127_calcineurin_bdnf_transport_report.md",
+            "page": "",
+            "override_title": "HX127: blocking an enzyme to get BDNF moving again in HD neurons",
+            "fallback_title": "HX127: blocking an enzyme to get BDNF moving again in HD neurons",
+            "fallback_headline": "3 strategies scored. Best: calcineurin inhibition (53/100) — a French biotech's oral candidate HX127 blocks the enzyme that strips a protective phosphate tag off huntingtin, restoring the neuron's ability to ferry BDNF from cortex to striatum. Builds on a 2009 mechanistic study using an older transplant drug as a stand-in; HX127 itself has no published data yet, with Phase 1 planned for 2026.",
+        },
     ]
 
     cards = []

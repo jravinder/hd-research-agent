@@ -4908,22 +4908,51 @@
       ],
       "source": "Scientific Reports, February 2026 (doi:10.1038/s41598-026-38430-w, \"In silico discovery of natural compound-derived multi-target inhibitor for Huntington's disease therapy\")",
       "run": "loop_run_138"
+    },
+    {
+      "id": "h182",
+      "drug": "HX127 (HuntX Pharma, spun out of University of Grenoble Alpes / Saudou-Humbert lab lineage, sublicensed via SATT Linksium, €1.7M seed raised 2024) — oral small-molecule calcineurin (PP2B) inhibitor purpose-built for CNS dosing, distinct chemotype from the approved immunosuppressant FK506/tacrolimus",
+      "target": "Calcineurin (PP2B, protein phosphatase 2B) — the phosphatase that dephosphorylates huntingtin at Ser421 (pS421-HTT); inhibiting calcineurin sustains HTT/mHTT S421 phosphorylation, preserving huntingtin's positive scaffolding role in molecular-motor-mediated BDNF vesicular axonal transport along corticostriatal projections",
+      "rationale": "Pineda et al. 2009 (Molecular Brain, \"Genetic and pharmacological inhibition of calcineurin corrects the BDNF transport defect in Huntington's disease\") established that calcineurin dephosphorylates huntingtin at Ser421, and that in HD models mutant huntingtin is more readily dephosphorylated at this site, stripping it of its normal function as a positive regulator of BDNF-containing vesicle transport toward the striatum. Pharmacological calcineurin inhibition with FK506 restored sustained S421 phosphorylation and rescued BDNF vesicular transport in both rat primary cortical neurons expressing mutant huntingtin and cortical neurons from Hdh(Q111/Q111) HD knock-in mice. HuntX Pharma (Grenoble, France), building on this academic finding, has advanced HX127 — an oral small-molecule inhibitor of the same calcineurin-dependent transport defect — through preclinical development, with a first-in-human Phase 1 trial planned in France in 2026; the University of Grenoble Alpes patent underlying the program was sublicensed to HuntX via SATT Linksium, and the company raised €1.7M in seed funding (2024) to advance it. Two other tracked hypotheses touch the same S421 phosphosite but from the opposite enzymatic direction: h172 (trofinetide/IGF-1R-Akt/SGK axis) and h127 (GSK3β inhibitors) both work by activating or de-repressing the KINASE side of the S421 phospho-switch; HX127 is the first tracked hypothesis to act directly on the PHOSPHATASE side by inhibiting calcineurin itself. It is also mechanistically distinct from h150 (TRPML1 agonists), which activates calcineurin (the opposite pharmacological direction on the same enzyme) to drive TFE3/TFEB nuclear translocation for autophagy-lysosomal gene induction — an entirely different downstream pathway (proteostasis/autophagy vs. molecular-motor axonal transport of a neurotrophin). Unlike repurposing the approved calcineurin inhibitor FK506/tacrolimus directly, HX127 is a purpose-built molecule intended to avoid FK506's dose-limiting immunosuppression and nephrotoxicity in a chronic-dosing neurodegenerative population. Verified 'HX127', 'HuntX', 'calcineurin inhibition' (as a direct BDNF-transport mechanism rather than TRPML1-driven activation), and 'FK506'/'tacrolimus' return no prior matching hypothesis across h001-h181.",
+      "scores": [
+        50
+      ],
+      "dates": [
+        "2026-08-11"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "Direct mechanistic validation in HD disease models: FK506-mediated calcineurin inhibition restored BDNF vesicular transport in both mutant-huntingtin-expressing rat cortical neurons and Hdh(Q111/Q111) HD knock-in mouse cortical neurons (Pineda et al. 2009)",
+        "Addresses BDNF axonal transport failure directly at its causal phospho-switch (S421 dephosphorylation), rather than supplementing BDNF exogenously or targeting a downstream consequence",
+        "First tracked hypothesis to inhibit the phosphatase (calcineurin) side of the S421 phospho-switch directly, complementing but mechanistically distinct from h172 and h127's kinase-side approaches",
+        "Purpose-built, orally dosed, CNS-focused chemotype (not a repurposed systemic immunosuppressant), aiming to avoid FK506/tacrolimus's dose-limiting nephrotoxicity and immunosuppression for chronic neurodegenerative dosing",
+        "Active, funded (€1.7M seed, 2024), named clinical-stage program (HuntX Pharma, sublicensed University of Grenoble Alpes patent) with a Phase 1 trial planned in France in 2026, indicating external validation beyond a single academic paper"
+      ],
+      "evidence_against": [
+        "Foundational mechanistic data (Pineda et al.) is from 2009 using FK506 as a pharmacological tool compound, not HX127 itself — no published HX127-specific efficacy, PK, or safety data identified",
+        "Calcineurin has broad physiological roles (T-cell activation/immune function, cardiac and neuronal signaling) beyond HTT-S421 dephosphorylation, so systemic or insufficiently brain-selective inhibition risks off-target immunosuppressive or cardiovascular effects even with a purpose-built molecule",
+        "BDNF axonal transport restoration addresses one downstream consequence of mHTT toxicity (neurotrophic support failure) rather than mHTT levels, aggregation, or somatic CAG expansion — unlikely to be disease-modifying alone",
+        "No public disclosure yet of HX127's chemical structure, binding mode, or brain-penetrance data — assessment relies on company/press-release claims and university patent licensing announcements rather than peer-reviewed pharmacology",
+        "Preclinical-stage company (HuntX Pharma) with modest seed funding (€1.7M) relative to typical CNS drug development costs; meaningful execution and financing risk before any human data materializes"
+      ],
+      "source": "Molecular Brain 2009 (Pineda et al., \"Genetic and pharmacological inhibition of calcineurin corrects the BDNF transport defect in Huntington's disease\"); HuntX Pharma / SATT Linksium / France Biotech press releases (2024) on HX127 seed funding and Grenoble Alpes patent sublicense",
+      "run": "loop_run_140"
     }
   ],
-  "last_run": "loop_run_138",
+  "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 178,
-    "last_updated": "2026-08-10T00:30:00.000000"
+    "total_hypotheses": 179,
+    "last_updated": "2026-08-11T00:30:00.000000"
   },
   "meta": {
-    "total_count": 178,
-    "last_updated": "2026-08-10",
-    "total_hypotheses": 178,
-    "total": 178
+    "total_count": 179,
+    "last_updated": "2026-08-11",
+    "total_hypotheses": 179,
+    "total": 179
   },
-  "total": 178,
-  "last_updated": "2026-08-10T00:30:00.000000",
-  "total_count": 178,
-  "total_hypotheses": 178
+  "total": 179,
+  "last_updated": "2026-08-11T00:30:00.000000",
+  "total_count": 179,
+  "total_hypotheses": 179
 }

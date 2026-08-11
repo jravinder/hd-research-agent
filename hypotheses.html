@@ -43,7 +43,7 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (178 candidates) on every research loop run.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (179 candidates) on every research loop run.</p>
     <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
@@ -82,8 +82,8 @@
 
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
-    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (178)</button>
-    <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (116)</button>
+    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (179)</button>
+    <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (117)</button>
     <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (35)</button>
     <button onclick="filterStatus('in_trials')" data-status="in_trials" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">In Trials (13)</button>
     <button onclick="filterStatus('known_tested')" data-status="known_tested" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Known/Tested (3)</button>
@@ -4017,6 +4017,30 @@ A 2026 paper (PMID 42527584, &#x27;In vivo CRISPR base editing for tre</p>
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ CEP-1347 neuroprotective in MPP+, ceramide, and 6-OHDA neuronal death models (Bhave 2007, Waldmeier 2006)</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ PRECEPT Phase 3 trial in PD failed primary endpoint at 2 years — compounds in same class failed clinically</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ MLK3 inhibition may impair pro-regenerative JNK signaling required for axon sprouting in surviving neurons</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="50" data-search="hx127 (huntx pharma, spun out of university of grenoble alpes / saudou-humbert lab lineage, sublicensed via satt linksium, €1.7m seed raised 2024) — oral small-molecule calcineurin (pp2b) inhibitor purpose-built for cns dosing, distinct chemotype from the approved immunosuppressant fk506/tacrolimus calcineurin (pp2b, protein phosphatase 2b) — the phosphatase that dephosphorylates huntingtin at ser421 (ps421-htt); inhibiting calcineurin sustains htt/mhtt s421 phosphorylation, preserving huntingtin&#x27;s positive scaffolding role in molecular-motor-mediated bdnf vesicular axonal transport along corticostriatal projections h182">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">50</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:50%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">HX127 (HuntX Pharma, spun out of University of Grenoble Alpes / Saudou-Humbert lab lineage, sublicensed via SATT Linksium, €1.7M seed raised 2024) — oral small-molecule calcineurin (PP2B) inhibitor purpose-built for CNS dosing, distinct chemotype from the approved immunosuppressant FK506/tacrolimus</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">Exploring</span>
+            <span class="text-xs text-stone-300 font-mono">h182</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: Calcineurin (PP2B, protein phosphatase 2B) — the phosphatase that dephosphorylates huntingtin at Ser421 (pS421-HTT); inhibiting calcineurin sustains HTT/mHTT S421 phosphorylation, preserving huntingtin&#x27;s positive scaffolding role in molecular-motor-mediated BDNF vesicular axonal transport along corticostriatal projections</p>
+          <p class="text-stone-700 leading-relaxed text-sm">Pineda et al. 2009 (Molecular Brain, &quot;Genetic and pharmacological inhibition of calcineurin corrects the BDNF transport defect in Huntington&#x27;s disease&quot;) established that calcineurin dephosphorylates huntingtin at Ser421, and that in HD models mutant huntingtin is more readily dephosphorylated at this site, stripping it</p>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Direct mechanistic validation in HD disease models: FK506-mediated calcineurin inhibition restored BDNF vesicular transport in both mutant-h</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Addresses BDNF axonal transport failure directly at its causal phospho-switch (S421 dephosphorylation), rather than supplementing BDNF exoge</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ First tracked hypothesis to inhibit the phosphatase (calcineurin) side of the S421 phospho-switch directly, complementing but mechanisticall</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Foundational mechanistic data (Pineda et al.) is from 2009 using FK506 as a pharmacological tool compound, not HX127 itself — no published H</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Calcineurin has broad physiological roles (T-cell activation/immune function, cardiac and neuronal signaling) beyond HTT-S421 dephosphorylat</span></div>
         </div>
       </div>
     </div>
