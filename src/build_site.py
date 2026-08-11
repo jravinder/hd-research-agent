@@ -900,6 +900,16 @@ def build_experiments_html():
             "fallback_title": "Three targets, one repurposed blood pressure drug — SOM3355 heads to Phase 3",
             "fallback_headline": "3 strategies scored. Best: triple VMAT2 + VMAT1 + beta1-adrenergic modulation (64.8/100) — SOM3355/Bevantolol, an AI-repositioned beta-blocker, is already in a registrational Phase 3 (SOMCT03) with EMA orphan drug status, the most clinically advanced tracked candidate without a prior experiment. Three mechanisms at once make attributing any future benefit to a single pathway harder.",
         },
+        {
+            "id": "EXP-120",
+            "date_display": "Aug 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_120_hnsc01_neural_stem_cell_report.md",
+            "page": "",
+            "override_title": "Replacing neurons, not just protecting them: the first HD stem cell trial",
+            "fallback_title": "Replacing neurons, not just protecting them: the first HD stem cell trial",
+            "fallback_headline": "3 strategies scored. Best: intracranial fetal-derived NSC engraftment (58.4/100) — hNSC-01 is dosing patients in REGEN4HD, the world's first in-human HD neural stem cell trial, aiming to replace lost medium spiny neurons rather than just protect surviving ones. It's a Phase 1b/2a safety study with neurosurgical delivery, and engraftment durability is unproven in humans.",
+        },
     ]
 
     cards = []
