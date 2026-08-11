@@ -5544,3 +5544,38 @@ Scanned all 178 tracked hypotheses (h001–h181) for coverage gaps rather than s
 - Total hypotheses: 178 (h001–h181, unchanged this run)
 - Experiments: 116 (with gaps)
 - PR #192 updated with this run's changes (`cba0b9a`)
+
+---
+
+## Run #140 — 2026-08-11
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`). Did not open a second PR. Checked out the branch; `origin/main` had advanced 2 commits (daily data refreshes for 08-09 and 08-10) since the branch's last sync, so rebased all 27 commits onto `origin/main`. Every conflict was in an auto-generated file (`index.html` on nearly every commit, `data/data.json` once) — resolved mechanically each time and regenerated both files from source at the end, so no hand-merged content was needed. Force-pushed the rebased branch (`--force-with-lease`) since the rebase rewrote all commit SHAs.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-10T09:23, roughly 15h stale (over the 6h threshold), so ran `data_fetcher.py`. All four external APIs (PubMed E-utilities, ClinicalTrials.gov, HDBuzz RSS, Open Targets GraphQL) returned connection errors — this sandbox's network policy does not allow-list those hosts. The fetcher's built-in fallback kept the existing cached data unmodified (`stale_sources: [papers, trials, hdbuzz]` recorded) rather than corrupting `data.json`, so no papers/trials/news data was lost or overwritten.
+
+### Signal found (option a — new drug candidate)
+Used `WebSearch` (network-reachable via the session's own search tool, unlike direct API calls) to scan for new HD therapeutic signals since PubMed access was unavailable this run. Found **HX127** (HuntX Pharma, Grenoble, France): an oral small-molecule calcineurin (PP2B) inhibitor advancing toward a planned 2026 Phase 1 trial, built on a University of Grenoble Alpes patent (sublicensed via SATT Linksium, €1.7M seed raised 2024). Traced the mechanism to its academic root — Pineda et al. 2009 (*Molecular Brain*): calcineurin dephosphorylates huntingtin at Ser421, and in HD models mutant huntingtin loses its positive role in BDNF vesicular axonal transport once dephosphorylated; FK506-mediated calcineurin inhibition restored both S421 phosphorylation and BDNF transport in mutant-HTT rat neurons and Hdh(Q111/Q111) HD knock-in mouse neurons.
+
+Checked for duplication: the S421 phosphosite is already touched by h172 (trofinetide/IGF-1R-Akt-SGK, kinase-side activation) and h127 (GSK3β inhibitors, indirect kinase-side effect), and calcineurin itself is already tracked via h150 — but h150 uses TRPML1 agonism to *activate* calcineurin for an unrelated purpose (TFE3/TFEB autophagy induction), the opposite pharmacological direction from HX127's direct calcineurin *inhibition* for transport rescue. Verified `HX127`, `HuntX`, `FK506`, `tacrolimus`, and `calcineurin inhibition` (as a direct BDNF-transport mechanism, as opposed to TRPML1-driven activation) return no prior matching hypothesis across h001–h181 before adding.
+
+### What was done
+- Added **h182** (HX127 calcineurin inhibitor) to `data/hypotheses_tracker.json` [score: 50, status: `exploring`, 5 evidence_for, 5 evidence_against]
+- Updated all redundant counter fields (`total`, `total_count`, `total_hypotheses`, `metadata.total_hypotheses`, `meta.total`/`total_count`/`total_hypotheses`) from 178 to 179
+- Added `src/run_experiment_117_hx127_calcineurin_bdnf_transport.py` (follows the `run_experiment_116_imidazoline_receptor_repurposing.py` pattern) — 3 strategies scored: calcineurin inhibition (h182) itself, trofinetide/IGF-1R-Akt-SGK kinase-side activation (h172) as a same-phosphosite comparator, and TRPML1 agonism (h150) as the opposite-direction-on-the-same-enzyme comparator. Best strategy: calcineurin inhibition (53.3/100) — wins on novelty (first tracked phosphatase-side approach, named clinical-track program) while trofinetide outscores it on evidence/feasibility (already FDA-approved). Ran it to generate `data/experiment_117_hx127_calcineurin_bdnf_transport_report.md` and `_results.json`
+- Wired an `EXP-117` card into `src/build_site.py`, regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Rebase onto `origin/main` was already done at the start of this run (see PR hygiene above), so no second rebase was needed before this push
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h172 (trofinetide, IGF-1R-Akt-SGK): activates the kinase side of the S421 phospho-switch; broader downstream effects (also reduces caspase-6 cleavage) but less mechanistically direct
+- h127 (GSK3β inhibitors): affects S421 phosphorylation only as one of many downstream consequences of GSK3β inhibition, not as the primary mechanism
+- h150 (TRPML1 agonists): engages the same enzyme (calcineurin) but pharmacologically *activates* it to drive TFE3/TFEB-mediated autophagy — the opposite direction from h182, and a completely different downstream pathway (proteostasis vs. axonal transport)
+- h182 (HX127): the first tracked hypothesis to inhibit calcineurin directly for the purpose of sustaining HTT-S421 phosphorylation and rescuing BDNF axonal transport
+
+### Counts
+- Total hypotheses: 179 (h001–h182, with gaps)
+- Experiments: 117 (with gaps)
+- PR #192 updated with this run's changes (`59dddac`)
