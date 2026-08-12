@@ -5673,3 +5673,35 @@ Checked for duplication: h071 (hNSC-01) is mechanistically adjacent to two alrea
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 120 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #144 — 2026-08-12
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and fetched `origin/main` — it had not advanced since Run #143's push, so no rebase was needed this loop.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05, over 24h old (past the 6h threshold), so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) returned connection errors — this sandbox's outbound network policy blocks those hosts at the proxy layer (403 on CONNECT). The fetcher's existing stale-data guard worked as designed: it detected zero fresh results and kept the prior cached data rather than overwriting it, and added a new `stale_sources` field (`["papers", "trials", "hdbuzz"]`) to `data/data.json` to make the staleness visible on-site rather than silent.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001-h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 26 hypotheses with no dedicated experiment (down from 27, since h071 was covered by Experiment #120). Ranked the 26 by tracker `status`/clinical maturity: only one, **h060** (engineered EV/exosome delivery platform), carries `in_trials` status — the most clinically advanced status among the uncovered set, backed by an active recruiting clinical trial ("Extracellular Vesicles for HD").
+
+Checked for duplication: h060 is mechanistically adjacent to two already-tracked hypotheses — h056 (ALN-HTT02, an siRNA payload targeting the same HTT-lowering goal but via conventional intrathecal dosing, not an EV carrier) and h037 (BDNF-TrkB pathway activators, which address one candidate EV cargo — trophic support — as an oral small molecule with no delivery-platform dependency). No experiment had scored the EV/exosome delivery platform itself against either.
+
+### What was done
+- Added `src/run_experiment_121_engineered_ev_exosome_delivery.py` (follows the `run_experiment_120_hnsc01_neural_stem_cell.py` pattern) — 3 strategies scored: the engineered EV/exosome BBB-crossing delivery platform (h060) itself, ALN-HTT02 intrathecal siRNA (h056) as the defined-payload comparator, and BDNF-TrkB pathway activation (h037) as the no-delivery-platform-needed comparator. Best strategy: engineered EVs (60.0/100) — wins on solving the CNS delivery bottleneck non-invasively, a platform-level advantage no single-payload comparator matches, while losing the most points on unstandardized cargo-loading efficiency and unresolved brain-region targeting specificity. Ran it to generate `data/experiment_121_engineered_ev_exosome_delivery_report.md` and `_results.json`
+- Wired an `EXP-121` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 29 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push, so pushed directly
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h056 (ALN-HTT02): siRNA HTT-lowering payload delivered via conventional intrathecal dosing — well-defined dosing but no path to non-invasive, broadly distributed administration
+- h037 (BDNF-TrkB activators): one candidate EV cargo (trophic support) delivered as an oral small molecule — no delivery-platform dependency, but also no ability to carry a genetic mHTT-lowering payload
+- h060 (Engineered EVs/exosomes): the only tracked hypothesis proposing a general-purpose, naturally BBB-crossing carrier platform that could in principle deliver either payload class, or act as a passive extracellular-mHTT decoy with no genetic cargo at all
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 121 (with gaps)
+- PR #192 updated with this run's changes (`a734009`)
