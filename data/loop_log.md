@@ -5768,3 +5768,35 @@ Checked for duplication: h169 targets glucosylceramide synthase (GCS/UGCG), the 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 123 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #147 — 2026-08-12
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and fetched `origin/main` — it had not advanced since Run #146's push, so no rebase was needed this loop.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05:19, over the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed again: zero fresh results, cached data kept, `stale_sources` field unchanged.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001-h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 23 hypotheses with no dedicated experiment (down from 24, since h169 was covered by Experiment #123). Ranked the 23 by clinical maturity: none carry `in_trials` or `IND_track` status, but **h154** (CEP-1347, an MLK1/2/3 mixed-lineage-kinase inhibitor originally developed by Cephalon) is the only uncovered hypothesis whose lead compound has already completed a **Phase 3 human trial** — PRECEPT (NCT00040404) in Parkinson's disease, n=806, with 2 years of dosing safety data — even though that trial's primary progression-slowing endpoint failed. Every other uncovered candidate tops out at Phase 1 safety data or earlier.
+
+Checked for duplication: h154 converges on the same JNK3/p38 downstream signaling node as two already-tracked and already-experimented hypotheses — h141 (DLK/MAP3K12 inhibitors, Experiment #80, which has actual R6/2 mouse HD data) and h135 (TAK1/MAP3K7 inhibitors, broadest reach including the NF-κB arm). No experiment had scored CEP-1347/MLK1/2/3 against either, despite all three being upstream MAP3K-family kinases feeding the same neuron-specific JNK3 stress-apoptosis cascade implicated in HD MSN death.
+
+### What was done
+- Added `src/run_experiment_124_cep1347_mlk123_jnk.py` (follows the `run_experiment_123_miglustat_gcs_sphingolipid.py` pattern) — 3 strategies scored: CEP-1347 MLK1/2/3 inhibition (h154) itself, DLK/MAP3K12 inhibition (h141) as the neuron-specific comparator with actual in vivo HD data, and TAK1/MAP3K7 inhibition (h135) as the broadest-reach comparator. Best strategy: DLK inhibition (53.0/100) — wins on real R6/2 mouse HD evidence (DARPP-32 preservation +34%) that CEP-1347 entirely lacks, despite CEP-1347 having by far the deepest human clinical safety record of the three. Ran it to generate `data/experiment_124_cep1347_mlk123_jnk_report.md` and `_results.json`
+- Wired an `EXP-124` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 32 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push, so pushed directly
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h141 (DLK/MAP3K12 inhibitors): the only strategy of the three with actual in vivo HD mouse data (R6/2 DARPP-32 preservation), and uniquely also destabilizes NMNAT2 to drive axonal Wallerian degeneration independent of JNK3 — but its lead compounds have only reached Phase 1 (ALS safety only, no efficacy readout)
+- h135 (TAK1/MAP3K7 inhibitors): the only strategy that also blocks the NF-κB inflammatory arm downstream of the mHTT-TRAF6 complex, giving the broadest single-node mechanistic coverage — but is entirely preclinical, with no human dosing data of any kind
+- h154 (CEP-1347/MLK1/2/3 inhibitors): the only strategy with completed Phase 3 human safety data, at the cost of a failed PD efficacy endpoint and zero HD-specific preclinical testing of any kind
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 124 (with gaps)
+- PR #192 updated with this run's changes
