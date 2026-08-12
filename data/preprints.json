@@ -604,8 +604,19 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.08.03.742053v1",
       "ingested_at": "2026-08-08T08:44:25.953437"
+    },
+    "10.64898/2026.08.06.26358503": {
+      "doi": "10.64898/2026.08.06.26358503",
+      "title": "Tandem repeat expansions in DAPK1, ANK3, and RPL14 are associated with diverse neurodegenerative diseases",
+      "authors": "Altman, G. N.; Jadhav, B.; Garg, P.; Shadrina, M.; Manigbas, C. A.; Lee, W.; Kandoi, S.; Martin-Trujillo, A.; Sharp, A. J.",
+      "abstract": "Tandem repeat expansions (TREs) cause over 50 neurological conditions, yet their contribution to neurodegenerative disease risk at a population scale remains incompletely characterized. We performed a TRE association study across 6,539 short tandem repeat loci in 276,411 individuals from the UK Biobank and 44,370 individuals from the All of Us Research Program, using two composite neurodegenerative phenotypes to increase statistical power and capture pleiotropic effects. Meta-analysis across the two cohorts identified associations at eight established pathogenic TRE loci, including C9orf72, DMPK, HTT, ATXN2, ATXN3, CACNA1A, CNBP, and PPP2R2B, recovering known disease-associated expansions from short-read sequencing data at biobank scale. We also identified candidate associations at three additional loci. An intronic AATAA expansion in DAPK1 reached significance (q = 0.0045), with fine-mapping and conditional analysis supporting the repeat as the likely variant underlying the association. An intronic ATTTT expansion in ANK3 (q = 0.034) was observed exclusively in individuals of African and Latino/admixed American ancestry, underscoring the importance of ancestrally diverse cohorts f",
+      "posted_date": "2026-08-10",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.08.06.26358503v1",
+      "ingested_at": "2026-08-12T09:28:21.281026"
     }
   },
-  "last_run": "2026-08-11T09:05:19.620008",
-  "total_preprints": 55
+  "last_run": "2026-08-12T09:28:29.209118",
+  "total_preprints": 56
 }
