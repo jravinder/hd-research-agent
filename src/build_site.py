@@ -930,6 +930,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to disable one gene: comparing HD's MSH3 programs",
             "fallback_headline": "3 strategies scored. Best: LTS-201 AAV.DB3.miMSH3 gene therapy (54.5/100) — a single deep-brain injection knocking down MSH3, the strongest genetically validated HD onset modifier, heads toward an IND filing backed by $97M in funding. It's the most clinically advanced of three tracked MSH3-targeting approaches, but requires neurosurgery and uses a capsid never dosed in humans.",
         },
+        {
+            "id": "EXP-123",
+            "date_display": "Aug 12, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_123_miglustat_gcs_sphingolipid_report.md",
+            "page": "",
+            "override_title": "An already-approved pill for a newly discovered HD lipid problem",
+            "fallback_title": "An already-approved pill for a newly discovered HD lipid problem",
+            "fallback_headline": "3 strategies scored. Best: miglustat GCS/UGCG inhibition (54.3/100) — a drug already approved for two other conditions, including CNS symptoms in Niemann-Pick type C, targets a newly reported sphingolipid imbalance in HD white matter. No HD mouse data exists yet, and it's unconfirmed whether the underlying lipid moved in the direction this drug would fix.",
+        },
     ]
 
     cards = []

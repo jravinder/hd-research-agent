@@ -5737,3 +5737,34 @@ Checked for duplication: h167 targets MSH3 — the same gene as two already-trac
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 122 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #146 — 2026-08-12
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch, fetched `origin/main`, and rebased — `origin/main` had advanced since Run #145's push (new merged PRs on main since then). Rebase hit two conflicts, both in generated/data files as expected: `index.html` (resolved by keeping the branch version, then fully regenerated at the end via `build_site.py`) and `data/data.json` (a one-line `last_updated` key conflict, resolved by keeping the newer timestamp from `main`). No hypothesis, tracker, or script content was lost in the rebase.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05:19, past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed again: zero fresh results, cached data kept, `stale_sources` field unchanged (`["papers", "trials", "hdbuzz"]`).
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 24 hypotheses with no dedicated experiment (down from 25, since h167 was covered by Experiment #122). Ranked the 24 by clinical/regulatory maturity: none carry `in_trials` or `IND_track` status, but **h169** (Miglustat, an already FDA-approved Gaucher drug that is also EMA-approved for CNS neurological symptoms in Niemann-Pick type C) is the only uncovered hypothesis built on an already-approved, CNS-penetrant compound — every other uncovered candidate is an earlier-stage preclinical biotech pipeline program with no approved analog.
+
+Checked for duplication: h169 targets glucosylceramide synthase (GCS/UGCG), the synthesis side of the same sphingolipid pathway as two already-tracked and already-experimented hypotheses — h149 (ambroxol, a GCase pharmacological chaperone acting on GluCer clearance downstream) and h098 (fingolimod/siponimod S1P receptor modulators, acting on sphingolipid signaling further downstream still). No experiment had scored the GCS-inhibition/substrate-reduction approach itself against either.
+
+### What was done
+- Added `src/run_experiment_123_miglustat_gcs_sphingolipid.py` (follows the `run_experiment_122_lts201_aav_mimsh3_gene_therapy.py` pattern) — 3 strategies scored: miglustat GCS/UGCG inhibition (h169) itself, ambroxol GCase chaperoning (h149) as the downstream-clearance comparator, and fingolimod/siponimod S1P receptor modulation (h098) as the downstream-signaling comparator. Best strategy: miglustat (54.3/100) — wins on being the only strategy of the three built on an already-approved, CNS-dosed drug with a decade of established brain-penetration safety data, while losing the most points on having no HD-specific preclinical validation and an unconfirmed direction of the underlying lipid change. Ran it to generate `data/experiment_123_miglustat_gcs_sphingolipid_report.md` and `_results.json`
+- Wired an `EXP-123` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 31 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Rebased onto `origin/main` again immediately before push (no further advancement), then pushed
+
+### Differentiation from existing entries
+- h149 (Ambroxol/GCase chaperone): acts on the clearance side of the glucosylceramide pool — stronger existing chaperone-therapy precedent, but does nothing about excess synthesis if that is the dominant problem
+- h098 (Fingolimod/siponimod S1P modulators): acts furthest downstream on sphingolipid signaling output, with the deepest CNS safety database of the three from over a decade of MS use, but sits furthest from the specific lipidomic finding motivating this experiment
+- h169 (Miglustat): the only tracked strategy addressing GluCer synthesis directly via an already-approved, CNS-penetrant drug — the regulatory head start comes at the cost of zero HD-specific preclinical data and an unconfirmed direction of the underlying lipid imbalance
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 123 (with gaps)
+- PR #192 updated with this run's changes

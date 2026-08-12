@@ -1,0 +1,63 @@
+{
+  "experiment": 123,
+  "hypothesis": "h169",
+  "date": "2026-08-12T12:34:32.643012",
+  "target": "Glucosylceramide synthase (GCS/UGCG) \u2014 rate-limiting enzyme of myelin sphingolipid biosynthesis in HD white matter tracts",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "Miglustat GCS/UGCG inhibition -- substrate reduction therapy (h169)",
+      "drug": "Miglustat (Zavesca, Sanofi Genzyme/Actelion) -- oral 100 mg TID, FDA-approved Gaucher type 1, EMA-approved for NPC neurological symptoms",
+      "rationale": "The only uncovered hypothesis built on an already FDA/EMA-approved, CNS-penetrant drug -- clinical maturity that every other uncovered candidate (all preclinical biotech programs) lacks, even though its HD-specific evidence is a single lipidomic paper, not an HD trial.",
+      "mechanism": "Oral miglustat inhibits glucosylceramide synthase (GCS/UGCG) in oligodendrocyte ER -> substrate reduction lowers glucosylceramide flux -> rebalances the altered myelin sphingolipid and glycerophospholipid profiles reported in HD white matter tracts (internal capsule, corpus callosum, dorsomedial PFC) -> hypothesized preservation of myelin structural integrity and slowed DTI fractional anisotropy decline in presymptomatic/early HD",
+      "evidence_score": 42,
+      "feasibility_score": 68,
+      "novelty_score": 55,
+      "scoring_notes": [
+        "+20: Already FDA-approved (Gaucher type 1) and EMA-approved for CNS neurological symptoms in NPC, with 10+ years of post-marketing CNS safety data -- no other uncovered hypothesis starts from an approved, CNS-dosed drug",
+        "+15: CSF drug levels (0.7-2.1 microM) already established in NPC patients on the same 100 mg TID regimen -- brain penetration is a solved question, not a preclinical unknown",
+        "+10: PMID 42550884 (Aug 2026) is the first direct lipidomic evidence of altered sphingolipid/glycerophospholipid profiles in HD myelin, giving a concrete, recently published pharmacological target",
+        "-25: The direction of GluCer change in HD myelin (elevated vs. depleted) is not confirmed from the source abstract -- GCS inhibition only helps if GluCer is elevated, and could worsen a depletion",
+        "-20: No HD-specific preclinical data in R6/2 or zQ175 models exists yet -- the hypothesis rests on a cross-sectional post-mortem lipidomic finding, not on a tested intervention",
+        "-15: GI tolerability (diarrhea 81%, flatulence 68%, weight loss) is a known miglustat liability that compounds with HD's existing dysphagia and weight-loss burden"
+      ],
+      "composite_score": 54.3
+    },
+    {
+      "id": "B",
+      "name": "Ambroxol GCase pharmacological chaperone -- downstream clearance (h149, comparator)",
+      "drug": "Ambroxol (Mucosolvan/Solvin) -- oral 135-420 mg/day, FDA-approved mucolytic repurposed as a GBA1/glucocerebrosidase chaperone",
+      "rationale": "The already-tracked comparator acting on the same glucosylceramide pool from the opposite direction: ambroxol boosts GCase-mediated GluCer clearance downstream, while miglustat inhibits GCS-mediated GluCer synthesis upstream -- two ends of the same sphingolipid pathway.",
+      "mechanism": "Ambroxol acts as a pharmacological chaperone that stabilizes glucocerebrosidase (GCase/GBA1) folding and trafficking to the lysosome -> increased GCase enzymatic clearance of glucosylceramide -> reduces GluCer accumulation from the clearance side, complementary to (not competing with) GCS-directed synthesis inhibition",
+      "evidence_score": 50,
+      "feasibility_score": 62,
+      "novelty_score": 40,
+      "scoring_notes": [
+        "+20: Already has a dedicated tracked experiment and an FDA-approved starting compound with decades of pediatric and adult safety data as a mucolytic",
+        "+15: Chaperone-based GCase activation is clinically validated in Gaucher/Parkinson's disease trials, giving ambroxol a stronger existing mechanistic precedent than miglustat's substrate-reduction logic applied fresh to HD",
+        "-15: Acts only on the clearance side of the pathway -- does nothing to reduce excess GluCer synthesis if the HD myelin lipid imbalance is primarily a synthesis-side problem",
+        "-10: Like miglustat, has no HD-specific R6/2 or zQ175 preclinical validation of the sphingolipid-normalization hypothesis itself"
+      ],
+      "composite_score": 51.7
+    },
+    {
+      "id": "C",
+      "name": "Fingolimod / siponimod S1P receptor modulation -- downstream signaling (h098, comparator)",
+      "drug": "Fingolimod (FTY720) / siponimod (BAF312) / ozanimod -- oral, FDA-approved multiple sclerosis S1P receptor modulators",
+      "rationale": "The already-tracked comparator addressing the sphingolipid pathway furthest downstream: S1P receptor modulation acts on signaling output rather than on GluCer synthesis (GCS, strategy A) or clearance (GCase, strategy B), giving three tracked hypotheses that together span the entire sphingolipid axis relevant to HD myelin.",
+      "mechanism": "Fingolimod/siponimod modulate sphingosine-1-phosphate receptors on oligodendrocytes and immune cells -> alters S1P signaling implicated in oligodendrocyte survival and myelin maintenance, independent of the GluCer synthesis or clearance steps upstream in the pathway",
+      "evidence_score": 48,
+      "feasibility_score": 65,
+      "novelty_score": 38,
+      "scoring_notes": [
+        "+20: Multiple FDA-approved compounds in this class (fingolimod, siponimod, ozanimod) with the largest existing CNS safety database of any strategy compared here, from over a decade of MS use",
+        "+10: S1P signaling has documented roles in oligodendrocyte and myelin biology independent of the GCS/GCase axis, offering a mechanistically distinct fallback if GluCer-targeted strategies A and B do not pan out",
+        "-20: Furthest removed from the specific lipidomic finding (PMID 42550884) that motivates strategy A -- targets downstream signaling rather than the reported sphingolipid profile change directly",
+        "-12: Fingolimod carries known cardiac (first-dose bradycardia) and infection-risk monitoring requirements that add clinical-trial complexity relative to miglustat or ambroxol"
+      ],
+      "composite_score": 51.5
+    }
+  ],
+  "best_strategy": "Miglustat GCS/UGCG inhibition -- substrate reduction therapy (h169)",
+  "best_score": 54.3
+}
