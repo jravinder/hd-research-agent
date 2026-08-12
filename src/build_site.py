@@ -910,6 +910,16 @@ def build_experiments_html():
             "fallback_title": "Replacing neurons, not just protecting them: the first HD stem cell trial",
             "fallback_headline": "3 strategies scored. Best: intracranial fetal-derived NSC engraftment (58.4/100) — hNSC-01 is dosing patients in REGEN4HD, the world's first in-human HD neural stem cell trial, aiming to replace lost medium spiny neurons rather than just protect surviving ones. It's a Phase 1b/2a safety study with neurosurgical delivery, and engraftment durability is unproven in humans.",
         },
+        {
+            "id": "EXP-121",
+            "date_display": "Aug 12, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_121_engineered_ev_exosome_delivery_report.md",
+            "page": "",
+            "override_title": "Could tiny cell-made bubbles solve HD's biggest delivery problem?",
+            "fallback_title": "Could tiny cell-made bubbles solve HD's biggest delivery problem?",
+            "fallback_headline": "3 strategies scored. Best: engineered EV/exosome delivery platform (60/100) — an active recruiting trial is testing lab-engineered extracellular vesicles that cross the blood-brain barrier naturally, a route that could free HD's gene-silencing drugs from repeat spinal injections. Cargo-loading efficiency and brain-region targeting remain unresolved, and the trial's cargo isn't yet public.",
+        },
     ]
 
     cards = []

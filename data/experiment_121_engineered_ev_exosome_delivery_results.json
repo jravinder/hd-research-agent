@@ -1,0 +1,64 @@
+{
+  "experiment": 121,
+  "hypothesis": "h060",
+  "date": "2026-08-12T00:23:33.949497",
+  "target": "BBB-crossing nanoparticle delivery platform carrying siRNA/mHTT, BDNF, or other neuroprotective cargo to striatal neurons",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "Engineered EV/exosome delivery platform (h060)",
+      "drug": "Engineered extracellular vesicles / exosomes -- BBB-crossing nanoparticle carrier, tested in an active recruiting HD clinical trial",
+      "rationale": "An active recruiting clinical trial ('Extracellular Vesicles for HD') confirms the field is testing EVs as an HD therapeutic modality. EVs are 50-150 nm lipid-bilayer particles that cross the BBB via endocytosis, and can be loaded with siRNA targeting mHTT, BDNF mRNA, or neuroprotective miRNAs -- or used unloaded as biological decoys to sequester secreted extracellular mHTT.",
+      "mechanism": "Cell-derived EV isolation/engineering -> cargo loading (siHTT, BDNF mRNA, or neuroprotective miRNA) -> systemic or intranasal administration -> BBB crossing via endocytosis -> striatal cargo release, OR unloaded EVs acting as passive decoys binding secreted extracellular mHTT before it seeds new cells",
+      "evidence_score": 55,
+      "feasibility_score": 60,
+      "novelty_score": 68,
+      "scoring_notes": [
+        "+20: Active recruiting clinical trial confirms the platform is already in human testing, not purely preclinical",
+        "+15: Natural BBB crossing solves the primary CNS delivery bottleneck that limits ASOs (h014, h026, h032) and siRNA (h056) to invasive intrathecal dosing",
+        "+15: No viral vector required -- avoids AAV seroprevalence exclusion and packaging-capacity limits that constrain h033/h034",
+        "+10: Mesenchymal stem cell-derived EVs are immunologically well-tolerated with no anti-DNA/anti-capsid immune response risk",
+        "-25: Cargo loading efficiency is low and difficult to standardize -- therapeutic dose per EV is poorly controlled compared to defined-stoichiometry ASO/siRNA dosing",
+        "-15: Brain-region targeting specificity is unresolved -- most engineered EVs distribute broadly rather than concentrating in striatum",
+        "-10: Clinical-scale EV manufacturing is expensive and not yet standardized across GMP facilities",
+        "-10: The recruiting trial's cargo and primary endpoint are not fully disclosed -- it may be a diagnostic/biomarker study rather than a therapeutic one"
+      ],
+      "composite_score": 60.0
+    },
+    {
+      "id": "B",
+      "name": "ALN-HTT02 siRNA/RNAi via intrathecal dosing (h056, comparator)",
+      "drug": "ALN-HTT02 (Alnylam siRNA/RNAi therapy) -- double-stranded siRNA loading RISC for HTT mRNA cleavage",
+      "rationale": "The already-tracked comparator addressing the same mHTT-lowering payload class (siRNA against HTT mRNA) but delivered by conventional intrathecal dosing rather than an EV carrier -- Phase 1, recruiting since Oct 2024, 66 patients (NCT06585449).",
+      "mechanism": "Intrathecal siRNA injection -> CNS distribution via CSF -> RISC loading -> catalytic, sequence-specific HTT mRNA cleavage, independent of any EV-based BBB-crossing mechanism",
+      "evidence_score": 62,
+      "feasibility_score": 55,
+      "novelty_score": 40,
+      "scoring_notes": [
+        "+20: Defined, standardized siRNA dosing with a conventional, well-characterized delivery route (intrathecal) already used by tominersen and other ASOs",
+        "+10: RISC-mediated catalytic cleavage gives durable knockdown per dose compared to single-turnover ASO mechanisms",
+        "-20: Intrathecal dosing is invasive and requires repeat lumbar punctures, unlike the systemic/intranasal administration EVs could enable",
+        "-15: Delivery is confined to CSF-accessible regions -- does not solve the deep-parenchymal, striatum-specific distribution problem EVs aim to address"
+      ],
+      "composite_score": 54.0
+    },
+    {
+      "id": "C",
+      "name": "BDNF-TrkB pathway activation without a delivery platform (h037, comparator)",
+      "drug": "BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators)",
+      "rationale": "The already-tracked comparator addressing one of the same candidate EV cargo payloads (BDNF pathway support) but as a small-molecule/oral intervention requiring no delivery platform, carrier engineering, or manufacturing at all.",
+      "mechanism": "Oral small-molecule TrkB agonism or BAF-complex-mediated BDNF transcriptional activation -> elevated trophic signaling in surviving striatal neurons, with no carrier engineering, no cargo-loading step, and no BBB-crossing platform dependency",
+      "evidence_score": 48,
+      "feasibility_score": 78,
+      "novelty_score": 28,
+      "scoring_notes": [
+        "+25: Conventional oral small-molecule route -- no platform manufacturing, no cargo loading, no novel carrier regulatory pathway to establish",
+        "-20: Cannot deliver siRNA/mHTT-lowering cargo at all -- addresses only the trophic-support use case, not the mHTT-lowering or decoy-sequestration mechanisms EVs could enable",
+        "-15: BBB penetration and sustained TrkB activation at a therapeutic window remain open pharmacological challenges for this class independent of any delivery innovation"
+      ],
+      "composite_score": 53.5
+    }
+  ],
+  "best_strategy": "Engineered EV/exosome delivery platform (h060)",
+  "best_score": 60.0
+}
