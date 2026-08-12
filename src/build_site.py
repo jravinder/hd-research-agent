@@ -920,6 +920,16 @@ def build_experiments_html():
             "fallback_title": "Could tiny cell-made bubbles solve HD's biggest delivery problem?",
             "fallback_headline": "3 strategies scored. Best: engineered EV/exosome delivery platform (60/100) — an active recruiting trial is testing lab-engineered extracellular vesicles that cross the blood-brain barrier naturally, a route that could free HD's gene-silencing drugs from repeat spinal injections. Cargo-loading efficiency and brain-region targeting remain unresolved, and the trial's cargo isn't yet public.",
         },
+        {
+            "id": "EXP-122",
+            "date_display": "Aug 12, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_122_lts201_aav_mimsh3_gene_therapy_report.md",
+            "page": "",
+            "override_title": "Three ways to disable one gene: comparing HD's MSH3 programs",
+            "fallback_title": "Three ways to disable one gene: comparing HD's MSH3 programs",
+            "fallback_headline": "3 strategies scored. Best: LTS-201 AAV.DB3.miMSH3 gene therapy (54.5/100) — a single deep-brain injection knocking down MSH3, the strongest genetically validated HD onset modifier, heads toward an IND filing backed by $97M in funding. It's the most clinically advanced of three tracked MSH3-targeting approaches, but requires neurosurgery and uses a capsid never dosed in humans.",
+        },
     ]
 
     cards = []

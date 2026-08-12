@@ -5705,3 +5705,35 @@ Checked for duplication: h060 is mechanistically adjacent to two already-tracked
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 121 (with gaps)
 - PR #192 updated with this run's changes (`a734009`)
+
+---
+
+## Run #145 — 2026-08-12
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and fetched `origin/main` — it had not advanced since Run #144's push, so no rebase was needed this loop.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05:19, over the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching Run #144's finding. The stale-data guard worked as designed again: zero fresh results, cached data kept, `stale_sources` field unchanged.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001-h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 25 hypotheses with no dedicated experiment (down from 26, since h060 was covered by Experiment #121). Ranked the 25 by tracker `status`/clinical maturity: none carry `in_trials` status among the uncovered set, but **h167** (LTS-201, Latus Bio's AAV.DB3.miMSH3 gene therapy) carries `preclinical_IND_track` — the most clinically advanced status among the remaining uncovered hypotheses, backed by a disclosed $97M Series A (May 2026), ASGCT 2026 preclinical data presentation, and a Q3 2026 IND filing target.
+
+Checked for duplication: h167 targets MSH3 — the same gene as two already-tracked hypotheses — h013 (somatic CRISPR editing of MSH3, permanent DNA editing) and h112 (MSH3 ASO / small-molecule MutSβ disruptors, conventional intrathecal/oral delivery). No experiment had scored LTS-201 against either, despite all three converging on the same GWAS-validated HD onset modifier target through three distinct modalities (AAV-delivered RNAi, CRISPR editing, ASO/small-molecule inhibition).
+
+### What was done
+- Added `src/run_experiment_122_lts201_aav_mimsh3_gene_therapy.py` (follows the `run_experiment_121_engineered_ev_exosome_delivery.py` pattern) — 3 strategies scored: LTS-201 AAV.DB3.miMSH3 gene therapy (h167) itself, somatic CRISPR editing of MSH3 (h013) as the permanent-DNA-edit comparator, and MSH3 ASO/small-molecule MutSβ disruptors (h112) as the non-surgical comparator. Best strategy: LTS-201 (54.5/100) — wins on combining cross-species preclinical data (NHP + mouse) with the nearest disclosed IND timeline of the three MSH3 programs, while losing the most points on requiring the most invasive delivery route (deep-brain injection) and using a capsid with no prior human safety record. Ran it to generate `data/experiment_122_lts201_aav_mimsh3_gene_therapy_report.md` and `_results.json`
+- Wired an `EXP-122` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 30 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push, so pushed directly
+- Posted summary comment on issue #29
+
+### Differentiation from existing entries
+- h013 (Somatic CRISPR editing of MSH3): permanent genomic edit — highest theoretical efficacy ceiling (complete knockout abolishes somatic expansion in mouse models) but no disclosed IND timeline, funding, or delivery vehicle, and unresolved off-target risk in non-dividing neurons
+- h112 (MSH3 ASO / small-molecule MutSβ disruptors): conventional intrathecal or oral delivery — avoids neurosurgery entirely but is the earliest-stage of the three programs, with no clinical-grade compound yet disclosed
+- h167 (LTS-201): the only tracked MSH3 program with a disclosed IND filing target (Q3 2026) and named funding round, at the cost of the most invasive delivery route and an unproven novel capsid
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 122 (with gaps)
+- PR #192 updated with this run's changes
