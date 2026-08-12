@@ -940,6 +940,16 @@ def build_experiments_html():
             "fallback_title": "An already-approved pill for a newly discovered HD lipid problem",
             "fallback_headline": "3 strategies scored. Best: miglustat GCS/UGCG inhibition (54.3/100) — a drug already approved for two other conditions, including CNS symptoms in Niemann-Pick type C, targets a newly reported sphingolipid imbalance in HD white matter. No HD mouse data exists yet, and it's unconfirmed whether the underlying lipid moved in the direction this drug would fix.",
         },
+        {
+            "id": "EXP-124",
+            "date_display": "Aug 12, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_124_cep1347_mlk123_jnk_report.md",
+            "page": "",
+            "override_title": "A drug that already failed one Phase 3 trial — worth a second look for HD?",
+            "fallback_title": "A drug that already failed one Phase 3 trial — worth a second look for HD?",
+            "fallback_headline": "3 strategies scored. Best: DLK/MAP3K12 selective inhibition (53/100) — CEP-1347 has the deepest human safety record of three upstream JNK-blocking strategies (a completed 806-patient Phase 3 in Parkinson's), but it missed that trial's efficacy goal and has zero HD mouse data, so a DLK inhibitor with actual R6/2 evidence edges it out here.",
+        },
     ]
 
     cards = []
