@@ -960,6 +960,16 @@ def build_experiments_html():
             "fallback_title": "HD already ran this trial once — what riluzole's negative result actually tells us",
             "fallback_headline": "3 strategies scored. Best: riluzole presynaptic glutamate release inhibition (49.6/100) — the only uncovered candidate with a completed, adequately powered HD-specific trial (EHDN, 537 patients, 3 years), yet its primary endpoint failed. Memantine and ceftriaxone target the same excitotoxicity cascade at other nodes but lack trial data of comparable depth in HD.",
         },
+        {
+            "id": "EXP-126",
+            "date_display": "Aug 13, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_126_fenofibrate_plasmalogen_myelin_report.md",
+            "page": "",
+            "override_title": "Three ways to fix HD's newly discovered myelin lipid problem",
+            "fallback_title": "Three ways to fix HD's newly discovered myelin lipid problem",
+            "fallback_headline": "3 strategies scored. Best: clemastine/benztropine new-myelin remyelination (55.3/100) — an antihistamine already shown to remyelinate in a positive MS trial edges out fenofibrate, the only uncovered candidate built on a fully-approved drug, and miglustat, its Experiment #123 sibling from the same lipid finding. None has been tested in an HD model yet.",
+        },
     ]
 
     cards = []
