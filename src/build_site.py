@@ -950,6 +950,16 @@ def build_experiments_html():
             "fallback_title": "A drug that already failed one Phase 3 trial — worth a second look for HD?",
             "fallback_headline": "3 strategies scored. Best: DLK/MAP3K12 selective inhibition (53/100) — CEP-1347 has the deepest human safety record of three upstream JNK-blocking strategies (a completed 806-patient Phase 3 in Parkinson's), but it missed that trial's efficacy goal and has zero HD mouse data, so a DLK inhibitor with actual R6/2 evidence edges it out here.",
         },
+        {
+            "id": "EXP-125",
+            "date_display": "Aug 13, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_125_riluzole_glutamate_excitotoxicity_report.md",
+            "page": "",
+            "override_title": "HD already ran this trial once — what riluzole's negative result actually tells us",
+            "fallback_title": "HD already ran this trial once — what riluzole's negative result actually tells us",
+            "fallback_headline": "3 strategies scored. Best: riluzole presynaptic glutamate release inhibition (49.6/100) — the only uncovered candidate with a completed, adequately powered HD-specific trial (EHDN, 537 patients, 3 years), yet its primary endpoint failed. Memantine and ceftriaxone target the same excitotoxicity cascade at other nodes but lack trial data of comparable depth in HD.",
+        },
     ]
 
     cards = []
