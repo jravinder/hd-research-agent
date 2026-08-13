@@ -5895,3 +5895,36 @@ Checked for duplication: h151 sits in the same BDNF/neurotrophin signaling domai
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 127 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #151 — 2026-08-13
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch — already rebased onto latest `origin/main` from Run #150 (merge commit `252af0a`), and `git fetch origin` immediately before push showed no new commits on either `origin/main` or the remote branch, so pushed directly with no rebase needed.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-13T09:06:54, about 9h15m old and past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed again: zero fresh results, cached data kept unchanged, `stale_sources` field set.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 19 hypotheses with no dedicated experiment (down from 20, since h151 was covered by Experiment #127 last run): h009, h018, h041, h055, h059, h063, h066, h067, h072, h074, h076, h077, h079, h081, h153, h155, h156, h157, h159.
+
+Checked h009 first (highest raw score, 90) but it is a known duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) per Run #150's finding — skipped again. Reviewed the remaining 18 for clinical maturity and target-validation strength. **h074** (PKC-α/β1 inhibitors) stood out: its own tracker rationale cites a kinase inhibitor library screen in human HD iPSC-derived striatal neurons (Jiang et al., bioRxiv Sep 2025) showing PKC-α and PKC-β1 physically interact with and colocalize with huntingtin protein itself — the most direct huntingtin-interaction evidence of any uncovered kinase hypothesis, and explicitly noted in the tracker as mechanistically distinct from all 73 hypotheses preceding it.
+
+Checked for duplication: h074 sits in the same "kinase target implicated in HD MSN vulnerability" space as two already-tracked, already-experimented hypotheses — h166 (BTK inhibitors, primary hypothesis of Experiment #106, microglial neuroinflammation) and h094 (CaMKIIθ inhibitors, referenced as a kinase-landscape comparator in Experiment #65, neuronal NMDA excitotoxicity). No experiment had scored PKC-α/β1's direct huntingtin-binding mechanism against either.
+
+### What was done
+- Added `src/run_experiment_128_pkc_ab1_enzastaurin.py` (follows the `run_experiment_127_lm11a31_p75ntr_neurotrophin.py` pattern) — 3 strategies scored: PKC-α/β1 direct huntingtin-kinase interaction (h074) itself, BTK microglial neuroinflammation (h166) as the EMA-approved comparator, and CaMKIIθ NMDA-excitotoxicity (h094) as the no-human-data comparator. Best strategy: BTK inhibitors/Tolebrutinib (55.2/100) — wins on being the only strategy of the three backed by a regulatory approval (EMA, PPMS) in a genuine CNS neurodegenerative disease rather than cancer or no approval at all, edging out PKC-α/β1 (h074) despite PKC-α/β1 having the strongest direct target-validation biology (physical huntingtin binding, confirmed in human HD iPSC-derived neurons), because Enzastaurin's only human data comes from a failed Phase 3 DLBCL trial. Ran it to generate `data/experiment_128_pkc_ab1_enzastaurin_report.md` and `_results.json`
+- Wired an `EXP-128` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 36 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Re-ran `git fetch origin` immediately before push; no new commits had appeared on `origin/main` or the remote branch since checkout, so pushed directly with no further rebase needed
+
+### Differentiation from existing entries
+- h166 (BTK inhibitors, Experiment #106): the only strategy of the three backed by a regulatory approval (EMA, Tolebrutinib, PPMS) in a genuine CNS neurodegenerative disease, with safety data in n>3,000 MS patients, but acts on a downstream microglial inflammatory node rather than the direct huntingtin-protein interaction PKC-α/β1 engages
+- h094 (CaMKIIθ inhibitors, comparator in Experiment #65): addresses a third, non-redundant kinase node (Ca2+-calmodulin-driven NMDA excitotoxicity), but KN-93 remains a tool compound with no human trial data or clinical-stage analogue of any kind
+- h074 (PKC-α/β1 inhibitors, Enzastaurin): the only strategy of the three shown to physically bind huntingtin itself, validated in human HD iPSC-derived neurons, at the cost of Enzastaurin's failed Phase 3 oncology trial and zero CNS-disease-specific human data
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 128 (with gaps)
+- PR #192 updated with this run's changes
