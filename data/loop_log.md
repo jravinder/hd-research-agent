@@ -5800,3 +5800,34 @@ Checked for duplication: h154 converges on the same JNK3/p38 downstream signalin
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 124 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #148 — 2026-08-13
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and fetched `origin/main` — already up to date with Run #147's push, no rebase needed.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05:19, well past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed again: zero fresh results, cached data kept, `stale_sources` field unchanged.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 22 hypotheses with no dedicated experiment (down from 23, since h154 was covered by Experiment #124). Ranked the 22 by clinical maturity: **h005** (Riluzole) stood out as categorically different from the rest — it is the only uncovered hypothesis with *completed HD-specific human trial data*, not just an approved drug borrowed from another indication's trial. Riluzole has a 2003 Huntington Study Group tolerability trial (n=63) and, more importantly, the EHDN phase 3 trial (Landwehrmeyer et al. 2007, n=537, 3-year randomized placebo-controlled) run directly in HD patients. Every other uncovered candidate's clinical data, where it exists at all, comes from a different disease.
+
+Checked for duplication: h005 targets presynaptic glutamate release inhibition, one node in the same excitotoxicity cascade as two already-tracked and already-experimented hypotheses — h065 (memantine/amantadine, postsynaptic NMDA receptor blockade) and h125 (ceftriaxone, astrocytic GLT-1/EAAT2 reuptake upregulation, Experiment #64). No experiment had scored riluzole's presynaptic release-inhibition approach itself against either.
+
+### What was done
+- Added `src/run_experiment_125_riluzole_glutamate_excitotoxicity.py` (follows the `run_experiment_124_cep1347_mlk123_jnk.py` pattern) — 3 strategies scored: riluzole presynaptic glutamate release inhibition (h005) itself, memantine/amantadine postsynaptic NMDA blockade (h065) as the receptor-level comparator, and ceftriaxone astrocytic GLT-1 upregulation (h125) as the clearance-side comparator. Best strategy: riluzole (49.6/100) — wins on being the only strategy of the three with a completed, adequately powered HD-specific randomized trial, but loses the most points because that trial's primary endpoint was not met and a 2026 systematic review found limited evidence for glutamatergic drugs on HD cognitive/functional outcomes. Ran it to generate `data/experiment_125_riluzole_glutamate_excitotoxicity_report.md` and `_results.json`
+- Wired an `EXP-125` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 33 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Rebased onto `origin/main` again immediately before push (no further advancement expected), then pushed
+
+### Differentiation from existing entries
+- h065 (Memantine/amantadine): the only strategy of the three with an extrasynaptic-selective NMDA-blockade mechanism, mechanistically closer to the specific HD MSN vulnerability described in the literature, but with no HD-specific randomized trial of comparable scale or duration to riluzole's
+- h125 (Ceftriaxone, Experiment #64): the only strategy targeting glutamate clearance capacity rather than release or receptor activity, addressing a reported HD-specific astrocytic deficit directly, but limited by IV-only dosing and its own negative ALS trial precedent (Cudkowicz 2014)
+- h005 (Riluzole): the only tracked strategy with completed HD-specific trial data at adequate scale (EHDN, n=537) — the deepest disease-specific human evidence of any uncovered candidate, at the cost of a primary endpoint that was not met and two decades of the excitotoxicity-monotherapy question already having been directly tested
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 125 (with gaps)
+- PR #192 updated with this run's changes
