@@ -5831,3 +5831,34 @@ Checked for duplication: h005 targets presynaptic glutamate release inhibition, 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 125 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #149 — 2026-08-13
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and fetched `origin/main` — already up to date with Run #148's push, no rebase needed before starting work, and none needed again immediately before push either.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-11T09:05:19, well past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed again: zero fresh results, cached data kept unchanged, `stale_sources` field unchanged.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 21 hypotheses with no dedicated experiment (down from 22, since h005 was covered by Experiment #125). Ranked the 21 by clinical maturity: **h171** (plasmalogen biosynthesis / myelin lipid restoration, sourced from the same Aug 2026 white-matter lipidomics paper, PMID 42550884, that seeded this branch's very first Run #114 entry) stood out as the only uncovered hypothesis whose drug options include a fully FDA-approved compound — fenofibrate, approved for hypertriglyceridemia since the 1990s — rather than a clinical-stage-only or preclinical-only candidate. This is the same "already-approved repurposing" priority tier that selected miglustat (h169) two runs ago in Run #146.
+
+Checked for duplication: h171 addresses HD white matter/myelin pathology alongside two already-tracked and already-experimented hypotheses drawn from the same or an adjacent lipidomic signal — h121 (clemastine/benztropine, CHRM1-antagonist-driven OPC remyelination, generating new myelin sheaths) and h169 (miglustat, GCS/UGCG sphingolipid synthesis inhibition, Experiment #123, from the identical source paper but a different lipid class). No experiment had scored the plasmalogen/glycerophospholipid restoration approach itself against either.
+
+### What was done
+- Added `src/run_experiment_126_fenofibrate_plasmalogen_myelin.py` (follows the `run_experiment_125_riluzole_glutamate_excitotoxicity.py` pattern) — 3 strategies scored: fenofibrate PPAR-alpha-driven plasmalogen biosynthesis restoration (h171) itself, clemastine/benztropine CHRM1-antagonist new-myelin remyelination (h121) as the cell-biology comparator, and miglustat GCS/UGCG sphingolipid inhibition (h169) as the same-source-paper comparator. Best strategy: clemastine/benztropine (55.3/100) — wins on being the only strategy of the three with a completed, positive human remyelination trial in any indication (ReBUILD, MS, VEP latency improvement), edging out fenofibrate despite fenofibrate being the only fully-approved compound of the three, because fenofibrate has zero neurodegeneration-specific human data and uncertain CNS penetration at standard dosing. Ran it to generate `data/experiment_126_fenofibrate_plasmalogen_myelin_report.md` and `_results.json`
+- Wired an `EXP-126` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 34 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- No new `origin/main` commits appeared before push, so pushed directly
+
+### Differentiation from existing entries
+- h121 (Clemastine/benztropine): the only strategy of the three with positive human remyelination trial data (ReBUILD, MS), but addresses new myelin formation rather than the specific glycerophospholipid/sphingolipid composition abnormality PMID 42550884 reports in existing HD myelin
+- h169 (Miglustat, Experiment #123): the strongest confirmed CNS-penetration precedent of the three (approved specifically for a CNS indication, Niemann-Pick type C), but targets a chemically distinct sphingolipid class rather than the plasmalogens named in the source paper's title finding, and was already scored on its own merits in Experiment #123
+- h171 (Fenofibrate/plasmalogen restoration): the only strategy built on a fully FDA-approved compound and the most direct mechanistic match to the source paper's specific glycerophospholipid finding, at the cost of zero neurodegeneration-specific human data and CNS penetration reported only at high dose
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 126 (with gaps)
+- PR #192 updated with this run's changes
