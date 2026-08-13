@@ -980,6 +980,16 @@ def build_experiments_html():
             "fallback_title": "A dual-mechanism HD candidate with the wrong disease's human trial",
             "fallback_headline": "3 strategies scored. Best: pridopidine sigma-1 receptor agonism (51.6/100) — its completed HD Phase 3 trial (PRIDE-HD, 437 patients) narrowly edges out LM11A-31, an uncovered candidate with the most direct mHTT-clearance mechanism of the three but human safety data only from an Alzheimer's trial. Direct TrkB activators trail with no human trial data at all.",
         },
+        {
+            "id": "EXP-128",
+            "date_display": "Aug 13, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_128_pkc_ab1_enzastaurin_report.md",
+            "page": "",
+            "override_title": "A kinase that physically binds huntingtin — but its human data comes from cancer trials",
+            "fallback_title": "A kinase that physically binds huntingtin — but its human data comes from cancer trials",
+            "fallback_headline": "3 strategies scored. Best: BTK inhibitors / Tolebrutinib (55.2/100) — its EMA approval for a CNS neurodegenerative disease (PPMS) edges out PKC-α/β1 inhibitors, the uncovered candidate with the strongest direct evidence of physically binding huntingtin itself, but whose only human data comes from a failed Phase 3 cancer trial. CaMKIIθ inhibitors trail with no human trial data at all.",
+        },
     ]
 
     cards = []
