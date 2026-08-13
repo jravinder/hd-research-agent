@@ -970,6 +970,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to fix HD's newly discovered myelin lipid problem",
             "fallback_headline": "3 strategies scored. Best: clemastine/benztropine new-myelin remyelination (55.3/100) — an antihistamine already shown to remyelinate in a positive MS trial edges out fenofibrate, the only uncovered candidate built on a fully-approved drug, and miglustat, its Experiment #123 sibling from the same lipid finding. None has been tested in an HD model yet.",
         },
+        {
+            "id": "EXP-127",
+            "date_display": "Aug 13, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_127_lm11a31_p75ntr_neurotrophin_report.md",
+            "page": "",
+            "override_title": "A dual-mechanism HD candidate with the wrong disease's human trial",
+            "fallback_title": "A dual-mechanism HD candidate with the wrong disease's human trial",
+            "fallback_headline": "3 strategies scored. Best: pridopidine sigma-1 receptor agonism (51.6/100) — its completed HD Phase 3 trial (PRIDE-HD, 437 patients) narrowly edges out LM11A-31, an uncovered candidate with the most direct mHTT-clearance mechanism of the three but human safety data only from an Alzheimer's trial. Direct TrkB activators trail with no human trial data at all.",
+        },
     ]
 
     cards = []
