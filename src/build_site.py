@@ -990,6 +990,16 @@ def build_experiments_html():
             "fallback_title": "A kinase that physically binds huntingtin — but its human data comes from cancer trials",
             "fallback_headline": "3 strategies scored. Best: BTK inhibitors / Tolebrutinib (55.2/100) — its EMA approval for a CNS neurodegenerative disease (PPMS) edges out PKC-α/β1 inhibitors, the uncovered candidate with the strongest direct evidence of physically binding huntingtin itself, but whose only human data comes from a failed Phase 3 cancer trial. CaMKIIθ inhibitors trail with no human trial data at all.",
         },
+        {
+            "id": "EXP-129",
+            "date_display": "Aug 14, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_129_shh_smo_gli_darpp32_report.md",
+            "page": "",
+            "override_title": "Restoring the gene program behind DARPP-32, not just the protein",
+            "fallback_title": "Restoring the gene program behind DARPP-32, not just the protein",
+            "fallback_headline": "3 strategies scored. Best: PDE10A inhibitors (48.1/100) — their PET-validated early biomarker and human safety data edge out SHH/SMO agonists, the uncovered candidate that restores the entire DARPP-32/Enkephalin/Drd1/Drd2 gene program at once but has zero human dosing data. AB-1001's AAV DARPP-32 gene therapy, already in a first-in-human trial, trails narrowly.",
+        },
     ]
 
     cards = []
