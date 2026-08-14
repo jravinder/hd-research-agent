@@ -5928,3 +5928,36 @@ Checked for duplication: h074 sits in the same "kinase target implicated in HD M
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 128 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #152 — 2026-08-14
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and confirmed it was already merged with the latest `origin/main` (both at merge commit `538084a`, from the `auto/data-refresh-20260813` PR merged before Run #151) — `git merge origin/main` reported "Already up to date," so no rebase or merge was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-13T09:06:54, about 15h old and well past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed: zero fresh results, cached data kept unchanged.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 18 hypotheses with no dedicated experiment (down from 19, since h074 was covered by Experiment #128 last run): h009, h018, h041, h055, h059, h063, h066, h067, h072, h076, h077, h079, h081, h153, h155, h156, h157, h159.
+
+Checked h009 first — confirmed again as a duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85), skipped. Reviewed the remaining 17 for clinical maturity and mechanistic distinctness. **h157** (SHH/SMO agonists: SAG 1.3, purmorphamine, 20(S)-hydroxycholesterol, GSA-10) stood out: its own tracker rationale identifies three convergent mechanisms by which mHTT suppresses Sonic Hedgehog pathway activity in striatal MSNs (NF-Y sequestration reducing SHH ligand production, primary cilia disruption blocking SMO/GLI activation, and BDNF loss removing synergistic trophic support), with published preclinical signal in two independent HD model systems — SAG improved rotarod performance and slowed disease progression in R6/2 mice, and SMO agonism rescued DARPP-32 expression in iPSC-derived HD striatal neurons.
+
+Checked for duplication: h157 sits in the same DARPP-32/MSN signaling axis as two already-tracked, already-experimented hypotheses on different nodes of that circuit — h045 (PDE10A inhibitors, downstream cAMP/cGMP second-messenger amplification, primary hypothesis of Experiment #17) and h028 (AB-1001, AAV-delivered DARPP-32 gene replacement, first-in-human trial NCT05541627, referenced as a comparator in Experiment #109). No experiment had scored SHH/SMO's upstream GLI1/GLI2 transcriptional-restoration mechanism against either.
+
+### What was done
+- Added `src/run_experiment_129_shh_smo_gli_darpp32.py` (follows the `run_experiment_128_pkc_ab1_enzastaurin.py` pattern) — 3 strategies scored: PDE10A inhibitors (h045) as the human-safety-data comparator, SHH/SMO agonists (h157) itself, and AB-1001 DARPP-32 gene therapy (h028) as the first-in-human-trial comparator. Best strategy: PDE10A inhibitors (48.1/100) — wins on being the only strategy of the three with human clinical safety data (TAK-063 Phase 2, schizophrenia) and an earliest-detectable, PET-validated HD biomarker, edging out AB-1001 despite AB-1001 already being dosed in HD patients, because AB-1001's n=5 trial is unread and its single-gene fix leaves Enkephalin/Drd1/Drd2 loss unaddressed. SHH/SMO agonists ranked lowest — the broadest transcriptional reach of the three (restoring DARPP-32 + Enkephalin + Drd1 + Drd2 together) is offset by zero human dosing data and a cilia-dependence liability that mHTT itself worsens. Ran it to generate `data/experiment_129_shh_smo_gli_darpp32_report.md` and `_results.json`
+- Wired an `EXP-129` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 37 experiments shipped)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Re-ran `git fetch origin` immediately before push; no new commits had appeared on `origin/main` or the remote branch since checkout, so pushed directly with no rebase needed
+
+### Differentiation from existing entries
+- h045 (PDE10A inhibitors, Experiment #17 primary): the only strategy of the three with human clinical safety data and the earliest PET-detectable HD biomarker, but acts purely downstream — amplifying signaling through whatever DARPP-32 protein remains rather than restoring its transcription
+- h028 (AB-1001, comparator context from Experiment #109): the only strategy already dosed in HD patients (first-in-human Phase I/II), but a single-gene AAV fix that leaves the rest of the SHH-driven MSN identity program (Enkephalin, Drd1, Drd2) unaddressed
+- h157 (SHH/SMO agonists): the only strategy of the three that restores the full multi-gene MSN identity program at the transcriptional level, with real preclinical signal in two independent HD model systems, at the cost of zero human dosing data and a mHTT-worsened cilia-dependence liability
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 129 (with gaps)
+- PR #192 updated with this run's changes
