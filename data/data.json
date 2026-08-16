@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-08-15T08:19:00.242079",
+  "last_updated": "2026-08-16T08:39:26.761803",
   "papers": [
     {
       "pmid": "42550884",
@@ -185,6 +185,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42549268/"
     },
     {
+      "pmid": "42474598",
+      "title": "USP28 Deficiency is Linked to Impaired Ubiquitin-dependent Proteostasis in Huntington's Disease.",
+      "abstract": "Huntington's disease (HD) is characterized by mutant huntingtin (mHTT) aggregation and impaired proteostasis; however, upstream regulators of ubiquitin system imbalance remain incompletely understood. This study identified the deubiquitinase USP28 as a potential modulator of ubiquitin-dependent proteostasis in HD. Bulk RNA sequencing of R6/2 mouse brain tissues showed reduced USP28 expression compared with wild-type controls. Consistently, USP28 expression decreased in STHdh striatal cells expre",
+      "journal": "Molecular neurobiology",
+      "pub_date": "2026 Jul",
+      "authors": "Cho K, Park EJ",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "Protein aggregation",
+        "Proteostasis",
+        "UBR5",
+        "USP28",
+        "Ubiquitin\u2013proteasome system"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42474598/"
+    },
+    {
       "pmid": "42494065",
       "title": "IL17A disrupts autophagy-lysosomal function and lysosome reformation through the GSK3B-TFE3 signaling pathway in Huntington disease.",
       "abstract": "Huntington disease (HD) is a progressive neurodegenerative disease caused by an expanded CAG repeat in the HTT (huntingtin) gene, leading to the accumulation of mutant HTT (mHTT). IL17A (interleukin 17A), a proinflammatory cytokine primarily secreted by Th17 and \u03b3\u03b4 T cells, has been implicated in immune-mediated neurodegeneration. However, the role of IL17A in the pathogenesis of HD remains poorly understood. Here, we identify IL17A as a critical pathogenic factor in HD that promotes neuroinflam",
@@ -220,24 +238,6 @@
       ],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42322611/"
-    },
-    {
-      "pmid": "42474598",
-      "title": "USP28 Deficiency is Linked to Impaired Ubiquitin-dependent Proteostasis in Huntington's Disease.",
-      "abstract": "Huntington's disease (HD) is characterized by mutant huntingtin (mHTT) aggregation and impaired proteostasis; however, upstream regulators of ubiquitin system imbalance remain incompletely understood. This study identified the deubiquitinase USP28 as a potential modulator of ubiquitin-dependent proteostasis in HD. Bulk RNA sequencing of R6/2 mouse brain tissues showed reduced USP28 expression compared with wild-type controls. Consistently, USP28 expression decreased in STHdh striatal cells expre",
-      "journal": "Molecular neurobiology",
-      "pub_date": "2026 Jul",
-      "authors": "Cho K, Park EJ",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "Protein aggregation",
-        "Proteostasis",
-        "UBR5",
-        "USP28",
-        "Ubiquitin\u2013proteasome system"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42474598/"
     },
     {
       "pmid": "42371730",
@@ -327,15 +327,15 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/41564273/"
     },
     {
-      "pmid": "42463580",
-      "title": "Mutant Huntingtin disrupts neurogenic and astroglial programs via the EZH2-Let-7g-LIN28 axis with rescue by epigenetic modulators.",
-      "abstract": "The molecular mechanisms by which mutant huntingtin (mHTT) drives pathogenesis in Huntington's disease (HD) remain incompletely defined. Here we show that neurogenesis is disrupted at multiple stages of lineage progression in both rodent and human neural stem cell (NSC) models of HD. We identify a previously unrecognized phenotype characterized by aberrant expansion of early multipotent progenitors coupled to a profound defect in astrogliogenesis, whereby HD astrocytes fail to express glial fibr",
-      "journal": "Cell death and differentiation",
-      "pub_date": "2026 Jul",
-      "authors": "Rosati JD, Casamassa A, Ruotolo G",
+      "pmid": "42430835",
+      "title": "Glymphatic dysfunction in neurodegeneration: From impaired clearance to mechanism-driven therapeutic innovation.",
+      "abstract": "Glymphatic system refers to a system that involves perivascular clearance mechanisms within the brain, which are crucial for the elimination of neurotoxic proteins such as amyloid-\u03b2 (A\u03b2) and tau proteins in Alzheimer's disease (AD), \u03b1-synuclein in Parkinson's disease (PD), and mutant huntingtin (mHTT) in Huntington's disease (HD). There is mounting evidence suggesting that glymphatic dysfunction is an important cause of neurodegenerative diseases, characterized by failure of cerebrospinal fluid-",
+      "journal": "Current opinion in pharmacology",
+      "pub_date": "2026 Aug",
+      "authors": "Kalra P, Grewal AK",
       "keywords": [],
       "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42463580/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42430835/"
     }
   ],
   "trials": [

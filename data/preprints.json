@@ -615,8 +615,63 @@
       "category": "genetic and genomic medicine",
       "url": "https://www.medrxiv.org/content/10.64898/2026.08.06.26358503v1",
       "ingested_at": "2026-08-12T09:28:21.281026"
+    },
+    "10.64898/2026.08.07.743629": {
+      "doi": "10.64898/2026.08.07.743629",
+      "title": "Ficd loss rescues motor impairments and reverses oligodendrocyte maturation deficits in a mouse model of spinocerebellar ataxia type 3",
+      "authors": "Van Pelt, K. M.; Deng, Y.; Nesvizhskii, A. I.; Paulson, H. L.; Costa, M. d. C.; Truttmann, M.",
+      "abstract": "Spinocerebellar ataxia type 3 (SCA3) is an inherited, fatal neurodegenerative disease caused by a pathological CAG repeat expansion in the ATXN3 gene, resulting in the selective degeneration of vulnerable neuronal populations. Recent work has identified impairments in oligodendrocyte maturation as a novel and robust feature of SCA3 pathogenesis. Oligodendrocytes synthesize myelin structural components through the endoplasmic reticulum (ER), rendering this organelle essential for white matter integrity. Despite this, the role of ER function in SCA3 remains unclear. In this study, we show that loss of FICD-mediated AMPylation, a post-translational modification regulating the ER-resident HSP70 chaperone, BiP, rescues motor impairments in a transgenic SCA3 mouse model. Ficd-/- SCA3 mice exhibit significantly reduced levels of nuclear ATXN3 in vulnerable brain regions, while Ficd+/+ littermates show an increased burden of AMPylated BiP in the spinal cord, identifying aberrant AMPylation as a novel contributor of SCA3 pathology. Using unbiased proteomics, we demonstrate that Ficd deletion mitigates the pathological decrease in myelin structural proteins and oligodendrocyte maturation fac",
+      "posted_date": "2026-08-10",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.07.743629v1",
+      "ingested_at": "2026-08-16T08:34:24.798679"
+    },
+    "10.64898/2026.08.04.742870": {
+      "doi": "10.64898/2026.08.04.742870",
+      "title": "A New Frontier in CWD Detection: Antemortem Plasma Biomarkers and Behavioral Profiling in Transgenic Mouse Models",
+      "authors": "Seerley Nolan, A. L.; McElroy, S. D.; Mace, A. A.; Grindeland Panter, A. L.",
+      "abstract": "Chronic Wasting Disease (CWD) is a fatal transmissible spongiform encephalopathy (TSE) that is confined to cervids (deer, moose, elk, and reindeer) but shares key properties with human neurodegenerative conditions such as Alzheimers, Parkinsons, Huntingtons disease and frontal-temporal dementia. CWD and other TSEs are caused by the misfolded prion protein (PrP). Although the identification of diagnostic and prognostic biomarkers at all stages of disease progression is becoming exceedingly critical as CWD continues to increase in prevalence, accurate antemortem testing techniques are extremely limited. This study made use of cervidized transgenic mice (mice carrying the cervid PrP) that recapitulate CWD in various disease stages and investigated the utility of neurological biomarkers and neurobehavioral manifestations for CWD detection. Neurofilament light chain (NFL), glial fibrillary acidic protein (GFAP), and total Tau (t-Tau) were assessed under the hypothesis that combined biomarker signatures might more reliably reflect CWD-related neurodegeneration and disease progression. Analyses at 90, 132, 174, and 230 days post-CWD inoculation show distinct biomarker elevation, with all ",
+      "posted_date": "2026-08-10",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.04.742870v1",
+      "ingested_at": "2026-08-16T08:34:48.568851"
+    },
+    "10.64898/2026.08.10.744034": {
+      "doi": "10.64898/2026.08.10.744034",
+      "title": "Reprogramming Cas9 PAM Recognition for Allele-Specific Editing",
+      "authors": "Tartaglia, J. A.; Nguyen, V.; Desmarais, J.; Weissman, R.; Thornton, B.; Trinidad, M.; Briseno, K.; Hudson, T.; Catamura, C.; Lareau, L.; Urnov, F.; Doudna, J. A.; Savage, D.",
+      "abstract": "The therapeutic potential of CRISPR-Cas9 genome editing is fundamentally constrained by the requirement for specific short DNA sequences (PAMs) flanking the target site, limiting access to many clinically relevant genomic loci. This stringent PAM requirement is particularly problematic in applications which require precise positioning, such as base editing and allele-specific editing. Although PAM-relaxed variants have expanded the targetable genome, they incur trade-offs in on-target activity, off-target editing, and cleavage kinetics. This highlights an unmet need for variants that are re-targeted to alternative PAMs in order to maintain the specificity and enzymatic performance inherent to stringent dinucleotide PAM recognition. To overcome these limitations, we developed a yeast selection platform to engineering SpCas9 variants with re-specified PAM recognition. Using a clinically relevant Huntingtons disease gene (HTT) SNP as a proof-of-concept target, we engineered variants with reciprocal NGC and NGT PAM selectivity, as a step toward allele-specific editing in a large percentage of Huntingtons disease patients. These yeast-selected SpCas9 variants retained their modified act",
+      "posted_date": "2026-08-11",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.10.744034v1",
+      "ingested_at": "2026-08-16T08:35:24.458838"
+    },
+    "10.64898/2026.08.06.743256": {
+      "doi": "10.64898/2026.08.06.743256",
+      "title": "Proteomic profiling of baseline CSF and serum from HDClarity identifies signatures for Huntington disease staging and stratification",
+      "authors": "Caron, N. S.; Caldeira Bras, I.; Barron, J. C.; Harvey, E. M.; Bone, J. N.; Leavitt, B. R.; Hayden, M. R.",
+      "abstract": "BackgroundSensitive biomarkers that objectively stage Huntington disease (HD) are needed to improve participant stratification and facilitate the enrichment of clinical trials with biologically and clinically homogeneous populations. The HDClarity study, an international longitudinal biofluid collection initiative for HD, provides a unique resource for large-scale proteomic profiling of matched CSF and serum samples spanning the disease spectrum. Here, we leveraged baseline proteomic data from HDClarity to characterize protein signatures associated with HD stage and clinical severity, compare measurements across analytical platforms and biofluid compartments, and identify candidate multi-protein panels for disease staging.\n\nMethodsBaseline proteomic data generated using Olink Explore ([~]3,000 proteins) and SomaScan v4.1 ([~]7,000 proteins) were analyzed in matched CSF and serum samples from 315 HD gene-expansion carriers and 92 non-HD controls. A total of 2,119 proteins overlapped between Olink and SomaScan, enabling assessment of cross-platform concordance, while CSF-serum relationships were evaluated using all available protein measurements within each assay. Covariate-adjusted ",
+      "posted_date": "2026-08-12",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.06.743256v1",
+      "ingested_at": "2026-08-16T08:36:30.425372"
+    },
+    "10.64898/2026.08.11.26360095": {
+      "doi": "10.64898/2026.08.11.26360095",
+      "title": "A Vision-Language Model for Coronary Angiography Interpretation and Clinical Decision Support",
+      "authors": "Li, Z.; Sun, Y.; Jiang, C.; Pan, T.; Zhou, Y.; Wang, C.; Pan, L.; Zhang, X.; Yang, Z.; Yu, Z.; Xiao, Z.; Chen, J.; Huang, Y.; Sun, R.; Gan, Y.; Li, X.; Zhang, B.; Zhang, Z.; Wang, X.; Han, L.; Qi, Y.; Cheng, Y.; Liang, Y.; Ge, J.",
+      "abstract": "BACKGROUND: Coronary angiography remains the reference standard for diagnosing coronary artery disease and guiding revascularization, yet its interpretation requires expert integration of multi-view anatomy, lesion morphology and procedural context. Existing artificial intelligence approaches are largely task-specific, annotation-dependent and limited in capturing the semantic relationship between angiographic findings and interventional decision-making. Whether large-scale vision-language pretraining can enable transferable foundation-model representations for invasive coronary imaging remains unknown. METHODS We developed CAG-MIND, a domain-specific vision-language foundation model for coronary angiography, using 135,475 CAG examinations paired with procedural reports, comprising 812,850 angiographic videos from Zhongshan Hospital and Shanghai Geriatric Medical Center. Each case consisted of standardized six-view angiographic acquisitions paired with structured procedural semantics extracted from routine reports using a large language model-assisted pipeline. The model was pretrained by aligning multi-view angiographic representations with report-derived semantic embeddings throu",
+      "posted_date": "2026-08-12",
+      "server": "medrxiv",
+      "category": "cardiovascular medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.08.11.26360095v1",
+      "ingested_at": "2026-08-16T08:39:17.393587"
     }
   },
-  "last_run": "2026-08-15T08:19:00.009818",
-  "total_preprints": 56
+  "last_run": "2026-08-16T08:39:26.545976",
+  "total_preprints": 61
 }
