@@ -1000,6 +1000,16 @@ def build_experiments_html():
             "fallback_title": "Restoring the gene program behind DARPP-32, not just the protein",
             "fallback_headline": "3 strategies scored. Best: PDE10A inhibitors (48.1/100) — their PET-validated early biomarker and human safety data edge out SHH/SMO agonists, the uncovered candidate that restores the entire DARPP-32/Enkephalin/Drd1/Drd2 gene program at once but has zero human dosing data. AB-1001's AAV DARPP-32 gene therapy, already in a first-in-human trial, trails narrowly.",
         },
+        {
+            "id": "EXP-130",
+            "date_display": "Aug 16, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_130_flavonoid_cdkn1a_p21_msn_report.md",
+            "page": "",
+            "override_title": "Three ways to switch on HD's newly found MSN survival gene",
+            "fallback_title": "Three ways to switch on HD's newly found MSN survival gene",
+            "fallback_headline": "3 strategies scored in a near-tie. Best: quercetin/luteolin flavonoids (49.8/100) — the only p53-independent route to inducing the neuroprotective gene CDKN1A/p21 edges out CDK4/6 inhibitors (47.4), an FDA-approved CNS-penetrant drug that only stabilizes existing p21 protein, and MDM2 inhibitors (47.0), whose induction depends on p53 signaling HD pathology may itself compromise.",
+        },
     ]
 
     cards = []

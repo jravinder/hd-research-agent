@@ -1,0 +1,64 @@
+{
+  "experiment": 130,
+  "hypothesis": "h079",
+  "date": "2026-08-16T09:36:29.758025",
+  "target": "CDKN1A/p21 MSN survival axis \u2014 direct p53-independent Sp1-mediated transcriptional induction, indirect p53-mediated transcriptional induction via MDM2 blockade, and downstream stabilization of existing p21 protein, as three intervention points on the same neuroprotective node in striatal medium spiny neurons",
+  "strategies": [
+    {
+      "id": "C",
+      "name": "Flavonoids (quercetin / luteolin) -- direct p53-independent Sp1-mediated CDKN1A induction, strong safety record (h079)",
+      "drug": "Quercetin / Luteolin -- dietary flavonoids with CDKN1A/p21 transcriptional activation activity",
+      "rationale": "The uncovered hypothesis with no dedicated experiment that targets CDKN1A most directly: quercetin and luteolin activate CDKN1A/p21 transcription via Sp1, a p53-independent pathway, with established CNS penetrance and strong long-term human safety records from dietary-supplement and nutraceutical use. Unlike h052 (downstream protein stabilization) or h059 (p53-dependent transcriptional induction), this approach activates CDKN1A directly as a survival factor without depending on p53 pathway integrity or acting only on the existing protein pool.",
+      "mechanism": "Quercetin and luteolin activate Sp1-dependent transcription at GC-box elements in the CDKN1A promoter, inducing p21 mRNA synthesis independent of p53 status -- a route that remains available even if p53 signaling is degraded by HD pathology (the dependency h059 carries), and one that expands the p21 transcript pool rather than only extending the half-life of protein already present (the ceiling h052 is capped by)",
+      "evidence_score": 34,
+      "feasibility_score": 62,
+      "novelty_score": 58,
+      "scoring_notes": [
+        "+16: Only strategy of the three whose CDKN1A induction is p53-independent -- remains available even if HD pathology degrades p53 pathway integrity, a dependency both h052 (indirectly, via p21 turnover) and h059 (directly) do not share",
+        "+14: Decades of human dietary and supplement exposure data give an unusually strong baseline safety record for chronic CNS dosing, without oncology-associated apoptosis-induction concerns",
+        "+10: CNS-penetrant and orally bioavailable, with no neurosurgical delivery or gene-therapy manufacturing requirement",
+        "-18: No dedicated HD animal model or MSN-specific dosing study yet exists for either flavonoid -- the CDKN1A-Sp1 mechanism is established in other tissue contexts, not yet demonstrated in striatal MSNs under mHTT challenge",
+        "-10: Flavonoid pharmacokinetics (low bioavailability, rapid glucuronidation/sulfation) are a known class-wide liability that could limit sustained CNS CDKN1A induction at tolerable oral doses"
+      ],
+      "composite_score": 49.8
+    },
+    {
+      "id": "A",
+      "name": "CDK4/6 inhibitors -- downstream p21 protein stabilization, FDA-approved CNS-penetrant scaffold (h052, comparator)",
+      "drug": "Palbociclib / Abemaciclib / Ribociclib -- oral CDK4/6 inhibitors",
+      "rationale": "The already-tracked comparator furthest along in clinical use: abemaciclib (Verzenio) is FDA-approved and has demonstrated CNS penetration in brain-metastasis trials. CDK4/6 inhibitors act purely downstream -- preventing CDK-mediated phosphorylation and degradation of whatever p21 protein is already present -- rather than inducing new CDKN1A transcription the way h079 and h059 each do.",
+      "mechanism": "CDK4/6 inhibition blocks phosphorylation of p21 at degradation-priming residues, extending the half-life of existing p21 protein in post-mitotic MSNs -- amplifying the size of a fixed p21 pool rather than expanding transcription of the CDKN1A gene, the node both h079 (Sp1-driven) and h059 (p53-driven) act on instead",
+      "evidence_score": 40,
+      "feasibility_score": 74,
+      "novelty_score": 22,
+      "scoring_notes": [
+        "+22: Only strategy of the three that is already FDA-approved with demonstrated human CNS penetration (abemaciclib, brain-metastasis trials) -- no first-in-indication safety unknowns",
+        "+12: Oral small molecule, established manufacturing and dosing regimens from oncology use",
+        "+8: PMID 42409247's finding that CDKN1A protects MSNs was itself partly motivated by observing p21 protein turnover, giving this mechanism a direct experimental anchor",
+        "-16: Acts only on protein stability of existing p21 -- does nothing to increase CDKN1A transcription, so its ceiling is capped by however much p21 mRNA the MSN is still producing",
+        "-12: Chronic CDK4/6 inhibition carries class-wide myelosuppression and GI toxicity risk in oncology dosing, an unresolved tolerability question for indefinite CNS use in HD"
+      ],
+      "composite_score": 47.4
+    },
+    {
+      "id": "B",
+      "name": "MDM2 inhibitors -- indirect p53-mediated CDKN1A transcriptional induction, clinical-stage oncology scaffolds (h059)",
+      "drug": "Nutlin-3a / Idasanutlin (RG7388) / Navtemadlin (AMG-232) -- MDM2-p53 interaction inhibitors",
+      "rationale": "An uncovered hypothesis with no dedicated experiment: MDM2 inhibitors block MDM2-mediated ubiquitination of p53, stabilizing p53 which then transcriptionally upregulates CDKN1A. This is upstream of and distinct from h052 (which stabilizes existing p21 protein rather than inducing new transcription), and mechanistically distinct from h079 (which activates CDKN1A transcription through Sp1, independent of p53 status).",
+      "mechanism": "MDM2 inhibition at the p53-binding pocket blocks MDM2-mediated p53 ubiquitination and proteasomal degradation, stabilizing p53 protein and driving p53-response-element-mediated transcription of CDKN1A -- new p21 mRNA synthesis gated entirely by p53 pathway integrity, upstream of h052's protein-stability node and running parallel to, but dependent on a different transcription factor than, h079's Sp1-driven route",
+      "evidence_score": 42,
+      "feasibility_score": 52,
+      "novelty_score": 48,
+      "scoring_notes": [
+        "+18: Clinical-stage scaffolds already in human oncology trials -- idasanutlin (Phase 1/2) and navtemadlin (Phase 1) provide real dosing and pharmacokinetic data, even outside HD",
+        "+12: Directly induces new CDKN1A transcription rather than only stabilizing existing protein, addressing h052's stated ceiling",
+        "+10: Nutlin-3a is orally bioavailable and mechanistically well-characterized, giving a fast preclinical HD-model entry point",
+        "-14: p53 pathway activation carries a class-wide apoptosis-induction liability in dividing cells -- MSNs are post-mitotic, but systemic exposure still raises a p53-mediated senescence/apoptosis risk in other tissues that h079's more targeted Sp1 route may not share",
+        "-12: CDKN1A induction here is entirely contingent on functional p53 signaling in aging or stressed MSNs, a pathway HD pathology itself may partially compromise -- a dependency neither h052 nor h079 shares"
+      ],
+      "composite_score": 47.0
+    }
+  ],
+  "best_strategy": "Flavonoids (quercetin / luteolin) -- direct p53-independent Sp1-mediated CDKN1A induction, strong safety record (h079)",
+  "best_score": 49.8
+}

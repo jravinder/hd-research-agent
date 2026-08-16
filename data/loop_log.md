@@ -5961,3 +5961,33 @@ Checked for duplication: h157 sits in the same DARPP-32/MSN signaling axis as tw
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 129 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #153 — 2026-08-16
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and rebased onto `origin/main` (56 local vs. 51 remote commits at time of checkout — main had advanced with several data-refresh and hypothesis-tracker commits since Run #152). The rebase hit repeated conflicts in the auto-generated `index.html` (expected — every commit on the branch regenerates it) and one conflict in `data/data.json`; resolved both by taking the incoming commit's version at each step, since both files are fully regenerated/refreshed later in the run regardless of which side "wins" mid-rebase. Rebase completed cleanly through all commits.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-13T09:06:54, about 3 days old and well past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed: zero fresh results, cached data kept unchanged.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 17 hypotheses with no dedicated experiment (down from 18, since h157 was covered by Experiment #129 last run): h009, h018, h041, h055, h059, h063, h066, h067, h072, h076, h077, h079, h081, h153, h155, h156, h159.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. Reviewed the remaining 16 for clinical maturity and mechanistic distinctness against everything already scored. **h079** (flavonoids quercetin/luteolin — CDKN1A/p21 transcriptional activators via Sp1) stood out: it sits on the same neuroprotective node as two other tracked-but-uncompared hypotheses, h059 (MDM2 inhibitors, indirect p53-mediated CDKN1A induction) and h052 (CDK4/6 inhibitors, downstream p21 protein stabilization, referenced only incidentally in Experiment #87). All three trace back to the same source citation, PMID 42409247 ("CDKN1A protects medium spiny neurons from Huntington's disease pathology"), but no experiment had scored them against each other as three distinct intervention points on one axis.
+
+### What was done
+- Added `src/run_experiment_130_flavonoid_cdkn1a_p21_msn.py` (follows the `run_experiment_129_shh_smo_gli_darpp32.py` pattern) — 3 strategies scored: CDK4/6 inhibitors (h052) as the FDA-approved/CNS-penetrant comparator, MDM2 inhibitors (h059) as the clinical-stage-scaffold comparator, and flavonoids (h079) itself as the p53-independent direct-transcription strategy. Best strategy: flavonoids (49.8/100), edging out CDK4/6 inhibitors (47.4) and MDM2 inhibitors (47.0) in a near-tie — flavonoids win narrowly on being the only p53-independent route to new CDKN1A transcription plus a strong human dietary-safety record, despite having the lowest direct evidence score of the three (no HD-specific MSN dosing data yet). Ran it to generate `data/experiment_130_flavonoid_cdkn1a_p21_msn_report.md` and `_results.json`
+- Wired an `EXP-130` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 116 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h052 (CDK4/6 inhibitors, referenced only incidentally in Experiment #87): FDA-approved (abemaciclib/Verzenio) with demonstrated human CNS penetration, the best feasibility of the three, but acts purely on protein half-life — it cannot expand CDKN1A transcription itself, the node both h079 and h059 target
+- h059 (MDM2 inhibitors, uncovered): clinical-stage oncology scaffolds (idasanutlin, navtemadlin) give real human PK data and induce new CDKN1A transcription, but entirely through a p53-dependent route that HD pathology may itself compromise
+- h079 (flavonoids, uncovered): the only strategy of the three whose CDKN1A induction is p53-independent, with a strong dietary/supplement safety record, at the cost of zero HD-specific MSN dosing data and known flavonoid bioavailability limits
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 130 (with gaps)
+- PR #192 updated with this run's changes
