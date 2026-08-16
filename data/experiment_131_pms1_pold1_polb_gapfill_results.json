@@ -1,0 +1,64 @@
+{
+  "experiment": 131,
+  "hypothesis": "h072",
+  "date": "2026-08-16T12:29:43.853174",
+  "target": "the gap-fill/nick-cleavage step of somatic CAG repeat expansion in HD striatal neurons \u2014 RNA-level PMS1 depletion, protein-level MutL\u03b2/POLD1 disruption, and base excision repair Pol\u03b2 inhibition",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "RGT-0474060 -- oral PMS1 splicing modulator, first oral small molecule with CNS target engagement for somatic expansion (h072)",
+      "drug": "RGT-0474060 (Rgenta Therapeutics)",
+      "rationale": "The uncovered hypothesis with no dedicated experiment that is furthest along in disclosed development: Rgenta presented NHP data at the CHDI Foundation's 21st Annual HD Therapeutics Conference (Feb 25 2026) showing sustained oral PMS1 knockdown in brain and peripheral tissue. Unlike h067's protein-complex disruptors or h063's BER-pathway inhibitors, RGT-0474060 depletes PMS1 at the RNA level -- upstream of any protein-protein interaction -- via a splicing-modulation platform that requires no intrathecal or intracranial delivery.",
+      "mechanism": "Oral small molecule modulates PMS1 pre-mRNA splicing to introduce a premature stop codon or exon-skip event -> sustained PMS1 mRNA and protein knockdown in brain and peripheral tissue at well-tolerated oral doses -> reduced MutLbeta (MLH1-PMS1) nick-cleavage activity -> slowed gap-fill-driven somatic CAG re-extension in striatal neurons, achieved without CNS-delivered oligonucleotides or protein-level inhibitor chemistry",
+      "evidence_score": 48,
+      "feasibility_score": 62,
+      "novelty_score": 55,
+      "scoring_notes": [
+        "+20: Only strategy of the three with in vivo NHP dosing data showing sustained target knockdown at well-tolerated oral doses (CHDI 2026 presentation) -- the others have no compound-level in vivo data at all",
+        "+16: Oral route is a major clinical-access advantage over h067's still-hypothetical CNS-selective inhibitor and h063's BER pathway inhibitors, which would require CNS-targeted or dose-minimized delivery to avoid systemic toxicity",
+        "+12: PMS1 is one of the most robust GWAS-confirmed HD onset modifiers (GeM-HD Consortium 2019), shared genetic validation with h067's MutLbeta mechanism but the only strategy of the three already advancing through IND-enabling studies",
+        "-19: No human safety or PK data yet -- IND-enabling studies only as of Feb 2026, first-in-human targeted for 2027",
+        "-14: PMS1 is expressed in all proliferating tissues (intestinal epithelium, hematopoietic system) -- systemic knockdown carries a theoretical microsatellite-instability/cancer-risk liability with chronic dosing, a concern h063's dose-minimized BER approach is explicitly designed to avoid"
+      ],
+      "composite_score": 54.7
+    },
+    {
+      "id": "C",
+      "name": "Polbeta / BER gap-fill inhibitors -- mechanistically orthogonal repair pathway, oncology repurposing precedent (h063)",
+      "drug": "Pamoic acid / NSC-124854 / PCNA clamp-processivity modulators",
+      "rationale": "An uncovered hypothesis with no dedicated experiment that targets a genuinely distinct repair pathway from h072 and h067: HDBuzz's July 2026 'Sealing the gap' article identified base excision repair (BER) gap-fill, not mismatch repair (MMR), as a separate leverage point on somatic CAG expansion. Where h072 and h067 both act on the MutLbeta/PMS1 node of the MMR pathway, Polbeta fills gaps created by OGG1/APE1-driven BER -- an independent expansion route entirely.",
+      "mechanism": "DNA polymerase beta fills short single-stranded gaps created by base excision repair (OGG1/APE1 acting on 8-oxoguanine lesions near CAG tracts) -> sub-lethal Polbeta inhibition or PCNA clamp-processivity modulation reduces slip-synthesis across CAG hairpins during BER gap-fill -> slowed somatic expansion via a pathway mechanistically orthogonal to the MutSbeta-MutLbeta MMR axis h072 and h067 both act on",
+      "evidence_score": 30,
+      "feasibility_score": 48,
+      "novelty_score": 62,
+      "scoring_notes": [
+        "+18: The only strategy of the three targeting a mechanistically distinct repair pathway (BER, not MMR) -- if MMR-directed strategies like h072/h067 fail or prove insufficient alone, this offers a genuinely independent combination target rather than a redundant one",
+        "+14: PCNA clamp-processivity modulators (AOH1996/NP0-10B) are already in Phase 1 cancer trials, giving a real repurposing precedent that neither h067's undeveloped POLD1 chemistry nor h072's IND-enabling-stage program can yet claim in terms of prior human dosing of a related mechanism class",
+        "+10: Pamoic acid and NSC-124854 show biochemical Polbeta selectivity, providing existing chemical starting points",
+        "-24: No published HD animal study of any kind exists for Polbeta or PCNA modulators in this context -- the weakest direct evidence of the three, entirely mechanistic inference from BER pathway biology plus one review article",
+        "-16: Somatic CAG expansion in post-mitotic neurons is thought to proceed via transcription-coupled repair rather than replication-coupled repair, and PCNA inhibitors in cancer target replication forks -- whether BER-specific selectivity is achievable in non-dividing MSNs is unproven"
+      ],
+      "composite_score": 44.3
+    },
+    {
+      "id": "B",
+      "name": "POLD1 inhibitors / MutLbeta complex disruptors -- strongest human genetic evidence of any somatic-expansion node, no clinical candidate yet (h067)",
+      "drug": "Aphidicolin analogues / MLH1-PMS1 complex disruptors",
+      "rationale": "An uncovered hypothesis with no dedicated experiment carrying the largest single-variant effect size reported for any HD modifier: the ENROLL-HD exome study of 18,825 individuals (preprint, June 2026) found rare POLD1 loss-of-function variants delay motor onset by an average of 20 years (n=3, p=1x10^-5), with PMS1 LoF independently confirming a 7-year delay (n=6, p=2x10^-3). This targets the same gap-fill polymerase step h072 acts on upstream of, at the protein level rather than by depleting PMS1 mRNA.",
+      "mechanism": "Small-molecule inhibition of DNA polymerase delta (POLD1), the long-patch MMR gap-fill polymerase, and/or disruption of the MLH1-PMS1 (MutLbeta) nick-cleavage complex -> blocks the gap-fill re-extension step that converts a MutSbeta-recognized CAG hairpin into a fixed somatic expansion -> a protein-level block on the identical MutLbeta node h072 targets at the RNA level, with the largest human-genetics effect size of any somatic-expansion modifier reported to date",
+      "evidence_score": 50,
+      "feasibility_score": 30,
+      "novelty_score": 40,
+      "scoring_notes": [
+        "+22: Largest reported onset-delay effect size of any rare coding variant in HD (20 years, POLD1 LoF) -- direct human causal evidence, independently confirmed by a second cohort finding for PMS1 LoF (7 years)",
+        "+14: Independent in vivo confirmation from a Q111 HD mouse RNAi screen (preprint, June 2026) showing PMS1 knockdown is among the most dose-sensitive regulators of somatic CAG expansion in live HD neurons",
+        "+8: Aphidicolin (broad Pol alpha/delta inhibitor) and oncology-stage selective Pol-delta inhibitors give real starting chemistry, even without HD-specific development",
+        "-30: No disclosed clinical candidate, funding round, or IND timeline of any kind -- the least clinically advanced of the three, unlike h072's active IND-enabling program",
+        "-16: POLD1 is essential for genome-wide DNA replication and repair -- systemic inhibition risks replication-fidelity and genome-instability toxicity that neither h072's RNA-level PMS1-only depletion nor h063's dose-minimized BER approach carries to the same degree"
+      ],
+      "composite_score": 40.5
+    }
+  ],
+  "best_strategy": "RGT-0474060 -- oral PMS1 splicing modulator, first oral small molecule with CNS target engagement for somatic expansion (h072)",
+  "best_score": 54.7
+}

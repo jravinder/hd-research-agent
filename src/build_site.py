@@ -1010,6 +1010,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to switch on HD's newly found MSN survival gene",
             "fallback_headline": "3 strategies scored in a near-tie. Best: quercetin/luteolin flavonoids (49.8/100) — the only p53-independent route to inducing the neuroprotective gene CDKN1A/p21 edges out CDK4/6 inhibitors (47.4), an FDA-approved CNS-penetrant drug that only stabilizes existing p21 protein, and MDM2 inhibitors (47.0), whose induction depends on p53 signaling HD pathology may itself compromise.",
         },
+        {
+            "id": "EXP-131",
+            "date_display": "Aug 16, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_131_pms1_pold1_polb_gapfill_report.md",
+            "page": "",
+            "override_title": "The DNA repair step that actually locks in HD's CAG expansion",
+            "fallback_title": "The DNA repair step that actually locks in HD's CAG expansion",
+            "fallback_headline": "3 strategies scored. Best: RGT-0474060, an oral PMS1-depleting drug (54.7/100) — the only one of three DNA-repair strategies with in vivo dosing data, edging out Polβ/BER inhibitors (44.3) and POLD1/MutLβ disruptors (40.5), which carries the largest human-genetics effect size in the tracker but no drug candidate at all.",
+        },
     ]
 
     cards = []

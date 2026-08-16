@@ -5991,3 +5991,35 @@ h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already cove
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 130 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #154 — 2026-08-16
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs (Run #153 completed earlier the same day). Did not open a second PR. Checked out the branch — `git rebase origin/main` reported "Current branch is up to date," so no rebase was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-13T09:06:54, still past the 6h threshold, so ran `src/data_fetcher.py` again. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed: zero fresh results, cached data kept unchanged, no diff to commit.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 14 hypotheses with no dedicated experiment (down from 17, since h059 and h052 picked up incidental references from Experiment #130's comparator slots): h018, h041, h055, h063, h066, h067, h072, h076, h077, h081, h153, h155, h156, h159.
+
+**h072** (RGT-0474060, Rgenta Therapeutics' oral PMS1 splicing modulator) stood out: its own tracker rationale explicitly names two other tracked-but-uncovered hypotheses on the identical somatic-CAG-expansion gap-fill node — h067 (POLD1 inhibitors / MutLβ complex disruptors, MW-scale human genetic evidence from an ENROLL-HD 18,825-patient exome study showing POLD1 loss-of-function delays motor onset by 20 years) and h063 (Polβ/BER gap-fill inhibitors, a mechanistically distinct base-excision-repair pathway per HDBuzz's July 2026 "Sealing the gap" article). All three act downstream of the MutSβ (MSH2-MSH3) recognition step Experiment #122 already compared (LTS-201 AAV knockdown h167 vs. CRISPR h013 vs. ASO h112) — no experiment had scored the downstream gap-fill node.
+
+Checked for duplication: confirmed h072, h067, and h063 target three genuinely distinct points on the gap-fill step (RNA-level PMS1 depletion vs. protein-level MutLβ/POLD1 disruption vs. an orthogonal BER pathway), with h067's own tracker text explicitly distinguishing itself from h013 (upstream recognition) and h063 (separate repair pathway), and h072's tracker text explicitly distinguishing itself from h062 (FAN1 stabilizers, not selected as it already has no incidental coverage gap concern) and h067.
+
+### What was done
+- Added `src/run_experiment_131_pms1_pold1_polb_gapfill.py` (follows the `run_experiment_130_flavonoid_cdkn1a_p21_msn.py` pattern) — 3 strategies scored: RGT-0474060 oral PMS1 splicing modulator (h072) itself, POLD1 inhibitors/MutLβ disruptors (h067) as the strongest-human-genetics comparator, and Polβ/BER gap-fill inhibitors (h063) as the mechanistically-orthogonal comparator. Best strategy: RGT-0474060 (54.7/100) — wins clearly over Polβ/BER inhibitors (44.3) and POLD1/MutLβ disruptors (40.5) on being the only strategy of the three with any in vivo NHP dosing data and an active IND-enabling program, despite h067 carrying the single largest human-genetics effect size (20-year onset delay) of any modifier in the entire tracker. Ran it to generate `data/experiment_131_pms1_pold1_polb_gapfill_report.md` and `_results.json`
+- Wired an `EXP-131` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 131 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h067 (POLD1/MutLβ disruptors, uncovered): the single largest human-genetics effect size of any HD modifier in the tracker (20-year onset delay, POLD1 LoF, n=3; 7-year delay, PMS1 LoF, n=6, ENROLL-HD 18,825-patient exome study), but no disclosed clinical candidate, funding, or IND timeline of any kind
+- h063 (Polβ/BER inhibitors, uncovered): the only strategy of the three on a mechanistically independent repair pathway (base excision repair, not mismatch repair), with an oncology Phase 1 repurposing precedent for PCNA modulators, but zero HD animal studies of any kind
+- h072 (RGT-0474060, uncovered): the only strategy of the three with in vivo NHP dosing data and an active IND-enabling program targeting first-in-human in 2027, achieved via oral RNA-level PMS1 depletion rather than an undeveloped protein-level inhibitor
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 131 (with gaps)
+- PR #192 updated with this run's changes
