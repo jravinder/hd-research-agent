@@ -1020,6 +1020,16 @@ def build_experiments_html():
             "fallback_title": "The DNA repair step that actually locks in HD's CAG expansion",
             "fallback_headline": "3 strategies scored. Best: RGT-0474060, an oral PMS1-depleting drug (54.7/100) — the only one of three DNA-repair strategies with in vivo dosing data, edging out Polβ/BER inhibitors (44.3) and POLD1/MutLβ disruptors (40.5), which carries the largest human-genetics effect size in the tracker but no drug candidate at all.",
         },
+        {
+            "id": "EXP-132",
+            "date_display": "Aug 16, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_132_cdk8_crebbp_lsd1_derepression_report.md",
+            "page": "",
+            "override_title": "Three ways to switch a silenced gene program back on",
+            "fallback_title": "Three ways to switch a silenced gene program back on",
+            "fallback_headline": "3 strategies scored in a near-tie. Best: CDK8/Mediator kinase inhibitors (52.5/100) — the newest and most novel of three approaches to reversing silenced striatal gene programs edges out LSD1/KDM1A inhibitors (51.6) and CREBBP/CBP activators (51.5), which has the deepest evidence base of the three but 25 years without a clinical candidate reaching HD trials.",
+        },
     ]
 
     cards = []

@@ -6023,3 +6023,35 @@ Checked for duplication: confirmed h072, h067, and h063 target three genuinely d
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 131 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #155 — 2026-08-16
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs (Run #154 completed earlier the same day). Did not open a second PR. Checked out the branch — `git rebase origin/main` reported "Current branch is up to date," so no rebase was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-13T09:06:54, still past the 6h threshold, so ran `src/data_fetcher.py` again. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed: zero fresh results, cached data kept unchanged, no diff to commit.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 12 hypotheses with no dedicated experiment (down from 14, since h072, h067, and h063 were covered by Experiment #131 last run): h009, h018, h041, h055, h066, h076, h077, h081, h153, h155, h156, h159.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. Reviewed the remaining 11 for clinical maturity and mechanistic distinctness against everything already scored. **h081** (CDK8/CycC Mediator kinase module inhibitors) stood out: its own tracker rationale explicitly names h070 (CREBBP/CBP activators) as a mechanistic contrast ("write acetyl marks" vs. its own indirect de-repression), and h078's (LSD1/KDM1A inhibitors) own rationale separately names h070 as a contrast too ("H3K27ac addition" vs. "H3K4me erasure prevention"). All three converge on the same downstream node — transcriptional silencing of striatal neuroprotective and identity genes in HD MSNs — via genuinely distinct mechanisms, but neither h070 nor h078 had ever been scored as a primary subject: both appear only as orthogonality comparators for other primary hypotheses in Experiment #57 (BRD4/BET) and Experiment #69 (HDAC3).
+
+Checked for duplication: confirmed h081, h070, and h078 target three distinct steps of the same silenced-transcription endpoint (Mediator-kinase brake release vs. direct CBP acetyl-writer restoration vs. LSD1 demethylase-eraser inhibition blocking the separate REST/CoREST complex), with each hypothesis's own tracker text explicitly cross-referencing at least one of the other two as mechanistically orthogonal.
+
+### What was done
+- Added `src/run_experiment_132_cdk8_crebbp_lsd1_derepression.py` (follows the `run_experiment_131_pms1_pold1_polb_gapfill.py` pattern) — 3 strategies scored: CDK8/CycC Mediator kinase inhibitors (h081) itself, CREBBP/CBP activators (h070) as the deepest-evidence comparator, and LSD1/KDM1A inhibitors (h078) as the validated-but-indirect comparator. Best strategy: CDK8/CycC inhibitors (52.5/100) in a near-three-way tie, edging out LSD1/KDM1A inhibitors (51.6) and CREBBP/CBP activators (51.5) — h081 wins on chemical-matter breadth (two independent Phase 1 oncology compounds plus a CNS-penetrant tool compound) and mechanistic novelty for HD, despite having the weakest direct evidence of the three; h070 has by far the deepest literature (25 years of convergent evidence since Steffan et al. 2000) but that same 25-year window without an HD clinical candidate is itself a signal about the difficulty of drugging acetyltransferase activation. Ran it to generate `data/experiment_132_cdk8_crebbp_lsd1_derepression_report.md` and `_results.json`
+- Wired an `EXP-132` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 132 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h070 (CREBBP/CBP activators, referenced-only in Experiments #57/#69): the deepest and longest evidence base of the three — CBP sequestration by polyQ mHTT has been independently confirmed since Steffan et al. 2000 — but 25 years without a clinical candidate reaching HD trials, suggesting pharmacological acetyltransferase activation is a harder chemistry problem than the kinase/demethylase inhibition the other two strategies use
+- h078 (LSD1/KDM1A inhibitors, referenced-only in Experiments #57/#83): blocks an entirely separate repressive complex (REST/CoREST) from the Mediator/CBP coactivator-loss mechanism h070 and h081 both address, with two clinical-stage compounds but no CNS-penetrance data published for either
+- h081 (CDK8/CycC inhibitors, uncovered): the only strategy of the three that pharmacologically de-represses transcription rather than directly restoring or blocking a specific mark-writing/erasing enzyme, with the broadest chemical matter (two Phase 1 compounds plus a tool compound) and the widest target-gene reach (DARPP-32, PDE10A, and DRD2 simultaneously via super-enhancers), at the cost of zero direct HD-specific validation
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 132 (with gaps)
+- PR #192 updated with this run's changes
