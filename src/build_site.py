@@ -1050,6 +1050,16 @@ def build_experiments_html():
             "fallback_title": "Completing the striatal HDAC selectivity spectrum",
             "fallback_headline": "3 strategies scored in a near-tie. Best: HDAC3 direct catalytic inhibition (50.9/100) — its strong YAC128 transcriptional-rescue data narrowly edges out HDAC4 Class IIa scaffold displacement (50.2), the uncovered candidate with the single strongest genetic-rescue result in the HD mouse literature, and pan-HDAC inhibition (47.6), which has the most human safety data but the least isoform selectivity.",
         },
+        {
+            "id": "EXP-135",
+            "date_display": "Aug 17, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_135_hip14_palmitoylation_n17_triad_report.md",
+            "page": "",
+            "override_title": "Completing the N17-domain PTM triad on huntingtin",
+            "fallback_title": "Completing the N17-domain PTM triad on huntingtin",
+            "fallback_headline": "3 strategies scored. Best: CK2-mediated N17 phosphorylation blockade (67.1/100) — the only strategy with both a direct phospho-null genetic rescue and a clinical-stage inhibitor, decisively ahead of OGA-mediated O-GlcNAcylation restoration (60.9) and HIP14/ZDHHC17 palmitoylation restoration (49.0), whose 2002-era genetic evidence is the field's oldest huntingtin-PTM finding but has no pharmacological activator of any kind.",
+        },
     ]
 
     cards = []
