@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-08-16T08:39:26.761803",
+  "last_updated": "2026-08-17T08:35:17.750635",
   "papers": [
     {
       "pmid": "42550884",
@@ -95,23 +95,6 @@
       "keywords": [],
       "hd_relevance_score": 24,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42585290/"
-    },
-    {
-      "pmid": "42436982",
-      "title": "Development of an in vivo, screenable, split-luciferase based model of huntingtin multimerization.",
-      "abstract": "Huntington's disease is a neurodegenerative disorder caused by a polyglutamine (polyQ) expansion in exon one of the gene that encodes for the protein huntingtin (HTT). PolyQ expansion drives HTT aggregation into multimeric species that range from soluble oligomers to fibrillar, insoluble inclusion bodies. Cellular mechanisms facilitating HTT aggregation are incompletely understood, hindering efforts to develop strategies that prevent inclusion body formation or promote clearance of misfolded pro",
-      "journal": "iScience",
-      "pub_date": "2026 Jul",
-      "authors": "Thomas MG, Levy SA, Jenkins MH",
-      "keywords": [
-        "Drosophila",
-        "Huntington\u2019s disease",
-        "huntingtin",
-        "polyglutamine",
-        "split-luciferase"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42436982/"
     },
     {
       "pmid": "42562736",
@@ -336,6 +319,26 @@
       "keywords": [],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42430835/"
+    },
+    {
+      "pmid": "42576606",
+      "title": "In vivo mapping of striatal neurodegeneration in Huntington's disease with Soma and Neurite Density Imaging.",
+      "abstract": "Huntington's disease (HD) is an inherited neurodegenerative disorder characterised by progressive cognitive and motor decline driven by basal ganglia (BG) atrophy. Clinical trials of novel disease-modifying therapies are ongoing, creating a need for sensitive non-invasive imaging biomarkers. Soma and Neurite Density Imaging (SANDI) is a multi-shell diffusion MRI model that estimates intracellular signal fractions from sphere-shaped soma and shows promise as a marker of neurodegeneration. The obj",
+      "journal": "eLife",
+      "pub_date": "2026 Aug",
+      "authors": "Ioakeimidis V, Palombo M, Casella C",
+      "keywords": [
+        "Huntington's disease",
+        "SANDI",
+        "basal ganglia",
+        "brain microstructure",
+        "human",
+        "motor function",
+        "neurodegeneration",
+        "neuroscience"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42576606/"
     }
   ],
   "trials": [
