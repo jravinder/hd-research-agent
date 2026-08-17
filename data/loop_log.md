@@ -6087,3 +6087,35 @@ Checked for duplication: confirmed h159, h147, and h097 target three mechanistic
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 133 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #157 — 2026-08-17
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch — `git rebase origin/main` reported "Current branch is up to date," so no rebase was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-16T08:39:26, past the 6h threshold, so ran `src/data_fetcher.py` again. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. `data_fetcher.py` wrote an empty-results `data.json` on top of the good cache (0 papers/trials/HDBuzz/targets); this was caught and reverted with `git checkout -- data/data.json` before proceeding, since the stale-data guard exists precisely to avoid a bad fetch clobbering the last known-good cache.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 10 hypotheses with no dedicated experiment (down from 11, since h159 was covered by Experiment #133 last run): h009, h018, h041, h055, h066, h076, h077, h153, h155, h156.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. Reviewed the remaining 9 for clinical maturity and mechanistic distinctness against everything already scored. **h155** (HDAC4 Class IIa-selective inhibitors — TMP195/LMK-235/Tasquinimod) stood out: it completes a striatal HDAC-isoform comparison already partially built out in the tracker. HDAC3-selective inhibition (h130) is the primary subject of Experiment #69 and HDAC6-selective inhibition (h088) is the primary subject of Experiment #27, but pan-HDAC inhibitors (h064) appear only as a referenced comparator in both of those experiments, never scored as a primary subject, and h155 (HDAC4) had no experiment at all despite being backed by the single strongest genetic-rescue result of any HDAC strategy in the HD mouse literature (Mielcarek et al. 2013 — 50% Hdac4 reduction in R6/2 mice delayed onset, improved rotarod, reduced aggregates).
+
+Checked for duplication: confirmed h155, h130, and h064 target three genuinely distinct points on the same NCoR/SMRT corepressor complex (upstream CaMKII-HDAC4 scaffold displacement vs. direct HDAC3 catalytic inhibition within the complex vs. non-selective catalytic inhibition across Class I/IIb isoforms), with h130's own experiment (#69) and h088's own experiment (#27) both already naming h064 as a comparator only, confirming it had never been scored as a primary subject. h088 (HDAC6, axonal transport) was excluded as a comparator here since it acts on a mechanistically separate axis (tubulin acetylation, not the MEF2/NCoR-SMRT transcriptional complex).
+
+### What was done
+- Added `src/run_experiment_134_hdac4_class2a_striatal_selectivity.py` (follows the `run_experiment_133_atf6_upr_third_arm.py` pattern) — 3 strategies scored: HDAC4 Class IIa scaffold displacement (h155) itself, HDAC3 direct catalytic inhibition (h130) as the deepest-direct-HD-evidence comparator on the same complex, and pan-HDAC inhibition (h064) as the broadest-clinical-experience comparator. Best strategy: HDAC3 direct catalytic inhibition (50.9/100) in a tight spread, narrowly edging out HDAC4 Class IIa scaffold displacement (50.2) and pan-HDAC inhibition (47.6) — h130 wins on its direct YAC128 transcriptional and motor-rescue dataset, but h155 carries the single strongest genetic-rescue precedent of the three and offers a mechanistically novel upstream intervention point, while h064's two FDA-approved compounds give it by far the most human safety data but the least isoform selectivity and a known haematological toxicity liability. Ran it to generate `data/experiment_134_hdac4_class2a_striatal_selectivity_report.md` and `_results.json`
+- Wired an `EXP-134` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 134 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h130 (HDAC3 catalytic inhibition, primary subject of Experiment #69): the strongest direct in-vivo HD dataset of the three — YAC128 H3K9ac restoration, BDNF-IV/Darpp-32 protein rescue, and rotarod improvement — but acts downstream of the CaMKII-HDAC4 defect that recruits the corepressor complex in the first place, treating the catalytic consequence rather than the upstream shuttling defect
+- h064 (pan-HDAC inhibition, referenced-only in Experiments #27/#69): the broadest human clinical experience of the three (vorinostat and panobinostat are FDA-approved oncology drugs), but hits HDAC1/2/3/6/8 simultaneously with no isoform selectivity, carrying the class's well-characterized haematological toxicity liability that h155 and h130 both avoid
+- h155 (HDAC4 Class IIa scaffold displacement, uncovered): backed by the single strongest genetic-rescue result of any HDAC strategy in the HD mouse literature, targeting the upstream CaMKII-HDAC4 phosphorylation defect rather than the downstream catalytic step, at the cost of an unresolved mechanism (HDAC4 has minimal intrinsic catalytic activity) and zero CNS clinical-trial experience for any compound in its class
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 134 (with gaps)
+- PR #192 updated with this run's changes

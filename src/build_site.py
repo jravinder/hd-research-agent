@@ -1040,6 +1040,16 @@ def build_experiments_html():
             "fallback_title": "Completing the unfolded protein response triad",
             "fallback_headline": "3 strategies scored in a near-tie. Best: ATF6alpha activators (50.4/100) — the only strategy that expands ER chaperone capacity directly rather than modulating translation, edging out ISRIB/eIF2B restoration (49.8) and PERK inhibition (48.8), which has the strongest HD brain evidence of the three but carries a pancreatic-toxicity liability.",
         },
+        {
+            "id": "EXP-134",
+            "date_display": "Aug 17, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_134_hdac4_class2a_striatal_selectivity_report.md",
+            "page": "",
+            "override_title": "Completing the striatal HDAC selectivity spectrum",
+            "fallback_title": "Completing the striatal HDAC selectivity spectrum",
+            "fallback_headline": "3 strategies scored in a near-tie. Best: HDAC3 direct catalytic inhibition (50.9/100) — its strong YAC128 transcriptional-rescue data narrowly edges out HDAC4 Class IIa scaffold displacement (50.2), the uncovered candidate with the single strongest genetic-rescue result in the HD mouse literature, and pan-HDAC inhibition (47.6), which has the most human safety data but the least isoform selectivity.",
+        },
     ]
 
     cards = []
