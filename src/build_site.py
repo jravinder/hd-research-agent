@@ -1030,6 +1030,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to switch a silenced gene program back on",
             "fallback_headline": "3 strategies scored in a near-tie. Best: CDK8/Mediator kinase inhibitors (52.5/100) — the newest and most novel of three approaches to reversing silenced striatal gene programs edges out LSD1/KDM1A inhibitors (51.6) and CREBBP/CBP activators (51.5), which has the deepest evidence base of the three but 25 years without a clinical candidate reaching HD trials.",
         },
+        {
+            "id": "EXP-133",
+            "date_display": "Aug 17, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_133_atf6_upr_third_arm_report.md",
+            "page": "",
+            "override_title": "Completing the unfolded protein response triad",
+            "fallback_title": "Completing the unfolded protein response triad",
+            "fallback_headline": "3 strategies scored in a near-tie. Best: ATF6alpha activators (50.4/100) — the only strategy that expands ER chaperone capacity directly rather than modulating translation, edging out ISRIB/eIF2B restoration (49.8) and PERK inhibition (48.8), which has the strongest HD brain evidence of the three but carries a pancreatic-toxicity liability.",
+        },
     ]
 
     cards = []

@@ -1,0 +1,64 @@
+{
+  "experiment": 133,
+  "hypothesis": "h159",
+  "date": "2026-08-17T00:28:16.692428",
+  "target": "ER proteostasis in HD striatal MSNs \u2014 ATF6alpha chaperone-induction, PERK kinase inhibition, and ISRIB/eIF2B convergence-point restoration across the three parallel UPR branches",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "ATF6alpha activators -- chaperone-induction via the third, eIF2alpha-independent UPR branch (h159)",
+      "drug": "AA147 / AA263 / Compound 147",
+      "rationale": "The uncovered hypothesis with no dedicated experiment: the tracker covers the PERK arm (h147, GSK2606414) and ISR convergence-point restoration (h097, ISRIB), but the third parallel branch of the unfolded protein response -- ATF6alpha -- was never scored as a primary hypothesis. Reijonen et al. 2008 (Mol Cell Neurosci) showed mHTT expression in striatal cells activates all three UPR branches (PERK, IRE1alpha, ATF6alpha), with PERK most strongly activated -- but ATF6alpha activation, unlike PERK, does not attenuate global translation. AA147 and AA263 (Wiseman lab, Scripps) are small-molecule ATF6alpha activators that pharmacologically induce the chaperone-boosting arm of the UPR without triggering the eIF2alpha-Ser51 translational shutdown that both h147 and h097 are built to counteract.",
+      "mechanism": "AA147/AA263 engage the Sec61 translocon -> mild, transient ER stress signal -> selective release of ATF6alpha from GRP78/BiP -> ATF6alpha traffics ER to Golgi -> S1P/S2P cleavage releases the bZIP domain -> nuclear translocation -> ERSE-II promoter transactivation -> induction of GRP78 (HSPA5), GRP94 (HSP90B1), PDIA6, and ERdj3 (DNAJB11) ER chaperones -> expanded ER folding capacity for misfolded mHTT protein, achieved without touching eIF2alpha phosphorylation state at all -- the one axis both h147 and h097 directly manipulate",
+      "evidence_score": 38,
+      "feasibility_score": 52,
+      "novelty_score": 68,
+      "scoring_notes": [
+        "+20: The only strategy of the three that increases ER folding capacity directly (more chaperones) rather than modulating translation rate -- a genuinely orthogonal mechanism to both h147 (blocks eIF2alpha phosphorylation) and h097 (overrides eIF2alpha phosphorylation)",
+        "+16: AA263 has direct in vitro aggregation data specific to a polyQ substrate -- reduces PolyQ43 aggregation by 42% in HEK293 cells, the only one of the three UPR strategies with a polyQ-specific readout already published",
+        "+12: No pancreatic-toxicity liability -- ATF6alpha activation does not carry PERK's beta-cell dependency risk (h147's central safety concern), and does not require locking eIF2B into a fixed conformational state genome-wide (h097's mechanism)",
+        "-26: Weakest direct evidence of the three -- zero HD-specific animal or patient-tissue data; all evidence is from HEK293 overexpression assays plus cross-disease UPR characterization, with no HD mouse model dosing published for AA147, AA263, or Compound 147",
+        "-20: Least clinically mature -- no compound in this class has entered even Phase 1 trials for any indication, versus h147's Phase 0/1 oncology and pain candidates and h097's extensive cross-disease preclinical package"
+      ],
+      "composite_score": 50.4
+    },
+    {
+      "id": "C",
+      "name": "ISRIB/eIF2B stabilizers -- downstream convergence-point restoration across all four ISR kinases (h097, Experiment #36)",
+      "drug": "ISRIB / 2BAct / ex-243 / ex-229",
+      "rationale": "Already scored as the primary subject of Experiment #36: ISRIB stabilizes the eIF2B decamer, overriding the p-eIF2alpha translation block regardless of which upstream kinase (PERK, HRI, GCN2, or PKR) caused it. Included here as the broadest-coverage comparator on the same UPR system -- a single downstream convergence point versus ATF6alpha's independent parallel branch and PERK's single-kinase upstream blockade.",
+      "mechanism": "All four ISR kinases (PERK via ER stress, HRI via mitochondrial dysfunction, GCN2 via amino-acid stress, PKR via innate immune activation) converge on eIF2alpha-Ser51 phosphorylation, which sequesters the eIF2B GEF -> ISRIB clamps eIF2B into its active decamer conformation, restoring GEF activity despite phosphorylated eIF2alpha -> cap-dependent translation resumes without requiring any single upstream kinase to be blocked -- broadest mechanistic coverage of HD's multiple convergent ISR-activating stressors, but does not increase ER folding capacity the way ATF6alpha activation does",
+      "evidence_score": 60,
+      "feasibility_score": 45,
+      "novelty_score": 40,
+      "scoring_notes": [
+        "+26: Broadest validated cross-disease neuroprotection package of the three -- reverses 18-month memory deficits in TBI mice, first compound to reverse neuronal loss in prion disease, restores cognitive function in Down syndrome models, neuroprotective in alpha-synuclein PD models",
+        "+16: Covers all four convergent HD ISR stressors (ER, mitochondrial, metabolic, innate-immune) at a single node, versus h147's single-kinase (PERK-only) coverage and h159's single-branch (ATF6alpha-only) coverage",
+        "-24: Locks eIF2B into an active state genome-wide and indefinitely, which could blunt ATF4-mediated adaptive stress responses that are protective in early/acute phases -- the same timing-matters caution Reijonen 2008's salubrinal data raised for the whole UPR system",
+        "-16: No compound in this class has entered clinical trials for any indication despite a decade of preclinical data, unlike h147's Phase 0/1 oncology precedent",
+        "-12: Does not address the ATF4-independent chaperone-induction arm ATF6alpha activation provides -- overriding translational shutdown does not itself expand ER folding capacity for misfolded mHTT protein"
+      ],
+      "composite_score": 49.8
+    },
+    {
+      "id": "B",
+      "name": "PERK (EIF2AK3) inhibitors -- upstream kinase blockade preventing eIF2alpha phosphorylation (h147, Experiment #86)",
+      "drug": "GSK2606414 / GSK2656157 / AMG-44",
+      "rationale": "Already scored as the primary subject of Experiment #86: PERK is chronically hyperactivated by mHTT-induced ER stress in HD striatum. GSK2606414 prevents eIF2alpha-Ser51 phosphorylation at its source, restoring translational capacity for DARPP-32, GluR1, and PSD-95, and reducing ATF4-driven CHOP/DDIT3 apoptotic transcription. Included here as the deepest-evidence comparator on the same UPR system -- upstream kinase blockade rather than ATF6alpha's parallel-branch chaperone induction.",
+      "mechanism": "mHTT disrupts ER folding -> BiP/GRP78 released from PERK -> PERK trans-autophosphorylates -> phosphorylates eIF2alpha-Ser51 -> global cap-dependent translation shutdown, sparing ATF4 -> ATF4-CHOP-GADD34 apoptotic axis. GSK2606414 blocks PERK kinase activity directly, preventing eIF2alpha phosphorylation entirely -- the most upstream intervention point of the three, but also the one carrying the pancreatic beta-cell PERK-dependency liability",
+      "evidence_score": 58,
+      "feasibility_score": 48,
+      "novelty_score": 35,
+      "scoring_notes": [
+        "+24: Strong cross-disease translational precedent -- Moreno et al. 2013 Sci Transl Med showed GSK2606414 extends survival 3-fold and restores synaptic protein synthesis in prion-infected mice, plus confirmed human HD brain elevation of p-eIF2alpha-Ser51, ATF4, and CHOP/DDIT3 (GSE64810 RNA-seq)",
+        "+14: Three distinct chemical scaffolds with real human PK data -- GSK2606414/GSK2656157 (oncology Phase 0) and AMG-44 (Phase 1 pain, completed, IND available for repositioning)",
+        "-22: Pancreatic beta-cell toxicity is a well-characterized, mechanism-based liability (PERK loss-of-function causes Wolcott-Rallison syndrome/diabetes), requiring intermittent dosing or CNS-selective formulation that neither h097 nor h159 needs to solve",
+        "-18: Blocks PERK's NRF2 co-activation (Thr80 phosphorylation) as an off-target consequence, potentially undermining the antioxidant arm that a companion NRF2 activator (h096) would need to independently restore",
+        "-8: No HD-specific PERK inhibitor efficacy study has been published -- all HD relevance is inferred from ER-stress characterization plus cross-disease (prion) translation, not direct HD dosing data"
+      ],
+      "composite_score": 48.8
+    }
+  ],
+  "best_strategy": "ATF6alpha activators -- chaperone-induction via the third, eIF2alpha-independent UPR branch (h159)",
+  "best_score": 50.4
+}
