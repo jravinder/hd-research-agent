@@ -6119,3 +6119,35 @@ Checked for duplication: confirmed h155, h130, and h064 target three genuinely d
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 134 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #158 — 2026-08-17
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch — it was 56 commits behind `main`, and `git rebase origin/main` hit a merge conflict on `index.html` at commit 32 of 56 (auto-generated file, per-commit conflicts would have made a linear rebase impractical). Aborted the rebase and merged `origin/main` into the branch instead — a single conflict-resolution pass (`data/data.json` took main's fresher cache via `--theirs`, `index.html` was kept as-is via `--ours` and then fully regenerated afterward) — and committed the merge.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-17T08:35:17`, brought in fresh via the merge from main's daily auto-refresh workflow — under the 6h threshold, so `src/data_fetcher.py` was not re-run this cycle.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 9 hypotheses with no dedicated experiment (down from 10, since h155 was covered by Experiment #134 last run): h009, h018, h041, h055, h066, h076, h077, h153, h156.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. Reviewed the remaining 8 for clinical maturity and mechanistic distinctness against everything already scored. **h077** (ZDHHC17/HIP14 palmitoylation activators) stood out: it completes a three-way comparison of competing post-translational modifications (PTMs) that converge on the N17 domain of mutant huntingtin. CK2-mediated Ser13/Ser16 phosphorylation (h158) is the primary subject of Experiment #103, and OGA-mediated O-GlcNAcylation at the same/adjacent residues (h136) is the primary subject of Experiment #75, but HIP14/ZDHHC17-mediated Cys214 palmitoylation — chronologically the first huntingtin-interactome finding in the field (Singaraja et al. 2002, Hum Mol Genet) — had never been scored as a primary subject.
+
+Checked for duplication: confirmed h077, h158, and h136 target three biochemically distinct systems converging on the same 17-residue domain — a thiol-linked lipid modification at a structurally separate site (Cys214, regulating membrane/vesicular trafficking) versus two chemistries that directly compete for the identical Ser13/Ser16 hydroxyl groups (phosphorylation vs. glycosylation, regulating nuclear import). h158's own experiment (#103) and h136's own experiment (#75) both already reference the general N17 PTM landscape without scoring palmitoylation, confirming h077 had never been a primary subject.
+
+### What was done
+- Added `src/run_experiment_135_hip14_palmitoylation_n17_triad.py` (follows the `run_experiment_134_hdac4_class2a_striatal_selectivity.py` pattern) — 3 strategies scored: HIP14/ZDHHC17 palmitoylation restoration (h077) itself, CK2-mediated N17 phosphorylation blockade (h158) as the deepest-direct-genetic-rescue comparator, and OGA-mediated N17 O-GlcNAcylation restoration (h136) as the comparator with an existing clinical-stage compound. Best strategy: CK2 phosphorylation blockade (67.1/100), decisively ahead of OGA O-GlcNAcylation (60.9) and HIP14 palmitoylation (49.0) — h158 wins on being the only strategy with both a direct phospho-null genetic rescue (Thompson 2009, R6/2 mice) and a clinical-stage inhibitor (CX-4945, completed Phase 2 safety) for the same target, while h077 has the oldest and arguably most fundamental genetic pedigree of the three (Hip14-/- mice independently develop an HD-like phenotype) but trails because no pharmacological activator exists for any DHHC-domain acyltransferase. Ran it to generate `data/experiment_135_hip14_palmitoylation_n17_triad_report.md` and `_results.json`
+- Wired an `EXP-135` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 135 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h158 (CK2 phosphorylation, primary subject of Experiment #103): the only strategy of the three with both a direct phospho-null genetic rescue (S13A/S16A extends R6/2 survival +18 days) and pharmacological proof-of-concept (DMAT reduces nuclear mHTT puncta 58%) plus a completed Phase 2 clinical safety record for CX-4945 — the deepest and most clinically mature evidence chain of the three, at the cost of CK2's >300 known substrates raising unresolved selectivity questions
+- h136 (OGA O-GlcNAcylation, primary subject of Experiment #75): the only strategy of the three with an active clinical trial (MK-8719, Phase 2 PSP/CBD, NCT04014816) and direct HD cell-model rescue data (OGA knockdown in STHdh Q111 cells reduced inclusions 44%), but competes for the identical Ser13/Ser16 residues h158 targets rather than acting through a fully independent mechanism
+- h077 (HIP14/ZDHHC17 palmitoylation, uncovered): the oldest huntingtin-PTM finding in the field and the only strategy targeting a structurally separate site (Cys214 thiol-lipid linkage vs. Ser13/Ser16 hydroxyl modifications), with an independent Hip14-/- mouse phenotype supporting it, but no pharmacological activator of a DHHC-domain acyltransferase exists in any form — every supporting data point is genetic, not pharmacological
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 135 (with gaps)
+- PR #192 updated with this run's changes
