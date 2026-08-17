@@ -1060,6 +1060,16 @@ def build_experiments_html():
             "fallback_title": "Completing the N17-domain PTM triad on huntingtin",
             "fallback_headline": "3 strategies scored. Best: CK2-mediated N17 phosphorylation blockade (67.1/100) — the only strategy with both a direct phospho-null genetic rescue and a clinical-stage inhibitor, decisively ahead of OGA-mediated O-GlcNAcylation restoration (60.9) and HIP14/ZDHHC17 palmitoylation restoration (49.0), whose 2002-era genetic evidence is the field's oldest huntingtin-PTM finding but has no pharmacological activator of any kind.",
         },
+        {
+            "id": "EXP-136",
+            "date_display": "Aug 17, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_136_cp2_mitohormesis_complex1_triad_report.md",
+            "page": "",
+            "override_title": "Three ways to fix HD's broken mitochondria",
+            "fallback_title": "Three ways to fix HD's broken mitochondria",
+            "fallback_headline": "3 strategies scored. Best: Methylene Blue electron-bypass shuttling (64.7/100) — its established human safety record and direct striatal-cell HD evidence edge out direct AMPK beta-subunit activation (57.4), backed by the strongest human patient-cell data of the three, and CP2 mitohormetic Complex I inhibition (49.7), the most novel mechanism but the thinnest HD-specific evidence.",
+        },
     ]
 
     cards = []

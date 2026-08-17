@@ -1,0 +1,62 @@
+{
+  "experiment": 136,
+  "hypothesis": "h076",
+  "date": "2026-08-17T18:25:19.135312",
+  "target": "Mitochondrial bioenergetic dysfunction in HD striatal neurons \u2014 CP2 Complex I mitohormesis, A769662 direct AMPK beta-subunit activation, and Methylene Blue electron-bypass shuttling",
+  "strategies": [
+    {
+      "id": "C",
+      "name": "Methylene Blue electron-carrier bypass -- Complex I-III shuttle around defective ETC (h069)",
+      "drug": "Methylene Blue (methylthioninium chloride)",
+      "rationale": "Referenced only as a comparator in Experiment #105 (NOX/NADPH oxidase), never scored as a primary subject. Included here as the strategy with the deepest existing clinical and safety track record of the three: methylene blue is an old, cheap, orally bioavailable, blood-brain-barrier-penetrant compound with decades of established human use.",
+      "mechanism": "mHTT directly impairs mitochondrial Complex II (succinate dehydrogenase) activity in striatal neurons -> ATP depletion and ROS accumulation, the same mechanism exploited by 3-nitropropionic acid in the classic HD striatal toxin model -> PMC12610986 (Hale et al. 2026, Oberlin College Neuroscience) showed methylene blue pre-treatment significantly attenuates 3-NPA-induced oxidative stress, mitochondrial dysfunction, and cell death specifically in striatal cells expressing mutant HTT -> mechanistically, MB acts as a lipophilic redox-cycling alternative electron carrier, shuttling electrons from NADH directly to cytochrome c and bypassing defective Complexes I, II, and III entirely, rather than repairing or partially modulating any single complex -> unlike CP2 (which relies on a hormetic stress response) or A769662 (which acts on mitochondrial triage/quality control), MB directly restores electron flux and ATP output regardless of which specific ETC complex is impaired",
+      "evidence_score": 68,
+      "feasibility_score": 82,
+      "novelty_score": 35,
+      "scoring_notes": [
+        "+22: Direct HD-specific preclinical evidence in mHTT-expressing striatal cells using the field's classic 3-NPA toxin model, not an analogy borrowed from another disease",
+        "+20: By far the strongest feasibility profile of the three -- an FDA-approved, orally available, cheap generic drug with decades of clinical use (methemoglobinemia treatment) and documented CNS penetration, plus prior clinical testing as TRx0237/LMTX derivatives in Alzheimer's trials",
+        "-28: Mechanistically the least novel of the three -- MB's redox-cycling antioxidant and electron-shuttle properties have been studied for over a century, and its neuroprotective mitochondrial effects are already well characterized across multiple neurodegenerative disease contexts",
+        "-12: MB's redox cycling can itself generate reactive oxygen species at higher concentrations, and its therapeutic window for beneficial (electron-shuttling) versus harmful (pro-oxidant) effects requires careful dose calibration"
+      ],
+      "composite_score": 64.7
+    },
+    {
+      "id": "B",
+      "name": "Direct AMPK beta-subunit allosteric activation -- functional/dysfunctional mitochondrial balance restoration (h061)",
+      "drug": "A769662 / MK-8722 / PF-06409577",
+      "rationale": "Referenced only as a comparator in Experiment #56 (FGF21/FGFR1/KLB), never scored as a primary subject. Included here as the strategy with the strongest direct human patient-cell evidence of the three: a high-content imaging screen identified A769662 as able to rescue the same convergent mitochondrial imbalance phenotype in BOTH Leigh syndrome and HD patient-derived fibroblasts.",
+      "mechanism": "Preprint DOI 10.64898/2026.06.08.730157 (June 2026): a high-content imaging screen of primary fibroblasts from Leigh syndrome and HD patients identified a convergent phenotype -- an imbalance between functional and dysfunctional mitochondria within the same cell -> A769662, a direct allosteric activator of the AMPK beta-subunit, rescued this imbalance in patient cells from both diseases -> unlike metformin (h003), which activates AMPK indirectly via upstream LKB1/mitochondrial stress signaling, A769662 binds the beta-subunit carbohydrate-binding module directly, giving a cleaner and more reproducible pharmacological effect on mitochondrial quality-control machinery -> the mechanism acts downstream of and independent from Complex I activity itself, correcting mitochondrial triage (clearance of dysfunctional mitochondria, retention of functional ones) rather than electron transport chain flux directly",
+      "evidence_score": 74,
+      "feasibility_score": 40,
+      "novelty_score": 55,
+      "scoring_notes": [
+        "+26: The only one of the three strategies with a direct, disease-relevant human cellular rescue -- primary HD patient-derived fibroblasts, not a rodent model or a different neurodegenerative disease context",
+        "+14: Cross-disease convergence (rescuing the identical phenotype in Leigh syndrome AND HD fibroblasts) suggests a fundamental mitochondrial quality-control mechanism rather than an HD-specific artifact, strengthening confidence in the biology",
+        "-20: A769662 itself has poor oral bioavailability and was never advanced clinically; next-generation analogs MK-8722 and PF-06409577 improved pharmacokinetics but were developed for metabolic disease (type 2 diabetes), and neither has published CNS penetration data",
+        "-22: No HD in vivo (mouse model) data exists yet for any direct AMPK beta-subunit activator -- the evidence stops at the patient fibroblast stage, one step short of an animal efficacy readout"
+      ],
+      "composite_score": 57.4
+    },
+    {
+      "id": "A",
+      "name": "CP2 mitohormetic Complex I partial inhibition -- PGC-1alpha/VDAC1 retrograde signaling (h076)",
+      "drug": "CP2 (tricyclic pyrone small molecule; no clinical candidate identified)",
+      "rationale": "The uncovered hypothesis with no dedicated experiment: the tracker scores A769662-mediated AMPK activation (h061, referenced only as a comparator in Experiment #56) and Methylene Blue electron bypass (h069, referenced only as a comparator in Experiment #105), but CP2's mitohormetic mechanism -- deliberately weak Complex I inhibition that triggers an adaptive stress response rather than bypassing or directly activating a quality-control kinase -- had never been scored as a primary subject.",
+      "mechanism": "CP2 weakly and partially inhibits mitochondrial Complex I (NADH:ubiquinone oxidoreductase) -> insufficient inhibition to cause bioenergetic collapse, but enough to trigger a small ROS pulse and retrograde mitohormetic signaling -> PGC-1alpha (master mitochondrial biogenesis regulator) is induced and VDAC1 (outer-membrane metabolite/ATP gatekeeper, suppressed in HD striatal neurons) is restored -> Preprint DOI 10.64898/2026.05.19.726440 (May 2026) demonstrated this reversed mitochondrial and behavioral deficits in a schizophrenia mouse model and explicitly cited prior Bharat group work showing CP2 is neuroprotective in N171-82Q HD mice -> mechanistically, this is the only one of the three strategies that works by exploiting the cell's own adaptive stress response (the same pathway partly responsible for exercise's mitochondrial benefits) rather than by directly activating or bypassing a specific enzyme",
+      "evidence_score": 55,
+      "feasibility_score": 22,
+      "novelty_score": 80,
+      "scoring_notes": [
+        "+18: Prior Bharat group data showing CP2 neuroprotection in N171-82Q HD mice is direct HD-model evidence, not merely a mechanistic analogy from another disease",
+        "+14: PGC-1alpha and VDAC1 are both independently validated as suppressed in HD striatal neurons, giving the mitohormetic readout genuine HD-specific relevance rather than a generic mitochondrial endpoint",
+        "-30: The 2026 preprint's primary dataset is from a schizophrenia (Gldc) mouse model, not HD -- the HD evidence is prior, less rigorously characterized work cited only in passing",
+        "-24: No clinical trial or human dosing data of any kind exists for CP2; the therapeutic window for 'weak enough to be hormetic, not toxic' Complex I inhibition is inherently narrow and has not been established pharmacologically in any species relevant to HD",
+        "-18: Systemic PGC-1alpha induction outside the CNS (liver, muscle) carries unknown metabolic off-target risk, and CNS pharmacokinetics of CP2 in humans are entirely uncharacterized"
+      ],
+      "composite_score": 49.7
+    }
+  ],
+  "best_strategy": "Methylene Blue electron-carrier bypass -- Complex I-III shuttle around defective ETC (h069)",
+  "best_score": 64.7
+}
