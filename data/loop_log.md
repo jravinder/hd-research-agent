@@ -6055,3 +6055,35 @@ Checked for duplication: confirmed h081, h070, and h078 target three distinct st
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 132 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #156 — 2026-08-17
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch — `git rebase origin/main` reported "Current branch is up to date," so no rebase was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was 2026-08-13T09:06:54, past the 6h threshold, so ran `src/data_fetcher.py` again. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The stale-data guard worked as designed: zero fresh results, cached data kept unchanged, no diff to commit.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 11 hypotheses with no dedicated experiment (down from 12, since h081 was covered by Experiment #132 last run): h009, h018, h041, h055, h066, h076, h077, h153, h155, h156, h159.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. Reviewed the remaining 10 for clinical maturity and mechanistic distinctness against everything already scored. **h159** (ATF6α activators — AA147/AA263/Compound 147) stood out: its own tracker rationale explicitly says "The HD tracker covers PERK arm suppression (h147) and ISR resolution (ISRIB) but the ATF6α branch is not addressed" — naming the exact gap. h147 (PERK/EIF2AK3 inhibitors) is the primary subject of Experiment #86, and h097 (ISRIB/eIF2B stabilizers, the correct ID for ISR resolution — h159's own text loosely cites "h106," which is actually PARP1 inhibitors, an unrelated hypothesis) is the primary subject of Experiment #36. All three target the same unfolded protein response system in HD striatal MSNs via three genuinely distinct nodes: PERK is the upstream kinase, eIF2B is the shared downstream convergence point for all four ISR kinases, and ATF6α is a parallel branch entirely independent of eIF2α phosphorylation.
+
+Checked for duplication: confirmed h159, h147, and h097 target three mechanistically distinct points in the same UPR system (upstream kinase blockade vs. downstream convergence-point restoration vs. an eIF2α-independent parallel chaperone-induction branch), with h159's own tracker text explicitly naming the coverage gap this experiment fills.
+
+### What was done
+- Added `src/run_experiment_133_atf6_upr_third_arm.py` (follows the `run_experiment_132_cdk8_crebbp_lsd1_derepression.py` pattern) — 3 strategies scored: ATF6α activators (h159) itself, PERK inhibitors (h147) as the deepest-HD-evidence comparator, and ISRIB/eIF2B stabilizers (h097) as the broadest-cross-disease-coverage comparator. Best strategy: ATF6α activators (50.4/100) in a tight three-way spread, edging out ISRIB/eIF2B (49.8) and PERK inhibitors (48.8) — h159 wins on mechanistic orthogonality (the only strategy that expands ER chaperone capacity directly instead of modulating eIF2α translation rate), no pancreatic-toxicity liability, and the only polyQ-specific in vitro readout (AA263's 42% aggregation reduction in HEK293), despite having zero HD-specific animal or patient-tissue data of the three. Ran it to generate `data/experiment_133_atf6_upr_third_arm_report.md` and `_results.json`
+- Wired an `EXP-133` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 133 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h147 (PERK inhibitors, primary subject of Experiment #86): the strongest direct HD-relevant evidence of the three — confirmed p-eIF2α-Ser51, ATF4, and CHOP/DDIT3 elevation in human HD brain tissue, plus a cross-disease (prion) survival-extension precedent — but carries a well-characterized pancreatic beta-cell toxicity liability neither of the other two strategies shares
+- h097 (ISRIB/eIF2B stabilizers, primary subject of Experiment #36): the broadest cross-disease neuroprotection package of the three (TBI, prion, Down syndrome, Parkinson's models) and the only strategy covering all four convergent HD ISR kinases at a single node, but no compound in its class has reached clinical trials for any indication
+- h159 (ATF6α activators, uncovered): the only strategy of the three that increases ER chaperone capacity directly rather than modulating translation rate, with the only polyQ-specific in vitro readout, at the cost of zero HD-specific animal or patient-tissue data and the least clinically mature chemical matter of the three
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 133 (with gaps)
+- PR #192 updated with this run's changes
