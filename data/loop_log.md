@@ -6151,3 +6151,35 @@ Checked for duplication: confirmed h077, h158, and h136 target three biochemical
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 135 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #159 — 2026-08-17
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch — it was already up to date with `main` (the branch's earlier merge commit at 98cd174 had already pulled in `origin/main`'s HEAD, `fb4dbeb`), so `git merge origin/main` reported "Already up to date" and no conflict resolution was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-17T08:35:17`, roughly 10 hours old and past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The fetcher's own stale-data guard detected zero fresh results and correctly kept the last known-good cache, only updating fetch metadata (`last_updated` timestamp, `stale_sources` list) rather than overwriting good data — no `git checkout --` revert was needed this run.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 8 hypotheses with no dedicated experiment (down from 9, since h077 was covered by Experiment #135 last run): h009, h018, h041, h055, h066, h076, h153, h156.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. h153 (GLYN122) carries a tracker `experiment_script` field pointing at `src/run_experiment_9_glyn122_polyq_binder.py`, but that file does not exist on disk and no experiment report references h153 — flagging this as a stale/incorrect tracker pointer for a future run to either build the real script or correct the field, but not claiming it as this run's finding since fabricating the referenced script wasn't the strongest signal available. Reviewed the remaining 6 for clinical maturity and mechanistic distinctness against everything already scored. **h076** (CP2, a tricyclic pyrone mitohormetic Complex I partial inhibitor) stood out: the HD tracker already has a growing mitochondrial-restoration family (NAD+/h021, cardiolipin/h044, MPC/h047, indirect AMPK via metformin/h003), and two further candidates — h061 (direct AMPK β-subunit activation) and h069 (Methylene Blue electron-bypass shuttling) — had each surfaced only as comparators in unrelated experiments (#56 and #105) without ever being scored as a primary subject themselves.
+
+Checked for duplication: confirmed h076, h061, and h069 intervene at three conceptually independent points in the same bioenergetic failure cascade — CP2 exploits the cell's own adaptive mitohormetic stress response (not a direct enzyme target), A769662 binds the AMPK β-subunit directly to restore mitochondrial quality-control triage (independent from metformin's indirect LKB1-mediated route, h003), and Methylene Blue bypasses the electron transport chain entirely rather than repairing or modulating it. None of the three mechanisms overlap with each other or with the tracker's existing mitochondrial hypotheses.
+
+### What was done
+- Added `src/run_experiment_136_cp2_mitohormesis_complex1_triad.py` (follows the `run_experiment_135_hip14_palmitoylation_n17_triad.py` pattern) — 3 strategies scored: CP2 mitohormetic Complex I inhibition (h076) itself, direct AMPK β-subunit activation (h061) as the comparator with the strongest human patient-cell evidence, and Methylene Blue electron-bypass shuttling (h069) as the comparator with the deepest clinical safety record. Best strategy: Methylene Blue electron-bypass shuttling (64.7/100), ahead of direct AMPK β-subunit activation (57.4) and CP2 mitohormetic Complex I inhibition (49.7) — h069 wins on its established human safety/PK profile plus direct HD-specific striatal-cell evidence (3-NPA toxin model, PMC12610986), while h061 has the strongest human evidence of the three (a June 2026 preprint rescuing the same mitochondrial functional/dysfunctional imbalance in both HD and Leigh syndrome patient fibroblasts) but no HD in vivo data yet, and h076 is the most mechanistically novel (adaptive hormetic signaling rather than direct enzyme modulation) but has the thinnest HD-specific evidence, since its primary 2026 dataset is from a schizophrenia mouse model. Ran it to generate `data/experiment_136_cp2_mitohormesis_complex1_triad_report.md` and `_results.json`
+- Wired an `EXP-136` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 136 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h069 (Methylene Blue electron bypass, referenced only as a comparator in Experiment #105): the only strategy of the three with an FDA-approved, orally bioavailable, BBB-penetrant compound and decades of established human safety data, plus direct HD-specific preclinical evidence in mHTT-expressing striatal cells using the classic 3-NPA toxin model — but the least mechanistically novel, since MB's redox-cycling antioxidant properties have been studied for over a century
+- h061 (direct AMPK β-subunit activation, referenced only as a comparator in Experiment #56): the only strategy of the three with a direct human patient-cell rescue — a high-content imaging screen showing A769662 corrects the same mitochondrial functional/dysfunctional imbalance in both HD and Leigh syndrome fibroblasts — but no AMPK β-subunit activator has demonstrated CNS penetration or advanced past early-stage metabolic-disease development, and no HD animal efficacy data exists yet
+- h076 (CP2 mitohormetic Complex I inhibition, uncovered): the only strategy that works through the cell's adaptive hormetic stress response rather than directly activating or bypassing a specific enzyme, with prior (if less rigorously characterized) evidence of neuroprotection in N171-82Q HD mice, but its primary 2026 dataset comes from a schizophrenia model, not HD, and no clinical or human dosing data exists for CP2 in any species-relevant context
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 136 (with gaps)
+- PR #192 updated with this run's changes (commit `c7efc95`)
