@@ -1080,6 +1080,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to fix HD's broken actin cytoskeleton",
             "fallback_headline": "3 strategies scored. Best: ROCK1/2 inhibition (62.8/100) — its approved human safety record edges out MKL2/MRTFB-SRF transcriptional restoration (51.5), the most novel angle but with a bacterial-toxin delivery problem, and WASH/Arp2/3 endosomal actin nucleation (46.8), a clean but pharmacologically unaddressed mechanism.",
         },
+        {
+            "id": "EXP-138",
+            "date_display": "Aug 18, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_138_ps_scramblase_complement_phagoptosis_triad_report.md",
+            "page": "",
+            "override_title": "Three ways to stop HD's premature neuron eat-signal",
+            "fallback_title": "Three ways to stop HD's premature neuron eat-signal",
+            "fallback_headline": "3 strategies scored. Best: TMEM16F/XKR8 scramblase inhibition (65.4/100) — two FDA-approved oral repurposing candidates edge out classical complement pathway inhibition (62.5), backed by the deepest causal HD mouse evidence, and PS masking/TAM receptor blockade (56.8), the only strategy with direct in vivo HD rescue data but an unproven CNS delivery route.",
+        },
     ]
 
     cards = []

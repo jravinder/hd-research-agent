@@ -6215,3 +6215,35 @@ Checked for duplication: confirmed h156, h100, and h099 intervene at three struc
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 137 (with gaps)
 - PR #192 updated with this run's changes (commit `0fcadd5`)
+
+---
+
+## Run #161 — 2026-08-18
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and confirmed `origin/main` (`fb4dbeb`) is a strict ancestor of the branch's history (`git merge-base` returned `fb4dbeb` exactly), so no rebase or conflict resolution was needed this run — pushed a new commit directly onto the existing tip. (As in Run #160, a literal `git rebase origin/main` still triggers a spurious `index.html` conflict partway through replay despite the ancestor check confirming the branch is already fully up to date — aborted the rebase rather than resolving dozens of false conflicts, consistent with every recent run's finding.)
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-17T08:35:17`, ~22 hours old and past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The fetcher's own stale-data guard detected zero fresh results and correctly kept the last known-good cache.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 6 hypotheses with no dedicated experiment (down from 7, since h156 was covered by Experiment #137 last run): h009, h018, h041, h055, h066, h153.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. h153's stale tracker pointer to a nonexistent script (`src/run_experiment_9_glyn122_polyq_binder.py`) is still unresolved — flagged again for a future run, not claimed as this run's finding. Reviewed the remaining 4 (h018, h041, h055, h066) for clinical maturity and mechanistic distinctness. **h066** (phosphatidylserine masking agents / TAM receptor modulators) stood out: it completes the tracker's HD "phagoptosis" family. Two other hypotheses target the same broad premature-microglial-elimination problem from different angles — h142 (TMEM16F/XKR8 scramblase inhibition) and h128 (classical complement C1q/C3b pathway inhibition) — each already has a dedicated primary experiment (#81 and #67 respectively), but neither had ever been scored directly alongside h066's PS-masking/receptor-blockade angle, despite h066's and h142's own tracker rationales explicitly cross-referencing each other's position in the same pathway.
+
+Checked for duplication: confirmed h066, h142, and h128 intervene at three structurally separate points in HD's aberrant "eat signal" biology — h142 blocks the calcium/caspase-activated scramblases that flip phosphatidylserine (PS) to the neuronal outer leaflet in the first place (the upstream signal-generation step), h066 masks already-exposed PS or blocks the TAM receptors that recognize it (the downstream recognition/engulfment step, strictly distal to h142 on the same pathway), and h128 tags a completely separate substrate — corticostriatal presynaptic terminals via complement C1q/C3b — for CR3-mediated pruning, independent of the PS-flip mechanism entirely. No overlap in mechanism or in which hypothesis was the "already-primary" one, following the same pattern used for the actin-cytoskeleton triad (Experiment #137) where two of three comparators already had their own dedicated write-ups.
+
+### What was done
+- Added `src/run_experiment_138_ps_scramblase_complement_phagoptosis_triad.py` (follows the `run_experiment_137_mrtf_srf_actin_axis_triad.py` pattern) — 3 strategies scored: PS masking/TAM receptor blockade (h066) itself, TMEM16F/XKR8 scramblase inhibition (h142) as the comparator with the deepest bench of FDA/EMA-approved oral repurposing candidates, and classical complement pathway inhibition (h128) as the comparator with the strongest causal HD mouse genetic evidence. Best strategy: TMEM16F/XKR8 scramblase inhibition (65.4/100), ahead of classical complement pathway inhibition (62.5) and PS masking/TAM receptor blockade (56.8) — h142 wins on having two independent approved-drug candidates (Niclosamide, Benzbromarone) with confirmed CNS penetration despite the thinnest direct HD in vivo efficacy data of the three, h128 has the deepest causal evidence (C1q knockout in Q140 HD mice preserved synapse density and improved rotarod) but loses ground on novelty and chronic-dosing burden, and h066 has the only direct in vivo HD rescue data (a Drosophila polyQ model) among the three but is held back by Annexin-A5's unproven CNS delivery as a ~36 kDa biologic. Ran it to generate `data/experiment_138_ps_scramblase_complement_phagoptosis_triad_report.md` and `_results.json`
+- Wired an `EXP-138` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 138 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h142 (TMEM16F/XKR8 scramblase inhibition, primary subject of Experiment #81): the only strategy of the three built entirely on FDA/EMA-approved repurposing candidates (Niclosamide, Benzbromarone) with confirmed BBB penetration, at the cost of having no HD-specific in vivo efficacy data of its own — its evidence base is entirely biochemical/mechanistic or drawn from non-neuronal cell types
+- h128 (classical complement C1q/C3b pathway inhibition, primary subject of Experiment #67): the only strategy targeting synapse elimination rather than whole-neuron engulfment, with the deepest causal HD mouse evidence of the three (genetic C1q knockout preserved synapse density and improved a behavioral endpoint before MSN death), but the least mechanistically novel, since complement-mediated synaptic pruning is already an established target across Alzheimer's disease, glaucoma, and schizophrenia
+- h066 (PS masking/TAM receptor blockade, uncovered): the only strategy with direct in vivo HD rescue data (two independent Drosophila neurodegeneration models, including an HD model), and the only one acting at the phagocytic recognition/engulfment step itself rather than PS generation (h142) or a separate opsonization tag (h128), but Annexin-A5's status as an unproven-for-CNS ~36 kDa biologic and TAM receptor inhibitors' broader on-target toxicity risk make it the least feasible near-term of the three
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 138 (with gaps)
+- PR #192 updated with this run's changes

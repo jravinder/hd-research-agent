@@ -1,0 +1,62 @@
+{
+  "experiment": 138,
+  "hypothesis": "h066",
+  "date": "2026-08-18T06:26:56.658973",
+  "target": "HD phagoptosis \u2014 PS masking/TAM receptor blockade, TMEM16F/XKR8 scramblase inhibition, and classical complement C1q/C3b synapse-tagging blockade",
+  "strategies": [
+    {
+      "id": "B",
+      "name": "TMEM16F/XKR8 scramblase inhibition -- blocking PS externalization upstream (h142)",
+      "drug": "Niclosamide / Benzbromarone / Ani9 (TMEM16F/ANO6 inhibitors)",
+      "rationale": "Primary subject of Experiment #81. Included here as the upstream mechanistic counterpart to h066 on the same phagoptosis pathway: where h066 masks PS after it has already flipped to the outer leaflet or blocks its receptor-side recognition, h142 blocks the calcium-activated scramblase (TMEM16F) and caspase-activated scramblases (XKR8/XKR4) that generate the PS-flip 'eat-me' signal in the first place -- the earliest actionable node in the same cascade, and the only one of the three strategies built entirely on FDA/EMA-approved repurposing candidates.",
+      "mechanism": "mHTT elevates chronic cytoplasmic Ca2+ via ER stress and impaired buffering -> activates TMEM16F scramblase in striatal MSNs (Shen 2019 JBC); independently, sub-lethal caspase-3/7 activation documented in viable HD MSNs (Graham 2010 J Neurosci, YAC128 mice) cleaves and activates XKR8/XKR4 -> both routes externalize PS on neurons that have not committed to apoptosis -> Niclosamide (FDA-approved anthelmintic, BBB-penetrant Kp,uu ~0.28) and Benzbromarone (FDA/EMA-approved for gout) inhibit TMEM16F-mediated PS scrambling directly -> unlike h066, which intervenes after PS is already exposed (masking) or at the receptor (TAM blockade), h142 prevents the eat-me signal from ever appearing on the neuronal surface -- the most upstream node of the three strategies, and structurally independent of h128's complement-opsonization axis, which tags synaptic terminals via a wholly separate C1q/C3b mechanism",
+      "evidence_score": 58,
+      "feasibility_score": 72,
+      "novelty_score": 68,
+      "scoring_notes": [
+        "+20: Two independent, converging FDA/EMA-approved repurposing candidates (Niclosamide, Benzbromarone) already exist with confirmed TMEM16F IC50s and established human PK/safety data -- no other strategy in this triad has more than one late-stage candidate class",
+        "+16: The mechanistic chain from mHTT-driven Ca2+ elevation to TMEM16F activation to PS externalization is supported by multiple independent biochemical studies (Shen 2019, Graham 2010, Sakurai 2021, Kunzelmann 2014), not a single preprint",
+        "-22: No HD in vivo efficacy data exists for scramblase inhibition itself -- the supporting evidence is entirely biochemical/mechanistic (Ca2+-TMEM16F-PS flip) or drawn from non-neuronal cell types (T-cells, red blood cells, macrophages), unlike h066's direct Drosophila HD-model rescue",
+        "-14: TMEM16F and XKR8/XKR4 are calcium- and caspase-activated scramblases with broad housekeeping roles across cell types (platelet activation, blood coagulation for TMEM16F specifically) -- systemic inhibition carries an off-target bleeding/coagulation risk not shared by h066 or h128"
+      ],
+      "composite_score": 65.4
+    },
+    {
+      "id": "C",
+      "name": "Classical complement pathway inhibition -- C1q/C3b synapse-tagging blockade (h128)",
+      "drug": "ANX005 (anti-C1q mAb) / Pegcetacoplan (C3 inhibitor) / Sutimlimab (anti-C1s mAb)",
+      "rationale": "Primary subject of Experiment #67. Included here as the structurally distinct third branch of HD phagoptosis biology: unlike h066 and h142, which both act on the phosphatidylserine 'eat-me' pathway that tags whole viable neurons, h128 blocks an entirely separate opsonization tag -- classical complement C1q/C3b deposition -- that marks individual corticostriatal presynaptic terminals (VGLUT1+) for CR3-mediated microglial pruning, a process that precedes and is mechanistically independent of whole-neuron PS-driven engulfment.",
+      "mechanism": "mHTT constitutively activates IKK/NF-kB in striatal MSNs (Khoshnan 2004 J Cell Biol) -> NF-kB drives C1q transcription -> C1q triggers classical complement activation -> C3 cleavage -> C3b opsonization specifically of VGLUT1+ corticostriatal presynaptic terminals (not GABAergic VGAT+ terminals) -> microglia bearing CR3 (CD11b/CD18) phagocytose C3b-tagged synapses -> Savage et al. 2020 (Nature Commun) showed C1q-KO in Q140 HD knock-in mice preserved 28% more VGLUT1+/PSD95 synapse density and improved rotarod performance at 6 months, before MSN cell-body loss is detectable -> ANX005, Pegcetacoplan, and Sutimlimab are FDA-approved or late-stage clinical complement inhibitors -> mechanistically this is the only one of the three strategies that targets synapse elimination rather than whole-neuron engulfment, and it operates via an entirely separate molecular tag (complement C3b) from the PS-flip signal targeted by both h066 and h142",
+      "evidence_score": 80,
+      "feasibility_score": 62,
+      "novelty_score": 35,
+      "scoring_notes": [
+        "+26: The strongest direct causal HD in vivo evidence of the three -- genetic C1q knockout in an established HD knock-in mouse model (Q140) preserved synapse density AND improved a behavioral endpoint (rotarod) before MSN death, a level of validation neither h066 nor h142 has reached",
+        "+18: Multiple FDA-approved complement inhibitors already exist for other indications (Pegcetacoplan for PNH, Sutimlimab for cold agglutinin disease) plus a Phase 2 CNS-adjacent candidate (ANX005 in GBS/NMO) with established weekly-dosing tolerability",
+        "-20: Complement-mediated synaptic pruning is a well-established mechanism already studied across Alzheimer's disease, glaucoma, and schizophrenia -- the least mechanistically novel of the three strategies in this triad, since it repurposes a concept rather than uncovering a new one for HD",
+        "-16: Chronic IV/SC complement inhibitor dosing (weekly ANX005, twice-weekly Pegcetacoplan) for a slowly progressive neurodegenerative disease like HD represents a substantial treatment-burden and CNS-penetration challenge distinct from h142's oral small-molecule candidates"
+      ],
+      "composite_score": 62.5
+    },
+    {
+      "id": "A",
+      "name": "Phosphatidylserine masking / TAM receptor blockade (h066)",
+      "drug": "Annexin-A5 (AnxA5) / TAM receptor kinase inhibitors (R428/bemcentinib, UNC2025)",
+      "rationale": "The uncovered hypothesis with no dedicated experiment: the tracker's phagoptosis family already includes TMEM16F scramblase inhibition (h142, primary subject of Experiment #81) and classical complement inhibition (h128, primary subject of Experiment #67), but PS masking/TAM receptor blockade -- the only strategy of the three that intervenes at the phagocytic recognition step itself, downstream of both PS exposure and independent of the complement opsonization tag -- had never been scored.",
+      "mechanism": "mHTT-induced mitochondrial stress and membrane disruption cause HD striatal neurons to flip PS to their outer leaflet while still viable -> activated microglia recognise exposed PS via bridging ligands (Gas6, Protein S) that engage TAM receptors (TYRO3, AXL, MERTK) -> premature engulfment of distressed-but-not-yet-committed neurons amplifies net neuron loss beyond mHTT toxicity alone (Preprint DOI 10.64898/2026.07.01.735827, July 2026: PS masking prevented neuronal loss in two independent Drosophila models, including an HD model) -> Annexin-A5 shields exposed PS from phagocytic recognition without blocking legitimate apoptotic clearance; TAM kinase inhibitors instead block the receptor side of the same recognition event -> mechanistically this is the only one of the three strategies that acts at the recognition/engulfment step itself, downstream of h142's scramblase blockade and orthogonal to h128's complement-tagging axis, which marks synapses rather than whole-neuron surfaces",
+      "evidence_score": 62,
+      "feasibility_score": 45,
+      "novelty_score": 65,
+      "scoring_notes": [
+        "+20: Direct in vivo HD evidence -- PS masking prevented neuronal loss in an HD Drosophila model specifically, not just a generic neurodegeneration model, in the same preprint that anchors h142's rationale",
+        "+18: Cross-disease validation in a second, mechanistically distinct Drosophila neurodegeneration model (skpA knockdown) suggests a broadly generalizable rescue mechanism rather than an HD-specific artifact",
+        "-20: Annexin-A5 is a ~36 kDa calcium-dependent PS-binding protein with established Phase 2/3 human safety data only in a peripheral cardiac-ischaemia context; CNS/BBB delivery for a biologic of this size is unproven and 'under investigation' per its own tracker entry",
+        "-18: TAM receptor kinase inhibitors block phagocytic recognition broadly, not neuron-selectively -- MERTK and TYRO3 have physiological roles in retinal pigment epithelium phagocytosis and peripheral immune regulation, raising an on-target toxicity risk if inhibited systemically",
+        "-12: Preprint status only (not peer reviewed); the HD-specific rescue data comes from a Drosophila polyQ model, not a mammalian HD model with behavioral or striatal-volume endpoints"
+      ],
+      "composite_score": 56.8
+    }
+  ],
+  "best_strategy": "TMEM16F/XKR8 scramblase inhibition -- blocking PS externalization upstream (h142)",
+  "best_score": 65.4
+}
