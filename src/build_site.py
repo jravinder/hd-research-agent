@@ -1100,6 +1100,16 @@ def build_experiments_html():
             "fallback_title": "Three points to intervene on HD's DNA-damage cascade",
             "fallback_headline": "3 strategies scored. Best: PARP1/2 inhibition (64.0/100) — its direct R6/2 mouse survival data and three FDA-approved candidates edge out somatic CRISPR editing of Msh3 (51.0), backed by the strongest human genetic causality, and WWOX-ATM damage-response stabilization (48.1), the most novel angle but with an unresolved drug direction.",
         },
+        {
+            "id": "EXP-140",
+            "date_display": "Aug 18, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_140_cortistatin_neuroinflam_mito_triad_report.md",
+            "page": "",
+            "override_title": "Three ways to break HD's inflammation-mitochondria loop",
+            "fallback_title": "Three ways to break HD's inflammation-mitochondria loop",
+            "fallback_headline": "3 strategies scored. Best: NLRP3 inflammasome inhibition (64.7/100) — its broad cross-disease neuroprotective precedent narrowly edges out mitochondria-targeted antioxidants (63.2), backed by direct R6/2 mouse survival data, and cortistatin dual-axis modulation (48.3), the only strategy addressing both convergent drivers at once but with no oral delivery path yet.",
+        },
     ]
 
     cards = []
