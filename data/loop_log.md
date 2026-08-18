@@ -6183,3 +6183,35 @@ Checked for duplication: confirmed h076, h061, and h069 intervene at three conce
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 136 (with gaps)
 - PR #192 updated with this run's changes (commit `c7efc95`)
+
+---
+
+## Run #160 — 2026-08-18
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch and confirmed `origin/main` is already a strict ancestor of the branch's history (`git merge-base --is-ancestor origin/main HEAD` succeeded), so no rebase or conflict resolution was needed this run — pushed a new commit directly onto the existing tip. (A literal `git rebase origin/main` still triggers a spurious `index.html` conflict at commit 32/61 because git's patch-equivalence detection doesn't recognize the already-merged commits as identical to their now-squash-merged counterparts on `main` — confirmed this is a false conflict via the ancestor check and aborted the rebase rather than resolving 30+ no-op conflicts.)
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-17T08:35:17`, ~16 hours old and past the 6h threshold, so ran `src/data_fetcher.py`. All four live sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` at the proxy layer — this sandbox's outbound network policy still blocks those hosts, matching every prior run's finding. The fetcher's own stale-data guard detected zero fresh results and correctly kept the last known-good cache.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 7 hypotheses with no dedicated experiment (down from 8, since h076 was covered by Experiment #136 last run): h009, h018, h041, h055, h066, h153, h156.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. h153's stale tracker pointer to a nonexistent script (`src/run_experiment_9_glyn122_polyq_binder.py`) is still unresolved — flagged again for a future run, not claimed as this run's finding. Reviewed the remaining 5 for clinical maturity and mechanistic distinctness. **h156** (MKL2/MRTFB-SRF axis restoration via Rho GTPase activation) stood out: it completes the tracker's actin-cytoskeleton family. Two other actin-pathway hypotheses — h100 (ROCK1/2 inhibition) and h099 (WASH/Arp2/3 endosomal actin nucleation) — already have dedicated primary experiments (#39 and #38 respectively), but h156 had never been scored, and its own tracker rationale explicitly calls out h099 and h100 as related-but-distinct mechanisms without ever comparing all three head-to-head.
+
+Checked for duplication: confirmed h156, h100, and h099 intervene at three structurally separate points that all touch the actin cytoskeleton — h156 acts on a transcriptional coactivator (MKL2/MRTFB) released by Rho-driven F-actin polymerization, h100 blocks ROCK, the downstream RhoA effector that governs actomyosin contractility (the opposite direction on the same RhoA axis from h156), and h099 governs Arp2/3-driven branched actin nucleation specifically at endosomal membranes for microautophagy, unrelated to either transcription or contractility. No overlap in mechanism or in which hypothesis was the "already-primary" one, following the same pattern used for the N17-PTM triad (Experiment #135) where two of three comparators already had their own dedicated write-ups.
+
+### What was done
+- Added `src/run_experiment_137_mrtf_srf_actin_axis_triad.py` (follows the `run_experiment_136_cp2_mitohormesis_complex1_triad.py` pattern) — 3 strategies scored: MKL2/MRTFB-SRF transcriptional restoration via Rho GTPase activation (h156) itself, ROCK1/2 inhibition (h100) as the comparator with the deepest clinical/repurposing profile and the direct mechanistic opposite on the RhoA-actin axis, and WASH/Arp2/3 endosomal actin nucleation (h099) as the structurally separate third branch of the same broad actin-pathway family. Best strategy: ROCK1/2 inhibition (62.8/100), ahead of MRTF/SRF transcriptional restoration (51.5) and WASH/Arp2/3 nucleation (46.8) — h100 wins on approved human safety data (Fasudil, approved in Japan/China for cerebral vasospasm; belumosudil, FDA-approved for chronic GVHD) that neither of the other two strategies has, while h156 is the most mechanistically novel of the three (the only strategy restoring a lost transcriptional program rather than modulating cytoskeletal mechanics or trafficking directly) but its single-preprint evidence base and CNF1's status as a bacterial toxin with no established CNS delivery route make it the least feasible near-term, and h099 has the cleanest genetic logic (WASH's non-redundant role in endosomal microautophagy) but no drug-like pharmacological candidate exists for any WASH/retromer activator. Ran it to generate `data/experiment_137_mrtf_srf_actin_axis_triad_report.md` and `_results.json`
+- Wired an `EXP-137` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 137 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+
+### Differentiation from existing entries
+- h100 (ROCK1/2 inhibition, primary subject of Experiment #39): the only strategy of the three with approved human drugs (Fasudil, belumosudil) and a well-characterized multi-substrate mechanism (MLC2, LIMK1/cofilin, tau, Bcl-XL), at the cost of global (non-MSN-selective) ROCK inhibition carrying known cardiovascular liabilities and being the least mechanistically novel — explored across CNS injury contexts for over a decade without an HD-specific trial reaching completion
+- h099 (WASH/Arp2/3 endosomal nucleation, primary subject of Experiment #38): the only strategy that acts on an internal organelle membrane (late endosome/MVB) rather than the cytoplasmic cortical cytoskeleton (h100) or the nucleus (h156), with a clean non-redundant genetic mechanism (WASH uniquely required for e-MI), but no CNS-penetrant WASH/retromer activator has been identified in any form and its mHTT-clearance relevance rests on a single 2026 preprint
+- h156 (MKL2/MRTFB-SRF transcriptional restoration, uncovered): the only strategy of the three that terminates in a transcriptional readout (MSN identity genes Penk, Drd1/2, Arc) rather than a structural or trafficking one, with direct causal rescue evidence (restoring MKL2/MRTFB expression itself reversed HD phenotypes in organoids/neurons), but CNF1 is a bacterial toxin with no scalable CNS delivery route and no LPA receptor agonist has been advanced for any neurodegenerative indication
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 137 (with gaps)
+- PR #192 updated with this run's changes (commit `0fcadd5`)
