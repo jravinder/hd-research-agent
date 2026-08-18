@@ -1090,6 +1090,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to stop HD's premature neuron eat-signal",
             "fallback_headline": "3 strategies scored. Best: TMEM16F/XKR8 scramblase inhibition (65.4/100) — two FDA-approved oral repurposing candidates edge out classical complement pathway inhibition (62.5), backed by the deepest causal HD mouse evidence, and PS masking/TAM receptor blockade (56.8), the only strategy with direct in vivo HD rescue data but an unproven CNS delivery route.",
         },
+        {
+            "id": "EXP-139",
+            "date_display": "Aug 18, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_139_wwox_atm_ddr_axis_triad_report.md",
+            "page": "",
+            "override_title": "Three points to intervene on HD's DNA-damage cascade",
+            "fallback_title": "Three points to intervene on HD's DNA-damage cascade",
+            "fallback_headline": "3 strategies scored. Best: PARP1/2 inhibition (64.0/100) — its direct R6/2 mouse survival data and three FDA-approved candidates edge out somatic CRISPR editing of Msh3 (51.0), backed by the strongest human genetic causality, and WWOX-ATM damage-response stabilization (48.1), the most novel angle but with an unresolved drug direction.",
+        },
     ]
 
     cards = []
