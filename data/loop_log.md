@@ -6247,3 +6247,36 @@ Checked for duplication: confirmed h066, h142, and h128 intervene at three struc
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 138 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #162 — 2026-08-18
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch. Unlike Runs #160-161, `origin/main` (`6b07df4`) was NOT yet an ancestor of the branch tip — `git merge origin/main` was required and produced two real conflicts: `data/data.json` (resolved by taking `origin/main`'s version, since its `last_updated` timestamp, `2026-08-18T08:38:39`, was newer than the branch's `2026-08-17T08:35:17`) and `index.html` (resolved by regenerating via `python3 src/build_site.py --no-deploy` after the data.json resolution, then staging the regenerated file). A prior direct `git rebase origin/main` attempt hit the same spurious-conflict pattern noted in Runs #160-161 (conflict at commit 32/63) and was aborted in favor of a single merge commit, which resolved cleanly with only the two conflicts above.
+
+### Data refresh
+Post-merge `data/data.json` `last_updated` was `2026-08-18T08:38:39`, ~4 hours old and under the 6h threshold — no `data_fetcher.py` run needed this cycle.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 5 hypotheses with no dedicated experiment (down from 6, since h066 was covered by Experiment #138 last run): h009, h018, h041, h055, h153.
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again. h153's stale tracker pointer to a nonexistent script (`src/run_experiment_9_glyn122_polyq_binder.py`) is still unresolved — flagged again for a future run, not claimed as this run's finding. Reviewed the remaining 3 (h018, h041, h055) for clinical maturity and mechanistic distinctness. **h041** (WWOX-ATM DNA damage repair modulators) stood out: its own tracker rationale explicitly names two other tracker entries — somatic CAG expansion via Msh3 (h013) and PARP1/NAD+ depletion (h021/h106) — as orthogonal axes in the same DNA-damage-response biology, but neither had ever been scored directly alongside h041. h106 (PARP1/2 inhibitors) already has a dedicated primary experiment (#45); h013 (somatic CRISPR editing of Msh3) has never been a primary subject despite being referenced as a comparator in four experiments (#25, #111, #122, #131).
+
+Checked for duplication: confirmed h013, h041, and h106 intervene at three sequential points on the same damage-to-death cascade — h013 acts furthest upstream, editing Msh3 to stop the mismatch-repair-driven somatic CAG expansion that generates new DNA lesions; h041 acts mid-cascade, at the WWOX-ATM signaling node that determines how existing damage is interpreted; h106 acts furthest downstream, blocking the PARP1-driven parthanatos execution pathway that fires once damage-response signaling has already gone wrong. No overlap in mechanism or in which hypothesis was the "already-primary" one, following the same pattern used for the DNA-damage-adjacent phagoptosis triad (Experiment #138).
+
+### What was done
+- Added `src/run_experiment_139_wwox_atm_ddr_axis_triad.py` (follows the `run_experiment_138_ps_scramblase_complement_phagoptosis_triad.py` pattern) — 3 strategies scored: WWOX-ATM DNA damage-response stabilization (h041) itself, PARP1/2 inhibition (h106) as the comparator with the deepest direct HD in vivo evidence and three FDA-approved candidates, and somatic CRISPR editing of Msh3 (h013) as the comparator with the strongest human genetic causal validation (GWAS-confirmed MSH3 onset modifier) but zero published CRISPR-editing-specific efficacy data. Best strategy: PARP1/2 inhibition (64.0/100), ahead of somatic CRISPR editing of Msh3 (51.0) and WWOX-ATM damage-response stabilization (48.1) — h106 wins on direct R6/2 mouse survival/histological rescue data (PMID 33066292) plus independent human CSF biomarker confirmation (PNAS 2024) and three already-approved oral candidates, while h013 has the strongest human genetic validation of the three (a quantified, allele-dependent GWAS onset-delay effect) but no data exists yet for CRISPR editing as the specific intervention modality, and h041 is the most mechanistically novel but its single 2026 source paper identifies the WWOX-ATM pathway without resolving which pharmacological direction (WWOX inhibition, ATM inhibition, or DDR stabilization) is actually protective. Ran it to generate `data/experiment_139_wwox_atm_ddr_axis_triad_report.md` and `_results.json`
+- Wired an `EXP-139` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 139 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #139 report passes all checks; the only 3 failures (`experiment_006`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Differentiation from existing entries
+- h106 (PARP1/2 inhibition, primary subject of Experiment #45): the only strategy of the three with direct in vivo HD mouse survival data and multiple FDA-approved oral candidates, at the cost of being the least mechanistically novel — PARP1/parthanatos neuroprotection is a well-established concept already explored across stroke, Parkinson's, and ALS models, and all three approved candidates were dosed for cytotoxic oncology use rather than chronic neuroprotection
+- h013 (somatic CRISPR editing of Msh3, referenced as a comparator in Experiments #25/#111/#122/#131 but never primary): the only strategy of the three with a quantified human genetic causal effect size (GWAS onset-delay per MSH3 allele), but the only one with zero published data for its specific intervention modality — CRISPR editing, as distinct from the ASO (h112) and AAV-miRNA (h167) knockdown approaches already validating the same target
+- h041 (WWOX-ATM damage-response stabilization, uncovered): the only strategy of the three that intervenes at damage-response signaling itself rather than damage generation (h013) or lethal execution (h106), and the most mechanistically novel, but its evidence base is a single 2026 paper that identifies the pathway without resolving the correct pharmacological direction, leaving open whether inhibition or stabilization of this axis is protective
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 139 (with gaps)
+- PR #192 updated with this run's changes
