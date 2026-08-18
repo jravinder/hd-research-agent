@@ -1070,6 +1070,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to fix HD's broken mitochondria",
             "fallback_headline": "3 strategies scored. Best: Methylene Blue electron-bypass shuttling (64.7/100) — its established human safety record and direct striatal-cell HD evidence edge out direct AMPK beta-subunit activation (57.4), backed by the strongest human patient-cell data of the three, and CP2 mitohormetic Complex I inhibition (49.7), the most novel mechanism but the thinnest HD-specific evidence.",
         },
+        {
+            "id": "EXP-137",
+            "date_display": "Aug 18, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_137_mrtf_srf_actin_axis_triad_report.md",
+            "page": "",
+            "override_title": "Three ways to fix HD's broken actin cytoskeleton",
+            "fallback_title": "Three ways to fix HD's broken actin cytoskeleton",
+            "fallback_headline": "3 strategies scored. Best: ROCK1/2 inhibition (62.8/100) — its approved human safety record edges out MKL2/MRTFB-SRF transcriptional restoration (51.5), the most novel angle but with a bacterial-toxin delivery problem, and WASH/Arp2/3 endosomal actin nucleation (46.8), a clean but pharmacologically unaddressed mechanism.",
+        },
     ]
 
     cards = []
