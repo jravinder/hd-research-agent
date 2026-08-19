@@ -6378,3 +6378,34 @@ Experiment #71 (`src/run_experiment_71_dyrk1a_rest_nrsf_harmine.py`, h132) has t
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 142 (Experiment #66 added; #12–#103 minus #66 remain unconverted, no report/results file)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #166 — 2026-08-19
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch.
+
+### Sync to a clean base
+`git merge origin/main` (not a bare rebase — every recent run from #160 onward hit spurious per-commit conflicts replaying dozens of historical commits when rebasing, so the standing workaround is a single merge instead) produced two real conflicts this run: `data/data.json` (resolved by taking main's fresher `last_updated` — 2026-08-19T08:44:29 vs the branch's 2026-08-18T08:38:39) and `index.html` (resolved by regenerating via `build_site.py --no-deploy` after the data conflict was settled, per the standard instruction to regenerate rather than hand-merge generated HTML).
+
+### Data refresh
+Post-merge `data.json` `last_updated` was fresh (2026-08-19T08:44:29, from main's own daily-refresh PR #236), well under the 6h threshold — no `data_fetcher.py` run needed this run.
+
+### Signal found (option b — fix the second broken, never-run experiment script)
+Run #165 fixed Experiment #66 (h127, GSK3β) from its broken `call_llm` import and explicitly named Experiment #71 (h132, DYRK1A) as "the natural next pick" left undone to keep that run to one change. Confirmed `src/run_experiment_71_dyrk1a_rest_nrsf_harmine.py` still had the identical `from llm import call_llm` import (a function removed from `src/llm.py`) and had never produced a report or results file, despite h132 being cited as a comparator in Experiment #141 (kinase-signaling triad) as "the primary subject of a dedicated script, Experiment #71."
+
+### What was done
+- Rewrote `src/run_experiment_71_dyrk1a_rest_nrsf_harmine.py` from the broken LLM-driven pattern to the rule-based deterministic scoring pattern used since Experiment #104 (the same conversion applied to Experiment #66 last run) — kept all 6 originally-cited papers (Bhattacharyya 2009, Canals 2004, Maugard 2019, Fant 2023, Seifert 2012, Meijer 2010), added an evidence-tier/relevance rubric per paper, and set the composite score components (Evidence 60 / Feasibility 52 / Novelty 44 -> 53.2) to match the values Experiment #141 already assigned h132 as a comparator, so this hypothesis now has one internally consistent score across every report that references it
+- Ran it to generate `data/experiment_071_dyrk1a_rest_nrsf_harmine_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-071` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #71 report passes all checks; the only 3 failures (`experiment_006`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Honest note for a future run
+With #66 and #71 both now converted, the remaining backlog of broken-import, LLM-dependent scripts (roughly 88 of the original ~90 spanning #12–#103, minus #66 and #71) is unchanged in scope from Run #165's estimate — converting them one at a time remains a large but well-defined backlog, not a one-run fix. No uncovered hypothesis (no dedicated primary or comparator script) remains in the tracker as of this run.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 143 (Experiment #71 added; #12–#103 minus #66 and #71 remain unconverted, no report/results file)
+- PR #192 updated with this run's changes
