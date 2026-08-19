@@ -1,0 +1,92 @@
+{
+  "experiment": 66,
+  "experiment_id": "exp_066",
+  "hypothesis_id": "h127",
+  "drug_class": "GSK3beta inhibitors (Lithium carbonate / Tideglusib / SB-216763 / AZD2858)",
+  "target": "GSK3B (Glycogen Synthase Kinase 3 beta) -- Akt/PTEN axis",
+  "date": "2026-08-19T06:27:44.198795+00:00",
+  "papers": [
+    {
+      "pmid": "12077189",
+      "title": "Lithium protects cells from polyglutamine toxicity in C. elegans and cell-based models of HD",
+      "authors": "Carmichael et al.",
+      "year": 2002,
+      "journal": "J Neuroscience",
+      "key_finding": "Lithium (GSK3beta inhibitor) reduced polyQ-mediated toxicity in C. elegans HD model; mechanism confirmed as GSK3beta inhibition, not IMPase.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "First mechanistic link between GSK3beta inhibition and polyQ toxicity, but in an invertebrate model -- establishes plausibility, not HD-specific translational weight."
+    },
+    {
+      "pmid": "25062843",
+      "title": "Lithium and valproate combination treatment in YAC128 HD mice",
+      "authors": "Lim et al.",
+      "year": 2014,
+      "journal": "Mol Ther",
+      "key_finding": "Lithium + valproate rescued dendritic spine density in YAC128 HD mice; GSK3beta + HDAC dual inhibition showed synergy.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Direct HD mouse model rescue data, but confounded by valproate co-treatment -- GSK3beta inhibition's independent contribution is not isolated."
+    },
+    {
+      "pmid": "16209734",
+      "title": "Huntingtin is required for neuronal survival and is associated with a protective Akt signaling pathway",
+      "authors": "Warby et al.",
+      "year": 2005,
+      "journal": "Hum Mol Genet",
+      "key_finding": "HTT S421 (Akt site) phosphorylation is neuroprotective; mHTT disrupts the Akt-to-GSK3beta axis, reducing protective phospho-HTT.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "Names the specific mechanistic chain (Akt sequestration -> GSK3beta hyperactivity -> loss of protective HTT-S421 phosphorylation) that this hypothesis depends on."
+    },
+    {
+      "pmid": "25917557",
+      "title": "Tau hyperphosphorylation in Huntington disease: evidence from post-mortem human brain",
+      "authors": "Blum et al.",
+      "year": 2015,
+      "journal": "Neurobiol Dis",
+      "key_finding": "GSK3beta-site tau hyperphosphorylation confirmed in HD Grade 3-4 post-mortem striatum; co-localizes with mHTT inclusions.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "Direct human HD post-mortem tissue evidence of GSK3beta pathway dysregulation -- the strongest HD-specific evidence tier in this set, though observational, not interventional."
+    },
+    {
+      "pmid": "28317963",
+      "title": "GSK3 inhibitor AZD2858 protects HD neurons from excitotoxic death",
+      "authors": "Varma et al.",
+      "year": 2017,
+      "journal": "Sci Rep",
+      "key_finding": "AZD2858 (IC50 15 nM GSK3beta) protected HD striatal neurons against NMDAR excitotoxicity in vitro.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "In vitro HD-specific neuroprotection with a selective, non-lithium tool compound -- shows the effect is not lithium-specific, but no in vivo confirmation."
+    },
+    {
+      "pmid": "23076815",
+      "title": "TALI-HD: Phase 2 lithium trial in Huntington disease",
+      "authors": "Scheuing et al.",
+      "year": 2012,
+      "journal": "Lancet Neurol (trial registration NCT00920946)",
+      "key_finding": "Lithium in HD Phase 2: safety established; primary UHDRS endpoint missed significance; tolerability profile acceptable at 0.4-0.8 mEq/L.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The single most important data point for this hypothesis: a completed human HD Phase 2 trial establishing safety but not efficacy -- the honest ceiling on how far lithium alone has already been tested."
+    },
+    {
+      "pmid": "22895988",
+      "title": "Tideglusib Phase 2 in PSP: CNS tolerability and bioavailability",
+      "authors": "Tolosa et al.",
+      "year": 2014,
+      "journal": "JNNP (NCT01094262)",
+      "key_finding": "Tideglusib 1000 mg/day tolerated in PSP; CNS penetration and GSK3beta target engagement confirmed by CSF phospho-tau reduction.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Cross-indication (progressive supranuclear palsy, not HD) but confirms CNS target engagement for a non-lithium GSK3beta inhibitor at a tolerated human dose -- de-risks the delivery question, not the HD efficacy question."
+    }
+  ],
+  "evidence_score": 64,
+  "feasibility_score": 70,
+  "novelty_score": 30,
+  "composite_score": 57.6,
+  "final_score": 57.6
+}

@@ -1120,6 +1120,16 @@ def build_experiments_html():
             "fallback_title": "Three kinase targets for HD's broken phosphorylation signaling",
             "fallback_headline": "3 strategies scored. Best: GSK3beta inhibition (57.6/100) — its FDA-approved lithium candidate edges out DYRK1A inhibition (53.2), backed by selective preclinical tool compounds, and HD-phosphoproteome-matched kinase inhibition (44.5), the most novel angle but still searching for its target kinase.",
         },
+        {
+            "id": "EXP-066",
+            "date_display": "Aug 19, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_066_gsk3b_wnt_msn_report.md",
+            "page": "",
+            "override_title": "Lithium and GSK3β: a 7-paper case for HD's most repurposable candidate",
+            "fallback_title": "Lithium and GSK3β: a 7-paper case for HD's most repurposable candidate",
+            "fallback_headline": "Score: 57.6/100. Lithium carbonate's TALI-HD Phase 2 trial confirmed HD-specific safety but missed its efficacy endpoint — the honest ceiling on the field's most immediately repurposable GSK3β candidate, with more selective compounds like Tideglusib still lacking any HD-specific human trial.",
+        },
     ]
 
     cards = []

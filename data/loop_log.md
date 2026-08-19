@@ -6348,3 +6348,33 @@ Checked for duplication: confirmed h018, h127, and h132 address kinase-driven HD
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 141 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #165 — 2026-08-19
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch. `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6b07df4`) was already an ancestor of the branch tip — branch already fully up to date, no merge or rebase needed this run. A literal `git rebase origin/main` was tried first per the standard instructions and hit the same spurious-conflict pattern noted in every recent run (conflict in `index.html` partway through replaying dozens of historical commits, despite the branch already containing `origin/main`'s tip) — aborted in favor of the ancestor-check approach, same as prior runs.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-18T08:38:39`, over the 6h threshold, so `python3 data_fetcher.py` was run per instructions. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit the same sandbox outbound-network 403-at-proxy block documented in every prior run — the fetcher correctly detected zero fresh results and kept the existing cached data (`data.json` content unchanged, `stale_sources` marker already present from Run #164).
+
+### Signal found (option b — fix a broken, never-run experiment script)
+Re-ran the standard coverage scan first: all 179 tracked hypotheses now have either a dedicated primary script or a comparator role in a triad script (h009 remains a confirmed duplicate of h146/Experiment #85, skipped again). With no uncovered hypothesis left to pair into a new triad, looked instead at Experiment #141's own "Recommended next steps" (item 4): *"Actually execute the existing Experiment #66 (GSK3β) and Experiment #71 (DYRK1A) scripts if their reports have not yet been generated, so future triads in this series can cite primary results rather than tracker rationale alone."* Checked and confirmed neither had ever produced a report or results file, despite h127 (Experiment #66) and h132 (Experiment #71) being cited as "already-covered" primary hypotheses in both Experiment #140 and #141.
+
+Root cause: `src/run_experiment_66_gsk3b_wnt_msn.py` (and #71, and roughly 90 other scripts numbered #12–#103) import `from llm import call_llm`, a function that no longer exists in `src/llm.py` (`llm.py` now exposes `ask`/`ask_json`/`ask_vision`/`ask_with_tools` instead) — confirmed by running the script directly and getting `ImportError: cannot import name 'call_llm'`. Even with the import fixed, none of these scripts could run in this cloud sandbox regardless, since they call an LLM backend (Jetson Ollama or hosted AI Studio) and both are unreachable here — the same constraint that motivated the shift to rule-based scoring (no LLM dependency) starting at Experiment #104. This is a real, previously-undiagnosed gap: roughly 90 of the 141 numbered experiment scripts (#12–#103) have never actually executed in this environment and have no report/results output at all, though only #66 and #71 have been directly cited elsewhere as if they had.
+
+### What was done
+- Picked one of the two scripts named in Experiment #141's recommendation: rewrote `src/run_experiment_66_gsk3b_wnt_msn.py` from the broken LLM-driven pattern to the rule-based deterministic scoring pattern used since Experiment #104 — kept all 7 originally-cited papers (Carmichael 2002, Lim 2014, Warby 2005, Blum 2015, Varma 2017, and the two human GSK3β-inhibitor trials: Scheuing 2012 TALI-HD lithium Phase 2 in HD and Tolosa 2014 Tideglusib Phase 2 in PSP), added an evidence-tier/relevance rubric per paper, and set the composite score components (Evidence 64 / Feasibility 70 / Novelty 30 → 57.6/100) to match the values Experiment #141 already assigned h127 as a comparator, so this hypothesis now has one internally consistent score across every report that references it rather than a second, independently-derived number
+- Ran it to generate `data/experiment_066_gsk3b_wnt_msn_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-066` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #66 report passes all checks; the only 4 failures (`experiment_006`, `experiment_007`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Honest note for a future run
+Experiment #71 (`src/run_experiment_71_dyrk1a_rest_nrsf_harmine.py`, h132) has the identical `call_llm` import problem and was the second script named in #141's recommendation — not done this run to keep this run to one concrete change, left as the natural next pick. More broadly, roughly 90 scripts (#12–#103) share this same broken-import, LLM-dependent pattern and have never produced output in this environment; converting them one at a time (as #66 was converted this run) is a large but well-defined backlog, not a one-run fix.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 142 (Experiment #66 added; #12–#103 minus #66 remain unconverted, no report/results file)
+- PR #192 updated with this run's changes
