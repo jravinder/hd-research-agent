@@ -6315,3 +6315,36 @@ Checked for duplication: confirmed h051, h055, and h138 address the same converg
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments: 140 (with gaps)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #164 — 2026-08-19
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch. `git merge origin/main` reported "Already up to date" — `origin/main` was already an ancestor of the branch tip, consistent with Runs #160-161 and #163's findings. A literal `git rebase origin/main` was tried first per the standard instructions and hit the same spurious-conflict pattern noted in every recent run (conflict in `index.html` partway through replaying dozens of historical commits, despite the branch already containing `origin/main`'s tip) — aborted in favor of the merge approach, same as prior runs.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-18T08:38:39`, over the 6h threshold, so `python3 data_fetcher.py` was run per instructions. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit the same sandbox outbound-network 403-at-proxy block documented in every prior run — the fetcher correctly detected zero fresh results and kept the existing cached papers/trials/HDBuzz data rather than overwriting it, adding a `stale_sources` marker to `data.json` for provenance. No new papers were available to scan for signals this run as a result.
+
+### Signal found (option b — new experiment script)
+Re-ran the standard coverage scan: every tracked hypothesis ID (179 total, h001–h182 with gaps at h006–h008) against every `src/run_experiment_*.py` file and `data/experiment_*_report.md` file for an `hNNN` reference. Found 2 hypotheses with no dedicated experiment: h009, h018 (h055 was covered by Experiment #140 last run).
+
+h009 remains a confirmed duplicate tracker entry of h146 (Anle138b, already covered by Experiment #85) — skipped again, consistent with every prior run's finding. **h018** (HD-specific kinase inhibitors / MXRA8 pathway modulators) was the only genuinely new candidate: its tracker rationale cites the first phosphoproteomic analysis of HD patient-derived neurons (PMID 42231151), which flags MXRA8 as a novel differentially-phosphorylated node without yet naming which kinase phosphorylates it. Searched the tracker for kinase-modulation hypotheses with dedicated primary scripts to use as comparators and found two: h127 (GSK3β inhibitors — Akt/PTEN axis, primary subject of Experiment #66) and h132 (DYRK1A inhibitors — REST/NRSF transcriptional axis, primary subject of Experiment #71). Neither had ever been scored directly alongside h018 despite all three targeting aberrant kinase signaling in HD striatal neurons.
+
+Checked for duplication: confirmed h018, h127, and h132 address kinase-driven HD pathology from three structurally independent angles — h127 blocks one specific named hyperactive kinase (GSK3β) downstream of Akt sequestration/PTEN hyperactivation; h132 blocks a second specific named hyperactive kinase (DYRK1A) downstream of importin-β nuclear-shuttling disruption; h018 is not yet a single-kinase strategy at all — it is an unbiased phosphoproteome-matched approach one causal step upstream of naming any specific kinase, with the potential to either validate one of the two named-kinase hypotheses or surface a genuinely distinct target. Unlike prior triads scoring three roughly-comparable strategies, this one deliberately scores a discovery-stage strategy against two already-actionable ones, and the report calls this out explicitly rather than pretending h018 is drug-ready.
+
+### What was done
+- Added `src/run_experiment_141_kinase_signaling_triad.py` (follows the `run_experiment_140_cortistatin_neuroinflam_mito_triad.py` pattern) — 3 strategies scored: HD-phosphoproteome-matched kinase inhibition (h018) itself, GSK3β inhibition (h127) as the comparator with an FDA-approved candidate (lithium carbonate) and decades of human dosing safety data, and DYRK1A inhibition (h132) as the comparator with the tightest target selectivity (Leucettine-L41, IC50 8 nM) but no human HD trial history of any of its four candidate compounds. Best strategy: GSK3β inhibition (57.6/100), ahead of DYRK1A inhibition (53.2) and HD-phosphoproteome-matched kinase inhibition (44.5) — h127 wins on lithium's existing FDA approval and human safety record despite two decades of prior study reducing its novelty, h132 has a clearer downstream transcriptional mechanism (REST/NRSF → BDNF/TrkB silencing) and more selective tool compounds but no clinical history, and h018 is the most novel of the three — the only strategy built on an unbiased screen of actual HD patient neurons — but trails both because it has not yet identified which kinase to target, a full research phase behind its two comparators. Ran it to generate `data/experiment_141_kinase_signaling_triad_report.md` and `_results.json`
+- Wired an `EXP-141` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added, 141 experiment scripts total)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #141 report passes all checks; the only 4 failures (`experiment_006`, `experiment_007`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Differentiation from existing entries
+- h127 (GSK3β inhibitors, primary subject of Experiment #66): the strategy with the most immediate repurposing runway via lithium carbonate (FDA-approved, decades of human dosing safety data), but the least mechanistically novel of the three — GSK3β has been studied in HD and other neurodegenerative diseases for over two decades — and its most tractable candidate (lithium) has the narrowest target selectivity of any compound across all three strategies
+- h132 (DYRK1A inhibitors, primary subject of Experiment #71): the strategy with the most selective preclinical tool compound (Leucettine-L41, IC50 8 nM) and a direct human postmortem tissue finding (2.1-fold DYRK1A elevation in HD caudate, GSE3790), but none of its four candidate compounds has reached a human HD trial or has any FDA-approved indication
+- h018 (HD-phosphoproteome-matched kinase inhibition, uncovered): the only strategy built on an unbiased phosphoproteomic screen of actual HD patient-derived neurons rather than a single hypothesis-driven target, and the most mechanistically novel, but it has not yet identified a target kinase or any inhibitor compound — a kinase-substrate mapping or inhibitor-panel screen against MXRA8 is the prerequisite before it can be scored on the same footing as h127 or h132
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments: 141 (with gaps)
+- PR #192 updated with this run's changes

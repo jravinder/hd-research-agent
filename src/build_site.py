@@ -1110,6 +1110,16 @@ def build_experiments_html():
             "fallback_title": "Three ways to break HD's inflammation-mitochondria loop",
             "fallback_headline": "3 strategies scored. Best: NLRP3 inflammasome inhibition (64.7/100) — its broad cross-disease neuroprotective precedent narrowly edges out mitochondria-targeted antioxidants (63.2), backed by direct R6/2 mouse survival data, and cortistatin dual-axis modulation (48.3), the only strategy addressing both convergent drivers at once but with no oral delivery path yet.",
         },
+        {
+            "id": "EXP-141",
+            "date_display": "Aug 19, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_141_kinase_signaling_triad_report.md",
+            "page": "",
+            "override_title": "Three kinase targets for HD's broken phosphorylation signaling",
+            "fallback_title": "Three kinase targets for HD's broken phosphorylation signaling",
+            "fallback_headline": "3 strategies scored. Best: GSK3beta inhibition (57.6/100) — its FDA-approved lithium candidate edges out DYRK1A inhibition (53.2), backed by selective preclinical tool compounds, and HD-phosphoproteome-matched kinase inhibition (44.5), the most novel angle but still searching for its target kinase.",
+        },
     ]
 
     cards = []
