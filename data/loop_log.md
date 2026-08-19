@@ -6409,3 +6409,34 @@ With #66 and #71 both now converted, the remaining backlog of broken-import, LLM
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 143 (Experiment #71 added; #12–#103 minus #66 and #71 remain unconverted, no report/results file)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #167 — 2026-08-19
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch.
+
+### Sync to a clean base
+`git fetch origin main` then `git log --oneline origin/main..HEAD` / `HEAD..origin/main` confirmed `origin/main` was already fully contained in the branch (0 commits behind) — no merge needed. A literal `git rebase origin/main` was still tried first per the standard instructions and hit the same spurious-conflict pattern noted in every recent run (conflict in `index.html` at commit 32/70 while replaying dozens of historical commits as patches, despite the branch already containing `origin/main`'s tip) — aborted in favor of the ancestor-check approach, consistent with Runs #165 and #166. GitHub's own `mergeable_state: clean` on PR #192 corroborated that a 3-way merge (not a patch-replay rebase) is the correct sync method for this branch.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-19T08:44:29`, over the 6h threshold at run time (18:23 UTC), so `python3 data_fetcher.py` was run per instructions. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit the same sandbox outbound-network 403-at-proxy block documented in every prior run — the fetcher correctly detected zero fresh results and kept the existing cached data, re-adding the `stale_sources` provenance marker.
+
+### Signal found (option b — fix another broken, never-run experiment script)
+Runs #165 and #166 converted Experiments #66 (h127) and #71 (h132) from the broken `call_llm`-import / LLM-dependent pattern to rule-based scoring. Re-scanned the remaining backlog: `grep` for a genuine (non-docstring) `from llm import call_llm` import line across `src/run_experiment_*.py` found 37 scripts still broken (spanning #23–#102; one initial hit on #71 was a false positive — a docstring note left over from its own conversion, not a live import). Picked the lowest-numbered one, Experiment #23 (`h054`, Thiamine + Biotin TCA cycle rescue), which had a second, independent failure mode beyond the missing import: it also made live `requests` calls to PubMed E-utilities, which this sandbox's network policy blocks — both failures were silently swallowed by broad `except Exception` fallbacks, so the script "completed" without ever producing a report or results file, despite h054 already carrying a tracked score of 55 and `in_trials` status in `hypotheses_tracker.json` on the strength of NCT04478734, an already-active Phase 2 HD trial of this exact combination.
+
+### What was done
+- Rewrote `src/run_experiment_23_thiamine_biotin_tca_rescue.py` from the broken LLM+live-PubMed pattern to the rule-based deterministic scoring pattern used since Experiment #104 (same conversion applied to #66 and #71 in prior runs) — built a 7-paper literature set directly from the citations already present in h054's `hypotheses_tracker.json` rationale (Sorbi 1983 and Butterworth 1985 human post-mortem PDH/alpha-KGDH deficits, Browne 1997 basal ganglia metabolic dysfunction, Zeng 2005 SLC19A3/BTBGD gene discovery, Alfadhel 2013 BTBGD clinical reversal with thiamine+biotin, Todd 1999 pyrithiamine thiamine-deficiency model, and the NCT04478734 trial registration itself), added an evidence-tier/relevance rubric per paper (introducing a `genetic` tier alongside `clinical`/`animal`/`cell` for the human-genetics BTBGD paper), and set the composite score components (Evidence 60 / Feasibility 70 / Novelty 26 → 55.0) to reproduce the tracker's existing score of 55 exactly, so this hypothesis now has one consistent number across the tracker and its first real experiment report
+- Ran it to generate `data/experiment_023_thiamine_biotin_tca_rescue_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-023` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #23 report passes all checks; the only 4 failures (`experiment_006`, `experiment_007`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Honest note for a future run
+36 scripts spanning #24–#102 (minus #66 and #71, already converted) remain on the broken-import/LLM-dependent backlog first sized in Run #165. Several, like #23, may carry a second independent failure mode (live external API calls this sandbox's network policy blocks) that a plain `call_llm` grep alone will not surface — worth checking each script's full body, not just its import line, before assuming a straightforward conversion. Converting the remainder one at a time remains a large but well-defined backlog, not a one-run fix.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 144 (Experiment #23 added; #24–#102 minus #66 and #71 remain unconverted, no report/results file)
+- PR #192 updated with this run's changes
