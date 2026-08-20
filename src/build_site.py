@@ -1150,6 +1150,16 @@ def build_experiments_html():
             "fallback_title": "Thiamine and biotin: the vitamin trial already recruiting for HD",
             "fallback_headline": "Score: 55.0/100. A rare-disease cure — BTBGD's HD-like striatal degeneration reversed by high-dose thiamine + biotin — motivates an already-active Phase 2 HD trial (NCT04478734), the cheapest and safest candidate in the tracker even though it targets a downstream metabolic bottleneck, not mHTT itself.",
         },
+        {
+            "id": "EXP-024",
+            "date_display": "Aug 20, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_024_allele_selective_mhtt_lowering_report.md",
+            "page": "",
+            "override_title": "WVE-003: the ASO that spares wildtype HTT",
+            "fallback_title": "WVE-003: the ASO that spares wildtype HTT",
+            "fallback_headline": "Score: 74.0/100. WVE-003's FOCUS-HD trial shows dose-dependent mHTT lowering with wildtype HTT preserved — a direct answer to the safety signal that halted tominersen's high-dose arms — though its evidence so far is company disclosures, not a peer-reviewed publication.",
+        },
     ]
 
     cards = []
