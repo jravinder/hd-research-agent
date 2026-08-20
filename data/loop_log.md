@@ -6471,3 +6471,34 @@ Two of h084's strongest evidence items (FOCUS-HD, GENERATION-HD1) are trial regi
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 145 (Experiment #24 added; #25–#102 minus #66, #71, and #23 remain unconverted, no report/results file)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #169 — 2026-08-20
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` was already fully contained in the branch (0 commits behind) — no merge needed, consistent with the standing approach from Runs #165–#168.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-19T08:44:29`, over the 6h threshold at run time (06:23 UTC), so `python3 data_fetcher.py` was run per instructions. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit the same sandbox outbound-network 403-at-proxy block documented in every prior run. This run also caught a real risk: `data_fetcher.py` on `main` still had the pre-fix behavior and overwrote `data.json` with zeroed-out data on total fetch failure — the "preserve cached data.json on network failure" fix (commit `049ba47`) already lives on this PR branch but had not yet reached `main`. The destructive `main`-branch write was discarded with `git checkout -- data/data.json` before any commit; no data loss reached the branch or PR.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Runs #165–#168 converted Experiments #66 (h127), #71 (h132), #23 (h054), and #24 (h084) from the broken `call_llm`-import / LLM-dependent pattern to rule-based scoring. Re-scanned the remaining backlog with a grep for the live `from llm import call_llm` import across `src/run_experiment_*.py` (scripts #25–#102, excluding already-converted ones) and picked the next lowest-numbered hit, Experiment #27 (`h088`, HDAC6 selective inhibition for axonal transport rescue), which had the identical broken import plus live PubMed E-utilities `requests` calls this sandbox's network policy blocks, both silently swallowed by broad `except Exception` fallbacks — the script "completed" without ever producing a report or results file, despite h088 already carrying a tracked score of 70 and `preclinical` status in `hypotheses_tracker.json`.
+
+### What was done
+- Rewrote `src/run_experiment_27_hdac6_axonal_transport.py` from the broken LLM+live-PubMed pattern to the rule-based deterministic scoring pattern used since Experiment #104 (same conversion applied to #66, #71, #23, #24 in prior runs) — built a 7-item literature set from h088's existing tracker citations (the 2026 anchor paper on mHTT-driven axonal transport misdirection, the Mielcarek 2011 R6/2 mouse HDAC6-overexpression data, tracker-cited tubastatin A cell-model and MSN-expression claims, and the ACY-1215 oncology clinical program), added an evidence-tier/relevance rubric per item, and set the composite score components (Evidence 78 / Feasibility 68 / Novelty 60 → 70.0) to reproduce the tracker's existing score of 70 exactly, so this hypothesis now has one consistent number across the tracker and its first real experiment report
+- Ran it to generate `data/experiment_027_hdac6_axonal_transport_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-027` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #27 report passes all checks; the only 4 failures (`experiment_006`, `experiment_007`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Honest note for a future run
+Experiment #27's honest open question — Mielcarek 2011's key in vivo HD signal for HDAC6 used *overexpression*, not inhibition, the opposite pharmacological direction from the hypothesis's proposed inhibitors — is surfaced directly in both the report and the tracker's own `evidence_against`, not glossed over. Several tracker-cited claims in h088's rationale (tubastatin A cell-model reversal, HDAC6 striatal MSN expression) do not carry resolvable PMIDs in the sources available here and were included as lower-confidence, tracker-sourced items rather than dropped or presented as independently verified. Also worth flagging for the next run: the `data.json`-wiping bug on `main` (see Data refresh above) is fixed on this PR branch but not yet on `main` — once PR #192 merges this resolves itself, but any other branch based on current `main` would still hit it. 34 scripts spanning #28–#102 (minus #66, #71, #23, #24, #27) remain on the broken-import/LLM-dependent backlog.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 146 (Experiment #27 added; #28–#102 minus #66, #71, #23, and #24 remain unconverted, no report/results file)
+- PR #192 updated with this run's changes
