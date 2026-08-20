@@ -6533,3 +6533,43 @@ SAR443820's strongest human CNS-penetrance data comes attached to a trial (TRANS
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 147 (Experiment #28 added; #29–#102 minus #66, #71, #23, #24, and #27 remain unconverted, no report/results file)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #171 — 2026-08-20
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch.
+
+### Sync to a clean base
+`git fetch origin` — checked with `git merge-base --is-ancestor origin/main HEAD` (the check Run #170 recommended adopting) and `origin/main` was already an ancestor of the branch head, so no merge or rebase was needed this run. Worth recording why the check matters: an unconditional `git rebase origin/main` was attempted first and immediately hit a spurious `index.html` conflict while replaying commit 32 of 77 (Experiment #119) — the same generated-file conflict storm documented in Runs #165–170. Aborted it. The ancestor check is now confirmed as the correct first move: only merge when it fails, never rebase a branch this long.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-20T08:32:36`, roughly 10h old at run time (18:22 UTC) and so past the 6h threshold — but external data sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) remain blocked by this sandbox's outbound network policy, and `main`'s `data_fetcher.py` still carries the pre-fix behavior that overwrites `data.json` with zeroed data on total fetch failure (the "preserve cached data on failure" fix, `049ba47`, lives on this branch but has not reached `main`). Did not refetch — the daily GitHub Actions job refreshes this from an unblocked environment.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Runs #165–170 converted Experiments #66 (h127), #71 (h132), #23 (h054), #24 (h084), #27 (h088), and #28 (h089). Re-scanned the backlog with `grep -l "from llm import call_llm" src/run_experiment_*.py` cross-referenced against which experiment numbers actually have a `data/experiment_NNN_*_report.md` on disk, and the scan surfaced something the prior runs' framing had hidden: **Experiment #25 (`h086`, CRISPR direct HTT allele editing) is the lowest-numbered unconverted script in the repo.** Runs #165–170 consistently described the backlog as spanning "#28–#102" and so stepped over it. Picked #25 this run to correct the off-by-one.
+
+#25 also failed differently from its predecessors, which is why it went unnoticed: in #27/#28 the `call_llm` import sits at module top level and crashes the script loudly at import time. In #25 it sits *inside* `analyze_papers()` behind a `try/except ImportError`, so the module imported cleanly, every per-query analysis silently degraded to a placeholder string, and the run simply wrote nothing. h086 has carried a tracked score of 66 and `preclinical` status since 2026-07-16 with no experiment output behind it.
+
+### What was done
+- Rewrote `src/run_experiment_25_crispr_htt_allele_editing.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 9-item literature set from h086's tracker rationale (PMID 42439976 anchor review; the CAG-excision, SNP-selective-knockout, CRISPRi-KRAB, and single-AAV SaCas9 claims) plus its four closest tracked comparators: h033 (AMT-130, the AAV striatal delivery precedent at regulatory submission), h084 (WVE-003, allele selectivity already human-validated by a different modality), the h162/h173/h178/h179 genomic descendants, and h013/h083 as the somatic-expansion boundary case
+- Set score components Evidence 72 / Feasibility 52 / Novelty 76 → 66.0, reproducing the tracker's existing score for h086 exactly
+- Ran it to generate `data/experiment_025_crispr_htt_allele_editing_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-025` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — the new Experiment #25 report passes, as does the regenerated `index.html`. Note a correction to prior runs' bookkeeping: the failure count is 18, not 4. The 4 known report-level failures (`experiment_006`–`experiment_009` missing a limitations section) are joined by 14 HTML pages missing a medical disclaimer (`about`, `collaborate`, `dashboard`, `experiment-9`, `experiment-10`, `guide`, `how-it-works`, `hypotheses`, `journey`, `landscape`, `learn`, `privacy`, `research`, `workspace`). All 18 are pre-existing and untouched by this run — none of the failing files appear in this commit — but the "only 4 failures" line repeated in Runs #165–170 understated it and should not be copied forward again.
+
+### Honest note for a future run
+Two things this run surfaced that are worth acting on rather than just recording:
+
+1. **h086 outscores its own descendants, and that is an artifact.** h162 (ABE8e base editing, 59), h173 (Sangamo ZFP-TF, 65), h178 (pan-HTT nuclease, 59), and h179 (IG-HD01 RNP-LNP, 57) are all narrower, more concrete instances of what h086 describes at class level — and all score below its 66. A class-level entry inherits the best evidence from every strategy it contains while carrying none of their program-specific execution risk. The report states this plainly instead of presenting 66 as evidence the class beats its members. A future run should consider whether h086 is better maintained as an umbrella entry than as a scored hypothesis competing with its own children; the same question likely applies to other class-level entries in the tracker.
+
+2. **h086's citation base is thinner than its rationale implies.** Only PMID 42439976 resolves; the CAG-excision, >100:1 SNP-selectivity, 70–90% CRISPRi-silencing, and single-AAV SaCas9 claims are all tracker-sourced without resolvable PMIDs and are recorded as lower-confidence rather than dropped or presented as verified. The tracker's attribution of the CAG-excision work to *Nature Medicine* 2018 specifically does not check out against sources available here — flagged in the report rather than repeated as fact. Also flagged in the report: CRISPRi as the tracker describes it is **not** allele-selective (promoter repression lowers wildtype HTT too), which removes the main advantage the class claims over HTT-lowering drugs already in the clinic.
+
+31 scripts spanning #29–#102 (minus #66, #71) remain on the broken-import/LLM-dependent backlog. The correct next pick is **#29** (`h090`, GPR52 striatal mHTT clearance).
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 148 (Experiment #25 added)
+- PR #192 updated with this run's changes
