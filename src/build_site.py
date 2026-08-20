@@ -1180,6 +1180,16 @@ def build_experiments_html():
             "fallback_title": "RIPK1 inhibition: blocking HD's inflammatory cell-death switch",
             "fallback_headline": "Score: 71.0/100. Genetic RIPK3 knockout is causally neuroprotective in HD mice and phospho-MLKL is confirmed in HD patient brain, but SAR443820 — the RIPK1 inhibitor with the strongest human CNS-penetrance data — was stopped for futility in its ALS trial, leaving efficacy unproven.",
         },
+        {
+            "id": "EXP-025",
+            "date_display": "Aug 20, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_025_crispr_htt_allele_editing_report.md",
+            "page": "",
+            "override_title": "CRISPR on the HTT gene itself: one-and-done, or one-and-permanent?",
+            "fallback_title": "CRISPR on the HTT gene itself: one-and-done, or one-and-permanent?",
+            "fallback_headline": "Score: 66.0/100. Editing the gene HD is unambiguously caused by is the most ambitious mechanism in the tracker, but no AAV-CRISPR construct has reached Phase 1 for HD — the delivery route is borrowed from AMT-130 and the allele-selectivity concept from WVE-003, leaving Cas9 immunogenicity and permanent off-target edits unaddressed.",
+        },
     ]
 
     cards = []
