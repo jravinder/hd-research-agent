@@ -1170,6 +1170,16 @@ def build_experiments_html():
             "fallback_title": "HDAC6 inhibition: rerouting HD's broken axonal traffic",
             "fallback_headline": "Score: 70.0/100. A 2026 paper showing mHTT misdirects axonal transport motivates HDAC6-selective inhibitors already de-risked in oncology trials — but the field's strongest in vivo HD signal used HDAC6 overexpression, not inhibition, leaving the hypothesis's core direction unresolved.",
         },
+        {
+            "id": "EXP-028",
+            "date_display": "Aug 20, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_028_ripk1_necroptosis_report.md",
+            "page": "",
+            "override_title": "RIPK1 inhibition: blocking HD's inflammatory cell-death switch",
+            "fallback_title": "RIPK1 inhibition: blocking HD's inflammatory cell-death switch",
+            "fallback_headline": "Score: 71.0/100. Genetic RIPK3 knockout is causally neuroprotective in HD mice and phospho-MLKL is confirmed in HD patient brain, but SAR443820 — the RIPK1 inhibitor with the strongest human CNS-penetrance data — was stopped for futility in its ALS trial, leaving efficacy unproven.",
+        },
     ]
 
     cards = []

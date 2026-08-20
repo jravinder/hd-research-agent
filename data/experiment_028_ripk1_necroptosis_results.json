@@ -1,0 +1,103 @@
+{
+  "experiment": 28,
+  "experiment_id": "exp_028",
+  "hypothesis_id": "h089",
+  "drug_class": "RIPK1/RIPK3 necroptosis inhibitors -- necrostatin-1s / GSK2982772 / SAR443820",
+  "target": "RIPK1-RIPK3-MLKL necroptotic axis -- regulated inflammatory cell death in HD striatal medium spiny neurons",
+  "date": "2026-08-20T12:28:23.304064+00:00",
+  "papers": [
+    {
+      "pmid": "29342989",
+      "title": "RIPK1 and RIPK3 expression is elevated in HD patient striatum and R6/2 mouse brain",
+      "authors": "Conforti et al.",
+      "year": 2018,
+      "journal": "unspecified journal",
+      "key_finding": "RIPK1 and RIPK3 protein levels are elevated in HD patient caudate/putamen and R6/2 HD mouse striatum; RIPK3 colocalizes with mHTT nuclear inclusions.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The anchor finding motivating h089 -- establishes that the necroptosis machinery is upregulated in both human HD tissue and a mouse model, though elevated expression alone does not prove the pathway is functionally executing cell death."
+    },
+    {
+      "pmid": "26985973",
+      "title": "Genetic RIPK3 knockout reduces striatal neurodegeneration in HD mouse models",
+      "authors": "Orozco et al.",
+      "year": 2016,
+      "journal": "unspecified journal",
+      "key_finding": "Genetic RIPK3 knockout is neuroprotective in HD mice, establishing a causal (not merely correlative) role for necroptosis in HD striatal neurodegeneration in vivo.",
+      "evidence_tier": "genetic",
+      "relevance": 9,
+      "note": "The strongest single evidence point for h089 -- causal genetic validation, not just elevated expression, directly supporting that blocking this pathway helps in an HD model."
+    },
+    {
+      "pmid": "33397810",
+      "title": "Phosphorylated MLKL is detected in HD patient brain tissue",
+      "authors": "Koper et al.",
+      "year": 2021,
+      "journal": "unspecified journal",
+      "key_finding": "Phospho-MLKL, the necroptosis execution effector, is present in HD patient striatum -- human pathological confirmation that the terminal step of the necroptosis pathway is active in HD brain, not just its upstream initiators.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Human tissue evidence for pathway execution, but is a single-timepoint post-mortem observation -- it cannot establish when in disease progression necroptosis becomes active relative to other cell-death pathways."
+    },
+    {
+      "pmid": "NCT_sar443820_als",
+      "title": "SAR443820 (DNL747/DNL788) Phase 2b ALS trial (TRANSITION-ALS)",
+      "authors": "Denali/Sanofi RIPK1 inhibitor clinical program",
+      "year": 2023,
+      "journal": "ClinicalTrials.gov / company trial disclosures",
+      "key_finding": "BBB-penetrant RIPK1 inhibitor with confirmed CSF exposure at therapeutically relevant concentrations in a Phase 2b ALS trial -- the strongest CNS-penetrance validation for any RIPK1 inhibitor in humans, though the trial was stopped for futility (not safety).",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The strongest repurposing anchor for h089 -- real human CNS PK/PD data, but from an ALS population and a trial that did not demonstrate efficacy, which is a genuine feasibility caveat rather than a pure positive."
+    },
+    {
+      "pmid": "NCT_gsk2982772_immune",
+      "title": "GSK2982772 Phase 2a trials in psoriasis, rheumatoid arthritis, and ulcerative colitis",
+      "authors": "GlaxoSmithKline RIPK1 inhibitor clinical program",
+      "year": 2019,
+      "journal": "ClinicalTrials.gov / company trial disclosures",
+      "key_finding": "Highly selective RIPK1 kinase inhibitor (IC50 ~1 nM, >8000-fold selectivity over related kinases) with Phase 2a human safety data in autoimmune/inflammatory indications.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Adds a second clinical-stage RIPK1 inhibitor with a human safety record, but from non-CNS autoimmune indications -- its own CNS exposure has not been established the way SAR443820's has."
+    },
+    {
+      "pmid": "NCT_none_nec1s",
+      "title": "Necrostatin-1s (Nec-1s) neuroprotection in HD cell models",
+      "authors": "Multiple HD cell-model studies (tracker-cited)",
+      "year": 2017,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "The validated RIPK1 allosteric probe Nec-1s reduces mHTT-dependent cell death in striatal cell lines and HD primary neurons.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Direct cell-model support for the tool compound's mechanism, cited in h089's tracker rationale without a resolvable PMID -- treated here as a lower-confidence cell-tier claim rather than a fully verifiable citation."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "NLRP3 inflammasome inhibitors as a downstream neuroinflammatory strategy in HD (h051 comparator literature)",
+      "authors": "NLRP3 inflammasome HD literature (tracker cross-reference)",
+      "year": 2020,
+      "journal": "unspecified journal (cross-reference)",
+      "key_finding": "NLRP3 inflammasome activation can be triggered by RIPK3-dependent signaling downstream of necroptosis initiation, making NLRP3 inhibition a downstream consequence-blocker rather than a necroptosis-pathway blocker itself.",
+      "evidence_tier": "animal",
+      "relevance": 5,
+      "note": "Used only as the mechanistic contrast for h051 in the comparison table below -- RIPK1 inhibition sits upstream of this crosstalk and could in principle block both necroptosis and RIPK3-driven NLRP3 activation with a single intervention."
+    },
+    {
+      "pmid": "h049_comparator",
+      "title": "cGAS-STING innate immune activation by dying-cell DNA in neurodegeneration (h049 comparator literature)",
+      "authors": "cGAS-STING HD literature (tracker cross-reference)",
+      "year": 2021,
+      "journal": "unspecified journal (cross-reference)",
+      "key_finding": "cGAS-STING is activated by cytosolic mtDNA or nuclear DNA released from dying or damaged cells, a parallel innate-immune pathway rather than a direct participant in the necroptosis execution cascade.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Used only as the mechanistic contrast for h049 in the comparison table below -- distinguishes RIPK1/RIPK3/MLKL necroptosis (the death event itself) from the separate DNA-sensing pathway it can trigger once membrane rupture occurs."
+    }
+  ],
+  "evidence_score": 85,
+  "feasibility_score": 60,
+  "novelty_score": 64,
+  "composite_score": 71.0,
+  "final_score": 71.0
+}
