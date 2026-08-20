@@ -1160,6 +1160,16 @@ def build_experiments_html():
             "fallback_title": "WVE-003: the ASO that spares wildtype HTT",
             "fallback_headline": "Score: 74.0/100. WVE-003's FOCUS-HD trial shows dose-dependent mHTT lowering with wildtype HTT preserved — a direct answer to the safety signal that halted tominersen's high-dose arms — though its evidence so far is company disclosures, not a peer-reviewed publication.",
         },
+        {
+            "id": "EXP-027",
+            "date_display": "Aug 20, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_027_hdac6_axonal_transport_report.md",
+            "page": "",
+            "override_title": "HDAC6 inhibition: rerouting HD's broken axonal traffic",
+            "fallback_title": "HDAC6 inhibition: rerouting HD's broken axonal traffic",
+            "fallback_headline": "Score: 70.0/100. A 2026 paper showing mHTT misdirects axonal transport motivates HDAC6-selective inhibitors already de-risked in oncology trials — but the field's strongest in vivo HD signal used HDAC6 overexpression, not inhibition, leaving the hypothesis's core direction unresolved.",
+        },
     ]
 
     cards = []

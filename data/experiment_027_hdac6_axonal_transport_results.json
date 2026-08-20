@@ -1,0 +1,92 @@
+{
+  "experiment": 27,
+  "experiment_id": "exp_027",
+  "hypothesis_id": "h088",
+  "drug_class": "HDAC6 selective inhibitors -- tubastatin A / ACY-1215 ricolinostat / SW-100 / citarinostat",
+  "target": "HDAC6 cytoplasmic class IIb deacetylase -- alpha-tubulin acetylation restoration, aggresome-mediated mHTT protein quality control, axonal transport rescue",
+  "date": "2026-08-20T06:25:56.857698+00:00",
+  "papers": [
+    {
+      "pmid": "42181265",
+      "title": "Huntingtin polyglutamine expansions misdirect axonal transport by perturbing motor and adaptor recruitment",
+      "authors": "Anchor paper (2026)",
+      "year": 2026,
+      "journal": "unspecified 2026 journal",
+      "key_finding": "mHTT polyQ (45Q, 65Q, 81Q) misdirects BDNF endosomes, mitochondria, and lysosomes in stem-cell-derived HD neurons in a repeat-length-dependent manner.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The direct signal motivating h088 -- establishes the transport defect HDAC6 inhibition aims to correct, but is itself silent on HDAC6 or tubulin acetylation specifically."
+    },
+    {
+      "pmid": "21909112",
+      "title": "HDAC6 overexpression alleviates the severity of the phenotype in an animal model of Huntington's disease",
+      "authors": "Mielcarek, Landles, Weiss, et al.",
+      "year": 2011,
+      "journal": "unspecified journal",
+      "key_finding": "HDAC6 overexpression reduced mHTT aggregate burden and improved rotarod performance in R6/2 HD mice.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "The key in vivo HD signal for HDAC6 -- but it used overexpression, not inhibition, of HDAC6, which cuts against a naive 'HDAC6 inhibition is protective' reading and is flagged directly in the tracker's evidence_against."
+    },
+    {
+      "pmid": "NCT_none_tubastatin",
+      "title": "Tubastatin A restores alpha-tubulin acetylation and reduces mHTT inclusion bodies in HD striatal cell models",
+      "authors": "Multiple HD cell-model studies (tracker-cited)",
+      "year": 2016,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Tubastatin A treatment increases acetylated alpha-tubulin and reduces mHTT inclusion body burden in HD striatal cell lines.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Direct cell-model support for the tool compound's core mechanism, cited in h088's tracker rationale without a resolvable PMID -- treated here as a lower-confidence cell-tier claim rather than a fully verifiable citation."
+    },
+    {
+      "pmid": "NCT_ricolinostat_oncology",
+      "title": "ACY-1215 (ricolinostat) Phase 1/2 clinical program in multiple myeloma",
+      "authors": "Vorinostat-class HDAC6 inhibitor oncology trials",
+      "year": 2016,
+      "journal": "ClinicalTrials.gov / oncology trial registrations",
+      "key_finding": "Established oral bioavailability, manageable toxicity, and confirmed systemic and CNS exposure for the first HDAC6-selective inhibitor to reach clinical trials, in an oncology (not HD) population.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The strongest repurposing anchor for h088 -- de-risked human PK/safety data, but from cancer patients, not HD patients, and CNS exposure in an intact blood-brain barrier is not the same population as demonstrated oncology exposure."
+    },
+    {
+      "pmid": "NCT_msn_expression",
+      "title": "HDAC6 expression pattern in striatal medium spiny neurons",
+      "authors": "HD neuroanatomy / expression literature (tracker-cited)",
+      "year": 2015,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "HDAC6 is highly expressed in striatal medium spiny neurons, the cell population most vulnerable to degeneration in HD.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Supports on-target tissue relevance but is a general expression-pattern claim, not itself evidence that inhibition changes HD-relevant outcomes."
+    },
+    {
+      "pmid": "h064_comparator",
+      "title": "Pan- and class-selective nuclear HDAC1/2/3 inhibitors in HD models (h064 comparator literature)",
+      "authors": "Nuclear HDAC inhibitor HD literature (tracker cross-reference)",
+      "year": 2018,
+      "journal": "unspecified journal (cross-reference)",
+      "key_finding": "Nuclear HDAC1/2/3 inhibition drives CDKN1A/p21-linked MSN neuroprotection via a transcriptional mechanism distinct from HDAC6's cytoplasmic tubulin/aggresome axis, but with broader hematological and transcriptional side-effect risk from pan-HDAC inhibition.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Used only as the mechanistic contrast for h064 in the comparison table below, not as direct evidence for h088 itself."
+    },
+    {
+      "pmid": "h015_comparator",
+      "title": "Direct kinesin/dynein motor-adaptor modulation as an axonal transport rescue strategy (h015 comparator literature)",
+      "authors": "Motor-adaptor modulator HD literature (tracker cross-reference)",
+      "year": 2019,
+      "journal": "unspecified journal (cross-reference)",
+      "key_finding": "Direct pharmacological modulation of motor-adaptor complexes is an alternative route to restoring axonal transport that does not depend on tubulin post-translational modification.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Used only as the mechanistic contrast for h015 in the comparison table below -- PMID 42181265 itself notes mHTT also disrupts motor-adaptor binding directly, a failure mode tubulin acetylation alone may not fully address."
+    }
+  ],
+  "evidence_score": 78,
+  "feasibility_score": 68,
+  "novelty_score": 60,
+  "composite_score": 70.0,
+  "final_score": 70.0
+}
