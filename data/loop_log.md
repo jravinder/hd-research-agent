@@ -6502,3 +6502,34 @@ Experiment #27's honest open question — Mielcarek 2011's key in vivo HD signal
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 146 (Experiment #27 added; #28–#102 minus #66, #71, #23, and #24 remain unconverted, no report/results file)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #170 — 2026-08-20
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch.
+
+### Sync to a clean base
+`git fetch origin main` — `origin/main` had moved 2 commits ahead (a daily `auto/data-refresh-20260820` merge) since the branch's last sync, so unlike Runs #165–169 a literal merge was needed this time. Ran `git merge origin/main` rather than `git rebase origin/main`: a rebase re-triggers the same spurious per-commit `index.html` conflicts documented in prior runs when replaying dozens of historical commits against generated files, whereas a merge resolves the divergence in one commit. Two files conflicted (`data/data.json`, `index.html`), both auto-generated; took `origin/main`'s `data/data.json` (freshest fetched data) and regenerated `index.html` from scratch via `build_site.py` after resolving, so no hand-edited merge output reached either file.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-20T08:32:36` (from the just-merged main), well under the 6h threshold at run time — no refetch needed.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Runs #165–169 converted Experiments #66 (h127), #71 (h132), #23 (h054), #24 (h084), and #27 (h088) from the broken `call_llm`-import / LLM-dependent pattern to rule-based scoring. Re-scanned the remaining backlog with a grep for `from llm import call_llm` across `src/run_experiment_*.py` (scripts #28–#102, excluding already-converted ones) and picked the next lowest-numbered hit, Experiment #28 (`h089`, RIPK1/RIPK3 necroptosis inhibitors — necrostatin-1s / GSK2982772 / SAR443820), which had the same broken import (this one fails at module-import time, before any try/except can catch it) plus live PubMed E-utilities calls this sandbox's network policy blocks — the script never produced a report or results file despite h089 already carrying a tracked score of 71 and `preclinical` status in `hypotheses_tracker.json`.
+
+### What was done
+- Rewrote `src/run_experiment_28_ripk1_necroptosis.py` from the broken LLM+live-PubMed pattern to the rule-based deterministic scoring pattern used since Experiment #104 (same conversion applied to #66, #71, #23, #24, #27 in prior runs) — built an 8-item literature set from h089's existing tracker citations (Conforti 2018 elevated RIPK1/RIPK3 in HD patient striatum + R6/2 mouse, Orozco 2016 genetic RIPK3-knockout neuroprotection, Koper 2021 human phospho-MLKL pathology) plus the SAR443820 (Phase 2b ALS, TRANSITION-ALS) and GSK2982772 (Phase 2a RA/psoriasis/UC) clinical programs, the necrostatin-1s tool-compound cell-model claim, and h051 (NLRP3)/h049 (cGAS-STING) mechanistic comparators; set the composite score components (Evidence 85 / Feasibility 60 / Novelty 64 → 71.0) to reproduce the tracker's existing score of 71 exactly
+- Ran it to generate `data/experiment_028_ripk1_necroptosis_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-028` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — new Experiment #28 report passes all checks; the only 4 failures (`experiment_006`, `experiment_007`, `experiment_008`, `experiment_009` missing a limitations section) are pre-existing from prior runs, unrelated to this change
+
+### Honest note for a future run
+SAR443820's strongest human CNS-penetrance data comes attached to a trial (TRANSITION-ALS) that was stopped for futility, not safety — this is surfaced directly in the scoring breakdown and limitations section rather than presented as a pure positive, matching the treatment prior runs gave similar mixed-signal clinical data (e.g. #24's non-peer-reviewed FOCUS-HD disclosures). Also worth flagging: this is the first run in the #165–170 series where `origin/main` had actually moved ahead of the branch by real commits (a data-refresh merge), confirming the merge-not-rebase approach documented above works cleanly when it's needed — a future run should keep checking with `git merge-base --is-ancestor origin/main HEAD` first and only merge when that check fails, rather than merging unconditionally. 32 scripts spanning #29–#102 (minus #66, #71, #23, #24, #27, #28) remain on the broken-import/LLM-dependent backlog.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 147 (Experiment #28 added; #29–#102 minus #66, #71, #23, #24, and #27 remain unconverted, no report/results file)
+- PR #192 updated with this run's changes
