@@ -1200,6 +1200,16 @@ def build_experiments_html():
             "fallback_title": "GPR52: a striatum-only receptor for a striatum-only disease",
             "fallback_headline": "Score: 67.0/100. A CHDI screen independently ranks the orphan GPCR GPR52 as a top hit for clearing mHTT, and its striatal enrichment is over 100-fold — but every result so far is a cell-model readout, with no in vivo HD behavioral rescue data published for any of its three agonist tool compounds.",
         },
+        {
+            "id": "EXP-030",
+            "date_display": "Aug 21, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_030_sigma2_receptor_report.md",
+            "page": "",
+            "override_title": "Sigma-2 receptor antagonism: a synergy play, not a solo act",
+            "fallback_title": "Sigma-2 receptor antagonism: a synergy play, not a solo act",
+            "fallback_headline": "Score: 62.0/100. FA10 protects HD primary neurons from mHTT toxicity and synergizes with pridopidine at sub-maximal doses, with CT1812 already validating CNS-penetrant sigma-2 antagonism in a Phase 2 Alzheimer trial — but every HD-specific result so far is a cell-model readout with no in vivo rescue data.",
+        },
     ]
 
     cards = []
