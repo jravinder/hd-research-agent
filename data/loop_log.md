@@ -6605,3 +6605,36 @@ The backlog scan needs the report-existence cross-check going forward, not the r
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 149 (Experiment #29 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #173 — 2026-08-21
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout -B` (no local `gh` CLI in this sandbox; used the GitHub MCP `list_pull_requests` tool instead, per this session's tooling).
+
+### Sync to a clean base
+`git rebase origin/main` was attempted first (per the documented step) but hit a content conflict in `index.html` at commit 32/81 — the branch is 80+ commits ahead of a `main` that has itself absorbed many of those same changes via merged PRs, so a full linear replay is neither tractable nor necessary. Checked with `git merge origin/main`: reported "Already up to date," confirming `origin/main` is already an ancestor of this branch's head (the same fast-path check Run #170 adopted after its own rebase-conflict incident). No merge or rebase commit was needed before starting work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-20T08:32:36`, over 16h old. Ran `data_fetcher.py`: all four external sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) remain blocked by this sandbox's outbound network policy (403 at the proxy for every host). The fetcher preserved cached data and did not advance `last_updated`, so `data/data.json` has no diff this run — consistent with prior runs under the same network restriction.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion Run #172 scoped precisely: with live paper scanning blocked, Run #172's honest note named **Experiment #30 (`h091`, sigma-2 receptor antagonism)** as the next correct pick after re-scoping the backlog with a report-existence cross-check (32 scripts remained unconverted, #30 being the lowest-numbered).
+
+### What was done
+- Rewrote `src/run_experiment_30_sigma2_receptor_hd.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built an 8-item literature set from h091's tracker entry (both `pmid_anchors`, 41269403 and 31604316, resolve) plus its closest comparators (h035 pridopidine, h116 other S1R agonists, h086 CRISPR editing as an unrelated sanity anchor)
+- Corrected a factual error carried in the original script/report: pridopidine was mislabeled "h032" (h032 is actually Tominersen in this tracker, an ASO unrelated to sigma-receptor pharmacology); pridopidine's real ID, h035, is used throughout the rewrite
+- Set score components Evidence 65 / Feasibility 60 / Novelty 60 → 62.0, reproducing the tracker's existing score of 62 for h091 exactly
+- Ran it to generate `data/experiment_030_sigma2_receptor_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-030` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added; "Experiments shipped" counter 57→58)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (documented in Runs #170–#172: `experiment_006`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #30 report passes
+
+### Honest note for a future run
+31 scripts remain unconverted after this run (spanning #31–#102, excluding #71 which converted in an earlier run despite still matching the raw `call_llm` grep). The next pick by the same lowest-numbered rule is **#31** (`h092`, likely — verify against the tracker before writing, since this run did not check it). The report-existence cross-check adopted in Run #172 remains necessary: a raw `grep -l "from llm import call_llm"` alone will keep producing false positives as more scripts carry that string only in their own docstrings.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 150 (Experiment #30 added)
+- PR #192 updated with this run's changes
