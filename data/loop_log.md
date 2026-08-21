@@ -6573,3 +6573,35 @@ Two things this run surfaced that are worth acting on rather than just recording
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 148 (Experiment #25 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #172 — 2026-08-21
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open from prior runs. Did not open a second PR. Checked out the branch.
+
+### Sync to a clean base
+Checked with `git merge-base --is-ancestor origin/main HEAD` (the check adopted in Run #170 after the rebase-conflict-storm incident) — `origin/main` was already an ancestor of the branch head, so no merge was needed at either the start or immediately before the push.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-20T08:32:36`, roughly 16h old at run time (00:22 UTC) and past the 6h threshold. Ran `data_fetcher.py`: all four external sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) remain blocked by this sandbox's outbound network policy (403 at the proxy for every host). The fetcher correctly preserved cached data instead of zeroing it out and recorded a `stale_sources: ["papers", "trials", "hdbuzz"]` marker — confirming the fix Run #171 flagged as present on this branch but not yet on `main` is working as intended. No new papers were available to scan for signal 3a/3c this run as a direct result.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+With live paper scanning blocked, continued the established backlog conversion (Runs #165–#171 converted Experiments #66, #71, #23, #24, #27, #28, #25). Re-ran `grep -l "from llm import call_llm" src/run_experiment_*.py` and cross-referenced hits against which experiment numbers actually have a `data/experiment_NNN_*_report.md` on disk — this is a necessary correction, not just a repeat of the same scan: the grep now also matches converted scripts' own docstrings (e.g. `run_experiment_71_...py`, converted in an earlier run, documents its old broken import in prose and so still matches the raw grep). Experiment #29 (`h090`, GPR52 agonism) is the lowest-numbered script that both matches the grep and has no report file — confirming it as the correct next pick as identified at the end of Run #171.
+
+### What was done
+- Rewrote `src/run_experiment_29_gpr52_striatal_mhtt.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built an 8-item literature set from h090's tracker entry, which is unusual among the backlog in that all three of its `pmid_anchors` (22246326, 27477534, 31604316) resolve, rather than being tracker-sourced claims without PMIDs — plus its five closest tracked comparators (h089 RIPK1/RIPK3, h020 SPN excitability modulators, h045 PDE10A inhibitors, h004 Rapamycin, h022 PROTACs)
+- Set score components Evidence 75 / Feasibility 60 / Novelty 64 → 67.0, reproducing the tracker's existing score of 67 for h090 exactly
+- Ran it to generate `data/experiment_029_gpr52_striatal_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-029` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change: `experiment_006`–`experiment_009` missing a limitations section (4), plus 14 HTML pages missing a medical disclaimer, both documented in Run #171 and untouched by this commit; the new Experiment #29 report passes
+
+### Honest note for a future run
+The backlog scan needs the report-existence cross-check going forward, not the raw grep alone — the grep-only method that correctly scoped runs prior to #171 will start producing false positives as more scripts get converted, since each converted script's docstring narrates its own former `call_llm` import. With that correction applied, 32 scripts remain unconverted (spanning #30–#102, excluding #71 which is already converted despite still matching the raw grep). The next pick is **#30** (`h091`, sigma-2 receptor modulators).
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 149 (Experiment #29 added)
+- PR #192 updated with this run's changes
