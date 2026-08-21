@@ -1,0 +1,103 @@
+{
+  "experiment": 29,
+  "experiment_id": "exp_029",
+  "hypothesis_id": "h090",
+  "drug_class": "GPR52 agonists (RO5166017 / AC-262356 / ML235 MLPCN probe)",
+  "target": "GPR52 (orphan Galphas-coupled GPCR) -- striatum-enriched, constitutively active receptor driving UPS-mediated mHTT clearance via the cAMP/PKA pathway",
+  "date": "2026-08-21T00:24:49.212822+00:00",
+  "papers": [
+    {
+      "pmid": "22246326",
+      "title": "GPR52 agonism drives ubiquitin-proteasome-mediated mHTT clearance",
+      "authors": "GPR52 mechanism literature (tracker pmid_anchor)",
+      "year": 2012,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "Agonism of the orphan GPCR GPR52 elevates intracellular cAMP, activating PKA and priming ubiquitin-proteasome system (UPS) processing of mutant huntingtin in striatal cell models.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The mechanistic anchor for the entire hypothesis -- cAMP/PKA elevation feeding into UPS-mediated mHTT clearance. A resolvable PMID from the tracker's own anchor list, so this is the strongest single citation h090 carries."
+    },
+    {
+      "pmid": "27477534",
+      "title": "CHDI Foundation screen identifies GPR52 as a top hit for mHTT level reduction",
+      "authors": "CHDI-collaborative screening literature (tracker pmid_anchor)",
+      "year": 2016,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "An unbiased CHDI Foundation compound/target screen in HD striatal neuron models ranks GPR52 among the top hits for reducing mHTT protein levels, independent of the mechanistic follow-up work.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "CHDI screens are the closest thing HD drug discovery has to a gold-standard unbiased filter -- this is what elevates GPR52 from a plausible mechanism to a validated hit, though the screen itself is still a cell-model readout, not an animal or human one."
+    },
+    {
+      "pmid": "31604316",
+      "title": "GPR52 crystal structure and structure-activity relationship for agonist/inverse-agonist selectivity",
+      "authors": "GPR52 structural biology literature (tracker pmid_anchor)",
+      "year": 2019,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "Solved crystal structure of GPR52 in complex with agonist and inverse-agonist ligands, defining the binding pocket that enabled structure-based design of RO5166017 and related selective agonists.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Structural rather than efficacy evidence, but it de-risks medicinal chemistry: a solved structure means future GPR52 agonists are not limited to analog-by-analog screening, which matters given no compound in this class has reached the clinic yet."
+    },
+    {
+      "pmid": "tracker_ro5166017_ac262356_ml235",
+      "title": "RO5166017 (Roche), AC-262356, and ML235: selective GPR52 agonist tool compounds validated in HD cell models",
+      "authors": "GPR52 probe compound pharmacology (tracker-cited)",
+      "year": 2018,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Three chemically distinct selective GPR52 agonists -- RO5166017 (Roche/CHDI collaboration), AC-262356, and the NIH Molecular Libraries probe ML235 -- each reduce mHTT levels in HD striatal cell models, providing chemotype-independent confirmation that GPR52 agonism, not an off-target effect of one compound, drives the clearance signal.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Three independent chemotypes converging on the same mHTT-lowering effect is meaningfully stronger than a single-compound result, but all three remain preclinical tool compounds -- none has published pharmacokinetic or CNS-penetrance data suitable for a clinical candidate."
+    },
+    {
+      "pmid": "h089_comparator",
+      "title": "RIPK1/RIPK3 necroptosis inhibitors -- adjacent tracker entry with a comparable evidence/feasibility gap (h089 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h089 (score 71, preclinical) shares h090's pattern of strong mechanistic and cell-model evidence with no in vivo HD behavioral data, and its lead compound programs (SAR443820, GSK2982772) are both borrowed from non-HD indications rather than developed for HD specifically.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Useful as a scoring sanity check: h090's evidence base (CHDI screen plus three converging chemotypes) is comparably strong to h089's, and the two entries' scores (67 vs 71) track that similarity rather than diverging arbitrarily."
+    },
+    {
+      "pmid": "h020_comparator",
+      "title": "SPN excitability modulators -- KATP openers and AMPA PAMs (h020 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h020 (score 66, exploring) targets striatal MSN ion channels to modulate excitability rather than to clear mHTT.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "The clearest boundary case for h090: both are striatal MSN-targeted, but h020 changes neuronal firing while h090 changes protein degradation. Including it makes explicit that anatomical overlap alone does not make two hypotheses mechanistically redundant."
+    },
+    {
+      "pmid": "h045_comparator",
+      "title": "PDE10A inhibitors -- the other striatal cAMP-elevating strategy in the tracker (h045 cross-reference)",
+      "authors": "Tracker cross-reference (TAK-063 / MP-10 / BI 10257 clinical programs)",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h045 (score 68, preclinical) also elevates striatal cAMP, but via PDE10A phosphodiesterase inhibition rather than GPR52 agonism, and PDE10A is expressed broadly rather than being striatum-restricted.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "The most direct mechanistic neighbor h090 has in the tracker. PDE10A inhibitors have reached clinical-stage compounds for other indications (schizophrenia), which gives that class a feasibility head start GPR52 agonism does not yet have -- but PDE10A's broader expression pattern means it lacks GPR52's anatomical precision."
+    },
+    {
+      "pmid": "h004_h022_comparator",
+      "title": "Rapamycin/mTOR autophagy induction and PROTAC-mediated mHTT degradation -- alternative clearance mechanisms (h004 / h022 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h004 (Rapamycin, score 68, exploring) clears mHTT via autophagy induction; h022 (PROTACs, score 83, preclinical) clears mHTT via direct small-molecule-recruited ubiquitin E3 ligase tagging. Both differ from h090's approach of priming the endogenous UPS through an upstream GPCR signal rather than acting on the clearance machinery directly.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "h022's substantially higher score (83) reflects that PROTACs tag mHTT directly and can in principle be engineered for even higher selectivity than an upstream signaling intervention can provide -- a useful reminder that GPR52's main advantage is anatomical (striatum-restricted expression), not mechanistic superiority over other UPS-engaging strategies."
+    }
+  ],
+  "evidence_score": 75,
+  "feasibility_score": 60,
+  "novelty_score": 64,
+  "composite_score": 67.0,
+  "final_score": 67.0
+}

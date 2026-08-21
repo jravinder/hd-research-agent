@@ -1190,6 +1190,16 @@ def build_experiments_html():
             "fallback_title": "CRISPR on the HTT gene itself: one-and-done, or one-and-permanent?",
             "fallback_headline": "Score: 66.0/100. Editing the gene HD is unambiguously caused by is the most ambitious mechanism in the tracker, but no AAV-CRISPR construct has reached Phase 1 for HD — the delivery route is borrowed from AMT-130 and the allele-selectivity concept from WVE-003, leaving Cas9 immunogenicity and permanent off-target edits unaddressed.",
         },
+        {
+            "id": "EXP-029",
+            "date_display": "Aug 21, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_029_gpr52_striatal_report.md",
+            "page": "",
+            "override_title": "GPR52: a striatum-only receptor for a striatum-only disease",
+            "fallback_title": "GPR52: a striatum-only receptor for a striatum-only disease",
+            "fallback_headline": "Score: 67.0/100. A CHDI screen independently ranks the orphan GPCR GPR52 as a top hit for clearing mHTT, and its striatal enrichment is over 100-fold — but every result so far is a cell-model readout, with no in vivo HD behavioral rescue data published for any of its three agonist tool compounds.",
+        },
     ]
 
     cards = []
