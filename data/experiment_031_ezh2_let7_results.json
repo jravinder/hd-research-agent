@@ -1,0 +1,81 @@
+{
+  "experiment": 31,
+  "experiment_id": "exp_031",
+  "hypothesis_id": "h092",
+  "drug_class": "EZH2 / PRC2 inhibitors (tazemetostat / GSK126 / EPZ005687 / CPI-1205)",
+  "target": "EZH2 (Enhancer of Zeste Homolog 2) -- catalytic H3K27 methyltransferase of Polycomb Repressive Complex 2 (PRC2) -- EZH2-Let-7 axis disrupted by mHTT, driving H3K27me3-mediated silencing of neurogenic and astroglial gene programs",
+  "date": "2026-08-21T12:25:31.333335+00:00",
+  "papers": [
+    {
+      "pmid": "42463580",
+      "title": "Mutant huntingtin disrupts neurogenic and astroglial programs via the EZH2-Let-7 axis",
+      "authors": "HD epigenetics literature (tracker pmid_anchor, July 2026)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "mHTT impairs Let-7 microRNA-mediated repression of EZH2, producing EZH2 hyperactivity, aberrant H3K27me3 accumulation at neurogenic/astroglial gene promoters, and silencing of neuroprotective transcriptional programs in HD striatum.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The sole mechanistic anchor for the entire hypothesis and the only PMID the tracker's h092 entry carries -- a single-paper evidence base, which the tracker's own evidence_against list already flags as needing independent replication."
+    },
+    {
+      "pmid": "tracker_tazemetostat_approval",
+      "title": "Tazemetostat (EPZ-6438, Tazverik): FDA-approved EZH2 inhibitor (2020, epithelioid sarcoma / follicular lymphoma)",
+      "authors": "EZH2 inhibitor clinical development literature (tracker-cited)",
+      "year": 2020,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Tazemetostat is an FDA-approved, orally dosed EZH2 inhibitor with an established human safety and pharmacokinetic profile, though approved for EZH2-mutant cancers rather than any neurodegenerative indication.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The single most important feasibility datapoint h092 has: chronic EZH2 inhibition is tolerated and dosable in humans, de-risking the drug class itself, separate from whether the HD-specific EZH2-Let-7 signal holds up."
+    },
+    {
+      "pmid": "tracker_gsk126_neural",
+      "title": "GSK126 / EPZ005687 EZH2 inhibitors restore neurogenic programs in PRC2-dysregulated neural models",
+      "authors": "EZH2 preclinical neural pharmacology (tracker-cited)",
+      "year": 2024,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Brain-penetrant research-tool EZH2 inhibitors GSK126 and EPZ005687 de-repress neurogenic and astroglial gene programs in models of PRC2 dysregulation outside the HD-specific literature, offering cross-model precedent for the mechanism.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Not HD-specific -- these are cross-disease preclinical probes rather than direct HD data, but they support that EZH2 inhibition can de-repress the gene classes h092's rationale identifies as silenced in HD striatum."
+    },
+    {
+      "pmid": "h064_comparator",
+      "title": "HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat) -- class I/II deacetylases (h064 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h064 (score 72, exploring) targets class I/II histone deacetylases -- a chemically and mechanistically distinct enzyme family from the H3K27 methyltransferase PRC2/EZH2 targets, despite both being broadly described as 'epigenetic' HD strategies.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "The tracker's own h092 rationale names h064 explicitly as a mechanistically distinct entry: HDAC inhibitors restore histone acetylation broadly, while h092 erases an excess repressive methylation mark at specific neurogenic/astroglial loci."
+    },
+    {
+      "pmid": "h070_comparator",
+      "title": "CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30) -- H3K27ac writers (h070 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h070 (score 72, exploring) activates CBP/CREBBP to write the activating mark H3K27ac at target promoters -- the closest mechanistic neighbor to h092 in the tracker, since both act on histone H3 lysine 27, but from opposite directions (writing acetylation vs. erasing methylation).",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "h092 and h070 are potentially complementary rather than redundant: erasing H3K27me3 (h092) and writing H3K27ac (h070) at the same residue could in principle be combined, a possibility the tracker's h092 rationale raises but does not test."
+    },
+    {
+      "pmid": "h078_comparator",
+      "title": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) -- REST/CoREST de-repression (h078 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h078 (score 65, exploring) inhibits the H3K4me2 demethylase LSD1/KDM1A to de-repress REST-silenced neuronal genes -- a different histone mark (H3K4 vs. H3K27) and a different repressive complex (REST/CoREST vs. PRC2) from h092's target.",
+      "evidence_tier": "cell",
+      "relevance": 3,
+      "note": "Useful boundary check: three tracker entries (h064, h070, h078) already occupy adjacent chromatin-modifying mechanism space, and the tracker's own h092 rationale takes care to distinguish EZH2/H3K27me3 from all three rather than claim novelty in the abstract."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 64,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}

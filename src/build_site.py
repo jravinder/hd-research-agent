@@ -1210,6 +1210,16 @@ def build_experiments_html():
             "fallback_title": "Sigma-2 receptor antagonism: a synergy play, not a solo act",
             "fallback_headline": "Score: 62.0/100. FA10 protects HD primary neurons from mHTT toxicity and synergizes with pridopidine at sub-maximal doses, with CT1812 already validating CNS-penetrant sigma-2 antagonism in a Phase 2 Alzheimer trial — but every HD-specific result so far is a cell-model readout with no in vivo rescue data.",
         },
+        {
+            "id": "EXP-031",
+            "date_display": "Aug 21, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_031_ezh2_let7_report.md",
+            "page": "",
+            "override_title": "EZH2/PRC2 inhibition: an FDA-approved drug for an unapproved axis",
+            "fallback_title": "EZH2/PRC2 inhibition: an FDA-approved drug for an unapproved axis",
+            "fallback_headline": "Score: 63.0/100. Mutant huntingtin disrupts the EZH2-Let-7 axis, silencing neurogenic and astroglial programs, and tazemetostat is already FDA-approved as an EZH2 inhibitor — but the entire HD-specific mechanism traces to a single 2026 paper with no in vivo rescue data yet.",
+        },
     ]
 
     cards = []
