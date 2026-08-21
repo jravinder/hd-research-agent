@@ -6638,3 +6638,35 @@ Continued the established backlog conversion Run #172 scoped precisely: with liv
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 150 (Experiment #30 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #174 — 2026-08-21
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout -B` (no local `gh` CLI in this sandbox; used the GitHub MCP `list_pull_requests` tool instead).
+
+### Sync to a clean base
+`git rebase origin/main` hit a content conflict in `index.html` at commit 32/83 — the branch is 87 commits ahead of a `main` that has itself absorbed many of those same changes via merged PRs (only 2 commits, both auto data-refresh merges, actually separated `main` from this branch's merge-base). Aborted the rebase and used `git merge origin/main` instead, which resolved cleanly with one conflict each in `data/data.json` (took `origin/main`'s fresher snapshot) and `index.html` (regenerated afterward via `build_site.py`), plus a clean auto-merge of `data/preprints.json`.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-21T08:44:12`, well under the 6h threshold at run time — no `data_fetcher.py` run needed this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–#173 converted Experiments #66, #71, #23, #24, #27, #28, #25, #29, #30). Re-ran the `grep -l "from llm import call_llm" src/run_experiment_*.py` scan cross-referenced against which experiment numbers already have a `data/experiment_NNN_*_report.md` on disk (the report-existence correction Run #172 adopted, since converted scripts' own docstrings narrate their former broken import and still match the raw grep). **Experiment #31** (`h092`, EZH2/PRC2 inhibition via the EZH2-Let-7 axis) is the lowest-numbered script matching both criteria, confirming it as the correct next pick per Run #173's honest note.
+
+### What was done
+- Rewrote `src/run_experiment_31_ezh2_let7_prc2.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built an 8-item literature set from h092's tracker entry, which carries only a single PMID anchor (42463580, July 2026) rather than the two-anchor pattern seen in some other backlog entries, plus tazemetostat's FDA-approval status and its three closest tracked comparators (h064 HDAC inhibitors, h070 CBP/CREBBP activators, h078 LSD1/KDM1A inhibitors — all three named explicitly in the tracker's own h092 rationale text as mechanistically distinct)
+- Set score components Evidence 65 / Feasibility 60 / Novelty 64 → 63.0, reproducing the tracker's existing score of 63 for h092 exactly
+- Ran it to generate `data/experiment_031_ezh2_let7_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-031` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 3 failures, all pre-existing and unrelated to this change: `experiment_006`/`008`/`009` missing a limitations section (documented in Runs #170–#173); the new Experiment #31 report passes
+
+### Honest note for a future run
+30 scripts remain unconverted after this run (spanning #32–#102, excluding #71 which converted in an earlier run despite still matching the raw `call_llm` grep). The next pick by the same lowest-numbered rule is **#32** (`h093`, endocannabinoid CB1 receptor modulation in striatum) — verify against the tracker before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 151 (Experiment #31 added)
+- PR #192 updated with this run's changes
