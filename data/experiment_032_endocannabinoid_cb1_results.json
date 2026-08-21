@@ -1,0 +1,92 @@
+{
+  "experiment": 32,
+  "experiment_id": "exp_032",
+  "hypothesis_id": "h093",
+  "drug_class": "Cannabinoid receptor agonists (nabilone / CBD / URB597 / JZL184)",
+  "target": "CB1 receptor (CNR1) / CB2 receptor (CNR2) / endocannabinoid system (AEA, 2-AG) / FAAH / MAGL -- CB1 is the most enriched GPCR in HD-vulnerable striatal medium spiny neurons and is depleted proportionally to disease severity",
+  "date": "2026-08-21T18:24:35.409867+00:00",
+  "papers": [
+    {
+      "pmid": "18650507",
+      "title": "Nabilone for the treatment of involuntary movements in Huntington's disease (Phase 2 trial)",
+      "authors": "HD cannabinoid clinical literature (tracker pmid_anchor)",
+      "year": 2009,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "Small (N=37), open-label Phase 2 trial of nabilone, a synthetic CB1/CB2 agonist already FDA-approved for chemotherapy-induced nausea, showed reduced involuntary movements (anti-chorea signal) in HD patients.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The strongest single datapoint for this hypothesis -- direct human HD trial data -- but the tracker's own evidence_against list flags it as small and open-label, not placebo-controlled."
+    },
+    {
+      "pmid": "42446188",
+      "title": "Expert consensus on chorea pharmacotherapy in Huntington's disease (2026)",
+      "authors": "HD chorea pharmacotherapy consensus literature (tracker-cited, July 2026)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "A 2026 expert consensus explicitly names cannabinoid-class drugs as an underutilised option for HD motor symptom management alongside established chorea therapies.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Corroborating clinical-opinion evidence rather than trial data, but recent (2026) and specific to HD chorea management."
+    },
+    {
+      "pmid": "cb1_pet_biomarker",
+      "title": "CB1 receptor density decline as an HD progression biomarker (PET imaging cohort studies)",
+      "authors": "CB1 PET imaging literature (tracker-cited, Glass et al., Suzuki et al.)",
+      "year": 2020,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "CB1 receptor density in striatum and cortex declines early in HD, detectable by PET years before motor symptom onset, and tracks disease severity -- both a biomarker and a therapeutic-window constraint.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Establishes CB1 depletion as progressive and early, which cuts both ways: strong biomarker evidence for target engagement, but also the basis of the hypothesis's central feasibility risk (target loss over time)."
+    },
+    {
+      "pmid": "cbd_r62_neuroprotection",
+      "title": "CBD neuroprotection in the R6/2 HD mouse model (Sagredo et al.)",
+      "authors": "CBD preclinical HD literature (tracker-cited)",
+      "year": 2011,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "CBD (Epidiolex, FDA-approved for epilepsy), a low-psychoactivity multi-target cannabinoid, showed neuroprotective effects in the R6/2 transgenic HD mouse model.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "In vivo HD-specific preclinical evidence for the lowest-psychoactivity-risk compound in the class, though the tracker's evidence_against list notes a later HD trial (NCT01502046, Sativex) showed mixed results on primary endpoints."
+    },
+    {
+      "pmid": "h050_comparator",
+      "title": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261) (h050 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h050 (score 69, exploring) targets adenosine A2A receptors, which -- like CB1 -- are a GPCR enriched on striatal medium spiny neurons, but on the indirect-pathway MSN population and coupled to a different downstream cascade (Golf/cAMP vs. CB1's Gi/o).",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "The tracker's closest mechanistic neighbor to h093: both are striatal-MSN GPCR strategies, but target physiologically distinct MSN subpopulations and signalling cascades rather than overlapping mechanisms."
+    },
+    {
+      "pmid": "h111_comparator",
+      "title": "Anti-TREM2 microglial agonist antibodies (AL002c / 4D9 / AMO-01) (h111 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h111 (score 63, exploring) agonizes TREM2 on microglia to promote a neuroprotective phenotype -- a parallel anti-neuroinflammatory route to h093's CB2-mediated microglial arm, but via a distinct receptor and antibody rather than small-molecule modality.",
+      "evidence_tier": "cell",
+      "relevance": 3,
+      "note": "Useful boundary check: CB2 agonism and TREM2 agonism both aim at neuroprotective microglial reprogramming in HD, but h093's rationale treats CB2 as a secondary arm behind its primary CB1-neuronal mechanism, unlike h111's microglia-first design."
+    },
+    {
+      "pmid": "h035_comparator",
+      "title": "Pridopidine (ACR16, Huntexil) -- dopamine stabilizer / sigma-1 receptor agonist (h035 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h035 (score 73, known_tested) is the tracker's most clinically advanced HD motor-symptom compound, acting via dopaminergic stabilization and sigma-1 receptor agonism -- mechanistically unrelated to the endocannabinoid system.",
+      "evidence_tier": "clinical",
+      "relevance": 2,
+      "note": "Included as a sanity anchor rather than a mechanistic neighbor: h093's motor-symptom ambitions should be read against the tracker's most advanced motor-symptom compound, not compared as if the two shared a pathway."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 60,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

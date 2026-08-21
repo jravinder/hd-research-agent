@@ -1220,6 +1220,16 @@ def build_experiments_html():
             "fallback_title": "EZH2/PRC2 inhibition: an FDA-approved drug for an unapproved axis",
             "fallback_headline": "Score: 63.0/100. Mutant huntingtin disrupts the EZH2-Let-7 axis, silencing neurogenic and astroglial programs, and tazemetostat is already FDA-approved as an EZH2 inhibitor — but the entire HD-specific mechanism traces to a single 2026 paper with no in vivo rescue data yet.",
         },
+        {
+            "id": "EXP-032",
+            "date_display": "Aug 21, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_032_endocannabinoid_cb1_report.md",
+            "page": "",
+            "override_title": "The endocannabinoid system: a target that shrinks as HD progresses",
+            "fallback_title": "The endocannabinoid system: a target that shrinks as HD progresses",
+            "fallback_headline": "Score: 62.0/100. Nabilone showed an anti-chorea signal in a small Phase 2 HD trial and CB1 PET gives this class a validated biomarker — but CB1 receptor density itself falls as HD advances, narrowing the therapeutic window the strategy depends on.",
+        },
     ]
 
     cards = []

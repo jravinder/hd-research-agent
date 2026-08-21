@@ -6670,3 +6670,35 @@ Continued the established backlog conversion (Runs #165–#173 converted Experim
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 151 (Experiment #31 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #175 — 2026-08-21
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout -B` (no local `gh` CLI in this sandbox; used the GitHub MCP `list_pull_requests` tool instead).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed this branch already contains `origin/main`'s tip (`102816a`, the auto data-refresh merge). No merge or rebase was needed before starting work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-21T08:44:12`, under the 6h threshold at run time — no `data_fetcher.py` run needed this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–#174 converted Experiments #66, #71, #23, #24, #27, #28, #25, #29, #30, #31). Re-ran the `grep -l "from llm import call_llm" src/run_experiment_*.py` scan cross-referenced against which experiment numbers already have a `data/experiment_NNN_*_report.md` on disk. **Experiment #32** (`h093`, endocannabinoid CB1/CB2 receptor modulation in HD) is the lowest-numbered script matching both criteria, confirming it as the correct next pick per Run #174's honest note.
+
+### What was done
+- Rewrote `src/run_experiment_32_endocannabinoid_cb1_striatum.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 7-item literature set from h093's tracker entry (both `pmid_anchor`s, 18650507 nabilone trial and 42446188 chorea consensus, plus CB1 PET biomarker and CBD/R6/2 preclinical evidence) and its closest tracked comparators: h050 (adenosine A2A receptor antagonists — the tracker's other striatal-MSN GPCR strategy, on a distinct MSN subpopulation/cascade), h111 (anti-TREM2 microglial agonist antibodies — a parallel anti-neuroinflammatory route to h093's secondary CB2/microglial arm), and h035 (pridopidine, included only as a clinical-stage sanity anchor, mechanistically unrelated)
+- Set score components Evidence 65 / Feasibility 60 / Novelty 60 → 62.0, reproducing the tracker's existing score of 62 for h093 exactly
+- Ran it to generate `data/experiment_032_endocannabinoid_cb1_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-032` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added; `hypotheses.html` byte-identical since hypothesis count didn't change)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 3 failures, all pre-existing and unrelated to this change: `experiment_006`/`008`/`009` missing a limitations section (documented in Runs #170–#174); the new Experiment #32 report passes
+
+### Honest note for a future run
+29 scripts remain unconverted after this run (spanning #33–#102, excluding #71 which converted in an earlier run despite still matching the raw `call_llm` grep). The next pick by the same lowest-numbered rule is **#33** (`h094`, likely CaMKII-theta / MSN protection) — verify against the tracker before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 152 (Experiment #32 added)
+- PR #192 updated with this run's changes
