@@ -1230,6 +1230,16 @@ def build_experiments_html():
             "fallback_title": "The endocannabinoid system: a target that shrinks as HD progresses",
             "fallback_headline": "Score: 62.0/100. Nabilone showed an anti-chorea signal in a small Phase 2 HD trial and CB1 PET gives this class a validated biomarker — but CB1 receptor density itself falls as HD advances, narrowing the therapeutic window the strategy depends on.",
         },
+        {
+            "id": "EXP-033",
+            "date_display": "Aug 22, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_033_camkii_theta_report.md",
+            "page": "",
+            "override_title": "CaMKIIθ inhibition: a striatum-selective target with zero clinical precedent",
+            "fallback_title": "CaMKIIθ inhibition: a striatum-selective target with zero clinical precedent",
+            "fallback_headline": "Score: 66.0/100. Mutant huntingtin co-immunoprecipitates with CaMKIIθ, the dominant CaMKII isoform in HD-vulnerable striatal neurons, and KN-93 rescues spine loss in R6/2 mice — but no isoform-selective CaMKIIθ compound has ever entered a clinical trial for any indication.",
+        },
     ]
 
     cards = []
