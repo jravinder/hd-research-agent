@@ -6802,3 +6802,35 @@ While preparing this entry, a direct file count (`git ls-files data/ | grep -c '
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 64 tracked report files verified on disk (Experiment #35 added; see honest finding above re: prior counts in this log)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #179 — 2026-08-22
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout -B` (GitHub MCP `list_pull_requests` tool, no local `gh` CLI in this sandbox).
+
+### Sync to a clean base
+`git rev-list --left-right --count HEAD...origin/main` and `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already fully contains `origin/main`'s tip — no merge or rebase was needed before starting work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-22T08:28:25`, over 6h old at run time (current time ~18:23 UTC). Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, and HDBuzz all returned `403 Forbidden` at this sandbox's outbound proxy (confirmed via `curl "$HTTPS_PROXY/__agentproxy/status"` — a policy-level `connect_rejected` on all four external hosts, not a transient failure). The fetcher correctly detected zero fresh results and kept the cached data, only refreshing the `last_updated` bookkeeping and `stale_sources` marker.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–178 converted Experiments #66, #71, #23, #24, #27, #28, #25, #29, #30, #31, #32, #33, #34, #35). Per Run #178's honest note, checked hypothesis h097 in the tracker and confirmed **Experiment #36** (`src/run_experiment_36_isr_eif2b_isrib.py`) is the correct next pick: it imports `from llm import query_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_36_isr_eif2b_isrib.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 7-item literature set from h097's tracker entry, which carries one PMID anchor (42165998, direct ISR-hyperactivation confirmation in a 2026 HD cellular model) plus narrative claims (ATF4/CHOP activation in R6/2 and zQ175 mice, ISRIB's cross-indication neuroprotection in TBI/prion models, and the eIF2B decamer cryo-EM structural mechanism), plus its closest tracked comparators named explicitly in h097's own rationale: h047 (MPC inhibitors — upstream mitochondrial ISR attenuation, a plausible combination partner rather than a competing strategy), h010 (Tcid/UCHL3 inhibitor — proteasomal, mechanistically orthogonal), and h087 (PTC518 — splicing/mHTT-lowering, mechanistically orthogonal and already in a clinical trial)
+- Set score components Evidence 75 / Feasibility 65 / Novelty 65 → 69.0, reproducing the tracker's existing score of 69 for h097 exactly
+- Ran it to generate `data/experiment_036_isr_eif2b_isrib_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-036` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added; `hypotheses.html` byte-identical since hypothesis count didn't change)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–178: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #36 report passes
+
+### Honest note for a future run
+25 scripts remain unconverted after this run (spanning #37–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#37** — verify its hypothesis ID and tracker entry before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 65 tracked report files verified on disk (Experiment #36 added)
+- PR #192 updated with this run's changes

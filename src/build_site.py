@@ -1260,6 +1260,16 @@ def build_experiments_html():
             "fallback_title": "NRF2/KEAP1 activation: a 200-gene defense with zero HD trials behind it",
             "fallback_headline": "Score: 67.0/100. Mutant huntingtin sequesters KEAP1 and sulforaphane rescues motor deficits in R6/2 mice, and DMF is already FDA-approved with confirmed CNS NRF2 activation — but no NRF2 activator has ever entered an HD-specific clinical trial, and the class's most potent compound failed Phase 3 in CKD on cardiac safety grounds.",
         },
+        {
+            "id": "EXP-036",
+            "date_display": "Aug 22, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_036_isr_eif2b_isrib_report.md",
+            "page": "",
+            "override_title": "ISRIB/eIF2B stabilization: one convergence point, four upstream stress kinases",
+            "fallback_title": "ISRIB/eIF2B stabilization: one convergence point, four upstream stress kinases",
+            "fallback_headline": "Score: 69.0/100. ISR hyperactivation is directly confirmed in an HD cellular model and ISRIB's neuroprotective signal spans TBI, prion, and Down syndrome models with a cryo-EM-resolved binding mechanism — but no HD-specific efficacy data exists, and no compound in the class has reached even a Phase 1 trial for any indication.",
+        },
     ]
 
     cards = []
