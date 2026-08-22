@@ -6734,3 +6734,35 @@ Continued the established backlog conversion (Runs #165–175 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 153 (Experiment #33 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #177 — 2026-08-22
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout -B` (GitHub MCP `list_pull_requests`/`pull_request_read` tools, no local `gh` CLI in this sandbox).
+
+### Sync to a clean base
+`git rev-list --left-right --count HEAD...origin/main` showed 93 ahead / 0 behind — the branch already fully contains `origin/main`'s tip (`102816a`). A `git rebase origin/main` attempted before doing any work hit the same recurring `index.html` content conflict documented in Runs #114–176 (the branch is 90+ commits ahead of a `main` whose only actual divergence is auto-data-refresh merges); aborted it since the 0-behind count confirmed nothing from `origin/main` was missing.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-21T08:44:12`, over 6h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (same network policy documented in every prior run). The fetcher correctly detected zero fresh results and kept the cached data — `data/data.json` is byte-identical after the run (`git diff` empty).
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–176 converted Experiments #66, #71, #23, #24, #27, #28, #25, #29, #30, #31, #32, #33). Re-scanned `src/run_experiment_*.py` for scripts importing a function no longer exported by `src/llm.py` (`ask`/`ask_json`/`ask_vision`/`ask_with_tools` only — no `call_llm`/`query_llm`/`llm_call`/`chat`), cross-referenced against which experiment numbers already have a `data/experiment_NNN_*_report.md` on disk. **Experiment #34** (`h095`, JAK2/STAT3 inhibitors for neuroinflammatory suppression) is the lowest-numbered script matching both criteria, confirming it as the correct next pick per Run #176's honest note. Note: this script imported `from llm import query_llm` (not `call_llm`), which the prior runs' `grep -l "from llm import call_llm"` scan did not catch — broadened the check this run to cover all four dead import names.
+
+### What was done
+- Rewrote `src/run_experiment_34_jak2_stat3_neuroinflammation.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 7-item literature set from h095's tracker entry (PMC12312528 coniferaldehyde/3-NP rescue, the fnagi.2026.1880374 JAK/STAT review, TRACK-HD plasma IL-6 evidence, and baricitinib's human CSF/AD Phase 2a data) plus its closest tracked comparators: h001 (tocilizumab — the tracker's other IL-6-axis strategy, upstream receptor blockade vs. h095's downstream kinase blockade), h039 (complement cascade inhibitors — a parallel, non-overlapping innate-immune arm the tracker's own h095 rationale names explicitly), and h051 (NLRP3 inflammasome inhibitors — the tracker's highest-scoring neuroinflammatory hypothesis, included as a strength benchmark)
+- Set score components Evidence 75 / Feasibility 65 / Novelty 61 → 68.0, reproducing the tracker's existing score of 68 for h095 exactly
+- Ran it to generate `data/experiment_034_jak2_stat3_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-034` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added; `hypotheses.html` byte-identical since hypothesis count didn't change)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer (documented in Runs #170–176); the new Experiment #34 report passes
+
+### Honest note for a future run
+27 scripts remain unconverted after this run (spanning #35–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#35** (`h096`, likely Nrf2/Keap1 oxidative-stress pathway) — verify against the tracker before writing, since this run did not check it in detail. Also worth checking: whether any other backlog scripts import a dead `llm` function name this run's broadened scan (`query_llm`/`llm_call`/`chat`, not just `call_llm`) would catch that a narrower `call_llm`-only grep would have missed.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 154 (Experiment #34 added)
+- PR #192 updated with this run's changes

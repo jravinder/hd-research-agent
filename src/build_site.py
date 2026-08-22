@@ -1240,6 +1240,16 @@ def build_experiments_html():
             "fallback_title": "CaMKIIθ inhibition: a striatum-selective target with zero clinical precedent",
             "fallback_headline": "Score: 66.0/100. Mutant huntingtin co-immunoprecipitates with CaMKIIθ, the dominant CaMKII isoform in HD-vulnerable striatal neurons, and KN-93 rescues spine loss in R6/2 mice — but no isoform-selective CaMKIIθ compound has ever entered a clinical trial for any indication.",
         },
+        {
+            "id": "EXP-034",
+            "date_display": "Aug 22, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_034_jak2_stat3_report.md",
+            "page": "",
+            "override_title": "JAK2/STAT3 inhibition: three FDA-approved drugs, one chemical-model efficacy signal",
+            "fallback_title": "JAK2/STAT3 inhibition: three FDA-approved drugs, one chemical-model efficacy signal",
+            "fallback_headline": "Score: 68.0/100. Coniferaldehyde suppresses JAK2/STAT3 and rescues 3-NP HD pathology in mice, and baricitinib already has confirmed human CSF exposure — but the only HD-specific efficacy data comes from a chemical, not a genetic mHTT-expressing, model.",
+        },
     ]
 
     cards = []
