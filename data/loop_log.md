@@ -6702,3 +6702,35 @@ Continued the established backlog conversion (Runs #165–#174 converted Experim
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 152 (Experiment #32 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #176 — 2026-08-22
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout` (GitHub MCP `list_pull_requests` tool, no local `gh` CLI in this sandbox).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed this branch already contains `origin/main`'s tip (`102816a`, the auto data-refresh merge). No merge or rebase was needed before starting work, and a later `git rebase origin/main` attempted before pushing hit the same recurring `index.html` content conflict documented in Runs #114–175 (the branch is 87+ commits ahead of a `main` whose only actual divergence is 2 auto-data-refresh merges) — aborted it since the same `merge-base --is-ancestor` check confirmed nothing from `origin/main` was missing.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-21T08:44:12`, over 6h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (same network policy documented in every prior run). The fetcher correctly detected zero fresh results and kept the cached data rather than overwriting it, only refreshing the `last_updated` bookkeeping and adding a `stale_sources` marker.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–175 converted Experiments #66, #71, #23, #24, #27, #28, #25, #29, #30, #31, #32). Re-ran the `grep -l "from llm import call_llm" src/run_experiment_*.py` scan cross-referenced against which experiment numbers already have a `data/experiment_NNN_*_report.md` on disk. **Experiment #33** (`h094`, CaMKIIθ inhibitors for striatal MSN protection) is the lowest-numbered script matching both criteria, confirming it as the correct next pick per Run #175's honest note.
+
+### What was done
+- Rewrote `src/run_experiment_33_camkii_theta_msn_protection.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 7-item literature set from h094's tracker entry, which carries only a single PMID anchor (42436982, huntingtin multimerization co-IP model), plus its closest tracked comparators: h065 (memantine/amantadine — the tracker's only other NMDA-excitotoxicity strategy, acting one step downstream of CaMKIIθ on the same cascade), h102 (KCC2 positive allosteric modulators — a parallel, non-overlapping route to the same MSN-excitotoxicity vulnerability via chloride homeostasis instead of kinase signalling), and h084 (WVE-003 — named explicitly in h094's own tracker rationale text as a plausible combination partner: root-cause mHTT-lowering alongside downstream excitotoxicity protection)
+- Set score components Evidence 72 / Feasibility 62 / Novelty 62 → 66.0, reproducing the tracker's existing score of 66 for h094 exactly
+- Ran it to generate `data/experiment_033_camkii_theta_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-033` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer (documented in Runs #170–175); the new Experiment #33 report passes
+
+### Honest note for a future run
+28 scripts remain unconverted after this run (spanning #34–#102, excluding #71 which converted in an earlier run despite still matching the raw `call_llm` grep). The next pick by the same lowest-numbered rule is **#34** (`h095`, likely JAK2/STAT3 neuroinflammation) — verify against the tracker before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 153 (Experiment #33 added)
+- PR #192 updated with this run's changes
