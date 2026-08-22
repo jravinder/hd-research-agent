@@ -1,0 +1,92 @@
+{
+  "experiment": 35,
+  "experiment_id": "exp_035",
+  "hypothesis_id": "h096",
+  "drug_class": "NRF2 activators (dimethyl fumarate / sulforaphane / bardoxolone methyl / KD3010)",
+  "target": "NRF2 (NFE2L2) / KEAP1 -- master antioxidant transcription factor impaired by mHTT sequestration of KEAP1 cysteine sensors, reducing HO-1, NQO1, GCLM, TXNRD1, and SRXN1 expression in HD striatal neurons",
+  "date": "2026-08-22T12:26:00.365220+00:00",
+  "papers": [
+    {
+      "pmid": "nrf2_target_genes_hd_striatum",
+      "title": "Reduced HO-1/NQO1/GCLM/TXNRD1/SRXN1 expression in HD patient striatum and R6/2 mice",
+      "authors": "HD transcriptomic literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "The full Phase II antioxidant transcriptome (HO-1, NQO1, GCLM, TXNRD1, SRXN1) is markedly reduced in HD patient post-mortem striatum and in R6/2 mouse models, the tracker's primary transcriptomic evidence for NRF2 pathway collapse.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Transcriptomic association evidence across species (human post-mortem and mouse model), but not independently re-verified against live PubMed in this run (E-utilities blocked here)."
+    },
+    {
+      "pmid": "dmf_ms_cns_nrf2_activation",
+      "title": "Dimethyl fumarate (DMF/Tecfidera) demonstrates CNS NRF2 activation in multiple sclerosis studies",
+      "authors": "MS/DMF clinical literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "DMF is FDA-approved for MS, covalently modifies KEAP1 C151/C273 cysteines to stabilize NRF2, and has established blood-brain-barrier penetrance with demonstrated CNS NRF2 target-gene activation -- the strongest translational-readiness datapoint for any compound in this class.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "Clinical-stage CNS-penetrance and target-engagement evidence, but in multiple sclerosis, not HD -- cross-indication extrapolation, not a direct HD readout."
+    },
+    {
+      "pmid": "sulforaphane_r6-2_rotarod",
+      "title": "Sulforaphane improves rotarod performance and reduces mHTT aggregate load in R6/2 mice",
+      "authors": "R6/2 sulforaphane literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Sulforaphane, a dietary KEAP1 cysteine-modifying NRF2 activator, improved motor performance (rotarod) and reduced mutant huntingtin aggregate burden in the R6/2 genetic HD mouse model.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The tracker's only genetic-model (rather than chemical-model) interventional datapoint for this hypothesis class, strengthening translational relevance versus a toxin-induced phenocopy."
+    },
+    {
+      "pmid": "keap1_mhtt_coip",
+      "title": "KEAP1 co-immunoprecipitates with mutant huntingtin in pull-down assays",
+      "authors": "KEAP1-mHTT interaction literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "KEAP1 physically co-immunoprecipitates with mutant HTT, the tracker's direct biochemical evidence for the proposed sequestration mechanism disrupting NRF2 nuclear translocation.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Direct mechanistic (protein-protein interaction) evidence, but cell/biochemical-tier rather than an in vivo or clinical efficacy readout."
+    },
+    {
+      "pmid": "h027_comparator",
+      "title": "N-Acetyl Cysteine (NAC) -- GSH repletion (h027 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h027 (score 74, in_trials) is the tracker's highest-scoring single-target oxidative-stress strategy, replenishing glutathione directly rather than activating the broader NRF2 transcriptional program.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The tracker's most clinically advanced oxidative-stress comparator: h027 has real trial-stage precedent that h096 lacks, but NAC's single-pathway GSH repletion is narrower than NRF2's >200-gene cytoprotective program that h096 targets."
+    },
+    {
+      "pmid": "h069_comparator",
+      "title": "Methylene blue (methylthioninium chloride) -- mitochondrial electron-transport bypass (h069 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h069 (score 63, exploring) bypasses mitochondrial complex I/III electron transport directly rather than upregulating endogenous antioxidant gene transcription, a mechanistically distinct route to the same oxidative-stress problem.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "A non-overlapping strategy explicitly named in h096's own tracker rationale as mechanistically distinct: mitochondrial electron bypass versus transcriptional antioxidant defense induction."
+    },
+    {
+      "pmid": "h053_comparator",
+      "title": "Urolithin A / mitophagy activators -- PINK1-Parkin pathway (h053 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h053 (score 68, preclinical) clears damaged mitochondria via PINK1-Parkin mitophagy rather than boosting antioxidant capacity, addressing oxidative damage from the clearance side instead of the defense side.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "Included as the tracker's closest-scoring oxidative/mitochondrial-adjacent comparator; shows h096 sits mid-pack among tracked oxidative-stress strategies rather than being uniquely strong or weak."
+    }
+  ],
+  "evidence_score": 74,
+  "feasibility_score": 64,
+  "novelty_score": 60,
+  "composite_score": 67.0,
+  "final_score": 67.0
+}

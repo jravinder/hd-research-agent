@@ -1250,6 +1250,16 @@ def build_experiments_html():
             "fallback_title": "JAK2/STAT3 inhibition: three FDA-approved drugs, one chemical-model efficacy signal",
             "fallback_headline": "Score: 68.0/100. Coniferaldehyde suppresses JAK2/STAT3 and rescues 3-NP HD pathology in mice, and baricitinib already has confirmed human CSF exposure — but the only HD-specific efficacy data comes from a chemical, not a genetic mHTT-expressing, model.",
         },
+        {
+            "id": "EXP-035",
+            "date_display": "Aug 22, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_035_nrf2_keap1_report.md",
+            "page": "",
+            "override_title": "NRF2/KEAP1 activation: a 200-gene defense with zero HD trials behind it",
+            "fallback_title": "NRF2/KEAP1 activation: a 200-gene defense with zero HD trials behind it",
+            "fallback_headline": "Score: 67.0/100. Mutant huntingtin sequesters KEAP1 and sulforaphane rescues motor deficits in R6/2 mice, and DMF is already FDA-approved with confirmed CNS NRF2 activation — but no NRF2 activator has ever entered an HD-specific clinical trial, and the class's most potent compound failed Phase 3 in CKD on cardiac safety grounds.",
+        },
     ]
 
     cards = []
