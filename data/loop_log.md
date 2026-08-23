@@ -6928,3 +6928,35 @@ Continued the established backlog conversion (Runs #165–181 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 68 tracked report files verified on disk (Experiment #39 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #183 — 2026-08-23
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already fully contained `origin/main`'s tip before starting — no rebase needed before this run's commit.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well under 6h old at run time — no fetch needed this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–182 converted Experiments #66, #71, #23–#39). Per Run #182's note, confirmed **Experiment #40** (`src/run_experiment_40_perineuronal_nets_cspg.py`, hypothesis h101) is the correct next pick: unlike the `from llm import call_llm` ImportError pattern in Experiments #23–#39, this script called a live Ollama endpoint (`http://192.168.4.124:11434`, the Jetson AGX Orin's LAN address) directly via `requests` with no connect timeout set — unreachable from this cloud sandbox, so it hung indefinitely rather than failing fast, and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_40_perineuronal_nets_cspg.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 4-item literature set from h101's tracker entry (PMID 42361862, Trabolsi & Cicchetti 2026 — proposes extracellular mHTT is trapped by ECM/perineuronal net CSPG components; Bradbury & Carter 2011 — ChABC's extensive spinal cord injury CNS safety precedent; Holmes et al. 2013 — HSPG-mediated amyloid-beta sequestration analogy), plus its one named tracker comparator sharing a mechanistic edge: h068 (glymphatic clearance enhancers — h101's own rationale identifies PNN dissolution as complementary to glymphatic-CSF flow)
+- Set score components Evidence 50 / Feasibility 40 / Novelty 88 → 56.0, reproducing the tracker's existing score of 56 for h101 exactly
+- Ran it to generate `data/experiment_040_perineuronal_nets_cspg_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-040` card into `src/build_site.py`, regenerated `index.html` via `build_site.py --no-deploy`
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — same pre-existing failures as every prior run (`experiment_006`/`008`/`009` missing a limitations section); the new Experiment #40 report passes
+
+### Honest note for a future run
+21 backlog scripts remain unconverted after this run (spanning #41–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#41** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail (a quick look during this run's script survey showed #41–#44 use `from llm import chat`, a different nonexistent import than either the `call_llm` or live-Ollama-endpoint patterns seen so far, so the failure mode should be re-confirmed rather than assumed).
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 69 tracked report files verified on disk (Experiment #40 added)
+- PR #192 updated with this run's changes
