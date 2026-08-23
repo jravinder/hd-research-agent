@@ -1,0 +1,59 @@
+{
+  "experiment": 40,
+  "experiment_id": "exp_040",
+  "hypothesis_id": "h101",
+  "drug_class": "Chondroitinase ABC (ChABC) / ADAMTS4-ADAMTS5 activators / anti-CSPG antibodies (7D4, CS-56)",
+  "target": "Perineuronal nets (PNNs) -- chondroitin sulfate proteoglycan (CSPG) lattices (aggrecan, brevican, neurocan, versican + hyaluronan + tenascin-R + link proteins) enwrapping HD-vulnerable striatal and cortical neurons; extracellular mHTT-ECM interaction axis",
+  "date": "2026-08-23T18:27:46.835885+00:00",
+  "papers": [
+    {
+      "pmid": "42361862",
+      "title": "Extracellular mutant huntingtin and ECM/perineuronal net interaction in HD",
+      "authors": "Trabolsi & Cicchetti",
+      "year": 2026,
+      "journal": "Neurobiology of Disease",
+      "key_finding": "Proposes that secreted extracellular mHTT, detectable in CSF, plasma, and brain interstitium, interacts with and is trapped by ECM components including perineuronal nets via HSPG/CSPG binding, mirroring HSPG-mediated sequestration of amyloid-beta (Alzheimer) and alpha-synuclein (Parkinson).",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The tracker's sole direct source for h101 -- a commentary/perspective piece proposing the mechanism, not original experimental data showing mHTT-CSPG binding directly."
+    },
+    {
+      "pmid": "Bradbury-Carter-2011-ChABC-SCI",
+      "title": "Chondroitinase ABC neuroprotection across spinal cord injury models",
+      "authors": "Bradbury & Carter",
+      "year": 2011,
+      "journal": "Pharmacol Ther",
+      "key_finding": "Intrathecal/intraparenchymal ChABC is neuroprotective and pro-regenerative in over 100 published rodent and feline spinal cord injury experiments, with no observed systemic toxicity -- the largest body of CNS safety precedent behind any PNN-dissolving intervention.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Establishes CNS delivery feasibility and safety for the drug class, but in spinal cord injury, not neurodegeneration or HD specifically."
+    },
+    {
+      "pmid": "Holmes-2013-HSPG-amyloid",
+      "title": "HSPG stripping reduces amyloid-beta plaque load in APP mouse models",
+      "authors": "Holmes et al.",
+      "year": 2013,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "Heparinase-mediated HSPG stripping reduces amyloid plaque load in APP mouse models, the cross-disease precedent the tracker cites for ECM/proteoglycan sequestration of aggregating proteins being a druggable mechanism, not unique to HD.",
+      "evidence_tier": "animal",
+      "relevance": 5,
+      "note": "Analogy from a different neurodegenerative disease and a different proteoglycan class (HSPG, not CSPG) -- directional support, not a direct HD or PNN result."
+    },
+    {
+      "pmid": "h068_comparator",
+      "title": "Glymphatic clearance enhancers -- melatonin / acetazolamide / AQP4 modulators (h068 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h068 (score 62, exploring) targets AQP4-dependent perivascular glymphatic-CSF waste clearance of brain mHTT directly; h101's own rationale identifies PNN dissolution as complementary, since ECM/PNN lattices are hypothesized to physically restrict the interstitial fluid flow that glymphatic clearance depends on.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's most mechanistically adjacent entry -- both act on the extracellular/perivascular clearance route for mHTT rather than intracellular mHTT production or degradation."
+    }
+  ],
+  "evidence_score": 50,
+  "feasibility_score": 40,
+  "novelty_score": 88,
+  "composite_score": 56.0,
+  "final_score": 56.0
+}

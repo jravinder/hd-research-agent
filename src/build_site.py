@@ -1300,6 +1300,16 @@ def build_experiments_html():
             "fallback_title": "ROCK1/2 inhibition: two approved drugs, zero HD trials",
             "fallback_headline": "Score: 64.0/100. Y-27632 cuts mHTT aggregate burden ~35% in HD cell models and belumosudil/fasudil are already approved elsewhere — but neither has ever been dosed in an HD context, and the aggregate signal hasn't been shown in authentic MSNs yet.",
         },
+        {
+            "id": "EXP-040",
+            "date_display": "Aug 23, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_040_perineuronal_nets_cspg_report.md",
+            "page": "",
+            "override_title": "Perineuronal nets: a genuinely new extracellular clearance route with no systemic drug behind it",
+            "fallback_title": "Perineuronal nets: a genuinely new extracellular clearance route with no systemic drug behind it",
+            "fallback_headline": "Score: 56.0/100. Cross-disease precedent for CSPG/HSPG trapping of aggregating proteins is strong and ChABC has a deep CNS safety record from spinal cord injury — but the HD-specific mechanism rests on a single 2026 commentary, and no candidate in the class can cross the blood-brain barrier.",
+        },
     ]
 
     cards = []
