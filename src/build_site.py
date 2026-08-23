@@ -1280,6 +1280,16 @@ def build_experiments_html():
             "fallback_title": "S1P receptor modulation: two FDA-approved MS drugs for a striatum-enriched target",
             "fallback_headline": "Score: 67.0/100. Ceramide accumulation and SphK1 suppression are both directly confirmed in HD tissue, and fingolimod and siponimod already have FDA-approved CNS-penetrant safety data — but no S1P receptor modulator has HD trial data, and related ALS/PD trials haven't shown a strong clinical benefit signal.",
         },
+        {
+            "id": "EXP-038",
+            "date_display": "Aug 23, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_038_wash_arp23_report.md",
+            "page": "",
+            "override_title": "WASH/Arp2/3 endosomal microautophagy: a genuinely new mHTT clearance route with no drug behind it yet",
+            "fallback_title": "WASH/Arp2/3 endosomal microautophagy: a genuinely new mHTT clearance route with no drug behind it yet",
+            "fallback_headline": "Score: 61.0/100. WASH is uniquely non-redundant for endosomal microautophagy and mHTT's rewired interactome converges on actin-organizing machinery — but no selective Arp2/3-at-late-endosomes activator exists, and both supporting citations are unreplicated 2026 preprints.",
+        },
     ]
 
     cards = []
