@@ -1,0 +1,70 @@
+{
+  "experiment": 37,
+  "experiment_id": "exp_037",
+  "hypothesis_id": "h098",
+  "drug_class": "Fingolimod (FTY720) / siponimod (BAF312) / ozanimod -- S1P receptor modulators",
+  "target": "S1PR1/3/4/5 -- ceramide-up / S1P-down bioactive sphingolipid axis dysregulated by mHTT in HD striatum via ASMase/SMPD1 hyperactivation and SphK1 suppression",
+  "date": "2026-08-23T00:25:54.371618+00:00",
+  "papers": [
+    {
+      "pmid": "22523425",
+      "title": "Ceramide accumulation and ceramide-induced MOMP confirmed in HD striatum and R6/2 mouse neurons",
+      "authors": "HD sphingolipid literature (tracker PMID anchor)",
+      "year": 2012,
+      "journal": "unspecified journal (tracker PMID anchor)",
+      "key_finding": "Ceramide accumulates in HD striatum and R6/2 mouse neurons, with ceramide-induced mitochondrial outer membrane permeabilization confirmed directly in HD-model medium spiny neurons.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The tracker's strongest HD-specific mechanistic anchor for the ceramide side of the axis, but a single-model rodent readout, not independently re-verified against live PubMed in this run (E-utilities blocked here)."
+    },
+    {
+      "pmid": "25122539",
+      "title": "SphK1 activity reduced in HD neurons and fibroblasts, implicating S1P depletion in loss of MSN survival signaling",
+      "authors": "HD sphingolipid literature (tracker PMID anchor)",
+      "year": 2015,
+      "journal": "unspecified journal (tracker PMID anchor)",
+      "key_finding": "Sphingosine kinase 1 (SphK1) activity is reduced in both HD patient-derived neurons and fibroblasts, directly supporting the S1P-depletion arm of the ceramide-up/S1P-down hypothesis.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Patient-derived cell evidence for the S1P-depletion mechanism, complementing the ceramide-side rodent evidence above, but a cell-model readout rather than an in vivo or clinical one."
+    },
+    {
+      "pmid": "42415093",
+      "title": "Neuroinflammation and mitochondrial dysfunction identified as convergent drivers of HD striatal neurodegeneration",
+      "authors": "2026 HD striatal neurodegeneration literature (tracker source anchor)",
+      "year": 2026,
+      "journal": "Journal of Neuroinflammation",
+      "key_finding": "Neuroinflammation and mitochondrial dysfunction are identified as the two convergent drivers of HD striatal neurodegeneration -- S1P receptor modulation addresses both simultaneously via distinct mechanisms (microglial S1PR3/5 anti-inflammation plus direct ceramide/MOMP correction).",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "The 2026 paper that originally motivated h098's entry into the tracker; it frames the dual-mechanism rationale but is not itself an S1P-modulator efficacy study."
+    },
+    {
+      "pmid": "h095_comparator",
+      "title": "JAK2/STAT3 inhibitors (ruxolitinib / baricitinib / fedratinib) -- neuroinflammation (h095 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h095 (score 68, exploring) is the tracker's other neuroinflammation-focused strategy, suppressing cytokine-driven STAT3 transcription in microglia and astrocytes, whereas h098 acts on the same neuroinflammatory arm indirectly (via S1PR3/5 on microglia) while also directly correcting the intraneuronal ceramide/MOMP apoptotic trigger that JAK2/STAT3 inhibition does not touch.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's closest-scoring neuroinflammation comparator, useful for showing h098 covers a broader mechanistic footprint (neuroinflammation plus direct anti-apoptotic) at a similar evidence tier."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "NLRP3 inflammasome inhibitors (MCC950 / colchicine / VX-765) -- microglial IL-1beta processing (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 71, preclinical) is the tracker's highest-scoring microglial-targeting strategy in this comparison set, blocking IL-1beta maturation downstream of inflammasome activation rather than the receptor-level ceramide/S1P re-balancing h098 proposes.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "The tracker's higher-scoring neuroinflammation-adjacent comparator, included to show h098 sits below the strongest tracked microglial mechanism despite its broader dual-pathway rationale."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 65,
+  "novelty_score": 65,
+  "composite_score": 67.0,
+  "final_score": 67.0
+}

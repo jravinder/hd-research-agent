@@ -1270,6 +1270,16 @@ def build_experiments_html():
             "fallback_title": "ISRIB/eIF2B stabilization: one convergence point, four upstream stress kinases",
             "fallback_headline": "Score: 69.0/100. ISR hyperactivation is directly confirmed in an HD cellular model and ISRIB's neuroprotective signal spans TBI, prion, and Down syndrome models with a cryo-EM-resolved binding mechanism — but no HD-specific efficacy data exists, and no compound in the class has reached even a Phase 1 trial for any indication.",
         },
+        {
+            "id": "EXP-037",
+            "date_display": "Aug 23, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_037_s1p_receptor_report.md",
+            "page": "",
+            "override_title": "S1P receptor modulation: two FDA-approved MS drugs for a striatum-enriched target",
+            "fallback_title": "S1P receptor modulation: two FDA-approved MS drugs for a striatum-enriched target",
+            "fallback_headline": "Score: 67.0/100. Ceramide accumulation and SphK1 suppression are both directly confirmed in HD tissue, and fingolimod and siponimod already have FDA-approved CNS-penetrant safety data — but no S1P receptor modulator has HD trial data, and related ALS/PD trials haven't shown a strong clinical benefit signal.",
+        },
     ]
 
     cards = []

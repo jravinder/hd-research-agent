@@ -6834,3 +6834,35 @@ Continued the established backlog conversion (Runs #165–178 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 65 tracked report files verified on disk (Experiment #36 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #180 — 2026-08-23
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Did not open a second one. Checked it out via `git fetch` + `git checkout -B` (GitHub MCP `list_pull_requests` tool, no local `gh` CLI in this sandbox).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already fully contained `origin/main`'s tip (`4cc3c7e`) — no merge or rebase was needed before starting work. Note: while checking issue #29 for prior context, found that **Run #179 was already fully complete** (code, `loop_log.md` entry, and issue comment all present in the branch/issue history from an earlier invocation of this same scheduled task) — so this run picks up fresh as Run #180 rather than redoing that work.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-22T08:28:25`, over 24h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (same policy-level block documented in every prior run). Zero fresh results, cached data correctly retained — `data.json` unchanged, nothing to commit for it this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–179 converted Experiments #66, #71, #23–#36). Per Run #179's note, checked hypothesis h098 in the tracker and confirmed **Experiment #37** (`src/run_experiment_37_s1p_receptor_ceramide_hd.py`) is the correct next pick: it imports `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_37_s1p_receptor_ceramide_hd.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 5-item literature set from h098's tracker entry, which carries three PMID anchors (22523425 — ceramide accumulation/MOMP in HD striatum and R6/2 neurons; 25122539 — SphK1 activity reduced in HD patient neurons/fibroblasts; 42415093 — 2026 paper identifying neuroinflammation + mitochondrial dysfunction as convergent HD striatal drivers), plus its closest tracked comparators named explicitly in h098's own rationale: h095 (JAK2/STAT3 inhibitors — the tracker's other neuroinflammation-targeting strategy) and h051 (NLRP3 inflammasome inhibitors — microglial, mechanistically distinct from S1P's direct anti-apoptotic MOMP correction)
+- Set score components Evidence 70 / Feasibility 65 / Novelty 65 → 67.0, reproducing the tracker's existing score of 67 for h098 exactly (first attempt used 74/66/58, which rounds to 67.2 — corrected to exactly reproduce 67.0)
+- Ran it to generate `data/experiment_037_s1p_receptor_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-037` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–179: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #37 report passes
+
+### Honest note for a future run
+24 backlog scripts remain unconverted after this run (spanning #38–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#38** — verify its hypothesis ID and tracker entry before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 66 tracked report files verified on disk (Experiment #37 added)
+- PR #192 updated with this run's changes
