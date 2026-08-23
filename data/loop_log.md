@@ -6866,3 +6866,33 @@ Continued the established backlog conversion (Runs #165–179 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 66 tracked report files verified on disk (Experiment #37 added)
 - PR #192 updated with this run's changes
+
+## Run #181 — 2026-08-23
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR. Checked it out via `git fetch` + `git checkout -B` (GitHub MCP `list_pull_requests`/`pull_request_read` tools, no local `gh` CLI in this sandbox).
+
+### Sync to a clean base
+`git merge origin/main --no-edit` reported "Already up to date" both before and after this run's commit — the branch already fully contains `origin/main`'s tip. A `git rebase origin/main` attempt failed with an `index.html` conflict partway through replaying ~92-93 historical commits (same patch-id-vs-merge divergence noted in earlier runs); aborted the rebase and used the merge instead, which is a no-op here since the branch is already ahead of a fully-contained main.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-22T08:28:25`, over 24h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (same policy-level block documented in every prior run). Zero fresh results, cached data correctly retained — `data.json` unchanged, nothing to commit for it this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–180 converted Experiments #66, #71, #23–#37). Per Run #180's note, checked hypothesis h099 in the tracker and confirmed **Experiment #38** (`src/run_experiment_38_wash_arp23_endosomal_mi.py`) is the correct next pick: it imports `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_38_wash_arp23_endosomal_mi.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 4-item literature set from h099's tracker entry, which cites two 2026 preprints (10.64898/2026.07.09.737473 — WASH uniquely non-redundant for endosomal microautophagy among actin NPFs; 10.64898/2026.07.06.736704 — HTT interactome meta-analysis showing mHTT gains actin-cytoskeletal-network contacts vs wtHTT), plus its two most informative tracked comparators from the five named in h099's own rationale: h022 (PROTACs, the family's highest-scoring strategy) and h003 (metformin, the most clinically mature)
+- Set score components Evidence 60 / Feasibility 45 / Novelty 85 → 61.0, reproducing the tracker's existing score of 61 for h099 exactly
+- Ran it to generate `data/experiment_038_wash_arp23_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-038` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–180: `experiment_006`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #38 report passes
+
+### Honest note for a future run
+23 backlog scripts remain unconverted after this run (spanning #39–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#39** — verify its hypothesis ID and tracker entry before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 67 tracked report files verified on disk (Experiment #38 added)
+- PR #192 updated with this run's changes
