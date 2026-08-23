@@ -1290,6 +1290,16 @@ def build_experiments_html():
             "fallback_title": "WASH/Arp2/3 endosomal microautophagy: a genuinely new mHTT clearance route with no drug behind it yet",
             "fallback_headline": "Score: 61.0/100. WASH is uniquely non-redundant for endosomal microautophagy and mHTT's rewired interactome converges on actin-organizing machinery — but no selective Arp2/3-at-late-endosomes activator exists, and both supporting citations are unreplicated 2026 preprints.",
         },
+        {
+            "id": "EXP-039",
+            "date_display": "Aug 23, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_039_rock_rho_kinase_report.md",
+            "page": "",
+            "override_title": "ROCK1/2 inhibition: two approved drugs, zero HD trials",
+            "fallback_title": "ROCK1/2 inhibition: two approved drugs, zero HD trials",
+            "fallback_headline": "Score: 64.0/100. Y-27632 cuts mHTT aggregate burden ~35% in HD cell models and belumosudil/fasudil are already approved elsewhere — but neither has ever been dosed in an HD context, and the aggregate signal hasn't been shown in authentic MSNs yet.",
+        },
     ]
 
     cards = []
