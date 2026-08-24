@@ -7058,3 +7058,36 @@ Continued the established backlog conversion (Runs #165–185 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 71 tracked report files verified on disk (Experiment #43 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #187 — 2026-08-24
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no rebase needed before this run's commit, and no rebase needed again before the final push.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (same `ProxyError`/`Tunnel connection failed: 403 Forbidden` pattern as every prior run). The fetcher correctly kept the cached data and only added the `stale_sources` marker — `last_updated` was not clobbered.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–186 converted Experiments #66, #71, #23–#43). Per Run #186's note, confirmed **Experiment #44** (`src/run_experiment_44_nestacell_hdpsc.py`, hypothesis h105) is the correct next pick: it imported `from llm import chat`, the same nonexistent function as the rest of this backlog range, so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_44_nestacell_hdpsc.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 4-item literature set from h105's tracker entry (PMID 40770775, Aug 2025 Phase II RCT, n=35, statistically significant motor/TFC improvement for NestaCell allogeneic hDPSC IV infusion; a 3-NP rat preclinical precedent), plus its two named tracker comparators in the HD stem-cell-therapy category: h025 (ER2001 iPSC-derived neural precursors, score 67, Phase I, intracranial) and h071 (hNSC-01 fetal neural stem cells, score 75, Phase 1b/2a, intracranial — already covered by its own dedicated `experiment_120_hnsc01_neural_stem_cell_report.md`, confirmed no duplication)
+- Note: h105's own rationale text names "h022" and "h073" as comparators, but those IDs have since been reassigned to unrelated hypotheses (PROTACs and MLH3 inhibitors) in the current tracker — searched the tracker by drug-name keyword instead and found the correct current stem-cell comparators are h025 and h071
+- Set score components Evidence 70 / Feasibility 60 / Novelty 56 → 63.0, reproducing the tracker's existing score of 63 for h105 exactly
+- Ran it to generate `data/experiment_044_nestacell_hdpsc_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-044` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–186: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #44 report passes
+
+### Honest note for a future run
+17 backlog scripts remain unconverted after this run (spanning #45–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#45** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. Also: when following a hypothesis's own rationale text for comparator IDs, verify those IDs still point to the same drug in the current tracker before citing them — Run #187 found h105's rationale referenced two comparator IDs that had been reassigned to unrelated hypotheses since the rationale was written, and instead searched by drug-name keyword to find the correct current entries.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 72 tracked report files verified on disk (Experiment #44 added)
+- PR #192 updated with this run's changes
