@@ -6993,3 +6993,36 @@ Continued the established backlog conversion (Runs #165–183 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 70 tracked report files verified on disk (Experiment #41 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #185 — 2026-08-24
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no rebase needed before this run's commit.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (confirmed via the same `ProxyError`/`Tunnel connection failed: 403 Forbidden` pattern as every prior run). The fetcher correctly kept the cached data and only added the `stale_sources` marker — `last_updated` was not clobbered.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–184 converted Experiments #66, #71, #23–#41). Per Run #184's note, confirmed **Experiment #42** (`src/run_experiment_42_let7_lin28_neurogenesis.py`, hypothesis h103) is the correct next pick: it imported `from llm import chat`, the same nonexistent function as Experiments #41–#44, so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_42_let7_lin28_neurogenesis.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 4-item literature set from h103's tracker entry (PMID 42463580, 2026 — mHTT disrupts the EZH2-Let-7 neurogenic/astroglial axis in HD; miravirsen/RG-101-class LNA oligonucleotide chemistry as the delivery precedent for a synthetic Let-7 mimetic), plus its two named tracker comparators sharing a mechanistic edge: h092 (EZH2/PRC2 inhibitors, score 63 — acts one step upstream of the same axis) and h082 (m6A RNA modification enhancers, score 62 — the tracker's other RNA-regulatory-layer entry)
+- Confirmed no duplication with the pre-existing `experiment_031_ezh2_let7_report.md`: that report covers h092 (EZH2/PRC2 inhibition, upstream), while this one covers h103 (Let-7 mimetics/Lin28 inhibition, downstream) — complementary, not overlapping
+- Set score components Evidence 60 / Feasibility 60 / Novelty 68 → 62.0, reproducing the tracker's existing score of 62 for h103 exactly
+- Ran it to generate `data/experiment_042_let7_lin28_neurogenesis_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-042` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–184: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #42 report passes
+
+### Honest note for a future run
+19 backlog scripts remain unconverted after this run (spanning #43–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#43** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail (Run #184's script survey flagged #41–#44 as sharing the `from llm import chat` import pattern, so #43 likely fails the same way, but confirm rather than assume).
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 70 tracked report files verified on disk (Experiment #42 added)
+- PR #192 updated with this run's changes

@@ -1320,6 +1320,16 @@ def build_experiments_html():
             "fallback_title": "KCC2 chloride-extrusion modulators: an oral prodrug for a mechanism no other tracked hypothesis touches",
             "fallback_headline": "Score: 65.0/100. KCC2 loss and the resulting GABA polarity switch are directly confirmed in HD mouse striatum, and CLP290 is already an oral, BBB-penetrant prodrug — but no compound in the class has been dosed in an HD model yet.",
         },
+        {
+            "id": "EXP-042",
+            "date_display": "Aug 24, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_042_let7_lin28_neurogenesis_report.md",
+            "page": "",
+            "override_title": "Let-7/Lin28 restoration: a genuinely new miRNA-processing axis, one step downstream of EZH2",
+            "fallback_title": "Let-7/Lin28 restoration: a genuinely new miRNA-processing axis, one step downstream of EZH2",
+            "fallback_headline": "Score: 62.0/100. mHTT directly disrupts the EZH2-Let-7 neurogenic axis in HD models and the Lin28-Let-7 switch has multiple druggable inhibitor chemotypes — but the primary paper's full text is unread, so the direction of the Let-7 change is unconfirmed and no compound in the class has HD-specific data.",
+        },
     ]
 
     cards = []

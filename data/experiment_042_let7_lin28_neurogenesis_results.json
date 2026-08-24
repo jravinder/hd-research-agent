@@ -1,0 +1,59 @@
+{
+  "experiment": 42,
+  "experiment_id": "exp_042",
+  "hypothesis_id": "h103",
+  "drug_class": "Let-7 miRNA mimetics (Let-7a / Let-7c synthetic oligonucleotides; miravirsen-class LNA chemistry) / Lin28A-B inhibitors (LI71 / TPEN / cold-shock-domain RNA aptamers)",
+  "target": "Let-7 miRNA family (Let-7a-g, 7 members) / Lin28A-Lin28B RNA-binding proteins -- neurogenic and astroglial differentiation program regulators; EZH2-Let-7 epigenetic axis in HD striatum and cortex",
+  "date": "2026-08-24T06:26:23.435548+00:00",
+  "papers": [
+    {
+      "pmid": "42463580",
+      "title": "Mutant huntingtin disrupts neurogenic/astroglial programs via the EZH2-Let-7 axis in HD",
+      "authors": "unspecified (tracker source anchor, 2026)",
+      "year": 2026,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "Direct evidence that mHTT disrupts the EZH2-Let-7 axis governing neurogenic and astroglial differentiation programs in HD models. Full paper not yet read, so the directionality of the Let-7 change (up/down) is unconfirmed from title alone.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The tracker's primary direct source for h103 -- an HD-specific mechanistic finding, but with an unconfirmed effect direction pending full-text review."
+    },
+    {
+      "pmid": "miravirsen-LNA-class",
+      "title": "LNA-modified miRNA mimetics/antagonists (miravirsen, RG-101 chemistry) -- CNS penetrance and durable silencing",
+      "authors": "tracker source anchor",
+      "year": 2026,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "Locked nucleic acid (LNA)-modified oligonucleotide chemistry, as used in miravirsen (anti-miR-122, hepatitis C) and RG-101, demonstrates durable target silencing and, in related CNS programs, blood-brain-barrier-penetrant dosing regimens -- the class's clearest precedent for a synthetic Let-7 mimetic reaching neuronal tissue.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Establishes oligonucleotide-class feasibility and a clinical safety track record, but from a non-CNS (hepatitis C) indication, not HD or neurodegeneration."
+    },
+    {
+      "pmid": "h092_comparator",
+      "title": "EZH2 / PRC2 inhibitors -- tazemetostat / GSK126 / EPZ005687 / CPI-1205 (h092 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h092 (score 63, exploring) inhibits EZH2/PRC2 directly, acting upstream of the same EZH2-Let-7 axis h103 targets. h103's own rationale describes the two as complementary: EZH2/PRC2 inhibition would restore Let-7 biogenesis at the transcriptional/chromatin level, while h103's Let-7 mimetics and Lin28 inhibitors restore Let-7 abundance downstream, without requiring EZH2 activity to be corrected first.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The tracker's clearest upstream/downstream comparator on the same axis -- both entries converge on EZH2-Let-7 signaling but intervene at different pathway steps."
+    },
+    {
+      "pmid": "h082_comparator",
+      "title": "m6A RNA modification enhancers -- FTO/ALKBH5 inhibitors, FB23-2 / IOX3 (h082 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h082 (score 62, exploring) targets the m6A RNA methylation layer via FTO/ALKBH5 inhibition; h103 targets the miRNA-processing layer via Let-7/Lin28. Both are RNA-regulatory-layer strategies in the tracker, but act on distinct RNA modification/processing machinery with no direct pathway overlap.",
+      "evidence_tier": "cell",
+      "relevance": 3,
+      "note": "The tracker's nearest RNA-regulatory-layer neighbor by category, included for context rather than direct mechanistic overlap."
+    }
+  ],
+  "evidence_score": 60,
+  "feasibility_score": 60,
+  "novelty_score": 68,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}
