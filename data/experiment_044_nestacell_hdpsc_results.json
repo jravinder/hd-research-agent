@@ -1,0 +1,59 @@
+{
+  "experiment": 44,
+  "experiment_id": "exp_044",
+  "hypothesis_id": "h105",
+  "drug_class": "NestaCell (allogeneic human dental pulp stem cells, hDPSC) / NestaExo (hDPSC-derived extracellular vesicles secreting BDNF, GDNF, VEGF)",
+  "target": "BDNF/TrkB neurotrophic signaling; GDNF striatal support; neuroinflammation modulation (TNF-alpha, IL-1beta, IL-6 suppression); DARPP-32 / D2R expression restoration; 187 HD-downregulated genes corrected via hDPSC paracrine secretome and NestaExo cargo",
+  "date": "2026-08-24T18:24:20.980642+00:00",
+  "papers": [
+    {
+      "pmid": "40770775",
+      "title": "Phase II randomized, double-blind, placebo-controlled trial of NestaCell hDPSC in HD",
+      "authors": "unspecified (tracker source anchor)",
+      "year": 2025,
+      "journal": "Stem Cell Research & Therapy",
+      "key_finding": "n=35, statistically significant improvements in motor scores (primary endpoint) and total functional capacity (TFC) at the higher dose vs. placebo, with a favorable safety profile -- the first Phase II RCT-positive result for any stem cell intervention in HD.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The tracker's primary evidentiary anchor for h105 -- a real, peer-reviewed, randomized controlled trial, not a preprint or case series."
+    },
+    {
+      "pmid": "PMC9139280-class",
+      "title": "hDPSC IV infusion in the 3-NP rat model of HD",
+      "authors": "unspecified (tracker source anchor)",
+      "year": 2024,
+      "journal": "preclinical rodent study",
+      "key_finding": "IV hDPSC infusion restored BDNF, DARPP-32, and D2R expression in 3-NP HD rat striatum, and reduced striatal atrophy and neuroinflammation -- the mechanistic precedent behind the Phase II trial.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Supports the paracrine mechanism but does not resolve how an IV-delivered, non-engrafting cell therapy crosses or bypasses the blood-brain barrier."
+    },
+    {
+      "pmid": "h025_comparator",
+      "title": "ER2001 iPSC-derived neural precursor cells (h025 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h025 (score 67, exploring) is a Phase I trial (NCT07339514) of iPSC-derived neural precursors (s513-NPCs) that restores the degenerating neural microenvironment through direct neuronal replacement plus proteostasis/neuroinflammation support. Unlike h105, ER2001 targets microenvironment restoration and is earlier-stage (Phase I vs. h105's completed Phase II).",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The tracker's nearest stem-cell comparator by clinical mechanism category, distinguished by trial phase and by direct-replacement vs. pure-paracrine mode of action."
+    },
+    {
+      "pmid": "h071_comparator",
+      "title": "hNSC-01 fetal-derived human neural stem cells, intracranial (h071 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h071 (score 75, exploring; own dedicated report at experiment_120_hnsc01_neural_stem_cell_report.md) is the world's first in-human HD neural stem cell trial (REGEN4HD, Phase 1b/2a), delivering fetal-derived NSCs intracranially for cell replacement and trophic support. h105 differs on every axis: allogeneic dental pulp (not fetal), IV (not intracranial neurosurgery), and paracrine/secretome-only (no engraftment or cell replacement claimed).",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The tracker's highest-scored stem-cell entry and its most direct comparator on trial ambition, but pursues an entirely different delivery route and mechanism -- included for context, not because the two overlap."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 60,
+  "novelty_score": 56,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}

@@ -1340,6 +1340,16 @@ def build_experiments_html():
             "fallback_title": "HTT-HAP40 rheostat: a two-preprint mechanism with nanomolar peptides but no CNS-ready compound",
             "fallback_headline": "Score: 62.0/100. Two 2026 preprints describe a coherent HTT-HAP40 stoichiometric rheostat converging on ISR activation and mitochondrial MAM dysfunction, and nanomolar macrocyclic peptides already prove the interface is druggable — but every source is preprint-tier and no compound in the class is CNS-penetrant.",
         },
+        {
+            "id": "EXP-044",
+            "date_display": "Aug 24, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_044_nestacell_hdpsc_report.md",
+            "page": "",
+            "override_title": "NestaCell hDPSC IV stem cell therapy: the only positive Phase II RCT among HD's stem-cell candidates",
+            "fallback_title": "NestaCell hDPSC IV stem cell therapy: the only positive Phase II RCT among HD's stem-cell candidates",
+            "fallback_headline": "Score: 63.0/100. A randomized, double-blind Phase II trial (n=35) showed significant motor and functional benefit from IV allogeneic dental pulp stem cells with no neurosurgery required — but how an IV, non-engrafting cell therapy reaches the CNS remains unresolved, and the trial is small.",
+        },
     ]
 
     cards = []
