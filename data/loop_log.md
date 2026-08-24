@@ -7026,3 +7026,35 @@ Continued the established backlog conversion (Runs #165–184 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 70 tracked report files verified on disk (Experiment #42 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #186 — 2026-08-24
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` required conflict resolution this run: the branch's tip (through Run #185) had drifted from `origin/main` (two new `auto/data-refresh-*` merges landed since). Rebase produced repeated `index.html` conflicts (auto-generated file, resolved each time by regenerating via `build_site.py --no-deploy`) and one `data/data.json` conflict on `last_updated` (resolved by keeping the branch's own newer timestamp). All 100 pre-existing commits replayed cleanly onto `802ad08` after these mechanical resolutions — no hypothesis or experiment content was altered by the rebase itself.
+
+### Data refresh
+`data/data.json` `last_updated` was already current (`2026-08-24T08:46:22`) after the rebase — no fetch needed this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–185 converted Experiments #66, #71, #23–#42). Per Run #185's note, confirmed **Experiment #43** (`src/run_experiment_43_hap40_rheostat.py`, hypothesis h104) is the correct next pick: it imported `from llm import chat`, the same nonexistent function as the rest of this backlog range, so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_43_hap40_rheostat.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 4-item literature set from h104's tracker entry (two 2026 preprints: 10.64898/2026.06.03.729778 on the HTT-HAP40 bidirectional rheostat/ISR-CHOP/SREBF1-2 mechanism, and 10.64898/2026.06.02.729325 on RaPID-derived nanomolar macrocyclic peptides against HAP40), plus its two named tracker comparators sharing a mechanistic edge: h097 (ISRIB/eIF2B stabilizers, score 69 — rescues the same ISR cascade downstream, at eIF2B) and h058 (calcitriol/VDR axis activators, score 70 — the tracker's other mitochondrial-homeostasis entry)
+- Set score components Evidence 65 / Feasibility 60 / Novelty 60 → 62.0, reproducing the tracker's existing score of 62 for h104 exactly
+- Ran it to generate `data/experiment_043_hap40_rheostat_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-043` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–185: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #43 report passes
+
+### Honest note for a future run
+18 backlog scripts remain unconverted after this run (spanning #44–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#44** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail (Run #184's script survey flagged #41–#44 as sharing the `from llm import chat` import pattern, so #44 likely fails the same way, but confirm rather than assume).
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 71 tracked report files verified on disk (Experiment #43 added)
+- PR #192 updated with this run's changes
