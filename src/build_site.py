@@ -1310,6 +1310,16 @@ def build_experiments_html():
             "fallback_title": "Perineuronal nets: a genuinely new extracellular clearance route with no systemic drug behind it",
             "fallback_headline": "Score: 56.0/100. Cross-disease precedent for CSPG/HSPG trapping of aggregating proteins is strong and ChABC has a deep CNS safety record from spinal cord injury — but the HD-specific mechanism rests on a single 2026 commentary, and no candidate in the class can cross the blood-brain barrier.",
         },
+        {
+            "id": "EXP-041",
+            "date_display": "Aug 24, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_041_kcc2_gabaergic_rescue_report.md",
+            "page": "",
+            "override_title": "KCC2 chloride-extrusion modulators: an oral prodrug for a mechanism no other tracked hypothesis touches",
+            "fallback_title": "KCC2 chloride-extrusion modulators: an oral prodrug for a mechanism no other tracked hypothesis touches",
+            "fallback_headline": "Score: 65.0/100. KCC2 loss and the resulting GABA polarity switch are directly confirmed in HD mouse striatum, and CLP290 is already an oral, BBB-penetrant prodrug — but no compound in the class has been dosed in an HD model yet.",
+        },
     ]
 
     cards = []

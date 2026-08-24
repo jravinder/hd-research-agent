@@ -733,6 +733,12 @@
     }
   ],
   "targets": [],
+  "last_updated": "2026-08-23T08:27:27.174898",
+  "stale_sources": [
+    "papers",
+    "trials",
+    "hdbuzz"
+  ],
   "stats": {
     "papers_count": 20,
     "trials_count": 30,

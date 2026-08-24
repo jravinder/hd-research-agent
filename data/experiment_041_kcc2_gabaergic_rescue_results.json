@@ -1,0 +1,59 @@
+{
+  "experiment": 41,
+  "experiment_id": "exp_041",
+  "hypothesis_id": "h102",
+  "drug_class": "CLP257 / CLP290 (oral prodrug) / SW02 -- KCC2 (SLC12A5) positive allosteric modulators",
+  "target": "KCC2 (K-Cl cotransporter 2, SLC12A5) -- neuron-specific Cl- extruder in striatal MSNs; SPAK/OSR1/WNK1 kinase regulatory axis",
+  "date": "2026-08-24T00:24:19.400326+00:00",
+  "papers": [
+    {
+      "pmid": "31337890",
+      "title": "KCC2 mRNA/protein reduction in R6/2 and knock-in HD mouse striatum",
+      "authors": "Bhaskaran et al.",
+      "year": 2019,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "KCC2 mRNA and protein are significantly reduced in R6/2 and knock-in HD mouse models, consistent with mHTT disrupting the SP/KLF9 transcriptional program that drives KCC2 expression in striatal medium spiny neurons.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The tracker's primary direct source for h102 -- an HD-specific animal-model finding, not a human or clinical result."
+    },
+    {
+      "pmid": "CLP290-oral-bioavailability",
+      "title": "CLP290 oral bioavailability, BBB penetration, and efficacy in spinal CCI pain model",
+      "authors": "tracker source anchor",
+      "year": 2026,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "CLP290, the orally bioavailable prodrug of the KCC2 positive allosteric modulator CLP257, is confirmed CNS-penetrant in rodents and efficacious in a spinal chronic constriction injury (CCI) pain model -- the class's clearest non-HD in vivo precedent for restoring KCC2-dependent Cl- extrusion.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Establishes oral dosing and CNS exposure feasibility for the drug class, but in a pain model, not neurodegeneration or HD specifically."
+    },
+    {
+      "pmid": "h065_comparator",
+      "title": "Memantine / amantadine -- NMDA receptor antagonists (h065 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h065 (score 62, exploring) targets postsynaptic NMDA-receptor-mediated excitotoxicity directly; h102's own rationale distinguishes KCC2 modulation as acting upstream of GABA-A gating on Cl- extrusion kinetics, not on glutamatergic excitotoxic signaling -- the two mechanisms are complementary, not overlapping.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's clearest 'what h102 is not' comparator -- both entries target MSN survival/excitability but via non-overlapping receptor systems."
+    },
+    {
+      "pmid": "h020_comparator",
+      "title": "SPN excitability modulators -- KATP openers, AMPA PAMs, KV modulators (h020 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h020 (score 66, exploring) targets striatal projection neuron excitability broadly via potassium-channel homeostasis; h102 targets the specific chloride-extrusion arm of inhibitory (GABAergic) signaling upstream of GABA-A gating, a narrower and mechanistically distinct entry point into the same overall excitability-restoration goal.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's second-closest excitability-modulation neighbor -- shares the goal of restoring normal MSN firing, but via a distinct ion-transport target."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 72,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}
