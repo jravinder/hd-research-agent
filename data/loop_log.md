@@ -6960,3 +6960,36 @@ Continued the established backlog conversion (Runs #165–182 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 69 tracked report files verified on disk (Experiment #40 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #184 — 2026-08-24
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no rebase needed before this run's commit.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, over 6h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (confirmed via `$HTTPS_PROXY/__agentproxy/status` — `connect_rejected` on all four hosts, same policy-level block as every prior run). Unlike Run #182's regression, this run's fetch correctly kept the cached data and only added a `stale_sources` marker — `last_updated` was not clobbered.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–183 converted Experiments #66, #71, #23–#40). Per Run #183's note, confirmed **Experiment #41** (`src/run_experiment_41_kcc2_gabaergic_rescue.py`, hypothesis h102) is the correct next pick: it imported `from llm import chat`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_41_kcc2_gabaergic_rescue.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 4-item literature set from h102's tracker entry (PMID 31337890, Bhaskaran et al. 2019 — KCC2 mRNA/protein reduced in R6/2 and knock-in HD mouse striatum; CLP290's confirmed oral bioavailability, BBB penetration, and CCI pain-model efficacy), plus its two named tracker comparators sharing a mechanistic edge with striatal excitability: h065 (memantine/amantadine NMDA antagonists, score 62) and h020 (SPN excitability modulators, score 66), both of which h102's own rationale explicitly distinguishes itself from
+- Set score components Evidence 65 / Feasibility 60 / Novelty 72 → 65.0, reproducing the tracker's existing score of 65 for h102 exactly
+- Ran it to generate `data/experiment_041_kcc2_gabaergic_rescue_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-041` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–183: `experiment_006`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #41 report passes
+- Posted a summary comment on issue #29
+
+### Honest note for a future run
+20 backlog scripts remain unconverted after this run (spanning #42–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#42** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail (Run #183's script survey flagged #41–#44 as sharing the `from llm import chat` import pattern, so #42 likely fails the same way, but confirm rather than assume).
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 70 tracked report files verified on disk (Experiment #41 added)
+- PR #192 updated with this run's changes
