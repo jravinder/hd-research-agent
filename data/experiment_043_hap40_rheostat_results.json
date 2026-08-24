@@ -1,0 +1,59 @@
+{
+  "experiment": 43,
+  "experiment_id": "exp_043",
+  "hypothesis_id": "h104",
+  "drug_class": "HTT-HAP40 complex stabilizers / HAP40-targeted macrocyclic peptides (RaPID platform macrocycles) / small molecules preserving HTT-HAP40 stoichiometric buffering",
+  "target": "HAP40 (Huntingtin-Associated Protein 40 / FAM109B) -- obligate structural subunit of HTT; HTT-HAP40 stoichiometric rheostat; RMDN3 (PTPIP51) ER-mitochondria tether at MAMs",
+  "date": "2026-08-24T12:28:10.371676+00:00",
+  "papers": [
+    {
+      "pmid": "10.64898/2026.06.03.729778",
+      "title": "HTT-HAP40 complex is a bidirectional cellular rheostat",
+      "authors": "unspecified (tracker source anchor, 2026)",
+      "year": 2026,
+      "journal": "bioRxiv preprint",
+      "key_finding": "Establishes that free apo-HAP40 activates the Integrated Stress Response via ATF4/CHOP while free apo-HTT drives SREBF1/2 cholesterol/lipid biosynthesis, converging on RMDN3 (PTPIP51) at ER-mitochondria contact sites; loss of the HTT-HAP40 stoichiometric balance reproduces HD striatal/cortical transcriptional signatures.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The tracker's primary mechanistic source for h104 -- an unreplicated 2026 preprint, not a peer-reviewed publication."
+    },
+    {
+      "pmid": "10.64898/2026.06.02.729325",
+      "title": "Macrocyclic peptide tools for huntingtin-bound HAP40",
+      "authors": "unspecified (tracker source anchor, 2026)",
+      "year": 2026,
+      "journal": "bioRxiv preprint",
+      "key_finding": "First nanomolar-affinity macrocyclic peptides targeting HAP40, identified via the RaPID (Random nonstandard Peptide Integrated Discovery) platform; HDX-MS and SPR characterization reveal distinct binding epitopes, demonstrating HAP40 is chemically tractable.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Establishes druggability of the HAP40 interface, but macrocyclic peptides (MW >500 Da) face unresolved blood-brain-barrier permeability challenges for CNS delivery."
+    },
+    {
+      "pmid": "h097_comparator",
+      "title": "ISRIB / eIF2B allosteric stabilizers (ISRIB, 2BAct, ex-243, ex-229) (h097 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h097 (score 69, exploring) rescues the Integrated Stress Response downstream, at the eIF2B node, without addressing what activates the ISR in the first place. h104's own rationale distinguishes itself from h097: apo-HAP40 is proposed as an upstream ISR-kinase activator (HRI/GCN2/PERK/PKR), so HAP40 stabilization would prevent ISR activation at its HD-specific cause rather than only rescuing eIF2B function once the ISR is already engaged.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "The tracker's clearest upstream/downstream comparator on the ISR cascade -- both entries converge on the same pathway but intervene at different, potentially additive nodes."
+    },
+    {
+      "pmid": "h058_comparator",
+      "title": "Calcitriol / Vitamin D3 -- CYP27A1-VDR axis activators (h058 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h058 (score 70, exploring) restores mitochondrial homeostasis via the VDR transcriptional axis; h104 restores mitochondrial Complex II/IV function via the HAP40-dependent MAM tether (RMDN3/PTPIP51). Both are mitochondrial-homeostasis strategies in the tracker, but act through entirely distinct entry points -- nuclear receptor transcription versus ER-mitochondria contact site structural integrity.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's nearest mitochondrial-homeostasis neighbor by category, included for context rather than direct mechanistic overlap."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 60,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

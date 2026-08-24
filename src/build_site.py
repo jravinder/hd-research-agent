@@ -1330,6 +1330,16 @@ def build_experiments_html():
             "fallback_title": "Let-7/Lin28 restoration: a genuinely new miRNA-processing axis, one step downstream of EZH2",
             "fallback_headline": "Score: 62.0/100. mHTT directly disrupts the EZH2-Let-7 neurogenic axis in HD models and the Lin28-Let-7 switch has multiple druggable inhibitor chemotypes — but the primary paper's full text is unread, so the direction of the Let-7 change is unconfirmed and no compound in the class has HD-specific data.",
         },
+        {
+            "id": "EXP-043",
+            "date_display": "Aug 24, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_043_hap40_rheostat_report.md",
+            "page": "",
+            "override_title": "HTT-HAP40 rheostat: a two-preprint mechanism with nanomolar peptides but no CNS-ready compound",
+            "fallback_title": "HTT-HAP40 rheostat: a two-preprint mechanism with nanomolar peptides but no CNS-ready compound",
+            "fallback_headline": "Score: 62.0/100. Two 2026 preprints describe a coherent HTT-HAP40 stoichiometric rheostat converging on ISR activation and mitochondrial MAM dysfunction, and nanomolar macrocyclic peptides already prove the interface is druggable — but every source is preprint-tier and no compound in the class is CNS-penetrant.",
+        },
     ]
 
     cards = []
