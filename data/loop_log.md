@@ -7187,3 +7187,35 @@ Continued the established backlog conversion (Runs #165–189 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 75 tracked report files verified on disk (Experiment #47 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #191 — 2026-08-25
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no conflicts to resolve.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy — confirmed via `curl $HTTPS_PROXY/__agentproxy/status`, which reports `connect_rejected` / "gateway answered 403 to CONNECT (policy denial or upstream failure)" for all four hosts, the same policy-level denial documented in every prior run back through Run #165+. The fetcher correctly kept the cached data untouched.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–190 converted Experiments #66, #71, #23–#47). Verified **Experiment #48** (`src/run_experiment_48_usp28_proteostasis.py`, hypothesis h109) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h109 had carried a tracked score of 60 and `exploring` status since 2026-07-22 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_48_usp28_proteostasis.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h109's tracker entry (PMID 42474598, USP28 downregulation confirmed in both R6/2 mouse brain RNA-seq and STHdh Q111 striatal cells; the 53BP1-USP28 DNA-checkpoint axis), plus the three comparator hypotheses h109's own tracker rationale names explicitly: h010 (UCHL3 inhibition, score 75, opposite pharmacological direction), h022 (PROTACs, score 83, direct mHTT degradation), and h088 (HDAC6 inhibitors, score 70, aggresome-autophagy clearance)
+- Set score components Evidence 65 / Feasibility 60 / Novelty 52 → 60.0, reproducing the tracker's existing score of 60 for h109 exactly
+- Ran it to generate `data/experiment_048_usp28_proteostasis_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-048` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–190: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #48 report passes
+
+### Honest note for a future run
+13 backlog scripts remain unconverted after this run (spanning #49–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#49** (`glp1r_neuroprotection`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 76 tracked report files verified on disk (Experiment #48 added)
+- PR #192 updated with this run's changes

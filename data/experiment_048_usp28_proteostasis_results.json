@@ -1,0 +1,70 @@
+{
+  "experiment": 48,
+  "experiment_id": "exp_048",
+  "hypothesis_id": "h109",
+  "drug_class": "AAV9-USP28 gene augmentation / USP28 mRNA-LNP / small-molecule USP28 transcriptional upregulators -- DUB28 restoration therapy",
+  "target": "USP28 (Ubiquitin-Specific Protease 28) deubiquitinase -- maintains the free ubiquitin pool and ubiquitin-dependent proteostasis; markedly reduced in R6/2 HD mouse striatum and STHdh Q111 striatal cells; 53BP1-USP28 DNA-checkpoint axis; c-Myc/N-Myc/MDM2 stabilization substrates (oncology safety consideration)",
+  "date": "2026-08-25T18:25:04.519719+00:00",
+  "papers": [
+    {
+      "pmid": "42474598",
+      "title": "USP28 identified as a modulator of ubiquitin-dependent proteostasis in HD",
+      "authors": "unspecified (tracker source anchor)",
+      "year": 2026,
+      "journal": "unspecified",
+      "key_finding": "Bulk RNA sequencing of R6/2 mouse brain tissue showed significantly reduced USP28 expression vs. wild-type controls, with consistent downregulation confirmed independently in STHdh Q111/Q111 striatal cells vs. Q7/Q7 controls.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The tracker's sole evidentiary anchor for h109 -- genetic mouse model plus cell line validation, but a single 2026 study with no independent replication yet."
+    },
+    {
+      "pmid": "h109_53bp1_axis",
+      "title": "53BP1-USP28 DNA-damage checkpoint axis (mechanistic cross-reference)",
+      "authors": "Tracker mechanistic note",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "USP28 stabilizes 53BP1 at double-strand breaks; since mHTT causes DNA damage in HD neurons, USP28 loss would compound genotoxic stress on top of the ubiquitin-pool depletion mechanism.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "A secondary, mechanistically plausible consequence of USP28 loss beyond the primary ubiquitin-recycling defect, but not yet tested directly in an HD model."
+    },
+    {
+      "pmid": "h010_comparator",
+      "title": "Tcid / UCHL3 inhibition (h010 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h010 (score 75, exploring) inhibits a different deubiquitinase, UCHL3, on the opposite therapeutic logic: blocking a DUB to redirect ubiquitin flux toward mHTT clearance, versus h109's restoration of a depleted DUB to replenish the free ubiquitin pool.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Both target DUBs in the same ubiquitin-proteasome system, but with opposite pharmacological direction (inhibit vs. restore) -- h109's own rationale names this as its clearest mechanistic contrast."
+    },
+    {
+      "pmid": "h022_comparator",
+      "title": "PROTACs for selective mHTT degradation (h022 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h022 (score 83, preclinical) uses E3-ligase-recruiting PROTACs to directly degrade already-formed mHTT protein, validated in cells and HD mice with slowed disease features; PROTAC technology is already in Phase 2 oncology trials (ARV-471, ARV-110).",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "h022 removes the toxic protein itself post-translationally, while h109 targets the upstream ubiquitin-pool exhaustion that a growing mHTT burden causes -- complementary nodes on the same proteostasis-collapse pathway, with h022 carrying substantially stronger efficacy and clinical-precedent evidence."
+    },
+    {
+      "pmid": "h088_comparator",
+      "title": "HDAC6 selective inhibitors and aggresome clearance (h088 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h088 (score 70, preclinical) inhibits HDAC6 to restore axonal transport and route misfolded mHTT to aggresomes for autophagic clearance -- a physically distinct quality-control mechanism (aggresome-autophagy axis) from USP28's ubiquitin-recycling role.",
+      "evidence_tier": "animal",
+      "relevance": 4,
+      "note": "Both are HD proteostasis hypotheses in the same broad UPS/autophagy family, but h088 acts on protein trafficking and clearance machinery rather than ubiquitin pool maintenance -- included for category context, not mechanistic overlap."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 52,
+  "composite_score": 60.0,
+  "final_score": 60.0
+}

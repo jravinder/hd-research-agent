@@ -1380,6 +1380,16 @@ def build_experiments_html():
             "fallback_title": "DRP1 fission inhibitors: two human postmortem mechanisms converge, but chronic blockade risks impairing mitophagy",
             "fallback_headline": "Score: 65.0/100. Direct mHTT-DRP1 interaction and Cys644 S-nitrosylation are both documented in HD patient postmortem tissue, and Mdivi-1 rescues viability in HD-genotype cells — but no HD trial exists for any DRP1 inhibitor, and blocking fission long-term could impair the mitophagy that clears already-damaged mitochondria.",
         },
+        {
+            "id": "EXP-048",
+            "date_display": "Aug 25, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_048_usp28_proteostasis_report.md",
+            "page": "",
+            "override_title": "USP28 DUB restoration: an upstream ubiquitin-recycling fix, the least evidenced of four HD proteostasis hypotheses",
+            "fallback_title": "USP28 DUB restoration: an upstream ubiquitin-recycling fix, the least evidenced of four HD proteostasis hypotheses",
+            "fallback_headline": "Score: 60.0/100. R6/2 mouse and STHdh Q111 cell data both show USP28 loss, a deubiquitinase that recycles the ubiquitin pool — but the finding rests on a single 2026 study with no causal rescue experiment, no delivery vector, and an open oncology safety question from USP28's c-Myc/MDM2 stabilization.",
+        },
     ]
 
     cards = []
