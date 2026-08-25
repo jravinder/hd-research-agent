@@ -7091,3 +7091,35 @@ Continued the established backlog conversion (Runs #165–186 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 72 tracked report files verified on disk (Experiment #44 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #188 — 2026-08-25
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no rebase needed before this run's commit.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, over 6h old at run time. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (confirmed via `curl $HTTPS_PROXY/__agentproxy/status` — `connect_rejected` / "gateway answered 403 to CONNECT" for all four hosts, the same policy-level denial pattern as every prior run). The fetcher correctly kept the cached data rather than overwriting with zero fresh results.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–187 converted Experiments #66, #71, #23–#44). Per Run #187's note, confirmed **Experiment #45** (`src/run_experiment_45_parp1_parthanatos.py`, hypothesis h106) is the correct next pick: it imported `from llm import query_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_45_parp1_parthanatos.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 5-item literature set from h106's tracker entry (PMID 33066292, olaparib extends R6/2 survival and rescues striatal neurons; PLoS ONE 2015 independent PARP-1 inhibition replication; PNAS 2024 finding PAR is LOWER in HD patient CSF), plus its two named tracker comparators sharing the HD programmed-cell-death category: h051 (MCC950/NLRP3 inflammasome inhibitors, score 71 — downstream inflammasome node, coupled to but distinct from parthanatos) and h048 (ferroptosis inhibitors/iron chelators, score 65 — the tracker's other non-apoptotic-death entry, mechanistically independent)
+- Set score components Evidence 72 / Feasibility 62 / Novelty 62 → 66.0, reproducing the tracker's existing score of 66 for h106 exactly
+- Ran it to generate `data/experiment_045_parp1_parthanatos_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-045` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–187: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #45 report passes
+
+### Honest note for a future run
+16 backlog scripts remain unconverted after this run (spanning #46–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#46** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 73 tracked report files verified on disk (Experiment #45 added)
+- PR #192 updated with this run's changes

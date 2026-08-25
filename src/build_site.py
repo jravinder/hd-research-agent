@@ -1350,6 +1350,16 @@ def build_experiments_html():
             "fallback_title": "NestaCell hDPSC IV stem cell therapy: the only positive Phase II RCT among HD's stem-cell candidates",
             "fallback_headline": "Score: 63.0/100. A randomized, double-blind Phase II trial (n=35) showed significant motor and functional benefit from IV allogeneic dental pulp stem cells with no neurosurgery required — but how an IV, non-engrafting cell therapy reaches the CNS remains unresolved, and the trial is small.",
         },
+        {
+            "id": "EXP-045",
+            "date_display": "Aug 25, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_045_parp1_parthanatos_report.md",
+            "page": "",
+            "override_title": "PARP1 inhibitors and parthanatos: three FDA-approved oncology drugs, one unresolved CSF biomarker contradiction",
+            "fallback_title": "PARP1 inhibitors and parthanatos: three FDA-approved oncology drugs, one unresolved CSF biomarker contradiction",
+            "fallback_headline": "Score: 66.0/100. Two independent R6/2 mouse studies show PARP1 inhibition is neuroprotective, and all three candidate drugs are already FDA-approved with human safety data — but a 2024 PNAS study found LOWER, not higher, PAR in HD patient CSF, directly complicating the mouse-derived hyperactivation rationale.",
+        },
     ]
 
     cards = []

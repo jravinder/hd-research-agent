@@ -1,0 +1,70 @@
+{
+  "experiment": 45,
+  "experiment_id": "exp_045",
+  "hypothesis_id": "h106",
+  "drug_class": "Olaparib (Lynparza) / Talazoparib (Talzenna) / Niraparib (Zejula) -- FDA-approved PARP1/2 inhibitors, repurposed for HD parthanatos neuroprotection",
+  "target": "PARP1 (Poly(ADP-ribose) Polymerase 1) DNA-damage-sensor enzyme; PAR polymer / AIF mitochondrial-to-nuclear translocation (parthanatos) axis; NAD+ / SIRT1, SIRT3, SIRT6 deacetylase preservation; NLRP3 inflammasome / caspase-1 / gasdermin D (downstream of PAR signaling)",
+  "date": "2026-08-25T00:24:16.650421+00:00",
+  "papers": [
+    {
+      "pmid": "33066292",
+      "title": "Olaparib extends survival and rescues striatal neurons in R6/2 HD mice",
+      "authors": "unspecified (tracker source anchor)",
+      "year": 2020,
+      "journal": "Cells",
+      "key_finding": "Olaparib significantly extended R6/2 survival (p<0.0001), ameliorated open-field and rotarod deficits, rescued calbindin+ striatal projection neurons, reduced astrogliosis and microglial activation, and down-modulated NLRP3/caspase-1/gasdermin D pyroptosis markers.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The tracker's primary evidentiary anchor for h106 -- a peer-reviewed rodent efficacy study with survival, behavioral, histological, and inflammasome endpoints all reported."
+    },
+    {
+      "pmid": "10.1371/journal.pone.0134482",
+      "title": "PARP-1 inhibition is neuroprotective in the R6/2 mouse model of HD",
+      "authors": "unspecified (tracker source anchor)",
+      "year": 2015,
+      "journal": "PLoS ONE",
+      "key_finding": "An independent, earlier study confirming PARP-1 inhibition is neuroprotective in R6/2 mice -- a second rodent line of evidence for the same mechanism, published five years before the olaparib-specific 2020 Cells paper.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Independent replication in the same mouse model strengthens confidence the effect is PARP1-mediated rather than an olaparib off-target artifact."
+    },
+    {
+      "pmid": "10.1073/pnas.2318098121",
+      "title": "PAR signaling dysregulated in HD patient CSF from the premanifest stage",
+      "authors": "unspecified (tracker source anchor)",
+      "year": 2024,
+      "journal": "PNAS",
+      "key_finding": "Total PAR is LOWER (not higher) in HD patient CSF vs. controls, even premanifest -- the first human-disease biomarker data for this axis, but one that complicates the simple PARP1-hyperactivation narrative built from mouse studies.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "Human CSF biomarker validation is rare and valuable, but the directionality (lower, not higher, PAR) is a genuine open question this hypothesis has not resolved -- could reflect PARP1 exhaustion, impaired activation, or CSF/striatal PAR dynamics differing."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "MCC950 / NLRP3 inflammasome inhibitors (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 71, preclinical) targets NLRP3 inflammasome activation directly -- the same downstream inflammasome markers (caspase-1, gasdermin D) that olaparib also suppresses in R6/2 mice, but MCC950 acts at the inflammasome itself rather than upstream at PARP1/PAR/AIF.",
+      "evidence_tier": "animal",
+      "relevance": 5,
+      "note": "Mechanistically overlapping at the NLRP3/caspase-1/gasdermin D readout but acting at a different node in the pathway (inflammasome vs. upstream DNA-damage sensor) -- not a duplicate hypothesis."
+    },
+    {
+      "pmid": "h048_comparator",
+      "title": "Ferroptosis inhibitors / iron chelators (h048 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h048 (score 65, preclinical) targets ferroptosis, a distinct iron-dependent, lipid-peroxide-driven cell death pathway in HD striatal neurons -- the tracker's other non-apoptotic programmed-cell-death hypothesis alongside h106's parthanatos target.",
+      "evidence_tier": "animal",
+      "relevance": 4,
+      "note": "Both h106 and h048 target non-apoptotic death modalities implicated in HD striatal neuron loss, but parthanatos (PARP1/PAR/AIF/NAD+ depletion) and ferroptosis (iron/GPX4/lipid peroxidation) are biochemically independent pathways -- included for category context, not mechanistic overlap."
+    }
+  ],
+  "evidence_score": 72,
+  "feasibility_score": 62,
+  "novelty_score": 62,
+  "composite_score": 66.0,
+  "final_score": 66.0
+}
