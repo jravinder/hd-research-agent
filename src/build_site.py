@@ -1370,6 +1370,16 @@ def build_experiments_html():
             "fallback_title": "P2X7 receptor antagonists: an upstream purinergic trigger with human Phase II safety data, but no HD efficacy proof yet",
             "fallback_headline": "Score: 63.0/100. Genetic knockout and pharmacological antagonism both reduce neuroinflammation in R6/2 mice, and JNJ-54175446 has completed human Phase II dosing with PET-confirmed CNS target occupancy — but that trial missed its efficacy endpoint, and the mechanism overlaps with the tracker's more directly-supported NLRP3 entries.",
         },
+        {
+            "id": "EXP-047",
+            "date_display": "Aug 25, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_047_drp1_mitochondrial_fission_report.md",
+            "page": "",
+            "override_title": "DRP1 fission inhibitors: two human postmortem mechanisms converge, but chronic blockade risks impairing mitophagy",
+            "fallback_title": "DRP1 fission inhibitors: two human postmortem mechanisms converge, but chronic blockade risks impairing mitophagy",
+            "fallback_headline": "Score: 65.0/100. Direct mHTT-DRP1 interaction and Cys644 S-nitrosylation are both documented in HD patient postmortem tissue, and Mdivi-1 rescues viability in HD-genotype cells — but no HD trial exists for any DRP1 inhibitor, and blocking fission long-term could impair the mitophagy that clears already-damaged mitochondria.",
+        },
     ]
 
     cards = []

@@ -7155,3 +7155,35 @@ Continued the established backlog conversion (Runs #165–188 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 74 tracked report files verified on disk (Experiment #46 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #190 — 2026-08-25
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` (main had advanced to `8207d7e`, two new `auto/data-refresh-*` merges since Run #189) hit two conflicts: `index.html` (auto-generated, resolved by taking the incoming commit's version and fully regenerating at the end via `build_site.py`) and `data/data.json` (`last_updated` field only — kept the newer `main` timestamp). All 107 pre-existing commits replayed cleanly; no hypothesis or experiment content was altered by the rebase itself.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy — the same policy-level denial documented in every prior run back through Run #165+. The fetcher correctly kept the cached data (papers/trials/hdbuzz counts unchanged) rather than overwriting with zero fresh results.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–189 converted Experiments #66, #71, #23–#46). Verified **Experiment #47** (`src/run_experiment_47_drp1_mitochondrial_fission.py`, hypothesis h108) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h108 had carried a tracked score of 65 and `exploring` status since 2026-07-22 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_47_drp1_mitochondrial_fission.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 6-item literature set from h108's tracker entry (Shirendeb et al. 2011 PNAS, direct mHTT-DRP1 interaction in postmortem HD striatum/R6/2 brain; Guo et al. 2013 Nat Med, Cys644 S-nitrosylation in HD patient postmortem neurons; Song et al. 2011 J Neurosci, Mdivi-1 rescues STHdh Q111 cells; P110 peptide cross-disease neuroprotection literature), plus its two named tracker comparators on the mitochondrial-quality-control axis: h053 (Urolithin A/mitophagy activators, score 68 — clears already-damaged mitochondria downstream of the fission event h108 targets) and h044 (Elamipretide, score 64 — inner-membrane cardiolipin stabilization, mechanistically distinct from outer-membrane fission GTPase inhibition)
+- Set score components Evidence 70 / Feasibility 60 / Novelty 64 → 65.0, reproducing the tracker's existing score of 65 for h108 exactly
+- Ran it to generate `data/experiment_047_drp1_mitochondrial_fission_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-047` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–189: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #47 report passes
+
+### Honest note for a future run
+14 backlog scripts remain unconverted after this run (spanning #48–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#48** (`usp28_proteostasis`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 75 tracked report files verified on disk (Experiment #47 added)
+- PR #192 updated with this run's changes
