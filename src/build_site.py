@@ -1360,6 +1360,16 @@ def build_experiments_html():
             "fallback_title": "PARP1 inhibitors and parthanatos: three FDA-approved oncology drugs, one unresolved CSF biomarker contradiction",
             "fallback_headline": "Score: 66.0/100. Two independent R6/2 mouse studies show PARP1 inhibition is neuroprotective, and all three candidate drugs are already FDA-approved with human safety data — but a 2024 PNAS study found LOWER, not higher, PAR in HD patient CSF, directly complicating the mouse-derived hyperactivation rationale.",
         },
+        {
+            "id": "EXP-046",
+            "date_display": "Aug 25, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_046_p2x7r_neuroinflammation_report.md",
+            "page": "",
+            "override_title": "P2X7 receptor antagonists: an upstream purinergic trigger with human Phase II safety data, but no HD efficacy proof yet",
+            "fallback_title": "P2X7 receptor antagonists: an upstream purinergic trigger with human Phase II safety data, but no HD efficacy proof yet",
+            "fallback_headline": "Score: 63.0/100. Genetic knockout and pharmacological antagonism both reduce neuroinflammation in R6/2 mice, and JNJ-54175446 has completed human Phase II dosing with PET-confirmed CNS target occupancy — but that trial missed its efficacy endpoint, and the mechanism overlaps with the tracker's more directly-supported NLRP3 entries.",
+        },
     ]
 
     cards = []

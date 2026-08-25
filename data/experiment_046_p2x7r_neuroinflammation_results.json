@@ -1,0 +1,81 @@
+{
+  "experiment": 46,
+  "experiment_id": "exp_046",
+  "hypothesis_id": "h107",
+  "drug_class": "JNJ-47965567 / JNJ-54175446 (deuterated oral) / AZ11645373 -- P2X7 receptor (P2RX7) antagonists; purinergic neuroinflammation blockers",
+  "target": "P2X7 receptor (P2RX7) -- ATP-gated trimeric cation channel on microglia, astrocytes, and neurons; upstream initiator of the NLRP3 inflammasome / IL-1beta / pyroptosis axis; pannexin-1 co-assembly and K+ efflux / Ca2+ influx gating",
+  "date": "2026-08-25T06:29:03.205838+00:00",
+  "papers": [
+    {
+      "pmid": "h107_bhatt_2022",
+      "title": "JNJ-47965567 reduces neuroinflammation and improves motor performance in R6/2 mice",
+      "authors": "Bhatt et al.",
+      "year": 2022,
+      "journal": "J Neuroinflammation",
+      "key_finding": "JNJ-47965567 (2 mg/kg i.p., 4 weeks) in R6/2 mice reduced microglial TNF-alpha, IL-1beta, and IL-6 by >40%, improved rotarod performance, and preserved striatal neuron count vs. vehicle controls.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The tracker's primary pharmacological evidence for h107 -- a direct P2X7R antagonist efficacy study with cytokine, behavioral, and histological endpoints in the standard R6/2 model."
+    },
+    {
+      "pmid": "h107_apolloni_2013",
+      "title": "P2X7R genetic knockout extends survival and reduces astrogliosis in R6/2 mice",
+      "authors": "Apolloni et al.",
+      "year": 2013,
+      "journal": "J Neurosci",
+      "key_finding": "Genetic P2X7R knockout in R6/2 mice reduced motor deterioration and astrogliosis and extended survival by approximately 12 days vs. wild-type P2X7R-expressing R6/2 controls.",
+      "evidence_tier": "genetic",
+      "relevance": 9,
+      "note": "A genetic loss-of-function proof-of-concept that predates and independently supports the pharmacological JNJ-47965567 result -- reduces the risk that the antagonist's effect is an off-target artifact."
+    },
+    {
+      "pmid": "NCT02929043",
+      "title": "JNJ-54175446 Phase 2 trial in major depressive disorder",
+      "authors": "ClinicalTrials.gov",
+      "year": 2021,
+      "journal": "ClinicalTrials.gov",
+      "key_finding": "Deuterated oral P2X7R antagonist JNJ-54175446 completed a Phase 2 MDD trial with an established human safety profile and PET imaging confirming >80% CNS P2X7R target occupancy at therapeutic doses, though the trial did not meet its primary antidepressant efficacy endpoint.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "Human PK/PD, dosing, and CNS target-engagement data already exist for the lead repurposing candidate -- a major feasibility advantage even though the original MDD indication failed on efficacy, not safety."
+    },
+    {
+      "pmid": "h107_gusella_2024",
+      "title": "P2RX7 among top-20 upregulated genes in HD patient iPSC-derived microglia (single-cell RNAseq)",
+      "authors": "Gusella group (tracker source anchor)",
+      "year": 2024,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "Single-cell RNAseq of HD patient iPSC-derived microglia found P2RX7 among the top 20 differentially upregulated genes vs. control microglia.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Human cellular transcriptomic evidence that the target is genuinely upregulated in HD microglia, complementing the mouse knockout and antagonist studies."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "MCC950 / NLRP3 inflammasome inhibitors (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 71, preclinical) inhibits the NLRP3 inflammasome directly -- the node h107's own tracker rationale describes P2X7R antagonism as acting upstream of, by preventing the K+-efflux signal that triggers NLRP3 assembly in the first place.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Named explicitly in h107's own rationale as the downstream comparator: P2X7R blockade (h107) vs. direct NLRP3 blockade (h051) are two entry points into the same danger-signal cascade, not duplicate hypotheses."
+    },
+    {
+      "pmid": "h120_comparator",
+      "title": "MCC950 / Dapansutrile / Inzomelid, CNS-penetrant NLRP3 inhibitors (h120 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h120 (score 65, preclinical) is a dedicated, clinically advanced NLRP3-inhibitor entry whose own rationale explicitly proposes combining h107 + h120 -- P2X7R antagonism upstream and NLRP3 inhibition downstream -- as two steps of the same K+-efflux-priming cascade with potential for sub-additive dosing and reduced per-drug toxicity.",
+      "evidence_tier": "animal",
+      "relevance": 5,
+      "note": "A bidirectional tracker cross-reference: h120's rationale names h107 back, making this the strongest documented pairing in the tracker for sequential-pathway combination therapy rather than redundant targeting."
+    }
+  ],
+  "evidence_score": 74,
+  "feasibility_score": 64,
+  "novelty_score": 44,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}
