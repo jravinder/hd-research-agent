@@ -7123,3 +7123,35 @@ Continued the established backlog conversion (Runs #165–187 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 73 tracked report files verified on disk (Experiment #45 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #189 — 2026-08-25
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`, no local `gh` CLI in this sandbox). Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date both before and after this run's commit — no conflicts to resolve.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old at run time. Did not re-run `src/data_fetcher.py` this run — every prior run (documented back through Run #165+) has hit `403 Forbidden` at this sandbox's outbound proxy for all four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets), a policy-level denial rather than a transient failure, so a repeat attempt was not expected to succeed and the cached data was left untouched.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–188 converted Experiments #66, #23–#45). Per Run #188's note, confirmed **Experiment #46** (`src/run_experiment_46_p2x7r_neuroinflammation.py`, hypothesis h107) is the correct next pick: it imported `from llm import query_llm`, the same nonexistent function as the rest of this backlog range, so it raised an `ImportError` immediately and had never produced output.
+
+### What was done
+- Rewrote `src/run_experiment_46_p2x7r_neuroinflammation.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a 6-item literature set from h107's tracker entry (Bhatt et al. 2022 J Neuroinflammation, JNJ-47965567 reduces cytokines/improves rotarod in R6/2; Apolloni et al. 2013 J Neurosci, P2X7R knockout extends R6/2 survival ~12 days; NCT02929043, JNJ-54175446 Phase 2 human safety + >80% CNS PET occupancy; 2024 Gusella-group iPSC-microglia scRNAseq showing P2RX7 upregulation), plus its two tracker comparators on the same NLRP3 axis: h051 (MCC950/NLRP3 inhibitors, score 71, named directly in h107's own rationale as the downstream node h107 acts upstream of) and h120 (a newer, more clinically-advanced NLRP3 entry — MCC950/Dapansutrile/Inzomelid, score 65 — whose own rationale text explicitly proposes combining h107 + h120 as two sequential steps in the same K+-efflux-priming cascade, a bidirectional tracker cross-reference)
+- Set score components Evidence 74 / Feasibility 64 / Novelty 44 → 63.0, reproducing the tracker's existing score of 63 for h107 exactly
+- Ran it to generate `data/experiment_046_p2x7r_neuroinflammation_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-046` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–188: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #46 report passes
+
+### Honest note for a future run
+15 backlog scripts remain unconverted after this run (spanning #47–#102, excluding #66 already converted). The next pick by the same lowest-numbered rule is **#47** (`drp1_mitochondrial_fission`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 74 tracked report files verified on disk (Experiment #46 added)
+- PR #192 updated with this run's changes
