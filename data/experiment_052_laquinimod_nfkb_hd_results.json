@@ -1,0 +1,70 @@
+{
+  "experiment": 52,
+  "experiment_id": "exp_052",
+  "hypothesis_id": "h113",
+  "drug_class": "Laquinimod (ABR-215062 / TV-5600) -- oral quinoline-3-carboxamide NF-\u03baB p65 (RelA) nuclear translocation inhibitor and BDNF/Bcl-xL activator; LEGATO-HD Phase 2b compound (Teva / Active Biotech)",
+  "target": "NF-\u03baB p65 (RelA) nuclear translocation -- primary target; TLR-MyD88-TRIF signaling suppressor; BDNF transcriptional activator; Bcl-xL up-regulator in HD striatal MSNs; CNS astrogliosis and microglial hyperactivation reducer",
+  "date": "2026-08-26T18:24:41.868851+00:00",
+  "papers": [
+    {
+      "pmid": "ellrichmann2012",
+      "title": "Laquinimod treatment in the R6/2 mouse model of Huntington's disease",
+      "authors": "Ellrichmann et al.",
+      "year": 2012,
+      "journal": "J Neuroimmune Pharmacol",
+      "key_finding": "Laquinimod 25mg/kg/d in R6/2 HD mice improved rotarod performance, delayed hindlimb clasping onset, elevated striatal and cortical BDNF, reduced GFAP astrogliosis and Iba-1 microglial activation, and reduced striatal atrophy.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The only dedicated HD mouse study for this compound; multi-endpoint convergence (behavior, BDNF, glial markers, atrophy) is a genuine strength, but it is one transgenic model from one lab, not replicated in a knock-in HD model."
+    },
+    {
+      "pmid": "reilmann2019",
+      "title": "Safety and efficacy of laquinimod for Huntington's disease (LEGATO-HD): a multicentre, randomised, double-blind, placebo-controlled, phase 2 study",
+      "authors": "Reilmann et al.",
+      "year": 2019,
+      "journal": "Lancet Neurology / JNNP",
+      "key_finding": "398 early HD patients, 12 months, 0.5mg/d and 1.0mg/d arms. Primary UHDRS-TMS endpoint not met at 0.5mg/d. Exploratory 1.0mg/d arm showed ~30% slower cortical atrophy and slower whole-brain atrophy on volumetric MRI vs placebo.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The largest and most direct human evidence in this tracker for a non-HTT-lowering neuroprotective mechanism -- but the trial's own primary clinical endpoint failed, and the positive MRI signal comes from an underpowered exploratory dose arm, not a pre-specified confirmatory analysis."
+    },
+    {
+      "pmid": "h001_comparator",
+      "title": "Tocilizumab / IL-6 receptor blockade (h001 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h001 (score 80, the highest-scored hypothesis in the tracker) blocks IL-6 receptor signaling downstream of NF-\u03baB-driven IL-6 transcription -- the same cytokine axis laquinimod suppresses transcriptionally, one step upstream.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "h113's own research questions name h001 explicitly: laquinimod acts one step upstream of IL-6R blockade, so the two could in principle combine on the same inflammatory cascade rather than compete -- but this also means h113 targets a crowded mechanistic neighborhood already led by a higher-scored hypothesis."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "MCC950 / NLRP3 inflammasome inhibition (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 71, preclinical) blocks NLRP3 inflammasome assembly downstream of NF-\u03baB-driven NLRP3 transcription -- another node on the same pathway laquinimod acts upstream of.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "A second hypothesis already tracked on the same NF-\u03baB-driven inflammatory cascade, scored higher than h113 despite lacking laquinimod's human clinical MRI signal -- underscoring how crowded this mechanistic space already is in the tracker."
+    },
+    {
+      "pmid": "h095_comparator",
+      "title": "Ruxolitinib / JAK2-STAT3 inhibition (h095 cross-reference, Experiment #34)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h095 (score 68, Experiment #34) blocks a parallel cytokine signaling branch (JAK2/STAT3) rather than the NF-\u03baB axis directly -- the most mechanistically distinct of the three comparators laquinimod's own research questions name.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "The one comparator with a genuinely parallel (not upstream/downstream) mechanism to laquinimod's NF-\u03baB block, and the only one of the three with its own completed experiment report (Experiment #34) to check for overlap against."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 70,
+  "novelty_score": 50,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}

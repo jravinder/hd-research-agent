@@ -1420,6 +1420,16 @@ def build_experiments_html():
             "fallback_title": "MSH3/MutSβ inhibition: HD's strongest human genetic modifier target, orthogonal to every HTT-lowering approach",
             "fallback_headline": "Score: 72.0/100. A 2019 GWAS of 4,082 HD gene carriers found MSH3 the single strongest modifier of onset age, and mouse studies show partial MSH3 reduction alone slows somatic CAG expansion — but no MSH3 inhibitor has reached a human HD trial, and it can only slow future expansion, not reverse mHTT already present.",
         },
+        {
+            "id": "EXP-052",
+            "date_display": "Aug 26, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_052_laquinimod_nfkb_hd_report.md",
+            "page": "",
+            "override_title": "Laquinimod's NF-κB/BDNF axis: the only tracked neuroinflammation hypothesis with completed human HD trial data, but a failed primary endpoint",
+            "fallback_title": "Laquinimod's NF-κB/BDNF axis: the only tracked neuroinflammation hypothesis with completed human HD trial data, but a failed primary endpoint",
+            "fallback_headline": "Score: 65.0/100. LEGATO-HD's Phase 2b trial (n=398) showed laquinimod slows cortical and whole-brain MRI atrophy at 1.0mg/d, and it uniquely combines NF-κB suppression with BDNF elevation — but the trial's primary motor endpoint failed, the MRI signal is exploratory, and the HD program has not advanced since 2019.",
+        },
     ]
 
     cards = []
