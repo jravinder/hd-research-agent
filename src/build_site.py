@@ -1400,6 +1400,16 @@ def build_experiments_html():
             "fallback_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, but likely a tracked duplicate of h046",
             "fallback_headline": "Score: 67.0/100. Semaglutide, liraglutide, and exenatide are FDA-approved with a cross-disease Parkinson's Phase 2 precedent, but this hypothesis's HD evidence is one peripherally-dosed mouse study — and it appears to duplicate h046, a separately tracked entry on the same three drugs.",
         },
+        {
+            "id": "EXP-050",
+            "date_display": "Aug 26, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_050_trem2_microglial_agonism_report.md",
+            "page": "",
+            "override_title": "TREM2 agonist antibodies: confirmed human CNS target engagement, but an unresolved synaptic-pruning risk",
+            "fallback_title": "TREM2 agonist antibodies: confirmed human CNS target engagement, but an unresolved synaptic-pruning risk",
+            "fallback_headline": "Score: 63.0/100. AL002c's Phase 2 trial confirmed dose-dependent CNS TREM2 engagement in humans, and HD patient caudate shows selective loss of TREM2+ homeostatic microglia — but that trial missed its cognitive endpoint in Alzheimer's, and no HD study has tested whether restoring TREM2 signaling clears mHTT aggregates or accelerates synapse pruning instead.",
+        },
     ]
 
     cards = []
