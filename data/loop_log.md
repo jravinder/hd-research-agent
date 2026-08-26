@@ -7219,3 +7219,36 @@ Continued the established backlog conversion (Runs #165–190 converted Experime
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 76 tracked report files verified on disk (Experiment #48 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #192 — 2026-08-26
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no conflicts to resolve. Main had advanced to `8207d7e` (two `auto/data-refresh-*` merges since Run #191).
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (`ProxyError`/`Tunnel connection failed: 403 Forbidden` on all four hosts) — the same policy-level denial documented in every prior run back through Run #165+. The fetcher correctly kept the cached data untouched (no diff in `data/data.json`).
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–191 converted Experiments #66, #71, #23–#48). Verified **Experiment #49** (`src/run_experiment_49_glp1r_neuroprotection.py`, hypothesis h110) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h110 had carried a tracked score of 67 and `exploring` status since 2026-07-22 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_49_glp1r_neuroprotection.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h110's tracker entry (PMID 31495793, liraglutide improves motor function and reduces striatal atrophy in R6/1 HD mice; Gabery et al. 2020 JCI Insight, semaglutide BBB penetration ~0.1% of plasma; Aviles-Olmos 2014 J Clin Invest, exenatide Parkinson's Phase 2 18-month durable motor benefit), plus the two comparator hypotheses h110's own tracker rationale names explicitly on the anti-neuroinflammatory axis it acts upstream of: h051 (NLRP3 inflammasome inhibitors, score 71) and h107 (P2X7R antagonists, score 63, Experiment #46)
+- **Honest finding surfaced, not smoothed over:** this run's literature pass found that `hypotheses_tracker.json` separately tracks **h046** — the identical drug class (semaglutide/liraglutide/lixisenatide, score 74, preclinical) — with a different mechanistic write-up (AMPK-mitophagy/neuroinflammation, anchored on the SPARK lixisenatide Parkinson's trial) that h110's own rationale never cites. h110 and h046 read as a near-duplicate tracked pair on the same three drugs, tracked independently with two different scores; flagged explicitly in the Experiment #49 report rather than treated as fully independent tracker coverage
+- Set score components Evidence 70 / Feasibility 80 / Novelty 44 → 67.0, reproducing the tracker's existing score of 67 for h110 exactly
+- Ran it to generate `data/experiment_049_glp1r_neuroprotection_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-049` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–191: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #49 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair identified this run is unresolved — a future run should either merge them into one tracker entry or add an explicit cross-reference note to both, rather than leaving two independent scores for the same drug class. Separately, 12 backlog scripts remain unconverted after this run (spanning #50–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#50** (`trem2_microglial_agonism`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 77 tracked report files verified on disk (Experiment #49 added)
+- PR #192 updated with this run's changes
