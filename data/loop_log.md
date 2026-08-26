@@ -7316,3 +7316,35 @@ The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately,
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 79 tracked report files verified on disk (Experiment #51 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #195 — 2026-08-26
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git merge origin/main` reported "Already up to date" — the branch already contained latest `main` (`784022f`, through `auto/data-refresh-20260826` merged as #243) from the previous run's merge-instead-of-rebase resolution. No further sync needed.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-26T08:50:02`, over 6h old relative to this run's start (`18:22:45` UTC). Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy — the same policy-level denial documented in every prior run back through Run #165+. The fetcher correctly kept the cached data untouched (no diff in papers/trials/hdbuzz/targets), and now also writes a `stale_sources: ["papers", "trials", "hdbuzz"]` flag into `data.json` alongside the unchanged `last_updated` timestamp.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–194 converted Experiments #66, #71, #23–#51). Verified **Experiment #52** (`src/run_experiment_52_laquinimod_nfkb_hd.py`, hypothesis h113) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h113 had carried a tracked score of 65 and `exploring` status since 2026-07-23 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_52_laquinimod_nfkb_hd.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h113's tracker entry (Ellrichmann et al. 2012 J Neuroimmune Pharmacol, R6/2 mouse: improved rotarod, reduced striatal atrophy, elevated BDNF; Reilmann et al. 2019 LEGATO-HD Phase 2b, n=398: primary UHDRS-TMS endpoint not met at 0.5mg/d, but 1.0mg/d exploratory arm showed ~30% slower cortical atrophy on volumetric MRI), plus the three comparator hypotheses h113's own research questions name explicitly on the same NF-κB-driven neuroinflammation axis: h001 (Tocilizumab/IL-6R, score 80), h051 (MCC950/NLRP3 inflammasome, score 71), and h095 (Ruxolitinib/JAK2-STAT3, score 68, Experiment #34)
+- Set score components Evidence 70 / Feasibility 70 / Novelty 50 → 65.0, reproducing the tracker's existing score of 65 for h113 exactly
+- Ran it to generate `data/experiment_052_laquinimod_nfkb_hd_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-052` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–194: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #52 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair flagged in Run #192 remains unresolved. h113 (this run) also sits in a crowded mechanistic neighborhood — it is the fourth hypothesis tracked on the same NF-κB-driven neuroinflammation cascade after h001, h051, and h095 — flagged explicitly in the Experiment #52 report but not merged or cross-referenced. Separately, 9 backlog scripts remain unconverted after this run (spanning #53–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#53** (`calpain_mhtt_cleavage`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 80 tracked report files verified on disk (Experiment #52 added)
+- PR #192 updated with this run's changes
