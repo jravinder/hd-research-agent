@@ -1410,6 +1410,16 @@ def build_experiments_html():
             "fallback_title": "TREM2 agonist antibodies: confirmed human CNS target engagement, but an unresolved synaptic-pruning risk",
             "fallback_headline": "Score: 63.0/100. AL002c's Phase 2 trial confirmed dose-dependent CNS TREM2 engagement in humans, and HD patient caudate shows selective loss of TREM2+ homeostatic microglia — but that trial missed its cognitive endpoint in Alzheimer's, and no HD study has tested whether restoring TREM2 signaling clears mHTT aggregates or accelerates synapse pruning instead.",
         },
+        {
+            "id": "EXP-051",
+            "date_display": "Aug 26, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_051_msh3_somatic_expansion_report.md",
+            "page": "",
+            "override_title": "MSH3/MutSβ inhibition: HD's strongest human genetic modifier target, orthogonal to every HTT-lowering approach",
+            "fallback_title": "MSH3/MutSβ inhibition: HD's strongest human genetic modifier target, orthogonal to every HTT-lowering approach",
+            "fallback_headline": "Score: 72.0/100. A 2019 GWAS of 4,082 HD gene carriers found MSH3 the single strongest modifier of onset age, and mouse studies show partial MSH3 reduction alone slows somatic CAG expansion — but no MSH3 inhibitor has reached a human HD trial, and it can only slow future expansion, not reverse mHTT already present.",
+        },
     ]
 
     cards = []
