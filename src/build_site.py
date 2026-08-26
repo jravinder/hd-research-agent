@@ -1390,6 +1390,16 @@ def build_experiments_html():
             "fallback_title": "USP28 DUB restoration: an upstream ubiquitin-recycling fix, the least evidenced of four HD proteostasis hypotheses",
             "fallback_headline": "Score: 60.0/100. R6/2 mouse and STHdh Q111 cell data both show USP28 loss, a deubiquitinase that recycles the ubiquitin pool — but the finding rests on a single 2026 study with no causal rescue experiment, no delivery vector, and an open oncology safety question from USP28's c-Myc/MDM2 stabilization.",
         },
+        {
+            "id": "EXP-049",
+            "date_display": "Aug 26, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_049_glp1r_neuroprotection_report.md",
+            "page": "",
+            "override_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, but likely a tracked duplicate of h046",
+            "fallback_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, but likely a tracked duplicate of h046",
+            "fallback_headline": "Score: 67.0/100. Semaglutide, liraglutide, and exenatide are FDA-approved with a cross-disease Parkinson's Phase 2 precedent, but this hypothesis's HD evidence is one peripherally-dosed mouse study — and it appears to duplicate h046, a separately tracked entry on the same three drugs.",
+        },
     ]
 
     cards = []
