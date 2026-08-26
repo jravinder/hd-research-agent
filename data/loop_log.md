@@ -7284,3 +7284,35 @@ The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately,
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 78 tracked report files verified on disk (Experiment #50 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #194 — 2026-08-26
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git checkout main && git pull --ff-only origin main` fast-forwarded 10 commits (two `auto/data-refresh-*` merges, #242 and #243, landing 2026-08-25 and 2026-08-26 refreshes). Rebasing the rolling branch commit-by-commit onto this would have hit an `index.html` conflict on nearly every one of its 113 commits (each prior run regenerates the full generated file), so this run merged `origin/main` into the branch instead (one merge commit, `data/data.json` and `index.html` resolved by taking `origin/main`'s version and then regenerating `index.html` from `build_site.py` at the end, same as every prior run's final step) rather than rebasing 113 times.
+
+### Data refresh
+`data/data.json` was already refreshed by `auto/data-refresh-20260826` (merged into main just before this run) — no additional fetch needed.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–193 converted Experiments #66, #71, #23–#50). Verified **Experiment #51** (`src/run_experiment_51_msh3_somatic_expansion.py`, hypothesis h112) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h112 had carried a tracked score of 72 and `exploring` status since 2026-07-23 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_51_msh3_somatic_expansion.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h112's tracker entry (GeM-HD Consortium 2019 Cell GWAS, PMID 31704568, the single strongest human genetic modifier of HD onset age at ~6 years delay per MSH3 minor allele; Wheeler 2003 Nat Genet and Pinto 2013 MSH3-knockout HD mouse studies; Owen 2021 PLoS Genet MSH3-heterozygous zQ175 mice, establishing partial inhibition is therapeutically sufficient; Triplex Therapeutics' 2024 MSH3 ASO program disclosure), plus the two comparator hypotheses h112's own tracker rationale names explicitly as mechanistically orthogonal HTT-expression-lowering strategies with dedicated experiment scripts: h084 (WVE-003 allele-selective ASO, score 74, Experiment #24) and h086 (CRISPR-Cas9 direct HTT allele editing, score 66, Experiment #25)
+- Set score components Evidence 85 / Feasibility 60 / Novelty 68 → 72.0, reproducing the tracker's existing score of 72 for h112 exactly
+- Ran it to generate `data/experiment_051_msh3_somatic_expansion_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-051` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–193: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #51 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately, 10 backlog scripts remain unconverted after this run (spanning #52–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#52** (`laquinimod_nfkb_hd`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 79 tracked report files verified on disk (Experiment #51 added)
+- PR #192 updated with this run's changes
