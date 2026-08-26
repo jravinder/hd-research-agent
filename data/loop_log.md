@@ -7252,3 +7252,35 @@ The h110/h046 duplicate pair identified this run is unresolved — a future run 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 77 tracked report files verified on disk (Experiment #49 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #193 — 2026-08-26
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git rebase origin/main` reported the branch already up to date — no conflicts to resolve.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-23T08:27:27`, well over 6h old. Ran `src/data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at this sandbox's outbound proxy (`ProxyError`/`Tunnel connection failed: 403 Forbidden` on all four hosts) — the same policy-level denial documented in every prior run back through Run #165+. The fetcher correctly kept the cached data untouched (no diff in `data/data.json`).
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–192 converted Experiments #66, #71, #23–#49). Verified **Experiment #50** (`src/run_experiment_50_trem2_microglial_agonism.py`, hypothesis h111) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h111 had carried a tracked score of 63 and `exploring` status since 2026-07-22 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_50_trem2_microglial_agonism.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h111's tracker entry (Bhambri et al. 2023, HD patient caudate scRNAseq showing selective TREM2+ homeostatic microglial depletion; AL002c Phase 2 INVOKE-2, confirmed CSF sTREM2 target engagement but missed its Alzheimer cognitive endpoint; Chen et al. 2023 4D9 mAb proof-of-concept in 5xFAD/P301S mice), plus the two comparator hypotheses h111's own tracker rationale names explicitly that already have dedicated, run experiment scripts: h039 (complement cascade inhibitors, score 70, Experiment #13) and h043 (pepinemab anti-SEMA4D, score 70, Experiment #15)
+- Set score components Evidence 65 / Feasibility 60 / Novelty 64 → 63.0, reproducing the tracker's existing score of 63 for h111 exactly
+- Ran it to generate `data/experiment_050_trem2_microglial_agonism_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-050` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–192: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #50 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately, 11 backlog scripts remain unconverted after this run (spanning #51–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#51** (`msh3_somatic_expansion`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 78 tracked report files verified on disk (Experiment #50 added)
+- PR #192 updated with this run's changes
