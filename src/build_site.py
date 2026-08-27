@@ -1460,6 +1460,16 @@ def build_experiments_html():
             "fallback_title": "Sigma-1 receptor agonists: an upstream ER-mitochondria Ca2+ gate with a fast fluvoxamine repurposing path, but one unreplicated mouse study",
             "fallback_headline": "Score: 64.0/100. SIGMAR1 agonists gate ER-to-mitochondria Ca2+ transfer upstream of mitochondrial overload and activate a UPR branch the tracker's other ER-stress hypothesis doesn't touch, and fluvoxamine offers a fast FDA-approved repurposing path — but the only HD-genetic-model data point is a single R6/2 mouse study never independently replicated, and no Sigma-1R agonist has reached an HD trial.",
         },
+        {
+            "id": "EXP-056",
+            "date_display": "Aug 27, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_056_fgf21_fgfr1_klb_neuroprotection_report.md",
+            "page": "",
+            "override_title": "FGF21 analogs: a receptor tyrosine kinase route to the same PGC-1α deficit four other hypotheses target, but co-receptor expression in HD's vulnerable neurons is unconfirmed",
+            "fallback_title": "FGF21 analogs: a receptor tyrosine kinase route to the same PGC-1α deficit four other hypotheses target, but co-receptor expression in HD's vulnerable neurons is unconfirmed",
+            "fallback_headline": "Score: 66.0/100. FGF21 analogs like efruxifermin (Phase 3 for NASH) reach PGC-1α rescue through a cell-surface FGFR1c/β-Klotho receptor genuinely distinct from four other tracked PGC-1α hypotheses, backed by the broadest single HD mouse study in that group — but β-Klotho expression in HD's vulnerable striatal neurons has never been confirmed, and every candidate compound carries an unresolved blood-brain-barrier penetration risk.",
+        },
     ]
 
     cards = []

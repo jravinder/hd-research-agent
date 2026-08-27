@@ -1,0 +1,81 @@
+{
+  "experiment": 56,
+  "experiment_id": "exp_056",
+  "hypothesis_id": "h117",
+  "drug_class": "Pegbelfermin (BMS-986036, PEGylated FGF21 analog, Pfizer/BMS) / Efruxifermin (AKR-001, Fc-FGF21 fusion, Akero Therapeutics, Phase 3 HARMONY) / LY2405319 (recombinant FGF21 analog, Eli Lilly) / Aldafermin (NGM282, NGM Biopharmaceuticals) / NNC9204-0021 (Novo Nordisk long-acting FGF21 analog)",
+  "target": "FGF21 endocrine ligand -> FGFR1c (FGF Receptor 1c isoform) + beta-Klotho (KLB, obligate co-receptor) complex in striatal MSNs, cortical neurons, and astrocytes; downstream: JAK1-STAT3-PGC-1alpha (mitochondrial biogenesis); PI3K/Akt/FOXO1 (anti-apoptotic); AMPK (autophagy flux); PPAR-alpha/gamma coactivation; NRF2 nuclear translocation; CREB phosphorylation -> BDNF/TrkB transcription",
+  "date": "2026-08-27T18:25:06.690965+00:00",
+  "papers": [
+    {
+      "pmid": "zheng2022",
+      "title": "FGF21 rescues mitochondrial and behavioral deficits in a transgenic mouse model of Huntington's disease",
+      "authors": "Zheng et al.",
+      "year": 2022,
+      "journal": "Redox Biology",
+      "key_finding": "Recombinant FGF21 (0.5 mg/kg/day i.p., 4 weeks) in N171-82Q HD mice improved rotarod performance at 10 weeks (p<0.05 vs vehicle), reduced striatal mHTT aggregate burden by IHC, normalized PGC-1alpha/NRF1/TFAM mRNA, reduced DRP1 phosphorylation (mitochondrial fission), and attenuated microglial Iba1+ activation.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The only direct HD-genetic-model dataset in this set, and unusually broad (behavioral, aggregate burden, transcriptional, and mitochondrial-fission readouts together) -- but one transgenic (N171-82Q, truncated N-terminal fragment) study, not replicated in a full-length knock-in model (zQ175, YAC128) or an independent lab."
+    },
+    {
+      "pmid": "cui2006",
+      "title": "Transcriptional repression of PGC-1alpha by mutant huntingtin leads to mitochondrial dysfunction and neurodegeneration",
+      "authors": "Cui et al.",
+      "year": 2006,
+      "journal": "Cell",
+      "key_finding": "mHTT directly represses PGC-1alpha transcription in striatal neurons -- one of the most replicated transcriptomic findings in HD, and the mechanistic linchpin shared by every PGC-1alpha-axis hypothesis in the tracker (h004, h021, h061, h115, h117).",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "General HD mechanistic biology, not FGF21-specific -- establishes the deficit h117 proposes to rescue, but not that the FGFR1c/KLB route rescues it any better than the other four routes to the same endpoint."
+    },
+    {
+      "pmid": "ferre_marcet2023",
+      "title": "Elevated FGF21 in Huntington's disease patient CSF and plasma as a compensatory neuroprotective signal",
+      "authors": "Ferr\u00e9-Marcet et al.",
+      "year": 2023,
+      "journal": "J Neuroinflammation",
+      "key_finding": "FGF21 is elevated in HD patient CSF and plasma, analogous to the compensatory FGF21 elevation reported in mitochondrial disease patients -- consistent with an active but insufficient endogenous FGF21/FGFR1c axis in human HD.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "The only human HD data point in this set, and it cuts both ways: it confirms the axis is biologically active in HD patients, but elevated endogenous FGF21 alongside ongoing disease progression also raises the question of receptor saturation or resistance, which would blunt any benefit from exogenous analogs."
+    },
+    {
+      "pmid": "bookout2013",
+      "title": "FGF21 regulates metabolism and neuroendocrine circuits through the FGFR1c/beta-Klotho receptor complex",
+      "authors": "Bookout et al.",
+      "year": 2013,
+      "journal": "Cell Metabolism",
+      "key_finding": "Established FGFR1c + KLB as the obligate co-receptor complex for FGF21 in hypothalamic neurons by in situ hybridization; Owen et al. 2014 Diabetes extended this to cortical and striatal neurons by single-cell profiling, but neither paper resolves KLB protein expression specifically in dorsal striatal MSNs.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "The mechanistic foundation for receptor specificity, but a general metabolic-neuroscience finding, not an HD study -- and the key uncertainty (KLB in the MSN population most vulnerable in HD) remains unresolved by either paper."
+    },
+    {
+      "pmid": "h115_comparator",
+      "title": "SGLT2 inhibitors -- beta-hydroxybutyrate/NLRP3/AMPK route to PGC-1alpha (h115 cross-reference, tracker score 62)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h115 reaches PGC-1alpha indirectly via ketone-body-mediated NLRP3 suppression and AMPK activation, resting on a single non-peer-reviewed R6/2 preprint (Instone 2024) as its only HD-model evidence.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "h117's own rationale names h115 explicitly as a downstream-converging but mechanistically distinct route to the same PGC-1alpha endpoint; h117's Zheng 2022 peer-reviewed animal data is stronger than h115's sole unreplicated preprint, though neither has clinical HD evidence."
+    },
+    {
+      "pmid": "h021_comparator",
+      "title": "Nicotinamide riboside/NMN -- NAD+/SIRT1 deacetylation route to PGC-1alpha (h021 cross-reference, tracker score 76, in_trials)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h021 is the highest-scored PGC-1alpha-axis comparator and the only one with in-human HD trial status, activating PGC-1alpha via SIRT1-mediated K183 deacetylation rather than JAK1-STAT3 transcriptional induction.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "h021's in_trials status sets the bar the FGFR1c/KLB route (h117) has not yet approached -- h117 remains preclinical with no HD trial, and NAD+ repletion is a fundamentally different biochemical lever (post-translational deacetylation) than a cell-surface receptor cascade."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 60,
+  "novelty_score": 68,
+  "composite_score": 66.0,
+  "final_score": 66.0
+}
