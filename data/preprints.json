@@ -692,8 +692,30 @@
       "category": "systems biology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.08.21.746221v1",
       "ingested_at": "2026-08-25T08:42:02.182612"
+    },
+    "10.64898/2026.02.03.703442": {
+      "doi": "10.64898/2026.02.03.703442",
+      "title": "Natural Variation in Drosophila melanogaster Clock PolyQ Length: Geographic Gradients and Functional Properties",
+      "authors": "Yair, M.; Fishman, B.; Kapun, M.; Tauber, E.",
+      "abstract": "Natural variation in circadian clock genes provides a powerful framework for understanding how organisms respond to environmental heterogeneity. The Clock (Clk) gene encodes a core transcriptional regulator of circadian rhythms and contains a polymorphic polyglutamine (polyQ) tract whose evolutionary significance remains unclear. Here, we integrate population genomic, behavioral, and molecular analyses to investigate the functional and geographic patterns of Clk polyQ variation in Drosophila melanogaster. Using data from 127 European populations, we identify 11 Clk polyQ alleles and find that their frequencies are geographically structured, most consistently along an east-west gradient: the Q25 and Q27 alleles show robust clines in longitude and in a bioclimatic axis of continentality, whereas latitudinal and altitudinal trends are weaker. Behavioral assays of near-isogenic lines revealed that polyQ length modulates circadian function under thermal challenge: most alleles maintained stable free-running periods across temperatures, whereas the intermediate-length Q25 allele showed the strongest, though modest, temperature sensitivity. Circadian phase showed pronounced allele-specifi",
+      "posted_date": "2026-08-26",
+      "server": "biorxiv",
+      "category": "evolutionary biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.02.03.703442v1",
+      "ingested_at": "2026-08-27T18:50:52.508606"
+    },
+    "10.64898/2026.08.21.746138": {
+      "doi": "10.64898/2026.08.21.746138",
+      "title": "Development and validation of highly selective monoclonal antibodies for the detection of huntingtin neoepitopes",
+      "authors": "Doherty, E. M.; Missineo, A.; Tomei, L.; Alaimo, N.; Martufi, P.; Zavattieri, M.; Colicchia, V.; Cariulo, C.; Fodale, V.; Seguin, J.; Esquina, C.; Huang, N.; Wu, H.-Y.; Pace, J.; Phillips, J.; Landles, C.; Dominguez, C.; Munoz-Sanjuan, I.",
+      "abstract": "Huntington's disease is caused by a CAG repeat tract expansion in the huntingtin gene, resulting in production of pathogenic N-terminal huntingtin protein fragments associated with disease pathology. Despite their central role, detection of these fragments has relied on a limited antibody repertoire with reproducibility concerns. Here, we describe the generation and characterization of recombinant rabbit monoclonal antibodies targeting two reciprocal neoepitopes flanking the huntingtin exon 1/exon 2 junction corresponding to amino acids P90 and K91. The P90 antibodies (clones 1B12, 11G2) demonstrate fragment-length-selective recognition of the C-terminal HTTexon1 P90 neoepitope with no detectable binding to full length huntingtin. A side-by-side comparison of the widely used monoclonal antibody MW8 from two different sources revealed measurable lot-to-lot drift in its fragment selectivity, whereas the recombinant P90 antibodies, expressed from a defined, sequenced clone, maintained consistent specificity, addressing this source-dependent variability. Whereas P90-positive fragments can arise through alternative splicing of the HTT1a transcript, generation of the reciprocal K91 N-ter",
+      "posted_date": "2026-08-26",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.21.746138v1",
+      "ingested_at": "2026-08-27T18:51:07.451571"
     }
   },
-  "last_run": "2026-08-26T08:50:01.936901",
-  "total_preprints": 63
+  "last_run": "2026-08-27T18:52:42.721638",
+  "total_preprints": 65
 }
