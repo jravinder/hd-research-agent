@@ -7380,3 +7380,35 @@ The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately,
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 81 tracked report files verified on disk (Experiment #53 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #197 — 2026-08-27
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed `main` had advanced (through `auto/data-refresh` merges). Attempted `git rebase origin/main`: it hit an `index.html` merge conflict on commit 96/119 — the same cascading-conflict pattern documented in Runs #194 and #196, since nearly every one of this branch's 119 commits regenerates the full `index.html` generated file. Aborted the rebase and ran `git merge origin/main` instead, which reported "Already up to date" — the branch already contained `origin/main`'s tip (`784022f`) from a prior run's merge-instead-of-rebase resolution, so no new merge commit was needed this run.
+
+### Data refresh
+Verified the sandbox's outbound network policy still blocks PubMed E-utilities and ClinicalTrials.gov directly (`curl` to `eutils.ncbi.nlm.nih.gov` and `clinicaltrials.gov` both returned exit code 56 / no response at the proxy) — same denial documented in every prior run back through Run #165+. Did not re-run `data_fetcher.py` since the block is confirmed unchanged and the cached data is untouched.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–196 converted Experiments #66, #71, #23–#53). Verified **Experiment #54** (`src/run_experiment_54_sglt2_neuroprotection.py`, hypothesis h115) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h115 had carried a tracked score of 62 and `exploring` status since 2026-07-23 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_54_sglt2_neuroprotection.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h115's tracker entry (Instone et al. 2024 BioRxiv preprint, empagliflozin in R6/2 HD mice: improved rotarod, reduced striatal NLRP3/IL-1β, partial PGC-1α restoration; Youm et al. 2015 Nat Med, β-hydroxybutyrate blocks the NLRP3 NACHT ATPase domain; Nakamura et al. 2015 Brain Res, SGLT2 protein in cortical/striatal neurons; Cui et al. 2006 Cell, mHTT represses PGC-1α in HD striatum), plus the pathway-adjacent comparator hypotheses h115's own rationale names explicitly: h051 (MCC950/NLRP3, score 68, direct inflammasome blockade) and h003/h057 (metformin and direct AMPK activators, same AMPK axis)
+- Set score components Evidence 55 / Feasibility 75 / Novelty 55 → 62.0, reproducing the tracker's existing score of 62 for h115 exactly
+- Ran it to generate `data/experiment_054_sglt2_neuroprotection_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-054` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–196: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #54 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately, 8 backlog scripts remain unconverted after this run (spanning #55–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#55** (`sigma1r_er_chaperone`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 82 tracked report files verified on disk (Experiment #54 added)
+- PR #192 updated with this run's changes

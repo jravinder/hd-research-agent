@@ -1440,6 +1440,16 @@ def build_experiments_html():
             "fallback_title": "Calpain inhibitors: blocking the proteolytic step that makes mHTT fragments toxic, but with zero HD clinical evidence",
             "fallback_headline": "Score: 65.0/100. Calpain-1/2 cleave mHTT into fragments that dominate human HD patient inclusion bodies, and blocking that step is mechanistically distinct from every mRNA- or protein-lowering hypothesis in the tracker — but every data point remains confined to the R6/2 mouse model, with no HD-specific clinical trial for any calpain inhibitor.",
         },
+        {
+            "id": "EXP-054",
+            "date_display": "Aug 27, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_054_sglt2_neuroprotection_report.md",
+            "page": "",
+            "override_title": "SGLT2 inhibitors: one FDA-approved pill reaching five neuroprotective pathways at once, anchored by a single unreplicated preprint",
+            "fallback_title": "SGLT2 inhibitors: one FDA-approved pill reaching five neuroprotective pathways at once, anchored by a single unreplicated preprint",
+            "fallback_headline": "Score: 62.0/100. Empagliflozin and its class reach beta-hydroxybutyrate/NLRP3, AMPK/autophagy, and PGC-1α/mitochondrial biogenesis simultaneously with an unmatched human cardiovascular safety record — but the only HD-model data is a single non-peer-reviewed R6/2 mouse preprint, and its pathways overlap meaningfully with existing NLRP3 and AMPK hypotheses in the tracker.",
+        },
     ]
 
     cards = []
