@@ -1430,6 +1430,16 @@ def build_experiments_html():
             "fallback_title": "Laquinimod's NF-κB/BDNF axis: the only tracked neuroinflammation hypothesis with completed human HD trial data, but a failed primary endpoint",
             "fallback_headline": "Score: 65.0/100. LEGATO-HD's Phase 2b trial (n=398) showed laquinimod slows cortical and whole-brain MRI atrophy at 1.0mg/d, and it uniquely combines NF-κB suppression with BDNF elevation — but the trial's primary motor endpoint failed, the MRI signal is exploratory, and the HD program has not advanced since 2019.",
         },
+        {
+            "id": "EXP-053",
+            "date_display": "Aug 27, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_053_calpain_mhtt_cleavage_report.md",
+            "page": "",
+            "override_title": "Calpain inhibitors: blocking the proteolytic step that makes mHTT fragments toxic, but with zero HD clinical evidence",
+            "fallback_title": "Calpain inhibitors: blocking the proteolytic step that makes mHTT fragments toxic, but with zero HD clinical evidence",
+            "fallback_headline": "Score: 65.0/100. Calpain-1/2 cleave mHTT into fragments that dominate human HD patient inclusion bodies, and blocking that step is mechanistically distinct from every mRNA- or protein-lowering hypothesis in the tracker — but every data point remains confined to the R6/2 mouse model, with no HD-specific clinical trial for any calpain inhibitor.",
+        },
     ]
 
     cards = []

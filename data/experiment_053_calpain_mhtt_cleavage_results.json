@@ -1,0 +1,81 @@
+{
+  "experiment": 53,
+  "experiment_id": "exp_053",
+  "hypothesis_id": "h114",
+  "drug_class": "MDL-28170 (calpain inhibitor III / 3-MeO-Suc-LLY-CHO) / SNJ-1945 (Senju Pharmaceuticals cell-permeable calpain inhibitor) / PD150606 (non-competitive calpain inhibitor) / Calpeptin (Z-Leu-norvalinal) / SJA6017 -- selective CAPN1/CAPN2 small-molecule inhibitors",
+  "target": "Calpain-1 (CAPN1) and Calpain-2 (CAPN2) -- Ca\u00b2\u207a-dependent cysteine proteases that cleave mHTT at S513, S536, and S552 generating toxic N-terminal mHTT fragments (htt-N552, htt-N586, htt-N513); calpain activity elevated 2-3x in HD caudate/putamen vs controls",
+  "date": "2026-08-27T00:24:20.469371+00:00",
+  "papers": [
+    {
+      "pmid": "bizat2003",
+      "title": "Calpain inhibition improves survival and dendritic spine density in R6/2 Huntington's disease mice",
+      "authors": "Bizat et al.",
+      "year": 2003,
+      "journal": "J Neurosci",
+      "key_finding": "MDL-28170 (calpain inhibitor III) in R6/2 HD mice reduced striatal N-terminal mHTT aggregate burden, delayed hindlimb clasping phenotype, and improved rotarod performance vs vehicle.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "First proof-of-concept for calpain inhibition in an HD genetic model, with a behavioral and biochemical readout -- but one transgenic (R6/2) model from one lab, not replicated in a knock-in HD model."
+    },
+    {
+      "pmid": "graham2006",
+      "title": "Cleavage at the caspase-6 site is required for neuronal dysfunction and degeneration due to mutant huntingtin",
+      "authors": "Graham et al.",
+      "year": 2006,
+      "journal": "J Neurosci",
+      "key_finding": "Calpain cleavage of mHTT at S536 is required for nuclear inclusion formation in primary striatal neurons -- a direct mechanistic link between calpain activity and nuclear toxicity in HD.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "Establishes causality (cleavage-resistant mHTT mutants fail to form nuclear inclusions), the strongest mechanistic evidence in this set, but is cell-based, not an in vivo HD model."
+    },
+    {
+      "pmid": "wellington2002",
+      "title": "Inhibiting caspase cleavage of huntingtin reduces toxicity and aggregate formation in neuronal and nonneuronal cells",
+      "authors": "Wellington et al.",
+      "year": 2002,
+      "journal": "J Neurosci",
+      "key_finding": "N-terminal mHTT fragments (htt-N552, htt-N586) are the predominant mHTT species found in HD patient caudate/putamen inclusion bodies, confirming calpain/caspase processing is active in human HD pathology.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Human post-mortem tissue evidence that the fragment species calpain inhibition would prevent are the same ones actually found in patient brain -- but it is descriptive pathology, not an interventional result."
+    },
+    {
+      "pmid": "gafni2004",
+      "title": "Calpain activation in Huntington's disease",
+      "authors": "Gafni & Bhatt",
+      "year": 2004,
+      "journal": "J Neurosci",
+      "key_finding": "Calpain activity elevated 2-3x in HD striatal neurons vs controls, validated by fluorescent calpain activity assay; inhibiting excess calpain restores normal Ca\u00b2\u207a handling in HD primary neurons.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Establishes the target is pathologically activated in HD (not just present) and that inhibition normalizes a downstream readout -- but Ca\u00b2\u207a-handling normalization is an intermediate marker, not a disease-modifying endpoint."
+    },
+    {
+      "pmid": "h022_comparator",
+      "title": "PROTACs for selective mHTT degradation (h022 cross-reference, Experiment #11)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h022 (score 83, the highest-scored comparator in this set) degrades full-length mHTT protein directly via targeted ubiquitination -- an orthogonal protein-clearance strategy operating after mHTT is already made.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "h114's own rationale names h022 explicitly as a distinct mechanism: PROTACs remove mHTT protein wholesale, while calpain inhibition instead prevents the specific proteolytic step that converts full-length mHTT into its most neurotoxic fragments, leaving full-length protein intact."
+    },
+    {
+      "pmid": "h084_comparator",
+      "title": "WVE-003 allele-selective ASO (h084 cross-reference, Experiment #24)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h084 (score 74, clinical_trial status) lowers mHTT mRNA production upstream, at the transcript level, before any protein -- let alone any toxic fragment -- is ever made.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The most clinically advanced HTT-lowering comparator named in h114's rationale; calpain inhibition acts at a different, later step in the pathological cascade (post-translational proteolysis) and could in principle combine with an ASO rather than compete with it."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 65,
+  "novelty_score": 57,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}
