@@ -1,6 +1,58 @@
 
 ---
 
+## Run #198 — 2026-08-27
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #55 real output (h116, Sigma-1 receptor/SIGMAR1 agonists, backlog conversion)
+
+### Source signal
+
+data_fetcher.py run attempted a fresh pull; PubMed E-utilities, ClinicalTrials.gov,
+HDBuzz, and Open Targets all returned 403 at the outbound proxy (same network
+policy block documented in every prior run of this backlog). data.json kept its
+existing cached content (last_updated 2026-08-26) rather than being overwritten
+with empty results.
+
+With no fresh literature reachable, cross-referenced the 20 cached papers in
+data.json against hypotheses_tracker.json's 179 entries. None contained a new,
+actionable, non-duplicate drug target (MSH3-adjacent papers already covered by
+11 existing entries; remaining untracked papers were reviews or non-drug
+findings). Fell back to the established backlog-fix pattern instead (Runs
+#165-197): continued converting `run_experiment_NN_*.py` scripts still broken
+by the removed `from llm import call_llm` import.
+
+### What was done
+
+- Rewrote `src/run_experiment_55_sigma1r_er_chaperone.py` (Experiment #55,
+  hypothesis h116 — PRE-084 / SA4503 / fluvoxamine / dextromethorphan, SIGMAR1
+  agonists for HD ER-mitochondria/MAM Ca2+ rescue) from the broken LLM-call
+  pattern to rule-based deterministic scoring.
+- Composite score (Evidence 75 / Feasibility 60 / Novelty 52, weights
+  0.40/0.35/0.25) reproduces h116's existing tracker score of 64.0 exactly.
+- Literature basis: h116's own tracker rationale plus its three named
+  comparator hypotheses (h091 Sigma-2/TMEM97, h097 ISRIB/eIF2B, h108
+  DRP1 fission blockers).
+- Added `data/experiment_055_sigma1r_er_chaperone_report.md` and
+  `_results.json`; wired an EXP-055 card into `build_site.py`; regenerated
+  `index.html`.
+- `python3 scripts/check_site_links.py --local .` passed.
+
+### Already tracked (verified not duplicated)
+
+Confirmed h116 is the only hypothesis with `experiment_script` pointing at
+this file, and that Experiment #55 (exp_055) had no prior results file.
+
+### Notes
+
+- Branch already up-to-date with origin/main (merge-base == origin/main tip,
+  784022f) — no rebase needed this run.
+- Posted summary to issue #29.
+- 179 total hypotheses tracked.
+
+---
+
 ## Run #114 — 2026-08-06
 
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
