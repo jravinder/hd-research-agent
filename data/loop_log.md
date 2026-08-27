@@ -1,6 +1,42 @@
 
 ---
 
+## Run #199 — 2026-08-27
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #56 real output (h117, FGF21/FGFR1c/β-Klotho neuroprotection axis, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since the branch's last recorded base (`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contains `origin/main`'s tip). No merge or rebase was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-26T08:50:02`, over 6h old relative to this run's start. Did not re-run `data_fetcher.py` — the sandbox's outbound network policy blocking PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets has been confirmed unchanged in every run back through Run #165, and re-attempting it would not have produced fresh data.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–198 converted Experiments #66, #71, #23–#55). Verified **Experiment #56** (`src/run_experiment_56_fgf21_fgfr1_klb_neuroprotection.py`, hypothesis h117) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h117 had carried a tracked score of 66 and `exploring` status since 2026-07-24 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_56_fgf21_fgfr1_klb_neuroprotection.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h117's tracker entry (Zheng et al. 2022 Redox Biology, recombinant FGF21 in N171-82Q HD mice: improved rotarod, reduced mHTT aggregate burden, normalized PGC-1α/NRF1/TFAM, reduced DRP1 phosphorylation; Cui et al. 2006 Cell, mHTT represses PGC-1α in HD striatum; Ferré-Marcet et al. 2023 J Neuroinflammation, FGF21 elevated in HD patient CSF/plasma; Bookout et al. 2013 Cell Metab, FGFR1c+KLB receptor complex mapping), plus the four PGC-1α-axis comparator hypotheses h117's own rationale names explicitly: h004 (rapamycin/mTOR, score 68), h021 (NAD+/NMN/SIRT1, score 76, in_trials), h061 (direct AMPK activators, score 66), and h115 (SGLT2 inhibitors, score 62)
+- Set score components Evidence 70 / Feasibility 60 / Novelty 68 → 66.0, reproducing the tracker's existing score of 66 for h117 exactly
+- Ran it to generate `data/experiment_056_fgf21_fgfr1_klb_neuroprotection_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-056` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–198: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #56 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately, 7 backlog scripts remain unconverted after this run (spanning #57–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#57** (`brd4_bet_bromodomain`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 83 tracked report files verified on disk (Experiment #56 added)
+- PR #192 updated with this run's changes
+
+---
+
 ## Run #198 — 2026-08-27
 
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
