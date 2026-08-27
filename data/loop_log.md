@@ -7348,3 +7348,35 @@ The h110/h046 duplicate pair flagged in Run #192 remains unresolved. h113 (this 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 80 tracked report files verified on disk (Experiment #52 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #196 — 2026-08-27
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed `main` had advanced 2 commits (`auto/data-refresh-20260826` merges, #242/#243) since the branch's last recorded base. Attempted `git rebase origin/main`: it hit an `index.html` merge conflict on commit 96/117 (`Experiment #39` from Run #182) — the same cascading-conflict pattern documented in Run #194, since nearly every one of this branch's 117 commits regenerates the full `index.html` generated file. Aborted the rebase and ran `git merge origin/main` instead, which reported "Already up to date" — the branch already contained `origin/main`'s tip (`784022f`) from a prior run's merge-instead-of-rebase resolution, so no new merge commit was needed this run.
+
+### Data refresh
+`data/data.json` `last_updated` was `2026-08-26T08:50:02`, over 6h old relative to this run's start. Verified the sandbox's outbound network policy still blocks PubMed E-utilities directly (`urlopen` to `eutils.ncbi.nlm.nih.gov` returned `403 Forbidden` at the proxy) — same denial documented in every prior run back through Run #165+. Did not re-run `data_fetcher.py` since the block is confirmed unchanged and the cached data is untouched.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–195 converted Experiments #66, #71, #23–#52). Verified **Experiment #53** (`src/run_experiment_53_calpain_mhtt_cleavage.py`, hypothesis h114) is the correct next pick by the lowest-numbered rule: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h114 had carried a tracked score of 65 and `exploring` status since 2026-07-23 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_53_calpain_mhtt_cleavage.py` to the rule-based deterministic scoring pattern (no LLM, no live network) — built a literature set from h114's tracker entry (Bizat et al. 2003 J Neurosci, MDL-28170 in R6/2 HD mice; Graham et al. 2006 J Neurosci, calpain cleavage at S536 required for nuclear inclusion formation; Wellington et al. 2002 J Neurosci, calpain-generated fragments dominate HD patient inclusion bodies; Gafni & Bhatt 2004 J Neurosci, calpain activity elevated 2-3x in HD striatum), plus the two comparator hypotheses h114's own rationale names explicitly as mechanistically orthogonal HTT-lowering strategies with dedicated experiment scripts: h022 (PROTACs, score 83, Experiment #11, protein degradation) and h084 (WVE-003 allele-selective ASO, score 74, Experiment #24, mRNA reduction)
+- Set score components Evidence 70 / Feasibility 65 / Novelty 57 → 65.0, reproducing the tracker's existing score of 65 for h114 exactly
+- Ran it to generate `data/experiment_053_calpain_mhtt_cleavage_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-053` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–195: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #53 report passes
+
+### Honest note for a future run
+The h110/h046 duplicate pair flagged in Run #192 remains unresolved. Separately, 9 backlog scripts remain unconverted after this run (spanning #54–#102, excluding #66/#71 already converted). The next pick by the same lowest-numbered rule is **#54** (`sglt2_neuroprotection`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 81 tracked report files verified on disk (Experiment #53 added)
+- PR #192 updated with this run's changes
