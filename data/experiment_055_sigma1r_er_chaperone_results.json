@@ -1,0 +1,81 @@
+{
+  "experiment": 55,
+  "experiment_id": "exp_055",
+  "hypothesis_id": "h116",
+  "drug_class": "PRE-084 (selective Sigma-1R agonist, Ki ~4 nM, research tool) / SA4503 (cutamesine, Sigma-1R agonist, Ki ~17 nM, reached Phase 2 clinical trials) / Fluvoxamine (FDA-approved SSRI, Sigma-1R Ki ~36 nM) / Dextromethorphan (in FDA-approved Nuedexta; dual Sigma-1R agonist + NMDA antagonist)",
+  "target": "SIGMAR1 (Sigma-1 receptor) -- ER-resident chaperone / mitochondria-associated ER membrane (MAM) contact organizer; gates IP3R3-mediated ER-to-mitochondria Ca2+ transfer; dissociates from BiP on agonist binding to activate the IRE1alpha-XBP1 UPR branch; also implicated in NRF2 nuclear translocation and BDNF secretion from cortical/striatal neurons",
+  "date": "2026-08-27T12:31:05.333211+00:00",
+  "papers": [
+    {
+      "pmid": "ryskamp2017",
+      "title": "Neuronal sigma-1 receptors: signaling functions and protective roles in neurodegenerative diseases",
+      "authors": "Ryskamp et al.",
+      "year": 2017,
+      "journal": "J Huntington's Disease",
+      "key_finding": "PRE-084 (1 mg/kg i.p.) in R6/2 HD mice reduced striatal mHTT aggregate burden and improved motor performance and BDNF levels vs vehicle.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The only HD-genetic-model data point in this set with a behavioral and biochemical readout together -- but one transgenic (R6/2) study, not replicated in a knock-in HD model or independent lab."
+    },
+    {
+      "pmid": "hayashi_su2007",
+      "title": "Sigma-1 receptor chaperones at the ER-mitochondrion interface regulate Ca2+ signaling and cell survival",
+      "authors": "Hayashi & Su",
+      "year": 2007,
+      "journal": "Cell",
+      "key_finding": "Establishes Sigma-1R as the founding MAM chaperone that stabilizes IP3R3 to gate ER-to-mitochondria Ca2+ transfer, and shows agonist-induced Sigma-1R translocation triggers BDNF secretion via synaptic lipid-raft remodeling.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The mechanistic foundation for the entire hypothesis (MAM/IP3R3 gating, BDNF arm) -- but it is general ER-mitochondria cell biology, not an HD-specific study."
+    },
+    {
+      "pmid": "bernard_marissal2012",
+      "title": "Reduced calreticulin and Sigma1 receptor expression are early events in motor neuron mitochondrial degeneration in ALS",
+      "authors": "Bernard-Marissal et al.",
+      "year": 2012,
+      "journal": "Brain",
+      "key_finding": "Sigma-1R downregulation at MAM is an early, causal event in ALS motor-neuron degeneration; restoring Sigma-1R function rescues Ca2+ handling and delays degeneration in ALS models.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Cross-disease precedent that Sigma-1R/MAM loss can drive neurodegeneration and that restoring it is protective -- but it is ALS motor-neuron biology, not confirmed as an HD striatal MSN mechanism in the same direct way."
+    },
+    {
+      "pmid": "sa4503_phase2",
+      "title": "SA4503 (cutamesine) clinical development program",
+      "authors": "Multiple sponsors, registry cross-reference",
+      "year": 2015,
+      "journal": "clinical trial registry",
+      "key_finding": "SA4503 reached Phase 2 trials (stroke recovery, depression) with an established human safety and tolerability profile at CNS-relevant doses, but no HD trial has been conducted.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "The strongest non-fluvoxamine repurposing asset in this class -- human Phase 2 PK/safety exists, but for indications unrelated to HD, so translational relevance to HD-specific dosing is inferred, not demonstrated."
+    },
+    {
+      "pmid": "h091_comparator",
+      "title": "Sigma-2 receptor (TMEM97) antagonists (h091 cross-reference, tracker score 62)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h091 antagonizes TMEM97 (Sigma-2, a lysosomal cholesterol sensor unrelated to SIGMAR1) and reports synergy with Sigma-1R agonism (pridopidine, h032) at lower concentrations of each.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "h116's own rationale names h091 explicitly to distinguish gene (SIGMAR1 vs TMEM97) and mechanism (ER chaperone vs lysosomal cholesterol sensor); the reported FA10+pridopidine synergy is suggestive that combining h116 with h091 could outperform either alone, but that combination has not itself been tested."
+    },
+    {
+      "pmid": "h097_comparator",
+      "title": "ISRIB / eIF2B stabilizers -- PERK-UPR branch (h097 cross-reference, tracker score 69)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h097 (the highest-scored comparator in this set) overrides the PERK/eIF2alpha translation-attenuation branch of the unfolded protein response, downstream of all four ISR kinases.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "h116 acts on the parallel IRE1alpha/XBP1 UPR branch and upstream at the Ca2+-gating step, not on PERK/eIF2B -- the two hypotheses could in principle combine to cover both UPR branches, but no joint HD data exists."
+    }
+  ],
+  "evidence_score": 75,
+  "feasibility_score": 60,
+  "novelty_score": 52,
+  "composite_score": 64.0,
+  "final_score": 64.0
+}

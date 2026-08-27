@@ -1450,6 +1450,16 @@ def build_experiments_html():
             "fallback_title": "SGLT2 inhibitors: one FDA-approved pill reaching five neuroprotective pathways at once, anchored by a single unreplicated preprint",
             "fallback_headline": "Score: 62.0/100. Empagliflozin and its class reach beta-hydroxybutyrate/NLRP3, AMPK/autophagy, and PGC-1α/mitochondrial biogenesis simultaneously with an unmatched human cardiovascular safety record — but the only HD-model data is a single non-peer-reviewed R6/2 mouse preprint, and its pathways overlap meaningfully with existing NLRP3 and AMPK hypotheses in the tracker.",
         },
+        {
+            "id": "EXP-055",
+            "date_display": "Aug 27, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_055_sigma1r_er_chaperone_report.md",
+            "page": "",
+            "override_title": "Sigma-1 receptor agonists: an upstream ER-mitochondria Ca2+ gate with a fast fluvoxamine repurposing path, but one unreplicated mouse study",
+            "fallback_title": "Sigma-1 receptor agonists: an upstream ER-mitochondria Ca2+ gate with a fast fluvoxamine repurposing path, but one unreplicated mouse study",
+            "fallback_headline": "Score: 64.0/100. SIGMAR1 agonists gate ER-to-mitochondria Ca2+ transfer upstream of mitochondrial overload and activate a UPR branch the tracker's other ER-stress hypothesis doesn't touch, and fluvoxamine offers a fast FDA-approved repurposing path — but the only HD-genetic-model data point is a single R6/2 mouse study never independently replicated, and no Sigma-1R agonist has reached an HD trial.",
+        },
     ]
 
     cards = []
