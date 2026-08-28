@@ -1500,6 +1500,16 @@ def build_experiments_html():
             "fallback_title": "NLRP3 inflammasome inhibitors: direct human HD tissue evidence for a pyroptosis-blocking mechanism with no dedicated HD mouse study behind it yet",
             "fallback_headline": "Score: 65.2/100. MCC950 and clinical-stage relatives (dapansutrile, inzomelid) block the NLRP3 inflammasome downstream of the P2X7R trigger already tracked separately, backed by direct human HD post-mortem tissue evidence and a neuron-intrinsic pyroptotic signature in HD medium spiny neurons — but no NLRP3 inhibitor has been tested in a genetic HD mouse model, and the most clinically advanced oral candidate has no confirmed brain penetration.",
         },
+        {
+            "id": "EXP-060",
+            "date_display": "Aug 28, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_060_clemastine_opc_remyelination_report.md",
+            "page": "",
+            "override_title": "Clemastine: the only tracker hypothesis with human CNS remyelination biomarker evidence, but zero HD-specific data behind the mechanism itself",
+            "fallback_title": "Clemastine: the only tracker hypothesis with human CNS remyelination biomarker evidence, but zero HD-specific data behind the mechanism itself",
+            "fallback_headline": "Score: 62.0/100. Clemastine blocks the CHRM1 brake that holds oligodendrocyte precursor cells undifferentiated, targeting a causally-confirmed HD white matter compartment no other tracked hypothesis addresses and backed by a positive human remyelination biomarker trial in multiple sclerosis — but the drug, the mechanism, and the clinical proof-of-concept are all borrowed from generic demyelination biology, and whether HD white matter still has a rescuable OPC pool by the time of treatment remains unknown.",
+        },
     ]
 
     cards = []

@@ -7604,3 +7604,39 @@ The accurate remaining backlog after this run (per Run #200's corrected grep of 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 87 tracked report files verified on disk (Experiment #59 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #203 — 2026-08-28
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #60 real output (h121, clemastine/CHRM1 OPC remyelination, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since Run #202's merge — `git merge-base` confirmed `origin/main`'s tip (`ad4b789`) is already an ancestor of the branch.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-27T18:52:42) was 23.5 hours old, over the 6-hour threshold. Did not re-run `data_fetcher.py` this run — the same outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets all 403 at the proxy) has been confirmed in every prior run back through #165, and Runs #201/#202 already re-confirmed and reverted the no-op diff a re-run would produce.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–202 converted Experiments #23–#59). Verified **Experiment #60** (`src/run_experiment_60_clemastine_opc_remyelination.py`, hypothesis h121) is the correct next pick by the lowest-numbered rule established in Run #202's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h121 had carried a tracked score of 62 and `exploring` status since 2026-07-25 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_60_clemastine_opc_remyelination.py` to the rule-based deterministic scoring pattern — built a literature set from h121's tracker entry (PMID 41495356: PLP-150Q oligodendroglial mHTT model driving striatal neuroinflammation; Rosas 2006 Ann Neurol DTI white matter data; Mei 2014 Science clemastine OPC screen; Green 2017 Lancet REBUILD Trial VEP latency biomarker success; Deshmukh 2013 Nat Neurosci M1-KO benztropine confirmation), plus the four comparator hypotheses h121's own rationale names explicitly: h098 (siponimod/S1P, score 67, upstream OPC survival), h039 (complement inhibitors, score 70, upstream injury prevention), h092 (EZH2/PRC2 inhibitors, score 63, parallel epigenetic route), h042 (cholinesterase inhibitors, score 59, mechanistically opposed — raises ACh, activating CHRM1)
+- Set score components Evidence 63 / Feasibility 58 / Novelty 66 → 62.0 (matches the tracker's existing score of 62 for h121 exactly)
+- Ran it to generate `data/experiment_060_clemastine_opc_remyelination_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-060` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–202: `experiment_006`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #60 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run (per Run #200's corrected grep of `^from llm import call_llm$`) is 10 scripts: **#63, #64, #65, #67, #68, #69, #70, #71, #72, #73**. The next pick by the lowest-numbered rule is **#63** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 88 tracked report files verified on disk (Experiment #60 added)
+- PR #192 updated with this run's changes
