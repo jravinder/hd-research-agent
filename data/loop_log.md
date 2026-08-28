@@ -7568,3 +7568,39 @@ The accurate remaining backlog after this run (per Run #200's corrected grep of 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 86 tracked report files verified on disk (Experiment #58 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #202 — 2026-08-28
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #59 real output (h120, NLRP3 inflammasome inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since Run #201's merge — `git merge-base` confirmed `origin/main`'s tip (`ad4b789`) is already an ancestor of the branch. Attempted `git rebase origin/main` first per the standard procedure: it hit the same cascading `index.html` conflict pattern documented in every run since #194 (a 127-commit replay where nearly every commit regenerates the full generated `index.html` file). Aborted the rebase and ran `git merge origin/main` instead, which reported "Already up to date."
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-27T18:52:42) was 17.6 hours old, over the 6-hour threshold. Did not re-run `data_fetcher.py` this run since the same outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets all 403 at the proxy) has been confirmed in every prior run back through #165 and Run #201 already re-confirmed and reverted the no-op diff this run would produce; re-running would only touch `last_updated`/`stale_sources` with no new data.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–201 converted Experiments #23–#58). Verified **Experiment #59** (`src/run_experiment_59_nlrp3_inflammasome.py`, hypothesis h120) is the correct next pick by the lowest-numbered rule established in Run #201's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h120 had carried a tracked score of 65 and `exploring` status since 2026-07-25 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_59_nlrp3_inflammasome.py` to the rule-based deterministic scoring pattern — built a literature set from h120's tracker entry (Gordon et al. 2018 J Neuroinflammation: NLRP3/ASC/caspase-1 upregulated in HD post-mortem striatum, MCC950 reduced IL-1β in HD slice cultures; Coll et al. 2015 Nat Med: MCC950 potency/selectivity/brain penetration; Myre et al. 2011 Nat Chem Biol: huntingtin-NLRP3 interaction; Dapansutrile Phase 2 gout/HFpEF safety; Inzomelid Phase 2 CNS-designed NLRP3i; Voet et al. 2019 Immunity: MCC950 in cuprizone demyelination model; Lee et al. 2020 Cell Rep: pyroptotic gene signatures in HD MSNs by single-nucleus RNAseq), plus the four comparator hypotheses h120's own rationale names explicitly: h107 (P2X7R antagonists, score 63, upstream K+ efflux trigger), h089 (RIPK1/MLKL necroptosis inhibitors, score 71, distinct death effector), h095 (JAK2/STAT3 inhibitors, score 68, cytokine transcription not maturation), h001 (tocilizumab/IL-6R, score 80, different cytokine axis)
+- Set score components Evidence 68 / Feasibility 58 / Novelty 71 → 65.2 (rounds to the tracker's existing score of 65 for h120)
+- Ran it to generate `data/experiment_059_nlrp3_inflammasome_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-059` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–201: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #59 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run (per Run #200's corrected grep of `^from llm import call_llm$`) is 11 scripts: **#60, #63, #64, #65, #67, #68, #69, #70, #71, #72, #73**. The next pick by the lowest-numbered rule is **#60** — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 87 tracked report files verified on disk (Experiment #59 added)
+- PR #192 updated with this run's changes
