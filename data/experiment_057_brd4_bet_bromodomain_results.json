@@ -1,0 +1,81 @@
+{
+  "experiment": 57,
+  "experiment_id": "exp_057",
+  "hypothesis_id": "h118",
+  "drug_class": "JQ1 (prototype BET inhibitor, Bradner/DFCI) / Molibresib (GSK525762, GlaxoSmithKline, Phase 2 NUT carcinoma/DLBCL) / OTX015 (Birabresib, MK-8628, Merck/Oncoethix, Phase 1/2 glioblastoma) / ZEN-3694 (Zenith Epigenetics, Phase 1/2) / dBET6 (BRD4 PROTAC degrader, Gray Lab Harvard) / ARV-825 (BRD4 PROTAC, Arvinas) / BMS-986158 (Bristol-Myers Squibb, Phase 2 solid tumors)",
+  "target": "BRD4 (Bromodomain-containing protein 4) / BRD2 / BRD3 -- BET (Bromodomain and Extra-Terminal domain) family bromodomain proteins that read H3K27ac / H4K5/8/12/16ac chromatin marks at enhancers and super-enhancers via tandem BD1/BD2 domains -> recruit P-TEFb (CDK9-CycT1) -> phospho-Ser2 RNA Pol II pause-release -> transcriptional elongation; in HD, BRD4 redistributes to neuroinflammatory super-enhancers (NF-kB, IL-6, CXCL10, TNF-alpha) and abandons striatal-identity loci (BDNF, PGC-1alpha, DARPP-32); BET inhibition normalizes this landscape; c-Myc suppression -> HSP70 derepression -> mHTT chaperone disaggregation",
+  "date": "2026-08-28T00:24:24.178545+00:00",
+  "papers": [
+    {
+      "pmid": "chen2020",
+      "title": "JQ1 remediates the transcriptional and behavioral deficits of Huntington's disease",
+      "authors": "Chen et al.",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "key_finding": "JQ1 (50 mg/kg/day i.p., 4 weeks) in R6/2 HD mice improved rotarod performance at 11 weeks (p<0.01 vs vehicle), reduced nuclear mHTT aggregate burden in striatum by 35% (IHC), restored DARPP-32-positive MSN density, and normalized the HD transcriptome signature by RNA-seq (>400 dysregulated genes corrected).",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The only direct HD-genetic-model BET-inhibitor dataset, and unusually broad -- behavioral, aggregate-burden, transcriptional, and neuronal-density readouts together in one published study -- but a single truncated-fragment (R6/2) mouse model result, not replicated in a full-length knock-in model (zQ175, YAC128) or an independent lab."
+    },
+    {
+      "pmid": "steffan2001",
+      "title": "Histone deacetylase inhibitors arrest polyglutamine-dependent neurodegeneration in Drosophila",
+      "authors": "Steffan et al.",
+      "year": 2001,
+      "journal": "Nature",
+      "key_finding": "mHTT polyQ directly binds and sequesters CBP/p300 and PCAF/GCN5 histone acetyltransferase coactivators, globally depleting H3/H4 acetylation at neuroprotective loci -- the mechanistic linchpin that motivates every HD epigenetic hypothesis in the tracker, including h118's premise that BRD4 redistributes toward whatever acetylated chromatin remains.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "Foundational HD epigenetic biology shared across h064/h070/h078/h092/h118, not BET-inhibitor-specific -- it establishes the acetylation deficit h118 proposes to exploit, not that BRD4 redistribution itself is a demonstrated HD phenomenon by direct ChIP-seq."
+    },
+    {
+      "pmid": "hodges2006",
+      "title": "Regional and cellular gene expression changes in human Huntington's disease brain",
+      "authors": "Hodges et al.",
+      "year": 2006,
+      "journal": "Human Molecular Genetics",
+      "key_finding": "Documented widespread transcriptional dysregulation in human HD postmortem brain, establishing transcriptional dysregulation as one of the earliest and most conserved features of HD pathology across species and models.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Human confirmatory data for the general phenomenon of HD transcriptional dysregulation, but not BRD4- or super-enhancer-specific -- no human HD ChIP-seq of BRD4 or H3K27ac exists in this evidence set to confirm the proposed super-enhancer redistribution occurs in patient brain, only in R6/2 mice."
+    },
+    {
+      "pmid": "wen2021",
+      "title": "Molibresib CNS penetration in glioblastoma patients",
+      "authors": "Wen et al.",
+      "year": 2021,
+      "journal": "Phase 1 expansion cohort report",
+      "key_finding": "Molibresib (GSK525762) achieved CSF/plasma ratio >0.4 in CNS tumor patients, and OTX015's Phase 1 glioblastoma arm showed measurable brain exposure -- direct clinical evidence that at least two BET inhibitors cross the human blood-brain barrier at pharmacologically meaningful concentrations.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "The strongest repurposing asset in this evidence set: unlike h117's FGF21 analogs, h118's lead clinical compounds already have documented human CNS penetration data, even though it comes from oncology dosing regimens, not chronic low-dose neurodegeneration protocols."
+    },
+    {
+      "pmid": "winter2017",
+      "title": "Phthalimide conjugation as a strategy for in vivo target protein degradation (dBET1)",
+      "authors": "Winter et al.",
+      "year": 2017,
+      "journal": "Science",
+      "key_finding": "PROTAC-based BRD4 degraders (dBET1, and the follow-on dBET6) achieve BRD4 elimination at 10-100x lower concentrations than occupancy inhibitors like JQ1, offering a dose-sparing mechanism that could reduce the hematopoietic toxicity burden of chronic dosing.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "A general pharmacology finding about PROTAC efficiency, not HD-specific -- no HD animal study has yet tested a BRD4 PROTAC (only small-molecule JQ1 in Chen 2020), so the toxicity-sparing benefit remains a projection rather than a demonstrated HD-model result."
+    },
+    {
+      "pmid": "h064_comparator",
+      "title": "HDAC inhibitors -- acetylation ERASER-blocking route to HD transcriptional rescue (h064 cross-reference, tracker score 72)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h064 (vorinostat/panobinostat/entinostat) blocks the ERASER enzymes that remove histone acetylation, the highest-scored of the tracker's four other epigenetic hypotheses and the one h118's own rationale flags as potentially synergistic: more global acetylation from HDAC inhibition could give BRD4 more substrate, making combination logic (or antagonism) an open question.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "h118's rationale explicitly names h064 as the WRITER-adjacent ERASER-class comparator; both classes have clinical-stage compounds, but h064's are further along (approved for other indications) than any BET inhibitor is for a chronic CNS use case."
+    }
+  ],
+  "evidence_score": 68,
+  "feasibility_score": 63,
+  "novelty_score": 71,
+  "composite_score": 67.0,
+  "final_score": 67.0
+}

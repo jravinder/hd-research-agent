@@ -1470,6 +1470,16 @@ def build_experiments_html():
             "fallback_title": "FGF21 analogs: a receptor tyrosine kinase route to the same PGC-1α deficit four other hypotheses target, but co-receptor expression in HD's vulnerable neurons is unconfirmed",
             "fallback_headline": "Score: 66.0/100. FGF21 analogs like efruxifermin (Phase 3 for NASH) reach PGC-1α rescue through a cell-surface FGFR1c/β-Klotho receptor genuinely distinct from four other tracked PGC-1α hypotheses, backed by the broadest single HD mouse study in that group — but β-Klotho expression in HD's vulnerable striatal neurons has never been confirmed, and every candidate compound carries an unresolved blood-brain-barrier penetration risk.",
         },
+        {
+            "id": "EXP-057",
+            "date_display": "Aug 28, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_057_brd4_bet_bromodomain_report.md",
+            "page": "",
+            "override_title": "BET bromodomain inhibitors: the missing 'reader blocker' arm of the HD epigenetic triangle, with the strongest human brain-penetration data of its comparator group",
+            "fallback_title": "BET bromodomain inhibitors: the missing 'reader blocker' arm of the HD epigenetic triangle, with the strongest human brain-penetration data of its comparator group",
+            "fallback_headline": "Score: 67.0/100. JQ1 and clinical-stage relatives (molibresib, OTX015) block BRD4 from reading acetylated chromatin at neuroinflammatory super-enhancers, a mechanism genuinely distinct from four other tracked HD epigenetic hypotheses and backed by documented human CNS penetration — but the proposed mechanism has never been confirmed in human HD brain tissue, and dose-limiting hematopoietic toxicity at cancer-equivalent doses raises real doubt about years-long chronic use.",
+        },
     ]
 
     cards = []
