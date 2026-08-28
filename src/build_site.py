@@ -1490,6 +1490,16 @@ def build_experiments_html():
             "fallback_title": "Arimoclomol: the broadest chaperone-network coverage in the tracker, replicated in two HD mouse models, but two straight human efficacy misses in other diseases",
             "fallback_headline": "Score: 67.9/100. Arimoclomol's stress-selective HSF1 co-activation upregulates HSP70, HSP40, GRP78, and HSP90 together, with behavioral and aggregate-burden benefit replicated across two independent HD mouse models — but the drug has now missed its primary endpoint in two separate human neurodegenerative-disease trials (NPC1, ALS), and HSF1's known age-related decline raises an open question about whether enough substrate remains to co-activate in later-stage HD.",
         },
+        {
+            "id": "EXP-059",
+            "date_display": "Aug 28, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_059_nlrp3_inflammasome_report.md",
+            "page": "",
+            "override_title": "NLRP3 inflammasome inhibitors: direct human HD tissue evidence for a pyroptosis-blocking mechanism with no dedicated HD mouse study behind it yet",
+            "fallback_title": "NLRP3 inflammasome inhibitors: direct human HD tissue evidence for a pyroptosis-blocking mechanism with no dedicated HD mouse study behind it yet",
+            "fallback_headline": "Score: 65.2/100. MCC950 and clinical-stage relatives (dapansutrile, inzomelid) block the NLRP3 inflammasome downstream of the P2X7R trigger already tracked separately, backed by direct human HD post-mortem tissue evidence and a neuron-intrinsic pyroptotic signature in HD medium spiny neurons — but no NLRP3 inhibitor has been tested in a genetic HD mouse model, and the most clinically advanced oral candidate has no confirmed brain penetration.",
+        },
     ]
 
     cards = []
