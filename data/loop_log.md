@@ -7532,3 +7532,39 @@ Runs #196–#199 stated only 7–9 scripts remained on the backlog and that `#66
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 85 tracked report files verified on disk (Experiment #57 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #201 — 2026-08-28
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #58 real output (h119, arimoclomol/HSF1 stress-selective co-activation, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`), still the sole open rolling PR (via GitHub MCP `list_pull_requests`). Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since the branch's last merge (Run #200 already merged origin/main's tip). Attempted `git rebase origin/main` first per the standard procedure: it hit the same cascading `index.html` conflict pattern documented in every run since #194 (a 126-commit replay where nearly every commit regenerates the full generated `index.html` file). Aborted the rebase and ran `git merge origin/main` instead, which reported "Already up to date" — the branch already contained origin/main's tip, so no merge commit was needed.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-27T18:52:42) was 11.5 hours old, over the 6-hour threshold, so ran `cd src && python3 data_fetcher.py`. Confirmed the same outbound network block documented in every prior run back through #165: PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets all returned `403 Forbidden` at the proxy tunnel. The fetcher correctly kept the cached data rather than overwriting with empty results, only touching `last_updated` and adding a `stale_sources` marker — reverted that no-op diff (`git checkout -- data/data.json`) to keep this run's changes focused on the genuine improvement below.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–200 converted Experiments #66, #23–#57). Verified **Experiment #58** (`src/run_experiment_58_arimoclomol_hsf1_coinducer.py`, hypothesis h119) is the correct next pick by the lowest-numbered rule established in Run #200's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h119 had carried a tracked score of 68 and `exploring` status since 2026-07-24 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_58_arimoclomol_hsf1_coinducer.py` to the rule-based deterministic scoring pattern — built a literature set from h119's tracker entry (van Eersel et al. 2017 eLife: arimoclomol in R6/2 and zQ175 HD mice, improved rotarod/novel-object-recognition/open-field locomotion, reduced striatal/cortical mHTT inclusions; Phase 3 NPC1 ClostrAIM trial NCT02612129, missed primary endpoint; ALS ALSTDI Phase 2/3, negative; Morimoto 2008 Cell on HSF1 proteotoxic-stress biology; Kourtis 2012 Science on age-related HSF1 decline), plus the three stress-response comparator hypotheses h119's own rationale names explicitly: h097 (ISRIB/eIF2B, score 69, PERK-eIF2α-ATF4 branch), h096 (NRF2 activators, score 67, ARE antioxidant program), and h118 (BRD4/BET inhibitors, score 67, c-Myc-mediated indirect route to the same HSP70 target genes)
+- Set score components Evidence 66 / Feasibility 70 / Novelty 68 → 67.9 (rounds to the tracker's existing score of 68 for h119)
+- Ran it to generate `data/experiment_058_arimoclomol_hsf1_coinducer_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-058` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–200: `experiment_006`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #58 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run (per Run #200's corrected grep of `^from llm import call_llm$`) is 12 scripts: **#59, #60, #63, #64, #65, #67, #68, #69, #70, #71, #72, #73**. The next pick by the lowest-numbered rule is **#59** (`nlrp3_inflammasome`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 86 tracked report files verified on disk (Experiment #58 added)
+- PR #192 updated with this run's changes

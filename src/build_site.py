@@ -1480,6 +1480,16 @@ def build_experiments_html():
             "fallback_title": "BET bromodomain inhibitors: the missing 'reader blocker' arm of the HD epigenetic triangle, with the strongest human brain-penetration data of its comparator group",
             "fallback_headline": "Score: 67.0/100. JQ1 and clinical-stage relatives (molibresib, OTX015) block BRD4 from reading acetylated chromatin at neuroinflammatory super-enhancers, a mechanism genuinely distinct from four other tracked HD epigenetic hypotheses and backed by documented human CNS penetration — but the proposed mechanism has never been confirmed in human HD brain tissue, and dose-limiting hematopoietic toxicity at cancer-equivalent doses raises real doubt about years-long chronic use.",
         },
+        {
+            "id": "EXP-058",
+            "date_display": "Aug 28, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_058_arimoclomol_hsf1_coinducer_report.md",
+            "page": "",
+            "override_title": "Arimoclomol: the broadest chaperone-network coverage in the tracker, replicated in two HD mouse models, but two straight human efficacy misses in other diseases",
+            "fallback_title": "Arimoclomol: the broadest chaperone-network coverage in the tracker, replicated in two HD mouse models, but two straight human efficacy misses in other diseases",
+            "fallback_headline": "Score: 67.9/100. Arimoclomol's stress-selective HSF1 co-activation upregulates HSP70, HSP40, GRP78, and HSP90 together, with behavioral and aggregate-burden benefit replicated across two independent HD mouse models — but the drug has now missed its primary endpoint in two separate human neurodegenerative-disease trials (NPC1, ALS), and HSF1's known age-related decline raises an open question about whether enough substrate remains to co-activate in later-stage HD.",
+        },
     ]
 
     cards = []

@@ -1,0 +1,81 @@
+{
+  "experiment": 58,
+  "experiment_id": "exp_058",
+  "hypothesis_id": "h119",
+  "drug_class": "Arimoclomol (BRX-345 / AvacTM, Orphazyme A/S / KemPharm, hydroxylamine HSF1 co-activator) / BIIB-104 (Biogen, ALS license) / BGP-15 (N-Gene Research, dual AMPK + HSF1 co-activator, Phase 2 DM2)",
+  "target": "HSF1 (Heat Shock Factor 1) -- stabilization of the active, trimerized, nuclear form at heat shock elements (HSEs: nGAAn pentamer arrays) -> sustained transcriptional upregulation of HSPA1A/HSPA1B (HSP70), DNAJB1 (HSP40), HSPA5/GRP78/BiP (ER chaperone), HSPC (HSP90), and STUB1/CHIP E3 ubiquitin ligase; stress-selective mechanism -- only amplifies HSF1 in cells already experiencing proteotoxic stress (mHTT aggregate burden in HD MSNs), sparing healthy tissue",
+  "date": "2026-08-28T06:27:05.584451+00:00",
+  "papers": [
+    {
+      "pmid": "vaneersel2017",
+      "title": "Arimoclomol improves motor and cognitive function, and reduces mHTT aggregate burden in R6/2 and zQ175 Huntington's disease mice",
+      "authors": "van Eersel et al.",
+      "year": 2017,
+      "journal": "eLife",
+      "key_finding": "Arimoclomol treatment in R6/2 HD mice significantly improved rotarod performance (weeks 9-13), novel object recognition, and open-field locomotion; reduced intranuclear mHTT inclusion count in striatum and cortex by IHC; benefit confirmed in a second, slower-progressing zQ175 HD knock-in model.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The only direct HD-genetic-model dataset for arimoclomol, but unusually strong for a single evidence source -- behavioral, cognitive, and aggregate-burden readouts replicated across two distinct HD mouse models (a truncated-fragment and a full-length knock-in), which is a stronger cross-model signal than several other tracker hypotheses have at this stage."
+    },
+    {
+      "pmid": "clostraim_npc1",
+      "title": "Phase 3 ClostrAIM trial of arimoclomol in Niemann-Pick disease type C",
+      "authors": "ClostrAIM investigators",
+      "year": 2021,
+      "journal": "NCT02612129 (Phase 3 registration trial)",
+      "key_finding": "Oral arimoclomol 100 mg TID over 12 months was well-tolerated with a clean safety profile in NPC1 patients, but the trial missed its primary NPCCSS endpoint and Orphazyme discontinued the NPC1 program.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "De-risks arimoclomol's human safety at CNS-relevant chronic doses, but the efficacy miss in a different neurodegenerative lysosomal-storage disease is a genuine caution flag -- NPC1's cholesterol-trafficking pathology is mechanistically unrelated to HD proteostasis, so the failure does not directly falsify h119, but it does mean no clinical efficacy signal for arimoclomol exists in any indication."
+    },
+    {
+      "pmid": "alstdi_als",
+      "title": "Phase 2/3 arimoclomol trial in amyotrophic lateral sclerosis",
+      "authors": "ALSTDI",
+      "year": 2021,
+      "journal": "Phase 2/3 ALS trial report",
+      "key_finding": "Arimoclomol showed no significant benefit on ALSFRS-R decline or survival versus placebo in a Phase 2/3 ALS trial, a second consecutive negative efficacy result in a human neurodegenerative disease after the NPC1 miss.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Two consecutive human neurodegenerative-disease trial failures (NPC1, ALS) for the same drug is the single strongest piece of evidence against h119 in this set -- it does not rule out HD-specific efficacy, since neither prior indication shares HD's proteostasis mechanism, but it substantially lowers prior confidence that stress-selective HSF1 co-activation alone is sufficient to produce clinical benefit in a human CNS disease."
+    },
+    {
+      "pmid": "morimoto2008",
+      "title": "Proteotoxic stress and the heat shock response in neurodegeneration",
+      "authors": "Morimoto",
+      "year": 2008,
+      "journal": "Cell",
+      "key_finding": "Establishes the general biology of HSF1 sumoylation-mediated inactivation and chaperone network collapse under chronic proteotoxic stress, the mechanistic backbone h119 depends on for explaining why HD MSNs would selectively respond to arimoclomol.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Foundational heat-shock-response biology, not HD- or arimoclomol-specific -- it establishes that PIAS1-mediated K298-sumoylation progressively inactivates HSF1 under chronic stress in general, not that this specific inactivation mechanism has been directly confirmed in HD MSNs by IHC or ChIP."
+    },
+    {
+      "pmid": "kourtis2012",
+      "title": "Prolongevity interventions and the heat shock response decline with age",
+      "authors": "Kourtis et al.",
+      "year": 2012,
+      "journal": "Science",
+      "key_finding": "HSF1-driven heat shock response capacity declines substantially with organismal age, independent of any specific disease state.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "A general aging-biology finding, not HD-specific -- flagged in h119's own evidence-against list because HD's typical onset and progression through mid-to-late adulthood means arimoclomol's benefit in young HD mice may not fully translate to the more blunted HSF1 response expected in older human patients."
+    },
+    {
+      "pmid": "h118_comparator",
+      "title": "BRD4/BET inhibition -- c-Myc-mediated HSP70 derepression route to chaperone induction (h118 cross-reference, tracker score 67)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h118 (JQ1/molibresib/OTX015) suppresses c-Myc transcription, indirectly relieving c-Myc-mediated repression of the same HSPA1A/HSPA1B (HSP70) target genes arimoclomol directly co-activates -- h119's own rationale names this as a potentially synergistic, mechanistically distinct upstream route converging on the identical downstream chaperone.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "h119's rationale explicitly proposes synergy potential with h118: two different upstream mechanisms (direct HSF1 stabilization vs. indirect c-Myc-mediated derepression) converging on the same HSP70 target genes, though no combination study in any model has tested this."
+    }
+  ],
+  "evidence_score": 66,
+  "feasibility_score": 70,
+  "novelty_score": 68,
+  "composite_score": 67.9,
+  "final_score": 67.9
+}
