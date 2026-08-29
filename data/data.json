@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-08-28T19:53:28.148102",
+  "last_updated": "2026-08-29T13:31:19.224311",
   "papers": [
     {
       "pmid": "42550884",
@@ -17,36 +17,6 @@
       ],
       "hd_relevance_score": 28,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42550884/"
-    },
-    {
-      "pmid": "42035261",
-      "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
-      "abstract": "Huntington's disease (HD) is an inherited neurodegenerative disorder caused by an expansion of a CAG trinucleotide repeat in the huntingtin (HTT) gene, which leads to a mutant protein that destroys neurons in the brain. Despite intense effort, there remains no approved disease-modifying therapy for HD. Here, we develop a pan-HTT-targeting CRISPR-Cas9 system that, when delivered to the striatum of R6/2 and YAC128 mice by adeno-associated virus serotype 5 (AAV5), lowered mutant HTT mRNA and protei",
-      "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
-      "pub_date": "2026 Aug",
-      "authors": "Tan K, Del Bosque Siller D, Xiong AY",
-      "keywords": [
-        "AAV",
-        "CRISPR",
-        "Cas9",
-        "HTT",
-        "Huntington\u2019s disease",
-        "genome editing",
-        "neurodegeneration"
-      ],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42035261/"
-    },
-    {
-      "pmid": "42527584",
-      "title": "In vivo CRISPR base editing for treatment of Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is a fatal neurodegenerative disorder caused by an expanded CAG repeat within exon 1 of the huntingtin (HTT) gene, resulting in a mutant protein that drives neuronal dysfunction and loss. A key event in the pathogenesis of HD is proteolytic cleavage of mutant HTT, which generates aggregation-prone N-terminal fragments that contribute to toxicity. Strategies that prevent this process thus hold therapeutic potential. Here we develop CRISPR base editors that generate prote",
-      "journal": "Nature biomedical engineering",
-      "pub_date": "2026 Jul",
-      "authors": "Shirguppe S, Gapinske M, Swami D",
-      "keywords": [],
-      "hd_relevance_score": 26,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42527584/"
     },
     {
       "pmid": "42576574",
@@ -109,6 +79,23 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42617409/"
+    },
+    {
+      "pmid": "42599294",
+      "title": "Real-world treatment patterns and outcomes of deutetrabenazine in patients with chorea associated with Huntington disease: A retrospective chart review study.",
+      "abstract": "IntroductionReal-world evidence of deutetrabenazine (DTBZ) treatment for Huntington disease (HD)-associated chorea is limited.MethodsThis is a non-interventional, retrospective chart review study from a Huntington's Disease Society of America clinical practice at the University of Alabama at Birmingham (UAB). Patients had a diagnosis of HD-associated chorea, DTBZ initiation (4/2017-12/2021), \u22652 visits at UAB, and \u22653 months of chorea-related care records post DTBZ initiation. The last Unified HD ",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Aug",
+      "authors": "Sung V, White A, Romdhani H",
+      "keywords": [
+        "chorea",
+        "clinical care",
+        "health services outcomes research",
+        "movement disorders",
+        "prevalence"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42599294/"
     },
     {
       "pmid": "42562736",
@@ -289,24 +276,15 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/41564273/"
     },
     {
-      "pmid": "42576606",
-      "title": "In vivo mapping of striatal neurodegeneration in Huntington's disease with Soma and Neurite Density Imaging.",
-      "abstract": "Huntington's disease (HD) is an inherited neurodegenerative disorder characterised by progressive cognitive and motor decline driven by basal ganglia (BG) atrophy. Clinical trials of novel disease-modifying therapies are ongoing, creating a need for sensitive non-invasive imaging biomarkers. Soma and Neurite Density Imaging (SANDI) is a multi-shell diffusion MRI model that estimates intracellular signal fractions from sphere-shaped soma and shows promise as a marker of neurodegeneration. The obj",
-      "journal": "eLife",
+      "pmid": "42665725",
+      "title": "A Cost-Effectiveness Analysis for Treatments of Patients with Early Stage Huntington's Disease in the USA.",
+      "abstract": "Huntington's disease (HD) is a rare neurodegenerative condition caused by mutations in the huntingtin gene. Emerging therapies such as Tominersen and AMT-130 have potential to treat HD, highlighting the importance of evaluating their cost-effectiveness. This study evaluates the cost-effectiveness of Tominersen and AMT-130 versus standard of care (SoC) for early stage HD in the US. A Markov model with four health states (early, middle, late, and death) was developed to estimate lifetime costs and",
+      "journal": "PharmacoEconomics - open",
       "pub_date": "2026 Aug",
-      "authors": "Ioakeimidis V, Palombo M, Casella C",
-      "keywords": [
-        "Huntington's disease",
-        "SANDI",
-        "basal ganglia",
-        "brain microstructure",
-        "human",
-        "motor function",
-        "neurodegeneration",
-        "neuroscience"
-      ],
-      "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42576606/"
+      "authors": "Patil D, Slejko JF, Savitt JM",
+      "keywords": [],
+      "hd_relevance_score": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42665725/"
     },
     {
       "pmid": "42430835",
@@ -318,6 +296,23 @@
       "keywords": [],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42430835/"
+    },
+    {
+      "pmid": "41787864",
+      "title": "A clinimetric evaluation of the problem behaviors assessment short form (PBA-s) within the context of the Huntington's disease integrated staging system (HD-ISS).",
+      "abstract": "Background/ObjectiveThis study extends prior clinimetric evaluations by examining the factor structure, internal consistency, and distributional properties of the Problem Behaviors Assessment - Short Form (PBA-s) in a large sample of people with Huntington's disease (pwHD) at various stages of progression using the Huntington's Disease Integrated Staging System (HD-ISS) framework.MethodsBaseline PBA-s item total scores were analyzed from 14,371 Enroll-HD participants. Using HD-ISS criteria, part",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Aug",
+      "authors": "Demmin DL, Roch\u00e9 MW, Vaidya JG",
+      "keywords": [
+        "Huntington disease",
+        "behavior",
+        "behavioral symptoms",
+        "enroll HD",
+        "symptom assessment"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41787864/"
     },
     {
       "pmid": "42651201",
