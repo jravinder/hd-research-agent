@@ -1540,6 +1540,16 @@ def build_experiments_html():
             "fallback_title": "MEK1/2 inhibitors: a target lesion replicated across mouse, fly, and human HD neurons, blocked by cancer-only human dosing data",
             "fallback_headline": "Score: 66.0/100. Trametinib, cobimetinib, binimetinib, and selumetinib normalize the RAS-RAF-MEK-ERK cascade mHTT hyperactivates in HD medium spiny neurons — a lesion independently confirmed in R6/2 mice, an HD Drosophila model, and HD patient iPSC-derived neurons, with direct spine-density and motor rescue in mice — but every candidate's human safety data comes from short-course cancer dosing, and no chronic, HD-tolerable dose has ever been tested.",
         },
+        {
+            "id": "EXP-067",
+            "date_display": "Aug 29, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_067_complement_c1q_c3_report.md",
+            "page": "",
+            "override_title": "Complement C1q/C3 inhibitors: a genetic knockout directly rescues HD synapses in mice, but every drug candidate is a biologic built for the wrong organ",
+            "fallback_title": "Complement C1q/C3 inhibitors: a genetic knockout directly rescues HD synapses in mice, but every drug candidate is a biologic built for the wrong organ",
+            "fallback_headline": "Score: 63.0/100. ANX005, pegcetacoplan, sutimlimab, and PMX53 block the classical complement cascade mHTT reactivates to tag corticostriatal synapses for microglial removal — a mechanism a C1q genetic knockout directly confirmed in HD Q140 mice, preserving synapse density and rotarod performance before MSN death — but all four candidates are large-molecule biologics developed for peripheral complement disease, with essentially no passive CNS penetration and no published CNS or intrathecal dosing data.",
+        },
     ]
 
     cards = []
