@@ -1510,6 +1510,16 @@ def build_experiments_html():
             "fallback_title": "Clemastine: the only tracker hypothesis with human CNS remyelination biomarker evidence, but zero HD-specific data behind the mechanism itself",
             "fallback_headline": "Score: 62.0/100. Clemastine blocks the CHRM1 brake that holds oligodendrocyte precursor cells undifferentiated, targeting a causally-confirmed HD white matter compartment no other tracked hypothesis addresses and backed by a positive human remyelination biomarker trial in multiple sclerosis — but the drug, the mechanism, and the clinical proof-of-concept are all borrowed from generic demyelination biology, and whether HD white matter still has a rescuable OPC pool by the time of treatment remains unknown.",
         },
+        {
+            "id": "EXP-063",
+            "date_display": "Aug 29, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_063_sarm1_nad_hydrolase_report.md",
+            "page": "",
+            "override_title": "SARM1 inhibitors: the terminal-execution-step blocker that combines with four other tracked HD axon-protection hypotheses, but untested at HD's chronic disease tempo",
+            "fallback_title": "SARM1 inhibitors: the terminal-execution-step blocker that combines with four other tracked HD axon-protection hypotheses, but untested at HD's chronic disease tempo",
+            "fallback_headline": "Score: 62.0/100. VMN-01, DSRM-3716, and compound 78c block SARM1's NAD+-destroying TIR domain — the terminal execution step of Wallerian axon degeneration — an orthogonal target that combines rather than competes with four other tracked mitochondrial/axonal hypotheses, backed by Eli Lilly's 2019 acquisition of the lead program — but every supporting efficacy result comes from acute injury models (axotomy, chemotherapy neuropathy), not HD's slow chronic degeneration, and no candidate has reported Phase 1 human data.",
+        },
     ]
 
     cards = []

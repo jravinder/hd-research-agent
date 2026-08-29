@@ -7640,3 +7640,39 @@ The accurate remaining backlog after this run (per Run #200's corrected grep of 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 88 tracked report files verified on disk (Experiment #60 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #204 — 2026-08-29
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #63 real output (h124, SARM1 NAD+ hydrolase inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch was 130 commits behind `origin/main` (up through PR #245's daily data refresh). Attempted `git rebase origin/main` first per the standard procedure: it hit the same cascading `index.html` conflict pattern documented in every run since #194 (a 130-commit replay where nearly every commit regenerates the full generated `index.html` file) — the very first conflicting commit was Experiment #39 (run #182). Aborted the rebase and ran `git merge origin/main` instead, per the precedent set in Run #200: only `index.html` conflicted (auto-generated), resolved by taking a base version and regenerating fresh at the end of this run; `data/data.json` and `data/preprints.json` merged cleanly with no conflict.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-28T19:53:28) was under 6 hours old relative to when this run started, so no refresh was due by the stated threshold. Independently re-confirmed the outbound network block is still in effect: a direct `curl` to `eutils.ncbi.nlm.nih.gov` returned a 403 CONNECT-tunnel rejection at the agent proxy (`organization policy`), the same block documented in every prior run back through #165.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–203 converted Experiments #23–#60). Verified **Experiment #63** (`src/run_experiment_63_sarm1_nad_hydrolase.py`, hypothesis h124) is the correct next pick by the lowest-numbered rule established in Run #203's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h124 had carried a tracked score of 62 and `exploring` status since 2026-07-26 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_63_sarm1_nad_hydrolase.py` to the rule-based deterministic scoring pattern — built a literature set from h124's tracker entry (Gerdts 2015 Science: SARM1 TIR-domain NAD+ hydrolase mechanism; Mack 2001 Nat Neurosci: WldS competes with SARM1 for NAD+ binding; Bhattacharya 2024 Nat Commun: DSRM-3716 IC50 ~30 nM, CNS-penetrant rodent PK; Turkiew 2023 PNAS: compound 78c TIR active-site NAD+ analogue; Tabrizi 2013 Lancet Neurol: TRACK-HD presymptomatic white matter loss; Peters 2018 J Neurosci: SARM1 KO neuroprotection in ALS/tauopathy), plus the four comparator hypotheses h124's own rationale names explicitly: h021 (NR/NMN, score 76, in_trials — upstream NAD+ supply, combination candidate), h015 (kinesin/dynein transport restorers, score 72 — upstream transport-failure cause), h108 (DRP1 inhibitors, score 65 — parallel mitochondrial fission pathway), h044 (elamipretide, score 64 — parallel cardiolipin/inner mitochondrial membrane target)
+- Set score components Evidence 66 / Feasibility 56 / Novelty 64 → 62.0 (matches the tracker's existing score of 62 for h124 exactly)
+- Ran it to generate `data/experiment_063_sarm1_nad_hydrolase_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-063` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 3 failures, all pre-existing and unrelated to this change (`experiment_006`/`008`/`009` missing a limitations section, same set documented in Runs #170–203); the new Experiment #63 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run (per Run #200's corrected grep of `^from llm import call_llm$`) is 9 scripts: **#64, #65, #67, #68, #69, #70, #71, #72, #73**. The next pick by the lowest-numbered rule is **#64** (`glt1_eaat2_upregulators`, h125) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 89 tracked report files verified on disk (Experiment #63 added)
+- PR #192 updated with this run's changes
