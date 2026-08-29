@@ -7750,3 +7750,40 @@ The accurate remaining backlog after this run is 7 scripts: **#67, #68, #69, #70
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 91 tracked report files verified on disk (Experiment #65 added)
 - PR #192 updated with this run's changes
+- Posted summary comment to issue #29
+
+---
+
+## Run #207 — 2026-08-29
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #67 real output (h128, classical complement C1q/C3 inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git rebase origin/main` was attempted first per the standard procedure and hit the same known conflict shape documented in Runs #204–206 (this branch's history contains merge commits absorbing `main`, so a linear rebase of its ~135 unique commits replays and conflicts on the generated `index.html`/`data/data.json` rather than fast-forwarding). Per the established finding, aborted the rebase and used `git merge origin/main` instead — origin/main was only 2 commits ahead (the 2026-08-29 data-refresh PR #246), producing a small conflict in `data/data.json` (a `last_updated` timestamp — resolved by keeping origin/main's newer value) and the expected `index.html` conflict (resolved by regenerating). Confirmed JSON validity after resolving and completed the merge commit.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-29T13:31:19) was current after the merge — not re-run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–206 converted Experiments #23–#65). Verified **Experiment #67** (`src/run_experiment_67_complement_c1q_c3.py`, hypothesis h128) is the correct next pick by the lowest-numbered rule established in Run #206's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h128 had carried a tracked score of 63 and `exploring` status since 2026-07-27 with no experiment behind it. Confirmed via direct grep that #68–#73 (6 scripts) still import the broken `call_llm` function, unchanged from Run #206's count minus #67.
+
+### What was done
+- Rewrote `src/run_experiment_67_complement_c1q_c3.py` to the rule-based deterministic scoring pattern — the script already contained a reasonable literature set from an earlier draft (Savage 2020 Nat Commun: C1q-KO directly rescues corticostriatal synapse density and rotarod in HD Q140 mice; Khoshnan 2004 J Cell Biol: mHTT-NF-kB-C1q mechanistic link; Hong 2016 Science: C1q/C3/CR3 synapse elimination cross-disease replication; ANX005 Phase 2 GBS; Pegcetacoplan FDA 2021 PNH approval; Sutimlimab CARDINAL Phase 3), retained and reorganized it into the standard report format, plus added the neuroinflammation/microglia comparator hypotheses h128's biological neighborhood implies: h095 (JAK2/STAT3, score 68), h111 (TREM2 microglial agonism, score 63), h120 (NLRP3 inflammasome, score 65) — verified each score directly against `hypotheses_tracker.json`
+- Set score components Evidence 70 / Feasibility 50 / Novelty 70 → 63.0 (matches the tracker's existing score of 63 for h128 exactly)
+- Ran it to generate `data/experiment_067_complement_c1q_c3_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-067` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–206: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #67 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 6 scripts: **#68, #69, #70, #71, #72, #73** (all confirmed still importing `from llm import call_llm` by direct grep this run). The next pick by the lowest-numbered rule is **#68** (`p38alpha_mapk_neflamapimod`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 92 tracked report files verified on disk (Experiment #67 added)
+- PR #192 updated with this run's changes
