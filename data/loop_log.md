@@ -7676,3 +7676,41 @@ The accurate remaining backlog after this run (per Run #200's corrected grep of 
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 89 tracked report files verified on disk (Experiment #63 added)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #205 — 2026-08-29
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #64 real output (h125, ceftriaxone/GLT-1 EAAT2 upregulators, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch already contains `origin/main`'s tip (`git merge-base --is-ancestor origin/main HEAD` confirmed it) — no merge or rebase needed this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-28T19:53:28) was ~10.5 hours old, over the 6-hour threshold, so `data_fetcher.py` was re-run. All four sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) hit the same outbound network block documented in every prior run back through #165 — confirmed via `curl -sS "$HTTPS_PROXY/__agentproxy/status"` as a `connect_rejected` / 403 policy denial on each host, not a transient failure. `data_fetcher.py`'s existing fallback logic correctly kept the cached papers/trials/hdbuzz data instead of overwriting with empty results, and added a `stale_sources` marker to the JSON.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–204 converted Experiments #23–#63). Verified **Experiment #64** (`src/run_experiment_64_glt1_eaat2_upregulators.py`, hypothesis h125) is the correct next pick by the lowest-numbered rule established in Run #204's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h125 had carried a tracked score of 65 and `exploring` status since 2026-07-26 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_64_glt1_eaat2_upregulators.py` to the rule-based deterministic scoring pattern — built a literature set from h125's tracker entry (Rothstein 2005 Nature: ceftriaxone upregulates GLT-1 via NF-kB-independent SLC1A2 promoter activation; Bradford 2009 J Neurosci: direct ceftriaxone efficacy in R6/2 HD mice; Estrada-Sanchez 2009 Neurobiol Dis: GLT-1 loss confirmed in HD mouse models and human HD caudate post-mortem; Hardingham & Bading 2010 Nat Rev Neurosci: extrasynaptic NR2B-NMDAR pro-death signaling; Colton 2010 PNAS: LDN/OSU-0212320 oral GLT-1 translational enhancer; Berry 2013 JAMA Neurol: ceftriaxone's negative ALS Phase 3 trial), plus the four comparator hypotheses h125's own rationale names explicitly: h002 (lithium/GSK-3β, score 55), h016 (ECM-targeting extracellular mHTT propagation agents, score 65), h095 (JAK2/STAT3 inhibitors, score 68), h120 (NLRP3 inflammasome inhibitors, score 65)
+- Set score components Evidence 73 / Feasibility 68 / Novelty 48 → 65.0 (matches the tracker's existing score of 65 for h125 exactly)
+- Ran it to generate `data/experiment_064_glt1_eaat2_upregulators_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-064` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–204: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #64 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run (per Run #200's corrected grep of `^from llm import call_llm$`) is 8 scripts: **#65, #67, #68, #69, #70, #71, #72, #73**. The next pick by the lowest-numbered rule is **#65** (`mek_erk_msn`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 90 tracked report files verified on disk (Experiment #64 added)
+- PR #192 updated with this run's changes
+- Posted summary comment to issue #29
