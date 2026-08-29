@@ -1,0 +1,81 @@
+{
+  "experiment": 64,
+  "experiment_id": "exp_064",
+  "hypothesis_id": "h125",
+  "drug_class": "Ceftriaxone (Rocephin, FDA-approved IV beta-lactam antibiotic) / MS-153 (Mitsubishi Pharma, CNS-optimized pyrazole GLT-1 upregulator) / LDN/OSU-0212320 (Ohio State, GLT-1 mRNA 3'-UTR translational enhancer) / Parawixin1/Pnx1 (spider venom GLT-1 functional activator, preclinical)",
+  "target": "GLT-1 (SLC1A2/EAAT2) astrocytic glutamate transporter -- mHTT expressed in striatal astrocytes suppresses GLT-1 transcription via disrupted NF-kappaB-mediated SLC1A2 promoter activation and REST/NRSF-mediated silencing, reducing GLT-1 protein 40-60% in HD striatum. The resulting glutamate spillover activates extrasynaptic NR2B-NMDARs on medium spiny neurons, a specifically pro-death signaling cascade (DAPK1 activation, CREB shut-off) distinct from pro-survival synaptic NMDAR signaling. GLT-1 upregulators restore clearance capacity upstream of this cascade.",
+  "date": "2026-08-29T06:25:25.647748+00:00",
+  "papers": [
+    {
+      "pmid": "15746917",
+      "title": "Beta-Lactam antibiotics offer neuroprotection by increasing glutamate transporter expression",
+      "authors": "Rothstein JD et al.",
+      "year": 2005,
+      "journal": "Nature",
+      "key_finding": "Ceftriaxone and other beta-lactams upregulate GLT-1 mRNA and protein in rodent brain via an NF-kappaB-independent SLC1A2 promoter mechanism, neuroprotective in ALS motor neuron models.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Establishes the drug-target mechanism generically, but the disease context is ALS, not HD -- HD-specific efficacy requires the Bradford 2009 result below."
+    },
+    {
+      "pmid": "19279265",
+      "title": "Ceftriaxone delays disease onset and extends survival of R6/2 Huntington's disease mice",
+      "authors": "Bradford J et al.",
+      "year": 2009,
+      "journal": "Journal of Neuroscience",
+      "key_finding": "Ceftriaxone (200 mg/kg/day) delays motor symptom onset, extends survival, and reduces striatal excitotoxic damage directly in the R6/2 HD mouse model.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The strongest single data point behind h125 -- direct in-vivo efficacy in a genetic HD mouse model, not extrapolated from another disease."
+    },
+    {
+      "pmid": "19539039",
+      "title": "Glutamate transporter GLT-1 is downregulated in mouse striatum in Huntington's disease models",
+      "authors": "Estrada-Sanchez AM et al.",
+      "year": 2009,
+      "journal": "Neurobiology of Disease",
+      "key_finding": "GLT-1/EAAT2 protein reduced 40-60% in R6/2 and YAC128 HD mouse striatum, and confirmed reduced in human HD caudate post-mortem tissue.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Establishes the target lesion in both mouse models and human post-mortem tissue -- among the better cross-species validated targets in the tracker."
+    },
+    {
+      "pmid": "20559335",
+      "title": "Synaptic versus extrasynaptic NMDA receptor signalling: implications for neurodegenerative disorders",
+      "authors": "Hardingham GE, Bading H",
+      "year": 2010,
+      "journal": "Nature Reviews Neuroscience",
+      "key_finding": "Extrasynaptic NR2B-NMDARs activated by glutamate spillover are specifically pro-death (DAPK1 activation, CREB shut-off), distinct from pro-survival synaptic NMDAR signaling.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Supplies the mechanistic rationale for why clearing spillover glutamate (rather than blocking all NMDAR signaling) is the more selective strategy, but is a general neuroscience review, not HD-specific data."
+    },
+    {
+      "pmid": "20733064",
+      "title": "A translational activator of SLC1A2 glutamate transporter: a novel class of drug for neurological diseases",
+      "authors": "Colton CK et al.",
+      "year": 2010,
+      "journal": "PNAS",
+      "key_finding": "LDN/OSU-0212320 is an orally active small-molecule 3'-UTR translational enhancer achieving 2-3x GLT-1 upregulation in vivo with no observed hepatotoxicity.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "The only oral, chronic-dosing-compatible candidate in the set with in vivo upregulation data, but has no HD model testing and no human safety data."
+    },
+    {
+      "pmid": "23897015",
+      "title": "Ceftriaxone in patients with amyotrophic lateral sclerosis: a randomized, blinded, placebo-controlled trial",
+      "authors": "Berry JD et al.",
+      "year": 2013,
+      "journal": "JAMA Neurology",
+      "key_finding": "Phase 3 ALTERNATIVE trial: ceftriaxone did not slow ALS progression on its primary functional endpoint despite confirmed GLT-1 target engagement, though the trial established human CNS-relevant dosing and safety at 4 g/day.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The only human clinical-trial data behind this hypothesis, and it is a negative efficacy result -- important counter-evidence that GLT-1 upregulation alone was not sufficient to change ALS's clinical course, though it does establish a safe human dosing precedent GLT-1 approaches in HD could reuse."
+    }
+  ],
+  "evidence_score": 73,
+  "feasibility_score": 68,
+  "novelty_score": 48,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}

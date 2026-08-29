@@ -1520,6 +1520,16 @@ def build_experiments_html():
             "fallback_title": "SARM1 inhibitors: the terminal-execution-step blocker that combines with four other tracked HD axon-protection hypotheses, but untested at HD's chronic disease tempo",
             "fallback_headline": "Score: 62.0/100. VMN-01, DSRM-3716, and compound 78c block SARM1's NAD+-destroying TIR domain — the terminal execution step of Wallerian axon degeneration — an orthogonal target that combines rather than competes with four other tracked mitochondrial/axonal hypotheses, backed by Eli Lilly's 2019 acquisition of the lead program — but every supporting efficacy result comes from acute injury models (axotomy, chemotherapy neuropathy), not HD's slow chronic degeneration, and no candidate has reported Phase 1 human data.",
         },
+        {
+            "id": "EXP-064",
+            "date_display": "Aug 29, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_064_glt1_eaat2_upregulators_report.md",
+            "page": "",
+            "override_title": "GLT-1 upregulators: a target validated in human HD tissue itself, led by a drug that already failed its only human efficacy trial",
+            "fallback_title": "GLT-1 upregulators: a target validated in human HD tissue itself, led by a drug that already failed its only human efficacy trial",
+            "fallback_headline": "Score: 65.0/100. Ceftriaxone, MS-153, and LDN/OSU-0212320 restore astrocytic GLT-1 glutamate clearance — a target lesion confirmed in human HD caudate post-mortem tissue and with direct efficacy in the R6/2 HD mouse model — but ceftriaxone's only human trial (ALS Phase 3) failed its primary endpoint despite confirmed target engagement, and its oral alternatives have no human safety data at all.",
+        },
     ]
 
     cards = []
