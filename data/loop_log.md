@@ -7714,3 +7714,39 @@ The accurate remaining backlog after this run (per Run #200's corrected grep of 
 - Experiments with real output: 90 tracked report files verified on disk (Experiment #64 added)
 - PR #192 updated with this run's changes
 - Posted summary comment to issue #29
+
+---
+
+## Run #206 — 2026-08-29
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #65 real output (h126, MEK1/2 inhibitors for ERK hyperactivation, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` confirmed the branch already contains `origin/main`'s tip (`git merge-base --is-ancestor origin/main HEAD`) — no merge or rebase needed. A `git rebase origin/main` was attempted anyway per the standard procedure and immediately hit a merge conflict in `index.html` while replaying commit 2 of 134, because this branch's history includes merge commits absorbing `main` (the same pattern Run #204 documented); rebasing would have linearized and replayed all 134 of this branch's unique commits rather than fast-forwarding, so the rebase was aborted with `git rebase --abort` and the branch was left untouched (still ahead of `origin/main`, containing its tip). This confirms Run #204's finding still holds: a merge, not a rebase, is the correct sync strategy for this branch's history shape, and no sync action was needed this run since the branch already contained `origin/main`'s tip before the attempt.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-28T19:53:28) was already refreshed and marked `stale_sources` by Run #205 within the last 6 hours at this run's start; not re-run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–205 converted Experiments #23–#64). Verified **Experiment #65** (`src/run_experiment_65_mek_erk_msn.py`, hypothesis h126) is the correct next pick by the lowest-numbered rule established in Run #205's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h126 had carried a tracked score of 66 and `exploring` status since 2026-07-26 with no experiment behind it. Also confirmed Experiment #66 (`gsk3b_wnt_msn`) is already converted (no remaining `call_llm` import), correcting the backlog range: the accurate remaining set after #65 is #67–#73 (7 scripts, not 8).
+
+### What was done
+- Rewrote `src/run_experiment_65_mek_erk_msn.py` to the rule-based deterministic scoring pattern — built a literature set from h126's tracker entry (Lu 2021 J Neurochem: trametinib rescues spine density and rotarod in R6/2 HD mice; Bodai 2012 J Neurogenetics: MEK-ERK hyperactivation and PD0325901 rescue in HD Drosophila; Bhatt 2019 Cell Stem Cell: ERK hyperphosphorylation confirmed in HD patient iPSC-derived MSNs; Dummer 2020 Lancet Oncol and Gross 2020 NEJM: human CNS exposure/tolerability for trametinib and selumetinib in non-HD indications; Trivier 1996 Nature: RSK2/Coffin-Lowry human genetic support for the ERK-RSK2-CREB axis), plus the six kinase/chromatin comparator hypotheses h126's own rationale names explicitly: h092 (EZH2/PRC2, score 63), h094 (CaMKIIθ, score 66), h095 (JAK2/STAT3, score 68), h100 (ROCK1/2, score 64), h118 (BRD4/BET, score 67), h123 (CDK1/CDK2, score 65) — verified each score directly against `hypotheses_tracker.json` rather than assuming the values in the script's old docstring
+- Set score components Evidence 72 / Feasibility 62 / Novelty 62 → 66.0 (matches the tracker's existing score of 66 for h126 exactly)
+- Ran it to generate `data/experiment_065_mek_erk_msn_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-065` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–205: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #65 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 7 scripts: **#67, #68, #69, #70, #71, #72, #73** (all confirmed still importing `from llm import call_llm` by direct grep this run). The next pick by the lowest-numbered rule is **#67** (`complement_c1q_c3`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 91 tracked report files verified on disk (Experiment #65 added)
+- PR #192 updated with this run's changes
