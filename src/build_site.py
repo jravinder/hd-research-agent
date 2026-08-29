@@ -1530,6 +1530,16 @@ def build_experiments_html():
             "fallback_title": "GLT-1 upregulators: a target validated in human HD tissue itself, led by a drug that already failed its only human efficacy trial",
             "fallback_headline": "Score: 65.0/100. Ceftriaxone, MS-153, and LDN/OSU-0212320 restore astrocytic GLT-1 glutamate clearance — a target lesion confirmed in human HD caudate post-mortem tissue and with direct efficacy in the R6/2 HD mouse model — but ceftriaxone's only human trial (ALS Phase 3) failed its primary endpoint despite confirmed target engagement, and its oral alternatives have no human safety data at all.",
         },
+        {
+            "id": "EXP-065",
+            "date_display": "Aug 29, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_065_mek_erk_msn_report.md",
+            "page": "",
+            "override_title": "MEK1/2 inhibitors: a target lesion replicated across mouse, fly, and human HD neurons, blocked by cancer-only human dosing data",
+            "fallback_title": "MEK1/2 inhibitors: a target lesion replicated across mouse, fly, and human HD neurons, blocked by cancer-only human dosing data",
+            "fallback_headline": "Score: 66.0/100. Trametinib, cobimetinib, binimetinib, and selumetinib normalize the RAS-RAF-MEK-ERK cascade mHTT hyperactivates in HD medium spiny neurons — a lesion independently confirmed in R6/2 mice, an HD Drosophila model, and HD patient iPSC-derived neurons, with direct spine-density and motor rescue in mice — but every candidate's human safety data comes from short-course cancer dosing, and no chronic, HD-tolerable dose has ever been tested.",
+        },
     ]
 
     cards = []
