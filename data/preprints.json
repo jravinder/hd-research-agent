@@ -714,8 +714,30 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.08.21.746138v1",
       "ingested_at": "2026-08-27T18:51:07.451571"
+    },
+    "10.64898/2026.08.24.746793": {
+      "doi": "10.64898/2026.08.24.746793",
+      "title": "A two-bead-per-aminoacid coarse-grained MD model with hydrogen bonding (2BPA-HB) to probe DNAJB6b-mediated suppression of polyglutamine aggregation in Huntingtons disease",
+      "authors": "ADUPA, V.; Polet, J. D.; Dekker, M.; Onck, P. R.",
+      "abstract": "Polyglutamine (polyQ) aggregation plays a central role in several neurodegenerative diseases, including Huntington's disease. DNAJB6b, a molecular chaperone involved in protein quality control, is known to efficiently suppress polyQ aggregation, but its anti-aggregation mechanism remains unclear. In this work we investigate the interaction between DNAJB6b and the polyQ region (Q48) of mutant Huntingtin Exon 1 (mHttEx1) using a custom-built coarse-grained molecular dynamics model. The model incorporates a two-bead-per-amino-acid representation with hydrogen bonding (termed 2BPA-HB), and is calibrated against all-atom molecular dynamics data in terms of geometry, hydrophobicity, and hydrogen bonding. The model reproduces the tertiary structure of DNAJB6b and its interactions with Q48, and reveals an inverse correlation between DNAJB6b concentration and Q48 aggregation propensity. Our simulations show that DNAJB6b co-condensates with polyQ molecules, thereby shielding the polyQ from forming the intermolecular hydrogen bonds necessary for amyloid formation. The 2BPA-HB CGMD model en- ables efficient exploration of DNAJB6b conformations, supporting future studies of chaperone-mediated a",
+      "posted_date": "2026-08-27",
+      "server": "biorxiv",
+      "category": "biophysics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.24.746793v1",
+      "ingested_at": "2026-08-30T13:32:58.357001"
+    },
+    "10.64898/2026.08.27.747560": {
+      "doi": "10.64898/2026.08.27.747560",
+      "title": "Molecular origins of heterogeneous aging and spatial organization in RNA condensates",
+      "authors": "Mohanta, D.; Zhang, H.; Thirumalai, D.; Nguyen, H. T.",
+      "abstract": "The molecular origins of aging of biomolecular condensates, which play a central role in cellular organization, is poorly understood. Here, we use coarse-grained molecular simulations to investigate how RNA sequence and chain connectivity govern condensate aging over extended timescales. Condensates formed by CAG-repeat RNA undergo pronounced aging characterized by progressive dynamical slowing, loss of ergodicity, and the emergence of two distinct relaxation timescales. Aging proceeds heterogeneously in space, giving rise to a dynamically arrested, solid-like core surrounded by a more fluid shell. We demonstrate that aging is driven by sequence-encoded base pairing that favors RNA expansion, alignment and the formation of a dense interchain interaction network. These structural changes lead to increased topological entanglement, stabilizing long-lived conformations and reinforcing dynamic arrest in the condensate interior. Strikingly, a scrambled sequence with identical composition remains largely liquid-like. Our results establish RNA sequence patterning as a key determinant not only of phase separation but also of condensate aging and spatial organization. These findings provide",
+      "posted_date": "2026-08-27",
+      "server": "biorxiv",
+      "category": "biophysics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.08.27.747560v1",
+      "ingested_at": "2026-08-30T13:32:58.357118"
     }
   },
-  "last_run": "2026-08-29T13:31:19.010604",
-  "total_preprints": 65
+  "last_run": "2026-08-30T13:34:07.357149",
+  "total_preprints": 67
 }

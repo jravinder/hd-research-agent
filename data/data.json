@@ -1,42 +1,24 @@
 {
-  "last_updated": "2026-08-29T13:31:19.224311",
+  "last_updated": "2026-08-30T13:34:07.564465",
   "papers": [
     {
-      "pmid": "42550884",
-      "title": "Altered myelin sphingolipid and glycerophospholipid profiles in Huntington disease.",
-      "abstract": "Huntington's disease (HD) is a fatal neurodegenerative disease caused by a CAG repeat expansion in the Huntingtin gene (HTT). While classically considered a disease of grey matter, recent imaging data have revealed presymptomatic abnormalities in white matter (WM) tracts. Here, we report lipid changes in glycerophospholipids and sphingolipids from enriched myelin extracts of three WM tracts (internal capsule (IC), dorsomedial prefrontal cortex (dmPFC), corpus callosum (CC)) of HD and control don",
-      "journal": "Journal of Huntington's disease",
+      "pmid": "42035261",
+      "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
+      "abstract": "Huntington's disease (HD) is an inherited neurodegenerative disorder caused by an expansion of a CAG trinucleotide repeat in the huntingtin (HTT) gene, which leads to a mutant protein that destroys neurons in the brain. Despite intense effort, there remains no approved disease-modifying therapy for HD. Here, we develop a pan-HTT-targeting CRISPR-Cas9 system that, when delivered to the striatum of R6/2 and YAC128 mice by adeno-associated virus serotype 5 (AAV5), lowered mutant HTT mRNA and protei",
+      "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
       "pub_date": "2026 Aug",
-      "authors": "Friedrich MG, Phillips GR, Young RS",
+      "authors": "Tan K, Del Bosque Siller D, Xiong AY",
       "keywords": [
-        "Huntington's disease",
-        "glycerophospholipids",
-        "myelin",
-        "sphingolipid",
-        "white matter"
-      ],
-      "hd_relevance_score": 28,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42550884/"
-    },
-    {
-      "pmid": "42576574",
-      "title": "Emerging Pharmacological Therapies for Huntington's Disease: Translational Insights from Recent Clinical Trials.",
-      "abstract": "Huntington's disease [HD] is a progressive, autosomal dominant neurodegenerative disorder caused by a pathogenic CAG repeat expansion in the HTT gene, resulting in mutant huntingtin [mHTT] protein accumulation, neuronal dysfunction, and selective neurodegeneration. Current pharmacological management remains largely symptomatic, with no approved therapies capable of modifying disease progression. In recent years, however, significant advances in molecular neuroscience and translational medicine h",
-      "journal": "Current pharmaceutical biotechnology",
-      "pub_date": "2026 Jul",
-      "authors": "Semwal BC, Singh K, Sharma R",
-      "keywords": [
-        "CRISPR-Cas9",
+        "AAV",
+        "CRISPR",
+        "Cas9",
+        "HTT",
         "Huntington\u2019s disease",
-        "antisense oligonucleotides",
-        "autophagy",
-        "clinical trials",
-        "gene silencing",
-        "pharmacological therapy",
-        "small molecules"
+        "genome editing",
+        "neurodegeneration"
       ],
-      "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42576574/"
+      "hd_relevance_score": 27,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42035261/"
     },
     {
       "pmid": "41699789",
@@ -331,6 +313,23 @@
       ],
       "hd_relevance_score": 18,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42651201/"
+    },
+    {
+      "pmid": "41401826",
+      "title": "Experience and acceptability of a guided self-help intervention for anxiety for individuals with Huntington's disease (GUIDE-HD trial): A qualitative study.",
+      "abstract": "People with Huntington's disease (HD) commonly experience anxiety, yet access to psychological interventions remains limited. Guided self-help is a low-cost, scalable, evidence-based approach with the potential to improve access to psychological support. This qualitative study aimed to explore participants' experience of GUIDE-HD, a remote guided self-help intervention designed to address anxiety in people with HD based on cognitive behavioural therapy and acceptance and commitment therapy, by e",
+      "journal": "Neuropsychological rehabilitation",
+      "pub_date": "2026 Aug",
+      "authors": "Dale M, Melvin K, Eccles FJR",
+      "keywords": [
+        "Anxiety",
+        "Feasibility",
+        "Guided self-help",
+        "Huntington\u2019s disease",
+        "Psychological intervention"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41401826/"
     }
   ],
   "trials": [
