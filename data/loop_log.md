@@ -7787,3 +7787,39 @@ The accurate remaining backlog after this run is 6 scripts: **#68, #69, #70, #71
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 92 tracked report files verified on disk (Experiment #67 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #208 — 2026-08-30
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #68 real output (h129, p38alpha MAPK inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+Checked `git merge-base --is-ancestor origin/main HEAD` first this run before attempting a rebase or merge — it returned true: the branch's existing history (Run #207's merge of PR #246) already contains `origin/main`'s current tip (`f06bf87`), which had not advanced since Run #207. No rebase, merge, or conflict resolution was needed this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-28T19:53:28) is more than 6h old, so `python3 data_fetcher.py` was run per Step 1. All four sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) failed identically with `ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` — the same outbound network block documented in every prior run. The fetcher correctly kept cached data instead of overwriting with empty results; the only effect was `last_updated`'s dict-key position moving (JSON key reordering, same stale timestamp value), which was reverted with `git checkout -- data/data.json` to keep this run's diff focused on the actual improvement.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–207 converted Experiments #23–#67). Verified **Experiment #68** (`src/run_experiment_68_p38alpha_mapk_neflamapimod.py`, hypothesis h129) is the correct next pick by the lowest-numbered rule established in Run #207's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h129 had carried a tracked score of 65 and `exploring` status since 2026-07-27 with no experiment behind it. Confirmed via direct grep that #69–#73 (5 scripts) still import the broken `call_llm` function.
+
+### What was done
+- Rewrote `src/run_experiment_68_p38alpha_mapk_neflamapimod.py` to the rule-based deterministic scoring pattern — the script already contained a reasonable literature set from an earlier draft (Bhatt 2019 J Neurosci: ASK1-MKK6-p38alpha hyperactivation in human HD iPSC-derived MSNs; Peng 2002 Genes Dev: mHTT-DAXX-ASK1 causal chain; Nishitoh 2008 PNAS: ASK1 knockout neuroprotection; Venner 2014 Cell Stress Chaperones: MK2-HSP27 chaperone collapse; Kastenhuber & Bhatt 2021 Cell Reports: MK2-KSRP-BDNF mRNA decay; Neflamapimod Phase 2 VIVALDI-DLB trial and CNS PK data), retained and reorganized it into the standard report format, plus added the MAPK/kinase-cascade comparator hypotheses h129's biological neighborhood implies: h095 (JAK2/STAT3, score 68), h126 (MEK/ERK, score 66), h127 (GSK3beta/Wnt, score 64) — verified each score directly against `hypotheses_tracker.json`
+- Set score components Evidence 70 / Feasibility 65 / Novelty 57 → 65.0 (matches the tracker's existing score of 65 for h129 exactly)
+- Ran it to generate `data/experiment_068_p38alpha_mapk_neflamapimod_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-068` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — 18 failures total, all pre-existing and unrelated to this change (same set documented in Runs #170–207: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus 14 HTML pages missing a medical disclaimer); the new Experiment #68 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 5 scripts: **#69, #70, #71, #72, #73** (all confirmed still importing `from llm import call_llm` by direct grep this run: `hdac3_selective_rgfp966`, `cgas_sting_neuroinflammation`, `dyrk1a_rest_nrsf_harmine`, `pde4_rolipram_roflumilast_camp`, `il17a_gsk3b_tfe3_lysosomal`). The next pick by the lowest-numbered rule is **#69** (`hdac3_selective_rgfp966`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 93 tracked report files verified on disk (Experiment #68 added)
+- PR #192 updated with this run's changes

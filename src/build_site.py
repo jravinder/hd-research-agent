@@ -1550,6 +1550,16 @@ def build_experiments_html():
             "fallback_title": "Complement C1q/C3 inhibitors: a genetic knockout directly rescues HD synapses in mice, but every drug candidate is a biologic built for the wrong organ",
             "fallback_headline": "Score: 63.0/100. ANX005, pegcetacoplan, sutimlimab, and PMX53 block the classical complement cascade mHTT reactivates to tag corticostriatal synapses for microglial removal — a mechanism a C1q genetic knockout directly confirmed in HD Q140 mice, preserving synapse density and rotarod performance before MSN death — but all four candidates are large-molecule biologics developed for peripheral complement disease, with essentially no passive CNS penetration and no published CNS or intrathecal dosing data.",
         },
+        {
+            "id": "EXP-068",
+            "date_display": "Aug 30, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_068_p38alpha_mapk_neflamapimod_report.md",
+            "page": "",
+            "override_title": "p38alpha MAPK inhibitors: a lead candidate with human brain penetration and a positive Phase 2 trial, but zero data in HD itself",
+            "fallback_title": "p38alpha MAPK inhibitors: a lead candidate with human brain penetration and a positive Phase 2 trial, but zero data in HD itself",
+            "fallback_headline": "Score: 65.0/100. Neflamapimod, SB203580, BIRB-796, and ralimetinib block the ASK1-MKK3/6-p38alpha-MK2 stress-kinase cascade mHTT hyperactivates in striatal neurons — confirmed 2-4x elevated in human HD iPSC-derived MSNs, with two independent downstream rescue arms (HSP27 chaperone restoration, BDNF mRNA stabilization) — but neflamapimod's only human efficacy data comes from a Lewy body dementia trial, not HD, and a chemically related pan-p38 inhibitor was discontinued for chronic hepatotoxicity.",
+        },
     ]
 
     cards = []

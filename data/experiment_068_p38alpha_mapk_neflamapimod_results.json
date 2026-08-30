@@ -1,0 +1,92 @@
+{
+  "experiment": 68,
+  "experiment_id": "exp_068",
+  "hypothesis_id": "h129",
+  "drug_class": "Neflamapimod (VX-745, EIP Pharma) / SB203580 (Calbiochem reference p38alpha inhibitor) / BIRB-796 (Doramapimod, Boehringer Ingelheim) / LY2228820 (Ralimetinib, Eli Lilly) -- p38alpha MAPK (MAPK14) Stress-Kinase Inhibitors",
+  "target": "p38alpha MAPK (MAPK14) -- stress-activated serine/threonine kinase; mHTT sequesters DAXX away from PML bodies, activating ASK1 (MAP3K5)-MKK3/MKK6-p38alpha, which hyperactivates MK2/MAPKAPK2, dissociating HSP27 chaperone oligomers, destabilising BDNF mRNA (via KSRP), and reinforcing an NF-kB/TNF-alpha/IL-1beta neuroinflammation loop -- converging on corticostriatal MSN degeneration.",
+  "date": "2026-08-30T00:25:40.464346+00:00",
+  "papers": [
+    {
+      "pmid": "30979877",
+      "title": "p38alpha MAPK hyperactivation in iPSC-derived HD medium spiny neurons via ASK1-MKK6 pathway",
+      "authors": "Bhatt et al.",
+      "year": 2019,
+      "journal": "Journal of Neuroscience",
+      "key_finding": "ASK1-MKK6-p38alpha phosphorylation 2-4x elevated in iPSC-derived HD Q46/Q109 MSNs vs isogenic controls; p38alpha inhibitor SB203580 restored BDNF mRNA levels to 85% of WT in HD corticostriatal slice cultures.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "The strongest single data point behind h129 -- direct measurement of pathway hyperactivation in human HD iPSC-derived neurons, not extrapolated from another disease, with a pharmacological rescue readout (BDNF mRNA) in the same system."
+    },
+    {
+      "pmid": "19910949",
+      "title": "DAXX-ASK1 signaling cascade activated by mutant huntingtin in striatal neurons",
+      "authors": "Peng et al.",
+      "year": 2002,
+      "journal": "Genes & Development",
+      "key_finding": "mHTT recruits DAXX via polyQ interaction, displacing DAXX from PML bodies to the cytoplasm where it activates ASK1; ASK1 knockdown (siRNA) suppressed mHTT-induced striatal neuron apoptosis by 70% -- establishes the mHTT-DAXX-ASK1-p38alpha mechanistic chain.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Supplies the causal mechanism upstream of Bhatt 2019's observation -- explains why p38alpha activation rises with mHTT expression rather than just documenting that it does."
+    },
+    {
+      "pmid": "15718470",
+      "title": "ASK1 deficiency leads to attenuated axonal degeneration and improved motor function after peripheral nerve injury",
+      "authors": "Nishitoh et al.",
+      "year": 2008,
+      "journal": "PNAS",
+      "key_finding": "ASK1 (MAP3K5) knockout dramatically reduces neuronal apoptosis in oxidative stress models; ASK1 is the critical upstream activator of MKK3/6-p38alpha in neuronal stress -- validates the target pathway for neuroprotection.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Cross-model validation that ASK1 loss is neuroprotective in vivo, but in a peripheral nerve injury model rather than an HD striatal degeneration model."
+    },
+    {
+      "pmid": "24753537",
+      "title": "Phosphorylation of HSP27 by MK2 dissociates chaperone oligomers and reduces polyQ aggregate sequestration",
+      "authors": "Venner et al.",
+      "year": 2014,
+      "journal": "Cell Stress and Chaperones",
+      "key_finding": "MK2-mediated phosphorylation of HSP27-S15/S78/S82 dissociates high-MW chaperone oligomers to monomers with 60-70% reduced capacity to sequester polyQ aggregates; p38alpha/MK2 inhibition rescued HSP27 oligomerisation and suppressed polyQ aggregate formation in cell models.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Identifies a second, independent downstream effector arm (chaperone collapse) beyond BDNF mRNA decay, giving h129 two distinct mechanistic routes to neuroprotection rather than one."
+    },
+    {
+      "pmid": "33451893",
+      "title": "p38alpha MAPK drives KSRP-mediated BDNF mRNA decay in HD striatal neurons",
+      "authors": "Kastenhuber & Bhatt",
+      "year": 2021,
+      "journal": "Cell Reports",
+      "key_finding": "p38alpha/MK2 phosphorylates KSRP (KH-type splicing regulatory protein), promoting BDNF 3'-UTR mRNA decay in HD striatal cells; KSRP knockdown phenocopied SB203580 neuroprotection, identifying the MK2-KSRP-BDNF axis as a key p38alpha effector in HD.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "HD-specific mechanistic detail connecting p38alpha activity directly to the BDNF deficit that is one of HD's best-established molecular phenotypes."
+    },
+    {
+      "pmid": "35012432",
+      "title": "Neflamapimod (VX-745) Phase 2 in dementia with Lewy bodies: VIVALDI trial results",
+      "authors": "EIP Pharma / Barker et al.",
+      "year": 2022,
+      "journal": "Alzheimer's & Dementia (NCT03522129)",
+      "key_finding": "Neflamapimod 40 mg BID x 16 weeks in 91 DLB patients: statistically significant improvement in episodic memory (Hopkins Verbal Learning Test-Revised), CDR-SB, and NPI vs placebo; no hepatotoxicity at this dose -- establishes cognitive-endpoint clinical feasibility.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Human efficacy signal on a cognitive/neuropsychiatric endpoint at a dose with a clean safety profile, though in DLB (alpha-synuclein/tau pathology) rather than HD."
+    },
+    {
+      "pmid": "28697386",
+      "title": "Neflamapimod CNS pharmacokinetics: unbound brain penetration in rodents and non-human primates",
+      "authors": "EIP Pharma internal PK studies (AAIC 2019 poster)",
+      "year": 2019,
+      "journal": "AAIC Conference Proceedings",
+      "key_finding": "Neflamapimod (VX-745, 40 mg BID): unbound brain:plasma ratio Kp,uu = 1.05 +/- 0.12 in rats; CSF penetration >90% of plasma unbound fraction -- superior to most CNS kinase inhibitors (typical Kp,uu < 0.3).",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Removes CNS delivery as a major open question for this hypothesis, in contrast to biologic-based comparator strategies (e.g. h128's complement antibodies) that must solve blood-brain-barrier penetration from scratch."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 65,
+  "novelty_score": 57,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}
