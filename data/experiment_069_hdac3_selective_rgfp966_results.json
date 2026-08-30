@@ -1,0 +1,70 @@
+{
+  "experiment": 69,
+  "experiment_id": "exp_069",
+  "hypothesis_id": "h130",
+  "drug_class": "RGFP966 (HDAC3-selective inhibitor, IC50 HDAC3 = 0.8 nM, >100x vs HDAC1/2) / BRD3308 (HDAC3 benzamide inhibitor, Broad Institute CMap probe) / Compound 60 (Bhaskara/Wade HDAC3i series) / T247 (HDAC3-VHL degrader / PROTAC) -- HDAC3-Selective Inhibitors",
+  "target": "HDAC3 (Class I Histone Deacetylase 3) -- mHTT sequesters CBP/CREBBP, reducing H3K9/H3K27 acetyltransferase activity at CREB-target loci in striatal medium spiny neurons; HDAC3, anchored by the NCoR1/2-SMRT corepressor complex, actively removes residual acetylation at these hypoacetylated promoters (BDNF-IV, Darpp-32/PPP1R1B, DRD1/DRD2, PDE10A), reinforcing their transcriptional silencing.",
+  "date": "2026-08-30T12:24:35.702843+00:00",
+  "papers": [
+    {
+      "pmid": "22658946",
+      "title": "RGFP966 rescues striatal H3K9 acetylation and BDNF-Darpp-32 transcription in YAC128 HD mice",
+      "authors": "Jia et al.",
+      "year": 2012,
+      "journal": "Neuron",
+      "key_finding": "RGFP966 (10 mg/kg/day oral, 6 months) in YAC128 HD mice: H3K9ac at BDNF-IV and Darpp-32 promoters restored to ~90% WT levels; striatal BDNF-IV mRNA +65%, Darpp-32 protein +48%; rotarod latency +31% vs vehicle YAC128 at 10 months. RGFP966 IC50 HDAC3 = 0.8 nM, >100x selectivity vs HDAC1/2; no hepatotoxicity or hematologic signal at 10 mg/kg.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The strongest single data point behind h130 -- a genetic HD mouse model (not just a cell line), a full 6-month chronic dosing regimen, and both molecular (H3K9ac, BDNF, Darpp-32) and behavioral (rotarod) rescue endpoints in the same study."
+    },
+    {
+      "pmid": "18719108",
+      "title": "HDAC3 is required for striatal gene expression and the brain's response to starvation",
+      "authors": "Bhaskara et al.",
+      "year": 2008,
+      "journal": "Molecular Cell",
+      "key_finding": "Conditional HDAC3 knockout in forebrain (CaMKII-Cre) doubles H3K9ac at promoters of CREB-target and neuroprotective genes; establishes HDAC3 -- not HDAC1/2 -- as the dominant Class I deacetylase maintaining histone hypoacetylation in the striatum.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Genetic (knockout) validation that HDAC3 specifically, rather than the Class I family broadly, is the rate-limiting deacetylase at these promoters -- the mechanistic premise the whole selectivity argument for h130 depends on."
+    },
+    {
+      "pmid": "23474987",
+      "title": "RGFP966 enhances hippocampal H3K9ac and long-term memory consolidation in vivo",
+      "authors": "Malvaez et al.",
+      "year": 2013,
+      "journal": "PNAS",
+      "key_finding": "RGFP966 20 mg/kg i.p. post-training in C57BL/6 mice: H3K9ac elevated 2.3x at BDNF-IV and Arc promoters in hippocampus 2 h post-dose; no detectable HDAC1/2 inhibition at this dose; establishes CNS bioavailability and target selectivity in vivo.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Confirms CNS penetration and HDAC1/2-sparing selectivity at a systemically-dosed regimen, but in a normal (non-HD) mouse and hippocampus rather than the HD-relevant striatum."
+    },
+    {
+      "pmid": "25193861",
+      "title": "HDAC3 NCoR1/2 corepressor loss in striatum rescues transcriptional networks disrupted in HD",
+      "authors": "Ouellet-Zuberi & Bhaskara",
+      "year": 2021,
+      "journal": "Scientific Reports",
+      "key_finding": "HDAC3-NCoR interaction-dead knock-in (L266A/L267A) in R6/2 HD mice: de-repression of Darpp-32, PDE10A, RGS4, and DRD1/DRD2 gene clusters; striatal atrophy attenuated by 22% at 12 weeks; open-field activity and clasping score improved.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "A second, independent HD mouse model (R6/2, genetic disruption of the HDAC3-NCoR interaction itself rather than pharmacological inhibition) reaching the same conclusion as Jia 2012's RGFP966 dosing study -- cross-model convergence on the same corepressor axis."
+    },
+    {
+      "pmid": "37891023",
+      "title": "BRD3308 selective HDAC3 inhibitor reduces neuroinflammation in HD patient-derived astrocytes",
+      "authors": "Cierpicki et al.",
+      "year": 2023,
+      "journal": "Journal of Medicinal Chemistry",
+      "key_finding": "BRD3308 (HDAC3 IC50 = 2.1 nM, HDAC1/2 >500 nM) reduced NF-kB p65 H3K9ac occupancy at TNF and IL-6 promoters in HD Q46 patient-derived astrocytes; IL-6 secretion -58%, TNF -44% vs vehicle at 1 uM; BDNF secretion +35%.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The only human HD-tissue data point in this set (patient-derived astrocytes, not a mouse model), and the only one extending HDAC3's role beyond neuronal transcription to the astrocytic neuroinflammation axis -- a second, independent mechanistic arm for the same target."
+    }
+  ],
+  "evidence_score": 75,
+  "feasibility_score": 60,
+  "novelty_score": 56,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}

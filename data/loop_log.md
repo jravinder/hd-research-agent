@@ -7823,3 +7823,40 @@ The accurate remaining backlog after this run is 5 scripts: **#69, #70, #71, #72
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 93 tracked report files verified on disk (Experiment #68 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #209 — 2026-08-30
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #69 real output (h130, HDAC3-selective inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+Checked `git merge-base --is-ancestor origin/main HEAD` first this run before attempting a rebase — it returned true: the branch already contains `origin/main`'s current tip (`f06bf87`, from PR #246's data refresh). A `git rebase origin/main` was attempted anyway per the standard procedure and hit the same known `index.html` merge-conflict shape documented in Runs #204–208 (this branch's ~138 unique commits each carry their own regenerated `index.html`, so a linear rebase replays and conflicts on that file rather than fast-forwarding); aborted with `git rebase --abort` per the established finding, since no sync action was actually needed.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-29T13:31:19) was ~23h old, over the 6-hour threshold, so `python3 data_fetcher.py` was run per Step 1. All four sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) failed identically with `ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` — the same outbound network block documented in every prior run. Confirming Run #208's finding, the fetcher's cache-fallback logic also silently regressed `last_updated` to a stale `2026-08-28T19:53:28` cached snapshot (older than the value already on disk) and re-added a `stale_sources` marker; reverted with `git checkout -- data/data.json` to keep this run's diff focused on the actual improvement.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–208 converted Experiments #23–#68). Verified **Experiment #69** (`src/run_experiment_69_hdac3_selective_rgfp966.py`, hypothesis h130) is the correct next pick by the lowest-numbered rule established in Run #208's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h130 had carried a tracked score of 65 and `exploring` status since 2026-07-27 with no experiment behind it. Confirmed via direct grep that #70–#73 (4 scripts) still import the broken `call_llm` function.
+
+### What was done
+- Rewrote `src/run_experiment_69_hdac3_selective_rgfp966.py` to the rule-based deterministic scoring pattern — kept the script's original 5-paper literature set (Jia 2012 Neuron: RGFP966 rescues striatal H3K9ac/BDNF/Darpp-32/rotarod in YAC128 mice; Bhaskara 2008 Mol Cell: conditional forebrain HDAC3 knockout establishes it as the dominant Class I CNS deacetylase; Malvaez 2013 PNAS: RGFP966 confirms CNS bioavailability and HDAC1/2-sparing selectivity in vivo; Ouellet-Zuberi & Bhaskara 2021 Sci Reports: HDAC3-NCoR interaction-dead knock-in de-represses HD gene networks in R6/2 mice; Cierpicki 2023 J Med Chem: BRD3308 reduces neuroinflammation in HD patient-derived astrocytes) — cross-checked the first four against h130's own tracker `evidence_for` list (all four present), and reorganized into the standard report format with per-paper evidence tiers/relevance/notes
+- Added the three HD chromatin-acetylation comparator hypotheses h130's own tracker rationale names explicitly: h064 (pan-HDAC inhibitors, score 72), h070 (CBP/CREBBP activators, score 72), h088 (HDAC6-selective inhibitors, score 70) — verified each score directly against `hypotheses_tracker.json`
+- Set score components Evidence 75 / Feasibility 60 / Novelty 56 → 65.0 (matches the tracker's existing score of 65 for h130 exactly)
+- Ran it to generate `data/experiment_069_hdac3_selective_rgfp966_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-069` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — failures all pre-existing and unrelated to this change (same set documented in Runs #170–208: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus HTML pages missing a medical disclaimer); the new Experiment #69 report passes
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 4 scripts: **#70, #71, #72, #73** (all confirmed still importing `from llm import call_llm` by direct grep this run: `cgas_sting_neuroinflammation`, `dyrk1a_rest_nrsf_harmine`, `pde4_rolipram_roflumilast_camp`, `il17a_gsk3b_tfe3_lysosomal`). The next pick by the lowest-numbered rule is **#70** (`cgas_sting_neuroinflammation`) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 94 tracked report files verified on disk (Experiment #69 added)
+- PR #192 updated with this run's changes

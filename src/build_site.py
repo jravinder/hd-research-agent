@@ -1560,6 +1560,16 @@ def build_experiments_html():
             "fallback_title": "p38alpha MAPK inhibitors: a lead candidate with human brain penetration and a positive Phase 2 trial, but zero data in HD itself",
             "fallback_headline": "Score: 65.0/100. Neflamapimod, SB203580, BIRB-796, and ralimetinib block the ASK1-MKK3/6-p38alpha-MK2 stress-kinase cascade mHTT hyperactivates in striatal neurons — confirmed 2-4x elevated in human HD iPSC-derived MSNs, with two independent downstream rescue arms (HSP27 chaperone restoration, BDNF mRNA stabilization) — but neflamapimod's only human efficacy data comes from a Lewy body dementia trial, not HD, and a chemically related pan-p38 inhibitor was discontinued for chronic hepatotoxicity.",
         },
+        {
+            "id": "EXP-069",
+            "date_display": "Aug 30, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_069_hdac3_selective_rgfp966_report.md",
+            "page": "",
+            "override_title": "HDAC3-selective inhibitors: two independent HD mouse models agree on the target, but no clinical-stage compound exists yet",
+            "fallback_title": "HDAC3-selective inhibitors: two independent HD mouse models agree on the target, but no clinical-stage compound exists yet",
+            "fallback_headline": "Score: 65.0/100. RGFP966, BRD3308, and the T247 PROTAC selectively inhibit HDAC3, the corepressor-anchored deacetylase that maintains CBP-acetylation loss at BDNF, Darpp-32, and DRD1/DRD2 promoters in HD striatal neurons — restoring transcription and motor performance in both YAC128 and R6/2 HD mice via independent pharmacological and genetic routes — but every candidate remains a research tool compound with no clinical trial history to weigh against pan-HDAC inhibitors' modest human results.",
+        },
     ]
 
     cards = []
