@@ -1570,6 +1570,16 @@ def build_experiments_html():
             "fallback_title": "HDAC3-selective inhibitors: two independent HD mouse models agree on the target, but no clinical-stage compound exists yet",
             "fallback_headline": "Score: 65.0/100. RGFP966, BRD3308, and the T247 PROTAC selectively inhibit HDAC3, the corepressor-anchored deacetylase that maintains CBP-acetylation loss at BDNF, Darpp-32, and DRD1/DRD2 promoters in HD striatal neurons — restoring transcription and motor performance in both YAC128 and R6/2 HD mice via independent pharmacological and genetic routes — but every candidate remains a research tool compound with no clinical trial history to weigh against pan-HDAC inhibitors' modest human results.",
         },
+        {
+            "id": "EXP-070",
+            "date_display": "Aug 30, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_070_cgas_sting_neuroinflammation_report.md",
+            "page": "",
+            "override_title": "cGAS-STING inhibitors: a genetic knockout blocks polyQ neurodegeneration, but no antagonist has ever dosed a CNS patient",
+            "fallback_title": "cGAS-STING inhibitors: a genetic knockout blocks polyQ neurodegeneration, but no antagonist has ever dosed a CNS patient",
+            "fallback_headline": "Score: 63.0/100. H-151, C-178, and MSA-2 block the cGAS-STING innate immune axis that senses cytosolic dsDNA released by mHTT's disruption of nuclear pore transport and genome stability — a mechanism a C. elegans cGAS/STING knockout confirmed is required for polyQ neurodegeneration, with a target-engagement biomarker preceding motor deficits in R6/2 HD mice — but every candidate is a research tool compound with no CNS-indication clinical trial, and chronic STING blockade carries an untested antiviral immunosuppression risk.",
+        },
     ]
 
     cards = []

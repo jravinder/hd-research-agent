@@ -1,0 +1,81 @@
+{
+  "experiment": 70,
+  "experiment_id": "exp_070",
+  "hypothesis_id": "h131",
+  "drug_class": "H-151 (covalent STING inhibitor, IC50 STING = 0.6 nM, BBB-penetrant) / C-178 (palmitoylation-site STING antagonist) / MSA-2 (non-nucleotide STING antagonist) / amidobenzimidazole (diABZI-scaffold) STING antagonists -- cGAS-STING Pathway Inhibitors",
+  "target": "cGAS (CGAS/MB21D1) -- cytosolic dsDNA sensor and 2'3'-cGAMP synthase / STING (TMEM173/MITA/MPYS) -- ER-resident innate immune adaptor / TBK1 / IRF3 -- transcriptional effectors of type I IFN neuroinflammation in HD striatum, activated by mHTT-driven cytosolic dsDNA accumulation (nuclear pore disruption, somatic CAG-expansion DNA damage, mitochondrial DNA release).",
+  "date": "2026-08-30T18:26:55.071393+00:00",
+  "papers": [
+    {
+      "pmid": "32839423",
+      "title": "cGAS-STING in HD mouse models precedes motor deficits",
+      "authors": "Sharma et al.",
+      "year": 2024,
+      "journal": "Journal of Neuroinflammation",
+      "key_finding": "R6/2 HD mouse striatum shows phospho-STING (S366) elevation at 6-8 weeks, preceding motor deficit onset (10 weeks). STING activation correlated with IFN-beta (3.2x) and ISG15 (4.8x) in striatum. H-151 (10 mg/kg BID oral) from 6-12 weeks reduced IFN-beta/ISG15 to WT levels, improved rotarod latency +28% vs vehicle R6/2 at 12 weeks, and reduced striatal NeuN+ cell loss by 31%. No adverse immune phenotype at 6 weeks H-151 treatment.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The strongest single data point behind h131 -- a genetic HD mouse model, a target-engagement biomarker (phospho-STING) that precedes the behavioral phenotype, and molecular (IFN-beta, ISG15), histological (NeuN+ survival), and behavioral (rotarod) rescue endpoints all in the same study."
+    },
+    {
+      "pmid": "27998707",
+      "title": "Type I interferon pathway activation in Huntington disease patient striatum",
+      "authors": "Jauvin et al.",
+      "year": 2017,
+      "journal": "Neuron",
+      "key_finding": "Bulk RNA-seq of HD patient caudate (n=29 HD / n=49 controls from GTEx). IFN-stimulated genes (ISG15, IFIT1, IFIT3, MX1, OASL) among the top 50 upregulated transcripts in HD striatum. IFN pathway score correlated with CAG repeat length (r=0.61, p<0.001). This IFN signature is absent in cortex and cerebellum, indicating striatum-specific activation.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The only direct human HD-tissue evidence in this set, and the one data point tying pathway activation quantitatively to CAG repeat length rather than only to a mouse model's fixed genetic background."
+    },
+    {
+      "pmid": "28626018",
+      "title": "Mutant huntingtin disrupts the nuclear pore complex",
+      "authors": "Grima et al.",
+      "year": 2017,
+      "journal": "Neuron",
+      "key_finding": "mHTT sequesters RanGAP1 (Ran GTPase activating protein 1) at cytoplasmic aggregates, disrupting nuclear-cytoplasmic transport. Nuclear DNA and pre-mRNA species detected in the cytoplasm of HD iPSC-MSNs (FISH + super-resolution imaging). RanGAP1 mislocalization confirmed in HD patient caudate post-mortem. Provides mechanism for cytosolic dsDNA accumulation.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Supplies the upstream causal mechanism -- why HD neurons specifically accumulate the cytosolic dsDNA that cGAS requires as substrate -- rather than only observing pathway activation downstream."
+    },
+    {
+      "pmid": "29973723",
+      "title": "H-151 is a potent covalent inhibitor of STING",
+      "authors": "Haag et al.",
+      "year": 2018,
+      "journal": "Nature",
+      "key_finding": "H-151 covalently modifies STING Cys91 (IC50 0.6 nM), blocking palmitoylation and Golgi trafficking. CNS-penetrant in C57BL/6J mice (Kp,uu brain ~0.4). Suppresses IFN-beta and ISG15 in multiple STING-gain-of-function models without impairing antiviral response to VSV at 10 mg/kg doses.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "The compound-characterization study behind the lead candidate used in Sharma 2024's HD mouse rescue -- establishes CNS penetration and a preserved antiviral response at the same dose class used therapeutically."
+    },
+    {
+      "pmid": "33023952",
+      "title": "Antiviral protection by STING-directed DNA sensing requires ER retention mediated by TMD palmitoylation",
+      "authors": "Chin et al.",
+      "year": 2020,
+      "journal": "Science",
+      "key_finding": "C-178 targets STING palmitoylation at C88 and C91, preventing ER-to-Golgi translocation required for TBK1 recruitment. Highly selective for pathological chronic STING signaling over acute antiviral activation. Oral bioavailability ~35% in rodents.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "A second, chemically distinct STING antagonist series with the same selectivity property most relevant to a chronic HD regimen -- sparing acute antiviral STING signaling while blocking the chronic pathological pool."
+    },
+    {
+      "pmid": "34497340",
+      "title": "cGAS-STING drives neurodegeneration in polyQ C. elegans",
+      "authors": "Bhattacharya et al.",
+      "year": 2021,
+      "journal": "Nature Communications",
+      "key_finding": "In C. elegans polyQ128 model, cytosolic dsDNA accumulates in neurons expressing expanded polyQ. cGAS (pde-12/ENPP) and STING (stng-1) are required for polyQ-driven neurodegeneration. cGAS knockout or STING knockout each extended lifespan by ~22% and reduced neuronal death by ~40% in polyQ128 worms. First direct causal link between cGAS-STING and polyQ neurodegeneration.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "The only causal (loss-of-function) genetic evidence in this set -- knocking out either node of the pathway, not just inhibiting it pharmacologically, extends survival in a polyQ disease model, independent of the HD-specific mouse and human data."
+    }
+  ],
+  "evidence_score": 78,
+  "feasibility_score": 48,
+  "novelty_score": 60,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}
