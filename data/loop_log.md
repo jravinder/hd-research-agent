@@ -7860,3 +7860,41 @@ The accurate remaining backlog after this run is 4 scripts: **#70, #71, #72, #73
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 94 tracked report files verified on disk (Experiment #69 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #210 — 2026-08-30
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #70 real output (h131, cGAS-STING pathway inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git rebase origin/main` was attempted first per the standard procedure and hit the same known conflict shape documented in Runs #204–209 (linear rebase of this branch's ~139 unique commits replays and conflicts on the generated `index.html` rather than fast-forwarding). Aborted per the established finding and used `git merge origin/main` instead — origin/main was 2 commits ahead (PR #247's 2026-08-30 data refresh), producing the expected `index.html` conflict (resolved by regenerating later in the run) and an auto-merged `data/data.json`. The auto-merge's resulting `data.json` unexpectedly reverted to a stale 2026-08-28 snapshot and dropped the `last_updated` key entirely; caught this by diffing against `origin/main`'s copy and replaced it wholesale with `origin/main`'s freshly-refreshed `data.json` (`last_updated: 2026-08-30T13:34:07`) instead of trusting git's line-based auto-merge for this file.
+
+### Data refresh
+After the above fix, `data.json`'s `last_updated` (2026-08-30T13:34:07) was current — `data_fetcher.py` was still run once to double check, and confirmed the same outbound network block documented in every prior run (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` on all four sources: PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets). The fetcher's cache-fallback path regressed the timestamp again in the same way as Runs #208–209; reverted with `git checkout origin/main -- data/data.json` to keep the freshly-synced snapshot.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–209 converted Experiments #23–#69). Verified **Experiment #70** (`src/run_experiment_70_cgas_sting_neuroinflammation.py`, hypothesis h131) is the correct next pick by the lowest-numbered rule established in Run #209's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h131 had carried a tracked score of 63 and `exploring` status since 2026-07-27 with no experiment behind it. Confirmed via direct grep that #71–#73 (3 scripts) still import the broken `call_llm` function.
+
+### What was done
+- Rewrote `src/run_experiment_70_cgas_sting_neuroinflammation.py` to the rule-based deterministic scoring pattern — kept the script's original 6-paper literature set (Sharma 2024 J Neuroinflammation: phospho-STING elevation precedes motor deficits in R6/2 mice, H-151 rescues IFN markers/rotarod/NeuN+ survival; Jauvin 2017 Neuron: IFN pathway signature in HD patient caudate RNA-seq scaling with CAG length; Grima 2017 Neuron: mHTT nuclear pore disruption releases cytosolic dsDNA; Haag 2018 Nature: H-151 compound characterization; Chin 2020 Science: C-178 palmitoylation-site antagonism; Bhattacharya 2021 Nat Commun: causal cGAS/STING knockout in C. elegans polyQ model) — cross-checked all six against h131's own tracker `evidence_for` list, and reorganized into the standard report format with per-paper evidence tiers/relevance/notes
+- Added the three HD neuroinflammation comparator hypotheses h131's own tracker rationale names explicitly: h120 (NLRP3 inflammasome, score 65), h095 (JAK2/STAT3, score 68), h128 (C1q/C3 complement, score 63) — verified each score directly against `hypotheses_tracker.json`
+- Set score components Evidence 78 / Feasibility 48 / Novelty 60 → 63.0 (matches the tracker's existing score of 63 for h131 exactly)
+- Ran it to generate `data/experiment_070_cgas_sting_neuroinflammation_report.md` and `_results.json` — its first-ever real output
+- Wired an `EXP-070` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `scripts/guardrail-check.sh` — failures all pre-existing and unrelated to this change (same set documented in Runs #170–209: `experiment_006`/`007`/`008`/`009` missing a limitations section, plus HTML pages missing a medical disclaimer); the new Experiment #70 report passes
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 3 scripts: **#71, #72, #73** (all confirmed still importing `from llm import call_llm` by direct grep this run: `dyrk1a_rest_nrsf_harmine`, `pde4_rolipram_roflumilast_camp`, `il17a_gsk3b_tfe3_lysosomal`). The next pick by the lowest-numbered rule is **#71** (`dyrk1a_rest_nrsf_harmine`, h132) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved. Also worth flagging for a future run: `data_fetcher.py`'s cache-fallback path has now regressed or dropped the `last_updated` key three runs in a row (#208, #209, #210) whenever it fails to reach any live source — this is a latent bug in the fetcher's fallback branch, not just an artifact of this sandbox's network block, and may be worth fixing directly rather than working around each run.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 95 tracked report files verified on disk (Experiment #70 added)
+- PR #192 updated with this run's changes
