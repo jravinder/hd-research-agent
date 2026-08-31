@@ -1580,6 +1580,16 @@ def build_experiments_html():
             "fallback_title": "DYRK1A inhibitors: three independent systems converge on one biomarker, but every candidate is still pre-IND",
             "fallback_headline": "Score: 62.0/100. Harmine, leucettine-L41, and INDY block DYRK1A's phosphorylation of REST/NRSF, relieving transcriptional silencing of BDNF, TrkB, and PSD-95 in HD striatal neurons — a target-engagement biomarker (phospho-REST) that moves the same direction in human HD caudate tissue and two independent HD mouse models, with a genetic REST knockdown confirming the downstream node is causally sufficient for rescue — but no DYRK1A inhibitor has ever entered a CNS clinical trial, and DYRK1A's 100+ known substrates leave real on-target toxicity risk unresolved.",
         },
+        {
+            "id": "EXP-072",
+            "date_display": "Aug 31, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_072_pde4_rolipram_roflumilast_camp_report.md",
+            "page": "",
+            "override_title": "PDE4 inhibitors: two FDA-approved drugs exist, but neither has HD-specific efficacy data of its own",
+            "fallback_title": "PDE4 inhibitors: two FDA-approved drugs exist, but neither has HD-specific efficacy data of its own",
+            "fallback_headline": "Score: 64.0/100. Roflumilast and apremilast block PDE4B/D, the dominant cAMP-hydrolyzing enzyme family in striatum, restoring the cAMP-PKA-CREB-BDNF axis mHTT disrupts in HD medium spiny neurons — a mechanism validated by PDE4B upregulation in human HD caudate tissue and a full pathway rescue (cAMP, phospho-CREB, BDNF, motor performance) in R6/2 mice — but that R6/2 rescue used rolipram, which is dose-limited by emesis, leaving both clinical-stage candidates untested in any HD model of their own.",
+        },
     ]
 
     cards = []
