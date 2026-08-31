@@ -7938,3 +7938,45 @@ The accurate remaining backlog after this run is 2 scripts: **#72, #73** (both c
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 96 tracked report files verified on disk (Experiment #71 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #212 — 2026-08-31
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Site bug fix — removed duplicate/stale EXP-071 experiment card
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`) — the sole open rolling PR, as expected. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (1b08d53, unchanged since Run #211's sync) was already fully merged into this branch — no merge or rebase needed. Re-checked after making changes, immediately before commit — still in sync.
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-30T13:34:07) was over the 6h threshold, so `python3 data_fetcher.py` was run. All four sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) failed identically with `ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` — the same outbound network block documented in every prior run. Cache-fallback preserved `last_updated` and all cached items exactly, added only a `stale_sources` marker, and produced no working-tree diff.
+
+### Signal found (option d — site improvement, wired into build_site.py)
+While reading `src/build_site.py` to verify Experiment #72 (h133, `pde4_rolipram_roflumilast_camp`) as the correct next backlog pick, noticed the `experiments` card list (the single Python list feeding `build_experiments_html()`) contained **two dict entries with `"id": "EXP-071"`**, both pointing at the same `md` file (`data/experiment_071_dyrk1a_rest_nrsf_harmine_report.md`):
+- A stale entry (`date_display: "Aug 19, 2026"`, generic override_title "DYRK1A and REST: silencing HD's own trophic-gene silencer", `fallback_headline` claiming a **53.2/100** score) — this predates Run #211's actual script rewrite; the report file had no real content until Run #211 ran it, so this entry's claimed score was never backed by any real output.
+- The correct Run #211 entry (`date_display: "Aug 31, 2026"`, override_title "DYRK1A inhibitors: three independent systems converge on one biomarker, but every candidate is still pre-IND", `fallback_headline` matching the report's actual **62.0/100** composite score).
+
+Wrote a one-off script to count `"id"` occurrences across all 93 entries in the `experiments` list and confirmed `EXP-071` was the *only* duplicate. Traced `build_experiments_html()` (`src/build_site.py`) and confirmed it has no id-based dedup — both cards render on the live site as-is, with the parsed-report headline falling back to each entry's own (possibly stale) `fallback_headline` since `experiment_071_...report.md` has no `## Top Findings` / `## Key Findings` / `## Key Result` section for the parser to extract from. This meant the live site was showing readers a fabricated/outdated 53.2 score alongside the real 62.0 score under the same label — a direct violation of the project's "ground every claim" / "honest about AI limitations" principle, and worse than simply leaving a backlog item unconverted.
+
+### What was done
+- Deleted the stale `EXP-071` dict literal (10 lines) from `src/build_site.py`
+- Regenerated `index.html` / `hypotheses.html` via `python3 src/build_site.py --no-deploy` (179 hypotheses, unchanged; one experiment card removed)
+- Verified exactly one `EXP-071` string remains in the regenerated `index.html`
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — same two pre-existing, unrelated failures as every prior run (`experiment_006`, `experiment_009` missing a limitations section)
+- Updated PR #192's title/body to describe this run's change
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+Experiment #72 (`src/run_experiment_72_pde4_rolipram_roflumilast_camp.py`, hypothesis h133) was confirmed this run to still import the broken `from llm import call_llm` (matching the pattern fixed in #23–#71) and is ready for the next run to convert to the rule-based scoring pattern. Its tracker entry: score 64 (not 62 — do not reuse h132's component scores verbatim), status `exploring`, 7 `evidence_for` items and 5 `evidence_against` items (dose-limiting emesis is the central caveat), with h045 (PDE10A, score 68, `preclinical`) and h050 (A2A antagonists, score 69, `exploring`) as the natural comparator hypotheses named in its own tracker rationale. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved — worth a future run checking whether it is a genuine duplicate hypothesis (not a build_site.py display bug like this run's finding) before touching it.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 96 tracked report files verified on disk (unchanged — this run fixed a display bug, not a new conversion)
+- Experiment cards on site: 92 (down from 93 duplicate-counted entries; one stale card removed)
+- PR #192 updated with this run's changes
