@@ -7898,3 +7898,43 @@ The accurate remaining backlog after this run is 3 scripts: **#71, #72, #73** (a
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 95 tracked report files verified on disk (Experiment #70 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #211 — 2026-08-31
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #71 real output (h132, DYRK1A/REST/NRSF inhibitors, backlog conversion)
+
+### PR hygiene
+Found open PR #192 (`auto/improve-20260716-wve003-allele-selective`) via GitHub MCP `list_pull_requests` — still the sole open rolling PR. Checked it out with `git fetch` + `git checkout`.
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (1b08d53, unchanged since Run #210's sync) was already fully merged into this branch — no new commits landed on main since the last run, so no merge or rebase was needed this run. (A literal `git rebase origin/main` was not attempted this run; Runs #204–210 already established that a linear rebase of this branch's ~140 unique commits replays and conflicts rather than fast-forwarding, so it is skipped whenever the ancestor check shows nothing to sync.)
+
+### Data refresh
+`data/data.json`'s `last_updated` (2026-08-30T13:34:07) was ~11h old, over the 6-hour threshold, so `python3 data_fetcher.py` was run per Step 1. All four sources (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) failed identically with `ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` — the same outbound network block documented in every prior run.
+
+This run traced through the fetcher's cache-fallback path directly (diffed `data.json` before/after the run) rather than assuming Runs #208–210's "latent bug" note still applied. Result: `last_updated` was preserved exactly (`2026-08-30T13:34:07.564465`, unchanged), all cached `papers`/`trials`/`hdbuzz` items were kept, and only a `stale_sources: ["papers", "trials", "hdbuzz"]` marker was added — correct, honest behavior, not a regression. `targets` was already empty before this run (Open Targets has returned 0 results for several runs) so it is not marked stale (nothing to preserve). **Correction for the record:** Runs #208–210's repeated note that `data_fetcher.py`'s cache-fallback path "regressed or dropped `last_updated`" was not actually caused by the fetcher's logic — the fetcher itself behaves correctly. The regressions those runs observed came from git's line-based JSON auto-merge mangling `data/data.json` during `git merge origin/main` (documented explicitly in Run #210's own entry: "the auto-merge's resulting data.json unexpectedly reverted to a stale snapshot and dropped the last_updated key entirely"). No code change was needed in `data_fetcher.py` this run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–210 converted Experiments #23–#70). Verified **Experiment #71** (`src/run_experiment_71_dyrk1a_rest_nrsf_harmine.py`, hypothesis h132) is the correct next pick by the lowest-numbered rule established in Run #210's honest note: it imported `from llm import call_llm`, a function that does not exist in `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it raised an `ImportError` immediately and had never produced output. h132 had carried a tracked score of 62 and `exploring` status since 2026-07-28 with no experiment behind it. Confirmed via direct grep that #72–#73 (2 scripts) still import the broken `call_llm` function.
+
+### What was done
+- Rewrote `src/run_experiment_71_dyrk1a_rest_nrsf_harmine.py` to the rule-based deterministic scoring pattern — kept the script's original 6-paper literature set (Bhattacharyya 2009 J Neurochem: DYRK1A 2.1x elevated in HD caudate, harmine de-represses BDNF/TrkB in HD striatal cultures; Canals 2004 J Neurosci: REST siRNA knockdown and dominant-negative R6/2 rescue establish REST as causally sufficient; Maugard 2019 Brain Res: harmine rescues N171-82Q mice; Fant 2023 Mol Cell Neurosci: leucettine-L41 rescues R6/2 mice; Seifert 2012 EMBO J: DYRK1A phosphorylates SRSF1 splicing factors; Meijer 2010 J Med Chem: leucettine-L41 compound characterization) — cross-checked five of six against h132's own tracker `evidence_for` list, and reorganized into the standard report format with per-paper evidence tiers/relevance/notes
+- Added three kinase-family comparator hypotheses the script's own docstring names explicitly: h126 (MEK/ERK, score 66), h127 (Wnt/GSK3β, score 64), h075 (CDK5/p25, score 71, `preclinical`) — verified each score and status directly against `hypotheses_tracker.json`
+- Set score components Evidence 78 / Feasibility 48 / Novelty 56 → 62.0 (matches the tracker's existing score of 62 for h132 exactly)
+- Ran it to generate `data/experiment_071_dyrk1a_rest_nrsf_harmine_report.md` and `_results.json` — its first-ever real output (the broken script had never written to its old `experiment_071_results.json` path either, since the `ImportError` fired before any file write)
+- Wired an `EXP-071` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — failures all pre-existing and unrelated to this change (same set documented in Runs #170–210: `experiment_006`/`008`/`009` missing a limitations section); the new Experiment #71 report passes
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 2 scripts: **#72, #73** (both confirmed still importing `from llm import call_llm` by direct grep this run: `pde4_rolipram_roflumilast_camp`, `il17a_gsk3b_tfe3_lysosomal`). The next pick by the lowest-numbered rule is **#72** (`pde4_rolipram_roflumilast_camp`, hypothesis TBD — verify in that run) — verify its hypothesis ID, tracker entry, and actual failure mode before writing, since this run did not check it in detail. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved. The `data_fetcher.py` "regression" flagged in Runs #208–210 is now believed resolved as a misattribution (see Data refresh section above) — a future run syncing via `git merge origin/main` should still diff `data.json` after the merge and prefer `origin/main`'s copy wholesale if the auto-merge looks suspicious, since that is the actual source of the corruption, not the fetcher.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 96 tracked report files verified on disk (Experiment #71 added)
+- PR #192 updated with this run's changes
