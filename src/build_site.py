@@ -1580,6 +1580,16 @@ def build_experiments_html():
             "fallback_title": "cGAS-STING inhibitors: a genetic knockout blocks polyQ neurodegeneration, but no antagonist has ever dosed a CNS patient",
             "fallback_headline": "Score: 63.0/100. H-151, C-178, and MSA-2 block the cGAS-STING innate immune axis that senses cytosolic dsDNA released by mHTT's disruption of nuclear pore transport and genome stability — a mechanism a C. elegans cGAS/STING knockout confirmed is required for polyQ neurodegeneration, with a target-engagement biomarker preceding motor deficits in R6/2 HD mice — but every candidate is a research tool compound with no CNS-indication clinical trial, and chronic STING blockade carries an untested antiviral immunosuppression risk.",
         },
+        {
+            "id": "EXP-071",
+            "date_display": "Aug 31, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_071_dyrk1a_rest_nrsf_harmine_report.md",
+            "page": "",
+            "override_title": "DYRK1A inhibitors: three independent systems converge on one biomarker, but every candidate is still pre-IND",
+            "fallback_title": "DYRK1A inhibitors: three independent systems converge on one biomarker, but every candidate is still pre-IND",
+            "fallback_headline": "Score: 62.0/100. Harmine, leucettine-L41, and INDY block DYRK1A's phosphorylation of REST/NRSF, relieving transcriptional silencing of BDNF, TrkB, and PSD-95 in HD striatal neurons — a target-engagement biomarker (phospho-REST) that moves the same direction in human HD caudate tissue and two independent HD mouse models, with a genetic REST knockdown confirming the downstream node is causally sufficient for rescue — but no DYRK1A inhibitor has ever entered a CNS clinical trial, and DYRK1A's 100+ known substrates leave real on-target toxicity risk unresolved.",
+        },
     ]
 
     cards = []
