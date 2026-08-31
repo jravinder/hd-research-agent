@@ -1131,16 +1131,6 @@ def build_experiments_html():
             "fallback_headline": "Score: 57.6/100. Lithium carbonate's TALI-HD Phase 2 trial confirmed HD-specific safety but missed its efficacy endpoint — the honest ceiling on the field's most immediately repurposable GSK3β candidate, with more selective compounds like Tideglusib still lacking any HD-specific human trial.",
         },
         {
-            "id": "EXP-071",
-            "date_display": "Aug 19, 2026",
-            "model": "rule-based scoring",
-            "md": ROOT / "data" / "experiment_071_dyrk1a_rest_nrsf_harmine_report.md",
-            "page": "",
-            "override_title": "DYRK1A and REST: silencing HD's own trophic-gene silencer",
-            "fallback_title": "DYRK1A and REST: silencing HD's own trophic-gene silencer",
-            "fallback_headline": "Score: 53.2/100. Leucettine-L41's high DYRK1A selectivity rescues two independent HD mouse models via REST/NRSF de-repression of BDNF and TrkB, but no compound in this class — including harmine, hobbled by MAO-A liability — has ever reached a human HD trial.",
-        },
-        {
             "id": "EXP-023",
             "date_display": "Aug 19, 2026",
             "model": "rule-based scoring",
