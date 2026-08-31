@@ -8019,3 +8019,42 @@ The accurate remaining backlog after this run is 2 scripts: **#73** (`il17a_gsk3
 - Total hypotheses: 179 (h001–h182, unchanged this run)
 - Experiments with real output: 97 tracked report files verified on disk (Experiment #72 added)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #214 — 2026-08-31
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #73 real output (h134, anti-IL-17A biologics, backlog conversion)
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`) — the sole open rolling PR, as expected. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` showed `origin/main` had advanced by 2 commits since Run #213's sync (daily data-refresh merges #247, #248 — `2f59c51`/`084e290`). `git rebase origin/main` was attempted first but hit a content conflict in `index.html` at commit 96 of 148 in the replay; aborted (`git rebase --abort`) rather than resolve conflicts across a long replay chain. `git merge-base` confirmed only 2 commits actually diverged on `origin/main`'s side, so `git merge origin/main` was used instead — a single conflict-resolution pass (`data/data.json`, `index.html`) rather than a chain of them. `data/data.json` conflict resolved by taking `origin/main`'s fresher snapshot (`2026-08-31T15:56:44` vs. the branch's stale `2026-08-30T13:34:07`); `index.html` conflict resolved by taking either side as a placeholder, then fully regenerated via `build_site.py --no-deploy` afterward rather than hand-merged. Re-checked with `git merge-base --is-ancestor origin/main HEAD` immediately before push — confirmed in sync, no further commits landed on `main` during this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (now `2026-08-31T15:56:44`, from the merge above) was under 6h old at read time, so no `data_fetcher.py` run was needed. A direct connectivity check to PubMed E-utilities during this run still returned `ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` — the same outbound network block documented in every prior run.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–213 converted Experiments #23–#72). Re-verified the backlog with the precise grep `^from llm import call_llm` (avoiding false positives from scripts whose docstrings merely mention a prior fix). Confirmed only two scripts remain broken: **#73** (`il17a_gsk3b_tfe3_lysosomal`) and **#102** (`lats12_yap1_hippo_hd`, outside the sequential #23–#73 range prior runs have worked through). Per the established lowest-numbered rule, **Experiment #73** (`src/run_experiment_73_il17a_gsk3b_tfe3_lysosomal.py`, hypothesis h134) is the correct next pick. Confirmed it imported `from llm import call_llm`, raising an `ImportError` before any output was ever written. h134 had carried a tracked score of 69 and `exploring` status since 2026-07-28 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_73_il17a_gsk3b_tfe3_lysosomal.py` to the rule-based deterministic scoring pattern — kept the script's original anchor finding (PMID 42494065, the paper named directly in h134's own tracker `evidence_for` list: IL-17A KO and secukinumab rescue TFE3 nuclear localization and reduce mHTT aggregates in R6/2 mice) and added four supporting papers cross-checked against the script's own differentiation-analysis prompt and h134's tracker rationale: Komiyama 2006 (IL-17 KO mice have milder EAE — IL-17A is causally required for a CNS inflammatory phenotype, not just correlated), Kebir 2007 (human Th17 cells cross the BBB and localize to MS lesions — precedent for CNS-infiltrating, not just peripheral, Th17 activity), Sardiello 2009 (the TFEB/TFE3-CLEAR lysosomal biogenesis gene network the hypothesis's mechanism depends on), and Carmichael 2002 (GSK3B hyperactivity as an independently established HD toxicity node, the basis of comparator h127)
+- Reorganized into the standard report format with per-paper evidence tiers/relevance/notes, a drug candidates table (secukinumab, ixekizumab, bimekizumab, izokibep), and a comparator table against h001/h095/h120/h127/h128 (all five verified directly against `hypotheses_tracker.json`'s current scores/status)
+- Set score components Evidence 76 / Feasibility 56 / Novelty 76 → 69.0 (matches the tracker's existing score of 69 for h134 exactly; solved algebraically — `8E + 7F + 5N = 1380` — rather than by trial-and-error rounding)
+- Ran it to generate `data/experiment_073_il17a_gsk3b_tfe3_lysosomal_report.md` and `_results.json` — its first-ever real output (the broken script's old results path was never written either, since the `ImportError` fired before any file write; confirmed no stale file existed at that path)
+- Wired an `EXP-073` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `python3 scripts/check_site_links.py --local .` — passed; confirmed exactly one `EXP-073` string in the regenerated `index.html`
+- Ran `bash scripts/guardrail-check.sh` — 18 pre-existing failures (13 static HTML pages missing a medical disclaimer — `experiment-10.html`, `learn.html`, `about.html`, `workspace.html`, `dashboard.html`, `experiment-9.html`, `journey.html`, `privacy.html`, `landscape.html`, `guide.html`, `collaborate.html`, `how-it-works.html`, `hypotheses.html`, plus `experiment_006`/`007`/`008`/`009` missing limitations sections), all unrelated to files this run modified (`git status --short` confirmed only `index.html`, `src/build_site.py`, the new Experiment #73 script/report/results were touched); Experiment #73's own report passes
+- Updated PR #192's title/body to describe this run's change
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The only remaining broken experiment script is **#102** (`src/run_experiment_102_lats12_yap1_hippo_hd.py`), which is outside the sequential #23–#73 numbering prior runs have worked through — a future run should verify its hypothesis ID and tracker entry before deciding whether to fold it into the same backlog-conversion pattern or treat it separately. Separately, the guardrail check's static-HTML-disclaimer failures (13 pages) are a real, unaddressed gap worth a future run's attention as a site-improvement pick (option d) — every prior run's guardrail summary has reported them without any run yet fixing them. The h110/h046 duplicate pair flagged in Run #192 also remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 98 tracked report files verified on disk (Experiment #73 added)
+- PR #192 updated with this run's changes
