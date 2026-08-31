@@ -1,0 +1,70 @@
+{
+  "experiment": 73,
+  "experiment_id": "exp_073",
+  "hypothesis_id": "h134",
+  "drug_class": "Secukinumab (Cosentyx, Novartis, FDA-approved) / Ixekizumab (Taltz, Eli Lilly, FDA-approved) / Bimekizumab (Bimzelx, UCB, FDA-approved, dual IL-17A/F blockade) / Izokibep (ABY-035, Affibody, Phase 2) -- anti-IL-17A biologics",
+  "target": "IL-17A -- Th17/gammadelta-T-cell cytokine; in HD, elevated IL-17A activates neuronal IL-17RA/RC -> GSK3B hyperactivation (Akt-independent) -> TFE3-S211 phosphorylation -> 14-3-3 cytoplasmic retention -> loss of CLEAR-network lysosomal biogenesis gene activation -> impaired autophagy-lysosomal pathway -> mHTT aggregate accumulation in MSNs.",
+  "date": "2026-08-31T18:25:48.556118+00:00",
+  "papers": [
+    {
+      "pmid": "42494065",
+      "title": "IL17A disrupts autophagy-lysosomal function via GSK3B-TFE3 signaling in Huntington's disease",
+      "authors": "(tracked HD signal)",
+      "year": 2026,
+      "journal": "July 2026 signal",
+      "key_finding": "IL-17A is elevated in HD patient CSF and HD mouse striatum, with IL-17RA/RC upregulated on HD striatal neurons. IL-17A KO and secukinumab treatment in R6/2 mice rescued lysosomal reformation, restored TFE3 nuclear localization, and reduced mHTT aggregates, acting through GSK3B-mediated TFE3-S211 phosphorylation rather than the canonical IKKbeta-NF-kB neuroinflammatory arm alone.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The anchor finding for h134 and the only source directly testing IL-17A blockade in an HD genetic mouse model -- the full IL-17A -> GSK3B -> TFE3 -> ALP chain rescued by a single genetic/pharmacological intervention."
+    },
+    {
+      "pmid": "16785554",
+      "title": "IL-17 plays an important role in the development of experimental autoimmune encephalomyelitis",
+      "authors": "Komiyama et al.",
+      "year": 2006,
+      "journal": "Journal of Immunology",
+      "key_finding": "IL-17-deficient mice showed significantly reduced clinical severity and CNS inflammatory infiltrate in the EAE model compared to wild-type, establishing IL-17A as causally required (not merely correlated) for a CNS autoimmune-inflammatory phenotype.",
+      "evidence_tier": "genetic",
+      "relevance": 6,
+      "note": "The precedent that genetic loss of IL-17A itself, not just downstream cytokines, changes CNS disease severity -- supports targeting IL-17A directly rather than a downstream inflammatory mediator."
+    },
+    {
+      "pmid": "17828272",
+      "title": "Human TH17 lymphocytes promote blood-brain barrier disruption and central nervous system inflammation",
+      "authors": "Kebir et al.",
+      "year": 2007,
+      "journal": "Nature Medicine",
+      "key_finding": "Human Th17 cells preferentially transmigrate across an in vitro human BBB model via IL-17A/F- and GM-CSF-dependent mechanisms, and CD4+ T cells producing IL-17 and IFN-gamma are found in active multiple sclerosis lesions.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Establishes that Th17 cells and IL-17A itself can breach the BBB and localize to CNS lesions in a different neuroinflammatory disease -- relevant precedent for whether HD's elevated CSF IL-17A reflects CNS-infiltrating, not just peripheral, Th17 activity, which h134's own tracker rationale flags as less characterized in HD than in MS."
+    },
+    {
+      "pmid": "19556463",
+      "title": "A gene network regulating lysosomal biogenesis and function",
+      "authors": "Sardiello et al.",
+      "year": 2009,
+      "journal": "Science",
+      "key_finding": "Identified the CLEAR (Coordinated Lysosomal Expression and Regulation) gene network, showing TFEB (and the related TFE3) as master transcriptional regulators of lysosomal biogenesis genes including LAMP1, CTSD, and ATG5/BECN1 autophagy machinery.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The foundational mechanism h134 depends on -- without the CLEAR network discovery, TFE3 cytoplasmic retention would not be understood as a lysosomal-biogenesis bottleneck at all. Not HD-specific itself, but the load-bearing citation for why blocking TFE3 phospho-inactivation matters."
+    },
+    {
+      "pmid": "12093795",
+      "title": "Glycogen synthase kinase-3beta inhibitors prevent cellular polyglutamine toxicity caused by the Huntington's disease mutation",
+      "authors": "Carmichael et al.",
+      "year": 2002,
+      "journal": "Journal of Biological Chemistry",
+      "key_finding": "GSK3B inhibition (lithium, or selective GSK3B inhibitors) reduced polyglutamine-induced cell death in HD cellular models, establishing GSK3B as a disease-modifying node in HD independent of any inflammatory trigger.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Shows GSK3B hyperactivity is already an established HD toxicity mechanism on its own (also the basis of h127, lithium/tideglusib) -- h134 proposes a distinct route to the same node, upstream via IL-17A signaling rather than direct kinase inhibition."
+    }
+  ],
+  "evidence_score": 76,
+  "feasibility_score": 56,
+  "novelty_score": 76,
+  "composite_score": 69.0,
+  "final_score": 69.0
+}

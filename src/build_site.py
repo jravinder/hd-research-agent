@@ -1590,6 +1590,16 @@ def build_experiments_html():
             "fallback_title": "PDE4 inhibitors: two FDA-approved drugs exist, but neither has HD-specific efficacy data of its own",
             "fallback_headline": "Score: 64.0/100. Roflumilast and apremilast block PDE4B/D, the dominant cAMP-hydrolyzing enzyme family in striatum, restoring the cAMP-PKA-CREB-BDNF axis mHTT disrupts in HD medium spiny neurons — a mechanism validated by PDE4B upregulation in human HD caudate tissue and a full pathway rescue (cAMP, phospho-CREB, BDNF, motor performance) in R6/2 mice — but that R6/2 rescue used rolipram, which is dose-limited by emesis, leaving both clinical-stage candidates untested in any HD model of their own.",
         },
+        {
+            "id": "EXP-073",
+            "date_display": "Aug 31, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_073_il17a_gsk3b_tfe3_lysosomal_report.md",
+            "page": "",
+            "override_title": "Anti-IL-17A biologics: one HD mouse study rescues lysosomal function, but three of four candidates are large antibodies that barely cross the blood-brain barrier",
+            "fallback_title": "Anti-IL-17A biologics: one HD mouse study rescues lysosomal function, but three of four candidates are large antibodies that barely cross the blood-brain barrier",
+            "fallback_headline": "Score: 69.0/100. Secukinumab, ixekizumab, and bimekizumab block IL-17A, relieving GSK3B-driven TFE3 phospho-inactivation and restoring CLEAR-network lysosomal biogenesis in HD striatal neurons — a mechanism where a genetic HD mouse model showed both IL-17A knockout and secukinumab rescue TFE3 nuclear localization and reduce mHTT aggregates — but three of the four candidate drugs are full-size antibodies with ~1% CNS penetration, and Th17 cell infiltration into HD brain remains far less characterized than in multiple sclerosis.",
+        },
     ]
 
     cards = []
