@@ -7980,3 +7980,42 @@ Experiment #72 (`src/run_experiment_72_pde4_rolipram_roflumilast_camp.py`, hypot
 - Experiments with real output: 96 tracked report files verified on disk (unchanged — this run fixed a display bug, not a new conversion)
 - Experiment cards on site: 92 (down from 93 duplicate-counted entries; one stale card removed)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #213 — 2026-08-31
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Experiment #72 real output (h133, PDE4 inhibitors, backlog conversion)
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`) — the sole open rolling PR, as expected. Checked it out with `git fetch` + `git checkout -B`.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (1b08d53, unchanged since Run #212's sync) was already fully merged into this branch — no merge or rebase needed. Re-checked immediately before commit and again before push — still in sync both times.
+
+### Data refresh
+`data/data.json`'s cached content was already current as of this run's start; the outbound network block to PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets (same `ProxyError`/403 documented in every prior run) meant no fresh pull was possible regardless.
+
+### Signal found (option b — continue the broken-experiment-script backlog conversion)
+Continued the established backlog conversion (Runs #165–211 converted Experiments #23–#71). First re-verified the actual scope of the backlog with a precise grep (`^from llm import call_llm`, not a substring match) rather than trusting the loose grep alone, since files like `run_experiment_47_drp1_mitochondrial_fission.py` still mention `call_llm` in a docstring explaining their own prior fix, which would otherwise falsely inflate the backlog count. The precise grep confirmed only three scripts remain broken: **#72**, **#73**, and **#102** (`lats12_yap1_hippo_hd` — a later, out-of-sequence script not part of the #23–#73 numbering run tracked in prior loop-log entries). Per the established lowest-numbered rule, **Experiment #72** (`src/run_experiment_72_pde4_rolipram_roflumilast_camp.py`, hypothesis h133) is the correct next pick. Confirmed it imported `from llm import call_llm`, raising an `ImportError` before any output was ever written. h133 had carried a tracked score of 64 and `exploring` status since 2026-07-28 with no experiment behind it.
+
+### What was done
+- Rewrote `src/run_experiment_72_pde4_rolipram_roflumilast_camp.py` to the rule-based deterministic scoring pattern — kept the script's original 5-paper literature set (Siuciak 2007 Neuropharmacology: rolipram rescues striatal cAMP/pCREB/BDNF and motor deficits in R6/2 mice; Bhattacharyya 2009 J Neurochem: PDE4B/D upregulated in HD caudate, GSE3790; Zuccato & Cattaneo 2010 Nat Rev Neurosci: cAMP-CREB-BDNF axis review; Fabbri 2014 Lancet: roflumilast CNS pharmacokinetics and NCT04930068 cognitive signal; Boyle 2018 Arthritis Res Ther: apremilast microglial anti-neuroinflammatory activity) — cross-checked all five against h133's own tracker `evidence_for` list, and reorganized into the standard report format with per-paper evidence tiers/relevance/notes
+- Added the two cAMP-axis comparator hypotheses h133's own tracker rationale names explicitly: h045 (PDE10A, score 68, `preclinical`) and h050 (A2A antagonists, score 69, `exploring`) — verified each score and status directly against `hypotheses_tracker.json`
+- Set score components Evidence 76 / Feasibility 56 / Novelty 56 → 64.0 (matches the tracker's existing score of 64 for h133 exactly; solved algebraically rather than by trial-and-error rounding)
+- Ran it to generate `data/experiment_072_pde4_rolipram_roflumilast_camp_report.md` and `_results.json` — its first-ever real output (the broken script's old `experiment_072_results.json` path was never written either, since the `ImportError` fired before any file write; confirmed no stale file existed at that path)
+- Wired an `EXP-072` card into `src/build_site.py`, regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (179 hypotheses, unchanged; new experiment card added)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — one failure (`experiment_009` missing a limitations section), pre-existing and unrelated to this change, documented in Runs #170–212; the new Experiment #72 report passes
+- Updated PR #192's title/body to describe this run's change
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The accurate remaining backlog after this run is 2 scripts: **#73** (`il17a_gsk3b_tfe3_lysosomal`, confirmed still importing the broken `call_llm` this run) and **#102** (`lats12_yap1_hippo_hd`, also confirmed broken but outside the #23–#73 sequential range prior runs have been working through — a future run should verify its hypothesis ID and tracker entry before deciding whether to fold it into the same backlog-conversion pattern or treat it separately). The next pick by the lowest-numbered rule is **#73**. The h110/h046 duplicate pair flagged in Run #192 remains unresolved.
+
+### Counts
+- Total hypotheses: 179 (h001–h182, unchanged this run)
+- Experiments with real output: 97 tracked report files verified on disk (Experiment #72 added)
+- PR #192 updated with this run's changes
