@@ -1610,6 +1610,16 @@ def build_experiments_html():
             "fallback_title": "Anti-IL-17A biologics: one HD mouse study rescues lysosomal function, but three of four candidates are large antibodies that barely cross the blood-brain barrier",
             "fallback_headline": "Score: 69.0/100. Secukinumab, ixekizumab, and bimekizumab block IL-17A, relieving GSK3B-driven TFE3 phospho-inactivation and restoring CLEAR-network lysosomal biogenesis in HD striatal neurons — a mechanism where a genetic HD mouse model showed both IL-17A knockout and secukinumab rescue TFE3 nuclear localization and reduce mHTT aggregates — but three of the four candidate drugs are full-size antibodies with ~1% CNS penetration, and Th17 cell infiltration into HD brain remains far less characterized than in multiple sclerosis.",
         },
+        {
+            "id": "EXP-102",
+            "date_display": "Sep 01, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_102_lats12_yap1_hippo_report.md",
+            "page": "",
+            "override_title": "LATS1/2-YAP1 inhibitors: the first Hippo-pathway hypothesis in the tracker, but no candidate has ever been tested in an HD model",
+            "fallback_title": "LATS1/2-YAP1 inhibitors: the first Hippo-pathway hypothesis in the tracker, but no candidate has ever been tested in an HD model",
+            "fallback_headline": "Score: 61.0/100. TRULI, BI-4800, and dasatinib inhibit LATS1/2, relieving mHTT-driven cytoskeletal disinhibition that hyperactivates the kinase and depletes YAP1-TEAD neuroprotective transcription in HD striatal MSNs — a mechanism where a genetic YAP1 knockout alone is sufficient to cause post-mitotic neurodegeneration and TRULI restores YAP1 nuclear translocation without inducing proliferation in cardiomyocytes — but the two purpose-built candidates remain preclinical, and dasatinib's LATS1 activity is only a weak off-target effect of its approved oncology dose.",
+        },
     ]
 
     cards = []
