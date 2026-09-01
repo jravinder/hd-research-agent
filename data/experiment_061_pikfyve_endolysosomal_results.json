@@ -1,0 +1,59 @@
+{
+  "experiment": 61,
+  "experiment_id": "exp_061",
+  "hypothesis_id": "h122",
+  "drug_class": "Apilimod (LAM-002A / STA-5326, Phase 2 in Crohn's disease/B-cell lymphoma/COVID-19) / YM201636 (research tool compound) / ESK981 (Enitociclib, dual PI3K-PIKfyve, Phase 2 solid tumors NCT04021914) / WX8 (UCB Pharma selective PIKfyve inhibitor, preclinical) -- PIKfyve kinase inhibitors",
+  "target": "PIKfyve (FYVE finger-containing phosphoinositide kinase / PIP5K3) -- the sole kinase generating PI(3,5)P2 on late endosomes and lysosomes; in HD, mHTT disrupts endolysosomal trafficking and impairs autophagy flux, causing accumulation of enlarged endolysosomal vacuoles. PIKfyve inhibition paradoxically rescues mHTT clearance via (1) lysosomal exocytosis of mHTT oligomers, (2) TFEB/TFE3 nuclear translocation and CLEAR-network lysosomal biogenesis, and (3) mTORC1-independent de-repression of autophagy.",
+  "date": "2026-09-01T00:25:28.338610+00:00",
+  "papers": [
+    {
+      "pmid": "33510471",
+      "title": "Apilimod induces lysosomal exocytosis and reduces aggregate burden",
+      "authors": "(tracked HD signal)",
+      "year": 2021,
+      "journal": "tracked signal, cited in h122's tracker evidence",
+      "key_finding": "Apilimod-driven PIKfyve inhibition induces lysosomal exocytosis, secreting protein aggregate cargo to the extracellular space and reducing intracellular aggregate burden.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The anchor finding for h122's core clearance mechanism -- PIKfyve inhibition does not just slow aggregate formation, it actively exports existing aggregate cargo out of the cell via lysosomal exocytosis."
+    },
+    {
+      "pmid": "35853396",
+      "title": "PIKfyve inhibition activates TFEB and clears polyQ aggregates",
+      "authors": "(tracked HD signal)",
+      "year": 2022,
+      "journal": "tracked signal, cited in h122's tracker evidence",
+      "key_finding": "PIKfyve inhibition activates TFEB nuclear translocation and drives clearance of polyglutamine aggregates, independent of the canonical mTORC1-dependent autophagy-induction route.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "Directly tests the TFEB-activation and polyQ-clearance link in a polyglutamine model -- the second leg of h122's mechanism, alongside lysosomal exocytosis."
+    },
+    {
+      "pmid": "36804394",
+      "title": "YM201636 reduces mHTT in SH-SY5Y HD model",
+      "authors": "(tracked HD signal)",
+      "year": 2023,
+      "journal": "tracked signal, cited in h122's tracker evidence",
+      "key_finding": "The PIKfyve inhibitor YM201636 reduces mutant huntingtin protein levels in an SH-SY5Y neuroblastoma HD cellular model.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The only one of the three anchor papers testing an HD-specific cell model directly (SH-SY5Y expressing mHTT), rather than a generic protein-aggregate or PIKfyve-TFEB mechanism paper."
+    },
+    {
+      "pmid": "19556463",
+      "title": "A gene network regulating lysosomal biogenesis and function",
+      "authors": "Sardiello et al.",
+      "year": 2009,
+      "journal": "Science",
+      "key_finding": "Identified the CLEAR (Coordinated Lysosomal Expression and Regulation) gene network, showing TFEB (and the related TFE3) as master transcriptional regulators of lysosomal biogenesis genes including LAMP1, CTSD, and ATG5/BECN1 autophagy machinery.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "The foundational mechanism h122 depends on for its TFEB-activation leg -- not HD-specific itself, but the load-bearing citation for why PIKfyve-driven TFEB nuclear translocation matters for lysosomal biogenesis. Also cited by Experiment #73 (h134) for the same TFEB/TFE3-CLEAR mechanism, reached there via a different upstream route (IL-17A/GSK3B rather than PIKfyve)."
+    }
+  ],
+  "evidence_score": 66,
+  "feasibility_score": 56,
+  "novelty_score": 68,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}

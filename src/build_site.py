@@ -1501,6 +1501,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 62.0/100. Clemastine blocks the CHRM1 brake that holds oligodendrocyte precursor cells undifferentiated, targeting a causally-confirmed HD white matter compartment no other tracked hypothesis addresses and backed by a positive human remyelination biomarker trial in multiple sclerosis — but the drug, the mechanism, and the clinical proof-of-concept are all borrowed from generic demyelination biology, and whether HD white matter still has a rescuable OPC pool by the time of treatment remains unknown.",
         },
         {
+            "id": "EXP-061",
+            "date_display": "Sep 1, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_061_pikfyve_endolysosomal_report.md",
+            "page": "",
+            "override_title": "PIKfyve inhibitors: two non-redundant clearance mechanisms in cell models, but no HD animal study yet and a shared toxicity risk",
+            "fallback_title": "PIKfyve inhibitors: two non-redundant clearance mechanisms in cell models, but no HD animal study yet and a shared toxicity risk",
+            "fallback_headline": "Score: 63.0/100. Apilimod, YM201636, ESK981, and WX8 block PIKfyve, the sole kinase generating PI(3,5)P2 on late endosomes and lysosomes, rescuing mHTT clearance through two independent routes — lysosomal exocytosis of aggregate cargo and TFEB-driven CLEAR-network biogenesis — the first hypothesis in the tracker to target this lipid-signaling axis at all — but every finding is cell-model only, and PIKfyve inhibition's best-documented class liability (endolysosomal vacuolar toxicity) shares a mechanism with its proposed benefit.",
+        },
+        {
             "id": "EXP-063",
             "date_display": "Aug 29, 2026",
             "model": "rule-based scoring",
