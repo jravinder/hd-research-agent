@@ -8175,3 +8175,49 @@ The guardrail backlog flagged since PR #192 is now fully closed — `bash script
 - Experiments with real output: 100 tracked report files verified on disk (unchanged this run)
 - Guardrail check: 0 failures (was 18 at the start of this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #218 — 2026-09-01
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Reconciled the h110/h046 duplicate hypothesis pair — the one item every "still open for a future run" note has flagged since Run #192 without any run fixing it
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192. Checked it out (`git fetch` + `git checkout -B` at its existing head SHA).
+
+### Sync to a clean base
+`git fetch origin main` showed 3 new commits on `origin/main` (a data refresh and a monthly keep-alive) not yet an ancestor of the branch — the first time in several runs the branch was genuinely behind rather than already-current. A linear `git rebase origin/main` hit the same non-linear-history problem documented in Runs #216–#217 (conflicts on `index.html`, a generated file nearly every one of the branch's ~155 commits touches) partway through replaying commits; aborted it and instead ran `git merge origin/main --no-edit`, which produced exactly two conflicts (`data/data.json`, `index.html`) instead of one per replayed commit. Resolved both by taking `origin/main`'s version (the fresher 2026-09-01 data refresh) and regenerating `index.html` fresh afterward via `build_site.py`, then committed the merge.
+
+### Data refresh
+`data/data.json`'s `last_updated` came in at `2026-09-01T12:57:46` via the merge above — under 6h old, so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found (reconciling existing tracker data — no new network access needed or available)
+Confirmed the outbound network block is still in effect this run (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` on a direct `eutils.ncbi.nlm.nih.gov` request, and the agent-proxy's own `/__agentproxy/status` endpoint logged a `connect_rejected` policy denial for the same host) — ruling out options (a) new drug candidate and (c) better PubMed query, which both need live literature access. Re-verified the broken-experiment-script backlog is still fully closed (`grep -rlP '^\s*from llm import call_llm\b' src/run_experiment_*.py` returns zero matches across all 127 scripts, not just the #23–#102 range Run #216 checked) and the guardrail check still exits 0 — so there was no fresh backlog item in options (b) or (d) either.
+
+Turned instead to the one concrete, locally-verifiable, repeatedly-flagged item every run since #192 has surfaced without fixing: **h110 and h046 are the identical GLP-1R agonist drug class (semaglutide/liraglutide/exenatide vs. semaglutide/liraglutide/lixisenatide — the same three-drug family), tracked as two independent tracker entries with different scores (67 vs. 74) and non-overlapping supporting narratives.** Experiment #49 (`run_experiment_49_glp1r_neuroprotection.py`, 2026-08-26) had already done the comparison in detail and its own report explicitly recommended: "reconcile h110 and h046 into a single tracker entry ... before either advances further" — a recommendation no run had yet acted on.
+
+### What was done
+- Merged h110 into h046 in `data/hypotheses_tracker.json` (kept h046 as canonical: added first, on 2026-07-06, and carrying the stronger score of 74 anchored on a completed Phase 2 readout in a different indication — SPARK/lixisenatide):
+  - Folded h110's unique `evidence_for`/`evidence_against` entries into h046's arrays (deduplicated by content) rather than discarding them — h110's R6/1 mouse liraglutide data (PMID 31495793), semaglutide BBB-penetration measurement (Gabery 2020, JCI Insight), and the earlier exenatide Parkinson's precedent (Aviles-Olmos 2014) are now part of h046's own evidence, not lost
+  - Appended a paragraph to h046's `rationale` documenting exactly what was reconciled and why, dated 2026-09-01
+  - Added a `merged_from` field on h046 recording h110's id, original score (67), original status (`exploring`), original date added (2026-07-22), and the reason for the merge, so the audit trail survives even though h110 no longer exists as a separate array entry
+  - Removed the h110 entry from the `hypotheses` array — total hypothesis count drops from 179 to **178**, correcting a real double-count rather than papering over it
+  - Updated all four count fields (`total_count`, `total`, `total_hypotheses` at top level and under `meta`/`metadata`) to 178 and bumped `last_updated`
+- Updated the EXP-049 card text in `src/build_site.py` (`override_title`/`fallback_title`/`fallback_headline`) from "likely a tracked duplicate of h046" to "later merged into h046 as a tracked duplicate" — the experiment's own finding is now resolved, not just flagged, so its site card says so
+- Left Experiment #49's and #54's own report/script files untouched — they're historical records of the finding and the recommendation this run acted on, and remain accurate as such
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed 178 hypotheses (was 179), confirmed zero remaining `h110` references in either generated file, confirmed h046's consolidated evidence renders correctly in `hypotheses.html`
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — 0 failures, unchanged
+- Updated PR #192's title/body to describe this run's change
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The h110/h046 duplicate is now resolved — h110 no longer exists as a separate tracker entry, and h046 carries the combined evidence from both. No other exact-duplicate pair was found during this pass, but this was a targeted check on one already-flagged pair, not an exhaustive drug-class dedup sweep across all 178 remaining hypotheses; a future run could scan for other same-drug-class overlaps the same way (e.g. by grouping hypotheses on shared drug names/target families) since this is exactly the kind of check that doesn't need blocked network access. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, and the sandbox's own `eutils.ncbi.nlm.nih.gov` test) is still fully in effect — every option requiring live literature access remains unavailable until that changes.
+
+### Counts
+- Total hypotheses: **178** (was 179 — h110 merged into h046)
+- Experiments with real output: 100 tracked report files verified on disk (unchanged this run)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

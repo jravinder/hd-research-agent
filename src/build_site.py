@@ -1386,9 +1386,9 @@ def build_experiments_html():
             "model": "rule-based scoring",
             "md": ROOT / "data" / "experiment_049_glp1r_neuroprotection_report.md",
             "page": "",
-            "override_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, but likely a tracked duplicate of h046",
-            "fallback_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, but likely a tracked duplicate of h046",
-            "fallback_headline": "Score: 67.0/100. Semaglutide, liraglutide, and exenatide are FDA-approved with a cross-disease Parkinson's Phase 2 precedent, but this hypothesis's HD evidence is one peripherally-dosed mouse study — and it appears to duplicate h046, a separately tracked entry on the same three drugs.",
+            "override_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, later merged into h046 as a tracked duplicate",
+            "fallback_title": "GLP-1 receptor agonists for HD: fast-to-trial safety profile, later merged into h046 as a tracked duplicate",
+            "fallback_headline": "Score: 67.0/100 (at the time of this experiment). Semaglutide, liraglutide, and exenatide are FDA-approved with a cross-disease Parkinson's Phase 2 precedent, but this hypothesis's HD evidence was one peripherally-dosed mouse study — and this run's finding that it duplicated h046 led to the two being reconciled into a single tracker entry (h046) on 2026-09-01.",
         },
         {
             "id": "EXP-050",

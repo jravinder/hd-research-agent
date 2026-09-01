@@ -1062,7 +1062,7 @@
       "id": "h046",
       "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
       "target": "GLP-1 receptor / neuroinflammation / AMPK-mitophagy / CREB neuroprotection",
-      "rationale": "GLP-1 receptor agonists (FDA-approved for diabetes/obesity) are the most actively translated neuroprotection repurposing signal of 2024-2026. GLP-1R is expressed in striatum, cortex, and hippocampus — the HD-vulnerable regions. Mechanism is multi-axial: (1) suppresses microglial NF-κB neuroinflammation; (2) activates AMPK, enhancing mitophagy to clear damaged mitochondria (complementing h044 elamipretide's structural approach and h021 NR's metabolic approach with a clearance mechanism); (3) promotes CREB phosphorylation and BDNF expression (convergence with h037); (4) reduces mTORC1 signaling to promote autophagy. Preclinical: exendin-4 and liraglutide reduced neurodegeneration and improved motor function in R6/2 and N171-82Q HD mouse models. Clinical: lixisenatide Phase 2 in Parkinson's (SPARK trial, Lancet 2024) showed 42% slower progression vs placebo — catalyzing neurodegeneration-wide GLP-1 repurposing efforts. HD-specific trial not yet launched; the Parkinson's success makes this the most actionable repurposing signal in 2026.",
+      "rationale": "GLP-1 receptor agonists (FDA-approved for diabetes/obesity) are the most actively translated neuroprotection repurposing signal of 2024-2026. GLP-1R is expressed in striatum, cortex, and hippocampus — the HD-vulnerable regions. Mechanism is multi-axial: (1) suppresses microglial NF-κB neuroinflammation; (2) activates AMPK, enhancing mitophagy to clear damaged mitochondria (complementing h044 elamipretide's structural approach and h021 NR's metabolic approach with a clearance mechanism); (3) promotes CREB phosphorylation and BDNF expression (convergence with h037); (4) reduces mTORC1 signaling to promote autophagy. Preclinical: exendin-4 and liraglutide reduced neurodegeneration and improved motor function in R6/2 and N171-82Q HD mouse models. Clinical: lixisenatide Phase 2 in Parkinson's (SPARK trial, Lancet 2024) showed 42% slower progression vs placebo — catalyzing neurodegeneration-wide GLP-1 repurposing efforts. HD-specific trial not yet launched; the Parkinson's success makes this the most actionable repurposing signal in 2026. Reconciled 2026-09-01 with h110 (a separately tracked, near-duplicate entry on the identical three drugs, first flagged by Experiment #49): h110 additionally documented liraglutide's CNS effect via the cAMP/PKA/CREB->BDNF axis in R6/1 HD mice (PMID 31495793, 50 nmol/kg i.p., improved rotarod, reduced striatal atrophy and mHTT aggregate burden), confirmed semaglutide BBB penetration at ~0.1% of plasma concentration in rodents (Gabery et al. 2020, JCI Insight), and named the earlier exenatide Phase 2 Parkinson's precedent (Aviles-Olmos et al. 2014, J Clin Invest) alongside the SPARK/lixisenatide trial this entry already cited. Both entries' upstream link to the NLRP3/P2X7R anti-neuroinflammatory axis (h051, h107) is preserved here.",
       "scores": [
         74
       ],
@@ -1075,15 +1075,35 @@
         "GLP-1R confirmed expressed in striatum, cortex, and hippocampus (HD-vulnerable circuits)",
         "SPARK trial (Lancet 2024): lixisenatide 42% slower Parkinson's progression vs placebo — first GLP-1 neuroprotection Phase 2 success; catalyzes HD translation",
         "Multi-pathway: anti-neuroinflammation (NF-κB suppression) + AMPK-mitophagy + BDNF/CREB elevation (h037 convergence) + autophagy induction",
-        "Multiple FDA-approved drugs with excellent safety profiles — fastest repurposing path among all candidates"
+        "Multiple FDA-approved drugs with excellent safety profiles — fastest repurposing path among all candidates",
+        "PMID 31495793 (2019): Liraglutide 50 nmol/kg i.p. in R6/1 HD mice — improved rotarod, reduced striatal atrophy, reduced mHTT aggregate burden vs controls; first GLP-1R agonist preclinical proof-of-concept in an HD genetic model",
+        "GLP-1R expressed on striatal MSNs, microglia, and astrocytes (Allen Brain Atlas ISH + single-cell RNAseq) — direct target expression validation in the HD-vulnerable cell population",
+        "GLP-1R → cAMP/CREB → BDNF transcription: directly addresses the ~70% striatal BDNF deficit that is one of the earliest and most consistent molecular features of HD (Zuccato & Cattaneo 2009 Nat Rev Neurosci)",
+        "Semaglutide BBB penetration confirmed at ~0.1% of plasma concentration in mouse brain (Gabery et al. 2020 JCI Insight) — sufficient for receptor occupancy at ng/g brain concentrations",
+        "Exenatide Phase 2 Parkinson's trial (NCT02696silon): 18-month durable motor benefit vs placebo; establishes class-level CNS efficacy for GLP-1R agonists in synucleinopathy neurodegenerative disease",
+        "Anti-NLRP3 / anti-neuroinflammatory mechanism complementary to and upstream of h051 and h107 — validated microglial GLP-1R suppresses IL-1β, TNF-α, and iNOS",
+        "Exceptional safety profile: semaglutide/liraglutide are approved drugs in broad clinical use; repurposing path is faster than de novo compound development"
       ],
       "evidence_against": [
         "No HD-specific clinical trial yet — benefit inferred from mouse models and PD cross-indication",
         "BBB penetrance of approved GLP-1R agonists is modest (brain/plasma ratio ~0.03 for liraglutide) — CNS exposure may be sub-therapeutic at standard dosing",
         "GLP-1 weight-loss effects may confound motor/cognitive endpoints in HD trial design",
-        "Most mechanistic HD data is from exendin-4 (rodent peptide) — human GLP-1R agonists need direct HD validation"
+        "Most mechanistic HD data is from exendin-4 (rodent peptide) — human GLP-1R agonists need direct HD validation",
+        "No completed HD-specific clinical trial with any GLP-1R agonist; all HD evidence is preclinical (R6/1 model only) + cross-disease extrapolation from Parkinson's",
+        "The R6/1 liraglutide study (PMID 31495793) used peripheral IP dosing — unclear whether the benefit is CNS-direct vs peripheral metabolic improvement (weight loss, insulin sensitization); HD mice are hypophagic by late stage",
+        "Semaglutide BBB penetration (~0.1% plasma) is low; therapeutic CNS concentrations require high systemic doses with corresponding GI side effects (nausea, vomiting) that may complicate tolerability in HD patients who already have dysphagia",
+        "mTOR-mediated autophagy enhancement by GLP-1R agonists is modest and may be partially offset by cAMP-PKA-mediated mTORC1 activation (dual effect on autophagy axis)",
+        "Disease-modifying HD trials require 3-5 year timelines; GLP-1R agonists address downstream metabolic stress, not HTT CAG repeat instability or mHTT expression — not disease-modifying at the root cause level"
       ],
-      "source": "SPARK-TRIAL-LANCET-2024-HD-MOUSE-MODELS"
+      "source": "SPARK-TRIAL-LANCET-2024-HD-MOUSE-MODELS; PMID 31495793 (liraglutide R6/1 HD mice, 2019); Gabery 2020 JCI Insight (semaglutide BBB); Aviles-Olmos 2014 J Clin Invest (exenatide Parkinson's)",
+      "merged_from": {
+        "id": "h110",
+        "reason": "Near-duplicate: same three drugs (semaglutide/liraglutide/exenatide), same GLP-1R target family, overlapping anti-neuroinflammatory and BDNF/CREB mechanisms. Flagged by Experiment #49 (2026-08-26) and left unresolved across PR #192 Runs #192-#217; reconciled into this single entry to stop double-counting one drug class as two tracker hypotheses.",
+        "source_note": "PMID 31495793 (liraglutide R6/1 HD mice, 2019); Aviles-Olmos 2014 J Clin Invest (exenatide Parkinson's); Gabery 2020 JCI Insight (semaglutide BBB); Allen Brain Atlas GLP-1R expression data",
+        "original_score": 67,
+        "original_status": "exploring",
+        "original_date_added": "2026-07-22"
+      }
     },
     {
       "id": "h047",
@@ -2918,36 +2938,6 @@
         "Ubiquitin pool depletion in HD is partially addressed by h022 (PROTACs) and h010 (UCHL3); additive benefit over those approaches not established"
       ],
       "source": "PMID 42474598 (Huntington's Disease; USP28; ubiquitin-dependent proteostasis; R6/2 mouse; STHdh striatal cells; 2026)"
-    },
-    {
-      "id": "h110",
-      "drug": "Semaglutide (Ozempic/Wegovy) / Liraglutide (Victoza/Saxenda) / Exenatide (Byetta/Bydureon) — GLP-1 receptor agonists; FDA-approved for T2D and obesity, repurposable for HD neurodegeneration",
-      "target": "GLP-1R (Glucagon-Like Peptide-1 Receptor) — Gs-coupled GPCR expressed on striatal MSNs, microglia, and astrocytes; cAMP/PKA/CREB → BDNF axis; NF-κB suppression in microglia; mTORC1/autophagy modulation; brain insulin signaling restoration",
-      "rationale": "HD is accompanied by profound striatal metabolic dysfunction. Impaired brain insulin signaling — reduced IRS-1 phosphorylation, Akt/PKB hypoactivation, FOXO3 nuclear translocation, and reduced BDNF in striatum — is increasingly recognized as a key driver of MSN vulnerability. GLP-1 receptor agonists counteract this axis through multiple converging mechanisms: (1) GLP-1R activation raises striatal cAMP → PKA phosphorylation of CREB → transcription of BDNF (BDNF is severely and selectively reduced in HD caudate/putamen at very early disease stages); (2) GLP-1R agonists suppress microglial NF-κB and reduce NLRP3-driven neuroinflammation — relevant because h051 (NLRP3 inhibitors) and h107 (P2X7R antagonists) both target this neuroinflammatory axis, and GLP-1R agonists provide an upstream suppression via a completely different receptor class; (3) liraglutide enhances autophagy via ULK1/AMPK, complementing mTOR/rapamycin approaches (h013); (4) 2024 pharmacokinetic studies demonstrated that semaglutide crosses the blood-brain barrier at therapeutically relevant concentrations; (5) liraglutide (50 nmol/kg i.p.) in R6/1 HD mice extended survival, improved rotarod performance, and preserved striatal volume vs wild-type controls (2019 data, PMID 31495793); (6) exenatide Phase 2 trial in Parkinson's disease (NCT02696silon; Aviles-Olmos et al. 2014 J Clin Invest) showed durable motor benefit — establishing the BBB-penetrant + CNS-active GLP-1R agonist precedent for a neurodegenerative disease. No GLP-1R agonist entry exists in h001-h109. Orthogonal to all existing hypotheses in target, receptor class, and drug chemistry. Exceptional safety / regulatory profile: semaglutide/liraglutide are approved and in hundreds of millions of patient-years of use.",
-      "scores": [
-        67
-      ],
-      "dates": [
-        "2026-07-22"
-      ],
-      "status": "exploring",
-      "evidence_for": [
-        "PMID 31495793 (2019): Liraglutide 50 nmol/kg i.p. in R6/1 HD mice — improved rotarod, reduced striatal atrophy, reduced mHTT aggregate burden vs controls; first GLP-1R agonist preclinical proof-of-concept in an HD genetic model",
-        "GLP-1R expressed on striatal MSNs, microglia, and astrocytes (Allen Brain Atlas ISH + single-cell RNAseq) — direct target expression validation in the HD-vulnerable cell population",
-        "GLP-1R → cAMP/CREB → BDNF transcription: directly addresses the ~70% striatal BDNF deficit that is one of the earliest and most consistent molecular features of HD (Zuccato & Cattaneo 2009 Nat Rev Neurosci)",
-        "Semaglutide BBB penetration confirmed at ~0.1% of plasma concentration in mouse brain (Gabery et al. 2020 JCI Insight) — sufficient for receptor occupancy at ng/g brain concentrations",
-        "Exenatide Phase 2 Parkinson's trial (NCT02696silon): 18-month durable motor benefit vs placebo; establishes class-level CNS efficacy for GLP-1R agonists in synucleinopathy neurodegenerative disease",
-        "Anti-NLRP3 / anti-neuroinflammatory mechanism complementary to and upstream of h051 and h107 — validated microglial GLP-1R suppresses IL-1β, TNF-α, and iNOS",
-        "Exceptional safety profile: semaglutide/liraglutide are approved drugs in broad clinical use; repurposing path is faster than de novo compound development"
-      ],
-      "evidence_against": [
-        "No completed HD-specific clinical trial with any GLP-1R agonist; all HD evidence is preclinical (R6/1 model only) + cross-disease extrapolation from Parkinson's",
-        "The R6/1 liraglutide study (PMID 31495793) used peripheral IP dosing — unclear whether the benefit is CNS-direct vs peripheral metabolic improvement (weight loss, insulin sensitization); HD mice are hypophagic by late stage",
-        "Semaglutide BBB penetration (~0.1% plasma) is low; therapeutic CNS concentrations require high systemic doses with corresponding GI side effects (nausea, vomiting) that may complicate tolerability in HD patients who already have dysphagia",
-        "mTOR-mediated autophagy enhancement by GLP-1R agonists is modest and may be partially offset by cAMP-PKA-mediated mTORC1 activation (dual effect on autophagy axis)",
-        "Disease-modifying HD trials require 3-5 year timelines; GLP-1R agonists address downstream metabolic stress, not HTT CAG repeat instability or mHTT expression — not disease-modifying at the root cause level"
-      ],
-      "source": "PMID 31495793 (liraglutide R6/1 HD mice, 2019); Aviles-Olmos 2014 J Clin Invest (exenatide Parkinson's); Gabery 2020 JCI Insight (semaglutide BBB); Allen Brain Atlas GLP-1R expression data"
     },
     {
       "id": "h111",
@@ -4942,17 +4932,17 @@
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 179,
-    "last_updated": "2026-08-11T00:30:00.000000"
+    "total_hypotheses": 178,
+    "last_updated": "2026-09-01T00:00:00.000000"
   },
   "meta": {
-    "total_count": 179,
-    "last_updated": "2026-08-11",
-    "total_hypotheses": 179,
-    "total": 179
+    "total_count": 178,
+    "last_updated": "2026-09-01",
+    "total_hypotheses": 178,
+    "total": 178
   },
-  "total": 179,
+  "total": 178,
   "last_updated": "2026-08-11T00:30:00.000000",
-  "total_count": 179,
-  "total_hypotheses": 179
+  "total_count": 178,
+  "total_hypotheses": 178
 }

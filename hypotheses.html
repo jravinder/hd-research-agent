@@ -43,7 +43,7 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (179 candidates) on every research loop run.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (178 candidates) on every research loop run.</p>
     <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors, and this is not medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
@@ -82,8 +82,8 @@
 
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
-    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (179)</button>
-    <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (117)</button>
+    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (178)</button>
+    <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (116)</button>
     <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (35)</button>
     <button onclick="filterStatus('in_trials')" data-status="in_trials" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">In Trials (13)</button>
     <button onclick="filterStatus('known_tested')" data-status="known_tested" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Known/Tested (3)</button>
@@ -1745,30 +1745,6 @@
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ BRD4 redistribution to neuroinflammatory super-enhancers (NF-κB/IL-6/CXCL10/TNF-α loci) documented in HD MSNs by H3K27ac ChIP-seq in R6/2 mi</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ JQ1 and first-generation BET inhibitors cause dose-limiting hematopoietic toxicity (thrombocytopenia, neutropenia) at systemic doses of 50 m</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ BRD4 has essential physiological roles in transcriptional elongation at most active genes — pan-BET inhibition may dysregulate gene expressi</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="67" data-search="semaglutide (ozempic/wegovy) / liraglutide (victoza/saxenda) / exenatide (byetta/bydureon) — glp-1 receptor agonists; fda-approved for t2d and obesity, repurposable for hd neurodegeneration glp-1r (glucagon-like peptide-1 receptor) — gs-coupled gpcr expressed on striatal msns, microglia, and astrocytes; camp/pka/creb → bdnf axis; nf-κb suppression in microglia; mtorc1/autophagy modulation; brain insulin signaling restoration h110">
-      <div class="flex items-start gap-4 p-6">
-        <div class="shrink-0 text-center">
-          <div class="text-2xl font-extrabold text-stone-400">67</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
-          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:67%"></div></div>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <h3 class="font-bold text-stone-900 text-lg">Semaglutide (Ozempic/Wegovy) / Liraglutide (Victoza/Saxenda) / Exenatide (Byetta/Bydureon) — GLP-1 receptor agonists; FDA-approved for T2D and obesity, repurposable for HD neurodegeneration</h3>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">Exploring</span>
-            <span class="text-xs text-stone-300 font-mono">h110</span>
-          </div>
-          <p class="text-stone-500 text-sm mb-3">Target: GLP-1R (Glucagon-Like Peptide-1 Receptor) — Gs-coupled GPCR expressed on striatal MSNs, microglia, and astrocytes; cAMP/PKA/CREB → BDNF axis; NF-κB suppression in microglia; mTORC1/autophagy modulation; brain insulin signaling restoration</p>
-          <p class="text-stone-700 leading-relaxed text-sm">HD is accompanied by profound striatal metabolic dysfunction. Impaired brain insulin signaling — reduced IRS-1 phosphorylation, Akt/PKB hypoactivation, FOXO3 nuclear translocation, and reduced BDNF in striatum — is increasingly recognized as a key driver of MSN vulnerability. GLP-1 receptor agonists counteract this axi</p>
-          <div class="mt-3 flex flex-wrap gap-2"><span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ PMID 31495793 (2019): Liraglutide 50 nmol/kg i.p. in R6/1 HD mice — improved rotarod, reduced striatal atrophy, reduced mHTT aggregate burde</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ GLP-1R expressed on striatal MSNs, microglia, and astrocytes (Allen Brain Atlas ISH + single-cell RNAseq) — direct target expression validat</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ GLP-1R → cAMP/CREB → BDNF transcription: directly addresses the ~70% striatal BDNF deficit that is one of the earliest and most consistent m</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No completed HD-specific clinical trial with any GLP-1R agonist; all HD evidence is preclinical (R6/1 model only) + cross-disease extrapolat</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ The R6/1 liraglutide study (PMID 31495793) used peripheral IP dosing — unclear whether the benefit is CNS-direct vs peripheral metabolic imp</span></div>
         </div>
       </div>
     </div>
