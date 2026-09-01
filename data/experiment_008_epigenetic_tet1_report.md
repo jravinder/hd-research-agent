@@ -48,7 +48,13 @@ The phosphoproteomic findings (MXRA8) suggest that post-translational modificati
 
 Investigate the synergistic effect of restoring lipid raft integrity (Exp 7) and providing TET1 cofactor support (Ascorbate). Specifically, treat HD models with a combination therapy targeting both membrane stability and DNA demethylation to assess rescue of proteostasis markers (e.g., reduced ubiquitinated aggregates, improved mitochondrial respiration).
 
+## Limitations
+
+- No wet-lab validation. The proposed NAD+/SIRT3 and co-immunoprecipitation experiments have not been run — this is a literature-grounded hypothesis, not a tested result.
+- Scores (90/100, 85/100) reflect mechanistic plausibility as judged by the model, not experimental confirmation, and this has not been reviewed by an expert.
+- Ascorbate as a TET1 cofactor is an established biochemical fact in other systems; its application to HD chromatin biology here is speculative and unvalidated.
+
 ---
 
-*Disclaimer: AI-generated educational content. Not clinical advice.*
+*Disclaimer: AI-generated educational content. Not clinical advice, not medical advice.*
 *Model: Gemma 4 local inference. Data: PubMed (last 24 months).*

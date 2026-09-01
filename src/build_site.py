@@ -374,7 +374,7 @@ def build_hypotheses_page(hypotheses):
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
     <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker ({len(hypotheses)} candidates) on every research loop run.</p>
-    <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
+    <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors, and this is not medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
   <!-- Clinical reality check, populated from data/clinical_validation.json -->

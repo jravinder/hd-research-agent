@@ -56,7 +56,13 @@ The gut-brain axis fits perfectly as the *upstream trigger* for the proteostasis
 
 Focus on quantifying the direct metabolic link between gut dysbiosis and mitochondrial failure in post-mortem or advanced model tissue. Specifically: Measure key metabolites (e.g., succinate, fumarate) and assess mitochondrial respiratory chain activity in striatal neurons derived from HD models fed a high-inflammatory/dysbiotic diet.
 
+## Limitations
+
+- No wet-lab validation. The proposed culture and in vivo mouse experiments have not been run — this is an AI-generated literature synthesis, not a tested result.
+- Scores (95/100, 90/100) reflect the model's confidence in mechanistic plausibility, not experimental confirmation, and this has not been reviewed by an expert.
+- Butyrate and zinc are named as candidate interventions in a research-hypothesis context only, not as treatment recommendations — do not self-medicate based on this report.
+
 ---
 
-*Disclaimer: AI-generated educational content. Not clinical advice.*
+*Disclaimer: AI-generated educational content. Not clinical advice, not medical advice.*
 *Model: Gemma 4 local inference. Data: PubMed (last 24 months).*
