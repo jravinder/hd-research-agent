@@ -1,0 +1,59 @@
+{
+  "experiment": 142,
+  "experiment_id": "exp_142",
+  "hypothesis_id": "h073",
+  "drug_class": "MLH3 (MutLgamma) endonuclease inhibitors -- NTRC compound series",
+  "target": "MLH3 / MutLgamma (MLH1-MLH3 complex) nick-endonuclease -- the initiating incision step of somatic CAG repeat expansion in HD striatal neurons",
+  "date": "2026-09-02T18:26:58.427033+00:00",
+  "papers": [
+    {
+      "pmid": "42436050",
+      "title": "Targeting DNA mismatch repair in Huntington's disease",
+      "authors": "2026 review",
+      "year": 2026,
+      "journal": "review (h073's own tracker source; also cited in this repo's loop_log.md)",
+      "key_finding": "Directly names MLH3/MutLgamma endonuclease inhibition as a near-term therapeutic strategy for blocking somatic CAG expansion, alongside the MSH3, FAN1, and PMS1/POLD1 strategies already covered by Experiments #111, #122, and #131.",
+      "evidence_tier": "review",
+      "relevance": 8,
+      "note": "The only citation in this report independently checkable against other repo data (it is h073's own tracker source). Its status as a synthesis/review paper -- not a primary dataset -- is reflected in the lower tier weight applied below."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "MLH3-deficient mice show reduced somatic CAG expansion (named in h073's tracker rationale as Pinto et al. / Loupe et al.)",
+      "authors": "Pinto et al. / Loupe et al.",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Tracker rationale states MLH3 endonuclease activity is required for somatic CAG expansion in HD mouse models, with MLH3-deficient mice showing dramatically reduced expansion.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "This sandbox has no PubMed access this run (same constraint as every prior experiment since #104), so this citation is carried forward from the tracker's own rationale rather than independently re-confirmed. Treated as animal-tier genetic-knockout evidence, not primary-source-checked -- see Honest limitations."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "MLH3 variants significantly modify HD age at onset independently of CAG length (GeM-HD Consortium GWAS)",
+      "authors": "GeM-HD Consortium",
+      "year": null,
+      "journal": "named in tracker rationale as GeM-HD Consortium GWAS (2019, 2023), no PMID re-verified this run",
+      "key_finding": "Human genetic modifier evidence: MLH3 variants associate with HD age-at-onset timing independently of CAG repeat length, per the tracker's cited GeM-HD Consortium GWAS work.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Same PubMed-access constraint as above. The GeM-HD Consortium's 2019 Cell paper is well-established in this field for MSH3/FAN1/MLH1 modifier loci; this report does not claim independent verification that MLH3 specifically reached genome-wide significance in a checked primary source this run."
+    },
+    {
+      "pmid": "no PMID -- chemical probe stage",
+      "title": "NTRC compound series -- first-generation selective MLH3 endonuclease inhibitors",
+      "authors": "Netherlands Cancer Institute (NKI), CHDI Foundation-supported",
+      "year": null,
+      "journal": "chemical probe report, no clinical or published in vivo HD data disclosed",
+      "key_finding": "First-generation selective small-molecule MLH3 endonuclease inhibitors reported as chemical probes, per h073's tracker rationale; demonstrated target engagement in HD cell models is asserted but not sourced to a specific publication in the tracker entry.",
+      "evidence_tier": "chemistry",
+      "relevance": 6,
+      "note": "The only named compound series for this target -- gives h073 a real chemical starting point unlike some tracker hypotheses with no compound at all, but chemical-probe stage means no PK, no safety data, and no disclosed lead-optimization or IND timeline."
+    }
+  ],
+  "evidence_score": 46,
+  "feasibility_score": 36,
+  "novelty_score": 58,
+  "composite_score": 45.5,
+  "final_score": 45.5
+}

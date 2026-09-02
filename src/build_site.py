@@ -1171,6 +1171,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 57.6/100. Lithium carbonate's TALI-HD Phase 2 trial confirmed HD-specific safety but missed its efficacy endpoint — the honest ceiling on the field's most immediately repurposable GSK3β candidate, with more selective compounds like Tideglusib still lacking any HD-specific human trial.",
         },
         {
+            "id": "EXP-142",
+            "date_display": "Sep 2, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_142_mlh3_mutlgamma_nick_endonuclease_report.md",
+            "page": "",
+            "override_title": "The missing node: scoring MLH3's role in HD's CAG-expansion pathway",
+            "fallback_title": "The missing node: scoring MLH3's role in HD's CAG-expansion pathway",
+            "fallback_headline": "Score: 45.5/100. MLH3/MutLγ nick-endonuclease inhibition closes the last uncovered gap in the tracker's five-hypothesis somatic-CAG-expansion family — a real chemical probe series (NTRC) but evidence this run could not independently re-verify without PubMed access, landing it between h067's strong genetics/zero compound and h072's IND-enabling program.",
+        },
+        {
             "id": "EXP-023",
             "date_display": "Aug 19, 2026",
             "model": "rule-based scoring",
