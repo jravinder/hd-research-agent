@@ -1,9 +1,11 @@
 """
 Experiment #85: Anle138b — Direct mHTT Oligomer Inhibitor
 ===========================================================
-Hypothesis h146: Anle138b (3-(1,3-benzodioxol-5-yl)-5-(3-bromophenyl)-1H-pyrazole)
-intercalates into soluble mHTT oligomeric beta-sheet assemblies, blocking their
-propagation to toxic protofibrils and reducing oligomeric toxicity in HD striatum.
+Hypothesis h009 (previously double-tracked as h146 — reconciled 2026-09-02, see
+data/hypotheses_tracker.json's h009.merged_from): Anle138b
+(3-(1,3-benzodioxol-5-yl)-5-(3-bromophenyl)-1H-pyrazole) intercalates into
+soluble mHTT oligomeric beta-sheet assemblies, blocking their propagation to
+toxic protofibrils and reducing oligomeric toxicity in HD striatum.
 
 PMID 42362792 (2025): Anle138b ameliorates pathological phenotypes in mouse and
 cellular models of Huntington's disease — direct preclinical HD evidence.
@@ -127,7 +129,7 @@ Format as JSON:
 
 SYNTHESIS_PROMPT = """You are an HD drug discovery expert synthesizing evidence for
 anle138b (direct mHTT oligomer inhibitor) as a Huntington's Disease therapeutic
-(hypothesis h146).
+(hypothesis h009).
 
 DRUG CONTEXT:
 {drug_context}
@@ -244,7 +246,7 @@ def score_hypothesis(analyses):
 def main():
     print("=" * 70)
     print("Experiment #85: Anle138b — Direct mHTT Oligomer Inhibitor")
-    print("Hypothesis h146 — Intercalation into mHTT Oligomeric Beta-Sheets")
+    print("Hypothesis h009 — Intercalation into mHTT Oligomeric Beta-Sheets")
     print("=" * 70)
 
     papers = load_papers()
@@ -282,7 +284,7 @@ def main():
 
     results = {
         "experiment": 85,
-        "hypothesis": "h146",
+        "hypothesis": "h009",
         "drug": "Anle138b / Squalamine / LB1",
         "target": "mHTT soluble oligomers — direct beta-sheet intercalation inhibitor",
         "timestamp": datetime.datetime.utcnow().isoformat() + "Z",

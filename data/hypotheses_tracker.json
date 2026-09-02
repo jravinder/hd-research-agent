@@ -82,22 +82,40 @@
     },
     {
       "id": "h009",
-      "drug": "anle138b",
-      "target": "mHTT oligomers / lipid raft disruption",
-      "rationale": "Oligomer inhibitor shown to ameliorate HD pathology in mouse and cellular models. Exp 6 signal: mHTT hijacks neuronal lipid rafts; anle138b stabilizes oligomer conformation before raft association. Preclinical confidence 90/100.",
+      "drug": "Anle138b (3-(1,3-benzodioxol-5-yl)-5-(3-bromophenyl)-1H-pyrazole, DZNE/MPI-BPC Munich, Phase 1 PD NCT03538249 completed, Phase 2a ongoing) / Squalamine (aminosterol, Phase 2 PD safety) / LB1 (Chinese Phase 1 PD completed)",
+      "target": "mHTT soluble oligomers / intracytoplasmic polyQ aggregate seeds — direct small-molecule oligomer inhibitor intercalating into beta-sheet oligomeric assemblies; PMID 42362792 (2025): anle138b ameliorates mHTT pathology in R6/2 mice and HD cell models; mechanistically orthogonal to all existing h001-h145 entries (no direct intracellular mHTT oligomer inhibitor previously tracked)",
+      "rationale": "Oligomer inhibitor shown to ameliorate HD pathology in mouse and cellular models. Exp 6 signal: mHTT hijacks neuronal lipid rafts; anle138b stabilizes oligomer conformation before raft association. Preclinical confidence 90/100. Anle138b is a polycyclic aromatic compound that intercalates into soluble oligomeric beta-sheet assemblies of alpha-synuclein, PrP, and now mHTT, blocking their propagation to larger aggregates and reducing oligomeric toxicity. PMID 42362792 demonstrates anle138b: (1) reduces SDS-insoluble mHTT aggregates in HD striatum of R6/2 mice; (2) ameliorates motor phenotype (rotarod, clasping); (3) reduces mHTT inclusion body load in HD patient fibroblasts. Mechanism: anle138b does not prevent mHTT transcription or translation (unlike ASO/siRNA h032/h056), does not induce autophagy clearance (unlike rapamycin h003), and does not block aggregation via chaperone induction (unlike HSF1 activators h058). Instead it directly stabilizes non-toxic oligomeric conformations by intercalating at the beta-sheet interface, redirecting aggregation away from toxic protofibrils. Phase 1 PD safety (NCT03538249, 36 healthy volunteers, single-ascending dose) shows excellent tolerability and CNS penetration confirmed by CSF PK analysis. [Reconciled 2026-09-02: h146 duplicated this exact hypothesis — same primary compound (anle138b), same PMID 42362792 evidence — independently added on 2026-07-31 without checking that h009 (added 2026-06-27) already tracked it; loop_log.md's own dedup notes had referred to the pair jointly as 'h009/h146' from Run #111 (2026-08-02) onward, without any run ever merging them until now. Score revised from the original 90 to 66: h146's independent scoring used the tracker's current, more disciplined evidence-weighted rubric, while h009's original 90 predates that methodology and was not broken into evidence/feasibility/novelty components.]",
       "scores": [
-        90
+        90,
+        66
       ],
       "dates": [
-        "2026-06-27T17:33:39.568078"
+        "2026-06-27T17:33:39.568078",
+        "2026-09-02T00:00:00Z"
       ],
       "status": "exploring",
       "evidence_for": [
-        "Exp 6: anle138b ameliorates pathological phenotypes in mouse/cellular HD models (PMID in Exp 6 corpus)",
+        "Exp 6 / PMID 42362792 (2025): anle138b ameliorates pathological phenotypes in mouse and cellular HD models — reduces SDS-insoluble mHTT in R6/2 striatum, improves rotarod/clasping, reduces inclusion body load in HD patient fibroblasts",
         "Lipid composition drives mHTT dimerization and membrane association"
       ],
       "evidence_against": [],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "drug_names": [
+        "anle138b",
+        "squalamine",
+        "lb1"
+      ],
+      "orthogonality": "FIRST direct small-molecule mHTT oligomer inhibitor in tracker. Distinct from: h024 (PDE10A/cAMP — aggregation as phenotype not mechanism), h080 (TGM2 crosslinking of mHTT fibrils — different step in aggregation cascade), h085 (antibody-based extracellular mHTT clearance), h022 (proteasome/PROTAC degradation). Anle138b targets the transition from soluble toxic oligomers to insoluble fibrils — the most neurotoxic step.",
+      "signal_source": "PMID 42362792 (2025): \"Anle138b ameliorates pathological phenotypes in mouse and cellular models of Huntington's disease\" — direct preclinical HD evidence for small-molecule mHTT oligomer inhibitor; combined with Phase 1 PD safety (NCT03538249, Griesinger lab DZNE Munich)",
+      "pmid": "42362792",
+      "experiment_script": "src/run_experiment_85_anle138b_mhtt_oligomer.py",
+      "merged_from": {
+        "id": "h146",
+        "score": 66,
+        "status": "exploring",
+        "added_date": "2026-07-31",
+        "reason": "Duplicate of h009: same primary compound (anle138b), same PMID 42362792 signal, same mHTT-oligomer mechanism. h146's own tracker text claimed to be the 'FIRST direct small-molecule mHTT oligomer inhibitor' without checking that h009 already tracked exactly this compound and PMID since 2026-06-27."
+      }
     },
     {
       "id": "h010",
@@ -3925,24 +3943,6 @@
       ]
     },
     {
-      "id": "h146",
-      "drug": "Anle138b (3-(1,3-benzodioxol-5-yl)-5-(3-bromophenyl)-1H-pyrazole, DZNE/MPI-BPC Munich, Phase 1 PD NCT03538249 completed, Phase 2a ongoing) / Squalamine (aminosterol, Phase 2 PD safety) / LB1 (Chinese Phase 1 PD completed)",
-      "drug_names": [
-        "anle138b",
-        "squalamine",
-        "lb1"
-      ],
-      "target": "mHTT soluble oligomers / intracytoplasmic polyQ aggregate seeds — direct small-molecule oligomer inhibitor intercalating into beta-sheet oligomeric assemblies; PMID 42362792 (2025): anle138b ameliorates mHTT pathology in R6/2 mice and HD cell models; mechanistically orthogonal to all existing h001-h145 entries (no direct intracellular mHTT oligomer inhibitor previously tracked)",
-      "score": 66,
-      "status": "exploring",
-      "signal_source": "PMID 42362792 (2025): \"Anle138b ameliorates pathological phenotypes in mouse and cellular models of Huntington's disease\" — direct preclinical HD evidence for small-molecule mHTT oligomer inhibitor; combined with Phase 1 PD safety (NCT03538249, Griesinger lab DZNE Munich)",
-      "rationale": "Anle138b is a polycyclic aromatic compound that intercalates into soluble oligomeric beta-sheet assemblies of alpha-synuclein, PrP, and now mHTT, blocking their propagation to larger aggregates and reducing oligomeric toxicity. PMID 42362792 demonstrates anle138b: (1) reduces SDS-insoluble mHTT aggregates in HD striatum of R6/2 mice; (2) ameliorates motor phenotype (rotarod, clasping); (3) reduces mHTT inclusion body load in HD patient fibroblasts. Mechanism: anle138b does not prevent mHTT transcription or translation (unlike ASO/siRNA h032/h056), does not induce autophagy clearance (unlike rapamycin h003), and does not block aggregation via chaperone induction (unlike HSF1 activators h058). Instead it directly stabilizes non-toxic oligomeric conformations by intercalating at the beta-sheet interface, redirecting aggregation away from toxic protofibrils. Phase 1 PD safety (NCT03538249, 36 healthy volunteers, single-ascending dose) shows excellent tolerability and CNS penetration confirmed by CSF PK analysis.",
-      "orthogonality": "FIRST direct small-molecule mHTT oligomer inhibitor in tracker. Distinct from: h024 (PDE10A/cAMP — aggregation as phenotype not mechanism), h080 (TGM2 crosslinking of mHTT fibrils — different step in aggregation cascade), h085 (antibody-based extracellular mHTT clearance), h022 (proteasome/PROTAC degradation). Anle138b targets the transition from soluble toxic oligomers to insoluble fibrils — the most neurotoxic step.",
-      "experiment_script": "src/run_experiment_85_anle138b_mhtt_oligomer.py",
-      "added_date": "2026-07-31",
-      "pmid": "42362792"
-    },
-    {
       "id": "h147",
       "drug": "GSK2606414 (GlaxoSmithKline, IC50 PERK 0.4 nM, oral, BBB-penetrant brain Kp ~0.7, effective in prion disease mice: Moreno 2013 Sci Transl Med) / GSK2656157 (clinical-stage PERK inhibitor analog, IC50 0.9 nM, improved metabolic stability, pancreatic cancer Phase 0) / AMG-44 (Amgen triazolo-pyrimidine, Phase 1 pain NCT02983916 completed, IC50 ~6 nM, oral BA demonstrated)",
       "drug_names": [
@@ -4080,12 +4080,12 @@
       "drug_names": [
         "GLYN122"
       ],
-      "target": "mHTT polyQ domain surface binding site / autophagy-lysosomal pathway — GLYN122 directly binds a predicted allosteric surface epitope on the mutant huntingtin polyQ expansion identified by fragment-based virtual screening; binding leads to mHTT protein level reduction and upregulation of autophagy genes in neurons; mechanistically distinct from all existing mHTT-lowering (h014/h032/h056/h084/h087), aggregation inhibition (h009/h080/h146), and upstream autophagy induction (h002/h003/h053/h061/h099/h150/h151) strategies",
+      "target": "mHTT polyQ domain surface binding site / autophagy-lysosomal pathway — GLYN122 directly binds a predicted allosteric surface epitope on the mutant huntingtin polyQ expansion identified by fragment-based virtual screening; binding leads to mHTT protein level reduction and upregulation of autophagy genes in neurons; mechanistically distinct from all existing mHTT-lowering (h014/h032/h056/h084/h087), aggregation inhibition (h009/h080), and upstream autophagy induction (h002/h003/h053/h061/h099/h150/h151) strategies",
       "score": 58,
       "status": "exploring",
       "signal_source": "Sci Rep 2022 Nov 16;12(1):19642. DOI:10.1038/s41598-022-21900-2. PMC9668931. Authors: Galyan SM, Ewald CY, Jalencas X, Masrani S, Meral S, Mestres J. Title: 'Fragment-based virtual screening identifies a first-in-class preclinical drug candidate for Huntington's disease.'",
       "rationale": "Galyan SM et al. Sci Rep 2022;12:19642 (PMC9668931; DOI 10.1038/s41598-022-21900-2): Developed a novel in-silico fragment scanning approach across the full surface of mHTT polyQ that predicted four hit fragments. Two rounds of structural analog testing identified GLYN122 as the lead. In vitro: GLYN122 directly binds mHTT polyQ in affinity assay; reduces mHTT protein levels in neurons; upregulates autophagy pathway genes (autophagy gene panel upregulated in mHTT-expressing striatal neurons treated with GLYN122). In vivo (R6/2 transgenic HD mice): GLYN122 reduces mHTT protein levels in both cortex and striatum; improves motor symptoms in behavioral assays. The compound represents a first-in-class mechanism: directly targeting a surface epitope of mHTT polyQ with a small molecule (not an antibody, intrabody, or ASO), with autophagy induction as a secondary consequence of binding — creating a dual-action molecule that both tags mHTT at the protein level and triggers its lysosomal clearance. mHTT disrupts basal autophagy in HD striatum by multiple mechanisms (impaired autophagosome biogenesis, cargo loading failure, lysosomal dysfunction); GLYN122's autophagy-inducing effect complements its direct mHTT binding, potentially amplifying clearance beyond what either mechanism alone would achieve.",
-      "orthogonality": "h009/h146: anle138b targets soluble oligomeric beta-sheet assemblies by intercalation — distinct protein conformational state, different compound class; h080: C2-8/cystamine blocks TGM2-mediated polyQ crosslinking (polymerization mechanism, not surface binding); h085: passive immunotherapy with anti-mHTT antibodies/nanobodies (biologic, extracellular); h032: VO659 CAG ASO silences mHTT at the RNA level; h002/h003/h053/h061/h099/h150/h151: all autophagy-inducing drugs target upstream pathway nodes (mTOR, AMPK, TRPML1, p75NTR) — GLYN122 is unique in combining direct mHTT polyQ protein binding with autophagy induction in a single small molecule",
+      "orthogonality": "h009: anle138b targets soluble oligomeric beta-sheet assemblies by intercalation — distinct protein conformational state, different compound class; h080: C2-8/cystamine blocks TGM2-mediated polyQ crosslinking (polymerization mechanism, not surface binding); h085: passive immunotherapy with anti-mHTT antibodies/nanobodies (biologic, extracellular); h032: VO659 CAG ASO silences mHTT at the RNA level; h002/h003/h053/h061/h099/h150/h151: all autophagy-inducing drugs target upstream pathway nodes (mTOR, AMPK, TRPML1, p75NTR) — GLYN122 is unique in combining direct mHTT polyQ protein binding with autophagy induction in a single small molecule",
       "experiment_script": "src/run_experiment_9_glyn122_polyq_binder.py",
       "added_date": "2026-08-02",
       "key_limitation": "polyQ is intrinsically disordered — binding a surface epitope on a flexible repeat sequence is technically challenging and may not generalize across CAG lengths; no published ADME/PK data (CNS penetration confirmed functionally in R6/2 but not quantified); R6/2 is an N-terminal fragment overexpressor — unclear if results will translate to full-length mHTT knock-in models (Q175, zQ175dn) which more faithfully replicate human disease; no clinical safety data; mechanism of autophagy induction downstream of polyQ binding not yet fully characterized; no drug-like property data (MW, logP, solubility) publicly available"
@@ -4932,17 +4932,17 @@
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 178,
+    "total_hypotheses": 177,
     "last_updated": "2026-09-01T00:00:00.000000"
   },
   "meta": {
-    "total_count": 178,
+    "total_count": 177,
     "last_updated": "2026-09-01",
-    "total_hypotheses": 178,
-    "total": 178
+    "total_hypotheses": 177,
+    "total": 177
   },
-  "total": 178,
-  "last_updated": "2026-08-11T00:30:00.000000",
-  "total_count": 178,
-  "total_hypotheses": 178
+  "total": 177,
+  "last_updated": "2026-09-02T00:26:01.704051",
+  "total_count": 177,
+  "total_hypotheses": 177
 }

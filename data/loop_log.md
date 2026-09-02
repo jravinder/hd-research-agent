@@ -8221,3 +8221,52 @@ The h110/h046 duplicate is now resolved — h110 no longer exists as a separate 
 - Experiments with real output: 100 tracked report files verified on disk (unchanged this run)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #219 — 2026-09-02
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Reconciled a second undetected duplicate hypothesis pair (h009/h146, anle138b) — the exact kind of same-drug-class overlap Run #218's own "still open" note recommended scanning for
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly (`git fetch` + `git checkout` at its existing head SHA, matching `list_pull_requests`' reported head).
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since Run #218's merge — `git status` on `main` confirmed a clean fast-forward to `origin/main` with nothing new to bring in. No rebase or merge was needed this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-01T12:57:46`) was ~11.4h old — over the 6h threshold. Attempted `python3 data_fetcher.py`; confirmed via both a direct `curl` to `eutils.ncbi.nlm.nih.gov` and the sandbox's own `/__agentproxy/status` endpoint that the outbound network block is still fully in effect (`connect_rejected`, gateway 403 on CONNECT) — the same policy denial documented in every prior run. No fetch was attempted against a script that would silently overwrite cached data with an empty result; the existing cached `data.json` was left untouched.
+
+### Signal found (duplicate-hypothesis sweep, following up on Run #218's own recommendation)
+Run #218's "still open for a future run" note suggested scanning the tracker for other same-drug-class overlaps by grouping hypotheses on shared drug-name tokens — exactly the kind of check that needs no network access. Wrote a one-off tokenizer over all 178 `drug` fields, grouping on any shared token ≥5 characters that wasn't a generic word (company names, mechanism terms, etc. were excluded as false positives). It surfaced one exact match: **`anle138b`**, shared by **h009** (added 2026-06-27, score 90, drug field literally `"anle138b"`) and **h146** (added 2026-07-31, score 66, drug field the fuller `"Anle138b ... / Squalamine ... / LB1 ..."` bundle).
+
+Verified this wasn't a false positive: both entries cite the identical PMID 42362792 ("Anle138b ameliorates pathological phenotypes in mouse and cellular models of Huntington's disease") and the identical mechanism (direct small-molecule intercalation into mHTT oligomeric beta-sheet assemblies). h146's own tracker text claimed to be the "FIRST direct small-molecule mHTT oligomer inhibitor" — a claim that was already false the day it was written, since h009 had tracked exactly that compound and PMID since 2026-06-27. `loop_log.md`'s own history had already noticed the overlap without ever fixing it: Run #111 (2026-08-02) refers to "h009/h146 (anle138b)" jointly in a dedup check, and grep confirms no run between #111 and #218 ever merged them.
+
+Cross-checked h146's other shared tokens (`aminosterol`, `pyrazole`) against h145 (PTP1B/trodusquemine) and h125 (a different pyrazole compound) to rule out a three-way duplicate — both are genuinely distinct mechanisms (PTP1B/TrkB signaling and a separate target respectively) that merely share a chemical-class word, not the same drug or hypothesis.
+
+### What was done
+- Merged h146 into h009 in `data/hypotheses_tracker.json`, keeping h009 as the canonical id (added first, and the id every prior run's dedup notes already referenced):
+  - Replaced h009's thin `drug`/`target` fields with h146's fuller, more complete versions (the 3-compound bundle with full chemical/trial detail) and added the `drug_names` array, `orthogonality`, `signal_source`, `pmid`, and `experiment_script` fields h146 had that h009 lacked
+  - Appended h146's rationale text to h009's and added a dated `[Reconciled 2026-09-02: ...]` note explaining exactly what was merged, why, and the score revision
+  - Revised the tracked score from 90 to 66 — h146's independent scoring used the tracker's current evidence/feasibility/novelty rubric, while h009's original 90 (from 2026-06-27, before that rubric existed) was a single unweighted number with no `evidence_against` ever recorded; kept both scores in the `scores` history array (`[90, 66]`) rather than discarding the original, so the audit trail is honest about the revision rather than silent
+  - Enriched h009's vague first `evidence_for` entry ("PMID in Exp 6 corpus") with the actual PMID (42362792) and the specific R6/2/fibroblast findings, now known from h146's text
+  - Added a `merged_from` field on h009 recording h146's original id, score, status, and added_date, matching the audit-trail pattern Run #218 established for the h110/h046 merge
+  - Removed h146 from the `hypotheses` array — total hypothesis count corrected from 178 to **177**
+  - Fixed two stale `h009/h080/h146` and `h009/h146` cross-references inside h153's (GLYN122) own `target`/`orthogonality` text, which had cited both ids as if they were still separate entries
+- Updated `src/run_experiment_85_anle138b_mhtt_oligomer.py`'s hypothesis references (docstring, synthesis prompt, console output, and the `results["hypothesis"]` field written to `experiment_085_results.json`) from `h146` to `h009`, with a docstring note pointing at `h009.merged_from` for the merge history — this script has never been run in this cloud sandbox (needs `from llm import query_llm`, which requires the Jetson Ollama edge backend or a `GEMINI_API_KEY` neither of which is available here), so no report file exists yet for it to also update
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed 177 hypotheses (was 178), confirmed zero remaining `h146` references in either generated file, confirmed h009's consolidated card renders correctly with the merged evidence
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — 0 failures, unchanged
+- Updated PR #192's title/body to describe this run's change
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The h009/h146 duplicate is now resolved. This was still a targeted, token-based scan — not a semantic/mechanism-level dedup sweep — so a future run could go further: group hypotheses by shared PMID (not just shared drug-name tokens) to catch pairs where two entries cite the same paper under different drug names, which a plain token overlap would miss entirely. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets) is still fully in effect, confirmed again this run via both a direct request and the sandbox's own proxy status endpoint — every option requiring live literature access (new drug candidates, better PubMed queries) remains unavailable until that changes. Separately, Experiment #85 (anle138b/h009) has a written script but has never produced real output in this cloud sandbox because it depends on LLM access (Jetson Ollama or `GEMINI_API_KEY`) that isn't available here — a future run with that access restored could actually run it, or a future cloud run could rewrite it to the deterministic rule-based scoring pattern used for Experiments #23-#102 if Jetson access remains permanently out of reach for this sandbox.
+
+### Counts
+- Total hypotheses: **177** (was 178 — h146 merged into h009)
+- Experiments with real output: 100 tracked report files verified on disk (unchanged this run)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
