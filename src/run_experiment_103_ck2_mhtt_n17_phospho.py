@@ -91,12 +91,14 @@ def main():
 
     # Stage 2: LLM scoring
     print("\nStage 2: LLM scoring (CK2 hypothesis)...")
+    llm_succeeded = False
     try:
         raw = ollama_chat(SCORING_PROMPT)
         # extract JSON block
         start = raw.find("{")
         end = raw.rfind("}") + 1
         scores = json.loads(raw[start:end]) if start >= 0 else {}
+        llm_succeeded = bool(scores)
     except Exception as e:
         print(f"  LLM error (expected in cloud): {e}")
         scores = {
@@ -124,7 +126,7 @@ def main():
         "papers_found": len(papers),
         "scores": scores,
         "timestamp": datetime.datetime.utcnow().isoformat(),
-        "run_environment": "jetson-agx-orin" if "192.168" in OLLAMA_HOST else "cloud-no-ollama",
+        "run_environment": "jetson-agx-orin" if llm_succeeded else "cloud-no-ollama",
     }
 
     os.makedirs("data", exist_ok=True)

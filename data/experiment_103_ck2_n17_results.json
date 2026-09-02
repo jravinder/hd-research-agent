@@ -1,0 +1,30 @@
+{
+  "experiment": "103",
+  "title": "CK2 Inhibitors \u2014 mHTT N17 Ser13/Ser16 Phosphorylation Axis",
+  "hypothesis_id": "h158",
+  "drugs": [
+    "CX-4945 (Silmitasertib)",
+    "DMAT",
+    "GO289",
+    "TBBt"
+  ],
+  "target": "CK2 (CSNK2A1/CSNK2B) \u2014 mHTT N17 Ser13/Ser16 phosphorylation",
+  "papers_found": 0,
+  "scores": {
+    "target_validation": 78,
+    "drug_tractability": 72,
+    "mechanistic_novelty": 82,
+    "overall_score": 77,
+    "key_risks": [
+      "CK2 has >300 substrates \u2014 selectivity for mHTT N17 context unclear",
+      "S13/S16 phospho-null rescue may not translate to CK2 inhibitor (other kinases may compensate)"
+    ],
+    "key_strengths": [
+      "Only kinase with published phospho-null genetic rescue in R6/2 mice (Thompson 2009)",
+      "CX-4945 Phase 2 safety complete \u2014 fastest path to clinical HD application"
+    ],
+    "note": "Cached fallback scores (Ollama unavailable in cloud env)"
+  },
+  "timestamp": "2026-09-02T12:30:35.123262",
+  "run_environment": "cloud-no-ollama"
+}

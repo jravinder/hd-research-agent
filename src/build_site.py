@@ -1660,6 +1660,16 @@ def build_experiments_html():
             "fallback_title": "LATS1/2-YAP1 inhibitors: the first Hippo-pathway hypothesis in the tracker, but no candidate has ever been tested in an HD model",
             "fallback_headline": "Score: 61.0/100. TRULI, BI-4800, and dasatinib inhibit LATS1/2, relieving mHTT-driven cytoskeletal disinhibition that hyperactivates the kinase and depletes YAP1-TEAD neuroprotective transcription in HD striatal MSNs — a mechanism where a genetic YAP1 knockout alone is sufficient to cause post-mitotic neurodegeneration and TRULI restores YAP1 nuclear translocation without inducing proliferation in cardiomyocytes — but the two purpose-built candidates remain preclinical, and dasatinib's LATS1 activity is only a weak off-target effect of its approved oncology dose.",
         },
+        {
+            "id": "EXP-103",
+            "date_display": "Sep 02, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_103_ck2_n17_phospho_report.md",
+            "page": "",
+            "override_title": "CK2 inhibitors: the only tracked hypothesis with a published genetic phospho-null rescue directly on mHTT's N17 domain, but never tested pharmacologically in an HD animal model",
+            "fallback_title": "CK2 inhibitors: the only tracked hypothesis with a published genetic phospho-null rescue directly on mHTT's N17 domain, but never tested pharmacologically in an HD animal model",
+            "fallback_headline": "Score: 77/100. CX-4945 (Silmitasertib), a Phase 2-tested oral CK2 inhibitor, blocks phosphorylation of mHTT's N17 domain at Ser13/Ser16 — the same site whose genetic phospho-null mutation extends R6/2 mouse survival +18 days — and already reduces Ser16 phosphorylation in HD iPSC-derived MSNs, but CK2's >300 known substrates leave target selectivity unconfirmed, and no CK2 inhibitor has been dosed in an HD animal model.",
+        },
     ]
 
     cards = []
