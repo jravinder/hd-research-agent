@@ -8355,3 +8355,46 @@ Experiment #103 is now the second (after #104-108's original batch) previously-u
 - Experiments reachable from the site: **105** (was 104 — EXP-103 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #222 — 2026-09-02
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Ran Experiment #142 for the first time (h073, MLH3/MutLγ nick-endonuclease) and wired it into the site
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly at its existing head SHA (`git fetch` + `git checkout -B`).
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits; `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contained `origin/main`'s tip (`a7046a3`), so no rebase or merge was needed for this run's starting state — consistent with the non-linear-history situation documented since Run #216 (a plain `git rebase origin/main` tries to replay ~160+ historical commits and hits an `index.html` conflict partway through, because the branch has previously synced with main via merge commits rather than a clean linear rebase; `git merge origin/main` is the correct operation here, not `git rebase`).
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-02T12:28:57`) was well under 6h old (same-day daily refresh via PR #250 had just merged into main). No refresh needed.
+
+### Signal found: last uncovered hypothesis in a five-member family
+Cross-referenced all 177 tracker hypothesis IDs against every `h\d{3}` mention across `src/run_experiment_*.py` and `data/experiment_*_report.md` (fixed a regex bug in this check that only matched `h0\d\d`, missing every h1xx-h182 hypothesis — the corrected `h\d{3}` pattern found only 3 truly uncovered IDs: h019, h030, h073). h073 (MLH3/MutLγ endonuclease inhibitors, NTRC compound series) stood out as the strongest candidate: it is the missing nick-initiation node in the tracker's five-hypothesis somatic-CAG-expansion/MMR family, alongside h013 (recognition, Experiments #25/#122), h062 (FAN1 protective arm, Experiment #111), and h067+h072 (gap-fill, scored head-to-head in Experiment #131) — genuinely well-documented in its own tracker entry (a named 2026 review, GWAS modifier claims, a named chemical-probe compound series) rather than a thin stub.
+
+### What was done
+- Wrote `src/run_experiment_142_mlh3_mutlgamma_nick_endonuclease.py` following the rule-based deterministic pattern used since Experiment #104 (no Ollama/PubMed dependency) — modeled directly on Experiment #66's single-hypothesis format (literature table with tier-weighted relevance, evidence/feasibility/novelty composite scoring at the same 0.40/0.35/0.25 weights used throughout the series)
+- **Honesty constraint applied deliberately**: h073's tracker rationale cites specific mouse-knockout studies (named "Pinto et al. / Loupe et al.") and a GeM-HD Consortium GWAS finding, neither with a PMID in the tracker entry itself. Rather than inventing plausible-sounding PMIDs from training-data recall (a real risk given this repo's public-facing, non-clinical-but-still-factual claims), the script carries these forward as named, tracker-sourced citations explicitly flagged as "not independently verified this run (no PubMed access)" — only PMID 42436050 (the tracker's own review-paper source, also cited in this log) is treated as independently checkable. This is called out three separate times in the generated report (Background, per-source literature notes, Honest limitations) rather than silently downgrading the evidence score without explanation
+- Scored h073 at Evidence 46 / Feasibility 36 / Novelty 58 → composite 45.5/100, calibrated explicitly against Experiment #131's existing family scores (h067: 40.5, strong human genetics but zero compound; h072: 54.7, weaker evidence but an active IND-enabling NHP program) so this hypothesis lands on a comparable, defensible footing rather than an arbitrarily chosen number
+- Ran the script: `cd src && python3 run_experiment_142_mlh3_mutlgamma_nick_endonuclease.py` — produced `data/experiment_142_mlh3_mutlgamma_nick_endonuclease_report.md` and `_results.json` on the first try, no LLM/network dependency to fail
+- Added an `EXP-142` card to `src/build_site.py`'s `experiments` list, appended after `EXP-066` following the established title/headline pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed `EXP-142` renders in the output
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Committed, re-fetched `origin/main` (still up to date, no new commits), and pushed
+- Updated PR #192's title/body and posted a summary comment to issue #29
+
+### Honest note for a future run
+Two hypotheses remain genuinely uncovered by any experiment script or report: **h019** (gut-brain axis mHTT propagation / rifaximin, PMID 42031349) and **h030** (Low-Intensity Focused Ultrasound pallidal neuromodulation, NCT07513844) — both have substantive tracker entries with real citations and would make good subjects for a dedicated rule-based experiment in a future run, following the same pattern used for h073 here. Separately, the 27 scripts-without-reports flagged in Runs #220-#221 (mostly requiring live PubMed or Ollama, e.g. `run_experiment_12_kynurenine_pathway.py` through `run_experiment_88_gba1_gcase_pathway.py`) remain blocked on network access — confirmed again this run that none of the checked ones (#12-22, #26, #74-88) has a documented no-network fallback path the way #103-#141 do. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) is still fully in effect.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **2** (h019, h030) — was 3 (h073 added this run)
+- Experiments with real output: **102** tracked report files verified on disk (was 101 — Experiment #142 added)
+- Experiments reachable from the site: **106** (was 105 — EXP-142 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
