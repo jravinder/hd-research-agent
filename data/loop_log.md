@@ -8311,3 +8311,47 @@ Four experiments are now reachable from the site that weren't before (100 → 10
 - Experiments reachable from the site: **104** (was 100 — EXP-104 through EXP-107 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #221 — 2026-09-02
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Ran Experiment #103 for the first time (h158, CK2/mHTT N17 phospho axis) and wired it into the site
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly (`git fetch` + `git checkout -B` at its existing head SHA).
+
+### Sync to a clean base
+`git fetch origin main` initially showed no new commits, and `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contained `origin/main`'s tip — the same non-linear-history situation documented since Run #216 (a plain `git rebase origin/main` tries to replay ~160+ historical commits and hits an `index.html` conflict partway through; the branch had already merged main cleanly at an earlier commit). No rebase was needed for this initial state. A second `git fetch origin main` later in the run (right before pushing) picked up a genuine new commit — see "Late-arriving data refresh" below.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-01T12:57:46`) was ~23.5h old — over the 6h threshold. Ran `python3 data_fetcher.py`; confirmed via the tool's own error output (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` on all four sources: PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) that the outbound network block documented in every prior run is still fully in effect. The script handled this gracefully (kept cached data, added `stale_sources` markers) but the resulting no-op diff (`last_updated`/`stale_sources` only, no real new data) was discarded with `git checkout -- data/data.json` rather than committed, matching the pattern from Runs #199-#220.
+
+### Signal found (network-free: execute a written-but-never-run experiment script)
+Run #220's own "Honest note for a future run" named a concrete, locally-executable lead: of the 28 experiment scripts on disk with no corresponding report file, 27 depend on live PubMed access or Jetson Ollama chat calls that fail outright — but Experiment #103 (`run_experiment_103_ck2_mhtt_n17_phospho.py`, h158) already has a documented `try/except` fallback path (same pattern used by Experiments #104 onward) that produces valid rule-based scores even when the Ollama connection fails. It had simply never been executed in any environment, cloud or Jetson — confirmed by the total absence of `data/experiment_103_ck2_n17_results.json` or any `experiment_103*_report.md` before this run.
+
+### What was done
+- Ran `python3 src/run_experiment_103_ck2_mhtt_n17_phospho.py` directly (no rewrite needed — the fallback path already existed). Jetson Ollama connection timed out after 120s as expected in this sandbox; the script fell back to its hard-coded scores (target validation 78, drug tractability 72, mechanistic novelty 82, overall 77/100) and wrote `data/experiment_103_ck2_n17_results.json`
+- **Fixed a labeling bug found while running it**: the script set `result["run_environment"]` to `"jetson-agx-orin"` whenever the *default* `OLLAMA_HOST` string contained `"192.168"`, regardless of whether the LLM call actually succeeded — since every cloud run uses that same default host and always fails to connect, every cloud-sandbox run of this script would have written a results file falsely claiming it ran on the Jetson. Changed the check to key off whether the LLM call actually returned usable scores (`llm_succeeded`); re-ran the script to confirm the results file now correctly reads `"run_environment": "cloud-no-ollama"`
+- Cross-checked `data/papers_full.json` (22 papers) against the script's own 13 CK2/N17-domain search terms directly (matching Stage 1's own logic) and confirmed zero matches — the local corpus has no CK2-specific coverage, so all literature evidence in the new report comes from h158's pre-existing tracker text, not a fresh search this run performed. Reported this honestly in the new report's "Literature search" and "Honest limitations" sections rather than implying a search that didn't happen
+- Wrote `data/experiment_103_ck2_n17_phospho_report.md` following the established single-hypothesis report format (Background, Mechanism, Literature search, Drug candidates summary, Scoring, Honest limitations, Conclusions, Disclaimer), pulling the four-drug evidence directly from h158's tracker entry (Thompson 2009 R6/2 phospho-null rescue, Aiken 2009 nuclear-puncta reduction, CX-4945's unpublished HD iPSC-MSN finding and completed Phase 2 safety data) and noting explicitly that the 77/100 fallback score differs from h158's existing tracker score of 68 (different rubrics — tracker score is a single unweighted figure predating the 3-dimension rubric) without overwriting either, leaving reconciliation for a future dedup/scoring-audit run
+- Added an `EXP-103` card to `src/build_site.py`'s `experiments` list, appended after `EXP-102` (the most recently added card) following the "mechanism — strength — but caveat" title pattern and headline style used by Experiments #104-108
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed `EXP-103` renders in the output
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file specifically
+- Committed the change
+
+### Late-arriving data refresh (merge, not rebase)
+Immediately before pushing, a second `git fetch origin main` showed `origin/main` had moved forward by two commits (`d7198ea` + merge `a7046a3`) — the daily GitHub Actions data-refresh workflow (PR #250) had completed and merged while this run was in progress, carrying genuine fresh trial/paper data. Merged `origin/main` into the branch (`git merge origin/main --no-edit`): `data/data.json` and `data/preprints.json` auto-merged cleanly with no conflicts; `index.html` conflicted as expected (a generated file, edited on both sides), resolved by regenerating it with `build_site.py --no-deploy` rather than hand-editing the conflict markers. Re-ran both `check_site_links.py` and `guardrail-check.sh` after the merge — both still passed, and `EXP-103` was still present in the regenerated output. Completed the merge commit, re-fetched once more to confirm no further commits had landed, then pushed.
+
+### Honest note for a future run
+Experiment #103 is now the second (after #104-108's original batch) previously-unrun-but-runnable script actually executed rather than just wired around — a genuine research-output increase, not just a site-wiring fix. Of the remaining ~27 scripts-without-reports, essentially all still require either live PubMed access (`literature_agent.fetch_pubmed_papers`) or a real Ollama chat call with no documented fallback (`llm.chat`/`ask_llm`/`query_llm` imports that raise before reaching any usable code path) — a future run would need to either restore Jetson/API access or rewrite one of those scripts to the deterministic rule-based pattern (as Runs #216-#219's Experiments #23-#102 backlog conversion did) before it could produce real output the same way this run did for #103. The h158 tracker-score-vs-fallback-score mismatch (68 vs. 77) noted above is also still open for a future scoring-audit run, in the same spirit as the h009/h146 and h110/h046 dedup fixes. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets) is still fully in effect, confirmed again this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **101** tracked report files verified on disk (was 100 — Experiment #103 added)
+- Experiments reachable from the site: **105** (was 104 — EXP-103 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
