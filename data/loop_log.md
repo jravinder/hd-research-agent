@@ -8270,3 +8270,44 @@ The h009/h146 duplicate is now resolved. This was still a targeted, token-based 
 - Experiments with real output: 100 tracked report files verified on disk (unchanged this run)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #220 — 2026-09-02
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wired Experiments #104-107 into the site — four finished experiments with real report files that had never had a build_site.py card
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly (`git fetch` + `git checkout -B` at its existing head SHA).
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since Run #219's state — `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contains all of `origin/main` (still the same non-linear-history situation documented in Runs #216-#219: a plain `git rebase origin/main` tries to replay ~165 historical commits one at a time and hits an `index.html` conflict partway through, whereas the branch already merged main cleanly at an earlier commit). No rebase or merge was needed this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-01T12:57:46`) was ~17.5h old — over the 6h threshold. Ran `python3 data_fetcher.py`; confirmed via the tool's own error output (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` on all four sources: PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) that the outbound network block documented in every prior run is still fully in effect. The script itself handled this gracefully — it detected zero fresh results and kept the cached data rather than overwriting it — but the run still touched `last_updated`/`stale_sources` fields with no real new data, so that no-op diff was discarded (`git checkout -- data/data.json`) rather than committed.
+
+### Signal found (site-reachability gap, no network access needed)
+With live literature access still blocked, looked for a locally-verifiable gap the same way Runs #216-#219 did. Compared the experiment scripts on disk (`src/run_experiment_*.py`, 127 files, numbered 3-141) against the report files they should have produced (`data/experiment_*_report.md`, 100 files) and found 28 scripts with no report — most because they depend on Jetson Ollama or live PubMed access unavailable in this sandbox (already known: #12-22, #26, #74-88 import `llm.chat`/`ask_llm`/`query_llm` or `literature_agent.fetch_pubmed_papers`; #103 has an Ollama call with a documented fallback path but has literally never been executed even once — no results file exists on disk for it).
+
+Cross-checked the 100 real report files against `src/build_site.py`'s experiment card list and found exactly four gaps: **Experiment #104 (CRISPR base editing, h162), #105 (NOX1/NOX4 inhibition, h165), #106 (BTK inhibitors, h166), and #107 (LRRK2 inhibitors, h170)** each have a complete, well-formed report on disk (dated Aug 4-6, 2026) but zero references anywhere in `build_site.py` — confirmed with a direct `grep -n "104\|105\|106\|107"` restricted to lines mentioning `exp` or `report.md`, which returned nothing. These were real, finished experiments sitting unreachable from the live site since early August, exactly the kind of "site improvement, wired into build_site.py so it is reachable" gap the standing instructions call out, and distinct from anything a prior run had already fixed (Runs #216-#219 focused on hypothesis-tracker dedup, not site wiring).
+
+### What was done
+- Read all four report files in full to extract each one's best-scoring strategy, drug name, and key caveat
+- Added four new entries to the `experiments` list in `src/build_site.py` (`EXP-104` through `EXP-107`), inserted in date order immediately before `EXP-108` (which was added in the same batch of runs originally, chronologically adjacent), each with `override_title`/`fallback_title` following the established "mechanism — strength — but caveat" pattern and `fallback_headline` quoting the winning strategy's score and rationale directly from its report
+- Regenerated `index.html` via `build_site.py --no-deploy` — confirmed all four new `EXP-104`..`EXP-107` markers render in the output
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures
+- Updated PR #192's title/body to describe this run's change
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+Four experiments are now reachable from the site that weren't before (100 → 104 cards, though total real report count stays 100 — no new research was generated, this was a wiring fix). The remaining 28 scripts-without-reports are still blocked on either live PubMed access or Jetson Ollama, except #103, which already has a documented no-network fallback path in its own code but has never actually been run in any environment — a future run could execute it once (it needs no rewrite, just `cd src && python3 run_experiment_103_ck2_mhtt_n17_phospho.py`), write the resulting JSON's fallback scores into a proper markdown report (the script currently writes only a results JSON, no report.md), and then card it the same way this run carded #104-107. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets) is still fully in effect, confirmed again this run via `data_fetcher.py`'s own error output.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: 100 tracked report files verified on disk (unchanged this run)
+- Experiments reachable from the site: **104** (was 100 — EXP-104 through EXP-107 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
