@@ -1,0 +1,70 @@
+{
+  "experiment": 144,
+  "experiment_id": "exp_144",
+  "hypothesis_id": "h038",
+  "drug_class": "Kynurenine pathway modulators -- KMO inhibitors (CHDI-00340246, Ro61-8048) and IDO1 inhibitors (epacadostat, BMS-986205)",
+  "target": "Kynurenine monooxygenase (KMO) / indoleamine 2,3-dioxygenase (IDO1) -- quinolinic acid (QUIN) reduction / kynurenic acid (KYNA) elevation in HD striatum",
+  "date": "2026-09-03T06:29:45.996219+00:00",
+  "papers": [
+    {
+      "pmid": "42162688",
+      "title": "Beyond motor symptoms: efficacy of pharmacotherapies on motor, functional, and cognitive domains in Huntington's disease - a systematic review",
+      "authors": "systematic review",
+      "year": 2026,
+      "journal": "European Journal of Pharmacology",
+      "key_finding": "A 2026 systematic review of HD pharmacotherapies across motor, functional, and cognitive domains, cited in h038's tracker rationale as the source connecting kynurenine-serotonin axis disruption to HD's neuropsychiatric and cognitive symptom burden.",
+      "evidence_tier": "review",
+      "relevance": 6,
+      "note": "Independently checkable against this repo's own cached record (data/experiment_006_june2026_results.json), which stored the real PubMed title and journal from a prior run with network access -- an abstract-only record (500 characters, no full text), so this report cannot independently confirm the specific kynurenine-pathway claims attributed to it beyond the title and general scope already on file."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "CHDI-00340246 (CHDI Foundation KMO inhibitor, EC50 < 10 nM) reduces striatal QUIN by >80% and improves rotarod performance in R6/2 mice (named in h038's tracker rationale)",
+      "authors": "CHDI Foundation preclinical program, per tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The field's most rigorous HD-specific KMO target validation: a purpose-built tool compound with quantified striatal QUIN reduction and a behavioral (rotarod) readout in a standard HD mouse model.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "This sandbox has no PubMed access this run (same constraint documented in every experiment since #104), so the specific >80% QUIN reduction and rotarod figures are carried forward from h038's tracker entry rather than independently re-confirmed against the primary CHDI dataset this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Ro61-8048 (KMO inhibitor) shows similar QUIN suppression in kynurenine-loaded animal models (named in h038's tracker rationale)",
+      "authors": "named in tracker rationale, no PMID re-verified this run",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A second, independently developed KMO inhibitor with reported QUIN suppression, providing a cross-compound replication signal for KMO as a druggable node rather than resting on CHDI-00340246 alone.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run for the same PubMed-access reason as above."
+    },
+    {
+      "pmid": "Beal 1986 / Schwarcz 1992, per tracker rationale",
+      "title": "Post-mortem HD striatum shows quinolinic acid (QUIN) elevated 5-10x versus controls",
+      "authors": "named in tracker rationale as foundational human-tissue biochemistry",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "One of the longest-standing, most-replicated neurochemical abnormalities in HD: direct human post-mortem striatal tissue measurement, not a model-system inference -- the strongest single piece of evidence that QUIN/KYNA imbalance is a real feature of human HD pathology, not just a mouse phenotype.",
+      "evidence_tier": "human-tissue",
+      "relevance": 9,
+      "note": "This is human tissue biochemistry, not a therapeutic trial -- it establishes that the target pathway is genuinely dysregulated in human HD brain, but says nothing about whether pharmacologically correcting it changes clinical outcomes. Carried forward from tracker rationale; the original 1986/1992 primary sources were not re-verified this run (no PubMed access)."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Epacadostat (INCB024360) and BMS-986205 -- IDO1 inhibitors with oncology Phase 2/3 human PK and safety data",
+      "authors": "named in tracker rationale as oncology-stage repurposing candidates",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Real clinical-stage drugs with real human pharmacokinetic and safety data -- but that data comes entirely from oncology trials (largely PD-1 combination studies that mostly failed to show synergy), not from any HD or CNS-disease population.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 5,
+      "note": "Human clinical data exists for these molecules, which is a genuine feasibility asset (known human safety profile), but zero of it is HD-specific or even CNS-disease-specific -- treated as a distinct, lower-weighted evidence tier from an HD-specific clinical trial for that reason."
+    }
+  ],
+  "evidence_score": 62,
+  "feasibility_score": 46,
+  "novelty_score": 30,
+  "composite_score": 48.4,
+  "final_score": 48.4
+}

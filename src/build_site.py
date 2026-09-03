@@ -1191,6 +1191,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 53.0/100. Low-intensity focused ultrasound (LIFU) pallidal neuromodulation is the tracker's only device-based, non-drug hypothesis among 177 — an FDA-cleared platform already recruiting for HD (NCT07513844), but still parameter-optimization only, with no HD-specific efficacy data yet.",
         },
         {
+            "id": "EXP-144",
+            "date_display": "Sep 3, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_144_kynurenine_pathway_h038_report.md",
+            "page": "",
+            "override_title": "The kynurenine pathway's first dedicated score: KMO and IDO1 in HD",
+            "fallback_title": "The kynurenine pathway's first dedicated score: KMO and IDO1 in HD",
+            "fallback_headline": "Score: 48.4/100. Kynurenine pathway modulation combines a validated CHDI tool compound, replicating human post-mortem tissue biochemistry, and oncology-stage IDO1 inhibitors with real human safety data — but zero of it is HD-specific clinical evidence, its first dedicated review after only appearing as a comparator in Experiment #115.",
+        },
+        {
             "id": "EXP-023",
             "date_display": "Aug 19, 2026",
             "model": "rule-based scoring",
