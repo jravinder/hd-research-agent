@@ -8439,3 +8439,47 @@ Only one hypothesis now remains genuinely uncovered by any experiment script or 
 - Experiments reachable from the site: **107** (was 106 — EXP-143 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #224 — 2026-09-03
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Ran Experiment #144 for the first time (h038, kynurenine pathway KMO/IDO1) and wired it into the site
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly at its existing head SHA (`git fetch` + `git checkout -B`).
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits; `git merge origin/main` reported "Already up to date" — the branch already contained `origin/main`'s tip (`a7046a3`). Same non-linear-history situation documented since Run #216: a plain `git rebase origin/main` tries to replay ~165 historical commits and hits an `index.html` conflict partway through (confirmed again this run before aborting it), because the branch has previously synced with main via merge commits rather than a clean linear rebase — `git merge origin/main` (or, as this run, discovering it's already an ancestor) is the correct operation here.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-02T12:28:57`) was ~18h old — over the 6h threshold. Ran `python3 data_fetcher.py`; confirmed via the tool's own error output (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))`) that the outbound network block documented in every prior run since ~#199 is still fully in effect on PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets. The script handled this gracefully (kept cached data, added `stale_sources` markers) but the resulting no-op diff (`last_updated`/`stale_sources` reorder only) was discarded with `git checkout -- data/data.json`, matching the established pattern.
+
+### Signal found: h038 has rich tracker documentation but only thin, comparator-only experiment coverage
+Run #223 left the tracker with zero hypotheses lacking any experiment coverage at all (h030 closed, h019 reclassified). Re-ran the h-number audit method from Runs #222-#223 with a different question: which well-documented hypotheses have never received their own dedicated single-hypothesis experiment? Cross-referencing tracker rationale richness (evidence_for/evidence_against population, tracker score) against report coverage found h038 (Kynurenine pathway modulators — KMO/IDO1 inhibitors, tracker score 71) stood out: its only appearance across 143 prior reports is a three-bullet "comparator strategy" inside Experiment #115 (DTB-acid multi-target inhibitor), scored 46.0/100 there under that experiment's own 3-strategy weighting (0.45/0.30/0.25) as a quick reference point, not a full literature review with its own honest-limitations section the way h030 (Experiment #143) and h073 (Experiment #142) received.
+
+### What was done
+- Wrote `src/run_experiment_144_kynurenine_pathway_h038.py` following the rule-based deterministic pattern used since Experiment #104 (no Ollama/PubMed dependency), modeled directly on Experiment #143's single-hypothesis format, using the tracker's standard 0.40/0.35/0.25 weighting (distinct from Experiment #115's 0.45/0.30/0.25 comparator weighting, noted explicitly in the new report so the two scores aren't read as directly comparable)
+- Reused the rich rationale content already present in the old, broken `run_experiment_12_kynurenine_pathway.py` (a PubMed+Ollama script with no documented fallback, hence no report ever produced) and h038's tracker entry as the factual basis, rather than inventing new claims
+- **Honesty constraint applied deliberately**: found that PMID 42162688 (cited in h038's tracker rationale) is independently checkable against this repo's own cached data — `data/experiment_006_june2026_results.json` has a real, previously-fetched abstract-only record (title: "Beyond motor symptoms: efficacy of pharmacotherapies on motor, functional, and cognitive domains in Huntington's disease - a systematic review", journal: European Journal of Pharmacology) from a prior run with network access. Used that real cached title rather than either fabricating detail or citing it as fully unverified. All other citations (CHDI-00340246/Ro61-8048 preclinical figures, Beal/Schwarcz post-mortem tissue data, epacadostat/BMS-986205 trial history) are carried forward from tracker rationale and flagged as not independently re-verified this run (no PubMed access) — called out in Background, per-source notes, and Honest limitations
+- Scored h038 at Evidence 62 / Feasibility 46 / Novelty 30 → composite 48.4/100, calibrated explicitly against Experiment #115's existing KMO-comparator score (46.0/100 under different weights) with a dedicated "Comparison to Experiment #115" section explaining the evidence/feasibility/novelty deltas
+- Ran the script: `cd src && python3 run_experiment_144_kynurenine_pathway_h038.py` — produced `data/experiment_144_kynurenine_pathway_h038_report.md` and `_results.json` on the first try, no LLM/network dependency to fail
+- Added an `EXP-144` card to `src/build_site.py`'s `experiments` list, appended after `EXP-143` following the established title/headline pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed `EXP-144` renders in the output (1 match)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file specifically
+- Committed the change, re-fetched `origin/main` (still up to date, no new commits), and pushed
+- Updated PR #192's title/body and posted a summary comment to issue #29
+
+### Honest note for a future run
+Zero hypotheses now have no experiment coverage at all, and h038 was the strongest remaining "thin coverage" candidate (rich tracker rationale, comparator-only prior treatment). A future run could apply the same audit lens — cross-reference tracker rationale richness against whether a hypothesis has ever been a standalone experiment subject vs. only a comparator inside a multi-strategy experiment (e.g. #115, #131, #141) — to find the next candidate. Separately, the 26 scripts-without-reports flagged in Runs #220-#223 (`run_experiment_12` through `run_experiment_88`, minus the ones already converted: #12 partially informed this run's #144 but the original script itself remains unconverted and unreachable from the site) remain blocked on live PubMed or Ollama access with no documented no-network fallback path. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) is still fully in effect, confirmed again this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h038 already had comparator-level coverage before this run, so this run improved coverage depth, not the gap count)
+- Experiments with real output: **104** tracked report files verified on disk (was 103 — Experiment #144 added)
+- Experiments reachable from the site: **108** (was 107 — EXP-144 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
