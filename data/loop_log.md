@@ -8483,3 +8483,43 @@ Zero hypotheses now have no experiment coverage at all, and h038 was the stronge
 - Experiments reachable from the site: **108** (was 107 — EXP-144 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #225 — 2026-09-03
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Ran Experiment #74 for the first time (h135, TAK1/MAP3K7 upstream kinase inhibition) and wired it into the site
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly at its existing head SHA (`git fetch` + `git checkout -B`).
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since the last run; `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contained `origin/main`'s tip (`a7046a3`) — same non-linear-history situation documented since Run #216 (a plain `git rebase origin/main` would try to replay ~175 historical commits and hit an `index.html` conflict partway through). No rebase or merge was needed for this run's starting state.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-02T12:28:57`) was ~24h old — over the 6h threshold. Ran `python3 data_fetcher.py`; confirmed via the tool's own error output (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))`) that the outbound network block documented in every prior run since ~#199 is still fully in effect on PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets. The script handled this gracefully (kept cached data, added `stale_sources` markers) but the resulting no-op diff (`last_updated`/`stale_sources` reorder only) was discarded with `git checkout -- data/data.json`, matching the established pattern.
+
+### Signal found: h135 has a rich pre-existing DRUG_CONTEXT block but only comparator-level experiment coverage
+Run #224's honest note suggested applying its "thin coverage" audit lens again: cross-reference tracker rationale richness against whether a hypothesis has ever been a standalone experiment subject vs. only a comparator inside a multi-strategy experiment. Separately, re-checked the "26 scripts-without-reports" backlog flagged in Runs #220–#224 for scripts broken by an import error distinct from the already-fixed `call_llm` pattern. Found `src/run_experiment_74_tak1_map3k7_nfkb_jnk.py` imports `from llm import query_llm`, a function that does not exist in `src/llm.py` — the same broken-import failure class as the `call_llm` backlog (Experiments #23–#56), just a different missing function name, and one this run's earlier `grep` for the literal `call_llm` string had missed. h135 (TAK1/MAP3K7 inhibition, tracker score 65) had never received a standalone experiment: its only appearances across 144 prior reports were a scored comparator strategy inside Experiment #124 (48.9/100) and two brief cross-reference table rows in Experiments #102 and #106.
+
+### What was done
+- Rewrote `src/run_experiment_74_tak1_map3k7_nfkb_jnk.py` to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing the script's own pre-existing `DRUG_CONTEXT` block (Takinib/Lam 2019, 5Z-7-oxozeaenol/Jiang 2016, HS-276 PROTAC, AZ Compound 11) and h135's tracker rationale (Bhatt 2013 and Tang 2015's TRAF6-TAB2-TAK1 complex findings, GSE64810 HD caudate transcriptomics)
+- Reproduced Experiment #124's own already-computed comparator score components for h135 exactly (Evidence 44 | Feasibility 55 | Novelty 48 -> composite 48.9) under the same 0.40/0.35/0.25 weighting, rather than inventing a fourth conflicting number, and explained this explicitly in the new report's Scoring section
+- Ran the script: `cd src && python3 run_experiment_74_tak1_map3k7_nfkb_jnk.py` — produced `data/experiment_074_tak1_map3k7_nfkb_jnk_report.md` and `_results.json` on the first try, no LLM/network dependency to fail
+- Added an `EXP-074` card to `src/build_site.py`'s `experiments` list, placed after `EXP-144` following the established title/headline pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed `EXP-074` renders in the output (1 match)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file specifically
+- Committed the change, re-fetched `origin/main` (still up to date, no new commits, no rebase needed), and pushed
+- Updated PR #192's title/body and posted a summary comment to issue #29
+
+### Honest note for a future run
+The `call_llm`-broken-import backlog (Experiments #23–#56) is fully converted, but at least one other broken-import variant remains: `query_llm` (this run's #74 fix). A future run should grep specifically for `from llm import` across all `run_experiment_*.py` scripts and diff the imported names against `src/llm.py`'s actual exports (`ask`/`ask_json`/`ask_vision`/`ask_with_tools`) to find any remaining broken scripts systematically, rather than relying on the `call_llm`-specific grep used in Runs #165–#199. The 26 scripts-without-reports flagged in Runs #220–#224 (`run_experiment_12` through `run_experiment_88`, minus already-converted ones) likely contain more of these — #74 was the lowest-numbered one checked this run, and its siblings #75–#88 were not yet individually inspected. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) is still fully in effect, confirmed again this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h135 already had comparator-level coverage before this run, so this run improved coverage depth, not the gap count)
+- Experiments with real output: **105** tracked report files verified on disk (was 104 — Experiment #74 added)
+- Experiments reachable from the site: **109** (was 108 — EXP-074 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
