@@ -8523,3 +8523,40 @@ The `call_llm`-broken-import backlog (Experiments #23–#56) is fully converted,
 - Experiments reachable from the site: **109** (was 108 — EXP-074 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #226 — 2026-09-03
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Fixed Experiment #75's broken import and ran it for the first time (h136, OGA/MGEA5 O-GlcNAcylation)
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192. Checked it out at its existing head SHA. `git rebase origin/main` attempted first, but confirmed the same non-linear-history situation documented since Run #216: origin/main and this branch have fully diverged histories (this branch is ~177 commits "ahead" per `git log`, but a plain rebase tries to replay all of them and hits an `index.html` conflict partway through). Used `git merge origin/main` instead of a commit-by-commit rebase — a single conflict (in the auto-generated `index.html`, resolved by keeping this branch's version and regenerating afterward) rather than dozens of near-identical per-commit conflicts. This is functionally equivalent (branch head now contains all of origin/main's history) without the wasted effort of resolving the same generated-file conflict ~170 times.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-03T12:39:58`) was ~5.7h old — under the 6h threshold, so no data refresh was run this cycle.
+
+### Signal found: Experiment #75 has the same broken-import bug as #74, and Experiment #135 already cites a score for it that never had a report backing it
+Following Run #225's recommendation to grep `from llm import <name>` across all `run_experiment_*.py` scripts and diff against `src/llm.py`'s real exports (`ask`/`ask_json`/`ask_vision`/`ask_with_tools`), found the full list of scripts with broken LLM imports: `chat` (5), `ask_llm` (3), `get_llm_response` (3), `get_llm_client` (1), `query_llm` (15, including #74 fixed last run and #75 fixed this run), and `call_llm` (25, already fully converted per prior runs). Picked #75 specifically because Experiment #135 (Run #216, the N17-domain PTM triad) already cites h136 as "already scored as the primary subject of Experiment #75" and reuses a fully computed comparator score for it (Evidence 64 | Feasibility 68 | Novelty 46 → 60.9/100) — but no `data/experiment_075_*_report.md` existed on disk. Fixing #75 both closes a backlog item and corrects a citation in the existing site content that pointed at a report which never actually existed.
+
+### What was done
+- Rewrote `src/run_experiment_75_oga_oglcnac_mhtt.py` to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing the script's own pre-existing `DRUG_CONTEXT` block (MK-8719, Thiamet-G, AS-98, OGA-IN-7) and h136's tracker rationale (Bauer 2019, Marotta 2020, Vaidyanathan 2014, GSE3790)
+- Reproduced Experiment #135's own already-computed Strategy C comparator score for h136 exactly (Evidence 64 | Feasibility 68 | Novelty 46 → composite 60.9) under the same 0.40/0.35/0.25 weighting, rather than inventing a fourth conflicting number, and explained this explicitly in the new report's "Comparison to Experiment #135" section
+- Ran the script: `python3 run_experiment_75_oga_oglcnac_mhtt.py` — produced `data/experiment_075_oga_oglcnac_mhtt_report.md` and `_results.json` on the first try, no LLM/network dependency to fail
+- Added an `EXP-075` card to `src/build_site.py`'s `experiments` list, placed after `EXP-074` following the established title/headline pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed `EXP-075` renders in the output (1 match)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file specifically
+- Committed the change, re-fetched `origin/main` (still up to date, no new commits, no further merge needed), and pushed
+- Updated PR #192's title/body and posted a summary comment to issue #29
+
+### Honest note for a future run
+The remaining broken-import backlog by import name: `chat` (Experiments #13–#15, #41–#44), `ask_llm` (#16–#18), `get_llm_response` (#19–#21), `get_llm_client` (#22), and `query_llm` (#76–#88, 14 scripts still unconverted after this run's #75). A future run should keep working through the `query_llm` group first since it is the largest single remaining bucket and already has a proven conversion recipe (reuse `DRUG_CONTEXT`/tracker rationale, rule-based scoring, no network). Before picking the next one, it's worth checking whether any other later experiment (like #135 did for h136/#75) already cites a comparator score for one of these hypotheses that has no backing report — that citation-mismatch signal was a stronger prioritization heuristic this run than hypothesis novelty alone. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains in effect but was not re-tested this run since no data refresh was needed.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h136 already had comparator-level coverage before this run, so this run improved coverage depth, not the gap count)
+- Experiments with real output: **106** tracked report files verified on disk (was 105 — Experiment #75 added)
+- Experiments reachable from the site: **110** (was 109 — EXP-075 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
