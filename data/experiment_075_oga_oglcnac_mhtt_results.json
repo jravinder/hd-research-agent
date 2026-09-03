@@ -1,0 +1,70 @@
+{
+  "experiment": 75,
+  "experiment_id": "exp_075",
+  "hypothesis_id": "h136",
+  "drug_class": "OGA (O-GlcNAcase / MGEA5) inhibitors -- MK-8719 (Merck/Alectos), Thiamet-G, AS-98, OGA-IN-7",
+  "target": "OGA / MGEA5 -- the enzyme that hydrolyzes O-GlcNAc from mHTT N-terminal Thr3/Ser13/Ser16, competing directly with the pathological phosphorylation at the same residues",
+  "date": "2026-09-03T18:25:20.964703+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bauer et al. 2019, Biochemistry: mHTT Thr3/Ser13/Ser16 O-GlcNAcylation competes with phosphorylation, reduces in vitro aggregation rate 2.3x",
+      "authors": "named in h136 tracker rationale",
+      "year": 2019,
+      "journal": "Biochemistry (per tracker rationale, not re-verified this run)",
+      "key_finding": "Direct in vitro biochemical evidence that O-GlcNAc marks on the same three residues CK2 phosphorylates (Thr3/Ser13/Ser16) reduce mHTT aggregation propensity -- the core mechanistic premise of this hypothesis.",
+      "evidence_tier": "chemistry",
+      "relevance": 8,
+      "note": "Carried forward from h136's tracker rationale; no PubMed access this run to independently re-confirm the 2.3x figure."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Marotta et al. 2020, J Biol Chem: OGA knockdown in STHdh Q111 cells increased mHTT-GlcNAc 3.4-fold, reduced inclusions 44%, rescued mitochondrial membrane potential",
+      "authors": "named in h136 tracker rationale",
+      "year": 2020,
+      "journal": "Journal of Biological Chemistry (per tracker rationale, not re-verified this run)",
+      "key_finding": "A cell-model pharmacologically relevant readout in an HD-specific striatal cell line (STHdh Q111) -- inclusion body reduction and mitochondrial rescue, not just a biochemical PTM shift.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; STHdh Q111 is a cell line, not a whole-animal model, so classified here at the animal/cell-model tier used elsewhere in this tracker for knockdown/overexpression cell studies."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Vaidyanathan et al. 2014, Hum Mol Genet: OGT overexpression rescued mHTT-driven photoreceptor neurodegeneration in a Drosophila HD model",
+      "authors": "named in h136 tracker rationale",
+      "year": 2014,
+      "journal": "Human Molecular Genetics (per tracker rationale, not re-verified this run)",
+      "key_finding": "An orthogonal in vivo genetic model (Drosophila) showing that raising O-GlcNAcylation genetically rescues an mHTT-driven degeneration phenotype -- a second species and a second experimental approach (genetic overexpression rather than pharmacological OGA inhibition) supporting the same directionality.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale; genetic overexpression (OGT up), not pharmacological OGA inhibition, so treated as directionally supportive rather than a direct drug proof-of-concept."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "GSE3790 (Bhattacharyya et al. 2009): MGEA5 (OGA) mRNA 1.6x upregulated in HD caudate",
+      "authors": "named in h136 tracker rationale",
+      "year": 2009,
+      "journal": "GEO dataset GSE3790 (per tracker rationale, not re-verified this run)",
+      "key_finding": "Human post-mortem transcriptomic evidence that OGA itself is upregulated in HD striatum, giving a disease-relevant rationale for why net mHTT O-GlcNAcylation would be depleted in human HD tissue, not just in cell/animal models.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "Transcriptomic (mRNA) evidence, not direct protein-level O-GlcNAc measurement in human HD tissue -- a real human-tissue data point but one step removed from directly showing depleted mHTT-GlcNAc in human brain."
+    },
+    {
+      "pmid": "NCT04014816, per h136 tracker rationale",
+      "title": "MK-8719 Phase 2 PSP/CBD trial: brain OGA inhibition >85% at 10 mg/kg in NHP, oral bioavailability 62%, brain Kp,uu ~0.7, no safety signal at 6-month NHP toxicology",
+      "authors": "Merck / Alectos Therapeutics",
+      "year": null,
+      "journal": "ClinicalTrials.gov NCT04014816, per tracker rationale, not re-verified this run",
+      "key_finding": "A clinical-stage, brain-penetrant, orally bioavailable OGA inhibitor already dosed in an active human trial with a clean 6-month NHP safety record -- the single strongest feasibility asset of any hypothesis in the N17-PTM family, even though the indication is PSP/CBD, not HD.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 9,
+      "note": "Real human clinical-stage data, but zero of it is HD-specific -- treated at the same cross-indication-clinical tier used for epacadostat/BMS-986205 in Experiment #144."
+    }
+  ],
+  "evidence_score": 64,
+  "feasibility_score": 68,
+  "novelty_score": 46,
+  "composite_score": 60.9,
+  "final_score": 60.9
+}

@@ -1211,6 +1211,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 48.9/100. TAK1/MAP3K7 is the tracker's broadest single-node inflammatory kinase target — uniquely blocking NF-kB alongside JNK and p38 — but every candidate compound remains entirely preclinical, with the RIPK1-survival trade-off leaving full inhibition's safety window uncharacterized.",
         },
         {
+            "id": "EXP-075",
+            "date_display": "Sep 3, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_075_oga_oglcnac_mhtt_report.md",
+            "page": "",
+            "override_title": "OGA inhibition: restoring the sugar mark that competes with mHTT's toxic phosphorylation",
+            "fallback_title": "OGA inhibition: restoring the sugar mark that competes with mHTT's toxic phosphorylation",
+            "fallback_headline": "Score: 60.9/100. A brain-penetrant OGA inhibitor (MK-8719) is already in an active Phase 2 trial, but it competes for the exact same N17 residues the tracker's CK2-phosphorylation strategy targets — this is h136's first dedicated report after Experiment #135 had already scored it as a comparator.",
+        },
+        {
             "id": "EXP-023",
             "date_display": "Aug 19, 2026",
             "model": "rule-based scoring",
