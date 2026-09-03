@@ -1,0 +1,48 @@
+{
+  "experiment": 143,
+  "experiment_id": "exp_143",
+  "hypothesis_id": "h030",
+  "drug_class": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation -- non-invasive transcranial device, not a drug",
+  "target": "Globus pallidus (GPi) / basal ganglia motor circuit -- non-invasive transcranial acoustic neuromodulation of the HD chorea circuit",
+  "date": "2026-09-03T00:25:40.578107+00:00",
+  "papers": [
+    {
+      "pmid": "NCT07513844",
+      "title": "Optimizing Parameters of Low-Intensity Focused Ultrasound for Pallidal Modulation",
+      "authors": "ClinicalTrials.gov registration",
+      "year": 2026,
+      "journal": "public trial registry (independently checkable without PubMed access)",
+      "key_finding": "First LIFU trial specifically targeting the pallidum in HD, currently recruiting. Explicitly a parameter-optimization study, not a controlled efficacy trial -- it establishes dosing/targeting feasibility, not therapeutic benefit.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "The only source in this report independently verifiable without PubMed access -- it is a public trial registry entry, not a journal article requiring PubMed lookup. Its relevance is capped at 6/10 because a parameter-optimization trial provides feasibility signal, not efficacy evidence."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "GPi inhibition via DBS reduces HD chorea (named in h030's tracker rationale as published case series)",
+      "authors": "unnamed case series, per tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Deep brain stimulation targeting GPi has been reported to reduce chorea in HD case series, establishing that circuit-level pallidal inhibition is a mechanistically valid intervention point -- LIFU is proposed as the non-invasive analog of the same target.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "This sandbox has no PubMed access this run (same constraint documented in every experiment since #104), so this citation is carried forward from the tracker's own rationale rather than independently re-confirmed against a specific case series. DBS-for-HD-chorea is a well-established clinical practice pattern in this field, but this report does not claim to have re-checked a specific primary source this run."
+    },
+    {
+      "pmid": "no PMID -- cross-indication device evidence",
+      "title": "LIFU neuromodulation validated in essential tremor (FDA-cleared) and functional neurological disorders",
+      "authors": "named in tracker rationale as an established cross-indication precedent",
+      "year": null,
+      "journal": "regulatory precedent (FDA clearance), not a single publication",
+      "key_finding": "Transcranial LIFU neuromodulation is a mature, FDA-cleared technique for essential tremor and has published use in functional neurological disorders -- the device modality itself is de-risked, independent of whether it works for HD specifically.",
+      "evidence_tier": "device-precedent",
+      "relevance": 6,
+      "note": "This is evidence for the safety and technical maturity of the LIFU modality in general, not for its efficacy in HD. Treated as a distinct, lower-weighted evidence tier from clinical HD-specific data because it transfers modality risk but not disease-specific efficacy."
+    }
+  ],
+  "evidence_score": 42,
+  "feasibility_score": 52,
+  "novelty_score": 72,
+  "composite_score": 53.0,
+  "final_score": 53.0
+}

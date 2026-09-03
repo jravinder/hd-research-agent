@@ -8398,3 +8398,44 @@ Two hypotheses remain genuinely uncovered by any experiment script or report: **
 - Experiments reachable from the site: **106** (was 105 — EXP-142 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #223 — 2026-09-03
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Ran Experiment #143 for the first time (h030, LIFU pallidal neuromodulation) and wired it into the site
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 — checked it out directly at its existing head SHA (`git fetch` + `git checkout -B`).
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits; `git rev-list --count HEAD..origin/main` returned 0 and `git merge-base origin/main HEAD` equaled `origin/main`'s own tip, confirming the branch already contained `origin/main`'s latest commit — same non-linear-history situation documented since Run #216 (a plain `git rebase origin/main` tries to replay ~164 historical commits and hits an `index.html` conflict partway through; aborted it since no rebase was actually needed for this run's starting state).
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-02T12:28:57`) was ~12h old — over the 6h threshold. Ran `python3 data_fetcher.py`; confirmed via the tool's own error output (`ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden'))` on all four sources: PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) that the outbound network block documented in every prior run is still fully in effect. The script handled this gracefully (kept cached data, added `stale_sources` markers) but the resulting no-op diff (`last_updated`/`stale_sources` reorder only, no real new data) was discarded with `git checkout -- data/data.json` rather than committed, matching the pattern from Runs #199-#222.
+
+### Signal found: h030 is the genuine remaining gap, h019 was a tagging artifact not a real one
+Run #222's honest note named h019 and h030 as the tracker's only two hypotheses with zero coverage under their own h-number. Checked h019 (Rifaximin / gut-brain axis) first: `data/experiment_009_gut_brain_axis_report.md` (June 2026) already scores rifaximin, sodium butyrate, and gut-to-brain mHTT propagation in real detail — it simply predates the tracker's h-number tagging convention, so the ID-matching audit in Run #222 missed it. h019 is not a genuine gap. Checked h030 (LIFU pallidal neuromodulation) next: a text search for "LIFU", "focused ultrasound", "pallidal", "globus pallidus", and "neuromodulation" across all 142 prior experiment reports returned zero matches — this is a real, unaddressed gap, and h030 is also structurally distinct from every other tracked hypothesis (the tracker's own text calls it "the first non-pharmacological hypothesis" among 177 — device-based rather than a drug, gene therapy, or cell therapy).
+
+### What was done
+- Wrote `src/run_experiment_143_lifu_pallidal_neuromodulation.py` following the rule-based deterministic pattern used since Experiment #104 (no Ollama/PubMed dependency), modeled on Experiment #142's single-hypothesis format
+- Searched `data/papers_full.json` (22 papers) for ultrasound/pallidal/neuromodulation terms directly — zero matches, reported honestly in the new report's "Local corpus check" and "Honest limitations" sections rather than implying a fresh literature search that didn't happen
+- Scored h030 at Evidence 42 / Feasibility 52 / Novelty 72 → composite 53.0/100, calibrated against Experiment #131's and #142's already-scored comparators (h067: 40.5, h072: 54.7, h073: 45.5) since h030 has no same-modality sibling in the tracker to compare against directly — evidence held back by NCT07513844 being parameter-optimization-only with no HD efficacy data yet and two tracker-carried citations (a DBS-chorea case series, cross-indication LIFU precedents) not independently re-verified this run; feasibility boosted by the underlying device already being FDA-cleared for essential tremor; novelty scored highest of any hypothesis in the tracker so far, reflecting the modality gap it fills rather than a mechanistic one
+- Ran the script: `cd src && python3 run_experiment_143_lifu_pallidal_neuromodulation.py` — produced `data/experiment_143_lifu_pallidal_neuromodulation_report.md` and `_results.json` on the first try, no LLM/network dependency to fail
+- Added an `EXP-143` card to `src/build_site.py`'s `experiments` list, appended after `EXP-142` following the established title/headline pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed `EXP-143` renders in the output
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+
+### Honest note for a future run
+Only one hypothesis now remains genuinely uncovered by any experiment script or report: **h019** was reclassified this run from "uncovered" to "covered but untagged" (Experiment #9 already addresses it in substance) — a future run could add explicit `h019` tagging to Experiment #9's report text, or write a fresh h019-tagged experiment applying the tracker's current evidence/feasibility/novelty rubric the way this run did for h030, following the h009/h146 dedup precedent for reconciling untagged legacy coverage. Separately, the ~27 scripts-without-reports flagged in Runs #220-#222 remain blocked on live PubMed or Ollama access with no documented no-network fallback path. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) is still fully in effect, confirmed again this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0 genuine gaps** (h030 closed this run; h019 reclassified as covered-but-untagged rather than genuinely uncovered) — was 2 (h019, h030) at the start of this run
+- Experiments with real output: **103** tracked report files verified on disk (was 102 — Experiment #143 added)
+- Experiments reachable from the site: **107** (was 106 — EXP-143 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

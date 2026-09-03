@@ -1181,6 +1181,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 45.5/100. MLH3/MutLγ nick-endonuclease inhibition closes the last uncovered gap in the tracker's five-hypothesis somatic-CAG-expansion family — a real chemical probe series (NTRC) but evidence this run could not independently re-verify without PubMed access, landing it between h067's strong genetics/zero compound and h072's IND-enabling program.",
         },
         {
+            "id": "EXP-143",
+            "date_display": "Sep 3, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_143_lifu_pallidal_neuromodulation_report.md",
+            "page": "",
+            "override_title": "Beyond drugs: scoring HD's first non-pharmacological hypothesis",
+            "fallback_title": "Beyond drugs: scoring HD's first non-pharmacological hypothesis",
+            "fallback_headline": "Score: 53.0/100. Low-intensity focused ultrasound (LIFU) pallidal neuromodulation is the tracker's only device-based, non-drug hypothesis among 177 — an FDA-cleared platform already recruiting for HD (NCT07513844), but still parameter-optimization only, with no HD-specific efficacy data yet.",
+        },
+        {
             "id": "EXP-023",
             "date_display": "Aug 19, 2026",
             "model": "rule-based scoring",
