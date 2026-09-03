@@ -1201,6 +1201,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 48.4/100. Kynurenine pathway modulation combines a validated CHDI tool compound, replicating human post-mortem tissue biochemistry, and oncology-stage IDO1 inhibitors with real human safety data — but zero of it is HD-specific clinical evidence, its first dedicated review after only appearing as a comparator in Experiment #115.",
         },
         {
+            "id": "EXP-074",
+            "date_display": "Sep 3, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_074_tak1_map3k7_nfkb_jnk_report.md",
+            "page": "",
+            "override_title": "TAK1 inhibition: cutting NF-kB, JNK, and p38 with one agent",
+            "fallback_title": "TAK1 inhibition: cutting NF-kB, JNK, and p38 with one agent",
+            "fallback_headline": "Score: 48.9/100. TAK1/MAP3K7 is the tracker's broadest single-node inflammatory kinase target — uniquely blocking NF-kB alongside JNK and p38 — but every candidate compound remains entirely preclinical, with the RIPK1-survival trade-off leaving full inhibition's safety window uncharacterized.",
+        },
+        {
             "id": "EXP-023",
             "date_display": "Aug 19, 2026",
             "model": "rule-based scoring",
