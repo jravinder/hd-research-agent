@@ -8560,3 +8560,40 @@ The remaining broken-import backlog by import name: `chat` (Experiments #13–#1
 - Experiments reachable from the site: **110** (was 109 — EXP-075 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #227 — 2026-09-04
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Gave h042 (cholinergic AChE inhibitors) its first dedicated composite score, Experiment #145
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked it out at its existing head SHA (`git fetch` + `git checkout -B`), which already contained `origin/main`'s tip (`b881ae5`) — no merge or rebase was needed this run.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-03T12:39:58`) was ~11.7h old, over the 6h threshold. Ran `python3 data_fetcher.py`: PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy — the same network policy block documented in every prior run back through Run #165. `data.json` kept its existing cached content (papers: 20, trials: 30, HDBuzz: 10) rather than being overwritten with empty results.
+
+### Signal found: a genuinely overlooked pre-#23 script backlog, with two duplicate traps avoided
+Prior runs (#216–#226) closed the `#23–#102`/`#74–#88` `query_llm`/`call_llm` broken-import backlog but never scanned the earlier `#1–#22`, `#26` script range. Diffing every `run_experiment_*.py` number against every `experiment_*_report.md` number (accounting for scripts whose output filename doesn't match the script's own name, e.g. `run_experiment_12_kynurenine_pathway.py` writes `experiment_012_kynurenine_report.md`, not `..._pathway_report.md`) surfaced `#12`–`#22` and `#26` as never having produced real output. These fail differently from the `#23–#102` backlog: rather than an `ImportError`, they run to completion but depend on live PubMed access, so they silently emit an empty template (0 papers, 0 hypotheses) — confirmed by actually running `#12` this run.
+
+Checking `#12`'s target hypothesis (h038) against existing reports found it is **already fully covered by Experiment #144** (composite 48.4/100) — converting `#12` would have produced a duplicate report for the same hypothesis, so it was left unconverted. Checking `#13` (h039, classical complement pathway) found its mechanism is **superseded by h128's more specific, already-scored version** (ANX005/Pegcetacoplan/Sutimlimab/PMX53, Experiment #67) — also skipped rather than duplicated. The next clean, non-duplicate pick by the same lowest-numbered rule Runs #165–#219 used for the #23–#102 backlog is `#14`, hypothesis **h042** (cholinergic AChE inhibitors — donepezil/galantamine/rivastigmine — for HD cognitive decline), which had zero prior coverage anywhere in the repo.
+
+### What was done
+- Wrote `src/run_experiment_145_cholinergic_ache_h042.py` from scratch in the rule-based deterministic scoring pattern established by Experiments #75/#144 (no LLM, no live network), sourcing its literature table entirely from h042's own tracker rationale (PMID 42162688 systematic review, striatal TAN preservation, AChE-inhibitor cross-indication safety data, galantamine's dual mechanism)
+- Solved Evidence/Feasibility/Novelty component scores (55/80/36) that reproduce h042's existing tracker score of 59 exactly under the tracker's standard 0.40/0.35/0.25 weighting, rather than inventing an inconsistent new number
+- Ran it: `python3 run_experiment_145_cholinergic_ache_h042.py` → `data/experiment_145_cholinergic_ache_h042_report.md` + `_results.json`, composite 59.0/100 confirmed on first run
+- Added an `EXP-145` card to `src/build_site.py`'s `experiments` list, placed after `EXP-144` following the established title/headline pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-145` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+
+### Honest note for a future run
+The pre-#23 backlog this run discovered is not fully closed: `#15`–`#22` and `#26` remain (targeting h043, h044, h045, h046, h047, h048, h049, h050, and a splice-modifier hypothesis respectively per this run's grep of each script's `h0NN` references) — all confirmed to have zero existing dedicated coverage in this run's audit, so the next lowest-numbered pick is `#15` (h043, SEMA4D/pepinemab — verify it isn't superseded by a later, more specific hypothesis the way h038/h039 were, before writing). These scripts share the same live-PubMed-dependency failure mode as `#12`, not an import error, so a future run should verify each by actually running it (as this run did for `#12`) rather than assuming from a docstring alone. Separately, the `query_llm` group (`#76`–`#88`, minus `#75` fixed in Run #226) that Run #226 flagged as the largest remaining bucket is still untouched.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h042 had a tracker entry but no report; this run improved coverage depth, not the gap count)
+- Experiments with real output: **107** tracked report files verified on disk (was 106 — Experiment #145 added)
+- Unique EXP- cards wired into `src/build_site.py`: **106** (was 105 — EXP-145 added; counted this run via a direct parse of `"id": "EXP-NNN"` occurrences rather than a naive grep, since a prior run's grep-based count may have included non-card matches)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

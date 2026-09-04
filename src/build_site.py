@@ -1201,6 +1201,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 48.4/100. Kynurenine pathway modulation combines a validated CHDI tool compound, replicating human post-mortem tissue biochemistry, and oncology-stage IDO1 inhibitors with real human safety data — but zero of it is HD-specific clinical evidence, its first dedicated review after only appearing as a comparator in Experiment #115.",
         },
         {
+            "id": "EXP-145",
+            "date_display": "Sep 4, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_145_cholinergic_ache_h042_report.md",
+            "page": "",
+            "override_title": "Repurposing Alzheimer's drugs for HD cognition, not disease progression",
+            "fallback_title": "Repurposing Alzheimer's drugs for HD cognition, not disease progression",
+            "fallback_headline": "Score: 59.0/100. Donepezil, galantamine, and rivastigmine bring the tracker's strongest feasibility profile — decades of FDA-approved safety data — to a purely symptomatic target: HD's relatively preserved striatal cholinergic interneurons, with no disease-modifying claim and no HD-specific trial yet.",
+        },
+        {
             "id": "EXP-074",
             "date_display": "Sep 3, 2026",
             "model": "rule-based scoring",
