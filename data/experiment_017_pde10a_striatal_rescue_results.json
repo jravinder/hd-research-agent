@@ -1,0 +1,59 @@
+{
+  "experiment": 17,
+  "experiment_id": "exp_017",
+  "hypothesis_id": "h045",
+  "drug_class": "PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)",
+  "target": "Phosphodiesterase 10A (PDE10A) / striatal cAMP-cGMP signaling / medium spiny neurons",
+  "date": "2026-09-04T18:25:03.235954+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "PDE10A PET imaging shows striatal decline years before HD symptom onset",
+      "authors": "per h045 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "PDE10A loss is one of the earliest detectable molecular events in HD, visible by PET imaging in premanifest gene carriers before gross striatal atrophy -- direct biomarker evidence that the target track precedes the disease's own progression timeline.",
+      "evidence_tier": "human-tissue",
+      "relevance": 9,
+      "note": "Carried forward from tracker rationale and the original script's motivation section (research question 5); not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "TAK-063 and MP-10 improve motor and cognitive deficits in R6/2 and knock-in HD mouse models",
+      "authors": "per h045 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Two distinct PDE10A inhibitor chemotypes both reduce motor and cognitive deficits and striatal volume loss across two different HD mouse model systems (transgenic R6/2 and knock-in), converging preclinical evidence rather than a single-compound, single-model result.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "TAK-063 Phase 2 trial in schizophrenia",
+      "authors": "per h045 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Human CNS safety, tolerability, and target-penetrance data for a PDE10A inhibitor -- but the trial did not meet its primary efficacy endpoint in schizophrenia, the same cross-indication clinical-attrition pattern the tracker already flags as evidence_against.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale (both evidence_for and evidence_against entries reference this same trial); not independently re-verified against ClinicalTrials.gov this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "DARPP-32 phosphorylation is markedly reduced in HD striatum",
+      "authors": "per h045 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Direct target-engagement rationale: DARPP-32 phosphorylation, the immediate downstream readout of PDE10A inhibition via PKA, is measurably reduced in HD striatal tissue -- evidence the pathway itself is disrupted in the disease, not just correlated with it.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    }
+  ],
+  "evidence_score": 75,
+  "feasibility_score": 60,
+  "novelty_score": 68,
+  "composite_score": 68.0,
+  "final_score": 68.0
+}
