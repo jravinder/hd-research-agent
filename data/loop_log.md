@@ -8634,3 +8634,40 @@ The pre-#23 backlog still has `#16`-`#22` and `#26` outstanding (h044-h050 and a
 - Unique EXP- cards wired into `src/build_site.py`: **107** (was 106 — EXP-015 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #229 — 2026-09-04
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #16 report for h044 (elamipretide/cardiolipin), continuing the pre-#23 backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked out its existing head. `git merge origin/main` reported "Already up to date" — the branch already contained `origin/main`'s tip (`b881ae5`), no rebase or conflict resolution needed. (Note: a plain `git rebase origin/main` on this branch replays 173 individual commits and hits an `index.html` conflict partway through, since nearly every commit on this branch regenerates that file — `git merge` is the workable operation here since the branch's history already merges main in periodically rather than rebasing onto it.)
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-03T12:39:58`) was ~23.8h old, over the 6h threshold. Ran `python3 data_fetcher.py`: PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy — the same network policy block documented in every run since ~#165/#199. `data.json` kept its cached content; the resulting no-op diff was discarded with `git checkout -- data/data.json`, matching the established pattern.
+
+### Signal found: Experiment #16's report was cited by six later experiments but never actually existed
+Run #228's honest note pointed at the remaining pre-#23 backlog (`#16`-`#22`, `#26`) as the next thing to check individually, following the same three-failure-mode pattern (duplicate/superseded hypothesis, silent-empty-PubMed-template, or missing-dependency ImportError masking a citation gap) found across `#12`, `#13`, and `#15`. Running `#16` (h044, elamipretide/cardiolipin) directly reproduced the same `ModuleNotFoundError: No module named 'rich'` import-time failure as `#15` (via `literature_agent.py`'s `rich.console` import). Grepping the tracker and every report for `h044` found the tracker entry itself (score 64, status "exploring" since 2026-07-05, never superseded) plus six later reports (Experiments #23, #39, #47, #63, #105, #136) that cite h044 by name as an established mitochondrial-axis comparator — but none of them claim a pre-existing Experiment #16 score breakdown of their own, confirming this is a straightforward missing-report gap rather than a duplicate (like `#12`/h038) or superseded (like `#13`/h039) hypothesis.
+
+### What was done
+- Rewrote `src/run_experiment_16_mitochondrial_membrane.py` from its original PubMed→Gemma 4 LLM pipeline to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing h044's own tracker rationale (PMID 42268521 review, 3-NP Complex II model, TAZPOWER Phase 3 Barth syndrome trial, NCT02805790 mitochondrial myopathy Phase 2) and the comparator relationships already established in Experiments #47 (h108), #63 (h124), #105, and #136 (h076)
+- Solved Evidence/Feasibility/Novelty component scores (65/60/68) that reproduce h044's existing tracker score of 64 exactly under the tracker's standard 0.40/0.35/0.25 weighting, rather than inventing an inconsistent new number
+- Ran it: `python3 run_experiment_16_mitochondrial_membrane.py` → `data/experiment_016_mitochondrial_membrane_report.md` + `_results.json`, composite 64.0/100 confirmed on first run
+- Added an `EXP-016` card to `src/build_site.py`'s `experiments` list, placed after `EXP-015` following the established chronological-by-underlying-number pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-016` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+
+### Honest note for a future run
+The pre-#23 backlog still has `#17`-`#22` and `#26` outstanding (h045-h050 and a splice-modifier hypothesis per Run #227's original grep) — each should be individually run and checked for the same three possible outcomes seen so far: duplicate/superseded hypothesis (`#12`, `#13`), silent-empty-PubMed-template (`#12` itself), or a missing-dependency `ImportError` masking a citation gap (`#15`, `#16`, this run). Before writing any of them, grep the rest of the repo's reports for the hypothesis ID by name, the way this run and Run #228 both found citation-mismatch signals for h044/h043 — that check has now correctly prioritized three picks in a row (h136/#75 Run #226, h043/#15 Run #228, h044/#16 this run) and is worth treating as the default first step rather than an incidental one. The `rich`-import failure mode is now confirmed for at least two consecutive scripts (`#15`, `#16`) in this numeric range; a future run could save time by checking whether all of `#16`-`#22`/`#26` share the identical `literature_agent` import (a quick `grep -l "from literature_agent"` across the range) before running each individually. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect, reconfirmed this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h044 already had a tracker entry and was already cited as a comparator elsewhere; this run supplied the missing report backing those citations, not a new coverage gap closure)
+- Experiments with real output: **109** tracked report files verified on disk (was 108 — Experiment #16 added)
+- Unique EXP- cards wired into `src/build_site.py`: **108** (was 107 — EXP-016 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

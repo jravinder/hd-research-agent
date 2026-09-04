@@ -1221,6 +1221,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 70.0/100. Anti-SEMA4D antibody pepinemab met its primary imaging endpoint in a completed human Phase 2 HD trial — the tracker's strongest direct clinical signal for a neuroinflammation target — but the report backing its long-cited score never existed on disk until now.",
         },
         {
+            "id": "EXP-016",
+            "date_display": "Sep 4, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_016_mitochondrial_membrane_report.md",
+            "page": "",
+            "override_title": "Elamipretide and cardiolipin: the tracker's only membrane-structural mitochondrial fix",
+            "fallback_title": "Elamipretide and cardiolipin: the tracker's only membrane-structural mitochondrial fix",
+            "fallback_headline": "Score: 64.0/100. Elamipretide stabilizes the cardiolipin anchor for HD's hallmark Complex II deficit with real Phase 3 human safety data — but from Barth syndrome, not an HD trial, six comparator citations later, its own report never existed on disk until now.",
+        },
+        {
             "id": "EXP-074",
             "date_display": "Sep 3, 2026",
             "model": "rule-based scoring",

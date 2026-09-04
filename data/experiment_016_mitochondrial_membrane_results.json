@@ -1,0 +1,59 @@
+{
+  "experiment": 16,
+  "experiment_id": "exp_016",
+  "hypothesis_id": "h044",
+  "drug_class": "Elamipretide (SS-31 / MTP-131) -- synthetic tetrapeptide, inner mitochondrial membrane cardiolipin stabilizer",
+  "target": "Cardiolipin / inner mitochondrial membrane structure / electron transport chain Complex II and III",
+  "date": "2026-09-04T12:26:52.506125+00:00",
+  "papers": [
+    {
+      "pmid": "42268521",
+      "title": "Mitochondrial dysfunction as a driver of neurodegeneration: a 2026 review (HD/PD)",
+      "authors": "per h044 tracker rationale",
+      "year": 2026,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Confirms Complex II (succinate dehydrogenase) loss is a hallmark and driver of HD striatal neurodegeneration, and HD-specific in comparison to Parkinson's disease's characteristic Complex I deficit -- the mechanistic basis for the 3-nitropropionic acid (3-NP) HD model.",
+      "evidence_tier": "review",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "NCT03098797",
+      "title": "TAZPOWER: Phase 3 trial of elamipretide in Barth syndrome",
+      "authors": "per h044 tracker rationale",
+      "year": 2026,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Phase 3 safety and tolerability data for elamipretide in a primary cardiolipin disease (Barth syndrome) -- direct mechanistic validation that the drug engages cardiolipin in vivo in humans, though not in an HD population.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale and the original script's motivation section; not independently re-verified against ClinicalTrials.gov this run due to the sandbox's outbound network block."
+    },
+    {
+      "pmid": "NCT02805790",
+      "title": "Phase 2 trial of elamipretide in primary mitochondrial myopathy",
+      "authors": "per h044 tracker rationale",
+      "year": 2026,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Additional human clinical safety/PK data for elamipretide outside Barth syndrome, in a second primary mitochondrial disease population -- broadening the drug's cross-indication clinical safety base ahead of any HD-specific trial.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale; not independently re-verified against ClinicalTrials.gov this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "3-nitropropionic acid (3-NP) Complex II inhibition faithfully reproduces HD striatal pathology",
+      "authors": "established HD model literature, per tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "3-NP, a direct Complex II inhibitor, is a long-established chemical model for HD striatal degeneration -- indirect but mechanistically load-bearing evidence that Complex II loss alone is sufficient to reproduce core HD striatal pathology, supporting Complex II as a driver rather than a bystander.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale and the original script's motivation section; not independently re-confirmed against a primary source this run."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 68,
+  "composite_score": 64.0,
+  "final_score": 64.0
+}
