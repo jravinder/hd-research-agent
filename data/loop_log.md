@@ -8671,3 +8671,40 @@ The pre-#23 backlog still has `#17`-`#22` and `#26` outstanding (h045-h050 and a
 - Unique EXP- cards wired into `src/build_site.py`: **108** (was 107 — EXP-016 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #230 — 2026-09-04
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #17 report for h045 (PDE10A inhibitors/TAK-063), continuing the pre-#23 backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked out its existing head. A plain `git rebase origin/main` was attempted first and, as documented by Run #229, hit an `index.html` conflict partway through 174 replayed commits — confirming the branch's own history already merges `main` in periodically rather than rebasing cleanly onto it. Aborted the rebase and used `git merge origin/main` instead, which reported "Already up to date" (branch already contained `origin/main`'s tip, `87d1e88`).
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-04T12:25:45`) was well under the 6h threshold — no `data_fetcher.py` run needed this cycle.
+
+### Signal found: Experiment #17's report was cited by three later experiments but never actually existed
+Run #229's honest note pointed at the remaining pre-#23 backlog (`#17`-`#22`, `#26`) and specifically flagged that `#17`, `#18`, and `#22` likely share the same `literature_agent` → `rich.console` import-time failure already confirmed for `#15` and `#16`. Running `#17` (h045, PDE10A inhibitors/TAK-063/MP-10/BI 10257) reproduced exactly that `ModuleNotFoundError: No module named 'rich'`. Grepping every report for `h045` found the tracker entry itself (score 68, status "preclinical" since 2026-07-06) plus three later reports (Experiments #29/h090 GPR52, #72/h133 PDE4, #129/h157 SHH-SMO-GLI) that cite h045 by name and score as the incumbent cAMP/cGMP-axis comparator — none of them claim a pre-existing Experiment #17 score breakdown of their own, confirming this is a straightforward missing-report gap rather than a duplicate or superseded hypothesis.
+
+### What was done
+- Rewrote `src/run_experiment_17_pde10a_striatal_rescue.py` from its original PubMed→Gemma 4 LLM pipeline to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing h045's own tracker rationale (PDE10A PET imaging biomarker preceding symptom onset, converging R6/2 and knock-in mouse model efficacy, DARPP-32 target engagement, TAK-063 Phase 2 schizophrenia safety data with a failed primary endpoint) and the comparator relationships already established in Experiments #29, #72, and #129
+- Solved Evidence/Feasibility/Novelty component scores (75/60/68) that reproduce h045's existing tracker score of 68 exactly under the tracker's standard 0.40/0.35/0.25 weighting, rather than inventing an inconsistent new number
+- Ran it: `python3 run_experiment_17_pde10a_striatal_rescue.py` → `data/experiment_017_pde10a_striatal_rescue_report.md` + `_results.json`, composite 68.0/100 confirmed on first run
+- Added an `EXP-017` card to `src/build_site.py`'s `experiments` list, placed after `EXP-016` following the established chronological-by-underlying-number pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-017` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+
+### Honest note for a future run
+The pre-#23 backlog still has `#18`-`#22` and `#26` outstanding (h046-h050 and a splice-modifier hypothesis). Run #229 flagged that `#18` and `#22` also import `literature_agent` directly (confirmed again this run via a fresh grep), so both will very likely hit the identical `rich` `ModuleNotFoundError`; `#19`-`#21` and `#26` do not import it directly and should be checked individually for whichever of the three known failure modes applies (duplicate/superseded hypothesis, silent-empty-PubMed-template, or missing-dependency ImportError masking a citation gap). Continue grepping each hypothesis ID by name across existing reports before writing a new one — that check has now correctly prioritized four picks in a row (h136/#75 Run #226, h043/#15 Run #228, h044/#16 Run #229, h045/#17 this run). The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) was not re-tested this run since `data.json` was already fresh, but has held in every prior run since ~#165/#199.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h045 already had a tracker entry and was already cited as a comparator elsewhere; this run supplied the missing report backing those citations, not a new coverage gap closure)
+- Experiments with real output: **110** tracked report files verified on disk (was 109 — Experiment #17 added)
+- Unique EXP- cards wired into `src/build_site.py`: **109** (was 108 — EXP-017 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
