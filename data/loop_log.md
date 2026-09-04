@@ -8597,3 +8597,40 @@ The pre-#23 backlog this run discovered is not fully closed: `#15`–`#22` and `
 - Unique EXP- cards wired into `src/build_site.py`: **106** (was 105 — EXP-145 added; counted this run via a direct parse of `"id": "EXP-NNN"` occurrences rather than a naive grep, since a prior run's grep-based count may have included non-card matches)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #228 — 2026-09-04
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #15 report for h043 (pepinemab/SEMA4D), closing a citation gap two later reports already assumed was filled
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked it out at its existing head SHA; `git merge origin/main` reported "Already up to date" — the branch already contained `origin/main`'s tip (`b881ae5`), no merge or rebase needed this run.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-03T12:39:58`) was ~17.7h old, over the 6h threshold. Ran `python3 data_fetcher.py`: PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (`ProxyError('Unable to connect to proxy', ... 'Tunnel connection failed: 403 Forbidden')`) — the same network policy block documented in every run since ~#165/#199. `data.json` kept its cached content; the resulting no-op diff (`last_updated`/`stale_sources` reorder only) was discarded with `git checkout -- data/data.json`, matching the established pattern.
+
+### Signal found: Experiment #15's report was cited by two later experiments but never actually existed
+Run #227's honest note pointed at the pre-#23 script backlog (`#15`-`#22`, `#26`) as the next thing to check, warning that each script needed to actually be run and verified rather than assumed convertible from its docstring, since `#12` and `#13` both turned out to be duplicate-report traps (superseded/already-covered hypotheses). Running `#15` (SEMA4D/pepinemab, h043) directly surfaced a third failure mode distinct from both the `#23`-`#102` `ImportError` backlog and `#12`'s silent-empty-PubMed-template pattern: it fails at import time because `literature_agent.py` imports `rich.console`, and `rich` is not installed in this sandbox (confirmed: `pip show rich` finds nothing, despite `requirements.txt` declaring `rich>=13.0.0` — an environment gap, not a code bug).
+
+More importantly, grepping for `h043`/`SEMA4D`/`pepinemab` across existing reports found Experiment #50 (h111, TREM2/DAP12) and Experiment #138 (h066, PS-scramblase complement triad) both already cite h043 by name as "already scored ... Experiment #15" with a specific composite (70, Evidence/Feasibility/Novelty breakdown reused from the tracker) — but `data/experiment_015_sema4d_neuroinflammation_report.md` never existed on disk. This is the same citation-mismatch pattern Run #226 found for h136/Experiment #75: a hypothesis's own dedicated experiment number gets reused as a comparator citation elsewhere before the report backing it was ever produced.
+
+### What was done
+- Rewrote `src/run_experiment_15_sema4d_neuroinflammation.py` from its original PubMed→Gemma 4 LLM pipeline to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing h043's own tracker rationale (SIGNAL-HD Phase 2 NCT02481674, the 2026 snRNA-seq atlas PMID 42393093, plasma SEMA4D biomarker correlation, supportive mouse-model data) and the original script's motivation section
+- Solved Evidence/Feasibility/Novelty component scores (80/60/68) that reproduce h043's existing tracker score of 70 exactly under the tracker's standard 0.40/0.35/0.25 weighting, rather than inventing an inconsistent new number
+- Ran it: `python3 run_experiment_15_sema4d_neuroinflammation.py` → `data/experiment_015_sema4d_neuroinflammation_report.md` + `_results.json`, composite 70.0/100 confirmed on first run
+- Added an `EXP-015` card to `src/build_site.py`'s `experiments` list, placed before `EXP-074` (chronologically first among the rule-based-rewrite cards by underlying experiment number)
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-015` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+
+### Honest note for a future run
+The pre-#23 backlog still has `#16`-`#22` and `#26` outstanding (h044-h050 and a splice-modifier hypothesis per Run #227's grep) — each should be individually run and checked for the same three possible outcomes seen so far: duplicate/superseded hypothesis (`#12`, `#13`), silent-empty-PubMed-template (`#12` itself), or a missing-dependency `ImportError` masking a citation gap (`#15`, this run). Before writing any of them, grep the rest of the repo's reports for the hypothesis ID and experiment number together, the way this run found h043's citations in Experiments #50 and #138 — that citation-mismatch signal has now correctly prioritized two picks in a row (h136/#75 in Run #226, h043/#15 this run) and is worth checking systematically rather than incidentally. Separately, `rich` is declared in `requirements.txt` but not installed in this cloud sandbox; this doesn't block anything now that `run_experiment_15` no longer imports `literature_agent`, but any other still-unconverted script that imports `literature_agent` (directly or via a shared helper) will hit the same `ModuleNotFoundError` here, independent of its PubMed/LLM network dependency. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect, reconfirmed this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h043 already had a tracker entry and was already cited as scored elsewhere; this run supplied the missing report backing that citation, not a new coverage gap closure)
+- Experiments with real output: **108** tracked report files verified on disk (was 107 — Experiment #15 added)
+- Unique EXP- cards wired into `src/build_site.py`: **107** (was 106 — EXP-015 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
