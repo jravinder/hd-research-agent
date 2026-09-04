@@ -1,23 +1,6 @@
 {
-  "last_updated": "2026-09-03T12:39:58.185023",
+  "last_updated": "2026-09-04T12:25:45.371961",
   "papers": [
-    {
-      "pmid": "42550884",
-      "title": "Altered myelin sphingolipid and glycerophospholipid profiles in Huntington disease.",
-      "abstract": "Huntington's disease (HD) is a fatal neurodegenerative disease caused by a CAG repeat expansion in the Huntingtin gene (HTT). While classically considered a disease of grey matter, recent imaging data have revealed presymptomatic abnormalities in white matter (WM) tracts. Here, we report lipid changes in glycerophospholipids and sphingolipids from enriched myelin extracts of three WM tracts (internal capsule (IC), dorsomedial prefrontal cortex (dmPFC), corpus callosum (CC)) of HD and control don",
-      "journal": "Journal of Huntington's disease",
-      "pub_date": "2026 Aug",
-      "authors": "Friedrich MG, Phillips GR, Young RS",
-      "keywords": [
-        "Huntington's disease",
-        "glycerophospholipids",
-        "myelin",
-        "sphingolipid",
-        "white matter"
-      ],
-      "hd_relevance_score": 28,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42550884/"
-    },
     {
       "pmid": "42035261",
       "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
@@ -66,20 +49,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
     },
     {
-      "pmid": "42617409",
-      "title": "Current landscape and future perspectives of small-molecule therapeutics for Huntington's disease: From rational design to clinical translation.",
-      "abstract": "Huntington's disease (HD) is a devastating neurodegenerative disorder characterized by the expansion of cytosine-adenine-guanine (CAG) repeats within the huntingtin (HTT) gene. Given their therapeutic potential, small-molecule strategies have gained significant traction, leading to the design of numerous lead candidates aimed at diverse pathological hallmarks of HD. These developmental efforts target various facets of the disease, including the inhibition and degradation of mutant huntingtin (mH",
-      "journal": "European journal of medicinal chemistry",
-      "pub_date": "2026 Aug",
-      "authors": "Jiang Y, Chen X, Xu Z",
-      "keywords": [
-        "Huntington's disease",
-        "Mutant huntingtin and small molecules"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42617409/"
-    },
-    {
       "pmid": "42562736",
       "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
       "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
@@ -97,6 +66,20 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
     },
     {
+      "pmid": "42617409",
+      "title": "Current landscape and future perspectives of small-molecule therapeutics for Huntington's disease: From rational design to clinical translation.",
+      "abstract": "Huntington's disease (HD) is a devastating neurodegenerative disorder characterized by the expansion of cytosine-adenine-guanine (CAG) repeats within the huntingtin (HTT) gene. Given their therapeutic potential, small-molecule strategies have gained significant traction, leading to the design of numerous lead candidates aimed at diverse pathological hallmarks of HD. These developmental efforts target various facets of the disease, including the inhibition and degradation of mutant huntingtin (mH",
+      "journal": "European journal of medicinal chemistry",
+      "pub_date": "2026 Aug",
+      "authors": "Jiang Y, Chen X, Xu Z",
+      "keywords": [
+        "Huntington's disease",
+        "Mutant huntingtin and small molecules"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42617409/"
+    },
+    {
       "pmid": "42599294",
       "title": "Real-world treatment patterns and outcomes of deutetrabenazine in patients with chorea associated with Huntington disease: A retrospective chart review study.",
       "abstract": "IntroductionReal-world evidence of deutetrabenazine (DTBZ) treatment for Huntington disease (HD)-associated chorea is limited.MethodsThis is a non-interventional, retrospective chart review study from a Huntington's Disease Society of America clinical practice at the University of Alabama at Birmingham (UAB). Patients had a diagnosis of HD-associated chorea, DTBZ initiation (4/2017-12/2021), \u22652 visits at UAB, and \u22653 months of chorea-related care records post DTBZ initiation. The last Unified HD ",
@@ -112,6 +95,42 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42599294/"
+    },
+    {
+      "pmid": "42693859",
+      "title": "Targeting Klotho Signaling for Neuroprotection in Huntington's Disease: A Comprehensive Review.",
+      "abstract": "HD is a hereditary neurodegenerative disease caused by the amplification of the CAG trinucleotide repeat in the HTT gene, leading to a Mutant Huntingtin (mHTT) protein that dysregulates transcription, promotes protein aggregation, induces neuroinflammation, and impairs mitochondrial function. Motor dysfunction, cognitive decline, and mental disorders are manifestations of these biochemical abnormalities. Effective disease-modifying treatments are still limited, even with recent improvements. Thi",
+      "journal": "Current molecular medicine",
+      "pub_date": "2026 Aug",
+      "authors": "Singh S, Kumar A, Goel F",
+      "keywords": [
+        "HTT gene",
+        "Huntington\u2019s disease",
+        "Klotho protein",
+        "antioxidants",
+        "mutant Huntingtin protein",
+        "siRNA"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42693859/"
+    },
+    {
+      "pmid": "42690709",
+      "title": "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.",
+      "abstract": "Chaperone-assisted selective autophagy (CASA) is a crucial process aimed at maintaining proteostasis in several neurodegenerative diseases associated with protein misfolding, including polyglutamine (polyQ) diseases. Autophagy is a critical lysosome-mediated degradation pathway, particularly essential in neurons, which are highly susceptible to proteotoxic stress due to their post-mitotic nature. Selective autophagy pathways, including CASA, ensure the targeted removal of misfolded proteins and ",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Sep",
+      "authors": "Tedesco B, Chierichetti M, Cristofani R",
+      "keywords": [
+        "CAG repeat expansions",
+        "Huntington disease",
+        "chaperone-assisted selective autophagy",
+        "polyglutamine diseases",
+        "protein misfolding",
+        "spinal and bul muscular atrophy"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/"
     },
     {
       "pmid": "42606180",
@@ -315,24 +334,6 @@
       ],
       "hd_relevance_score": 17,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42578627/"
-    },
-    {
-      "pmid": "42586226",
-      "title": "Cholesterol restores corticostriatal synaptic connectivity in Huntington's disease through BDNF/TrkB signalling, supporting a role for cholesterol pathways implicated by human genetic modifier studies.",
-      "abstract": "Corticostriatal synaptic dysfunction is an early hallmark of Huntington's disease (HD), yet the mechanisms underlying synapse loss and its reversibility remain poorly understood. Brain cholesterol is essential for neuronal and synaptic function, and dysregulated cholesterol metabolism has emerged as a key feature of HD, with reduced cholesterol biosynthesis reported in rodent models and cholesterol replenishment shown to be beneficial. Consistent with these findings, GWAS identified HD modifier ",
-      "journal": "Pharmacological research",
-      "pub_date": "2026 Sep",
-      "authors": "Lenci A, Villa M, Scolz A",
-      "keywords": [
-        "BDNF",
-        "Cholesterol",
-        "Corticostriatal synapse",
-        "Huntington\u2019s disease",
-        "Synaptic dysfunction",
-        "TrkB"
-      ],
-      "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42586226/"
     }
   ],
   "trials": [
@@ -669,6 +670,12 @@
   ],
   "hdbuzz": [
     {
+      "title": "Keeping an Eye on HD: Can Visual Thinking Skills Help Track Disease Progression?",
+      "link": "https://en.hdbuzz.net/keeping-an-eye-on-hd-can-visual-thinking-skills-help-track-disease-progression/",
+      "pub_date": "Thu, 03 Sep 2026 13:00:00 +0000",
+      "description": "\u23f1\ufe0f8 min read &#124; What if Huntington\u2019s disease changes how we \u201csee\u201d the world before we even notice symptoms?  New research suggests visual thinking skills may help track HD progression over time."
+    },
+    {
       "title": "August 2026: This month in Huntington\u2019s disease research",
       "link": "https://en.hdbuzz.net/august-2026-this-month-in-huntingtons-disease-research/",
       "pub_date": "Mon, 31 Aug 2026 13:00:00 +0000",
@@ -721,12 +728,6 @@
       "link": "https://en.hdbuzz.net/prilenia-shares-hd-trial-data-with-chdi-to-help-future-research/",
       "pub_date": "Thu, 06 Aug 2026 13:00:00 +0000",
       "description": "Clinical trial data can drive discovery long after a study ends. Prilenia donated placebo-arm data from 2 HD clinical trials to CHDI, a valuable resource for researchers to better understand placebo effects, HD progression and future trial design."
-    },
-    {
-      "title": "Looking back and moving forward: Questions and lessons 4 weeks out from Roche\u2019s disappointing news",
-      "link": "https://en.hdbuzz.net/looking-back-and-moving-forward-questions-and-lessons-4-weeks-out-from-roches-disappointing-news/",
-      "pub_date": "Mon, 03 Aug 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f10min read &#124; Roche's decision to stop development of 2 HTT-lowering programmes is disappointing, but the story doesn't end there. Years of research answered some key questions, raised many new ones, and will inform the next generation of HD trials."
     }
   ],
   "targets": [],
