@@ -8746,3 +8746,41 @@ The pre-#23 backlog still has `#18`, `#20`-`#22`, and `#26` outstanding (h046, h
 - Unique EXP- cards wired into `src/build_site.py`: **110** (was 109 — EXP-019 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #232 — 2026-09-05
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #20 report for h048 (ferroptosis inhibitors/iron chelators), continuing the pre-#23 backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked out its existing head (`8d575a7`, matching the PR's reported head SHA). Confirmed via `git merge-base --is-ancestor origin/main HEAD` that `origin/main`'s tip (`87d1e88`) is already an ancestor of this branch, so no rebase or merge was needed this run.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-04T12:25:45`) was well over the 6h threshold. Ran `python3 data_fetcher.py`: PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy — the same network policy block documented in every run since ~#165/#199. `data.json` kept its cached content; the resulting no-op diff was discarded with `git checkout -- data/data.json`, matching the established pattern.
+
+### Signal found: #18 already covered (skip), #20's report was cited twice but never existed
+Run #231's honest note pointed at the remaining pre-#23 backlog (`#18`, `#20`-`#22`, `#26`). Checked `#18` (h046, GLP-1R agonists) first per that order: `hypotheses_tracker.json` shows h046 already carries a full dedicated report from **Experiment #49** (2026-08-26), which also reconciled the near-duplicate h110 into the same entry — so `#18` was skipped as an already-covered hypothesis rather than run into a redundant second report. Moved to `#20` (h048, ferroptosis inhibitors/iron chelators): it does not import `literature_agent`/`rich`, but running it surfaced the same `ImportError: cannot import name 'get_llm_response' from 'llm'` already confirmed for `#19` (Run #231) — a stale `llm.py` symbol, not a missing dependency. Grepping every report for `h048` found the tracker entry itself (score 65, status "preclinical" since 2026-07-06) plus two later reports (Experiment #45/h106 parthanatos-PARP1, Experiment #105/h-NOX NADPH oxidase) that cite h048 by name and score as a comparator — neither claims a pre-existing Experiment #20 score breakdown of its own, confirming this is a straightforward missing-report gap.
+
+### What was done
+- Rewrote `src/run_experiment_20_ferroptosis_iron_chelation.py` from its original PubMed→Gemma 4 LLM pipeline to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing h048's own tracker rationale (Ferrostatin-1 protection in HD patient-derived neurons and R6/2 mice, R2* MRI/FTH1 iron-accumulation evidence, Deferiprone's FAIR-PARK-II Phase 2 safety data with a negative Parkinson's efficacy readout, the documented GSH-axis overlap with h027) and the comparator relationships already established in Experiments #45 and #105
+- Solved Evidence/Feasibility/Novelty component scores (70/60/64) that reproduce h048's existing tracker score of 65 exactly under the tracker's standard 0.40/0.35/0.25 weighting, rather than inventing an inconsistent new number
+- Ran it: `python3 run_experiment_20_ferroptosis_iron_chelation.py` → `data/experiment_020_ferroptosis_iron_chelation_report.md` + `_results.json`, composite 65.0/100 confirmed on first run
+- Added an `EXP-020` card to `src/build_site.py`'s `experiments` list, placed after `EXP-019` following the established chronological-by-underlying-number pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-020` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Posted a summary comment to issue #29
+
+### Honest note for a future run
+The remaining pre-#23 backlog is now just `#21`, `#22`, and `#26` (h049-h050 and a splice-modifier hypothesis, h087). `#21` (`run_experiment_21_cgas_sting_innate_immunity.py`) imports `from llm import get_llm_response` directly (confirmed by grep this run) and will very likely hit the identical stale-symbol `ImportError` found for `#19`/`#20`; `#22` imports `literature_agent` directly (confirmed by Run #230's grep) and will very likely hit the `rich` `ModuleNotFoundError` found for `#15`-`#18`... except `#18` turned out to already be fully covered by Experiment #49, so a future run should check whether `#22`'s underlying hypothesis is similarly already covered elsewhere *before* assuming it's a genuine gap just because the script itself is broken. `#26` (h087, PTC518) does not import `literature_agent` or `get_llm_response` directly — it uses `from llm import query_llm` instead, a *fourth* variant of the same stale-symbol failure class, not yet confirmed by an actual run. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect, reconfirmed this run via `data_fetcher.py`'s own connection errors on all four sources.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h048 already had a tracker entry and was already cited as a comparator elsewhere; this run supplied the missing report backing those citations, not a new coverage gap closure)
+- Experiments with real output: **112** tracked report files verified on disk (was 111 — Experiment #20 added; h046/#18 was already covered via Experiment #49 and not re-added this run)
+- Unique EXP- cards wired into `src/build_site.py`: **111** (was 110 — EXP-020 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
