@@ -1261,6 +1261,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 65.0/100. Ferrostatin-1 protects HD neurons in vitro and in R6/2 mice by blocking iron-driven lipid peroxidation — but no dedicated HD trial and an unresolved overlap with an earlier antioxidant hypothesis capped a report two comparator citations already assumed existed.",
         },
         {
+            "id": "EXP-021",
+            "date_display": "Sep 5, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_021_cgas_sting_innate_immunity_report.md",
+            "page": "",
+            "override_title": "A cytosolic DNA alarm bell: cGAS-STING in HD neuroinflammation",
+            "fallback_title": "A cytosolic DNA alarm bell: cGAS-STING in HD neuroinflammation",
+            "fallback_headline": "Score: 62.0/100. H-151 improves motor behavior in HD mice by blocking a cell-autonomous mtDNA-sensing innate immune cascade — but no dedicated HD trial and an efficacy-negative amlexanox readout capped a report four comparator citations already assumed existed.",
+        },
+        {
             "id": "EXP-074",
             "date_display": "Sep 3, 2026",
             "model": "rule-based scoring",
