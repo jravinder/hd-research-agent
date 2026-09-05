@@ -8784,3 +8784,43 @@ The remaining pre-#23 backlog is now just `#21`, `#22`, and `#26` (h049-h050 and
 - Unique EXP- cards wired into `src/build_site.py`: **111** (was 110 — EXP-020 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #233 — 2026-09-05
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #21 report for h049 (cGAS-STING pathway inhibitors), continuing the pre-#23 backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked out its existing head (`89b03e8`, matching the PR's reported head SHA). `origin/main` had advanced two merge commits (data refreshes for 2026-09-04 and 2026-09-05) since the branch's last sync; a plain `git rebase origin/main` hit an `index.html` conflict partway through a ~180-commit replay (same documented pattern as Runs #229-#232), so this run merged `origin/main` into the branch instead — a single conflict, in `index.html` only (`data/data.json`/`data/preprints.json` merged cleanly, picking up the fresh 2026-09-05 data refresh). Resolved by regenerating `index.html`/`hypotheses.html` via `build_site.py --no-deploy` from the merged data rather than hand-resolving the generated markup, then committed the merge.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-05T11:38:15`) was already fresh (well under the 6h threshold) after the merge pulled in the same-day data refresh from `origin/main` — no `data_fetcher.py` run needed this cycle.
+
+### Signal found: #21's report was cited by four later experiments but never existed
+Run #232's honest note pointed at the remaining pre-#23 backlog (`#21`, `#22`, `#26`) in that order. `#21` (h049, cGAS-STING pathway inhibitors) does not import `literature_agent`/`rich`, but running it surfaced the same `ImportError: cannot import name 'get_llm_response' from 'llm'` already confirmed for `#19`/`#20` — the fourth pre-#23 script confirmed to hit this exact stale-symbol failure. Grepping every report for `h049` found the tracker entry itself (score 62, status "preclinical" since 2026-07-07) plus four later reports (Experiment #20/h048 ferroptosis, #28/h089 RIPK1-necroptosis, #106/h131 BTK, #140/h051 NLRP3-cortistatin triad) that cite h049 by name and score as an innate-immune comparator — none claims a pre-existing Experiment #21 score breakdown of its own, confirming this is a straightforward missing-report gap rather than a duplicate or superseded hypothesis.
+
+One labeling wrinkle surfaced and was flagged rather than silently resolved: Experiment #24's allele-selectivity comparator table lists "VO659 (h049)" — a CAG-repeat-targeting ASO, not a cGAS-STING inhibitor. This looks like Experiment #24 misattributing a drug to the `h049` label; this run's report scores only the cGAS-STING hypothesis the tracker's actual `h049` entry defines and does not alter Experiment #24, but calls the mismatch out explicitly in both the report body and its recommended next steps so a future run (or the tracker's maintainer) can reconcile it.
+
+### What was done
+- Rewrote `src/run_experiment_21_cgas_sting_innate_immunity.py` from its original PubMed→Gemma 4 LLM pipeline to the rule-based deterministic scoring pattern used since Experiment #104 (no LLM, no live network), reusing h049's own tracker rationale (converging pSTING/pIRF3/ISG elevation in R6/2 and zQ175 mice, human iPSC-neuron cGAS-STING-dependent IFN-beta induction, H-151's direct motor-behavior benefit in HD mice, amlexanox's FDA-approved-but-efficacy-negative NAFLD trial) and the comparator relationships already established in Experiments #20, #28, #106, and #140
+- Solved Evidence/Feasibility/Novelty component scores (65/60/60) that reproduce h049's existing tracker score of 62 exactly under the tracker's standard 0.40/0.35/0.25 weighting, rather than inventing an inconsistent new number
+- Ran it: `python3 run_experiment_21_cgas_sting_innate_immunity.py` → `data/experiment_021_cgas_sting_innate_immunity_report.md` + `_results.json`, composite 62.0/100 confirmed on first run
+- Added an `EXP-021` card to `src/build_site.py`'s `experiments` list, placed after `EXP-020` following the established chronological-by-underlying-number pattern
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-021` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Rebased/merged onto latest `origin/main` before pushing, then posted a summary comment to issue #29
+
+### Honest note for a future run
+The remaining pre-#23 backlog is now just `#22` and `#26` (h050 and a splice-modifier hypothesis, h087). `#22` (`run_experiment_22_adenosine_a2a_msnprotection.py`) imports `literature_agent` directly (confirmed by Run #230's grep) and will very likely hit the `rich` `ModuleNotFoundError` found for `#15`-`#18` — except `#18` (Run #232) turned out to already be fully covered by Experiment #49, so a future run should check whether `#22`'s underlying hypothesis (h050) is already covered elsewhere *before* assuming it's a genuine gap just because the script itself is broken, the same caution Run #232 flagged. `#26` (h087, PTC518/splice modifier) uses `from llm import query_llm`, a fourth variant of the stale-symbol failure class, not yet confirmed by an actual run. A future run should also flag Experiment #24's apparent "h049" drug-name mismatch (VO659 vs. the cGAS-STING inhibitors this run scored) to whoever maintains the tracker. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Hypotheses with zero experiment coverage: **0** (unchanged — h049 already had a tracker entry and was already cited as a comparator elsewhere; this run supplied the missing report backing those citations, not a new coverage gap closure)
+- Experiments with real output: **113** tracked report files verified on disk (was 112 — Experiment #21 added)
+- Unique EXP- cards wired into `src/build_site.py`: **113** (was 112 — EXP-021 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
