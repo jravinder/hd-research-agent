@@ -8824,3 +8824,39 @@ The remaining pre-#23 backlog is now just `#22` and `#26` (h050 and a splice-mod
 - Unique EXP- cards wired into `src/build_site.py`: **113** (was 112 — EXP-021 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #234 — 2026-09-05
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #146 report for h137 (MFN1/MFN2 mitofusin activation), opening a new backlog class distinct from the pre-#23 sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192. Checked out its head (`2c96fb3`). `git merge-base HEAD origin/main` already equaled `origin/main`'s tip (`887f1fe`, the 2026-09-05 data refresh) — the branch was already fully current, so no rebase or merge was needed this cycle. (A plain `git rebase origin/main` was attempted first and aborted after it started replaying 182 commits from a much older common ancestor — this branch integrates `main` via merge commits, not rebase, so `rebase` was the wrong operation given the branch already had current merge-base; confirmed via `merge-base` before doing anything further.)
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` (`2026-09-05T11:38:15`) was ~7h old, just over the 6h threshold, so ran `data_fetcher.py`. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned proxy 403 errors — the same outbound network block documented in every experiment since #104 — so the fetcher kept cached data and recorded a `stale_sources` marker in `data/data.json` rather than overwriting with empty results.
+
+### Signal found: a second backlog class — scripts #76-#88 have hypotheses but no reports
+Read `data/hypotheses_tracker.json` (177 hypotheses, all names checked to avoid re-adding a tracked drug) and the latest report (`experiment_145_cholinergic_ache_h042_report.md`), which closed the pre-#23 backlog item h042. Comparing `src/run_experiment_*.py` filenames against `data/experiment_*_report.md` filenames found a gap the prior backlog sweeps (Runs #165-#233, covering #1-22/26 and #23-102) had not touched: scripts `#76` through `#88` (13 scripts) each have a tracker entry (h137-h145, h147, h148 — h146 was never actually added despite one loop-log line claiming it) but no corresponding report file or `experiment_0NN_results.json` anywhere in the repo. Inspecting `run_experiment_76_mfn1_mfn2_mitochondrial_fusion.py` found why: it queries an LLM and only falls back to a hardcoded `{"score": 60, "top_drug": "Teriflunomide"}` default on a parse failure — h137's tracker score of exactly 60 is that unexecuted fallback, not a real evaluation. The loop log confirms the script was "staged for Jetson AGX Orin run" (2026-07-29), a run this cloud sandbox cannot perform. h137 is the lowest-numbered item in this 13-script gap. Confirmed non-duplicate: h108 targets DRP1-driven fission (the opposite arm of the fission/fusion cycle), and h176's own tracker rationale explicitly cross-references h137 as mechanistically distinct from both h108 and h138 (direct mitochondrial antioxidants).
+
+### What was done
+- Wrote `src/run_experiment_146_mfn_fusion_h137.py` using the rule-based deterministic scoring pattern established in Experiments #144/#145 (no LLM, no live network), reusing h137's own tracker rationale (Su 2010 MFN2 mRNA -46%, Kim 2012 MFN1 protein -38%, Guo 2013 2.3x aspect-ratio deficit, Dorn 2019 MiM1/CMT2A pharmacological proof-of-concept, Kumar 2013/Peng 2018 resveratrol R6/2 data)
+- Scored Evidence/Feasibility/Novelty components (52/44/28) under the tracker's standard 0.40/0.35/0.25 weighting → composite 43.2/100, run and confirmed via `python3 run_experiment_146_mfn_fusion_h137.py` → `data/experiment_146_mfn_fusion_h137_report.md` + `_results.json`
+- Added an `EXP-146` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-146` renders in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Already at latest `origin/main` merge-base before pushing (see PR hygiene above); posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 12 remaining gaps: `#77` (h138, MitoQ/mitochondrial antioxidants), `#78` (h139, ANG1/TIE2 pericyte-BBB), `#79` (h140, GABA-B PAM), `#80` (h141, DLK/MAP3K12), `#81` (h142, TMEM16F scramblase), `#82` (h143, CSF1R microglial depletion), `#83` (h144, G9a/EHMT2), `#84` (h145, PTP1B/PTPN1), `#85` (h146 — note this tracker ID was never actually created despite an old loop-log line claiming it; verify before assuming a gap), `#86` (h147, PERK — already has a real tracker score of 63, may only need a report, not fresh scoring), `#87` (h148, RIPK1 necroptosis — already has a real tracker score of 65, same caveat), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — its tracker h-number was not identified this run; a future run should locate it and confirm dedup status before scoring, the same check this run did for h137). A future run should check each hypothesis's actual tracker `scores` list before assuming it needs fresh scoring the way h137 did (h147/h148 already have real, non-fallback scores and may only need a write-up, not new numbers). The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **114** tracked report files verified on disk (was 113 — Experiment #146 added)
+- Unique EXP- cards wired into `src/build_site.py`: **114** (was 113 — EXP-146 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
