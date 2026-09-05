@@ -1,0 +1,59 @@
+{
+  "experiment": 19,
+  "experiment_id": "exp_019",
+  "hypothesis_id": "h047",
+  "drug_class": "MPC inhibitors (mitoglitazone / UK-5099 / MSDC-0602K)",
+  "target": "Mitochondrial Pyruvate Carrier (MPC1/MPC2) / Integrated Stress Response (ISR) / eIF2alpha-eIF2B axis",
+  "date": "2026-09-05T00:25:07.465230+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "MPC inhibition differentially modulates ISR in mHTT-expressing vs. wildtype cells (Jan 2026 bioRxiv preprint, Springer Nature, doi:10.1007/s11010-026-05573-3)",
+      "authors": "per h047 tracker rationale",
+      "year": 2026,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Mitoglitazone and UK-5099 attenuate pathological ISR overactivation in mHTT-expressing cells while inducing only a mild protective ISR in wildtype cells -- a direct mechanistic demonstration of the MPC-to-ISR axis, and the tracker's sole primary-evidence source for h047.",
+      "evidence_tier": "cellular",
+      "relevance": 9,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "ISR overactivation (eIF2alpha hyperphosphorylation) documented in HD post-mortem brain and animal models",
+      "authors": "per h047 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Independent validation that the downstream pathway h047 targets is genuinely dysregulated in HD tissue, not just a mechanism proposed by the single 2026 preprint.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "NCT02784444",
+      "title": "MSDC-0602K Phase 2 trial in NASH",
+      "authors": "per h047 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Human safety and pharmacokinetic data exist for a clinical-stage MPC inhibitor, though the trial is in NASH (not HD or any CNS indication) and CNS/BBB penetrance was not its endpoint.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale (evidence_for entry); not independently re-verified against ClinicalTrials.gov this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "MPC inhibition study limitation: no effect on mHTT proteostasis",
+      "authors": "per h047 tracker rationale",
+      "year": 2026,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "The same 2026 preprint that establishes h047's mechanism also reports that MPC inhibition normalized ISR signaling without affecting mHTT aggregate formation or clearance -- the benefit is confined to stress-pathway normalization, not proteostasis, and the study used N-terminal mHTT fragments rather than full-length knock-in models.",
+      "evidence_tier": "cellular",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale (evidence_against entries); not independently re-verified against a primary source this run."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 55,
+  "novelty_score": 67,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

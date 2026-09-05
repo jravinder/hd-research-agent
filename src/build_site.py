@@ -1241,6 +1241,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 68.0/100. PDE10A decline shows up on PET scans years before HD symptoms — the tracker's clearest presymptomatic biomarker — but a failed schizophrenia Phase 2 and no dedicated HD trial capped a report three comparator citations already assumed existed.",
         },
         {
+            "id": "EXP-019",
+            "date_display": "Sep 5, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_019_mpc_isr_report.md",
+            "page": "",
+            "override_title": "Blocking pyruvate overload to calm HD's overactive stress response",
+            "fallback_title": "Blocking pyruvate overload to calm HD's overactive stress response",
+            "fallback_headline": "Score: 62.0/100. MPC inhibitors normalize an overactive Integrated Stress Response specifically in mHTT-expressing cells — but with no dedicated HD trial and no effect on mHTT proteostasis, six comparator citations already assumed this report existed.",
+        },
+        {
             "id": "EXP-074",
             "date_display": "Sep 3, 2026",
             "model": "rule-based scoring",
