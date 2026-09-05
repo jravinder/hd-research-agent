@@ -1211,6 +1211,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 59.0/100. Donepezil, galantamine, and rivastigmine bring the tracker's strongest feasibility profile — decades of FDA-approved safety data — to a purely symptomatic target: HD's relatively preserved striatal cholinergic interneurons, with no disease-modifying claim and no HD-specific trial yet.",
         },
         {
+            "id": "EXP-146",
+            "date_display": "Sep 5, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_146_mfn_fusion_h137_report.md",
+            "page": "",
+            "override_title": "Mitofusin activation: the fusion half of HD's fission/fusion imbalance finally gets scored",
+            "fallback_title": "Mitofusin activation: the fusion half of HD's fission/fusion imbalance finally gets scored",
+            "fallback_headline": "Score: 43.2/100. h137's tracker score of 60 was an unexecuted LLM fallback default — this dedicated review finds real cross-model genetic evidence for MFN1/MFN2 loss in HD, but every pharmacological fusion-rescue data point is either unattributable (resveratrol) or borrowed from a different disease (MiM1 in CMT2A).",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
