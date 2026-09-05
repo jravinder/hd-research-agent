@@ -1251,6 +1251,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 62.0/100. MPC inhibitors normalize an overactive Integrated Stress Response specifically in mHTT-expressing cells — but with no dedicated HD trial and no effect on mHTT proteostasis, six comparator citations already assumed this report existed.",
         },
         {
+            "id": "EXP-020",
+            "date_display": "Sep 5, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_020_ferroptosis_iron_chelation_report.md",
+            "page": "",
+            "override_title": "Iron, lipid peroxidation, and a distinct HD cell-death pathway",
+            "fallback_title": "Iron, lipid peroxidation, and a distinct HD cell-death pathway",
+            "fallback_headline": "Score: 65.0/100. Ferrostatin-1 protects HD neurons in vitro and in R6/2 mice by blocking iron-driven lipid peroxidation — but no dedicated HD trial and an unresolved overlap with an earlier antioxidant hypothesis capped a report two comparator citations already assumed existed.",
+        },
+        {
             "id": "EXP-074",
             "date_display": "Sep 3, 2026",
             "model": "rule-based scoring",

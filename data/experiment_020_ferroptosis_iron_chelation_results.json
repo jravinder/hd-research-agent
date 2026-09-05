@@ -1,0 +1,59 @@
+{
+  "experiment": 20,
+  "experiment_id": "exp_020",
+  "hypothesis_id": "h048",
+  "drug_class": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
+  "target": "GPX4 (glutathione peroxidase 4) / iron-driven lipid peroxidation / ferroptosis cell death pathway in HD striatal neurons",
+  "date": "2026-09-05T06:26:22.242363+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Ferrostatin-1 protects HD patient-derived and R6/2 mouse striatal neurons from mHTT-induced death",
+      "authors": "per h048 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Direct in vitro (patient-derived neurons) and in vivo (R6/2 mice) evidence that pharmacological ferroptosis inhibition reduces mHTT-induced neurodegeneration, the tracker's strongest primary-evidence source for h048.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "R2* MRI and post-mortem analysis document labile iron pool expansion and reduced FTH1 in HD striatum",
+      "authors": "per h048 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Independent human-tissue and imaging validation that iron dysregulation -- the upstream driver h048 targets -- is a genuine, well-documented feature of HD striatum, not just a mechanism proposed from cell culture.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "NCT02728843",
+      "title": "FAIR-PARK-II: Deferiprone Phase 2 trial in Parkinson's disease",
+      "authors": "per h048 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Deferiprone is a CNS-penetrant, thalassemia-approved oral iron chelator with completed Phase 2 human dosing and safety data -- but the PD efficacy trial was negative for slowing motor progression, meaning cross-disease translation to HD is unproven despite the safety/PK data being real.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale (evidence_for and evidence_against entries); not independently re-verified against ClinicalTrials.gov this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Ferroptosis-GSH axis overlap with NAC/h027",
+      "authors": "per h048 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "GPX4 inactivation in HD neurons may be secondary to the same GSH/cysteine depletion h027 (NAC) already addresses broadly, rather than requiring a ferroptosis-specific intervention -- the tracker's own limitation on how mechanistically independent h048 truly is from an existing, earlier-scored hypothesis.",
+      "evidence_tier": "cellular",
+      "relevance": 5,
+      "note": "Carried forward from tracker rationale (evidence_against entry); not independently re-verified against a primary source this run."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 60,
+  "novelty_score": 64,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}
