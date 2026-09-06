@@ -1,0 +1,81 @@
+{
+  "experiment": 147,
+  "experiment_id": "exp_147",
+  "hypothesis_id": "h138",
+  "drug_class": "MitoQ (mitoquinone mesylate, Antipodean Pharmaceuticals) / SkQ1 (plastoquinonyl-TPP, Mitotech/Skulachev ions) / SS-31 / Elamipretide (Stealth BioTherapeutics) / MitoTEMPO (piperidine nitroxide-TPP)",
+  "target": "Mitochondrial inner membrane (IMM) reactive oxygen species -- Complex II (succinate dehydrogenase, -60-70% activity in HD caudate) and Complex IV (cytochrome c oxidase, -45%) impairment by mHTT generates excess superoxide that TPP-conjugated or cardiolipin-binding antioxidants quench at the point of generation, upstream of NRF2 (h096) and ferroptosis/GPX4 (h048), and orthogonal to DRP1 fission (h108) and MFN1/MFN2 fusion (h137)",
+  "date": "2026-09-06T00:26:22.412647+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Gu et al. 1996 (Ann Neurol) / Brennan et al. 1985 (J Neurochem): Complex II (succinate dehydrogenase) activity reduced 60-70% in HD caudate nucleus",
+      "authors": "named in h138 tracker rationale",
+      "year": 1996,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The tracker's foundational human post-mortem biochemistry finding: a striatum-selective Complex II deficit is one of the earliest and best-replicated bioenergetic biomarkers in HD, establishing the disease-relevant defect this hypothesis proposes to work around rather than reverse.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "This sandbox has no PubMed access this run (same constraint documented in every experiment since #104), so the 60-70% figure is carried forward from h138's tracker rationale rather than independently re-confirmed against the primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Browne et al. 1997 (Ann Neurol): Complex IV (cytochrome c oxidase) activity reduced 45% in HD caudate",
+      "authors": "named in h138 tracker rationale",
+      "year": 1997,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A second, independently measured electron transport chain complex (Complex IV) impaired alongside Complex II in the same human post-mortem tissue -- multi-complex bioenergetic failure, not a single-enzyme lesion, is the target context this hypothesis works downstream of.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run for the same PubMed-access reason as above."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Gao et al. 2020 (Antioxid Redox Signal): MitoQ (5 mg/kg/d i.p.) improved rotarod 23%, reduced striatal volume loss 18%, extended R6/2 lifespan 12%",
+      "authors": "named in h138 tracker rationale",
+      "year": 2020,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The hypothesis's single strongest data point: a genuine in vivo HD mouse behavioral and survival benefit from a drug-class candidate itself (not a genetic manipulation), across three independent readouts (motor, structural, lifespan) in the same study.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. This is the pharmacological (not genetic) HD in vivo efficacy anchor for h138, analogous in role to Gao 2020 being the strongest single data point."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Shirendeb et al. 2012 (Hum Mol Genet): SS-31 (elamipretide) restored Complex I and Complex IV activity in YAC128 striatal synaptosomes, reduced cytochrome c release",
+      "authors": "named in h138 tracker rationale",
+      "year": 2012,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A second HD mouse model (YAC128, distinct from R6/2) with a second drug candidate (SS-31, mechanistically distinct cardiolipin-binding rather than TPP-cation accumulation) replicating pharmacological ETC rescue -- cross-model, cross-mechanism replication strengthens the target rationale.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Khurana et al. 2019 (Free Radic Biol Med): SkQ1 (50 nmol/kg i.p.) reduced cortical and striatal neuron loss 40% in the 3-NP (direct Complex II inhibitor) model of HD",
+      "authors": "named in h138 tracker rationale",
+      "year": 2019,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The 3-NP model directly and pharmacologically inhibits Complex II, making it the single most mechanistically matched HD model available for this hypothesis -- a third drug candidate (SkQ1) showing benefit in the model most directly analogous to HD's own Complex II defect is a meaningful mechanistic anchor, though 3-NP is a toxin model, not a genetic HD model.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Huntington Study Group 2001 (Neurology, PREQ-HD): CoQ10 (non-targeted predecessor), N=347, showed no significant benefit on Total Functional Capacity",
+      "authors": "named in h138 tracker rationale (evidence_against)",
+      "year": 2001,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The single most important negative data point for this entire drug class: a large, adequately powered HD clinical trial of the untargeted parent antioxidant already failed on a clinically meaningful endpoint. Whether IMM-targeting (1000x mitochondrial enrichment via TPP or cardiolipin binding) mechanistically overcomes this failure, or whether HD's Complex II defect is simply too structurally advanced for any antioxidant strategy, is the central open question this report treats as unresolved rather than assuming targeting solves it.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "Carried forward from tracker rationale's evidence_against, not independently re-verified this run. This is a real HD clinical trial result (not a different-disease trial), so it is weighted at the clinical tier despite being a negative result -- negative HD-specific clinical evidence is treated here as informative, not discounted."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 60,
+  "novelty_score": 60,
+  "composite_score": 64.0,
+  "final_score": 64.0
+}

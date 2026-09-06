@@ -1221,6 +1221,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 43.2/100. h137's tracker score of 60 was an unexecuted LLM fallback default — this dedicated review finds real cross-model genetic evidence for MFN1/MFN2 loss in HD, but every pharmacological fusion-rescue data point is either unattributable (resveratrol) or borrowed from a different disease (MiM1 in CMT2A).",
         },
         {
+            "id": "EXP-147",
+            "date_display": "Sep 6, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_147_mitoq_antioxidants_h138_report.md",
+            "page": "",
+            "override_title": "Mitochondria-targeted antioxidants: MitoQ, SS-31 and SkQ1 get their first dedicated score",
+            "fallback_title": "Mitochondria-targeted antioxidants: MitoQ, SS-31 and SkQ1 get their first dedicated score",
+            "fallback_headline": "Score: 64.0/100. h138's tracker score of 64 was an unexecuted LLM fallback default — this dedicated review finds three drug candidates each rescuing a distinct HD-relevant model, but a large HD clinical trial of the untargeted parent compound (CoQ10) already failed, and no targeted candidate has yet been tested in human HD.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
