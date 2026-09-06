@@ -1231,6 +1231,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 64.0/100. h138's tracker score of 64 was an unexecuted LLM fallback default — this dedicated review finds three drug candidates each rescuing a distinct HD-relevant model, but a large HD clinical trial of the untargeted parent compound (CoQ10) already failed, and no targeted candidate has yet been tested in human HD.",
         },
         {
+            "id": "EXP-148",
+            "date_display": "Sep 6, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_148_ang1_tie2_pericyte_bbb_h139_report.md",
+            "page": "",
+            "override_title": "The BBB's own scaffolding: pericyte loss and the ANG1/TIE2 axis get HD's first vascular-structural score",
+            "fallback_title": "The BBB's own scaffolding: pericyte loss and the ANG1/TIE2 axis get HD's first vascular-structural score",
+            "fallback_headline": "Score: 54.6/100. h139's tracker score of 58 was an unexecuted regex-parse fallback default — this dedicated review finds converging (partly unpublished) evidence for early pericyte and TIE2 loss in HD, but zero pharmacological rescue data exists in any HD model, and its two clinical-stage candidates have an unresolved CNS-delivery mismatch.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

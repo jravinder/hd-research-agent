@@ -8899,3 +8899,39 @@ The `#76`-`#88` backlog now has 11 remaining gaps: `#78` (h139, ANG1/TIE2 pericy
 - Unique EXP- cards wired into `src/build_site.py`: **115** (was 114 — EXP-147 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #236 — 2026-09-06
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #148 report for h139 (ANG1/TIE2 pericyte-BBB restoration), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`), so no new branch was created. Checked out its existing head and re-fetched `origin/main`.
+
+### Sync to a clean base
+Unlike Runs #234/#235, `origin/main` had genuinely advanced (two daily-data-refresh merges, `887f1fe` and `c5bb38f`) since this branch's last sync. `git rebase origin/main` repeatedly hit the same `index.html` conflict at the same historical commit (`63e1fca`, from Aug 23) regardless of the correct merge-base — replaying 186 of this branch's own commits one at a time to reach a base only 2 commits ahead was the wrong tool for a branch this size. Used `git merge origin/main` instead (a single conflict-resolution pass): took `origin/main`'s copy for `data/data.json` (freshest daily-refresh numbers) and `index.html` (regenerated from scratch immediately after anyway), `data/preprints.json` auto-merged cleanly. `data/data.json`'s post-merge `last_updated` (`2026-09-06T12:02:25`) was well under 6h old, so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#78`/h139
+Run #235's honest note listed `#78` (h139, ANG1/TIE2 pericyte-BBB) as the next lowest-numbered gap in the `#76`-`#88` backlog after `#76`/h137 and `#77`/h138 were closed. Confirmed the same failure class but a different exact symptom: `run_experiment_78_ang1_tie2_pericyte_bbb.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes, so it would `ImportError` before any LLM call — and even if it ran, its own `parse_score()` falls back to a hardcoded `58` on any regex-match failure, which is exactly h139's current tracker score. No `data/experiment_078_results.json` or `data/experiment_078_*_report.md` exists anywhere in the repo. Confirmed non-duplicate: h139's own tracker rationale and the script's own orthogonality check both explicitly distinguish it from h043 (SEMA4D/pepinemab, microglial activation), h095 (JAK2/STAT3, cytokine cascade), h111 (TREM2 agonism, phagocytosis), and h098 (S1P modulation, lymphocyte egress) — h139 is the tracker's first hypothesis targeting the BBB's own pericyte-endothelial structure rather than a downstream immune-cell process.
+
+### What was done
+- Wrote `src/run_experiment_148_ang1_tie2_pericyte_bbb_h139.py` using the rule-based deterministic scoring pattern established in Experiments #145/#146/#147 (no LLM, no live network), reusing h139's own tracker rationale (the M-peri snRNA-seq preprint, Di Pardo 2017 albumin leakage, Bhatt 2021 R6/2 TIE2/ANGPT1 downregulation, Cho 2014 COMP-ANG1 stroke-model rescue, AKB-9778 Phase 2 NCT02050828, Faricimab FDA approval)
+- Scored Evidence/Feasibility/Novelty components (52/48/68) under the tracker's standard 0.40/0.35/0.25 weighting → composite **54.6/100**, run and confirmed via `python3 run_experiment_148_ang1_tie2_pericyte_bbb_h139.py` → `data/experiment_148_ang1_tie2_pericyte_bbb_h139_report.md` + `_results.json`. Score set independently from h139's placeholder tracker value of 58 (a coincidental near-match, not a target) — Evidence and Feasibility were marked down relative to h138 because zero candidate in this drug class has ever been tested for BBB/pericyte rescue in any HD model, and the two clinical-stage assets (Faricimab, AKB-9778) have an unresolved CNS-delivery-route mismatch; Novelty was marked up because this is the tracker's first vascular-structural (rather than immune-process) neuroinflammation hypothesis. Left h139's tracker `scores`/`dates` entries unmodified, following the precedent set by Experiments #146/#147 of treating the dedicated report as the authoritative record rather than overwriting the tracker's placeholder.
+- Added an `EXP-148` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-148` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Merged latest `origin/main` before starting work (see PR hygiene above); rebased onto `origin/main` again immediately before pushing; posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 10 remaining gaps: `#79` (h140, GABA-B PAM), `#80` (h141, DLK/MAP3K12), `#81` (h142, TMEM16F scramblase), `#82` (h143, CSF1R microglial depletion), `#83` (h144, G9a/EHMT2), `#84` (h145, PTP1B/PTPN1), `#85` (h146 — still never actually created as a tracker entry; verify before assuming a gap), `#86` (h147, PERK — already has a real, non-fallback tracker score of 63, may only need a write-up), `#87` (h148, RIPK1 necroptosis — same caveat, real score of 65), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified). The next pick by the same lowest-numbered rule is **`#79`** (h140, GABA-B PAM). Separately: if this rolling branch is ever allowed to drift more than a handful of commits behind `origin/main` again, prefer `git merge origin/main` over `git rebase origin/main` — the rebase's default fork-point detection replayed 186 of this branch's own commits (hitting the same historical `index.html` conflict) even though a direct `git merge-base` computation showed the true divergence from `origin/main` was only 2 commits; a merge resolves the conflict once instead of once per historical commit. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) was not re-tested this run since the data refresh was skipped (fresh from the just-merged `origin/main`).
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **116** tracked report files verified on disk (was 115 — Experiment #148 added)
+- Unique EXP- cards wired into `src/build_site.py`: **116** (was 115 — EXP-148 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
