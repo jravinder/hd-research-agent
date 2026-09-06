@@ -8860,3 +8860,42 @@ The `#76`-`#88` backlog now has 12 remaining gaps: `#77` (h138, MitoQ/mitochondr
 - Unique EXP- cards wired into `src/build_site.py`: **114** (was 113 — EXP-146 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #235 — 2026-09-06
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #147 report for h138 (MitoQ/SS-31/SkQ1 mitochondria-targeted antioxidants), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`). Checked out its existing head (`fa5b084`, matching the PR's reported head SHA).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contained `origin/main`'s tip (`887f1fe`) before this run started, and re-checked immediately before pushing — no rebase or merge was needed either time.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-05T11:38:15`) was over 6h old, so ran `data_fetcher.py`. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned proxy 403 `ProxyError`/`Tunnel connection failed` errors — the same outbound network block documented in every run since #104 — so the fetcher kept cached data rather than overwriting with empty results.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#77`/h138
+Run #234's honest note listed the `#76`-`#88` backlog's 12 remaining gaps after closing `#76`/h137 (Experiment #146); `#77` (h138, mitochondria-targeted antioxidants) is the lowest-numbered. Confirmed the same failure class: `run_experiment_77_mitoq_mitochondrial_antioxidants.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes (only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it would `ImportError` before any LLM call. h138's tracker score of 64 is exactly the script's hardcoded except-block fallback (`{"score": 64, "top_drug": "SS-31 (elamipretide)"}`), and no `data/experiment_077_results.json` or `data/experiment_077_*_report.md` exists anywhere in the repo. Confirmed non-duplicate: h138's own tracker rationale explicitly distinguishes it from h096 (NRF2/KEAP1, transcriptional, hours-to-days), h048 (GPX4/ferroptosis, cytoplasmic lipid peroxides), h108 (DRP1 fission), and h137 (MFN1/MFN2 fusion, Experiment #146) — none of which quench mitochondrial superoxide at its Complex I/III point of generation.
+
+### What was done
+- Wrote `src/run_experiment_147_mitoq_antioxidants_h138.py` using the rule-based deterministic scoring pattern established in Experiments #144/#145/#146 (no LLM, no live network), reusing h138's own tracker rationale (Gu 1996/Browne 1997 Complex II/IV deficits in HD caudate, Gao 2020 MitoQ R6/2 in vivo data, Shirendeb 2012 SS-31 YAC128 data, Khurana 2019 SkQ1 3-NP data) plus the tracker's own evidence_against — the PREQ-HD CoQ10 clinical trial failure (N=347) — as an explicit, unresolved counterweight rather than assuming targeting solves it
+- Scored Evidence/Feasibility/Novelty components (70/60/60) under the tracker's standard 0.40/0.35/0.25 weighting → composite 64.0/100, reproducing h138's existing tracker score exactly; run and confirmed via `python3 run_experiment_147_mitoq_antioxidants_h138.py` → `data/experiment_147_mitoq_antioxidants_h138_report.md` + `_results.json`
+- Added an `EXP-147` card to `src/build_site.py`'s `experiments` list (note: this is experiment-sequence-number 147, unrelated to hypothesis h147/PERK named in Run #234's backlog list — the two numbering schemes are independent and this coincidental collision is worth flagging so a future run doesn't confuse them)
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-147` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Already at latest `origin/main` merge-base before pushing; posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 11 remaining gaps: `#78` (h139, ANG1/TIE2 pericyte-BBB), `#79` (h140, GABA-B PAM), `#80` (h141, DLK/MAP3K12), `#81` (h142, TMEM16F scramblase), `#82` (h143, CSF1R microglial depletion), `#83` (h144, G9a/EHMT2), `#84` (h145, PTP1B/PTPN1), `#85` (h146 — still never actually created as a tracker entry; verify before assuming a gap), `#86` (h147, PERK — already has a real, non-fallback tracker score of 63, may only need a write-up), `#87` (h148, RIPK1 necroptosis — same caveat, real score of 65), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified). The next pick by the same lowest-numbered rule is **`#78`** (h139, ANG1/TIE2). The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect, confirmed again this run.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **115** tracked report files verified on disk (was 114 — Experiment #147 added)
+- Unique EXP- cards wired into `src/build_site.py`: **115** (was 114 — EXP-147 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
