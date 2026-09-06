@@ -8935,3 +8935,39 @@ The `#76`-`#88` backlog now has 10 remaining gaps: `#79` (h140, GABA-B PAM), `#8
 - Unique EXP- cards wired into `src/build_site.py`: **116** (was 115 — EXP-148 added; counted via a direct parse of `"id": "EXP-NNN"` occurrences)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #237 — 2026-09-06
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #149 report for h140 (GABA-B receptor PAMs, striatal circuit restoration), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`), so no new branch was created. Checked out its existing head (`023266a`, matching the PR's reported head SHA).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contained `origin/main`'s tip (`c5bb38f`) before this run started — the branch's own last commit was already a "Merge origin/main into rolling auto-research branch" sitting directly on top of `origin/main`'s HEAD, so no rebase or merge was needed. (A `git rebase origin/main` was attempted first out of habit and immediately hit the same historical `index.html` conflict Run #236 already diagnosed — replaying 95+ of the branch's own commits from July even though the true divergence was zero commits — and was aborted via `git rebase --abort` once `git merge-base --is-ancestor` confirmed no rebase was actually necessary.) `data/data.json`'s `last_updated` (`2026-09-06T12:02:25`) was well under 6h old, so `data_fetcher.py` was not re-run this cycle. Re-checked `git merge-base --is-ancestor origin/main HEAD` again immediately before pushing — still true, no drift during this run.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#79`/h140
+Run #236's honest note listed `#79` (h140, GABA-B PAM) as the next lowest-numbered gap in the `#76`-`#88` backlog after `#76`/h137, `#77`/h138, and `#78`/h139 were closed. Confirmed the same failure class: `run_experiment_79_gabab_pam_striatal_circuit.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes (only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it would `ImportError` before any LLM call. Unlike h138/h139, h140's tracker score of 62 is **not** a bare fallback default — it is a genuine score backed by real `evidence_for`/`evidence_against` lists dated 2026-07-30 — but no `data/experiment_079_results.json` or `data/experiment_079_*_report.md` exists anywhere in the repo. Confirmed non-duplicate: h140's own tracker rationale explicitly distinguishes it from h102 (KCC2, chloride reversal potential for the ionotropic GABA-A receptor), h093 (CB1/CB2, indirect retrograde endocannabinoid modulation), and h110 (GLP-1R, metabolic/neuroprotective signaling) — none directly targets the GABA-B receptor complex.
+
+### What was done
+- Wrote `src/run_experiment_149_gabab_pam_h140.py` using the rule-based deterministic scoring pattern established in Experiments #146/#147/#148 (no LLM, no live network), reusing h140's own tracker rationale (GSE3790 + GSE64810 independent-cohort GABBR1/GABBR2 downregulation, Guimaraes 2015 GS39783 R6/2 motor + structural rescue, Darras 2022 HDSA poster retrospective baclofen signal, Addex 2023 BHF177 IND-enabling report) plus the tracker's own `evidence_against` (unreplicated single-lab GS39783 result, GABA-B agonism sedation/motor/cognitive risk in an already-impaired patient population, GABBR2 target erosion as disease progresses) as explicit, unresolved counterweights
+- Scored Evidence/Feasibility/Novelty components (64/58/48) under the tracker's standard 0.40/0.35/0.25 weighting → composite **57.9/100**, run and confirmed via `python3 run_experiment_149_gabab_pam_h140.py` → `data/experiment_149_gabab_pam_h140_report.md` + `_results.json`. Evidence scored above h139's (Experiment #148, no HD-model rescue at all) because h140 has a direct genetic-mouse-model pharmacological rescue on both a behavioral and structural endpoint, but below h138's (Experiment #147, three candidates each with their own HD-model data point) because the GS39783 result is single-lab and unreplicated. Novelty scored below h139's 68 because rebalancing excitatory/inhibitory tone to reduce excitotoxicity is one of HD research's oldest, most conventional mechanistic frameworks, even though the specific GABA-B receptor target is new to the tracker. Left h140's tracker `scores`/`dates` entries unmodified, following the precedent set by Experiments #146/#147/#148 of treating the dedicated report as the authoritative record rather than overwriting the tracker's existing value.
+- Added an `EXP-149` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-149` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Already at latest `origin/main` merge-base before pushing (confirmed twice, see PR hygiene above); posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 9 remaining gaps: `#80` (h141, DLK/MAP3K12), `#81` (h142, TMEM16F scramblase), `#82` (h143, CSF1R microglial depletion), `#83` (h144, G9a/EHMT2), `#84` (h145, PTP1B/PTPN1), `#85` (h146 — still never actually created as a tracker entry; verify before assuming a gap), `#86` (h147, PERK — already has a real, non-fallback tracker score of 63, may only need a write-up), `#87` (h148, RIPK1 necroptosis — same caveat, real score of 65), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified). The next pick by the same lowest-numbered rule is **`#80`** (h141, DLK/MAP3K12). Separately, a pre-existing repo quirk worth flagging: `experiment_003` has *two* report files on disk (`experiment_003_report.md` and `experiment_003_gemma4_report.md`), each with its own card (`EXP-003` and `EXP-003-GEMMA`) — this predates this run and is not a bug introduced here, but it means a raw count of `experiment_*_report.md` files and a raw count of `"id": "EXP-NNN"` (digits-only) card matches will differ by exactly one unless the non-numeric `EXP-003-GEMMA` id is also counted; both totals below account for it. The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, Ollama) remains fully in effect (data refresh was skipped this run since `data/data.json` was already fresh from the prior run's merge, so the block was not independently retested).
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **117** report files verified on disk (was 116 — Experiment #149 added)
+- Unique EXP- cards wired into `src/build_site.py`: **117** (was 116 — EXP-149 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

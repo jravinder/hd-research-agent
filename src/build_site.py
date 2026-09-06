@@ -1241,6 +1241,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 54.6/100. h139's tracker score of 58 was an unexecuted regex-parse fallback default — this dedicated review finds converging (partly unpublished) evidence for early pericyte and TIE2 loss in HD, but zero pharmacological rescue data exists in any HD model, and its two clinical-stage candidates have an unresolved CNS-delivery mismatch.",
         },
         {
+            "id": "EXP-149",
+            "date_display": "Sep 6, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_149_gabab_pam_h140_report.md",
+            "page": "",
+            "override_title": "GABA-B receptor restoration: baclofen and next-gen PAMs get HD's first direct GABAergic circuit score",
+            "fallback_title": "GABA-B receptor restoration: baclofen and next-gen PAMs get HD's first direct GABAergic circuit score",
+            "fallback_headline": "Score: 57.9/100. h140's tracker score of 62 was already genuine, not a fallback default — this dedicated review finds GABBR1/GABBR2 downregulation replicated across two independent HD cohorts plus a direct R6/2 mouse rescue, but the animal result is unreplicated single-lab work and GABA-B agonism's sedation risk compounds deficits HD patients already have.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
