@@ -1261,6 +1261,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 59.9/100. h141's tracker score of 65 was already genuine, not a fallback default — this dedicated review finds a genetic knockout rescue plus two independent pharmacological rescues across two HD mouse lines, but DLK's own dual role in neuronal death versus axon regeneration is an unresolved safety concern unique to this hypothesis.",
         },
         {
+            "id": "EXP-151",
+            "date_display": "Sep 7, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_151_tmem16f_scramblase_h142_report.md",
+            "page": "",
+            "override_title": "TMEM16F/XKR8 scramblase inhibition: blocking HD's premature 'eat-me' signal gets its own standalone score",
+            "fallback_title": "TMEM16F/XKR8 scramblase inhibition: blocking HD's premature 'eat-me' signal gets its own standalone score",
+            "fallback_headline": "Score: 65.4/100. h142's tracker score of 62 was already genuine, not a fallback default — this report also corrects an earlier report's false claim that a standalone write-up already existed. Niclosamide and Benzbromarone give this the deepest bench of approved repurposing candidates in HD's phagoptosis pathway, but zero in vivo HD-model efficacy data exists and both candidates carry demonstrated off-target risk (bleeding, hepatotoxicity).",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
