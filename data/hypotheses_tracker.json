@@ -2143,8 +2143,36 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h084",
+      "drug": "Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs)",
+      "target": "Klotho (KL) anti-aging hormone signaling \u2014 antioxidant, anti-inflammatory, and FGF23/insulin-IGF1 co-receptor pathway",
+      "rationale": "A 2026 review (PMID 42693859) is the first to consolidate Klotho signaling as a neuroprotective strategy specifically for HD, noting mHTT-driven oxidative stress, neuroinflammation, and mitochondrial dysfunction overlap directly with the pathways Klotho counteracts in aging and other neurodegenerative disease models (Alzheimer's, Parkinson's). Klotho is a membrane-bound/secreted anti-aging hormone that suppresses oxidative stress via FoxO/Nrf2 activation, dampens NLRP3-driven neuroinflammation (already tracked in HD via h-series NLRP3 work), and modulates insulin/IGF-1 and Wnt signaling implicated in synaptic maintenance. Because HD is fundamentally a disease of accelerated cellular aging pathology in the striatum, restoring Klotho tone is mechanistically distinct from HTT-lowering, aggregation, or transcription-focused strategies already tracked. Key candidates: recombinant soluble alpha-Klotho protein (preclinical, tested in CKD and aging-cognition models), Klotho-inducing small molecules (atorvastatin, vitamin D receptor agonists \u2014 both already systemically available with known safety profiles), and early AAV-KL gene-therapy constructs used in aging research.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-09-07T06:27:38.968843"
+      ],
+      "status": "concept",
+      "source_pmids": [
+        "42693859"
+      ],
+      "evidence_for": [
+        "PMID 42693859 (Aug 2026) is the first dedicated review connecting Klotho biology to HD pathology, identifying a genuinely novel target axis not yet tracked",
+        "Klotho's antioxidant (FoxO/Nrf2) and anti-inflammatory (NLRP3 suppression) mechanisms map directly onto two pathology drivers HD already implicates",
+        "Recombinant Klotho protein and Klotho-inducing agents (statins, vitamin D) already have human safety data from CKD and aging-cognition research, lowering repurposing risk",
+        "Klotho decline is a known biomarker of neurodegenerative aging broadly, giving a plausible reason it could track with HD progression"
+      ],
+      "evidence_against": [
+        "Source is a review article, not a primary HD study \u2014 no direct preclinical efficacy data in HD models yet",
+        "No CNS-penetrant recombinant Klotho formulation has reached human dosing for any neurodegenerative indication",
+        "Klotho biology is pleiotropic (renal, bone, cardiovascular); systemic dosing carries off-target risk unrelated to HD",
+        "Mechanism is broadly neuroprotective/anti-aging rather than HD-specific \u2014 does not address CAG expansion or mHTT clearance directly"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-09-07T06:27:38.968843",
+  "total_refinements": 52
 }

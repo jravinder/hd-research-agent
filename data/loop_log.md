@@ -1,6 +1,43 @@
 
 ---
 
+## 2026-09-07 — Run #55
+
+**Branch:** claude/vibrant-rubin-739zj7 (session-assigned branch, separate from rolling PR #192)
+**Status:** New hypothesis h084 added (Klotho signaling neuroprotection)
+
+### Session note on branching
+
+This run's execution environment is pinned to a fixed session branch (`claude/vibrant-rubin-739zj7`) rather than the `auto/improve-*` rolling-branch convention used by prior runs. PR #192 (`auto/improve-20260716-wve003-allele-selective`, 201 commits, still open/unmerged against `main`) was left untouched — checking it out and rebasing was not possible under this session's branch constraint. This run instead branched fresh from current `main` (through PR #254, the 2026-09-06 data refresh) and will open its own PR. A future run with rolling-branch access should reconcile the two lines of work when merging.
+
+### Sync check
+- `main` HEAD: `c5bb38f` (PR #254, 2026-09-06 data refresh)
+- `data/data.json` was 18h old (last_updated 2026-09-06T12:02 UTC). Ran `data_fetcher.py` to refresh — all four external APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned `403 Forbidden` from the sandbox's outbound proxy (consistent with prior runs' notes on this constraint). The fetch would have overwritten `data.json` with an all-zero payload; this was caught and reverted (`git checkout -- data/data.json`) before any further step. Used the existing 20-paper local corpus in `data.json` for signal-finding instead.
+
+### Source signal
+PMID 42693859 (Aug 2026, *Current Molecular Medicine*): "Targeting Klotho Signaling for Neuroprotection in Huntington's Disease: A Comprehensive Review." First review to connect Klotho biology (an anti-aging hormone with antioxidant/FoxO-Nrf2, anti-inflammatory/NLRP3-suppressing, and insulin-IGF1/Wnt-modulating activity) specifically to HD pathology.
+
+### What was added
+- **h084**: Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs) [score: 58, status: concept]
+  - Target: Klotho (KL) signaling — antioxidant, anti-inflammatory, and FGF23/insulin-IGF1 co-receptor pathway
+  - Distinct from all prior hypotheses: mechanism is systemic anti-aging/neuroprotective rather than HTT-lowering, aggregation-targeting, or transcription-focused
+  - Honest caveat: source is a review article, not primary HD model data; no CNS-penetrant recombinant Klotho has reached human dosing for any neurodegenerative indication yet
+  - Source: PMID 42693859
+
+### Already tracked (verified not duplicated)
+Checked keywords against all 80 prior hypotheses (h001-h083, gaps at h006-h008): `klotho`, `sidt2`, `il17a`, `gsk3b`, `tfe3`, `casa`/`chaperone-assisted` — none present. `cholesterol`/`trkb`/`cyp46a1` (from a separate corpus paper on cholesterol-restoring corticostriatal connectivity) are already tracked under an existing hypothesis, so that signal was correctly skipped as non-novel.
+
+### Verification
+- `python3 src/build_site.py --no-deploy` — regenerated `index.html`, h084/Klotho confirmed present
+- `python3 scripts/check_site_links.py --local .` — passed
+- `bash scripts/guardrail-check.sh` — pre-existing failures on unrelated pages (missing disclaimers on `learn.html`, `about.html`, etc.; missing limitations sections on older experiment reports) are unchanged by this diff, which touches only `data/hypotheses_tracker.json` and `index.html`
+
+### Notes
+- 81 total hypotheses tracked (h001-h084, gaps at h006-h008)
+- External APIs blocked (403 proxy) in this sandbox; no live PubMed/Ollama access this run
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
