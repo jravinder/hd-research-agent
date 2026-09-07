@@ -1251,6 +1251,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 57.9/100. h140's tracker score of 62 was already genuine, not a fallback default — this dedicated review finds GABBR1/GABBR2 downregulation replicated across two independent HD cohorts plus a direct R6/2 mouse rescue, but the animal result is unreplicated single-lab work and GABA-B agonism's sedation risk compounds deficits HD patients already have.",
         },
         {
+            "id": "EXP-150",
+            "date_display": "Sep 7, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_150_dlk_map3k12_h141_report.md",
+            "page": "",
+            "override_title": "DLK/MAP3K12 inhibitors: HD's broadest animal-model evidence base gets its first dedicated score",
+            "fallback_title": "DLK/MAP3K12 inhibitors: HD's broadest animal-model evidence base gets its first dedicated score",
+            "fallback_headline": "Score: 59.9/100. h141's tracker score of 65 was already genuine, not a fallback default — this dedicated review finds a genetic knockout rescue plus two independent pharmacological rescues across two HD mouse lines, but DLK's own dual role in neuronal death versus axon regeneration is an unresolved safety concern unique to this hypothesis.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
