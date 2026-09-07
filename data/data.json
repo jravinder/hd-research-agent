@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-09-06T12:02:25.318578",
+  "last_updated": "2026-09-07T14:02:56.978502",
   "papers": [
     {
       "pmid": "42585290",
@@ -30,23 +30,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
     },
     {
-      "pmid": "42599294",
-      "title": "Real-world treatment patterns and outcomes of deutetrabenazine in patients with chorea associated with Huntington disease: A retrospective chart review study.",
-      "abstract": "IntroductionReal-world evidence of deutetrabenazine (DTBZ) treatment for Huntington disease (HD)-associated chorea is limited.MethodsThis is a non-interventional, retrospective chart review study from a Huntington's Disease Society of America clinical practice at the University of Alabama at Birmingham (UAB). Patients had a diagnosis of HD-associated chorea, DTBZ initiation (4/2017-12/2021), \u22652 visits at UAB, and \u22653 months of chorea-related care records post DTBZ initiation. The last Unified HD ",
-      "journal": "Journal of Huntington's disease",
-      "pub_date": "2026 Aug",
-      "authors": "Sung V, White A, Romdhani H",
-      "keywords": [
-        "chorea",
-        "clinical care",
-        "health services outcomes research",
-        "movement disorders",
-        "prevalence"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42599294/"
-    },
-    {
       "pmid": "42693859",
       "title": "Targeting Klotho Signaling for Neuroprotection in Huntington's Disease: A Comprehensive Review.",
       "abstract": "HD is a hereditary neurodegenerative disease caused by the amplification of the CAG trinucleotide repeat in the HTT gene, leading to a Mutant Huntingtin (mHTT) protein that dysregulates transcription, promotes protein aggregation, induces neuroinflammation, and impairs mitochondrial function. Motor dysfunction, cognitive decline, and mental disorders are manifestations of these biochemical abnormalities. Effective disease-modifying treatments are still limited, even with recent improvements. Thi",
@@ -63,6 +46,23 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42693859/"
+    },
+    {
+      "pmid": "42599294",
+      "title": "Real-world treatment patterns and outcomes of deutetrabenazine in patients with chorea associated with Huntington disease: A retrospective chart review study.",
+      "abstract": "IntroductionReal-world evidence of deutetrabenazine (DTBZ) treatment for Huntington disease (HD)-associated chorea is limited.MethodsThis is a non-interventional, retrospective chart review study from a Huntington's Disease Society of America clinical practice at the University of Alabama at Birmingham (UAB). Patients had a diagnosis of HD-associated chorea, DTBZ initiation (4/2017-12/2021), \u22652 visits at UAB, and \u22653 months of chorea-related care records post DTBZ initiation. The last Unified HD ",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Aug",
+      "authors": "Sung V, White A, Romdhani H",
+      "keywords": [
+        "chorea",
+        "clinical care",
+        "health services outcomes research",
+        "movement disorders",
+        "prevalence"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42599294/"
     },
     {
       "pmid": "42617409",
@@ -129,21 +129,6 @@
       ],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42606180/"
-    },
-    {
-      "pmid": "42371730",
-      "title": "Proteomic Impact of Peripheral Expression of Mutant Huntingtin in C. elegans.",
-      "abstract": "Huntington's Disease (HD), a neurodegenerative disorder, is caused by the expansion of a polyglutamine (polyQ) tract near the N-terminus of the huntingtin protein (HTT), resulting in HTT aggregation. While associated with neurodegeneration, HTT is expressed ubiquitously throughout the body, leading to potential peripheral consequences of aggregation. However, the impact on peripheral tissues remains poorly understood in comparison to the central nervous system. Here, a Caenorhabditis elegans (C.",
-      "journal": "Journal of proteome research",
-      "pub_date": "2026 Aug",
-      "authors": "Ezeigbo E, Stonebraker A, Yuliantoro H",
-      "keywords": [
-        "C. elegans",
-        "DIA-PASEF",
-        "proteomics"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42371730/"
     },
     {
       "pmid": "42615639",
@@ -327,6 +312,23 @@
       "keywords": [],
       "hd_relevance_score": 16,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42607284/"
+    },
+    {
+      "pmid": "42644714",
+      "title": "Decoding neuronal vulnerability: Multidimensional analysis of D1R- and D2R- medium-sized spiny neurons in Huntington's disease.",
+      "abstract": "Understanding the molecular mechanisms driving selective neuronal vulnerability to different neurodegenerative disorders remains a crucial, unsolved question. Here, we explored the case of Huntington's disease (HD), where the striatum and, specifically, dopamine receptor 1 (D1R) and dopamine receptor 2 (D2R) medium-sized spiny neurons (MSNs) exhibit differential susceptibility to the HTT CAG-repeat expansion mutation, with D2R-neurons being impacted earlier and more significantly. To unravel dif",
+      "journal": "Brain pathology (Zurich, Switzerland)",
+      "pub_date": "2026 Aug",
+      "authors": "Bergonzoni G, Pellegrini M, Savino A",
+      "keywords": [
+        "D1R",
+        "D2R",
+        "Huntington's disease",
+        "differential vulnerability, transcriptomic analyses",
+        "medium\u2010sized spiny neurons (MSNs)"
+      ],
+      "hd_relevance_score": 16,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42644714/"
     }
   ],
   "trials": [
@@ -663,6 +665,12 @@
   ],
   "hdbuzz": [
     {
+      "title": "Hot techniques in HD research",
+      "link": "https://en.hdbuzz.net/hot-techniques-in-hd-research/",
+      "pub_date": "Mon, 07 Sep 2026 13:00:00 +0000",
+      "description": "\u23f1\ufe0f11 min read &#124; Five HD scientists discuss the cutting-edge techniques driving their work. These technical innovations will provide biological insights and move us closer to treatments. "
+    },
+    {
       "title": "Keeping an Eye on HD: Can Visual Thinking Skills Help Track Disease Progression?",
       "link": "https://en.hdbuzz.net/keeping-an-eye-on-hd-can-visual-thinking-skills-help-track-disease-progression/",
       "pub_date": "Thu, 03 Sep 2026 13:00:00 +0000",
@@ -715,12 +723,6 @@
       "link": "https://en.hdbuzz.net/hd-2026-milton-wexler-biennial-symposium-day-1/",
       "pub_date": "Wed, 12 Aug 2026 13:30:00 +0000",
       "description": "\u23f1\ufe0f 28 min read &#124; Day 1 of HD2026 is a wrap! From what human brains can teach us about HD, to HTT1a, somatic CAG expansion and the normal biology of HTT, today\u2019s talks spanned the spectrum from fundamental biology to potential treatments."
-    },
-    {
-      "title": "Prilenia shares HD trial data with CHDI to help future research",
-      "link": "https://en.hdbuzz.net/prilenia-shares-hd-trial-data-with-chdi-to-help-future-research/",
-      "pub_date": "Thu, 06 Aug 2026 13:00:00 +0000",
-      "description": "Clinical trial data can drive discovery long after a study ends. Prilenia donated placebo-arm data from 2 HD clinical trials to CHDI, a valuable resource for researchers to better understand placebo effects, HD progression and future trial design."
     }
   ],
   "targets": [],
