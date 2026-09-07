@@ -9005,3 +9005,42 @@ The `#76`-`#88` backlog now has 8 remaining gaps: `#81` (h142, TMEM16F scramblas
 - Unique EXP- cards wired into `src/build_site.py`: **118** (was 117 — EXP-150 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #239 — 2026-09-07
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #151 report for h142 (TMEM16F/XKR8 scramblase inhibition), continuing the `#76`-`#88` backlog sweep, and corrected a citation error in Experiment #138
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`), so no new branch was created. Checked out its existing head (`536bf90`, matching the PR's reported head SHA).
+
+### Sync to a clean base
+`git rebase origin/main` was attempted first and, as in every prior run, hit an immediate `index.html`/`data/data.json` conflict because this branch carries ~200 commits of its own history relative to `origin/main`'s merge-base, so a linear rebase replays every one of them. Unlike prior runs, `git merge-base --is-ancestor origin/main HEAD` returned **false** this time — `origin/main` had genuinely moved ahead by 2 commits (a data-refresh merge and its underlying auto-update commit) since this branch's last "Merge origin/main" commit. Aborted the rebase and instead ran `git merge origin/main`, which produced exactly 2 conflicts (`data/data.json`, `index.html` — both fully regenerated/auto-updated files). Resolved `data/data.json` by taking `origin/main`'s copy (`last_updated: 2026-09-07T14:02:56` vs. this branch's stale `2026-09-06T12:02:25`) and took a placeholder for `index.html` before fully regenerating it via `build_site.py --no-deploy` afterward. `data/data.json`'s `last_updated` was well under 6h old after the merge, so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#81`/h142 — plus a citation error
+Run #238's honest note listed `#81` (h142, TMEM16F scramblase) as the next lowest-numbered gap after `#76`/h137 through `#80`/h141 were closed. Confirmed the same failure class: `run_experiment_81_tmem16f_scramblase.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes. h142's tracker score of 62 is a genuine score (real `evidence_for`/`evidence_against`, dated 2026-07-30), not a fallback default.
+
+While preparing the report, found that `data/experiment_138_ps_scramblase_complement_phagoptosis_triad_report.md` (2026-08-18, a three-way comparison of h142 vs. h066 vs. h128) states in its own Background section that h142 was "already the primary subject of Experiment #81." A direct filesystem search (`ls data/experiment_081*`, a grep for `"hypothesis_id": "h142"` across every `data/experiment_*_results.json`) confirms this is false — no such file has ever existed in this repo. Experiment #138's own Strategy B analysis of h142 (Evidence 58 / Feasibility 72 / Novelty 68, composite 65.4/100) is itself genuine and citation-backed, not fabricated — it was simply never given its own standalone file, and #138's background text incorrectly asserted one already existed.
+
+### What was done
+- Wrote `src/run_experiment_151_tmem16f_scramblase_h142.py`, reusing Experiment #138's own Evidence/Feasibility/Novelty scores (58/72/68 → composite 65.4/100) for continuity rather than re-deriving new numbers from the same source citations (Shen 2019 JBC, Graham 2010 J Neurosci, Sakurai 2021 Nat Commun, Kunzelmann 2014 Br J Pharmacol, the July 2026 phagoptosis preprint, and the Scott syndrome bleeding-phenotype evidence_against)
+- Explicitly documented the Experiment #138 citation error in the new report's Background section and in this log entry, and cross-referenced h142's relationship to h066/h128 (the tracker's phagoptosis pathway family) rather than re-litigating #138's head-to-head ranking
+- Ran `python3 run_experiment_151_tmem16f_scramblase_h142.py` → `data/experiment_151_tmem16f_scramblase_h142_report.md` + `_results.json`
+- Added an `EXP-151` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-151` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Re-confirmed `git merge-base --is-ancestor origin/main HEAD` immediately before pushing — true, no drift during this run; posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 7 remaining gaps: `#82` (h143, CSF1R microglial depletion), `#83` (h144, G9a/EHMT2), `#84` (h145, PTP1B/PTPN1), `#85` (h146 — still never actually created as a tracker entry; verify before assuming a gap), `#86` (h147, PERK — already has a real, non-fallback tracker score of 63, may only need a write-up), `#87` (h148, RIPK1 necroptosis — same caveat, real score of 65), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified). The next pick by the same lowest-numbered rule is **`#82`** (h143, CSF1R microglial depletion). Separately: this run is the first in a while where `git merge-base --is-ancestor origin/main HEAD` returned false at the start — always re-check this before assuming "no rebase/merge needed" is still true; it will flip back to false again the next time `origin/main` gets new commits (e.g. the next daily data-refresh merge) after this branch's own merge commit. When it does, prefer `git merge origin/main` over `git rebase origin/main` on this branch specifically — the rebase replays ~200 of the branch's own historical commits and reliably hits a stale `index.html` conflict within the first 100, while a merge against a branch that is only a handful of commits behind produces at most 2 conflicts (`data/data.json`, `index.html`), both trivially resolved by taking `origin/main`'s fresher `data.json` and fully regenerating `index.html` afterward via `build_site.py --no-deploy`.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **119** report files verified on disk (was 118 — Experiment #151 added)
+- Unique EXP- cards wired into `src/build_site.py`: **119** (was 118 — EXP-151 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
