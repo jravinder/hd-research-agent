@@ -2671,3 +2671,40 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-07 12:29 UTC — Run #54
+
+**Branch:** claude/vibrant-rubin-i3bt5x (fresh from main @ c5bb38f)
+**PR:** (opened this run)
+**Status:** New hypothesis h085 added (IL17A → GSK3B → TFE3 autophagy-lysosomal axis)
+
+### A note on branching and open-PR sprawl
+
+This session's execution environment pins development to a single fixed branch (`claude/vibrant-rubin-i3bt5x`) and cannot check out or push to another branch, so the "one rolling PR" convention from the loop instructions could not be followed literally. At the start of this run there were already two open PRs against `main`:
+- **#192** (`auto/improve-20260716-wve003-allele-selective`, 201 commits, opened 2026-07-16) — the long-running rolling branch, far ahead with many more hypotheses (its own PR body references h136+).
+- **#255** (`claude/vibrant-rubin-739zj7`, opened 2026-09-07T06:28 UTC, ~6h before this run) — a same-pattern session-pinned branch from the prior 6-hour cycle, which added h084 (Klotho signaling) and hit the identical branching constraint.
+
+This run branches fresh from current `main` (through PR #254), same as #255 did. **Reconciliation is still needed**: merging #192, #255, and this PR in sequence will produce an `h084`/`h085` ID collision between #255 and this PR (both numbered relative to main's h083), on top of #192's much larger divergence. Whoever merges these should renumber hypothesis IDs as needed — the underlying content (drug/target/rationale) has no overlap between the three branches.
+
+### Source signal
+
+PMID 42494065 (Aug 2026, journal *Autophagy*): "IL17A disrupts autophagy-lysosomal function and lysosome reformation through the GSK3B-TFE3 signaling pathway in Huntington disease."
+- IL17A (proinflammatory cytokine, Th17/γδ T cells) identified as a pathogenic driver of HD via GSK3B-mediated inhibition of TFE3 (a TFEB-paralog CLEAR-network transcription factor), impairing autophagy-lysosomal clearance and lysosome reformation.
+- Two druggable entry points: upstream IL17A-neutralizing biologics (secukinumab, ixekizumab, bimekizumab — all FDA-approved for psoriasis/PsA) or downstream GSK3B inhibitors (tideglusib, AZD1080).
+
+### What was done
+- Added **h085** (IL17A-neutralizing antibodies / GSK3B inhibitors as TFE3 autophagy-lysosomal restorers) to `data/hypotheses_tracker.json` [score: 65, status: concept]
+- Regenerated `index.html` via `build_site.py --no-deploy` (81 drug hypotheses total; h085 does not make the top-6 homepage cards at score 65, same threshold behavior documented for h076)
+- `python3 scripts/check_site_links.py --local .` — passed
+
+### Already tracked (verified not duplicated)
+Checked `il17`, `il-17`, `gsk3b`, `tfe3`, `casa`, `chaperone-assisted`, `sidt2`, `lysosome reformation`, `autophagy-lysosomal` against all 80 prior hypotheses (h001-h083) — none present. h002 (lithium) already targets GSK-3β but for a distinct mechanism (TDP-43 phosphorylation, not the IL17A/TFE3 lysosomal-biogenesis axis) — differentiated explicitly in h085's rationale. h053 (Urolithin A/PINK1-Parkin mitophagy) is a separate, mitochondria-specific autophagy arm.
+
+### Sandbox note
+`data/data.json` was ~24h old at the start of this run. `data_fetcher.py` was run to refresh it; all four external APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned `403 Forbidden` from this sandbox's outbound proxy (same known constraint noted in prior runs, e.g. #255). The zeroed-out fetch result was reverted (`git checkout -- data/data.json`) and the existing local paper corpus (20 papers) was used for signal-finding instead.
+
+### Verification
+- `python3 src/build_site.py --no-deploy` — regenerated `index.html`, h085 confirmed present in tracker and reflected in the "reviewed 81 drug ideas" activity feed entry
+- `python3 scripts/check_site_links.py --local .` — passed

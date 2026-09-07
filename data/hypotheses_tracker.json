@@ -2143,8 +2143,38 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h085",
+      "drug": "IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers",
+      "target": "IL17A \u2192 GSK3B \u2192 TFE3 signaling axis \u2014 autophagy-lysosomal pathway (ALP) and lysosome reformation",
+      "rationale": "PMID 42494065 (Aug 2026, published in Autophagy) identifies IL17A, a proinflammatory cytokine from Th17/gamma-delta T cells, as a pathogenic driver of HD that disrupts the autophagy-lysosomal pathway and lysosome reformation specifically through the GSK3B-TFE3 signaling axis. TFE3 is a MiT/TFE-family transcription factor (TFEB paralog) that drives CLEAR-network autophagy/lysosomal biogenesis genes; GSK3B-mediated phosphorylation inhibits TFE3 nuclear activity, analogous to mTORC1's inhibitory control of TFEB. IL17A elevation \u2014 already documented in HD neuroinflammation \u2014 activates GSK3B, suppressing TFE3 and impairing clearance of mHTT aggregates via lysosomal exhaustion. Two independent pharmacological entry points follow: (1) upstream IL17A blockade with approved anti-IL17A biologics (secukinumab/Cosentyx, ixekizumab/Taltz, bimekizumab/Bimzelx \u2014 all approved for psoriasis/psoriatic arthritis) to reduce the inflammatory trigger, or (2) direct GSK3B inhibition (tideglusib, AZD1080) to relieve TFE3 suppression and restore autophagy-lysosomal flux. Distinct from h002 (lithium/GSK-3\u03b2 targeting TDP-43 phosphorylation \u2014 a different substrate and disease mechanism), h053 (Urolithin A/mitophagy-PINK1-Parkin, a separate autophagy arm specific to damaged mitochondria), and h001 (tocilizumab/IL-6, a different cytokine axis). This is the first tracker entry connecting an inflammatory cytokine directly to the TFE3 lysosomal-biogenesis checkpoint in HD.",
+      "scores": [
+        65
+      ],
+      "dates": [
+        "2026-09-07T12:26:45.505009"
+      ],
+      "status": "concept",
+      "source_pmids": [
+        "42494065"
+      ],
+      "evidence_for": [
+        "PMID 42494065 published in Autophagy (Aug 2026): direct mechanistic evidence that IL17A drives ALP and lysosome-reformation dysfunction via GSK3B-TFE3 in an HD-specific model",
+        "TFE3/TFEB CLEAR-network activation is an established, validated strategy for clearing aggregation-prone proteins in neurodegeneration",
+        "Secukinumab, ixekizumab and bimekizumab are already FDA-approved with well-characterized long-term safety records, lowering repurposing risk for the upstream IL17A-blockade arm",
+        "GSK3B is a long-validated, druggable kinase with CNS-penetrant inhibitor precedent (lithium, h002) supporting feasibility of the downstream arm",
+        "Elevated peripheral and CNS IL-17/Th17 signaling has independent prior support in HD neuroinflammation literature"
+      ],
+      "evidence_against": [
+        "Approved anti-IL17A monoclonal antibodies are large biologics with poor blood-brain-barrier penetration \u2014 peripheral IL17A blockade may not adequately reduce CNS pathway activity",
+        "GSK3B is a pleiotropic kinase (Wnt signaling, glycogen metabolism, tau phosphorylation); systemic inhibition carries broad off-target risk",
+        "Mechanism was characterized in preclinical models only \u2014 no HD clinical data yet for either arm",
+        "TFE3 and TFEB have overlapping but non-identical targets; GSK3B inhibition may not fully substitute for direct TFEB/TFE3 activators",
+        "Anti-inflammatory strategies (h001/tocilizumab and others) have not yet shown clinical HD benefit, tempering expectations for a second cytokine-axis approach"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-09-07T12:26:45.505009",
+  "total_refinements": 52
 }
