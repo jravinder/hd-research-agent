@@ -9044,3 +9044,39 @@ The `#76`-`#88` backlog now has 7 remaining gaps: `#82` (h143, CSF1R microglial 
 - Unique EXP- cards wired into `src/build_site.py`: **119** (was 118 — EXP-151 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #240 — 2026-09-08
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #152 report for h143 (CSF1R inhibition, microglial depletion), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`), so no new branch was created. Checked out its existing head (`0deaca5`, matching the PR's reported head SHA).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already fully contained `origin/main`'s tip (`49b009b`) before this run started, so no rebase or merge was needed — re-confirmed a second time immediately before pushing, still true. `data/data.json`'s `last_updated` (`2026-09-07T14:02:56`) was ~22h old (over the 6h threshold), so `data_fetcher.py` was re-run: all four public APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) again returned `403 Forbidden` from the sandbox's outbound proxy gateway, reconfirmed via `curl "$HTTPS_PROXY/__agentproxy/status"` (`recentRelayFailures` showing `connect_rejected` / policy denial for all four hosts). The fetcher's fallback logic kept the cached data and added the `stale_sources: ["papers", "trials", "hdbuzz"]` flag. This outbound network block has now been reconfirmed independently on every run since #104.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#82`/h143
+Run #239's honest note listed `#82` (h143, CSF1R microglial depletion) as the next lowest-numbered gap in the `#76`-`#88` backlog after `#76`/h137 through `#81`/h142 were closed. Confirmed the same failure class: `run_experiment_82_csf1r_microglia_depletion.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes (only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`), so it would `ImportError` before any LLM call. h143's tracker score of 61 is a genuine score backed by real `evidence_for`/`evidence_against` lists dated 2026-07-30, not a bare fallback default. No `data/experiment_082_results.json` or `data/experiment_082_*_report.md` exists anywhere in the repo, and no other results file carries `"hypothesis_id": "h143"` as its primary subject.
+
+### What was done
+- Wrote `src/run_experiment_152_csf1r_microglial_depletion_h143.py` using the rule-based deterministic scoring pattern established in Experiments #146-#151 (no LLM, no live network), reusing h143's own tracker rationale (Yang 2021 R6/2 PLX3397 — survival +18 days, aggregate burden -34%; Bhagat 2021 R6/2 PLX5622 — TNF-α -68%, IL-1β -54%, striatal volume +22%, DARPP-32+ neurons +28%, rotarod +31%; Crotti 2014 human-tissue transcriptomics; GSE64810; cross-model validation in ALS/AD/FTD; pexidartinib's FDA approval) plus the tracker's own `evidence_against` (single-lab R6/2-only replication, KIT off-target hematopoietic liability, no HD biomarker dosing protocol, and the mechanistic conflict with h111/TREM2 agonism) as explicit, unresolved counterweights
+- Scored Evidence/Feasibility/Novelty components (70/70/50) under the tracker's standard 0.40/0.35/0.25 weighting → composite **65.0/100**, run and confirmed via `python3 run_experiment_152_csf1r_microglial_depletion_h143.py` → `data/experiment_152_csf1r_microglial_depletion_h143_report.md` + `_results.json`. Evidence scored above every prior backlog experiment (h140/h141/h142) because h143 is the first with two independent HD-model pharmacological rescues (not one), each producing multiple converging quantified endpoints in the same R6/2 model, backed by human-tissue transcriptomic confirmation. Feasibility scored on par with h140's FDA-approved baclofen, driven by pexidartinib's existing FDA approval and Phase 2 human safety data, offset by KIT-driven hematopoietic monitoring and the more selective compounds (PLX5622/PLX73086) remaining research-only. Novelty scored at 50 — CSF1R/PLX-compound microglial depletion is already well-established across the broader neurodegeneration field (ALS, AD, FTD), so the mechanism itself isn't new, but it is the first CSF1R-axis hypothesis in this tracker and directly opposes the already-tracked h111 (TREM2 agonism) in strategy. Explicitly documented this h111 conflict as a genuine, unresolved strategic fork rather than adjudicating it. Left h143's tracker `scores`/`dates` entries unmodified, following the precedent set by Experiments #146-#151 of treating the dedicated report as the authoritative record rather than overwriting the tracker's existing value.
+- Added an `EXP-152` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-152` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Re-confirmed `git merge-base --is-ancestor origin/main HEAD` immediately before pushing — still true, no drift during this run; posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 6 remaining gaps: `#83` (h144, G9a/EHMT2), `#84` (h145, PTP1B/PTPN1), `#85` (h146 — still never actually created as a tracker entry; verify before assuming a gap), `#86` (h147, PERK — already has a real, non-fallback tracker score of 63, may only need a write-up), `#87` (h148, RIPK1 necroptosis — same caveat, real score of 65), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified). The next pick by the same lowest-numbered rule is **`#83`** (h144, G9a/EHMT2). The outbound network block (PubMed/ClinicalTrials.gov/HDBuzz/Open Targets) was independently re-tested this run (via a real `data_fetcher.py` run, not skipped) and remains fully in effect. A genuine strategic tension between h143 (this run, CSF1R depletion) and h111 (TREM2 agonism, tracked separately) was flagged but not resolved — a future run could design a head-to-head or combination/sequencing comparison between the two as its own experiment rather than continuing the numeric backlog sweep, if that's judged more valuable than the next raw gap.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **120** report files verified on disk (was 119 — Experiment #152 added)
+- Unique EXP- cards wired into `src/build_site.py`: **120** (was 119 — EXP-152 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
