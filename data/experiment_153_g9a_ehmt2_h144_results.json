@@ -1,0 +1,93 @@
+{
+  "experiment": 153,
+  "experiment_id": "exp_153",
+  "hypothesis_id": "h144",
+  "drug_class": "UNC0642 (SGC/Vedadi-Brown lab, IC50 G9a 2.5 nM / GLP 3.0 nM, >500x selectivity over other methyltransferases, oral bioavailability ~30%, brain Kp,uu ~0.6, best-in-class CNS-penetrant G9a/GLP dual inhibitor, restored H3K9me2 marks at PGC-1alpha and CHCHD2 promoters in Q111 HD knock-in mouse striatal cells) / BIX01294 (Kubicek 2007 Nat Chem Biol, first selective G9a inhibitor, IC50 G9a 1.9 uM, quinazolinamine scaffold, BBB-penetrant, proof-of-concept in HD primary striatal neurons, moderate potency and some cytotoxicity at high concentrations) / A-366 (AbbVie 2016 J Med Chem, IC50 G9a 3.3 nM, >50x over EZH2/DOT1L/PRMT1, reduced hepatotoxicity vs BIX01294, oral pre-clinical) / UNC0631 (optimized analog, IC50 G9a 0.72 nM, improved BBB penetration vs UNC0638)",
+  "target": "G9a (EHMT2) / GLP (EHMT1) \u2014 the H3K9 dimethyltransferase complex that writes silencing H3K9me2 marks. mHTT interacts directly with the REST/NRSF co-repressor complex, and G9a/GLP are core REST complex components recruited to neuron-specific gene promoters, causing aberrant silencing of BDNF (exon IV), DARPP-32, PGC-1alpha, and KCC2 \u2014 precisely the genes most depleted in HD transcriptomics (GSE64810: BDNF -68%, DARPP-32 -74%, PGC-1alpha -81% in HD caudate). Mechanistically distinct from EZH2/PRC2 (h092, H3K27me3 writer), all HDAC inhibitors (different epigenetic class, including HDAC3-selective RGFP966 in h130), and LSD1/KDM1A (h078, erases H3K4me marks rather than writing H3K9me2). G9a inhibition targets the upstream epigenetic silencing mechanism proposed to drive the broader ~360-gene HD transcriptional dysregulation signature, rather than compensating downstream for individual gene losses.",
+  "date": "2026-09-08T18:25:16.632170+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Biagioli et al. (CHDI-funded): G9a knockdown or BIX01294 treatment in HD iPSC-derived striatal neurons reverses aberrant H3K9me2 promoter enrichment at BDNF exon IV, DARPP-32, and PGC-1alpha, restoring expression to near-wild-type levels",
+      "authors": "named in h144 tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The strongest single data point in this hypothesis's evidence base \u2014 a direct causal demonstration, in a human HD cellular model, that removing G9a activity reverses the specific promoter-level H3K9me2 marks and restores expression of three separate genes independently confirmed as depleted in HD human tissue (GSE64810).",
+      "evidence_tier": "cellular",
+      "relevance": 8,
+      "note": "Carried forward from h144's own tracker rationale, not independently re-confirmed this run. A cellular (iPSC-derived neuron) result, not a whole-animal in vivo HD model \u2014 h144's own evidence_against explicitly states no published in vivo HD mouse data exists yet for UNC0642 or A-366."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Vedadi/CHDI collaboration 2021: UNC0642 restored H3K9me2 marks at PGC-1alpha and CHCHD2 promoters in Q111 HD knock-in mouse striatal cells",
+      "authors": "named in h144 tracker rationale",
+      "year": 2021,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Extends the Biagioli finding to a second cellular system (Q111 knock-in mouse striatal cells rather than human iPSC neurons) using the best-in-class CNS-penetrant compound (UNC0642, brain Kp,uu ~0.6), and adds a second rescued promoter target (CHCHD2) to the mechanism.",
+      "evidence_tier": "cellular",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. Still a cultured-cell result derived from an HD knock-in mouse line, not dosing of a live animal \u2014 the tracker's own evidence_against is explicit that all positive UNC0642/A-366 results to date are cellular, not in vivo."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "GSE64810 HDinHD RNA-seq: BDNF -68%, DARPP-32 -74%, PGC-1alpha -81% in HD caudate vs control \u2014 all REST target genes silenced by G9a/GLP H3K9me2 deposition",
+      "authors": "HDinHD consortium dataset, named in h144 tracker rationale",
+      "year": null,
+      "journal": "public transcriptomic dataset, not independently re-verified this run",
+      "key_finding": "Confirms in human HD tissue that the specific genes the G9a/GLP mechanism is proposed to silence are indeed the most depleted REST-network genes \u2014 the human-tissue anchor for the whole hypothesis, though it does not itself measure G9a/GLP activity or H3K9me2 occupancy directly.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-queried against GEO this run (no PubMed/GEO network access in this sandbox). Demonstrates the downstream gene-expression signature the hypothesis predicts, not direct confirmation that G9a/GLP or H3K9me2 marks themselves are elevated at these loci in human HD tissue specifically."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "mHTT direct co-immunoprecipitation with G9a and RCOR1 (REST co-repressor 1) confirmed in striatal nuclear fractions",
+      "authors": "named in h144 tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The direct mechanistic link the whole hypothesis rests on: physical association between mHTT, G9a, and the REST co-repressor complex in striatal nuclear tissue, rather than an inferred or purely correlative relationship.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. A biochemical/mechanistic (co-IP) result rather than a therapeutic-intervention endpoint \u2014 establishes plausibility of the target, not efficacy of any candidate inhibitor."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "H3K9me2 chromatin dysregulation precedes neuronal loss in R6/2 mice \u2014 detectable at 4 weeks (presymptomatic), peak HD transcriptional dysregulation by 8 weeks",
+      "authors": "named in h144 tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Establishes disease-stage timing consistent with G9a-driven transcriptional pathology acting upstream of neuronal loss, supporting the rationale for early intervention \u2014 but this is a correlative timing observation, not a therapeutic rescue result with any of the four candidate compounds.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. Observational chromatin-timing data in R6/2 mice, not a drug-intervention study \u2014 none of UNC0642, BIX01294, A-366, or UNC0631 was dosed in this observation."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "UNC0642 CNS penetrance (brain Kp,uu ~0.6), oral bioavailability (~30%), and clean methyltransferase selectivity panel (>500x G9a/GLP over EZH2, PRMT5, SETD2, DOT1L)",
+      "authors": "named in h144 tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A tractable CNS drug profile on paper \u2014 oral, brain-penetrant, and cleanly selective against the other major methyltransferase families the tracker already tracks separately (EZH2/h092) \u2014 but this is preclinical pharmacokinetic characterization, not human PK, safety, or efficacy data.",
+      "evidence_tier": "chemistry",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. No FDA-approved G9a inhibitor exists and no compound in this class has entered human trials for any indication, per h144's own evidence_against."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Mechanistic and developmental overlap with h130 (HDAC3-selective inhibition, RGFP966): both reverse transcriptional dysregulation in HD by targeting REST complex components; epistasis and combination effects not characterized",
+      "authors": "named in h144 tracker rationale (evidence_against)",
+      "year": null,
+      "journal": "internal tracker cross-reference, not a primary literature source",
+      "key_finding": "An unresolved overlap the hypothesis itself flags: G9a/GLP inhibition and HDAC3-selective inhibition both target REST-complex-mediated silencing of the same or overlapping gene sets, but whether they are additive, redundant, or antagonistic when combined has never been tested.",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "Carried forward from h144's own evidence_against, not independently re-verified this run. A logical/mechanistic overlap flagged by the tracker itself, not an empirical finding from a specific combination study."
+    }
+  ],
+  "evidence_score": 61,
+  "feasibility_score": 46,
+  "novelty_score": 56,
+  "composite_score": 54.5,
+  "final_score": 54.5,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h144, closing the #76-#88 backlog gap left by the original run_experiment_83_g9a_ehmt2_h3k9me2_hd.py script's stale `from llm import query_llm` import."
+}

@@ -1281,6 +1281,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 65.0/100. h143's tracker score of 61 was already genuine, not a fallback default — pexidartinib and PLX5622 produced the broadest single-model endpoint coverage of any hypothesis in this backlog sweep, but both R6/2 results are single-lab and the strategy directly conflicts with the tracker's own TREM2-agonism hypothesis (h111), which activates rather than depletes the same microglia.",
         },
         {
+            "id": "EXP-153",
+            "date_display": "Sep 8, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_153_g9a_ehmt2_h144_report.md",
+            "page": "",
+            "override_title": "G9a/GLP epigenetic inhibitors: reversing HD's REST-complex gene silencing gets its own standalone score",
+            "fallback_title": "G9a/GLP epigenetic inhibitors: reversing HD's REST-complex gene silencing gets its own standalone score",
+            "fallback_headline": "Score: 54.5/100. h144's tracker score of 67 was already genuine, not a fallback default — a direct mHTT-G9a-RCOR1 interaction and two cellular rescue systems restore HD's most depleted REST target genes, but zero in vivo HD animal efficacy data exists and no G9a inhibitor has ever reached human trials for any indication.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
