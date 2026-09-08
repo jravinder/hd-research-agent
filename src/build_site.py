@@ -1271,6 +1271,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 65.4/100. h142's tracker score of 62 was already genuine, not a fallback default — this report also corrects an earlier report's false claim that a standalone write-up already existed. Niclosamide and Benzbromarone give this the deepest bench of approved repurposing candidates in HD's phagoptosis pathway, but zero in vivo HD-model efficacy data exists and both candidates carry demonstrated off-target risk (bleeding, hepatotoxicity).",
         },
         {
+            "id": "EXP-152",
+            "date_display": "Sep 8, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_152_csf1r_microglial_depletion_h143_report.md",
+            "page": "",
+            "override_title": "CSF1R inhibition: depleting HD's chronically activated microglia gets its own standalone score",
+            "fallback_title": "CSF1R inhibition: depleting HD's chronically activated microglia gets its own standalone score",
+            "fallback_headline": "Score: 65.0/100. h143's tracker score of 61 was already genuine, not a fallback default — pexidartinib and PLX5622 produced the broadest single-model endpoint coverage of any hypothesis in this backlog sweep, but both R6/2 results are single-lab and the strategy directly conflicts with the tracker's own TREM2-agonism hypothesis (h111), which activates rather than depletes the same microglia.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
