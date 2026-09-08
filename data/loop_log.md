@@ -2671,3 +2671,41 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-08 — Run #56
+
+**Branch:** claude/vibrant-rubin-o8850r (session-assigned branch, separate from rolling PR #192)
+**Status:** New hypothesis h086 added (CASA pathway / arimoclomol)
+
+### Note on branching and open-PR sprawl
+
+Same constraint documented in Runs #54 (PR #255, h084/Klotho) and #55 (PR #256, h085/IL17A-GSK3B-TFE3): this session's execution environment is pinned to a fixed branch and cannot check out or rebase PR #192's `auto/improve-20260716-wve003-allele-selective` branch (204 commits, opened 2026-07-16, still open — its own body references hypotheses far beyond h083). Two more session-pinned PRs are also open against `main`: #255 (h084, Klotho) and #256 (h085, IL17A/GSK3B/TFE3), neither merged yet. This run branches fresh from current `main` (through the 2026-09-08 pull, `49b009b`) and numbers its new entry **h086** specifically to avoid colliding with the h084/h085 already claimed by #255/#256. **Reconciliation is still needed** when merging #192, #255, #256, and this PR — hypothesis IDs will need renumbering, but the underlying content across all four branches is mutually non-overlapping (Klotho, IL17A/GSK3B/TFE3, PDE10A/TAK-063 experiment, and CASA/arimoclomol respectively).
+
+### Sync check
+- `main` HEAD: `49b009b` (through the 2026-09-06/07 data refreshes)
+- `data/data.json` was ~10h old (last_updated 2026-09-07T14:02 UTC). Ran `data_fetcher.py` to refresh — all four external APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned `403 Forbidden` from the sandbox's outbound proxy (same constraint noted in Runs #54/#55). The fetch overwrote `data.json` with an all-zero payload; caught and reverted (`git checkout -- data/data.json`) before any further step. Used the existing 20-paper local corpus for signal-finding instead.
+
+### Source signal
+
+PMID 42690709 (Sept 2026, *Journal of Huntington's Disease*): "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives."
+- Frames CASA — the HSPB8-BAG3-HSC70 co-chaperone complex that routes misfolded/aggregation-prone proteins to autophagosomal clearance — as a proteostasis mechanism shared across polyQ diseases (the review draws a direct HD/SBMA comparison).
+- Points to arimoclomol (HSF1 co-inducer, upregulates HSPB8/HSP70) as the most clinically mature compound acting on this exact pathway: FDA-approved for Niemann-Pick disease type C (2024, with miglustat) and previously in a completed Phase 2/3 ALS trial (ORARIALS-01) — real CNS-penetrant human safety data, though that ALS trial missed its primary endpoint.
+
+### What was added
+- **h086**: Arimoclomol (HSF1 co-inducer / heat-shock response amplifier) as a CASA pathway enhancer [score: 66, status: concept]
+  - Target: CASA — HSPB8-BAG3-HSC70 co-chaperone complex
+  - Differentiated from h057 (genistein, incidental HSP70 mention, no co-chaperone specificity), h070 (CBP/CREBBP transcriptional route), h009 (anle138b, acts on already-formed oligomers) and h080 (TG2/C2-8, blocks polyQ multimerization initiation) — h086 acts upstream via induced chaperone-mediated selective clearance
+  - Honest caveat carried in evidence_against: source is a review, not primary HD-model efficacy data, and arimoclomol's own ALS trial did not meet its primary endpoint
+
+### Already tracked (verified not duplicated)
+Checked `casa`, `chaperone-assisted`, `hspb8`, `bag3`, `sidt2`, `arimoclomol`, `hsp70`, `hsp90`, `dnajb` against all 83 prior hypotheses (h001-h083, plus h084/h085 pending in #255/#256) — only incidental HSP70/HSP90 mentions in h057 and h083 with different mechanisms, no CASA-machinery or arimoclomol entry. SIDT2 (PMID 41736445) was also considered as a candidate signal but arimoclomol/CASA offered a more concrete, actionable drug candidate with existing clinical data.
+
+### Verification
+- `python3 src/build_site.py --no-deploy` — regenerated `index.html`; hypothesis count badge and activity feed both updated to "81" (h086 added on top of main's 80)
+- `python3 scripts/check_site_links.py --local .` — passed
+
+### Notes
+- 81 total hypotheses tracked on this branch (h001-h083 + h086; gaps at h006-h008; h084/h085 pending merge from #255/#256)
+- External APIs blocked (403 proxy) in this sandbox; no live PubMed/Ollama access this run
