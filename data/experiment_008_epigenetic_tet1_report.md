@@ -48,7 +48,13 @@ The phosphoproteomic findings (MXRA8) suggest that post-translational modificati
 
 Investigate the synergistic effect of restoring lipid raft integrity (Exp 7) and providing TET1 cofactor support (Ascorbate). Specifically, treat HD models with a combination therapy targeting both membrane stability and DNA demethylation to assess rescue of proteostasis markers (e.g., reduced ubiquitinated aggregates, improved mitochondrial respiration).
 
+## Limitations
+
+- The Ascorbate and Decitabine assessments are the model's reasoning from published mechanism and off-target-safety data, not results from testing either compound in an HD-specific epigenetic model.
+- The PTM Integration and Novel Hypotheses sections link phosphoproteomic, lipid, and metabolic findings from separate papers into one narrative; this integration has not itself been tested and may not hold up once examined directly.
+- Ascorbate's "highly promising" framing reflects mechanistic plausibility (it is a known TET cofactor), not clinical efficacy data in HD — no trial evidence is cited here.
+
 ---
 
-*Disclaimer: AI-generated educational content. Not clinical advice.*
+*Disclaimer: AI-generated educational content. Not medical or clinical advice.*
 *Model: Gemma 4 local inference. Data: PubMed (last 24 months).*

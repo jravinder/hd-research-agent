@@ -56,7 +56,13 @@ The gut-brain axis fits perfectly as the *upstream trigger* for the proteostasis
 
 Focus on quantifying the direct metabolic link between gut dysbiosis and mitochondrial failure in post-mortem or advanced model tissue. Specifically: Measure key metabolites (e.g., succinate, fumarate) and assess mitochondrial respiratory chain activity in striatal neurons derived from HD models fed a high-inflammatory/dysbiotic diet.
 
+## Limitations
+
+- Rifaximin, Sodium Butyrate, and AMPA PAM assessments are the model's reasoning about repurposing candidates based on their known mechanisms, not results from testing them in an HD gut-brain axis model.
+- The "Cascade Integration" section (gut dysbiosis → inflammation → lipid raft/proteostasis failure) is a hypothesized ordering assembled from separate papers on different systems; the causal chain has not been demonstrated end-to-end in one study.
+- Human gut-brain axis dynamics differ from the rodent/culture models most cited papers rely on — translatability to HD patients is uncertain.
+
 ---
 
-*Disclaimer: AI-generated educational content. Not clinical advice.*
+*Disclaimer: AI-generated educational content. Not medical or clinical advice.*
 *Model: Gemma 4 local inference. Data: PubMed (last 24 months).*

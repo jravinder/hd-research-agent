@@ -2671,3 +2671,42 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-08 — Run #57
+
+**Branch:** claude/vibrant-rubin-j56iwc (session-assigned branch)
+**Status:** Guardrail script fix + honest limitations sections added to 4 experiment reports. No new hypothesis this run.
+
+### PR pile-up: why this run skipped option (a)
+
+At the start of this run three open PRs already existed against `main`, each adding one new hypothesis from the same starting point (h084 in #255, h085 in #256, h086 in #258), plus the long-stale `auto/improve-20260716-wve003-allele-selective` branch (#192, opened 2026-07-16). Every one of #255/#256/#258 documents the same root cause: this session's execution environment is pinned to a single fixed branch and cannot check out or rebase someone else's PR branch, so the "one rolling PR" convention cannot be followed literally, and each run has instead opened its own PR from `main`. Adding a fourth hypothesis (h087) on top of that would only deepen the eventual `hypotheses_tracker.json` merge conflict across #255/#256/#258/#192 without reducing it. Reconciling those four branches is unchanged from prior runs' notes — still needed, still not something a single 6-hour run can do without checkout access to the other branches.
+
+Instead, this run picked option (d) — a site/tooling improvement that touches none of `hypotheses_tracker.json`'s insertion point, so it merges cleanly regardless of which of #255/#256/#258/#192 lands first.
+
+### Sync check
+- `main` HEAD: `49b009b` (through the 2026-09-07 data refresh, PR #257). No rebase needed — this branch was already even with `main`.
+- `data/data.json` was ~16h old (last_updated 2026-09-07T14:02 UTC). Did not attempt `data_fetcher.py`: the outbound proxy returns `403 Forbidden` for external hosts in this sandbox (confirmed directly this run via `curl` to `eutils.ncbi.nlm.nih.gov`, consistent with every prior run's notes), so a live refresh isn't possible from here — left `data.json` untouched rather than overwrite it with a failed/empty fetch.
+
+### What was found
+
+Running `bash scripts/guardrail-check.sh` (the project's own safety-guardrail checker, per CLAUDE.md's "We are data scientists, not doctors — always disclaim") showed 12 failing HTML pages and 4 failing experiment reports. Investigating showed two different real issues:
+
+1. **False positives in the disclaimer check (12 pages).** `shared.js`'s "Universal footer" block (`shared.js:380-391`) injects a "not medical advice" footer into every page at runtime unless one is already present — so pages like `learn.html`, `about.html`, `hypotheses.html`, `privacy.html`, etc. do show the disclaimer to real users, but `guardrail-check.sh` only greps the static HTML source and can't see JS-injected content, so it flagged all 12 as missing a disclaimer they actually have.
+2. **One genuine gap.** `workspace.html` is a bare redirect stub (meta-refresh to `dashboard.html`) that never loads `shared.js`, so it had no disclaimer at all, static or injected.
+3. **4 experiment reports genuinely missing an honest limitations section.** `experiment_006_june2026_report.md`, `_007_lipid_proteostasis_report.md`, `_008_epigenetic_tet1_report.md`, and `_009_gut_brain_axis_report.md` each ended with only a one-line "Not clinical advice" disclaimer and no discussion of what's speculative vs. established — unlike `experiment_005_report.md`/`_010_nad_metabolic_report.md`/`_011_chorea_footwear_report.md`, which all carry a "Limitations" section per CLAUDE.md's "Be honest about what worked and what didn't."
+
+### What was implemented
+
+- `scripts/guardrail-check.sh`: the HTML disclaimer check now also passes a page that includes `shared.js` (with a comment explaining why), instead of only grepping static text. Still fails a page with neither.
+- `workspace.html`: added a static one-line disclaimer (it doesn't load `shared.js`, so it needed its own).
+- `data/experiment_006_june2026_report.md`, `_007_lipid_proteostasis_report.md`, `_008_epigenetic_tet1_report.md`, `_009_gut_brain_axis_report.md`: each got a short "## Limitations" section (specific to that report's actual claims — e.g. noting which "assessments" are the model's reasoning rather than wet-lab results) and the closing disclaimer now says "not medical or clinical advice" instead of just "not clinical advice" (the guardrail's static check specifically looks for "medical").
+
+### Verification
+- `bash scripts/guardrail-check.sh` — now passes with 0 failures (was 16 failures at the start of this run)
+- `python3 src/build_site.py --no-deploy` — regenerated `index.html` (only the always-changing relative-time activity feed strings differ; hypothesis count unchanged since this run didn't touch the tracker)
+- `python3 scripts/check_site_links.py --local .` — passed
+
+### Not duplicated / no collision risk
+This run touches `scripts/guardrail-check.sh`, `workspace.html`, four `data/experiment_00{6,7,8,9}_*_report.md` files, and `index.html`'s regenerated activity-feed strings only — none of which overlap with `data/hypotheses_tracker.json`, so merging this PR before or after #255/#256/#258/#192 should not conflict with any of them.
