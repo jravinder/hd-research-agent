@@ -9080,3 +9080,39 @@ The `#76`-`#88` backlog now has 6 remaining gaps: `#83` (h144, G9a/EHMT2), `#84`
 - Unique EXP- cards wired into `src/build_site.py`: **120** (was 119 — EXP-152 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #241 — 2026-09-08
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #153 report for h144 (G9a/EHMT2 H3K9 dimethyltransferase inhibition), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`), plus four unrelated `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259) that do not match the `auto/improve-*` naming pattern this loop tracks, so no new branch was created. Checked out the existing head (`3bbe975`, matching the PR's reported head SHA).
+
+### Sync to a clean base
+`origin/main` had moved ahead by 2 commits (a daily data-refresh merge, #260) since this branch's last "Merge origin/main" commit, so `git merge origin/main` was used instead of `git rebase origin/main` (per the precedent set in Run #239's honest note — a rebase would replay ~200 of this branch's own commits against a constantly-regenerated `index.html`). Produced exactly 2 conflicts (`data/data.json`, `index.html`), both auto-generated files: resolved `data/data.json` by taking `origin/main`'s fresher copy (`last_updated: 2026-09-08T12:44:47` vs. this branch's stale `2026-09-07T14:02:56`) and took a placeholder for `index.html` before fully regenerating it via `build_site.py --no-deploy` afterward. `data/preprints.json` merged cleanly on its own (additive, non-conflicting — 2 new bioRxiv preprints from `origin/main`'s refresh). `data/data.json`'s `last_updated` was well under 6h old after the merge, so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#83`/h144
+Run #240's honest note listed `#83` (h144, G9a/EHMT2) as the next lowest-numbered gap after `#76`/h137 through `#82`/h143 were closed. Confirmed the same failure class: `run_experiment_83_g9a_ehmt2_h3k9me2_hd.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes. h144's tracker score of 67 is a genuine score (real `evidence_for`/`evidence_against`, dated 2026-07-31), not a fallback default. No `data/experiment_083_results.json` or `data/experiment_083_*_report.md` exists anywhere in the repo, and no other results file carries `"hypothesis_id": "h144"` as its primary subject.
+
+### What was done
+- Wrote `src/run_experiment_153_g9a_ehmt2_h144.py` using the rule-based deterministic scoring pattern established in Experiments #146-#152 (no LLM, no live network), reusing h144's own tracker rationale verbatim (Biagioli et al. CHDI-funded iPSC rescue, the Vedadi/CHDI 2021 UNC0642 Q111 knock-in cellular rescue, GSE64810 human-tissue transcriptomics, the direct mHTT-G9a-RCOR1 co-IP, and h144's own `evidence_against` — no in vivo HD animal efficacy data for any candidate, no FDA-approved G9a inhibitor, and the flagged-but-uncharacterized overlap with h130/HDAC3)
+- Scored Evidence/Feasibility/Novelty components (61/46/56) under the tracker's standard 0.40/0.35/0.25 weighting → composite **54.5/100**. Evidence was capped below h143 (two independent in vivo R6/2 rescues) because h144's own evidence base is exclusively cellular (human iPSC neurons, Q111 knock-in mouse striatal cells) with zero whole-animal HD efficacy data for any of the four candidate compounds. Feasibility scored the lowest of any hypothesis reviewed in this backlog sweep so far — no FDA-approved or clinical-stage G9a inhibitor exists for any indication, versus h140's baclofen and h143's pexidartinib. Novelty scored moderate (56): the G9a/GLP mechanism class is well-studied outside HD, but this is the tracker's first G9a-axis hypothesis, with a genuinely unresolved combination question flagged against h130 (HDAC3 inhibition), the tracker's other REST-complex-targeting epigenetic entry
+- Ran `python3 run_experiment_153_g9a_ehmt2_h144.py` → `data/experiment_153_g9a_ehmt2_h144_report.md` + `_results.json`
+- Added an `EXP-153` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-153` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 5 remaining gaps: `#84` (h145, PTP1B/PTPN1), `#85` (h146 — still never actually created as a tracker entry; verify before assuming a gap), `#86` (h147, PERK — already has a real, non-fallback tracker score of 63, may only need a write-up), `#87` (h148, RIPK1 necroptosis — same caveat, real score of 65), and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified). The next pick by the same lowest-numbered rule is **`#84`** (h145, PTP1B/PTPN1). Separately: the four `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259) noted under PR hygiene above have been open and untouched by this loop for multiple runs now — they don't match the `auto/improve-*` pattern this loop is scoped to manage, so this loop correctly leaves them alone, but a human maintainer may want to review/merge/close them separately since they appear to be stale one-off hypothesis additions from other sessions.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **121** report files verified on disk (was 120 — Experiment #153 added)
+- Unique EXP- cards wired into `src/build_site.py`: **121** (was 120 — EXP-153 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
