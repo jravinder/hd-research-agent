@@ -758,8 +758,30 @@
       "category": "genetic and genomic medicine",
       "url": "https://www.medrxiv.org/content/10.64898/2026.01.09.26343811v1",
       "ingested_at": "2026-09-03T12:39:54.557865"
+    },
+    "10.64898/2026.09.01.748650": {
+      "doi": "10.64898/2026.09.01.748650",
+      "title": "Adeno-Associated Virus Mediated Expression of Bcl-xL Attenuates Apoptosis in Fuchs Endothelial Corneal Dystrophy",
+      "authors": "Little, N.; Yan, J.; Dhupar, N.; Ong Tone, S.",
+      "abstract": "Fuchs Endothelial Corneal Dystrophy (FECD) is characterized by progressive corneal endothelial cell loss and the formation of corneal guttae. Currently, there is a global shortage of donor corneas and new strategies are needed to reduce the need for corneal transplantation. While adeno-associated viruses (AAVs) have the capacity to deliver anti-apoptotic genes to human corneal endothelial cells (CECs), this has not been fully explored as a therapeutic strategy for FECD. In this study, we evaluated the transduction efficiency of self-complementary (sc-) and single-stranded (ss-) AAV2 serotypes in human CECs and ex vivo tissues and assessed whether AAV-mediated expression of Bcl-xL could attenuate apoptosis in FECD. Seventeen scAAV2 serotypes were screened for transduction efficiency in normal human CECs via green fluorescent protein (GFP) expression. The top 4 AAV2 serotypes were further evaluated in FECD cell lines, healthy cadaveric donor specimens, and FECD patient specimens. FECD cell lines were transduced with anti-apoptotic ssAAV2/5-Bcl-xL (AAV2/5-CAG-eGFP-P2A-BCLXL) and treated with etoposide to induce apoptosis. We found that scAAV2/5 demonstrated high transduction efficienc",
+      "posted_date": "2026-09-03",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.01.748650v1",
+      "ingested_at": "2026-09-08T12:41:40.669893"
+    },
+    "10.64898/2026.09.03.749147": {
+      "doi": "10.64898/2026.09.03.749147",
+      "title": "Computer vision-aided locomotor behavioral analysis identifies therapeutic motor signatures in a mouse model of Huntington disease",
+      "authors": "Du, L.; Wang, Z.; Wu, Q.; Liu, H.; Bavkar, A.; Zhou, Y.; Shi, Y.; Lim, L. A.; Guo, J.; Qin, Z.; Ross, C. A.; Duan, W.",
+      "abstract": "Huntington disease (HD) is a neurodegenerative disorder characterized by progressive motor dysfunction. Traditional open-field tests quantify spontaneous locomotor parameters; however, fine mouse motor signatures, particularly disease stage-specific changes in HD motor symptoms and pharmacodynamic responses to therapeutic treatments. Here, we employed a computer vision-aided behavioral flow analysis designed to quantify fine, HD-relevant motor dysfunction in the zQ175DN HD mouse model, ranging from early HD-like motor signatures to well-defined motor deficits. Markerless pose estimation and Keypoint-MoSeq segmented standard top-view open-field recordings into recurrent behavioral syllables, which were then organized into higher-order clusters and transition networks. Disease stage-dependent changes in syllable occurrence, syllable duration, behavioral-state composition, and transition structure were identified. These analyses are not possible with traditional open-field assays. Syllable-duration features provided the strongest genotype discrimination, and HD-like motor features were also characterized by hub remodeling and transition-network disorganization. These features were int",
+      "posted_date": "2026-09-07",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.03.749147v1",
+      "ingested_at": "2026-09-08T12:43:02.528700"
     }
   },
-  "last_run": "2026-09-07T14:02:56.792633",
-  "total_preprints": 69
+  "last_run": "2026-09-08T12:44:47.491970",
+  "total_preprints": 71
 }
