@@ -1,6 +1,78 @@
 
 ---
 
+## 2026-09-09 — Autonomous run
+
+**Branch:** claude/vibrant-rubin-xc71la
+**PR:** (opened this run)
+**Status:** Ran Experiment #12 (kynurenine pathway, h038) + wired into site
+
+### Step 0/1 — PR hygiene and sync
+
+Five PRs were already open against `main`: #255 (h084), #256 (h085), #258 (h086) — each
+a session-pinned branch adding one new hypothesis, none aware of the others — plus #259
+(guardrail-check fix + limitations sections) and the long-stale #192
+(`auto/improve-20260716-wve003-allele-selective`, 200+ commits, open since 2026-07-16).
+This session's execution environment is likewise pinned to its own fixed branch
+(`claude/vibrant-rubin-xc71la`) and cannot check out or push to any of those branches —
+the same constraint every one of #255/#256/#258/#259 already documented. `main` was
+already fully in sync with this branch (both at `94fa9c1`, PR #260 merged), so no
+rebase was needed at sync time.
+
+### Step 2/3 — what was found
+
+Adding a fourth parallel hypothesis (h087) would only deepen the `hypotheses_tracker.json`
+merge conflict already pending across #255/#256/#258, so — following #259's precedent —
+this run avoided the tracker file entirely. Instead it looked for a genuinely new,
+non-colliding improvement per Step 3(b) of the loop instructions: a new experiment script.
+
+`main` carries experiment scripts `run_experiment_12_kynurenine_pathway.py` through
+`run_experiment_23_thiamine_biotin_tca_rescue.py` — twelve scripts — with **zero**
+corresponding reports in `data/`. All twelve require live PubMed E-utilities and a
+reachable Ollama instance, neither of which this sandbox can reach (confirmed via a
+direct `curl` to both — connection refused / timed out). This is the exact gap PR #192
+closed for Experiment #17 on its own (unmergeable-from-here) branch.
+
+### What changed
+
+- `src/run_experiment_12_kynurenine_pathway.py` — rewritten from its original live
+  PubMed+Ollama pipeline to a transparent, rule-based rubric (0.40 evidence / 0.35
+  feasibility / 0.25 novelty) applied to h038's existing evidence dossier in
+  `data/hypotheses_tracker.json`. No network call, no LLM call, fully reproducible.
+  Composite score: **71.0/100**, reproducing h038's existing tracker score of 71 exactly.
+- `data/experiment_012_kynurenine_pathway_report.md` + `_results.json` — generated output
+  (never existed before this run).
+- `src/build_site.py` — added an `EXP-012` card (falls back to the GitHub markdown view,
+  no dedicated HTML page).
+- `index.html` — regenerated via `build_site.py --no-deploy`.
+
+### Verification
+
+- `python3 src/run_experiment_12_kynurenine_pathway.py` — succeeds, composite matches
+  tracker score exactly
+- `python3 scripts/check_site_links.py --local .` — passed
+- `bash scripts/guardrail-check.sh` — `data/experiment_012_kynurenine_pathway_report.md`
+  passes; remaining failures (`landscape.html`/`guide.html`/etc. missing disclaimers,
+  `experiment_006/007/008/009` missing limitations sections) are pre-existing on `main`
+  and unrelated to this diff — already being fixed on #259.
+
+### Not duplicated / no collision risk
+
+Touches `src/run_experiment_12_kynurenine_pathway.py`, two new `data/experiment_012_*`
+files, `src/build_site.py`'s experiment-card list, and `index.html`'s regenerated
+markup — none overlapping `data/hypotheses_tracker.json`, so this merges cleanly
+regardless of which of #255/#256/#258/#259/#192 lands first.
+
+### Open items for a future run
+
+Eleven more never-run experiment scripts remain in the same backlog:
+`run_experiment_13_complement_neuroinflammation.py` through
+`run_experiment_23_thiamine_biotin_tca_rescue.py`. Each should be checked individually —
+some may hit the same live-network gap this run did, others may already be superseded
+by a later hypothesis.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

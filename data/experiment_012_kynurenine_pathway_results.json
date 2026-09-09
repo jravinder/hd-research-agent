@@ -1,0 +1,41 @@
+{
+  "experiment_id": "EXP-012-KYNURENINE-PATHWAY",
+  "timestamp": "2026-09-09T00:25:19.974408",
+  "method": "rule-based (no LLM, no live network)",
+  "hypothesis_id": "h038",
+  "hypothesis_drug": "Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers)",
+  "tracker_score": 71,
+  "composite_score": 71.0,
+  "score_breakdown": {
+    "evidence": {
+      "score": 80,
+      "weight": 0.4,
+      "rationale": "Two independently validated KMO-inhibitor tool compounds (CHDI-00340246: >80% striatal QUIN reduction + improved rotarod in R6/2 mice; Ro61-8048: 90%+ QUIN suppression) plus a 30+ year post-mortem biomarker (QUIN elevated 5-10x in HD striatum, Beal 1986 / Schwarcz 1992) and a 2026 pharmacotherapy review (PMID 42162688) tying the pathway to HD's neuropsychiatric and cognitive burden. Capped below 90 because no HD clinical-trial data exists for any KMO or IDO1 inhibitor as of 2026."
+    },
+    "feasibility": {
+      "score": 63,
+      "weight": 0.35,
+      "rationale": "IDO1 inhibitors (epacadostat, BMS-986205) already carry human PK/safety data from oncology Phase 2/3 trials, giving a real repurposing path. KMO inhibitors (CHDI-00340246, Ro61-8048) remain preclinical tool compounds not yet optimized for human dosing, and CNS/brain penetrance is unconfirmed clinically for either drug class."
+    },
+    "novelty": {
+      "score": 68,
+      "weight": 0.25,
+      "rationale": "Mechanistically orthogonal to every mHTT-lowering hypothesis (h014/h022/h032) and to h020's SPN ion-channel strategy: h038 targets the excitotoxin *source* (kynurenine pathway flux) rather than the receptor or the aggregate. Not scored higher because the QUIN/KYNA imbalance itself is one of HD's longest-standing known neurochemical abnormalities, not a new discovery."
+    }
+  },
+  "evidence_for": [
+    "CHDI-00340246 (CHDI Foundation KMO inhibitor): >80% striatal QUIN reduction, improved rotarod in R6/2 mice \u2014 the field's most rigorous HD target validation tool compound",
+    "Ro61-8048 (KMO inhibitor): 90%+ QUIN suppression in systemic kynurenine-loaded animals; HD-relevant as QUIN is the primary excitotoxin in HD striatum",
+    "Post-mortem HD striatum: QUIN elevated 5-10\u00d7 vs controls (Beal et al. 1986; Schwarcz et al. 1992) \u2014 one of the longest-validated neurochemical abnormalities in HD",
+    "PMID 42162688 (2026 pharmacotherapy review): documents 'beyond motor' symptom burden including neuropsychiatric and cognitive decline driven by kynurenine-serotonin axis disruption",
+    "IDO1 inhibitors (epacadostat, BMS-986205): already in oncology Phase 2/3 trials \u2014 human PK/safety data available for potential repurposing; IDO1 reduces tryptophan availability, relieving kynurenine pathway pressure",
+    "KMO inhibition is mechanistically orthogonal to mHTT-lowering (h014/h022/h032) \u2014 could combine as disease-modifying + neuroprotective co-treatment strategy"
+  ],
+  "evidence_against": [
+    "No HD clinical trial for any KMO or IDO1 inhibitor as of 2026 \u2014 pathway validated in preclinical models only",
+    "CHDI-00340246 is a tool compound not optimized for human PK/safety \u2014 clinical candidate development still required",
+    "QUIN overproduction in HD may be secondary to microglial activation (neuroinflammation) \u2014 addressing KMO without controlling inflammation (h001) may be insufficient",
+    "Kynurenic acid (KYNA) elevation by KMO inhibition also blocks alpha7 nicotinic acetylcholine receptors \u2014 potential cognitive side effects from excess KYNA",
+    "IDO1 inhibitors in oncology failed to show synergy with PD-1 blockade in most trials \u2014 cross-indication repurposing requires HD-specific efficacy validation"
+  ]
+}

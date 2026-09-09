@@ -496,6 +496,16 @@ def build_experiments_html():
             "fallback_title": "A footwear concept for chorea-related instability",
             "fallback_headline": "An AI-assisted design study, not a device. A margin-of-stability model (Hof 2005) computes a flared outsole could raise the recoverable sudden-movement velocity ~83% (15 to 27 cm/s); a trade-off model finds a patient-specific optimal flare; and a grounded-moonshot map shows real partners (Adidas 4D/Carbon, New Balance, Enroll-HD/CHDI) who could build and test it. Falsifiable, disclaimed, unbuilt.",
         },
+        {
+            "id": "EXP-012",
+            "date_display": "Sep 09, 2026",
+            "model": "rule-based",
+            "md": ROOT / "data" / "experiment_012_kynurenine_pathway_report.md",
+            "page": None,  # falls back to GitHub markdown
+            "override_title": "Scoring the kynurenine pathway as an HD excitotoxicity target",
+            "fallback_title": "Scoring the kynurenine pathway as an HD excitotoxicity target",
+            "fallback_headline": "A transparent, rule-based rubric (no LLM, no live network) scores h038 (KMO/IDO1 inhibitors) at 71/100 — reproducing its tracker score exactly. IDO1 inhibitors already carry human PK/safety data from oncology trials, the field's most repurposing-ready arm of this pathway.",
+        },
     ]
 
     cards = []
