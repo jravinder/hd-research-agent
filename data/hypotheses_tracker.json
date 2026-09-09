@@ -2143,8 +2143,36 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h088",
+      "drug": "SIDT2 pathway activators / RNautophagy-DNautophagy enhancers",
+      "target": "SIDT2 (SID1 transmembrane family member 2) \u2014 lysosomal nucleic-acid autophagy receptor",
+      "rationale": "SIDT2 is the lysosomal membrane transporter that mediates RNautophagy and DNautophagy \u2014 direct, non-vesicular import of RNA and DNA into lysosomes for degradation, independent of the canonical protein-autophagy machinery. A September 2026 Brain Pathology study (PMID 41736445) reports SIDT2 as a novel neuropathological hallmark in HD: SIDT2 binds the expanded CAG repeat in mutant HTT mRNA and co-localizes with mHTT inclusions in patient brain tissue. This suggests the CAG-expanded transcript is a direct SIDT2 substrate, opening a nucleic-acid-specific clearance route for toxic mHTT mRNA that is mechanistically distinct from every existing entry in this tracker: it is not generic mTOR/AMPK protein-autophagy induction (h003 Metformin, h004 Rapamycin), not RNA condensate/phase-separation disruption (h036), and not ASO/RNAi-mediated transcript lowering (h014, h023, h026, h056). No validated small-molecule SIDT2 activator exists yet, so this is a concept-stage target-discovery entry rather than a repurposing candidate \u2014 tracked here to seed future screening (AAV-mediated SIDT2 overexpression, or a small-molecule screen for RNautophagy flux) once the field validates the mechanism further.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-09-09T18:24:08.930077"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "41736445"
+      ],
+      "evidence_for": [
+        "PMID 41736445 (Sep 2026): SIDT2 binds the expanded CAG repeat in mHTT mRNA and co-localizes with mHTT inclusions \u2014 first report of SIDT2 as an HD neuropathological hallmark",
+        "SIDT2-mediated RNautophagy/DNautophagy is an established lysosomal nucleic-acid clearance pathway (prior literature outside HD) \u2014 mechanism itself is not speculative, only its HD relevance is new",
+        "Nucleic-acid-level clearance is upstream of and complementary to protein-level approaches (PROTACs h022, oligomer inhibitors h009) \u2014 could in principle be stacked with them",
+        "Distinct substrate specificity (direct mRNA import into lysosomes) from every other RNA-targeting entry in the tracker (h014, h023, h026, h036, h056)"
+      ],
+      "evidence_against": [
+        "No validated small-molecule or genetic SIDT2 activator exists \u2014 pure target-discovery stage, furthest from clinic of any tracked entry",
+        "Functional consequence of SIDT2-mHTT mRNA binding (does it drive clearance, or contribute to inclusion formation?) is not yet established \u2014 could be protective or pathogenic",
+        "SIDT2 also transports normal cellular RNA/DNA \u2014 pharmacological activation risks off-target degradation of non-toxic transcripts",
+        "hd_relevance_score of only 18 in the source corpus reflects how preliminary this signal is relative to higher-confidence entries"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-09-09T18:24:08.930077",
+  "total_refinements": 52
 }

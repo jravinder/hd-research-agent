@@ -1,6 +1,48 @@
 
 ---
 
+## 2026-09-09 — Run #55
+
+**Branch:** claude/vibrant-rubin-drdasf (fresh PR — see notes on branch policy below)
+**Status:** New hypothesis h088 added (SIDT2 pathway activators / RNautophagy-DNautophagy enhancers)
+
+### PR hygiene check
+
+- `auto/improve-20260716-wve003-allele-selective` (PR #192) is the only open `auto/improve-*` branch, but this session's execution environment pins it to a fixed per-session branch (`claude/vibrant-rubin-drdasf`) and disallows pushing to any other branch. Could not check out or rebase PR #192 as the rolling-PR instructions describe. Opened a new PR from the designated branch instead, following the rest of the workflow (sync, dedup check, implement, verify, log) exactly as specified.
+- Also currently open (not `auto/improve-*`, so out of scope for the rolling-PR rule, but checked for duplication): #263 (h087, divalent siRNA MSH3+HTT), #262 (Experiment #12, kynurenine/h038), #259 (guardrail fix), #258 (h086, CASA/arimoclomol), #256 (h085, IL17A-GSK3B-TFE3), #255 (h084, Klotho). None of these targets overlap with SIDT2/RNautophagy. To avoid an ID collision when those merge, this run uses **h088** rather than the next sequential h084.
+
+### Source signal
+
+PMID 41736445 (Sep 2026, *Brain Pathology*): "The DNA/RNA autophagy protein SIDT2 as a novel neuropathological hallmark in Huntington disease."
+- SIDT2 is the lysosomal membrane transporter mediating RNautophagy/DNautophagy — direct import of RNA/DNA into lysosomes for degradation, independent of canonical protein autophagy.
+- New finding: SIDT2 binds the expanded CAG repeat in mutant HTT mRNA and co-localizes with mHTT inclusions in HD brain tissue.
+- Not previously represented in the tracker — this is a novel nucleic-acid-level clearance route, distinct from protein autophagy (h003/h004), RNA condensate modulation (h036), and ASO/RNAi transcript lowering (h014/h023/h026/h056).
+
+### What was added
+
+- **h088**: SIDT2 pathway activators / RNautophagy-DNautophagy enhancers [score: 58/100, status: exploring]
+  - Target: SIDT2 — lysosomal nucleic-acid autophagy receptor
+  - Concept-stage entry: no validated small-molecule or genetic SIDT2 activator exists yet, so this seeds the tracker for future screening rather than naming a repurposing candidate.
+  - Source: PMID-41736445
+
+### Already tracked (verified not duplicated)
+
+All h001-h083 (main) confirmed via full tracker dump. SIDT2, RNautophagy, DNautophagy not previously tracked. Cross-checked against the four pending hypothesis PRs above (Klotho, IL17A-GSK3B-TFE3, CASA/arimoclomol, divalent siRNA MSH3+HTT) — no overlap.
+
+### What was done
+
+- Added h088 to `data/hypotheses_tracker.json` (81 total hypotheses; `last_run`/`total_refinements` updated)
+- Regenerated `index.html` via `python3 src/build_site.py --no-deploy` (h088 scores below the top-6 dashboard cutoff, same as h076 in Run #48 — expected, full entry still in the tracker JSON)
+- Verified with `python3 scripts/check_site_links.py --local .` — passed
+
+### Notes
+
+- `data/data.json` last updated 2026-09-09T12:50 UTC (same-day, within the 6h freshness window) — no re-fetch needed.
+- Local branch was already even with `origin/main` at run start (`df421da`, merge of #264 daily data refresh); no rebase conflicts.
+- 81 total hypotheses tracked (h001-h088, gaps at h006-h008, and h084-h087 reserved by pending PRs above).
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
