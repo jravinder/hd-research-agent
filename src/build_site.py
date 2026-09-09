@@ -1291,6 +1291,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 54.5/100. h144's tracker score of 67 was already genuine, not a fallback default — a direct mHTT-G9a-RCOR1 interaction and two cellular rescue systems restore HD's most depleted REST target genes, but zero in vivo HD animal efficacy data exists and no G9a inhibitor has ever reached human trials for any indication.",
         },
         {
+            "id": "EXP-154",
+            "date_display": "Sep 9, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_154_ptp1b_ptpn1_h145_report.md",
+            "page": "",
+            "override_title": "PTP1B inhibitors: removing HD's TrkB phosphatase brake gets its own standalone score",
+            "fallback_title": "PTP1B inhibitors: removing HD's TrkB phosphatase brake gets its own standalone score",
+            "fallback_headline": "Score: 63.0/100. h145's tracker score of 62 was already genuine, not a fallback default — MSI-1436 (trodusquemine) is already in a human Phase 2 ALS trial with FDA Orphan designation, the strongest feasibility position in this backlog sweep, but zero in vivo HD-model data exists and the trial is for a different disease.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
