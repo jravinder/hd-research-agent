@@ -2671,3 +2671,37 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-09 — Autonomous run
+
+**Branch:** claude/vibrant-rubin-uiosq3
+**PR:** #263
+**Status:** New hypothesis h087 added (divalent siRNA MSH3+HTT co-silencing)
+
+### Source signal
+
+PMID 42585290 (Belgrad et al., *Science Translational Medicine*, Aug 2026): "Blocking somatic repeat expansion and lowering huntingtin by RNAi synergize to attenuate Huntington's disease pathogenesis in mice."
+- First study to directly compare and combine HD's two leading molecular-driver pathways — somatic CAG repeat expansion and toxic HTT species — within one therapeutic modality.
+- Uses CNS-optimized divalent siRNAs (carrier-free, chemically stabilized siRNA scaffold for broad, durable brain distribution from a single dose) to silence MSH3 (blocking MutSβ-driven somatic expansion) together with HTT (lowering total mutant huntingtin).
+- Shows the combination synergizes to attenuate HD pathogenesis in mice beyond either single-target approach.
+
+### What was done
+- Added **h087** (Divalent siRNA MSH3+HTT co-silencing / dual-target combination RNAi) to data/hypotheses_tracker.json [score: 75, status: preclinical]
+- Regenerated index.html via build_site.py --no-deploy (81 drug hypotheses total)
+- Verified with scripts/check_site_links.py --local . — passes
+
+### Differentiation from existing entries
+- h013 = AAV-CRISPR genetic Msh3 knockout (irreversible gene editing, single target, no HTT lowering)
+- h083 = Oral small-molecule MSH3 ATPase inhibitors (pharmacological, reversible, no HTT lowering)
+- h056 (ALN-HTT02) / existing ASO programs (tominersen, VO659) = single-target HTT lowering only, no somatic-expansion blockade
+- h087 is the only tracked hypothesis combining somatic-expansion blockade with HTT lowering in a single deliverable RNAi molecule, backed by published in vivo synergy data in the same animal model
+
+### Already tracked (verified not duplicated)
+All h001-h086 confirmed (including h084/h085/h086 pending in open PRs #255/#256/#258 — Klotho signaling, IL17A-GSK3B-TFE3, CASA/arimoclomol — none overlap with h087). "Divalent siRNA," "MSH3+HTT co-silencing," and combination RNAi were not previously tracked.
+
+### Notes
+- **Network policy blocks external data sources in this sandbox.** `src/data_fetcher.py` was run per Step 1 (data.json was ~18h old) but all four sources — PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets — returned 403 at the environment's outbound proxy (`gateway answered 403 to CONNECT (policy denial)`). The failed run overwrote data.json with empty results (0 papers/trials/targets); this was caught and reverted via `git checkout -- data/data.json` before any further work. This run mined the existing local corpus in data.json instead, consistent with the workaround documented in earlier entries (e.g. 2026-07-14 run: "External PubMed API blocked (403 via proxy); used data.json local corpus").
+- **PR/branch strategy note:** this session was assigned its own git branch (`claude/vibrant-rubin-uiosq3`) by the harness rather than the older single rolling `auto/improve-*` branch described in the original task spec, and pushing to a different branch requires explicit permission this session doesn't have. Checked open PRs first: only one `auto/improve-*` PR exists (#192, opened 2026-07-16, "run #230") and it appears stale/superseded — the five other currently-open PRs (#255, #256, #258, #259, #262) all already use their own per-run `claude/vibrant-rubin-*` branch rather than rebasing onto #192. Followed that established newer pattern: new branch, new PR (#263), rather than force-fitting into the old rolling-branch flow.
+- 81 total hypotheses tracked (h001-h087, gaps at h006-h008; h084-h086 pending merge via other open PRs).
