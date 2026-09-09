@@ -2143,6 +2143,36 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h087",
+      "drug": "Divalent siRNA MSH3+HTT co-silencing (dual-target combination RNAi)",
+      "target": "MSH2-MSH3 (MutS\u03b2) somatic CAG expansion pathway + total HTT mRNA, silenced together via a single divalent siRNA scaffold",
+      "rationale": "PMID 42585290 (Belgrad et al., Science Translational Medicine, Aug 2026) is the first study to directly compare and combine HD's two leading molecular-driver pathways \u2014 somatic CAG repeat expansion and toxic HTT species \u2014 within one therapeutic modality. Using CNS-optimized divalent siRNAs (a chemically stabilized, carrier-free siRNA scaffold engineered for broad, durable brain distribution after a single ICV/intrathecal dose), the authors silenced MSH3 (blocking the MutS\u03b2-driven somatic expansion cycle that is the top genetic modifier of HD age-of-onset) together with HTT itself (lowering total mutant huntingtin), and showed the combination synergizes to attenuate HD pathogenesis in mice beyond either target alone. This reframes MSH3 suppression and HTT lowering as complementary, combinable mechanisms rather than competing strategies \u2014 directly relevant given that single-target HTT-lowering ASO/siRNA programs (tominersen h014-class, ALN-HTT02, VO659) have so far failed to show clear clinical benefit despite successful target engagement. Distinct from h083 (oral small-molecule MSH3 ATPase inhibitors \u2014 pharmacological, reversible, no HTT-lowering) and h013 (AAV-CRISPR genetic Msh3 knockout \u2014 irreversible gene editing, single target): h087 is the only tracked hypothesis combining somatic-expansion blockade with HTT lowering in one deliverable RNAi molecule, and the only one with published in vivo synergy data across both mechanisms in the same animal model.",
+      "scores": [
+        75
+      ],
+      "dates": [
+        "2026-09-09T06:27:29.558833+00:00"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42585290"
+      ],
+      "evidence_for": [
+        "PMID 42585290 (Science Translational Medicine, Aug 2026): first head-to-head in vivo comparison of somatic-expansion blockade vs. HTT lowering in HD mice, showing the combination synergizes to attenuate pathogenesis beyond either single-target approach",
+        "MSH3 is the leading genetic modifier of HD age-of-onset (multiple GWAS); divalent siRNA silencing reproduces the >90% somatic-expansion suppression seen in Msh3 knockout models pharmacologically rather than via irreversible gene editing",
+        "Divalent siRNA chemistry achieves broad, durable CNS biodistribution from a single dose without a viral or lipid-nanoparticle carrier \u2014 a delivery advantage over AAV-CRISPR (h013) and a technology already validated clinically by Alnylam-class divalent siRNA programs",
+        "Combination approach directly addresses the likely reason single-target HTT-lowering trials (tominersen, ALN-HTT02) have underwhelmed clinically: HTT lowering alone does not address the ongoing somatic-expansion driver of disease progression",
+        "Complementary rather than redundant with h083 (small-molecule MSH3 ATPase inhibitors): same target pathway, orthogonal modality \u2014 supports parallel derisking of MSH3 suppression via two independent drug classes"
+      ],
+      "evidence_against": [
+        "Mouse in vivo data only \u2014 no clinical-stage combination divalent siRNA program yet exists for HD",
+        "Dual-target silencing compounds the delivery, dosing, and off-target-risk complexity of two separate RNAi payloads relative to single-target programs",
+        "MSH3 has physiological DNA mismatch-repair roles outside the CAG-expansion context; chronic suppression carries theoretical genome-stability risk in peripheral tissues if the siRNA is not fully CNS-restricted",
+        "Prior single-target HTT-lowering ASOs achieved robust target engagement without clinical benefit (GENERATION HD1); it is not yet established that adding MSH3 silencing overcomes whatever limited the earlier trials (e.g., trial design, patient selection) rather than target biology alone",
+        "Divalent siRNA is a newer chemistry than single-strand ASOs with a shorter human safety track record"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
