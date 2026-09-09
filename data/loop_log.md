@@ -9116,3 +9116,39 @@ The `#76`-`#88` backlog now has 5 remaining gaps: `#84` (h145, PTP1B/PTPN1), `#8
 - Unique EXP- cards wired into `src/build_site.py`: **121** (was 120 — EXP-153 added; counted via a direct parse of all `"id": "EXP-..."` occurrences, digits-only and the one `EXP-003-GEMMA` exception)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #242 — 2026-09-09
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #154 report for h145 (PTP1B/PTPN1 TrkB phosphatase brake removal), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned only PR #192 (`auto/improve-20260716-wve003-allele-selective`), plus six unrelated `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259, #262, #263) that do not match the `auto/improve-*` naming pattern this loop tracks, so no new branch was created. Checked out the existing head (`f771c7c`).
+
+### Sync to a clean base
+`git merge-base --is-ancestor origin/main HEAD` confirmed the branch already fully contained `origin/main`'s tip before this run started (`git merge origin/main` returned "Already up to date"), so no rebase or merge was needed — re-confirmed a second time immediately before pushing, still true. `data/data.json`'s `last_updated` was well under 6h old, so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#84`/h145
+Run #241's honest note listed `#84` (h145, PTP1B/PTPN1) as the next lowest-numbered gap after `#76`/h137 through `#83`/h144 were closed. Confirmed the same failure class: `run_experiment_84_ptp1b_ptpn1_trkb_amplifier.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes. h145's tracker score of 62 is a genuine score backed by real `evidence_for`/`evidence_against` lists dated 2026-07-31, not a fallback default. No `data/experiment_084_results.json` or `data/experiment_084_*_report.md` exists anywhere in the repo, and no other results file carries `"hypothesis_id": "h145"` as its primary subject.
+
+### What was done
+- Wrote `src/run_experiment_154_ptp1b_ptpn1_h145.py` using the rule-based deterministic scoring pattern established in Experiments #146-#153 (no LLM, no live network), reusing h145's own tracker rationale verbatim (the Bhatt/Bhagat J Neurochem 2018 TrkB-pY816/pY515 mechanistic study, Bhatt 2022 Sci Transl Med MSI-1436 SOD1-G93A ALS rescue, NCT04762433 Phase 2 ALS trial + FDA Orphan designation, Zuccato 2001, Lalic 2008 insulin resistance) plus h145's own `evidence_against` (zero in vivo HD-model data for any PTP1B inhibitor, a possible potency ceiling at MSI-1436's 4.8 µM IC50, PTP1B's PD-L1 off-target immune liability, and the open question of marginal added benefit over h037 if TrkB receptor density itself is depleted late in HD) as explicit, unresolved counterweights
+- Scored Evidence/Feasibility/Novelty components (60/70/58) under the tracker's standard 0.40/0.35/0.25 weighting → composite **63.0/100**, run and confirmed via `python3 run_experiment_154_ptp1b_ptpn1_h145.py` → `data/experiment_154_ptp1b_ptpn1_h145_report.md` + `_results.json`. Evidence scored between h143/h144 — a genuine whole-animal pharmacological rescue exists (MSI-1436 in SOD1-G93A ALS mice, three quantified endpoints) but in an ALS model, not any HD mouse line, so it beats h144's cellular-only evidence base but trails h143's two independent in vivo HD-model (R6/2) rescues. Feasibility scored the highest of any hypothesis reviewed in this backlog sweep so far — MSI-1436 is already in an active human Phase 2 trial (NCT04762433) with FDA Orphan Drug designation and confirmed CNS penetrance in primate PK, ahead of h143's cancer-approved pexidartinib and h144's fully preclinical class. Novelty scored moderate (58): PTP1B is a well-studied metabolic-disease target with recent ALS precedent, but it's the tracker's first PTP1B-axis hypothesis, with an explicitly non-redundant, synergy-predicted relationship to both h037 (TrkB agonists) and h127 (GSK3β inhibitors) rather than an unresolved conflict like the h143-vs-h111 and h144-vs-h130 pairs flagged in the two prior runs
+- Added an `EXP-154` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-154` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Re-confirmed `git merge-base --is-ancestor origin/main HEAD` immediately before pushing — still true, no drift during this run; posted a summary comment to issue #29
+
+### Honest note for a future run
+Checked h146 (listed in run #241's honest note as "never actually created as a tracker entry") directly: it **does** exist, but only as a `merged_from` sub-record nested inside h009's tracker entry (line ~113) — h146 was added 2026-07-31 then immediately merged into h009 as a duplicate (same compound anle138b, same PMID 42362792, same mHTT-oligomer mechanism), so `#85` (`run_experiment_85_anle138b_mhtt_oligomer.py`, whose header also names anle138b/PMID 42362792) is actually h009's script, not a standalone h146 gap — h009 has no dedicated experiment report of its own yet (`grep` for `"hypothesis_id": "h009"` across `data/*.json` found nothing), so `#85` is a legitimate backlog target once correctly attributed to h009. `#86` (h147, PERK, tracker score 63) and `#87` (h148, RIPK1 necroptosis, tracker score 65) remain real, non-fallback scores that may only need a write-up. `#88` (`run_experiment_88_gba1_gcase_pathway.py`) still has its h-number unidentified — worth resolving before picking it. The next pick by the same lowest-numbered rule is **`#85`**, now correctly understood as h009 rather than h146. Separately: the `claude/vibrant-rubin-*` PR count noted under PR hygiene has grown from 4 to 6 since run #241 (#262, #263 added) — still outside this loop's `auto/improve-*` scope, flagged again for a human maintainer.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **122** report files verified on disk (was 121 — Experiment #154 added)
+- Unique EXP- cards wired into `src/build_site.py`: **122** (was 121 — EXP-154 added; counted via a direct parse of unique `EXP-...` tokens rendered in `index.html`)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
