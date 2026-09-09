@@ -780,8 +780,30 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.09.03.749147v1",
       "ingested_at": "2026-09-08T12:43:02.528700"
+    },
+    "10.64898/2026.09.03.749261": {
+      "doi": "10.64898/2026.09.03.749261",
+      "title": "Synonymous HTT CAA/CCA-loss variants associated with early Huntington disease onset enhance toxicity beyond somatic instability",
+      "authors": "Sequiera, G. L.; Gjervan, S. C.; McCallum, R.; Feng, J.; Ozgoren, O. K.; Bergh, S.; Begin, J.; Levesley, J.; Findlay Black, H.; Kay, C.; Soomarooah, T.; Arning, L.; Rajan Babu, I. S.; Basak, A. N.; Klempir, J.; Nguyen, H. P.; Petersen, A.; Hayden, M. R.; Pouladi, M. A.",
+      "abstract": "Huntington disease is a fatal neurodegenerative disorder caused by CAG repeat expansion encoding polyglutamine in the HTT gene. Recent studies have shown that loss of CAA/CCA interruptions within polyglutamine-coding CAG tracts and adjacent polyproline-coding region are linked to earlier disease onset. It has been hypothesized that somatic repeat instability, influenced by these interrupted CAG tracts, may mediate this effect. Here we demonstrate that HTT CAA/CCA-loss variant linked to early disease onset exacerbates mutant HTT toxicity in cellular models through mechanisms independent of somatic repeat instability. The CAA/CCA-loss variant exhibits significantly higher toxicity than canonical HTT sequences in both transient expression and stable cell line models. Notably, this enhanced toxicity persists in knockout cells of the mismatch repair gene MSH3 where somatic instability is blunted, with a consistent toxicity hierarchy (CAA/CCA-loss > CCA-loss > CAA-loss > canonical HTT) in both wildtype and MSH3 knockout cells. Furthermore, the CAA/CCA-loss variant generates elevated levels of repeat-associated non-AUG (RAN) translation products. In HEK293-based cellular models, these res",
+      "posted_date": "2026-09-08",
+      "server": "biorxiv",
+      "category": "genetics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.03.749261v1",
+      "ingested_at": "2026-09-09T12:48:51.138071"
+    },
+    "10.64898/2026.09.07.749831": {
+      "doi": "10.64898/2026.09.07.749831",
+      "title": "Seven gut microbiome types across two Japanese cohorts defined by co-abundance-based microbial guilds and associated with host physiology",
+      "authors": "NAKAYAMA, J.; Yoden, M.; Uchikawa, A.; Tanaka, M.; Tamura, S.; Shinoda, A.; Momoda, R.; Kameyama, K.; Inoue, T.; Watanabe, H.; Tanaka, Y.",
+      "abstract": "Intensive efforts have been made to capture structural features of the gut microbiome for assessing microbiota status in relation to host health. However, gut microbiome function emerges not only from individual microbial taxa but also from their organization into ecological guilds, complicating microbiome structure-function relationships. To address this challenge, we applied a co-abundance-based analytical framework to identify gut microbiome types (GMTs) across a discovery cohort (D-cohort) and an independent validation cohort (V-cohort) of Japanese adults. Using paired fecal samples collected one month apart from 116 participants in the D-cohort, we identified 27 co-abundance groups (CAGs) based on 16S rRNA amplicon sequence variants. These CAGs defined seven GMTs (MT-1 to MT-7) with characteristic short-chain fatty acid and bile acid profiles. The GMTs showed temporal stability, with more than 70% of participants remaining in the same GMT across sampling points. The 27-CAG framework classified 404 participants in the independent V-cohort into the seven GMTs, which represented reproducible microbial ecological states across cohorts. MT-4 exhibited dysbiosis-like features, inclu",
+      "posted_date": "2026-09-08",
+      "server": "biorxiv",
+      "category": "microbiology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.07.749831v1",
+      "ingested_at": "2026-09-09T12:48:56.860278"
     }
   },
-  "last_run": "2026-09-08T12:44:47.491970",
-  "total_preprints": 71
+  "last_run": "2026-09-09T12:50:27.118013",
+  "total_preprints": 73
 }
