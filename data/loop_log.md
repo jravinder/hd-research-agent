@@ -1,6 +1,40 @@
 
 ---
 
+## 2026-09-10 — Run #55
+
+**Branch:** claude/vibrant-rubin-jfa46g
+**PR:** (opened this run — see below)
+**Status:** Fixed a data-pipeline reliability bug in `src/data_fetcher.py` (no new drug hypothesis this run)
+
+### Context
+
+Step 0 PR hygiene: found the rolling `auto/improve-*` branch (PR #192) plus seven unrelated open `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259, #262, #263, #265) adding hypotheses h084-h088, Experiment #12, and a guardrail-check fix — none merged into main yet, so `hypotheses_tracker.json` on main is still h001-h083. This session's designated branch (assigned by the harness for this run) is `claude/vibrant-rubin-jfa46g`, not `auto/improve-*`, so per the harness's "never push to a different branch" rule this run could not check out and rebase PR #192 directly. Opened a fresh PR from the designated branch instead, matching the pattern already established by the other open `claude/vibrant-rubin-*` PRs. Checked h084-h088's drug/target names (Klotho, IL17A/GSK3B/TFE3, CASA/arimoclomol, divalent siRNA MSH3+HTT, SIDT2) so nothing here collides with them.
+
+### What was found
+
+Step 1 (`python3 src/data_fetcher.py`) hit the same proxy block noted in this issue before (eutils.ncbi.nlm.nih.gov, clinicaltrials.gov, en.hdbuzz.net, api.platform.opentargets.org all return `403 Forbidden` from the proxy in this environment) — no fresh papers/trials were reachable this run, so no new literature signal to source a drug hypothesis from.
+
+While diagnosing that, found a real bug: `data_fetcher.py`'s `run()` unconditionally overwrote `data/data.json` with whatever each source returned, including empty lists on a failed fetch. Running it in this environment wiped the entire cached corpus (20 papers, 30 trials, 10 HDBuzz articles → all 0) in a single call — directly contradicting the "Cached results for demo reliability" principle in CLAUDE.md ("site can render from cached data even if APIs are down"). Confirmed by running it twice: first run zeroed out `data.json` (caught and reverted via `git checkout`), second run (post-fix) preserved all cached content.
+
+### What was done
+
+- `src/data_fetcher.py`: `run()` now loads the existing `data.json` before fetching, and for any source that comes back empty, falls back to that source's last cached value instead of overwriting it. If every source is empty (total outage), `last_updated` is left unchanged too, so a fully-cached save doesn't masquerade as a fresh refresh.
+- Verified against the live blocked-proxy condition: before the fix, `papers`/`trials`/`hdbuzz` were wiped to 0/0/0; after the fix, they're preserved at 20/30/10 with a printed warning naming the stale sources.
+- Regenerated `index.html` via `python3 src/build_site.py --no-deploy`; diff is timestamp/relative-date text only, no structural change.
+- `python3 scripts/check_site_links.py --local .` passes.
+
+### Not done this run
+
+No new hypothesis, experiment script, or site card — external APIs were unreachable for the whole run, so there was no new literature signal to responsibly base a drug candidate on. `hypotheses_tracker.json` untouched (still h001-h083 on main; next genuinely-new candidate should start at h089 once h084-h088 land).
+
+### Notes
+
+- `data/data.json` last_updated stayed at `2026-09-09T12:50:27` going in; this run's fetch attempt is dated `2026-09-10T00:24:50` because targets (`Open Targets`) was already empty in the cached file before this run (a separate, pre-existing gap — not something this fix addresses), so the "total outage" branch didn't trigger. Content-wise nothing was lost.
+- Public API access from this cloud runner remains blocked; flagged again on issue #29 (previously noted 2026-06-28).
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

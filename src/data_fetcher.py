@@ -305,21 +305,51 @@ def fetch_open_targets():
     return []
 
 
+def _load_existing() -> dict:
+    """Load the current data.json, if any, so a total or partial source
+    outage can fall back to cached data instead of wiping it."""
+    if DATA_FILE.exists():
+        try:
+            with open(DATA_FILE) as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+
 def run():
-    """Fetch all sources and write data.json."""
+    """Fetch all sources and write data.json.
+
+    Any source that comes back empty (API down, proxy blocked, etc.) falls
+    back to its last cached value instead of overwriting good data with
+    nothing — the site should render from cached data even when the public
+    APIs are unreachable.
+    """
     print(f"\n{'='*50}")
     print(f"HD Data Fetcher — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*50}\n")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    previous = _load_existing()
 
-    data = {
-        "last_updated": datetime.now().isoformat(),
+    fetched = {
         "papers": fetch_pubmed(),
         "trials": fetch_trials(),
         "hdbuzz": fetch_hdbuzz(),
         "targets": fetch_open_targets(),
     }
+
+    stale_sources = [key for key, value in fetched.items() if not value and previous.get(key)]
+    if stale_sources:
+        print(f"  WARNING: {', '.join(stale_sources)} returned nothing — keeping cached data from previous run")
+
+    data = {"last_updated": datetime.now().isoformat()}
+    for key, value in fetched.items():
+        data[key] = value if value else previous.get(key, value)
+
+    if stale_sources and len(stale_sources) == len(fetched):
+        # Total outage, nothing fresh landed anywhere — don't advance the timestamp.
+        data["last_updated"] = previous.get("last_updated", data["last_updated"])
 
     # Summary stats
     data["stats"] = {
