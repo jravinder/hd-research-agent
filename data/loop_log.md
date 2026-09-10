@@ -9190,3 +9190,41 @@ The `#76`-`#88` backlog now has 3 remaining gaps: `#86` (h147, PERK — already 
 - Unique EXP- cards wired into `src/build_site.py`: **123** (was 122 — EXP-155 added; counted via a direct parse of unique `EXP-...` tokens rendered in `index.html`)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #244 — 2026-09-10
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #156 report for h147 (PERK/EIF2AK3 ER-stress kinase inhibition), continuing the `#76`-`#88` backlog sweep
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 (`auto/improve-*`, the only branch this loop tracks) plus eight unrelated `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259, #262, #263, #265, #266), which do not match the `auto/improve-*` naming pattern, so no new branch was created. Checked out the existing head (`b10f19f`); `git rebase origin/main` reported the branch already up to date, so no conflicts or new commits from main this run.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` was `2026-08-23T08:27:27` — well over the 6h threshold — so `data_fetcher.py` was re-run. All four public APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) again returned 403 ProxyErrors from the sandbox's outbound proxy gateway. The fetcher's fallback logic kept the cached data rather than overwriting with empty results (`git diff` confirmed `data/data.json` was unchanged). This outbound network block has now been reconfirmed independently on every run since #104.
+
+### Signal found: continuing the `#76`-`#88` backlog, lowest-numbered gap is `#86`/h147
+Run #243's honest note named `#86` (h147, PERK/EIF2AK3) as the next lowest-numbered gap after `#76`/h137 through `#85`/h009 were closed, noting h147's tracker score of 63 (added 2026-07-31) already looked real (non-fallback) and might only need a standalone write-up. Confirmed the same failure class as every prior gap in this sweep: `run_experiment_86_perk_eif2ak3_er_stress.py` imports `from llm import query_llm`, a symbol `src/llm.py` no longer exposes (only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`). No `data/experiment_086_*.md` or `data/experiment_086_*_results.json` exists anywhere in the repo, and no other results file carries `"hypothesis_id": "h147"` as its primary subject.
+
+### What was done
+- Wrote `src/run_experiment_156_perk_eif2ak3_h147.py` using the rule-based deterministic scoring pattern established in Experiments #146-#155 (no LLM, no live network), reusing h147's own tracker rationale verbatim (Moreno 2013 Sci Transl Med prion-mouse GSK2606414 rescue, Vidal 2012 and GSE64810 human HD brain-tissue p-eIF2alpha/ATF4/CHOP/TRIB3 elevation, Carnemolla 2009 mHTT-triggers-PERK-phosphorylation cellular link) plus the existing (broken) script's `DRUG_CONTEXT` block (Reijonen 2008's salubrinal finding, GSK2656157, AMG-44)
+- Flagged and documented a genuine tracking gap this run found by inspection: h147's `evidence_against` field in the tracker is empty — the second such gap found in this backlog sweep after h009 (Experiment #155). Added five reasoned caveats as this run's own analysis, explicitly labeled as not-yet-literature-verified: PERK's pancreatic-toxicity mechanism (Wolcott-Rallison syndrome phenocopy), the Reijonen 2008 salubrinal result's direct tension with the hypothesis's own premise, absence of any PERK inhibitor tested in an HD model of any kind, GSK2656157's oncology-only (non-CNS) clinical history, and AMG-44's undisclosed Phase 1 discontinuation
+- Scored Evidence/Feasibility/Novelty components (66/48/60) under the tracker's standard 0.40/0.35/0.25 weighting → composite **58.2/100**, run and confirmed via `python3 run_experiment_156_perk_eif2ak3_h147.py` → `data/experiment_156_perk_eif2ak3_h147_report.md` + `_results.json`. Evidence scored mid-range — two independent human HD brain datasets (Vidal 2012 protein, GSE64810 RNA-seq) confirm chronic pathway activation, a stronger human corroboration than h009's single-publication base, but the only pharmacological rescue (Moreno 2013) is cross-disease (prion, not HD), and the hypothesis's own background material contains a finding (Reijonen 2008) that cuts against its central premise. Feasibility scored the lowest of any hypothesis reviewed in this backlog sweep so far — none of the three candidate compounds has any human HD or other neurodegeneration efficacy data, and PERK's pancreatic-toxicity liability is a harder chronic-dosing constraint than any other hypothesis reviewed. Novelty scored moderate-high (60): confirmed as the tracker's first PERK-direct hypothesis with a genuine combination rationale with h096 (NRF2 activators) not available to h097 (ISRIB) alone, capped for well-established non-HD PERK-inhibitor chemistry
+- Searched `data/papers_full.json` (22 papers) for PERK/eIF2AK3/eIF2alpha/ISR/UPR/ATF4/CHOP/DDIT3/GSK2606414/GSK2656157/ISRIB terms — only 2 tangential hits (a general HTT-biology review already cited by prior sweep experiments), confirming no new corroborating evidence exists in the local corpus
+- Added an `EXP-156` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-156` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Rebased onto `origin/main` a second time immediately before pushing to confirm no drift; posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#76`-`#88` backlog now has 2 remaining gaps: `#87` (h148, RIPK1 necroptosis — already has a real, non-fallback tracker score of 65, may only need a write-up) and `#88` (`run_experiment_88_gba1_gcase_pathway.py` — h-number still not identified, worth resolving before picking it). The next pick by the same lowest-numbered rule is **`#87`** (h148, RIPK1). Separately: both h147's and h009's now-populated (by these two runs, informally) `evidence_against` gaps should be formally written into `data/hypotheses_tracker.json` by a future run with literature-verification access, rather than left only in their Experiment reports — worth checking whether this is a systemic gap across the full `h001`-`h177` tracker rather than isolated to these two. The `claude/vibrant-rubin-*` PR count (unrelated to this loop's `auto/improve-*` scope) remains at 8 open PRs (#255, #256, #258, #259, #262, #263, #265, #266) — flagged again for a human maintainer to review/merge/close separately.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **124** report files verified on disk (was 123 — Experiment #156 added)
+- Unique EXP- cards wired into `src/build_site.py`: **124** (was 123 — EXP-156 added; counted via a direct parse of unique `EXP-...` tokens rendered in `index.html`)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
