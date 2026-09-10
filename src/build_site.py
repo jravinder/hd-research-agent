@@ -1301,6 +1301,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 63.0/100. h145's tracker score of 62 was already genuine, not a fallback default — MSI-1436 (trodusquemine) is already in a human Phase 2 ALS trial with FDA Orphan designation, the strongest feasibility position in this backlog sweep, but zero in vivo HD-model data exists and the trial is for a different disease.",
         },
         {
+            "id": "EXP-155",
+            "date_display": "Sep 10, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_155_anle138b_mhtt_oligomer_h009_report.md",
+            "page": "",
+            "override_title": "Anle138b: intercepting HD's toxic soluble mHTT oligomers gets its own standalone score",
+            "fallback_title": "Anle138b: intercepting HD's toxic soluble mHTT oligomers gets its own standalone score",
+            "fallback_headline": "Score: 65.3/100. h009's tracker score of 66 was already genuine, not a fallback default — a direct R6/2 in vivo rescue plus HD patient fibroblast data give this the strongest HD-specific evidence base in this backlog sweep, but it rests on a single 2025 publication and h009 is the only hypothesis reviewed so far whose tracker evidence_against field was never populated.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

@@ -1,0 +1,93 @@
+{
+  "experiment": 155,
+  "experiment_id": "exp_155",
+  "hypothesis_id": "h009",
+  "drug_class": "Anle138b (3-(1,3-benzodioxol-5-yl)-5-(3-bromophenyl)-1H-pyrazole, Griesinger lab MPI-BPC + Simons lab DZNE Munich, Phase 1 PD NCT03538249 completed, Phase 2a PD ongoing, MW 330 Da, oral bioavailability ~40% in rodents, brain Kp ~0.6) / Squalamine (aminosterol NV-04/MSI-1287, NovaBiotics, Phase 2 PD NCT03038178) / LB1 (Shenzhen Kineta, Chinese Phase 1 NCT04658823 completed, structure undisclosed)",
+  "target": "mHTT soluble oligomers / intracytoplasmic polyQ aggregate seeds -- direct small-molecule intercalation into the beta-sheet interface of soluble oligomeric assemblies, blocking their propagation to larger, more toxic protofibrils without preventing monomer folding or transcription. Mechanistically orthogonal to every other tracked aggregation-pathway hypothesis: distinct from HTT lowering (h032/h056 -- reduces the source but does not address oligomers that already exist), autophagy induction (h003 -- clears aggregates downstream, after formation), TGM2 crosslinking inhibition (h080 -- acts at a later step in fibril maturation), and proteasome/PROTAC degradation (h022 -- targets ubiquitinated species). Anle138b instead targets the soluble-oligomer-to-protofibril transition, the step Arrasate 2004 (Nature) identified as more neurotoxic than the inclusion bodies it ultimately forms.",
+  "date": "2026-09-10T06:28:13.835429+00:00",
+  "papers": [
+    {
+      "pmid": "42362792",
+      "title": "Anle138b ameliorates pathological phenotypes in mouse and cellular models of Huntington's disease",
+      "authors": "named in h009 tracker rationale (Exp 6 signal source)",
+      "year": 2025,
+      "journal": "named in tracker rationale, PMID given but not independently re-verified this run",
+      "key_finding": "Reduces SDS-insoluble mHTT in R6/2 mouse striatum, ameliorates motor phenotype (rotarod, clasping), and reduces mHTT inclusion body load in HD patient-derived fibroblasts -- a direct, HD-specific in vivo pharmacological result, not extrapolated from another disease.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The only primary HD-specific data point behind this hypothesis. Carried forward from h009's own tracker rationale and the existing (broken) run_experiment_85 script's DRUG_CONTEXT block, not independently re-confirmed against PubMed this run. A single publication with no independent replication found in this repository's own literature searches."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Arrasate 2004 Nature: inclusion body formation is neuroprotective in a cellular HD model -- mHTT-expressing neurons that form visible inclusion bodies survive longer than those that don't, implicating diffuse/soluble oligomeric mHTT species, not inclusion bodies themselves, as the more neurotoxic form",
+      "authors": "named in run_experiment_85's DRUG_CONTEXT block",
+      "year": 2004,
+      "journal": "Nature, named in existing script, no PMID re-verified this run",
+      "key_finding": "Establishes the mechanistic premise the whole hypothesis depends on: if inclusion bodies are a protective sink and soluble oligomers are the toxic species, then a compound that intercepts oligomers before they mature (in either direction) is targeting the right molecular step.",
+      "evidence_tier": "cellular",
+      "relevance": 7,
+      "note": "Foundational rationale paper, not itself a test of anle138b or any oligomer-inhibitor compound. Carried forward from the existing script's own background material, not independently re-confirmed this run."
+    },
+    {
+      "pmid": "NCT03538249",
+      "title": "Anle138b Phase 1 first-in-human trial: 36 healthy volunteers, single-ascending dose, completed 2019 -- excellent tolerability, no serious adverse events, CNS penetration confirmed by CSF LC-MS/MS (CSF:plasma ratio ~0.08)",
+      "authors": "named in h009 tracker rationale and run_experiment_85's DRUG_CONTEXT block",
+      "year": 2019,
+      "journal": "ClinicalTrials.gov registry entry, named in tracker rationale, not independently re-queried this run (no network access)",
+      "key_finding": "Establishes human safety and confirmed CNS/CSF penetration for the lead compound at a defined oral dose -- but only a single-ascending-dose design, not the chronic, likely multi-year dosing regimen HD (a slowly progressive disease with onset often in mid-adulthood) would require.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 7,
+      "note": "Human safety/PK precedent exists, but for Parkinson's disease, not HD, and only as a single-ascending-dose safety study -- no chronic-dosing toxicology data has been generated for anle138b in any indication. Carried forward from tracker rationale and the existing script, not independently re-verified against the ClinicalTrials.gov registry this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Anle138b Phase 2a, ongoing in Parkinson's disease patients (alpha-synuclein reduction endpoint)",
+      "authors": "named in run_experiment_85's DRUG_CONTEXT block",
+      "year": null,
+      "journal": "named in existing script's DRUG_CONTEXT, trial identifier and current status not independently re-verified this run",
+      "key_finding": "An ongoing human efficacy trial exists for the lead compound, but in Parkinson's disease with an alpha-synuclein endpoint -- no HD trial, and no readout from this Phase 2a has been reported in any source available to this run.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 4,
+      "note": "Feasibility signal only (an active human efficacy-stage program exists for the platform compound), not evidence of HD-specific benefit. Status not independently re-confirmed this run."
+    },
+    {
+      "pmid": "NCT03038178",
+      "title": "Squalamine (aminosterol NV-04/MSI-1287) Phase 2 Parkinson's disease trial, 78 patients, autonomic/OGA endpoints, 2018 -- good CNS safety, oral and SC formulations available",
+      "authors": "named in run_experiment_85's DRUG_CONTEXT block",
+      "year": 2018,
+      "journal": "ClinicalTrials.gov registry entry, named in existing script, not independently re-queried this run",
+      "key_finding": "A second aminosterol compound with human PD safety data and a proposed (but not demonstrated) parallel oligomer-cofactor-displacement mechanism -- no published HD animal data exists for squalamine at all; its inclusion in this hypothesis is mechanism-predicted, not evidence-based.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 3,
+      "note": "Weaker than anle138b's position: same cross-indication-clinical-only status, but zero HD-model data of any kind (cellular or animal), unlike anle138b's PMID 42362792. Carried forward from the existing script's DRUG_CONTEXT, not independently re-verified this run."
+    },
+    {
+      "pmid": "NCT04658823",
+      "title": "LB1, Chinese Phase 1 trial (Shenzhen Kineta), completed -- direct alpha-synuclein aggregation inhibitor, structure undisclosed, cross-reactivity with polyQ aggregates predicted from class mechanism only",
+      "authors": "named in run_experiment_85's DRUG_CONTEXT block",
+      "year": null,
+      "journal": "ClinicalTrials.gov registry entry, named in existing script, not independently re-queried this run",
+      "key_finding": "The weakest candidate in this hypothesis: an undisclosed-structure compound with completed Phase 1 safety in a different disease and zero published data of any kind -- cellular, animal, or mechanistic -- connecting it to mHTT or polyQ biology.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 2,
+      "note": "Included in the tracker as a class-mechanism analog, not as an independently supported HD candidate. Carried forward from the existing script's DRUG_CONTEXT, not independently re-verified this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Reasoned mechanistic caveats identified this run (h009's tracker evidence_against field is empty -- unlike every other hypothesis reviewed in this backlog sweep, no counter-evidence or risk factors have ever been catalogued for h009)",
+      "authors": "this run's own analysis, not a literature source",
+      "year": null,
+      "journal": "internal reasoning, not a primary or secondary literature citation",
+      "key_finding": "Four unresolved concerns this run identifies by inspection, none previously logged against h009: (1) the entire evidence base rests on a single 2025 publication (PMID 42362792) with no independent replication found anywhere in this repository's own literature searches; (2) anle138b's binding pocket was characterized against alpha-synuclein and PrP amyloid fibrils, which are structurally distinct from polyQ beta-hairpin oligomers -- the cross-reactivity is empirically demonstrated in HD models per PMID 42362792, but the tracker rationale does not explain why the same pocket geometry accommodates both fold types; (3) no chronic-dosing toxicology exists for anle138b in any species or indication -- HD treatment would likely require years to decades of continuous dosing, a materially different safety bar than PD's single-ascending-dose Phase 1; (4) none of the four candidate compounds' rationale addresses whether the intercalation mechanism's efficacy varies with CAG-repeat length, a variable known to affect polyQ aggregate structure and kinetics.",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "These are this run's own reasoned caveats, surfaced because h009's evidence_against list in data/hypotheses_tracker.json is empty -- itself a genuine tracking gap worth flagging, distinct from every other hypothesis reviewed in the #76-#88 backlog sweep so far, which all had pre-existing, dated evidence_against entries. Not confirmed literature findings; a future run with PubMed/ClinicalTrials.gov access should verify or refute each point and record it in the tracker."
+    }
+  ],
+  "evidence_score": 74,
+  "feasibility_score": 62,
+  "novelty_score": 56,
+  "composite_score": 65.3,
+  "final_score": 65.3,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h009, closing the #76-#88 backlog gap left by the original run_experiment_85_anle138b_mhtt_oligomer.py script's stale `from llm import query_llm` import. Also documents that h009's tracker evidence_against field is empty, unlike every other hypothesis reviewed in this backlog sweep."
+}
