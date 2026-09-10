@@ -1311,6 +1311,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 65.3/100. h009's tracker score of 66 was already genuine, not a fallback default — a direct R6/2 in vivo rescue plus HD patient fibroblast data give this the strongest HD-specific evidence base in this backlog sweep, but it rests on a single 2025 publication and h009 is the only hypothesis reviewed so far whose tracker evidence_against field was never populated.",
         },
         {
+            "id": "EXP-156",
+            "date_display": "Sep 10, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_156_perk_eif2ak3_h147_report.md",
+            "page": "",
+            "override_title": "PERK (EIF2AK3) inhibitors: blocking HD's upstream ER-stress kinase gets its own standalone score",
+            "fallback_title": "PERK (EIF2AK3) inhibitors: blocking HD's upstream ER-stress kinase gets its own standalone score",
+            "fallback_headline": "Score: 58.2/100. h147's tracker score of 63 was already genuine, not a fallback default — two independent human HD brain datasets confirm chronic pathway activation, but no PERK inhibitor has ever been tested in an HD model and the target's pancreatic-toxicity liability is the hardest chronic-dosing constraint in this backlog sweep.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
