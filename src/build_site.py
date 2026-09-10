@@ -1321,6 +1321,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 58.2/100. h147's tracker score of 63 was already genuine, not a fallback default — two independent human HD brain datasets confirm chronic pathway activation, but no PERK inhibitor has ever been tested in an HD model and the target's pancreatic-toxicity liability is the hardest chronic-dosing constraint in this backlog sweep.",
         },
         {
+            "id": "EXP-157",
+            "date_display": "Sep 10, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_157_ripk1_necroptosis_h148_report.md",
+            "page": "",
+            "override_title": "RIPK1 necroptosis inhibitors: blocking HD's caspase-independent MSN death pathway gets its own standalone score",
+            "fallback_title": "RIPK1 necroptosis inhibitors: blocking HD's caspase-independent MSN death pathway gets its own standalone score",
+            "fallback_headline": "Score: 65.7/100. h148's tracker score of 65 was already genuine, not a fallback default — two independent whole-animal rescues in real HD models (R6/2, 3-NP) give this the strongest direct HD-model evidence base in this backlog sweep, but no clinical-stage RIPK1 inhibitor has yet been tested in any HD model.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

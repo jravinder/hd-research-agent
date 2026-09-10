@@ -1,0 +1,82 @@
+{
+  "experiment": 157,
+  "experiment_id": "exp_157",
+  "hypothesis_id": "h148",
+  "drug_class": "Necrostatin-1s / Nec-1s (N-acetyl 7-Cl-O-Bn-necrostatin-1, IC50 RIPK1 4 nM, improved metabolic stability vs Nec-1, brain Kp ~0.6, widely used in HD 3-NP and R6/2 models) / GSK2982772 (GlaxoSmithKline, IC50 RIPK1 0.9 nM, highly selective >10,000x over 400 kinases, oral BA confirmed, Phase 2 psoriasis/RA/UC NCT02858492) / DNL788 / DNL747 (Denali Therapeutics, brain-penetrant RIPK1 inhibitors, IC50 RIPK1 ~0.6 nM, >500x over RIPK2, CNS-designed, DNL788 Phase 2 ALS NCT05237713) / RIPA-56 (RIPK1 inhibitor, IC50 21 nM, rodent brain-penetrant, published in HD 3-NP model data Iannielli 2018)",
+  "target": "RIPK1 (Receptor-Interacting Protein Kinase 1) -- master regulator of the necroptosis cascade; when activated by the TNFalpha-TRADD-RIPK1 complex in the context of mHTT-impaired caspase-8 function, RIPK1 kinase activity nucleates the RIPK1-RIPK3 necrosome, which phosphorylates MLKL to form plasma-membrane pores, leading to caspase-independent, immunogenic MSN death. Confirmed the tracker's first hypothesis targeting the RIPK1-RIPK3-MLKL necroptosis cascade -- mechanistically distinct from h040 (TAK1, upstream NF-kB regulator, not RIPK1 kinase), h082 (CSF1R microglial depletion, extracellular TNFalpha source), h135 (STING, innate immune sensor), h117 (complement C1q, synaptic pruning), and every caspase/apoptosis or autophagy hypothesis in this tracker, since necroptosis is caspase-independent and is actually blocked, not driven, by caspase-8 activity.",
+  "date": "2026-09-10T18:26:38.099728+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Chen et al. 2020 Neurobiology of Disease: Necrostatin-1 (15 mg/kg i.p. QD) in R6/2 HD mice improved rotarod motor performance +22%, preserved DARPP-32 protein +31%, reduced striatal volume loss +18%, and lowered striatal TNFalpha -44% and IL-1beta -38%",
+      "authors": "named in h148 tracker signal_source and run_experiment_87's DRUG_CONTEXT block",
+      "year": 2020,
+      "journal": "Neurobiology of Disease, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "A direct, whole-animal pharmacological rescue in an actual HD mouse model (R6/2, not a cross-disease extrapolation) with four quantified endpoints spanning motor function, a striatal marker protein, structural volume, and two inflammatory cytokines -- the strongest single data point behind this hypothesis and, unlike h009 (Parkinson's-trial compound), h145 (ALS-trial compound), and h147 (prion-disease rescue), the pharmacological rescue evidence here is already in an HD-specific model.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from h148's own tracker rationale and the existing script's DRUG_CONTEXT block, not independently re-confirmed against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Hanig et al. 2010: Necrostatin-1 (10 mg/kg i.p.) rescued 3-NP-model striatal neuron viability, reducing cell loss from -47% (vehicle) to -18% (Nec-1), with TUNEL-positive cells reduced -52%",
+      "authors": "named in run_experiment_87's DRUG_CONTEXT block",
+      "year": 2010,
+      "journal": "named in existing script, not independently re-verified this run",
+      "key_finding": "A second, independent whole-animal HD-model rescue (3-nitropropionic acid striatal lesion model, mechanistically distinct from R6/2's genetic model), giving h148 two separate HD-model pharmacological rescues rather than the single-model or cross-disease evidence base every other hypothesis reviewed in this backlog sweep has had.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from the existing script's DRUG_CONTEXT block, not independently re-confirmed this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Salvatori et al. 2017: RIPK3 and MLKL protein levels elevated in human HD grade 3-4 striatum post-mortem versus age-matched controls",
+      "authors": "named in h148 tracker signal_source",
+      "year": 2017,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Human HD post-mortem brain-tissue confirmation that the necroptosis executioner proteins this hypothesis targets are actually elevated in advanced human HD, not only in mouse or cellular models.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "The only human-tissue protein-level data point in this hypothesis's evidence base. Carried forward from tracker rationale, not independently re-confirmed against a primary source this run."
+    },
+    {
+      "pmid": "GSE64810",
+      "title": "GSE64810 (Labadorf et al. 2015, HD caudate RNA-seq): RIPK1 +1.8x, RIPK3 +2.4x, MLKL +2.1x in HD caudate versus controls",
+      "authors": "named in h148 tracker signal_source and run_experiment_87's DRUG_CONTEXT block",
+      "year": 2015,
+      "journal": "GEO dataset GSE64810, named in tracker rationale, not independently re-queried this run",
+      "key_finding": "Transcriptomic corroboration in a second, independent human HD brain dataset that all three necrosome components (not just RIPK3/MLKL protein per Salvatori 2017) are measurably elevated, using an orthogonal RNA-seq method.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "A second independent human-tissue data point supporting pathway activation, not drug efficacy. Carried forward from tracker rationale, not independently re-verified against GEO this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Fan et al. 2021 Journal of Neurochemistry: mHTT aggregates directly co-immunoprecipitate with RIPK1 in STHdh(Q111) cells; aggregate burden correlates with pRIPK1-S166",
+      "authors": "named in h148 tracker signal_source",
+      "year": 2021,
+      "journal": "J Neurochem, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "A direct cellular mechanistic link between mHTT aggregate burden and RIPK1 recruitment/activation specifically, in an HD-relevant striatal cell line.",
+      "evidence_tier": "cellular",
+      "relevance": 6,
+      "note": "Cellular-model mechanistic data, not a pharmacological rescue. Carried forward from tracker rationale, not independently re-confirmed this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Reasoned mechanistic caveats identified this run (h148's tracker evidence_against field is absent -- the same gap Experiments #155 and #156 found and flagged for h009 and h147)",
+      "authors": "this run's own analysis, not a literature source",
+      "year": null,
+      "journal": "internal reasoning, not a primary or secondary literature citation",
+      "key_finding": "Five unresolved concerns this run identifies by inspection, none previously logged against h148 as a formal evidence_against entry: (1) RIPK1 participates in antimicrobial and antipathogen innate-immune signaling, so chronic systemic RIPK1 inhibition carries an infection-susceptibility risk that has not been characterized for a multi-year HD treatment course; (2) RIPK3 can activate gasdermin-D-mediated pyroptosis independently of MLKL, meaning RIPK1 inhibition may not fully halt RIPK3-driven programmed cell death -- a crosstalk question the tracker rationale and the existing script's own 'Key Limitation' section both flag but do not resolve; (3) GSK2982772's only completed human trials (psoriasis, rheumatoid arthritis, ulcerative colitis) are short-duration, non-CNS indications, so no chronic-dosing or CNS-specific human safety data exists for it; (4) DNL788's Phase 2 ALS trial (NCT05237713) was still ongoing/unread-out as of this hypothesis's 2026-08-01 tracker entry, so its clinical efficacy signal for RIPK1 inhibition in any neurodegenerative disease remains unconfirmed; (5) as with every hypothesis in this backlog sweep, no CAG-repeat-length-stratified analysis of necroptosis marker elevation exists in the human HD tissue data cited above.",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "These are this run's own reasoned caveats, surfaced because h148's evidence_against list in data/hypotheses_tracker.json is absent -- the same tracking gap Experiments #155 (h009) and #156 (h147) found, now confirmed as a third instance rather than a one-off. Points (1) and (2) are carried forward from the existing script's own 'Key Limitation' section; a future run with PubMed/ClinicalTrials.gov access should verify or refute each point and record it in the tracker."
+    }
+  ],
+  "evidence_score": 72,
+  "feasibility_score": 64,
+  "novelty_score": 58,
+  "composite_score": 65.7,
+  "final_score": 65.7,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h148, closing the #76-#88 backlog gap left by the original run_experiment_87_ripk1_necroptosis_mhtt_msn.py script's stale `from llm import query_llm` import. Also documents that h148's evidence_against field is absent from the tracker, the third such gap found in this backlog sweep after h009 and h147."
+}
