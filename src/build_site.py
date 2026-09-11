@@ -496,6 +496,16 @@ def build_experiments_html():
             "fallback_title": "A footwear concept for chorea-related instability",
             "fallback_headline": "An AI-assisted design study, not a device. A margin-of-stability model (Hof 2005) computes a flared outsole could raise the recoverable sudden-movement velocity ~83% (15 to 27 cm/s); a trade-off model finds a patient-specific optimal flare; and a grounded-moonshot map shows real partners (Adidas 4D/Carbon, New Balance, Enroll-HD/CHDI) who could build and test it. Falsifiable, disclaimed, unbuilt.",
         },
+        {
+            "id": "EXP-013",
+            "date_display": "Sep 11, 2026",
+            "model": "rule-based rubric",
+            "md": ROOT / "data" / "experiment_013_complement_neuroinflammation_report.md",
+            "page": None,  # falls back to GitHub markdown
+            "override_title": "Complement cascade inhibition (h039): does the tracker score hold up?",
+            "fallback_title": "Complement cascade inhibition (h039): does the tracker score hold up?",
+            "fallback_headline": "An itemized rubric applied to h039's own evidence dossier scores it 48/100, 22 points below the tracker's 70 — strong evidence (79/100) is offset by real feasibility caveats (infection risk, unconfirmed CNS penetration) the original score may have underweighted.",
+        },
     ]
 
     cards = []

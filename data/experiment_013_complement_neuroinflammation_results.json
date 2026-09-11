@@ -1,0 +1,110 @@
+{
+  "experiment_id": "EXP-013-COMPLEMENT-NEUROINFLAMMATION",
+  "hypothesis_id": "h039",
+  "timestamp": "2026-09-11T06:25:39.417735+00:00",
+  "method": "rule-based rubric (no LLM, no network call)",
+  "drug": "Complement cascade inhibitors (anti-C1q mAbs, C3 inhibitors, C5aR antagonists)",
+  "target": "Classical complement pathway: C1q / C1s / C3 / C5 / C5aR1 \u2014 complement-mediated synaptic elimination in HD striatum",
+  "pillars": {
+    "evidence": {
+      "score": 79,
+      "weight": 0.4,
+      "items": [
+        {
+          "description": "Human post-mortem HD striatum shows elevated C1q/C3 synaptic deposits (multiple cohorts)",
+          "points": 22,
+          "met": true
+        },
+        {
+          "description": "Causal (not correlative) rescue: C3 knockout in zQ175 HD mice preserves synapse density + motor performance",
+          "points": 24,
+          "met": true
+        },
+        {
+          "description": "Mechanism confirmed ex vivo: C1q inhibition blocks microglial engulfment of HD synapses in HD tissue",
+          "points": 16,
+          "met": true
+        },
+        {
+          "description": "Cross-validated by an independent 2026 multi-regional snRNA-seq HD brain atlas (PMID 42393093)",
+          "points": 10,
+          "met": true
+        },
+        {
+          "description": "Anti-C1q mAb (ANX005) has already completed a Phase 2 trial specifically in Huntington's disease",
+          "points": 15,
+          "met": true
+        },
+        {
+          "description": "HD-specific clinical efficacy readout from that Phase 2 is not yet publicly disclosed",
+          "points": -8,
+          "met": true
+        }
+      ]
+    },
+    "feasibility": {
+      "score": 15,
+      "weight": 0.35,
+      "items": [
+        {
+          "description": "Lead compound (ANX005) already dosed in HD patients \u2014 clinical delivery/safety precedent exists, not a de novo program",
+          "points": 22,
+          "met": true
+        },
+        {
+          "description": "Target class de-risked systemically: pegcetacoplan (C3 inhibitor) is FDA-approved for PNH",
+          "points": 12,
+          "met": true
+        },
+        {
+          "description": "Backup mechanism (C5aR antagonism, e.g. PMX53) is CNS-penetrant in preclinical models, giving a second chemical route",
+          "points": 10,
+          "met": true
+        },
+        {
+          "description": "Chronic complement suppression carries a real infection risk (encapsulated bacteria) requiring prophylactic vaccination",
+          "points": -12,
+          "met": true
+        },
+        {
+          "description": "Blood-brain barrier penetration at HD-relevant CNS concentrations is unconfirmed for systemically dosed mAbs",
+          "points": -8,
+          "met": true
+        },
+        {
+          "description": "C1q also has a homeostatic developmental role; ChANGE-HD (PMID 42348656) raises a juvenile-onset plasticity concern for chronic dosing",
+          "points": -9,
+          "met": true
+        }
+      ]
+    },
+    "novelty": {
+      "score": 45,
+      "weight": 0.25,
+      "items": [
+        {
+          "description": "Only tracked hypothesis (of 83 in the tracker) targeting the complement / innate-immune synaptic-pruning axis",
+          "points": 30,
+          "met": true
+        },
+        {
+          "description": "Mechanistically orthogonal to every mHTT-lowering entry (h014/h022/h032): acts on synapse survival, not HTT protein levels",
+          "points": 20,
+          "met": true
+        },
+        {
+          "description": "Distinct from h001 (tocilizumab/IL-6): complement is innate-immune protein cascade, not cytokine signaling \u2014 explicitly differentiated in the tracker rationale",
+          "points": 15,
+          "met": true
+        },
+        {
+          "description": "Complement inhibition as a drug class is not itself novel \u2014 already approved/marketed outside HD (pegcetacoplan, and ANX005-class mAbs in GBS/NMOSD)",
+          "points": -20,
+          "met": true
+        }
+      ]
+    }
+  },
+  "composite_score": 48.1,
+  "tracker_score": 70
+}

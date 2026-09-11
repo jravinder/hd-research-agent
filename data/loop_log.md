@@ -1,6 +1,37 @@
 
 ---
 
+## 2026-09-11 — Run #55
+
+**Branch:** claude/vibrant-rubin-5jql68
+**PR:** (opened this run)
+**Status:** Experiment #13 (complement cascade / h039) rewritten from an unrunnable LLM+network pipeline to a reproducible rule-based rubric, run, and wired into the site. No hypothesis added this run.
+
+### PR hygiene note (branch-pinning constraint, same as prior runs)
+
+`gh pr list` isn't available in this environment; used the GitHub MCP tools instead. Found **9 open PRs** against `main`: #266, #265, #263, #262, #259, #258, #256, #255, and the long-running rolling branch #192 (`auto/improve-20260716-wve003-allele-selective`, open since 2026-07-16). Per the instructions, having any open `auto/improve-*` PR should mean checking it out, rebasing, and adding to it rather than opening a new one — but this session's execution environment pins development to a single fixed branch (`claude/vibrant-rubin-5jql68`) and disallows pushing to any other branch, so PR #192 could not be checked out or rebased onto. This is the same constraint every one of #255/#256/#258/#259/#262/#263/#265/#266 independently documented for the same reason.
+
+Given 9 already-open PRs (5 of them independently adding hypotheses h084-h088, each numbered relative to their own stale view of `main` and guaranteed to collide/need renumbering at merge time), this run deliberately picked an improvement that touches **none** of `data/hypotheses_tracker.json`'s insertion point or any file another open PR touches, so it merges cleanly regardless of merge order — same approach #259 and #262 used. A note recommending the maintainer consolidate/merge the backlog was posted to issue #29.
+
+### What was done
+
+- `src/run_experiment_13_complement_neuroinflammation.py`: the original script piped PubMed search results through a local Ollama/Gemma 4 call — unrunnable from this cloud sandbox (no LAN Jetson/Mac access, and outbound PubMed access returns `403 Forbidden` from this proxy, confirmed by direct test). Rewrote it as a transparent, itemized rubric (0.40 evidence / 0.35 feasibility / 0.25 novelty) scored against h039's own evidence dossier already in `data/hypotheses_tracker.json` — no network call, no LLM call, fully reproducible.
+- `data/experiment_013_complement_neuroinflammation_report.md` + `_results.json`: generated output (never existed before this run).
+- Notable finding: the rubric composite (48.1/100) lands **22 points below** the tracker's existing h039 score (70/100) — evidence is genuinely strong (79/100: human post-mortem data, a causal C3-knockout rescue, a completed HD Phase 2 trial for ANX005) but feasibility is weak (15/100: chronic infection risk from complement suppression, unconfirmed BBB penetration, a developmental-plasticity concern from ChANGE-HD). Reported honestly in the report rather than reverse-engineered to match the tracker — this is exactly the kind of "flag when the model got something wrong" the project's publishing guidelines ask for. The tracker's `scores` field was **not** edited this run; reconciling the disagreement is left as an explicit open item.
+- `src/build_site.py`: added an `EXP-013` card (falls back to the GitHub markdown view — no dedicated HTML page).
+- `index.html`: regenerated via `build_site.py --no-deploy`.
+
+### Verification
+- `python3 src/run_experiment_13_complement_neuroinflammation.py` — runs cleanly, no network/LLM dependency
+- `python3 src/build_site.py --no-deploy` — regenerates `index.html` cleanly, EXP-013 card confirmed present
+- `python3 scripts/check_site_links.py --local .` — passed
+- `bash scripts/guardrail-check.sh` — `data/experiment_013_complement_neuroinflammation_report.md` passes (has a Limitations section + disclaimer); all other failures (missing disclaimers on `landscape.html`/`guide.html`/etc., missing limitations on `experiment_006/007/008/009`) are pre-existing on `main` and unrelated to this diff (confirmed via `git status` — only 5 files touched, none of those)
+
+### Sandbox note
+`data/data.json` last_updated was ~18h old at the start of this run (over the 6h refresh threshold). `python3 src/data_fetcher.py` was not run standalone this time: current `main`'s fetcher still has the unconditional-overwrite bug PR #266 (open, unmerged) fixes, and this sandbox's proxy returns `403 Forbidden` for PubMed/ClinicalTrials.gov/HDBuzz/Open Targets (confirmed via direct test), so running it would only wipe the cached corpus with no compensating fresh data. Left `data.json` untouched rather than risk that.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
