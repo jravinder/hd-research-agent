@@ -1331,6 +1331,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 65.7/100. h148's tracker score of 65 was already genuine, not a fallback default — two independent whole-animal rescues in real HD models (R6/2, 3-NP) give this the strongest direct HD-model evidence base in this backlog sweep, but no clinical-stage RIPK1 inhibitor has yet been tested in any HD model.",
         },
         {
+            "id": "EXP-158",
+            "date_display": "Sep 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_158_gba1_gcase_h149_report.md",
+            "page": "",
+            "override_title": "GBA1/GCase pharmacological chaperones: restoring HD's lysosomal clearance enzyme gets its own standalone score",
+            "fallback_title": "GBA1/GCase pharmacological chaperones: restoring HD's lysosomal clearance enzyme gets its own standalone score",
+            "fallback_headline": "Score: 70.1/100. h149's tracker score of 66 was already genuine, not a fallback default — ambroxol is an FDA-approved, oral, BBB-penetrant drug with human CNS proof-of-concept data, the strongest feasibility base in this backlog sweep, but that data is from Parkinson's disease and no drug in this hypothesis has ever been tested in an HD model.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

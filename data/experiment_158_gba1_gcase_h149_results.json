@@ -1,0 +1,82 @@
+{
+  "experiment": 158,
+  "experiment_id": "exp_158",
+  "hypothesis_id": "h149",
+  "drug_class": "Ambroxol (Mucosolvan/Solvin, FDA-approved oral mucolytic, GCase pharmacological chaperone, 135-420 mg/day, BBB-penetrant Kp ~0.8, raises CNS GCase 2-3x, Phase 2 PD-GBA NCT02914366 completed n=17, cognitive benefit p<0.05) / Venglustat (Genzyme/Sanofi oral GCS inhibitor, BBB-penetrant Kp,uu ~0.6, Phase 2/3 PD NCT02906020 / GD3 NCT02843386) / PBFT02 (Passage Bio, AAV1-GBA1 intrathecal gene therapy, Phase 1/2 GD3 NCT04411654, IND filed HD 2025)",
+  "target": "GBA1 (acid beta-glucocerebrosidase / GCase) -- lysosomal enzyme whose activity is 30-50% reduced in HD caudate post-mortem; GCase deficiency impairs glucosylceramide hydrolysis at the lysosomal membrane, reducing mHTT autophagic flux through the ceramide-mTORC1-TFEB axis and permitting mHTT aggregate accumulation; also drives neuroinflammatory sphingolipid imbalance via the ceramide-S1P axis. Confirmed the tracker's first hypothesis targeting the GBA1/sphingolipid/lysosomal axis -- mechanistically distinct from h022 (rapamycin/mTOR, does not target GCase or sphingolipids directly), h064 (urolithin A/PINK1-mitophagy, mitochondria-specific autophagy not bulk lysosomal), h031 (CYP46A1/efavirenz, cholesterol-oxysterol axis not sphingolipids), and h033 (general lipid modulators, cholesterol level not lysosomal GCase enzyme).",
+  "date": "2026-09-11T00:27:01.531099+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Metzger et al. 2010 PLOS Genetics: GBA1 variants enriched in an HD cohort genetic modifier analysis",
+      "authors": "named in h149 tracker signal_source",
+      "year": 2010,
+      "journal": "PLOS Genetics, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The earliest and only genetic (not just biochemical) data point linking GBA1 variation to HD, in a human cohort modifier-gene study.",
+      "evidence_tier": "genetic",
+      "relevance": 6,
+      "note": "Carried forward from h149's own tracker rationale, not independently re-confirmed against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Perez-Revuelta et al. 2014 J Cell Sci: GCase activity reduced 35% in R6/2 mouse striatum and 42% in human HD caudate grade 3-4; GCase knockdown in wild-type neurons accelerates mHTT exon-1 aggregation 2.8x and impairs LC3-II autophagic flux",
+      "authors": "named in h149 tracker signal_source and run_experiment_88's PAPERS block",
+      "year": 2014,
+      "journal": "Journal of Cell Science, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Direct HD-specific GCase deficit evidence spanning both a genetic HD mouse model and human post-mortem HD tissue, plus a causal cellular experiment showing GCase loss alone accelerates mHTT aggregation -- the strongest target-validation data point behind this hypothesis, though it is deficit/knockdown evidence, not a pharmacological rescue.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from h149's own tracker rationale and the existing script's PAPERS block, not independently re-confirmed this run."
+    },
+    {
+      "pmid": "GSE64810",
+      "title": "GSE64810 (Labadorf et al. 2015, HD caudate RNA-seq): GBA1 mRNA -38% in HD caudate versus controls",
+      "authors": "named in h149 tracker rationale",
+      "year": 2015,
+      "journal": "GEO dataset GSE64810, named in tracker rationale, not independently re-queried this run",
+      "key_finding": "Transcriptomic corroboration in a second, independent human HD brain dataset that GBA1 is downregulated at the mRNA level, consistent with (and mechanistically upstream of) the Perez-Revuelta protein-level deficit.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "A second independent human-tissue data point supporting target dysregulation, not drug efficacy. Carried forward from tracker rationale, not independently re-verified against GEO this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Migdalska-Richards et al. 2016 Brain: ambroxol 100 mg/kg in a Gaucher-disease mouse model raised brain GCase 2.8x and reduced glucosylceramide -44%",
+      "authors": "named in h149 tracker signal_source and run_experiment_88's PAPERS block",
+      "year": 2016,
+      "journal": "Brain, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Confirms ambroxol's chaperone mechanism raises brain GCase and lowers its substrate in vivo -- but in a Gaucher-disease mouse model (a GBA1-mutant lysosomal storage disease), not any HD model. No HD-model pharmacological rescue exists anywhere in this hypothesis's evidence base.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "This is the mechanistic proof-of-concept for ambroxol's chaperone effect, but it is cross-disease (Gaucher, not HD) animal data, the same evidentiary gap flagged for h009 (Parkinson's), h145 (ALS), and h147 (prion disease) in this backlog sweep -- unlike h148 (RIPK1), which had two direct HD-model pharmacological rescues."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Silveira et al. 2019 Scientific Reports: ambroxol 135 mg TID oral, Phase 2 PD-GBA (NCT02914366, n=17, 6 months): CSF GCase +35%, UPDRS motor -2.7 (p=0.04), MoCA +1.4 (p=0.03)",
+      "authors": "named in h149 tracker signal_source and run_experiment_88's PAPERS block",
+      "year": 2019,
+      "journal": "Scientific Reports, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The only human CNS proof-of-concept data point in this hypothesis's evidence base: confirms ambroxol raises target-engagement biomarker (CSF GCase) and produces a cognitive benefit signal in living human brain -- but the trial population was GBA1-associated Parkinson's disease, not HD, and n=17 is a small early-phase cohort.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. This is the strongest human data point behind the hypothesis, but it is in a different disease."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Reasoned mechanistic caveats identified this run (h149's tracker evidence_against field is absent -- the same gap Experiments #155, #156, and #157 found and flagged for h009, h147, and h148)",
+      "authors": "this run's own analysis, not a literature source",
+      "year": null,
+      "journal": "internal reasoning, not a primary or secondary literature citation",
+      "key_finding": "Five unresolved concerns this run identifies by inspection, none previously logged against h149 as a formal evidence_against entry: (1) no ambroxol, venglustat, or PBFT02 trial or animal study has ever been conducted in an HD model of any kind -- every pharmacological data point is cross-disease (Gaucher mouse, Parkinson's patients); (2) Venglustat's Phase 3 PD trial (MOVES-PD3, NCT02906020) was stopped for futility in 2021, and while the tracker's own key_limitation frames ambroxol's chaperone mechanism as distinct and more proximal, this is reasoning rather than a tested HD- or even PD-chaperone-specific outcome; (3) ambroxol's Phase 2 PD-GBA trial (n=17) is a small, early-phase cohort with a 6-month duration -- no long-term or larger confirmatory trial exists for the chaperone mechanism specifically; (4) PBFT02 is a Gaucher-disease gene therapy with an HD IND only filed (2025), meaning zero HD dosing or safety data exists for it yet; (5) as with every hypothesis in this backlog sweep, no CAG-repeat-length-stratified analysis of GCase deficit severity exists in the human HD tissue data cited above.",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "These are this run's own reasoned caveats, surfaced because h149's evidence_against list in data/hypotheses_tracker.json is absent -- the same tracking gap Experiments #155 (h009), #156 (h147), and #157 (h148) found, now confirmed as a fourth instance rather than a one-off. A future run with PubMed/ClinicalTrials.gov access should verify or refute each point and record it in the tracker."
+    }
+  ],
+  "evidence_score": 68,
+  "feasibility_score": 74,
+  "novelty_score": 68,
+  "composite_score": 70.1,
+  "final_score": 70.1,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h149, closing the #76-#88 backlog gap left by the original run_experiment_88_gba1_gcase_pathway.py script's stale `from llm import query_llm` import. Also documents that h149's evidence_against field is absent from the tracker, the fourth such gap found in this backlog sweep after h009, h147, and h148. This resolves the sweep's final unidentified h-number gap (h149 was stated in the original script's own docstring)."
+}
