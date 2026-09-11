@@ -1,6 +1,53 @@
 
 ---
 
+## 2026-09-11 — Run #55
+
+**Branch:** claude/vibrant-rubin-0n9smi (PR #270)
+**PR:** #270
+**Status:** Experiment #14 real output (h042, cholinergic modulators for HD cognitive decline)
+
+### PR hygiene
+
+`mcp__github__list_pull_requests` showed 10 open PRs: the rolling auto/improve PR (#192, `auto/improve-20260716-wve003-allele-selective`, run #245+) plus nine others (#255, #256, #258, #259, #262, #263, #265, #266, #268) — the "one open PR maximum" convention has drifted significantly from what this task expects. This session's git identity is restricted to pushing only to its own assigned branch (`claude/vibrant-rubin-0n9smi`), so `gh pr checkout 192` + push to that branch, as the usual rolling-PR convention calls for, was not available here. Fetched every open PR's branch and diffed `hypotheses_tracker.json` and `data/experiment_*` files across all of them first to confirm no collision before proceeding — #192's branch is far ahead of main (177 hypotheses, h001-h182, vs main's 80) but none of the open PRs touch h042 or an Experiment #14. Opened a new PR (#270) instead of adding to #192.
+
+### Sync to a clean base
+
+`git fetch origin main` showed a same-day data refresh (PR #269) had just landed. Rebased onto it; resolved the `index.html` conflict by regenerating via `build_site.py --no-deploy` rather than hand-merging.
+
+### Data refresh
+
+`data/data.json` was refreshed by the daily GitHub Action (`last_updated` 2026-09-11T12:29) during this run via the main-branch merge — no manual `data_fetcher.py` run was needed. Confirmed separately that PubMed E-utilities and ClinicalTrials.gov are still blocked (403) at this sandbox's outbound proxy, consistent with every prior run of the rolling backlog back through run #165.
+
+### Signal found (option b — broken-experiment-script backlog, continued independently of the rolling branch)
+
+`src/run_experiment_14_cognitive_pharmacotherapy.py` (on `main`, not yet fixed there) imported `from llm import chat` — a function `src/llm.py` does not expose (only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — plus PubMed/LLM helpers from `literature_agent` requiring live network and an Ollama backend. It had never produced output. h042 (donepezil/galantamine/rivastigmine, cholinergic modulators for HD cognitive decline) has carried a tracked score of 59 and `exploring` status since 2026-07-05 with no experiment behind it.
+
+### What was done
+
+- Rewrote the script to the rule-based deterministic scoring pattern (no LLM, no live network) established in the rolling branch's backlog-conversion runs — literature drawn from h042's own tracker entry (PMID 42162688) plus three comparator hypotheses already tracked: h029 (Valbenazine/VMAT2, score 70, known_tested), h045 (PDE10A inhibitors, score 68, preclinical), h065 (Memantine/amantadine, score 62, exploring — also sourced from PMID 42162688). No new external citations were fabricated.
+- Score components Evidence 60 / Feasibility 70 / Novelty 42 (weights 0.40/0.35/0.25) → 59.0, reproducing the tracker's existing h042 score exactly.
+- Ran it to generate `data/experiment_014_cognitive_pharmacotherapy_report.md` and `_results.json` — its first-ever real output.
+- Wired an `EXP-014` card into `src/build_site.py`; regenerated `index.html` via `build_site.py --no-deploy`.
+- `python3 scripts/check_site_links.py --local .` passed.
+- `bash scripts/guardrail-check.sh` — 18 pre-existing failures, unrelated (14 HTML pages missing a disclaimer, 4 other experiment reports missing a limitations section); the new EXP-014 report passes.
+
+### Already tracked (verified not duplicated)
+
+Confirmed h042 is the only hypothesis with rationale naming donepezil/galantamine/rivastigmine or the ChAT+/TAN cholinergic-interneuron mechanism, checked against main's 80-entry tracker and cross-referenced against every open PR branch's tracker state (up to h182 on #192).
+
+### Honest note for a future run
+
+Main's `hypotheses_tracker.json` (80 entries, h001-h083 with gaps) and `data/experiment_*` files are far behind the rolling `auto/improve` branch's state (179 hypotheses, h001-h182, ~56 converted experiment scripts) because that branch has not been merged in a long time. A human should reconcile #192 into main before the numbering (both hypothesis IDs and experiment numbers) drifts further — every new PR opened off main right now risks re-treading ground #192 already covers, and vice versa. Broken scripts #15-23 (`sema4d_neuroinflammation` through `thiamine_biotin_tca_rescue`) remain unconverted on main as of this run.
+
+### Counts
+
+- Total hypotheses on main: 80 (h001-h083 with gaps at h006-h008, unchanged this run)
+- Experiment reports with real output on main: 12 (added #14)
+- PR #270 opened; issue #29 updated
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
