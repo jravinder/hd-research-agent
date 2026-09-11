@@ -496,6 +496,16 @@ def build_experiments_html():
             "fallback_title": "A footwear concept for chorea-related instability",
             "fallback_headline": "An AI-assisted design study, not a device. A margin-of-stability model (Hof 2005) computes a flared outsole could raise the recoverable sudden-movement velocity ~83% (15 to 27 cm/s); a trade-off model finds a patient-specific optimal flare; and a grounded-moonshot map shows real partners (Adidas 4D/Carbon, New Balance, Enroll-HD/CHDI) who could build and test it. Falsifiable, disclaimed, unbuilt.",
         },
+        {
+            "id": "EXP-014",
+            "date_display": "Sep 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_014_cognitive_pharmacotherapy_report.md",
+            "page": None,  # no dedicated HTML page → falls back to GitHub
+            "override_title": "Can an Alzheimer's drug class help HD cognition?",
+            "fallback_title": "Can an Alzheimer's drug class help HD cognition?",
+            "fallback_headline": "Cholinergic interneurons are relatively preserved in HD even as surrounding neurons die. Donepezil, galantamine, and rivastigmine score 59/100 — approved and safe, but with no HD trial yet and a real risk of worsening chorea.",
+        },
     ]
 
     cards = []

@@ -1,0 +1,59 @@
+{
+  "experiment": 14,
+  "experiment_id": "exp_014",
+  "hypothesis_id": "h042",
+  "drug_class": "Donepezil (Aricept, AChE inhibitor) / Galantamine (Razadyne, AChE inhibitor + allosteric nicotinic potentiator) / Rivastigmine (Exelon, AChE + butyrylcholinesterase inhibitor)",
+  "target": "Striatal cholinergic interneurons (ChAT+ tonically active neurons, TANs) / acetylcholinesterase (AChE) / nicotinic alpha7 and muscarinic acetylcholine receptors -> cholinergic-dopaminergic balance in cortico-striatal circuits",
+  "date": "2026-09-11T12:30:23.310561+00:00",
+  "papers": [
+    {
+      "pmid": "42162688",
+      "title": "Beyond motor symptoms: efficacy of pharmacotherapies on motor, functional, and cognitive domains in Huntington's disease",
+      "authors": "2026 systematic review",
+      "year": 2026,
+      "journal": "systematic review (tracked in hypotheses_tracker.json / data.json corpus)",
+      "key_finding": "First comprehensive review of HD pharmacotherapy explicitly naming cholinergic modulators as a class addressing cognitive decline, alongside dopaminergic and glutamatergic classes (also the sourcing paper for h065, memantine).",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "A systematic review, not a dedicated HD randomized controlled trial of any specific AChE inhibitor \u2014 it establishes the pharmacotherapy class as worth studying, not that any named drug has demonstrated HD cognitive benefit in a controlled trial."
+    },
+    {
+      "pmid": "h029_comparator",
+      "title": "Valbenazine (VMAT2 inhibitor) \u2014 dopamine-lowering route to HD chorea (h029 cross-reference, tracker score 70, known_tested)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h029 targets the same cholinergic-dopaminergic imbalance from the opposite direction: depleting presynaptic dopamine (VMAT2 inhibition) rather than boosting acetylcholine, and is already FDA-approved and clinically tested for HD chorea (known_tested status).",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "h029's known_tested status and clinical approval set the evidentiary bar the AChE-inhibitor class has not reached in HD specifically \u2014 h042 relies on cross-indication (Alzheimer's) safety data rather than an HD trial of its own."
+    },
+    {
+      "pmid": "h065_comparator",
+      "title": "Memantine/amantadine (NMDA antagonists) \u2014 glutamatergic route also sourced from PMID 42162688 (h065 cross-reference, tracker score 62, exploring)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h065 is sourced from the same systematic review as h042, confirming the review covers multiple neurotransmitter-symptomatic classes (glutamatergic, dopaminergic, cholinergic) rather than singling out any one as strongest.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "Both h042 and h065 are symptomatic, repurposed-from-another-indication hypotheses at a similar evidentiary stage (exploring); neither has an HD-specific controlled trial behind it yet."
+    },
+    {
+      "pmid": "h045_comparator",
+      "title": "PDE10A inhibitors \u2014 striatal cAMP/cGMP signaling, a mechanistically upstream contrast (h045 cross-reference, tracker score 68, preclinical)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "PDE10A loss is one of the earliest molecular events in HD (detectable years before symptom onset), giving h045 a pre-symptomatic biomarker rationale that h042 lacks \u2014 the cholinergic hypothesis is symptomatic-stage only.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "Included as a contrast: h045 targets MSN survival directly via an HD-selective molecular signature, whereas h042 targets a comparatively preserved cell population (TANs) to manage a symptom, not to slow neurodegeneration."
+    }
+  ],
+  "evidence_score": 60,
+  "feasibility_score": 70,
+  "novelty_score": 42,
+  "composite_score": 59.0,
+  "final_score": 59.0
+}
