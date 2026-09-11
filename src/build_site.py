@@ -1341,6 +1341,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 70.1/100. h149's tracker score of 66 was already genuine, not a fallback default — ambroxol is an FDA-approved, oral, BBB-penetrant drug with human CNS proof-of-concept data, the strongest feasibility base in this backlog sweep, but that data is from Parkinson's disease and no drug in this hypothesis has ever been tested in an HD model.",
         },
         {
+            "id": "EXP-159",
+            "date_display": "Sep 11, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_159_adenosine_a2a_h050_report.md",
+            "page": "",
+            "override_title": "Adenosine A2A receptor antagonism: restoring cAMP tone in HD's most vulnerable striatal neurons gets its own standalone score",
+            "fallback_title": "Adenosine A2A receptor antagonism: restoring cAMP tone in HD's most vulnerable striatal neurons gets its own standalone score",
+            "fallback_headline": "Score: 65.2/100. h050's tracker score of 69 was already genuine, not a fallback default — istradefylline is FDA-approved with an established CNS safety record, but this hypothesis's strongest evidence claim (a direct R6/2 mouse rescue) carries no specific citation in the tracker and needs independent verification.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
