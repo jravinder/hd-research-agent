@@ -9390,3 +9390,50 @@ The `#12`-`#26` gap review (Experiments #159-#160) is now fully closed — every
 - Unique EXP- cards wired into `src/build_site.py`: **127** (was 126 — EXP-160 added; counted via a direct parse of unique `EXP-...` tokens in `src/build_site.py`)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #249 — 2026-09-12
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** New hypothesis h183 added (MLH1 CTD S2 PPI-competition peptidomimetics, FAN1-derived)
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 (`auto/improve-*`, the only branch this loop tracks) plus twelve unrelated `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259, #262, #263, #265, #266, #268, #270, #271, and this session's own designated branch), none matching the `auto/improve-*` naming pattern, so no new branch was created. Checked out the existing head (`ae88671`, run #248's commit) directly.
+
+### Sync to a clean base
+`git fetch origin main` confirmed the branch already contains `origin/main`'s current tip (`2c1aa26`, includes the 2026-09-12 daily data-refresh merge) — `git merge-base --is-ancestor origin/main HEAD` passed, so no merge or rebase was needed this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-11T12:29:51`) was over 6h old, so `python3 data_fetcher.py` was re-run. PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 at the outbound proxy — the same network policy block confirmed unchanged in every run since #104 — so `data.json` kept its cached 20 papers / 30 trials / 10 HDBuzz articles, only reordering the JSON and recording a `stale_sources` list (no content change).
+
+### Signal found: re-scanned the backlog sweep from scratch, confirmed closed; found a genuinely new target instead
+Per run #248's honest note, re-scanned every `src/run_experiment_*.py` against `data/experiment_*_report.md` from scratch. 19 original scripts (`#12`-`#14`, `#18`, `#22`, `#26`, `#76`-`#88`) still raise an immediate `ImportError` on a removed `llm.py`/`literature_agent.py` symbol, but every one of them is now superseded by a real, non-`ImportError` report under a higher experiment number (`#144`-`#160`) — except `#13` and `#14`, whose fixes exist only in two other, still-unmerged `claude/vibrant-rubin-*` PRs (#268, #270), and `#18`, whose target hypothesis (h046, after its 2026-09-01 merge with h110) already has real coverage via Experiment #49. Confirmed: the pre-`#76` and `#76`-`#88` backlog sweeps are genuinely closed within this branch; nothing left to convert without duplicating other open PRs.
+
+With no backlog gap remaining, searched all 22 papers in `data/papers_full.json` for a drug-repurposing signal not yet in `data/hypotheses_tracker.json` (178 entries prior to this run). Cross-referencing PMIDs against the tracker and `loop_log.md`, 21 of 22 were either already cited or off-topic (biomarker/imaging/diagnostic-AI papers, or non-HD conditions like TDP-43/C. elegans, cardiovascular AI, multiple system atrophy). One was new and on-target: **PMID 41480639** (NAR Cancer, Dec 2025), "Disruption of protein-protein interaction hotspots in the C-terminal domain of MLH1 confers mismatch repair deficiency" — an oncology-framed structural biology paper mapping a druggable MLH1 CTD PPI site (S2) that FAN1 (already h062, an HD GWAS-validated protective MMR factor) uses to dock, alongside MSH3 and EXO1.
+
+### Already tracked (verified not duplicated)
+The MMR/somatic-instability axis is heavily tracked (h013 CRISPR/Msh3, h062 FAN1 nuclease stabilizers, h067 POLD1/PMS1, h072 PMS1 splicing modifier, h073 MLH3 endonuclease inhibitors, h112 MSH3 ASO/AAV knockdown) — checked all six in full before writing. None target the MLH1 CTD S2 docking surface itself, and none use a FAN1-derived peptide as an exogenous decoy ligand rather than modulating FAN1's, MLH3's, PMS1's, or MSH3's own catalytic/expression machinery. Grepped `hypotheses_tracker.json` for "MLH1" (present only in h067's target string, a different site) and "peptidomimetic"/"S2 site"/"FAN1-derived" (no hits) to confirm no collision.
+
+### What was added
+- **h183**: FAN1 MIP/MIM-motif-derived peptidomimetics competing at the MLH1 CTD S2 site [score: 56/100, status: exploring]
+  - Mechanism: synthetic FAN1-derived peptides (carrying FAN1's own MIP+MIM motifs) bind MLH1's S2 docking surface with higher affinity than MSH3/EXO1's native MIP-boxes, competitively displacing them and blocking the MutLα/MutLγ-driven nick step that initiates somatic CAG repeat expansion — a PPI-competition modality, not gene silencing or editing
+  - Evidence for: direct biochemical validation in the source paper's MLH1-S2 mutant/reconstituted MMR assays; targets the same GWAS-validated MMR pathway as five existing tracked hypotheses through an unexploited node
+  - Evidence against (rated honestly): zero HD-specific data of any kind (the source paper is an oncology MMRd study); no in vivo, BBB, or PK data; peptide CNS delivery is an unsolved translational bottleneck; the same S2-occupying drug could plausibly displace protective endogenous FAN1 too, a risk the source paper does not address; no company or chemotype has ever named this target
+  - Source: PMID-41480639-MLH1-CTD-S2-PPI-FAN1-peptide-mimetic-NARCancer-Dec2025
+
+### What was done
+- Appended h183 to `data/hypotheses_tracker.json`, updating all four redundant count fields (`metadata.total_hypotheses`, `meta.total_count`/`total_hypotheses`/`total`, top-level `total`/`total_count`/`total_hypotheses`) to 178 and their `last_updated` fields to today
+- Regenerated `index.html` and `hypotheses.html` via `build_site.py --no-deploy` — confirmed h183 renders (`hypotheses.html` shows "178" candidates, 3 occurrences of "h183"/"FAN1 MIP" text)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures
+
+### Honest note for a future run
+No experiment script/report was written for h183 this run (option (a), not (b) — a new hypothesis entry only). A future run could write `src/run_experiment_161_mlh1_ctd_s2_fan1_peptide_h183.py` following the Experiments #144-#160 rule-based deterministic scoring pattern once/if this hypothesis needs a scored report of its own. Separately, the `claude/vibrant-rubin-*` PR pile (still 11-12 open, unrelated to this loop's `auto/improve-*` scope, including two — #268 and #270 — that duplicate this branch's already-closed `#13`/`#14` backlog conversions) continues to need a human maintainer's review/merge/close pass.
+
+### Counts
+- Total hypotheses: **178** (was 177 — h183 added)
+- Experiments with real output: 128 report files (unchanged this run)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

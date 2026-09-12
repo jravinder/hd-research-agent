@@ -4927,22 +4927,50 @@
       ],
       "source": "Molecular Brain 2009 (Pineda et al., \"Genetic and pharmacological inhibition of calcineurin corrects the BDNF transport defect in Huntington's disease\"); HuntX Pharma / SATT Linksium / France Biotech press releases (2024) on HX127 seed funding and Grenoble Alpes patent sublicense",
       "run": "loop_run_140"
+    },
+    {
+      "id": "h183",
+      "drug": "FAN1 MIP/MIM-motif-derived peptidomimetics (synthetic FAN1 C-terminal peptides competing at the MLH1 CTD S2 docking surface)",
+      "target": "MLH1 C-terminal domain (CTD) S2 protein-protein-interaction site — the shared MIP-box docking surface used by EXO1, MSH3, and FAN1 to engage MutLα (MLH1-PMS2) and MutLγ (MLH1-MLH3); a peptide occupying S2 competes MSH3/EXO1 off MLH1, blocking the nick-primed gap-fill step of aberrant mismatch repair that drives somatic CAG repeat expansion in HD striatal neurons",
+      "rationale": "PMID 41480639 (NAR Cancer, Dec 2025 print, 'Disruption of protein-protein interaction hotspots in the C-terminal domain of MLH1 confers mismatch repair deficiency') mapped two distinct PPI sites on the MLH1 CTD: S1 (heterodimerization with PMS2/MLH3) and S2 (a MIP-box docking surface shared by EXO1, MSH3, and FAN1). Using MLH1-S2 mutant cell models and synthetic FAN1-derived peptides carrying both a MIP motif and an adjacent MIM motif, the authors show these peptides bind S2 with higher affinity than MSH3/EXO1's own MIP-boxes and competitively displace them, measurably impairing MMR activity in reconstituted and cellular assays. The paper's own framing is oncology (inducing MMR deficiency to sensitize tumors to checkpoint inhibition), but the same MSH3-displacement mechanism is the therapeutic lever HD needs: MMR (MutSβ/MSH2-MSH3 handing off to MutLγ/MLH1-MLH3 for nicking, then POLD1 for gap-fill) is the enzymatic machine that expands somatic CAG repeats in post-mitotic HD striatal neurons (GeM-HD GWAS; h067, h072, h073, h112). A peptide/peptidomimetic occupying MLH1's S2 site would sterically deny MSH3 (and EXO1) access to MutLα/MutLγ without silencing or editing any gene — a pharmacological 'molecular-glue-displacement' modality distinct from every other tracked MMR-axis hypothesis: h013 (CRISPR ablation of Msh3) and h112 (MSH3 ASO/AAV knockdown) remove the MSH3 protein itself; h067 and h072 target POLD1/PMS1's gap-fill step downstream of nicking; h073 targets MLH3's own nick-endonuclease active site; h062 stabilizes FAN1's own catalytic nuclease activity as an agonist. None of these six prior MMR-axis entries target the MLH1 CTD docking surface as a PPI-competition site, and none use a FAN1-derived peptide as the drug scaffold rather than the drug's own effector.",
+      "scores": [
+        56
+      ],
+      "dates": [
+        "2026-09-12T12:30:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 41480639 (NAR Cancer, Dec 2025): synthetic FAN1-derived MIP+MIM peptides bind the MLH1 CTD S2 site with higher affinity than MSH3/EXO1's own motifs and measurably impair MMR in MLH1-S2 mutant/reconstituted cell models — direct biochemical proof the PPI-competition mechanism works",
+        "The MLH1 S2 site is structurally mapped and shared by only three known partners (EXO1, MSH3, FAN1), giving a small, well-defined competitive-binding surface for peptide/peptidomimetic drug design",
+        "GeM-HD GWAS already validates the broader MMR pathway (MSH3, MLH3, PMS1, FAN1) as the strongest human genetic modifier class of HD age of onset — this hypothesis targets the same validated pathway through an unexploited node (the MLH1 CTD docking hub) rather than a novel, unvalidated target",
+        "A PPI-competition peptide would suppress MSH3/EXO1's access to MutLα/MutLγ without requiring MSH3 gene silencing (h112) or CRISPR editing (h013) — potentially a simpler, non-genetic pharmacological route to the same expansion-blocking endpoint",
+        "Complementary rather than redundant with h062 (FAN1 nuclease stabilizers): h062 enhances FAN1's own catalysis in situ, whereas this hypothesis repurposes FAN1's binding motif as an exogenous decoy ligand at a different molecular step"
+      ],
+      "evidence_against": [
+        "Originates from an oncology paper studying MMR deficiency for checkpoint-inhibitor sensitization, not an HD-specific study — zero HD model data (no HD mouse, no HD patient cells, no CAG-repeat expansion readout) in the source paper",
+        "No animal pharmacokinetics, BBB penetrance, or in vivo efficacy data of any kind — earliest possible discovery stage (cell-based reconstituted MMR assay only)",
+        "Peptide/peptidomimetic CNS delivery is a well-known translational bottleneck (proteolytic degradation, poor BBB penetrance, short half-life) without further medicinal-chemistry engineering into a stabilized peptidomimetic or a cell-penetrating/AAV-encoded format",
+        "A drug occupying the shared S2 site could simultaneously block endogenous, protective FAN1 from reaching MLH1 (FAN1 loss-of-function accelerates HD onset per GeM-HD GWAS) — the same competitive mechanism that displaces pathological MSH3/EXO1 risks displacing protective FAN1 too, unless the peptide is engineered for MSH3/EXO1 selectivity over FAN1, which the source paper does not address",
+        "No drug candidate, chemotype, or company/program has ever named this target; this is a to-be-discovered peptidomimetic, not an existing clinical or preclinical asset"
+      ],
+      "source": "PMID-41480639-MLH1-CTD-S2-PPI-FAN1-peptide-mimetic-NARCancer-Dec2025"
     }
   ],
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 177,
-    "last_updated": "2026-09-01T00:00:00.000000"
+    "total_hypotheses": 178,
+    "last_updated": "2026-09-12T00:00:00.000000"
   },
   "meta": {
-    "total_count": 177,
-    "last_updated": "2026-09-01",
-    "total_hypotheses": 177,
-    "total": 177
+    "total_count": 178,
+    "last_updated": "2026-09-12",
+    "total_hypotheses": 178,
+    "total": 178
   },
-  "total": 177,
-  "last_updated": "2026-09-02T00:26:01.704051",
-  "total_count": 177,
-  "total_hypotheses": 177
+  "total": 178,
+  "last_updated": "2026-09-12T00:00:00.000000",
+  "total_count": 178,
+  "total_hypotheses": 178
 }

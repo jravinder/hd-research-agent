@@ -1,5 +1,4 @@
 {
-  "last_updated": "2026-09-11T12:29:51.711140",
   "papers": [
     {
       "pmid": "41622913",
@@ -729,6 +728,12 @@
     }
   ],
   "targets": [],
+  "last_updated": "2026-09-11T12:29:51.711140",
+  "stale_sources": [
+    "papers",
+    "trials",
+    "hdbuzz"
+  ],
   "stats": {
     "papers_count": 20,
     "trials_count": 30,
