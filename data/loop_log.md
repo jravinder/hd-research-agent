@@ -9350,3 +9350,43 @@ Two candidates remain unexamined in the pre-#76 broken-script set this run found
 - Unique EXP- cards wired into `src/build_site.py`: **126** (was 125 — EXP-159 added; counted via a direct parse of unique `EXP-...` tokens in `src/build_site.py`; one report file — h050's own `#22` predecessor script never produced output — remains uncarded by design, consistent with this sweep's supersede-don't-fix pattern)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #248 — 2026-09-12
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #160 report for h087 (PTC518, oral pseudoexon-NMD splice modification), closing the last unaddressed gap in the pre-#76 broken/placeholder-script backlog
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 (`auto/improve-*`, the only branch this loop tracks) plus eleven unrelated `claude/vibrant-rubin-*` PRs (#255, #256, #258, #259, #262, #263, #265, #266, #268, #270, #271), which do not match the `auto/improve-*` naming pattern, so no new branch was created. Checked out the existing head (`063135c`) and confirmed via `git merge-base --is-ancestor origin/main HEAD` that the branch already contained `origin/main`'s tip (`2918091`) — no merge or rebase was needed this run.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` was `2026-09-11T12:29:51` — under the 6h threshold relative to this run's start — so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found: the last gap in the `#12`-`#26` gap review, `#26`/h087
+Run #247's honest note named `#26` (`run_experiment_26_oral_splice_modifier_htt_lowering.py`, PTC518 oral pseudoexon-NMD splice modification, docstring-tracked as h087) as the next candidate, flagging a possible h087 ID collision with PR #263 (which reuses the h087 slot for divalent siRNA MSH3+HTT co-silencing) as something to check before writing. Checked both: `data/hypotheses_tracker.json` on `main` still carries h087 as PTC518, matching `#26`'s own docstring exactly and confirming `main` is unambiguous; PR #263 (open, unmerged, `claude/vibrant-rubin-uiosq3`) does propose overwriting that same `h087` slot with an unrelated hypothesis — a genuine tracker-ID collision for a human maintainer to resolve when/if that PR merges, not something this run works around silently.
+
+Unlike every other script in this backlog sweep, `#26` does not raise an `ImportError` — running it (`python3 run_experiment_26_oral_splice_modifier_htt_lowering.py`) completed successfully and produced `data/experiment_026_oral_splice_modifier_report.md` + `_results.json`. But every PubMed E-utilities call failed with the same 403 proxy error confirmed in every run since #104, and every LLM call reported "LLM not available (expected in cloud — stage for Jetson)", so the report's "Key Findings" section was a permanent placeholder ("staged for Jetson Ollama run — findings pending") rather than a real analysis, even though its Evidence For/Against sections (carried from the script's own hardcoded prompt block) read as substantive. Judged this placeholder output below the bar this backlog sweep has held every other conversion to (Experiments #144-#159 all produced real, itemized findings, not a "pending" placeholder) and discarded both files rather than carding them.
+
+### What was done
+- Wrote `src/run_experiment_160_oral_splice_modifier_h087.py` using the rule-based deterministic scoring pattern established in Experiments #144-#159 (no LLM, no live network), reusing h087's own tracker rationale verbatim (PIVOT-HD Phase 1b NCT04626245: ~40% CSF mHTT reduction + significant CSF NfL lowering over 12 weeks with dose-proportional PK/PD; branaplam/LMI070's VIBRANT-HD neuropathy pause as a comparator safety precedent; tominersen/GENERATION HD1's wtHTT-depletion dose-ceiling precedent) plus the existing `#26` script's own PUBMED_QUERIES/prompt block
+- Unlike h009/h147/h148/h149 (the four hypotheses this backlog sweep previously found with an absent `evidence_against` field), h087's tracker entry already has both `evidence_for` and `evidence_against` populated — no new instance of that gap to flag here
+- Scored Evidence/Feasibility/Novelty components (76/72/58) under the tracker's standard 0.40/0.35/0.25 weighting → composite **70.1/100**, the strongest HD-specific clinical evidence base reviewed in this entire backlog sweep (a completed Phase 1b trial with two aligned CSF biomarkers, not cross-disease extrapolation like h149's ambroxol or an unverified-PMID animal claim like h050), capped by the non-allele-selective wtHTT depletion risk and the absence of a PTC518-specific off-target splicing dataset. Run and confirmed via `python3 run_experiment_160_oral_splice_modifier_h087.py` → `data/experiment_160_oral_splice_modifier_h087_report.md` + `_results.json`
+- Searched `data/papers_full.json` (22 papers) for PTC518/pseudoexon/nonsense-mediated decay/NMD/branaplam/LMI070/Votoplam/splice modifier terms — zero hits, confirming no corroborating evidence exists in the local corpus
+- Added an `EXP-160` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (177 hypotheses, unchanged; confirmed `EXP-160` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Fetched/checked `origin/main` a second time immediately before pushing (already up to date, no new commits); posted a summary comment to issue #29
+
+### Honest note for a future run
+The `#12`-`#26` gap review (Experiments #159-#160) is now fully closed — every candidate Run #247 found below `#76` (`#12`, `#13`, `#14`, `#18`, `#22`, `#26`) has been checked and either already has coverage elsewhere or now has a written, rule-based standalone report. This run found no further scripts below `#76` with the broken-import or placeholder-output failure class; a future run should re-scan `src/run_experiment_*.py` against `data/experiment_*_report.md` from scratch to confirm no gap remains before assuming the entire pre-#76 backlog is closed. Separately, this run surfaced a genuine tracker-ID collision risk that no prior run had checked: PR #263 proposes overwriting `h087` (currently PTC518 on `main`) with an unrelated hypothesis (divalent siRNA MSH3+HTT co-silencing) — flagged to a human maintainer via the issue #29 comment and worth checking again before that PR is merged. The branch's rebase-vs-merge tradeoff (noted in runs #243, #245, #246, #247) still stands, though this run needed neither (branch already contained `origin/main`'s tip). The `claude/vibrant-rubin-*` PR count (unrelated to this loop's `auto/improve-*` scope) is now at 11 open PRs (#255, #256, #258, #259, #262, #263, #265, #266, #268, #270, #271) — flagged again for a human maintainer to review/merge/close separately.
+
+### Counts
+- Total hypotheses: 177 (unchanged this run)
+- Experiments with real output: **128** report files verified on disk (was 127 — Experiment #160 added)
+- Unique EXP- cards wired into `src/build_site.py`: **127** (was 126 — EXP-160 added; counted via a direct parse of unique `EXP-...` tokens in `src/build_site.py`)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
