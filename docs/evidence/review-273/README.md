@@ -1,7 +1,8 @@
 # September Review Fixes: Issue #273
 
 Date: 2026-09-12. Branch: `codex/fix-review-findings-20260912`, base `2c1aa26`.
-This receipt records local verification, not a production deployment.
+This receipt records pre-merge local verification. The subsequent production
+deployment is documented in the [deploy receipt](deploy/README.md).
 
 ## Changes
 
