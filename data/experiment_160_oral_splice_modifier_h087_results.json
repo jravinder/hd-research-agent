@@ -1,0 +1,60 @@
+{
+  "experiment": 160,
+  "experiment_id": "exp_160",
+  "hypothesis_id": "h087",
+  "drug_class": "PTC518 (PTC Therapeutics oral once-daily pseudoexon-activating splice modifier / NMD-mediated HTT mRNA destabilizer, Phase 2 PIVOT-HD) / Branaplam (LMI070, Novartis, VIBRANT-HD paused on a peripheral neuropathy signal, comparator only) / Votoplam (NBI-827104, Neurocrine, oral HTT-lowering splice modifier, comparator only)",
+  "target": "HTT pre-mRNA splicing -- stabilization of a cryptic intronic pseudoexon carrying a premature termination codon, triggering nonsense-mediated decay (NMD) of the aberrant HTT transcript and lowering both mutant and wildtype HTT protein (non-allele-selective). Mechanistically orthogonal to every other tracked HTT-lowering entry: not an ASO (h014 HTT1a, h026 VO659, h084 WVE-003), not an RNAi agent (h056 ALN-HTT02), not a CRISPRi silencer (h086), and not the same splicing event as h023 (SKY-0515, Skyhawk Therapeutics, a different HTT exon-skipping target).",
+  "date": "2026-09-12T06:26:35.940596+00:00",
+  "papers": [
+    {
+      "pmid": "NCT04626245",
+      "title": "PIVOT-HD Phase 1b: oral once-daily PTC518 reduced CSF mHTT by ~40% and CSF NfL significantly vs placebo over 12 weeks in HD gene-expansion carriers",
+      "authors": "PTC Therapeutics, named in h087 tracker evidence_for",
+      "year": 2026,
+      "journal": "ClinicalTrials.gov registration + tracker rationale, not independently re-verified this run",
+      "key_finding": "The strongest single data point behind h087: a completed human Phase 1b trial with a CSF pharmacodynamic biomarker (mHTT) and a neurodegeneration biomarker (NfL) both moving in the intended direction, with PK/PD alignment across dose cohorts -- the same clinical-stage biomarker tier that gave h148 (RIPK1, Experiment #157) and h149 (GBA1/GCase, Experiment #158) their scores, but here the biomarker data is HD-specific and dose-proportional rather than cross-disease extrapolation.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "Carried forward from h087's own tracker rationale, not independently re-confirmed against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Pseudoexon-NMD mechanism: dose-proportional HTT mRNA lowering in peripheral blood mononuclear cells correlating with CSF biomarker reductions",
+      "authors": "named in h087 tracker evidence_for",
+      "year": 2026,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "A peripheral PK/PD readout (PBMC HTT mRNA) tracking the CSF biomarker result strengthens confidence that the mechanism is doing what it claims, but a peripheral blood surrogate is not direct evidence of striatal target engagement, the tissue compartment that matters most for HD.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Mechanistic corroboration, not an independent efficacy signal."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Branaplam (LMI070) VIBRANT-HD trial paused on a peripheral neuropathy safety signal, attributed to off-target SMN2/KRAS splice modulation",
+      "authors": "Novartis, named in h087 tracker rationale as a comparator",
+      "year": 2025,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The field's most direct cautionary precedent for oral small-molecule HTT-lowering splice modifiers: branaplam's toxicity is attributed to a different, broader splice-factor mechanism (SMN2/KRAS) than PTC518's HTT-specific pseudoexon, but no transcriptome-wide off-target splicing dataset for PTC518 itself is cited in the tracker to confirm the mechanisms are safety-distinct rather than merely different by degree.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Comparator safety signal for a mechanistically related but non-identical drug class; not evidence about PTC518's own off-target profile."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "wtHTT haploinsufficiency risk at high-dose non-allele-selective HTT lowering, precedent from tominersen/GENERATION HD1",
+      "authors": "named in h087 tracker evidence_against",
+      "year": null,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The tracker's own strongest caution against h087: PTC518, like tominersen, lowers wtHTT alongside mHTT, and GENERATION HD1's dose-dependent worsening at high tominersen exposure is the field's clearest precedent that non-allele-selective lowering carries a real dose ceiling -- PIVOT-HD's ~40% lowering may sit below the threshold where this risk manifests, but no PTC518-specific wtHTT safety margin study is cited.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "This is a mechanism-class risk shared with every non-allele-selective HTT lowering approach in the tracker (h032 tominersen), not a PTC518-specific finding."
+    }
+  ],
+  "evidence_score": 76,
+  "feasibility_score": 72,
+  "novelty_score": 58,
+  "composite_score": 70.1,
+  "final_score": 70.1,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h087, closing the final unaddressed gap in the pre-#76 broken/placeholder-script backlog left by the original run_experiment_26_oral_splice_modifier_htt_lowering.py script, which runs without an ImportError but produces only placeholder findings in this cloud sandbox (no PubMed, no Ollama). Flags an open tracker-ID collision risk: PR #263 proposes reusing the h087 slot for an unrelated hypothesis (divalent siRNA MSH3+HTT co-silencing) and has not merged."
+}

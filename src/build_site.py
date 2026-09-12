@@ -1351,6 +1351,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 65.2/100. h050's tracker score of 69 was already genuine, not a fallback default — istradefylline is FDA-approved with an established CNS safety record, but this hypothesis's strongest evidence claim (a direct R6/2 mouse rescue) carries no specific citation in the tracker and needs independent verification.",
         },
         {
+            "id": "EXP-160",
+            "date_display": "Sep 12, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_160_oral_splice_modifier_h087_report.md",
+            "page": "",
+            "override_title": "Oral pseudoexon-NMD splice modification: PTC518's HD-specific Phase 1b biomarker signal gets its own standalone score",
+            "fallback_title": "Oral pseudoexon-NMD splice modification: PTC518's HD-specific Phase 1b biomarker signal gets its own standalone score",
+            "fallback_headline": "Score: 70.1/100. h087's tracker score of 73 was already genuine, not a fallback default — PIVOT-HD is the strongest HD-specific clinical biomarker evidence reviewed in this entire backlog sweep, but the non-allele-selective mechanism carries the same wtHTT depletion risk as tominersen, with no PTC518-specific off-target splicing dataset to rule out a branaplam-like signal.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
