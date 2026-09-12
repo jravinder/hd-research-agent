@@ -1,16 +1,28 @@
 name: Tests
+run-name: Tests ${{ inputs.validation_id || github.run_id }}
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      validation_id:
+        description: Correlation ID for an exact-head daily release validation
+        type: string
+        required: false
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
 
       - uses: actions/setup-python@v5
         with:
@@ -41,4 +53,8 @@ jobs:
 
       - name: Validate static site links
         run: python scripts/check_site_links.py --local .
-        continue-on-error: true
+
+      - name: Validate Vercel static output
+        run: |
+          python scripts/prepare_vercel_static.py
+          python scripts/check_site_links.py --local public --source-root . --skip-api

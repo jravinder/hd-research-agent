@@ -175,7 +175,7 @@ def _aistudio_generate(contents: list[dict], system: str = "",
     """POST to Gemini API generateContent. Returns the raw response JSON."""
     if not AISTUDIO_KEY:
         raise RuntimeError("GEMINI_API_KEY not set")
-    url = f"{AISTUDIO_BASE}/models/{model or AISTUDIO_MODEL}:generateContent?key={AISTUDIO_KEY}"
+    url = f"{AISTUDIO_BASE}/models/{model or AISTUDIO_MODEL}:generateContent"
     payload: dict[str, Any] = {
         "contents": contents,
         "generationConfig": {
@@ -192,7 +192,8 @@ def _aistudio_generate(contents: list[dict], system: str = "",
     if tools:
         payload["tools"] = [{"functionDeclarations": tools}]
     resp = requests.post(url, json=payload, timeout=180,
-                         headers={"Content-Type": "application/json"})
+                         headers={"Content-Type": "application/json",
+                                  "x-goog-api-key": AISTUDIO_KEY})
     resp.raise_for_status()
     return resp.json()
 

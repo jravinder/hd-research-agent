@@ -3,8 +3,14 @@
 
 from __future__ import annotations
 
+import json
+import os
+import re
 import shutil
+import subprocess
 from pathlib import Path
+
+from check_site_links import check_local
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +56,17 @@ def main() -> None:
 
     copy_tree(ROOT / "data", PUBLIC / "data")
     copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
+
+    revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+    ).strip()
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
+        raise SystemExit("Cannot publish without a valid Git revision")
+    (PUBLIC / "version.json").write_text(json.dumps({"revision": revision}) + "\n")
+
+    failures = check_local(PUBLIC, skip_api=True, source_root=ROOT)
+    if failures:
+        raise SystemExit("Static output validation failed:\n" + "\n".join(failures))
 
 
 if __name__ == "__main__":

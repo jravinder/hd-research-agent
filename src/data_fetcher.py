@@ -13,6 +13,7 @@ Runs on schedule. Output: data/data.json consumed by the landing page.
 import json
 import os
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
@@ -108,7 +109,7 @@ def fetch_pubmed(
     days=30,
     max_results=20,
 ):
-    """Fetch recent HD papers from PubMed."""
+    """Fetch recent HD papers; return None on failure, [] on valid no matches."""
     print(f"  PubMed: searching '{query}' (last {days} days)...")
     min_date = (datetime.now() - timedelta(days=days)).strftime("%Y/%m/%d")
     max_date = datetime.now().strftime("%Y/%m/%d")
@@ -126,7 +127,9 @@ def fetch_pubmed(
     try:
         resp = requests.get(PUBMED_SEARCH, params=params, timeout=30)
         resp.raise_for_status()
-        pmids = resp.json().get("esearchresult", {}).get("idlist", [])
+        pmids = resp.json()["esearchresult"]["idlist"]
+        if not isinstance(pmids, list):
+            raise ValueError("PubMed did not return an ID list")
         print(f"  PubMed: found {len(pmids)} papers")
 
         if not pmids:
@@ -139,6 +142,8 @@ def fetch_pubmed(
         resp2.raise_for_status()
 
         root = ET.fromstring(resp2.text)
+        if root.tag != "PubmedArticleSet" or not root.findall(".//PubmedArticle"):
+            raise ValueError("PubMed returned no article details for matched IDs")
         papers = []
         skipped = []
         for article in root.findall(".//PubmedArticle"):
@@ -190,11 +195,11 @@ def fetch_pubmed(
         return papers
     except Exception as e:
         print(f"  PubMed ERROR: {e}")
-        return []
+        return None
 
 
 def fetch_trials(condition="Huntington Disease", max_results=30):
-    """Fetch active HD clinical trials from ClinicalTrials.gov."""
+    """Fetch active HD trials; return None on failure, [] on valid no matches."""
     print(f"  ClinicalTrials.gov: searching '{condition}'...")
     params = {
         "query.cond": condition,
@@ -206,9 +211,12 @@ def fetch_trials(condition="Huntington Disease", max_results=30):
         resp = requests.get(CT_API, params=params, timeout=30)
         resp.raise_for_status()
         data = resp.json()
+        studies = data["studies"]
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov did not return a studies list")
 
         trials = []
-        for study in data.get("studies", []):
+        for study in studies:
             proto = study.get("protocolSection", {})
             ident = proto.get("identificationModule", {})
             status_mod = proto.get("statusModule", {})
@@ -239,16 +247,18 @@ def fetch_trials(condition="Huntington Disease", max_results=30):
         return trials
     except Exception as e:
         print(f"  ClinicalTrials.gov ERROR: {e}")
-        return []
+        return None
 
 
 def fetch_hdbuzz():
-    """Fetch latest articles from HDBuzz RSS feed."""
+    """Fetch HDBuzz RSS; return None on failure, [] for a valid empty feed."""
     print("  HDBuzz: fetching RSS feed...")
     try:
         resp = requests.get(HDBUZZ_RSS, timeout=15)
         resp.raise_for_status()
         root = ET.fromstring(resp.text)
+        if root.tag != "rss" or root.find("channel") is None:
+            raise ValueError("HDBuzz did not return an RSS channel")
 
         articles = []
         for item in root.findall(".//item")[:10]:
@@ -262,11 +272,11 @@ def fetch_hdbuzz():
         return articles
     except Exception as e:
         print(f"  HDBuzz ERROR: {e}")
-        return []
+        return None
 
 
 def fetch_open_targets():
-    """Fetch HD-associated targets from Open Targets."""
+    """Fetch HD targets; return None on failure, [] on valid no matches."""
     print("  Open Targets: fetching HD disease associations...")
     query = """
     query {
@@ -287,39 +297,81 @@ def fetch_open_targets():
             json={"query": query},
             timeout=15,
         )
-        if resp.ok:
-            data = resp.json().get("data", {}).get("disease", {})
-            rows = data.get("associatedTargets", {}).get("rows", [])
-            targets = []
-            for r in rows:
-                t = r.get("target", {})
-                targets.append({
-                    "symbol": t.get("approvedSymbol", ""),
-                    "name": t.get("approvedName", ""),
-                    "score": round(r.get("score", 0), 3),
-                })
-            print(f"  Open Targets: found {len(targets)} associated targets")
-            return targets
+        resp.raise_for_status()
+        payload = resp.json()
+        if payload.get("errors"):
+            raise ValueError("Open Targets returned GraphQL errors")
+        rows = payload["data"]["disease"]["associatedTargets"]["rows"]
+        if not isinstance(rows, list):
+            raise ValueError("Open Targets did not return target rows")
+        targets = []
+        for r in rows:
+            t = r.get("target", {})
+            targets.append({
+                "symbol": t.get("approvedSymbol", ""),
+                "name": t.get("approvedName", ""),
+                "score": round(r.get("score", 0), 3),
+            })
+        print(f"  Open Targets: found {len(targets)} associated targets")
+        return targets
     except Exception as e:
         print(f"  Open Targets ERROR: {e}")
-    return []
+    return None
+
+
+def _load_existing() -> dict:
+    """Load the cache before fetching; do not overwrite an unreadable cache."""
+    # Adapted from PR266 by Claude (175842a), without its empty == failure rule.
+    if not DATA_FILE.exists():
+        return {}
+    with open(DATA_FILE) as f:
+        previous = json.load(f)
+    if not isinstance(previous, dict):
+        raise ValueError("Expected a data.json object")
+    return previous
 
 
 def run():
-    """Fetch all sources and write data.json."""
+    """Refresh successful sources, retaining failed sources and their freshness.
+
+    source_status records each attempt separately from its last successful
+    refresh. The legacy last_updated advances only on a complete refresh.
+    """
     print(f"\n{'='*50}")
     print(f"HD Data Fetcher — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*50}\n")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    previous = _load_existing()
 
-    data = {
-        "last_updated": datetime.now().isoformat(),
+    fetched = {
         "papers": fetch_pubmed(),
         "trials": fetch_trials(),
         "hdbuzz": fetch_hdbuzz(),
         "targets": fetch_open_targets(),
     }
+
+    now = datetime.now().isoformat()
+    data = dict(previous)
+    data["source_status"] = {}
+    for key, value in fetched.items():
+        ok = value is not None
+        prior_status = previous.get("source_status", {}).get(key, {})
+        last_updated = prior_status.get(
+            "last_updated", previous.get("last_updated") if key in previous else None
+        )
+        data[key] = value if ok else previous.get(key, [])
+        data["source_status"][key] = {
+            "status": "ok" if ok else "error",
+            "last_attempt": now,
+            "last_updated": now if ok else last_updated,
+        }
+        if not ok:
+            print(f"  WARNING: {key} fetch failed; retaining cached data")
+    data["last_updated"] = (
+        now if all(value is not None for value in fetched.values())
+        else previous.get("last_updated")
+    )
 
     # Summary stats
     data["stats"] = {
@@ -331,8 +383,16 @@ def run():
         "recruiting_count": sum(1 for t in data["trials"] if t.get("status") == "RECRUITING"),
     }
 
-    with open(DATA_FILE, "w") as f:
-        json.dump(data, f, indent=2, default=str)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=DATA_FILE.parent,
+                                         prefix=".data-", suffix=".json", delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(data, f, indent=2, default=str)
+        os.replace(temporary, DATA_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
     print(f"\n{'='*50}")
     print(f"Results saved to {DATA_FILE}")

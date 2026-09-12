@@ -11,6 +11,7 @@ Run: python3 tests/test_chat_leak_backstop.py
 import os
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 os.environ.setdefault("HD_LLM_BACKEND", "aistudio")  # chat.py forces this anyway
 sys.path.insert(0, str(Path(__file__).parent.parent / "api"))
@@ -88,10 +89,10 @@ def test_detector():
     check("passes empty", chat.looks_like_leaked_reasoning("") is False)
 
 
-def test_run_agentic_swaps_leak_for_fallback(monkeypatch=None):
+def test_run_agentic_swaps_leak_for_fallback():
     # Force the model to "leak" and to request no tools.
-    chat.ask_with_tools = lambda *a, **k: (REAL_LEAK, [])
-    out = chat.run_agentic("My mother was diagnosed. Is there any hope?", persona="patient")
+    with patch.object(chat, "ask_with_tools", return_value=(REAL_LEAK, [])):
+        out = chat.run_agentic("My mother was diagnosed. Is there any hope?", persona="patient")
     resp = out["response"]
     check("leak not shown to user", "HARD RULES" not in resp and "Wait, the rule" not in resp)
     check("fallback returned", "active progress" in resp.lower())
@@ -100,8 +101,8 @@ def test_run_agentic_swaps_leak_for_fallback(monkeypatch=None):
 
 
 def test_run_agentic_keeps_good_answer():
-    chat.ask_with_tools = lambda *a, **k: (GOOD_ANSWER, [])
-    out = chat.run_agentic("What is AMT-130?", persona="learner")
+    with patch.object(chat, "ask_with_tools", return_value=(GOOD_ANSWER, [])):
+        out = chat.run_agentic("What is AMT-130?", persona="learner")
     check("good answer preserved", "AMT-130" in out["response"])
     check("good answer not replaced by fallback", "active progress" not in out["response"].lower())
 
