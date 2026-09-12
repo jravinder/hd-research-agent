@@ -1361,6 +1361,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 70.1/100. h087's tracker score of 73 was already genuine, not a fallback default — PIVOT-HD is the strongest HD-specific clinical biomarker evidence reviewed in this entire backlog sweep, but the non-allele-selective mechanism carries the same wtHTT depletion risk as tominersen, with no PTC518-specific off-target splicing dataset to rule out a branaplam-like signal.",
         },
         {
+            "id": "EXP-161",
+            "date_display": "Sep 12, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_161_mlh1_ctd_s2_fan1_peptide_h183_report.md",
+            "page": "",
+            "override_title": "MLH1 CTD S2 PPI-competition peptidomimetics: an oncology paper's FAN1-derived decoy peptide gets its own standalone score",
+            "fallback_title": "MLH1 CTD S2 PPI-competition peptidomimetics: an oncology paper's FAN1-derived decoy peptide gets its own standalone score",
+            "fallback_headline": "Score: 51.6/100. h183's tracker score of 56 was already genuine, not a fallback default — the tracker's only MLH1 docking-surface PPI-competition mechanism on an HD GWAS-validated MMR pathway, but the source paper is oncology-only with zero HD data, no named drug candidate, and an unaddressed risk of displacing protective FAN1 alongside pathological MSH3/EXO1.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

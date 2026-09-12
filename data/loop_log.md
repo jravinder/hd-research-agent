@@ -9437,3 +9437,44 @@ No experiment script/report was written for h183 this run (option (a), not (b) �
 - Experiments with real output: 128 report files (unchanged this run)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #250 — 2026-09-12
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote Experiment #161, the first standalone scored report for h183 (MLH1 CTD S2 PPI-competition peptidomimetics)
+
+### PR hygiene
+`search_pull_requests` (`head:auto/improve`) returned only PR #192, the sole open `auto/improve-*` branch, so no new branch was created. Checked out the existing head (`ac78fca`, Run #249's post-merge regeneration commit) directly.
+
+### Sync to a clean base
+`git fetch origin main` confirmed the branch already contains `origin/main`'s current tip (`2c1aa26`, includes the 2026-09-12 daily data-refresh merge) — no merge or rebase was needed this run.
+
+### Data refresh
+`data/data.json`'s `last_updated` (`2026-09-12T12:03:03`) was under the 6h threshold relative to this run's start, so `data_fetcher.py` was not re-run this cycle.
+
+### Signal found: h183 (added Run #249) had no standalone experiment script
+Reviewed `data/hypotheses_tracker.json` (178 hypotheses, unchanged) and `data/loop_log.md`. Run #249 added h183 (FAN1 MIP/MIM-motif-derived peptidomimetics competing at the MLH1 CTD S2 site, score 56) as a hypothesis-only tracker entry and explicitly flagged in its honest note that no experiment script existed for it yet, naming `run_experiment_161_mlh1_ctd_s2_fan1_peptide_h183.py` as the natural next step. Confirmed no `run_experiment_161*` file or `data/experiment_161*` report existed on disk before this run. Also re-confirmed (re-reading Run #249's own from-scratch backlog re-scan) that the pre-#76 and `#76`-`#88` backlog sweeps remain fully closed, so this run did not duplicate that search — h183 was the clearest genuinely-new gap.
+
+### What was done
+- Wrote `src/run_experiment_161_mlh1_ctd_s2_fan1_peptide_h183.py` using the rule-based deterministic scoring pattern established in Experiments #144-#160 (no LLM, no live network), carrying forward h183's own tracker rationale (PMID 41480639, NAR Cancer Dec 2025) verbatim, plus GeM-HD GWAS pathway-validation context and the FAN1-selectivity risk already captured in the tracker's `evidence_against`
+- Scored Evidence/Feasibility/Novelty components (58/34/66) under the tracker's standard 0.40/0.35/0.25 weighting → composite **51.6/100** — the lowest standalone score in this backlog sweep to date, reflecting h183's earliest-discovery-stage status (cellular assay only, oncology-framed source paper, no named drug candidate) relative to h087/h148/h149's clinical-stage evidence
+- Ran `python3 run_experiment_161_mlh1_ctd_s2_fan1_peptide_h183.py` → `data/experiment_161_mlh1_ctd_s2_fan1_peptide_h183_report.md` + `_results.json`
+- Independently verified the report's "local corpus check" claim: grepped `data/papers_full.json` (22 papers) for "MLH1"/"CTD"/"S2 site"/"peptidomimetic"/"MIP motif"/the source PMID — confirmed the only paper containing any of these terms is the source paper (PMID 41480639) itself, matching the report's stated finding exactly
+- Added an `EXP-161` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (178 hypotheses, unchanged; confirmed `EXP-161` renders — 1 match in `index.html`)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Fetched/checked `origin/main` a second time immediately before pushing (already up to date, no new commits); posted a summary comment to issue #29
+
+### Honest note for a future run
+h183 now has a proper standalone score to sit alongside its tracker entry; no further action needed on it unless new HD-specific data for the MLH1 S2 mechanism emerges. This run did not search for a new drug-repurposing signal beyond h183 (Run #249's own re-scan already confirmed the pre-#76/`#76`-`#88` backlogs are closed) — a future run should do a fresh pass over any newly fetched papers once live PubMed/Open Targets access is restored, since the last successful live literature scan producing a new signal was Run #249's read of the existing local corpus, not a fresh external fetch (still blocked by the same 403 proxy error confirmed since Run #104). The branch's rebase-vs-merge tradeoff (noted in runs #243, #245-#247) still stands; this run needed neither (branch already contained `origin/main`'s tip). The `claude/vibrant-rubin-*` PR pile (unrelated to this loop's `auto/improve-*` scope) remains open for a human maintainer's review/merge/close pass — check current count before flagging a stale one in a future run.
+
+### Counts
+- Total hypotheses: 178 (unchanged this run)
+- Experiments with real output: **129** report files verified on disk (was 128 — Experiment #161 added)
+- Unique EXP- cards wired into `src/build_site.py`: **128** (was 127 — EXP-161 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

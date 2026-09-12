@@ -1,0 +1,49 @@
+{
+  "experiment": 161,
+  "experiment_id": "exp_161",
+  "hypothesis_id": "h183",
+  "drug_class": "FAN1 MIP/MIM-motif-derived peptidomimetics (synthetic FAN1 C-terminal peptides engineered to competitively occupy the MLH1 CTD S2 docking surface) -- a to-be-discovered peptide/peptidomimetic modality, not an existing clinical or preclinical drug candidate",
+  "target": "MLH1 C-terminal domain (CTD) S2 protein-protein-interaction site -- the shared MIP-box docking surface used by EXO1, MSH3, and FAN1 to engage MutLalpha (MLH1-PMS2) and MutLgamma (MLH1-MLH3). A peptide occupying S2 competitively displaces MSH3/EXO1, blocking the nick-primed gap-fill step of aberrant mismatch repair (MMR) that drives somatic CAG repeat expansion in HD striatal neurons. Mechanistically distinct from every other tracked MMR-axis hypothesis: h013 (CRISPR ablation of Msh3) and h112 (MSH3 ASO/AAV knockdown) remove the MSH3 protein itself; h067 and h072 target POLD1/PMS1's gap-fill step downstream of nicking; h073 targets MLH3's own nick-endonuclease active site; h062 stabilizes FAN1's own catalytic nuclease activity as an agonist. None of these six prior MMR-axis entries target the MLH1 CTD docking surface as a PPI-competition site, and none use a FAN1-derived peptide as the drug scaffold rather than the drug's own effector.",
+  "date": "2026-09-12T18:24:30.680739+00:00",
+  "papers": [
+    {
+      "pmid": "41480639",
+      "title": "Disruption of protein-protein interaction hotspots in the C-terminal domain of MLH1 confers mismatch repair deficiency",
+      "authors": "named in h183 tracker rationale",
+      "year": 2025,
+      "journal": "NAR Cancer, Dec 2025 print",
+      "key_finding": "Mapped two distinct PPI sites on the MLH1 CTD -- S1 (heterodimerization with PMS2/MLH3) and S2 (a MIP-box docking surface shared by EXO1, MSH3, and FAN1). Synthetic FAN1-derived peptides carrying a MIP motif plus an adjacent MIM motif bind S2 with higher affinity than MSH3/EXO1's own motifs and competitively displace them, measurably impairing MMR activity in MLH1-S2 mutant and reconstituted cellular assays -- direct biochemical proof the PPI-competition mechanism works, though the paper's own framing is oncology (inducing MMR deficiency to sensitize tumors to checkpoint inhibition), not HD.",
+      "evidence_tier": "cellular",
+      "relevance": 8,
+      "note": "Carried forward from h183's own tracker rationale, not independently re-confirmed against the primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "GeM-HD GWAS: MMR pathway genes (MSH3, MLH3, PMS1, FAN1) are the strongest human genetic modifier class of HD age of onset",
+      "authors": "GeM-HD Consortium, named in h183 tracker rationale as the pathway-validation precedent shared with h013/h062/h067/h072/h073/h112",
+      "year": null,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The single strongest piece of indirect support for h183: the broader MMR pathway this hypothesis intervenes in is already human-genetically validated as an HD modifier, not a novel or speculative target class. But GWAS validates the pathway, not this specific PPI-competition mechanism or the MLH1 CTD S2 site itself.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Pathway-level validation shared with six other tracked MMR-axis hypotheses (h013, h062, h067, h072, h073, h112), not evidence specific to the S2 docking site."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "FAN1 loss-of-function accelerates HD onset (GeM-HD GWAS protective-allele finding)",
+      "authors": "named in h183 tracker evidence_against",
+      "year": null,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The tracker's own sharpest safety caution against h183: because FAN1 is one of the three native ligands competed off the same MLH1 S2 site (alongside MSH3 and EXO1), a peptide engineered to displace pathological MSH3/EXO1 risks simultaneously displacing protective endogenous FAN1 -- the source paper does not address MSH3/EXO1-vs-FAN1 selectivity at S2 at all.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "This is the mechanism's central unresolved liability, not a data point in its favor."
+    }
+  ],
+  "evidence_score": 58,
+  "feasibility_score": 34,
+  "novelty_score": 66,
+  "composite_score": 51.6,
+  "final_score": 51.6,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h183, the newest tracker entry (added Run #249, 2026-09-12) given its first itemized report. Earliest-discovery-stage mechanism (cellular assay only, oncology-framed source paper, no named drug candidate) scores below this sweep's more clinically advanced entries, capped chiefly by an unaddressed FAN1-selectivity risk at the shared S2 docking site."
+}
