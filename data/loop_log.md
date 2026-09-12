@@ -1,6 +1,47 @@
 
 ---
 
+## 2026-09-12 — Autonomous run
+
+**Branch:** claude/vibrant-rubin-9xpf26 (session-assigned branch)
+**Status:** New Experiment #15 shipped (AMT-130 gene therapy, h033) — evidence/feasibility/novelty rubric, wired into build_site.py. No new hypothesis this run.
+
+### PR hygiene check
+
+Only one `auto/improve-*` branch was open (`auto/improve-20260716-wve003-allele-selective`, PR #192, opened 2026-07-16). Checked it out and ran `git rebase origin/main`: it diverged from current `main` by 204-206 commits and conflicted on `data/data.json`/`index.html` on nearly every replayed commit (files that change on almost every run), with 381 files and ~77K lines of net diff once generated files are excluded — including ~30 `run_experiment_60`-`88_*.py` scripts not present on `main` at all. This branch is stale beyond what a single 6-hour run can safely reconcile by rebase, and this session's harness pins development to `claude/vibrant-rubin-9xpf26` rather than allowing a push to `auto/improve-*` regardless (same constraint every run since #255 has documented). Aborted the rebase, left #192 untouched, and opened this run's own PR from the assigned branch — the same pattern every other currently-open PR (#255, #256, #258, #259, #262, #263, #265, #266, #268, #270) has already established.
+
+### Sync check
+
+- `main` HEAD: `2918091` (through the 2026-09-11 daily data refresh, PR #269). Session branch was already even with `main` — no rebase needed.
+- `data/data.json` was ~11.5h old. Ran `python3 src/data_fetcher.py` per Step 1: all four external APIs (PubMed E-utilities, ClinicalTrials.gov, HDBuzz, Open Targets) returned `403 Forbidden` from this sandbox's outbound proxy, and the failed fetch overwrote `data.json` with an all-zero payload (0 papers/trials/targets) — the exact bug already fixed, but not yet merged, in open PR #266. Reverted with `git checkout -- data/data.json` before any further work and left the cached corpus untouched.
+
+### Why this run picked option (b), not (a), (c), or (d)
+
+- Option (a) new drug candidate: skipped. Five open PRs (#255/#256/#258/#263/#265) already add h084-h088 from main's h083, and none of the easy wins found this run (site guardrails, sitemap generation, data-cache handling) were actually new — see below.
+- Option (c) better data source: not attempted — the proxy block is environmental, not a query/source design problem; nothing to fix in `data_fetcher.py`'s query logic would restore access.
+- Option (d) site improvement: investigated first. `bash scripts/guardrail-check.sh` showed 19 failures (15 pages missing a disclaimer, 4 experiment reports missing a limitations section) — already fully fixed in open PR #259 (adds the `shared.js`-aware disclaimer check plus limitations sections to exactly those 4 reports). Checked `scripts/generate_seo.py`/`sitemap.xml` staleness — a red herring: `scripts/prepare_vercel_static.py` (Vercel's actual `buildCommand`) regenerates `sitemap.xml`/`robots.txt` fresh on every deploy, so the committed copy being dated is cosmetic only. Checked external-link `target="_blank"` compliance, image `alt` text, and stray `teal`/em-dash usage in HTML — all clean, nothing to fix.
+- Option (b) new experiment script: this is what shipped. Read PR #268 (Experiment #13, in-flight) and #262/#270 for the established pattern: since Ollama and live PubMed are both unreachable from this cloud runner, recent experiments apply an explicit, itemized 0-100 rubric (0.40 evidence + 0.35 feasibility + 0.25 novelty) directly to a hypothesis's already-curated tracker dossier, no LLM or network call, fully reproducible. That pattern was reusable for an untested hypothesis without touching `data_fetcher.py`, `hypotheses_tracker.json`, or any file another open PR already modifies.
+
+### What was implemented
+
+- **`src/run_experiment_15_amt130_genetherapy.py`**: rubric-scores **h033** (AMT-130, uniQure's AAV5-miHTT gene therapy) — the only hypothesis in the tracker with `status: regulatory_submission` (an FDA BLA already filed) and the highest maturity of any of the 83 entries. Chosen specifically because its tracker dossier is unusually rich (7 evidence_for / 5 evidence_against items) and untouched by any pending experiment PR (which claim h038, h039, h042).
+- Result: Evidence 50/100, Feasibility 24/100, Novelty 22/100, Composite 33.9/100 — versus the tracker's existing score of 80. Key finding: AMT-130's human clinical/regulatory progress is genuinely the strongest in the tracker (evidence pillar), but broken out separately, the feasibility pillar is dragged down hard by the same dossier's own evidence_against items — non-allele-selective wild-type HTT knockdown, no ability to re-dose or reverse a one-time AAV therapy, and invasive bilateral stereotactic delivery. Does not overwrite h033's tracker score (append-only convention); the gap is recorded, not smoothed over.
+- Outputs: `data/experiment_015_amt130_genetherapy_report.md`, `data/experiment_015_amt130_genetherapy_results.json`.
+- `src/build_site.py`: added an `EXP-015` card to the `experiments` list (report file exists, so this follows the "only card a run experiment" rule), updated the hardcoded "Eleven experiments" homepage heading to "Twelve experiments" (the "Experiments shipped" pill count is auto-derived from report files, so it updated on its own).
+- Regenerated `index.html` via `python3 src/build_site.py --no-deploy`.
+
+### Verification
+
+- `python3 scripts/check_site_links.py --local .` — passed
+- `bash scripts/guardrail-check.sh` — the new report passes (has a `## Limitations` section and disclaimer); all remaining failures are the same pre-existing ones PR #259 already fixes, unchanged by this diff
+- Manually reviewed the generated `index.html` diff — only the new EXP-015 card, the heading text, the "Experiments shipped" count (11 to 12), and the always-changing relative-time activity-feed strings differ
+
+### Not duplicated / no collision risk
+
+This run touches `src/run_experiment_15_amt130_genetherapy.py` (new file), `data/experiment_015_amt130_genetherapy_report.md` / `_results.json` (new files), `src/build_site.py` (new list entry + one heading string), and `index.html` (regenerated). None of these overlap with `data/hypotheses_tracker.json`, `src/data_fetcher.py`, `scripts/guardrail-check.sh`, or any `experiment_012/013/014_*` file that another open PR already modifies.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

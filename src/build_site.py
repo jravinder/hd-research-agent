@@ -496,6 +496,16 @@ def build_experiments_html():
             "fallback_title": "A footwear concept for chorea-related instability",
             "fallback_headline": "An AI-assisted design study, not a device. A margin-of-stability model (Hof 2005) computes a flared outsole could raise the recoverable sudden-movement velocity ~83% (15 to 27 cm/s); a trade-off model finds a patient-specific optimal flare; and a grounded-moonshot map shows real partners (Adidas 4D/Carbon, New Balance, Enroll-HD/CHDI) who could build and test it. Falsifiable, disclaimed, unbuilt.",
         },
+        {
+            "id": "EXP-015",
+            "date_display": "Sep 12, 2026",
+            "model": "rule-based rubric",
+            "md": ROOT / "data" / "experiment_015_amt130_genetherapy_report.md",
+            "page": None,  # falls back to GitHub markdown
+            "override_title": "Our most advanced candidate, scored on more than regulatory stage",
+            "fallback_title": "Our most advanced candidate, scored on more than regulatory stage",
+            "fallback_headline": "AMT-130 (uniQure) is the only HD hypothesis in our tracker with a filed FDA application. Broken into evidence, feasibility, and novelty, its evidence is the strongest we track (50/100), but irreversibility and non-selective HTT lowering weigh heavily on feasibility (24/100), a nuance worth surfacing alongside the regulatory milestone.",
+        },
     ]
 
     cards = []
@@ -1305,7 +1315,7 @@ def build_page(data):
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Eleven experiments. Honest writeups. Reproducible.</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Twelve experiments. Honest writeups. Reproducible.</h2>
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Each one asks one question, runs Gemma 4 or its predecessors over real PubMed papers, and ships the result, including what didn't work.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">

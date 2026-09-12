@@ -1,0 +1,120 @@
+{
+  "experiment_id": "EXP-015-AMT130-GENE-THERAPY",
+  "hypothesis_id": "h033",
+  "timestamp": "2026-09-12T00:32:48.543241+00:00",
+  "method": "rule-based rubric (no LLM, no network call)",
+  "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
+  "target": "HTT mRNA / AAV5-delivered microRNA / one-time viral gene silencing of total huntingtin",
+  "pillars": {
+    "evidence": {
+      "score": 50,
+      "weight": 0.4,
+      "items": [
+        {
+          "description": "NCT05243017 human Phase 1/2 trial (14 patients) generated 18-month in-human safety and HTT-lowering biomarker data \u2014 direct clinical proof-of-mechanism, not just preclinical",
+          "points": 28,
+          "met": true
+        },
+        {
+          "description": "FDA agreed the existing Phase 1/2 data package can serve as the basis for a Biologics License Application \u2014 the only hypothesis in this tracker with this level of independent regulatory validation",
+          "points": 20,
+          "met": true
+        },
+        {
+          "description": "AAV5 CNS delivery mechanism separately de-risked by prior human gene therapy programs in Parkinson's (AAV2-AADC), Batten disease (AAV9-CLN6), and SMA (AAV9-SMN1)",
+          "points": 14,
+          "met": true
+        },
+        {
+          "description": "Catalytic RISC-mediated miRNA silencing achieves sustained target knockdown from a single dose, mechanistically deeper than stoichiometric ASO binding",
+          "points": 10,
+          "met": true
+        },
+        {
+          "description": "Disclosed data emphasizes an HTT-lowering biomarker and safety readout, not yet a published motor or cognitive clinical-efficacy endpoint \u2014 a biomarker change is not the same as proven clinical benefit",
+          "points": -14,
+          "met": true
+        },
+        {
+          "description": "Single Phase 1/2 cohort of 14 patients with no confirmatory Phase 3 trial yet; BLA acceptance for review does not by itself guarantee approval",
+          "points": -8,
+          "met": true
+        }
+      ]
+    },
+    "feasibility": {
+      "score": 24,
+      "weight": 0.35,
+      "items": [
+        {
+          "description": "One-time administration removes the lifelong adherence burden of repeat intrathecal ASO dosing that competing programs (tominersen/h032) require",
+          "points": 24,
+          "met": true
+        },
+        {
+          "description": "18 months of in-human safety follow-up already generated for this exact delivery route and dose regimen now under FDA review, not just a theoretical delivery plan",
+          "points": 18,
+          "met": true
+        },
+        {
+          "description": "FDA's willingness to review a BLA on the current data package is itself a feasibility signal, not only a scientific one",
+          "points": 14,
+          "met": true
+        },
+        {
+          "description": "Non-allele-selective silencing suppresses wild-type HTT alongside mutant HTT; wild-type HTT has essential roles in vesicle transport, BDNF signaling, and neuronal survival",
+          "points": -10,
+          "met": true
+        },
+        {
+          "description": "Effect is not reversible or re-dosable if a delayed adverse effect emerges, unlike ASOs that clear from the body within months",
+          "points": -9,
+          "met": true
+        },
+        {
+          "description": "Delivery requires bilateral stereotactic neurosurgery into the striatum, a materially more invasive procedure than a lumbar intrathecal injection",
+          "points": -8,
+          "met": true
+        },
+        {
+          "description": "Pre-existing AAV5 immunity in some patients reduces transduction efficiency and narrows the eligible patient population",
+          "points": -5,
+          "met": true
+        }
+      ]
+    },
+    "novelty": {
+      "score": 22,
+      "weight": 0.25,
+      "items": [
+        {
+          "description": "Only tracked hypothesis that is a one-time, durable AAV-delivered gene therapy already filed for regulatory approval \u2014 the most clinically advanced status of any of the 83 tracker entries",
+          "points": 25,
+          "met": true
+        },
+        {
+          "description": "Catalytic RNAi/miRNA silencing is mechanistically distinct from the ASO-based HTT-lowering programs already tracked (h014, h026, h032, h056)",
+          "points": 14,
+          "met": true
+        },
+        {
+          "description": "Persists independent of ongoing patient adherence, unlike every pharmacological or repeat-dosed entry in the tracker",
+          "points": 8,
+          "met": true
+        },
+        {
+          "description": "Non-allele-selective total-HTT lowering is not itself a new strategy \u2014 h032 (tominersen) and h056 (ALN-HTT02) already pursue total-HTT lowering via different modalities",
+          "points": -15,
+          "met": true
+        },
+        {
+          "description": "AAV-mediated CNS gene therapy as a delivery platform is not novel outside HD \u2014 already used in Parkinson's, Batten disease, and SMA",
+          "points": -10,
+          "met": true
+        }
+      ]
+    }
+  },
+  "composite_score": 33.9,
+  "tracker_score": 80
+}
