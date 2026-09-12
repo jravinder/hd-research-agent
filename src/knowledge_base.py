@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -142,94 +143,109 @@ def build_kb():
     pmids = list(papers.keys())
     print(f"Corpus: {len(pmids)} papers")
 
+    # Read the cache before network work. An unreadable cache must not be erased.
+    previous = {}
+    if KB_FILE.exists():
+        with open(KB_FILE) as f:
+            previous = json.load(f)
+    kb = dict(previous)
+    kb["papers"] = dict(previous.get("papers", {}))
+    chunks_by_pmid = {}
+    for chunk in previous.get("chunks", []):
+        chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
     pmc_map = get_pmc_ids(pmids)
     print(f"Full text available: {len(pmc_map)}/{len(pmids)}")
 
-    # Load existing KB or start fresh
-    kb = {"papers": {}, "chunks": [], "built": None, "stats": {}}
-
-    total_chunks = 0
-    total_chars = 0
-
-    for pmid, pmcid in pmc_map.items():
-        paper_info = papers.get(pmid, {})
+    for pmid, paper_info in papers.items():
+        cached_info = kb["papers"].get(pmid, {})
+        pmcid = pmc_map.get(pmid) or cached_info.get("pmcid")
         title = paper_info.get("title", "")[:80]
-        print(f"\n  [{pmcid}] {title}")
-
-        # Fetch full text
-        xml_text = fetch_full_text(pmcid)
-        if not xml_text:
-            print("    No XML returned")
-            continue
-
-        # Parse sections
-        sections = parse_pmc_xml(xml_text)
-        if not sections:
-            print("    No sections parsed")
-            continue
-
-        # Chunk
+        print(f"\n  [{pmcid or pmid}] {title}")
+        xml_text = fetch_full_text(pmcid) if pmcid else None
+        sections = parse_pmc_xml(xml_text) if xml_text else []
         chunks = chunk_sections(sections)
-        print(f"    {len(sections)} sections -> {len(chunks)} chunks")
 
-        # Store
-        kb["papers"][pmid] = {
-            "pmid": pmid,
-            "pmcid": pmcid,
-            "title": paper_info.get("title", ""),
-            "journal": paper_info.get("journal", ""),
-            "date": paper_info.get("date", ""),
-            "sections": [s["section"] for s in sections],
-            "chunk_count": len(chunks),
-        }
-
-        for chunk in chunks:
-            kb["chunks"].append({
+        if chunks:
+            print(f"    {len(sections)} sections -> {len(chunks)} chunks")
+            kb["papers"][pmid] = {
+                "pmid": pmid,
+                "pmcid": pmcid,
+                "title": paper_info.get("title", ""),
+                "journal": paper_info.get("journal", ""),
+                "date": paper_info.get("date", ""),
+                "sections": [s["section"] for s in sections],
+                "chunk_count": len(chunks),
+            }
+            chunks_by_pmid[pmid] = [{
                 "pmid": pmid,
                 "pmcid": pmcid,
                 "section": chunk["section"],
                 "text": chunk["text"],
                 "title": paper_info.get("title", ""),
-            })
+            } for chunk in chunks]
+            time.sleep(1)  # Rate limit PMC
+            continue
 
-        total_chunks += len(chunks)
-        total_chars += sum(len(c["text"]) for c in chunks)
+        cached_chunks = chunks_by_pmid.get(pmid, [])
+        if any(c.get("pmcid") for c in cached_chunks):
+            print("    No new full text ingested; retaining cached full text")
+            continue
 
-        time.sleep(1)  # Rate limit PMC
-
-    # Also include abstracts for papers without full text
-    print("\nAdding abstracts for papers without full text...")
-    for pmid, paper in papers.items():
-        if pmid not in pmc_map and paper.get("abstract"):
-            kb["chunks"].append({
+        # Availability is not ingestion: failed downloads still need an abstract.
+        abstract = paper_info.get("abstract", "")
+        if abstract and abstract.strip():
+            chunks_by_pmid[pmid] = [{
                 "pmid": pmid,
                 "pmcid": None,
                 "section": "Abstract",
-                "text": paper["abstract"],
-                "title": paper.get("title", ""),
-            })
-            total_chunks += 1
-            total_chars += len(paper.get("abstract", ""))
+                "text": abstract,
+                "title": paper_info.get("title", ""),
+            }]
+            kb["papers"][pmid] = {
+                "pmid": pmid,
+                "pmcid": None,
+                "title": paper_info.get("title", ""),
+                "journal": paper_info.get("journal", ""),
+                "date": paper_info.get("date", ""),
+                "sections": ["Abstract"],
+                "chunk_count": 1,
+            }
 
-    kb["built"] = datetime.now().isoformat()
+    kb["chunks"] = [chunk for chunks in chunks_by_pmid.values() for chunk in chunks]
+    indexed_pmids = {c["pmid"] for c in kb["chunks"]}
+    full_text_pmids = {c["pmid"] for c in kb["chunks"] if c.get("pmcid")}
+    total_chunks = len(kb["chunks"])
+    total_chars = sum(len(c["text"]) for c in kb["chunks"])
+    changed = (kb["chunks"] != previous.get("chunks", [])
+               or kb["papers"] != previous.get("papers", {}))
+    kb["built"] = datetime.now().isoformat() if changed else previous.get("built")
     kb["stats"] = {
-        "total_papers": len(pmids),
-        "full_text_papers": len(pmc_map),
-        "abstract_only_papers": len(pmids) - len(pmc_map),
+        "total_papers": len(indexed_pmids),
+        "full_text_papers": len(full_text_pmids),
+        "abstract_only_papers": len(indexed_pmids - full_text_pmids),
         "total_chunks": total_chunks,
         "total_characters": total_chars,
     }
 
-    # Save
-    with open(KB_FILE, "w") as f:
-        json.dump(kb, f, indent=2, default=str)
+    # Replace only after the complete merged KB has been serialized successfully.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=KB_FILE.parent,
+                                         prefix=".kb-", suffix=".json", delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(kb, f, indent=2, default=str)
+        os.replace(temporary, KB_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
     print(f"\n{'='*50}")
     print(f"  Knowledge Base built:")
-    print(f"  Full text papers: {len(pmc_map)}")
-    print(f"  Abstract-only: {len(pmids) - len(pmc_map)}")
+    print(f"  Full text papers: {kb['stats']['full_text_papers']}")
+    print(f"  Abstract-only: {kb['stats']['abstract_only_papers']}")
     print(f"  Total chunks: {total_chunks}")
     print(f"  Total characters: {total_chars:,}")
     print(f"  Saved to: {KB_FILE}")

@@ -365,6 +365,17 @@ def _parse_experiment_report(md_path):
     return result
 
 
+def _experiment_publication_date(md_path):
+    """Read the recorded date; checkout time is not a publication event."""
+    recorded = _parse_experiment_report(md_path)["date"]
+    for date_format in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(recorded, date_format)
+        except ValueError:
+            continue
+    return None
+
+
 def build_experiments_html():
     """Build the 'Experiments we've shipped' section markup.
 
@@ -553,7 +564,7 @@ def build_live_activity(data):
       data/pipeline_log.json (latest deep run)
       data/hypotheses_tracker.json (last_run, total)
       data/target_rankings.json (target count)
-      data/experiment_*_report.md (mtime + filename)
+      data/experiment_*_report.md (publication date + filename)
       git log (recent auto/data-refresh commits)
     """
     data_dir = ROOT / "data"
@@ -653,12 +664,10 @@ def build_live_activity(data):
             "hypothesis_refiner",
         ))
 
-    # 3) Recent experiments (by mtime of report files)
-    exp_reports = sorted(
-        data_dir.glob("experiment_*_report.md"),
-        key=lambda p: p.stat().st_mtime,
-        reverse=True,
-    )
+    # 3) Recent experiments, ordered by the dates recorded in their reports.
+    exp_reports = list(data_dir.glob("experiment_*_report.md"))
+    report_dates = {rep: _experiment_publication_date(rep) for rep in exp_reports}
+    exp_reports.sort(key=lambda rep: (report_dates[rep] or datetime.min, rep.name), reverse=True)
     all_exp_numbers = set()
     carded_numbers = set()
     for rep in exp_reports:
@@ -672,10 +681,10 @@ def build_live_activity(data):
         if num is None:
             continue
         all_exp_numbers.add(num)
-        if num in carded_numbers or len(carded_numbers) >= 3:
+        if num in carded_numbers or len(carded_numbers) >= 3 or report_dates[rep] is None:
             continue
         carded_numbers.add(num)
-        exp_dt = datetime.fromtimestamp(rep.stat().st_mtime)
+        exp_dt = report_dates[rep]
         events.append((
             exp_dt,
             "science",
@@ -719,14 +728,14 @@ def build_live_activity(data):
     except Exception:
         pass
 
-    # Fallback: if no git, use data.json mtime
+    # Without Git history, only the recorded refresh timestamp is evidence.
     if not any(e[3] == "data_fetcher" for e in events):
         try:
-            df_dt = datetime.fromtimestamp((data_dir / "data.json").stat().st_mtime)
+            df_dt = datetime.fromisoformat(str(last_updated).replace("Z", "")).replace(tzinfo=None)
             events.append((
                 df_dt,
                 "cloud_sync",
-                "Daily data refresh wrote new data.json",
+                "Daily data refreshed",
                 "data_fetcher",
             ))
         except Exception:

@@ -8,11 +8,22 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: site-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Push runs inspect that push; scheduled/manual runs inspect current main.
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -24,7 +35,10 @@ jobs:
       - name: Validate Vercel static output
         run: |
           python scripts/prepare_vercel_static.py
-          python scripts/check_site_links.py --local public --skip-api
+          python scripts/check_site_links.py --local public --source-root . --skip-api
 
       - name: Smoke-test production routes
-        run: python scripts/check_site_links.py --base-url https://hdresearch.xyz --retries 12 --retry-delay 10
+        run: |
+          python scripts/check_site_links.py --base-url https://hdresearch.xyz \
+            --source-root . --expected-revision "$(git rev-parse HEAD)" \
+            --retries 30 --retry-delay 10 --timeout 10

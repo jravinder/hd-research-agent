@@ -19,7 +19,9 @@ Built for Vercel Python serverless. Cold-start RAM is dominated by data/
 JSON loads; everything else is stateless. No streaming.
 """
 
+import base64
 import json
+import logging
 import os
 import re
 import sys
@@ -47,6 +49,8 @@ from translate import detect_language, translate as sarvam_translate, SUPPORTED_
 USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
 from src.llm import ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
+
+logger = logging.getLogger(__name__)
 
 
 # -------- System prompt --------------------------------------------------- #
@@ -464,7 +468,7 @@ def run_agentic(user_question: str, persona: str = "learner") -> dict:
     }
 
 
-def run_vision(user_question: str, image_b64: str, persona: str = "learner") -> dict:
+def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learner") -> dict:
     """Single vision call — used when the user uploads a research figure.
     We also fetch a small text context via search_papers to ground the answer."""
     # Quick context lookup so the figure interpretation is grounded.
@@ -505,21 +509,75 @@ def run_vision(user_question: str, image_b64: str, persona: str = "learner") -> 
 
 # -------- HTTP handler ---------------------------------------------------- #
 
+MAX_IMAGE_BYTES = 2 * 1024 * 1024
+MAX_IMAGE_BASE64_CHARS = 4 * ((MAX_IMAGE_BYTES + 2) // 3)
+MAX_REQUEST_BYTES = MAX_IMAGE_BASE64_CHARS + 64 * 1024
+
+
+def _decode_uploaded_image(value: str) -> bytes:
+    """Validate public PNG/JPEG/WebP data without invoking the local path helper."""
+    declared_mime = None
+    if value.startswith("data:"):
+        header, separator, value = value.partition(",")
+        if not separator or header not in (
+            "data:image/png;base64", "data:image/jpeg;base64", "data:image/webp;base64"
+        ):
+            raise ValueError("Unsupported image data URL")
+        declared_mime = header[5:].split(";", 1)[0]
+    if not value or len(value) > MAX_IMAGE_BASE64_CHARS:
+        raise ValueError("Invalid image size")
+    image = base64.b64decode(value, validate=True)
+    if not image or len(image) > MAX_IMAGE_BYTES:
+        raise ValueError("Invalid image size")
+
+    # Check the format's container, not just a user-supplied MIME hint.
+    mime = None
+    if (len(image) >= 45 and image.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+            and image.endswith(b"\x00\x00\x00\x00IEND\xaeB`\x82")):
+        mime = "image/png"
+    elif (image.startswith(b"\xff\xd8\xff") and b"\xff\xda" in image
+            and image.endswith(b"\xff\xd9")):
+        mime = "image/jpeg"
+    elif (len(image) >= 20 and image[:4] == b"RIFF" and image[8:12] == b"WEBP"
+            and image[12:16] in (b"VP8 ", b"VP8L", b"VP8X")
+            and int.from_bytes(image[4:8], "little") == len(image) - 8):
+        mime = "image/webp"
+    if mime is None or (declared_mime is not None and declared_mime != mime):
+        raise ValueError("Unsupported or malformed image")
+    # Bytes cannot be interpreted as a filesystem path by src.llm.
+    return image
+
+
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
-            content_length = int(self.headers.get("Content-Length", 0))
-            body = json.loads(self.rfile.read(content_length))
-            user_message = (body.get("message") or "").strip()
-            image_b64 = (body.get("image_b64") or "").strip()
-            persona = _normalize_persona(body.get("persona"))
+            try:
+                content_length = int(self.headers.get("Content-Length", 0))
+                if not 0 < content_length <= MAX_REQUEST_BYTES:
+                    raise ValueError("Invalid request size")
+                raw = self.rfile.read(content_length)
+                if len(raw) != content_length:
+                    raise ValueError("Incomplete request body")
+                body = json.loads(raw)
+                if not isinstance(body, dict):
+                    raise ValueError("Expected a JSON object")
+                for field in ("message", "image_b64", "persona"):
+                    if field in body and not isinstance(body[field], str):
+                        raise ValueError("Expected string fields")
+                user_message = body.get("message", "").strip()
+                image_b64 = body.get("image_b64", "").strip()
+                image_data = _decode_uploaded_image(image_b64) if image_b64 else b""
+                persona = _normalize_persona(body.get("persona"))
+            except (ValueError, UnicodeError, RecursionError):
+                self._respond(400, {"error": "Invalid request. Send a message or a valid PNG, JPEG, or WebP image (up to 2 MiB)."})
+                return
 
-            if not user_message and not image_b64:
+            if not user_message and not image_data:
                 self._respond(400, {"error": "No message or image provided"})
                 return
 
             # Default question if user only sent an image.
-            if not user_message and image_b64:
+            if not user_message and image_data:
                 user_message = "What does this figure show? Extract any quantitative findings."
 
             # Language routing.
@@ -559,8 +617,8 @@ class handler(BaseHTTPRequestHandler):
                 return
 
             # Image guardrail
-            if image_b64:
-                label = classify_uploaded_image(image_b64)
+            if image_data:
+                label = classify_uploaded_image(image_data)
                 if label == "PERSONAL_MEDICAL":
                     redirect = IMAGE_MEDICAL_REDIRECT
                     if USE_SARVAM and user_lang != "en-IN":
@@ -581,8 +639,8 @@ class handler(BaseHTTPRequestHandler):
             # query_for_model is either the original (Gemma-only path) or the
             # Sarvam-translated English (USE_SARVAM path); either way Gemma 4
             # handles it.
-            if image_b64:
-                bundle = run_vision(query_for_model, image_b64, persona=persona)
+            if image_data:
+                bundle = run_vision(query_for_model, image_data, persona=persona)
             else:
                 bundle = run_agentic(query_for_model, persona=persona)
 
@@ -623,8 +681,10 @@ class handler(BaseHTTPRequestHandler):
                 "_strip_version": _STRIP_VERSION,
             })
 
-        except Exception as e:  # last-resort error envelope
-            self._respond(500, {"error": str(e)})
+        except Exception:  # last-resort error envelope
+            # Provider exception strings/tracebacks may contain credentials or user data.
+            logger.error("Chat request failed during processing")
+            self._respond(500, {"error": "The chatbot is temporarily unavailable. Please try again later."})
 
     def do_OPTIONS(self):
         self.send_response(200)
