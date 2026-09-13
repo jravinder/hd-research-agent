@@ -1,6 +1,63 @@
 
 ---
 
+## 2026-09-13 — Automated run
+
+**Branch:** claude/vibrant-rubin-748dca (this session's designated branch — see note below)
+**PR:** opened fresh from this branch (see commit history)
+**Status:** Site improvement — per-source data freshness now surfaced on the dashboard
+
+### What was done
+
+- `src/data_fetcher.py` already records a `source_status` field per source (PubMed/papers,
+  ClinicalTrials.gov/trials, HDBuzz, Open Targets) — each with its own `status` and
+  `last_updated`, added so a single failed source doesn't overwrite the freshness of the
+  others. Nobody wired this into the site: `build_site.py`'s "Autonomous research agents"
+  panel only ever showed one aggregate "Daily refresh" pill computed from the legacy
+  global `last_updated`, which only advances on a fully-successful refresh — so one failed
+  source (e.g. Open Targets, which is `0` in the current corpus) silently marks the whole
+  refresh "stale" even when PubMed/trials/HDBuzz are current.
+- Added a "Data sources" pill row to `build_live_activity()` in `src/build_site.py` that
+  reads `data.source_status` and shows each source's own freshness (green "fresh" / amber
+  "syncing", 36h threshold, matching the existing pill convention). Falls back to
+  rendering nothing when `source_status` is absent (older `data.json` snapshots), so this
+  is fully backward compatible.
+- Verified with a synthetic `source_status` payload (mixed ok/error sources) that the new
+  pills render correctly, and verified with `source_status` absent that output is
+  byte-for-byte unchanged from before. The repo's own `data/data.json` on this branch
+  predates `source_status` (data_fetcher.py gained it very recently, `2026-09-12T18:25`,
+  after today's daily refresh already ran) so the new row doesn't render yet on the live
+  site — it will start showing automatically once the next daily refresh writes
+  `source_status` into `data.json`. No `index.html` diff beyond timestamp drift.
+- `python3 src/build_site.py --no-deploy` regenerated cleanly; `python3
+  scripts/check_site_links.py --local .` passed; all of `tests/test_*.py` pass except
+  `test_citation_validator.py`'s live-PubMed smoke test, which fails only because this
+  sandbox has no outbound access to `eutils.ncbi.nlm.nih.gov` (pre-existing, unrelated to
+  this change — confirmed by also finding PubMed/ClinicalTrials.gov/HDBuzz/Open Targets
+  all proxy-blocked when `data_fetcher.py` was run directly).
+
+### Not done this run — a genuinely new drug hypothesis or experiment
+
+This session's sandbox has no outbound network access (PubMed, ClinicalTrials.gov,
+HDBuzz, and Open Targets all return `403` from the proxy) and no LLM backend (per
+CLAUDE.md, cloud runs skip Ollama). Both a new drug hypothesis (needs fresh literature
+signal) and a new experiment (needs the Gemma pipeline) would have had to be fabricated
+without real evidence, which conflicts with the project's "ground every claim" rule — so
+this run picked a verifiable, offline, code-only improvement instead.
+
+### Branch note
+
+This automated task's stored prompt assumes a rolling `auto/improve-*` branch with a
+single open PR, rebased each run. This session's harness instead pins it to a specific
+per-session branch (`claude/vibrant-rubin-748dca`) and disallows pushing to any other
+branch without explicit permission, so this run committed here and opened a new PR
+rather than rebasing onto one of the existing open PRs. There were 11 other open PRs at
+the start of this run (`#255,256,258,259,262,263,265,268,270,271,192`), none of them
+`auto/improve-*`-named and several appearing stale (weeks to months old) — worth a human
+pass to merge or close before the next automated run adds to the backlog.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

@@ -898,6 +898,43 @@ def build_live_activity(data):
         )
     pills_html = "".join(pill_html)
 
+    # Per-source freshness — data_fetcher.py records source_status per source
+    # (papers/trials/hdbuzz/targets) even when only some sources refresh
+    # successfully. Surface it honestly instead of collapsing everything into
+    # one "Daily refresh" pill that goes amber the moment a single source fails.
+    source_status = data.get("source_status") or {}
+    source_labels = [
+        ("papers", "PubMed"),
+        ("trials", "ClinicalTrials.gov"),
+        ("hdbuzz", "HDBuzz"),
+        ("targets", "Open Targets"),
+    ]
+    source_pill_html = []
+    for key, label in source_labels:
+        info = source_status.get(key)
+        if not isinstance(info, dict):
+            continue
+        src_updated = info.get("last_updated")
+        try:
+            src_age_h = (datetime.now() - datetime.fromisoformat(str(src_updated).replace("Z", ""))).total_seconds() / 3600
+        except Exception:
+            src_age_h = 999
+        color, value = ("green", "fresh") if src_age_h <= 36 else ("amber", "syncing")
+        dot, bg, fg = pill_palette.get(color, pill_palette["amber"])
+        source_pill_html.append(
+            f'<span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" '
+            f'style="background:{bg};color:{fg};">'
+            f'<span style="width:7px;height:7px;border-radius:9999px;background:{dot};display:inline-block;"></span>'
+            f'{text(label)} · {text(value)}</span>'
+        )
+    sources_row_html = ""
+    if source_pill_html:
+        sources_row_html = f'''
+    <div class="mt-2 flex flex-wrap gap-2 items-center">
+      <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-400 mr-1">Data sources</span>
+      {"".join(source_pill_html)}
+    </div>'''
+
     topline = (
         f"Refreshed {refreshed_str} · {papers_count} papers · "
         f"{trials_count} trials · {targets_count} targets"
@@ -921,7 +958,7 @@ def build_live_activity(data):
     </div>{synthesis_html}
     <div class="mt-4 pt-3 border-t border-amber-200/60 flex flex-wrap gap-2 items-center">
       {pills_html}
-    </div>
+    </div>{sources_row_html}
   </div>
 </section>
 '''
