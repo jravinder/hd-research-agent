@@ -548,6 +548,14 @@ async function browserTests(t) {
         for (const width of [320, 390, 1440]) {
           await session.page.setViewportSize({width, height: 900});
           await noOverflow(session.page, width);
+          if (width === 320) {
+            const controls = await session.page.locator('.viewer-options').evaluate(element => {
+              const reset = element.querySelector('#reset-view').getBoundingClientRect();
+              const compare = element.querySelector('#compare-bases').parentElement.getBoundingClientRect();
+              return Math.abs((reset.top + reset.height / 2) - (compare.top + compare.height / 2));
+            });
+            assert.ok(controls < 4, '320px camera actions must not leave reset on an orphaned row');
+          }
           await expect.poll(() => canvas.evaluate(element =>
             Math.abs(element.width / devicePixelRatio - element.getBoundingClientRect().width))).toBeLessThan(2);
           const pixels = await nonblank(canvas, `${width}px shoe`);

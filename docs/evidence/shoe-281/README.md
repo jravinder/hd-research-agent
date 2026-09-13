@@ -48,6 +48,7 @@ gbrain as `pages/2026-09-13-exp11-evidence-corrections`.
 - Wheel/pinch zoom lacked a keyboard equivalent. Named zoom icon buttons now offer the same bounded zoom by keyboard.
 - Replaced instanced treads disposed geometry but not instance buffers. Rebuild/reset/final-disposal paths now release both exactly once, with three offline lifecycle regressions.
 - The broad `build/` Git ignore rule omitted vendor runtime files from staging. Narrow exceptions now track the two pinned Three.js modules. Fresh-checkout CI and modulepreload route inventory guard the deployable artifact.
+- Final 320px inspection caught an orphaned reset button. A failing layout assertion reproduced it; compact spacing restored a single camera-control row and a visible next-section heading. [First viewport](package/shoe-320-first-viewport.png).
 
 ## Verification Commands
 

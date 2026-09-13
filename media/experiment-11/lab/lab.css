@@ -163,4 +163,9 @@
   .open-state { grid-column: 2; text-align: left; }
   .artifact-links, .archive-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
+@media (max-width: 360px) {
+  .viewer-options { gap: 5px; font-size: 11px; }
+  .viewer-options label { gap: 5px; }
+  .viewer-options .icon-button { width: 32px; }
+}
 @media (prefers-reduced-motion: reduce) { .shoe-lab *, .shoe-lab *::before, .shoe-lab *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
