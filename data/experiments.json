@@ -224,20 +224,20 @@
     "number": 11,
     "status": "published",
     "title": "A footwear concept for chorea-related instability",
-    "question": "Could a flared outsole improve modeled lateral stability without adding unacceptable trip risk?",
-    "method": "Combined literature-grounded design reasoning, parametric drawings, a first-order margin-of-stability calculation and a conceptual flare-versus-trip-risk model.",
-    "summary": "The design study makes a testable proposal about outsole geometry and highlights the competing risk of catching during swing. It is an unbuilt concept for expert critique, not a tested shoe or medical device.",
-    "limitations": ["No prototype, gait-lab validation or human-subject study; not for wear.", "The illustrative stability calculation omits stepping responses and real pressure distributions; it is not a predicted clinical effect.", "The trade-off curve is conceptual rather than fitted to patient data, and added distal mass is speculative.", "Named organizations are capability examples, not partners or endorsements."],
+    "question": "How does assumed outsole width change a simplified lateral support model?",
+    "method": "An inspectable 3D design hypothesis with a first-order margin calculation, uncalibrated trade-off sketch and source audit. Original report and drawings are preserved with explicit corrections.",
+    "summary": "The revised concept lab exposes geometry and assumptions for expert critique. The archived 83% is a width-based model ratio, not a measured benefit or a validated upper bound. No tested shoe or suitable personal dimensions have been established.",
+    "limitations": ["No prototype, gait-lab validation or human-subject study; not for wear.", "The report cites retracted PMID 24677581. Do not rely on its disease-severity claim or the report's equipment inference. Retraction notice: PMID 28078767.", "Model zero is not a fall threshold. Usable support, stepping, pressure and clearance are not measured; archived dimensions differ between drawings.", "Trade-off optima follow arbitrary coefficients, not patient data. Added distal mass is speculative.", "The cited seven-person HD gait study did not test footwear; base-width variability was nonsignificant (p = 0.064), despite its Discussion's wording.", "Named organizations are capability examples, not partners or endorsements."],
     "run_state": "design",
     "published_date": "2026-07-15",
     "model": "AI-assisted design study; model not recorded",
     "report": "data/experiment_011_chorea_footwear_report.md",
     "results": null,
     "page": "experiment-11.html",
-    "image": "media/experiment-11/fig1_side_profile.png",
-    "image_alt": "Unbuilt footwear concept: side profile and proposed components. Not a medical device or for wear.",
+    "image": "media/experiment-11/lab/concept-poster.png",
+    "image_alt": "Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear.",
     "reviewed_sources": {
-      "media/experiment-11/fig1_side_profile.png": "b1801598621cfd416d3ce7922c38577108c797722a26bf4df4b42cc108d6a553",
+      "media/experiment-11/lab/concept-poster.png": "9c857c0fd533e16e344712ced9f4c35b14d92f332c268e5e79ddd489972c0f9a",
       "data/experiment_011_chorea_footwear_report.md": "268165816f44a7ba051c801fedd28f628e30c7ea923065e68d1b8ddfee8431b2"
     }
   }
