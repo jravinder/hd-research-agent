@@ -136,6 +136,29 @@ This is a research tool. If you or someone you know is living with HD, the peopl
 
 All welcome — data scientists, ML engineers, bioinformaticians, HD researchers, families, and anyone who wants to help. Open an issue or submit a PR.
 
+### Publishing Research
+
+The [Research Workspace](https://hdresearch.xyz/research.html) reads the generated
+`data/research_workspace.json`. Its source of truth is `data/experiments.json`,
+also used by the homepage catalog, experiment count, activity and chat retrieval.
+Publication status is separate from run state: a published report can describe a
+partial analysis or an unbuilt design. A script alone is not a publication.
+
+1. Add a registry entry for each report, including variants. Keep unfinished work
+   `draft`. Record the question, method, summary, limitations and report date.
+2. Review the report/results against the write-up. Record explicit SHA-256 values
+   in `reviewed_sources`; changed artifacts require a fresh review, not automatic
+   hash updates. Dedicated HTML pages are optional; report-only studies are supported.
+3. Run `python3 src/build_site.py --no-deploy` to rebuild the workspace and homepage.
+4. Run `python3 scripts/build_research_workspace.py --check` and
+   `python3 scripts/prepare_vercel_static.py`. Missing artifacts, unregistered
+   reports, stale review hashes, stale workspace data and stale homepage cards
+   block publication. Submit the generated changes with the PR.
+
+Workspace paper counts come from normalized PMIDs and distinct saved passages,
+not the older cached KB statistics. Chat retains only bounded recent text in
+memory; it does not retain uploaded images or treat earlier answers as evidence.
+
 ## License
 
 Apache 2.0. Gemma is a trademark of Google LLC.

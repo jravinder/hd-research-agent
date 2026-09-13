@@ -79,7 +79,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/preprints.json index.html
+          git add data/data.json data/preprints.json data/research_workspace.json index.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi

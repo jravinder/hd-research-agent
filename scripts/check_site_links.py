@@ -44,6 +44,7 @@ RUNTIME_JSON_PATHS = [
     "/data/knowledge_base.json",
     "/data/hypotheses_tracker.json",
     "/data/clinical_validation.json",
+    "/data/research_workspace.json",
 ]
 
 SITE_ORIGINS = {"https://hdresearch.xyz", "https://hd-research-agent.vercel.app"}

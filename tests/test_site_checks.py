@@ -25,9 +25,10 @@ REVISION = "a" * 40
 OLD_REVISION = "b" * 40
 RUNTIME_DATA_FIXTURES = {
     "/data/data.json": {"stats": {}},
-    "/data/knowledge_base.json": {"stats": {}},
+    "/data/knowledge_base.json": {"stats": {}, "chunks": []},
     "/data/hypotheses_tracker.json": {"hypotheses": []},
     "/data/clinical_validation.json": {"results": {}},
+    "/data/research_workspace.json": {"schema_version": 1, "stats": {}, "publications": []},
 }
 
 
@@ -45,6 +46,9 @@ class SiteChecksTest(unittest.TestCase):
         self.write("media/figure.png", "test image")
         for route, payload in RUNTIME_DATA_FIXTURES.items():
             self.write(route.lstrip("/"), json.dumps(payload))
+        self.write("data/experiments.json", "[]")
+        self.write("data/corpus.json", '{"papers": {}}')
+        self.write("data/research_workspace.json", prepare.workspace_bytes(prepare.build_workspace(self.root)).decode())
         for route in checks.CRITICAL_API_PATHS:
             self.write(route.lstrip("/") + ".py", "# API fixture")
         self.missing = set()
@@ -285,6 +289,18 @@ class SiteChecksTest(unittest.TestCase):
         self.assertTrue(artifact.is_file(), "Build must emit version.json")
         self.assertEqual(json.loads(artifact.read_text())["revision"], REVISION)
 
+    def test_build_rejects_stale_workspace_before_overwriting_output(self):
+        self.write("public/sentinel.txt", "prior output")
+        self.write("data/research_workspace.json", '{}')
+        with self.assertRaisesRegex(SystemExit, "workspace is stale"):
+            self.build_public()
+        self.assertEqual((self.root / "public/sentinel.txt").read_text(), "prior output")
+
+    def test_build_rejects_unregistered_report(self):
+        self.write("data/experiment_099_report.md", "# Unreviewed experiment")
+        with self.assertRaisesRegex(SystemExit, "unregistered"):
+            self.build_public()
+
     def test_build_uses_git_head_without_vercel_environment(self):
         with mock.patch.dict(os.environ, {"VERCEL_GIT_COMMIT_SHA": ""}), \
              mock.patch.object(prepare, "ROOT", self.root), \
@@ -313,7 +329,7 @@ class SiteChecksTest(unittest.TestCase):
     def test_current_repository_build_and_local_checks_pass(self):
         for path in ROOT.glob("*.html"):
             shutil.copy2(path, self.root / path.name)
-        for name in ("shared.css", "shared.js", "favicon.svg", "og-image.svg"):
+        for name in ("shared.css", "shared.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg"):
             shutil.copy2(ROOT / name, self.root / name)
         for name in ("data", "media"):
             shutil.copytree(ROOT / name, self.root / name, dirs_exist_ok=True)
@@ -322,6 +338,19 @@ class SiteChecksTest(unittest.TestCase):
         self.assertEqual(result, 0, output)
         result, output = self.run_check()
         self.assertEqual(result, 0, output)
+
+        index = self.root / "index.html"
+        index.write_text(index.read_text().replace("research.html?experiment=EXP-001", "experiment-1.html"))
+        with self.assertRaisesRegex(SystemExit, "homepage experiment catalog is stale"):
+            self.build_public()
+
+        registry = json.loads((self.root / "data/experiments.json").read_text())
+        for publication in registry:
+            publication["status"] = "draft"
+        self.write("data/experiments.json", json.dumps(registry))
+        self.write("data/research_workspace.json", prepare.workspace_bytes(prepare.build_workspace(self.root)).decode())
+        with self.assertRaisesRegex(SystemExit, "homepage experiment catalog is stale"):
+            self.build_public()
 
     def test_remote_cli_discovers_pages_and_requires_revision(self):
         self.missing.add("/experiment-11.html")
