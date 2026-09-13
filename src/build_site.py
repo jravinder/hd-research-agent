@@ -10,7 +10,7 @@ import os
 import subprocess
 import sys
 from html import escape
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -51,6 +51,53 @@ def sanitize_url(url):
 def text(value):
     """Escape arbitrary text for safe HTML rendering."""
     return escape(str(value or ""))
+
+
+SOURCES = (
+    ("papers", "PubMed", "https://pubmed.ncbi.nlm.nih.gov"),
+    ("trials", "ClinicalTrials.gov", "https://clinicaltrials.gov"),
+    ("hdbuzz", "HDBuzz", "https://en.hdbuzz.net"),
+    ("targets", "Open Targets", "https://platform.opentargets.org"),
+)
+
+
+def _source_timestamp(value):
+    """Normalize known offsets without inventing a timezone for legacy data."""
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return "Unknown"
+    if stamp.tzinfo is not None:
+        return stamp.astimezone(timezone.utc).strftime("%B %d, %Y at %I:%M %p UTC")
+    return stamp.strftime("%B %d, %Y at %I:%M %p (timezone not recorded)")
+
+
+def build_source_freshness(data):
+    """Keep source success distinct from attempts and legacy snapshot dates."""
+    statuses = data.get("source_status") or {}
+    rows = []
+    for key, label, url in SOURCES:
+        status = statuses.get(key) if isinstance(statuses, dict) else None
+        if isinstance(status, dict):
+            result = {"ok": "Refresh succeeded", "error": "Refresh failed; cached data"}.get(
+                status.get("status"), "Source freshness unknown"
+            )
+            detail = (
+                f"{result}. Last successful refresh: {_source_timestamp(status.get('last_updated'))}. "
+                f"Last attempt: {_source_timestamp(status.get('last_attempt'))}."
+            )
+        else:
+            detail = "Source freshness unknown; per-source refresh history not recorded."
+        rows.append(
+            f'<p><a href="{url}" target="_blank" rel="noopener noreferrer" '
+            f'class="text-amber-700 underline">{label}</a>: {text(detail)}</p>'
+        )
+    snapshot = _source_timestamp(data.get("last_updated"))
+    return (
+        '<div class="text-xs text-stone-600 mt-4 space-y-2">'
+        f'<p>Snapshot recorded: {text(snapshot)}. Refreshes scheduled daily; source results below.</p>'
+        + "".join(rows) + "</div>"
+    )
 
 
 def _extract_topics(paper):
@@ -2007,7 +2054,7 @@ def build_live_activity(data):
       data/pipeline_log.json (latest deep run)
       data/hypotheses_tracker.json (last_run, total)
       data/target_rankings.json (target count)
-      data/experiment_*_report.md (mtime + filename)
+      data/experiment_*_report.md (publication date + filename)
       git log (recent auto/data-refresh commits)
     """
     data_dir = ROOT / "data"
@@ -2015,12 +2062,10 @@ def build_live_activity(data):
     # Top-line numbers — from data.json with sensible fallbacks
     stats = data.get("stats", {}) or {}
     last_updated = data.get("last_updated", "")
-    refreshed_str = _relative_time(last_updated) if last_updated else "recently"
     papers_count = stats.get("papers_count") or len(data.get("papers", []) or [])
     trials_count = stats.get("trials_count") or len(data.get("trials", []) or [])
 
-    target_rankings = _load_json_safe(data_dir / "target_rankings.json") or {}
-    targets_count = stats.get("targets_count") or len(target_rankings.get("targets", []) or [])
+    targets_count = len(data.get("targets") or [])
     hdbuzz_count = stats.get("hdbuzz_count") or len(data.get("hdbuzz", []) or [])
 
     # Gather events
@@ -2297,12 +2342,19 @@ def build_live_activity(data):
         synthesis_html = ""
 
     # Status pills
-    # Daily refresh: green if data.json refreshed within last 36h
-    try:
-        df_age_h = (datetime.now() - datetime.fromisoformat(str(last_updated).replace("Z", ""))).total_seconds() / 3600
-    except Exception:
-        df_age_h = 999
-    daily_color, daily_label = ("green", "running") if df_age_h <= 36 else ("amber", "stale")
+    # A successful attempt is not evidence that every source is current now.
+    statuses = data.get("source_status") or {}
+    results = [
+        (statuses.get(key) or {}).get("status")
+        if isinstance(statuses, dict) and isinstance(statuses.get(key), dict) else None
+        for key, _, _ in SOURCES
+    ]
+    if "error" in results:
+        daily_color, daily_label = "amber", "cached sources"
+    elif all(result == "ok" for result in results):
+        daily_color, daily_label = "green", "last attempts succeeded"
+    else:
+        daily_color, daily_label = "amber", "source freshness unknown"
 
     # Edge pipeline: green if pipeline_log within 7 days, else amber 'paused'
     edge_dt = None
@@ -2344,8 +2396,8 @@ def build_live_activity(data):
     pills_html = "".join(pill_html)
 
     topline = (
-        f"Refreshed {refreshed_str} · {papers_count} papers · "
-        f"{trials_count} trials · {targets_count} targets"
+        f"Cached records · {papers_count} papers · "
+        f"{trials_count} trials · {targets_count} Open Targets associations"
     )
 
     section = f'''
@@ -2381,7 +2433,6 @@ def build_page(data):
     hdbuzz = data.get("hdbuzz", [])
     targets = data.get("targets", [])
     hypotheses = load_hypotheses()
-    last_updated = data.get("last_updated", "")
     live_activity_html = build_live_activity(data)
     # Persona-picker + per-group value blocks. Kept OUT of the html f-string
     # below so its inline JS object literals do not collide with f-string
@@ -2575,10 +2626,7 @@ def build_page(data):
 </script>
 """
 
-    try:
-        updated_str = datetime.fromisoformat(last_updated).strftime("%B %d, %Y at %I:%M %p")
-    except Exception:
-        updated_str = last_updated
+    source_freshness_html = build_source_freshness(data)
 
     targets_html = ""
     if targets:
@@ -2607,8 +2655,7 @@ def build_page(data):
 <meta name="twitter:description" content="Chat with real HD papers, scored drug hypotheses grounded in clinical trials, open experiments. Educational, not medical advice."/>
 <meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+<script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -2659,7 +2706,7 @@ def build_page(data):
   <div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-2">
     <div class="flex items-center gap-2 md:gap-8 min-w-0">
       <span class="text-xl md:text-2xl font-bold tracking-tighter text-amber-700 truncate">HD Research Hub</span>
-      <button onclick="document.getElementById('mobile-nav').classList.toggle('active')" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-label="Open menu">
+      <button type="button" data-mobile-nav-toggle class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
         <span class="material-symbols-outlined">menu</span>
       </button>
       <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
@@ -2676,6 +2723,7 @@ def build_page(data):
     </div>
   </div>
 </nav>
+<main id="main-content">
 
 <!-- Hero — Sunrise Hope, helping-people first -->
 <section class="relative rounded-xl overflow-hidden min-h-[440px] md:min-h-[520px] flex items-center justify-center text-center p-6 md:p-10 mx-3 md:mx-6 mt-6">
@@ -2887,11 +2935,11 @@ def build_page(data):
         <div class="text-xs text-stone-700 font-medium mt-1">Recruiting Now</div>
       </div>
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-purple-100">
-        <div class="text-2xl md:text-3xl font-extrabold text-purple-600">{stats.get('targets_count', 0) or '16+'}</div>
-        <div class="text-xs text-stone-700 font-medium mt-1">Known Targets</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-purple-600">{len(targets)}</div>
+        <div class="text-xs text-stone-700 font-medium mt-1">Open Targets associations (cached)</div>
       </div>
     </div>
-    <p class="text-xs text-stone-600 text-center mt-4">Updated {updated_str}. Auto-refreshed daily from <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">PubMed</a>, <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HDBuzz</a>, and <a href="https://platform.opentargets.org" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Open Targets</a>.</p>
+    {source_freshness_html}
   </div>
 </section>
 
@@ -3118,6 +3166,7 @@ def build_page(data):
 </section>
 
 <!-- Footer -->
+</main>
 <footer class="bg-stone-900 text-white py-12 px-4 md:px-8">
   <div class="max-w-5xl mx-auto">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
@@ -3156,7 +3205,7 @@ def build_page(data):
       </div>
     </div>
     <div class="border-t border-gray-800 pt-6 text-center">
-      <p class="text-stone-700 text-xs leading-relaxed">This is a research and educational tool, not a medical product. Nothing on this site constitutes medical advice. Always consult qualified healthcare professionals. All data is sourced from publicly available databases and is refreshed daily. AI-generated hypotheses are exploratory and have not been clinically validated.</p>
+      <p class="text-stone-700 text-xs leading-relaxed">This is a research and educational tool, not a medical product. Nothing on this site constitutes medical advice. Always consult qualified healthcare professionals. Source refreshes are scheduled daily; cached records remain available when a refresh fails. AI-generated hypotheses are exploratory and have not been clinically validated.</p>
     </div>
   </div>
 </footer>
@@ -3530,18 +3579,7 @@ document.addEventListener('hd:persona-changed', (e) => {{
 // Initial render: honor stored persona, default topic.
 setPersona(activePersona, {{ persist: false }});
 </script>
-<script>
-function googleTranslateElementInit() {{
-  new google.translate.TranslateElement({{
-    pageLanguage: 'en',
-    includedLanguages: 'en,hi,ta,te,bn,mr,kn,ml,gu,pa,ur,es,fr,de,ja,zh-CN,pt,ar,ko,it,ru',
-    layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,
-    autoDisplay: false,
-    multilanguagePage: false
-  }}, 'google_translate_element');
-}}
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="shared.js"></script>
 <style>
   /* Hide Google Translate banner/popup cruft */
   .goog-te-banner-frame {{ display: none !important; }}

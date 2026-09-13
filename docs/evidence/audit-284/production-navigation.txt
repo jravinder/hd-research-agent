@@ -1,0 +1,11 @@
+PASS index.html: state
+PASS index.html: selection
+PASS index.html: escape
+PASS index.html: controls
+PASS index.html: anchor
+PASS research.html: state
+PASS research.html: selection
+PASS research.html: escape
+PASS research.html: controls
+PASS research.html: anchor
+10 full-page navigation regressions, 0 failures

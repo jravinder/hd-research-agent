@@ -2,18 +2,21 @@
 
 Last updated: 2026-09-13
 
-## Active
-- Issue [#281](https://github.com/jravinder/hd-research-agent/issues/281), including mobile overflow [#275](https://github.com/jravinder/hd-research-agent/issues/275).
-- Branch `codex/shoe-concept-lab-20260913`; isolated worktree `/private/tmp/hd-evidence-workspace-20260913`.
-- User approved the EXP-011 shoe concept lab and ten improvement passes. Passes 1-8 complete; release gates and production verification remain.
-- Evidence, source audit and screenshots: [ten-pass receipt](docs/evidence/shoe-281/README.md).
-- Verified: 213 Python tests + 192 subtests, three resource-lifetime regressions, source/workspace/chat checks, clean dependency audits.
-- Prior workspace/chat PRs #278/#280 merged and production revision `e2859c2` verified.
+## Completed
+- Issue #284: mobile navigation, source freshness and aggregate workflow instrumentation.
+- Branch `codex/audit-fixes-284`; worktree `/private/tmp/hd-audit-fixes-284`.
+- PR #286 merged normally as `2e5b5d3525d7edb389616928d9219fe6c1cba826`; exact production revision and route/API checks passed. Issue #284 closed.
+- CI run 34767146145 passed on final PR head `1774424`; all ten live navigation checks passed. Production screenshots/test output are in `docs/evidence/audit-284/`.
+- Mobile/tablet navigation exposes language/reading controls and closes on selection. Homepage now loads the shared controller and has a main landmark.
+- Source attempts and successes are distinct; counts no longer borrow unrelated rankings.
+- Analytics wired but disabled by default, including prior page views. Verify GA automatic collection settings before separate reviewed enablement. No usage counts obtained.
+- Evidence: `docs/evidence/audit-284/README.md`; analytics contract: `docs/analytics.md`.
+- Prior shoe PR #282 merged as `e3bb9d1` and all ten passes completed; retain its scientific guardrails.
 
 ## Next
-1. Require final packaged browser tests and exact-head PR CI before a normal merge.
-2. Verify production `version.json` equals merge SHA; run all route and shoe browser checks against production.
-3. Finish pass 10 in the receipt, update issues and save the deployed screenshots.
+1. No implementation remains for issue #284. Completion evidence is a documentation-only branch follow-up; deployed code remains `2e5b5d3`.
+2. Retain the full-page source and packaged navigation checks for future shared-header edits.
+3. Do not enable analytics until property settings and outgoing requests are verified.
 
 ## Guardrails
 - The shoe is illustrative, unbuilt, unvalidated and not for wear.

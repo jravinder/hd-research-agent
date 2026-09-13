@@ -53,9 +53,13 @@
       const title = element('h2', record.title); title.id = 'study-title';
       detail.append(meta, title, element('p', record.question, 'study-question'));
       const actions = element('div', null, 'study-actions');
-      if (safeArtifact(record.page)) actions.append(link(record.page, 'Read write-up', 'arrow_forward'));
+      if (safeArtifact(record.page)) {
+        const writeup = link(record.page, 'Read write-up', 'arrow_forward');
+        writeup.dataset.hdEvent = 'source_click'; actions.append(writeup);
+      }
       const question = `What did ${record.id} (${record.title}) investigate, what was saved, and what are its limitations?`;
       const chat = link('chat.html?q=' + encodeURIComponent(question), 'Ask about this study', 'chat');
+      chat.dataset.hdEvent = 'contextual_chat';
       chat.id = 'study-chat'; chat.className = 'primary-action'; actions.append(chat); detail.append(actions);
       for (const [label, content] of [['Recorded findings', record.summary], ['Method', record.method]]) {
         const section = element('section', null, 'study-section');
@@ -78,6 +82,7 @@
       for (const [key, label] of [['report', 'Research report (.md)'], ['results', 'Raw results (.json)']]) {
         if (safeArtifact(record[key])) {
           const source = link(record[key], label, 'download'); source.dataset.source = key; links.append(source);
+          source.dataset.hdEvent = 'source_click';
         }
       }
       sources.append(element('h3', 'Source artifacts'), links, element('p', 'Recorded publication: ' + date(record.published_date) + '. These files document the run, not independent validation.', 'record-date'));
@@ -102,6 +107,7 @@
         meta.append(element('span', record.id), element('span', date(record.published_date)));
         row.append(meta, element('span', record.title, 'experiment-title'), element('span', stateLabels[record.run_state] || 'Saved run', 'experiment-type'));
         row.addEventListener('click', event => {
+          root.HDAnalytics?.track('research_item_select');
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault(); selected = record.id;
           const url = new URL(location.href); url.searchParams.set('experiment', selected);

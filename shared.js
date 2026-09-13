@@ -114,17 +114,12 @@
   document.head.appendChild(link);
 })();
 
-/* Google Analytics */
+/* Pages without a head loader share the same idempotent analytics setup. */
 (function() {
-  var GA_ID = 'G-N8BMJ7ZG5V'; // Replace with real measurement ID
+  if (window.HDAnalytics || document.querySelector('script[src="analytics.js"]')) return;
   var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  s.src = 'analytics.js';
   document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', GA_ID);
 })();
 
 /* Inject Google Translate (clean, no popups) */
@@ -266,17 +261,21 @@ function _hdBuildPersonaSwitcher() {
     wrap.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
     document.addEventListener('click', onDocClick);
-    document.addEventListener('keydown', onDocKey);
+    wrap.addEventListener('keydown', onDocKey);
   }
   function closeMenu() {
     wrap.classList.remove('is-open');
     trigger.setAttribute('aria-expanded', 'false');
     document.removeEventListener('click', onDocClick);
-    document.removeEventListener('keydown', onDocKey);
+    wrap.removeEventListener('keydown', onDocKey);
   }
   function onDocClick(e) { if (!wrap.contains(e.target)) closeMenu(); }
   function onDocKey(e) {
-    if (e.key === 'Escape') { closeMenu(); trigger.focus(); }
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      closeMenu();
+      trigger.focus();
+    }
   }
 
   trigger.addEventListener('click', function(e) {
@@ -342,11 +341,11 @@ function _hdBuildPersonaSwitcher() {
     '<div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-3">' +
       '<div class="flex items-center gap-3 md:gap-8 min-w-0">' +
         '<a href="index.html" class="text-lg md:text-2xl font-bold tracking-tighter text-amber-700 shrink-0 whitespace-nowrap" style="text-decoration:none;"><span class="hidden md:inline">HD Research Hub</span><span class="md:hidden">HD Hub</span></a>' +
-        '<button onclick="document.getElementById(\'mobile-nav\').classList.toggle(\'active\')" class="md:hidden p-2" aria-label="Open menu">' +
-          '<span class="material-symbols-outlined">menu</span>' +
+        '<button type="button" data-mobile-nav-toggle aria-controls="mobile-nav" aria-expanded="false" class="md:hidden p-2" aria-label="Open menu">' +
+          '<span class="material-symbols-outlined" aria-hidden="true">menu</span>' +
         '</button>' +
         '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium whitespace-nowrap">' +
-          '<a href="index.html#how-it-works" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>' +
+          '<a href="index.html#pillars" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>' +
           '<a href="index.html#trials" class="text-stone-800 hover:text-amber-700 transition-colors">Trials</a>' +
           '<a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors">Experiments</a>' +
           '<a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors">Outlook</a>' +
@@ -375,6 +374,87 @@ function _hdBuildPersonaSwitcher() {
 
   // Prime persona (writes default to localStorage if unset).
   window.HDPersona.get();
+})();
+
+/* One controller for injected navigation and the homepage's existing menu.
+   Move preference controls, never clone them: Translate requires a unique ID. */
+(function() {
+  function initMobileNavigation() {
+    var menu = document.getElementById('mobile-nav');
+    var nav = menu && menu.closest('nav');
+    if (!nav) return;
+    var toggle = nav.querySelector('[data-mobile-nav-toggle], button[aria-controls="mobile-nav"], button[aria-label="Open menu"]');
+    if (!toggle) return;
+    // Retire the homepage's legacy inline toggle to avoid toggling twice.
+    toggle.removeAttribute('onclick');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', menu.id);
+
+    var style = document.createElement('style');
+    style.textContent = '@media(max-width:1279px){' +
+      '[aria-controls="mobile-nav"]{display:flex!important;}' +
+      '#mobile-nav{display:none!important;}' +
+      '#mobile-nav.active{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;gap:12px;padding:16px;background:#fdf9e9;box-shadow:0 4px 12px rgba(0,0,0,.08);max-height:calc(100dvh - 80px);overflow-y:auto;white-space:normal;}' +
+      '#mobile-nav #hd-persona-slot,#mobile-nav #google_translate_element{display:block!important;}' +
+      '#mobile-nav .hd-persona-menu{position:static;min-width:0;margin-top:6px;}' +
+      '}@media(min-width:1280px){#mobile-nav{display:flex!important;}[aria-controls="mobile-nav"]{display:none!important;}}';
+    document.head.appendChild(style);
+
+    var translate = nav.querySelector('#google_translate_element');
+    var persona = nav.querySelector('#hd-persona-slot');
+    if (!persona && translate) {
+      persona = document.createElement('div');
+      persona.id = 'hd-persona-slot';
+      persona.className = 'hidden md:block';
+      translate.parentNode.insertBefore(persona, translate);
+    }
+    if (persona && !persona.querySelector('.hd-persona-dd')) {
+      persona.appendChild(_hdBuildPersonaSwitcher());
+    }
+    var controls = [persona, translate].filter(Boolean).map(function(control) {
+      var home = document.createComment('Desktop preference control');
+      control.parentNode.insertBefore(home, control);
+      return { element: control, home: home };
+    });
+
+    function setOpen(open) {
+      menu.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      var icon = toggle.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = open ? 'close' : 'menu';
+        icon.setAttribute('aria-hidden', 'true');
+      }
+    }
+    toggle.addEventListener('click', function() {
+      setOpen(!menu.classList.contains('active'));
+    });
+    menu.addEventListener('click', function(event) {
+      if (event.target.closest('a[href]')) setOpen(false);
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && menu.classList.contains('active')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    var mobile = window.matchMedia('(max-width:1279px)');
+    function placeControls() {
+      setOpen(false);
+      controls.forEach(function(control) {
+        if (mobile.matches) menu.appendChild(control.element);
+        else control.home.parentNode.insertBefore(control.element, control.home.nextSibling);
+      });
+    }
+    mobile.addEventListener('change', placeControls);
+    placeControls();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileNavigation);
+  } else {
+    initMobileNavigation();
+  }
 })();
 
 /* Universal footer — injected on every page */

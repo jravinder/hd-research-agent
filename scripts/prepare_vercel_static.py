@@ -75,7 +75,7 @@ def main() -> None:
     for html in ROOT.glob("*.html"):
         copy_file(html, PUBLIC / html.name)
 
-    for asset_name in ("shared.css", "shared.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg",
+    for asset_name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg",
                        "sitemap.xml", "robots.txt"):
         src = ROOT / asset_name
         if src.exists():
