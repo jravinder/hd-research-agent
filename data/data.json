@@ -305,6 +305,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42651201/"
     },
     {
+      "pmid": "42732028",
+      "title": "Decreased cerebrospinal fluid TNFRSF8 (sCD30) confirmed as a biomarker of Huntington's disease progression.",
+      "abstract": "In Huntington's disease (HD), clinical heterogeneity in age at onset and disease progression poses demands on precision medicine approaches. Biofluid biomarkers are needed to monitor disease progression, but may also provide insights into pathogenic mechanisms and support the development of disease-modifying therapies (DMTs). To identify dysregulated cerebrospinal fluid (CSF) proteins in HTT gene expansion carriers (HDGECs), and to evaluate their relationship with disease progression. CSF was co",
+      "journal": "Journal of neurology",
+      "pub_date": "2026 Sep",
+      "authors": "Gr\u00e9tarsd\u00f3ttir HM, Cunningham JL, Rasmusson A",
+      "keywords": [
+        "Biomarker",
+        "Huntington\u2019s disease",
+        "Neuroinflammation",
+        "Proteomics",
+        "SCD30",
+        "TNFRSF8"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42732028/"
+    },
+    {
       "pmid": "42586226",
       "title": "Cholesterol restores corticostriatal synaptic connectivity in Huntington's disease through BDNF/TrkB signalling, supporting a role for cholesterol pathways implicated by human genetic modifier studies.",
       "abstract": "Corticostriatal synaptic dysfunction is an early hallmark of Huntington's disease (HD), yet the mechanisms underlying synapse loss and its reversibility remain poorly understood. Brain cholesterol is essential for neuronal and synaptic function, and dysregulated cholesterol metabolism has emerged as a key feature of HD, with reduced cholesterol biosynthesis reported in rodent models and cholesterol replenishment shown to be beneficial. Consistent with these findings, GWAS identified HD modifier ",
@@ -321,17 +339,6 @@
       ],
       "hd_relevance_score": 16,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42586226/"
-    },
-    {
-      "pmid": "42607284",
-      "title": "CSF Leukocytes Transiently Increase Before Onset of Huntington Disease in Association With a Stage-Specific CSF Cytokine/Chemokine Pattern.",
-      "abstract": "CSF inflammatory biomarkers in Huntington disease (HD), a neurodegenerative CAG-triplet expansion disorder, usually increase with disease progression. CSF leukocytes as an inflammatory marker have not been explored in HD. We explored high-precision CSF-leukocyte counts across different HD stages in the multicenter prospective biosample HD study HDClarity and their association with CSF neurofilament light chain (NFL) and cytokine and chemokine patterns. A cross-sectional case-control study of the",
-      "journal": "Neurology(R) neuroimmunology & neuroinflammation",
-      "pub_date": "2026 Sep",
-      "authors": "Gao Y, \u00c1sbj\u00f6rnsd\u00f3ttir B, Vinther-Jensen T",
-      "keywords": [],
-      "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42607284/"
     }
   ],
   "trials": [
@@ -736,5 +743,27 @@
     "targets_count": 0,
     "total_enrollment": 41029,
     "recruiting_count": 21
+  },
+  "source_status": {
+    "papers": {
+      "status": "ok",
+      "last_attempt": "2026-09-13T13:04:28.358250",
+      "last_updated": "2026-09-13T13:04:28.358250"
+    },
+    "trials": {
+      "status": "ok",
+      "last_attempt": "2026-09-13T13:04:28.358250",
+      "last_updated": "2026-09-13T13:04:28.358250"
+    },
+    "hdbuzz": {
+      "status": "ok",
+      "last_attempt": "2026-09-13T13:04:28.358250",
+      "last_updated": "2026-09-13T13:04:28.358250"
+    },
+    "targets": {
+      "status": "error",
+      "last_attempt": "2026-09-13T13:04:28.358250",
+      "last_updated": "2026-09-12T12:03:03.432287"
+    }
   }
 }
