@@ -47,6 +47,7 @@ async function browserTests() {
     assert.equal(await page.locator('#study-detail a[data-source="results"]').count(), 0);
     assert.ok((await page.locator('#study-chat').getAttribute('href')).includes('EXP-003'));
     await page.locator('#research-search').fill('IL-6');
+    await page.waitForURL(url => url.searchParams.get('experiment') === 'EXP-001');
     assert.ok(page.url().includes('experiment=EXP-001'), 'filtered selection must have a shareable URL');
     await page.locator('#research-search').fill('missing');
     assert.equal(await page.locator('#experiment-list a').count(), 0);
@@ -56,6 +57,7 @@ async function browserTests() {
     await page.locator('#research-state').selectOption('design');
     assert.equal(await page.locator('#experiment-list a').count(), 1);
     await page.locator('#experiment-list a').click();
+    await page.waitForURL(url => url.searchParams.get('experiment') === 'EXP-011');
     assert.ok(page.url().includes('experiment=EXP-011'));
     await page.locator('#research-state').selectOption('all');
     await page.locator('#experiment-list a[data-id="EXP-001"]').click();

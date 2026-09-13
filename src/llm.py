@@ -174,6 +174,10 @@ def _ollama_tools(prompt: str, tools: list[dict], system: str = "",
 
 # -------- AI Studio backend ------------------------------------------------ #
 
+class IncompleteResponseError(RuntimeError):
+    """The provider did not return a complete, publishable response."""
+
+
 def _aistudio_generate(contents: list[dict], system: str = "",
                        temperature: float = 0.3, tools: list[dict] | None = None,
                        model: str | None = None) -> dict:
@@ -185,7 +189,7 @@ def _aistudio_generate(contents: list[dict], system: str = "",
         "contents": contents,
         "generationConfig": {
             "temperature": temperature,
-            "maxOutputTokens": int(os.environ.get("HD_MAX_OUTPUT_TOKENS", "768")),
+            "maxOutputTokens": int(os.environ.get("HD_MAX_OUTPUT_TOKENS", "2048")),
         },
     }
     if system:
@@ -204,12 +208,14 @@ def _aistudio_generate(contents: list[dict], system: str = "",
 
 
 def _aistudio_text_from_response(data: dict) -> str:
-    """Extract concatenated text from candidates[0].content.parts[*].text."""
+    """Extract completed answer text, excluding provider-marked thoughts."""
     cands = data.get("candidates") or []
     if not cands:
         return ""
+    if cands[0].get("finishReason") not in (None, "STOP"):
+        raise IncompleteResponseError("Provider did not complete its response")
     parts = cands[0].get("content", {}).get("parts", []) or []
-    return "".join(p.get("text", "") for p in parts if "text" in p).strip()
+    return "".join(p.get("text", "") for p in parts if "text" in p and not p.get("thought")).strip()
 
 
 def _aistudio_calls_from_response(data: dict) -> list[dict]:
@@ -220,6 +226,8 @@ def _aistudio_calls_from_response(data: dict) -> list[dict]:
     parts = cands[0].get("content", {}).get("parts", []) or []
     calls = []
     for p in parts:
+        if p.get("thought"):
+            continue
         fc = p.get("functionCall")
         if fc:
             calls.append({"name": fc.get("name", ""), "args": fc.get("args", {}) or {}})

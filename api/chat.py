@@ -48,7 +48,7 @@ from translate import detect_language, translate as sarvam_translate, SUPPORTED_
 # tail-of-distribution Indian languages where dedicated translation is
 # stronger than Gemma 4's multilingual capability.
 USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
-from src.llm import ask, ask_vision, ask_with_tools  # type: ignore
+from src.llm import IncompleteResponseError, ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
 
 logger = logging.getLogger(__name__)
@@ -58,11 +58,10 @@ logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """You are the HD Research Hub assistant — an AI that helps people explore Huntington's Disease RESEARCH. You are NOT a doctor, NOT a medical advisor, NOT a therapist.
 
-OUTPUT FORMAT (mandatory — Gemma 4 reasoning models like you tend to leak inner monologue, so this rule overrides that habit):
+OUTPUT FORMAT:
 - Wrap the user-facing answer inside <answer>...</answer> tags. EVERYTHING outside the tags is invisible to the user and will be discarded by the application.
-- Inside the tags: the final composed answer only. Use markdown freely.
-- Outside the tags: do whatever reasoning you need, but the user will not see it.
-- If you forget the tags, your reasoning preamble will be shown to the user — which is bad. Always include <answer> and </answer>.
+- Return only the final composed answer, with no drafting notes, formatting instructions or rule recitations. Use markdown freely.
+- Keep the complete answer under 250 words, including limitations and the disclaimer.
 
 RESEARCH vs PERSONAL — read this before the rules:
 - ANSWER these (they are research questions, even when a diagnosis is mentioned): "is there any treatment / any hope?", "what is being researched?", "what trials exist?", "how does drug X work?", "is my mother's situation hopeless?" → give a warm, grounded research answer, then add the disclaimer. Do NOT refuse these. When someone is scared, lead with the genuine progress (gene-lowering programs, active trials), honestly noting these are being studied, not proven cures.
@@ -227,18 +226,15 @@ def _truncate_self_audit(text: str) -> str:
     return text[:cut].rstrip() if cut < len(text) else text
 
 
-_STRIP_VERSION = "v6-self-audit"  # bump to force Vercel build cache invalidation
+_STRIP_VERSION = "v7-completion"
 
 
 def strip_reasoning(text: str) -> str:
     """Strip Gemma 4's inner-monologue preamble using plain string operations.
 
     Order of operations:
-    1. If '<answer>' appears anywhere, take the content of the LAST
-       <answer> block (rfind), because the reasoning preamble often
-       *mentions* the tag literally before emitting the real one. Trim a
-       closing </answer> if present, otherwise treat as open-ended (Gemma 4
-       frequently truncates before the closing tag).
+    1. Use the last answer opening tag at the start of a line. A literal
+       tag mentioned inside drafting instructions is not an answer boundary.
     2. Otherwise (no tag in the response), drop leading lines that look
        like reasoning (bullets, 'The user is asking…', 'I should…'). Do
        NOT split on '---' / '***' dividers — valid responses use them
@@ -248,12 +244,12 @@ def strip_reasoning(text: str) -> str:
     if not text:
         return text
     s = text.strip()
-    lower = s.lower()
-
-    # 1. Last <answer> tag wins.
-    idx = lower.rfind("<answer>")
-    if idx != -1:
-        body = s[idx + len("<answer>"):].lstrip()
+    s = re.sub(r"<think\b[^>]*>.*?</think>", "", s, flags=re.IGNORECASE | re.DOTALL).strip()
+    if re.search(r"</?think\b", s, re.IGNORECASE):
+        return ""
+    starts = list(re.finditer(r"^[ \t]*<answer>", s, re.IGNORECASE | re.MULTILINE))
+    if starts:
+        body = s[starts[-1].end():].lstrip()
         end = body.lower().find("</answer>")
         if end != -1:
             body = body[:end].rstrip()
@@ -270,7 +266,7 @@ def strip_reasoning(text: str) -> str:
         lines.pop(0)
     cleaned = "\n".join(lines).strip()
     cleaned = _truncate_self_audit(cleaned)
-    return cleaned or s
+    return cleaned
 
 
 # Tell-tales that a whole response is leaked chain-of-thought about the guardrail
@@ -321,6 +317,11 @@ def looks_like_leaked_reasoning(text: str) -> bool:
     if not text:
         return False
     low = text.lower()
+    if "<answer>" in low or "</answer>" in low or "<think" in low:
+        return True
+    if re.search(r"(?im)^\s*(?:[*-]\s+)?(?:use the specific format:|"
+                 r"end with the mandatory disclaimer\b|include \[pmid\] citations\b)", text):
+        return True
     # (a) Tool-call narration is DEFINITIVE: a composed answer never writes its
     # own tool function names (`get_clinical_trials`). This overrides everything
     # — the model sometimes dumps its scratchpad AND appends the disclaimer, so
@@ -446,6 +447,30 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
 
 
+INCOMPLETE_FALLBACK = (
+    "I could not complete a reliable answer to this question. "
+    "Any retrieved sources are available below; please try a narrower question.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+
+def _source_fallback(sources: list[dict]) -> str:
+    """Use reviewed publication prose, never a partially generated answer."""
+    ids = {s["experiment_id"] for s in sources if s.get("source_kind") == "experiment"}
+    if not ids:
+        return ""
+    from src.publications import load_publications
+    records = [p for p in load_publications() if p.get("status") == "published" and p["id"] in ids]
+    if not records:
+        return ""
+    sections = ["The model could not complete a reliable answer. Here is the saved study record:"]
+    for record in records[:2]:
+        sections.append(f"**{record['id']}: {record['title']}**\n\n{record['summary']}")
+        sections.append("**Limitations**\n" + "\n".join(f"- {item}" for item in record["limitations"]))
+    sections.append("*This is AI-generated research analysis, not medical advice.*")
+    return "\n\n".join(sections)
+
+
 def run_agentic(user_question: str, persona: str = "learner",
                 history: list[dict] | None = None) -> dict:
     """Run the Gemma 4 agentic loop. Returns dict with response, tools_used,
@@ -455,7 +480,11 @@ def run_agentic(user_question: str, persona: str = "learner",
     system_prompt = _persona_prompt(persona)
 
     prompt = user_question
-    text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3, history=history)
+    incomplete = False
+    try:
+        text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3, history=history)
+    except IncompleteResponseError:
+        text, calls, incomplete = "", [], True
 
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
@@ -482,13 +511,16 @@ def run_agentic(user_question: str, persona: str = "learner",
             f"If you need to call more tools, do so. Otherwise, write the final "
             f"answer for the user, citing [PMID] when you use a paper."
         )
-        text, calls = ask_with_tools(follow_up, TOOLS, system=system_prompt, temperature=0.3, history=history)
+        try:
+            text, calls = ask_with_tools(follow_up, TOOLS, system=system_prompt, temperature=0.3, history=history)
+        except IncompleteResponseError:
+            text, calls, incomplete = "", [], True
 
     # After the loop ends, force a final composition turn in two cases:
     #   a) the model returned no text (only tool calls) — we need *something*
     #   b) the model still wants more tool calls but we've hit MAX_TOOL_TURNS,
     #      so its 'text' is likely an unfinished tool-request fragment.
-    if tool_results and (not text or calls):
+    if tool_results and not incomplete and (not text or calls):
         compose = (
             f"USER QUESTION: {user_question}\n\nTool results:\n"
             + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"])
@@ -497,17 +529,23 @@ def run_agentic(user_question: str, persona: str = "learner",
               "[PMID] where applicable. Do not request additional tools — "
               "answer from the data above."
         )
-        text = ask(compose, system=system_prompt, temperature=0.3, history=history)
+        try:
+            text = ask(compose, system=system_prompt, temperature=0.3, history=history)
+        except IncompleteResponseError:
+            text, incomplete = "", True
 
     text = strip_reasoning(text)
     # Backstop: never show leaked rule-deliberation to a user. This is the
     # catastrophic case (a caregiver asking "is there hope?" seeing the model
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
-    if looks_like_leaked_reasoning(text):
-        text = LEAK_FALLBACK
-    sources = _prioritize_cited(text, _collect_sources(tool_results))
+    sources = _collect_sources(tool_results)
+    fallback = not text or looks_like_leaked_reasoning(text)
+    if fallback:
+        text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
+    sources = _prioritize_cited(text, sources)
     return {
-        "response": text or "I wasn't able to compose an answer. Try rephrasing.",
+        "response": text,
+        "answer_status": "source_fallback" if fallback else "complete",
         "tools_used": tools_used,
         "sources": sources,
     }
@@ -533,15 +571,20 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
         f"numeric values (effect size, p-values, sample sizes) you can read off it. "
         f"Be honest if you cannot read a value cleanly."
     )
-    text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3, history=history)
+    try:
+        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3, history=history)
+    except IncompleteResponseError:
+        text = ""
     text = strip_reasoning(text)
-    if looks_like_leaked_reasoning(text):
-        text = LEAK_FALLBACK
+    fallback = not text or looks_like_leaked_reasoning(text)
+    if fallback:
+        text = INCOMPLETE_FALLBACK
 
     sources = _collect_sources([{"result": {"results": chunks[:5]}}])
     sources = _prioritize_cited(text, sources)
     return {
-        "response": text or "I wasn't able to interpret the image. Try a different figure.",
+        "response": text,
+        "answer_status": "source_fallback" if fallback else "complete",
         "tools_used": ["ask_vision", "search_papers"],
         "sources": sources,
     }
@@ -723,18 +766,6 @@ class handler(BaseHTTPRequestHandler):
 
             response_text = bundle["response"]
 
-            # Belt-and-suspenders: nuke any surviving <answer> tags right before
-            # serialization, regardless of what strip_reasoning did upstream.
-            # Use rfind so a reasoning preamble that *mentions* <answer> before
-            # emitting the real block doesn't accidentally win.
-            if isinstance(response_text, str) and "<answer>" in response_text.lower():
-                _lower = response_text.lower()
-                _i = _lower.rfind("<answer>")
-                response_text = response_text[_i + len("<answer>"):].lstrip()
-                _li = response_text.lower().find("</answer>")
-                if _li != -1:
-                    response_text = response_text[:_li].rstrip()
-
             # Output language:
             #   - USE_SARVAM path: model answered in English, Sarvam translates back.
             #   - Default path: Gemma already answered in the user's language thanks
@@ -747,6 +778,7 @@ class handler(BaseHTTPRequestHandler):
 
             self._respond(200, {
                 "response": response_text,
+                "answer_status": bundle.get("answer_status", "complete"),
                 "papers_cited": len({s["pmid"] for s in bundle["sources"] if s.get("pmid")}),
                 "sources": bundle["sources"],
                 "tools_used": bundle["tools_used"],

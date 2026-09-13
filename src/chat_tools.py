@@ -669,16 +669,12 @@ GUARDRAIL_PROMPT = (
 
 
 def classify_uploaded_image(image: Any) -> str:
-    """Return one of PERSONAL_MEDICAL / RESEARCH_FIGURE / OTHER. Best-effort —
-    falls back to OTHER if the vision call fails."""
+    """Classify an image; propagate failed calls so the HTTP gate fails closed."""
     try:
         from src.llm import ask_vision  # local import to avoid cycles
     except ImportError:
         from llm import ask_vision  # type: ignore
-    try:
-        raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
-    except Exception:
-        return "OTHER"
+    raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
     raw = (raw or "").strip().upper()
     for label in ("PERSONAL_MEDICAL", "RESEARCH_FIGURE", "OTHER"):
         if label in raw:

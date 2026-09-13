@@ -2,7 +2,9 @@
 
 Issue: [#277](https://github.com/jravinder/hd-research-agent/issues/277)
 Branch: `codex/evidence-workspace-20260913`, based on production `b935738`.
-Status: implementation and local verification; not deployed yet.
+Status: PR #278 merged as `28487c49f5a9a3dd12a94a06a4c585c3cfa87ea8`.
+Exact-revision production routes and the Site Smoke Check passed. Hosted answer
+quality failed the live smoke and is being corrected in #279 before final sign-off.
 
 ## Scope
 - Searchable experiment browser with deep links, run-type filters, study details,
@@ -59,6 +61,9 @@ paper-section excerpts and disclosure controls. Real-data browser checks found n
 the footwear diagram loaded and 320px document width was exactly 320px.
 
 Screenshots: [desktop](desktop.png), [390px](mobile-390.png), [320px](mobile-320.png).
+Production: [desktop](production-desktop.png), [390px](production-mobile-390.png),
+[320px](production-mobile-320.png). Live selection, artifact links, loaded concept
+image and zero horizontal overflow/console errors were verified.
 The figure is an existing saved concept diagram, not a photograph of a device.
 
 ## Artifact Findings
@@ -70,8 +75,10 @@ The figure is an existing saved concept diagram, not a photograph of a device.
 - These are artifact-consistency checks, not independent scientific validation.
 
 ## Remaining Risks
-- Live hosted model success and exact-revision production verification happen
-  after merge. Offline regressions do not establish model answer quality.
+- Live hosted model output was incomplete despite correct study context and source
+  links. #279 adds completion handling and captured-shape regressions; see its receipt.
+- Post-merge Tests exposed a timing-sensitive immediate `page.url()` assertion.
+  Waiting for the expected URL passed five consecutive Chromium runs in #279.
 - The previous release's Gemini credential-rotation action remains unresolved;
   no credentials were printed, rotated or revoked in this work.
 - Existing tests write convergence/evidence caches. Those unrelated generated
