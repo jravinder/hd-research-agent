@@ -1,0 +1,13 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpfgockblo/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmptulubjr9/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp59s03p9i/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpxeyenq_7/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpaimka4t3/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpsa29t6s1/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpzqdz2a2a/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp6eiovuk6/preview.html

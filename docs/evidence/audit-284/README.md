@@ -25,3 +25,26 @@ September 13, 2026. Scope approved after the live layout, freshness and usage au
 ## Limits
 
 No real-user analytics counts or GA receipt verification. No hosted chat request was sent during this change. No source refresh was performed; September 12 saved news matched HDBuzz in the preceding audit. Production verification is recorded in the linked PR/issue after release.
+
+## Exact Commands
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 tests/test_source_freshness.py
+python3 tests/test_analytics_integration.py
+node tests/test_workflow_analytics.js
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node tests/test_mobile_navigation.js
+python3 scripts/prepare_vercel_static.py
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright NAV_STATIC_ROOT=public node tests/test_mobile_navigation.js
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node tests/test_chat_rendering.js --browser
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node tests/test_research_workspace.js --browser
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node tests/test_shoe_concept.mjs --browser
+python3 scripts/check_site_links.py --local .
+git diff --check
+```
+
+Captured test output: `analytics-tests.txt`, `freshness-tests.txt`. Native browser screenshots: `mobile-chat-menu.png`, `desktop-home.png`.
+
+## Release Blocker
+
+Implementation commit `1040e12` pushed to `codex/audit-fixes-284`. GitHub branch comparison confirms one commit ahead of main and none behind. PR creation failed through GraphQL twice, then REST returned HTTP 500 with an empty body at 08:58:26 UTC (request `E0CE:24BB1D:1700BD0:4ADECA7:6AA665B0`). Read-only PR queries after uncertain requests found no matching PR. No merge or production change was made. Retry PR creation after recovery, then require CI/Vercel and production checks.
