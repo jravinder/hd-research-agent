@@ -1,33 +1,30 @@
 # Agent Status
 
-Last updated: 2026-09-12
+Last updated: 2026-09-13
 
 ## Current State
-- Branch: `codex/fix-review-findings-20260912`, based on `2c1aa26`.
-- Issue: [#273](https://github.com/jravinder/hd-research-agent/issues/273), fleet:in-progress.
-- PR: linked from #273 after creation; this branch has not been merged or deployed.
-- Scope: nine September review fixes covering chat security, data/KB recovery,
-  analysis retries, release validation, and recorded experiment publication dates.
-- Evidence and exact verification commands: [review receipt](docs/evidence/review-273/README.md).
-- Final checks: 124 tests + 101 subtests; 13 standalone scripts; 36 final release
-  regressions; Chromium; source/public links; workflow lint; dependency audit all passed.
-- Cache retention incorporates PR #266's idea with attribution to `175842a`;
-  valid empty responses are distinguished from upstream failures.
-- Primary checkout and its unrelated untracked artifacts were left untouched.
-- Telegram: readiness notification is recorded in the issue receipt.
+- Branch: `codex/evidence-workspace-20260913`, based on deployed `b935738`.
+- Issue: [#277](https://github.com/jravinder/hd-research-agent/issues/277), fleet:in-progress.
+- Scope: evidence-first Research Workspace, publication gate, contextual chat,
+  full-text fallback and later saved experiment retrieval.
+- Receipt and screenshots: [workspace-277](docs/evidence/workspace-277/README.md).
+- Local checks: final suite 200 tests + 188 subtests; 9 offline chat-render checks.
+  Chromium mobile/desktop, source/public packaging and
+  dependency audit passed. Not merged or deployed yet.
+- Primary checkout and unrelated local artifacts were left untouched.
 
 ## Next Agent Should
-1. Read #273 and its PR; require successful checks for the exact PR head before merging.
-2. After merge, verify production `version.json` against the merge SHA and run
+1. Read #277 and its PR; require exact-head Tests and Vercel checks before merging.
+2. Verify production `version.json` matches the merge SHA and run
    `scripts/check_site_links.py --base-url https://hdresearch.xyz --source-root . --expected-revision <merge-sha>`.
-3. Confirm the next daily refresh uses the dispatched Tests gate without an admin bypass.
-4. Close superseded PR #266 only after this replacement is merged.
+3. Confirm workspace selection/source links and a hosted chat follow-up on production.
+4. Publication edits: review artifacts, update explicit source hashes, then run
+   `python3 src/build_site.py --no-deploy`; never auto-approve source hashes.
 
 ## Known Risks
-- The prior error path could expose a Gemini key. Rotation/revocation is still required;
-  this work neither claims a compromise nor rotates credentials.
-- Live upstream/model success was not exercised by the new offline regressions.
-- GitHub branch protection was unavailable to this account; the daily workflow now
-  explicitly requires exact-head Tests and Vercel success before normal PR merge.
-- Older bot-created PRs may have approval-gated test runs. The daily workflow uses
-  a uniquely identified workflow_dispatch run to avoid relying on those runs.
+- Gemini credential rotation from #273 remains required; consumers need inventory.
+- Partial reports are labeled, not scientifically validated. EXP-011 is unbuilt.
+- #275 tracks the pre-existing mobile filename overflow on the bespoke EXP-011 page.
+- #222's broader roadmap is not completed by this bounded workspace upgrade.
+- Older experiment PRs (#262, #268, #270, #271) need registry entries and reviewed
+  source hashes after rebase; do not bypass the publication gate to land them.

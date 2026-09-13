@@ -13,6 +13,7 @@ from html import escape
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
+from publications import load_publications, write_workspace
 
 ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
@@ -376,183 +377,34 @@ def _experiment_publication_date(md_path):
     return None
 
 
-def build_experiments_html():
-    """Build the 'Experiments we've shipped' section markup.
+def published_experiments():
+    """The same explicitly published records drive every public experiment view."""
+    return [row for row in load_publications(ROOT) if row["status"] == "published"]
 
-    Reads the six experiment_*_report.md files at build time, extracts a
-    headline finding from each, and renders 6 warm cream cards. Pages that
-    don't have a dedicated HTML writeup fall back to the raw markdown on
-    GitHub. Never crashes the build — defensive on every parse.
-    """
-    GH_RAW = "https://github.com/jravinder/hd-research-agent/blob/main"
 
-    experiments = [
-        {
-            "id": "EXP-001",
-            "date_display": "Mar 27, 2026",
-            "model": "llama3.1:8b",
-            "md": ROOT / "data" / "experiment_001_report.md",
-            "page": "experiment-1.html",
-            "override_title": "First-look LLM triage: 22 HD abstracts on Llama 3.1",
-            "fallback_title": "First-look LLM triage: 22 HD abstracts on Llama 3.1",
-            "fallback_headline": "Post-translational modifications of huntingtin (phosphorylation, SUMOylation, O-GlcNAcylation) are getting significant research attention as potential drug targets.",
-        },
-        {
-            "id": "EXP-002",
-            "date_display": "Mar 30, 2026",
-            "model": "llama3.1:8b",
-            "md": ROOT / "data" / "experiment_002_report.md",
-            "page": "experiment-2.html",
-            "override_title": "Full-text deep read: 16 HD papers on Llama 3.1",
-            "fallback_title": "Full-text deep read: 16 HD papers on Llama 3.1",
-            "fallback_headline": "The K845N variant of LIG1 confers enhanced substrate discrimination and increased repair fidelity, suppressing somatic CAG expansion in mice.",
-        },
-        {
-            "id": "EXP-003",
-            "date_display": "Apr 02, 2026",
-            "model": "qwen3.5:27b",
-            "md": ROOT / "data" / "experiment_003_report.md",
-            "page": "experiment-3.html",
-            "override_title": "Model comparison: qwen3.5 vs Llama 3.1 on the EXP-002 corpus",
-            "fallback_title": "Model comparison: qwen3.5 vs Llama 3.1 on the EXP-002 corpus",
-            "fallback_headline": "A model-comparison run: re-analyzed the Experiment #2 corpus with qwen3.5:27b. Writeup available with the raw results and reproducibility notes.",
-        },
-        {
-            "id": "EXP-003-GEMMA",
-            "date_display": "Apr 02, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_003_gemma4_report.md",
-            "page": None,  # no dedicated HTML page → falls back to GitHub
-            "override_title": "Gemma 4 finds what Llama missed: multi-mechanism HD pathology",
-            "fallback_title": "Gemma 4 finds what Llama missed: multi-mechanism HD pathology",
-            "fallback_headline": "Neurodegeneration results from a complex pathogenic network: protein misfolding, mitochondrial dysfunction, neuroinflammation, metabolic dysregulation, and gut dysbiosis.",
-        },
-        {
-            "id": "EXP-004",
-            "date_display": "Apr 07, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_004_somatic_cag_report.md",
-            "page": "experiment-4.html",
-            "override_title": "Somatic CAG expansion drug screen (75-paper sweep)",
-            "fallback_title": "Somatic CAG expansion drug screen (75-paper sweep)",
-            "fallback_headline": "Screened 75 papers across MSH3, FAN1, PMS1, MLH1, LIG1, the MutSbeta to MutLgamma to LIG1 pathway now driving HD drug development at LoQus23, Harness, Skyhawk, and Rgenta.",
-        },
-        {
-            "id": "EXP-005",
-            "date_display": "Apr 19, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_005_report.md",
-            "page": None,  # experiment-5.html does not exist yet (stretch)
-            "override_title": "Expanded corpus: the two-track HD pathology model",
-            "fallback_title": "Expanded corpus: the two-track HD pathology model",
-            "fallback_headline": "HD is increasingly seen as a confluence of two distinct processes: primary genetic damage to HTT, and secondary metabolic and immune failure. Copper dysregulation links them.",
-        },
-        {
-            "id": "EXP-006",
-            "date_display": "Jun 27, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_006_june2026_report.md",
-            "page": None,  # falls back to GitHub markdown
-            "override_title": "June 2026 fresh papers: mHTT hijacks neuronal lipid rafts",
-            "fallback_title": "June 2026 fresh papers: mHTT hijacks neuronal lipid rafts",
-            "fallback_headline": "28 papers, 713K characters. Top new signal: mutant huntingtin hijacks neuronal lipid rafts (95/100 hypothesis). New candidate: anle138b. UCHL3 proteostasis failure precedes neuronal decline.",
-        },
-        {
-            "id": "EXP-007",
-            "date_display": "Jun 27, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_007_lipid_proteostasis_report.md",
-            "page": "experiment-7.html",
-            "override_title": "The lipid-proteostasis cascade: what breaks first in HD?",
-            "fallback_title": "The lipid-proteostasis cascade: what breaks first in HD?",
-            "fallback_headline": "30 papers analyzed. Verdict: lipid raft disruption comes FIRST (85% confidence), driving downstream mitochondrial stress and proteostasis collapse. Best intervention window is early, via CYP46A1 activation.",
-        },
-        {
-            "id": "EXP-008",
-            "date_display": "Jun 29, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_008_epigenetic_tet1_report.md",
-            "page": "experiment-8.html",
-            "override_title": "Does HD's damage start in the epigenome, before symptoms?",
-            "fallback_title": "Does HD's damage start in the epigenome, before symptoms?",
-            "fallback_headline": "34 papers, 2M characters. TET1 (DNA-demethylation) suppression is an early, pre-symptomatic hit running parallel to lipid disruption. Ascorbate (Vitamin C), a direct TET cofactor, scores 90/100 as a low-risk candidate.",
-        },
-        {
-            "id": "EXP-009",
-            "date_display": "Jun 29, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_009_gut_brain_axis_report.md",
-            "page": "experiment-9.html",
-            "override_title": "Does Huntington's start in the gut?",
-            "fallback_title": "Does Huntington's start in the gut?",
-            "fallback_headline": "35 papers, 2.4M characters. Strong evidence (90%) that the gut-brain axis is the upstream trigger feeding the lipid (Exp 7) and epigenetic (Exp 8) cascades. Butyrate and rifaximin emerge as gut-targeted early-intervention candidates.",
-        },
-        {
-            "id": "EXP-010",
-            "date_display": "Jul 02, 2026",
-            "model": "gemma4:latest",
-            "md": ROOT / "data" / "experiment_010_nad_metabolic_report.md",
-            "page": "experiment-10.html",
-            "override_title": "The NAD+ bottleneck: an energy crisis before symptoms",
-            "fallback_title": "The NAD+ bottleneck: an energy crisis before symptoms",
-            "fallback_headline": "81 papers analyzed. Impaired DNA repair over-activates PARP1, which burns NAD+ and starves mitochondria. Nicotinamide Riboside scores 95/100 — and is already in a Phase 2 HD trial (NCT06853743).",
-        },
-        {
-            "id": "EXP-011",
-            "date_display": "Jul 15, 2026",
-            "model": "design study",
-            "md": ROOT / "data" / "experiment_011_chorea_footwear_report.md",
-            "page": "experiment-11.html",
-            "override_title": "A footwear concept for chorea-related instability",
-            "fallback_title": "A footwear concept for chorea-related instability",
-            "fallback_headline": "An AI-assisted design study, not a device. A margin-of-stability model (Hof 2005) computes a flared outsole could raise the recoverable sudden-movement velocity ~83% (15 to 27 cm/s); a trade-off model finds a patient-specific optimal flare; and a grounded-moonshot map shows real partners (Adidas 4D/Carbon, New Balance, Enroll-HD/CHDI) who could build and test it. Falsifiable, disclaimed, unbuilt.",
-        },
-    ]
+def experiment_count():
+    return len({row["number"] for row in published_experiments()})
 
+
+def build_experiments_html(publications=None):
+    """Render publication summaries without inferring publication from files."""
     cards = []
-    for exp in experiments:
-        try:
-            parsed = _parse_experiment_report(exp["md"])
-            # override_title always wins (when present) so duplicate parsed H1s
-            # like "Experiment #N: Deep Full-Text Analysis…" don't collide.
-            title = exp.get("override_title") or parsed.get("title") or exp["fallback_title"]
-            headline = parsed.get("headline") or exp["fallback_headline"]
-            # If the parsed headline is just a markdown noise line, fall back.
-            if headline.startswith("|") or headline.startswith("##"):
-                headline = exp["fallback_headline"]
-        except Exception:
-            title = exp["fallback_title"]
-            headline = exp["fallback_headline"]
-
-        # Decide link: prefer dedicated HTML page; else GitHub raw markdown.
-        if exp["page"] and (ROOT / exp["page"]).exists():
-            href = exp["page"]
-            link_target = ""
-            link_rel = ""
-            link_label = "Read the writeup"
-            link_icon = "arrow_forward"
-        else:
-            href = f"{GH_RAW}/data/{exp['md'].name}"
-            link_target = ' target="_blank"'
-            link_rel = ' rel="noopener noreferrer"'
-            link_label = "Read on GitHub"
-            link_icon = "open_in_new"
-
+    records = published_experiments() if publications is None else publications
+    for exp in records:
+        date_display = datetime.fromisoformat(exp["published_date"]).strftime("%b %d, %Y")
         cards.append(
-            f'''      <a href="{escape(href)}"{link_target}{link_rel} class="block bg-amber-50/50 border border-amber-200/50 rounded-2xl p-5 hover:shadow-md hover:-translate-y-0.5 hover:border-amber-300 transition-all">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">{escape(exp["id"])}</span>
-          <span class="text-xs text-stone-500 font-medium">{escape(exp["date_display"])}</span>
+            f'''      <a href="research.html?experiment={escape(exp["id"], quote=True)}" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
+        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
+          <span>{escape(exp["id"])}</span><span>{escape(date_display)}</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">{escape(title)}</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">{escape(headline)}</p>
-        <div class="flex items-center justify-between pt-3 border-t border-amber-200/50">
-          <span class="text-xs text-stone-600">Model: {escape(exp["model"])}</span>
-          <span class="text-amber-700 text-xs font-semibold inline-flex items-center gap-1">{link_label} <span class="material-symbols-outlined text-sm">{link_icon}</span></span>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">{escape(exp["title"])}</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mb-4">{escape(exp["summary"])}</p>
+        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
+          <span class="text-stone-600">{escape(exp["model"])}</span>
+          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
         </div>
       </a>'''
         )
-
     return "\n\n".join(cards)
 
 
@@ -664,29 +516,17 @@ def build_live_activity(data):
             "hypothesis_refiner",
         ))
 
-    # 3) Recent experiments, ordered by the dates recorded in their reports.
-    exp_reports = list(data_dir.glob("experiment_*_report.md"))
-    report_dates = {rep: _experiment_publication_date(rep) for rep in exp_reports}
-    exp_reports.sort(key=lambda rep: (report_dates[rep] or datetime.min, rep.name), reverse=True)
-    all_exp_numbers = set()
+    # Publication is explicit: saved draft reports cannot create public activity.
+    publications = sorted(published_experiments(), key=lambda row: (row["published_date"], row["id"]), reverse=True)
+    all_exp_numbers = {row["number"] for row in publications}
     carded_numbers = set()
-    for rep in exp_reports:
-        name = rep.stem
-        parts = name.split("_")
-        num = None
-        for part in parts:
-            if part.isdigit():
-                num = int(part)
-                break
-        if num is None:
-            continue
-        all_exp_numbers.add(num)
-        if num in carded_numbers or len(carded_numbers) >= 3 or report_dates[rep] is None:
+    for publication in publications:
+        num = publication["number"]
+        if num in carded_numbers or len(carded_numbers) >= 3:
             continue
         carded_numbers.add(num)
-        exp_dt = report_dates[rep]
         events.append((
-            exp_dt,
+            datetime.fromisoformat(publication["published_date"]),
             "science",
             f"Experiment #{num:03d} published",
             "experiment_runner",
@@ -873,7 +713,7 @@ def build_live_activity(data):
     else:
         edge_color, edge_label = "amber", "paused"
 
-    exp_count = len(all_exp_numbers) if all_exp_numbers else len(exp_reports)
+    exp_count = len(all_exp_numbers)
     # Active hypotheses: non-deprioritized
     active_hyp = sum(1 for h in hyp_list if h.get("status") not in {"deprioritized"})
 
@@ -1220,7 +1060,7 @@ def build_page(data):
       <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
-        <a href="#experiments" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
+        <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
         <a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Outlook</a>
         <a href="collaborate.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Collaborate</a>
       </div>
@@ -1314,15 +1154,15 @@ def build_page(data):
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">Eleven experiments. Honest writeups. Reproducible.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Each one asks one question, runs Gemma 4 or its predecessors over real PubMed papers, and ships the result, including what didn't work.</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments. Methods, findings and limitations.</h2>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Open literature analyses and design studies, with saved reports, source data and explicit limitations. AI-generated hypotheses are not clinical evidence.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 {build_experiments_html()}
     </div>
     <div class="text-center mt-8">
-      <a href="hypotheses.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-700 text-white rounded-lg text-sm font-semibold hover:bg-amber-800 transition-colors">
-        See all 13 drug hypotheses, scored <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      <a href="research.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-700 text-white rounded-lg text-sm font-semibold hover:bg-amber-800 transition-colors">
+        Browse experiments <span class="material-symbols-outlined text-sm">arrow_forward</span>
       </a>
     </div>
   </div>
@@ -2146,6 +1986,7 @@ if __name__ == "__main__":
         data = fetch_data()
     else:
         data = load_data()
+    write_workspace(ROOT)
     build_page(data)
 
     if not args.no_deploy:

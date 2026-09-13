@@ -118,29 +118,33 @@ def _ollama_chat(messages: list[dict], temperature: float = 0.3,
 
 
 def _ollama_ask(prompt: str, system: str = "", temperature: float = 0.3,
-                model: str | None = None) -> str:
+                model: str | None = None, history: list[dict] | None = None) -> str:
     messages = []
     if system:
         messages.append({"role": "system", "content": system})
+    messages.extend(dict(turn) for turn in (history or []))
     messages.append({"role": "user", "content": prompt})
     data = _ollama_chat(messages, temperature=temperature, model=model)
     return data["message"]["content"].strip()
 
 
 def _ollama_vision(prompt: str, images: list[Any], system: str = "",
-                   temperature: float = 0.3, model: str | None = None) -> str:
+                   temperature: float = 0.3, model: str | None = None,
+                   history: list[dict] | None = None) -> str:
     """Ollama vision via /api/chat. The user message carries `images` (base64)."""
     b64_images = [_image_to_b64(im) for im in images]
     messages = []
     if system:
         messages.append({"role": "system", "content": system})
+    messages.extend(dict(turn) for turn in (history or []))
     messages.append({"role": "user", "content": prompt, "images": b64_images})
     data = _ollama_chat(messages, temperature=temperature, model=model)
     return data["message"]["content"].strip()
 
 
 def _ollama_tools(prompt: str, tools: list[dict], system: str = "",
-                  temperature: float = 0.3, model: str | None = None
+                  temperature: float = 0.3, model: str | None = None,
+                  history: list[dict] | None = None
                   ) -> tuple[str, list[dict]]:
     """Ollama native tool calling. Returns (text, tool_calls)."""
     # Ollama tool format: [{"type": "function", "function": {name, description, parameters}}]
@@ -148,6 +152,7 @@ def _ollama_tools(prompt: str, tools: list[dict], system: str = "",
     messages = []
     if system:
         messages.append({"role": "system", "content": system})
+    messages.extend(dict(turn) for turn in (history or []))
     messages.append({"role": "user", "content": prompt})
     data = _ollama_chat(messages, temperature=temperature,
                         tools=ollama_tools, model=model)
@@ -245,15 +250,21 @@ def _aistudio_calls_from_response(data: dict) -> list[dict]:
     return calls
 
 
+def _aistudio_history(history: list[dict] | None) -> list[dict]:
+    return [{"role": "model" if turn["role"] == "assistant" else "user",
+             "parts": [{"text": turn["content"]}]} for turn in (history or [])]
+
+
 def _aistudio_ask(prompt: str, system: str = "", temperature: float = 0.3,
-                  model: str | None = None) -> str:
-    contents = [{"role": "user", "parts": [{"text": prompt}]}]
+                  model: str | None = None, history: list[dict] | None = None) -> str:
+    contents = _aistudio_history(history) + [{"role": "user", "parts": [{"text": prompt}]}]
     data = _aistudio_generate(contents, system=system, temperature=temperature, model=model)
     return _aistudio_text_from_response(data)
 
 
 def _aistudio_vision(prompt: str, images: list[Any], system: str = "",
-                     temperature: float = 0.3, model: str | None = None) -> str:
+                     temperature: float = 0.3, model: str | None = None,
+                     history: list[dict] | None = None) -> str:
     parts: list[dict] = [{"text": prompt}]
     for im in images:
         b64 = _image_to_b64(im)
@@ -262,15 +273,16 @@ def _aistudio_vision(prompt: str, images: list[Any], system: str = "",
         # uploads in Gemini's image parser.
         mime = _detect_image_mime(b64)
         parts.append({"inlineData": {"mimeType": mime, "data": b64}})
-    contents = [{"role": "user", "parts": parts}]
+    contents = _aistudio_history(history) + [{"role": "user", "parts": parts}]
     data = _aistudio_generate(contents, system=system, temperature=temperature, model=model)
     return _aistudio_text_from_response(data)
 
 
 def _aistudio_tools(prompt: str, tools: list[dict], system: str = "",
-                    temperature: float = 0.3, model: str | None = None
+                    temperature: float = 0.3, model: str | None = None,
+                    history: list[dict] | None = None
                     ) -> tuple[str, list[dict]]:
-    contents = [{"role": "user", "parts": [{"text": prompt}]}]
+    contents = _aistudio_history(history) + [{"role": "user", "parts": [{"text": prompt}]}]
     data = _aistudio_generate(contents, system=system, temperature=temperature,
                               tools=tools, model=model)
     text = _aistudio_text_from_response(data)
@@ -281,11 +293,11 @@ def _aistudio_tools(prompt: str, tools: list[dict], system: str = "",
 # -------- Public entry points (backend-agnostic) -------------------------- #
 
 def ask(prompt: str, system: str = "", model: str | None = None,
-        temperature: float = 0.3) -> str:
-    """Text → text. Backend selected by HD_LLM_BACKEND."""
+        temperature: float = 0.3, history: list[dict] | None = None) -> str:
+    """Text → text. History is caller-validated user/assistant text context."""
     if BACKEND == "aistudio":
-        return _aistudio_ask(prompt, system=system, temperature=temperature, model=model)
-    return _ollama_ask(prompt, system=system, temperature=temperature, model=model)
+        return _aistudio_ask(prompt, system=system, temperature=temperature, model=model, history=history)
+    return _ollama_ask(prompt, system=system, temperature=temperature, model=model, history=history)
 
 
 def ask_json(prompt: str, system: str = "", model: str | None = None) -> dict:
@@ -296,17 +308,19 @@ def ask_json(prompt: str, system: str = "", model: str | None = None) -> dict:
 
 
 def ask_vision(prompt: str, images: list[Any], system: str = "",
-               model: str | None = None, temperature: float = 0.3) -> str:
+               model: str | None = None, temperature: float = 0.3,
+               history: list[dict] | None = None) -> str:
     """(Text + images) → text. images can be bytes, base64 strings, or file paths."""
     if BACKEND == "aistudio":
         return _aistudio_vision(prompt, images, system=system,
-                                temperature=temperature, model=model)
+                                temperature=temperature, model=model, history=history)
     return _ollama_vision(prompt, images, system=system,
-                          temperature=temperature, model=model)
+                          temperature=temperature, model=model, history=history)
 
 
 def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
-                   model: str | None = None, temperature: float = 0.3
+                   model: str | None = None, temperature: float = 0.3,
+                   history: list[dict] | None = None
                    ) -> tuple[str, list[dict]]:
     """(Text + tool schemas) → (text, tool_calls).
 
@@ -322,6 +336,6 @@ def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
     """
     if BACKEND == "aistudio":
         return _aistudio_tools(prompt, tools, system=system,
-                               temperature=temperature, model=model)
+                               temperature=temperature, model=model, history=history)
     return _ollama_tools(prompt, tools, system=system,
-                         temperature=temperature, model=model)
+                         temperature=temperature, model=model, history=history)

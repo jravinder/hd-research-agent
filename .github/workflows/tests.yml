@@ -54,6 +54,22 @@ jobs:
       - name: Validate static site links
         run: python scripts/check_site_links.py --local .
 
+      - name: Validate publication record and workspace freshness
+        run: python scripts/build_research_workspace.py --check
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check browser behavior
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hd-browser" --no-save --package-lock=false playwright@1.60.0
+          "$RUNNER_TEMP/hd-browser/node_modules/.bin/playwright" install --with-deps chromium
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright"
+          node tests/test_chat_rendering.js
+          node tests/test_chat_rendering.js --browser
+          node tests/test_research_workspace.js --browser
+
       - name: Validate Vercel static output
         run: |
           python scripts/prepare_vercel_static.py

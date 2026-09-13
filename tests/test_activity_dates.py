@@ -1,5 +1,6 @@
 """Publication activity must not change when Git checks reports out again."""
 
+import json
 import os
 import sys
 import tempfile
@@ -25,6 +26,7 @@ class PublicationActivityTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         (self.root / "data").mkdir()
+        (self.root / "data/experiments.json").write_text("[]")
         for target, replacement in (
             ("ROOT", self.root),
             ("datetime", FixedDateTime),
@@ -36,11 +38,17 @@ class PublicationActivityTests(unittest.TestCase):
         context.start()
         self.addCleanup(context.stop)
 
-    def report(self, number, metadata):
+    def report(self, number, metadata, published_date=None, status="published"):
         path = self.root / "data" / f"experiment_{number:03d}_report.md"
         path.write_text(f"# Experiment #{number}\n\n{metadata}\n", encoding="utf-8")
         checkout_time = datetime(2026, 9, 12, 11, 52).timestamp()
         os.utime(path, (checkout_time, checkout_time))
+        dates = {1: "2026-03-27", 8: "2026-06-29", 10: "2026-07-02", 11: "2026-07-15", 99: "2026-09-12"}
+        registry = self.root / "data/experiments.json"
+        records = json.loads(registry.read_text())
+        records.append({"id": f"EXP-{number:03d}", "number": number, "status": status,
+                        "published_date": published_date or dates[number]})
+        registry.write_text(json.dumps(records))
         return path
 
     def test_checkout_time_cannot_make_old_report_look_published_today(self):
@@ -62,11 +70,25 @@ class PublicationActivityTests(unittest.TestCase):
         self.assertLess(output.index("#011 published"), output.index("#010 published"))
         self.assertLess(output.index("#010 published"), output.index("#008 published"))
 
-    def test_undated_report_is_counted_without_fabricated_activity(self):
-        self.report(99, "No publication date recorded.")
+    def test_draft_report_is_not_counted_or_announced_as_published(self):
+        self.report(99, "No publication date recorded.", status="draft")
         output = build_site.build_live_activity({})
         self.assertNotIn("Experiment #099 published", output)
         self.assertIn("Experiments shipped", output)
+        self.assertIn("0</span>", output)
+
+    def test_unregistered_report_cannot_invent_a_publication(self):
+        (self.root / "data/experiment_099_report.md").write_text("**Date:** September 12, 2026")
+        self.assertNotIn("Experiment #099 published", build_site.build_live_activity({}))
+
+    def test_variants_count_as_one_experiment_but_keep_separate_catalog_records(self):
+        self.report(1, "**Date:** March 27, 2026")
+        path = self.root / "data/experiments.json"
+        records = json.loads(path.read_text())
+        records.append(dict(records[0], id="EXP-001-ALT"))
+        path.write_text(json.dumps(records))
+        output = build_site.build_live_activity({})
+        self.assertEqual(output.count("Experiment #001 published"), 1)
         self.assertIn("1</span>", output)
 
     def test_legacy_inline_date_is_used(self):

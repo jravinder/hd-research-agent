@@ -8,13 +8,39 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
-from check_site_links import check_local
+from check_site_links import LinkCollector, check_local
 
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
+sys.path.insert(0, str(ROOT / "src"))
+from publications import build_workspace, workspace_bytes
+from build_site import build_experiments_html
+
+
+def _validate_workspace() -> None:
+    try:
+        workspace = build_workspace(ROOT)
+        expected = workspace_bytes(workspace)
+        output = ROOT / "data/research_workspace.json"
+        if not output.is_file() or output.read_bytes() != expected:
+            raise ValueError("Research workspace is stale; run scripts/build_research_workspace.py")
+        records = workspace["publications"]
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        links = LinkCollector()
+        links.feed(index)
+        stale_empty = not records and any(
+            urlsplit(value).path == "research.html" and "experiment" in parse_qs(urlsplit(value).query)
+            for _, value in links.links
+        )
+        if stale_empty or (records and build_experiments_html(records) not in index):
+            raise ValueError("The homepage experiment catalog is stale; run src/build_site.py --no-deploy")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"Publication validation failed: {exc}") from exc
 
 
 def copy_file(path: Path, destination: Path) -> None:
@@ -40,6 +66,7 @@ def _regenerate_seo() -> None:
 
 
 def main() -> None:
+    _validate_workspace()
     _regenerate_seo()
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)
@@ -48,7 +75,7 @@ def main() -> None:
     for html in ROOT.glob("*.html"):
         copy_file(html, PUBLIC / html.name)
 
-    for asset_name in ("shared.css", "shared.js", "favicon.svg", "og-image.svg",
+    for asset_name in ("shared.css", "shared.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg",
                        "sitemap.xml", "robots.txt"):
         src = ROOT / asset_name
         if src.exists():
