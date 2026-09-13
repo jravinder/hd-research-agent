@@ -1418,6 +1418,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 51.6/100. h183's tracker score of 56 was already genuine, not a fallback default — the tracker's only MLH1 docking-surface PPI-competition mechanism on an HD GWAS-validated MMR pathway, but the source paper is oncology-only with zero HD data, no named drug candidate, and an unaddressed risk of displacing protective FAN1 alongside pathological MSH3/EXO1.",
         },
         {
+            "id": "EXP-162",
+            "date_display": "Sep 13, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_162_glyn122_mhtt_polyq_h153_report.md",
+            "page": "",
+            "override_title": "GLYN122: a first-in-class direct mHTT polyQ surface binder gets its own standalone score",
+            "fallback_title": "GLYN122: a first-in-class direct mHTT polyQ surface binder gets its own standalone score",
+            "fallback_headline": "Score: 58.7/100. h153's tracker score of 58 was already genuine, not a fallback default — its experiment_script pointer named a file that never existed, so this is the first standalone report GLYN122 has ever had, backed by real R6/2 in vivo mHTT reduction and motor-symptom improvement, but capped by the total absence of any development program since its 2022 publication.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
