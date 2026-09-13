@@ -141,10 +141,26 @@ Return JSON:
 }}"""
 
     try:
-        return ask_json(prompt,
+        analysis = ask_json(prompt,
             system="You are a senior neuroscience researcher. Be specific about mechanisms and evidence levels.")
+        if not is_successful_analysis(analysis):
+            return {"error": "Analysis did not contain a nonempty finding"}
+        return analysis
     except Exception as e:
         return {"error": str(e), "main_finding": f"Analysis failed: {e}"}
+
+
+def is_successful_analysis(analysis):
+    """A failed, missing, or malformed LLM result is not completed work."""
+    return (isinstance(analysis, dict) and "error" not in analysis
+            and isinstance(analysis.get("main_finding"), str)
+            and bool(analysis["main_finding"].strip()))
+
+
+def successful_analysis_pmids(log):
+    """Share the completion rule with orchestration, including legacy logs."""
+    return {pmid for pmid, entry in log.get("analyzed", {}).items()
+            if isinstance(entry, dict) and is_successful_analysis(entry.get("analysis"))}
 
 
 def load_analysis_log():
@@ -175,11 +191,19 @@ def run():
         corpus = json.load(f)
 
     log = load_analysis_log()
-    analyzed_pmids = set(log.get("analyzed", {}).keys())
+    log.setdefault("analyzed", {})
+    analyzed_pmids = successful_analysis_pmids(log)
+    log["total_analyzed"] = len(analyzed_pmids)
 
     # Find unanalyzed papers
     all_pmids = list(corpus.get("papers", {}).keys())
     new_pmids = [p for p in all_pmids if p not in analyzed_pmids]
+    attempted_at = {
+        pmid: str(entry.get("timestamp") or "") if isinstance(entry, dict) else ""
+        for pmid, entry in log["analyzed"].items()
+    }
+    # Keep unseen work ahead of retries, then rotate failures oldest-attempt-first.
+    new_pmids.sort(key=lambda pmid: (pmid in attempted_at, attempted_at.get(pmid, "")))
 
     print(f"  Corpus: {len(all_pmids)} papers")
     print(f"  Already analyzed: {len(analyzed_pmids)}")
@@ -228,7 +252,7 @@ def run():
                 print(f"    Using abstract: {len(abstract)} chars")
                 analysis = analyze_paper(title, abstract, is_abstract=True)
 
-        if analysis and "error" not in analysis:
+        if is_successful_analysis(analysis):
             finding = str(analysis.get("main_finding", ""))[:80]
             score = analysis.get("relevance_score", "?")
             print(f"    Finding: {finding}")
@@ -244,7 +268,7 @@ def run():
             "analysis": analysis or {"error": "No text available"},
         }
 
-        if analysis:
+        if is_successful_analysis(analysis):
             new_analyses.append({
                 "pmid": pmid,
                 "title": paper.get("title", ""),
@@ -256,14 +280,14 @@ def run():
 
     # Save log
     log["last_run"] = datetime.now().isoformat()
-    log["total_analyzed"] = len(log["analyzed"])
+    log["total_analyzed"] = len(successful_analysis_pmids(log))
     save_analysis_log(log)
 
     print(f"\n{'='*50}")
     print(f"  Paper Analyzer complete")
     print(f"  Analyzed: {success}/{len(to_analyze)} successful")
-    print(f"  Total in log: {len(log['analyzed'])}")
-    print(f"  Remaining: {len(new_pmids) - len(to_analyze)}")
+    print(f"  Total successfully analyzed: {log['total_analyzed']}")
+    print(f"  Remaining: {len(new_pmids) - success}")
     print(f"{'='*50}\n")
 
 

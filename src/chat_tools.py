@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -56,6 +57,31 @@ _STOP = {"the","a","an","is","are","was","were","in","on","at","to","for","of",
          "and","or","with","that","this","what","how","why","can","do","does"}
 
 
+def _evidence_excerpt(text: str, terms: set[str], limit: int = 600) -> str:
+    positions = [text.lower().find(t) for t in terms if t in text.lower()]
+    first = min(positions, default=0)
+    start = max(0, first - 100) if first >= limit else 0
+    return ("..." if start else "") + text[start:start + limit - (3 if start else 0)]
+
+
+def _normalized_pmid(value: Any) -> str:
+    text = str(value or "").strip()
+    return str(int(text)) if re.fullmatch(r"[0-9]+", text) else text
+
+
+def _paper_provenance(chunk: dict, paper: dict, corpus_paper: dict) -> dict:
+    pmid = _normalized_pmid(chunk.get("pmid"))
+    section = (chunk.get("section") or "").strip()
+    pmcid = str(chunk.get("pmcid") or paper.get("pmcid") or "").strip()
+    kind = "abstract" if section.lower() == "abstract" else "full_text" if section else "unknown"
+    url = (f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+           if kind == "full_text" and re.fullmatch(r"PMC[0-9]+", pmcid)
+           else f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if re.fullmatch(r"[0-9]+", pmid) else "")
+    return {"pmid": pmid,
+            "title": (chunk.get("title") or paper.get("title") or corpus_paper.get("title") or "")[:160],
+            "section": section, "pmcid": pmcid, "source_kind": kind, "source_url": url}
+
+
 def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
     if not (UPSTASH_URL and UPSTASH_TOKEN):
         return []
@@ -67,39 +93,44 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                      "Content-Type": "application/json"}, method="POST")
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode())
+            corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
             return [{
-                "pmid": r.get("metadata", {}).get("pmid", ""),
-                "title": r.get("metadata", {}).get("title", ""),
-                "section": r.get("metadata", {}).get("section", ""),
+                **_paper_provenance(r.get("metadata") or {}, {},
+                    corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
-                "score": r.get("score", 0),
+                "score": r.get("score"), "score_kind": "semantic_similarity",
             } for r in data.get("result", [])]
     except Exception:
         return []
 
 
 def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
-    """Fallback search over data/corpus.json papers."""
-    corpus = _load("corpus.json")
+    """Search saved passages plus corpus abstracts; scores count keyword overlap."""
+    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
+    kb = _load("knowledge_base.json")
+    papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
     scored: list[tuple[int, dict]] = []
-    for pmid, paper in (corpus.get("papers") or {}).items():
-        analysis = paper.get("analysis", {}) or {}
-        blob = (
-            (paper.get("title", "") or "")
-            + " " + (paper.get("abstract", "") or "")
-            + " " + (analysis.get("finding", "") or "")
-            + " " + " ".join(analysis.get("targets", []) or [])
-            + " " + " ".join(analysis.get("compounds", []) or [])
-        ).lower()
+    seen = set()
+    chunks = list(kb.get("chunks") or [])
+    chunks.extend({"pmid": pmid, "title": p.get("title"), "section": "abstract",
+                   "text": p.get("abstract"), "pmcid": p.get("pmcid")}
+                  for pmid, p in corpus.items())
+    for chunk in chunks:
+        if not isinstance(chunk, dict):
+            continue
+        pmid = _normalized_pmid(chunk.get("pmid"))
+        text = " ".join(unicodedata.normalize("NFKC", chunk.get("text") or "").split())
+        if not text or (pmid, text) in seen:
+            continue
+        seen.add((pmid, text))
+        provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
+        blob = f"{provenance['title']} {provenance['section']} {text}".lower()
         score = sum(1 for t in terms if t in blob)
         if score:
             scored.append((score, {
-                "pmid": pmid,
-                "title": paper.get("title", "")[:160],
-                "section": "abstract",
-                "text": (paper.get("abstract", "") or "")[:600],
-                "score": score,
+                **provenance,
+                "text": _evidence_excerpt(text, terms), "score": score, "score_kind": "keyword_overlap",
             }))
     scored.sort(key=lambda x: x[0], reverse=True)
     return [c for _, c in scored[:top_k]]
@@ -210,25 +241,239 @@ def get_target_info(gene: str) -> dict:
 
 # -------- Tool: get_experiment_findings ----------------------------------- #
 
-def get_experiment_findings(n: int = 5) -> dict:
-    """Return the top AI-generated drug-repurposing hypotheses from our experiments."""
-    exp = _load("experiment_001_results.json")
-    hypotheses = exp.get("hypotheses") or []
-    out = []
-    for h in hypotheses[:n]:
-        if isinstance(h, dict):
-            out.append({
-                "drug": h.get("drug", ""),
-                "hd_target": h.get("hd_target", ""),
-                "score": h.get("score", ""),
-                "rationale": h.get("rationale", ""),
-            })
-    # Also pull live-tracked hypotheses if present
-    tracker = _load("hypotheses_tracker.json")
-    tracked = (tracker.get("hypotheses") or [])[:n]
-    return {"top_experiment_hypotheses": out,
-            "tracked_hypotheses": tracked,
-            "disclaimer": "AI-generated, unvalidated. Not medical advice."}
+def load_publications(root: Path) -> list[dict]:
+    """Resolve the shared registry for both package and standalone imports."""
+    try:
+        from .publications import load_publications as loader
+    except ImportError:
+        from publications import load_publications as loader
+    return loader(root=root)
+
+
+def _publication_file(relative: str) -> Path:
+    if _artifact_path(relative) is None:
+        raise ValueError("Invalid publication artifact path")
+    path = (REPO_ROOT / relative).resolve()
+    if not path.is_relative_to(REPO_ROOT.resolve()):
+        raise ValueError("Publication source must be inside the repository")
+    return path
+
+
+def _artifact_path(value: Any) -> str | None:
+    if not isinstance(value, str) or len(value) > 200:
+        return None
+    return value if re.fullmatch(r"(?:data/[A-Za-z0-9_-]+\.(?:json|md)|experiment-[0-9]+\.html)", value) else None
+
+
+def _saved_text(value: Any, budget: int) -> str:
+    """Clip saved prose by its ASCII-escaped JSON size, including an ellipsis."""
+    if not isinstance(value, str):
+        return ""
+    used = 0
+    for index, char in enumerate(value):
+        used += len(json.dumps(char)) - 2
+        if used > budget - 3:
+            return value[:index] + "..."
+    return value
+
+
+def _compact_publication(pub: dict) -> dict:
+    compact = {key: pub.get(key) for key in
+               ("id", "title", "run_state", "summary", "limitations", "report", "results", "page")}
+    for key, limit in (("title", 160), ("summary", 400)):
+        compact[key] = _saved_text(compact.get(key), limit)
+    compact["id"] = _saved_text(compact.get("id"), 64)
+    compact["run_state"] = _saved_text(compact.get("run_state"), 24)
+    for key in ("report", "results", "page"):
+        compact[key] = _artifact_path(compact.get(key))
+    limits = pub.get("limitations") or []
+    compact["limitations"] = [_saved_text(value, 240) for value in limits[:6]]
+    if len(limits) > 6:
+        compact["limitations"].append("Additional limitations in the report.")
+    return compact
+
+
+def _compact_saved_row(row: dict) -> dict:
+    """Only expose citation fields and short, useful saved evidence, not arbitrary payloads."""
+    budgets = {"experiment_id": 64, "id": 64, "pmid": 32, "source_kind": 40,
+               "validation_status": 48, "field": 48, "drug": 120, "hd_target": 120,
+               "target": 120, "rationale": 240, "caveats": 120, "summary": 280,
+               "status": 48, "score_kind": 48}
+    out = {key: _saved_text(row[key], budget) for key, budget in budgets.items() if key in row}
+    if "source_path" in row:
+        out["source_path"] = _artifact_path(row["source_path"])
+    if "score" in row:
+        score = row["score"]
+        out["score"] = score if isinstance(score, (int, float)) and abs(score) < 1e9 else _saved_text(score, 32)
+    for key in ("evidence_for", "evidence_against", "dates", "scores"):
+        if isinstance(row.get(key), list):
+            out[key] = [_saved_text(v, 100) if isinstance(v, str) else v
+                        for v in row[key][:2] if isinstance(v, (str, int, float))]
+    return out
+
+
+def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str = "") -> dict:
+    """Retrieve saved, unvalidated experiment outputs, never inferred successes."""
+    n = max(0, min(20, int(n)))
+    terms = set(re.findall(r"\w+", (query or "").lower())) - _STOP
+
+    def matches(value):
+        blob = json.dumps(value, ensure_ascii=False).lower()
+        return not terms or any(t in blob for t in terms)
+
+    def selected(pub):
+        if experiment in ("", None):
+            return True
+        token = str(experiment).strip().upper()
+        return token == str(pub.get("id", "")).upper() or token == str(pub.get("number"))
+
+    publications = [p for p in load_publications(root=REPO_ROOT)
+                    if p.get("status") == "published" and selected(p)]
+    hypotheses, findings, errors, experiments = [], [], [], []
+    for pub in publications:
+        source = pub.get("results")
+        base = {"experiment_id": pub["id"], "source_path": _artifact_path(source),
+                "source_kind": "experiment_result", "validation_status": "AI-generated, unvalidated"}
+        pub_findings, pub_hypotheses, pub_errors = [], [], []
+
+        def finding(summary, **extra):
+            if isinstance(summary, str) and summary.strip():
+                pub_findings.append({**base, "summary": summary, **extra})
+
+        def error(message, artifact=False):
+            # Saved provider errors can contain hosts, paths and credentials.
+            safe = ("Source artifact missing or unreadable." if artifact else
+                    "Saved analysis timed out." if re.search(r"timed?\s*out|timeout", str(message), re.I)
+                    else "Saved analysis failed.")
+            for row in pub_errors:
+                if row["error"] == safe:
+                    row["count"] += 1
+                    return
+            pub_errors.append({**base, "error": safe, "count": 1})
+
+        result = {}
+        if source:
+            try:
+                result = json.loads(_publication_file(source).read_text())
+                if not isinstance(result, dict):
+                    raise ValueError("Expected an object in saved results")
+            except (OSError, ValueError) as exc:
+                error(str(exc), artifact=True)
+                result = {}
+        if result.get("error"):
+            error(result["error"])
+        synthesis = result.get("synthesis") or {}
+        if not isinstance(synthesis, dict):
+            synthesis = {}
+        if synthesis.get("error"):
+            error(synthesis["error"])
+        else:
+            for key, value in synthesis.items():
+                if key in ("top_findings", "key_findings", "findings", "new_hypotheses",
+                           "novel_hypotheses", "combination_hypotheses") and isinstance(value, list):
+                    for item in value:
+                        if isinstance(item, dict):
+                            finding(item.get("hypothesis") or item.get("finding") or item.get("summary"), field=key)
+                        else:
+                            finding(item, field=key)
+                elif key.endswith("_verdict") or key in ("summary", "conclusion"):
+                    finding(value, field=key)
+        saved_hypotheses = result.get("hypotheses")
+        saved_hypotheses = list(saved_hypotheses) if isinstance(saved_hypotheses, list) else []
+        if not synthesis.get("error") and isinstance(synthesis.get("hypotheses"), list):
+            saved_hypotheses.extend(synthesis["hypotheses"])
+        for h in saved_hypotheses:
+            if not isinstance(h, dict):
+                continue
+            pub_hypotheses.append({**base, "drug": h.get("drug", ""),
+                "hd_target": h.get("hd_target") or h.get("target", ""),
+                "score": h.get("score", ""), "score_kind": "saved_model_score_not_confidence",
+                "rationale": h.get("rationale", ""), "caveats": h.get("caveats", "")})
+        analyses = result.get("analyses")
+        if not isinstance(analyses, list):
+            analyses = result.get("papers_analyzed")
+        for item in analyses if isinstance(analyses, list) else []:
+            if not isinstance(item, dict):
+                continue
+            analysis = item.get("analysis", item)
+            if not isinstance(analysis, dict):
+                continue
+            if analysis.get("error"):
+                error(analysis["error"])
+                continue
+            paper = item.get("paper") or item
+            finding(analysis.get("main_finding") or analysis.get("key_finding") or analysis.get("finding"),
+                    pmid=_normalized_pmid(paper.get("pmid")))
+        if not source and pub.get("report"):
+            base.update(source_path=_artifact_path(pub["report"]), source_kind="experiment_report")
+            try:
+                report = _publication_file(pub["report"]).read_text()
+                for paragraph in re.split(r"\n\s*\n", report):
+                    if matches(paragraph):
+                        finding(_evidence_excerpt(paragraph, terms, limit=1600))
+            except (OSError, ValueError) as exc:
+                error(str(exc), artifact=True)
+        # Match before limiting, including publication metadata for topic queries.
+        metadata_match = matches({k: pub.get(k) for k in ("title", "question", "summary", "method")})
+        hits = [x for x in pub_findings if metadata_match or matches(x)]
+        hyp_hits = [x for x in pub_hypotheses if metadata_match or matches(x)]
+        if experiment not in ("", None) or metadata_match or hits or hyp_hits or any(matches(e) for e in pub_errors):
+            experiments.append(pub)
+            findings.extend(hits)
+            hypotheses.extend(hyp_hits)
+            errors.extend(pub_errors)
+    # Reserve room for evidence as well as metadata inside the API's 6,000-character cap.
+    matched = len(experiments)
+    total_findings, total_hypotheses = len(findings), len(hypotheses)
+    compact = []
+    for pub in experiments:
+        candidate = _compact_publication(pub)
+        if len(compact) >= max(1 if experiment not in ("", None) else 0, n):
+            break
+        if len(json.dumps(compact + [candidate], separators=(",", ":"))) > 2600:
+            break
+        compact.append(candidate)
+    included = {p["id"] for p in compact}
+    findings = [f for f in findings if f["experiment_id"] in included]
+    hypotheses = [h for h in hypotheses if h["experiment_id"] in included]
+    error_count = sum(e["count"] for e in errors)
+    errors = [e for e in errors if e["experiment_id"] in included]
+    bounded_errors = []
+    for row in errors:
+        if len(json.dumps(bounded_errors + [row], separators=(",", ":"))) > 800:
+            break
+        bounded_errors.append(row)
+    tracked = [h for h in (_load("hypotheses_tracker.json").get("hypotheses") or []) if matches(h)]
+    if experiment not in ("", None):
+        # Tracker rows without an explicit experiment association cannot be attributed.
+        ids = {p["id"] for p in publications}
+        tracked = [h for h in tracked if h.get("experiment_id") in ids]
+    response = {"experiments": compact,
+            "disclaimer": "AI-generated, unvalidated. Not medical advice.",
+            "errors": bounded_errors, "error_count": error_count,
+            "omitted_error_count": error_count - sum(e["count"] for e in bounded_errors),
+            "matched_experiments": matched, "omitted_experiments": matched - len(compact),
+            "omitted_findings": total_findings, "omitted_hypotheses": total_hypotheses,
+            "omitted_tracked_hypotheses": len(tracked),
+            "experiment_findings": [], "top_experiment_hypotheses": [], "tracked_hypotheses": []}
+    if terms:
+        hypotheses.sort(key=lambda h: not matches(h.get("drug", "")))
+        tracked.sort(key=lambda h: not matches(h.get("drug", "")))
+    # Round-robin avoids letting long paper excerpts crowd out all drug hypotheses.
+    # Check the complete JSON after every append; counters already reserve their space.
+    groups = [("top_experiment_hypotheses", "omitted_hypotheses", hypotheses),
+              ("experiment_findings", "omitted_findings", findings),
+              ("tracked_hypotheses", "omitted_tracked_hypotheses", tracked)]
+    for index in range(n):
+        for key, omitted, rows in groups:
+            if index >= len(rows):
+                continue
+            response[key].append(_compact_saved_row(rows[index]))
+            response[omitted] -= 1
+            if len(json.dumps(response, separators=(",", ":"))) > 5800:
+                response[key].pop()
+                response[omitted] += 1
+    return response
 
 
 # -------- Tool: get_latest_papers ----------------------------------------- #
@@ -347,14 +592,16 @@ TOOLS: list[dict] = [
     {
         "name": "get_experiment_findings",
         "description": (
-            "Return the top AI-generated drug-repurposing hypotheses from the "
-            "site's experiments. UNVALIDATED computational ideas — not medical "
-            "advice."
+            "Retrieve saved findings and hypotheses across the site's published experiments. "
+            "Filter by experiment ID or research query. Includes report-only studies and "
+            "run errors. AI-generated, UNVALIDATED computational ideas, not medical advice."
         ),
         "parameters": {
             "type": "object",
             "properties": {
                 "n": {"type": "integer", "description": "Number to return (default 5)."},
+                "experiment": {"type": "string", "description": "Optional registry experiment ID (e.g. EXP-010) or number."},
+                "query": {"type": "string", "description": "Optional research topic or compound to match before limiting results."},
             },
             "required": [],
         },
@@ -422,16 +669,12 @@ GUARDRAIL_PROMPT = (
 
 
 def classify_uploaded_image(image: Any) -> str:
-    """Return one of PERSONAL_MEDICAL / RESEARCH_FIGURE / OTHER. Best-effort —
-    falls back to OTHER if the vision call fails."""
+    """Classify an image; propagate failed calls so the HTTP gate fails closed."""
     try:
         from src.llm import ask_vision  # local import to avoid cycles
     except ImportError:
         from llm import ask_vision  # type: ignore
-    try:
-        raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
-    except Exception:
-        return "OTHER"
+    raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
     raw = (raw or "").strip().upper()
     for label in ("PERSONAL_MEDICAL", "RESEARCH_FIGURE", "OTHER"):
         if label in raw:

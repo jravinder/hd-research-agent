@@ -1,0 +1,244 @@
+[
+  {
+    "id": "EXP-001",
+    "number": 1,
+    "status": "published",
+    "title": "First-look LLM triage: 22 HD abstracts",
+    "question": "What patterns can a local language model identify across recent HD research abstracts?",
+    "method": "Retrieved 22 PubMed papers across five queries and asked Llama 3.1 8B to extract targets, compounds and findings, then propose research hypotheses.",
+    "summary": "The model analyzed 20 of 22 abstracts and surfaced recurring themes in huntingtin modifications, biomarkers and genetic mechanisms. These are exploratory literature signals, not clinical findings.",
+    "limitations": ["Two abstracts were too short for analysis.", "Abstract-only inputs omit methods and detailed results.", "Model-generated hypotheses require source checking and expert review; this is not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-03-27",
+    "model": "llama3.1:8b",
+    "report": "data/experiment_001_report.md",
+    "results": "data/experiment_001_results.json",
+    "page": "experiment-1.html",
+    "reviewed_sources": {
+      "data/experiment_001_report.md": "f799200098a43225c7f279917d44f9b966ec4b3c479ded1ec0d34129cdfa8690",
+      "data/experiment_001_results.json": "2b59a5655628acf150f774e6f85cc92f75177a873baf344613ed856ae669f993"
+    }
+  },
+  {
+    "id": "EXP-002",
+    "number": 2,
+    "status": "published",
+    "title": "Full-text analysis of 16 HD research papers",
+    "question": "What additional research connections emerge when the model reads full-text material instead of abstracts?",
+    "method": "Retrieved 16 open-access papers from PubMed Central, analyzed them with Llama 3.1 8B and synthesized the individual analyses across papers.",
+    "summary": "The synthesis highlighted LIG1 repair fidelity, genetic interventions and mitochondrial-inflammatory connections. Proposed links remain model-generated hypotheses rather than established treatment effects.",
+    "limitations": ["Only open-access papers were included.", "The 8K context window truncated long papers to approximately 6,000 characters despite the full-text retrieval.", "Single model, single run, without HD domain-expert review; not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-03-30",
+    "model": "llama3.1:8b",
+    "report": "data/experiment_002_report.md",
+    "results": "data/experiment_002_results.json",
+    "page": "experiment-2.html",
+    "reviewed_sources": {
+      "data/experiment_002_report.md": "c396b176e5202b45e5406934d7a740031e07d8dce745677d6929d1c1b59869a2",
+      "data/experiment_002_results.json": "02e19f6b36d855b57a7e5918acb3b3bcad1e58740dea1b51a6b8370497302dd8"
+    }
+  },
+  {
+    "id": "EXP-003",
+    "number": 3,
+    "status": "published",
+    "title": "Qwen model comparison: an incomplete run",
+    "question": "How does Qwen 3.5 27B analyze the same 16-paper corpus used in Experiment 2?",
+    "method": "Attempted per-paper analysis and cross-paper synthesis with Qwen 3.5 27B using the Experiment 2 open-access corpus and an 8K context window.",
+    "summary": "The saved results contain inference timeouts, and the report's findings and hypothesis sections are empty. The artifacts document an incomplete comparison, not evidence of model superiority.",
+    "limitations": ["Inference timeouts prevented a complete analysis and synthesis.", "Paper and character totals describe the input corpus, not successful model comprehension.", "No reliable comparative performance or clinical conclusion can be drawn from this run."],
+    "run_state": "partial",
+    "published_date": "2026-04-02",
+    "model": "qwen3.5:27b",
+    "report": "data/experiment_003_report.md",
+    "results": "data/experiment_003_results.json",
+    "page": "experiment-3.html",
+    "reviewed_sources": {
+      "data/experiment_003_report.md": "651a9a07acc1616f442208ee85d5088f2735b8f2f4a15b4a5a3512be56d77509",
+      "data/experiment_003_results.json": "804f0c3a82bc6a70efffbf6ad223a18511b769f9671dbe3390feb897e1963f28"
+    }
+  },
+  {
+    "id": "EXP-003-GEMMA",
+    "number": 3,
+    "status": "published",
+    "title": "Gemma 4 analysis of the 16-paper corpus",
+    "question": "Which cross-paper mechanisms does Gemma 4 highlight in the Experiment 2 corpus?",
+    "method": "Analyzed the same 16 open-access papers with Gemma 4 and generated a cross-paper synthesis from the individual analyses.",
+    "summary": "Gemma proposed connections among protein aggregation, mitochondrial dysfunction, inflammation and metabolic regulation. This second Experiment 3 publication offers another model's interpretation, not a validated ranking against Llama.",
+    "limitations": ["The 8K context window truncates long papers; retrieval size is not the amount the model read.", "Cross-disease analogies and model-generated hypotheses are not established HD mechanisms.", "Single run without domain-expert review; not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-04-02",
+    "model": "gemma4:latest",
+    "report": "data/experiment_003_gemma4_report.md",
+    "results": "data/experiment_003_gemma4_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_003_gemma4_report.md": "1cdbe22fc175d44e06569e97bf30c58048b6e07b761604031f62999d75f0352c",
+      "data/experiment_003_gemma4_results.json": "028f7f88a26e8681074eba6989e39a7439cea59822f80dff9d36066586a17880"
+    }
+  },
+  {
+    "id": "EXP-004",
+    "number": 4,
+    "status": "published",
+    "title": "Somatic CAG expansion literature screen",
+    "question": "What research signals concern MSH3, FAN1, PMS1, MLH1 and LIG1 in somatic CAG expansion?",
+    "method": "Searched PubMed with eight targeted queries and screened 75 papers with Gemma 4: 55 full-text inputs and 20 abstracts.",
+    "summary": "The saved artifacts document a targeted DNA-repair literature screen. The report's synthesis and ranking sections are empty, so the screen does not supply a complete published candidate ranking.",
+    "limitations": ["Top findings, target rankings and hypothesis sections are empty in the report.", "Abstract-only inputs lack full methodological detail.", "AI screening is not medicinal-chemistry review or clinical validation; not medical advice."],
+    "run_state": "partial",
+    "published_date": "2026-04-07",
+    "model": "gemma4:latest",
+    "report": "data/experiment_004_somatic_cag_report.md",
+    "results": "data/experiment_004_somatic_cag_results.json",
+    "page": "experiment-4.html",
+    "reviewed_sources": {
+      "data/experiment_004_somatic_cag_report.md": "0e7ac6bea1b0d1adb2db6887ccfd538d959fb1501cf69ce078cd0ea0deea0a53",
+      "data/experiment_004_somatic_cag_results.json": "c88ece0eb34944397c4fc4cc7f520785a7caebc2e881b58f1c66328684a55245"
+    }
+  },
+  {
+    "id": "EXP-005",
+    "number": 5,
+    "status": "published",
+    "title": "Expanded corpus: genetic and metabolic hypotheses",
+    "question": "Does an expanded corpus reveal research signals beyond somatic CAG expansion?",
+    "method": "After the corpus grew to 65 papers, analyzed 25 papers with Gemma 4, including 16 full-text inputs and nine abstracts, and re-synthesized recurring themes.",
+    "summary": "The report proposes a two-track framing of genetic damage alongside metabolic and immune dysfunction, highlighting copper homeostasis and gut-brain research as topics for further investigation.",
+    "limitations": ["Only 25 papers were analyzed in this run; the 65-paper corpus total is not the analysis count.", "The two-track framing is an exploratory synthesis, not a validated disease model.", "Candidate mentions and historical trial descriptions are not treatment recommendations or current trial verification."],
+    "run_state": "completed",
+    "published_date": "2026-04-19",
+    "model": "gemma4:latest",
+    "report": "data/experiment_005_report.md",
+    "results": "data/experiment_005_expanded_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_005_report.md": "0ce8b60dff32cfe4737eb1137eaf70296b2835d9d1169bd4f80469f5a145e878",
+      "data/experiment_005_expanded_results.json": "88f6bf6f78ab34ea9d4e087631b9fa90c4c3b17636f3d84b17bb32ccf9a168c4"
+    }
+  },
+  {
+    "id": "EXP-006",
+    "number": 6,
+    "status": "published",
+    "title": "June 2026 literature update",
+    "question": "Which themes in newly collected HD papers extend the earlier corpus analysis?",
+    "method": "Analyzed 28 papers from the preceding 30-day search window with Gemma 4, using eight full-text inputs and 20 abstracts.",
+    "summary": "The synthesis highlighted membrane lipid interactions, UCHL3-related proteostasis and DNA-repair or epigenetic pathways. These signals motivated subsequent focused literature experiments.",
+    "limitations": ["Most inputs were abstracts rather than full papers.", "The report's validation language and hypothesis scores reflect model interpretation, not independent experimental verification.", "The June 2026 snapshot is not a current clinical assessment; not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-06-27",
+    "model": "gemma4:latest",
+    "report": "data/experiment_006_june2026_report.md",
+    "results": "data/experiment_006_june2026_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_006_june2026_report.md": "afcb5a811c71a576a4ec1571d01b8c4e3b9a1393bccff6f4f9fb9a4fd37ce110",
+      "data/experiment_006_june2026_results.json": "0eaaa63a94fc065b40eff962980fe85a1be2fdcb7248c71585d814da85b3dca7"
+    }
+  },
+  {
+    "id": "EXP-007",
+    "number": 7,
+    "status": "published",
+    "title": "Lipid disruption and protein clearance in HD",
+    "question": "Does lipid raft disruption precede and drive proteostasis failure in HD?",
+    "method": "Used Gemma 4 to analyze 30 papers, split between 15 full-text inputs and 15 abstracts, and synthesize a proposed ordering of mechanisms.",
+    "summary": "The model favored a lipid-first hypothesis connecting membrane organization, mitochondrial stress and protein clearance. The proposed order is a research question, not demonstrated causality.",
+    "limitations": ["Model confidence scores are not calibrated probabilities or independent verification.", "A literature synthesis cannot establish the timing or causal direction of these mechanisms.", "Proposed intervention targets require experimental testing; not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-06-27",
+    "model": "gemma4:latest",
+    "report": "data/experiment_007_lipid_proteostasis_report.md",
+    "results": "data/experiment_007_lipid_proteostasis_results.json",
+    "page": "experiment-7.html",
+    "reviewed_sources": {
+      "data/experiment_007_lipid_proteostasis_report.md": "89e5ad1318cf562e9fd83bd1b2e2249f5a3fa40ff81a810ff5c9d9101d0df399",
+      "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26"
+    }
+  },
+  {
+    "id": "EXP-008",
+    "number": 8,
+    "status": "published",
+    "title": "TET1 and epigenetic regulation in HD",
+    "question": "Could TET1 and DNA methylation changes contribute to early HD biology alongside lipid disruption?",
+    "method": "Analyzed 34 papers with Gemma 4, including 18 full-text inputs and 16 abstracts, and synthesized epigenetic and post-translational research signals.",
+    "summary": "The model proposed TET1 suppression as a contributing factor that may interact with lipid and proteostasis pathways. Candidate compounds in the report are hypotheses for research, not evidence of benefit or safety in people.",
+    "limitations": ["The synthesis does not establish pre-symptomatic causality or an effective intervention window.", "Model-generated candidate scores do not demonstrate clinical safety or efficacy.", "Cross-pathway connections require source review and experimental validation; not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-06-29",
+    "model": "gemma4:latest",
+    "report": "data/experiment_008_epigenetic_tet1_report.md",
+    "results": "data/experiment_008_epigenetic_tet1_results.json",
+    "page": "experiment-8.html",
+    "reviewed_sources": {
+      "data/experiment_008_epigenetic_tet1_report.md": "c2eb686f2951fb574ed27830e0c7e0abfad70b349c8094d07737d4e93d46b3aa",
+      "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c"
+    }
+  },
+  {
+    "id": "EXP-009",
+    "number": 9,
+    "status": "published",
+    "title": "Gut-brain and neuronal excitability hypotheses",
+    "question": "What evidence could inform gut-targeted research and striatal neuron excitability in HD?",
+    "method": "Analyzed 35 papers with Gemma 4, using 20 full-text inputs and 15 abstracts, and compared peripheral propagation and neuronal excitability hypotheses.",
+    "summary": "The report proposes links among gut barrier function, systemic metabolism and neuronal pathways. It draws on Parkinson's disease analogies, which do not establish that HD begins in the gut.",
+    "limitations": ["Cross-disease analogies cannot verify a propagation route or causal mechanism in HD.", "The report's strong-evidence wording and confidence scores are model-generated judgments.", "Gut-targeted candidates and neuronal interventions remain research hypotheses, not medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-06-29",
+    "model": "gemma4:latest",
+    "report": "data/experiment_009_gut_brain_axis_report.md",
+    "results": "data/experiment_009_gut_brain_axis_results.json",
+    "page": "experiment-9.html",
+    "reviewed_sources": {
+      "data/experiment_009_gut_brain_axis_report.md": "e77361ec130c0380df490fa06f4d40e0354142262a83053dcd4ad0d7bf1dafa6",
+      "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e"
+    }
+  },
+  {
+    "id": "EXP-010",
+    "number": 10,
+    "status": "published",
+    "title": "NAD+ metabolism and mitochondrial research",
+    "question": "Could DNA-repair stress and NAD+ depletion connect to early mitochondrial dysfunction in HD?",
+    "method": "Analyzed 81 papers with Gemma 4 and generated hypotheses concerning NAD+ precursors, PARP1 activity and SIRT1-related metabolism.",
+    "summary": "The model highlighted NAD+ metabolism as a research direction and proposed precursor, PARP and sirtuin-related hypotheses. The report does not demonstrate that any candidate improves outcomes in HD.",
+    "limitations": ["Brain exposure, dosing and off-target effects remain unresolved in the report.", "Candidate scores reflect AI assessment rather than validated treatment effects.", "Trial references are a publication-date snapshot, not current status verification or medical advice."],
+    "run_state": "completed",
+    "published_date": "2026-07-02",
+    "model": "gemma4:latest",
+    "report": "data/experiment_010_nad_metabolic_report.md",
+    "results": "data/experiment_010_results.json",
+    "page": "experiment-10.html",
+    "reviewed_sources": {
+      "data/experiment_010_nad_metabolic_report.md": "6be4e2fbd1e98c782c79b85944893bd428976ee817f473158a0f7b9f3b4b6f86",
+      "data/experiment_010_results.json": "cbf12be3e24e9a2b3dec4fcc70ab2a041aa1e04bd8513fc3a56a1064cf7d9511"
+    }
+  },
+  {
+    "id": "EXP-011",
+    "number": 11,
+    "status": "published",
+    "title": "A footwear concept for chorea-related instability",
+    "question": "How does assumed outsole width change a simplified lateral support model?",
+    "method": "An inspectable 3D design hypothesis with a first-order margin calculation, uncalibrated trade-off sketch and source audit. Original report and drawings are preserved with explicit corrections.",
+    "summary": "The revised concept lab exposes geometry and assumptions for expert critique. The archived 83% is a width-based model ratio, not a measured benefit or a validated upper bound. No tested shoe or suitable personal dimensions have been established.",
+    "limitations": ["No prototype, gait-lab validation or human-subject study; not for wear.", "The report cites retracted PMID 24677581. Do not rely on its disease-severity claim or the report's equipment inference. Retraction notice: PMID 28078767.", "Model zero is not a fall threshold. Usable support, stepping, pressure and clearance are not measured; archived dimensions differ between drawings.", "Trade-off optima follow arbitrary coefficients, not patient data. Added distal mass is speculative.", "The cited seven-person HD gait study did not test footwear; base-width variability was nonsignificant (p = 0.064), despite its Discussion's wording.", "Named organizations are capability examples, not partners or endorsements."],
+    "run_state": "design",
+    "published_date": "2026-07-15",
+    "model": "AI-assisted design study; model not recorded",
+    "report": "data/experiment_011_chorea_footwear_report.md",
+    "results": null,
+    "page": "experiment-11.html",
+    "image": "media/experiment-11/lab/concept-poster.png",
+    "image_alt": "Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear.",
+    "reviewed_sources": {
+      "media/experiment-11/lab/concept-poster.png": "9c857c0fd533e16e344712ced9f4c35b14d92f332c268e5e79ddd489972c0f9a",
+      "data/experiment_011_chorea_footwear_report.md": "268165816f44a7ba051c801fedd28f628e30c7ea923065e68d1b8ddfee8431b2"
+    }
+  }
+]

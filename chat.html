@@ -20,7 +20,7 @@ tailwind.config = { theme: { extend: { colors: {
 </script>
 <style>
   .editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }
-  .chat-bubble { animation: fadeIn 0.3s ease-in; }
+  .chat-bubble { animation: fadeIn 0.3s ease-in; overflow-wrap: anywhere; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .typing-dots span { animation: blink 1.4s infinite both; }
   .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
@@ -228,13 +228,41 @@ document.addEventListener('hd:persona-changed', (e) => {
 });
 
 function renderSources(sources) {
-  if (!sources || !sources.length) return '';
-  const chips = sources.slice(0, 6).map((source) => {
-    const pmid = escapeHtml(String(source.pmid || ''));
-    const title = escapeHtml(source.title || `PubMed ${pmid}`);
-    return `<a href="https://pubmed.ncbi.nlm.nih.gov/${pmid}/" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-low text-primary text-xs font-medium border border-outline-variant/20 hover:bg-surface-high" title="${title}">PMID ${pmid}<span class="material-symbols-outlined text-[14px]">open_in_new</span></a>`;
+  if (!Array.isArray(sources) || !sources.length) return '';
+  const link = (url, label, external = false) => `<a href="${escapeHtml(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''} class="text-primary underline">${escapeHtml(label)}${external ? '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>' : ''}</a>`;
+  const chips = sources.slice(0, 8).map((source) => {
+    if (!source || typeof source !== 'object') return '';
+    let label, content;
+    if (source.source_kind === 'experiment') {
+      const id = source.experiment_id;
+      if (typeof id !== 'string' || !/^EXP-[0-9]{3,}(?:-[A-Z0-9]+)*$/.test(id)) return '';
+      label = id;
+      const links = [link('research.html?experiment=' + id, 'Study')];
+      for (const [field, name, pattern] of [
+        ['report', 'Report (.md)', /^data\/experiment_[A-Za-z0-9_-]+_report\.md$/],
+        ['results', 'Results (.json)', /^data\/experiment_[A-Za-z0-9_-]+_results\.json$/],
+        ['page', 'Write-up', /^experiment-[1-9][0-9]*\.html$/],
+      ]) {
+        if (typeof source[field] === 'string' && pattern.test(source[field])) links.push(link(source[field], name));
+      }
+      const states = {completed: 'Completed analysis', partial: 'Partial analysis', design: 'Design study'};
+      content = `<p>${escapeHtml(states[source.run_state] || 'Saved study')}. AI-generated, unvalidated.</p><div class="flex flex-wrap gap-3 mt-1">${links.join('')}</div>`;
+    } else {
+      const pmid = String(source.pmid || '');
+      if (!/^[0-9]{1,9}$/.test(pmid) || Number(pmid) === 0) return '';
+      label = 'PMID ' + pmid;
+      const pubmed = 'https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/';
+      const pmc = typeof source.source_url === 'string' && /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC[0-9]+\/$/.test(source.source_url);
+      const kinds = {full_text: 'Full-text passage', abstract: 'Abstract', experiment_finding: 'AI-generated experiment finding', unknown: 'Paper'};
+      const kind = kinds[source.source_kind] || 'Paper';
+      content = `<p>${escapeHtml(kind)}${source.section ? ' / ' + escapeHtml(String(source.section).slice(0, 160)) : ''}</p>`;
+      if (source.excerpt) content += `<p class="mt-1">${escapeHtml(String(source.excerpt).slice(0, 600))}</p>`;
+      content += `<div class="flex flex-wrap gap-3 mt-1">${link(pubmed, 'PubMed', true)}${pmc ? link(source.source_url, 'PMC full text', true) : ''}</div>`;
+    }
+    const title = escapeHtml(String(source.title || (source.pmid ? 'PubMed ' + source.pmid : label)).slice(0, 160));
+    return `<details class="min-w-0 text-xs py-1" style="overflow-wrap:anywhere"><summary class="cursor-pointer" title="${title}">${escapeHtml(label)}: ${title}</summary><div class="mt-1 text-on-surface-variant">${content}</div></details>`;
   }).join('');
-  return `<div class="mt-3 pt-3 border-t border-outline-variant/10"><div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 mb-2">Retrieved Sources</div><div class="flex flex-wrap gap-2">${chips}</div></div>`;
+  return chips ? `<div class="mt-3 pt-3 border-t border-outline-variant/10"><div class="text-xs font-medium mb-1">Retrieved Sources</div>${chips}</div>` : '';
 }
 
 function renderTools(tools) {
@@ -348,15 +376,19 @@ function removeTyping() {
 }
 
 function formatResponse(text) {
+  text = escapeHtml(text);
   text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  text = text.replace(/\[(\d{1,9})\]/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" class="text-primary underline">[$1]</a>');
+  text = text.replace(/\[(PMID\s+)?(\d{1,9})\]/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$2/" target="_blank" rel="noopener noreferrer" class="text-primary underline">[$1$2]</a>');
   text = text.replace(/\n\n/g, '</p><p class="mt-3">');
   text = text.replace(/\n/g, '<br>');
   return '<p>' + text + '</p>';
 }
 
-function escapeHtml(text) { const d = document.createElement('div'); d.textContent = text; return d.innerHTML; }
+function escapeHtml(text) {
+  return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
 // Image upload wiring
 const imageBtn = document.getElementById('image-btn');
@@ -398,6 +430,21 @@ function clearPendingImage() {
 
 imageClear.addEventListener('click', clearPendingImage);
 
+function boundedHistory(turns) {
+  // Match api/chat.py's six-message / 12,000-character context budget.
+  const recent = [];
+  let remaining = 12000;
+  for (const turn of turns.slice(-6).reverse()) {
+    const chars = Array.from(turn.content.trim()).slice(0, 8000);
+    if (chars.length > remaining) break;
+    if (!chars.length) continue;
+    recent.unshift({ role: turn.role, content: chars.join('') });
+    remaining -= chars.length;
+  }
+  while (recent.length && recent[0].role === 'assistant') recent.shift();
+  return recent;
+}
+
 async function sendMessage(message) {
   message = (message || '').trim();
   if (!message && !pendingImageB64) return;
@@ -413,7 +460,7 @@ async function sendMessage(message) {
   statusEl.textContent = pendingImageB64 ? 'Reading figure' : 'Calling tools';
   addTyping();
 
-  const payload = { message, history: history.slice(-6), persona: getPersona() };
+  const payload = { message, history: boundedHistory(history), persona: getPersona() };
   if (pendingImageB64) payload.image_b64 = pendingImageB64;
   const sentImage = pendingImageB64;
   clearPendingImage();
@@ -438,8 +485,10 @@ async function sendMessage(message) {
       model: data.model || '',
     });
     if (data.corpus_size) corpusCountEl.textContent = data.corpus_size;
-    history.push({ role: 'user', content: userTurn });
-    history.push({ role: 'assistant', content: data.response });
+    history = boundedHistory(history.concat([
+      { role: 'user', content: sentImage ? userTurn + '\n[Image not retained in conversation history.]' : userTurn },
+      { role: 'assistant', content: data.response },
+    ]));
   } catch (e) {
     removeTyping();
     addMessage('assistant', 'The chatbot is temporarily unavailable. You can browse the experiment reports or check back in a moment.');

@@ -25,6 +25,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+if __package__:
+    from .paper_analyzer import successful_analysis_pmids
+else:
+    from paper_analyzer import successful_analysis_pmids
+
 ROOT = Path(__file__).parent.parent.parent
 DATA_DIR = ROOT / "data"
 AGENTS_DIR = Path(__file__).parent
@@ -69,7 +74,7 @@ def check_new_papers():
     if analysis_log.exists():
         with open(analysis_log) as f:
             log = json.load(f)
-        analyzed = set(log.get("analyzed", {}).keys())
+        analyzed = successful_analysis_pmids(log)
 
     all_pmids = set(corpus.get("papers", {}).keys())
     return len(all_pmids - analyzed)
@@ -283,7 +288,7 @@ def main():
     analyzed_count = 0
     if analysis_log.exists():
         with open(analysis_log) as f:
-            analyzed_count = len(json.load(f).get("analyzed", {}))
+            analyzed_count = len(successful_analysis_pmids(json.load(f)))
 
     rankings_file = DATA_DIR / "target_rankings.json"
     targets_count = 0
