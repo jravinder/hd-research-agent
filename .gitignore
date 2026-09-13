@@ -5,6 +5,9 @@ runs/
 *.egg-info/
 dist/
 build/
+!media/experiment-11/lab/vendor/three/build/
+!media/experiment-11/lab/vendor/three/build/three.module.min.js
+!media/experiment-11/lab/vendor/three/build/three.core.min.js
 .venv/
 .vercel
 .vercel_python_packages/

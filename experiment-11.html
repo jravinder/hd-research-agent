@@ -1,253 +1,172 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Experiment #11: A Footwear Concept for Chorea Instability | HD Research Hub</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="An AI-assisted, literature-grounded design-concept study: footwear ideas for chorea-related gait instability in Huntington's disease. A hypothesis for experts, not a medical device."/>
-<link rel="canonical" href="https://hd-research-agent.vercel.app/experiment-11.html"/>
-<meta property="og:type" content="article"/>
-<meta property="og:site_name" content="HD Research Hub"/>
-<meta property="og:title" content="Experiment #11: A footwear concept for chorea instability"/>
-<meta property="og:description" content="Evidence-grounded design concept + parametric renders for chorea-related fall risk in HD. Builds on proven stability-shoe features. A concept for experts, not a device."/>
-<meta property="og:url" content="https://hd-research-agent.vercel.app/experiment-11.html"/>
-<meta property="og:image" content="https://hd-research-agent.vercel.app/media/experiment-11/fig1_side_profile.png"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://hd-research-agent.vercel.app/media/experiment-11/fig1_side_profile.png"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="shared.css" rel="stylesheet"/>
-<style>.editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }</style>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chorea Footwear Concept Lab | Experiment 11 | HD Research Hub</title>
+  <meta name="description" content="An unbuilt footwear concept for expert critique. Inspect the design, explore a simplified geometry model, and trace the evidence. Not validated or for wear.">
+  <link rel="canonical" href="https://hdresearch.xyz/experiment-11.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HD Research Hub">
+  <meta property="og:title" content="Chorea Footwear Concept Lab">
+  <meta property="og:description" content="An inspectable design hypothesis, not a tested shoe. Geometry, assumptions, sources and open questions.">
+  <meta property="og:url" content="https://hdresearch.xyz/experiment-11.html">
+  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster.png">
+  <meta property="og:image:alt" content="Illustrative, unbuilt footwear concept. Not validated or for wear.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="shared.css" rel="stylesheet">
+  <link href="media/experiment-11/lab/lab.css" rel="stylesheet">
+  <link rel="modulepreload" href="media/experiment-11/lab/model.mjs">
+  <link rel="modulepreload" href="media/experiment-11/lab/scene.mjs">
+  <link rel="modulepreload" href="media/experiment-11/lab/vendor/three/build/three.module.min.js">
+  <link rel="modulepreload" href="media/experiment-11/lab/vendor/three/build/three.core.min.js">
+  <link rel="modulepreload" href="media/experiment-11/lab/vendor/three/examples/jsm/controls/OrbitControls.js">
 </head>
-<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
-
-<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
-  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
-    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-700" aria-hidden="true">arrow_back</span> HD Research Hub
-    </a>
-    <div class="flex items-center gap-3">
-      <div id="google_translate_element"></div>
-      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm" aria-hidden="true">chat</span> Ask HD Research</a>
+<body class="shoe-lab">
+  <header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
+  <main id="main-content">
+    <div class="lab-intro lab-width">
+      <div class="lab-meta"><a href="research.html?experiment=EXP-011">EXP-011</a><span>Design study</span><time datetime="2026-07-15">July 15, 2026</time></div>
+      <h1>Chorea footwear concept</h1>
+      <p class="lab-question">What might a wider base change, and what would it leave unanswered?</p>
+      <p class="concept-notice"><span class="status-dot" aria-hidden="true"></span><strong>Unbuilt. Not validated. Not for wear.</strong> An AI-assisted design hypothesis for expert critique.</p>
     </div>
-  </div>
-</header>
 
-<main class="max-w-5xl mx-auto px-6 pb-20">
-
-  <section class="py-12 md:py-20">
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">A Footwear Concept for Chorea-Related Instability</h1>
-    <p class="text-lg text-stone-500">Experiment #11 (design study) | July 15, 2026</p>
-  </section>
-
-  <!-- Prominent up-front disclaimer -->
-  <section class="mb-12">
-    <div class="bg-white rounded-2xl editorial-shadow border-2 border-rose-200 p-6">
-      <div class="flex items-start gap-3">
-        <span class="material-symbols-outlined text-rose-500 mt-0.5" aria-hidden="true">warning</span>
-        <div>
-          <h2 class="font-bold text-rose-700 mb-1">Read this first: a concept, not a device</h2>
-          <p class="text-stone-700 text-sm leading-relaxed">This is a computational <strong>design hypothesis</strong> — an evidence-grounded concept and parametric drawings for experts to critique. It is <strong>not a medical device, not validated, and not to be worn.</strong> Footwear for a fall-prone neurological population is safety-sensitive: a wrong sole or heel geometry can <em>increase</em> fall risk. Nothing here should change anyone's footwear. We are data scientists, not clinicians.</p>
+    <section class="concept-stage" aria-label="Footwear concept">
+      <div id="shoe-viewer" data-viewer-state="loading" role="img" aria-label="Illustrative shoe concept with a flared base, low midsole, heel support and midfoot strap. Component descriptions follow.">
+        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster.png" alt="Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear."><figcaption id="viewer-status" role="status">Unbuilt concept illustration. Not validated or for wear.</figcaption></figure>
+      </div>
+      <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">174</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
+      <div class="stage-caption lab-width"><span>CONCEPT / 011</span><span>Illustrative geometry, not a manufacturing specification</span></div>
+      <div class="viewer-toolbar lab-width" id="viewer-tools" hidden>
+        <div class="view-modes" role="group" aria-label="Camera view">
+          <button type="button" data-view="perspective" aria-pressed="true">3D</button>
+          <button type="button" data-view="side" aria-pressed="false">Side</button>
+          <button type="button" data-view="top" aria-pressed="false">Top</button>
+          <button type="button" data-view="exploded" aria-pressed="false">Exploded</button>
+        </div>
+        <div class="viewer-options">
+          <label><input type="checkbox" id="compare-bases"> Compare bases</label>
+          <label title="Rotate the concept"><input type="checkbox" id="spin-shoe"> Rotate</label>
+          <button type="button" id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out"><span class="material-symbols-outlined" aria-hidden="true">zoom_out</span></button>
+          <button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in"><span class="material-symbols-outlined" aria-hidden="true">zoom_in</span></button>
+          <button type="button" id="reset-view" class="icon-button" aria-label="Reset view" title="Reset view"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span></button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- The question -->
-  <section class="bg-[#f8f4e4] py-12 px-8 rounded-2xl mb-16 text-center">
-    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-6">The Question</span>
-    <p class="text-xl md:text-2xl font-medium text-stone-800 leading-relaxed max-w-3xl mx-auto">Could footwear be shaped for the <span title="Brief, unpredictable, involuntary movements, the hallmark of Huntington's disease" style="border-bottom:1px dotted #a3a3a3;cursor:help;">chorea</span>-specific balance problem, rather than the general elderly-balance problem that existing stability shoes already solve?</p>
-  </section>
-
-  <!-- The problem -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Why this matters</h2>
-    <div class="bg-white rounded-xl editorial-shadow p-6 space-y-3 text-stone-700 leading-relaxed">
-      <p>Falls dominate quality of life in Huntington's disease, and being fall-prone is one of the strongest predictors of nursing-home placement [PMID 30482318]. Around 60% of people with HD are recurrent fallers [PMID 19091714].</p>
-      <p>The balance problem is specific: <strong>chorea</strong> (brief, unpredictable involuntary movements) plus increased gait variability and excessive trunk sway, and impaired <strong>reactive balance</strong> — recovering from an unexpected perturbation, not just planned movement [PMID 30482318]. Tellingly, fall history did <em>not</em> track with disease severity [PMID 24677581], which suggests modifiable factors, possibly including equipment, matter.</p>
-      <p>Quantitative gait analysis adds a key clue: people with HD <strong>spontaneously widen their stance</strong> (increased base of support), with shorter, more variable steps [PMID 28851209]. The body is <em>already</em> compensating by widening the base, so a shoe that safely extends the effective base works <em>with</em> that strategy, not against it. It also warns of a limit: the wider the base, the more it can catch during a variable swing.</p>
-    </div>
-  </section>
-
-  <!-- Prior art -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">What already exists, and the gap</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="bg-white rounded-xl editorial-shadow p-6">
-        <h3 class="font-bold text-stone-900 mb-2">Proven, but general</h3>
-        <p class="text-stone-600 text-sm leading-relaxed">Established stability footwear works and is evidence-backed: New Balance 928v3 (rear-foot control, wide base), Brooks Addiction Walker 2 (rollbar, slip-resistant), Orthofeet, and structured orthoses (a 2023 RCT cut lateral sway ~18% in over-65s). Proven features: slip-resistant tread, firm heel counter, wide base, easy closures.</p>
+    <section class="component-section lab-width" aria-labelledby="component-heading">
+      <div class="section-heading"><h2 id="component-heading">A design with open questions</h2><span class="section-index">01 / COMPONENTS</span></div>
+      <div class="component-tabs" role="group" aria-label="Concept component" id="part-controls" hidden>
+        <button type="button" data-part="base" aria-pressed="true"><span class="part-number">01</span> Flared base</button>
+        <button type="button" data-part="upper" aria-pressed="false"><span class="part-number">02</span> Upper</button>
+        <button type="button" data-part="heel" aria-pressed="false"><span class="part-number">03</span> Heel support</button>
+        <button type="button" data-part="strap" aria-pressed="false"><span class="part-number">04</span> Midfoot strap</button>
+        <button type="button" data-part="outsole" aria-pressed="false"><span class="part-number">05</span> Outsole</button>
       </div>
-      <div class="bg-white rounded-xl editorial-shadow p-6">
-        <h3 class="font-bold text-stone-900 mb-2">The gap</h3>
-        <p class="text-stone-600 text-sm leading-relaxed">Footwear-intervention research exists for <strong>Parkinson's, not Huntington's</strong>. No product targets the chorea-specific challenge: sudden, unpredictable perturbations and a high reactive-balance demand. So this concept <strong>builds on the proven feature set</strong> and only differentiates where off-the-shelf shoes don't help.</p>
+      <div class="component-detail" aria-live="polite" aria-atomic="true">
+        <div><p class="evidence-tag" id="part-status">Geometry hypothesis</p><h3 id="part-title">Flared base</h3><p id="part-description">Extending the base changes the boundary in a simplified balance model. It does not establish better balance in a real shoe.</p></div>
+        <div><h4>What remains unknown</h4><p id="part-unknown">Usable support depends on contact, loading and movement. Clearance, edge catching and turning are not modeled.</p><a id="part-source" href="#model">Inspect the model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div>
       </div>
-    </div>
-  </section>
+      <noscript><p>Other untested design choices include the upper, heel support, midfoot strap and outsole. The original drawings below contain the component annotations.</p></noscript>
+    </section>
 
-  <!-- Quantitative model: the compelling core -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">A quantitative, testable claim</h2>
-    <div class="bg-white rounded-xl editorial-shadow p-6 mb-6 space-y-3 text-stone-700 leading-relaxed">
-      <p>Instead of asserting "a wider base helps," we compute it with the standard biomechanical definition of dynamic stability, Hof's <em>extrapolated center of mass</em> and margin of stability [PMID 15519333; PMID 38484652]. A fall begins when the extrapolated center of mass crosses the edge of the base of support. We compute only the <strong>marginal</strong> contribution of the outsole flare.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center py-2">
-        <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500">15</div><div class="text-xs text-stone-600 mt-1">cm/s recoverable<br/>standard base</div></div>
-        <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700">27</div><div class="text-xs text-stone-600 mt-1">cm/s recoverable<br/>flared base</div></div>
-        <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700">+83%</div><div class="text-xs text-stone-600 mt-1">larger recoverable<br/>perturbation (upper bound)</div></div>
-      </div>
-      <p class="text-sm text-stone-500">The flare lets the wearer absorb a larger sudden sideways movement before the fall threshold, equivalent to ~39 mm more center-of-mass offset per side. Treat 83% as an <strong>illustrative upper bound</strong>, not a clinical effect: the model ignores stepping and ankle strategy, and a chorea perturbation is impulsive and multi-directional. Its value is making the claim <em>falsifiable</em>.</p>
-    </div>
-    <figure class="bg-white rounded-xl editorial-shadow p-4">
-      <img src="media/experiment-11/fig4_margin_of_stability.png" alt="Line graph of margin of stability versus lateral center-of-mass velocity for a standard 95mm base and a flared 174mm base. Both decline with velocity and cross the zero fall-threshold; the standard base crosses at about 15 cm/s and the flared base at about 27 cm/s." class="w-full rounded-lg"/>
-      <figcaption class="text-sm text-stone-500 mt-3">The flared base crosses the fall threshold at a higher perturbation velocity (~27 vs ~15 cm/s). A first-order model of the flare's contribution, not a clinical prediction.</figcaption>
-    </figure>
-
-    <div class="mt-6 bg-[#f8f4e4] rounded-xl p-6">
-      <h3 class="font-bold text-stone-900 mb-2">Falsifiable prediction</h3>
-      <p class="text-stone-700 text-sm leading-relaxed">On a lateral perturbation platform, a within-subject test of this concept against a proven standard stability shoe (e.g., New Balance 928v3) as control should show a higher maximum recoverable perturbation velocity and/or a lower step-out rate at a fixed perturbation in people with HD. <strong>If it doesn't, the flare hypothesis is wrong and should be dropped</strong> — which is the point of stating it numerically. The trip-risk trade-off (a wider base can catch during swing) must be measured in the same protocol, since it could cancel any gain.</p>
-    </div>
-  </section>
-
-  <!-- Both sides: the optimum -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Both sides: the flare has an optimum</h2>
-    <div class="bg-white rounded-xl editorial-shadow p-6 mb-6 space-y-3 text-stone-700 leading-relaxed">
-      <p>A stability gain is only half the story. A wider outsole encroaches on the swing path and can <strong>catch and cause a trip</strong> — and because HD gait has increased step-width variability [PMID 28851209], a catch happens at a smaller flare than in steady gait. Modeling both effects (benefit roughly linear in flare, trip cost super-linear) gives a net benefit with an <strong>interior optimum</strong>.</p>
-      <p class="text-stone-800 font-medium">The study's most useful prediction: the optimal flare is <strong>patient-specific and shrinks as gait variability rises</strong>. That reframes the design from "wider is better" (wrong) to "there is a personal sweet spot, tunable to a patient's measured gait variability."</p>
-    </div>
-    <figure class="bg-white rounded-xl editorial-shadow p-4">
-      <img src="media/experiment-11/fig5_flare_tradeoff.png" alt="Graph of normalized net benefit versus outsole flare per side. Stability benefit rises roughly linearly; trip cost rises super-linearly, so net benefit peaks at an interior optimum around 31mm for typical variability and shifts smaller to around 17mm for high HD gait variability." class="w-full rounded-lg"/>
-      <figcaption class="text-sm text-stone-500 mt-3">Net benefit peaks at an optimum flare that moves smaller as gait variability rises. Conceptual trade-off in normalized units (not fitted to data); its role is to make the trade-off explicit and warn against over-widening.</figcaption>
-    </figure>
-  </section>
-
-  <!-- Grounded moonshot: collaboration path -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">A grounded moonshot: who could actually build it</h2>
-    <div class="bg-white rounded-xl editorial-shadow p-6 mb-6 space-y-3 text-stone-700 leading-relaxed">
-      <p>The ambition is a <strong>patient-tunable stability shoe</strong>: each person's measured gait variability sets the outsole flare (the optimum above), realized as a 3D-printed zoned midsole. That sounds like a moonshot, but it is <em>grounded</em> — every capability already exists commercially or institutionally. Nobody has connected them for HD.</p>
-    </div>
-    <figure class="bg-white rounded-xl editorial-shadow p-4 mb-6">
-      <img src="media/experiment-11/fig6_collab_pipeline.png" alt="Three-stage collaboration pipeline. Measure: Enroll-HD wearable gait studies in HD funded by CHDI, HSG clinical CRO. Tune and print: Adidas 4D/Carbon zoned midsoles, New Balance with 3D Systems, Materialise Phits scan-to-print. Validate: movement-disorder gait lab plus Enroll-HD HD cohort with a pre-registered protocol." class="w-full rounded-lg"/>
-      <figcaption class="text-sm text-stone-500 mt-3">Illustrative capability map, not an endorsement or partnership. Named organizations are examples of existing capability; nothing here is licensed to make a claim until the validation step runs.</figcaption>
-    </figure>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-white rounded-xl editorial-shadow p-5">
-        <h3 class="font-bold text-amber-800 mb-1">1. Measure</h3>
-        <p class="text-sm text-stone-600">Enroll-HD already runs wearable-sensor gait studies in HD at scale (~25k participants), funded by CHDI; Huntington Study Group provides clinical-CRO services.</p>
-      </div>
-      <div class="bg-white rounded-xl editorial-shadow p-5">
-        <h3 class="font-bold text-amber-800 mb-1">2. Tune + print</h3>
-        <p class="text-sm text-stone-600">Adidas 4D / Carbon already prints zoned "stability/shock" midsoles; New Balance + 3D Systems (TripleCell); Materialise Phits makes orthotics from foot scans + dynamic gait data.</p>
-      </div>
-      <div class="bg-white rounded-xl editorial-shadow p-5">
-        <h3 class="font-bold text-amber-800 mb-1">3. Validate</h3>
-        <p class="text-sm text-stone-600">A movement-disorder gait lab + the Enroll-HD cohort run a pre-registered, falsifiable perturbation-platform trial vs a control shoe, with trip-risk and fall outcomes and IRB approval.</p>
-      </div>
-    </div>
-    <p class="text-sm text-stone-500 mt-4"><strong>Why it's a grounded moonshot, not sci-fi:</strong> parametric 3D-printed zoned midsoles are already in production footwear, scan-to-print gait-data orthotics already ship, and the HD field already measures gait variability with wearables at scale. The bet is assembling existing pieces around one falsifiable prediction, not inventing new technology.</p>
-  </section>
-
-  <!-- Concept renders -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">The concept (parametric renders)</h2>
-    <div class="space-y-6">
-      <figure class="bg-white rounded-xl editorial-shadow p-4">
-        <img src="media/experiment-11/fig1_side_profile.png" alt="Concept side profile of a chorea-stability shoe with labeled features: high semi-rigid heel collar, secure midfoot strap, firm thin low midsole, flared beveled base, rockered outsole, and a speculative removable distal mass pocket." class="w-full rounded-lg"/>
-        <figcaption class="text-sm text-stone-500 mt-3">Feature callouts. Items build on proven stability-shoe design; only the flared base and the removable distal mass are chorea-specific bets, and the distal mass is flagged as unproven.</figcaption>
-      </figure>
-      <figure class="bg-white rounded-xl editorial-shadow p-4">
-        <img src="media/experiment-11/fig2_recovery_base.png" alt="Top-down comparison of a standard stability shoe base versus a wider flared base, showing a larger support area for recovering from a sudden movement, with a note that widening also raises trip risk." class="w-full rounded-lg"/>
-        <figcaption class="text-sm text-stone-500 mt-3">A larger base of support gives more room to recover from a sudden involuntary movement. The trade-off, called out on the figure: too wide a base can itself cause trips. That is an empirical question for a lab.</figcaption>
-      </figure>
-      <figure class="bg-white rounded-xl editorial-shadow p-4">
-        <img src="media/experiment-11/fig3_sole_section.png" alt="Sole cross-section comparison: a typical thick soft cushioned sole versus a firm, thin, low sole with a textured insole and flared edge." class="w-full rounded-lg"/>
-        <figcaption class="text-sm text-stone-500 mt-3">A firmer, thinner, lower sole lowers the centre of mass and preserves foot sensation, which the footwear-balance evidence associates with better balance [PMID 38838650].</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Design principles table -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Design principles, each tied to evidence</h2>
-    <div class="bg-white rounded-xl editorial-shadow overflow-x-auto">
-      <table class="w-full text-sm min-w-[640px]">
-        <thead class="bg-amber-50 text-amber-800">
-          <tr><th class="text-left p-4 font-bold">Feature</th><th class="text-left p-4 font-bold">Why (grounded)</th><th class="text-left p-4 font-bold">Confidence</th></tr>
-        </thead>
-        <tbody class="divide-y divide-stone-100 text-stone-700">
-          <tr><td class="p-4 font-semibold">Widened, beveled base</td><td class="p-4">Larger support polygon → more room for reactive recovery [PMID 30482318]</td><td class="p-4">Medium (trip-risk trade-off)</td></tr>
-          <tr><td class="p-4 font-semibold">Firm, thin, low midsole</td><td class="p-4">Lower centre of mass + plantar proprioception [PMID 38838650]</td><td class="p-4">Medium-high</td></tr>
-          <tr><td class="p-4 font-semibold">High semi-rigid collar</td><td class="p-4">Resists involuntary ankle inversion during chorea</td><td class="p-4">Medium</td></tr>
-          <tr><td class="p-4 font-semibold">Secure midfoot strap</td><td class="p-4">Keeps the foot located during involuntary movement</td><td class="p-4">Medium</td></tr>
-          <tr><td class="p-4 font-semibold">Rockered + rear rollbar</td><td class="p-4">Guides a variable, bradykinetic stride (extends proven tech)</td><td class="p-4">Medium</td></tr>
-          <tr><td class="p-4 font-semibold">Slip-resistant tread</td><td class="p-4">Established fall-prevention feature [PMID 38838650]</td><td class="p-4">High (already standard)</td></tr>
-          <tr class="bg-rose-50/40"><td class="p-4 font-semibold">Distal mass pocket <span class="text-rose-600">(optional)</span></td><td class="p-4">Limb loading <em>may</em> damp movement amplitude in some disorders</td><td class="p-4 text-rose-700 font-semibold">Low — speculative, unproven</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Limitations / ceiling -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Honest limits, and what real validation needs</h2>
-    <div class="bg-white rounded-xl editorial-shadow p-6 space-y-3 text-stone-700 leading-relaxed text-sm">
-      <p><strong>No validation.</strong> No gait lab, force plates, human subjects, or IRB. This is a drawing with a rationale, not a tested shoe. Confident-looking design language means nothing about real efficacy.</p>
-      <p><strong>Real trade-offs the drawings can't resolve.</strong> A wider base improves recovery area but can catch and cause trips. A firmer sole aids sensation but reduces shock comfort. Added distal mass could <em>worsen</em>, not damp, involuntary movement. These are empirical questions.</p>
-      <p><strong>What real validation would require:</strong> a biomechanics collaborator, instrumented gait-lab trials (force plates, motion capture), a reactive-balance/perturbation protocol, a within-subject comparison against a proven stability shoe as control, trip-risk and fall-risk outcomes, and IRB approval with people who have HD. Only then could any claim be made.</p>
-    </div>
-  </section>
-
-  <!-- Reproduce -->
-  <section class="mb-16 bg-[#f8f4e4] rounded-2xl p-8">
-    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-4">Reproduce it</span>
-    <p class="text-stone-700 leading-relaxed">The renders are parametric. Edit the <code class="bg-white px-1 rounded">PARAMS</code> dictionary in <code class="bg-white px-1 rounded">src/design/chorea_shoe_render.py</code> and re-run to change any dimension. The full write-up with citations is in <a href="https://github.com/jravinder/hd-research-agent/blob/main/data/experiment_011_chorea_footwear_report.md" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">experiment_011_chorea_footwear_report.md</a>.</p>
-  </section>
-
-  <!-- Get involved / call for collaborators -->
-  <section class="mb-16">
-    <div class="bg-amber-700 text-white rounded-2xl p-8">
-      <span class="inline-block px-4 py-1 rounded-full bg-white/15 text-white text-xs font-bold tracking-widest uppercase mb-4">Interested? Reach out</span>
-      <h2 class="text-2xl md:text-3xl font-extrabold mb-3">Help turn a grounded hypothesis into a real test</h2>
-      <p class="text-amber-100 leading-relaxed mb-6 max-w-3xl">This is an open concept, not a company. The point is to hand a <strong>falsifiable prediction</strong> (the margin-of-stability model and the patient-specific flare optimum) to people who can actually test or build it. Everything is grounded in published research and in capabilities that already exist. If any of the below is your world, we would love to hear from you.</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="font-bold mb-1">Biomechanics / gait labs</div>
-          <p class="text-sm text-amber-100">Run the perturbation-platform test vs a control shoe and try to break the +83% claim. Grounded in Hof's margin of stability [PMID 15519333] and HD gait data [PMID 28851209, 30482318].</p>
+    <section class="model-section" id="model" aria-labelledby="model-heading">
+      <div class="lab-width">
+        <div class="section-heading"><h2 id="model-heading">The geometry, not a clinical prediction</h2><span class="section-index">02 / MODEL</span></div>
+        <p class="section-lead">A wider assumed support boundary increases the calculated margin. That is the result of this model, not evidence that this shoe prevents falls.</p>
+        <div class="model-layout">
+          <form class="model-controls" id="model-controls" hidden>
+            <label for="flare-mm">Added width per side <output id="flare-value" for="flare-mm">39.5 mm</output></label>
+            <input id="flare-mm" type="range" min="0" max="60" step="0.5" value="39.5">
+            <div class="range-ends"><span>0 mm</span><span>60 mm</span></div>
+            <label for="height-m">Assumed pendulum length <output id="height-value" for="height-m">1.00 m</output></label>
+            <input id="height-m" type="range" min="0.7" max="1.3" step="0.01" value="1">
+            <div class="range-ends"><span>0.70 m</span><span>1.30 m</span></div>
+            <label for="velocity-cms">Lateral model velocity <output id="velocity-value" for="velocity-cms">20 cm/s</output></label>
+            <input id="velocity-cms" type="range" min="0" max="40" step="0.5" value="20">
+            <div class="range-ends"><span>0 cm/s</span><span>40 cm/s</span></div>
+            <button type="button" id="model-reset"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> Reset assumptions</button>
+          </form>
+          <div class="model-results">
+            <div class="model-readouts">
+              <div><span class="line-key standard"></span><h3>Reference base</h3><p class="dimension">95 <span>mm wide</span></p><p>Model margin <output id="standard-margin">-16.4 mm</output></p></div>
+              <div><span class="line-key concept"></span><h3>Concept base</h3><p class="dimension"><output id="concept-width">174</output> <span>mm wide</span></p><p>Model margin <output id="concept-margin">+23.1 mm</output></p></div>
+            </div>
+            <figure class="model-figure" id="plot-figure" hidden>
+              <canvas id="model-plot" role="img" aria-label="Calculated margin versus lateral velocity. Both lines decline; the wider assumed base has a larger margin. Values at the selected velocity appear above."></canvas>
+              <figcaption>Zero is a model boundary, <strong>not a fall threshold</strong>. Negative values do not predict a fall; positive values do not establish safety.</figcaption>
+            </figure>
+            <p class="boundary-note">At centered position, zero-crossings: <strong id="standard-boundary">14.9 cm/s</strong> reference, <strong id="concept-boundary">27.2 cm/s</strong> concept.</p>
+          </div>
         </div>
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="font-bold mb-1">Footwear R&D / 3D-print</div>
-          <p class="text-sm text-amber-100">The zoned parametric midsole is buildable today (Adidas 4D/Carbon, New Balance/3D Systems, Materialise Phits do this). The parametric source is open, ready to fork.</p>
-        </div>
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="font-bold mb-1">HD researchers / clinicians</div>
-          <p class="text-sm text-amber-100">Falls are a top driver of HD nursing-home placement [PMID 30482318]. If a gait-tuned shoe is worth a pilot, the Enroll-HD / CHDI infrastructure already measures HD gait at scale.</p>
-        </div>
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="font-bold mb-1">People with lived experience</div>
-          <p class="text-sm text-amber-100">Tell us what actually helps or hinders balance day to day. Your input should shape any real design. For care, always start with your clinician and HDSA.</p>
-        </div>
+        <details class="method-details">
+          <summary>Equations, assumptions and the archived 83% figure</summary>
+          <div class="method-body">
+            <p><code>omega = sqrt(g / h)</code><br><code>XCoM = x + v / omega</code><br><code>margin = base_width / 2 - XCoM</code></p>
+            <p>Here <code>g = 9.81 m/s²</code>, <code>x = 0</code>, and the base is a centered, rigid support interval. The effective pendulum length <code>h</code> is an assumed center-of-mass height. Velocity is converted from cm/s to m/s before calculation. Neither input is a personal fitting parameter.</p>
+            <p>This first-order illustration borrows the extrapolated center-of-mass framework from <a href="https://pubmed.ncbi.nlm.nih.gov/15519333/" target="_blank" rel="noopener noreferrer">Hof et al. (2005) <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>. It excludes stepping, ankle responses, changing contact, foot placement, material deformation and multidirectional movement. Full outsole width is only an assumed proxy for usable support.</p>
+            <p>The original numeric figure compares 95 mm with 174 mm, a width ratio of about 1.83. Its "83%" is not a measured effect or a demonstrated upper bound on benefit. The side drawing separately uses a 22 mm lengthwise extension; the sole cross-section uses 120/160 mm widths. The lab defaults to <strong>39.5 mm per side</strong> so 95 + 2 × 39.5 = 174 mm, matching the numeric model. These inconsistent archival dimensions are not a coherent shoe specification.</p>
+          </div>
+        </details>
+        <details class="method-details">
+          <summary>The uncalibrated trade-off model</summary>
+          <div class="method-body tradeoff-body">
+            <div><p>The archive assumes a linear geometry benefit and a quadratic penalty. Neither coefficient was fitted to gait data. This is a sensitivity sketch, not an estimate of trip risk or an optimal personal flare.</p><p><code>benefit = 0.10 × flare</code><br><code>cost = 0.0016 × weight × flare²</code></p></div>
+            <div id="tradeoff-controls" hidden><label for="penalty-weight">Assumed penalty weight <output id="penalty-value">1.0</output></label><input id="penalty-weight" type="range" min="0.5" max="3" step="0.1" value="1"><p>At the selected flare: <output id="tradeoff-net">1.45</output> arbitrary units.</p><p class="small-note">Changing the invented penalty changes the answer. No setting is a recommendation.</p></div>
+          </div>
+        </details>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="https://github.com/jravinder/hd-research-agent/discussions" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-amber-800 font-semibold px-5 py-2.5 rounded-lg hover:bg-amber-50 transition-colors">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">forum</span> Start a discussion on GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/jravinder" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-amber-500 transition-colors">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">person</span> Connect on LinkedIn
-        </a>
-        <a href="media/experiment-11/collaboration-brief-chorea-footwear.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-white/20 transition-colors">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">description</span> Download the 1-page brief (PDF)
-        </a>
+    </section>
+
+    <section class="evidence-section lab-width" id="evidence" aria-labelledby="evidence-heading">
+      <div class="section-heading"><h2 id="evidence-heading">Evidence has a boundary, too</h2><span class="section-index">03 / SOURCES</span></div>
+      <div class="evidence-row"><span class="evidence-tag">Published framework</span><div><h3>Dynamic stability model</h3><p>The extrapolated center of mass combines position and velocity. We use a simplified one-dimensional illustration, not a validated HD footwear model.</p></div><a href="https://pubmed.ncbi.nlm.nih.gov/15519333/" target="_blank" rel="noopener noreferrer">Hof et al., 2005 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+      <div class="evidence-row"><span class="evidence-tag">HD gait research</span><div><h3>Movement deserves its own design questions</h3><p>A study of seven people with HD and seven controls found a wider base and greater step/stride-length variability. Base-width variability was not statistically significant (p = 0.064), despite stronger wording in its Discussion. The study did not test footwear.</p></div><a href="https://www.e-jmd.org/journal/view.php?doi=10.14802/jmd.17041" target="_blank" rel="noopener noreferrer">Pyo et al., 2017 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+      <div class="evidence-row"><span class="evidence-tag assumption">Design assumption</span><div><h3>Five components, no device-level evidence</h3><p>The heel support, strap, upper, sole and flare have not been tested together. The model does not evaluate their fit, comfort, friction or clinical effect.</p></div><a href="#artifacts">Rationale and corrections <span class="material-symbols-outlined" aria-hidden="true">description</span></a></div>
+      <div class="evidence-row"><span class="evidence-tag speculative">Not established</span><div><h3>No fitted optimum. No added-mass claim.</h3><p>The archive's "patient-specific optimum" follows from invented coefficients. Its optional mass pocket is speculative and is intentionally absent from the interactive 3D model.</p></div><a href="#artifacts">Archive caveats <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div>
+    </section>
+
+    <section class="validation-section" aria-labelledby="validation-heading">
+      <div class="lab-width">
+        <div class="section-heading"><h2 id="validation-heading">What would earn the next claim?</h2><span class="section-index">04 / OPEN WORK</span></div>
+        <p class="section-lead">Better questions are useful progress. All of the following remain open; no prototype, gait-lab validation or human-subject study has been completed.</p>
+        <ol class="validation-list">
+          <li><span class="step-number">01</span><div><h3>Expert and lived-experience critique</h3><p>Establish whether the design question is useful, and identify needs the model misses.</p></div><span class="open-state">Not done</span></li>
+          <li><span class="step-number">02</span><div><h3>Engineering and contact assumptions</h3><p>Resolve the inconsistent geometry. Assess materials, loading, usable support and clearance before considering a wearable prototype.</p></div><span class="open-state">Not done</span></li>
+          <li><span class="step-number">03</span><div><h3>Independent safety and study design</h3><p>Any human research would require qualified clinical leadership, appropriate oversight and a protocol evaluating trade-offs, not just a favorable model output.</p></div><span class="open-state">Not done</span></li>
+        </ol>
+        <div class="research-actions"><a href="chat.html?experiment=EXP-011">Discuss the saved research <span class="material-symbols-outlined" aria-hidden="true">chat</span></a><a href="https://github.com/jravinder/hd-research-agent/issues/281" target="_blank" rel="noopener noreferrer">Review this work <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
       </div>
-      <p class="text-xs text-amber-200/90 mt-5">To be clear: this is a research collaboration invitation, not a product, a partnership, or a solicitation to buy or wear anything. The concept is unbuilt and untested.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="border-t border-stone-200 pt-8">
-    <p class="text-sm text-stone-400 leading-relaxed">AI-assisted design study for education and expert critique. <strong>Not a medical device, not validated, not for wear.</strong> Do not change anyone's footwear based on this. Data: PubMed. Renders: matplotlib, parametric. We are data scientists, not doctors. For HD care, contact HDSA (<a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="text-amber-600 underline">hdsa.org</a>) or your clinician.</p>
-  </section>
-
-</main>
-
-<script src="shared.js"></script>
-</body></html>
+    <section class="artifact-section lab-width" id="artifacts" aria-labelledby="artifacts-heading">
+      <div class="section-heading"><h2 id="artifacts-heading">The original record</h2><span class="section-index">05 / REPRODUCIBILITY</span></div>
+      <p class="archive-notice">Preserved as written, not endorsed as current conclusions. The archived report, plots and PDF contain stronger language about recovery, "optima" and possible collaborators than the evidence supports. No partnerships are established for this concept. Read them alongside the corrections above.</p>
+      <p class="archive-correction"><strong>Retracted source:</strong> the report cites PMID 24677581. That study was retracted and is not used as supporting evidence here. Its disease-severity claim, and the report's inference about equipment, should not be relied on. <a href="https://pubmed.ncbi.nlm.nih.gov/28078767/" target="_blank" rel="noopener noreferrer">Retraction notice <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></p>
+      <div class="artifact-links">
+        <a href="data/experiment_011_chorea_footwear_report.md"><span class="material-symbols-outlined" aria-hidden="true">description</span><span><strong>Original report</strong><small>experiment_011_chorea_footwear_report.md</small></span></a>
+        <a href="https://github.com/jravinder/hd-research-agent/blob/main/src/design/chorea_shoe_render.py" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" aria-hidden="true">code</span><span><strong>Reproduce the figures</strong><small>Python source <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></small></span></a>
+        <a href="media/experiment-11/collaboration-brief-chorea-footwear.pdf" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span><span><strong>Archived concept brief</strong><small>PDF, unvalidated proposal <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></small></span></a>
+      </div>
+      <details class="method-details"><summary>Original concept drawings</summary><div class="archive-gallery">
+        <figure><a href="media/experiment-11/fig1_side_profile.png"><img loading="lazy" src="media/experiment-11/fig1_side_profile.png" alt="Archived side drawing with assumed dimensions and speculative component labels."></a><figcaption>Side profile. Dimensions differ from the numeric model.</figcaption></figure>
+        <figure><a href="media/experiment-11/fig2_recovery_base.png"><img loading="lazy" src="media/experiment-11/fig2_recovery_base.png" alt="Archived top view comparing assumed base widths."></a><figcaption>Base comparison. Geometric area is not demonstrated recovery capacity.</figcaption></figure>
+        <figure><a href="media/experiment-11/fig3_sole_section.png"><img loading="lazy" src="media/experiment-11/fig3_sole_section.png" alt="Archived sole cross-section showing conceptual layers."></a><figcaption>Sole cross-section. No material or contact testing.</figcaption></figure>
+      </div></details>
+      <details class="method-details"><summary>Original model plots and capability map</summary><div class="archive-gallery">
+        <figure><a href="media/experiment-11/fig4_margin_of_stability.png"><img loading="lazy" src="media/experiment-11/fig4_margin_of_stability.png" alt="Archived margin plot. Its fall-threshold terminology is not supported by this model."></a><figcaption>The zero line is a model boundary, not a fall threshold.</figcaption></figure>
+        <figure><a href="media/experiment-11/fig5_flare_tradeoff.png"><img loading="lazy" src="media/experiment-11/fig5_flare_tradeoff.png" alt="Archived trade-off curves with arbitrary coefficients, not measured trip-risk data."></a><figcaption>Invented coefficients cannot establish a personal optimum.</figcaption></figure>
+        <figure><a href="media/experiment-11/fig6_collab_pipeline.png"><img loading="lazy" src="media/experiment-11/fig6_collab_pipeline.png" alt="Archived capability map naming organizations. These are not partners in this project."></a><figcaption>Illustrative organizations only, not partners. The report's TripleCell example should name New Balance and <a href="https://formlabs.com/blog/new-balance-formlabs-drive-footwear-performance-customization/" target="_blank" rel="noopener noreferrer">Formlabs <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>.</figcaption></figure>
+      </div></details>
+      <p class="lab-disclaimer">Educational research, not medical advice. We are data scientists, not clinicians. Do not change footwear or care based on this concept. For HD support, visit <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> and consult your care team.</p>
+    </section>
+  </main>
+  <script src="shared.js"></script>
+  <script type="module" src="media/experiment-11/lab/lab.mjs"></script>
+</body>
+</html>

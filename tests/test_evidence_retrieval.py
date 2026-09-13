@@ -335,6 +335,16 @@ class SavedEvidenceFormatterTests(unittest.TestCase):
         self.assertNotIn("HTTPConnectionPool", prefix)
         self.assertNotIn("localhost", prefix)
 
+    def test_real_shoe_metadata_keeps_source_corrections_inside_model_budget(self):
+        result = ct.get_experiment_findings(experiment="EXP-011")
+        formatted = model_result(result)
+        self.assertIn("24677581", formatted)
+        self.assertIn("retracted", formatted)
+        self.assertIn("83%", formatted)
+        self.assertIn("not a measured benefit", formatted)
+        self.assertIn("not for wear", formatted)
+        self.assertEqual(json.loads(formatted.split("RESULT: ", 1)[1]), result)
+
 
 if __name__ == "__main__":
     unittest.main()
