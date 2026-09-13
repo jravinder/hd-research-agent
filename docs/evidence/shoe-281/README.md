@@ -2,6 +2,8 @@
 
 Issue: [#281](https://github.com/jravinder/hd-research-agent/issues/281), including [#275](https://github.com/jravinder/hd-research-agent/issues/275).
 Branch: `codex/shoe-concept-lab-20260913`. Base: `e2859c2`.
+PR [#282](https://github.com/jravinder/hd-research-agent/pull/282) merged as
+`e3bb9d1e199ab13a50d2eb317f365006f4b41843`.
 
 These are ten engineering/review passes, not scientific experiments or human trials.
 Original report, six figures and PDF remain archival artifacts, unchanged.
@@ -16,8 +18,8 @@ Original report, six figures and PDF remain archival artifacts, unchanged.
 | 6. Mobile/accessibility | Complete | Initial 21 checks passed including 320/390/1440px, pixels, controls, reduced motion and no overflow. Fixed inherited mobile padding; report filename wraps. |
 | 7. Failure/performance states | Complete | Context-loss RED reproduced, restoration fixed and GREEN; reduced-motion changes, unavailable WebGL/module, no-JS, offscreen rendering and disposal checked. |
 | 8. Visual/independent review | Complete | Replaced claim-bearing fallback; corrected report-link bypass; fixed post-spin camera alignment, added keyboard zoom and disposed instanced treads. Screenshots and targeted regressions cover findings. |
-| 9. Regression/security/publication | Awaiting CI | 213 Python tests + 192 subtests, 28 packaged JS/browser checks, 3 resource-lifetime checks, existing browser suites and dependency audits pass. Runtime modules declared as preloads. Staging caught and fixed ignored Three.js build files; both explicitly tracked. |
-| 10. PR/production verification | Pending | Exact-head CI, normal merge, exact-revision production smoke. |
+| 9. Regression/security/publication | Complete | 213 Python tests + 192 subtests, 28 packaged JS/browser checks, 3 resource-lifetime checks, existing browser suites and dependency audits pass. Final exact-head CI passed. Both vendor modules tracked; clean committed archive build/browser checks passed. |
+| 10. PR/production verification | Complete | Normal PR merge; exact revision, 57 routes/assets, 28 live JS/browser checks, in-app 1440/390/320px and hosted correction answer passed. Post-merge Tests and Site Smoke Check both passed. |
 
 ## Guardrails
 
@@ -67,3 +69,24 @@ Python dependency audit and isolated `three@0.180.0` npm audit: no known
 vulnerabilities. Local Chromium checks are not a substitute for physical-device
 or clinical testing. No device efficacy, clinical validation or physical prototype
 is claimed.
+
+## Production Verification
+
+- Live: [EXP-011](https://hdresearch.xyz/experiment-11.html).
+- `version.json` matched `e3bb9d1e199ab13a50d2eb317f365006f4b41843` before and after route checks.
+- `check_site_links.py` passed all 57 discovered routes/assets, representing 28 unique HTML pages, plus API error contracts. Direct `curl -sI` for the originally reported Experiment 2 URL returned HTTP 200.
+- All 28 JS/browser checks passed against production in 46.59 seconds, including pixel content, selected comparisons, mobile widths, keyboard zoom, graphics loss/restoration, dynamic reduced motion, no-JS/offline fallback and runtime MIME types.
+- In-app production screenshots: [desktop](production/in-app-desktop.png), [390px](production/in-app-mobile-390.png), [320px](production/in-app-mobile-320.png). Viewer ready, no horizontal overflow or browser console errors.
+- Hosted research check returned HTTP 200 in 38.83 seconds, `answer_status: complete`, an EXP-011 source and disclaimer. It correctly distinguished the 83% model ratio from measured benefit and identified PMID 24677581 as retracted with notice PMID 28078767. [Raw answer](production/hosted-answer.json).
+- Exact-head [PR Tests](https://github.com/jravinder/hd-research-agent/actions/runs/34743689141) and Vercel checks passed. Post-merge [Site Smoke Check](https://github.com/jravinder/hd-research-agent/actions/runs/34743959547) passed.
+- Post-merge [Tests](https://github.com/jravinder/hd-research-agent/actions/runs/34743959554) passed in 5m13s, including both source and packaged browser suites. The final production revision remained unchanged after verification.
+- Issues #281 and #275 are closed with stale in-progress labels removed. This completion receipt is a documentation-only follow-up on the feature branch; deployed application code remains the verified merge above.
+- Local preview server and all four workers are stopped. No Telegram ping during the configured 1am-7am silent window.
+
+These are engineering and bounded model-output checks, not clinical validation,
+physical-device testing, or a guarantee about every generated answer.
+
+Nonblocking maintenance note: GitHub emitted its Node 20 action-runtime
+deprecation warning for the existing checkout/setup action versions. The runner
+used its supported fallback and all checks passed. Application Node tests ran
+with the configured Node 22; no unrelated action upgrade was included.
