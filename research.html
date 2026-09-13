@@ -6,8 +6,7 @@
   <title>Research Workspace | HD Research Hub</title>
   <meta name="description" content="Explore saved Huntington's disease research experiments, methods, limitations and source artifacts. Educational research, not medical advice.">
   <link rel="canonical" href="https://hdresearch.xyz/research.html">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+  <script src="analytics.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
@@ -20,7 +19,7 @@
   <main class="workspace-main" id="main-content">
     <div class="workspace-heading">
       <div><h1>Research Workspace</h1><p id="workspace-summary">Saved experiments and source artifacts</p></div>
-      <a class="workspace-link" href="data/experiments.json"><span class="material-symbols-outlined" aria-hidden="true">data_object</span> Publication record</a>
+      <a class="workspace-link" href="data/experiments.json" data-hd-event="source_click"><span class="material-symbols-outlined" aria-hidden="true">data_object</span> Publication record</a>
     </div>
     <p class="research-disclaimer">Educational research, not medical advice. AI-generated hypotheses are unvalidated; completed runs do not establish clinical benefit.</p>
     <form class="workspace-toolbar" role="search" id="research-filters">
@@ -42,7 +41,7 @@
     </div>
     <section class="corpus-record" aria-labelledby="corpus-heading">
       <h2 id="corpus-heading">Paper collection</h2><p id="corpus-summary">Saved literature and full-text passages</p>
-      <div class="corpus-links"><a href="data/knowledge_base.json">Knowledge base <span class="material-symbols-outlined" aria-hidden="true">download</span></a><a href="data/corpus.json">Paper corpus <span class="material-symbols-outlined" aria-hidden="true">download</span></a><a href="chat.html">Ask about the papers <span class="material-symbols-outlined" aria-hidden="true">chat</span></a></div>
+      <div class="corpus-links"><a href="data/knowledge_base.json" data-hd-event="source_click">Knowledge base <span class="material-symbols-outlined" aria-hidden="true">download</span></a><a href="data/corpus.json" data-hd-event="source_click">Paper corpus <span class="material-symbols-outlined" aria-hidden="true">download</span></a><a href="chat.html">Ask about the papers <span class="material-symbols-outlined" aria-hidden="true">chat</span></a></div>
     </section>
     <noscript><p>JavaScript is required for the experiment browser. <a href="index.html#experiments">Read the published write-ups</a> or <a href="data/experiments.json">open the publication record</a>.</p></noscript>
   </main>

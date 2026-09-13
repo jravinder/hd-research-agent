@@ -4,8 +4,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Privacy Policy. HD Research Hub</title>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8BMJ7ZG5V"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N8BMJ7ZG5V');</script>
+<script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -25,7 +24,7 @@
 </header>
 <main class="max-w-3xl mx-auto px-6 py-12">
   <h1 class="text-3xl font-bold mb-2">Privacy Policy</h1>
-  <p class="text-gray-400 text-sm mb-8">Last updated: April 7, 2026</p>
+  <p class="text-gray-400 text-sm mb-8">Last updated: September 13, 2026</p>
 
   <div class="prose prose-gray max-w-none space-y-6 text-gray-600 leading-relaxed">
     <h2 class="text-xl font-bold text-stone-900 mt-8">Overview</h2>
@@ -34,23 +33,25 @@
     <h2 class="text-xl font-bold text-stone-900 mt-8">What We Collect</h2>
     <h3 class="text-lg font-semibold text-gray-800 mt-4">Information We Do NOT Collect</h3>
     <ul class="list-disc pl-6 space-y-1">
-      <li>We do <strong>not</strong> collect personal information (names, emails, addresses, phone numbers)</li>
+      <li>We do <strong>not</strong> ask for names, emails, addresses, or phone numbers</li>
       <li>We do <strong>not</strong> require accounts or registration</li>
-      <li>We do <strong>not</strong> collect health information or medical data from visitors</li>
+      <li>Please do <strong>not</strong> enter personal or health information into research chat</li>
       <li>We do <strong>not</strong> use cookies for advertising or cross-site tracking</li>
-      <li>We do <strong>not</strong> sell, share, or monetize any data</li>
+      <li>We do <strong>not</strong> sell visitor data; service providers process information as described below</li>
       <li>We do <strong>not</strong> track individual visitors by name or identity</li>
     </ul>
 
     <h3 class="text-lg font-semibold text-gray-800 mt-4">Analytics</h3>
+    <p><strong>Collection is currently paused.</strong> The analytics loader is disabled by default while automatic-collection settings are reviewed. The description below applies when collection is enabled.</p>
     <p>We use <strong>Google Analytics 4</strong> (measurement ID: G-N8BMJ7ZG5V) to understand how this site is used. This helps us improve the content and prioritize research areas. Google Analytics collects:</p>
     <ul class="list-disc pl-6 space-y-1">
       <li>Page views and session duration</li>
       <li>General geographic region (country/city level, not precise location)</li>
       <li>Device type, browser, and operating system</li>
       <li>Referral source (how you found the site)</li>
+      <li>Predefined research actions, such as opening a study, following a source, and chat completion or fallback outcomes</li>
     </ul>
-    <p class="mt-2">This data is <strong>aggregated and anonymous</strong>. No personally identifiable information is collected. Google Analytics may set cookies to distinguish unique sessions; these cookies are not used for advertising. You can opt out of Google Analytics by using the <a href="https://tools.google.com/dlpage/gaoptout" class="text-amber-700 underline" target="_blank">Google Analytics Opt-out Browser Add-on</a> or by adjusting your browser's cookie settings. For details on how Google handles analytics data, see <a href="https://policies.google.com/privacy" class="text-amber-700 underline" target="_blank">Google's Privacy Policy</a>.</p>
+    <p class="mt-2">Our custom workflow events exclude question and answer text, search terms, study identifiers, source URLs, and reading-level selections. Page URLs sent by our analytics loader omit query strings and fragments. We use aggregate reports; Google Analytics may use cookies to distinguish browsers and sessions, so this should not be understood as fully anonymous collection. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" class="text-amber-700 underline" target="_blank">Google Analytics Opt-out Browser Add-on</a> or browser privacy controls. For details on Google's processing, see <a href="https://policies.google.com/privacy" class="text-amber-700 underline" target="_blank">Google's Privacy Policy</a>.</p>
 
     <h3 class="text-lg font-semibold text-gray-800 mt-4">Other Information Collected Automatically</h3>
     <ul class="list-disc pl-6 space-y-1">
@@ -74,7 +75,7 @@
       <li>Clearly labeled as AI-generated</li>
       <li>Not a substitute for professional medical or scientific advice</li>
       <li>Published for community discussion and further research</li>
-      <li>Generated using open-source models (Ollama/Llama) running locally. your browsing data is never sent to AI providers</li>
+      <li>Research pipelines may run locally. Interactive chat uses a hosted model through Google's Gemini API: submitted questions, conversation context, and retrieved research passages are sent to that provider to generate an answer. Do not submit personal or medical information.</li>
     </ul>
 
     <h2 class="text-xl font-bold text-stone-900 mt-8">Third-Party Links</h2>
@@ -87,7 +88,7 @@
     <p>This entire project is open source under the MIT License. You can inspect every line of code, including this privacy policy, at <a href="https://github.com/jravinder/hd-research-agent" class="text-amber-700 underline" target="_blank">github.com/jravinder/hd-research-agent</a>.</p>
 
     <h2 class="text-xl font-bold text-stone-900 mt-8">Your Rights</h2>
-    <p>Since we do not collect personally identifiable information, there is typically nothing to delete or export. If you wish to stop analytics tracking, you can install the <a href="https://tools.google.com/dlpage/gaoptout" class="text-amber-700 underline" target="_blank">Google Analytics Opt-out Add-on</a> or disable cookies in your browser settings. If you have any other concerns about your privacy or data, please open an issue on our <a href="https://github.com/jravinder/hd-research-agent/issues" class="text-amber-700 underline" target="_blank">GitHub repository</a>.</p>
+    <p>To stop analytics tracking, use the <a href="https://tools.google.com/dlpage/gaoptout" class="text-amber-700 underline" target="_blank">Google Analytics Opt-out Add-on</a> or browser privacy controls. For general privacy questions, open an issue on our <a href="https://github.com/jravinder/hd-research-agent/issues" class="text-amber-700 underline" target="_blank">GitHub repository</a>. GitHub issues are public: do not include personal information, medical details, or private chat content.</p>
 
     <h2 class="text-xl font-bold text-stone-900 mt-8">Changes to This Policy</h2>
     <p>We may update this policy as the project evolves. Changes will be reflected in the "Last updated" date above and committed to our public GitHub repository.</p>
