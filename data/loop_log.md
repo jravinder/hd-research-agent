@@ -9478,3 +9478,43 @@ h183 now has a proper standalone score to sit alongside its tracker entry; no fu
 - Unique EXP- cards wired into `src/build_site.py`: **128** (was 127 — EXP-161 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #251 — 2026-09-13
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** No new hypothesis/experiment this run — surfaced a structural risk to PR #192 instead: `origin/main` has replaced the site's entire experiment-publishing architecture, and this branch's 129-card hardcoded system is now incompatible with it
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 as the only `auto/improve-*` branch (plus the unrelated `claude/vibrant-rubin-*` pile, now 12 open, and this session's own designated branch), so no new branch was created. Checked out the existing head (`aed2a22`, Run #250's Experiment #161 commit) directly.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch was now 209 commits behind `origin/main` (tip `e3bb9d1`). Attempted the usual `git rebase origin/main` first, per this loop's normal instructions — it conflicted immediately on the 4th replayed commit (`src/build_site.py`) and would have required resolving the same structural conflict (below) 200+ times over, so it was aborted in favor of the merge approach this branch has used since Run #243. `git merge origin/main` hit real conflicts in exactly 4 files: `src/build_site.py`, `src/data_fetcher.py`, `research.html`, `index.html`.
+
+### The finding: main has shipped a new canonical publication registry that this branch never adopted
+Inspecting the conflicts (rather than just resolving them) surfaced something more serious than the routine generated-file noise past runs have handled:
+- `origin/main`'s `src/build_site.py` no longer contains a hardcoded `experiments = [...]` list at all. It now imports `from publications import load_publications, write_workspace` and renders cards from a new canonical registry, `data/experiments.json`, validated by a new `src/publications.py` module (`validate_publications()` enforces required fields, unique IDs, matching report/page paths, and a `reviewed_sources` sha256 map per record). That registry currently holds **12** records (`EXP-001` through `EXP-011`, plus `EXP-003-GEMMA`) — a completely different, much smaller dataset than the schema-less list this branch has grown to **129** `EXP-*` cards across (now including `EXP-161`).
+- `origin/main`'s `research.html` is correspondingly rewritten wholesale (the conflict spanned 204 of the file's 247 lines) to read from the same registry.
+- `origin/main`'s `src/data_fetcher.py` replaced this branch's simple `stale_sources` list with a richer per-source `source_status` dict (`ok`/`error` + `last_attempt`/`last_updated` timestamps per source) — real, independent feature work (matches the still-open PR #276, "surface per-source data freshness on the dashboard") that this branch's `build_site.py` has no code to consume.
+Adopting `origin/main`'s side of any of these 4 files while keeping this branch's own logic elsewhere would either silently drop 117+ already-shipped experiment cards from the live site, or leave `build_site.py`/`data_fetcher.py` internally inconsistent (old schema reader against new schema writer, or vice versa). That is a real migration project — writing 117 new `data/experiments.json` records that pass `validate_publications()`, reconciling `research.html`'s new layout with 150+ tracked hypotheses, deciding what happens to the two branches' colliding early `EXP-001`-`EXP-010` histories (same IDs, different content on each side going back to wherever they first diverged) — not a change one 6-hourly automated pass should make unreviewed.
+
+### What was done instead (safe, conservative resolution)
+- Resolved all 4 conflicts by keeping this branch's own versions (`git checkout --ours`) — zero behavior change to the live site from this run, but the merge still pulls in every one of `origin/main`'s 209 commits that *didn't* touch these 4 files (bug fixes, new data, the footwear-concept-lab feature (`EXP-011`), etc.), keeping the branch materially fresher than before.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (178 hypotheses, 129 `EXP-*` cards, unchanged from Run #250).
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`) was over 6h old, so `python3 data_fetcher.py` was re-run. PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all still return the same outbound-proxy 403 confirmed unchanged since Run #104 — `data.json` kept its cached 20 papers / 30 trials / 10 HDBuzz articles, only recording `stale_sources: [papers, trials, hdbuzz]` (Open Targets was already empty pre-existing, not a new loss).
+- Checked for a new drug-repurposing signal before settling on this as the run's contribution: `data/papers_full.json` is still the same 22 papers Run #249 exhaustively cross-referenced against the tracker (178 hypotheses, also unchanged) — no new paper exists locally to mine without live PubMed access, so a repeat literature pass would only re-find what #249 already found and used (h183).
+
+### Honest note for a future run
+This is the single most important open item in this rolling PR: the longer `auto/improve-*` keeps adding `EXP-*` cards to the old hardcoded list, the larger the eventual migration to `data/experiments.json` gets, and the two branches' colliding `EXP-001`-`EXP-010` IDs get harder to reconcile the further both sides drift. A human maintainer should decide one of: (1) squash-merge PR #192 into `main` as-is and then do the registry migration once, in one place, with `validate_publications()` as the acceptance test; or (2) pause new `EXP-*` cards on this branch and have the next few automated runs instead write directly into `data/experiments.json` in `main`'s schema, migrating the backlog a few records at a time. Either way, this loop should not attempt an unreviewed bulk migration on its own. Flagged in the issue #29 comment for this run.
+
+### Counts
+- Total hypotheses: 178 (unchanged this run)
+- Experiments with real output: 129 report files (unchanged this run)
+- Unique `EXP-*` cards wired into `src/build_site.py`: 129 (unchanged this run)
+- `data/experiments.json` records on `origin/main` not yet reconciled with this branch: 12 (vs. this branch's 129 hardcoded cards — the migration gap flagged above)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes (merge-only; no new hypothesis or experiment this run)
