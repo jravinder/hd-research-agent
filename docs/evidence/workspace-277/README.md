@@ -3,8 +3,9 @@
 Issue: [#277](https://github.com/jravinder/hd-research-agent/issues/277)
 Branch: `codex/evidence-workspace-20260913`, based on production `b935738`.
 Status: PR #278 merged as `28487c49f5a9a3dd12a94a06a4c585c3cfa87ea8`.
-Exact-revision production routes and the Site Smoke Check passed. Hosted answer
-quality failed the live smoke and is being corrected in #279 before final sign-off.
+The initial hosted quality check caught incomplete output; #279/#280 fixed it.
+Final release `e2859c2` passed exact-revision routes, CI and the strict hosted
+two-turn check. See the [completion receipt](../chat-completion-279.md).
 
 ## Scope
 - Searchable experiment browser with deep links, run-type filters, study details,
@@ -75,8 +76,8 @@ The figure is an existing saved concept diagram, not a photograph of a device.
 - These are artifact-consistency checks, not independent scientific validation.
 
 ## Remaining Risks
-- Live hosted model output was incomplete despite correct study context and source
-  links. #279 adds completion handling and captured-shape regressions; see its receipt.
+- Hosted output remains variable. #279 rejects incomplete/drafting responses and
+  preserves reviewed study context as an explicit fallback; the strict live retest passed.
 - Post-merge Tests exposed a timing-sensitive immediate `page.url()` assertion.
   Waiting for the expected URL passed five consecutive Chromium runs in #279.
 - The previous release's Gemini credential-rotation action remains unresolved;
