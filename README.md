@@ -158,6 +158,10 @@ partial analysis or an unbuilt design. A script alone is not a publication.
 Workspace paper counts come from normalized PMIDs and distinct saved passages,
 not the older cached KB statistics. Chat retains only bounded recent text in
 memory; it does not retain uploaded images or treat earlier answers as evidence.
+Hosted answers default to a 2,048-token output budget (`HD_MAX_OUTPUT_TOKENS`
+overrides it). Incomplete or drafting-only output is not published as an answer;
+the API returns `answer_status: source_fallback` with reviewed study context when
+available. Failed image classification stops before interpretation.
 
 ## License
 
