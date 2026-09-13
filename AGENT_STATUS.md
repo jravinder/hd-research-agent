@@ -2,10 +2,11 @@
 
 Last updated: 2026-09-13
 
-## Active
+## Completed
 - Issue #284: mobile navigation, source freshness and aggregate workflow instrumentation.
 - Branch `codex/audit-fixes-284`; worktree `/private/tmp/hd-audit-fixes-284`.
-- Implementation `1040e12` and independent review complete; branch pushed. GitHub recovered and PR #286 is open. Release status and production evidence are recorded on issue #284 and in the audit receipt.
+- PR #286 merged normally as `2e5b5d3525d7edb389616928d9219fe6c1cba826`; exact production revision and route/API checks passed. Issue #284 closed.
+- CI run 34767146145 passed on final PR head `1774424`; all ten live navigation checks passed. Production screenshots/test output are in `docs/evidence/audit-284/`.
 - Mobile/tablet navigation exposes language/reading controls and closes on selection. Homepage now loads the shared controller and has a main landmark.
 - Source attempts and successes are distinct; counts no longer borrow unrelated rankings.
 - Analytics wired but disabled by default, including prior page views. Verify GA automatic collection settings before separate reviewed enablement. No usage counts obtained.
@@ -13,8 +14,8 @@ Last updated: 2026-09-13
 - Prior shoe PR #282 merged as `e3bb9d1` and all ten passes completed; retain its scientific guardrails.
 
 ## Next
-1. Check PR #286 and issue #284 for the latest release state; require CI and Vercel before a normal merge.
-2. Verify production revision/routes and live mobile behavior after merge; record the results on issue #284.
+1. No implementation remains for issue #284. Completion evidence is a documentation-only branch follow-up; deployed code remains `2e5b5d3`.
+2. Retain the full-page source and packaged navigation checks for future shared-header edits.
 3. Do not enable analytics until property settings and outgoing requests are verified.
 
 ## Guardrails
