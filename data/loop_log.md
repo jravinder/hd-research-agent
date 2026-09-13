@@ -9518,3 +9518,47 @@ This is the single most important open item in this rolling PR: the longer `auto
 - `data/experiments.json` records on `origin/main` not yet reconciled with this branch: 12 (vs. this branch's 129 hardcoded cards — the migration gap flagged above)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes (merge-only; no new hypothesis or experiment this run)
+
+---
+
+## Run #252 — 2026-09-13
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #162 report for h153 (GLYN122, direct mHTT polyQ surface-binding small molecule), fixing a stale `experiment_script` tracker pointer Experiment #140 had already flagged but deferred
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 as the only `auto/improve-*` branch. Checked out the existing head (`da6d7d7`, Run #251's post-merge commit) directly.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch was 1 commit behind `origin/main`'s new tip (`6332b8b`). `git merge origin/main` produced three conflicts: `index.html`, `research.html`, `src/build_site.py`. Resolved `src/build_site.py`'s conflict (a docstring-only change) by combining both sides. For `index.html`, content is fully regenerated later so either side is fine pre-regeneration. For `research.html`, initially took `origin/main`'s side (its rewritten "Research Workspace" page reading from the new `data/experiments.json` canonical registry) but caught the mistake before committing: that registry holds only 12 records on `origin/main`, while this branch has 129 hardcoded `EXP-*` cards — adopting `origin/main`'s `research.html` would have broken the page for 117+ of this branch's own cards. Reverted to keep this branch's own `research.html`, consistent with Run #251's established conservative resolution for exactly this conflict. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 at the outbound proxy (same constraint confirmed unchanged since Run #104); `data.json` content was unchanged (no diff), so nothing to commit from the refresh.
+
+### Signal found: h153's self-flagged stale script pointer, the one genuine remaining coverage gap
+Ran a direct string-match audit of all 178 tracked hypothesis IDs against every `data/experiment_*_report.md` and `data/experiment_*_results.json` file (an ID string appearing anywhere in either file counts as "covered"). Only four hypotheses had no match anywhere: h017, h024, h085, h153.
+- `h017`, `h024`: pre-`#76`-era hypotheses, already covered narratively by early paper-analysis Experiments #1-#11 that predate this loop's per-hypothesis ID-tagging convention — not genuine gaps, consistent with how this backlog sweep has treated similar cases before.
+- `h085`: already has a complete `scores`/`evidence_for`/`evidence_against` list entry in the tracker (added on a separate, still-open `claude/vibrant-rubin-*` branch, PR #256) — no urgent fix needed, just no dedicated standalone experiment script yet.
+- `h153`: the one genuine outlier. Its tracker entry has a real, non-fallback `score` of 58 and a fully written `rationale`/`signal_source`/`orthogonality`/`key_limitation`, but its own `experiment_script` field names `src/run_experiment_9_glyn122_polyq_binder.py` — a file that does not exist anywhere in this repository's history. `src/run_experiment_140_cortistatin_neuroinflam_mito_triad.py`'s own docstring independently confirms this was already known: "h153's stale script pointer has been flagged in prior runs without being claimed as this run's fix."
+
+**Caught and corrected a drafting error before committing:** the first draft of this run's report described h153's tracker entry as having `scores`/`evidence_for`/`evidence_against` fields "left null." That was based on checking for the wrong key names — h153's schema uses singular `score` (not the list-valued `scores` used by older entries) plus `signal_source`/`orthogonality`/`key_limitation` instead of `evidence_for`/`evidence_against`. The actual, verified defect is narrower and different: only the `experiment_script` pointer is stale. The report and script docstring were rewritten to state this accurately before the run's commit, consistent with this project's "honest about AI limitations" principle — an inaccurate self-diagnosis is exactly the kind of thing this loop should catch itself, not publish.
+
+### What was done
+- Wrote `src/run_experiment_162_glyn122_mhtt_polyq_h153.py` using the rule-based deterministic scoring pattern established in Experiments #144-#161 (no LLM, no live network), carrying forward h153's own tracker rationale verbatim (Galyan SM et al., *Sci Rep* 2022;12:19642, PMC9668931, DOI 10.1038/s41598-022-21900-2 — in-silico fragment scanning identified GLYN122, which binds mHTT polyQ directly, reduces mHTT protein levels, upregulates autophagy genes in vitro, and in R6/2 transgenic HD mice reduces mHTT in cortex/striatum and improves motor symptoms)
+- Scored Evidence/Feasibility/Novelty components (68/40/70) under the tracker's standard 0.40/0.35/0.25 weighting → composite **58.7/100**. Evidence scored solidly: a single study spanning binding-assay, cellular, and whole-animal R6/2 in vivo tiers together, comparable in kind to h148's (this sweep's strongest in vivo evidence) though from one paper rather than two independent groups. Feasibility scored low-moderate: already a drug-like small molecule (MW ~380 Da) active in a whole-animal model — more advanced than h183's to-be-designed peptide (feasibility 34) — but with zero named development program, toxicology, or ADME data since its 2022 publication, far below h087 (Phase 2) or h149 (FDA-approved repurposing). Novelty scored high (70): the tracker's only mechanism combining direct mHTT polyQ surface binding with coupled autophagy induction in one molecule, distinct from every lowering (h014/h032/h056/h084/h087), aggregation-inhibitor (h009/h080), and upstream-autophagy-inducer (h002/h003/h053/h061/h099/h150/h151) strategy already tracked
+- Ran `python3 run_experiment_162_glyn122_mhtt_polyq_h153.py` → `data/experiment_162_glyn122_mhtt_polyq_h153_report.md` + `_results.json`
+- Searched `data/papers_full.json` (22 papers) for GLYN122/Galyan/"fragment scanning"/"polyQ surface"/the source paper's PMC and DOI identifiers — zero hits, confirming no corroborating evidence exists in the local corpus
+- Fixed `data/hypotheses_tracker.json`: h153's `experiment_script` field corrected from the nonexistent `src/run_experiment_9_glyn122_polyq_binder.py` to `src/run_experiment_162_glyn122_mhtt_polyq_h153.py`. Applied as a single targeted string replacement (not a full `json.dump` rewrite) after an initial `json.dump` attempt was caught escaping every non-ASCII character (em dashes, Greek letters) across the entire 2,600+ line file into `\uXXXX` sequences — reverted and redone surgically to keep the diff to the intended one line
+- Added an `EXP-162` card to `src/build_site.py`'s `experiments` list
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (178 hypotheses, unchanged; confirmed `EXP-162` renders — 129 unique `EXP-*` cards, up from 128)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Fetched/checked `origin/main` a second time (`git merge-base --is-ancestor origin/main HEAD`) immediately before pushing — no drift; posted a summary comment to issue #29 and updated PR #192's title/description
+
+### Honest note for a future run
+The full-tracker coverage gap is now closed to the same two intentional non-gaps found every prior re-scan (h017/h024, pre-ID-tagging era) plus h085 (already scored elsewhere, just no dedicated script). A future run should re-run this same string-match audit from scratch before assuming it stays closed, since new hypotheses continue to be added on other branches (h085 via PR #256; h183 via this branch's own Run #249) faster than this branch's PR hygiene step can review them. The `origin/main` architecture-drift item (a separate `data/experiments.json` canonical registry with only 12 records vs. this branch's 129 hardcoded cards) remains fully open and unaddressed since Run #251 first surfaced it — still a decision for a human maintainer, not something a single 6-hourly run should attempt unreviewed. This 2-month-old, 200+-commit rolling PR likely still warrants a human maintainer's decision on whether to squash-merge and restart it.
+
+### Counts
+- Total hypotheses: 178 (unchanged this run)
+- Experiments with real output: **130** report files verified on disk (was 129 — Experiment #162 added)
+- Unique `EXP-*` cards wired into `src/build_site.py`: **129** (was 128 — EXP-162 added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
