@@ -240,5 +240,25 @@
       "media/experiment-11/lab/concept-poster.png": "9c857c0fd533e16e344712ced9f4c35b14d92f332c268e5e79ddd489972c0f9a",
       "data/experiment_011_chorea_footwear_report.md": "268165816f44a7ba051c801fedd28f628e30c7ea923065e68d1b8ddfee8431b2"
     }
+  },
+  {
+    "id": "EXP-024",
+    "number": 24,
+    "status": "published",
+    "title": "Elamipretide/cardiolipin standalone score (h044)",
+    "question": "Does h044 (elamipretide/cardiolipin stabilization of Complex II) hold up to a standalone literature review and composite score, given its pipeline script has never been run?",
+    "method": "Rule-based Evidence/Feasibility/Novelty scoring drawn from h044's own tracker citations, since this sandbox has no live PubMed or Ollama access; cross-checked the claim against the local full-text and abstract corpus for corroborating or contradicting evidence.",
+    "summary": "Elamipretide's cardiolipin-stabilization mechanism lines up with HD's well-established, HD-specific Complex II deficiency, and the drug has real Phase 3 human safety data in a different cardiolipin disease (Barth syndrome). But no elamipretide study has ever been run in an HD model, and CNS delivery of this IV/subcutaneous peptide is unresolved. Composite score: 54.5/100 (Evidence 58, Feasibility 50, Novelty 55).",
+    "limitations": ["No elamipretide study, cellular or animal, has ever been conducted in an HD context; the entire case is extrapolated from a different cardiolipin disease and general mitochondrial-protection data.", "Cardiolipin stabilization is not shown to be Complex-II-selective, so any future observed benefit could not be cleanly attributed to this hypothesis's specific mechanism.", "No CNS/brain-penetration data exists for elamipretide at any clinical stage; both completed human trials used IV or subcutaneous dosing for non-CNS indications.", "This sandbox had no PubMed, PMC, or ClinicalTrials.gov access this run; every citation is carried forward from the hypothesis tracker, not independently re-verified against primary sources."],
+    "run_state": "completed",
+    "published_date": "2026-09-14",
+    "model": "rule-based scoring (no LLM, no live network)",
+    "report": "data/experiment_024_elamipretide_cardiolipin_h044_report.md",
+    "results": "data/experiment_024_elamipretide_cardiolipin_h044_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_024_elamipretide_cardiolipin_h044_report.md": "bfc702be4ad187bba20550924a951d957e268ea21ebb6bd4ae4fb4aa261fb50f",
+      "data/experiment_024_elamipretide_cardiolipin_h044_results.json": "1c636dcd7fe5e04cd55a7d09253ade2dc268ddb19a6eb04dbe8ca48b0af21b28"
+    }
   }
 ]

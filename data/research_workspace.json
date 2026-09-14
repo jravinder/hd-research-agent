@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "stats": {
-    "experiments": 11,
-    "publications": 12,
+    "experiments": 12,
+    "publications": 13,
     "papers": 45,
     "full_text_papers": 15,
     "abstract_only_papers": 30,
@@ -254,6 +254,27 @@
       "page": "experiment-11.html",
       "image": "media/experiment-11/lab/concept-poster.png",
       "image_alt": "Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear."
+    },
+    {
+      "id": "EXP-024",
+      "number": 24,
+      "status": "published",
+      "title": "Elamipretide/cardiolipin standalone score (h044)",
+      "question": "Does h044 (elamipretide/cardiolipin stabilization of Complex II) hold up to a standalone literature review and composite score, given its pipeline script has never been run?",
+      "method": "Rule-based Evidence/Feasibility/Novelty scoring drawn from h044's own tracker citations, since this sandbox has no live PubMed or Ollama access; cross-checked the claim against the local full-text and abstract corpus for corroborating or contradicting evidence.",
+      "summary": "Elamipretide's cardiolipin-stabilization mechanism lines up with HD's well-established, HD-specific Complex II deficiency, and the drug has real Phase 3 human safety data in a different cardiolipin disease (Barth syndrome). But no elamipretide study has ever been run in an HD model, and CNS delivery of this IV/subcutaneous peptide is unresolved. Composite score: 54.5/100 (Evidence 58, Feasibility 50, Novelty 55).",
+      "limitations": [
+        "No elamipretide study, cellular or animal, has ever been conducted in an HD context; the entire case is extrapolated from a different cardiolipin disease and general mitochondrial-protection data.",
+        "Cardiolipin stabilization is not shown to be Complex-II-selective, so any future observed benefit could not be cleanly attributed to this hypothesis's specific mechanism.",
+        "No CNS/brain-penetration data exists for elamipretide at any clinical stage; both completed human trials used IV or subcutaneous dosing for non-CNS indications.",
+        "This sandbox had no PubMed, PMC, or ClinicalTrials.gov access this run; every citation is carried forward from the hypothesis tracker, not independently re-verified against primary sources."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-09-14",
+      "model": "rule-based scoring (no LLM, no live network)",
+      "report": "data/experiment_024_elamipretide_cardiolipin_h044_report.md",
+      "results": "data/experiment_024_elamipretide_cardiolipin_h044_results.json",
+      "page": null
     }
   ]
 }
