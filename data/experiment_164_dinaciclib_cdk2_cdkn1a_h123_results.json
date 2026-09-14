@@ -1,0 +1,71 @@
+{
+  "experiment": 164,
+  "experiment_id": "exp_164",
+  "hypothesis_id": "h123",
+  "drug_class": "Dinaciclib (SCH727965 / MK-7965, Merck) / SNS-032 (BMS-387032) / CDK2-IN-4 (selective CDK2 inhibitor) -- CDK1/CDK2 kinase inhibitors; dinaciclib reached Phase 3 in chronic lymphocytic leukemia (NCT00871169, n=315) and Phase 2 in multiple myeloma/breast cancer, with CNS penetration confirmed at manageable low-dose toxicity, but no clinical trial or named commercial HD program identified as of this report",
+  "target": "CDK1/CDK2 (cyclin-dependent kinase 1/2) / CDKN1A (p21/CIP1/WAF1) / neuronal cell-cycle re-entry axis. CDKN1A is a CDK2 inhibitor protein shown to protect medium spiny neurons (MSNs) from HD pathology; aberrant CDK2-driven cell-cycle re-entry in post-mitotic MSNs under mHTT stress is a validated striatal neuron death mechanism. Pharmacological CDK1/CDK2 inhibition aims to mimic CDKN1A's neuroprotective effect without gene therapy -- mechanistically distinct from h052 (CDK4/6 inhibitors, palbociclib) and h075 (CDK5/p25 inhibitors, roscovitine).",
+  "date": "2026-09-14T06:25:49.721750+00:00",
+  "papers": [
+    {
+      "pmid": "42409247",
+      "title": "CDKN1A (p21) expression protects medium spiny neurons from HD pathology",
+      "authors": "unnamed (tracker signal_source, 2025)",
+      "year": 2025,
+      "journal": "not independently re-verified this run",
+      "key_finding": "CDKN1A (p21/CIP1/WAF1) expression protects MSNs from HD pathology -- direct experimental evidence that the CDK2-inhibitory axis this hypothesis targets is neuroprotective in HD, but the paper uses genetic overexpression of CDKN1A, not pharmacological CDK2 inhibition.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "Establishes the target axis is neuroprotective in HD, but is a genetic-overexpression result, not a drug-intervention one -- the gap this hypothesis proposes to fill pharmacologically."
+    },
+    {
+      "pmid": "20541506",
+      "title": "Aberrant cell-cycle re-entry as a mechanism of neuronal death",
+      "authors": "Bhanu et al., 2010",
+      "year": 2010,
+      "journal": "not independently re-verified this run",
+      "key_finding": "Aberrant neuronal cell-cycle re-entry in post-mitotic neurons is a validated general neurodegeneration death mechanism -- foundational support for targeting CDK1/CDK2-driven S-phase re-entry, but not an HD-specific dataset.",
+      "evidence_tier": "review",
+      "relevance": 6,
+      "note": "Mechanism-level validation across neurodegeneration broadly, several steps removed from HD-specific MSN data."
+    },
+    {
+      "pmid": "29358059",
+      "title": "CDK2 inhibition prevents S-phase re-entry in post-mitotic neurons",
+      "authors": "Becker et al., 2018",
+      "year": 2018,
+      "journal": "not independently re-verified this run",
+      "key_finding": "Pharmacological CDK2 inhibition blocked S-phase re-entry in post-mitotic neurons -- direct mechanistic support that CDK2 inhibition (not just CDKN1A overexpression) can achieve the intended cell-cycle-arrest effect, though not tested in an HD model.",
+      "evidence_tier": "cellular",
+      "relevance": 7,
+      "note": "Closes part of the genetic-to-pharmacological gap left by the CDKN1A overexpression paper, but in a non-HD neuronal system."
+    },
+    {
+      "pmid": "NCT00871169",
+      "title": "Dinaciclib Phase 3 trial in chronic lymphocytic leukemia",
+      "authors": "Merck (ClinicalTrials.gov registration)",
+      "year": null,
+      "journal": "ClinicalTrials.gov",
+      "key_finding": "Dinaciclib reached Phase 3 in CLL (n=315) with confirmed CNS penetration and manageable toxicity at low doses -- real human safety and pharmacokinetic data for the lead candidate compound, but from an oncology population at oncology dosing, not an HD or neuroprotection context.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "The strongest human-safety evidence in this set, but from a different disease, different dosing regimen, and no CNS-efficacy endpoint."
+    },
+    {
+      "pmid": "n/a (tracker comparator note)",
+      "title": "Mechanistic orthogonality to h052 (CDK4/6) and h075 (CDK5) tracker entries",
+      "authors": "internal tracker cross-reference",
+      "year": null,
+      "journal": "not a literature source",
+      "key_finding": "h123 targets CDK1/CDK2 specifically, distinct from h052's CDK4/6 inhibition (palbociclib) and h075's CDK5/p25 inhibition (roscovitine) -- establishes this hypothesis occupies a distinct node in the tracker's CDK-inhibitor family rather than duplicating an existing entry.",
+      "evidence_tier": "review",
+      "relevance": 3,
+      "note": "An internal tracker cross-reference, not independent literature evidence -- included for completeness, weighted low."
+    }
+  ],
+  "evidence_score": 52,
+  "feasibility_score": 48,
+  "novelty_score": 62,
+  "composite_score": 53.1,
+  "final_score": 53.1,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h123 (Dinaciclib/SNS-032/CDK2-IN-4, CDK1/CDK2 inhibitors as CDKN1A mimetics), a tracker entry (genuine score 65, status exploring) whose experiment_script field pointed to a nonexistent file -- the last of three stale-pointer gaps this backlog sweep found. Backed by a real HD-specific genetic result and dinaciclib's Phase 3 human safety data, but capped by the tracker's own self-flagged gap: no CDK2 inhibitor has ever been tested in any HD model, and systemic dosing carries a specific, unresolved immune-suppression risk."
+}

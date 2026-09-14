@@ -1438,6 +1438,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 57.9/100. h150's tracker score of 67 was already genuine, not a fallback default — its experiment_script pointer named a file that never existed, so this is the first standalone report ML-SA1/MK6-83/SF22 has ever had, the tracker's only calcium-channel route to TFE3 activation, but no TRPML1 agonist has ever been tested in any HD model.",
         },
         {
+            "id": "EXP-164",
+            "date_display": "Sep 14, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_164_dinaciclib_cdk2_cdkn1a_h123_report.md",
+            "page": "",
+            "override_title": "Dinaciclib/CDK2 inhibitors: a CDKN1A-mimetic route to medium spiny neuron protection gets its own standalone score",
+            "fallback_title": "Dinaciclib/CDK2 inhibitors: a CDKN1A-mimetic route to medium spiny neuron protection gets its own standalone score",
+            "fallback_headline": "Score: 53.1/100. h123's tracker score of 65 was already genuine, not a fallback default — its experiment_script pointer named a file that never existed, so this is the first standalone report dinaciclib/CDK2 inhibition has ever had, the tracker's most clinically advanced CDK-family compound, but no CDK2 inhibitor has ever been tested in any HD model and systemic dosing carries an unresolved immune-suppression risk.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

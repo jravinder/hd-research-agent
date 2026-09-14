@@ -3324,7 +3324,7 @@
         "Dinaciclib's CDK5/CDK9 co-inhibition complicates mechanism attribution",
         "CNS exposure dose-response for neuronal protection vs toxicity unstudied in HD models"
       ],
-      "experiment_script": "src/run_experiment_62_cdk2_cdkn1a_msn.py",
+      "experiment_script": "src/run_experiment_164_dinaciclib_cdk2_cdkn1a_h123.py",
       "signal_source": "PMID 42409247 (2025 PubMed): CDKN1A protects medium spiny neurons from HD pathology"
     },
     {
