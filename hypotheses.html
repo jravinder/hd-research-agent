@@ -43,7 +43,7 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (178 candidates) on every research loop run.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength, and regenerated from the live tracker (179 candidates) on every research loop run.</p>
     <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors, and this is not medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
@@ -82,8 +82,8 @@
 
   <!-- Status filter tabs -->
   <div class="flex flex-wrap gap-2 mb-8" id="filters">
-    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (178)</button>
-    <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (116)</button>
+    <button onclick="filterStatus('all')" data-status="all" class="stage-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-700 text-white">All (179)</button>
+    <button onclick="filterStatus('exploring')" data-status="exploring" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Exploring (117)</button>
     <button onclick="filterStatus('preclinical')" data-status="preclinical" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Preclinical (35)</button>
     <button onclick="filterStatus('in_trials')" data-status="in_trials" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">In Trials (13)</button>
     <button onclick="filterStatus('known_tested')" data-status="known_tested" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200">Known/Tested (3)</button>
@@ -3467,6 +3467,30 @@
             <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Roche compound-series distinct from RG6042 (tominersen): RG6496 number gap implies different chemistry class, not an ASO analogue</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Mechanism and target are not publicly disclosed — cannot assess mechanistic novelty or overlap with existing programs</span>
             <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Score held low (62) due to complete absence of published preclinical or clinical data — the compound is a black box</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-status="exploring" data-score="61" data-search="sequential csf1r depletion + trem2 agonism (pexidartinib/plx5622 pulse-dose depletion, followed by al002c/4d9-class trem2 agonist antibody during the post-withdrawal microglial repopulation window) hd striatal microglial population, targeted by a temporal combination of the tracker&#x27;s own h143 (csf1r depletion) and h111 (trem2 agonism) mechanisms in sequence rather than as competing alternatives h184">
+      <div class="flex items-start gap-4 p-6">
+        <div class="shrink-0 text-center">
+          <div class="text-2xl font-extrabold text-stone-400">61</div>
+          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:61%"></div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="font-bold text-stone-900 text-lg">Sequential CSF1R depletion + TREM2 agonism (pexidartinib/PLX5622 pulse-dose depletion, followed by AL002c/4D9-class TREM2 agonist antibody during the post-withdrawal microglial repopulation window)</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">Exploring</span>
+            <span class="text-xs text-stone-300 font-mono">h184</span>
+          </div>
+          <p class="text-stone-500 text-sm mb-3">Target: HD striatal microglial population, targeted by a temporal combination of the tracker&#x27;s own h143 (CSF1R depletion) and h111 (TREM2 agonism) mechanisms in sequence rather than as competing alternatives</p>
+          <p class="text-stone-700 leading-relaxed text-sm">h111 and h143 both target the chronically activated HD striatal microglial population from opposite directions and were flagged as an unresolved &#x27;strategic fork&#x27; (Run #240&#x27;s honest note, Experiment #152): h143 depletes the activated pool with a CSF1R inhibitor on the premise it is net pro-inflammatory and toxic; h111 i</p>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ h143&#x27;s own cited Bruttger et al. 2015 (Neuron) result: microglial repopulation after CSF1R-inhibitor withdrawal defaults to a homeostat</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ h111&#x27;s own cited Chen et al. 2023 (Nat Commun, PMID 36973386) proof-of-concept: the TREM2 agonist antibody 4D9 increased microglial agg</span>
+            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Directly answers h111&#x27;s own stated evidence_against (&#x27;HD microglia in late disease show morphological dystrophy and reduced phagoc</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No study, in HD or any other model, has ever tested this specific CSF1R-depletion-then-TREM2-agonism sequence — this hypothesis is a rationa</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Bruttger et al. 2015&#x27;s &#x27;homeostatic repopulation&#x27; result was not itself generated in an HD model; whether microglia repopulat</span></div>
         </div>
       </div>
     </div>

@@ -1448,6 +1448,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 53.1/100. h123's tracker score of 65 was already genuine, not a fallback default — its experiment_script pointer named a file that never existed, so this is the first standalone report dinaciclib/CDK2 inhibition has ever had, the tracker's most clinically advanced CDK-family compound, but no CDK2 inhibitor has ever been tested in any HD model and systemic dosing carries an unresolved immune-suppression risk.",
         },
         {
+            "id": "EXP-165",
+            "date_display": "Sep 14, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_165_csf1r_trem2_sequential_h184_report.md",
+            "page": "",
+            "override_title": "Deplete, then recruit: sequencing CSF1R depletion and TREM2 agonism resolves the tracker's own microglial strategic fork on paper, not yet in data",
+            "fallback_title": "Deplete, then recruit: sequencing CSF1R depletion and TREM2 agonism resolves the tracker's own microglial strategic fork on paper, not yet in data",
+            "fallback_headline": "Score: 60.5/100. The tracker's first combination/sequencing hypothesis (h184) — a CSF1R-inhibitor pulse to clear activated microglia, followed by a TREM2 agonist during the repopulation window — directly answers h111's and h143's own self-flagged weaknesses against each other, but no study has ever tested the sequence itself.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",

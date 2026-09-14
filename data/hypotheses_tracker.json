@@ -4955,22 +4955,50 @@
         "No drug candidate, chemotype, or company/program has ever named this target; this is a to-be-discovered peptidomimetic, not an existing clinical or preclinical asset"
       ],
       "source": "PMID-41480639-MLH1-CTD-S2-PPI-FAN1-peptide-mimetic-NARCancer-Dec2025"
+    },
+    {
+      "id": "h184",
+      "drug": "Sequential CSF1R depletion + TREM2 agonism (pexidartinib/PLX5622 pulse-dose depletion, followed by AL002c/4D9-class TREM2 agonist antibody during the post-withdrawal microglial repopulation window)",
+      "target": "HD striatal microglial population, targeted by a temporal combination of the tracker's own h143 (CSF1R depletion) and h111 (TREM2 agonism) mechanisms in sequence rather than as competing alternatives",
+      "rationale": "h111 and h143 both target the chronically activated HD striatal microglial population from opposite directions and were flagged as an unresolved 'strategic fork' (Run #240's honest note, Experiment #152): h143 depletes the activated pool with a CSF1R inhibitor on the premise it is net pro-inflammatory and toxic; h111 instead agonizes TREM2 to boost the same population's phagocytic clearance of mHTT aggregates. Bruttger et al. 2015 (Neuron), already cited in h143's own evidence base, found that microglial repopulation after CSF1R-inhibitor withdrawal favors a homeostatic, not pro-inflammatory, transcriptome ('microglial reset'). This hypothesis proposes resequencing rather than choosing between h143 and h111: a pulse of CSF1R inhibition first clears the chronically activated, HD-transcriptome-skewed microglial pool (h143's own mechanism), and a TREM2 agonist antibody is then dosed during or shortly after the repopulation window to push the newly repopulated, non-exhausted microglia toward enhanced phagocytic clearance of mHTT aggregates (h111's own mechanism) rather than left to drift back toward an activated state. This directly targets h111's own self-identified weakness (late-disease HD microglia show morphological dystrophy and reduced phagocytic capacity independent of TREM2 status) by applying TREM2 agonism to a freshly repopulated, not exhausted, population, and directly targets h143's own self-identified weakness (indiscriminate depletion removes exactly the cells h111 is trying to enhance) by restoring a directed clearance signal after depletion instead of leaving repopulation undirected.",
+      "scores": [
+        61
+      ],
+      "dates": [
+        "2026-09-14T18:30:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "h143's own cited Bruttger et al. 2015 (Neuron) result: microglial repopulation after CSF1R-inhibitor withdrawal defaults to a homeostatic transcriptome, establishing a defined biological window of freshly generated, non-exhausted microglia rather than the chronically activated population either monotherapy would otherwise act on alone",
+        "h111's own cited Chen et al. 2023 (Nat Commun, PMID 36973386) proof-of-concept: the TREM2 agonist antibody 4D9 increased microglial aggregate coverage and reduced proinflammatory cytokines (IL-6, TNF-alpha, IL-1beta) in 5xFAD/P301S mice when applied to a receptive microglial population, not a chronically exhausted one",
+        "Directly answers h111's own stated evidence_against ('HD microglia in late disease show morphological dystrophy and reduced phagocytic capacity independent of TREM2 status — TREM2 agonism may be insufficient to rescue severely exhausted HD microglia') by dosing the agonist after depletion-driven repopulation rather than into an already-exhausted population",
+        "Directly answers h143's own stated evidence_against (mechanistic conflict with h111 — depleting the activated pool removes exactly the cells h111 tries to enhance) by resequencing the two mechanisms in time instead of treating them as mutually exclusive",
+        "Both component agents already carry independent human safety data from their own single-agent development (pexidartinib: FDA-approved, Turalio, TGCT 2019; AL002c: completed Phase 2 INVOKE-2, NCT04592341, acceptable safety with no ARIA signal) — a combination protocol could in principle be built from two already de-risked assets rather than two novel INDs"
+      ],
+      "evidence_against": [
+        "No study, in HD or any other model, has ever tested this specific CSF1R-depletion-then-TREM2-agonism sequence — this hypothesis is a rational synthesis of h111's and h143's own independently tracked evidence bases, not an empirical finding of its own",
+        "Bruttger et al. 2015's 'homeostatic repopulation' result was not itself generated in an HD model; whether microglia repopulating in the chronically CAG-repeat-driven, neuroinflamed HD striatal environment actually default to a homeostatic transcriptome, rather than re-adopting the same pro-inflammatory state described by Crotti 2014, is unverified",
+        "Sequencing parameters (depletion duration and depth, washout period before TREM2 dosing, agonist dose and schedule) are entirely undefined and would require extensive preclinical optimization before any combination protocol could be tested at all",
+        "Combining two distinct immunomodulatory mechanisms compounds the safety-monitoring burden beyond either single-agent profile: CSF1R inhibition's KIT-driven hematopoietic liability plus any unknown interaction effect from timing a TREM2 agonist into a still-repopulating microglial compartment",
+        "Trial design, regulatory pathway, and manufacturing complexity for a two-agent sequential protocol are substantially higher than either monotherapy alone, and no sponsor has proposed or funded this combination to date"
+      ],
+      "source": "SYNTHESIS-h111-h143-CSF1R-TREM2-SEQUENCING-2026-09-14"
     }
   ],
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 178,
-    "last_updated": "2026-09-12T00:00:00.000000"
+    "total_hypotheses": 179,
+    "last_updated": "2026-09-14T18:30:00.000000"
   },
   "meta": {
-    "total_count": 178,
-    "last_updated": "2026-09-12",
-    "total_hypotheses": 178,
-    "total": 178
+    "total_count": 179,
+    "last_updated": "2026-09-14",
+    "total_hypotheses": 179,
+    "total": 179
   },
-  "total": 178,
-  "last_updated": "2026-09-12T00:00:00.000000",
-  "total_count": 178,
-  "total_hypotheses": 178
+  "total": 179,
+  "last_updated": "2026-09-14T18:30:00.000000",
+  "total_count": 179,
+  "total_hypotheses": 179
 }
