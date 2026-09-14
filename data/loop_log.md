@@ -2671,3 +2671,89 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-14 — Run (Claude Code on the web session)
+
+**Branch:** claude/vibrant-rubin-va6azq
+**PR:** not yet opened (see note below)
+**Status:** New Experiment #24 published — standalone score for h044 (Elamipretide/cardiolipin)
+
+### PR hygiene note (this run only)
+This session's harness assigns one fixed designated branch per cloud
+session (`claude/vibrant-rubin-va6azq`) and instructs never pushing
+elsewhere without explicit permission. That is a different automation
+lane from the `auto/improve-*` rolling-branch convention this log
+otherwise documents, so this run develops on its designated branch
+instead of checking out an existing `auto/improve-*` PR. Repo state
+found this run, for whoever reviews next:
+- 13 open PRs exist on `main`, none merged since h083 (Run #53, this
+  log). Several each add exactly one hypothesis or experiment
+  (h084-h088 across PRs #255/#256/#258/#263/#265; Experiments #12-#15
+  across PRs #262/#268/#270/#271), so `main`'s tracker (h001-h083, 80
+  entries) and 11 experiment reports are well behind what's proposed.
+- PR #192 (`auto/improve-20260716-wve003-allele-selective`) is a
+  separate, 2-month-old, 220+-commit rolling branch that has
+  independently pushed its own hypothesis numbering past h150 and its
+  own experiment numbering past #164, entirely unmerged. Its own body
+  flags itself as needing a maintainer decision (squash-merge and
+  restart, or otherwise) — worth a human's look, not something this run
+  attempted to resolve.
+- Given that overlap risk, this run avoided adding a new h0xx drug
+  hypothesis (every fresh signal in the current 20-paper `data.json`
+  corpus already has an open PR proposing it) and instead closed a
+  different, unclaimed gap.
+
+### What was found
+Swept every hypothesis ID (h001-h083) in `data/hypotheses_tracker.json`
+against every `data/experiment_*_report.md` file on this branch. Eight
+hypotheses — h044, h045, h046, h047, h048, h049, h050, h054 — each
+already have a dedicated pipeline script in `src/`
+(`run_experiment_16` through `run_experiment_23`), but none has ever
+produced a report: those scripts need live Ollama + PubMed access, which
+this cloud sandbox does not have (confirmed 403 CONNECT-tunnel failures
+to `eutils.ncbi.nlm.nih.gov` and `clinicaltrials.gov` at the egress
+proxy this run — same constraint noted by PR #192).
+
+### What was done
+- Wrote `src/run_experiment_24_elamipretide_cardiolipin_h044.py` — a new,
+  rule-based (no LLM, no network) Evidence/Feasibility/Novelty scoring
+  script for h044, sourced entirely from h044's own tracker
+  `evidence_for`/`evidence_against` citations, following the no-network
+  scoring pattern PR #192 established for this same constraint.
+- Generated `data/experiment_024_elamipretide_cardiolipin_h044_report.md`
+  and `_results.json`. Composite score: **54.5/100** (Evidence 58 |
+  Feasibility 50 | Novelty 55).
+- Registered the new record in `data/experiments.json` (with sha256
+  `reviewed_sources` pins) and confirmed
+  `publications.validate_publications()` passes for all 13 records.
+- Regenerated `index.html` and `data/research_workspace.json` via
+  `python3 src/build_site.py --no-deploy` — Experiments shipped: 11 → 12.
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — the new report and script pass
+  clean; pre-existing failures on other pages/reports (missing medical
+  disclaimers on several HTML pages, missing limitations sections in
+  Experiments #6/#7/#8/#9) are unrelated to this change and were not
+  touched, to keep this run's diff scoped to one improvement.
+- Did **not** modify `data/hypotheses_tracker.json` — h044's own score
+  (64) and evidence lists are untouched; this run only gives it a
+  standalone writeup, matching how PR #192 handled its own
+  standalone-score runs.
+
+### Already tracked (verified not duplicated)
+Confirmed no other open PR or the PR #192 branch has already produced a
+report for h044/EXP-016 specifically (PR #192's own numbering is past
+#164 but its reports were never checked against this branch's own
+scripts 16-23; those PMIDs/URLs remain unclaimed on this designated
+branch as of this run).
+
+### Notes
+- `data/data.json` last updated 2026-09-12T12:03 UTC (>6h old); the
+  refresh step was attempted but PubMed/ClinicalTrials.gov both returned
+  403 at the egress proxy, so no live refresh was possible this run —
+  local corpus (`data/data.json`, `data/papers_full.json`) was used
+  instead, consistent with every run since #104 per PR #192.
+- Remaining gap for a future run: h045, h046, h047, h048, h049, h050,
+  h054 still each have an unrun pipeline script and no report.
+- Posted a summary comment to issue #29 for this run.
