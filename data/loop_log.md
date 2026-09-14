@@ -9605,3 +9605,45 @@ h123 (Dinaciclib/CDK1-CDK2 inhibitors) still has a stale `experiment_script` poi
 - Tracker entries with a stale (nonexistent-file) `experiment_script` pointer: **1** (h123 — was 3 at the start of this run: h123, h150, h151)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #254 — 2026-09-14
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #164 report for h123 (Dinaciclib/SNS-032/CDK2-IN-4, CDK1/CDK2 inhibitors as CDKN1A mimetics for MSN neuroprotection), closing the last of the three stale `experiment_script` pointer gaps Run #253 found
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 as the only `auto/improve-*` branch (plus the unrelated `claude/vibrant-rubin-*` and stale `auto/data-refresh-*` branches, none with open PRs). Checked out the existing head (`fffc1ec`, Run #253's h150/h151 fix commit) directly — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6332b8b6`, PR #287) is already an ancestor of this branch's tip — the branch already fully contains main's history (0 commits behind, 218 ahead before this run's commit) and needed no rebase or merge. A literal `git rebase origin/main` was attempted first and hit a spurious conflict in `src/build_site.py` at commit 4/213 — caused by git's default fork-point heuristic replaying already-integrated commits from this branch's stale July reflog rather than using the true merge-base — so it was aborted in favor of the ancestor check, which confirmed no actual drift existed.
+
+`data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, 42.4h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (same constraint reconfirmed in every run since #104); the fetcher's own cached-fallback logic kept existing data, so `data.json` had no diff to commit.
+
+### Signal found: h123's stale pointer was just as fixable as h150's, despite reading thinner at a glance
+Re-checked Run #253's own honest note, which left h123 open under the impression its tracker rationale was "the thinnest of the three" (a single-line `rationale` field) compared to h150's fuller writeup. On inspection, h123's `evidence_for` (5 points) and `evidence_against` (4 caveats) lists are in fact fully populated, several carrying explicit PMIDs (42409247, 20541506, 29358059) or a ClinicalTrials.gov ID (NCT00871169) — the same defect class as h150 and h153, just with a shorter prose `rationale` field. Its `experiment_script` field named `src/run_experiment_62_cdk2_cdkn1a_msn.py`, which has never existed; Experiments #65 and #71 cite dinaciclib/CDK2 only as a passing comparator, not a dedicated writeup.
+
+### What was done
+- Wrote `src/run_experiment_164_dinaciclib_cdk2_cdkn1a_h123.py` using the same rule-based deterministic scoring pattern as Experiments #144-#163 (no LLM, no live network), carrying forward h123's own tracker `evidence_for`/`evidence_against` entries verbatim
+- Scored Evidence/Feasibility/Novelty components (52/48/62) under the tracker's standard 0.40/0.35/0.25 weighting → composite **53.1/100**. Evidence scored moderately: an HD-specific genetic result (CDKN1A overexpression protects MSNs) plus general cell-cycle-re-entry mechanism support, but the tracker's own evidence_against explicitly flags the key paper as a genetic-overexpression result, not pharmacological — and no CDK1/CDK2 inhibitor has ever been tested in any HD model. Feasibility scored low-moderate: dinaciclib has real Phase 3 human safety/CNS-penetration data (NCT00871169, CLL) — more advanced than a from-scratch target — but zero HD-specific development and a self-flagged CDK2-dependent immune-suppression risk at systemic doses. Novelty scored moderate: the tracker's only CDK1/CDK2-specific entry, distinct from h052 (CDK4/6) and h075 (CDK5/p25), but within an already well-populated CDK-inhibitor family rather than a first-in-class mechanism
+- Ran `python3 run_experiment_164_dinaciclib_cdk2_cdkn1a_h123.py` → `data/experiment_164_dinaciclib_cdk2_cdkn1a_h123_report.md` + `_results.json`
+- Searched `data/papers_full.json` (22 papers) for "dinaciclib"/"CDK2"/"CDKN1A"/"p21"/"SNS-032"/"cell cycle re-entry" — zero hits, confirming no corroborating evidence exists in the local corpus beyond the tracker's own citations
+- Fixed `data/hypotheses_tracker.json` with one targeted string replacement (not a full `json.dump` rewrite, avoiding the non-ASCII-escaping pitfall flagged in Run #252): h123's `experiment_script` corrected to `src/run_experiment_164_dinaciclib_cdk2_cdkn1a_h123.py`. Verified valid JSON and a clean 1-line diff
+- Added an `EXP-164` card to `src/build_site.py`'s `experiments` list, immediately after `EXP-163`
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (178 hypotheses, unchanged; confirmed `EXP-164` renders)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29 and updated PR #192's description
+
+### Honest note for a future run
+All three stale `experiment_script` pointers found by Run #253's audit (h123, h150, h151) are now fixed — this specific defect class is closed as of this run, pending any new hypothesis added on another branch that lands on `main` with the same issue. A fresh full audit (every tracker `experiment_script` field against files on disk, and every hypothesis ID against every `data/experiment_*_report.md`/`_results.json` file) should still be re-run from scratch by a future run rather than assumed to stay closed, since hypotheses continue to be added on other branches faster than this rolling branch's PR hygiene step reviews them. The `origin/main` architecture-drift item (a separate `data/experiments.json` canonical registry with only 12 records vs. this branch's 131 hardcoded cards) remains fully open and unaddressed since Run #251 first surfaced it — still a decision for a human maintainer. This 2-month-old, 200+-commit rolling PR likely still warrants a human maintainer's decision on whether to squash-merge and restart it. Also worth a maintainer's attention: `git rebase origin/main` on this branch currently produces spurious conflicts due to a stale fork-point in the branch's own reflog, even though the branch is a strict superset of `origin/main`'s history (`git merge-base --is-ancestor origin/main HEAD` is the reliable check going forward, not a bare `git rebase`).
+
+### Counts
+- Total hypotheses: 178 (unchanged this run)
+- Experiments with real output: **132** report files verified on disk (was 131 — Experiment #164 added)
+- Unique `EXP-*` cards wired into `src/build_site.py`: **131** (was 130 — EXP-164 added)
+- Tracker entries with a stale (nonexistent-file) `experiment_script` pointer: **0** (was 1 — h123 fixed; all three from Run #253's audit now closed)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
