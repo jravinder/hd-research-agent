@@ -9562,3 +9562,46 @@ The full-tracker coverage gap is now closed to the same two intentional non-gaps
 - Unique `EXP-*` cards wired into `src/build_site.py`: **129** (was 128 — EXP-162 added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #253 — 2026-09-14
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+**Status:** Wrote the never-existing Experiment #163 report for h150 (TRPML1/MCOLN1 calcium-channel agonists: ML-SA1/MK6-83/SF22), fixing a stale `experiment_script` tracker pointer this run's audit found; also fixed h151's stale pointer to its own already-existing Experiment #127 file
+
+### PR hygiene
+`list_pull_requests` (open) returned PR #192 as the only `auto/improve-*` branch (plus the unrelated `claude/vibrant-rubin-*` and `auto/data-refresh-*` PRs). Checked out the existing head (`18252aa`, Run #252's h153 fix commit) directly — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` showed this branch's base was already `origin/main`'s current tip (`6332b8b6`) — `git merge origin/main` reported "Already up to date," so no conflict resolution was needed this run. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 at the outbound proxy (same constraint reconfirmed in every run since #104); `data.json` content was unchanged (no diff), nothing to commit from the refresh.
+
+### Signal found: two more stale `experiment_script` pointers, one genuine gap and one pure bookkeeping fix
+Re-ran Run #252's direct string-match coverage audit (every hypothesis ID against every `data/experiment_*_report.md`/`_results.json` file) — still zero gaps; h153's fix held, and no hypothesis added on another branch since Run #252 has landed on `main` yet. Then checked a narrower, complementary question: of the 16 tracker entries with a populated `experiment_script` field, do all 16 point at files that exist? Three do not:
+- **h123** (Dinaciclib/CDK1-CDK2 inhibitors): pointer names `src/run_experiment_62_cdk2_cdkn1a_msn.py`, which never existed, and no dedicated write-up exists anywhere (only cited as a comparator in Experiments #65 and #71). A single-line tracker rationale, the thinnest of the three — left open for a future run rather than rushed into a standalone report this run.
+- **h150** (TRPML1/MCOLN1 calcium-channel agonists: ML-SA1/MK6-83/SF22): pointer names `src/run_experiment_100_trpml1_tfe3_lysosomal_biogenesis.py`, which never existed. Genuine non-fallback tracker score of 67, status `preclinical`, 5 `evidence_for` citations and 4 explicit `evidence_against` caveats — the same defect class as h153, and the stronger of the two real gaps. **Claimed as this run's contribution.**
+- **h151** (LM11A-31/p75NTR modulator): pointer names `src/run_experiment_101_p75ntr_lm11a31_autophagy.py`, which never existed — but a real, complete standalone report already exists under a different filename, `src/run_experiment_127_lm11a31_p75ntr_neurotrophin.py` (Experiment #127, confirmed via its own docstring: "Hypothesis: h151"). Pure bookkeeping: corrected the pointer to the real file, no new script needed.
+
+### What was done
+- Wrote `src/run_experiment_163_ml_sa1_trpml1_tfe3_h150.py` using the rule-based deterministic scoring pattern established in Experiments #144-#162 (no LLM, no live network), carrying forward h150's own tracker `evidence_for`/`evidence_against` entries verbatim (PMID 42494065 IL17A-GSK3B-TFE3 axis; Tsunemi et al. 2019 *Nat Commun* ML-SA1 in PD iPSC neurons; Puertollano et al. 2018 *Nat Rev Mol Cell Biol* TRPML1-calcineurin-TFEB axis; Wang et al. 2015 *Cell* SF22 precursor/NPC rescue; Bhatt et al. 2022 *Brain* TRPML1 downregulation in R6/2 striatum)
+- Scored Evidence/Feasibility/Novelty components (60/44/74) under the tracker's standard 0.40/0.35/0.25 weighting → composite **57.9/100**. Evidence scored moderately: five independent sources including one HD-specific transcriptomic association, but the tracker's own `evidence_against` states plainly that no TRPML1 agonist has ever been tested in any HD model — weaker on directness than h153 (GLYN122 tested directly in R6/2 mice) despite broader source count. Feasibility scored low-moderate: a real three-generation chemical-probe pipeline (ML-SA1 → MK6-83 → SF22) with improving potency/selectivity and unpublished rodent brain-penetrance PK, but zero IND-track or clinical development for any indication. Novelty scored high (74): the tracker's only calcium-channel-agonist route to TFE3 nuclear translocation, mechanistically orthogonal to both h127 (GSK3B kinase inhibition) and h134 (anti-IL17A antibody neutralization), which converge on the same downstream target via different upstream nodes
+- Ran `python3 run_experiment_163_ml_sa1_trpml1_tfe3_h150.py` → `data/experiment_163_ml_sa1_trpml1_tfe3_h150_report.md` + `_results.json`
+- Searched `data/papers_full.json` (22 papers) for "TRPML1"/"MCOLN1"/"ML-SA1"/"mucolipin"/"SF22" — zero hits, confirming no corroborating evidence exists in the local corpus beyond sources already in the tracker
+- Fixed `data/hypotheses_tracker.json` with two targeted string replacements (not a full `json.dump` rewrite, avoiding the non-ASCII-escaping pitfall Run #252 flagged): h150's `experiment_script` corrected to `src/run_experiment_163_ml_sa1_trpml1_tfe3_h150.py`; h151's corrected to `src/run_experiment_127_lm11a31_p75ntr_neurotrophin.py`. Verified valid JSON and a clean 2-line diff after both edits
+- Added an `EXP-163` card to `src/build_site.py`'s `experiments` list, immediately after `EXP-162`
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` (178 hypotheses, unchanged; confirmed `EXP-163` renders — 130 unique `EXP-*` cards, up from 129)
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures, including the new report file
+- Re-fetched `origin/main` immediately before pushing — no drift; posted a summary comment to issue #29 and updated PR #192's description
+
+### Honest note for a future run
+h123 (Dinaciclib/CDK1-CDK2 inhibitors) still has a stale `experiment_script` pointer (`src/run_experiment_62_cdk2_cdkn1a_msn.py`, never existed) and zero dedicated experiment anywhere — the one remaining case of this defect class after this run. Its tracker entry is the thinnest of the three found this run (a single-line rationale versus h150's fully worked `evidence_for`/`evidence_against` lists), so a future run should either write it a proper standalone report following this run's and Run #252's pattern, or decide the single-line rationale needs expanding first. The `origin/main` architecture-drift item (a separate `data/experiments.json` canonical registry, still only 12 records vs. this branch's 130 hardcoded cards) remains fully open and unaddressed since Run #251 first surfaced it — still a decision for a human maintainer. This 2-month-old, 200+-commit rolling PR likely still warrants a human maintainer's decision on whether to squash-merge and restart it.
+
+### Counts
+- Total hypotheses: 178 (unchanged this run)
+- Experiments with real output: **131** report files verified on disk (was 130 — Experiment #163 added)
+- Unique `EXP-*` cards wired into `src/build_site.py`: **130** (was 129 — EXP-163 added)
+- Tracker entries with a stale (nonexistent-file) `experiment_script` pointer: **1** (h123 — was 3 at the start of this run: h123, h150, h151)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

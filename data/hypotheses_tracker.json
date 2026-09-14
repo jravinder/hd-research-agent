@@ -4024,7 +4024,7 @@
         "No published HD-specific TRPML1 agonism data as of 2026 — mechanism is inferred from IL17A-GSK3B-TFE3 validation (PMID 42494065) and cross-disease extrapolation from PD/NPC models"
       ],
       "signal_source": "PMID 42494065 (IL17A-GSK3B-TFE3 axis in HD, July 2026); Tsunemi et al. 2019 Nat Commun (ML-SA1 in PD iPSC neurons); Puertollano et al. 2018 Nat Rev Mol Cell Biol (TRPML1-calcineurin-TFEB axis); Wang et al. 2015 Cell (SF22 TRPML1 agonist)",
-      "experiment_script": "src/run_experiment_100_trpml1_tfe3_lysosomal_biogenesis.py",
+      "experiment_script": "src/run_experiment_163_ml_sa1_trpml1_tfe3_h150.py",
       "added_by": "autonomous_loop_2026-08-01"
     },
     {
@@ -4053,7 +4053,7 @@
         "In HD, mHTT disrupts axonal transport of BDNF; LM11A-31 does not restore BDNF transport to striatum (addressed by h015), limiting the full neurotrophic support"
       ],
       "signal_source": "PMID 39592326 (PMC12014305): LM11A-31 p75NTR modulation reduces mHTT aggregates in R6/2/zQ175dn via AMPK-autophagy; Phase 2a AD clinical data (Longo lab, Stanford)",
-      "experiment_script": "src/run_experiment_101_p75ntr_lm11a31_autophagy.py",
+      "experiment_script": "src/run_experiment_127_lm11a31_p75ntr_neurotrophin.py",
       "added_by": "autonomous_loop_2026-08-01"
     },
     {

@@ -1428,6 +1428,16 @@ def build_experiments_html():
             "fallback_headline": "Score: 58.7/100. h153's tracker score of 58 was already genuine, not a fallback default — its experiment_script pointer named a file that never existed, so this is the first standalone report GLYN122 has ever had, backed by real R6/2 in vivo mHTT reduction and motor-symptom improvement, but capped by the total absence of any development program since its 2022 publication.",
         },
         {
+            "id": "EXP-163",
+            "date_display": "Sep 14, 2026",
+            "model": "rule-based scoring",
+            "md": ROOT / "data" / "experiment_163_ml_sa1_trpml1_tfe3_h150_report.md",
+            "page": "",
+            "override_title": "TRPML1 calcium-channel agonists: a GSK3B-independent route to TFE3 nuclear translocation gets its own standalone score",
+            "fallback_title": "TRPML1 calcium-channel agonists: a GSK3B-independent route to TFE3 nuclear translocation gets its own standalone score",
+            "fallback_headline": "Score: 57.9/100. h150's tracker score of 67 was already genuine, not a fallback default — its experiment_script pointer named a file that never existed, so this is the first standalone report ML-SA1/MK6-83/SF22 has ever had, the tracker's only calcium-channel route to TFE3 activation, but no TRPML1 agonist has ever been tested in any HD model.",
+        },
+        {
             "id": "EXP-015",
             "date_display": "Sep 4, 2026",
             "model": "rule-based scoring",
