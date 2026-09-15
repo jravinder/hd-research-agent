@@ -7,6 +7,7 @@ Vercel auto-deploy.
 
 import json
 import os
+import re
 import subprocess
 import sys
 from html import escape
@@ -696,17 +697,17 @@ def _parse_experiment_report(md_path):
     return result
 
 
-def build_experiments_html():
-    """Build the 'Experiments we've shipped' section markup.
+def _experiment_cards():
+    """Canonical list of shipped, carded experiments.
 
-    Reads the six experiment_*_report.md files at build time, extracts a
-    headline finding from each, and renders 6 warm cream cards. Pages that
-    don't have a dedicated HTML writeup fall back to the raw markdown on
-    GitHub. Never crashes the build — defensive on every parse.
+    Single source of truth for both the "Experiments shipped" section and
+    the live-activity feed's recent-experiment events, so publish dates
+    come from this hand-set `date_display`, never from a report file's
+    filesystem mtime — mtime resets to checkout time on every git clone
+    (including every Vercel deploy), which would otherwise make old
+    experiments look "published today".
     """
-    GH_RAW = "https://github.com/jravinder/hd-research-agent/blob/main"
-
-    experiments = [
+    return [
         {
             "id": "EXP-001",
             "date_display": "Mar 27, 2026",
@@ -2039,6 +2040,27 @@ def build_experiments_html():
         },
     ]
 
+
+def _parse_card_date(date_display):
+    """Parse a card's hand-set 'Mon DD, YYYY' display date; None if malformed."""
+    try:
+        return datetime.strptime(date_display, "%b %d, %Y")
+    except (TypeError, ValueError):
+        return None
+
+
+def build_experiments_html():
+    """Build the 'Experiments we've shipped' section markup.
+
+    Reads the six experiment_*_report.md files at build time, extracts a
+    headline finding from each, and renders 6 warm cream cards. Pages that
+    don't have a dedicated HTML writeup fall back to the raw markdown on
+    GitHub. Never crashes the build — defensive on every parse.
+    """
+    GH_RAW = "https://github.com/jravinder/hd-research-agent/blob/main"
+
+    experiments = _experiment_cards()
+
     cards = []
     for exp in experiments:
         try:
@@ -2192,29 +2214,27 @@ def build_live_activity(data):
             "hypothesis_refiner",
         ))
 
-    # 3) Recent experiments (by mtime of report files)
+    # 3) Recent experiments — from the canonical card list's authored
+    # date_display, not report-file mtime (which resets on every git
+    # checkout/clone and would make old reports look published today).
     exp_reports = sorted(
         data_dir.glob("experiment_*_report.md"),
         key=lambda p: p.stat().st_mtime,
         reverse=True,
     )
-    all_exp_numbers = set()
-    carded_numbers = set()
-    for rep in exp_reports:
-        name = rep.stem
-        parts = name.split("_")
-        num = None
-        for part in parts:
-            if part.isdigit():
-                num = int(part)
-                break
-        if num is None:
+    dated_cards = []
+    for card in _experiment_cards():
+        match = re.match(r"EXP-(\d+)", card["id"])
+        card_dt = _parse_card_date(card["date_display"])
+        if not match or card_dt is None or not card["md"].exists():
             continue
-        all_exp_numbers.add(num)
+        dated_cards.append((card_dt, int(match.group(1))))
+    dated_cards.sort(key=lambda pair: pair[0], reverse=True)
+    carded_numbers = set()
+    for exp_dt, num in dated_cards:
         if num in carded_numbers or len(carded_numbers) >= 3:
             continue
         carded_numbers.add(num)
-        exp_dt = datetime.fromtimestamp(rep.stat().st_mtime)
         events.append((
             exp_dt,
             "science",
