@@ -734,6 +734,28 @@
     "trials",
     "hdbuzz"
   ],
+  "source_status": {
+    "papers": {
+      "status": "error",
+      "last_updated": "2026-09-12T12:03:03.432287",
+      "last_attempt": "2026-09-15T06:25:06.185274"
+    },
+    "trials": {
+      "status": "error",
+      "last_updated": "2026-09-12T12:03:03.432287",
+      "last_attempt": "2026-09-15T06:25:06.185274"
+    },
+    "hdbuzz": {
+      "status": "error",
+      "last_updated": "2026-09-12T12:03:03.432287",
+      "last_attempt": "2026-09-15T06:25:06.185274"
+    },
+    "targets": {
+      "status": "error",
+      "last_updated": null,
+      "last_attempt": "2026-09-15T06:25:06.185274"
+    }
+  },
   "stats": {
     "papers_count": 20,
     "trials_count": 30,

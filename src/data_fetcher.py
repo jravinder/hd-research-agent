@@ -350,6 +350,30 @@ def run():
         data["stale_sources"] = stale_sources
         print(f"  WARNING: {stale_sources} returned 0 fresh results — kept cached data instead of overwriting")
 
+    # Per-source freshness, consumed by build_site.py's build_source_freshness().
+    # A source's own last_updated only advances on a run where it actually
+    # returned fresh results; on failure it keeps the last successful
+    # timestamp instead of resetting, so the dashboard can show "PubMed synced
+    # 3 days ago, ClinicalTrials.gov synced today" rather than one aggregate
+    # snapshot date that hides which individual source is stale.
+    now_iso = datetime.now().isoformat()
+    prev_source_status = previous.get("source_status") or {}
+    source_status = {}
+    for key, fresh in fetched.items():
+        prev_status = prev_source_status.get(key) if isinstance(prev_source_status, dict) else None
+        prev_last_updated = prev_status.get("last_updated") if isinstance(prev_status, dict) else None
+        if prev_last_updated is None and previous.get(key):
+            # No per-source history yet, but this source has cached items from
+            # a prior run — that run's legacy global timestamp is the best
+            # known estimate of this source's own last successful sync.
+            prev_last_updated = previous.get("last_updated")
+        source_status[key] = {
+            "status": "ok" if fresh else "error",
+            "last_updated": now_iso if fresh else prev_last_updated,
+            "last_attempt": now_iso,
+        }
+    data["source_status"] = source_status
+
     # Summary stats
     data["stats"] = {
         "papers_count": len(data["papers"]),

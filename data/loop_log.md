@@ -9719,3 +9719,40 @@ This fix only touches the one stat that reads from a deduped-by-filename-number 
 - Unique `EXP-*` cards wired into `src/build_site.py`: 133 (unchanged this run — corrected the *displayed* badge to match, no new card added)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #257 — 2026-09-15
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`339e620`, Run #256's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6332b8b6`, PR #287, unchanged since Run #256) is still an ancestor of this branch's tip — no rebase or merge needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~66h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (same constraint reconfirmed in every run since #104); the fetcher's cached-fallback logic kept existing `papers`/`trials`/`hdbuzz`/`targets` data, so those fields had no diff to commit.
+
+### Signal found: a real, verifiable gap between what the site already renders and what data_fetcher.py produces
+With live network access still blocked, option (a) (a fresh literature-derived drug candidate) wasn't tractable without fabricating a citation, and prior runs (#254, #255) already confirmed the 179-entry tracker has no genuinely uncovered hypothesis left to add from the existing 22-paper local corpus. Instead, audited the codebase itself for a dead/unwired feature, the same angle Run #256 used for its stat-badge fix.
+
+Found one: `src/build_site.py` already defines `build_source_freshness(data)` (reads `data.get("source_status")`, a dict keyed by source with `status`/`last_updated`/`last_attempt`, to render each source's own freshness — e.g. "PubMed: Refresh failed; cached data. Last successful refresh: ...") and calls it at line 2671 to populate the "Data source freshness" panel on the dashboard. But `src/data_fetcher.py` never wrote a `source_status` field anywhere — it only ever wrote the coarser `stale_sources` (a bare list of source names with 0 fresh results). So the panel this code was clearly built to drive has been rendering "Source freshness unknown; per-source refresh history not recorded" for every one of the 4 sources on every build, and the separate "Daily refresh" pill in `build_live_activity` (which also reads `source_status`) was permanently stuck on its "unknown" fallback text too. Confirmed via `tests/test_source_freshness.py` and `tests/test_data_resilience.py`, an existing test suite that already codifies expected `source_status` semantics — running it before any change showed 15 pre-existing failures, several of which assert `source_status` is present and populated (e.g. `test_total_outage_preserves_every_source_and_freshness`, `test_source_missing_from_legacy_cache_has_unknown_freshness`).
+
+### What was done
+- Added `source_status` population to `data_fetcher.py`'s `run()`: for each of the 4 sources, records `status` ("ok" if this run's fetch returned data, else "error"), `last_updated` (this run's timestamp on success; on failure, carried forward from the previous run's own `source_status[key].last_updated` so a failing source's displayed freshness never silently resets), and `last_attempt` (always this run's timestamp, so the dashboard can show both "last succeeded" and "last tried"). For a source with no prior `source_status` entry at all but with cached items already in `data.json` (the case for `papers`/`trials`/`hdbuzz` today, since this is the first run to write the field), seeded `last_updated` from the legacy top-level `last_updated` timestamp as the best honest estimate, rather than defaulting to unknown/null and understating how stale the cached PubMed/trials/HDBuzz data actually is. `targets` (Open Targets, already empty before this run and today) correctly gets `last_updated: null` since it has never had a successful fetch in this repo's tracked history.
+- Ran `python3 data_fetcher.py` again with the new code — `data/data.json` now carries a real `source_status` block (papers/trials/hdbuzz: `status: error`, `last_updated` preserved at `2026-09-12T12:03:03`; targets: `status: error`, `last_updated: null`), all with today's `last_attempt`.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed the "Data source freshness" panel now renders real per-source detail ("PubMed: Refresh failed; cached data. Last successful refresh: September 12, 2026 at 12:03 PM ... Last attempt: September 15, 2026 ...", and correctly "Unknown" only for Open Targets, which has genuinely never synced) instead of the dead "Source freshness unknown" text for all 4 sources; the "Daily refresh" pill in the activity panel now reads "Daily refresh · cached sources" instead of "Daily refresh · source freshness unknown". 179 hypotheses, 133 experiments unchanged.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran the existing `tests/test_source_freshness.py` and `tests/test_data_resilience.py` suites before and after this change: baseline (pre-change) had 15 failures / 25 passed; after this change, 13 failures / 27 passed — this change fixed `test_source_missing_from_legacy_cache_has_unknown_freshness` and `test_total_outage_preserves_every_source_and_freshness` (both assert `source_status` exists and is populated) and did not newly break any test that passed before.
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29.
+
+### Honest note for a future run
+13 tests in `tests/test_data_resilience.py` and `tests/test_source_freshness.py` still fail after this change, and were already failing before it — this run did not introduce or fix most of them. Reading their names (`test_first_run_outage_does_not_invent_freshness`, `test_partial_failure_retains_source_age_across_repeated_runs`, `test_successfully_empty_sources_replace_old_cache`, `test_corrupt_cache_is_not_silently_overwritten`, `test_failed_replace_keeps_original_cache`, plus several in `test_source_freshness.py` around menu/skip-link/idempotent-analytics contracts) shows they encode a larger, apparently pre-planned refactor of `data_fetcher.py`'s resilience semantics — e.g. `last_updated` should stay `None` on a true first-run outage rather than defaulting to "now", a source that legitimately returns 0 results on a successful fetch should be distinguished from a fetch that failed outright (both currently collapse to the same "kept cached data" path), and a corrupted `data.json` should raise rather than being silently treated as `{}`. This is a genuinely different, larger unit of work than a single 6-hour run's improvement and touches the same function this run just edited, so a future run (or a human maintainer) should read both test files in full before changing `run()` again, to avoid re-fighting the same design decisions piecemeal. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Unique `EXP-*` cards wired into `src/build_site.py`: 133 (unchanged this run)
+- `source_status` populated in `data/data.json`: **yes** (was absent — first run to write it)
+- Guardrail check: 0 failures (unchanged this run)
+- Test suite: 27 passed / 13 failed in `tests/test_source_freshness.py` + `tests/test_data_resilience.py` (was 25 passed / 15 failed before this run's change)
+- PR #192 updated with this run's changes
