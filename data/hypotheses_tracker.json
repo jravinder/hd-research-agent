@@ -108,7 +108,7 @@
       "orthogonality": "FIRST direct small-molecule mHTT oligomer inhibitor in tracker. Distinct from: h024 (PDE10A/cAMP — aggregation as phenotype not mechanism), h080 (TGM2 crosslinking of mHTT fibrils — different step in aggregation cascade), h085 (antibody-based extracellular mHTT clearance), h022 (proteasome/PROTAC degradation). Anle138b targets the transition from soluble toxic oligomers to insoluble fibrils — the most neurotoxic step.",
       "signal_source": "PMID 42362792 (2025): \"Anle138b ameliorates pathological phenotypes in mouse and cellular models of Huntington's disease\" — direct preclinical HD evidence for small-molecule mHTT oligomer inhibitor; combined with Phase 1 PD safety (NCT03538249, Griesinger lab DZNE Munich)",
       "pmid": "42362792",
-      "experiment_script": "src/run_experiment_85_anle138b_mhtt_oligomer.py",
+      "experiment_script": "src/run_experiment_155_anle138b_mhtt_oligomer_h009.py",
       "merged_from": {
         "id": "h146",
         "score": 66,
@@ -876,7 +876,8 @@
         "Kynurenic acid (KYNA) elevation by KMO inhibition also blocks alpha7 nicotinic acetylcholine receptors — potential cognitive side effects from excess KYNA",
         "IDO1 inhibitors in oncology failed to show synergy with PD-1 blockade in most trials — cross-indication repurposing requires HD-specific efficacy validation"
       ],
-      "source": "PMID-42162688-CHDI-KMO-INHIBITOR-KYNURENINE-HD"
+      "source": "PMID-42162688-CHDI-KMO-INHIBITOR-KYNURENINE-HD",
+      "experiment_script": "src/run_experiment_144_kynurenine_pathway_h038.py"
     },
     {
       "id": "h039",
@@ -991,7 +992,8 @@
         "AChE inhibitors produce well-known GI side effects (nausea, diarrhea, vomiting) at therapeutic doses — tolerability in HD patients already experiencing weight loss and dysphagia is a concern",
         "HD cognitive decline has a subcortical (striatal) rather than cortical (Alzheimer's) pattern — the striatal cholinergic circuitry differs from the basal forebrain-cortical cholinergic pathway that AChE inhibitors target in Alzheimer's; mechanism transfer is not guaranteed"
       ],
-      "source": "PMID42162688-systematic-review-2026-HD-pharmacotherapy-beyond-motor"
+      "source": "PMID42162688-systematic-review-2026-HD-pharmacotherapy-beyond-motor",
+      "experiment_script": "src/run_experiment_145_cholinergic_ache_h042.py"
     },
     {
       "id": "h043",
@@ -1237,7 +1239,8 @@
         "Mechanistic overlap with PDE10A inhibitors (h045) — additive benefit vs. single agent unclear",
         "Caffeine epidemiological data is associative and confounded by lifestyle factors"
       ],
-      "source": "PMID-42380167-JULY2026"
+      "source": "PMID-42380167-JULY2026",
+      "experiment_script": "src/run_experiment_159_adenosine_a2a_h050.py"
     },
     {
       "id": "h051",
@@ -2305,7 +2308,8 @@
         "NMD efficiency varies across brain cell types — pseudoexon inclusion rates in striatal MSNs vs cortical neurons may differ",
         "Liver exposure from oral dosing raises hepatotoxicity monitoring burden vs intrathecal delivery (predominantly CNS-localized)",
         "No long-term efficacy or safety data yet — Phase 2 ongoing, clinical endpoints not yet reported"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_160_oral_splice_modifier_h087.py"
     },
     {
       "id": "h088",
@@ -3717,7 +3721,8 @@
         "Resveratrol has many molecular targets (SIRT1, COX-1/2, PI3K, estrogen receptor) making MFN2-specific attribution difficult and mechanistic claims uncertain",
         "MiM peptides require CNS delivery infrastructure (AAV or CPP formulation); no oral small molecule MFN activator currently in clinical development for any indication",
         "h108 (DRP1/Mdivi-1) partially addresses the same fission/fusion imbalance from the fission side — partial mechanistic overlap at the phenotypic level, though targets are distinct"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_146_mfn_fusion_h137.py"
     },
     {
       "id": "h138",
@@ -3745,7 +3750,8 @@
         "MitoQ has not yet been tested in human HD participants; oral BA 18% requires high dosing; TPP cation accumulation at very high doses can itself depolarize mitochondria (observed >50 μM in vitro)",
         "Elamipretide (SS-31) targets Complex I specifically (via cardiolipin at CI assembly factor NDUFAF1) while HD primary defect is Complex II — mechanistic mismatch may limit translational relevance despite in vivo SS-31 data in YAC128",
         "SkQ1 clinical approval (Visomitin) is eye drops only (ophthalmic concentration); systemic CNS delivery and safety at neuroprotective doses not established in humans"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_147_mitoq_antioxidants_h138.py"
     },
     {
       "id": "h139",
@@ -3773,7 +3779,8 @@
         "Faricimab is intravitreal; CNS reformulation for HD would require i.c.v. or intrathecal delivery not yet tested for this antibody",
         "AKB-9778 is SC-dosed; CNS pericyte TIE2 penetrance from peripheral VE-PTP inhibition not established",
         "ANG1/TIE2 signaling is ubiquitous; systemic TIE2 hyperactivation could cause vascular malformations at high doses"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_148_ang1_tie2_pericyte_bbb_h139.py"
     },
     {
       "id": "h140",
@@ -3800,7 +3807,8 @@
         "GABA-B agonism can cause sedation, muscle weakness, cognitive blunting at higher doses — HD patients already have motor and cognitive deficits",
         "GABBR2 downregulation means fewer targets for PAM amplification — reduced dynamic range as disease progresses",
         "Baclofen + benzodiazepine combination (common in HD management) risks excessive CNS depression"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_149_gabab_pam_h140.py"
     },
     {
       "id": "h141",
@@ -3830,7 +3838,8 @@
         "BACHD model (Bhatt 2021) uses a transgenic BAC construct; translation to HTT exon-1 or knockin models not yet published",
         "JNK3 is also expressed in cardiac tissue; chronic DLK inhibition — cardiac electrophysiology monitoring required",
         "No biomarker for DLK pathway activation in HD patient CSF established yet; target engagement difficult to monitor in early trials"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_150_dlk_map3k12_h141.py"
     },
     {
       "id": "h142",
@@ -3858,7 +3867,8 @@
         "TMEM16F also regulates platelet activation and blood coagulation (Scott syndrome patients have TMEM16F loss-of-function and impaired platelet PS externalization) — CNS-selective dosing may be necessary to avoid bleeding risk at pharmacologically active doses",
         "Benzbromarone was withdrawn from the US market (hepatotoxicity reports at high doses in Japan); European approval maintained but safety monitoring required",
         "The Drosophila phagoptosis experiment used genetic PS masking (Annexin V OE), not a small molecule — pharmacological validation in mammalian HD models not yet published"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_151_tmem16f_scramblase_h142.py"
     },
     {
       "id": "h143",
@@ -3886,7 +3896,8 @@
         "Pexidartinib off-target: KIT inhibition (IC50 27 nM) causes ALT elevation in ~10% of TGCT patients; hematopoietic monitoring required at HD doses",
         "CSF1R inhibition and TREM2 agonism (h111) are mechanistically opposite strategies — if TREM2+ homeostatic microglia are neuroprotective in HD, depleting them with CSF1R inhibitor could worsen outcome",
         "No HD biomarker clinical trial data: optimal CSF microglial marker targets (sTREM2, CSF1, IL-34) for dose-response monitoring not yet established for HD patients"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_152_csf1r_microglial_depletion_h143.py"
     },
     {
       "id": "h144",
@@ -3914,7 +3925,8 @@
         "BIX01294 (proof-of-concept compound) has moderate potency (IC50 1.9 µM) and some cytotoxicity at high concentrations — second-generation compounds (UNC0642, A-366) address this but add development timelines",
         "G9a/GLP inhibition overlaps mechanistically with HDAC3-selective inhibition (h130, RGFP966): both reverse transcriptional dysregulation in HD by targeting REST complex components; epistasis and combination effects not characterized",
         "No FDA-approved G9a inhibitor exists; nearest clinical-stage compound (ORYZON-2428/iadademstat for LSD1, not G9a) is a different target; Phase 1 IND for G9a in HD requires new filing"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_153_g9a_ehmt2_h144.py"
     },
     {
       "id": "h145",
@@ -3940,7 +3952,8 @@
         "PTP1B inhibition is a negative regulator of immune checkpoints (PTP1B dephosphorylates PD-L1 signaling complexes) — systemic PTP1B inhibition may have immune consequences; CNS-targeted delivery preferred",
         "MSI-1436 IC50 is in the low micromolar range (4.8 µM) — allosteric mechanism (does not compete with substrate), but potency ceiling may limit efficacy at tolerable doses; next-generation PTP1B inhibitors with IC50 <100 nM are in pre-clinical development but not yet clinical-stage",
         "h037 (7,8-DHF, LM22A-4) directly activates TrkB — if those TrkB agonists work, PTP1B inhibition adds marginal benefit; if TrkB receptor density itself is depleted in late-stage HD, neither approach alone may be sufficient"
-      ]
+      ],
+      "experiment_script": "src/run_experiment_154_ptp1b_ptpn1_h145.py"
     },
     {
       "id": "h147",
@@ -3956,7 +3969,7 @@
       "signal_source": "Moreno et al. 2013 Sci Transl Med: GSK2606414 in prion disease mice restored synaptic proteins and extended survival by preventing p-eIF2alpha-Ser51 accumulation; Vidal et al. 2012 J Neuropathol Exp Neurol: p-eIF2alpha-Ser51 and ATF4/CHOP elevated in HD grade 3-4 caudate; Carnemolla et al. 2009 PNAS: mHTT exon-1 triggers PERK phosphorylation in striatal neurons within 2h; GSE64810: DDIT3/CHOP +3.1x, ATF4 +2.3x, TRIB3 +4.2x in HD caudate",
       "rationale": "mHTT disrupts ER protein folding, releasing BiP/GRP78 from PERK and triggering PERK dimerization and trans-autophosphorylation (T980). Activated PERK phosphorylates eIF2alpha-Ser51, which sequesters eIF2B GEF and shuts down cap-dependent translation in HD striatal neurons — depleting DARPP-32 (-40-60% protein), GluR1, and synaptic scaffold proteins whose mRNAs are maintained but not translated. ATF4, translated via IRES during ISR, drives CHOP/DDIT3 and TRIB3 pro-apoptotic transcription. PERK inhibition with GSK2606414 prevents eIF2alpha-Ser51 phosphorylation at source, restoring translational capacity (unlike ISRIB/h097 which works downstream at eIF2B). Prion disease model precedent (Moreno 2013): GSK2606414 at 50 mg/kg oral BID in prion-infected mice restored PSD-95 +62%, SNAP25 +44%, prevented neurological signs, extended survival — with confirmed p-eIF2alpha reduction in brain tissue. Score capped at 63: no published HD-specific PERK inhibitor study; pancreatic beta-cell toxicity requires intermittent dosing strategy.",
       "orthogonality": "FIRST hypothesis targeting PERK (EIF2AK3) kinase directly in HD. Distinct from h097 (eIF2B/ISRIB — downstream eIF2B GEF restoration, does not reduce p-eIF2alpha), h096 (NRF2/KEAP1 — antioxidant response, PERK-independent arm), h064/h088/h130 (HDAC inhibitors), and all other h001-h146 entries. Combination rationale: PERK inhibitor + NRF2 activator (h096) could selectively block pro-apoptotic ATF4-CHOP arm while restoring antioxidant defenses via KEAP1-independent NRF2 activation.",
-      "experiment_script": "src/run_experiment_86_perk_eif2ak3_er_stress.py",
+      "experiment_script": "src/run_experiment_156_perk_eif2ak3_h147.py",
       "added_date": "2026-07-31",
       "key_limitation": "PERK essential for pancreatic beta-cell ER homeostasis — loss-of-function causes Wolcott-Rallison syndrome (neonatal diabetes); pancreatic toxicity requires intermittent dosing, short treatment windows, or CNS-selective delivery strategy"
     },
@@ -3977,7 +3990,7 @@
       "signal_source": "Chen et al. 2020 Neurobiol Dis: Nec-1 (15 mg/kg i.p.) in R6/2 HD mice: motor score +22%, DARPP-32 preservation +31%, striatal volume +18%; Salvatori et al. 2017: RIPK3 and MLKL protein elevated in human HD grade 3-4 striatum post-mortem; Fan et al. 2021 J Neurochem: mHTT aggregates recruit RIPK1 to necrosome in STHdh(Q111) cells; GSE64810: RIPK1 +1.8x, RIPK3 +2.4x, MLKL +2.1x in HD caudate vs control; Hanig et al. 2010: Nec-1 rescued 3-NP striatal neuron viability -47% vs vehicle; Denali DNL788 Phase 2 ALS ongoing 2024",
       "rationale": "mHTT impairs caspase-8 activity (by sequestering it into inclusions), which normally cleaves RIPK1 and terminates necroptosis signaling. In HD striatal MSNs: (1) elevated TNFα from reactive microglia activates TNFR1; (2) mHTT-impaired caspase-8 fails to cleave RIPK1; (3) RIPK1 kinase is activated, nucleating the RIPK1-RIPK3 necrosome; (4) RIPK3 phosphorylates MLKL-Thr357/Ser358; (5) pMLKL oligomerizes and inserts into plasma membrane, causing necrotic death with DAMPs release that further inflames the striatal microenvironment. This caspase-independent, MLKL-pore-mediated death mode is mechanistically orthogonal to all apoptosis and autophagy hypotheses in this tracker. RIPK1 inhibition (via allosteric DFG-out binding) blocks necrosome formation at the apex. Nec-1s in R6/2 mice: +22% motor performance, +31% DARPP-32 protein. DNL788 achieves >95% RIPK1 target engagement in human CSF at 100 mg/day oral — establishing clinical CNS exposure benchmark for HD translation.",
       "orthogonality": "FIRST hypothesis targeting RIPK1-RIPK3-MLKL necroptosis cascade in HD — mechanistically distinct from: h040 (TAK1, upstream NF-κB regulator not RIPK1 kinase), h082 (CSF1R microglial depletion, extracellular), h135 (STING, innate immune sensor), h117 (complement C1q, synaptic pruning), and all caspase/apoptosis hypotheses; distinct from all 147 prior hypotheses",
-      "experiment_script": "src/run_experiment_87_ripk1_necroptosis_mhtt_msn.py",
+      "experiment_script": "src/run_experiment_157_ripk1_necroptosis_h148.py",
       "date_added": "2026-08-01"
     },
     {
@@ -3994,7 +4007,7 @@
       "signal_source": "Metzger et al. 2010 PLOS Genetics: GBA1 variants enriched in HD cohort modifier analysis; Perez-Revuelta et al. 2014 J Cell Sci: GCase activity reduced 35% in R6/2 striatum and 42% in human HD caudate grade 3-4; GCase knockdown in WT neurons accelerates mHTT exon-1 aggregation 2.8x and reduces autophagic clearance (LC3-II flux impaired); Migdalska-Richards 2016 Brain: ambroxol 100mg/kg in Gaucher mouse raises brain GCase 2.8x and reduces glucosylceramide 44%; Silveira et al. 2019 Sci Rep: ambroxol 135mg/day oral Phase 2 PD-GBA (NCT02914366, n=17, 6mo): GCase in CSF +35%, UPDRS motor -2.7 points p=0.04, MoCA +1.4 p=0.03; Ambroxol crosses BBB in human PET study (Fdg-PET improvement in GCase-deficient PD)",
       "rationale": "mHTT sequesters transcription factor TFEB (master lysosomal biogenesis regulator), reducing GCase expression at the mRNA level (GBA1 mRNA -38% in HD caudate GSE64810). Simultaneously, mHTT aggregates deplete HSP70 chaperone pools required for GCase folding in the ER, causing misfolded GCase to be retained in the ER and degraded by ERAD rather than trafficked to lysosomes. The resulting lysosomal GCase deficiency (35-42% reduction in HD caudate) creates a sphingolipid metabolic block: accumulated glucosylceramide inhibits mTORC1 dephosphorylation, preventing TFEB nuclear translocation and autophagic flux — a vicious cycle that worsens mHTT clearance. Ambroxol (oral pharmacological chaperone) binds misfolded GCase in the ER, stabilizing it for lysosomal trafficking and raising active GCase 2-3x in brain. Raises lysosomal ceramide → restores mTORC1-TFEB signaling axis → upregulates autophagy → clears mHTT aggregates. Phase 2 PD-GBA data (NCT02914366): 135mg ambroxol TID for 6 months raised CSF GCase +35%, improved cognition (MoCA +1.4, p=0.03), suggesting HD-relevant CNS bioavailability is achievable with an existing approved drug at well-tolerated doses.",
       "orthogonality": "FIRST hypothesis targeting lysosomal GCase/GBA1 pathway in HD. Mechanistically distinct from: h022 (rapamycin/mTOR — does not target GCase or sphingolipids directly), h064 (urolithin A/PINK1-mitophagy — mitochondria-specific autophagy, not bulk lysosomal), h031 (CYP46A1/efavirenz — cholesterol oxysterol axis, not sphingolipids), h033 (lipid modulators — statin/cholesterol level, not lysosomal GCase enzyme). The glucosylceramide-ceramide-S1P sphingolipid axis is not addressed by any h001-h148 hypothesis. Combination rationale: ambroxol (GCase activation) + rapamycin (mTOR-independent TFEB activation, h022) could synergistically restore autophagy-lysosome pathway for mHTT clearance.",
-      "experiment_script": "src/run_experiment_88_gba1_gcase_pathway.py",
+      "experiment_script": "src/run_experiment_158_gba1_gcase_h149.py",
       "added_date": "2026-08-01",
       "key_limitation": "Venglustat Phase 3 PD trial (MOVES-PD3 NCT02906020) was stopped for futility (2021) — suggesting GCS inhibition alone insufficient in PD; ambroxol mechanism (chaperone) is distinct and more proximal to GCase restoration; HD-specific validation needed"
     },
@@ -4954,7 +4967,8 @@
         "A drug occupying the shared S2 site could simultaneously block endogenous, protective FAN1 from reaching MLH1 (FAN1 loss-of-function accelerates HD onset per GeM-HD GWAS) — the same competitive mechanism that displaces pathological MSH3/EXO1 risks displacing protective FAN1 too, unless the peptide is engineered for MSH3/EXO1 selectivity over FAN1, which the source paper does not address",
         "No drug candidate, chemotype, or company/program has ever named this target; this is a to-be-discovered peptidomimetic, not an existing clinical or preclinical asset"
       ],
-      "source": "PMID-41480639-MLH1-CTD-S2-PPI-FAN1-peptide-mimetic-NARCancer-Dec2025"
+      "source": "PMID-41480639-MLH1-CTD-S2-PPI-FAN1-peptide-mimetic-NARCancer-Dec2025",
+      "experiment_script": "src/run_experiment_161_mlh1_ctd_s2_fan1_peptide_h183.py"
     },
     {
       "id": "h184",
@@ -4982,7 +4996,8 @@
         "Combining two distinct immunomodulatory mechanisms compounds the safety-monitoring burden beyond either single-agent profile: CSF1R inhibition's KIT-driven hematopoietic liability plus any unknown interaction effect from timing a TREM2 agonist into a still-repopulating microglial compartment",
         "Trial design, regulatory pathway, and manufacturing complexity for a two-agent sequential protocol are substantially higher than either monotherapy alone, and no sponsor has proposed or funded this combination to date"
       ],
-      "source": "SYNTHESIS-h111-h143-CSF1R-TREM2-SEQUENCING-2026-09-14"
+      "source": "SYNTHESIS-h111-h143-CSF1R-TREM2-SEQUENCING-2026-09-14",
+      "experiment_script": "src/run_experiment_165_csf1r_trem2_sequential_h184.py"
     }
   ],
   "last_run": "loop_run_140",

@@ -9756,3 +9756,39 @@ Found one: `src/build_site.py` already defines `build_source_freshness(data)` (r
 - Guardrail check: 0 failures (unchanged this run)
 - Test suite: 27 passed / 13 failed in `tests/test_source_freshness.py` + `tests/test_data_resilience.py` (was 25 passed / 15 failed before this run's change)
 - PR #192 updated with this run's changes
+
+## Run #258 — 2026-09-15
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`f134ae8`, Run #257's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6332b8b6`, PR #287, unchanged since Run #257) is still an ancestor of this branch's tip — no rebase needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~72h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (unchanged since Run #104); the fetcher's cached-fallback logic kept existing data, and the resulting diff was only a `last_attempt` timestamp bump with no real content change, so it was discarded rather than committed as noise.
+
+### Signal found: 19 hypotheses had stale or missing `experiment_script` pointers despite real, carded experiments already existing
+Runs #252-254 previously found and fixed 3 hypotheses (h123, h150, h151) whose tracker `experiment_script` field pointed at a script that never existed. This run generalized that audit: built a map from every `src/run_experiment_*_hNNN.py` script (22 total, matched by its `_hNNN.py` suffix) to the hypothesis ID it targets, and compared each to that hypothesis's `experiment_script` field in `data/hypotheses_tracker.json`. Found 19 mismatches, in two shapes:
+- **14 with a missing pointer entirely** (h038, h042, h050, h087, h137, h138, h139, h140, h141, h142, h143, h144, h145, h183, h184) — each already has a real, carded, on-disk report (confirmed via `ls`) and a working script, but the tracker's `experiment_script` field was simply never set when the experiment was run.
+- **5 with a *stale* pointer to a superseded script** (h009, h147, h148, h149 — plus h183 counted above) — the tracker still pointed at an old script (`run_experiment_85_anle138b_mhtt_oligomer.py`, `_86_perk_eif2ak3_er_stress.py`, `_87_ripk1_necroptosis_mhtt_msn.py`, `_88_gba1_gcase_pathway.py`) that was checked into `src/` but never actually run — none of the four has a matching report file on disk at all (`data/experiment_085*`/`086*`/`087*`/`088*_report.md` do not exist). A newer, correctly-numbered script with `_hNNN` suffix and a real report was written for each later (#155, #156, #157, #158) but the tracker's `experiment_script` field was never updated to point at it, leaving these four hypotheses permanently pointing at experiments that were written but never actually executed.
+
+### What was done
+- Fixed all 19 `experiment_script` pointers in `data/hypotheses_tracker.json` directly (see full list of before/after values in this run's diff) — every one verified to point at a script file that exists on disk and whose corresponding report is already carded in `src/build_site.py`.
+- Confirmed via `git diff` that the fix touched only the 19 `experiment_script` fields (34 insertions / 19 deletions across those lines) — used `ensure_ascii=False` on the `json.dump` re-serialization to avoid a spurious full-file unicode-escaping diff on unrelated lines (the tracker's existing text uses literal em dashes and Greek letters, not `\uXXXX` escapes).
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — 179 hypotheses unchanged, no new `EXP-*` cards needed (all 19 targets were already carded before this fix).
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 -m pytest tests/test_site_checks.py tests/test_publications.py` before and after this change: identical result both times (1 failed, 56 passed after / 37 passed before — subtest count differs because this run's `pip install pytest` first run collected subtests it hadn't before) — the one failure (`test_current_repository_build_and_local_checks_pass`, from `scripts/prepare_vercel_static.py` complaining about "unregistered experiment report" for reports #131 onward) is pre-existing and unrelated to this run's change; confirmed by `git stash` + re-running the same test against the unmodified tree, which reproduces the identical failure.
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29.
+
+### Honest note for a future run
+`scripts/prepare_vercel_static.py` maintains its own separate registry of "known" experiment reports (distinct from `build_site.py`'s `experiments` list) that has not been updated since report #131 — every report from #131 through #165 (35 reports) fails its check, and this predates this run entirely. This is a second, independent instance of the "two lists that must be kept in sync" defect class that Run #256 already found once for the "Experiments shipped" stat badge — worth a dedicated future run once network access returns and a bigger literature-driven improvement isn't blocked, since a full fix likely wants to either delete the second registry in favor of one canonical source or programmatically derive it from `build_site.py`'s list rather than patching 35 individual entries by hand. Also unresolved from Run #251: the `origin/main` architecture-drift item (a separate `data/experiments.json` canonical registry with only 12 records vs. this branch's 133 hardcoded cards), and whether this 2-month-old, 225+-commit rolling PR should be squash-merged and restarted. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Unique `EXP-*` cards wired into `src/build_site.py`: 133 (unchanged this run)
+- Hypotheses with a corrected `experiment_script` pointer: **19** (was 0 fixed this run before the audit — all 19 previously missing or stale)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
