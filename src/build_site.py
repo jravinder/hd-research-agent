@@ -2410,7 +2410,9 @@ def build_live_activity(data):
     else:
         edge_color, edge_label = "amber", "paused"
 
-    exp_count = len(all_exp_numbers) if all_exp_numbers else len(exp_reports)
+    # Count report files, not unique numeric IDs: EXP-003 and EXP-003-GEMMA are
+    # two distinct, separately-carded reports that share the "003" filename number.
+    exp_count = len(exp_reports)
     # Active hypotheses: non-deprioritized
     active_hyp = sum(1 for h in hyp_list if h.get("status") not in {"deprioritized"})
 
