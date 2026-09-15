@@ -9686,3 +9686,36 @@ h184's evidence base is entirely a synthesis of h111's and h143's own pre-existi
 - Combination/sequencing hypotheses in the tracker: **1** (was 0 — h184 is the first)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #256 — 2026-09-15
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`8e9f9f7`, Run #255's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6332b8b6`, PR #287, unchanged since Run #255) is still an ancestor of this branch's tip — no rebase or merge needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~60h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (same constraint reconfirmed in every run since #104); the fetcher's cached-fallback logic kept existing data, so `data.json` had no diff to commit.
+
+### Signal found: a stat-accuracy bug, not a literature gap
+With live network access still blocked, a fresh literature-derived drug candidate (option a) wasn't tractable without fabricating citations, and prior runs (#254, #255) already confirmed the tracker has no genuinely uncovered hypothesis and no stale `experiment_script` pointers left. Instead of repeating those exhausted audits, audited the homepage's own displayed stats against the files actually on disk.
+
+Found a real, verifiable discrepancy: the "Experiments shipped" badge on `index.html` (from `build_site.py`'s `build_live_activity`) computed its count by parsing the leading digit-run out of each `experiment_*_report.md` filename into a `set`, then counting the set. This silently collapses `experiment_003_report.md` and `experiment_003_gemma4_report.md` into a single "003" — but these are two intentionally distinct, separately-carded experiments (`EXP-003`, a qwen3.5-vs-Llama-3.1 model comparison, and `EXP-003-GEMMA`, the same corpus re-run on Gemma 4, per `src/build_site.py`'s own `experiments` list). The badge showed **132** while both the actual file count (`ls data/experiment_*_report.md | wc -l`) and a direct count of `"id": "EXP-..."` entries in `build_site.py`'s `experiments` list independently confirmed **133**. Verified no other numeric collisions exist among the 133 report filenames (only "003" collides) before treating this as an isolated one-line fix rather than a wider naming problem.
+
+### What was done
+- Fixed `src/build_site.py`'s `build_live_activity`: `exp_count` now counts `len(exp_reports)` (the glob of report files) directly instead of `len(all_exp_numbers)` (a set of parsed filename numbers). Left `carded_numbers`/`all_exp_numbers` themselves untouched — they still correctly dedupe the separate "recent activity" feed items by number so EXP-003 and EXP-003-GEMMA don't both appear as near-duplicate feed entries, which is a different, intentional use of the same parsed number
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — confirmed the "Experiments shipped" badge now reads **133**; 179 hypotheses unchanged
+- Ran `python3 scripts/check_site_links.py --local .` — passed
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29
+
+### Honest note for a future run
+This fix only touches the one stat that reads from a deduped-by-filename-number set; no other displayed count was found to use the same pattern (`grep`-checked for other `all_exp_numbers`/`carded_numbers` usages — none). The `origin/main` architecture-drift item (a separate `data/experiments.json` canonical registry with only 12 records vs. this branch's 133 hardcoded cards) remains open since Run #251, still a decision for a human maintainer, as does whether this 2-month-old, 220+-commit rolling PR should be squash-merged and restarted. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104) — the tracker's ordinary hypothesis-discovery process from fresh literature is still on hold until that access is restored.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Unique `EXP-*` cards wired into `src/build_site.py`: 133 (unchanged this run — corrected the *displayed* badge to match, no new card added)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
