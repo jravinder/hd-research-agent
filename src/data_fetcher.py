@@ -126,7 +126,10 @@ def fetch_pubmed(
     try:
         resp = requests.get(PUBMED_SEARCH, params=params, timeout=30)
         resp.raise_for_status()
-        pmids = resp.json().get("esearchresult", {}).get("idlist", [])
+        search_result = resp.json()
+        if "esearchresult" not in search_result:
+            raise ValueError("PubMed search response missing esearchresult")
+        pmids = search_result["esearchresult"].get("idlist", [])
         print(f"  PubMed: found {len(pmids)} papers")
 
         if not pmids:
@@ -139,9 +142,12 @@ def fetch_pubmed(
         resp2.raise_for_status()
 
         root = ET.fromstring(resp2.text)
+        articles = root.findall(".//PubmedArticle")
+        if not articles:
+            raise ValueError("PubMed efetch returned no parseable articles for a non-empty id list")
         papers = []
         skipped = []
-        for article in root.findall(".//PubmedArticle"):
+        for article in articles:
             medline = article.find(".//MedlineCitation")
             art = medline.find(".//Article")
             pmid = medline.findtext(".//PMID", "")
@@ -190,7 +196,7 @@ def fetch_pubmed(
         return papers
     except Exception as e:
         print(f"  PubMed ERROR: {e}")
-        return []
+        return None
 
 
 def fetch_trials(condition="Huntington Disease", max_results=30):
@@ -206,9 +212,11 @@ def fetch_trials(condition="Huntington Disease", max_results=30):
         resp = requests.get(CT_API, params=params, timeout=30)
         resp.raise_for_status()
         data = resp.json()
+        if "studies" not in data:
+            raise ValueError("ClinicalTrials.gov response missing studies")
 
         trials = []
-        for study in data.get("studies", []):
+        for study in data["studies"]:
             proto = study.get("protocolSection", {})
             ident = proto.get("identificationModule", {})
             status_mod = proto.get("statusModule", {})
@@ -239,7 +247,7 @@ def fetch_trials(condition="Huntington Disease", max_results=30):
         return trials
     except Exception as e:
         print(f"  ClinicalTrials.gov ERROR: {e}")
-        return []
+        return None
 
 
 def fetch_hdbuzz():
@@ -249,6 +257,8 @@ def fetch_hdbuzz():
         resp = requests.get(HDBUZZ_RSS, timeout=15)
         resp.raise_for_status()
         root = ET.fromstring(resp.text)
+        if root.tag != "rss" or root.find("channel") is None:
+            raise ValueError("HDBuzz response is not a valid RSS feed")
 
         articles = []
         for item in root.findall(".//item")[:10]:
@@ -262,7 +272,7 @@ def fetch_hdbuzz():
         return articles
     except Exception as e:
         print(f"  HDBuzz ERROR: {e}")
-        return []
+        return None
 
 
 def fetch_open_targets():
@@ -287,22 +297,27 @@ def fetch_open_targets():
             json={"query": query},
             timeout=15,
         )
-        if resp.ok:
-            data = resp.json().get("data", {}).get("disease", {})
-            rows = data.get("associatedTargets", {}).get("rows", [])
-            targets = []
-            for r in rows:
-                t = r.get("target", {})
-                targets.append({
-                    "symbol": t.get("approvedSymbol", ""),
-                    "name": t.get("approvedName", ""),
-                    "score": round(r.get("score", 0), 3),
-                })
-            print(f"  Open Targets: found {len(targets)} associated targets")
-            return targets
+        resp.raise_for_status()
+        payload = resp.json()
+        if payload.get("errors"):
+            raise ValueError(f"Open Targets GraphQL errors: {payload['errors']}")
+        if "data" not in payload:
+            raise ValueError("Open Targets response missing data")
+        data = payload["data"].get("disease", {})
+        rows = data.get("associatedTargets", {}).get("rows", [])
+        targets = []
+        for r in rows:
+            t = r.get("target", {})
+            targets.append({
+                "symbol": t.get("approvedSymbol", ""),
+                "name": t.get("approvedName", ""),
+                "score": round(r.get("score", 0), 3),
+            })
+        print(f"  Open Targets: found {len(targets)} associated targets")
+        return targets
     except Exception as e:
         print(f"  Open Targets ERROR: {e}")
-    return []
+        return None
 
 
 def run():
@@ -315,11 +330,10 @@ def run():
 
     previous = {}
     if DATA_FILE.exists():
-        try:
-            with open(DATA_FILE) as f:
-                previous = json.load(f)
-        except (json.JSONDecodeError, OSError):
-            previous = {}
+        # A corrupt cache must not be silently discarded and overwritten —
+        # surface it so a human notices, rather than quietly resetting to {}.
+        with open(DATA_FILE) as f:
+            previous = json.load(f)
 
     fetched = {
         "papers": fetch_pubmed(),
@@ -328,27 +342,26 @@ def run():
         "targets": fetch_open_targets(),
     }
 
-    # A source returning 0 results usually means the fetch itself failed
-    # (e.g. network/proxy blocked), not that zero new items exist. Falling
-    # back to the last cached values avoids wiping data.json to empty on a
-    # transient outage.
+    # Each fetch_* function returns None when the fetch itself failed
+    # (network/proxy blocked, malformed payload) and a list — possibly empty —
+    # on a genuine success. Only a None falls back to the cached values; a
+    # real zero-result success must be allowed to replace old cached items.
+    now_iso = datetime.now().isoformat()
     data = {}
     stale_sources = []
     for key, fresh in fetched.items():
         prev_items = previous.get(key, [])
-        if not fresh and prev_items:
+        if fresh is None:
             data[key] = prev_items
             stale_sources.append(key)
         else:
             data[key] = fresh
 
-    any_fresh = any(fetched.values())
-    data["last_updated"] = (
-        datetime.now().isoformat() if any_fresh else previous.get("last_updated", datetime.now().isoformat())
-    )
+    all_fresh = all(v is not None for v in fetched.values())
+    data["last_updated"] = now_iso if all_fresh else previous.get("last_updated")
     if stale_sources:
         data["stale_sources"] = stale_sources
-        print(f"  WARNING: {stale_sources} returned 0 fresh results — kept cached data instead of overwriting")
+        print(f"  WARNING: {stale_sources} failed to fetch — kept cached data instead of overwriting")
 
     # Per-source freshness, consumed by build_site.py's build_source_freshness().
     # A source's own last_updated only advances on a run where it actually
@@ -356,7 +369,6 @@ def run():
     # timestamp instead of resetting, so the dashboard can show "PubMed synced
     # 3 days ago, ClinicalTrials.gov synced today" rather than one aggregate
     # snapshot date that hides which individual source is stale.
-    now_iso = datetime.now().isoformat()
     prev_source_status = previous.get("source_status") or {}
     source_status = {}
     for key, fresh in fetched.items():
@@ -368,8 +380,8 @@ def run():
             # known estimate of this source's own last successful sync.
             prev_last_updated = previous.get("last_updated")
         source_status[key] = {
-            "status": "ok" if fresh else "error",
-            "last_updated": now_iso if fresh else prev_last_updated,
+            "status": "ok" if fresh is not None else "error",
+            "last_updated": now_iso if fresh is not None else prev_last_updated,
             "last_attempt": now_iso,
         }
     data["source_status"] = source_status
@@ -384,8 +396,18 @@ def run():
         "recruiting_count": sum(1 for t in data["trials"] if t.get("status") == "RECRUITING"),
     }
 
-    with open(DATA_FILE, "w") as f:
-        json.dump(data, f, indent=2, default=str)
+    # Write to a hidden temp file and atomically replace, so a write failure
+    # (full disk, permissions) can never leave data.json half-written or
+    # corrupted — os.replace either fully succeeds or the original is untouched.
+    tmp_path = DATA_DIR / f".{DATA_FILE.name}"
+    try:
+        with open(tmp_path, "w") as f:
+            json.dump(data, f, indent=2, default=str)
+        os.replace(tmp_path, DATA_FILE)
+    except OSError:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
 
     print(f"\n{'='*50}")
     print(f"Results saved to {DATA_FILE}")

@@ -9831,3 +9831,44 @@ The full registry-driven fix the test file anticipates (`published_experiments()
 - Guardrail check: 0 failures (unchanged this run)
 - Test suite: 204 passed / 21 failed in `tests/` (was 201 passed / 24 failed before this run's change)
 - PR #192 updated with this run's changes
+
+## Run #260 — 2026-09-16
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`9c3bbc1`, Run #259's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` is still an ancestor of this branch's tip — no rebase needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~84h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (unchanged since Run #104).
+
+### Signal found: `data_fetcher.py` could not tell "zero results" from "the fetch failed"
+`tests/test_data_resilience.py` (docstring: "Offline regressions for #273") already codifies the intended contract for `data_fetcher.run()` and had 5 failing tests: `test_corrupt_cache_is_not_silently_overwritten`, `test_failed_replace_keeps_original_cache`, `test_first_run_outage_does_not_invent_freshness`, `test_partial_failure_retains_source_age_across_repeated_runs`, `test_successfully_empty_sources_replace_old_cache`. Reading `fetch_pubmed`/`fetch_trials`/`fetch_hdbuzz`/`fetch_open_targets` confirmed the root cause: every one of them returns `[]` both when a source genuinely has zero new items *and* when the fetch itself failed (network error, HTTP error, or a malformed/unexpected payload shape), so `run()` could not distinguish "0 real results, safe to replace the cache" from "fetch broke, must keep the cache" — it always treated `[]` as failure via a truthiness check. Three further defects rode along in the same function: (1) `data["last_updated"]` bumped to "now" whenever *any* single source refreshed, so a trial that kept succeeding while papers/hdbuzz/targets stayed broken would make the whole snapshot look freshly updated forever; (2) a corrupt existing `data.json` was silently swallowed (`except (json.JSONDecodeError, OSError): previous = {}`) and then overwritten rather than surfaced; (3) the final write used a plain `open(DATA_FILE, "w")`, so a write failure partway through (full disk, permissions) could leave `data.json` truncated or invalid instead of leaving the last-good file untouched.
+
+### What was done
+- Each `fetch_*` function now returns `None` on failure (network error, non-2xx status, or a payload missing the field it needs — e.g. PubMed's `esearchresult`, ClinicalTrials.gov's `studies`, HDBuzz's `<rss><channel>` structure, Open Targets' `data` key or a populated `errors` array) and returns the real list — including an empty one — only on genuine success. Also hardened `fetch_pubmed`: if PubMed's search step returns a non-empty id list but the detail/efetch step yields zero parseable `<PubmedArticle>` elements, that is now treated as a failure (a mismatched id-list-vs-parsed-articles count is a strong signal the efetch step broke) rather than "0 papers found."
+- `run()` now branches on `fresh is None` (fetch failed) vs. `fresh is not None` (real result, including `[]`) everywhere it previously used a truthiness check — for the per-key cache fallback, the `source_status` "ok"/"error" flag, and each source's advancing `last_updated`.
+- `data["last_updated"]` (the aggregate snapshot timestamp) now only advances when *every* source refreshed successfully this run (`all_fresh = all(v is not None for v in fetched.values())`), instead of advancing whenever any single source did — a full "the whole snapshot is current" claim isn't warranted by one source's partial success. It also no longer invents a fake timestamp when there's no previous cache to fall back to on a first-run total outage (returns `None` instead of defaulting to "now").
+- A single `now_iso = datetime.now().isoformat()` is now computed once and reused for both the aggregate `last_updated` and every source's own status timestamp, so a fully-fresh run reports one consistent timestamp everywhere instead of several microseconds-apart values from separate `datetime.now()` calls.
+- Reading an existing `data.json` no longer catches `json.JSONDecodeError`/`OSError` and silently resets to `{}` — a corrupt cache now raises and aborts the run before anything is fetched or written, so it can't be quietly paved over.
+- The final write is now atomic: `json.dump` writes to a hidden temp file (`.data.json`) and `os.replace()` swaps it into place; if the replace fails, the temp file is cleaned up and the `OSError` propagates, leaving the last-good `data.json` untouched (no half-written or corrupted file, no stray temp file left behind).
+- Ran `python3 -m pytest tests/test_data_resilience.py` before and after: 27 passed / 5 failed → **32 passed / 0 failed**.
+- Ran `python3 -m pytest tests/` before and after: 204 passed / 21 failed → **209 passed / 16 failed** — the 16 remaining failures are unchanged and pre-existing (the `published_experiments`/`data/experiments.json` registry gap from Runs #251/#258/#259, `test_source_freshness.py`, `test_citation_validator.py`, `test_site_checks.py`, `test_analytics_integration.py`), none of which touch `data_fetcher.py`; confirmed no new failures were introduced.
+- Ran `python3 data_fetcher.py` for real against the live (blocked) proxy: all 4 sources correctly returned `None`/failed, the cached `papers`/`trials`/`hdbuzz` were correctly preserved, and `stale_sources` now correctly lists `targets` alongside the other three (a previously-stored `data.json` snapshot had `targets` marked `"status": "error"` but missing from `stale_sources` — this run's fix makes that list consistent with the per-source status again). No real content changed; only `last_attempt` timestamps advanced and `targets` was added to `stale_sources`.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — 179 hypotheses unchanged, no new `EXP-*` cards needed (this run is a resilience fix, not a new hypothesis or experiment).
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Discarded `data/convergence.json`, `data/evidence_brief.json`, and `data/evidence_brief.md` changes via `git checkout --` before committing — these are modified as an unrelated side effect of running the test suite (same as Run #259 noted), not something this run's code touches.
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29.
+
+### Honest note for a future run
+This run only touched `src/data_fetcher.py`'s `run()`/`fetch_*` functions, the half of the "Offline regressions for #273" contract covering the daily data pipeline. `tests/test_data_resilience.py` also covers `knowledge_base.build_kb()` (`KnowledgeBaseResilienceTests`) and the paper analyzer (`AnalyzerResilienceTests`) — both test classes were already fully passing before this run and were not touched, so no work remains there, but it's worth knowing the same "None means failed, `[]` means genuinely empty" discipline is already established across all three modules, not just this one. The `data/experiments.json` registry gap (Runs #251/#258/#259) and the 16 other pre-existing test failures remain fully open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `tests/test_data_resilience.py`: 32 passed / 0 failed (was 27 passed / 5 failed before this run's change)
+- Full `tests/` suite: 209 passed / 16 failed (was 204 passed / 21 failed before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
