@@ -9872,3 +9872,38 @@ This run only touched `src/data_fetcher.py`'s `run()`/`fetch_*` functions, the h
 - Full `tests/` suite: 209 passed / 16 failed (was 204 passed / 21 failed before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #261 — 2026-09-16
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`d0b72af`, Run #260's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base` confirmed `origin/main` (`6332b8b`, unchanged since Run #259/#260) is still an ancestor of this branch's tip — no rebase needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~90h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (unchanged since Run #104); the resulting diff was only a `last_attempt` timestamp bump with no real content change, so it was discarded rather than committed as noise (same call as Runs #259/#260).
+
+### Signal found: two static pages bypassed the shared privacy-bounded analytics loader
+Ran the full `pytest tests/` suite to survey failures beyond the ones already tracked. `tests/test_analytics_integration.py::test_pages_do_not_initialize_google_analytics_directly` had 2 subtest failures: `hypotheses.html` and `research.html`. The test's docstring ("Keep every published page on the same privacy-bounded analytics loader") and its sibling `test_packager_includes_analytics_loader` make the intended contract explicit: every page should load GA4 through the shared `analytics.js`, not initialize `gtag`/`googletagmanager.com` directly. Reading `analytics.js` confirmed why this matters beyond test hygiene: the shared loader enforces an origin allowlist (`HD_ANALYTICS_ENABLED` + a fixed `origins` set), collapses unlisted routes to a safe aggregate `page_location` instead of leaking the real URL, and sets `allow_google_signals: false`, `allow_ad_personalization_signals: false`, and `ignore_referrer: true` on `gtag('config', …)`. `hypotheses.html` (a static file) and the `build_hypotheses_page()` template in `src/build_site.py` that actually regenerates it, plus the static `research.html`, all had a raw, hand-pasted `<script async src="https://www.googletagmanager.com/gtag/js?...">` + inline `gtag('config', 'G-N8BMJ7ZG5V')` snippet instead — none of those privacy protections applied on either page, inconsistent with `privacy.html`'s "GA4 for anonymous page analytics" claim and with how every other page on the site (verified: 24 of 26 `.html` files) already loads analytics.
+
+### What was done
+- Replaced the raw `gtag` bootstrap in `research.html` (hand-authored, not build-generated) with `<script src="analytics.js"></script>`, matching the pattern already used by `index.html`, `about.html`, `chat.html`, and `dashboard.html`.
+- Found that `hypotheses.html` is not actually hand-authored — `src/build_site.py`'s `build_hypotheses_page()` regenerates the whole file from a template, and that template still had the raw `gtag` snippet baked in. Fixed the template in `src/build_site.py` (not just the checked-in HTML, which would have been overwritten on the next `build_site.py` run) to emit `<script src="analytics.js"></script>` instead.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` off the unmodified (pre-fetch-attempt) `data/data.json` so the regenerated `index.html` diff carries only its unavoidable "now" live-activity timestamp, not stale `last_attempt` noise from this run's blocked fetch attempt.
+- Ran `python3 -m pytest tests/` before and after: 209 passed / 16 failed → **211 passed / 14 failed**; both `test_analytics_integration.py` subtest failures now pass, and the previously-tracked failures (`test_activity_dates.py`'s 4 registry-gap cases, `test_citation_validator.py::test_live_validation_smoke`, `test_site_checks.py`'s registry-drift case, and all 8 `test_source_freshness.py` cases) are unchanged — none of them touch analytics, confirmed no new failures were introduced.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Discarded `data/convergence.json`, `data/evidence_brief.json`, `data/evidence_brief.md`, and `data/data.json` changes via `git checkout --` before committing — the first three are the same unrelated pytest side effect Runs #259/#260 already noted; `data/data.json` was only a `last_attempt` timestamp bump from this run's blocked fetch, same call as prior runs.
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29.
+
+### Honest note for a future run
+`tests/test_citation_validator.py::test_live_validation_smoke` is a small, self-contained, non-registry bug worth picking up next: its `try/except` around `cv.validate_pmids(...)` is meant to skip the smoke check when PubMed is unreachable ("runs only when reachable so CI never flakes" per its own docstring), but `validate_pmids()` never raises on network failure — it catches the error internally per-batch and sets each PMID's result to `None` instead. So in this sandbox (PubMed blocked), the `try` never trips, and the test proceeds to assert `res.get("41850723") is True`, which is `None`, not `True` — the "skip when unreachable" path is unreachable in practice, exactly backwards from what the docstring promises. A one-line fix (treat `None` results as "network unavailable, skip" instead of relying on an exception) would close this out; left untouched this run to keep this run's change to the one analytics-loader fix. The `data/experiments.json` registry gap (Runs #251/#258/#259/#260) and the `test_source_freshness.py`/`test_site_checks.py` failures that depend on it remain fully open and unchanged. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `tests/test_analytics_integration.py`: 4 passed / 0 failed (was 2 passed / 2 failed before this run's change)
+- Full `tests/` suite: 211 passed / 14 failed (was 209 passed / 16 failed before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
