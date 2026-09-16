@@ -9907,3 +9907,37 @@ Ran the full `pytest tests/` suite to survey failures beyond the ones already tr
 - Full `tests/` suite: 211 passed / 14 failed (was 209 passed / 16 failed before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #262 — 2026-09-16
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`121640a`, Run #261's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6332b8b`) is still an ancestor of this branch's tip — no rebase needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~96h old) was over 6h old, so `python3 data_fetcher.py` was re-run — PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (unchanged since Run #104); the resulting diff was only a `last_attempt` timestamp bump with no real content change, so it was discarded rather than committed as noise (same call as Runs #259/#260/#261).
+
+### Signal found: the citation-validator smoke test's "skip when unreachable" path was unreachable
+Run #261 left an honest note flagging `tests/test_citation_validator.py::test_live_validation_smoke` as a small, self-contained, non-registry bug: its `try/except` around `cv.validate_pmids(...)` is meant to skip the smoke check when PubMed is unreachable, but `validate_pmids()` never raises on network failure — it catches the error internally per-batch (`except Exception: for pid in batch: resolved.setdefault(pid, None)`) and returns normally with every id mapped to `None`. So in this sandbox (PubMed blocked at the proxy, confirmed again this run), the `try` never trips, and the test proceeds to assert `res.get("41850723") is True`, which is `None`, not `True` — reproduced directly: `python3 tests/test_citation_validator.py` failed with `AssertionError: real PMID resolves` before this run's change.
+
+### What was done
+- `tests/test_citation_validator.py::test_live_validation_smoke` now also treats "every id in the batch resolved to `None`" (the real shape of a network-unavailable `validate_pmids()` call) as the skip condition, alongside the pre-existing exception-based skip — matching Run #261's proposed one-line fix.
+- Ran `python3 tests/test_citation_validator.py` before and after: `FAIL real PMID resolves` (assertion error) → `SKIP live validation (network unavailable: all results unknown)` / all tests passed.
+- Ran every standalone test script under `tests/` (`pytest` is not installed in this sandbox, so each `test_*.py` was run directly via `python3 tests/test_*.py`, matching each file's own documented invocation): `test_citation_validator.py` now passes/skips cleanly; the previously-tracked, unrelated failures (`test_activity_dates.py` — 4 registry-gap cases, `test_site_checks.py` — 1 registry-drift case, `test_source_freshness.py` — 8 cases, all traced in Runs #251/#258/#259/#260 to the `data/experiments.json` canonical-registry gap) are unchanged; no new failures introduced.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — 179 hypotheses unchanged, no new `EXP-*` cards needed (this run is a test-infra fix, not a new hypothesis or experiment). `index.html`'s diff is only the expected live-activity timestamp bump.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Discarded `data/convergence.json`, `data/evidence_brief.json`, and `data/evidence_brief.md` changes via `git checkout --` before committing — the same unrelated side effect from running the test suite that Runs #259/#260/#261 already noted (untouched by this run's actual change); `data/data.json`'s post-fetch-attempt diff (a `last_attempt` timestamp bump only) was likewise discarded.
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing — no drift; posted a summary comment to issue #29.
+
+### Honest note for a future run
+The `data/experiments.json` registry gap (Runs #251/#258/#259/#260/#261) and the 13 test failures that trace back to it (`test_activity_dates.py`, `test_site_checks.py`, `test_source_freshness.py`) remain fully open and unchanged — still the largest concrete, well-scoped item on this branch. This 2-month-old, 230+-commit rolling PR (#192) also still has the open architecture question first raised in Run #251 (whether to squash-merge and restart it) and the Vercel deployment-status question raised in Run #254 (`dpl_Eb55vaxRSt8GdSUmPnxypYJiB7RV` reported "failed"; this sandbox has no Vercel CLI/API access to inspect why) — both outside this run's one-improvement scope but worth a maintainer's look. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `tests/test_citation_validator.py`: all cases pass/skip cleanly (was 1 assertion failure before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
