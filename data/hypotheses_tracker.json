@@ -2143,8 +2143,152 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h085",
+      "drug": "Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs)",
+      "target": "Klotho (KL) anti-aging hormone signaling \u2014 antioxidant, anti-inflammatory, and FGF23/insulin-IGF1 co-receptor pathway",
+      "rationale": "A 2026 review (PMID 42693859) is the first to consolidate Klotho signaling as a neuroprotective strategy specifically for HD, noting mHTT-driven oxidative stress, neuroinflammation, and mitochondrial dysfunction overlap directly with the pathways Klotho counteracts in aging and other neurodegenerative disease models (Alzheimer's, Parkinson's). Klotho is a membrane-bound/secreted anti-aging hormone that suppresses oxidative stress via FoxO/Nrf2 activation, dampens NLRP3-driven neuroinflammation, and modulates insulin/IGF-1 and Wnt signaling implicated in synaptic maintenance. Because HD is fundamentally a disease of accelerated cellular aging pathology in the striatum, restoring Klotho tone is mechanistically distinct from HTT-lowering, aggregation, or transcription-focused strategies already tracked. Key candidates: recombinant soluble alpha-Klotho protein (preclinical, tested in CKD and aging-cognition models), Klotho-inducing small molecules (atorvastatin, vitamin D receptor agonists \u2014 both already systemically available with known safety profiles), and early AAV-KL gene-therapy constructs used in aging research.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-09-07T06:27:38.968843"
+      ],
+      "status": "concept",
+      "source_pmids": [
+        "42693859"
+      ],
+      "evidence_for": [
+        "PMID 42693859 (Aug 2026) is the first dedicated review connecting Klotho biology to HD pathology, identifying a genuinely novel target axis not yet tracked",
+        "Klotho's antioxidant (FoxO/Nrf2) and anti-inflammatory (NLRP3 suppression) mechanisms map directly onto two pathology drivers HD already implicates",
+        "Recombinant Klotho protein and Klotho-inducing agents (statins, vitamin D) already have human safety data from CKD and aging-cognition research, lowering repurposing risk",
+        "Klotho decline is a known biomarker of neurodegenerative aging broadly, giving a plausible reason it could track with HD progression"
+      ],
+      "evidence_against": [
+        "Source is a review article, not a primary HD study \u2014 no direct preclinical efficacy data in HD models yet",
+        "No CNS-penetrant recombinant Klotho formulation has reached human dosing for any neurodegenerative indication",
+        "Klotho biology is pleiotropic (renal, bone, cardiovascular); systemic dosing carries off-target risk unrelated to HD",
+        "Mechanism is broadly neuroprotective/anti-aging rather than HD-specific \u2014 does not address CAG expansion or mHTT clearance directly"
+      ]
+    },
+    {
+      "id": "h086",
+      "drug": "IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers",
+      "target": "IL17A \u2192 GSK3B \u2192 TFE3 signaling axis \u2014 autophagy-lysosomal pathway (ALP) and lysosome reformation",
+      "rationale": "PMID 42494065 (Aug 2026, published in Autophagy) identifies IL17A, a proinflammatory cytokine from Th17/gamma-delta T cells, as a pathogenic driver of HD that disrupts the autophagy-lysosomal pathway and lysosome reformation specifically through the GSK3B-TFE3 signaling axis. TFE3 is a MiT/TFE-family transcription factor (TFEB paralog) that drives CLEAR-network autophagy/lysosomal biogenesis genes; GSK3B-mediated phosphorylation inhibits TFE3 nuclear activity, analogous to mTORC1's inhibitory control of TFEB. IL17A elevation \u2014 already documented in HD neuroinflammation \u2014 activates GSK3B, suppressing TFE3 and impairing clearance of mHTT aggregates via lysosomal exhaustion. Two independent pharmacological entry points follow: (1) upstream IL17A blockade with approved anti-IL17A biologics (secukinumab/Cosentyx, ixekizumab/Taltz, bimekizumab/Bimzelx \u2014 all approved for psoriasis/psoriatic arthritis) to reduce the inflammatory trigger, or (2) direct GSK3B inhibition (tideglusib, AZD1080) to relieve TFE3 suppression and restore autophagy-lysosomal flux. Distinct from h002 (lithium/GSK-3\u03b2 targeting TDP-43 phosphorylation \u2014 a different substrate and disease mechanism), h053 (Urolithin A/mitophagy-PINK1-Parkin, a separate autophagy arm specific to damaged mitochondria), and h001 (tocilizumab/IL-6, a different cytokine axis). This is the first tracker entry connecting an inflammatory cytokine directly to the TFE3 lysosomal-biogenesis checkpoint in HD.",
+      "scores": [
+        65
+      ],
+      "dates": [
+        "2026-09-07T12:26:45.505009"
+      ],
+      "status": "concept",
+      "source_pmids": [
+        "42494065"
+      ],
+      "evidence_for": [
+        "PMID 42494065 published in Autophagy (Aug 2026): direct mechanistic evidence that IL17A drives ALP and lysosome-reformation dysfunction via GSK3B-TFE3 in an HD-specific model",
+        "TFE3/TFEB CLEAR-network activation is an established, validated strategy for clearing aggregation-prone proteins in neurodegeneration",
+        "Secukinumab, ixekizumab and bimekizumab are already FDA-approved with well-characterized long-term safety records, lowering repurposing risk for the upstream IL17A-blockade arm",
+        "GSK3B is a long-validated, druggable kinase with CNS-penetrant inhibitor precedent (lithium, h002) supporting feasibility of the downstream arm",
+        "Elevated peripheral and CNS IL-17/Th17 signaling has independent prior support in HD neuroinflammation literature"
+      ],
+      "evidence_against": [
+        "Approved anti-IL17A monoclonal antibodies are large biologics with poor blood-brain-barrier penetration \u2014 peripheral IL17A blockade may not adequately reduce CNS pathway activity",
+        "GSK3B is a pleiotropic kinase (Wnt signaling, glycogen metabolism, tau phosphorylation); systemic inhibition carries broad off-target risk",
+        "Mechanism was characterized in preclinical models only \u2014 no HD clinical data yet for either arm",
+        "TFE3 and TFEB have overlapping but non-identical targets; GSK3B inhibition may not fully substitute for direct TFEB/TFE3 activators",
+        "Anti-inflammatory strategies (h001/tocilizumab and others) have not yet shown clinical HD benefit, tempering expectations for a second cytokine-axis approach"
+      ]
+    },
+    {
+      "id": "h087",
+      "drug": "Arimoclomol (HSF1 co-inducer / heat-shock response amplifier)",
+      "target": "Chaperone-assisted selective autophagy (CASA) \u2014 HSPB8-BAG3-HSC70 co-chaperone complex",
+      "rationale": "PMID 42690709 (Sept 2026, Journal of Huntington's Disease): \"Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.\" CASA is a selective autophagy pathway in which the HSPB8-BAG3-HSC70 co-chaperone complex recognizes misfolded/aggregation-prone client proteins and routes them to autophagosomal degradation, distinct from bulk macroautophagy. The review frames CASA as a proteostasis mechanism shared across polyQ diseases (it explicitly draws the HD/SBMA comparison), making pharmacological CASA induction a cross-cutting strategy rather than an HD-specific one-off. Arimoclomol is the most clinically advanced compound that amplifies this exact pathway: it co-induces the heat-shock response via HSF1, upregulating HSPB8 and HSP70 \u2014 the same chaperones the CASA machinery depends on \u2014 without being a direct HSP70/90 ligand itself (differentiating it from h057's incidental HSP70 mention and h070's CBP/CREBBP transcriptional route). It already carries a real clinical record: an FDA-approved indication for Niemann-Pick disease type C (as of 2024, co-formulated with miglustat) and a completed Phase 2/3 ALS trial (ORARIALS-01), giving known CNS-penetrant human safety data \u2014 though that ALS trial did not meet its primary endpoint, a caveat worth carrying forward honestly rather than glossing over.",
+      "scores": [
+        66
+      ],
+      "dates": [
+        "2026-09-08T00:24:46.302863"
+      ],
+      "status": "concept",
+      "source_pmids": [
+        "42690709"
+      ],
+      "evidence_for": [
+        "PMID 42690709 (Sept 2026) is the first review to frame CASA (HSPB8-BAG3-HSC70) as a proteostasis target explicitly in the HD/polyQ disease context",
+        "CASA's cross-polyQ relevance (the review draws a direct HD/SBMA parallel) suggests a shared vulnerability existing polyQ-disease drug development could inform",
+        "Arimoclomol already has an FDA-approved indication (Niemann-Pick disease type C, 2024) and completed ALS trial data, giving real CNS-penetrant human safety/PK data \u2014 unusually mature for a newly-tracked mechanism",
+        "Mechanism (HSF1-driven chaperone upregulation) is upstream of and complementary to existing aggregation-stage hypotheses (h009 anle138b, h080 TG2/C2-8) rather than duplicating them"
+      ],
+      "evidence_against": [
+        "Source is a mechanistic review, not primary HD-model efficacy data \u2014 no direct evidence yet that arimoclomol clears mHTT specifically via CASA",
+        "Arimoclomol's Phase 2/3 ALS trial (ORARIALS-01) did not meet its primary endpoint, tempering expectations for straightforward repurposing",
+        "Broad HSF1/heat-shock pathway activation is pleiotropic \u2014 off-target proteostasis effects outside the CASA axis are possible",
+        "CASA is one of several selective autophagy routes (aggrephagy, macroautophagy); its relative contribution to mHTT clearance versus these other routes is not yet quantified"
+      ]
+    },
+    {
+      "id": "h088",
+      "drug": "Divalent siRNA MSH3+HTT co-silencing (dual-target combination RNAi)",
+      "target": "MSH2-MSH3 (MutS\u03b2) somatic CAG expansion pathway + total HTT mRNA, silenced together via a single divalent siRNA scaffold",
+      "rationale": "PMID 42585290 (Belgrad et al., Science Translational Medicine, Aug 2026) is the first study to directly compare and combine HD's two leading molecular-driver pathways \u2014 somatic CAG repeat expansion and toxic HTT species \u2014 within one therapeutic modality. Using CNS-optimized divalent siRNAs (a chemically stabilized, carrier-free siRNA scaffold engineered for broad, durable brain distribution after a single ICV/intrathecal dose), the authors silenced MSH3 (blocking the MutS\u03b2-driven somatic expansion cycle that is the top genetic modifier of HD age-of-onset) together with HTT itself (lowering total mutant huntingtin), and showed the combination synergizes to attenuate HD pathogenesis in mice beyond either target alone. This reframes MSH3 suppression and HTT lowering as complementary, combinable mechanisms rather than competing strategies \u2014 directly relevant given that single-target HTT-lowering ASO/siRNA programs (tominersen h014-class, ALN-HTT02, VO659) have so far failed to show clear clinical benefit despite successful target engagement. Distinct from h083 (oral small-molecule MSH3 ATPase inhibitors \u2014 pharmacological, reversible, no HTT-lowering) and h013 (AAV-CRISPR genetic Msh3 knockout \u2014 irreversible gene editing, single target): h087 is the only tracked hypothesis combining somatic-expansion blockade with HTT lowering in one deliverable RNAi molecule, and the only one with published in vivo synergy data across both mechanisms in the same animal model.",
+      "scores": [
+        75
+      ],
+      "dates": [
+        "2026-09-09T06:27:29.558833"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42585290"
+      ],
+      "evidence_for": [
+        "PMID 42585290 (Science Translational Medicine, Aug 2026): first head-to-head in vivo comparison of somatic-expansion blockade vs. HTT lowering in HD mice, showing the combination synergizes to attenuate pathogenesis beyond either single-target approach",
+        "MSH3 is the leading genetic modifier of HD age-of-onset (multiple GWAS); divalent siRNA silencing reproduces the >90% somatic-expansion suppression seen in Msh3 knockout models pharmacologically rather than via irreversible gene editing",
+        "Divalent siRNA chemistry achieves broad, durable CNS biodistribution from a single dose without a viral or lipid-nanoparticle carrier \u2014 a delivery advantage over AAV-CRISPR (h013) and a technology already validated clinically by Alnylam-class divalent siRNA programs",
+        "Combination approach directly addresses the likely reason single-target HTT-lowering trials (tominersen, ALN-HTT02) have underwhelmed clinically: HTT lowering alone does not address the ongoing somatic-expansion driver of disease progression",
+        "Complementary rather than redundant with h083 (small-molecule MSH3 ATPase inhibitors): same target pathway, orthogonal modality \u2014 supports parallel derisking of MSH3 suppression via two independent drug classes"
+      ],
+      "evidence_against": [
+        "Mouse in vivo data only \u2014 no clinical-stage combination divalent siRNA program yet exists for HD",
+        "Dual-target silencing compounds the delivery, dosing, and off-target-risk complexity of two separate RNAi payloads relative to single-target programs",
+        "MSH3 has physiological DNA mismatch-repair roles outside the CAG-expansion context; chronic suppression carries theoretical genome-stability risk in peripheral tissues if the siRNA is not fully CNS-restricted",
+        "Prior single-target HTT-lowering ASOs achieved robust target engagement without clinical benefit (GENERATION HD1); it is not yet established that adding MSH3 silencing overcomes whatever limited the earlier trials (e.g., trial design, patient selection) rather than target biology alone",
+        "Divalent siRNA is a newer chemistry than single-strand ASOs with a shorter human safety track record"
+      ]
+    },
+    {
+      "id": "h089",
+      "drug": "SIDT2 pathway activators / RNautophagy-DNautophagy enhancers",
+      "target": "SIDT2 (SID1 transmembrane family member 2) \u2014 lysosomal nucleic-acid autophagy receptor",
+      "rationale": "SIDT2 is the lysosomal membrane transporter that mediates RNautophagy and DNautophagy \u2014 direct, non-vesicular import of RNA and DNA into lysosomes for degradation, independent of the canonical protein-autophagy machinery. A September 2026 Brain Pathology study (PMID 41736445) reports SIDT2 as a novel neuropathological hallmark in HD: SIDT2 binds the expanded CAG repeat in mutant HTT mRNA and co-localizes with mHTT inclusions in patient brain tissue. This suggests the CAG-expanded transcript is a direct SIDT2 substrate, opening a nucleic-acid-specific clearance route for toxic mHTT mRNA that is mechanistically distinct from every existing entry in this tracker: it is not generic mTOR/AMPK protein-autophagy induction (h003 Metformin, h004 Rapamycin), not RNA condensate/phase-separation disruption (h036), and not ASO/RNAi-mediated transcript lowering (h014, h023, h026, h056). No validated small-molecule SIDT2 activator exists yet, so this is a concept-stage target-discovery entry rather than a repurposing candidate \u2014 tracked here to seed future screening (AAV-mediated SIDT2 overexpression, or a small-molecule screen for RNautophagy flux) once the field validates the mechanism further.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-09-09T18:24:08.930077"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "41736445"
+      ],
+      "evidence_for": [
+        "PMID 41736445 (Sep 2026): SIDT2 binds the expanded CAG repeat in mHTT mRNA and co-localizes with mHTT inclusions \u2014 first report of SIDT2 as an HD neuropathological hallmark",
+        "SIDT2-mediated RNautophagy/DNautophagy is an established lysosomal nucleic-acid clearance pathway (prior literature outside HD) \u2014 mechanism itself is not speculative, only its HD relevance is new",
+        "Nucleic-acid-level clearance is upstream of and complementary to protein-level approaches (PROTACs h022, oligomer inhibitors h009) \u2014 could in principle be stacked with them",
+        "Distinct substrate specificity (direct mRNA import into lysosomes) from every other RNA-targeting entry in the tracker (h014, h023, h026, h036, h056)"
+      ],
+      "evidence_against": [
+        "No validated small-molecule or genetic SIDT2 activator exists \u2014 pure target-discovery stage, furthest from clinic of any tracked entry",
+        "Functional consequence of SIDT2-mHTT mRNA binding (does it drive clearance, or contribute to inclusion formation?) is not yet established \u2014 could be protective or pathogenic",
+        "SIDT2 also transports normal cellular RNA/DNA \u2014 pharmacological activation risks off-target degradation of non-toxic transcripts",
+        "hd_relevance_score of only 18 in the source corpus reflects how preliminary this signal is relative to higher-confidence entries"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-09-09T18:24:08.930077",
+  "total_refinements": 56
 }
