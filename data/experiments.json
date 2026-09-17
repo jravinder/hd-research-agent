@@ -435,5 +435,154 @@
       "data/experiment_021_cgas_sting_innate_immunity_results.json": "555e6e898fdca746485980c7e4ff9bfa2e1ddcef690f739b97c9e1faf97d2609"
     },
     "page": null
+  },
+  {
+    "id": "EXP-023",
+    "number": 23,
+    "status": "published",
+    "title": "Thiamine + Biotin TCA Cycle Rescue in Huntington's Disease (h054)",
+    "question": "Could high-dose thiamine (B1) and biotin (B7) rescue the thiamine-dependent TCA cycle enzyme deficit (PDHc, alpha-KGDH) documented in HD striatum?",
+    "method": "Scored h054 from its existing tracker rationale, including post-mortem HD-brain enzyme deficits and the biotin-thiamine-responsive basal ganglia disease (BTBGD) proof-of-mechanism literature, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Thiamine and biotin are cheap, oral, and essentially nontoxic even at high doses, and the same combination reverses a genetically distinct but phenotypically similar striatal disease (BTBGD) when started early, with an active HD-specific Phase 2 trial (NCT04478734) already recruiting; but the mechanism is a nonspecific metabolic rescue that does not touch mHTT toxicity, and no source here reports a completed HD efficacy readout.",
+    "limitations": [
+      "BTBGD's cause (a thiamine-transporter defect) is genetically distinct from mHTT toxicity, so the treatment-response parallel to HD is by phenotype, not shared upstream biology.",
+      "No completed HD efficacy readout exists; NCT04478734 is still recruiting, and the supporting post-mortem tissue evidence is entirely observational, not interventional.",
+      "Whether oral dosing reliably raises CNS thiamine pyrophosphate to the level needed is not established in this literature set."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-19",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_023_thiamine_biotin_tca_rescue_report.md",
+    "results": "data/experiment_023_thiamine_biotin_tca_rescue_results.json",
+    "reviewed_sources": {
+      "data/experiment_023_thiamine_biotin_tca_rescue_report.md": "e9b5a0f0133fa5486fae6e57292ea5aed2433ece348bda731c4fcdfea5f396e6",
+      "data/experiment_023_thiamine_biotin_tca_rescue_results.json": "4bb3572a659bbc4104521341e135bc428ee36bba0c5c4edf6631946e1c50512c"
+    },
+    "page": null
+  },
+  {
+    "id": "EXP-024",
+    "number": 24,
+    "status": "published",
+    "title": "Allele-Selective mHTT Lowering with WVE-003 (h084)",
+    "question": "Can a stereopure antisense oligonucleotide targeting SNP rs362331 (WVE-003) lower mutant HTT while sparing the wildtype allele?",
+    "method": "Scored h084 from its existing tracker rationale and the SNP-targeted allele-selective ASO literature underlying the WVE-003 design, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "WVE-003's FOCUS-HD Phase 1b/2a trial has disclosed dose-dependent CSF mutant-HTT reduction with wildtype HTT preserved, directly motivated by the safety signal that halted tominersen's non-selective higher-dose arms; but every FOCUS-HD disclosure so far is a company presentation rather than a peer-reviewed publication, and no clinical-outcome readout exists yet, only the CSF biomarker.",
+    "limitations": [
+      "No FOCUS-HD data comes from a peer-reviewed publication; all clinical claims trace to company disclosures and conference presentations.",
+      "Tominersen's wildtype-HTT-depletion explanation for its GENERATION-HD1 safety signal is a widely cited interpretation, not a proven mechanism; other explanations have not been ruled out.",
+      "SNP rs362331 coverage is concentrated in European-ancestry populations, limiting eligibility without additional SNP-targeted ASOs.",
+      "No efficacy (clinical outcome) readout for WVE-003 is available in any source reviewed here, only a CSF pharmacodynamic biomarker."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-20",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_024_allele_selective_mhtt_lowering_report.md",
+    "results": "data/experiment_024_allele_selective_mhtt_lowering_results.json",
+    "reviewed_sources": {
+      "data/experiment_024_allele_selective_mhtt_lowering_report.md": "ff58d3602b06d3f59cc1bcbaa0a62d28a2c7db2962614e257a2ec6772fafa591",
+      "data/experiment_024_allele_selective_mhtt_lowering_results.json": "b0f67a1bceaf459a33bb41d317560a77170955884f50ab042d9d59f5f5daba14"
+    },
+    "page": null
+  },
+  {
+    "id": "EXP-025",
+    "number": 25,
+    "status": "published",
+    "title": "CRISPR Direct HTT Allele Editing — Excision, Knockout, and CRISPRi (h086)",
+    "question": "Could CRISPR-based editing of the HTT gene itself (CAG excision, allele-selective knockout, or CRISPRi silencing) offer a one-time alternative to lifelong HTT-lowering drugs?",
+    "method": "Scored h086, a class-level hypothesis spanning three CRISPR strategies, from its existing tracker rationale plus cross-references to AMT-130 (delivery precedent) and WVE-003 (allele-selectivity precedent), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "All three CRISPR strategies act on the HTT gene rather than its transcript, offering a potentially one-time intervention, and the surgical AAV delivery route is de-risked by AMT-130's regulatory submission; but no AAV-CRISPR construct has ever been dosed in an HD patient, Cas9 immunogenicity is unresolved, and permanent off-target edits in post-mitotic neurons cannot be reversed.",
+    "limitations": [
+      "The class's human evidence is entirely borrowed from other modalities (AMT-130 for delivery, WVE-003 for allele selectivity); no AAV-CRISPR therapy has been dosed in an HD patient.",
+      "Only one citation in h086's tracker entry resolves to a verifiable PMID; the CAG-excision, SNP-selectivity, and CRISPRi claims are recorded as tracker-sourced, lower-confidence claims.",
+      "As a class-level entry, h086 scores above its own more concrete descendant hypotheses (h162, h173, h178, h179), an aggregation artifact rather than evidence the class outperforms its members.",
+      "CRISPRi's allele selectivity is assumed, not demonstrated; as described, it lowers wildtype HTT too unless combined with SNP-discriminating guides."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-20",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_025_crispr_htt_allele_editing_report.md",
+    "results": "data/experiment_025_crispr_htt_allele_editing_results.json",
+    "reviewed_sources": {
+      "data/experiment_025_crispr_htt_allele_editing_report.md": "4eb94e6916707dfda83a7588e0b730849219c8bab23962ab19b82b4a038e742d",
+      "data/experiment_025_crispr_htt_allele_editing_results.json": "e2055cf258621f0dce47c5fc2e7ac772a50a64f18c6bed775e8f0d60ce98970a"
+    },
+    "page": null
+  },
+  {
+    "id": "EXP-027",
+    "number": 27,
+    "status": "published",
+    "title": "HDAC6 Selective Inhibition for Axonal Transport Rescue in HD (h088)",
+    "question": "Could selective HDAC6 inhibitors (tubastatin A, ACY-1215) restore alpha-tubulin acetylation and rescue the axonal transport defects mHTT causes in HD neurons?",
+    "method": "Scored h088 from its existing tracker rationale, including a 2026 stem-cell HD neuron transport study and R6/2 mouse HDAC6 data, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "A 2026 study shows mHTT misdirects axonal cargo in a repeat-length-dependent way that HDAC6 inhibition's tubulin-acetylation mechanism plausibly addresses, and ACY-1215 has real oncology Phase 1/2 human PK/safety data; but the key in vivo HD mouse signal used HDAC6 overexpression, the opposite pharmacological direction from the inhibitors this hypothesis proposes, and no HDAC6 inhibitor has an HD-specific trial.",
+    "limitations": [
+      "The strongest in vivo HD signal (Mielcarek 2011) used HDAC6 overexpression, not inhibition, the opposite pharmacological direction from this hypothesis, and is flagged as such in the tracker's own evidence_against.",
+      "The tubastatin A cell-model and HDAC6 striatal-expression claims cited in the tracker do not carry resolvable PMIDs in the sources available here.",
+      "ACY-1215's PK/safety data comes entirely from an oncology population; CNS exposure in cancer patients is not a guaranteed proxy for exposure across an intact blood-brain barrier in HD patients.",
+      "The anchor 2026 paper notes mHTT also disrupts motor-adaptor binding directly, a mechanism tubulin acetylation alone may not fully correct."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-20",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_027_hdac6_axonal_transport_report.md",
+    "results": "data/experiment_027_hdac6_axonal_transport_results.json",
+    "reviewed_sources": {
+      "data/experiment_027_hdac6_axonal_transport_report.md": "4bc817d932f149e242762df74ab67fb13a6fa9f8c4fd3c104ecd89819effb7c4",
+      "data/experiment_027_hdac6_axonal_transport_results.json": "53e55762cf7c6de792e71ed2c9d7aab0ff32c0ec6130d33f0f06af91ffacefdd"
+    },
+    "page": null
+  },
+  {
+    "id": "EXP-028",
+    "number": 28,
+    "status": "published",
+    "title": "RIPK1/RIPK3 Necroptosis Pathway Inhibition in HD (h089)",
+    "question": "Could inhibiting the RIPK1-RIPK3-MLKL necroptosis pathway protect HD striatal medium spiny neurons from regulated inflammatory cell death?",
+    "method": "Scored h089 from its existing tracker rationale, including genetic RIPK3-knockout mouse data and human phospho-MLKL pathology, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Genetic RIPK3 knockout is causally neuroprotective in HD mice and the pathway's terminal execution marker (phospho-MLKL) is present in human HD brain tissue, and a CNS-penetrant RIPK1 inhibitor (SAR443820) has human CSF-exposure data; but that same trial was stopped for futility in ALS, and no RIPK1/RIPK3 inhibitor has reached an HD-specific trial.",
+    "limitations": [
+      "SAR443820's ALS Phase 2b trial (TRANSITION-ALS) was stopped for futility, suggesting RIPK1 inhibition alone may not be sufficient to slow a complex neurodegenerative disease.",
+      "The elevated RIPK1/RIPK3 expression and phospho-MLKL findings are observational human-tissue and mouse-model data, not a demonstrated pharmacological rescue of an HD-relevant endpoint.",
+      "No RIPK1 or RIPK3 inhibitor has been dosed in an HD-specific trial; existing human data comes from ALS and autoimmune/inflammatory populations.",
+      "RIPK3 kinase inhibitors carry a known cardiac safety signal, which is why this hypothesis favors RIPK1-selective compounds instead."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-20",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_028_ripk1_necroptosis_report.md",
+    "results": "data/experiment_028_ripk1_necroptosis_results.json",
+    "reviewed_sources": {
+      "data/experiment_028_ripk1_necroptosis_report.md": "1be1dd6bc58285882b279af53891c731d30ac9dd00f881c71c2e5299c58628dd",
+      "data/experiment_028_ripk1_necroptosis_results.json": "e4bddd9261529d52992c809e8e94169954bf0fafbb9a9dd6dab98a17b4459d25"
+    },
+    "page": null
+  },
+  {
+    "id": "EXP-029",
+    "number": 29,
+    "status": "published",
+    "title": "GPR52 Agonism for Striatum-Selective mHTT Clearance (h090)",
+    "question": "Could agonizing the striatum-restricted orphan receptor GPR52 selectively drive ubiquitin-proteasome clearance of mutant HTT in the cells HD damages most?",
+    "method": "Scored h090 from its existing tracker rationale, including a CHDI Foundation screening hit and three converging tool-compound chemotypes, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "An unbiased CHDI Foundation screen independently ranks GPR52 among top hits for lowering mHTT, and three chemically distinct agonists reproduce the effect in striatal cell models with over 100-fold striatal enrichment; but every result is a cell-model readout, no GPR52 agonist has reached an HD animal study or the clinic for any indication, and chronic agonism of a constitutively active receptor raises an uncharacterized desensitization risk.",
+    "limitations": [
+      "All evidence is preclinical; no GPR52 agonist has been dosed in an HD animal model with a published behavioral or MSN-survival endpoint, let alone in a human.",
+      "Chronic agonism of a constitutively active receptor is an open pharmacological question; desensitization on sustained dosing has not been reported one way or the other.",
+      "GPR52 is an orphan receptor with no known endogenous ligand, so its normal physiological role in MSNs is incompletely characterized.",
+      "No compound has published CNS pharmacokinetics suitable for a clinical candidate; RO5166017 remains a preclinical tool compound."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-21",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_029_gpr52_striatal_report.md",
+    "results": "data/experiment_029_gpr52_striatal_results.json",
+    "reviewed_sources": {
+      "data/experiment_029_gpr52_striatal_report.md": "f7c5142d95eaef85c0f9f9c7888f6131d6bbbe280c49c9d7e7ea118c468b2b4f",
+      "data/experiment_029_gpr52_striatal_results.json": "a200565181fe46cf9038d08b9af7946bf40ad4fa9c2bb4eadc06535eb59b36e4"
+    },
+    "page": null
   }
 ]
