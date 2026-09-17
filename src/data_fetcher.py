@@ -56,6 +56,11 @@ HD_PRIORITY_TERMS = {
     "mechanism": 1,
     "drug": 1,
     "repurpos": 2,
+    "somatic expansion": 3,
+    "somatic instability": 3,
+    "repeat instability": 3,
+    "mismatch repair": 2,
+    "dna repair": 1,
 }
 
 HD_EXCLUDE_TERMS = {
