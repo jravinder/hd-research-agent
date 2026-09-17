@@ -489,7 +489,7 @@
     "id": "EXP-025",
     "number": 25,
     "status": "published",
-    "title": "CRISPR Direct HTT Allele Editing — Excision, Knockout, and CRISPRi (h086)",
+    "title": "CRISPR Direct HTT Allele Editing \u2014 Excision, Knockout, and CRISPRi (h086)",
     "question": "Could CRISPR-based editing of the HTT gene itself (CAG excision, allele-selective knockout, or CRISPRi silencing) offer a one-time alternative to lifelong HTT-lowering drugs?",
     "method": "Scored h086, a class-level hypothesis spanning three CRISPR strategies, from its existing tracker rationale plus cross-references to AMT-130 (delivery precedent) and WVE-003 (allele-selectivity precedent), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "All three CRISPR strategies act on the HTT gene rather than its transcript, offering a potentially one-time intervention, and the surgical AAV delivery route is de-risked by AMT-130's regulatory submission; but no AAV-CRISPR construct has ever been dosed in an HD patient, Cas9 immunogenicity is unresolved, and permanent off-target edits in post-mitotic neurons cannot be reversed.",
@@ -584,5 +584,155 @@
       "data/experiment_029_gpr52_striatal_results.json": "a200565181fe46cf9038d08b9af7946bf40ad4fa9c2bb4eadc06535eb59b36e4"
     },
     "page": null
+  },
+  {
+    "id": "EXP-030",
+    "number": 30,
+    "status": "published",
+    "title": "Sigma-2 Receptor (TMEM97) Antagonism for HD Neuroprotection (h091)",
+    "question": "Can sigma-2 receptor (TMEM97) antagonism protect striatal neurons against mHTT toxicity, and does dual S1R agonism (pridopidine, h035) plus S2R antagonism provide synergistic neuroprotection with potential for a combination therapy?",
+    "method": "Scored h091 from its existing tracker rationale, including a 2025 Johns Hopkins primary-neuron result and a Phase 2 Alzheimer's clinical precedent for the drug class, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "A 2025 study shows the selective S2R antagonist FA10 protects primary HD mouse neurons from mHTT toxicity, and combining it with the sigma-1 agonist pridopidine (h035) is synergistic rather than additive at sub-maximal doses, opening a possible combination-therapy path; but every HD-specific result is a primary-neuron cell-model readout, no S2R antagonist has reached an HD animal study, and FA10 itself remains a research probe with no published HD IND.",
+    "limitations": [
+      "All HD-specific evidence is preclinical and cell-model only; no S2R antagonist has been dosed in an HD animal model with a published behavioral endpoint.",
+      "CT1812's Phase 2 clinical validation is for Alzheimer's disease, not HD; it supports the drug class's tolerability but says nothing about efficacy against mHTT toxicity specifically.",
+      "The synergy mechanism between S1R agonism (pridopidine) and S2R antagonism (FA10) is not mechanistically explained in the sources available.",
+      "TMEM97's baseline physiological role is incompletely characterized, making the consequences of chronic antagonism harder to predict."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-21",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_030_sigma2_receptor_report.md",
+    "results": "data/experiment_030_sigma2_receptor_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_030_sigma2_receptor_report.md": "167f8b24f257f4662caec437ee88acf9985d8980d450e601b79429f7227e66f4",
+      "data/experiment_030_sigma2_receptor_results.json": "1172856e7d9948158edf1346bfe46990bb68cac8a32574334e352e243304a99d"
+    }
+  },
+  {
+    "id": "EXP-031",
+    "number": 31,
+    "status": "published",
+    "title": "EZH2/PRC2 Inhibition \u2014 Restoring the EZH2-Let-7 Axis in HD (h092)",
+    "question": "Can EZH2/PRC2 inhibition restore silenced neurogenic and astroglial gene programs in HD striatum by reactivating the mHTT-disrupted EZH2-Let-7 axis, and does tazemetostat's existing FDA approval give this mechanism a faster path to an HD trial than novel-compound targets in the tracker?",
+    "method": "Scored h092 from its existing tracker rationale, including a single 2026 mechanistic paper on mHTT-driven EZH2 hyperactivity and tazemetostat's FDA approval as an EZH2 inhibitor, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "A 2026 paper reports that mHTT impairs Let-7-mediated repression of EZH2, silencing neurogenic and astroglial gene programs via excess H3K27me3, and tazemetostat is already an FDA-approved EZH2 inhibitor with a human safety record; but the entire HD-specific mechanistic case rests on that one paper with no independent replication, and no EZH2 inhibitor has been dosed in an HD animal model with a published behavioral endpoint.",
+    "limitations": [
+      "Single-paper evidence base: PMID 42463580 is the only published source connecting mHTT to EZH2-Let-7 axis disruption, with no independent replication yet.",
+      "Tazemetostat's clinical validation is for EZH2-mutant cancers, not HD; no EZH2 inhibitor has been dosed in an HD animal model with a published behavioral endpoint.",
+      "EZH2/PRC2 maintains broad Polycomb-regulated gene silencing beyond the neurogenic/astroglial programs implicated in HD, so chronic inhibition carries an uncharacterized off-target de-repression risk.",
+      "The proposed combination potential with h070 (CBP/CREBBP activators, opposite-direction H3K27 mechanism) is speculative and untested in any source reviewed."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-21",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_031_ezh2_let7_report.md",
+    "results": "data/experiment_031_ezh2_let7_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_031_ezh2_let7_report.md": "0d482a90dbdee522f3adb73b2bed9927c4d9a53bf222a361f39661850c0fd45b",
+      "data/experiment_031_ezh2_let7_results.json": "5b2d9a45aa698b1e0f0fbeeb3a18feaf04430f79cfc37c40c42e35bcb653c4ab"
+    }
+  },
+  {
+    "id": "EXP-032",
+    "number": 32,
+    "status": "published",
+    "title": "Endocannabinoid System / CB1-CB2 Receptor Modulation in HD (h093)",
+    "question": "Can pharmacological enhancement of endocannabinoid signalling protect HD-vulnerable striatal medium spiny neurons, and does CB1 receptor loss over the course of disease progression fundamentally limit this approach?",
+    "method": "Scored h093 from its existing tracker rationale, including a Phase 2 nabilone HD trial, CB1 PET biomarker data, and preclinical CBD evidence, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "A small open-label Phase 2 trial of nabilone showed an anti-chorea signal in HD patients, CB1 PET imaging offers a validated non-invasive progression biomarker, and CBD showed neuroprotection in the R6/2 HD mouse model; but CB1 receptor density itself declines as HD progresses, the only human trial data is small and unblinded, and a later blinded cannabinoid trial (Sativex) did not meet its primary endpoints.",
+    "limitations": [
+      "CB1 receptor density falls progressively as HD advances, narrowing the therapeutic window for any CB1-agonist strategy over the course of disease.",
+      "The only human HD trial data (nabilone, N=37, open-label) is underpowered and unblinded; the one blinded cannabinoid HD trial (Sativex, NCT01502046) did not meet its primary endpoints.",
+      "Psychoactivity limits tolerable dosing of direct CB1 agonists in an HD population that already carries elevated psychiatric symptom burden.",
+      "The CB2/microglial anti-inflammatory arm is thinly evidenced relative to the CB1-neuronal mechanism, resting mostly on comparison to other tracker entries rather than direct cannabinoid data."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-21",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_032_endocannabinoid_cb1_report.md",
+    "results": "data/experiment_032_endocannabinoid_cb1_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_032_endocannabinoid_cb1_report.md": "b1b71d8f4f285e23b3f465f03273936332efda4a1eb12db930c4b6291797cd3a",
+      "data/experiment_032_endocannabinoid_cb1_results.json": "4c77d4d2008530766c75585700846a8de20dc0305fe36d4354742b53a2d0043d"
+    }
+  },
+  {
+    "id": "EXP-033",
+    "number": 33,
+    "status": "published",
+    "title": "CaMKII\u03b8 Inhibitors for Striatal MSN Protection in HD (h094)",
+    "question": "Can selective inhibition of the CaMKII\u03b8 isoform interrupt the mHTT-driven excitotoxic cascade before it reaches the NMDA receptor, and does the total absence of an isoform-selective CaMKII\u03b8 compound in any clinical pipeline make this a real near-term drug target or a mechanism-only hypothesis?",
+    "method": "Scored h094 from its existing tracker rationale, including co-immunoprecipitation evidence of mHTT-CaMKII\u03b8 interaction and a pan-CaMKII inhibitor's spine-rescue effect in R6/2 mice, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "CaMKII\u03b8 co-immunoprecipitates with the mHTT N-terminal fragment in vivo, and the pan-CaMKII inhibitor KN-93 rescues dendritic spine loss in the R6/2 HD mouse model, with CAMK2T atlas data showing striatal-MSN enrichment that could give an isoform-selective compound a therapeutic window; but zero isoform-selective CaMKII\u03b8 compounds exist in any clinical pipeline for any indication, and the only efficacy data used a non-selective tool compound.",
+    "limitations": [
+      "No clinical precedent exists at all for this compound class in any disease; the entire evidence base is preclinical or mechanistic.",
+      "Selectivity is aspirational, not demonstrated: KN-93 is a pan-CaMKII inhibitor, so every efficacy claim traces back to a non-selective compound.",
+      "Causal direction is unresolved \u2014 no source reviewed distinguishes whether CaMKII\u03b8 dysregulation drives MSN excitotoxicity or is simply a downstream marker of it.",
+      "PMIDs were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-22",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_033_camkii_theta_report.md",
+    "results": "data/experiment_033_camkii_theta_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_033_camkii_theta_report.md": "65edd282f225d2baba547b0e5a67567208788fcabb2293a5162911cfcfdfe850",
+      "data/experiment_033_camkii_theta_results.json": "0474b165f7f726527a36bab96b8ee50014dc866fe81aa46f88f0bb79d541373d"
+    }
+  },
+  {
+    "id": "EXP-034",
+    "number": 34,
+    "status": "published",
+    "title": "JAK2/STAT3 Inhibitors for Neuroinflammatory Suppression in HD (h095)",
+    "question": "Can FDA-approved JAK2/STAT3 inhibitors suppress the astrocytic/microglial IL-6/JAK2/STAT3 cascade that mHTT amplifies in HD striatum and rescue MSN survival, where the one HD-specific interventional datapoint so far comes from a chemical (3-NP) rather than a genetic mHTT-expressing model?",
+    "method": "Scored h095 from its existing tracker rationale, including a 2025 coniferaldehyde rescue study in the 3-NP HD model, TRACK-HD plasma IL-6 biomarker data, and baricitinib's Alzheimer's Phase 2a signal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Coniferaldehyde suppressed JAK2/STAT3 signaling and rescued motor function and neuronal survival in the 3-NP chemical HD model, plasma IL-6 correlates with HD disease severity in the TRACK-HD cohort, and baricitinib already has confirmed human CNS exposure plus a Phase 2a neuropsychiatric efficacy signal in Alzheimer's; but the only HD-specific interventional evidence comes from a chemical rather than a genetic mHTT-expressing model, and chronic JAK2 inhibition carries known immunosuppressive risk.",
+    "limitations": [
+      "The only HD-specific interventional evidence (coniferaldehyde) comes from the 3-NP chemical model, not a genetic mHTT-expressing model, so mechanistic generalizability is unconfirmed.",
+      "JAK2 inhibitors carry known immunosuppressive risk (infections, cytopenias), and the therapeutic dose window for chronic CNS use in a neurodegenerative disease is unestablished.",
+      "STAT3 has a dual role \u2014 pro-inflammatory in glia but neuroprotective in some neurons via BDNF-TrkB signaling \u2014 so pathway-wide inhibition could suppress both effects together.",
+      "PMIDs were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-22",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_034_jak2_stat3_report.md",
+    "results": "data/experiment_034_jak2_stat3_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_034_jak2_stat3_report.md": "a9c30807c8d333bc18276dfae2a2ec386a5b2f536b869164caf64cd72f86acc9",
+      "data/experiment_034_jak2_stat3_results.json": "1987a9b3dae0490d1ba0d650679e4622f3212123ee75ca5577ea3b63e4b52494"
+    }
+  },
+  {
+    "id": "EXP-035",
+    "number": 35,
+    "status": "published",
+    "title": "NRF2/KEAP1 Antioxidant Activators for HD Oxidative Stress (h096)",
+    "question": "Can FDA-approved NRF2 activators restore the broad Phase II antioxidant transcriptome that mHTT's sequestration of KEAP1 collapses in HD striatal neurons, and does that broad transcriptional defense offer a real advantage over single-target oxidative-stress approaches already in the tracker?",
+    "method": "Scored h096 from its existing tracker rationale \u2014 narrative evidence_for/evidence_against claims with no PMID anchor \u2014 including dimethyl fumarate's confirmed CNS NRF2 activation in multiple sclerosis and sulforaphane's rescue in R6/2 mice, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Mutant HTT sequesters KEAP1 and collapses the Phase II antioxidant transcriptome (HO-1, NQO1, GCLM, TXNRD1, SRXN1) in HD patient striatum and R6/2 mice; dimethyl fumarate is FDA-approved with confirmed CNS NRF2 target-gene activation in multiple sclerosis, and sulforaphane improved motor performance and reduced mHTT aggregates in the R6/2 genetic HD model; but no HD-specific clinical trials exist for any NRF2 activator, and the class's most potent compound (bardoxolone methyl) failed Phase 3 in a different disease on cardiac safety grounds.",
+    "limitations": [
+      "The tracker entry carries no PMID anchor, only narrative evidence_for/evidence_against claims \u2014 this report notes that gap directly rather than inventing a citation to fill it.",
+      "No HD-specific clinical trials exist for any NRF2 activator; every efficacy datapoint comes from a different indication (MS, CKD) or preclinical HD mouse models.",
+      "Bardoxolone methyl, the most potent compound in this mechanistic class, already failed a Phase 3 trial on cardiac safety grounds in a different disease.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-22",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_035_nrf2_keap1_report.md",
+    "results": "data/experiment_035_nrf2_keap1_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_035_nrf2_keap1_report.md": "335e9ad43feb63deff4c82ccd302265b61435ec02e9308ad8e138a96f08757e7",
+      "data/experiment_035_nrf2_keap1_results.json": "7eab4cf6d5eeb0cdcd3b45c2cbf227551fc0ccfa916669ec4dd21339c3a3ffcd"
+    }
   }
 ]
