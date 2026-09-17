@@ -2671,3 +2671,61 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-17 — Run #54
+
+**Branch:** claude/vibrant-rubin-hsxsbk
+**PR:** none opened this run (see PR backlog note below)
+**Status:** Improved PubMed scout scoring for somatic expansion / DNA repair papers
+
+### Why this instead of a new hypothesis
+
+Step 0 PR hygiene found **14 open PRs**, including one literal `auto/improve-*`
+rolling branch (#192, `auto/improve-20260716-wve003-allele-selective`) and
+five `claude/vibrant-rubin-*` branches from other sessions, none merged since
+main's last update (PR #287, 2026-09-13). PR #292 itself exists to
+"consolidate 5 colliding hypothesis PRs (h084-h088)" — i.e. the hypothesis-ID
+collision problem this log is supposed to prevent has already happened
+because these unmerged branches all forked from different points and can't
+see each other's new `hXXX` entries. Adding yet another new drug hypothesis
+this run would only add a 15th branch with its own colliding IDs. This
+session's harness also scopes pushes to its own designated branch
+(`claude/vibrant-rubin-hsxsbk`), so it cannot check out and push to another
+session's `auto/improve-*` branch as Step 0 would otherwise prescribe.
+
+Given that, this run picked improvement type (c) instead: a source-fetching
+change with no hypothesis-tracker footprint, so it can't collide with any of
+the in-flight branches.
+
+### What was done
+- `src/data_fetcher.py`: added `somatic expansion`, `somatic instability`,
+  `repeat instability`, `mismatch repair`, `dna repair` to `HD_PRIORITY_TERMS`.
+  The tracker already carries 6 hypotheses in this exact cluster (h062 FAN1,
+  h063 Polβ/BER, h067 POLD1/PMS1, h072 RGT-0474060, h073 MLH3, h083 MSH3
+  ATPase) but the scout had no scoring terms for it, so new papers on somatic
+  CAG instability scored the same as any generic HD paper.
+- Ran `data_fetcher.py`: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets
+  all returned 403 from the sandbox proxy (consistent with Run #52's note
+  that external APIs are sometimes blocked here). Cached data was retained;
+  `data.json.source_status` now honestly records this run's failed fetch
+  attempt per-source instead of silently reusing stale data.
+- Regenerated `index.html` via `build_site.py --no-deploy`; verified with
+  `scripts/check_site_links.py --local .` (passed).
+
+### PR backlog (flagged for maintainer, not acted on)
+
+14 open PRs as of this run, oldest from mid-July: #192, #259, #262, #268,
+#270, #271, #276, #285, #288, #289, #290, #291, #292, #293. Several are
+daily-refresh PRs (#289-291, #293) and several are hypothesis/experiment
+PRs that likely collide with each other's IDs the same way #292 does. This
+session did not merge or close any of them — that's a maintainer call — but
+flagging it here and in the issue #29 comment so it doesn't keep silently
+compounding.
+
+### Notes
+- data.json local corpus unchanged (20 papers, 30 trials) since upstream
+  fetch failed; only `source_status` updated.
+- No hypotheses added this run (81 total remain h001-h083 on main, minus
+  gaps at h006-h008 = 80 actual entries).
