@@ -734,5 +734,155 @@
       "data/experiment_035_nrf2_keap1_report.md": "335e9ad43feb63deff4c82ccd302265b61435ec02e9308ad8e138a96f08757e7",
       "data/experiment_035_nrf2_keap1_results.json": "7eab4cf6d5eeb0cdcd3b45c2cbf227551fc0ccfa916669ec4dd21339c3a3ffcd"
     }
+  },
+  {
+    "id": "EXP-036",
+    "number": 36,
+    "status": "published",
+    "title": "ISR/eIF2B Stabilizers for HD Integrated Stress Response (h097)",
+    "question": "Can ISRIB and its eIF2B-stabilizing analogs override the convergent p-eIF2alpha translation block driven by four independently activated ISR kinases in HD striatum, and does acting at that single downstream convergence point offer a real advantage over the tracker's other proteostasis and stress-response strategies?",
+    "method": "Scored h097 from its existing tracker rationale \u2014 one PMID anchor confirming ISR hyperactivation in an HD cellular model plus narrative in vivo claims \u2014 including ISRIB's structurally confirmed eIF2B-binding mechanism and its neuroprotective signal across TBI, prion, and PD models, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Mutant HTT hyperactivates four independent ISR kinases (PERK, HRI, GCN2, PKR) that converge on eIF2alpha phosphorylation and an ATF4/CHOP apoptotic program, confirmed in an HD cellular model and in R6/2 and zQ175 mouse striatum; ISRIB stabilizes the eIF2B decamer to override this block at a single downstream point, with the drug-target binding mode confirmed by cryo-EM and a broad neuroprotective signal across TBI, prion, and Down syndrome models; but no ISRIB analog has entered a Phase 1 trial for any indication, and every positive efficacy result comes from a non-HD model.",
+    "limitations": [
+      "The tracker entry carries a single PMID anchor for ISR hyperactivation in an HD cellular model; the in vivo ATF4/CHOP claim in R6/2 and zQ175 mice is narrative rather than independently sourced.",
+      "No HD-specific efficacy data exists for ISRIB or its analogs \u2014 every positive neuroprotective result comes from non-HD models (TBI, prion disease, Down syndrome, Parkinson's).",
+      "No compound in this class has reached even a Phase 1 trial for any human indication, unlike several other tracked proteostasis strategies.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-22",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_036_isr_eif2b_isrib_report.md",
+    "results": "data/experiment_036_isr_eif2b_isrib_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_036_isr_eif2b_isrib_report.md": "65817e29e9f5bbb8b611013df265c971287d0c2abdfa70847e2f1578b2a1eeee",
+      "data/experiment_036_isr_eif2b_isrib_results.json": "5516c801a0750dff3ac85bd2b37c305c2b663255096c0edeeb51555c4e24847e"
+    }
+  },
+  {
+    "id": "EXP-037",
+    "number": 37,
+    "status": "published",
+    "title": "S1P Receptor Modulators for the Ceramide/S1P Axis in HD Striatum (h098)",
+    "question": "Does re-engaging S1P receptor signaling with an approved MS drug correct the ceramide-up/S1P-down sphingolipid imbalance mHTT drives in HD striatum, and does acting on both the neuroinflammatory and direct anti-apoptotic arms of that imbalance offer a real advantage over the tracker's other neuroinflammation-focused strategies?",
+    "method": "Scored h098 from its existing tracker rationale \u2014 three PMID anchors covering ceramide accumulation, SphK1 suppression, and convergent HD striatal neurodegeneration drivers \u2014 including fingolimod's and siponimod's FDA approval and confirmed CNS exposure from MS trials, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "mHTT raises striatal ceramide via ASMase/SMPD1 hyperactivation and lowers S1P via SphK1 suppression, confirmed in HD striatum, R6/2 mouse neurons, and HD patient-derived cells; fingolimod and siponimod are FDA-approved, CNS-penetrant S1P receptor modulators with confirmed CSF exposure that could re-engage PI3K/Akt survival signaling and suppress microglial cytokine release simultaneously; but no HD clinical trial data exists for any S1P modulator, and fingolimod trials in ALS and PD have not produced strong clinical benefit signals.",
+    "limitations": [
+      "All three of h098's PMID anchors document the underlying sphingolipid dysregulation, not an actual fingolimod or siponimod efficacy result in an HD model.",
+      "No HD-specific efficacy data exists for any S1P modulator \u2014 every positive neuroprotective result comes from non-HD models (ALS, PD, EAE, TBI).",
+      "Fingolimod and siponimod trials in ALS and PD have not shown strong clinical benefit, tempering optimism despite the HD-specific mechanistic rationale.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-23",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_037_s1p_receptor_report.md",
+    "results": "data/experiment_037_s1p_receptor_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_037_s1p_receptor_report.md": "8fee37d80150c0635d53ccaaaeedc985ee95bca1064c2d6965e21533a86d16ee",
+      "data/experiment_037_s1p_receptor_results.json": "7ab72ad44484f0b4652a7f0fbd875c8b0639a020e4efc9a026861c7385b77975"
+    }
+  },
+  {
+    "id": "EXP-038",
+    "number": 38,
+    "status": "published",
+    "title": "WASH Complex / Arp2/3-Dependent Endosomal Microautophagy in HD (h099)",
+    "question": "Does restoring WASH-driven, Arp2/3-dependent endosomal microautophagy offer a genuinely orthogonal route to clear mHTT aggregates in HD neurons, distinct from the tracker's four other protein-quality-control strategies, and how far is it from a testable drug candidate compared to those more mature strategies?",
+    "method": "Scored h099 from its existing tracker rationale \u2014 two 2026 preprints on WASH's non-redundant role in endosomal microautophagy and mHTT's shifted actin-cytoskeletal interactome \u2014 compared against five named tracker comparators in the mHTT protein-quality-control space, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "WASH is uniquely non-redundant among actin nucleation-promoting factors for endosomal microautophagy (e-MI), a lysosomal clearance route distinct from mTOR macroautophagy and chaperone-mediated autophagy, and mHTT's rewired interactome gains contacts with this same actin-organizing machinery; retromer pharmacological stabilizers already exist in preclinical Parkinson's development for the upstream WASH-recruitment step; but no selective, CNS-penetrant Arp2/3-at-late-endosomes activator exists in any form, both source citations are unreplicated 2026 preprints, and no report yet shows mHTT is an actual e-MI cargo.",
+    "limitations": [
+      "Both of h099's tracker citations are 2026 preprints rather than peer-reviewed papers, and this run did not re-verify either against a published version.",
+      "No drug candidate exists for the core mechanistic step (selective late-endosome Arp2/3 activation), unlike several other tracked protein-quality-control strategies that already have a named, dosed compound.",
+      "The mechanistic case rests on e-MI decline tracking with neurodegeneration generally and mHTT's interactome shift toward actin machinery \u2014 neither directly demonstrates mHTT is cleared via this route.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-23",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_038_wash_arp23_report.md",
+    "results": "data/experiment_038_wash_arp23_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_038_wash_arp23_report.md": "9d85a4b7e079a9aace27d77a6d365732e98e26857ce7c148a27d229a80c4f4fe",
+      "data/experiment_038_wash_arp23_results.json": "6004e44fd27cdbcb1d6fae7677d3b0eb7871077d15542933218f704cdd167bf9"
+    }
+  },
+  {
+    "id": "EXP-039",
+    "number": 39,
+    "status": "published",
+    "title": "ROCK1/2 (Rho Kinase) Inhibition for Structural Rescue in HD (h100)",
+    "question": "Does ROCK1/2 inhibition offer a genuinely orthogonal structural-rescue route for HD medium spiny neurons, distinct from the tracker's mHTT-lowering, autophagy/UPS, epigenetic, and inflammatory-pathway strategies, and how does its evidence and drug-development maturity compare to the tracker's other kinase-targeting entries?",
+    "method": "Scored h100 from its existing tracker rationale \u2014 a direct cell-model efficacy paper (Bauer et al. 2009) plus an in vivo RhoA-GTP elevation finding in R6/2 mouse striatum \u2014 compared against two named tracker comparators sharing a substrate or mechanism edge, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "RhoA-GTP loading is elevated pre-symptomatically in R6/2 HD mouse striatum, and its downstream effectors ROCK1/2 drive neurite retraction, tau hyperphosphorylation, and Bcl-XL-mediated apoptosis in MSNs; Y-27632 reduced mHTT aggregate burden and restored neurite outgrowth in HD PC12 cells, and two ROCK inhibitors (belumosudil, fasudil) are already regulatory-approved for other indications with CNS exposure data; but no HD-specific clinical trial data exists for any ROCK inhibitor, and systemic ROCK inhibition's known vasodilation/hypotension risk limits dose escalation.",
+    "limitations": [
+      "Every efficacy signal for h100 is preclinical (PC12 cells or rodent HD models); belumosudil's and fasudil's human safety data come from cGvHD and cerebral vasospasm, not HD.",
+      "The headline ~35% mHTT aggregate reduction (Bauer et al. 2009) was measured in PC12 cells, not authentic medium spiny neurons in vivo.",
+      "Whether an HD program should pursue pan-ROCK inhibition (broader efficacy, more off-target risk) or ROCK2-selective inhibition (narrower but safer) is not settled by current data.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-23",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_039_rock_rho_kinase_report.md",
+    "results": "data/experiment_039_rock_rho_kinase_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_039_rock_rho_kinase_report.md": "c5727fd5802584fd65f90039cc3248b60145e7da4996b9470facd3ad667b4b18",
+      "data/experiment_039_rock_rho_kinase_results.json": "8f9a2d647c3116c3232e8d420f323c5b949c0022c2c8a097bf6fe176cc3b655b"
+    }
+  },
+  {
+    "id": "EXP-040",
+    "number": 40,
+    "status": "published",
+    "title": "Perineuronal Net (PNN) / CSPG Targeting in Huntington's Disease (h101)",
+    "question": "Does dissolving perineuronal nets release extracellular mutant huntingtin trapped by chondroitin sulfate proteoglycans in HD-vulnerable striatal tissue, and does this route complement the tracker's other extracellular-clearance strategy (glymphatic enhancers) rather than duplicate it?",
+    "method": "Scored h101 from its existing tracker rationale \u2014 a 2026 commentary proposing extracellular mHTT/PNN interaction plus cross-disease precedent for chondroitinase ABC and HSPG-stripping \u2014 compared against one named tracker comparator sharing the extracellular-clearance goal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Secreted extracellular mHTT is proposed to be trapped by chondroitin sulfate proteoglycans in perineuronal nets, mirroring HSPG-mediated sequestration of amyloid-beta and alpha-synuclein in other neurodegenerative diseases; chondroitinase ABC carries over 100 published spinal cord injury studies with no observed systemic toxicity, the deepest CNS safety record of any PNN-dissolving agent tracked; but the core HD-specific claim rests on a single 2026 commentary rather than direct binding data, no systemic delivery route exists for ChABC, and PNN dissolution could destabilize already-vulnerable MSN synaptic connectivity.",
+    "limitations": [
+      "The tracker's sole direct source is a commentary proposing that extracellular mHTT interacts with PNN CSPGs by analogy to other diseases \u2014 no cited experiment directly shows mHTT binding aggrecan or brevican.",
+      "ChABC is a bacterially derived enzyme that cannot cross the blood-brain barrier; every HD application would require intrathecal or intraparenchymal delivery.",
+      "PNNs also stabilize mature synaptic connections, so indiscriminate dissolution in already-vulnerable HD striatum could be net destabilizing rather than protective.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-23",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_040_perineuronal_nets_cspg_report.md",
+    "results": "data/experiment_040_perineuronal_nets_cspg_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_040_perineuronal_nets_cspg_report.md": "03c00c62c8a57c976fac8b75872cff9ab5233a0b5bc8e907cb7eeb53a0c4e897",
+      "data/experiment_040_perineuronal_nets_cspg_results.json": "0e9a39bca75a6d10bcfe37805c5a7c722f04dcff03805733c18a57f52714000b"
+    }
+  },
+  {
+    "id": "EXP-041",
+    "number": 41,
+    "status": "published",
+    "title": "KCC2 (SLC12A5) Positive Allosteric Modulators for GABAergic Rescue in HD (h102)",
+    "question": "Does restoring KCC2-dependent chloride extrusion in HD striatal MSNs reverse the GABA polarity switch caused by mHTT-driven KCC2 loss, and does this route act on a mechanistically distinct axis from the tracker's other excitability-restoration strategies rather than duplicating them?",
+    "method": "Scored h102 from its existing tracker rationale \u2014 a direct HD-model finding of KCC2 reduction in R6/2 and knock-in mouse striatum plus CLP290's confirmed oral bioavailability and CNS exposure in a pain model \u2014 compared against two named tracker comparators sharing the MSN excitability-restoration goal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "mHTT reduces KCC2 expression in striatal MSNs, confirmed in R6/2 and knock-in HD mouse models, shifting the GABA-A reversal potential toward depolarization so inhibitory GABAergic input paradoxically becomes excitatory; CLP257/CLP290 are KCC2-selective positive allosteric modulators, with CLP290 already an orally bioavailable, CNS-penetrant prodrug with confirmed in vivo efficacy in a spinal pain model; but no CLP257/CLP290/SW02 compound has been tested in an HD-specific rodent model, and broad KCC2 enhancement risks disrupting circuit-level excitation/inhibition balance beyond the MSNs it targets.",
+    "limitations": [
+      "CLP257/CLP290's only published in vivo efficacy is in spinal chronic constriction injury pain and epilepsy models \u2014 no published data yet tests motor or cognitive outcomes in an HD mouse model.",
+      "KCC2 positive allosteric modulation is not MSN-selective; interneurons and other striatal cell types expressing KCC2 would also be affected, with unclear net effect on circuit-level inhibition.",
+      "mHTT is reported to alter GABA-A receptor subunit composition independently of chloride gradients, so this hypothesis assumes but does not establish that fixing Cl- extrusion alone is sufficient.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-24",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_041_kcc2_gabaergic_rescue_report.md",
+    "results": "data/experiment_041_kcc2_gabaergic_rescue_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_041_kcc2_gabaergic_rescue_report.md": "6308dde2b49437d41e7f573b9e8990767ded588eb35ad77748e3b28461d4cf41",
+      "data/experiment_041_kcc2_gabaergic_rescue_results.json": "5ace623ba54943a046bdf0c226e336afc69aae1054cd20e134bad0f62ad99ff3"
+    }
   }
 ]
