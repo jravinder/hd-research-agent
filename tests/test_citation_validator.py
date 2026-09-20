@@ -63,6 +63,12 @@ def test_live_validation_smoke():
     except Exception as e:
         print(f"SKIP live validation (network unavailable: {e})")
         return
+    if all(v is None for v in res.values()):
+        # validate_pmids() swallows network errors internally and maps every
+        # id to None rather than raising, so an unreachable PubMed shows up
+        # here, not in the try/except above.
+        print("SKIP live validation (network unavailable: all results None)")
+        return
     # Real PMID should resolve True; the fake should be False or None (never a
     # false 'True').
     check("real PMID resolves", res.get("41850723") is True)
