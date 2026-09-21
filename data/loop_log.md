@@ -1,6 +1,42 @@
 
 ---
 
+## 2026-09-21 — Autonomous run
+
+**Branch:** claude/vibrant-rubin-w1raa8
+**Status:** New hypothesis h084 added (Klotho signaling neuroprotection)
+
+### PR hygiene note
+
+Found an open `auto/improve-*` PR (#192, branch `auto/improve-20260716-wve003-allele-selective`) that has grown to 239 commits / 84k+ additions / 403 changed files over more than two months, with a Vercel deployment reported as failing on its latest commit, and its own PR body already flags it as needing a maintainer decision on whether to squash-merge and restart. This session's branch is fixed to `claude/vibrant-rubin-w1raa8` by the harness (no permission to push to a different branch in this unattended run), so rather than pushing onto that stale rolling branch, this run followed the pattern actually used by the more recent standalone runs (PRs #297, #292, #288, #276, #271, #270, #268, #262, #259): a fresh small PR off current `main`, not touching PR #192.
+
+### Data freshness
+
+`data/data.json` was 9 days stale (`last_updated: 2026-09-12`). Ran `src/data_fetcher.py`; all four public APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned `403 Forbidden` at the outbound proxy from this sandbox, so cached data was retained (papers: 20, trials: 30). Recorded per-source fetch failures in `data.json`'s new `source_status` block so the dashboard can reflect this instead of silently showing stale data as fresh.
+
+### Source signal
+
+PMID 42693859 (Aug 2026): "Targeting Klotho Signaling for Neuroprotection in Huntington's Disease: A Comprehensive Review." First HD-specific review of Klotho — an anti-aging, antioxidant, anti-inflammatory signaling protein with prior neuroprotective precedent in Alzheimer's disease models (KL-VS variant, recombinant secreted Klotho) — as a target for HD.
+
+### What was added
+
+- **h084**: Klotho-elevating agents (recombinant secreted α-Klotho protein, klotho-mimetic peptides, low-dose atorvastatin) [score: 58, status: exploring]
+  - Target: α-Klotho (KL) signaling / FGF23-Klotho-FGFR co-receptor axis
+  - Distinct from h027 (NAC — direct ROS scavenging), h058 (Vitamin D3/CYP27A1-VDR axis — a partially overlapping but mechanistically separate Klotho-inducing pathway), h053 (PINK1-Parkin mitophagy)
+  - Honestly scored moderate (58): review-stage hypothesis only, no HD-specific in vivo/clinical data yet, and recombinant Klotho protein has poor BBB penetrance
+
+### Already tracked (verified not duplicated)
+
+All h001-h083 confirmed present. "Klotho" not present in any prior hypothesis drug name, target, or rationale.
+
+### Verification
+
+- `python3 src/build_site.py --no-deploy` — regenerated index.html (81 hypotheses total, up from 80)
+- `python3 scripts/check_site_links.py --local .` — passed
+- `bash scripts/guardrail-check.sh` — 17 pre-existing failures confirmed present on clean `main` before this change (missing disclaimers on landscape/guide/collaborate/how-it-works/hypotheses.html, missing limitations sections on 4 experiment reports) — none introduced by this run; out of scope for a single-improvement change
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

@@ -2143,8 +2143,36 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h084",
+      "drug": "Klotho-elevating agents (recombinant secreted \u03b1-Klotho protein, klotho-mimetic peptides, low-dose atorvastatin)",
+      "target": "\u03b1-Klotho (KL) signaling / FGF23-Klotho-FGFR co-receptor axis \u2014 antioxidant and anti-inflammatory neuroprotection",
+      "rationale": "PMID 42693859 (Aug 2026) is the first comprehensive review specifically framing Klotho signaling as a neuroprotective target in Huntington's disease. Klotho is a membrane-bound/secreted anti-aging protein with well-established antioxidant, anti-inflammatory, and synaptic-plasticity-promoting activity (independently validated in Alzheimer's disease models, where the KL-VS longevity variant and exogenous secreted Klotho protein enhance cognition and protect against amyloid/tau pathology). In HD, mHTT-driven oxidative stress, chronic neuroinflammation, and mitochondrial dysfunction are all pathways Klotho is reported to counteract. Because circulating/CNS Klotho levels decline with aging and neurodegeneration, restoring Klotho signaling (via recombinant protein, Klotho-inducing small molecules, or gene therapy) is a mechanistically distinct, upstream-acting neuroprotective strategy rather than a symptomatic or aggregation-targeted one. Distinct from h027 (NAC, direct ROS scavenging), h058 (Vitamin D3/VDR axis, a partially overlapping but mechanistically separate Klotho-inducing pathway), and h053 (PINK1-Parkin mitophagy) \u2014 h084 targets the endocrine/paracrine Klotho-FGFR co-receptor signaling axis itself.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-09-21T06:25:52.153421"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42693859"
+      ],
+      "evidence_for": [
+        "PMID 42693859 (Aug 2026): first HD-specific review dedicated to Klotho signaling as a neuroprotective strategy",
+        "Klotho's antioxidant/anti-inflammatory mechanism directly addresses two established HD pathology drivers (oxidative stress, neuroinflammation)",
+        "Cross-disease precedent: recombinant secreted Klotho and the KL-VS variant show cognitive/synaptic protection in Alzheimer's and aging models",
+        "Multiple modalities available (recombinant protein, small-molecule inducers, gene therapy) \u2014 flexible development path"
+      ],
+      "evidence_against": [
+        "No HD-specific in vivo or clinical efficacy data yet \u2014 review-stage hypothesis, not experimental validation in an HD model",
+        "Mechanism is broadly neuroprotective/anti-aging rather than HD-specific \u2014 unclear if it addresses mHTT toxicity directly",
+        "Recombinant Klotho protein has poor BBB penetrance; CNS delivery route unresolved",
+        "Overlaps partially with existing antioxidant (h027) and Vitamin D (h058) hypotheses \u2014 differentiation from those pathways needs empirical confirmation"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-09-21T06:25:52.153421",
+  "total_refinements": 52
 }
