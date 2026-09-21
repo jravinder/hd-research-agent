@@ -1034,5 +1034,161 @@
       "data/experiment_047_drp1_mitochondrial_fission_report.md": "f0000d0bbb13899b45231074e8c466f005d6396790a6432705d3acf3c837c31f",
       "data/experiment_047_drp1_mitochondrial_fission_results.json": "05b74512d589703dd6b85ccec71d8f9b6f4f7962bea833ab78a085954571088d"
     }
+  },
+  {
+    "id": "EXP-048",
+    "number": 48,
+    "status": "published",
+    "title": "USP28 Deubiquitinase Restoration for HD Ubiquitin-Dependent Proteostasis (h109)",
+    "question": "Does restoring USP28 -- a deubiquitinase found markedly reduced in R6/2 mouse striatum and STHdh Q111 cells -- via AAV9 gene augmentation, mRNA-LNP delivery, or small-molecule transcriptional upregulation rebalance ubiquitin homeostasis in HD striatal neurons, and how does h109 compare to the tracker's other ubiquitin-proteasome-system hypotheses that already act at different nodes of the same pathway?",
+    "method": "Scored h109 from its existing tracker rationale -- a single 2026 study confirming USP28 downregulation in R6/2 mouse striatum and STHdh Q111 cells, plus AAV9-CNS gene-augmentation precedent from SMA and Batten disease -- against three named tracker comparators (h010, h022, h088) acting at different UPS nodes, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "USP28 normally recycles ubiquitin chains before proteasomal degradation; mHTT aggregate formation already sequesters free ubiquitin, and USP28's HD-specific downregulation removes a recycling step that would otherwise partially offset that depletion, confirmed by R6/2 mouse brain RNA-seq and STHdh Q111 cell data. AAV9 gene augmentation or titratable mRNA-LNP delivery could restore USP28 levels, but no delivery vector exists yet, USP28 also stabilizes c-Myc/N-Myc/MDM2 (a theoretical oncology risk), and no HD-specific in vivo or human data of any kind exists for this target.",
+    "limitations": [
+      "The entire USP28-in-HD finding rests on one 2026 study with no independent replication of the R6/2 or STHdh findings.",
+      "Causality is unestablished -- no published USP28-overexpression rescue experiment distinguishes cause from a secondary consequence of mHTT-driven transcriptional repression.",
+      "USP28's role stabilizing c-Myc, N-Myc, and MDM2 creates a theoretical oncogenic risk with no CNS-specific safety data to bound it.",
+      "No AAV or mRNA-LNP delivery vector exists yet for this target, unlike several other tracked UPS-pathway hypotheses.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-25",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_048_usp28_proteostasis_report.md",
+    "results": "data/experiment_048_usp28_proteostasis_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_048_usp28_proteostasis_report.md": "5e261924da95518d0b26bd20627aa01be120cb685538a7d750ce20bc1fa3f017",
+      "data/experiment_048_usp28_proteostasis_results.json": "bf5c7b91fcb7cec100dd356aee5832c729b446a85079050a7a898aa4b789f422"
+    }
+  },
+  {
+    "id": "EXP-049",
+    "number": 49,
+    "status": "published",
+    "title": "GLP-1 Receptor Agonists for HD Neuroprotection via the BDNF/CREB Axis (h110)",
+    "question": "Does GLP-1R agonism (semaglutide / liraglutide / exenatide) address the ~70% striatal BDNF deficit that is one of the earliest and most consistent molecular features of HD, via the cAMP/PKA/CREB axis, and how does h110 relate to the tracker's other GLP-1R and anti-neuroinflammatory hypotheses it names or overlaps with?",
+    "method": "Scored h110 from its existing tracker rationale -- a single R6/1 mouse liraglutide study plus semaglutide brain-penetration data and a cross-disease exenatide Parkinson's Phase 2 trial -- against two named downstream anti-neuroinflammatory comparators (h051, h107), and flagged an unacknowledged overlap with a separately tracked hypothesis (h046) on the same three drugs, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "GLP-1R agonism on striatal MSNs triggers a cAMP/PKA/CREB pathway that could supplement BDNF transcription, and liraglutide improved motor function, reduced striatal atrophy, and reduced mHTT aggregate burden in R6/1 HD mice; exenatide separately showed an 18-month durable motor benefit in a Parkinson's Phase 2 trial, the strongest human neurodegeneration precedent for this drug class. This run's literature pass surfaced that the tracker separately carries h046 on the identical three drugs with a different (AMPK-mitophagy) mechanistic write-up that never cites h110, a near-duplicate the tracker has not yet reconciled.",
+    "limitations": [
+      "The core HD evidence rests on one 2019 R6/1 liraglutide study with peripheral IP dosing; HD mice are hypophagic by late stage, so benefit could be partly a metabolic rather than direct CNS effect.",
+      "Semaglutide's measured brain penetration is only ~0.1% of plasma concentration, a real translational constraint on CNS target engagement at tolerable systemic doses.",
+      "No completed or ongoing HD-specific clinical trial exists for any GLP-1R agonist.",
+      "This hypothesis appears to duplicate h046's coverage of the identical drug class, tracked independently with a different score and non-overlapping rationale -- unreconciled as of this run.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-26",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_049_glp1r_neuroprotection_report.md",
+    "results": "data/experiment_049_glp1r_neuroprotection_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_049_glp1r_neuroprotection_report.md": "a09890984085ed6b56442c39722cb3970b3d0bcb09e50449c0669176ae6906f6",
+      "data/experiment_049_glp1r_neuroprotection_results.json": "9ecdec47081ad78dbe25d931858871e569186833434404e4ba82d489788af54b"
+    }
+  },
+  {
+    "id": "EXP-050",
+    "number": 50,
+    "status": "published",
+    "title": "TREM2 Microglial Agonist Antibodies for HD (h111)",
+    "question": "Does restoring TREM2/DAP12 microglial signaling -- selectively depleted in HD patient caudate by single-cell transcriptomics -- shift HD microglia back from a pro-inflammatory state toward the phagocytic disease-associated microglial state needed to clear mHTT aggregates, and how does h111 compare to the tracker's other HD neuroinflammation-targeting hypotheses it names explicitly?",
+    "method": "Scored h111 from its existing tracker rationale -- human postmortem HD caudate single-cell transcriptomics showing TREM2+ microglial depletion, plus AL002c's Phase 2 Alzheimer's trial confirming human CNS target engagement -- against two named tracker comparators (h039, h043) acting on distinct neuroinflammation nodes, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Single-cell transcriptomics of HD patient caudate shows the TREM2+ homeostatic microglial cluster selectively depleted, with surviving microglia shifting toward a pro-inflammatory state; TREM2 agonist antibodies AL002c and 4D9 could in principle restore phagocytic clearance of mHTT aggregates, and AL002c's Phase 2 Alzheimer's trial confirmed dose-dependent human CNS target engagement even though it missed its primary cognitive endpoint. The central unresolved risk is that TREM2 also drives complement-tagged synaptic pruning, which could accelerate rather than protect against synapse loss in a disease where corticostriatal synapse density is already reduced pre-symptomatically.",
+    "limitations": [
+      "The core HD evidence (a cross-sectional single-cell transcriptomics study) is an association between TREM2+ microglial depletion and manifest HD, not a causal test of whether restoring TREM2 signaling rescues mHTT clearance.",
+      "AL002c's only completed human efficacy trial (Alzheimer's disease) missed its primary cognitive endpoint; CNS engagement does not establish clinical benefit in any indication, HD included.",
+      "No HD-specific experiment has tested whether TREM2 agonism accelerates corticostriatal synapse loss via complement-mediated pruning.",
+      "CNS antibody penetration is low (~0.3% of serum for AL002c), a real bottleneck shared with other large-molecule HD candidates.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-26",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_050_trem2_microglial_agonism_report.md",
+    "results": "data/experiment_050_trem2_microglial_agonism_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_050_trem2_microglial_agonism_report.md": "eb66e0b84142e16f15ca56cdbe619012171624d1478ac64c1cc370ade2c8e7a9",
+      "data/experiment_050_trem2_microglial_agonism_results.json": "537aae61b2d317953801ef8aeae51ec8708a09b9a48eb08a805365f1de185ad2"
+    }
+  },
+  {
+    "id": "EXP-051",
+    "number": 51,
+    "status": "published",
+    "title": "MSH3/MutS\u03b2 Inhibition to Block Somatic CAG Repeat Expansion in HD (h112)",
+    "question": "Does inhibiting MutS\u03b2 (MSH2-MSH3), the strongest human genetic modifier of HD onset age, block the ongoing somatic CAG repeat expansion that drives selective striatal neuron vulnerability -- and how does this expansion-blocking strategy compare to the tracker's HTT-expression-lowering hypotheses it explicitly names as orthogonal?",
+    "method": "Scored h112 from its existing tracker rationale -- the GeM-HD Consortium's 2019 genome-wide modifier study plus convergent genetic-ablation evidence across three independent HD mouse models -- against two named tracker comparators (h084, h086) that lower HTT expression through an orthogonal mechanism, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "The GeM-HD Consortium's genome-wide modifier study identified MSH3 as the single strongest human genetic modifier of HD onset age, delaying onset by roughly six years per minor allele copy; three independent HD mouse models (R6/1, HdhQ111, zQ175) converge on MSH3 loss blocking or substantially reducing the somatic CAG repeat expansion that accumulates in striatal neurons over decades. MSH3 inhibition never touches HTT mRNA or protein, making it orthogonal to and potentially combinable with the tracker's expression-lowering strategies, but it can only slow future expansion, not reverse mHTT burden already present, and no human has yet received an MSH3 inhibitor.",
+    "limitations": [
+      "The strongest evidence (a genome-wide genetic-modifier study) is an association; no interventional human study has tested whether pharmacological MSH3 reduction reproduces the onset-delaying effect of the naturally occurring hypomorphic allele.",
+      "Two of the three key mouse studies used complete MSH3 knockout, not the partial pharmacological inhibition any real ASO or small molecule would achieve.",
+      "Cancer/microsatellite-instability safety is inferred from population genetics in healthy hypomorph carriers, not from dedicated long-term toxicology at therapeutic inhibition levels.",
+      "Even if fully effective, this strategy only slows further somatic expansion -- it does nothing for mHTT protein burden already present at the constitutional CAG length.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-26",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_051_msh3_somatic_expansion_report.md",
+    "results": "data/experiment_051_msh3_somatic_expansion_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_051_msh3_somatic_expansion_report.md": "d7dc0ef4b36c957f718aee8f53f8ec8fcb76a05f51fc9dccc3e253faaa5e9f69",
+      "data/experiment_051_msh3_somatic_expansion_results.json": "7fbb75769c9f2be8621de5e812f301e4c0735b0a031ad5e5c1309fb526e8207e"
+    }
+  },
+  {
+    "id": "EXP-052",
+    "number": 52,
+    "status": "published",
+    "title": "Laquinimod's NF-\u03baB / BDNF Neuroprotective Axis in HD (h113)",
+    "question": "Does laquinimod's direct NF-\u03baB p65 nuclear-translocation block, combined with its BDNF and Bcl-xL up-regulation, offer a genuinely upstream neuroprotective mechanism for HD -- and how does its unique human clinical-trial MRI signal compare to the tracker's other neuroinflammation hypotheses that sit downstream of the same NF-\u03baB axis?",
+    "method": "Scored h113 from its existing tracker rationale -- the completed LEGATO-HD Phase 2b human trial plus R6/2 mouse data on BDNF and glial markers -- against three named tracker comparators (h001, h051, h095) acting at different points on the same NF-\u03baB-driven inflammatory cascade, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Laquinimod blocks NF-\u03baB p65 nuclear translocation directly, one step upstream of two other tracked neuroinflammation hypotheses, while also independently elevating BDNF and Bcl-xL; it is the only hypothesis in its four-way comparator set backed by a completed, randomized, placebo-controlled human HD trial (LEGATO-HD, n=398), whose exploratory high-dose arm showed roughly 30% slower cortical atrophy on MRI. It nonetheless scores lowest of the four comparators because that same trial's primary motor endpoint failed, the positive MRI signal was exploratory rather than confirmatory, and the HD development program has not visibly advanced since 2019.",
+    "limitations": [
+      "LEGATO-HD's primary endpoint (UHDRS-TMS at the approved 0.5mg/d dose) was not met -- a completed Phase 2b failure, not merely an absence of data.",
+      "The positive MRI atrophy signal comes from an underpowered, exploratory 1.0mg/d arm that was never the trial's pre-specified confirmatory analysis.",
+      "No active HD development program exists today -- reviving it would require new sponsor commitment rather than continuing an existing pipeline.",
+      "Three other tracked hypotheses already address different nodes of the same NF-\u03baB-driven cascade, two with higher scores despite lacking laquinimod's human trial data.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-26",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_052_laquinimod_nfkb_hd_report.md",
+    "results": "data/experiment_052_laquinimod_nfkb_hd_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_052_laquinimod_nfkb_hd_report.md": "1063381fd15115759cd371b202da6ed02c92ce6c7f346577a2715c68031dc562",
+      "data/experiment_052_laquinimod_nfkb_hd_results.json": "6db7830b3fe874aa7aa358e1d1e40c605f99e281a9dab3f9fdf62a75d649c7eb"
+    }
+  },
+  {
+    "id": "EXP-053",
+    "number": 53,
+    "status": "published",
+    "title": "Calpain-1/2 Inhibitors and the mHTT Proteolytic Cleavage Axis (h114)",
+    "question": "Does blocking calpain-mediated proteolytic cleavage of mHTT into its highly toxic N-terminal fragments represent a genuinely orthogonal disease-modification strategy relative to the tracker's HTT-lowering hypotheses -- and how strong is the preclinical case given the total absence of any HD-specific clinical trial for this mechanism?",
+    "method": "Scored h114 from its existing tracker rationale -- an R6/2 mouse calpain-inhibitor study, cell-based causality evidence for cleavage-dependent nuclear inclusion formation, and human postmortem fragment-identity data -- against two named tracker comparators (h022, h084) acting earlier in the mHTT lifecycle, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "mHTT dysregulates calcium homeostasis, which hyperactivates calpain 2-3x above control levels in HD striatal tissue, generating toxic N-terminal mHTT fragments that are confirmed as the dominant species in human HD patient inclusion bodies; a calpain inhibitor improved survival and dendritic spine density in R6/2 mice, and cleavage-resistant mHTT mutants fail to form nuclear inclusions in neurons, establishing causality at the cell level. This is a genuinely orthogonal, later-stage mechanism to the tracker's mRNA- and protein-level HTT-lowering strategies, but it carries zero HD-specific clinical evidence and a narrower safety margin, since calpains also serve essential normal synaptic functions.",
+    "limitations": [
+      "Every HD-specific data point is preclinical (R6/2 mouse) or cell-based -- there is no completed or ongoing HD trial for any calpain inhibitor.",
+      "Calpain-1 and calpain-2 participate in normal synaptic plasticity and long-term potentiation, so chronic inhibition risks off-target cognitive or motor effects.",
+      "Other proteases (caspase-3, caspase-6, MMP-10) also generate toxic mHTT fragments at different sites, so calpain inhibition alone may not prevent all pathological fragment generation.",
+      "None of the four named candidate compounds is isoform-selective or has advanced into CNS clinical development for any indication.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-27",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_053_calpain_mhtt_cleavage_report.md",
+    "results": "data/experiment_053_calpain_mhtt_cleavage_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_053_calpain_mhtt_cleavage_report.md": "c0d41b657db471497c55d7f2935e8fbca194d6e96b4debb84115568b2e6e6541",
+      "data/experiment_053_calpain_mhtt_cleavage_results.json": "4c4eac9563511f7bea3130f1ec8aa3aabaefeedb4b11116fdb97c4b8209f3983"
+    }
   }
 ]
