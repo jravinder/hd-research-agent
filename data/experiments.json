@@ -884,5 +884,155 @@
       "data/experiment_041_kcc2_gabaergic_rescue_report.md": "6308dde2b49437d41e7f573b9e8990767ded588eb35ad77748e3b28461d4cf41",
       "data/experiment_041_kcc2_gabaergic_rescue_results.json": "5ace623ba54943a046bdf0c226e336afc69aae1054cd20e134bad0f62ad99ff3"
     }
+  },
+  {
+    "id": "EXP-042",
+    "number": 42,
+    "status": "published",
+    "title": "Let-7 miRNA Restoration / Lin28 Inhibition for Neurogenic Rescue in HD (h103)",
+    "question": "Does restoring Let-7 miRNA abundance -- via synthetic mimetics or Lin28A/B inhibition -- reverse the EZH2-Let-7 axis disruption mHTT causes to neurogenic and astroglial differentiation, and does this act downstream of the tracker's other epigenetic strategy (EZH2/PRC2 inhibition) rather than duplicating it?",
+    "method": "Scored h103 from its existing tracker rationale -- an HD-specific finding that mHTT disrupts the EZH2-Let-7 axis, plus the established clinical safety record of LNA-modified miRNA mimetic/antagonist chemistry (miravirsen class) -- against two named tracker comparators sharing an epigenetic/RNA-regulatory mechanism, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Let-7 is a master regulator of neuronal differentiation whose biogenesis mHTT disrupts via the EZH2-Let-7 axis; Lin28A/B normally suppress Let-7 by marking its precursor for decay, so small-molecule Lin28 inhibitors (LI71, TPEN) or synthetic LNA-modified Let-7 mimetics could restore Let-7 abundance directly. This is the tracker's first entry on the miRNA-processing layer, complementary to but distinct from EZH2/PRC2 inhibition, which acts one step further upstream on the same axis.",
+    "limitations": [
+      "The full text of the primary HD-specific source has not been read, so whether Let-7 is elevated or suppressed by mHTT in the affected cell types is unconfirmed from the title alone -- a fact that determines which drug class (mimetic vs. Lin28 inhibitor) is the correct intervention.",
+      "No Let-7 mimetic or Lin28 inhibitor has been tested in any HD cellular or animal model; all supporting efficacy data comes from non-HD indications.",
+      "CNS delivery of a miRNA replacement oligonucleotide to striatal tissue at a therapeutic dose is not established for this specific chemistry.",
+      "Claims were not re-verified against live PubMed in this run, since outbound access to PubMed E-utilities is blocked in this sandbox."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-24",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_042_let7_lin28_neurogenesis_report.md",
+    "results": "data/experiment_042_let7_lin28_neurogenesis_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_042_let7_lin28_neurogenesis_report.md": "90882f0b5e49ed168a31b9a927bf1a510b37eaf074fa11cee841bfa6fda8ce56",
+      "data/experiment_042_let7_lin28_neurogenesis_results.json": "8f20ab36d3b5c51731526649c3b3b245cf21ff0a610a093a49aa4587179d6cb0"
+    }
+  },
+  {
+    "id": "EXP-043",
+    "number": 43,
+    "status": "published",
+    "title": "HTT-HAP40 Stoichiometric Rheostat as a Therapeutic Target in HD (h104)",
+    "question": "Does restoring the HTT-HAP40 stoichiometric balance -- via a complex stabilizer or a HAP40-targeted macrocyclic peptide -- prevent the dual toxic outputs of imbalance (apo-HAP40-driven integrated stress response activation and apo-HTT-driven lipid dysregulation) in HD neurons, at a node distinct from the tracker's downstream ISR-rescue strategy?",
+    "method": "Scored h104 from its existing tracker rationale -- two 2026 preprints describing HTT-HAP40 as a bidirectional cellular rheostat plus nanomolar-affinity macrocyclic peptides against HAP40 -- against two named tracker comparators sharing an ISR/mitochondrial-homeostasis mechanism, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "HAP40 is an obligate structural subunit of huntingtin; when the HTT-HAP40 complex's stoichiometric balance is disrupted, free HAP40 activates the integrated stress response while free HTT drives cholesterol/lipid biosynthesis, with both arms converging on the ER-mitochondria contact site. Nanomolar macrocyclic peptides already demonstrate the HAP40 interface is chemically tractable, positioning this as an upstream intervention relative to the tracker's ISRIB/eIF2B rescue strategy, which acts further downstream regardless of what activates the stress response.",
+    "limitations": [
+      "Both primary source citations are unreplicated 2026 preprints, not peer-reviewed publications.",
+      "No selective, CNS-penetrant small molecule or peptide that stabilizes the HTT-HAP40 complex exists yet; the macrocyclic peptides are a proof of druggability, not a CNS-ready candidate.",
+      "No HD cellular or animal model has tested any HAP40-stabilizing compound.",
+      "Claims were not re-verified against live PubMed in this run, since outbound access to PubMed E-utilities is blocked in this sandbox."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-24",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_043_hap40_rheostat_report.md",
+    "results": "data/experiment_043_hap40_rheostat_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_043_hap40_rheostat_report.md": "85b5e9cff7cabb303b579f93c34df2fce513e88ce3a2ab91591e1451db2221a7",
+      "data/experiment_043_hap40_rheostat_results.json": "841d3aa2d9f7e65bd68efbe69371b9af1b9960948868690423e2c74a2f806426"
+    }
+  },
+  {
+    "id": "EXP-044",
+    "number": 44,
+    "status": "published",
+    "title": "NestaCell hDPSC IV Stem Cell Therapy for HD (h105)",
+    "question": "Does allogeneic dental-pulp stem cell (NestaCell) IV infusion, acting through a paracrine secretome rather than CNS engraftment, translate its statistically significant Phase II motor benefit into a viable HD therapy, and how does a non-surgical IV route compare to the tracker's two intracranial stem-cell candidates?",
+    "method": "Scored h105 from its existing tracker rationale -- a peer-reviewed, randomized, placebo-controlled Phase II trial (n=35) plus a preclinical 3-NP rat mechanism study -- against two named tracker comparators in the same stem-cell-therapy category, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "NestaCell is an allogeneic dental-pulp stem cell product administered intravenously, secreting BDNF/GDNF/VEGF and NestaExo extracellular vesicles carrying cargo for over half the genes found downregulated in post-mortem HD brain. A completed Phase II randomized controlled trial reported statistically significant motor and functional improvement, the most clinically mature positive readout of the tracker's three stem-cell hypotheses, though how an IV-delivered, non-engrafting cell product produces a CNS benefit remains unresolved.",
+    "limitations": [
+      "The positive Phase II result comes from a small trial (n=35) that needs Phase III replication before the signal can be trusted.",
+      "No data demonstrates that IV-delivered cells or their secreted factors cross the blood-brain barrier; the clinical benefit could be peripheral immune modulation rather than direct CNS action.",
+      "Allogeneic delivery carries immunological risk that has not been characterized for long-term tolerance.",
+      "Claims were not re-verified against live PubMed in this run, since outbound access to PubMed E-utilities is blocked in this sandbox."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-24",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_044_nestacell_hdpsc_report.md",
+    "results": "data/experiment_044_nestacell_hdpsc_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_044_nestacell_hdpsc_report.md": "df99d4b63d586a684520f7da833120978d00b21be031f11dca442b4c866f568e",
+      "data/experiment_044_nestacell_hdpsc_results.json": "4c5496ef627b601eea72314525319c8ad186964f4759f18e6555580ee4c76264"
+    }
+  },
+  {
+    "id": "EXP-045",
+    "number": 45,
+    "status": "published",
+    "title": "PARP1 Inhibitors / Parthanatos Rescue in HD (h106)",
+    "question": "Does blocking the PARP1-PAR-AIF parthanatos axis with an FDA-approved PARP1/2 inhibitor rescue HD striatal neurons and preserve NAD+ for sirtuin-mediated neuroprotection, and how does a 2024 clinical finding that PAR is lower, not higher, in HD patient CSF affect confidence in the mouse-derived hyperactivation mechanism?",
+    "method": "Scored h106 from its existing tracker rationale -- two independent R6/2 mouse studies showing PARP1 inhibition is neuroprotective, plus a 2024 human CSF biomarker study -- against two named tracker comparators on the same programmed-cell-death axis, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "mHTT-induced DNA damage hyperactivates PARP1, depleting NAD+ and triggering AIF-mediated parthanatos; two independent R6/2 mouse studies show olaparib and earlier PARP1 inhibition extend survival and rescue striatal neurons, and all three candidate drugs (olaparib, talazoparib, niraparib) are already FDA-approved for oncology with established human safety data. A 2024 human CSF study found lower, not higher, PAR levels in HD patients, an unresolved tension with the mouse-derived rationale that the report flags rather than explains away.",
+    "limitations": [
+      "A 2024 human CSF biomarker finding of lower PAR in HD patients runs opposite the PARP1-hyperactivation mechanism the mouse studies assume, and this discrepancy is unresolved.",
+      "No human HD clinical trial exists for any PARP inhibitor; both supporting efficacy studies are preclinical R6/2 mouse work.",
+      "Oncology dosing carries known hematological toxicity that does not transfer directly to a chronic neuroprotective HD regimen.",
+      "Claims were not re-verified against live PubMed in this run, since outbound access to PubMed E-utilities is blocked in this sandbox."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-25",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_045_parp1_parthanatos_report.md",
+    "results": "data/experiment_045_parp1_parthanatos_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_045_parp1_parthanatos_report.md": "c4477396d72eac8d9614889b6bf8b0cdd487b686a4701fa418d759da51548284",
+      "data/experiment_045_parp1_parthanatos_results.json": "520c71ab776949657cfc5bd91bc63b0b7264583ad4ec2b453a93ad862d86f0ef"
+    }
+  },
+  {
+    "id": "EXP-046",
+    "number": 46,
+    "status": "published",
+    "title": "P2X7 Receptor Antagonists / Purinergic Neuroinflammation in HD (h107)",
+    "question": "Does blocking P2X7R -- the ATP-gated receptor that sits upstream of NLRP3 inflammasome assembly in HD microglia -- with a repurposable antagonist reduce neuroinflammation and preserve striatal neurons, and does one candidate's existing human Phase 2 safety and CNS target-occupancy data de-risk a path to an HD-specific trial?",
+    "method": "Scored h107 from its existing tracker rationale -- converging genetic-knockout and pharmacological-antagonist evidence in R6/2 mice plus completed human Phase 2 CNS dosing data for a deuterated oral candidate -- against two named tracker comparators on the same NLRP3-inflammasome axis, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "P2X7R sits upstream of the NLRP3 inflammasome cascade the tracker's other purinergic/inflammasome hypotheses target directly; genetic knockout and pharmacological antagonism (JNJ-47965567) both reduce neuroinflammation and improve outcomes in R6/2 mice, and a deuterated oral antagonist (JNJ-54175446) already has completed human Phase 2 safety and PET-confirmed CNS target-occupancy data from a depression trial, even though that trial missed its efficacy endpoint. One tracker comparator's own rationale explicitly proposes combining upstream P2X7R blockade with downstream NLRP3 inhibition as a two-step strategy.",
+    "limitations": [
+      "The human clinical data behind the lead candidate demonstrates safety and CNS target engagement, not therapeutic efficacy -- its Phase 2 trial in depression did not meet its primary endpoint.",
+      "No HD-specific human trial data exists for any P2X7R antagonist; both efficacy studies are preclinical R6/2 mouse work.",
+      "P2X7R has physiological roles in microglial surveillance and aggregate clearance, so chronic blockade risks impairing beneficial microglial function.",
+      "Claims were not re-verified against live PubMed in this run, since outbound access to PubMed E-utilities is blocked in this sandbox."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-25",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_046_p2x7r_neuroinflammation_report.md",
+    "results": "data/experiment_046_p2x7r_neuroinflammation_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_046_p2x7r_neuroinflammation_report.md": "35e416ed9803b28b78b092a49bfbb3a817d14f45e24a975aaaf633d01b8d1562",
+      "data/experiment_046_p2x7r_neuroinflammation_results.json": "ded1906e49d6ac5f4ea5d15f18429ff1cd9c23c8215fc0aa898ed1dfab2c0575"
+    }
+  },
+  {
+    "id": "EXP-047",
+    "number": 47,
+    "status": "published",
+    "title": "DRP1 Mitochondrial Fission Inhibitors for HD (h108)",
+    "question": "Does blocking the direct mHTT-DRP1 protein interaction that hyperactivates mitochondrial fission in HD striatal neurons restore mitochondrial network integrity and ATP output, and can a more selective peptide candidate avoid impairing the mitophagy that depends on normal, physiological fission?",
+    "method": "Scored h108 from its existing tracker rationale -- two independent human postmortem mechanisms (direct co-immunoprecipitation and Cys644 S-nitrosylation) converging on DRP1 hyperactivation, plus direct pharmacological rescue in an HD-genotype cell model -- against two named tracker comparators on the mitochondrial-quality-control axis, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "mHTT directly binds and hyperactivates DRP1, the GTPase that drives pathological mitochondrial fission in HD striatal neurons; Mdivi-1 restores tubular mitochondrial morphology and rescues viability in an HD-genotype cell model, while a more selective peptide (P110) spares normal DRP1-dependent fission in other neurodegeneration models but has not yet been tested in HD. Because DRP1-driven fragmentation is also a prerequisite for the mitophagy the tracker's clearance-focused hypothesis depends on, chronic non-selective blockade carries an unresolved tradeoff risk.",
+    "limitations": [
+      "Every HD-specific efficacy finding comes from postmortem tissue or cell models; no HD mouse survival study or human trial exists for any DRP1 inhibitor.",
+      "DRP1-mediated fragmentation is required for normal PINK1-Parkin mitophagy, so chronic non-selective blockade could impair the same quality-control clearance the tracker's mitophagy-activator hypothesis relies on -- a tradeoff no cited study directly measures.",
+      "Mdivi-1 has documented off-target effects on Complex I and possibly BK channels at higher doses; the more selective P110 peptide faces its own unresolved CNS delivery challenge.",
+      "Claims were not re-verified against live PubMed in this run, since outbound access to PubMed E-utilities is blocked in this sandbox."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-25",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_047_drp1_mitochondrial_fission_report.md",
+    "results": "data/experiment_047_drp1_mitochondrial_fission_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_047_drp1_mitochondrial_fission_report.md": "f0000d0bbb13899b45231074e8c466f005d6396790a6432705d3acf3c837c31f",
+      "data/experiment_047_drp1_mitochondrial_fission_results.json": "05b74512d589703dd6b85ccec71d8f9b6f4f7962bea833ab78a085954571088d"
+    }
   }
 ]
