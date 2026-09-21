@@ -802,8 +802,19 @@
       "category": "microbiology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.09.07.749831v1",
       "ingested_at": "2026-09-09T12:48:56.860278"
+    },
+    "10.64898/2026.09.09.750492": {
+      "doi": "10.64898/2026.09.09.750492",
+      "title": "Hierarchical temporal transformer for cancer grade prediction and cross cancer transfer learning from pathology reports",
+      "authors": "Brimo, N.; Anand, R.; Harb, H.; Serdaroglu, D. C.",
+      "abstract": "Language models for cancer clinical reports carry two blind spots. They read each report in isolation, ignoring how a patients disease changes across visits, and they are evaluated only on cancer types present in their training data. We present the Hierarchical Temporal Transformer (HTT), a two-level architecture that addresses both. Level 1 encodes each report with BiomedBERT adapted by low-rank adaptation (LoRA). Level 2 is a temporal transformer that reads a patients full report sequence using a continuous-time positional encoding built from the measured number of days between visits, with learnable cancer-type embeddings supplying per-family conditioning. Two experiments test the two capabilities separately, since no fully open corpus contains longitudinal reports for many cancer types. On a controlled synthetic corpus of sequential radiology reports, in which progression phrases are inserted from templated trajectories, HTT reaches a validation AUROC of 0.942 against 0.881 for a single-report baseline and transfers to held-out pancreatic cancer at 0.995 against 0.949 while the two models are indistinguishable on a 60-patient test set. On 4,786 real pathology reports from the T",
+      "posted_date": "2026-09-15",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.09.750492v1",
+      "ingested_at": "2026-09-21T15:00:08.814316"
     }
   },
-  "last_run": "2026-09-12T12:03:03.180201",
-  "total_preprints": 73
+  "last_run": "2026-09-21T15:03:38.929698",
+  "total_preprints": 74
 }
