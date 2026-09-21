@@ -736,5 +736,27 @@
     "targets_count": 0,
     "total_enrollment": 41029,
     "recruiting_count": 21
+  },
+  "source_status": {
+    "papers": {
+      "status": "error",
+      "last_attempt": "2026-09-21T12:23:41.517097",
+      "last_updated": "2026-09-12T12:03:03.432287"
+    },
+    "trials": {
+      "status": "error",
+      "last_attempt": "2026-09-21T12:23:41.517097",
+      "last_updated": "2026-09-12T12:03:03.432287"
+    },
+    "hdbuzz": {
+      "status": "error",
+      "last_attempt": "2026-09-21T12:23:41.517097",
+      "last_updated": "2026-09-12T12:03:03.432287"
+    },
+    "targets": {
+      "status": "error",
+      "last_attempt": "2026-09-21T12:23:41.517097",
+      "last_updated": "2026-09-12T12:03:03.432287"
+    }
   }
 }

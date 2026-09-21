@@ -135,7 +135,7 @@
     "results": "data/experiment_006_june2026_results.json",
     "page": null,
     "reviewed_sources": {
-      "data/experiment_006_june2026_report.md": "afcb5a811c71a576a4ec1571d01b8c4e3b9a1393bccff6f4f9fb9a4fd37ce110",
+      "data/experiment_006_june2026_report.md": "d5de7b7e2e8e9b171dc054f66e30ed293aa14cdc45845a42fdc36f8404687909",
       "data/experiment_006_june2026_results.json": "0eaaa63a94fc065b40eff962980fe85a1be2fdcb7248c71585d814da85b3dca7"
     }
   },
@@ -155,7 +155,7 @@
     "results": "data/experiment_007_lipid_proteostasis_results.json",
     "page": "experiment-7.html",
     "reviewed_sources": {
-      "data/experiment_007_lipid_proteostasis_report.md": "89e5ad1318cf562e9fd83bd1b2e2249f5a3fa40ff81a810ff5c9d9101d0df399",
+      "data/experiment_007_lipid_proteostasis_report.md": "7705da9c540c014bc413508e2199580238cad250d604edebfa04be3908eead50",
       "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26"
     }
   },
@@ -175,7 +175,7 @@
     "results": "data/experiment_008_epigenetic_tet1_results.json",
     "page": "experiment-8.html",
     "reviewed_sources": {
-      "data/experiment_008_epigenetic_tet1_report.md": "c2eb686f2951fb574ed27830e0c7e0abfad70b349c8094d07737d4e93d46b3aa",
+      "data/experiment_008_epigenetic_tet1_report.md": "30e8586953ad1561410ae55a410c7e2f1e7edcf0390398b0ad517c3ee168ad28",
       "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c"
     }
   },
@@ -195,7 +195,7 @@
     "results": "data/experiment_009_gut_brain_axis_results.json",
     "page": "experiment-9.html",
     "reviewed_sources": {
-      "data/experiment_009_gut_brain_axis_report.md": "e77361ec130c0380df490fa06f4d40e0354142262a83053dcd4ad0d7bf1dafa6",
+      "data/experiment_009_gut_brain_axis_report.md": "1c1cc7b5ff81ec6307d93cd938bfdcd828695eafa5ccea8a1701e4c3d2f8ad3c",
       "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e"
     }
   },

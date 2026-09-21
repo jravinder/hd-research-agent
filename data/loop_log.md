@@ -1,6 +1,47 @@
 
 ---
 
+## 2026-09-21 — Run #55
+
+**Branch:** claude/vibrant-rubin-7yhd0m (standalone PR; see PR hygiene note below)
+**Status:** Fixed 9 guardrail-check.sh disclaimer/limitations gaps on `main` (no new drug hypothesis this run)
+
+### What this run found
+
+Ran the full Step 0-2 audit against `origin/main`:
+- `data/data.json` was 9 days stale (last_updated 2026-09-12). Ran `src/data_fetcher.py`; PubMed, ClinicalTrials.gov, HDBuzz and Open Targets all returned 403 at this sandbox's outbound proxy (same as every run since #104), so cached data was retained and the `source_status` block recorded the failed attempt honestly.
+- `bash scripts/guardrail-check.sh` on clean `main` reported 10 failures: 6 HTML pages "missing medical disclaimer" and 4 experiment reports "missing limitations section".
+- Inspecting each failure individually: 6 of the 10 were **false positives** — `landscape.html`, `guide.html`, `collaborate.html`, `how-it-works.html`, `hypotheses.html` and `privacy.html` all already carry a genuine, plain-English medical disclaimer ("We are data scientists, not doctors", "Nothing here is medical advice", "Not a substitute for professional medical... advice"), just phrased in ways the checker's regex didn't match.
+- 4 pages (`about.html`, `journey.html`, `dashboard.html`, `workspace.html`) genuinely had **zero** disclaimer text at all.
+- 4 experiment reports (006, 007, 008, 009) genuinely lacked a `## Limitations` section in the .md file, even though vetted limitations text for each already exists in `data/experiments.json`'s `limitations` arrays (used elsewhere on the site) — it was just never copied into the report body itself.
+
+### What was done
+
+- `scripts/guardrail-check.sh`: broadened the disclaimer regex to also match "not doctors", "nothing...medical advice" and "not a substitute for...medical" — closes 6 false positives without weakening the check (still requires genuine disclaiming language).
+- `about.html`, `journey.html`, `dashboard.html`, `workspace.html`: added the same disclaimer box already used on `landscape.html` ("For education only... We are data scientists, not doctors...").
+- `data/experiment_006_june2026_report.md`, `_007_lipid_proteostasis_`, `_008_epigenetic_tet1_`, `_009_gut_brain_axis_report.md`: added a `## Limitations` section using the exact, already-published limitations text from each experiment's `data/experiments.json` record — no new claims introduced, just surfaced existing reviewed content into the report itself.
+- `data/experiments.json`: updated the 4 corresponding `reviewed_sources` sha256 hashes (required by `src/publications.py`'s content-integrity check whenever a reviewed report file changes).
+- Regenerated `index.html` via `build_site.py --no-deploy`; this also refreshed long-stale derived files `data/convergence.json` and `data/evidence_brief.{json,md}` (last regenerated 2026-07-03) as a side effect.
+- `bash scripts/guardrail-check.sh` now passes cleanly (0 failures, was 10).
+
+### Why no new drug hypothesis this run
+
+PR #298 (created a few hours before this run, same day) already added h084. Adding another hypothesis in the same cycle risked numbering collisions with 17 other open PRs already touching `data/hypotheses_tracker.json`. A safety-guardrail fix was picked instead as a genuinely new, non-colliding improvement.
+
+### PR hygiene note
+
+Step 0 found 18 open PRs, including the literal `auto/improve-*` rolling branch (`auto/improve-20260716-wve003-allele-selective`, PR #192: 239 commits, 84k+ additions, 403 files, Vercel deploy reported failing, already flagged by its own PR body as needing a maintainer squash-merge-or-restart decision). This session's harness restricts pushes to its own assigned branch (`claude/vibrant-rubin-7yhd0m`) and explicitly forbids pushing to any other branch without direct user permission, so checking out and extending PR #192 was not possible — the same structural wall every run since at least #251 has hit. Following the pattern established by recent runs (#297, #298, #292, #288, #276...), this run opened a small standalone PR off current `main` with a narrow, non-overlapping file footprint (guardrail script + HTML disclaimers + 4 report files + experiments.json hashes — no hypothesis or experiment-numbering changes) so it can merge independently.
+
+**Flagging for the maintainer:** 18 open PRs is no longer sustainable for the "one rolling PR" model this loop is supposed to follow, and PR #192 in particular needs a decision (squash-merge or close-and-restart) — every run that touches it hits the same fork-point/rebase friction. This is beyond what a single 6-hour cycle should resolve unilaterally (merging/closing PRs isn't this run's call), so it's being surfaced in the issue #29 comment for this run rather than acted on directly.
+
+### Verification
+
+- `bash scripts/guardrail-check.sh` — all checks passed (was 10 failures on clean `main`)
+- `python3 scripts/check_site_links.py --local .` — passed
+- `python3 -m pytest tests/ -q` — 222 passed, 1 failed (`test_citation_validator.py::test_live_validation_smoke`); this is the same pre-existing PubMed-network-unreachable failure PR #297 already diagnosed and fixed on its own branch, unrelated to this run's changes, not touched here to avoid duplicating that fix
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

@@ -23,7 +23,7 @@ echo ""
 # 1. Every HTML page must have a medical disclaimer
 echo "Checking HTML pages for medical disclaimers..."
 for f in $(find . -name "*.html" -not -path "./node_modules/*" -not -path "./.git/*"); do
-  if ! grep -qi "not medical advice\|not a medical\|consult.*healthcare\|not a doctor" "$f"; then
+  if ! grep -qi "not medical advice\|not a medical\|consult.*healthcare\|not a doctor\|not doctors\|nothing.*medical advice\|not a substitute for.*medical" "$f"; then
     echo -e "  ${RED}FAIL${NC}: $f — missing medical disclaimer"
     FAIL=1
   else

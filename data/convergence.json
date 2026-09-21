@@ -1,8 +1,31 @@
 {
-  "generated_at": "2026-07-03T06:32:22.715803",
+  "generated_at": "2026-09-21T12:28:07.822569",
   "method": "convergence = 12*experiments_mentioning + 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 12 / none 0)",
   "note": "Convergence measures independent replication across the research program, not model confidence. A high convergence score means multiple experiments surfaced the candidate and/or a real trial exists \u2014 stronger evidence than a single high LLM score.",
   "ranked": [
+    {
+      "id": "h002",
+      "drug": "Lithium",
+      "hypothesis_score": 55,
+      "experiments_mentioning": [
+        1,
+        10
+      ],
+      "experiment_count": 2,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 70.5
+    },
+    {
+      "id": "h021",
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "hypothesis_score": 76,
+      "experiments_mentioning": [
+        10
+      ],
+      "experiment_count": 1,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 64.8
+    },
     {
       "id": "h009",
       "drug": "anle138b",
@@ -16,15 +39,16 @@
       "convergence_score": 63.0
     },
     {
-      "id": "h002",
-      "drug": "Lithium",
-      "hypothesis_score": 55,
+      "id": "h017",
+      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
+      "hypothesis_score": 90,
       "experiments_mentioning": [
-        1
+        8,
+        9
       ],
-      "experiment_count": 1,
-      "clinical_verdict": "in_hd_trials",
-      "convergence_score": 58.5
+      "experiment_count": 2,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 63.0
     },
     {
       "id": "h005",
@@ -38,15 +62,6 @@
       "convergence_score": 55.5
     },
     {
-      "id": "h021",
-      "drug": "Nicotinamide Riboside (NR) / NMN",
-      "hypothesis_score": 76,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "clinical_verdict": "in_hd_trials",
-      "convergence_score": 52.8
-    },
-    {
       "id": "h003",
       "drug": "Metformin",
       "hypothesis_score": 72,
@@ -54,17 +69,6 @@
       "experiment_count": 0,
       "clinical_verdict": "in_hd_trials",
       "convergence_score": 51.6
-    },
-    {
-      "id": "h017",
-      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
-      "hypothesis_score": 90,
-      "experiments_mentioning": [
-        8
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "drug_in_other_trials",
-      "convergence_score": 51.0
     },
     {
       "id": "h012",
@@ -100,6 +104,29 @@
       "convergence_score": 46.5
     },
     {
+      "id": "h027",
+      "drug": "N-Acetyl Cysteine (NAC)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [
+        1,
+        3
+      ],
+      "experiment_count": 2,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 46.2
+    },
+    {
+      "id": "h019",
+      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [
+        9
+      ],
+      "experiment_count": 1,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 45.3
+    },
+    {
       "id": "h011",
       "drug": "Lipid modulators / cholesterol regulators",
       "hypothesis_score": 70,
@@ -108,6 +135,18 @@
       ],
       "experiment_count": 1,
       "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 45.0
+    },
+    {
+      "id": "h062",
+      "drug": "FAN1 (FANCD2/FANCI-Associated Nuclease 1) pathway stabilizers",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [
+        1,
+        4
+      ],
+      "experiment_count": 2,
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 45.0
     },
     {
@@ -122,13 +161,26 @@
       "convergence_score": 36.6
     },
     {
-      "id": "h019",
-      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
-      "hypothesis_score": 71,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "clinical_verdict": "drug_in_other_trials",
-      "convergence_score": 33.3
+      "id": "h033",
+      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
+      "hypothesis_score": 80,
+      "experiments_mentioning": [
+        5
+      ],
+      "experiment_count": 1,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 36.0
+    },
+    {
+      "id": "h023",
+      "drug": "SKY-0515 (oral RNA splicing modifier)",
+      "hypothesis_score": 79,
+      "experiments_mentioning": [
+        5
+      ],
+      "experiment_count": 1,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 35.7
     },
     {
       "id": "h004",
@@ -138,6 +190,17 @@
       "experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 32.4
+    },
+    {
+      "id": "h020",
+      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
+      "hypothesis_score": 66,
+      "experiments_mentioning": [
+        9
+      ],
+      "experiment_count": 1,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 31.8
     },
     {
       "id": "h016",
@@ -158,6 +221,114 @@
       "convergence_score": 25.5
     },
     {
+      "id": "h022",
+      "drug": "PROTACs (Proteolysis Targeting Chimeras) for selective mHTT degradation",
+      "hypothesis_score": 83,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 24.9
+    },
+    {
+      "id": "h072",
+      "drug": "RGT-0474060 (Rgenta Therapeutics oral PMS1 splicing modifier)",
+      "hypothesis_score": 80,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 24.0
+    },
+    {
+      "id": "h056",
+      "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
+      "hypothesis_score": 78,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 23.4
+    },
+    {
+      "id": "h034",
+      "drug": "SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
+      "hypothesis_score": 77,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 23.1
+    },
+    {
+      "id": "h024",
+      "drug": "Votoplam (Novartis)",
+      "hypothesis_score": 76,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.8
+    },
+    {
+      "id": "h083",
+      "drug": "MSH3 ATPase inhibitors / MutS\u03b2 (MSH2-MSH3) complex disruptors",
+      "hypothesis_score": 76,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.8
+    },
+    {
+      "id": "h032",
+      "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
+      "hypothesis_score": 75,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.5
+    },
+    {
+      "id": "h071",
+      "drug": "hNSC-01 (human neural stem cells)",
+      "hypothesis_score": 75,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.5
+    },
+    {
+      "id": "h026",
+      "drug": "VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.2
+    },
+    {
+      "id": "h046",
+      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.2
+    },
+    {
+      "id": "h057",
+      "drug": "Genistein (soy isoflavone)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.2
+    },
+    {
+      "id": "h035",
+      "drug": "Pridopidine (ACR16, Huntexil)",
+      "hypothesis_score": 73,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.9
+    },
+    {
       "id": "h015",
       "drug": "Axonal transport restorers (kinesin/dynein modulators)",
       "hypothesis_score": 72,
@@ -165,6 +336,177 @@
       "experiment_count": 0,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 21.6
+    },
+    {
+      "id": "h037",
+      "drug": "BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators)",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h052",
+      "drug": "CDK4/6 inhibitors (palbociclib / abemaciclib / ribociclib)",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h060",
+      "drug": "Engineered extracellular vesicles (EVs) / exosomes for HD drug delivery",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h064",
+      "drug": "HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat)",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h067",
+      "drug": "POLD1 inhibitors / PMS1 pathway modulators (aphidicolin analogues, MLH1-PMS1 complex disruptors)",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h070",
+      "drug": "CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30)",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h074",
+      "drug": "PKC-\u03b1/\u03b21 inhibitors (GO6976 / Enzastaurin)",
+      "hypothesis_score": 72,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.6
+    },
+    {
+      "id": "h038",
+      "drug": "Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers)",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.3
+    },
+    {
+      "id": "h051",
+      "drug": "NLRP3 inflammasome inhibitors (MCC950 / colchicine / VX-765)",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.3
+    },
+    {
+      "id": "h073",
+      "drug": "MLH3 (MutL\u03b3) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors)",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.3
+    },
+    {
+      "id": "h075",
+      "drug": "CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone)",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.3
+    },
+    {
+      "id": "h079",
+      "drug": "Neuroprotective flavonoids (quercetin / luteolin) as CDKN1A/p21 MSN protectors",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.3
+    },
+    {
+      "id": "h028",
+      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h029",
+      "drug": "Valbenazine (INGREZZA, NBI-98854)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h039",
+      "drug": "Complement cascade inhibitors (anti-C1q mAbs, C3 inhibitors, C5aR antagonists)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h043",
+      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h058",
+      "drug": "Calcitriol / Vitamin D3 (CYP27A1-VDR axis activators)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h063",
+      "drug": "Pol\u03b2 / BER gap-fill inhibitors (pamoic acid, NSC-124854, PCNA inhibitors)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h050",
+      "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
+      "hypothesis_score": 69,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.7
     },
     {
       "id": "h018",
@@ -176,13 +518,247 @@
       "convergence_score": 20.4
     },
     {
-      "id": "h020",
-      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
+      "id": "h036",
+      "drug": "CAG-repeat RNA condensate modulators (Cas13 RNA-targeting / small-molecule CAG binders)",
+      "hypothesis_score": 68,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.4
+    },
+    {
+      "id": "h045",
+      "drug": "PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)",
+      "hypothesis_score": 68,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.4
+    },
+    {
+      "id": "h053",
+      "drug": "Urolithin A / mitophagy activators (PINK1-Parkin pathway)",
+      "hypothesis_score": 68,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.4
+    },
+    {
+      "id": "h025",
+      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "hypothesis_score": 67,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.1
+    },
+    {
+      "id": "h066",
+      "drug": "Phosphatidylserine (PS) masking agents / TAM receptor modulators (Annexin-A5, Gas6/Protein S axis inhibitors)",
+      "hypothesis_score": 67,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.1
+    },
+    {
+      "id": "h080",
+      "drug": "HTT polyQ multimerization inhibitors / TG2 crosslinking blockers (C2-8, cystamine, Z-DON / KCC009)",
+      "hypothesis_score": 67,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 20.1
+    },
+    {
+      "id": "h055",
+      "drug": "Cortistatin (CST14/CST17)",
       "hypothesis_score": 66,
       "experiments_mentioning": [],
       "experiment_count": 0,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 19.8
+    },
+    {
+      "id": "h061",
+      "drug": "Direct AMPK \u03b2-subunit activators (A769662 / MK-8722 / PF-06409577)",
+      "hypothesis_score": 66,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 19.8
+    },
+    {
+      "id": "h076",
+      "drug": "CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors",
+      "hypothesis_score": 66,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 19.8
+    },
+    {
+      "id": "h031",
+      "drug": "SRP-1005 (Sarepta Therapeutics HD candidate)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 19.5
+    },
+    {
+      "id": "h048",
+      "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 19.5
+    },
+    {
+      "id": "h078",
+      "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) \u2014 REST/CoREST de-repression",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 19.5
+    },
+    {
+      "id": "h044",
+      "drug": "Elamipretide (SS-31 / MTP-131)",
+      "hypothesis_score": 64,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 19.2
+    },
+    {
+      "id": "h030",
+      "drug": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
+      "hypothesis_score": 63,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.9
+    },
+    {
+      "id": "h041",
+      "drug": "WWOX-ATM DNA damage repair modulators (WWOX inhibitors / ATM pathway stabilizers)",
+      "hypothesis_score": 63,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.9
+    },
+    {
+      "id": "h069",
+      "drug": "Methylene Blue (methylthioninium chloride)",
+      "hypothesis_score": 63,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.9
+    },
+    {
+      "id": "h040",
+      "drug": "RG6496 (Roche/Hoffmann-La Roche HD candidate)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h047",
+      "drug": "MPC inhibitors (mitoglitazone / UK-5099 / MSDC-0602K)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h049",
+      "drug": "cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h059",
+      "drug": "MDM2 inhibitors (Nutlin-3a / Idasanutlin / Navtemadlin)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h065",
+      "drug": "Memantine / amantadine (NMDA receptor antagonists)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h068",
+      "drug": "Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h077",
+      "drug": "ZDHHC17 (HIP14) activators / neuronal palmitoylation restorers",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h081",
+      "drug": "CDK8/CycC (Mediator kinase module) inhibitors (BI-1347 / cortistatin A / SEL120-34A)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h082",
+      "drug": "m6A RNA modification enhancers (FTO/ALKBH5 inhibitors \u2014 FB23-2, IOX3)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 18.6
+    },
+    {
+      "id": "h042",
+      "drug": "Cholinergic modulators for HD cognitive decline (Donepezil / Galantamine / Rivastigmine)",
+      "hypothesis_score": 59,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 17.7
+    },
+    {
+      "id": "h054",
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
+      "hypothesis_score": 55,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 16.5
     }
   ]
 }
