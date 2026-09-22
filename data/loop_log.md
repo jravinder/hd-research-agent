@@ -10148,3 +10148,36 @@ Runs #251/#258-#267 traced and kept closing the registry gap that hard-fails Ver
 - `publications.validate_publications('.')`: 85 errors (was 91 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #269 — 2026-09-22
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`4913572`, Run #268's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`6332b8b`) is still an ancestor of this branch's tip both before and immediately before pushing — no rebase needed. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~10 days old) was over 6h old, so a live fetch was attempted first via direct `curl` against `eutils.ncbi.nlm.nih.gov` and `clinicaltrials.gov` to check network state before running the full `data_fetcher.py` pipeline: both returned `CONNECT tunnel failed, response 403`, and the sandbox's own `$HTTPS_PROXY/__agentproxy/status` endpoint confirmed `connect_rejected` / "policy denial" for both hosts. Since this is unchanged from every run since #104, `data_fetcher.py` itself was not re-run this time (prior runs already established its output is a no-op timestamp bump under this condition) — no `data/data.json` diff was produced or needed discarding.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Runs #251/#258-#268 traced and kept closing the registry gap that hard-fails Vercel's buildCommand (`publications.validate_publications`) whenever any `data/experiment_*_report.md` on disk isn't registered. This run registered the next 6 in ascending order: EXP-054 (h115, SGLT2 inhibitors — pleiotropic beta-HB/NLRP3, AMPK/autophagy, PGC-1alpha neuroprotection), EXP-055 (h116, Sigma-1 receptor/SIGMAR1 agonists — ER chaperone/MAM Ca2+ rescue), EXP-056 (h117, FGF21/FGFR1c/beta-Klotho neuroprotection axis), EXP-057 (h118, BRD4/BET bromodomain inhibitors — epigenetic READER-class blockade), EXP-058 (h119, arimoclomol/HSF1 stress-selective chaperone co-activation), EXP-059 (h120, NLRP3 inflammasome inhibitors). All six already existed on disk with matching `_results.json` files — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's mechanism, evidence, and honest caveats, matching the editorial register of the pre-existing registry entries (not templated placeholders, not verbatim excerpts).
+
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention and `id`/`number`/`status`/`title`/`question`/`method`/`summary`/`limitations`/`run_state`/`published_date`/`model`/`report`/`results`/`page`/`reviewed_sources` key ordering (caught and corrected a key-order slip on the first draft of all 6 entries before committing).
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 79 (all "unregistered experiment report"), down from 85 before this run.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — unaffected by the registry change (the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list); diff is only the expected live-activity timestamp bump (reflecting the genuinely elapsed ~10 days since the last successful data refresh).
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `tests/test_publications.py` directly: 19/19 pass. This run's change is additive (registers more entries, removes none), consistent with the same pre-existing, already-traced failures in `test_activity_dates.py`/`test_site_checks.py`/`test_source_freshness.py` that Runs #251/#258-#268 attributed to this identical registry gap.
+- Re-confirmed `origin/main` is still an ancestor of this branch immediately before pushing, and that the remote branch ref hadn't moved since this run started (both HEAD~1 and the freshly-fetched remote tip matched `4913572`) — no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**79 experiment reports remain unregistered** (`data/experiments.json` now covers 54 of 133). At the current pace (~6/run), fully closing this will take roughly 13 more runs. Until the registry is complete, **`vercel.json`'s buildCommand will keep raising and Vercel deploys from this branch's lineage will keep failing** — flagged again in this run's issue #29 comment. This 2-month-plus-old, 240+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue) and the unresolved Vercel deployment-status question from Run #254 — both outside a single run's one-improvement scope but worth a maintainer's look; this run flagged them again explicitly rather than assuming a prior mention suffices. The h110/h046 near-duplicate GLP-1R agonist hypothesis flagged in Run #268 also remains open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 54 registered entries (was 48 before this run)
+- `publications.validate_publications('.')`: 79 errors (was 85 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
