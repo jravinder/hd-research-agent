@@ -1,6 +1,43 @@
 
 ---
 
+## 2026-09-22 — Autonomous run
+
+**Branch:** claude/vibrant-rubin-qwqgjp
+**Status:** New hypothesis h085 added (IL17A-GSK3B-TFE3 autophagy-lysosomal axis)
+
+### PR hygiene note
+
+Checked for open `auto/improve-*` rolling PRs before starting. Found PR #192 (`auto/improve-20260716-wve003-allele-selective`), still open at 240 commits / 84k+ additions / 403 changed files over more than two months, with its own PR body flagging Vercel deploy failures and recommending a maintainer decide whether to squash-merge and restart it. This session's branch is pinned to `claude/vibrant-rubin-qwqgjp` by the harness (no permission to push to a different branch in this unattended run), so — matching the pattern the prior autonomous run (PR #298, 2026-09-21) already established for the same constraint — this run opened a fresh small PR off current `main` instead of touching PR #192. Also checked the three other currently-open `claude/vibrant-rubin-*` PRs (#297, #298, #299) to avoid overlap: #298 already claims hypothesis ID h084 (Klotho signaling) from the same data.json corpus, so this run picked a different, unclaimed signal and used h085.
+
+### Data freshness
+
+`data/data.json` was 10 days stale (`last_updated: 2026-09-12`). Ran `src/data_fetcher.py`; all four public APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned 403 at the outbound proxy from this sandbox (same as every run since #104), so cached data was retained (papers: 20, trials: 30, HDBuzz: 10). `source_status` block in data.json updated to reflect the failed refresh attempt.
+
+### Source signal
+
+PMID 42494065 (*Autophagy*, Aug 2026): "IL17A disrupts autophagy-lysosomal function and lysosome reformation through the GSK3B-TFE3 signaling pathway in Huntington disease." Identifies IL17A (a Th17/γδ T cell cytokine) as a previously untracked pathogenic driver that blocks TFE3-mediated lysosome reformation, impairing autophagic clearance of mHTT.
+
+### What was added
+
+- **h085**: Anti-IL17A biologics (secukinumab, ixekizumab) / GSK3B inhibitors as TFE3-autophagy restorers [score: 61, status: exploring]
+  - Target: IL17A → GSK3B → TFE3 signaling axis — autophagy-lysosomal pathway and lysosome reformation
+  - Distinct from h001 (IL-6/tocilizumab), h051 (NLRP3 inflammasome), and h002 (lithium/GSK-3β via the TDP-43 axis, not TFE3/autophagy-lysosomal reformation)
+  - Honestly scored moderate (61): single-paper mechanistic finding with no independent HD-model replication yet, and anti-IL17A biologics have poor BBB penetrance — flagged as exploratory in evidence_against
+
+### Already tracked (verified not duplicated)
+
+All h001-h084 checked in the local corpus available to this branch (main is at h083; PR #298 adds h084/Klotho but is not yet merged). "IL17A", "GSK3B" (outside the lithium/TDP-43 context of h002), and "TFE3" not present in any prior hypothesis drug name, target, or rationale.
+
+### Verification
+
+- `python3 src/data_fetcher.py` — all 4 sources 403 as expected; cached data retained
+- `python3 src/build_site.py --no-deploy` — regenerated index.html (82 hypotheses total, up from 81)
+- `python3 scripts/check_site_links.py --local .` — passed
+- `bash scripts/guardrail-check.sh` — 17 pre-existing failures confirmed present on clean `main` before this change (same set PR #298 documented: missing disclaimers on 13 HTML pages, missing limitations sections on 4 experiment reports) — none introduced by this run since only data.json, hypotheses_tracker.json, and index.html were touched
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

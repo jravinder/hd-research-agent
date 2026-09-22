@@ -2143,8 +2143,36 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h085",
+      "drug": "Anti-IL17A biologics (secukinumab, ixekizumab) / GSK3B inhibitors as TFE3-autophagy restorers",
+      "target": "IL17A \u2192 GSK3B \u2192 TFE3 signaling axis \u2014 autophagy-lysosomal pathway and lysosome reformation in HD",
+      "rationale": "PMID 42494065 (Autophagy journal, Aug 2026) identifies IL17A, a proinflammatory cytokine secreted by Th17/\u03b3\u03b4 T cells, as a previously unrecognized pathogenic driver in HD: it disrupts autophagy-lysosomal function and blocks autophagic lysosome reformation (ALR) via the GSK3B-TFE3 signaling pathway. This is mechanistically distinct from the two existing anti-inflammatory hypotheses already tracked \u2014 h001 targets IL-6 (a different cytokine, blocked by tocilizumab) and h051 targets the NLRP3 inflammasome/IL-1\u03b2-IL-18 axis \u2014 neither of which touches IL17A, GSK3B, or TFE3-driven lysosomal biogenesis. It also differs from h002 (lithium/GSK-3\u03b2), which targets GSK-3\u03b2 through the TDP-43 axis, not the IL17A-driven TFE3/autophagy-lysosomal reformation step. Two independent pharmacological angles follow directly from the paper: (1) upstream cytokine blockade with anti-IL17A biologics already approved for psoriasis/psoriatic arthritis (secukinumab, ixekizumab), and (2) downstream restoration of TFE3-driven lysosome reformation via GSK3B inhibition, aligning autophagy-lysosomal clearance of mHTT aggregates with a peripherally-validated inflammatory driver.",
+      "scores": [
+        61
+      ],
+      "dates": [
+        "2026-09-22T00:24:04.079342"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42494065"
+      ],
+      "evidence_for": [
+        "PMID 42494065 (Aug 2026, Autophagy journal): direct mechanistic demonstration that IL17A disrupts autophagy-lysosomal function and lysosome reformation via GSK3B-TFE3 signaling in HD models",
+        "TFE3 is a master regulator of lysosomal biogenesis (TFEB paralog) \u2014 restoring its activity is a plausible route to clearing mHTT aggregates via enhanced autophagic flux",
+        "Anti-IL17A biologics (secukinumab, ixekizumab) are already FDA-approved with well-characterized safety profiles from psoriasis/psoriatic arthritis \u2014 repurposing angle with a shorter regulatory path than novel small molecules",
+        "GSK3B is a heavily precedented drug target with existing CNS-active inhibitor chemotype libraries"
+      ],
+      "evidence_against": [
+        "Single-paper mechanistic finding \u2014 no independent replication in a second HD model yet",
+        "Anti-IL17A biologics are large antibodies with poor blood-brain barrier penetrance; peripheral IL17A blockade may not translate to CNS efficacy",
+        "GSK3B inhibition is pleiotropic (Wnt signaling, glycogen metabolism, already implicated via h002/lithium for a different axis) \u2014 off-target risk from broad kinase inhibition",
+        "hd_relevance_score for the source paper was only 22 in the local corpus scoring, the lowest-confidence signal among the papers reviewed this run \u2014 flagged as exploratory, not preclinical"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-09-22T00:24:04.079342",
+  "total_refinements": 52
 }
