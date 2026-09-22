@@ -1,8 +1,9 @@
 # Agent Status
 
-Last updated: 2026-09-13
+Last updated: 2026-09-22
 
 ## Completed
+- PR #302 (2026-09-22): Daily Data Refresh failed every run since 2026-09-13. Cause: Vercel returns BLOCKED for refresh commits authored by `bot@hdresearchhub.dev` (not a Vercel team member); the #284 release-check step now requires that status. Fix: workflow commits as the repo owner. Evidence: `docs/evidence/vercel-blocked-302.txt`. After merge: close stale `auto/data-refresh-*` PRs; PR #192 still needs a rebase or close.
 - Issue #284: mobile navigation, source freshness and aggregate workflow instrumentation.
 - Branch `codex/audit-fixes-284`; worktree `/private/tmp/hd-audit-fixes-284`.
 - PR #286 merged normally as `2e5b5d3525d7edb389616928d9219fe6c1cba826`; exact production revision and route/API checks passed. Issue #284 closed.
