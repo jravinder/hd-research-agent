@@ -1,6 +1,44 @@
 
 ---
 
+## 2026-09-22 — Autonomous run
+
+**Branch:** claude/vibrant-rubin-nn8yks
+**Status:** Fix — Open Targets fetcher has been silently broken since the start of `data/data.json`'s tracked history
+
+### PR hygiene check
+
+No open `auto/improve-*` rolling PR exists (the last one, PR #192, is stale since mid-July and pre-dates the individual-branch pattern used by every autonomous run since PR #259). This session's branch is pinned to `claude/vibrant-rubin-nn8yks` by the harness, matching the pattern already established by the four most recent autonomous runs (PRs #297, #298, #299, #301, #303): a fresh small PR off current `main`, not touching PR #192. Also checked the two open hypothesis PRs (#298 → h084 Klotho, #301 → h085 IL17A-GSK3B-TFE3): the h084-h088 ID range is already contested (PR #292 previously had to consolidate 5 colliding hypothesis PRs in that range), so this run deliberately skipped adding another new hypothesis to avoid extending that collision and instead picked a code-level fix.
+
+### Data freshness
+
+`data/data.json`'s per-source `source_status` shows papers/trials/hdbuzz refreshed successfully today (2026-09-22T13:03 UTC, via the GitHub Actions daily-update workflow, run #158) — within the 6h window, so `data_fetcher.py` was not re-run for those sources. `targets` is the exception (see below).
+
+### What was found
+
+`source_status.targets` has read `"status": "error"` on every run since at least 2026-09-12, and a full audit of every commit touching `data/data.json` in this repo's history (41 commits) shows `targets_count` has been `0` in literally every one — Open Targets has never returned real data. Pulled the actual GitHub Actions log for run #158 (job 106754742942) to get the real error, which local sandbox network policy hides (outbound to `api.platform.opentargets.org` is blocked here with a proxy 403, same as every prior autonomous run): the live production run gets `Open Targets ERROR: 400 Client Error: Bad Request for url: https://api.platform.opentargets.org/api/v4/graphql` — a GraphQL schema validation failure, not a network issue.
+
+### Root cause + fix
+
+`fetch_open_targets()` in `src/data_fetcher.py` calls `associatedTargets(page: {size: 20})`. Open Targets Platform API v4's `Pagination` input type requires both `index` and `size` as non-null fields; omitting `index` triggers exactly this kind of "Bad Request" schema-validation 400. Added `index: 0` to the pagination argument. Also improved the error path so a future schema drift shows the actual GraphQL/HTTP error body instead of being swallowed by `raise_for_status()`'s generic message — this run had to go spelunking through raw Actions logs to find the real cause, which a future run should not have to repeat.
+
+- `src/data_fetcher.py`: `associatedTargets(page: {size: 20})` → `associatedTargets(page: {index: 0, size: 20})`; error path now raises with the response body (or GraphQL `errors` array) instead of a bare status code.
+
+This could not be verified against the live API from this sandbox (outbound network policy blocks `api.platform.opentargets.org` here, same as PubMed/ClinicalTrials.gov/HDBuzz in every prior autonomous run) — it will be verified by the next scheduled GitHub Actions daily-update run against production. If the 400 persists, the log will now show the real GraphQL error message instead of a blank status code, giving the next run enough to iterate.
+
+### Verification
+
+- `python3 -m unittest tests.test_data_resilience` — 32/32 passed (Open Targets tests are fully mocked at the HTTP layer, so the query text change doesn't affect them; test coverage did not encode the specific pagination bug, so this is a genuine gap the live production error surfaced instead)
+- `python3 src/build_site.py --no-deploy` — regenerated index.html (no hypothesis/experiment count change — 83 hypotheses, 11 experiments, unchanged)
+- `python3 scripts/check_site_links.py --local .` — passed
+
+### Notes
+
+- No new hypothesis or experiment card this run — see PR hygiene check above.
+- 83 total hypotheses tracked on `main` (h001-h083, gaps at h006-h008); PRs #298 (h084) and #301 (h085) remain open/unmerged.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)

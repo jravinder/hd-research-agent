@@ -282,7 +282,7 @@ def fetch_open_targets():
     query {
       disease(efoId: "MONDO_0007739") {
         name
-        associatedTargets(page: {size: 20}) {
+        associatedTargets(page: {index: 0, size: 20}) {
           rows {
             target { approvedSymbol approvedName }
             score
@@ -297,10 +297,13 @@ def fetch_open_targets():
             json={"query": query},
             timeout=15,
         )
-        resp.raise_for_status()
+        if resp.status_code >= 400:
+            # Surface the GraphQL error body (e.g. schema validation messages)
+            # instead of a bare "400 Bad Request" that hides the real cause.
+            raise ValueError(f"Open Targets HTTP {resp.status_code}: {resp.text[:500]}")
         payload = resp.json()
         if payload.get("errors"):
-            raise ValueError("Open Targets returned GraphQL errors")
+            raise ValueError(f"Open Targets returned GraphQL errors: {payload['errors']}")
         rows = payload["data"]["disease"]["associatedTargets"]["rows"]
         if not isinstance(rows, list):
             raise ValueError("Open Targets did not return target rows")
