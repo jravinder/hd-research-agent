@@ -1190,5 +1190,155 @@
       "data/experiment_053_calpain_mhtt_cleavage_report.md": "c0d41b657db471497c55d7f2935e8fbca194d6e96b4debb84115568b2e6e6541",
       "data/experiment_053_calpain_mhtt_cleavage_results.json": "4c4eac9563511f7bea3130f1ec8aa3aabaefeedb4b11116fdb97c4b8209f3983"
     }
+  },
+  {
+    "id": "EXP-054",
+    "number": 54,
+    "status": "published",
+    "title": "SGLT2 Inhibitors: Pleiotropic Neuroprotection in Huntington's Disease (h115)",
+    "question": "Do SGLT2 inhibitors' multiple simultaneous downstream effects (beta-HB/NLRP3, AMPK/autophagy, PGC-1alpha/mitochondrial biogenesis) represent a genuinely valuable single-drug strategy for HD, or mostly redundant coverage of pathways already targeted more directly by other tracked hypotheses -- and how much does the evidence rest on one unreplicated preprint?",
+    "method": "Scored h115 from its existing tracker rationale -- a single non-peer-reviewed R6/2 mouse preprint, a landmark beta-hydroxybutyrate/NLRP3 mechanism paper, and human cardiovascular-outcomes safety data for empagliflozin/dapagliflozin -- against three named pathway-adjacent comparators (h051, h003/h057, h110), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Empagliflozin, dapagliflozin, and canagliflozin are FDA-approved SGLT2 inhibitors that reach five downstream nodes (ketone-driven NLRP3 suppression, AMPK/autophagy, PGC-1alpha upregulation, ER stress reduction, NADPH oxidase inhibition) from one oral pill, with a single R6/2 mouse preprint showing motor and inflammasome benefit. The mechanism overlaps meaningfully with existing NLRP3- and AMPK-focused tracked hypotheses, and the entire HD-specific evidence base rests on one unreplicated, non-peer-reviewed preprint.",
+    "limitations": [
+      "The HD-specific evidence rests on a single non-peer-reviewed preprint (Instone 2024) from one lab, one cohort, one HD model, with no independent replication in a knock-in model.",
+      "Brain-level SGLT2 protein expression is itself contested -- some RNA-seq datasets show much lower neuronal than renal expression.",
+      "Meaningful mechanistic overlap with existing NLRP3 (h051) and AMPK (h003, h057) hypotheses is unquantified in any head-to-head HD-model comparison.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-27",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_054_sglt2_neuroprotection_report.md",
+    "results": "data/experiment_054_sglt2_neuroprotection_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_054_sglt2_neuroprotection_report.md": "48deeb49e512533127906cf343180bd2fef46d37f127512ba0000833d04d8cf3",
+      "data/experiment_054_sglt2_neuroprotection_results.json": "12eb3d3d137874f03efc0bd08f905a1e061c1a6373c8d0325e708e0e8907aa51"
+    }
+  },
+  {
+    "id": "EXP-055",
+    "number": 55,
+    "status": "published",
+    "title": "Sigma-1 Receptor (SIGMAR1) Agonists: ER Chaperone / MAM Rescue in Huntington's Disease (h116)",
+    "question": "Does restoring Sigma-1 receptor (SIGMAR1) function at the ER-mitochondria contact site represent a genuinely orthogonal HD strategy relative to the tracker's other ER- and mitochondria-targeted hypotheses -- and how strong is the case for repurposing an FDA-approved SSRI (fluvoxamine) given how thin the HD-specific preclinical evidence actually is?",
+    "method": "Scored h116 from its existing tracker rationale -- one R6/2 mouse PRE-084 study, the founding Sigma-1R/MAM chaperone mechanism paper, and an ALS cross-disease precedent -- against three mechanistically distinct comparators named in its own rationale (h091, h097, h108), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Sigma-1R agonists (PRE-084, SA4503, fluvoxamine, dextromethorphan) act upstream of mitochondrial Ca2+ overload by gating IP3R3 at the ER-mitochondria contact site, on a UPR branch (IRE1alpha-XBP1) distinct from the tracker's other ER-stress hypothesis. A single R6/2 mouse study (Ryskamp 2017) shows aggregate and motor benefit, but every HD-specific claim rests on that one unreplicated study, and the fastest repurposing candidate (fluvoxamine) carries confounding SSRI pharmacology.",
+    "limitations": [
+      "Every HD-specific efficacy claim rests on a single R6/2 mouse study (Ryskamp 2017), never independently replicated.",
+      "Fluvoxamine and dextromethorphan both carry pharmacology beyond Sigma-1R agonism (SSRI activity; NMDA antagonism), which could confound interpretation of any clinical signal.",
+      "The NRF2 and BDNF arms of Sigma-1R agonism overlap mechanistically with other tracked hypotheses in ways no study has dissected apart.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-27",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_055_sigma1r_er_chaperone_report.md",
+    "results": "data/experiment_055_sigma1r_er_chaperone_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_055_sigma1r_er_chaperone_report.md": "2b1e7814096c4a1a1832e9d99384f77f243939e5d11a991b3a1e908d47bb1b26",
+      "data/experiment_055_sigma1r_er_chaperone_results.json": "8bc317c3d90e9a97f19d2a6e1b6d5b60afddc51264d8b53a6a4868c34ed90482"
+    }
+  },
+  {
+    "id": "EXP-056",
+    "number": 56,
+    "status": "published",
+    "title": "FGF21 / FGFR1c / Beta-Klotho Neuroprotection Axis in Huntington's Disease (h117)",
+    "question": "Does the FGF21 -> FGFR1c/beta-Klotho -> JAK1-STAT3 axis reach the same PGC-1alpha rescue target as four other tracked hypotheses through a genuinely orthogonal receptor mechanism -- and does its evidence quality and repurposing feasibility justify its tracked score given that its human data is limited to an observational biomarker finding rather than any HD trial?",
+    "method": "Scored h117 from its existing tracker rationale -- a peer-reviewed N171-82Q mouse study, the PGC-1alpha repression mechanism shared across the tracker's PGC-1alpha-axis hypotheses, and a human CSF/plasma biomarker finding -- against four named comparators on the same convergence target (h004, h021, h061, h115), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "FGF21 analogs (pegbelfermin, efruxifermin, aldafermin) reach the PGC-1alpha rescue target through a cell-surface receptor complex (FGFR1c/beta-Klotho) and JAK1-STAT3 signaling, distinct from four other tracked hypotheses converging on the same node via mTOR, NAD+/SIRT1, AMPK, or ketone-body routes. A peer-reviewed mouse study shows broad benefit, and elevated FGF21 in HD patient CSF/plasma confirms the axis is active in people, but beta-Klotho expression in the HD-vulnerable striatal neuron population itself remains uncharacterized.",
+    "limitations": [
+      "Beta-Klotho (KLB) co-receptor expression in human dorsal striatal MSNs specifically -- the population most vulnerable in HD -- remains uncharacterized.",
+      "The one HD animal study dosed FGF21 intraperitoneally without confirming brain exposure, so the result is consistent with indirect peripheral-metabolic benefit as well as direct CNS engagement.",
+      "All FGF21 analog candidates are large biologics (PEGylated or Fc-fusion) with a known blood-brain-barrier penetration liability.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-27",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_056_fgf21_fgfr1_klb_neuroprotection_report.md",
+    "results": "data/experiment_056_fgf21_fgfr1_klb_neuroprotection_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_056_fgf21_fgfr1_klb_neuroprotection_report.md": "be888e17fbe4f2deeed8aa6ac8dc8691e4d1d4e816b3901e1bc4f1ca8a9c6a72",
+      "data/experiment_056_fgf21_fgfr1_klb_neuroprotection_results.json": "a1d4be350b4c0b80fd6ab4ebaeb6f6040b3f06fcf073b1d4c6d807afce05cf2c"
+    }
+  },
+  {
+    "id": "EXP-057",
+    "number": 57,
+    "status": "published",
+    "title": "BRD4 / BET Bromodomain Inhibitors in Huntington's Disease (h118)",
+    "question": "Does BET bromodomain inhibition genuinely fill the missing READER-blocker arm of the HD epigenetic triangle -- mechanistically orthogonal to the tracker's WRITER and ERASER hypotheses -- and does its evidence quality and CNS-penetrant clinical compound roster justify its tracked score given that its only HD-model data comes from a single truncated-fragment mouse study?",
+    "method": "Scored h118 from its existing tracker rationale -- a peer-reviewed R6/2 mouse JQ1 study, the founding mHTT/CBP-p300 sequestration mechanism, and human CNS-penetration data from oncology trials -- against four named epigenetic comparators spanning the HD WRITER/ERASER/READER classes (h064, h070, h078, h092), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "BET inhibitors (JQ1, molibresib, OTX015) block BRD4 from reading chromatin acetylation marks, the tracker's only READER-class epigenetic mechanism versus four WRITER/ERASER comparators. A peer-reviewed R6/2 mouse study shows broad transcriptional and behavioral benefit, and two clinical-stage compounds have documented human CNS penetration from oncology dosing, but the proposed super-enhancer redistribution mechanism has never been confirmed in human HD tissue, and dose-limiting hematopoietic toxicity at cancer-equivalent doses raises real doubt about multi-year chronic tolerability.",
+    "limitations": [
+      "The proposed BRD4 super-enhancer redistribution mechanism has never been directly confirmed by ChIP-seq in human HD postmortem brain or an independent mouse model.",
+      "All clinical human safety experience with pan-BET inhibitors comes from short (1-6 month) cancer treatment courses, not the multi-year timeframe HD treatment would require.",
+      "BRD2 may have independent neuroprotective functions that pan-BET inhibitors could partially counteract alongside blocking BRD4.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-28",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_057_brd4_bet_bromodomain_report.md",
+    "results": "data/experiment_057_brd4_bet_bromodomain_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_057_brd4_bet_bromodomain_report.md": "02b6ed5d97d0c6274bf57eeea4dd01113f52b21a202c775c144d22f9bb0d871f",
+      "data/experiment_057_brd4_bet_bromodomain_results.json": "9b46f80c958c71ff77b3e468c95e4525ca888796af3de01a1fcf2c616f4c10e4"
+    }
+  },
+  {
+    "id": "EXP-058",
+    "number": 58,
+    "status": "published",
+    "title": "Arimoclomol / HSF1 Co-Activation in Huntington's Disease (h119)",
+    "question": "Does arimoclomol's stress-selective HSF1 co-activation mechanism -- amplifying the chaperone response only in cells already under proteotoxic stress -- justify its tracked score given cross-model HD mouse replication on one hand, and two consecutive negative human neurodegenerative-disease trials (NPC1, ALS) on the other?",
+    "method": "Scored h119 from its existing tracker rationale -- cross-model R6/2 and zQ175 mouse data plus two consecutive negative human neurodegenerative-disease trials (NPC1, ALS) -- against three named mechanistically adjacent stress-response comparators (h096, h097, h118), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Arimoclomol stabilizes active HSF1 to co-activate the broadest single-mechanism chaperone network in the tracker (HSP70/40/90, GRP78/BiP, CHIP/STUB1), with behavioral and aggregate-burden benefit replicated across two distinct HD mouse models. However, arimoclomol has already failed to show efficacy in two separate human neurodegenerative-disease trials (NPC1, ALS), and HD's progressive, age-related course raises a specific concern that available HSF1 substrate may shrink exactly as the drug is needed most.",
+    "limitations": [
+      "No human efficacy data exists for arimoclomol in any indication -- both completed pivotal trials (NPC1 Phase 3, ALS Phase 2/3) missed their primary endpoints.",
+      "HSF1 substrate availability may decline with age and aggregate sequestration exactly as HD progresses, while the supporting mouse data comes from younger animals earlier in a compressed disease timeline.",
+      "No sponsor currently drives HD-specific clinical development after Orphazyme discontinued the NPC1 program.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-28",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_058_arimoclomol_hsf1_coinducer_report.md",
+    "results": "data/experiment_058_arimoclomol_hsf1_coinducer_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_058_arimoclomol_hsf1_coinducer_report.md": "4052a7e60b6d811951ec46434fc3c22272460d50816580af7c4ec8b309fb2bb5",
+      "data/experiment_058_arimoclomol_hsf1_coinducer_results.json": "97b10ca7fdae80397c23e52b0ebdf884f98618f321333f79b66ea59f87a3acbd"
+    }
+  },
+  {
+    "id": "EXP-059",
+    "number": 59,
+    "status": "published",
+    "title": "NLRP3 Inflammasome Inhibitors for Huntington's Disease (h120)",
+    "question": "Does direct NLRP3 inflammasome inhibition -- blocking the IL-1beta/IL-18 maturation cascade one step downstream of the P2X7R trigger already tracked as h107 -- justify its tracked score given strong human HD tissue evidence on one hand, and the complete absence of a dedicated HD animal-model efficacy study on the other?",
+    "method": "Scored h120 from its existing tracker rationale -- human HD postmortem striatal tissue evidence, single-nucleus RNAseq pyroptotic signatures in HD MSNs, and drug pharmacology data -- against four named comparators spanning the HD neuroinflammation/cell-death cluster (h107, h089, h095, h001), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "NLRP3 inhibitors (MCC950, dapansutrile, inzomelid) block the inflammasome complex itself, a downstream convergence node that should remain effective regardless of which signal primes NLRP3 assembly. Human HD postmortem tissue shows NLRP3/ASC/caspase-1 upregulation, and single-nucleus RNAseq shows pyroptotic gene signatures active in HD medium spiny neurons themselves, but no dedicated HD animal-model efficacy study exists for any candidate in this class, and CNS penetration is unresolved for the most clinically advanced oral compound.",
+    "limitations": [
+      "No dedicated HD animal-model study exists for any candidate in this class -- MCC950's HD-relevant data is limited to ex-vivo striatal slice cultures, not an in-vivo HD mouse model.",
+      "CNS penetration is unresolved for dapansutrile, the most clinically advanced oral candidate; its brain-penetration prediction rests only on LogP, with no CSF PK study.",
+      "No sponsor currently drives HD-specific clinical development for any NLRP3 inhibitor; inzomelid's Phase 2 program targets gout and rheumatoid arthritis.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-28",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_059_nlrp3_inflammasome_report.md",
+    "results": "data/experiment_059_nlrp3_inflammasome_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_059_nlrp3_inflammasome_report.md": "2d4fe0add8d5fa9cc50846605955665a7414d458e2919c9fe1feae84531e23c2",
+      "data/experiment_059_nlrp3_inflammasome_results.json": "5000eb45b618987fff4a91664098c0e4a20f701a8dbe87ed0be57a7f0c923007"
+    }
   }
 ]
