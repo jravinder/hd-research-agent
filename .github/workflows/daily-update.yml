@@ -32,8 +32,8 @@ jobs:
 
       - name: Prepare refresh branch (reuse on rerun)
         run: |
-          git config user.name "HD Research Bot"
-          git config user.email "bot@hdresearchhub.dev"
+          git config user.name "Ravinder Jilkapally"
+          git config user.email "jravinderreddy@gmail.com"
           git fetch origin
           if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH" && \
              ! git merge-base --is-ancestor "origin/$BRANCH" origin/main; then
