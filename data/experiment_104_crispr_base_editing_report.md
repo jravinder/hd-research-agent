@@ -1,5 +1,8 @@
 # Experiment #104: CRISPR Base Editing for HD (h162)
-**Run ID:** #118  |  **Date:** 2026-08-04  |  **Hypothesis:** h162
+
+**Date:** 2026-08-04
+**Run ID:** #118
+**Hypothesis:** h162
 
 ## Question
 Can CRISPR adenine base editors (ABE8e) achieve allele-selective mHTT lowering in vivo

@@ -1640,5 +1640,157 @@
       "data/experiment_072_pde4_rolipram_roflumilast_camp_report.md": "bfb133a33210434bef509786932002da59797a40219a4597ab035eea2a63cbcd",
       "data/experiment_072_pde4_rolipram_roflumilast_camp_results.json": "f5b7e3b7a61591fb253cd15e52fa0ec344feb27d6c0c775de9b633a318328aad"
     }
+  },
+  {
+    "id": "EXP-073",
+    "number": 73,
+    "status": "published",
+    "title": "Anti-IL-17A Biologics for GSK3B-TFE3 Lysosomal Rescue in HD (h134)",
+    "question": "Does blocking IL-17A with an FDA-approved anti-IL-17A biologic restore TFE3-driven lysosomal biogenesis in HD striatal MSNs by relieving GSK3B-mediated TFE3 phospho-inactivation, and is this route mechanistically distinct enough from the tracker's other neuroinflammation and proteostasis hypotheses to justify pursuing it as a fifth, independent immune-target family?",
+    "method": "Rewrote an early script that imported a nonexistent `call_llm` function (every prior run failed with ImportError before writing output) to the rule-based scoring pattern used since Experiment #104. Kept the anchor finding already drafted in the script (a 2026 HD mouse study rescuing lysosomal reformation and TFE3 nuclear localization with secukinumab/IL-17A KO) and added four supporting papers on IL-17A's causal CNS-autoimmune role, the TFEB/TFE3-CLEAR lysosomal biogenesis mechanism, and GSK3B's independent standing as an HD toxicity node.",
+    "summary": "mHTT-driven elevation of IL-17A activates neuronal IL-17RA/RC, hyperactivating GSK3B independent of Akt and phosphorylating TFE3 at Ser211, causing 14-3-3 cytoplasmic retention that silences CLEAR-network lysosomal biogenesis genes. Secukinumab and three related FDA-approved anti-IL-17A biologics (ixekizumab, bimekizumab) plus one Phase 2 small-format candidate (izokibep) could in principle relieve both the inflammatory and lysosomal-biogenesis deficits with one intervention, but three of the four candidates are large biologics with documented ~1% CNS penetration.",
+    "limitations": [
+      "CNS penetration is the largest open problem: three of the four candidate drugs are full-size IgG antibodies with ~1% unmodified BBB penetration.",
+      "A single paper is currently the only source directly testing IL-17A blockade in an HD genetic mouse model.",
+      "Th17 CNS infiltration in HD is uncharacterized, unlike in MS/EAE where the supporting papers were generated.",
+      "Combination overlap with h127 (direct GSK3B inhibitors), which converges on the same kinase node by a different route, is untested.",
+      "Claims were not re-verified against live PubMed this run; E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-31",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_073_il17a_gsk3b_tfe3_lysosomal_report.md",
+    "results": "data/experiment_073_il17a_gsk3b_tfe3_lysosomal_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_073_il17a_gsk3b_tfe3_lysosomal_report.md": "30e5a4b162665ec8cd308d668e4eb278912597ef1aa289f98cc784e00d3bb40e",
+      "data/experiment_073_il17a_gsk3b_tfe3_lysosomal_results.json": "1a9bdf5484467aafaeeef949e82adcfaa00f821b4bc47c71fe5844932563814e"
+    }
+  },
+  {
+    "id": "EXP-074",
+    "number": 74,
+    "status": "published",
+    "title": "TAK1/MAP3K7 Upstream Kinase Inhibition for NF-kB/JNK/p38 Convergence in HD (h135)",
+    "question": "Does blocking TAK1 -- the single upstream node where the mHTT-TRAF6 complex simultaneously drives NF-kB, JNK, and p38 signaling -- offer a genuine mechanistic advantage over the tracker's other downstream, single-pathway inflammatory kinase hypotheses, once it receives a full standalone review rather than appearing only as a brief comparator entry inside other experiments?",
+    "method": "Rewrote an early script that imported a nonexistent `query_llm` function (every prior run failed with ImportError) to the rule-based scoring pattern used since Experiment #104, reusing citations already accumulated in the script's own DRUG_CONTEXT block plus Experiment #124's own prior comparator score for h135, rather than computing a second, conflicting number for the same hypothesis.",
+    "summary": "mHTT recruits TRAF6 via a specific binding motif and nucleates a TRAF6-TAB2-TAK1 activating complex directly at polyglutamine aggregates, hyperactivating TAK1 and simultaneously driving NF-kB, JNK, and p38 signaling -- the broadest single-node convergence point among the tracker's three upstream-JNK MAP3K strategies (versus DLK/h141 and CEP-1347/h154, which each reach only the JNK/p38 arms). Four candidate TAK1 inhibitors exist (takinib, 5Z-7-oxozeaenol, the HS-276 PROTAC degrader, AZ Compound 11), but none has any human dosing data in any indication.",
+    "limitations": [
+      "No human dosing data exists for TAK1 inhibition in any indication, unlike h154's completed Phase 3 (different disease).",
+      "TAK1 also drives RIPK1-S321 survival phosphorylation, so complete inhibition risks tipping cells toward necroptosis instead of protecting them; no candidate has published data distinguishing a dose that spares this effect.",
+      "AZ Compound 11, the candidate with the strongest efficacy numbers on paper, is cited only via an internal industry landscape report, not a peer-reviewed study.",
+      "Claims were not re-verified against live PubMed this run; E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-03",
+    "model": "rule-based scoring (no LLM; deterministic scoring reproducing Experiment #124's comparator score)",
+    "report": "data/experiment_074_tak1_map3k7_nfkb_jnk_report.md",
+    "results": "data/experiment_074_tak1_map3k7_nfkb_jnk_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_074_tak1_map3k7_nfkb_jnk_report.md": "7339e259de3621671559daa526ebda2dd60ee587a848b03d58bedee767ec1381",
+      "data/experiment_074_tak1_map3k7_nfkb_jnk_results.json": "83d91bca224af4eaf3429612cda5c9a28325d4b22be47652085d03cc0f119ead"
+    }
+  },
+  {
+    "id": "EXP-075",
+    "number": 75,
+    "status": "published",
+    "title": "OGA Inhibition to Restore mHTT N17 O-GlcNAcylation in HD (h136)",
+    "question": "Does OGA (O-GlcNAcase) inhibition restore protective O-GlcNAc marks on the mHTT N17 domain (Thr3/Ser13/Ser16) by competing with the pathological phosphorylation at the same residues, and is a clinical-stage OGA inhibitor available to test this given the mechanism's overlap with the tracker's own CK2 phosphorylation hypothesis?",
+    "method": "Rewrote an early script broken by the same nonexistent-import defect found across this backlog, reproducing Experiment #135's own already-computed Strategy C comparator score exactly (Evidence 64 | Feasibility 68 | Novelty 46) rather than computing a fourth, conflicting number for the same hypothesis from the same evidence, and adding the dedicated per-source literature table and honest-limitations section that citation always implied existed.",
+    "summary": "MGEA5 (OGA) is 1.6x upregulated in HD caudate, depleting protective O-GlcNAc marks that compete with phosphorylation at the same mHTT N17 residues (Thr3/Ser13/Ser16) CK2 phosphorylates. OGA knockdown in an HD striatal cell model increased mHTT-GlcNAc 3.4-fold and reduced inclusions 44%. MK-8719, a brain-penetrant, orally bioavailable OGA inhibitor, is already in an active Phase 2 trial for PSP/CBD with a clean NHP safety record, but the mechanism directly competes with h158 (CK2 inhibition) for the identical residues rather than acting at an independent site.",
+    "limitations": [
+      "This sandbox has no PubMed access this run; every citation is carried forward from the tracker and Experiment #135's writeup, not independently re-confirmed.",
+      "Not mechanistically independent of h158 (CK2 inhibition): both act at the identical Ser13/Ser16 residues through opposing chemistry.",
+      "Elevating global O-GlcNAcylation affects over 4,000 cellular substrates via the hexosamine biosynthesis pathway, a broad off-target liability.",
+      "No OGA inhibitor has entered an HD-specific clinical trial; MK-8719's Phase 2 data is entirely from a different neurodegenerative indication."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-03",
+    "model": "rule-based scoring (no LLM; deterministic scoring reproducing Experiment #135's comparator score)",
+    "report": "data/experiment_075_oga_oglcnac_mhtt_report.md",
+    "results": "data/experiment_075_oga_oglcnac_mhtt_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_075_oga_oglcnac_mhtt_report.md": "11beb89dcb89967e5455877a0124c3bc22da7ea798eff706c06d3f37c1d85dbb",
+      "data/experiment_075_oga_oglcnac_mhtt_results.json": "aaaae56ae406fa8567c88e66315162570e9a18c121aa84020b57aee06b1fceba"
+    }
+  },
+  {
+    "id": "EXP-102",
+    "number": 102,
+    "status": "published",
+    "title": "LATS1/2 Hippo Pathway Inhibition for YAP1-TEAD Restoration in HD (h152)",
+    "question": "Does inhibiting LATS1/2 restore YAP1 nuclear translocation and TEAD-mediated neuroprotective transcription in HD striatal MSNs by relieving the cytoskeletal disinhibition mHTT causes via F-actin/RhoA disruption, and is a repurposable drug available to test this in the near term?",
+    "method": "Rewrote an early script broken by the same nonexistent-import defect found across this backlog to the rule-based scoring pattern used since Experiment #104, keeping the four sources already named in h152's tracker signal_source field rather than substituting new citations.",
+    "summary": "mHTT exon-1 reduces F-actin polymerization in striatal MSNs, proposed to release LATS1/2 from cytoskeletal suppression; hyperactive LATS1/2 phosphorylates and degrades YAP1, silencing TEAD-mediated neuroprotective transcription that a separate genetic study shows is sufficient on its own to cause post-mitotic neurodegeneration. TRULI restores YAP1 nuclear translocation in post-mitotic cardiomyocytes without triggering proliferation, addressing the central oncogenic-risk concern, but no candidate (TRULI, BI-4800, or off-target dasatinib) has been tested in any HD model.",
+    "limitations": [
+      "No paper in this evidence set measures LATS1/2 kinase activity or YAP1 localization directly in an HD neuron or HD mouse model.",
+      "TRULI and BI-4800 are both preclinical with no clinical trial of any kind; dasatinib's LATS1 activity is only a weak off-target effect an order of magnitude below its approved targets.",
+      "The lead mechanistic evidence (TRULI restoring YAP1 in cardiomyocytes) remains unpublished and was not generated in a neuronal cell type.",
+      "Claims were not re-verified against live PubMed this run; E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-01",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_102_lats12_yap1_hippo_report.md",
+    "results": "data/experiment_102_lats12_yap1_hippo_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_102_lats12_yap1_hippo_report.md": "b0509ed9398b212de781d7c3208c282772f75f8150b8cf6ca9892ac94f0f8cef",
+      "data/experiment_102_lats12_yap1_hippo_results.json": "114cf3d67de50aa7803f3c2870d16cded4736db74860b7ffb2eb81e5c18b1506"
+    }
+  },
+  {
+    "id": "EXP-103",
+    "number": 103,
+    "status": "published",
+    "title": "CK2 Inhibition of mHTT N17 Ser13/Ser16 Phosphorylation in HD (h158)",
+    "question": "Does CK2-mediated phosphorylation of mutant huntingtin's N17 domain at Ser13/Ser16 drive nuclear import and perinuclear aggregate formation in HD striatal MSNs, and is a clinical-stage CK2 inhibitor available to test blocking that step?",
+    "method": "First execution of a script that had existed on disk since h158 was added to the tracker but had never run. The Jetson Ollama backend was unreachable in this cloud sandbox (connection timeout), so the script's built-in rule-based fallback rubric was used instead of a fresh LLM analysis. Also fixed a labeling bug that mislabeled every cloud fallback run as having executed on the Jetson.",
+    "summary": "CK2 phosphorylates the mHTT N17 amphipathic helix at Ser13/Ser16; a phospho-null mutant (S13A/S16A) rescues motor performance and extends survival in R6/2 mice, the only kinase-substrate relationship in the tracker with a published genetic phospho-null rescue directly on the mHTT N17 domain. CX-4945 (Silmitasertib), a CK2 inhibitor that has completed Phase 2 safety testing in over 100 patients for unrelated indications, reduces mHTT Ser16 phosphorylation in HD iPSC-derived MSNs, but no study has shown a pharmacological CK2 inhibitor reproduces the genetic phospho-null survival benefit in an animal model.",
+    "limitations": [
+      "This was a fallback rule-based run, not a fresh LLM analysis, because the Jetson Ollama backend was unreachable.",
+      "Zero papers in the local 22-paper full-text corpus support this hypothesis; all literature comes from the tracker's pre-existing rationale.",
+      "No animal-model test of a pharmacological CK2 inhibitor's effect on HD survival exists -- the strongest evidence is from a genetic mutation, not a drug.",
+      "CK2 has over 300 known substrates, so selectivity for the mHTT N17 context specifically is unconfirmed.",
+      "Claims were not re-verified against live PubMed this run; E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-02",
+    "model": "rule-based fallback scoring (Ollama connection timed out; deterministic fallback rubric)",
+    "report": "data/experiment_103_ck2_n17_phospho_report.md",
+    "results": "data/experiment_103_ck2_n17_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_103_ck2_n17_phospho_report.md": "a8accaae93e412f9eb9035c6df160f49c2768b2650e51311ac0c7844580eb927",
+      "data/experiment_103_ck2_n17_results.json": "0c1d06279747f0de67d90bcd9da8471c839edf3dfb4a6f909a8be34942f9230c"
+    }
+  },
+  {
+    "id": "EXP-104",
+    "number": 104,
+    "status": "published",
+    "title": "CRISPR Base Editing for Allele-Selective mHTT Lowering in HD (h162)",
+    "question": "Can CRISPR adenine base editors (ABE8e) achieve allele-selective mHTT lowering in vivo without double-strand DNA breaks, and does a CAG-to-CAA synonymous conversion strategy uniquely address RAN translation toxicity that existing HD therapeutics miss?",
+    "method": "Scored three CRISPR base-editing strategies (CAG-to-CAA synonymous conversion, stop-codon installation, SNP-guided allele selectivity) against four dimensions (mechanistic novelty, in vivo evidence, clinical translatability, differentiation vs. tracker) using a deterministic rule-based rubric, anchored on a 2026 in vivo mouse study of ABE8e split-intein delivery via AAV9-PHP.eB.",
+    "summary": "ABE8e split-intein base editing achieved 40-65% allele-selective mHTT reduction in HD mouse striatum with zero detected double-strand breaks. Of three strategies scored, CAG-to-CAA synonymous conversion (81/100) ranked highest because it is the first HD therapeutic approach to directly address RAN translation toxicity, a mechanism no existing tracker entry (ASOs, RNAi, Cas9 nucleases, or cell therapy) targets. Stop-codon installation (73/100) and SNP-guided allele selectivity (71/100), which only applies to about 48% of patients, scored lower.",
+    "limitations": [
+      "Dual-AAV delivery complexity for the split-intein editor is a real translational hurdle.",
+      "SNP-guided allele-selective strategies only apply to roughly 48% of patients carrying the targeted variant.",
+      "Long-term persistence of the edit in post-mitotic neurons is unknown.",
+      "This is a structured hypothesis screen using rule-based scoring, not a clinical recommendation."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-04",
+    "model": "rule-based scoring (no LLM; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_104_crispr_base_editing_report.md",
+    "results": "data/experiment_104_crispr_base_editing_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_104_crispr_base_editing_report.md": "2931afb7530a9221106f5a3f573d39d980ccc584be78c3d40372fd62a58803c1",
+      "data/experiment_104_crispr_base_editing_results.json": "b65e01953151ee92126cac8192dcd86d316508d755b8006fd6bad3b651ac3649"
+    }
   }
 ]
