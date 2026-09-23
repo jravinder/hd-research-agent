@@ -2671,3 +2671,33 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-23 — Run #56
+
+**Branch:** claude/vibrant-rubin-jsm030 (new standalone PR — see branch note)
+**Status:** Fixed a real guardrail gap: `hypotheses.html` missing medical disclaimer
+
+### Step 0 — PR hygiene
+18+ open PRs found, including the literal `auto/improve-*` rolling branch (PR #192, `auto/improve-20260716-wve003-allele-selective`, 240+ commits, flagged repeatedly by prior runs as needing a maintainer squash-merge-or-restart decision, last touched mid-July). This session's harness assigns and restricts pushes to its own branch (`claude/vibrant-rubin-jsm030`), so — matching the pattern established by runs since #259 (PRs #298, #301, #303, #305, #299) — this run opened a small standalone PR off `main` instead of resurrecting the stale rolling branch.
+
+### What was found
+Ran `bash scripts/guardrail-check.sh` on clean `main` and found 5 failures:
+- `hypotheses.html` — missing medical disclaimer (genuinely new gap, not covered by any open PR)
+- 4 experiment reports (006, 007, 008, 009) missing `## Limitations` sections — **already the exact subject of open PR #299** ("fix: resolve guardrail-check.sh disclaimer/limitations gaps on main"), confirmed by inspecting its changed-files list. Left untouched to avoid duplicating/conflicting with that PR.
+
+`hypotheses.html` did have disclaimer-adjacent text ("We are data scientists, not doctors. Nothing here is medical advice...") but its exact phrasing didn't match any of the guardrail script's regexes (`not medical advice`, `not a medical`, `consult.*healthcare`, `not a doctor`) — a near-miss, not an absent disclaimer.
+
+### What was done
+- Reworded the disclaimer paragraph on `hypotheses.html` to open with "Educational research, not medical advice." (matching the phrasing already used on `research.html`), while preserving the original guidance to consult a neurologist/genetic counselor.
+- `bash scripts/guardrail-check.sh`: `hypotheses.html` now passes; the 4 pre-existing report failures (owned by PR #299) are unchanged.
+- Refreshed `data/data.json` via `python3 src/data_fetcher.py`: all 4 public APIs (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned 403 at this sandbox's outbound proxy (policy denial, consistent with every run since #104) — cached data retained, per-source `source_status` honestly updated to `error` with a fresh `last_attempt` timestamp; top-level `last_updated` was not falsely bumped.
+- Regenerated `index.html` via `python3 src/build_site.py --no-deploy` (diff is only the expected live-activity ticker rotation).
+- Verified with `python3 scripts/check_site_links.py --local .` — passed.
+- No new drug hypothesis added this run: h084 (Klotho, PR #298) and h085 (IL17A-GSK3B-TFE3, PR #301) are both open and unmerged, and PR #292 previously had to hand-consolidate 5 colliding hypothesis PRs in that exact h084-h088 range — adding a fourth competing claim there was skipped deliberately.
+- No new experiment script: running one requires the Ollama/Gemma LLM pipeline, unreachable from this sandbox (LAN-only Jetson/Mac backend).
+
+### Notes
+- `data/experiments.json` / `publications.validate_publications('.')` on `main`: 0 errors (12/12 reports registered) — the 133-report registry gap referenced in PR #192's run log is specific to that branch's much larger unmerged file set and does not exist on `main`.
+- PR: (opened this run, see issue #29 comment for number)
