@@ -10217,3 +10217,36 @@ Registered the next 6 unregistered reports in ascending order: EXP-060 (h121, cl
 - `publications.validate_publications('.')`: 73 errors (was 79 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #271 — 2026-09-23
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open, 25/page) plus a `search_pull_requests` query scoped to `head:auto/improve-` confirmed PR #192 as the only open PR with an `auto/improve-*` head branch (one page of unrelated `claude/vibrant-rubin-*` and `auto/data-refresh-*` PRs also open, none of them rolling-improvement branches). Checked out the existing head directly (`6545b68`, Run #270's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` found `origin/main` (`0ea5b86`, PR #304 merged) already an ancestor of this branch's tip, both before starting and again immediately before pushing — no rebase or merge needed this run. `data/data.json`'s top-level `last_updated` field reads `2026-09-12T12:03:03` (>6h old), but its `source_status` block shows `papers`/`trials`/`hdbuzz` all refreshed `2026-09-22T13:03:25` by the GitHub Actions daily job (which has real network access, unlike this sandbox) — only `targets` (Open Targets) is stale/erroring, and PR #305 ("fix: Open Targets GraphQL query missing required pagination index"), already open and out of this run's scope, addresses exactly that. Given the per-source data is <24h old and a separate PR already targets the one broken source, `data_fetcher.py` was not re-run this cycle. Noting as a genuinely new observation for a future run: the top-level `last_updated` field itself appears to be a stale/unused leftover now that `source_status` carries the real per-source timestamps — worth checking whether `data_fetcher.py` should stop writing it, or whether `build_site.py`/step 1 of this loop's own instructions should read `source_status` instead.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Registered the next 6 unregistered reports in ascending order: EXP-067 (h128, classical complement C1q/C1s/C3 inhibitors — ANX005/sutimlimab/pegcetacoplan/PMX53 blocking mHTT-driven synapse tagging), EXP-068 (h129, p38alpha MAPK inhibition — neflamapimod/SB203580/BIRB-796/LY2228820 blocking the ASK1-MKK3/6-p38alpha-MK2 stress cascade), EXP-069 (h130, HDAC3-selective inhibition — RGFP966/BRD3308/Compound 60/T247 rescuing CBP/CREB-target transcription), EXP-070 (h131, cGAS-STING pathway inhibition — H-151/C-178/MSA-2 blocking cell-autonomous dsDNA-sensing neuroinflammation), EXP-071 (h132, DYRK1A inhibition — harmine/leucettine-L41/INDY/EHT5372 de-repressing REST/NRSF-silenced BDNF/TrkB/PSD-95), EXP-072 (h133, PDE4 inhibition — roflumilast/rolipram/apremilast/CHF6001 restoring cAMP-PKA-CREB-BDNF signaling). All six already existed on disk with matching `_results.json` files, all six sharing the same root cause as the h123/h150/h153 stale-pointer defects Runs #252-#254 fixed (an early-series script that imported a nonexistent `llm.call_llm`, so every prior run raised `ImportError` before writing output) — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's own mechanism, evidence, and honest caveats, not templated placeholders or verbatim excerpts.
+
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention and `id`/`number`/`status`/`title`/`question`/`method`/`summary`/`limitations`/`run_state`/`published_date`/`model`/`report`/`results`/`page`/`reviewed_sources` key ordering.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 67 (all "unregistered experiment report"), down from 73 before this run.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — diff is only the expected live-activity timestamp bump; the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list, so no card changes were expected or made.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 tests/test_publications.py` directly (no pytest installed in this sandbox): 19/19 pass.
+- Re-confirmed `origin/main` was still an ancestor of this branch's tip immediately before pushing, and that the remote branch ref hadn't moved since this run started — no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**67 experiment reports remain unregistered** (`data/experiments.json` now covers 66 of 133). At the current pace (~6/run), fully closing this will take roughly 11-12 more runs. Until the registry is complete, `vercel.json`'s buildCommand will keep raising and Vercel deploys from this branch's lineage will keep failing — unchanged from every run since #251. This 2-month-plus-old, 245+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue), echoed on `main` by `AGENT_STATUS.md` ("PR #192 still needs a rebase or close") — worth a maintainer's look. PR #305 (Open Targets pagination fix) and PR #306 (hypotheses.html disclaimer wording) are both open and out of this run's one-improvement scope, but worth a maintainer's attention alongside PR #192. The h110/h046 near-duplicate GLP-1R agonist hypothesis flagged in Run #268 also remains open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104) — though, as noted above, the GitHub Actions daily job itself does have working network access, so per-source data freshness in `data/data.json`'s `source_status` block is a better freshness signal than the sandbox's own fetch attempts or the file's top-level `last_updated` field.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 66 registered entries (was 60 before this run)
+- `publications.validate_publications('.')`: 67 errors (was 73 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
