@@ -1490,5 +1490,155 @@
       "data/experiment_066_gsk3b_wnt_msn_report.md": "05d99ec99942e65e2cecb6058089d118a9256faf5dc17bf3fe51c4e9c9dd4441",
       "data/experiment_066_gsk3b_wnt_msn_results.json": "18d2c47c9dee483e77d9d44364910cdab6e765a5117d623d0af924a326eb0c77"
     }
+  },
+  {
+    "id": "EXP-067",
+    "number": 67,
+    "status": "published",
+    "title": "Classical Complement Pathway Inhibitors for HD Synapse Rescue (h128)",
+    "question": "Does blocking the classical complement cascade (C1q, C1s, C3) that mHTT reactivates to tag corticostriatal synapses for microglial removal justify h128's tracked score, given that every candidate drug -- ANX005, sutimlimab, pegcetacoplan, PMX53 -- is a large-molecule biologic with poor passive CNS penetration?",
+    "method": "Scored h128 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), drawing on h128's tracker evidence and the neuroinflammation/microglia comparator hypotheses (h095, h111, h120) that share its biological neighborhood. The script originally imported a nonexistent `call_llm` function and failed on every prior run; this is its first completed run.",
+    "summary": "mHTT-driven NF-kB activation reactivates C1q transcription in HD striatal MSNs, seeding a classical complement cascade that opsonizes VGLUT1+ corticostriatal terminals with C3b for CR3-bearing microglia to prune. A C1q knockout in Q140 HD mice preserved synapse density and rotarod performance months before MSN loss is detectable -- the strongest causal evidence in this set -- and the same C1q/C3/CR3 elimination mechanism has been independently replicated in a different neurodegeneration model. Four drugs already exist blocking this cascade at different depths (C1q, C1s, C3, C5aR1), but all four are biologics with IgG-class CSF penetration typically below 0.2%, leaving CNS delivery as the central open question.",
+    "limitations": [
+      "CNS delivery is the central unresolved problem, not target validity -- none of the four candidate drugs has published CNS penetration or intrathecal dosing data for a neurodegenerative indication.",
+      "The core causal evidence (C1q knockout) comes from a single HD mouse model (Q140 knock-in); it has not yet been replicated in R6/2 or YAC128 mice.",
+      "Complement-mediated synapse pruning may retain an adaptive role in adult circuit remodeling, so the optimal treatment window and the risk of suppressing it too early are unresolved.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-29",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_067_complement_c1q_c3_report.md",
+    "results": "data/experiment_067_complement_c1q_c3_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_067_complement_c1q_c3_report.md": "3be6a44263a5bc40d88ba6e8377e9be062a39226c133f6881139c43957dca66e",
+      "data/experiment_067_complement_c1q_c3_results.json": "133ac6c2fd12add8bdbfc4c5a3ec9e81ca2564441ce4bfc7e5bc4249c270c75a"
+    }
+  },
+  {
+    "id": "EXP-068",
+    "number": 68,
+    "status": "published",
+    "title": "p38alpha MAPK Inhibition for HD MSN Neuroprotection (h129)",
+    "question": "Does blocking the ASK1-MKK3/6-p38alpha-MK2 stress-kinase cascade that mHTT hyperactivates in striatal MSNs justify h129's tracked score, given that neflamapimod already has human CNS penetration and positive Phase 2 cognitive-endpoint data, but in dementia with Lewy bodies rather than HD?",
+    "method": "Scored h129 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), drawing on h129's tracker evidence and the MAPK/kinase-cascade comparator hypotheses (h095, h126, h127) that share its biological neighborhood. The script originally imported a nonexistent `call_llm` function and failed on every prior run; this is its first completed run.",
+    "summary": "mHTT sequesters DAXX away from PML nuclear bodies, activating ASK1-MKK3/6-p38alpha; this cascade is 2-4x hyperactivated in iPSC-derived HD medium spiny neurons relative to isogenic controls. Two independent downstream effector arms -- MK2-mediated HSP27 chaperone dissociation and KSRP-driven BDNF mRNA decay -- give the hypothesis more than one route to neuroprotection. Its lead candidate, neflamapimod, already has favorable CNS pharmacokinetics (rat Kp,uu ~1.05) and a positive 91-patient Phase 2 cognitive trial, but none of that efficacy or mechanistic evidence has been tested in HD itself or in a living HD animal model.",
+    "limitations": [
+      "No in vivo HD model data exists -- every HD-specific mechanistic claim comes from iPSC-derived neuron or slice culture, not a live HD mouse model with a behavioral endpoint.",
+      "Neflamapimod's only human efficacy signal is in dementia with Lewy bodies, a different primary pathology than HD's polyQ-driven MSN degeneration.",
+      "A chemically related pan-p38 inhibitor (BIRB-796) was discontinued in Phase 2 for chronic hepatotoxicity, a class-level caution the 16-week DLB trial does not fully resolve for a decades-long HD regimen.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-30",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_068_p38alpha_mapk_neflamapimod_report.md",
+    "results": "data/experiment_068_p38alpha_mapk_neflamapimod_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_068_p38alpha_mapk_neflamapimod_report.md": "c639f10a5f61f1ab851e83c89f307cfbcff36714b249b3fe38df094ce4e56f8e",
+      "data/experiment_068_p38alpha_mapk_neflamapimod_results.json": "472d7f85fff19daea1b985069d9177c34e72b8aeb79e5f72bd35ad045bdaec04"
+    }
+  },
+  {
+    "id": "EXP-069",
+    "number": 69,
+    "status": "published",
+    "title": "HDAC3-Selective Inhibition for HD Striatal Transcriptional Rescue (h130)",
+    "question": "Does selective HDAC3 inhibition rescue the CBP/CREB-target transcriptional deficit in HD medium spiny neurons with a cleaner safety margin than pan-HDAC inhibition, given two independent HD mouse models already point the same direction but no HDAC3-selective compound has reached a clinical-stage HD program?",
+    "method": "Scored h130 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), keeping the literature set already drafted in the script and adding the chromatin-acetylation comparator hypotheses (h064, h070, h088) the tracker's own rationale names. The script originally imported a nonexistent `call_llm` function and failed on every prior run; this is its first completed run.",
+    "summary": "mHTT sequesters CBP/CREBBP, reducing acetylation at CREB-target loci in striatal MSNs; HDAC3, anchored by the NCoR1/2-SMRT corepressor complex, actively removes what residual acetylation remains at BDNF-IV, Darpp-32, DRD1/DRD2, and PDE10A promoters. Two independent HD mouse models -- pharmacological RGFP966 rescue in YAC128 and genetic HDAC3-NCoR disruption in R6/2 -- converge on the same transcriptional rescue, and a genetic HDAC3 knockout confirms it is the rate-limiting deacetylase rather than the Class I family broadly. The tradeoff is developmental stage: every HDAC3-selective candidate remains a research tool compound, with no clinical program to build on, unlike the less-selective pan-HDAC inhibitors already dosed in HD patients.",
+    "limitations": [
+      "No clinical-stage HDAC3-selective compound exists; unlike pan-HDAC inhibitors, there is no human dosing precedent to compare against.",
+      "HDAC3's roles in DNA repair and immune regulation outside the CNS mean systemic inhibition carries an unresolved chronic-safety question that published dosing windows (up to 6 months) do not address for a HD regimen likely to run years.",
+      "The only human HD tissue evidence is in patient-derived astrocytes, not the medium spiny neurons that are the primary site of the transcriptional rescue claimed from the mouse studies.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-30",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_069_hdac3_selective_rgfp966_report.md",
+    "results": "data/experiment_069_hdac3_selective_rgfp966_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_069_hdac3_selective_rgfp966_report.md": "9735f9954de16e02bf4e9eafa242358506973087cd1bc162275e27ccfa5cfbac",
+      "data/experiment_069_hdac3_selective_rgfp966_results.json": "02e6cb9e1674e6e23f04c6606fbe99954cb376643a6c016b6121b49f3070791a"
+    }
+  },
+  {
+    "id": "EXP-070",
+    "number": 70,
+    "status": "published",
+    "title": "cGAS-STING Pathway Inhibition for HD Neuroinflammation (h131)",
+    "question": "Does the cGAS-STING innate immune axis represent a cell-autonomous neuroinflammatory driver in HD striatum, distinct from the extracellular cytokine and complement routes already tracked, and can selective STING inhibition suppress IRF3/IFN-beta signaling without impairing antiviral immunity, given no STING antagonist has yet reached a CNS-indication clinical trial?",
+    "method": "Scored h131 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), keeping the literature set already drafted in the script and adding the neuroinflammation comparator hypotheses (h095, h120, h128) the tracker's own rationale names. The script originally imported a nonexistent `call_llm` function and failed on every prior run; this is its first completed run.",
+    "summary": "mHTT disrupts nuclear pore transport (via RanGAP1 sequestration), leaking nuclear DNA into the cytoplasm of HD striatal neurons, where somatic CAG-expansion damage and mitochondrial DNA release add to the same cytosolic dsDNA pool that cGAS detects -- a cell-autonomous trigger distinct from the extracellular signals h120 and h128 depend on. A cGAS or STING knockout extends lifespan and reduces neuron death in a polyQ C. elegans model, the only causal loss-of-function evidence among the tracker's neuroinflammation hypotheses, and a phospho-STING biomarker rises in R6/2 mice before motor deficits appear, with H-151 dosing normalizing it alongside a rotarod improvement. Human HD caudate shows the same interferon-stimulated gene signature scaling with CAG repeat length. No STING antagonist has entered a CNS-indication clinical trial.",
+    "limitations": [
+      "No clinical-stage compound exists for this indication -- H-151, C-178, and MSA-2 are research tool or preclinical compounds, and diABZI-scaffold antagonists are repurposed from an agonist chemotype built for the opposite pharmacological goal.",
+      "STING's protective role in antiviral defense means chronic inhibition carries a theoretical, unquantified risk of increased CNS viral susceptibility that no published study has tested at HD-relevant dosing durations.",
+      "Whether cGAS-STING is a primary or secondary driver in HD is unsettled -- extracellular complement or cytokine signaling may dominate, with cGAS-STING activation potentially a downstream amplifier.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-30",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_070_cgas_sting_neuroinflammation_report.md",
+    "results": "data/experiment_070_cgas_sting_neuroinflammation_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_070_cgas_sting_neuroinflammation_report.md": "363de70d90dfb8c80c621c76d0eadf693cfa6c940e6cbfebf25ae594aba52e07",
+      "data/experiment_070_cgas_sting_neuroinflammation_results.json": "cae7b02e7687195d148f0259503bfb142d6e373127588a66a6f7f25e6017ceeb"
+    }
+  },
+  {
+    "id": "EXP-071",
+    "number": 71,
+    "status": "published",
+    "title": "DYRK1A Inhibition for HD Transcriptional Rescue via REST/NRSF De-repression (h132)",
+    "question": "Does DYRK1A-mediated REST/NRSF hyperactivation represent a causal upstream driver of HD striatal transcriptional dysregulation, and can selective DYRK1A inhibition restore BDNF/TrkB/PSD-95 expression and MSN survival without the MAO-A or CDK5 off-target liabilities that limit harmine?",
+    "method": "Scored h132 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), keeping the literature set already drafted in the script and adding the kinase-family comparator hypotheses (h075, h126, h127) the script's own docstring names as h132's neighborhood. The script originally imported a nonexistent `call_llm` function and failed on every prior run; this is its first completed run.",
+    "summary": "DYRK1A phosphorylates REST/NRSF and retains it in the nucleus of HD striatal neurons, silencing BDNF, TrkB, PSD-95, D1R, ChAT, and synapsin I/II; DYRK1A is elevated 2.1x in HD patient caudate, and three independent systems (human tissue, N171-82Q mice, R6/2 mice) show the same phospho-REST biomarker falling when a DYRK1A inhibitor is applied. A REST siRNA knockdown and dominant-negative construct show relieving REST repression is itself sufficient for partial rescue, independent of DYRK1A pharmacology, and a second DYRK1A substrate (SRSF1 splicing) broadens the mechanistic case. Every candidate remains a research tool compound or pre-IND, behind comparator kinase hypotheses that already repurpose FDA-approved drugs (trametinib, lithium).",
+    "limitations": [
+      "No clinical-stage compound exists for this indication -- leucettine-L41 remains pre-IND, and harmine's MAO-A co-inhibition confounds its own efficacy data and caps its usable dose range.",
+      "DYRK1A has over 100 known substrates beyond REST/NRSF, including tau and cyclin D1, making broad on-target toxicity a real and unresolved concern.",
+      "REST de-repression could be double-edged -- REST keeps NMDA receptor expression low in some neuronal contexts, so de-repressing its full target set could increase excitotoxicity risk alongside restoring BDNF/TrkB.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-31",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_071_dyrk1a_rest_nrsf_harmine_report.md",
+    "results": "data/experiment_071_dyrk1a_rest_nrsf_harmine_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_071_dyrk1a_rest_nrsf_harmine_report.md": "c39981df21c21261bf3327ef92b6b95c452e7781fa9ecef91dddb0fa221e568e",
+      "data/experiment_071_dyrk1a_rest_nrsf_harmine_results.json": "ae95c26b29bf99ecfbc480b62e1a4e420c5907a24acb58c681dc4bb1891b2edb"
+    }
+  },
+  {
+    "id": "EXP-072",
+    "number": 72,
+    "status": "published",
+    "title": "PDE4 Inhibition for cAMP-PKA-CREB-BDNF Rescue in HD Striatum (h133)",
+    "question": "Does selective PDE4 inhibition provide additive cAMP-PKA-CREB-BDNF restoration in HD striatum beyond PDE10A inhibitors, and can FDA-approved roflumilast or apremilast reach neuroprotective cAMP levels in MSNs at tolerable doses, avoiding the dose-limiting emesis of non-selective PDE4 inhibitors like rolipram?",
+    "method": "Scored h133 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), keeping the literature set already drafted in the script and adding the cAMP-axis comparator hypotheses (h045, h050) h133's own tracker rationale names explicitly. The script originally imported a nonexistent `call_llm` function and failed on every prior run; this is its first completed run.",
+    "summary": "mHTT disrupts the Akt-to-PDE4B inhibitory feedback loop, causing unregulated cAMP hydrolysis, PKA inactivity, and CREB-S133 dephosphorylation that silences BDNF transcription in HD striatal MSNs. PDE4B is elevated 1.8x in HD patient caudate, correlating with BDNF downregulation, and rolipram reverses this in R6/2 mice, restoring cAMP, phospho-CREB, and BDNF protein together with a rotarod improvement. Two FDA-approved repurposing candidates already exist -- roflumilast, which reaches CNS-active concentrations at its COPD dose and showed a cognitive benefit in a Phase 2 trial, and apremilast, which adds a distinct microglial anti-neuroinflammatory angle -- but neither has been tested in an HD-specific efficacy model.",
+    "limitations": [
+      "The strongest preclinical compound, rolipram, is not clinically usable -- its emesis liability at neuroprotective doses rules it out as a repurposing candidate on its own.",
+      "Neither clinical-stage candidate has HD-specific efficacy data -- roflumilast's positive signal is from a cognitive trial in aging subjects, and apremilast's HD-relevant microglial data is unpublished symposium material.",
+      "Whether PDE4 inhibition adds to, or is redundant with, the tracker's PDE10A (h045) or A2A antagonist (h050) hypotheses has not been tested in any combination study.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-31",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_072_pde4_rolipram_roflumilast_camp_report.md",
+    "results": "data/experiment_072_pde4_rolipram_roflumilast_camp_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_072_pde4_rolipram_roflumilast_camp_report.md": "bfb133a33210434bef509786932002da59797a40219a4597ab035eea2a63cbcd",
+      "data/experiment_072_pde4_rolipram_roflumilast_camp_results.json": "f5b7e3b7a61591fb253cd15e52fa0ec344feb27d6c0c775de9b633a318328aad"
+    }
   }
 ]
