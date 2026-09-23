@@ -1340,5 +1340,155 @@
       "data/experiment_059_nlrp3_inflammasome_report.md": "2d4fe0add8d5fa9cc50846605955665a7414d458e2919c9fe1feae84531e23c2",
       "data/experiment_059_nlrp3_inflammasome_results.json": "5000eb45b618987fff4a91664098c0e4a20f701a8dbe87ed0be57a7f0c923007"
     }
+  },
+  {
+    "id": "EXP-060",
+    "number": 60,
+    "status": "published",
+    "title": "Clemastine / CHRM1 Antagonism for OPC Remyelination in Huntington's Disease (h121)",
+    "question": "Does blocking the CHRM1-mediated inhibitory brake on OPC differentiation -- with a decades-old, FDA-approved antihistamine that already has human CNS remyelination biomarker evidence in another disease -- justify its tracked score given the total absence of any HD-specific efficacy data for the drug itself?",
+    "method": "Scored h121 from its existing tracker rationale and four named comparator hypotheses (h098, h039, h092, h042) spanning the white-matter/OPC-differentiation and cognition-adjacent cluster, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle). The script previously imported a nonexistent `call_llm` function and had never produced output; this run rewrote it to the rule-based pattern used since Experiment #104.",
+    "summary": "Clemastine and benztropine both antagonize CHRM1 on oligodendrocyte precursor cells, releasing a differentiation brake that otherwise holds OPCs in an undifferentiated state via MEK/ERK signaling. The REBUILD Trial gives this hypothesis the only human CNS remyelination biomarker success (VEP latency, p=0.0167) in the tracker, and causal genetic evidence shows oligodendroglial mHTT alone drives HD neuroinflammation -- but every efficacy result comes from generic demyelination models or multiple sclerosis, never an HD genetic model, and whether HD white matter retains a rescuable OPC pool is unknown.",
+    "limitations": [
+      "No HD-specific efficacy data exists for any candidate drug -- every positive result comes from generic demyelination models (lysolecithin, cuprizone) or multiple sclerosis, never an HD genetic mouse model or HD patient-derived OPCs.",
+      "OPC pool status in HD is unknown -- whether HD white matter retains arrested-but-viable OPCs clemastine could rescue, or has progressed to OPC depletion, is unresolved.",
+      "Potential mechanistic conflict with h042 (cholinesterase inhibitors), which raises acetylcholine and would activate the same CHRM1 receptor h121 blocks.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-28",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_060_clemastine_opc_remyelination_report.md",
+    "results": "data/experiment_060_clemastine_opc_remyelination_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_060_clemastine_opc_remyelination_report.md": "0e08e0d9bb069c06fecb199f870793ddd4fd784a33e5cc7ce69f33cf0e8567aa",
+      "data/experiment_060_clemastine_opc_remyelination_results.json": "f4adf627850a4f3f3aee3d0814bf25bcbe4c8ac9bf4adc6a78d0602a1515a722"
+    }
+  },
+  {
+    "id": "EXP-061",
+    "number": 61,
+    "status": "published",
+    "title": "PIKfyve Inhibitors for mHTT Endolysosomal Clearance in Huntington's Disease (h122)",
+    "question": "Does inhibiting PIKfyve kinase restore endolysosomal mHTT clearance in HD striatal MSNs -- via lysosomal exocytosis of aggregate cargo and TFEB-driven CLEAR-network lysosomal biogenesis -- through a route mechanistically distinct enough from mTORC1-dependent autophagy induction (already represented by rapamycin, h004) to justify pursuing it as an independent proteostasis strategy?",
+    "method": "Scored h122 from its existing tracker rationale (PMIDs 33510471, 35853396, 36804394) plus one added supporting paper (Sardiello 2009) against three named comparator proteostasis hypotheses (h004, h099, h150), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle). The script previously imported a nonexistent `call_llm` function and had never produced output.",
+    "summary": "PIKfyve inhibition offers two independent, non-redundant mHTT clearance routes -- lysosomal exocytosis of aggregate cargo and TFEB-driven CLEAR-network lysosomal biogenesis -- through an mTORC1-independent mechanism distinct from rapamycin (h004). Apilimod is the most clinically advanced candidate (Phase 2, non-HD indications) and YM201636 is the only compound tested in an HD-specific cell model, but every result is cell-model only, with no animal HD data, and PIKfyve inhibition's best-known liability (vacuolar toxicity/phospholipidosis) shares a mechanism with its proposed therapeutic benefit.",
+    "limitations": [
+      "No animal HD model has tested any PIKfyve inhibitor -- all evidence is cell-model only.",
+      "PIKfyve inhibition's known class-wide toxicity liability (vacuolization, phospholipidosis) acts through the same endolysosomal pathway this hypothesis proposes to therapeutically exploit.",
+      "CNS penetration is unverified for the two clinical-stage candidates (apilimod, ESK981), both developed for peripheral or systemic, non-CNS indications.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-01",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_061_pikfyve_endolysosomal_report.md",
+    "results": "data/experiment_061_pikfyve_endolysosomal_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_061_pikfyve_endolysosomal_report.md": "23f3e24afe9b4b3d8538c42e4a7baf20fa7cf617b4009e4055a6e77bc704cdd2",
+      "data/experiment_061_pikfyve_endolysosomal_results.json": "61af56803016776d6be1ce93765e085b8fc83ff08cf88cab446cf4ab6a61fd41"
+    }
+  },
+  {
+    "id": "EXP-063",
+    "number": 63,
+    "status": "published",
+    "title": "SARM1 NAD+ Hydrolase Inhibitors for HD Corticostriatal Axon Protection (h124)",
+    "question": "Does blocking SARM1's NAD+-destruction step -- the terminal execution point of Wallerian axon degeneration -- justify its tracked score as a corticostriatal axon-protection strategy for HD, given that every supporting efficacy result comes from acute injury models (axotomy, chemotherapy neuropathy) rather than HD's slow chronic degeneration?",
+    "method": "Scored h124 from its existing tracker rationale against four named comparator hypotheses spanning the mitochondrial/axonal bioenergetics cluster (h021, h015, h044, h108), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle). The script previously imported a nonexistent `call_llm` function and had never produced output.",
+    "summary": "SARM1 is the well-characterized terminal executioner of Wallerian axon degeneration, and a CNS-penetrant selective inhibitor (DSRM-3716, IC50 ~30 nM) already exists with confirmed rodent brain exposure. TRACK-HD imaging confirms corticostriatal white-matter loss is an early, presymptomatic HD feature, giving this target a plausible early treatment window -- but every efficacy result comes from acute injury models (axotomy, chemotherapy-induced neuropathy) or other neurodegenerative diseases, never HD's slow chronic degeneration, and whether SARM1 activation even occurs at HD's disease tempo is unresolved.",
+    "limitations": [
+      "No HD-specific efficacy data exists for any candidate -- every result comes from acute axon-injury models or other neurodegenerative diseases (ALS, tauopathy), never an HD genetic mouse model.",
+      "Whether HD's chronic, slow-progressing axonal stress ever crosses the threshold needed to activate SARM1, as opposed to the acute stress of axotomy or chemotherapy neuropathy this evidence base is built on, is unresolved.",
+      "No candidate has reported Phase 1 human data; human CNS penetration is extrapolated from rodent studies only.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-29",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_063_sarm1_nad_hydrolase_report.md",
+    "results": "data/experiment_063_sarm1_nad_hydrolase_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_063_sarm1_nad_hydrolase_report.md": "ce1f8c1dc52a98667f0bce74b7314edc932231bc24f5aad44293867adaea311c",
+      "data/experiment_063_sarm1_nad_hydrolase_results.json": "6f7e6da76c0dddffa600f85b339410efe4dfe0a693ab3aeee395bcb2b48837b0"
+    }
+  },
+  {
+    "id": "EXP-064",
+    "number": 64,
+    "status": "published",
+    "title": "GLT-1/EAAT2 Upregulators for HD Astrocytic Glutamate Clearance Restoration (h125)",
+    "question": "Does restoring astrocytic GLT-1 glutamate clearance -- correcting the excitotoxic trigger upstream of the NMDAR execution cascade -- justify h125's tracked score, given that its lead compound (ceftriaxone) already failed its only human efficacy trial despite confirmed target engagement, in a different neurodegenerative disease?",
+    "method": "Scored h125 from its existing tracker rationale against four named comparator hypotheses in the neuroinflammation/excitotoxicity cluster (h002, h016, h095, h120), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle). The script previously imported a nonexistent `call_llm` function and had never produced output.",
+    "summary": "GLT-1 loss (40-60%) is confirmed in two independent HD mouse models and in human HD caudate post-mortem tissue, and ceftriaxone's key efficacy result was generated directly in the R6/2 HD mouse model -- one of the few tracked targets with both human tissue validation and direct HD in-vivo efficacy. But ceftriaxone's only human trial (ALS Phase 3 ALTERNATIVE) failed its primary endpoint despite confirmed GLT-1 target engagement, real counter-evidence that upregulating this target may not be sufficient for clinical benefit, and it requires IV dosing impractical for chronic HD maintenance therapy.",
+    "limitations": [
+      "The lead compound (ceftriaxone) already has a negative human efficacy trial in ALS despite confirmed target engagement -- real counter-evidence, not a hypothetical risk.",
+      "No HD-specific human data exists for any candidate; ceftriaxone has never been trialed in HD patients.",
+      "Causality direction is unresolved -- GLT-1 downregulation could be a secondary consequence of broader astrocytic mHTT dysfunction rather than an independently correctable primary lesion.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-29",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_064_glt1_eaat2_upregulators_report.md",
+    "results": "data/experiment_064_glt1_eaat2_upregulators_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_064_glt1_eaat2_upregulators_report.md": "f57c3659df2a828d417225fe7a74a53db665d121bd6fc794a3a26f6087a95fa2",
+      "data/experiment_064_glt1_eaat2_upregulators_results.json": "985a734b25ea38e45123874ddd232ac13ba74d9229a1c10255c0c83f06cb0bad"
+    }
+  },
+  {
+    "id": "EXP-065",
+    "number": 65,
+    "status": "published",
+    "title": "MEK1/MEK2 Inhibitors for ERK Hyperactivation in HD Medium Spiny Neurons (h126)",
+    "question": "Does normalizing ERK1/2 hyperphosphorylation with an already-approved MEK1/2 inhibitor justify h126's tracked score, given that every compound in the class was developed and dosed for cancer, not a decades-long neurodegenerative condition?",
+    "method": "Scored h126 from its existing tracker rationale against six named comparator kinase/chromatin hypotheses (h092, h094, h095, h100, h118, h123), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle). The script previously imported a nonexistent `call_llm` function and had never produced output.",
+    "summary": "ERK1/2 hyperphosphorylation in HD MSNs is independently replicated across three model systems -- R6/2 mice, an HD Drosophila model, and HD patient iPSC-derived neurons -- and trametinib directly rescued dendritic spine density and rotarod performance in R6/2 mice, a stronger cross-validation pattern than most tracked hypotheses. All four candidate drugs are already FDA-approved, but only at cancer doses that cause dose-limiting retinopathy and skin toxicity; no chronic, HD-tolerable human dose has ever been tested.",
+    "limitations": [
+      "No chronic, HD-relevant human dosing data exists for any candidate -- all human safety records come from short-course cancer regimens at doses causing retinopathy and skin toxicity.",
+      "ERK signaling is not purely pathological -- it also supports pro-survival CREB phosphorylation and adult neurogenesis, so complete MEK blockade risks removing a partially protective signal alongside the pathological hyperactivation.",
+      "The Drosophila and iPSC evidence, while cross-validating, are not in-vivo mammalian confirmation on their own.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-29",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_065_mek_erk_msn_report.md",
+    "results": "data/experiment_065_mek_erk_msn_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_065_mek_erk_msn_report.md": "9a410a593a17348114a381762f7c431d9fb2322a378c9c3521d22d16b23f21b0",
+      "data/experiment_065_mek_erk_msn_results.json": "4a6094b5efc79cb42ebf70080b14313d2c63289035af909e5f52d7222f7fb8be"
+    }
+  },
+  {
+    "id": "EXP-066",
+    "number": 66,
+    "status": "published",
+    "title": "GSK3beta / Wnt-beta-catenin Pathway Rescue in HD Medium Spiny Neurons (h127)",
+    "question": "Given mHTT's disruption of the Akt-to-GSK3beta axis and the resulting tau hyperphosphorylation, beta-catenin degradation, and loss of protective HTT-S421 phosphorylation, does GSK3beta inhibition justify h127's tracked score when its most clinically advanced candidate (lithium) already has a completed HD Phase 2 trial that missed its primary endpoint?",
+    "method": "Scored h127 using rule-based deterministic scoring (no live PubMed access or LLM run this cycle), setting composite score components to match the values Experiment #141 (kinase-signaling triad) had already assigned h127 as a comparator, so the hypothesis carries one consistent score across every report referencing it. The script previously imported a nonexistent `call_llm` function and, even after that was fixed, remained unreachable from this sandbox's network policy; this is its first completed run.",
+    "summary": "mHTT sequesters Akt and activates PTEN, driving persistent GSK3beta hyperactivity that causes tau hyperphosphorylation (confirmed in human HD post-mortem striatum), beta-catenin degradation, and loss of neuroprotective HTT-S421 phosphorylation. Lithium is FDA-approved with an HD-specific Phase 2 safety record (TALI-HD), but that same trial's primary UHDRS endpoint missed significance -- lithium's HD safety is established, its disease-modifying efficacy is not -- and more selective compounds like Tideglusib have no HD-specific human data at all.",
+    "limitations": [
+      "TALI-HD, the single most important data point for this hypothesis, is a negative efficacy result on its primary endpoint -- lithium's safety in HD is established, its disease-modifying benefit is not.",
+      "The strongest animal rescue data (Lim 2014, YAC128 mice) used lithium in combination with valproate, so GSK3beta inhibition's independent contribution is not isolated.",
+      "No paper in this set reports a completed human HD trial of a selective, non-lithium GSK3beta inhibitor -- Tideglusib's only human CNS safety data is from a different neurodegenerative disease.",
+      "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-19",
+    "model": "rule-based scoring (no LLM; deterministic scoring from existing tracker evidence)",
+    "report": "data/experiment_066_gsk3b_wnt_msn_report.md",
+    "results": "data/experiment_066_gsk3b_wnt_msn_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_066_gsk3b_wnt_msn_report.md": "05d99ec99942e65e2cecb6058089d118a9256faf5dc17bf3fe51c4e9c9dd4441",
+      "data/experiment_066_gsk3b_wnt_msn_results.json": "18d2c47c9dee483e77d9d44364910cdab6e765a5117d623d0af924a326eb0c77"
+    }
   }
 ]
