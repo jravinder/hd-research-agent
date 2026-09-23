@@ -10181,3 +10181,39 @@ Runs #251/#258-#268 traced and kept closing the registry gap that hard-fails Ver
 - `publications.validate_publications('.')`: 79 errors (was 85 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #270 — 2026-09-23
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`c2d75c8`, Run #269's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` found `origin/main` was **not** an ancestor this run (unlike Runs #259-#269) — main had genuinely advanced 5 commits, including PR #302 (fixing the Daily Data Refresh workflow's Vercel BLOCKED status by committing as a Vercel team member instead of `bot@hdresearchhub.dev`) and a fresh daily data refresh. `data/data.json`'s `last_updated` (`2026-09-12T12:03:03`, ~11 days old) was over 6h old, so `data_fetcher.py` was run: PubMed, ClinicalTrials.gov, HDBuzz, and Open Targets all returned 403 Forbidden at the outbound proxy (unchanged since Run #104); the resulting no-op timestamp-only diff was discarded via `git checkout --` before merging in main's own (genuinely updated) copy.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Also independently re-confirmed this run's own root-cause read on the Vercel build failure Runs #251/#254 flagged: `scripts/prepare_vercel_static.py`'s `_validate_workspace()` calls `publications.build_workspace()`, which raises whenever `validate_publications()` returns any "unregistered experiment report" error — confirmed this actually fails the build (real exit code 1, not just stderr warnings as an earlier `| tail` pipe in this run's own diagnosis briefly masked) and that `data/research_workspace.json` cannot be regenerated at all until every report is registered (it's all-or-nothing, not incremental) — so the deploy stays red until the last of the 133 reports is registered, exactly as Runs #251-#269 already documented.
+
+Registered the next 6 unregistered reports in ascending order: EXP-060 (h121, clemastine/CHRM1 antagonism for OPC remyelination), EXP-061 (h122, PIKfyve inhibitors for endolysosomal mHTT clearance), EXP-063 (h124, SARM1 NAD+ hydrolase inhibitors for corticostriatal axon protection — h123/EXP-062's number was already used by Run #269's dinaciclib entry, and no `experiment_062_*` report file exists on disk), EXP-064 (h125, GLT-1/EAAT2 upregulators for astrocytic glutamate clearance), EXP-065 (h126, MEK1/MEK2 inhibitors for ERK hyperactivation), EXP-066 (h127, GSK3beta/Wnt-beta-catenin pathway rescue). All six already existed on disk with matching `_results.json` files — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text from that specific report's own content. Caught and fixed a self-introduced `id`/`number` mismatch (initially numbered the four new IDs sequentially as EXP-062 through EXP-065 instead of matching each report's own experiment number) before committing.
+
+- Computed sha256 for all 12 new reviewed-source files and added all 6 entries to `data/experiments.json`, matching the existing key ordering and `ensure_ascii=True` convention.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 73 (all "unregistered experiment report"), down from 79 before this run.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy`.
+- Merged `origin/main` (not a rebase — a literal `git rebase origin/main` reproduced the same spurious-conflict fork-point issue Run #254 documented, replaying commits from position 4 of 238 rather than fast-forwarding the 5 genuinely new commits; aborted and used `git merge origin/main` instead, which cleanly auto-merged everything except `index.html`, resolved by regenerating via `build_site.py --no-deploy` after taking `--ours` as the merge base). `AGENT_STATUS.md` (brought in from main) explicitly notes "PR #192 still needs a rebase or close" — this run's merge is a response to that note, though the underlying multi-hundred-commit/403-file architecture question Run #251 raised remains for a maintainer.
+- Ran `python3 scripts/check_site_links.py --local .` — passed (post-merge).
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures (post-merge).
+- Ran `tests/test_publications.py`: 19/19 pass (post-merge).
+- Re-confirmed the remote branch ref hadn't moved since this run started immediately before pushing — no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**73 experiment reports remain unregistered** (`data/experiments.json` now covers 60 of 133). At the current pace (~6/run), fully closing this will take roughly 12 more runs. Until the registry is complete, `vercel.json`'s buildCommand will keep failing and Vercel deploys from this branch's lineage will keep failing — independently re-confirmed this run (real exit code 1, and `research_workspace.json` regeneration is all-or-nothing, not incremental). PR #302 (merged to main this run) fixed a *separate* Vercel BLOCKED issue specific to the Daily Data Refresh workflow's commit author — unrelated to, and does not resolve, this registry gap. This 2-month-plus-old, 240+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue), now echoed by `AGENT_STATUS.md` on main ("PR #192 still needs a rebase or close") — worth a maintainer's look. The h110/h046 near-duplicate GLP-1R agonist hypothesis flagged in Run #268 also remains open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104).
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 60 registered entries (was 54 before this run)
+- `publications.validate_publications('.')`: 73 errors (was 79 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
