@@ -10250,3 +10250,37 @@ Registered the next 6 unregistered reports in ascending order: EXP-067 (h128, cl
 - `publications.validate_publications('.')`: 67 errors (was 73 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #272 — 2026-09-23
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`f2d1abb`, Run #271's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` found `origin/main` (`9226374`, PR #307 daily refresh merged, plus PR #302 already on this branch) was **not** an ancestor this run — main had advanced since Run #271's `0ea5b86`. A literal `git rebase origin/main` reproduced the same spurious fork-point conflict Runs #254/#270 documented (a `src/build_site.py` conflict at commit 4 of 241), so it was aborted and `git merge origin/main` used instead — clean except for the auto-generated `index.html` (`--ours` taken as the merge base, then regenerated for real via `build_site.py --no-deploy`). `data/data.json`'s top-level `last_updated` still reads `2026-09-12T12:03:03`, but `source_status` shows `papers`/`trials`/`hdbuzz` refreshed `2026-09-23T13:15:43` by the GitHub Actions daily job; only `targets` (Open Targets) errors, already covered by open PR #305. Given per-source data is current and a separate PR already targets the one broken source, `data_fetcher.py` was not re-run this cycle.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Registered the next 6 unregistered reports in ascending order: EXP-073 (h134, Secukinumab/Ixekizumab/Bimekizumab/Izokibep — anti-IL-17A biologics for GSK3B-TFE3 lysosomal rescue), EXP-074 (h135, Takinib/5Z-7-Oxozeaenol/HS-276/AZ Compound 11 — TAK1/MAP3K7 upstream kinase inhibition), EXP-075 (h136, MK-8719/Thiamet-G/AS-98/OGA-IN-7 — OGA inhibition for mHTT N17 O-GlcNAcylation), EXP-102 (h152, TRULI/BI-4800/dasatinib — LATS1/2 Hippo pathway inhibition), EXP-103 (h158, CX-4945/DMAT/GO289/TBBt — CK2 inhibition of mHTT N17 phosphorylation), EXP-104 (h162, CRISPR ABE8e base editing — allele-selective mHTT lowering). All six already existed on disk with matching `_results.json` files — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's own mechanism, evidence, and honest caveats.
+
+- **Fixed a real, silent validator-breaking defect in EXP-104's report**: its header packed Run ID/Date/Hypothesis onto one line (`**Run ID:** #118  |  **Date:** 2026-08-04  |  **Hypothesis:** h162`), which broke `publications._report_date()`'s regex (it captures everything to end-of-line after `**Date:**`, so it grabbed `2026-08-04  |  **Hypothesis:** h162` and failed every date-format parse, returning `None`). Since `validate_publications()` checks `_report_date(report) == published_date` only when `status == "published"`, registering EXP-104 as published with the correct date would have failed that check. Reformatted the header to one field per line (no content change) rather than mis-registering it as `draft` to dodge the check.
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention and `id`/`number`/`status`/`title`/`question`/`method`/`summary`/`limitations`/`run_state`/`published_date`/`model`/`report`/`results`/`page`/`reviewed_sources` key ordering.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 61 (all "unregistered experiment report"), down from 67 before this run.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — diff also picks up origin/main's latest daily data refresh (25 recruiting trials vs. 20, updated enrollment count, refreshed live-activity feed) merged in this run, plus the expected timestamp bump; the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list, so no card changes were made or expected.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 tests/test_publications.py` directly: 19/19 pass.
+- Re-confirmed `origin/main` was still an ancestor of this branch's tip immediately before pushing, and that the remote branch ref hadn't moved since this run started — no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**61 experiment reports remain unregistered** (`data/experiments.json` now covers 72 of 133). At the current pace (~6/run), fully closing this will take roughly 10-11 more runs. Until the registry is complete, `vercel.json`'s buildCommand will keep failing and Vercel deploys from this branch's lineage will keep failing. This 2-month-plus-old, 248+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue) — worth a maintainer's look. PR #305 (Open Targets pagination fix) and PR #306 (hypotheses.html disclaimer wording) are both open and out of this run's one-improvement scope. The h110/h046 near-duplicate GLP-1R agonist hypothesis flagged in Run #268 also remains open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104) — the GitHub Actions daily job itself has working network access, so `source_status` remains a better freshness signal than this sandbox's own fetch attempts or the file's top-level `last_updated` field.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 72 registered entries (was 66 before this run)
+- `publications.validate_publications('.')`: 61 errors (was 67 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
