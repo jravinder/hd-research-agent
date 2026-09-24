@@ -2092,5 +2092,155 @@
       "data/experiment_116_imidazoline_receptor_repurposing_report.md": "92220fe765ffdd175ee7e26ff6c78bb895eb75970f7d3b18ad5a59b8fb2ad139",
       "data/experiment_116_imidazoline_receptor_repurposing_results.json": "3684e5656913af95480a7cf4e08762903313fe7e72527cf674f0377c1d45e51a"
     }
+  },
+  {
+    "id": "EXP-117",
+    "number": 117,
+    "status": "published",
+    "title": "HX127 Calcineurin Inhibition for BDNF Axonal Transport in HD (h182)",
+    "question": "Does direct calcineurin (PP2B) inhibition with HuntX Pharma's HX127 -- blocking huntingtin Ser421 dephosphorylation to preserve BDNF axonal transport -- offer a genuinely new lever on the pS421-HTT phospho-switch compared to the already-tracked kinase-side activator trofinetide (h172) and the opposite-direction calcineurin activator TRPML1 axis (h150)?",
+    "method": "Scored calcineurin inhibition against two already-tracked comparators engaging the same enzyme or phosphosite from different angles -- trofinetide/IGF-1R-Akt-SGK kinase activation (h172) and TRPML1-calcineurin-TFEB autophagy induction (h150) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on Pineda et al. 2009 (Molecular Brain) FK506 tool-compound data in HD rodent and Hdh(Q111/Q111) knock-in models, plus HuntX Pharma's disclosed Phase 1 plans.",
+    "summary": "Calcineurin inhibition (h182) scored highest (53.3/100), narrowly ahead of trofinetide (52.8) and clearly ahead of the TRPML1 comparator (46.0), winning mainly on novelty as the first tracked hypothesis acting directly on the phosphatase side of the S421 phospho-switch. Trofinetide still outscored it on both evidence and feasibility, since it is already FDA-approved with human safety data, while h182's mechanistic evidence rests on FK506 as a tool compound rather than HX127 itself, which has no published structure, binding, or efficacy data.",
+    "limitations": [
+      "No published HX127-specific efficacy, PK, or structural data exists -- the mechanistic evidence is from FK506 as a pharmacological tool compound, not the clinical candidate.",
+      "Calcineurin's broad physiological roles outside the CNS (T-cell immune activation, cardiac signaling) mean brain-selectivity of a purpose-built inhibitor is unverified.",
+      "HuntX Pharma's seed funding (EUR 1.7M) is modest relative to typical CNS drug development costs, adding execution and financing risk ahead of the planned Phase 1.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-11",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_117_hx127_calcineurin_bdnf_transport_report.md",
+    "results": "data/experiment_117_hx127_calcineurin_bdnf_transport_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_117_hx127_calcineurin_bdnf_transport_report.md": "60f56f859fbc35a3c728de640223f9b3fc79280f88c9f7cee8df1bb5cd87eb7c",
+      "data/experiment_117_hx127_calcineurin_bdnf_transport_results.json": "6c5b0ba3785af312345d3e7c0dda88e3ce4c4317dea5cc635fad06b80418131f"
+    }
+  },
+  {
+    "id": "EXP-118",
+    "number": 118,
+    "status": "published",
+    "title": "LY03015 Dual VMAT2 + Sigma-1 Receptor Agonism for HD Chorea and Neuroprotection (h175)",
+    "question": "Does combining VMAT2 inhibition (the validated tetrabenazine-class chorea mechanism) with Sigma-1 receptor agonism (pridopidine's neuroprotective mechanism) in a single oral molecule, LY03015, offer additive benefit over the already-tracked single-target comparators valbenazine (h029, VMAT2 only) and pridopidine (h035, Sigma-1 only)?",
+    "method": "Scored the dual-mechanism candidate against its two single-target already-tracked comparators using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on LY03015's disclosed Phase 2 tardive dyskinesia topline results (China) and its US PK-bridging trial status naming HD chorea as a target indication.",
+    "summary": "LY03015 (h175) scored highest (58.5/100) by combining the strengths of both single-target comparators -- valbenazine (54.5, chorea only) and pridopidine (47.5, neuroprotection only, and a Phase 3 that missed its primary motor endpoint). All disclosed clinical data for LY03015 comes from a tardive dyskinesia trial, not HD, and no public data yet shows the dual mechanism is additive rather than merely combined.",
+    "limitations": [
+      "All disclosed clinical data for LY03015 is from a tardive dyskinesia trial in China, not from HD patients; the HD-specific US program is only at the PK-bridging stage.",
+      "No public data demonstrates additive (rather than simply combined) benefit from pairing VMAT2 inhibition with Sigma-1 agonism in one molecule versus two separate drugs.",
+      "Dual-mechanism molecules carry compounded off-target and dose-titration risk; VMAT2 inhibition alone already carries a depression/suicidality warning in this drug class.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-11",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_118_ly03015_dual_vmat2_sigma1_report.md",
+    "results": "data/experiment_118_ly03015_dual_vmat2_sigma1_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_118_ly03015_dual_vmat2_sigma1_report.md": "ca2d6bc89a6ac592afb50f4913a0a0717fab40abbccfd7ac66406cbdfc78a4a1",
+      "data/experiment_118_ly03015_dual_vmat2_sigma1_results.json": "37ba6dfda024d4f80a86252971d9f0e58427511bde33d568469502a390a61fcd"
+    }
+  },
+  {
+    "id": "EXP-119",
+    "number": 119,
+    "status": "published",
+    "title": "SOM3355/Bevantolol Triple-Mechanism Monoamine Modulation for HD (h168)",
+    "question": "Does SOM3355/Bevantolol's triple mechanism -- VMAT2 inhibition, VMAT1 inhibition, and beta1-adrenergic antagonism in one repositioned, previously human-tested molecule, already in the registrational Phase 3 trial SOMCT03 -- outscore the already-tracked VMAT2-only comparator valbenazine (h029) and the VMAT2+Sigma-1 comparator LY03015 (h175) on clinical maturity and mechanistic breadth?",
+    "method": "Scored the triple-mechanism candidate against two already-tracked comparators sharing its VMAT2 component using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on SOM Biotech's disclosed SOMCT03 registrational Phase 3 status, EMA Orphan Drug Designation, and cleared FDA End-of-Phase 2 meeting.",
+    "summary": "SOM3355/Bevantolol (h168) scored highest (64.8/100), ahead of LY03015 (58.7) and valbenazine (56.6), primarily on regulatory maturity -- it is the only strategy of the three already in a registrational Phase 3 trial with HD-specific orphan drug designation. The 'AI-discovered repositioning' claim behind pairing these three targets has not been independently verified, and three simultaneous mechanisms complicate attributing any future clinical signal to a single pathway.",
+    "limitations": [
+      "The underlying 'AI-discovered repositioning' claim for bevantolol has not been independently verified in this review against a published methodology or dataset.",
+      "Three simultaneous mechanisms (VMAT2, VMAT1, beta1-adrenergic) compound the difficulty of attributing any observed clinical benefit or adverse event to a single pathway.",
+      "Beta1-adrenergic antagonism introduces cardiovascular monitoring needs (bradycardia, hypotension) not shared by the VMAT-selective-only comparators in this tracker.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-11",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_119_som3355_bevantolol_triple_monoamine_report.md",
+    "results": "data/experiment_119_som3355_bevantolol_triple_monoamine_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_119_som3355_bevantolol_triple_monoamine_report.md": "0c9f2ccb17584fc1203e0a0fd6da30b0239f466cbce0713f78aa6e40b3c10d7e",
+      "data/experiment_119_som3355_bevantolol_triple_monoamine_results.json": "3a5ad6191fa8c5368bd66cc4087072deafb3db0b7f6ba5a3a8b80589be338fef"
+    }
+  },
+  {
+    "id": "EXP-120",
+    "number": 120,
+    "status": "published",
+    "title": "hNSC-01 Neural Stem Cell Replacement Therapy for HD (h071)",
+    "question": "Does hNSC-01 -- fetal-derived neural stem cells now dosing patients in REGEN4HD, the world's first in-human HD neural stem cell trial -- offer a genuinely distinct mechanism (direct medium spiny neuron replacement plus trophic support) compared to the already-tracked iPSC-derived comparator ER2001 (h025) and the pharmacological-only trophic-support comparator BDNF-TrkB activation (h037)?",
+    "method": "Scored intracranial fetal-derived NSC engraftment against two already-tracked comparators addressing overlapping parts of its proposed mechanism using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on REGEN4HD's disclosed Phase 1b/2a design at UCI Health and the June 23, 2026 first-patient-dosed milestone.",
+    "summary": "hNSC-01 (h071) scored highest (58.4/100) primarily on novelty -- the only tracked strategy proposing direct neuron replacement rather than neuroprotection alone, and already dosing patients in a first-in-human trial. ER2001 (h025, 53.2) offers a similar replacement rationale from an iPSC-derived source but shares the same surgical delivery risk. BDNF-TrkB activators (h037, 54.5) remain the most feasible near-term option by avoiding surgery entirely, but cannot replace neurons already lost.",
+    "limitations": [
+      "REGEN4HD is a safety-focused Phase 1b/2a study; efficacy data is 12-24 months away and was not available for this scoring.",
+      "Engraftment efficiency, long-term NSC survival, and susceptibility of transplanted cells to the same mHTT-driven pathology in the host environment are unproven in humans.",
+      "Stereotactic neurosurgery is a materially higher-risk, lower-access delivery route than any oral, IV, or intrathecal comparator in the tracker.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-11",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_120_hnsc01_neural_stem_cell_report.md",
+    "results": "data/experiment_120_hnsc01_neural_stem_cell_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_120_hnsc01_neural_stem_cell_report.md": "e7da4a86d90fde54679ad1c7321607297fc5990f354186bd6d3a92358fe7fd27",
+      "data/experiment_120_hnsc01_neural_stem_cell_results.json": "509803a0005666caa4ccef0e09993b3338ea9adf4236bcd81d377c9a2d68268a"
+    }
+  },
+  {
+    "id": "EXP-121",
+    "number": 121,
+    "status": "published",
+    "title": "Engineered Extracellular Vesicles (EVs) / Exosomes as an HD Delivery Platform (h060)",
+    "question": "Do engineered extracellular vesicles (EVs), now in an active recruiting HD clinical trial, offer a non-invasive, blood-brain-barrier-crossing delivery platform that could solve the CNS delivery bottleneck limiting already-tracked siRNA (ALN-HTT02, h056) to invasive intrathecal dosing, compared to a no-delivery-platform-needed comparator (BDNF-TrkB activation, h037)?",
+    "method": "Scored the EV/exosome delivery platform against two already-tracked comparators -- ALN-HTT02's intrathecal siRNA delivery (h056) and BDNF-TrkB oral small-molecule activation (h037) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the 'Extracellular Vesicles for HD' active recruiting trial listing and general EV BBB-crossing biology.",
+    "summary": "Engineered EVs (h060) scored highest (60.0/100) primarily on solving the CNS delivery bottleneck non-invasively, a platform-level advantage no single-payload comparator can match, while losing significant points on unstandardized cargo loading efficiency and unresolved brain-region targeting specificity. ALN-HTT02 (h056, 54.0) offers a more defined, dosable siRNA payload but remains bound to invasive intrathecal delivery. BDNF-TrkB activators (h037, 53.5) avoid any delivery-platform dependency but cannot carry a genetic mHTT-lowering payload at all.",
+    "limitations": [
+      "Cargo loading efficiency for engineered EVs is low and poorly standardized across the field, unlike defined-stoichiometry ASO/siRNA dosing.",
+      "Brain-region targeting specificity is an open problem -- most EVs distribute broadly rather than concentrating in the striatum.",
+      "The recruiting trial's actual cargo and primary endpoint are not fully disclosed in public trial data, so it may prove to be a diagnostic/biomarker study rather than a therapeutic one.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-12",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_121_engineered_ev_exosome_delivery_report.md",
+    "results": "data/experiment_121_engineered_ev_exosome_delivery_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_121_engineered_ev_exosome_delivery_report.md": "a27d911260f179d76392201698c43538f532d3d48e8833545f7e8b3bce19da6b",
+      "data/experiment_121_engineered_ev_exosome_delivery_results.json": "840dea5f37295fb3f3b437d59fe7261db9d8f05ee43bfc20c8ccefca4d50bda3"
+    }
+  },
+  {
+    "id": "EXP-122",
+    "number": 122,
+    "status": "published",
+    "title": "LTS-201 (AAV.DB3.miMSH3): AAV-Delivered MSH3 Knockdown Gene Therapy (h167)",
+    "question": "Does LTS-201, an AAV-delivered amiRNA knocking down MSH3 (the strongest human genetically validated HD onset modifier), offer a competitive path toward the clinic compared to the already-tracked permanent-edit comparator (somatic CRISPR of MSH3, h013) and the less-invasive oligonucleotide/small-molecule comparator (MSH3 ASO, h112), given its Q3 2026 IND filing target and $97M Series A?",
+    "method": "Scored LTS-201's AAV-delivered amiRNA knockdown against two already-tracked comparators targeting the identical MSH3 gene through different modalities using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on Latus Bio's ASGCT 2026 preclinical data presentation (NHP and Q140 mouse results) and disclosed Series A/IND timeline.",
+    "summary": "LTS-201 (h167) scored highest (54.5/100), narrowly ahead of somatic CRISPR editing of MSH3 (h013, 52.5) and MSH3 ASO/small-molecule disruptors (h112, 47.0), by combining cross-species preclinical validation with the nearest disclosed IND timeline of the three MSH3 modalities -- but it loses points for requiring the most invasive delivery route (deep-brain injection) and using a capsid with no prior human safety record. CRISPR editing offers the highest theoretical efficacy ceiling but has no disclosed clinical timeline; MSH3 ASO is the least invasive but earliest-stage program.",
+    "limitations": [
+      "No MSH3-directed modality in this tracker (LTS-201, CRISPR, or ASO/small-molecule) has completed an HD-specific clinical trial.",
+      "LTS-201's preclinical MSH3 knockdown (27-39% mRNA reduction) may fall short of the near-complete knockdown a 2024 Nature siRNA study suggested is needed to fully stop CAG expansion.",
+      "The proprietary AAV-DB3 capsid has no prior human safety data, and somatic CAG expansion is a decades-long process requiring long-term follow-up to show benefit.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-12",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_122_lts201_aav_mimsh3_gene_therapy_report.md",
+    "results": "data/experiment_122_lts201_aav_mimsh3_gene_therapy_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_122_lts201_aav_mimsh3_gene_therapy_report.md": "89105cad75faa37f04dc6ff658351dcc86f81ae2937b94547a9a752c30b11533",
+      "data/experiment_122_lts201_aav_mimsh3_gene_therapy_results.json": "73aa00936580bf87b034db70cbc5ab51c0e63cc91cd17a91f1e3425266508565"
+    }
   }
 ]
