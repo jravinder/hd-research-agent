@@ -1942,5 +1942,155 @@
       "data/experiment_110_c9orf72_stat1_isg15_report.md": "88c96aa65de2d20ec5957e5048a2d1ae7cc7d2a63fba73323bec68dbbcd46d47",
       "data/experiment_110_c9orf72_stat1_isg15_results.json": "c2385b4141ebb894dcae413f2468f1cea03c8b2b65e385e9bcfaefae080ae3a8"
     }
+  },
+  {
+    "id": "EXP-111",
+    "number": 111,
+    "status": "published",
+    "title": "HRN001 (Harness Therapeutics): ASO-Driven FAN1 Upregulation in HD (h177)",
+    "question": "Can Harness Therapeutics' MISBA-platform antisense oligonucleotide HRN001 slow somatic CAG repeat expansion in HD by driving controlled upregulation of FAN1, a genome-wide-significant GeM-HD GWAS modifier of age of onset, and how does that approach compare to a hypothetical small-molecule FAN1 stabilizer or a combination with MSH3-targeting agents?",
+    "method": "Scored HRN001 against a conceptual small-molecule FAN1 stabilizer (h062 framing) and a combination strategy pairing HRN001 with an MSH3 ASO/disruptor (h112), using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew only on Harness Therapeutics' public nomination announcement (February 2026), since no preclinical efficacy data has been disclosed.",
+    "summary": "HRN001 scored highest (53.8/100) among the three strategies, primarily because it is a real, named, platform-based clinical-stage candidate with a genetically validated target (FAN1), not because HD-specific efficacy data exists yet. The combination strategy (37.2/100) is mechanistically well-motivated -- FAN1 and MSH3 act on opposing sides of the same CAG-hairpin resolution pathway -- but has no trial precedent. The small-molecule alternative (34.2/100) remains fully hypothetical with no program behind it.",
+    "limitations": [
+      "Rests entirely on a February 2026 corporate nomination announcement, not on any published preclinical or clinical dataset.",
+      "No public disclosure of route of administration, dosing, or the magnitude of FAN1 upregulation / downstream CAG-expansion effect.",
+      "Upregulating a DNA-repair-adjacent nuclease systemically carries a theoretical off-target genome-stability risk not yet characterized for HRN001.",
+      "No claim is made that HRN001 will succeed in clinical trials; first-in-human studies are not targeted until 2027."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-09",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_111_hrn001_fan1_upregulation_report.md",
+    "results": "data/experiment_111_hrn001_fan1_upregulation_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_111_hrn001_fan1_upregulation_report.md": "9abf02bec75c82bc64eaf38ae64cf56381e31315b83964491b4cd58cc7a617ef",
+      "data/experiment_111_hrn001_fan1_upregulation_results.json": "3d51833ade3f00e405b8fd1237e1f3fa5ac14eb0028faf6a97b27240a5531555"
+    }
+  },
+  {
+    "id": "EXP-112",
+    "number": 112,
+    "status": "published",
+    "title": "Pan-HTT CRISPR Nuclease: Non-Allele-Selective Genome Editing in HD (h178)",
+    "question": "Does a published pan-allelic AAV-delivered CRISPR nuclease targeting HTT exon 1 (Tan et al., Molecular Therapy 2026) provide a viable genotype-agnostic alternative to allele-selective CRISPR and base-editing approaches already tracked, despite permanently disrupting the wild-type HTT allele alongside the mutant one?",
+    "method": "Scored the pan-HTT nuclease against two already-tracked comparators -- DSB-free ABE base editing (h162) and AAV-delivered allele-selective SNP-guided knockout (h086) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the published in vivo efficacy and behavioral data from the Tan et al. paper.",
+    "summary": "The pan-HTT nuclease scored highest (51.8/100), the only one of the three strategies with published in vivo behavioral and histological rescue data in two independent HD mouse models (R6/2, YAC128), reducing mutant HTT mRNA/protein by 55-80%. Its genotype-agnostic reach is a genuine practical advantage over SNP-dependent comparators, but it also carries the highest theoretical safety liability: it permanently disrupts wild-type HTT too, with no off-target genome-editing profile yet published.",
+    "limitations": [
+      "Non-allele-selective -- permanently disrupts wild-type HTT; long-term consequences of partial wild-type HTT loss in the adult human brain are unknown.",
+      "No off-target genome-editing profiling (e.g. GUIDE-seq/CIRCLE-seq) has been reported; NHEJ-induced indels are irreversible, unlike base editing.",
+      "Academic publication only -- no company, IND timeline, or clinical-development plan disclosed.",
+      "This is mouse-model data; no claim is made about efficacy or safety in human HD patients."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-09",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_112_pan_htt_crispr_nuclease_report.md",
+    "results": "data/experiment_112_pan_htt_crispr_nuclease_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_112_pan_htt_crispr_nuclease_report.md": "fdd7cd5e3b614954dbaa13084bc986378dbe9d0bc46c423d1a724b03de73ee96",
+      "data/experiment_112_pan_htt_crispr_nuclease_results.json": "f239f8ceb4267f64934361e7c19594714829d4f16426cd4446aa7b1c3c21ffde"
+    }
+  },
+  {
+    "id": "EXP-113",
+    "number": 113,
+    "status": "published",
+    "title": "IG-HD01: Non-Viral LNP/RNP CRISPR Delivery for Allele-Selective HD Editing (h179)",
+    "question": "Does Incisive Genetics' IG-HD01 -- a pre-formed CRISPR RNP complex delivered via lipid nanoparticle to achieve allele-selective excision of the CAG-expanded HTT allele -- offer a meaningfully different risk/benefit profile than the already-tracked AAV-delivered allele-selective and pan-allelic CRISPR approaches, given it has no published in vivo efficacy data yet?",
+    "method": "Scored IG-HD01 against two already-tracked comparators -- the pan-allelic AAV-delivered nuclease (h178) and the AAV-delivered allele-selective SNP-guided knockout (h086) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew only on Incisive Genetics' public pipeline page and a 2025 conference presentation, since no peer-reviewed data was located.",
+    "summary": "The pan-HTT nuclease (h178) still led this three-way comparison (48.0/100) on the strength of its published in vivo data. IG-HD01 scored competitively (43.0/100) on feasibility and novelty -- its non-viral LNP/RNP delivery and allele-selective design are genuine engineering advantages, avoiding both wild-type HTT loss and AAV packaging/redosing constraints -- but its evidence base is currently limited to company and conference disclosures rather than a peer-reviewed dataset.",
+    "limitations": [
+      "No published in vivo efficacy, biodistribution, or behavioral data was located -- company pipeline communications and a conference presentation only, not a peer-reviewed dataset.",
+      "LNP/RNP delivery to deep CNS structures like the striatum is far less clinically validated than AAV-based CNS delivery.",
+      "Transient RNP exposure raises an open question of whether single dosing achieves sufficient striatal coverage before the RNP complex degrades.",
+      "This is a preclinical-stage program with a 2027 first-in-human target; no claim is made that it is closer to the clinic than the AAV-delivered comparators."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-09",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_113_ig_hd01_lnp_crispr_report.md",
+    "results": "data/experiment_113_ig_hd01_lnp_crispr_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_113_ig_hd01_lnp_crispr_report.md": "03100a029e8bf0aa14f803d6d09bd8026854a994af7636292be302722662eb6f",
+      "data/experiment_113_ig_hd01_lnp_crispr_results.json": "b05f56b5701554e640b7810f4536c01ab91df676a6f9fb649e3adcf7804fb307"
+    }
+  },
+  {
+    "id": "EXP-114",
+    "number": 114,
+    "status": "published",
+    "title": "SCN4B/Nav\u03b24: Voltage-Gated Sodium Channel Subunit Restoration in HD (h180)",
+    "question": "Given a March 2026 preprint showing bidirectional causal evidence that Scn4b loss phenocopies HD-like deficits while AAV-mediated Scn4b overexpression rescues motor and cognitive phenotypes in an HD mouse model, does gene augmentation of the sodium channel auxiliary subunit SCN4B/Nav\u03b24 offer a genuinely distinct therapeutic angle compared to already-tracked MSN-excitability strategies (KCC2 potentiation, GLT-1/EAAT2 upregulation)?",
+    "method": "Scored AAV9-SCN4B gene augmentation against two already-tracked comparators addressing striatal MSN excitability from different upstream nodes -- KCC2 positive allosteric modulation (h102) and GLT-1/EAAT2 upregulation (h125) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew only on the single March 2026 bioRxiv preprint, which has not yet been peer-reviewed.",
+    "summary": "SCN4B gene augmentation scored highest (53.2/100), driven by rare bidirectional causal evidence (loss-of-function and gain-of-function data pointing the same direction in the same HD mouse model) and a dual mechanism spanning both electrophysiology (action-potential kinetics) and dendritic spine structure. Its lower feasibility score reflects the lack of any existing small-molecule route -- unlike the repurposed comparators (KCC2 modulators, ceftriaxone), which can be tested sooner but address narrower slices of the excitability/structural phenotype.",
+    "limitations": [
+      "Rests on a single 2026 preprint, not yet peer-reviewed; the mechanistic link between mHTT toxicity and SCN4B transcriptional downregulation is not established.",
+      "No existing small-molecule SCN4B activator exists, so this requires a gene or mRNA therapy delivery route.",
+      "Theoretical off-target excitability risk (cardiac/peripheral SCN4B expression) if AAV biodistribution is not tightly striatum-restricted.",
+      "This is mouse-model data; no claim is made about efficacy in human HD patients."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-10",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_114_scn4b_sodium_channel_restoration_report.md",
+    "results": "data/experiment_114_scn4b_sodium_channel_restoration_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_114_scn4b_sodium_channel_restoration_report.md": "54afbbfbf2113de4bd159eabedceea63d86aa317c19de612c544ea9cd6366184",
+      "data/experiment_114_scn4b_sodium_channel_restoration_results.json": "2a78b7255855938d234005c560817447458f3182b1286f953340b189bb4b6ece"
+    }
+  },
+  {
+    "id": "EXP-115",
+    "number": 115,
+    "status": "published",
+    "title": "DTB-acid: Multi-Target KMO/Caspase-6/GSK-3\u03b2 Inhibitor in HD (h181)",
+    "question": "Does DTB-acid -- a natural-product-derived compound identified via a 695,000+-compound in silico screen as binding KMO, Caspase-6, and GSK-3\u03b2 simultaneously -- offer meaningful polypharmacology advantages over the already-tracked single-target KMO (h038) and GSK-3\u03b2 (h127) inhibitors, given it has no wet-lab validation yet?",
+    "method": "Scored DTB-acid against the two already-tracked single-target comparators using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew only on a February 2026 Scientific Reports in silico discovery paper (molecular docking, induced-fit docking, and ADMET profiling), with no in vitro or in vivo data available.",
+    "summary": "Both single-target comparators outscored DTB-acid (KMO inhibition 46.0/100, GSK-3\u03b2 inhibition 45.4/100, vs. DTB-acid 44.0/100), reflecting their more mature HD-specific pharmacology literature and clearer mechanistic attribution. DTB-acid leads on novelty as the first tracked hypothesis to directly target Caspase-6 -- the protease that cleaves full-length mHTT at D586 to generate the toxic N-terminal fragment -- layered on top of two already-precedented targets, but remains purely computational with no wet-lab confirmation.",
+    "limitations": [
+      "Purely in silico finding -- no in vitro binding assay, no cell-based or in vivo HD model data yet reported.",
+      "Multi-target engagement compounds off-target/interaction risk and complicates mechanism attribution relative to single-target comparators.",
+      "No disclosed synthesis route or compound sourcing confirmed for wet-lab follow-up.",
+      "This is a computational discovery only; no claim is made that DTB-acid will show activity in a biological system."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-10",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_115_dtb_acid_multitarget_report.md",
+    "results": "data/experiment_115_dtb_acid_multitarget_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_115_dtb_acid_multitarget_report.md": "292489d4a1e397b060ca448dcb69490f49fbd1b1a5c0e135da3f45eaf92ca83d",
+      "data/experiment_115_dtb_acid_multitarget_results.json": "92a13576ac58b8535329dfaaf9f3dd73d89947bcdfe9dbcf4b01315773e016b5"
+    }
+  },
+  {
+    "id": "EXP-116",
+    "number": 116,
+    "status": "published",
+    "title": "Imidazoline Receptor Agonists (Moxonidine / Rilmenidine) in HD (h176)",
+    "question": "Do the already-approved antihypertensives moxonidine and rilmenidine, acting on an entirely untracked imidazoline I1/I2 receptor family, offer a competitive repurposing candidate for HD's mitochondrial energy-deficit/oxidative-stress axis compared to already-tracked antioxidant strategies (MitoQ/SkQ1, NRF2 activation)?",
+    "method": "Scored imidazoline receptor agonism against two already-tracked comparators on the same oxidative-stress axis -- MitoQ/SkQ1 direct antioxidants (h138) and NRF2/KEAP1 activation (h096) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on a November 2024 preclinical review (PMID 39236858) plus scattered primary rodent studies.",
+    "summary": "Imidazoline receptor agonism scored highest (52.0/100), edging out both comparators primarily on feasibility and novelty -- moxonidine and rilmenidine are already-approved drugs with decades of human safety data, and the I1/I2 receptor family is untouched by any other tracked hypothesis. Both comparators outscored it on evidence, since each has more directly HD-model-specific efficacy data, while this hypothesis rests on a broader preclinical review rather than a dedicated HD efficacy study.",
+    "limitations": [
+      "No HD-specific human trial exists -- evidence is one 2024 preclinical review plus scattered rodent studies, not a coordinated clinical program.",
+      "Neuroprotective dosing in normotensive HD patients risks symptomatic hypotension; the therapeutic window between CNS effect and blood-pressure effect is uncharacterized.",
+      "I1/I2 pharmacology specifically in HD striatal neurons (vs. brainstem/cardiovascular tissue) is thinly characterized.",
+      "This hypothesis is included for its repurposing profile, not because its HD-specific evidence base is stronger than already-tracked mitochondrial-oxidative-stress hypotheses."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-10",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_116_imidazoline_receptor_repurposing_report.md",
+    "results": "data/experiment_116_imidazoline_receptor_repurposing_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_116_imidazoline_receptor_repurposing_report.md": "92220fe765ffdd175ee7e26ff6c78bb895eb75970f7d3b18ad5a59b8fb2ad139",
+      "data/experiment_116_imidazoline_receptor_repurposing_results.json": "3684e5656913af95480a7cf4e08762903313fe7e72527cf674f0377c1d45e51a"
+    }
   }
 ]
