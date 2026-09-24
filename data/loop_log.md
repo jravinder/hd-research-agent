@@ -1,6 +1,50 @@
 
 ---
 
+## 2026-09-24 06:23 UTC — Run #56
+
+**Branch:** claude/vibrant-rubin-p8vg3z (harness-pinned; no open `auto/improve-*` PR existed, so a fresh PR was opened per Step 0)
+**Status:** Fixed 3 more guardrail-check.sh false-positive/gap disclaimers; refreshed data.json; PR pileup flagged again
+
+### PR hygiene (Step 0)
+
+`gh`-equivalent (`mcp__github__list_pull_requests`) shows **19 open PRs**, none on a literal `auto/improve-*` branch with an open PR (the 5 old `auto/improve-*` branches that exist have no open PR against them). Per the task's own rule ("only create a new branch if ZERO auto/improve-* PRs are open"), a new branch was in scope — but this session's harness pins pushes to `claude/vibrant-rubin-p8vg3z` only, matching the pattern every run since ~#251 has hit (see #298, #299, #301, #303, #305, #306).
+
+The backlog itself has not shrunk: #192 (the literal rolling branch, 240+ commits, opened 2026-07-16) is still open and un-triaged. Multiple prior runs (#298, #299, #301, #306) already surfaced this to the maintainer via PR bodies and issue #29 comments; this run adds one more data point and, new this cycle, closed the daily-data-refresh PRs that are now provably stale (superseded by data already on `main`) — see below.
+
+**Closed as superseded** (their diffs pre-date `main`'s current data snapshot, so merging any of them would regress freshness): #285, #289, #290, #291, #293, #294, #295, #296, #300 (all titled "Daily data refresh <date>", each older than the 2026-09-23 refresh already merged into `main` via #307).
+
+**Left open, flagged for the maintainer, not touched:** #192 (needs a squash-merge-or-restart decision), plus all hypothesis/experiment/feature PRs (#259, #262, #268, #270, #271, #276, #288, #292, #297, #298, #299, #301, #303, #305, #306) — these carry real content/design decisions that shouldn't be merged or closed unilaterally by an autonomous run.
+
+### What this run found
+
+Ran `bash scripts/guardrail-check.sh` fresh on `main` (not any stale branch): 16 failures. Cross-checked each against already-open PRs #299 (comprehensive disclaimer/limitations fix, broadens the regex, covers about/journey/dashboard/workspace + 4 experiment report limitations) and #306 (hypotheses.html wording). 13 of the 16 are already claimed by those two open PRs — not duplicated here.
+
+The remaining **3 were genuinely new, not covered by any open PR**: `learn.html`, `experiment-9.html`, `experiment-10.html`. All three already carried real, accurate disclaimer text, just phrased in a way the *current* (narrow, unmerged-fix) regex in `scripts/guardrail-check.sh` didn't match:
+- `learn.html`: "Nothing here is medical advice" → reworded to "This is not medical advice" (matches `not medical advice`)
+- `experiment-9.html`, `experiment-10.html`: both had "Not clinical advice." → reworded to "Not medical advice." (matches `not medical advice`, and is more consistent with the rest of the site's wording anyway)
+
+No meaning changed — same disclaiming intent, just phrasing that a regex-based check can verify. Did **not** touch the regex itself (that's #299's fix) or the 4 experiment-report limitations gaps (also #299) or the hypotheses.html wording (#306's exact scope).
+
+### Why no new drug hypothesis this run
+
+External network access (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned 403 at this sandbox's outbound proxy — confirmed via direct `curl` to the proxy status endpoint (`connect_rejected`, "policy denial or upstream failure" for all 4 hosts). Consistent with every run since #104. Even without fresh papers, adding a hypothesis from the cached corpus was avoided: h084-h088 are already claimed by 5 different open, un-rebased PRs (#298, #301, and the 3 folded into #292's consolidation), and PR #292 already had to hand-resolve one collision in this exact ID range. A 6th competing claim would only deepen that mess.
+
+### What was done
+
+- `src/data_fetcher.py` — ran; all 4 sources 403'd at the proxy, cached data retained, `source_status` honestly updated per source (no false "success")
+- `learn.html`, `experiment-9.html`, `experiment-10.html` — disclaimer wording fixes (see above)
+- `index.html` — regenerated via `build_site.py --no-deploy`
+- `python3 scripts/check_site_links.py --local .` — passed
+- `python3 -m unittest discover -s tests -q` — 187/187 passed (`pytest` isn't installed in this sandbox; unittest runs the same suite)
+- `bash scripts/guardrail-check.sh` — 13 failures remain, all already claimed by open PRs #299/#306
+
+### Notes for the maintainer
+
+19 open PRs (now 10 after this run's cleanup) is still well past "one rolling PR." The highest-leverage next step isn't another autonomous cycle — it's a human pass to merge or close #299 (comprehensive guardrail fix, ready), #306 (small, ready), #305 (Open Targets bug fix, ready), and to decide #192's fate. Every subsequent run keeps re-discovering the same backlog because merging is intentionally left to a human/maintainer decision, not because nothing is ready.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
