@@ -10284,3 +10284,38 @@ Registered the next 6 unregistered reports in ascending order: EXP-073 (h134, Se
 - `publications.validate_publications('.')`: 61 errors (was 67 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run #273 — 2026-09-24
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`4359ff4`, Run #272's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` found `origin/main` (`9226374`, PR #307 daily refresh merged) already an ancestor of this branch's tip — no rebase or merge needed this run (a literal `git rebase origin/main` was tried first and reproduced the same spurious `src/build_site.py` fork-point conflict Runs #254/#270/#271 documented; aborted once `merge-base --is-ancestor` showed a rebase wasn't actually necessary). `data/data.json`'s top-level `last_updated` still reads `2026-09-12T12:03:03` (a known stale/unused field, per Run #271's note), but `source_status` shows `papers`/`trials`/`hdbuzz` refreshed within the last 24h by the GitHub Actions daily job; only `targets` (Open Targets) errors, already covered by open PR #305. `data_fetcher.py` was not re-run this cycle.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Registered the next 6 unregistered reports in ascending order: EXP-105 (h165, NOX1/NOX4 NADPH oxidase inhibition — setanaxib blocking the mHTT-RAC1-GTP-driven ROS source upstream of scavenger/mitochondrial/NRF2/iron-chelation entries already tracked), EXP-106 (h166, BTK inhibitors — tolebrutinib/fenebrutinib/ibrutinib blocking the TLR4/FcyR-BTK-NF-kB microglial integrator upstream of NLRP3/complement/cGAS-STING/TAK1), EXP-107 (h170, LRRK2 kinase inhibitors — BIIB122/DNL201/MLi-2 correcting the Rab8A/Rab10 GTPase axis mHTT disrupts, distinct from mTOR-autophagy and TRPML1/VCP entries), EXP-108 (h172, trofinetide/IGF-1 GPE analog — Akt-mediated huntingtin Ser421 phosphorylation, an FDA-approved Rett-syndrome drug repurposed via a newly validated CSF pS421-HTT biomarker), EXP-109 (h173, AAV-delivered zinc finger transcription factor — CAG-length-selective, non-cleaving mHTT repression applicable regardless of SNP haplotype, unlike WVE-003/h084), EXP-110 (h174, wild-type C9orf72-Stat1-Isg15 proteasomal axis — the earliest-stage hypothesis registered this run, anchored on a single partially-read 2026 paper). All six already existed on disk with matching `_results.json` files — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's own mechanism, evidence, and honest caveats, not templated placeholders or verbatim excerpts.
+
+- **Fixed a real, silent validator-breaking defect in EXP-105's report**: its header packed Run ID/Date/Hypothesis onto one line (`**Run ID:** #119  |  **Date:** 2026-08-05  |  **Hypothesis:** h165`), the same class of defect Run #272 found and fixed in EXP-104 — `publications._report_date()`'s regex captures everything to end-of-line after `**Date:**`, so it grabbed `2026-08-05  |  **Hypothesis:** h165` and failed every date-format parse. Reformatted the header to one field per line (no content change) rather than mis-registering it as `draft` to dodge the check.
+- **Flagged rather than silently fixed a separate defect in EXP-110's report**: its Conclusions section names fludarabine as the top-scoring strategy in prose, while its own scoring table shows nifuroxazide scoring higher (44.6 vs. 42.8). This is an internal inconsistency in the source report's narrative, not a structural/validator-breaking bug like EXP-104/EXP-105's packed headers — noted explicitly in the registered `summary` and `limitations` fields instead of rewriting the report's own text.
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention and `id`/`number`/`status`/`title`/`question`/`method`/`summary`/`limitations`/`run_state`/`published_date`/`model`/`report`/`results`/`page`/`reviewed_sources` key ordering.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 55, down from 61 before this run.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — diff is only the expected live-activity timestamp bump; the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list, so no card changes were expected or made.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 tests/test_publications.py` directly (no pytest installed in this sandbox): 19/19 pass.
+- Re-confirmed `origin/main` was still an ancestor of this branch's tip immediately before pushing, and that the remote branch ref hadn't moved since this run started — no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**55 experiment reports remain unregistered** (`data/experiments.json` now covers 78 of 133). At the current pace (~6/run), fully closing this will take roughly 9-10 more runs. Until the registry is complete, `vercel.json`'s buildCommand will keep raising and Vercel deploys from this branch's lineage will keep failing — unchanged from every run since #251. This 2-month-plus-old, 250+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue), echoed on `main` by `AGENT_STATUS.md` — worth a maintainer's look. PR #305 (Open Targets pagination fix) and PR #306 (hypotheses.html disclaimer wording) are both open and out of this run's one-improvement scope, but worth a maintainer's attention alongside PR #192. The h110/h046 near-duplicate GLP-1R agonist hypothesis flagged in Run #268, and the EXP-110 fludarabine/nifuroxazide narrative-vs-scoring-table inconsistency flagged above, also remain open for a future run. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104) — though the GitHub Actions daily job itself has working network access, so `source_status` remains a better freshness signal than this sandbox's own fetch attempts or the file's top-level `last_updated` field.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 78 registered entries (was 72 before this run)
+- `publications.validate_publications('.')`: 55 errors (was 61 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
