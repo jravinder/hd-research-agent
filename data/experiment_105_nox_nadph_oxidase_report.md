@@ -1,5 +1,7 @@
 # Experiment #105: NOX1/NOX4 NADPH Oxidase Inhibition for HD (h165)
-**Run ID:** #119  |  **Date:** 2026-08-05  |  **Hypothesis:** h165
+**Run ID:** #119
+**Date:** 2026-08-05
+**Hypothesis:** h165
 
 ## Question
 Can NOX1/NOX4 NADPH oxidase inhibition — blocking the upstream ROS source driven by
