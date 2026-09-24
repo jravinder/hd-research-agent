@@ -10319,3 +10319,39 @@ Registered the next 6 unregistered reports in ascending order: EXP-105 (h165, NO
 - `publications.validate_publications('.')`: 55 errors (was 61 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #274 — 2026-09-24
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch (17 other open PRs exist, all on `claude/vibrant-rubin-*` feature branches, none using the `auto/improve-*` naming convention). Checked out the existing head directly (`9db8216`, Run #273's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` then `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`9226374`) was already an ancestor of this branch's tip — no rebase or merge needed. `data/data.json`'s top-level `last_updated` still reads `2026-09-12`, a known stale/unused field (per Run #271/#273's note); `source_status` remains the better freshness signal. `data_fetcher.py` was not re-run this cycle.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Registered the next 6 unregistered reports in ascending order: EXP-111 (h177, HRN001 — Harness Therapeutics' MISBA-platform ASO driving controlled FAN1 upregulation, the genome-wide-significant GeM-HD GWAS modifier of HD age of onset, distinct from h062's purely conceptual small-molecule framing), EXP-112 (h178, a published pan-allelic AAV-delivered CRISPR nuclease with real in vivo behavioral rescue data in two mouse models, trading wild-type HTT preservation for genotype-agnostic reach), EXP-113 (h179, IG-HD01 — Incisive Genetics' non-viral LNP/RNP-delivered allele-selective CRISPR excision, a new delivery-platform angle scored against both h178 and the AAV-delivered allele-selective comparator), EXP-114 (h180, AAV9-SCN4B/Navβ4 gene augmentation — the first tracked hypothesis on a voltage-gated sodium channel auxiliary subunit, backed by rare bidirectional loss/gain-of-function causal evidence from a single non-peer-reviewed 2026 preprint), EXP-115 (h181, DTB-acid — a computationally-discovered natural-product compound binding KMO, Caspase-6, and GSK-3β simultaneously, the first tracked hypothesis to directly target Caspase-6's D586 mHTT-cleavage mechanism), EXP-116 (h176, imidazoline receptor agonism via already-approved antihypertensives moxonidine/rilmenidine, an entirely untracked receptor family acting upstream of MAO-B-driven ROS production). All six already existed on disk with matching `_results.json` files — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's own mechanism, evidence, and honest caveats, not templated placeholders or verbatim excerpts.
+
+- Confirmed all six report headers already use the one-field-per-line format (`**Date:**` on its own line) that `publications._report_date()` requires — no header-packing defect like the one Run #272/#273 found and fixed in EXP-104/EXP-105.
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention and key ordering.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 49, down from 55.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — diff is only the expected live-activity timestamp bump; the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list, so no card changes were expected or made.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 tests/test_publications.py` directly (no pytest installed in this sandbox): 19/19 pass.
+- Re-confirmed `origin/main` was still an ancestor of this branch's tip and that the remote branch ref hadn't moved since this run started immediately before pushing — no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**49 experiment reports remain unregistered** (`data/experiments.json` now covers 84 of 133). At the current pace (~6/run), fully closing this will take roughly 8-9 more runs. Until the registry is complete, Vercel deploys from this branch's lineage will keep failing — unchanged from every run since #251. This 2-month-plus-old, 250+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue) — worth a maintainer's look. Several unrelated open PRs (#305 Open Targets pagination fix, #306 hypotheses.html disclaimer wording, #309 guardrail false-positive cleanup, #303 CHDI resource card, #301/#298 new hypothesis PRs) remain open and out of this run's one-improvement scope, but worth a maintainer's attention alongside PR #192. The h110/h046 near-duplicate GLP-1R agonist hypothesis and the EXP-110 fludarabine/nifuroxazide narrative-vs-scoring-table inconsistency (both flagged in prior runs) also remain open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104) — though the GitHub Actions daily job itself has working network access, so `source_status` remains a better freshness signal than this sandbox's own fetch attempts.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 84 registered entries (was 78 before this run)
+- `publications.validate_publications('.')`: 49 errors (was 55 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
