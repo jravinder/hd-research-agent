@@ -10355,3 +10355,39 @@ Registered the next 6 unregistered reports in ascending order: EXP-111 (h177, HR
 - `publications.validate_publications('.')`: 49 errors (was 55 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #275 — 2026-09-24
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch (17 other open PRs exist, all on `claude/vibrant-rubin-*` feature branches, none using the `auto/improve-*` naming convention). Checked out the existing head directly (`b6254cb`, Run #274's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch was 254 commits ahead of and 2 commits behind `origin/main`. A straight `git rebase origin/main` attempted to linearize and replay all 254 commits and hit a conflict in `src/build_site.py` on commit 4 of 247; aborted the rebase rather than push through a 250+-commit replay. Instead merged `origin/main` into the branch with `git merge`, matching this branch's own established convention (prior "Merge origin/main into rolling auto-research branch" commits, e.g. runs #255, #270). The merge auto-resolved `data/data.json` and `data/preprints.json` cleanly; `index.html` conflicted (expected, since it's machine-generated on both sides) and was resolved by keeping the branch's copy, then fully regenerated afterward via `build_site.py`.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Registered the next 6 unregistered reports in ascending order: EXP-117 (h182, HX127 -- HuntX Pharma's calcineurin/PP2B inhibitor preserving BDNF axonal transport by blocking huntingtin Ser421 dephosphorylation, the first tracked hypothesis acting on the phosphatase side of the S421 phospho-switch rather than the kinase side (h172) or an opposite-direction calcineurin activator (h150)), EXP-118 (h175, LY03015 -- Luye Pharma's dual VMAT2 inhibitor + Sigma-1 receptor agonist, combining the validated tetrabenazine-class chorea mechanism with pridopidine's neuroprotective mechanism in one oral molecule), EXP-119 (h168, SOM3355/Bevantolol -- SOM Biotech's AI-repositioned triple VMAT2 + VMAT1 + beta1-adrenergic modulator, already in the registrational Phase 3 trial SOMCT03 with EMA orphan drug designation), EXP-120 (h071, hNSC-01 -- fetal-derived neural stem cells now dosing patients in REGEN4HD, the world's first in-human HD neural stem cell trial, the only tracked hypothesis proposing direct medium spiny neuron replacement rather than neuroprotection alone), EXP-121 (h060, engineered extracellular vesicles/exosomes -- a BBB-crossing delivery platform already in an active recruiting HD trial, addressing the CNS delivery bottleneck that limits ASO/siRNA therapies like h056 to invasive intrathecal dosing), EXP-122 (h167, LTS-201 -- Latus Bio's AAV-delivered amiRNA knocking down MSH3, the strongest human genetically validated HD onset modifier, the fastest-moving of three tracked MSH3-directed modalities toward a Q3 2026 IND filing). All six already existed on disk with matching `_results.json` files -- read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's own mechanism, evidence, and honest caveats, not templated placeholders or verbatim excerpts.
+
+- Confirmed all six report headers already use the one-field-per-line format (`**Date:**` on its own line) that `publications._report_date()` requires -- no header-packing defect like the one Runs #272/#273 found and fixed in EXP-104/EXP-105.
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention and key ordering.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 43, down from 49.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` -- diff is the expected live-activity timestamp bump plus the freshly-merged main content (trial counts, HDBuzz headline); the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list, so no card changes were expected or made.
+- Ran `python3 scripts/check_site_links.py --local .` -- passed.
+- Ran `bash scripts/guardrail-check.sh` -- all checks passed, 0 failures.
+- Ran `python3 tests/test_publications.py` directly (no pytest installed in this sandbox): 19/19 pass.
+- Re-confirmed `origin/main` was still an ancestor of this branch's tip immediately before pushing, and that the remote branch ref hadn't moved (still at `b6254cb`) since this run started -- no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**43 experiment reports remain unregistered** (`data/experiments.json` now covers 90 of 133). At the current pace (~6/run), fully closing this will take roughly 7-8 more runs. Until the registry is complete, Vercel deploys from this branch's lineage will keep failing -- unchanged from every run since #251. This 2-month-plus-old, 254-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue) -- worth a maintainer's look, and the rebase-vs-merge friction this run hit (a full rebase now tries to replay 250+ commits) is a growing argument in favor of resolving that question soon. Several unrelated open PRs (#305 Open Targets pagination fix, #306 hypotheses.html disclaimer wording, #309 guardrail false-positive cleanup, #303 CHDI resource card, #301/#298 new hypothesis PRs) remain open and out of this run's one-improvement scope. The h110/h046 near-duplicate GLP-1R agonist hypothesis and the EXP-110 fludarabine/nifuroxazide narrative-vs-scoring-table inconsistency (both flagged in prior runs) also remain open. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox (403 on every source, unchanged since Run #104) -- though the GitHub Actions daily job itself has working network access, so `source_status` remains a better freshness signal than this sandbox's own fetch attempts.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 90 registered entries (was 84 before this run)
+- `publications.validate_publications('.')`: 43 errors (was 49 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes (`0fb10ee`)
