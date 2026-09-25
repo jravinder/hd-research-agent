@@ -2242,5 +2242,155 @@
       "data/experiment_122_lts201_aav_mimsh3_gene_therapy_report.md": "89105cad75faa37f04dc6ff658351dcc86f81ae2937b94547a9a752c30b11533",
       "data/experiment_122_lts201_aav_mimsh3_gene_therapy_results.json": "73aa00936580bf87b034db70cbc5ab51c0e63cc91cd17a91f1e3425266508565"
     }
+  },
+  {
+    "id": "EXP-123",
+    "number": 123,
+    "status": "published",
+    "title": "Miglustat (GCS/UGCG Inhibition): Substrate Reduction Therapy for HD White Matter Sphingolipid Dysregulation (h169)",
+    "question": "Does miglustat -- the only uncovered hypothesis built on an already FDA/EMA-approved, CNS-penetrant drug -- offer a competitive substrate-reduction strategy for HD white matter sphingolipid dysregulation compared to the already-tracked clearance-side comparator (ambroxol, h149) and downstream-signaling comparator (fingolimod/siponimod, h098)?",
+    "method": "Scored miglustat's GCS/UGCG inhibition against two already-tracked comparators acting on the same sphingolipid pathway at different nodes (clearance and downstream signaling) using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the source lipidomic finding (PMID 42550884, Aug 2026) and miglustat's existing NPC dosing and CSF exposure data.",
+    "summary": "Miglustat (h169) scored highest (54.3/100), narrowly ahead of ambroxol (h149, 51.7) and fingolimod/siponimod (h098, 51.5), by combining an already-approved, CNS-dosed drug with a decade of established brain-penetration and safety data -- a regulatory head start no comparator here matches -- even though its HD-specific rationale rests on a single recent lipidomic paper rather than a tested HD intervention.",
+    "limitations": [
+      "The source lipidomic finding (PMID 42550884) does not establish the direction of glucosylceramide change in HD myelin -- GCS inhibition only helps if GluCer is elevated, and could worsen a depletion if the change runs the other way.",
+      "No HD-specific preclinical data in R6/2 or zQ175 models exists for any of the three strategies compared; all rest on cross-disease or cross-sectional evidence, not a tested HD intervention.",
+      "Miglustat's known GI tolerability liability (diarrhea, flatulence, weight loss) compounds with HD's existing dysphagia and weight-loss burden.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-12",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_123_miglustat_gcs_sphingolipid_report.md",
+    "results": "data/experiment_123_miglustat_gcs_sphingolipid_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_123_miglustat_gcs_sphingolipid_report.md": "64bd1966e1d323f8b137ba45eb6af825158389cfb5c5595059b86576ef8d40b6",
+      "data/experiment_123_miglustat_gcs_sphingolipid_results.json": "1f45b397e8d319e570edc372720d00530b4dbca111e5bad87381766d6107a992"
+    }
+  },
+  {
+    "id": "EXP-124",
+    "number": 124,
+    "status": "published",
+    "title": "CEP-1347 (MLK1/2/3 Inhibition): Phase-3-Tested Upstream JNK/p38 Kinase Blockade for HD Striatal MSN Survival (h154)",
+    "question": "Does CEP-1347 -- the tracked hypothesis with the deepest human clinical-experience database of any uncovered candidate, having completed a full Phase 3 trial in Parkinson's disease -- offer a competitive upstream JNK/p38 blockade strategy compared to the already-tracked DLK inhibitor comparator (h141) and TAK1 inhibitor comparator (h135)?",
+    "method": "Scored CEP-1347's MLK1/2/3 inhibition against two already-tracked comparator MAP3K-family kinases converging on the same downstream JNK3 node using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the completed PRECEPT Phase 3 trial (n=806, Parkinson's disease) and each comparator's own preclinical or clinical dataset.",
+    "summary": "DLK inhibition (h141, comparator) scored highest (53.0/100), narrowly ahead of CEP-1347 (h154, 52.0) and TAK1 inhibition (h135, comparator, 48.9), on the strength of actual R6/2 mouse HD data (DARPP-32 preservation +34%) that CEP-1347 lacks entirely. CEP-1347 remains the most clinically de-risked compound of the three by far, having cleared a full Phase 3 human safety bar, but its failed PD efficacy endpoint and complete lack of HD-specific preclinical testing hold it back.",
+    "limitations": [
+      "No strategy compared has any HD-specific human trial data; CEP-1347's Phase 3 experience is entirely in Parkinson's disease.",
+      "PRECEPT's primary endpoint (slowing PD progression) failed -- a real efficacy caution, not just an absence of evidence, and it is unclear whether this reflects a target-validity problem or a disease/dosing-specific one.",
+      "CEP-1347's broader three-kinase (MLK1/2/3) family target carries higher off-target toxicity risk in non-neuronal MLK-dependent tissue than the DLK-selective comparator.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-12",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_124_cep1347_mlk123_jnk_report.md",
+    "results": "data/experiment_124_cep1347_mlk123_jnk_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_124_cep1347_mlk123_jnk_report.md": "6e5aaed3e8e43c280b226ce2792a812f639ed70ad576bc3e48371325878b0b88",
+      "data/experiment_124_cep1347_mlk123_jnk_results.json": "bcf50ab67e7a04da4e565620f2144a30c749d4f983ef6333923392165cdf92b4"
+    }
+  },
+  {
+    "id": "EXP-125",
+    "number": 125,
+    "status": "published",
+    "title": "Riluzole (Glutamate Excitotoxicity): The Only Uncovered Hypothesis With Completed HD-Specific Human Trial Data (h005)",
+    "question": "Does riluzole -- the only uncovered hypothesis with completed randomized trial data specifically in HD patients (EHDN Phase 3, n=537) -- remain a competitive glutamate-excitotoxicity strategy compared to the already-tracked postsynaptic comparator (memantine/amantadine, h065) and astrocytic-clearance comparator (ceftriaxone, h125)?",
+    "method": "Scored riluzole's presynaptic glutamate release inhibition against two already-tracked comparators acting on different nodes of the same excitotoxicity cascade using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the completed HSG 2003 tolerability trial and EHDN Phase 3 trial (Landwehrmeyer et al. 2007, n=537).",
+    "summary": "Riluzole (h005) scored highest (49.6/100), narrowly ahead of memantine/amantadine (h065, 49.3) and ceftriaxone (h125, comparator, 40.9), on the strength of being the only strategy with a completed, adequately powered HD-specific randomized trial -- but its primary endpoint (slowing motor/functional decline) was not met, making it the most clinically de-risked but least encouraging of the three.",
+    "limitations": [
+      "The EHDN trial's primary endpoint was not met -- a real HD-specific efficacy failure, not an absence of evidence, and a 2026 systematic review found only limited evidence for glutamatergic drugs on HD cognitive/functional outcomes beyond motor symptoms.",
+      "Riluzole in HD has been directly tested and largely exhausted as a monotherapy question for two decades, giving it the lowest novelty of the three strategies compared.",
+      "Neither memantine/amantadine nor ceftriaxone has a completed HD-specific efficacy trial of comparable scale to riluzole's EHDN study; ceftriaxone's own ALS trial precedent was itself negative on its primary endpoint.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-13",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_125_riluzole_glutamate_excitotoxicity_report.md",
+    "results": "data/experiment_125_riluzole_glutamate_excitotoxicity_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_125_riluzole_glutamate_excitotoxicity_report.md": "48f4f3b638687971e52d3e67a778de5581769b261871b8e0a1068108626ece06",
+      "data/experiment_125_riluzole_glutamate_excitotoxicity_results.json": "32406fa35364656b7dfaff3932eaf583e3fdbd08fe1a2dafb7eedd6a6f6ef6d8"
+    }
+  },
+  {
+    "id": "EXP-126",
+    "number": 126,
+    "status": "published",
+    "title": "Fenofibrate / Plasmalogen Restoration (Myelin Lipid Pathway): The Only Uncovered Hypothesis Built On An Already-Approved Drug (h171)",
+    "question": "Does fenofibrate -- the only uncovered myelin-lipid hypothesis built on a fully FDA-approved compound -- offer a competitive plasmalogen-restoration strategy compared to the already-tracked remyelination comparator (clemastine/benztropine, h121) and sphingolipid-synthesis comparator (miglustat, h169, Experiment #123)?",
+    "method": "Scored fenofibrate's PPAR-alpha-driven plasmalogen biosynthesis restoration against two already-tracked comparators addressing HD white matter pathology at different levels (new myelin formation and sphingolipid synthesis) using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the source myelin lipidomic finding (PMID 42550884, Aug 2026) and each comparator's own clinical dataset.",
+    "summary": "Clemastine/benztropine (h121, comparator) scored highest (55.3/100), ahead of fenofibrate (h171, 53.5) and miglustat (h169, comparator, 49.6), on the strength of being the only strategy with a completed, positive human randomized trial demonstrating remyelination in a different demyelinating disease (ReBUILD, MS). Fenofibrate is the only strategy built on a fully-approved compound and directly targets the specific glycerophospholipid class named in the motivating paper, but has zero neurodegeneration-specific human data and uncertain CNS penetration at standard dosing.",
+    "limitations": [
+      "The motivating lipidomic finding (PMID 42550884) is purely observational and only weeks old -- it does not establish that restoring any single lipid class would slow disease progression, or whether the change is compensatory rather than causal.",
+      "None of the three strategies compared has been tested in an HD-specific model of any kind; this experiment ranks them on cross-disease human trial depth and mechanistic proximity to a recent observational finding, not demonstrated HD efficacy.",
+      "Fenofibrate's CNS penetration is reported only at high dose in existing pharmacokinetic data -- standard hyperlipidemia dosing may not achieve therapeutic brain exposure.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-13",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_126_fenofibrate_plasmalogen_myelin_report.md",
+    "results": "data/experiment_126_fenofibrate_plasmalogen_myelin_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_126_fenofibrate_plasmalogen_myelin_report.md": "6eee5d96bc0419c4e825d5705ec244ea1a63505d1bd38944cc0f4bbfe8f03176",
+      "data/experiment_126_fenofibrate_plasmalogen_myelin_results.json": "00796daad17216d104b437991ab9eb93231aac66df4c79860169b94ea59f69fb"
+    }
+  },
+  {
+    "id": "EXP-127",
+    "number": 127,
+    "status": "published",
+    "title": "LM11A-31 (p75NTR Modulation): A Dual-Mechanism Neurotrophin Strategy With Human Safety Data From the Wrong Disease (h151)",
+    "question": "Does LM11A-31 -- the uncovered hypothesis with the most direct published mHTT-aggregate-clearance mechanism, demonstrated in two independent HD mouse models -- outrank the already-tracked, HD-trial-tested comparator (pridopidine, h035) and the receptor-bypass comparator (BDNF-TrkB direct activators, h037) despite its human safety data coming entirely from an Alzheimer's Phase 2a trial?",
+    "method": "Scored LM11A-31's p75NTR pro-death-to-pro-survival shift and AMPK-driven autophagy clearance against two already-tracked comparators addressing the same depleted BDNF trophic-support axis at different nodes using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the completed PRIDE-HD Phase 3 trial and LM11A-31's published R6/2/zQ175dn mouse data (PMID 39592326).",
+    "summary": "Pridopidine (h035, comparator) scored highest (51.6/100), narrowly ahead of LM11A-31 (h151, 50.2) and BDNF-TrkB direct activators (h037, comparator, 38.9), on the strength of being the only strategy with a completed, adequately powered HD-specific randomized trial (PRIDE-HD, n=437) -- even though its primary motor endpoint was not met. LM11A-31 has the most direct disease-modifying mechanism of the three (published mHTT-aggregate clearance in two HD mouse models) but pays for having zero HD-specific human data, since its Phase 2a trial ran in Alzheimer's disease.",
+    "limitations": [
+      "LM11A-31's mouse-model efficacy data, while mechanistically direct, has not yet been replicated or extended toward a human HD dosing study; every human data point comes from an Alzheimer's population.",
+      "PRIDE-HD's primary motor endpoint was not met -- the TFC secondary-endpoint signal is hypothesis-generating, not confirmatory.",
+      "7,8-DHF (h037 comparator) has no human trial data of any kind and an unresolved oral bioavailability liability from rapid glucuronidation.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-13",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_127_lm11a31_p75ntr_neurotrophin_report.md",
+    "results": "data/experiment_127_lm11a31_p75ntr_neurotrophin_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_127_lm11a31_p75ntr_neurotrophin_report.md": "d3c3e721ccf660dbe6c37585ac246d95d3afd901641f6441b301b56677ca1d2a",
+      "data/experiment_127_lm11a31_p75ntr_neurotrophin_results.json": "d64eec4a783e10865b230d158fe7ac90635c574477e0543364942d3efc4b9410"
+    }
+  },
+  {
+    "id": "EXP-128",
+    "number": 128,
+    "status": "published",
+    "title": "PKC-alpha/beta1 Inhibitors (Enzastaurin): A Direct Huntingtin-Interacting Kinase Target With Cancer-Trial-Only Human Data (h074)",
+    "question": "Do PKC-alpha/beta1 inhibitors -- the uncovered kinase hypothesis with the most direct target-validation evidence, shown to physically bind huntingtin in human HD iPSC-derived striatal neurons -- outrank the already-tracked, EMA-approved comparator (BTK inhibitors, h166) and the tool-compound comparator (CaMKIItheta inhibitors, h094) despite Enzastaurin's human data coming entirely from failed cancer trials?",
+    "method": "Scored PKC-alpha/beta1 inhibition against two already-tracked comparator kinase targets implicated in HD MSN vulnerability using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the Jiang et al. bioRxiv Sep 2025 kinase inhibitor library screen and each comparator's own regulatory/clinical dataset.",
+    "summary": "BTK inhibitors (h166, comparator) scored highest (55.2/100), narrowly ahead of PKC-alpha/beta1 inhibitors (h074, 54.2) and CaMKIItheta inhibitors (h094, comparator, 35.3), on the strength of Tolebrutinib's EMA approval for primary progressive MS -- the only strategy backed by a regulatory approval in a genuine CNS neurodegenerative disease. PKC-alpha/beta1 inhibitors have the most direct target-validation evidence of the three (physical huntingtin binding confirmed in human HD iPSC-derived neurons) but pay for Enzastaurin's failed Phase 3 oncology trial and complete absence of CNS-disease-specific human data.",
+    "limitations": [
+      "Enzastaurin's Phase 3 DLBCL trial (PRELUDE) did not meet its primary endpoint and the compound was never approved for any indication; every human data point for PKC-alpha/beta1 inhibition comes from cancer trials.",
+      "No strategy compared has demonstrated efficacy in HD patients; the ranking reflects regulatory and trial-scale human evidence, not proven disease-modifying benefit.",
+      "CaMKIItheta inhibitors have no human trial data or clinical-stage compound of any kind; KN-93 remains a research tool with known off-target CaV channel effects.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-13",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_128_pkc_ab1_enzastaurin_report.md",
+    "results": "data/experiment_128_pkc_ab1_enzastaurin_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_128_pkc_ab1_enzastaurin_report.md": "16f6274617e4659babd7447f00104ab998d40cca676204a5b4f8bf73f30d6f08",
+      "data/experiment_128_pkc_ab1_enzastaurin_results.json": "3b9a370a32831a50bb810d8b0ca26a933d3df76ecd93a90d2550dbd1ee482981"
+    }
   }
 ]
