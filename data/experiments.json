@@ -2392,5 +2392,155 @@
       "data/experiment_128_pkc_ab1_enzastaurin_report.md": "16f6274617e4659babd7447f00104ab998d40cca676204a5b4f8bf73f30d6f08",
       "data/experiment_128_pkc_ab1_enzastaurin_results.json": "3b9a370a32831a50bb810d8b0ca26a933d3df76ecd93a90d2550dbd1ee482981"
     }
+  },
+  {
+    "id": "EXP-129",
+    "number": 129,
+    "status": "published",
+    "title": "SHH/SMO Agonists (DARPP-32 Transcriptional Restoration): The Broadest Upstream Target Ranks Second on Zero Human Dosing Data (h157)",
+    "question": "Does SHH/SMO agonism -- the uncovered hypothesis targeting the most upstream node of the DARPP-32/MSN axis, restoring the full GLI1/GLI2-driven MSN identity gene program -- outrank the already-tracked comparators acting downstream (PDE10A inhibitors, h045) and at the single-gene level (AB-1001 AAV DARPP-32 replacement, h028)?",
+    "method": "Scored SHH/SMO agonist restoration of GLI1/GLI2-driven transcription against two already-tracked comparators acting on the same depleted DARPP-32/MSN signaling axis at different points using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on TAK-063's Phase 2 schizophrenia safety data, AB-1001's first-in-human NCT05541627 trial, and SHH/SMO agonists' R6/2 mouse and iPSC-derived HD MSN evidence.",
+    "summary": "PDE10A inhibitors (h045, comparator) scored highest (48.1/100) on the strength of being the only strategy of the three with human clinical safety data (TAK-063 Phase 2, schizophrenia) and an early PET-detectable HD biomarker, edging out SHH/SMO agonists (h157, 46.0) and AB-1001 AAV gene replacement (h028, comparator, 39.1). SHH/SMO agonism targets the broadest upstream node -- restoring the entire GLI1/GLI2-driven MSN identity program (DARPP-32, Enkephalin, Drd1, Drd2) rather than a single gene or downstream signal -- but has zero human dosing data of any kind and depends on primary cilia that mHTT itself disrupts.",
+    "limitations": [
+      "SHH/SMO agonists in this class have not been dosed in any human CNS disease population, HD or otherwise -- all HD-relevant evidence is preclinical (R6/2 mouse, iPSC-derived MSN models).",
+      "SMO/GLI signal transduction depends on functional primary cilia in surviving MSNs, and mHTT itself disrupts cilia formation -- a potential efficacy ceiling none of the tool compounds has addressed.",
+      "AB-1001's first-in-human trial (NCT05541627) is n=5 and unread -- too small for any efficacy signal, and PDE10A inhibitors' HD-specific efficacy remains preclinical despite their human safety data coming from a different indication.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-14",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_129_shh_smo_gli_darpp32_report.md",
+    "results": "data/experiment_129_shh_smo_gli_darpp32_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_129_shh_smo_gli_darpp32_report.md": "5c62b37688af37ac60a4e5c887c66223f2453f1a4ad1453d999e96b27920d070",
+      "data/experiment_129_shh_smo_gli_darpp32_results.json": "cd6a09ad6ec93ee04cbff1f14a5d08cb133683cbde0825f17807e3219c7e604c"
+    }
+  },
+  {
+    "id": "EXP-130",
+    "number": 130,
+    "status": "published",
+    "title": "Flavonoids (Quercetin/Luteolin, p53-Independent CDKN1A Induction): A Narrow Win Over Two Already-Tracked p21-Axis Comparators (h079)",
+    "question": "Does flavonoid-driven, p53-independent Sp1 induction of CDKN1A/p21 -- the uncovered hypothesis targeting the MSN survival axis identified in PMID 42409247 -- outrank the already-tracked comparators acting downstream (CDK4/6 inhibitors, h052) and via a p53-dependent route (MDM2 inhibitors, h059)?",
+    "method": "Scored quercetin/luteolin's direct Sp1-mediated CDKN1A transcriptional induction against two already-tracked comparators acting on the same striatal MSN survival node using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the source finding (PMID 42409247) and each comparator's own clinical dataset (abemaciclib's FDA approval and CNS-penetrance data; idasanutlin/navtemadlin's Phase 1/2 oncology trials).",
+    "summary": "Flavonoids (h079) narrowly won (49.8/100) over CDK4/6 inhibitors (h052, comparator, 47.4) and MDM2 inhibitors (h059, comparator, 47.0) -- a spread of under three points across all three. Flavonoids are the only strategy whose CDKN1A induction is p53-independent, remaining available even if HD pathology degrades p53 signaling, and carry a strong human dietary-safety record, but have no dedicated HD animal or MSN-specific dosing study; CDK4/6 inhibitors are FDA-approved with demonstrated CNS penetration but only stabilize existing p21 protein rather than inducing new transcription.",
+    "limitations": [
+      "No dedicated HD animal model or MSN-specific dosing study exists for either quercetin or luteolin -- the CDKN1A-Sp1 mechanism is established in other tissue contexts, not yet demonstrated in striatal MSNs under mHTT challenge.",
+      "Flavonoid pharmacokinetics (low bioavailability, rapid glucuronidation/sulfation) are a known class-wide liability that could limit sustained CNS CDKN1A induction at tolerable oral doses.",
+      "The three composite scores are within 2.8 points of each other and all three strategies ultimately trace back to a single supporting citation (PMID 42409247) for the target's protective role, not for any candidate's efficacy.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-16",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_130_flavonoid_cdkn1a_p21_msn_report.md",
+    "results": "data/experiment_130_flavonoid_cdkn1a_p21_msn_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_130_flavonoid_cdkn1a_p21_msn_report.md": "91be2639f1de605980d54d479fff67de5037d9825178c8223cab7bc417926a94",
+      "data/experiment_130_flavonoid_cdkn1a_p21_msn_results.json": "138f0d62c735512acb59d47e7630aecf8b2cf28593319b35046db7d373d930ed"
+    }
+  },
+  {
+    "id": "EXP-131",
+    "number": 131,
+    "status": "published",
+    "title": "RGT-0474060 (Oral PMS1 Splicing Modulator): The Only Somatic-Expansion Gap-Fill Strategy With In Vivo Dosing Data (h072)",
+    "question": "Does RGT-0474060 -- the uncovered hypothesis depleting PMS1 at the RNA level via oral splicing modulation -- outrank the already-tracked comparators acting on the same MutLbeta node at the protein level (POLD1 inhibitors, h067) and on a mechanistically distinct BER pathway (Polbeta inhibitors, h063)?",
+    "method": "Scored RGT-0474060's oral PMS1 splicing-modulation approach against two already-tracked comparators targeting the gap-fill step of somatic CAG repeat expansion using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on Rgenta's CHDI 2026 NHP presentation, the ENROLL-HD exome-study preprint (POLD1/PMS1 loss-of-function effect sizes), and Polbeta/PCNA modulator oncology trial data.",
+    "summary": "RGT-0474060 (h072) won clearly (54.7/100) over Polbeta/BER inhibitors (h063, 44.3) and POLD1/MutLbeta disruptors (h067, 40.5) -- the only strategy of the three with in vivo NHP dosing data showing sustained oral PMS1 knockdown and an active IND-enabling program. POLD1/MutLbeta disruption carries the single largest human-genetics effect size reported for any HD onset modifier (a 20-year delay in POLD1 loss-of-function carriers) but has no disclosed clinical candidate of any kind, leaving the strongest genetic validation in the tracker with no vehicle to act on it.",
+    "limitations": [
+      "RGT-0474060 has no human safety or PK data yet -- IND-enabling studies only as of Feb 2026, with first-in-human dosing targeted for 2027.",
+      "PMS1 is expressed in all proliferating tissues, so systemic knockdown carries a theoretical microsatellite-instability/cancer-risk liability with chronic dosing.",
+      "No published HD animal study of any kind exists for Polbeta or PCNA modulators in this context, and no POLD1- or MutLbeta-directed compound has been tested in vivo at all -- both comparators rest on preprints or a single review article, not peer-reviewed HD efficacy data.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-16",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_131_pms1_pold1_polb_gapfill_report.md",
+    "results": "data/experiment_131_pms1_pold1_polb_gapfill_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_131_pms1_pold1_polb_gapfill_report.md": "299232c58b0cdb6b166b8946f56059eef764325601f19b57ce6b7a987920ad2c",
+      "data/experiment_131_pms1_pold1_polb_gapfill_results.json": "7cbe66e5026349a106cf7500e0ed1ef75243874c4d2214c7e42358ff7459b055"
+    }
+  },
+  {
+    "id": "EXP-132",
+    "number": 132,
+    "status": "published",
+    "title": "CDK8/Mediator Kinase Inhibitors: A Near-Three-Way Tie With CREBBP/CBP and LSD1 Restoration at the Silenced-Transcription Node (h081)",
+    "question": "Does CDK8/CycC (Mediator kinase module) inhibition -- the uncovered hypothesis pharmacologically de-repressing Mediator-dependent super-enhancers -- outrank the already-tracked comparators restoring the acetyl-writer directly (CREBBP/CBP activators, h070) and blocking the separate REST/CoREST repressive complex (LSD1/KDM1A inhibitors, h078)?",
+    "method": "Scored CDK8/CycC inhibition's indirect super-enhancer de-repression against two already-tracked comparators acting on the same silenced-transcription endpoint in HD striatal MSNs using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on the 2026 HTT interactome meta-analysis, Zuccato et al. 2003's REST/NRSF findings, and each comparator's clinical-stage oncology chemical matter.",
+    "summary": "The three strategies scored within one point of each other (52.5 vs. 51.6 vs. 51.5): CDK8/Mediator kinase inhibitors (h081) narrowly edged out LSD1/KDM1A inhibitors (h078, comparator) and CREBBP/CBP activators (h070, comparator) on the breadth of clinical-stage chemical matter and mechanistic novelty, despite having the weakest direct evidence of the three -- zero HD-specific cell or animal validation of CDK8 inhibition has been published. CBP restoration has by far the longest and deepest literature base (25 years of convergent evidence) but has never produced an HD-specific clinical candidate, a gap this experiment treats as a signal about the difficulty of drugging an acetyltransferase activator, not about the underlying mechanism.",
+    "limitations": [
+      "CDK8/CycC inhibition rests entirely on a single 2026 proteomics meta-analysis plus oncology CDK8 biology -- zero HD-specific cell or animal validation has been published.",
+      "CDK8 has broad regulatory roles outside HD-relevant super-enhancers; de-repressing transcription genome-wide risks activating oncogenic or inflammatory programs in non-neuronal tissue.",
+      "None of the three strategies has been tested against an HD-specific efficacy endpoint, and all clinical-stage compounds referenced come from oncology development, not neurology.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-16",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_132_cdk8_crebbp_lsd1_derepression_report.md",
+    "results": "data/experiment_132_cdk8_crebbp_lsd1_derepression_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_132_cdk8_crebbp_lsd1_derepression_report.md": "96687a12e0d34141222b725b4ce03ca56c2d4a3403a8dcb566b00fdbee6e5415",
+      "data/experiment_132_cdk8_crebbp_lsd1_derepression_results.json": "f19734a5c89cafb23fbfbee519d3a5ba66f1b4b9fb04516ffc7ff6a47ac3fcfd"
+    }
+  },
+  {
+    "id": "EXP-133",
+    "number": 133,
+    "status": "published",
+    "title": "ATF6alpha Activators (The Third UPR Arm): A Near-Tie Win on Novelty Over Two Already-Tracked ISR Comparators (h159)",
+    "question": "Does ATF6alpha activation -- the uncovered hypothesis inducing ER chaperone capacity via the eIF2alpha-independent third arm of the unfolded protein response -- outrank the already-tracked comparators acting on the eIF2alpha phosphorylation axis upstream (PERK inhibitors, h147) and at its convergence point (ISRIB/eIF2B stabilizers, h097)?",
+    "method": "Scored ATF6alpha activator (AA147/AA263) chaperone induction against two already-tracked comparators acting on the same ER-proteostasis problem in HD striatal MSNs using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on Reijonen et al. 2008's UPR characterization and each comparator's own clinical and cross-disease preclinical dataset.",
+    "summary": "ATF6alpha activators (h159) edged out ISRIB/eIF2B stabilizers (h097, comparator, 49.8) and PERK inhibitors (h147, comparator, 48.8) in a tight three-way spread (50.4/100) despite carrying the weakest direct evidence of the three -- zero HD-specific animal or patient-tissue data exists for any ATF6alpha activator. It wins on mechanistic orthogonality: it is the only strategy that expands ER chaperone capacity directly rather than modulating eIF2alpha translation rate, and carries no pancreatic-toxicity liability, unlike PERK inhibition.",
+    "limitations": [
+      "Zero HD-specific animal or patient-tissue data exists for AA147, AA263, or Compound 147 -- all ATF6alpha evidence comes from HEK293 overexpression assays and cross-disease UPR characterization.",
+      "No compound in the ATF6alpha activator class has entered even Phase 1 trials for any indication, the least clinically mature of the three strategies compared.",
+      "PERK inhibition carries a well-characterized pancreatic beta-cell toxicity liability, and no compound in the ISRIB class has reached clinical trials for any indication despite a decade of preclinical data.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-17",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_133_atf6_upr_third_arm_report.md",
+    "results": "data/experiment_133_atf6_upr_third_arm_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_133_atf6_upr_third_arm_report.md": "366eb69a6e6ddd5f82f226b5771358a3614553018f2572301ef8651efa9e3b99",
+      "data/experiment_133_atf6_upr_third_arm_results.json": "cb489cc66d1ef65434fae8bd22449c80e9fb1ab75da0a60996c017ed44c98732"
+    }
+  },
+  {
+    "id": "EXP-134",
+    "number": 134,
+    "status": "published",
+    "title": "HDAC4 Class IIa Scaffold Displacement: A Near-Tie Second Place Behind HDAC3 Catalytic Inhibition on the Same Corepressor Complex (h155)",
+    "question": "Does HDAC4 Class IIa corepressor-scaffold displacement -- the uncovered hypothesis backed by the strongest single-gene genetic rescue result in the HD mouse literature -- outrank the already-tracked comparators acting downstream at the catalytic step (HDAC3 inhibitors, h130) and broadly across HDAC isoforms (pan-HDAC inhibitors, h064)?",
+    "method": "Scored HDAC4 Class IIa scaffold-displacement compounds (TMP195, LMK-235) against two already-tracked comparators acting on the same MEF2/NCoR-SMRT corepressor complex in HD striatal MSNs using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew on Mielcarek et al. 2013's Hdac4 genetic-reduction data, RGFP966's YAC128 dataset, and vorinostat/panobinostat's FDA-approval and safety record.",
+    "summary": "HDAC3 catalytic inhibition (h130, comparator) narrowly edged out HDAC4 Class IIa scaffold displacement (h155, 50.9/100 vs. 50.2/100), with pan-HDAC inhibition (h064, comparator) trailing at 47.6. HDAC3 wins on the strength of its direct YAC128 transcriptional and motor rescue dataset, but HDAC4 carries the single strongest genetic-rescue precedent of any HDAC strategy in the HD mouse literature and targets a mechanistically novel upstream intervention point -- the CaMKII-HDAC4 phosphorylation defect that recruits the corepressor complex in the first place, rather than its catalytic consequence.",
+    "limitations": [
+      "HDAC4 has minimal intrinsic catalytic activity, so the mechanism by which small-molecule 'HDAC4 inhibitors' act pharmacologically is itself uncertain -- most plausibly corepressor-complex displacement rather than direct deacetylase inhibition, unresolved by any tool compound to date.",
+      "No compound in the HDAC4-selective class has entered a CNS clinical trial; TMP195's in-vivo tolerability data comes from an immuno-oncology tool-compound context, not neurology.",
+      "No HD-specific in-vivo efficacy dataset of comparable depth to RGFP966's YAC128 data exists for any pan-HDAC inhibitor, and pan-HDAC inhibition carries well-characterized haematological toxicity that neither isoform-selective strategy shares.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis -- no live PubMed/ClinicalTrials.gov query was run in this environment."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-17",
+    "model": "rule-based scoring (no Ollama in cloud environment; deterministic strategy comparison scaffold)",
+    "report": "data/experiment_134_hdac4_class2a_striatal_selectivity_report.md",
+    "results": "data/experiment_134_hdac4_class2a_striatal_selectivity_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_134_hdac4_class2a_striatal_selectivity_report.md": "d6d822fbca0bdbd11e1ae25b68e65ccbdcdc8813994db8fe3db50bf6efaea0a0",
+      "data/experiment_134_hdac4_class2a_striatal_selectivity_results.json": "bac9441cf945972344cd54a0a10d07223d47c877373212efda35387cfa5789a4"
+    }
   }
 ]
