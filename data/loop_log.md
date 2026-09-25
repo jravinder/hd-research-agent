@@ -10427,3 +10427,39 @@ Registered the next 6 unregistered reports in ascending order: EXP-123 (h169, mi
 - `publications.validate_publications('.')`: 37 errors (was 43 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #277 — 2026-09-25
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch (many other open PRs exist, all on `claude/vibrant-rubin-*`/`fix/*`/`feat/*` branches, none using the `auto/improve-*` naming convention). Checked out the existing head directly (`6c7e573`, Run #276's tip) — no new branch created.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch was 2 commits behind `origin/main` (unrelated data-refresh merges). `git merge-base --is-ancestor origin/main HEAD` confirmed `origin/main` (`44c691b`) was already an ancestor of this branch's tip — no rebase or merge needed. `data/data.json`'s top-level `last_updated` field is stale/unused as noted in prior runs; `data_fetcher.py` was not re-run this cycle since no live network access to PubMed/ClinicalTrials.gov/HDBuzz/Open Targets exists from this sandbox.
+
+### What was done: continued closing the `data/experiments.json` registry gap
+Registered the next 6 unregistered reports in ascending order: EXP-129 (h157, SHH/SMO agonists — GLI1/GLI2-driven DARPP-32/MSN identity-program restoration, scored against PDE10A inhibitors/h045 and AB-1001 AAV DARPP-32 replacement/h028), EXP-130 (h079, quercetin/luteolin flavonoids — p53-independent Sp1-mediated CDKN1A/p21 induction, scored against CDK4/6 inhibitors/h052 and MDM2 inhibitors/h059), EXP-131 (h072, RGT-0474060 — oral PMS1 splicing modulator with in vivo NHP target-engagement data, scored against POLD1/MutLβ disruptors/h067 and Polβ/BER inhibitors/h063), EXP-132 (h081, CDK8/Mediator kinase inhibitors — pharmacological super-enhancer de-repression, scored against CREBBP/CBP activators/h070 and LSD1/KDM1A inhibitors/h078), EXP-133 (h159, ATF6alpha activators — the third, eIF2alpha-independent UPR arm, scored against ISRIB/eIF2B stabilizers/h097 and PERK inhibitors/h147), EXP-134 (h155, HDAC4 Class IIa corepressor-scaffold displacement, scored against HDAC3 catalytic inhibitors/h130 and pan-HDAC inhibitors/h064). All six already existed on disk with matching `_results.json` files — read each report in full and hand-wrote genuine `question`/`method`/`summary`/`limitations` text reflecting that specific report's own mechanism, evidence, and honest caveats, not templated placeholders or verbatim excerpts.
+
+- Confirmed all six report headers already use the one-field-per-line format (`**Date:**` on its own line) that `publications._report_date()` requires.
+- Computed sha256 for all 12 new reviewed-source files (6 reports + 6 results files) and added all 6 entries to `data/experiments.json`, matching the file's existing `ensure_ascii=True` JSON encoding convention, indentation, and key ordering.
+- Verified via `publications.validate_publications('.')`: 0 errors for all 6 new entries. Total remaining errors: 31, down from 37.
+- Regenerated `index.html`/`hypotheses.html` via `build_site.py --no-deploy` — diff is only the expected live-activity timestamp bump; the registry is separate from `build_site.py`'s own hardcoded `EXP-*` card list, so no card changes were expected or made.
+- Ran `python3 scripts/check_site_links.py --local .` — passed.
+- Ran `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 tests/test_publications.py` directly: 19/19 pass.
+- Re-confirmed `origin/main` was still an ancestor of this branch's tip immediately before pushing, and that the remote branch ref hadn't moved (still at `6c7e573`) since this run started — no drift, no concurrent push; posted a summary comment to issue #29.
+
+### Honest note for a future run
+**31 experiment reports remain unregistered** (`data/experiments.json` now covers 102 of 133). At the current pace (~6/run), fully closing this will take roughly 5-6 more runs. Until the registry is complete, Vercel deploys from this branch's lineage will keep failing — unchanged from every run since #251. This 2-month-plus-old, 260+-commit rolling PR (#192) still has the open architecture question raised in Run #251 (squash-merge and restart vs. continue) — worth a maintainer's look. Many unrelated open PRs (#311 CI/Vercel failure fix, #309/#306/#305/#303/#301/#298/#299/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope, but worth a maintainer's attention alongside PR #192. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox — though the GitHub Actions daily job itself has working network access, so `source_status` remains a better freshness signal than this sandbox's own fetch attempts.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 102 registered entries (was 96 before this run)
+- `publications.validate_publications('.')`: 31 errors (was 37 before this run's change)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes (`87595f7`)
