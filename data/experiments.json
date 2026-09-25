@@ -296,7 +296,7 @@
     "id": "EXP-015",
     "number": 15,
     "status": "published",
-    "title": "SEMA4D / Pepinemab Neuroinflammation Axis \u2014 Closing a Citation Gap for h043",
+    "title": "SEMA4D / Pepinemab Neuroinflammation Axis — Closing a Citation Gap for h043",
     "question": "Does blocking SEMA4D with pepinemab (VX15/2503) slow neuroinflammation and white-matter loss in Huntington's disease?",
     "method": "Scored h043 using its existing tracker evidence, including the SIGNAL-HD Phase 2 trial and supporting human-tissue and mouse-model literature, with rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "Pepinemab's SIGNAL-HD Phase 2 trial met its primary neuroimaging endpoint in early HD, the strongest direct human trial signal among the tracker's neuroinflammation hypotheses, but the cognitive benefit was only an exploratory finding and no Phase 3 has been announced.",
@@ -320,7 +320,7 @@
     "id": "EXP-016",
     "number": 16,
     "status": "published",
-    "title": "Mitochondrial Membrane Stabilization in HD \u2014 Elamipretide and Cardiolipin (h044)",
+    "title": "Mitochondrial Membrane Stabilization in HD — Elamipretide and Cardiolipin (h044)",
     "question": "Could stabilizing cardiolipin and inner-mitochondrial-membrane structure with elamipretide (SS-31) protect HD striatal neurons?",
     "method": "Scored h044 from its existing tracker rationale and comparator citations across six later reports, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "Elamipretide has real Phase 3 human safety data, but only from a different primary cardiolipin disease (Barth syndrome), not an HD trial, so every HD-specific efficacy claim remains extrapolated from preclinical models.",
@@ -344,7 +344,7 @@
     "id": "EXP-017",
     "number": 17,
     "status": "published",
-    "title": "PDE10A Inhibitors \u2014 Striatal cAMP/cGMP Rescue in HD (h045)",
+    "title": "PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD (h045)",
     "question": "Could PDE10A inhibitors (TAK-063, MP-10) rescue cAMP/cGMP signaling in the striatal neurons HD selectively destroys?",
     "method": "Scored h045 from its existing tracker rationale and comparator citations across three later reports, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "PDE10A loss is one of the earliest detectable molecular changes in HD and TAK-063 has completed human Phase 2 dosing, but that trial (in schizophrenia) missed its primary efficacy endpoint and no dedicated HD trial exists.",
@@ -489,7 +489,7 @@
     "id": "EXP-025",
     "number": 25,
     "status": "published",
-    "title": "CRISPR Direct HTT Allele Editing \u2014 Excision, Knockout, and CRISPRi (h086)",
+    "title": "CRISPR Direct HTT Allele Editing — Excision, Knockout, and CRISPRi (h086)",
     "question": "Could CRISPR-based editing of the HTT gene itself (CAG excision, allele-selective knockout, or CRISPRi silencing) offer a one-time alternative to lifelong HTT-lowering drugs?",
     "method": "Scored h086, a class-level hypothesis spanning three CRISPR strategies, from its existing tracker rationale plus cross-references to AMT-130 (delivery precedent) and WVE-003 (allele-selectivity precedent), using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "All three CRISPR strategies act on the HTT gene rather than its transcript, offering a potentially one-time intervention, and the surgical AAV delivery route is de-risked by AMT-130's regulatory submission; but no AAV-CRISPR construct has ever been dosed in an HD patient, Cas9 immunogenicity is unresolved, and permanent off-target edits in post-mitotic neurons cannot be reversed.",
@@ -614,7 +614,7 @@
     "id": "EXP-031",
     "number": 31,
     "status": "published",
-    "title": "EZH2/PRC2 Inhibition \u2014 Restoring the EZH2-Let-7 Axis in HD (h092)",
+    "title": "EZH2/PRC2 Inhibition — Restoring the EZH2-Let-7 Axis in HD (h092)",
     "question": "Can EZH2/PRC2 inhibition restore silenced neurogenic and astroglial gene programs in HD striatum by reactivating the mHTT-disrupted EZH2-Let-7 axis, and does tazemetostat's existing FDA approval give this mechanism a faster path to an HD trial than novel-compound targets in the tracker?",
     "method": "Scored h092 from its existing tracker rationale, including a single 2026 mechanistic paper on mHTT-driven EZH2 hyperactivity and tazemetostat's FDA approval as an EZH2 inhibitor, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "A 2026 paper reports that mHTT impairs Let-7-mediated repression of EZH2, silencing neurogenic and astroglial gene programs via excess H3K27me3, and tazemetostat is already an FDA-approved EZH2 inhibitor with a human safety record; but the entire HD-specific mechanistic case rests on that one paper with no independent replication, and no EZH2 inhibitor has been dosed in an HD animal model with a published behavioral endpoint.",
@@ -664,14 +664,14 @@
     "id": "EXP-033",
     "number": 33,
     "status": "published",
-    "title": "CaMKII\u03b8 Inhibitors for Striatal MSN Protection in HD (h094)",
-    "question": "Can selective inhibition of the CaMKII\u03b8 isoform interrupt the mHTT-driven excitotoxic cascade before it reaches the NMDA receptor, and does the total absence of an isoform-selective CaMKII\u03b8 compound in any clinical pipeline make this a real near-term drug target or a mechanism-only hypothesis?",
-    "method": "Scored h094 from its existing tracker rationale, including co-immunoprecipitation evidence of mHTT-CaMKII\u03b8 interaction and a pan-CaMKII inhibitor's spine-rescue effect in R6/2 mice, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
-    "summary": "CaMKII\u03b8 co-immunoprecipitates with the mHTT N-terminal fragment in vivo, and the pan-CaMKII inhibitor KN-93 rescues dendritic spine loss in the R6/2 HD mouse model, with CAMK2T atlas data showing striatal-MSN enrichment that could give an isoform-selective compound a therapeutic window; but zero isoform-selective CaMKII\u03b8 compounds exist in any clinical pipeline for any indication, and the only efficacy data used a non-selective tool compound.",
+    "title": "CaMKIIθ Inhibitors for Striatal MSN Protection in HD (h094)",
+    "question": "Can selective inhibition of the CaMKIIθ isoform interrupt the mHTT-driven excitotoxic cascade before it reaches the NMDA receptor, and does the total absence of an isoform-selective CaMKIIθ compound in any clinical pipeline make this a real near-term drug target or a mechanism-only hypothesis?",
+    "method": "Scored h094 from its existing tracker rationale, including co-immunoprecipitation evidence of mHTT-CaMKIIθ interaction and a pan-CaMKII inhibitor's spine-rescue effect in R6/2 mice, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "CaMKIIθ co-immunoprecipitates with the mHTT N-terminal fragment in vivo, and the pan-CaMKII inhibitor KN-93 rescues dendritic spine loss in the R6/2 HD mouse model, with CAMK2T atlas data showing striatal-MSN enrichment that could give an isoform-selective compound a therapeutic window; but zero isoform-selective CaMKIIθ compounds exist in any clinical pipeline for any indication, and the only efficacy data used a non-selective tool compound.",
     "limitations": [
       "No clinical precedent exists at all for this compound class in any disease; the entire evidence base is preclinical or mechanistic.",
       "Selectivity is aspirational, not demonstrated: KN-93 is a pan-CaMKII inhibitor, so every efficacy claim traces back to a non-selective compound.",
-      "Causal direction is unresolved \u2014 no source reviewed distinguishes whether CaMKII\u03b8 dysregulation drives MSN excitotoxicity or is simply a downstream marker of it.",
+      "Causal direction is unresolved — no source reviewed distinguishes whether CaMKIIθ dysregulation drives MSN excitotoxicity or is simply a downstream marker of it.",
       "PMIDs were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
     ],
     "run_state": "completed",
@@ -696,7 +696,7 @@
     "limitations": [
       "The only HD-specific interventional evidence (coniferaldehyde) comes from the 3-NP chemical model, not a genetic mHTT-expressing model, so mechanistic generalizability is unconfirmed.",
       "JAK2 inhibitors carry known immunosuppressive risk (infections, cytopenias), and the therapeutic dose window for chronic CNS use in a neurodegenerative disease is unestablished.",
-      "STAT3 has a dual role \u2014 pro-inflammatory in glia but neuroprotective in some neurons via BDNF-TrkB signaling \u2014 so pathway-wide inhibition could suppress both effects together.",
+      "STAT3 has a dual role — pro-inflammatory in glia but neuroprotective in some neurons via BDNF-TrkB signaling — so pathway-wide inhibition could suppress both effects together.",
       "PMIDs were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
     ],
     "run_state": "completed",
@@ -716,10 +716,10 @@
     "status": "published",
     "title": "NRF2/KEAP1 Antioxidant Activators for HD Oxidative Stress (h096)",
     "question": "Can FDA-approved NRF2 activators restore the broad Phase II antioxidant transcriptome that mHTT's sequestration of KEAP1 collapses in HD striatal neurons, and does that broad transcriptional defense offer a real advantage over single-target oxidative-stress approaches already in the tracker?",
-    "method": "Scored h096 from its existing tracker rationale \u2014 narrative evidence_for/evidence_against claims with no PMID anchor \u2014 including dimethyl fumarate's confirmed CNS NRF2 activation in multiple sclerosis and sulforaphane's rescue in R6/2 mice, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h096 from its existing tracker rationale — narrative evidence_for/evidence_against claims with no PMID anchor — including dimethyl fumarate's confirmed CNS NRF2 activation in multiple sclerosis and sulforaphane's rescue in R6/2 mice, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "Mutant HTT sequesters KEAP1 and collapses the Phase II antioxidant transcriptome (HO-1, NQO1, GCLM, TXNRD1, SRXN1) in HD patient striatum and R6/2 mice; dimethyl fumarate is FDA-approved with confirmed CNS NRF2 target-gene activation in multiple sclerosis, and sulforaphane improved motor performance and reduced mHTT aggregates in the R6/2 genetic HD model; but no HD-specific clinical trials exist for any NRF2 activator, and the class's most potent compound (bardoxolone methyl) failed Phase 3 in a different disease on cardiac safety grounds.",
     "limitations": [
-      "The tracker entry carries no PMID anchor, only narrative evidence_for/evidence_against claims \u2014 this report notes that gap directly rather than inventing a citation to fill it.",
+      "The tracker entry carries no PMID anchor, only narrative evidence_for/evidence_against claims — this report notes that gap directly rather than inventing a citation to fill it.",
       "No HD-specific clinical trials exist for any NRF2 activator; every efficacy datapoint comes from a different indication (MS, CKD) or preclinical HD mouse models.",
       "Bardoxolone methyl, the most potent compound in this mechanistic class, already failed a Phase 3 trial on cardiac safety grounds in a different disease.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
@@ -741,11 +741,11 @@
     "status": "published",
     "title": "ISR/eIF2B Stabilizers for HD Integrated Stress Response (h097)",
     "question": "Can ISRIB and its eIF2B-stabilizing analogs override the convergent p-eIF2alpha translation block driven by four independently activated ISR kinases in HD striatum, and does acting at that single downstream convergence point offer a real advantage over the tracker's other proteostasis and stress-response strategies?",
-    "method": "Scored h097 from its existing tracker rationale \u2014 one PMID anchor confirming ISR hyperactivation in an HD cellular model plus narrative in vivo claims \u2014 including ISRIB's structurally confirmed eIF2B-binding mechanism and its neuroprotective signal across TBI, prion, and PD models, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h097 from its existing tracker rationale — one PMID anchor confirming ISR hyperactivation in an HD cellular model plus narrative in vivo claims — including ISRIB's structurally confirmed eIF2B-binding mechanism and its neuroprotective signal across TBI, prion, and PD models, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "Mutant HTT hyperactivates four independent ISR kinases (PERK, HRI, GCN2, PKR) that converge on eIF2alpha phosphorylation and an ATF4/CHOP apoptotic program, confirmed in an HD cellular model and in R6/2 and zQ175 mouse striatum; ISRIB stabilizes the eIF2B decamer to override this block at a single downstream point, with the drug-target binding mode confirmed by cryo-EM and a broad neuroprotective signal across TBI, prion, and Down syndrome models; but no ISRIB analog has entered a Phase 1 trial for any indication, and every positive efficacy result comes from a non-HD model.",
     "limitations": [
       "The tracker entry carries a single PMID anchor for ISR hyperactivation in an HD cellular model; the in vivo ATF4/CHOP claim in R6/2 and zQ175 mice is narrative rather than independently sourced.",
-      "No HD-specific efficacy data exists for ISRIB or its analogs \u2014 every positive neuroprotective result comes from non-HD models (TBI, prion disease, Down syndrome, Parkinson's).",
+      "No HD-specific efficacy data exists for ISRIB or its analogs — every positive neuroprotective result comes from non-HD models (TBI, prion disease, Down syndrome, Parkinson's).",
       "No compound in this class has reached even a Phase 1 trial for any human indication, unlike several other tracked proteostasis strategies.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
     ],
@@ -766,11 +766,11 @@
     "status": "published",
     "title": "S1P Receptor Modulators for the Ceramide/S1P Axis in HD Striatum (h098)",
     "question": "Does re-engaging S1P receptor signaling with an approved MS drug correct the ceramide-up/S1P-down sphingolipid imbalance mHTT drives in HD striatum, and does acting on both the neuroinflammatory and direct anti-apoptotic arms of that imbalance offer a real advantage over the tracker's other neuroinflammation-focused strategies?",
-    "method": "Scored h098 from its existing tracker rationale \u2014 three PMID anchors covering ceramide accumulation, SphK1 suppression, and convergent HD striatal neurodegeneration drivers \u2014 including fingolimod's and siponimod's FDA approval and confirmed CNS exposure from MS trials, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h098 from its existing tracker rationale — three PMID anchors covering ceramide accumulation, SphK1 suppression, and convergent HD striatal neurodegeneration drivers — including fingolimod's and siponimod's FDA approval and confirmed CNS exposure from MS trials, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "mHTT raises striatal ceramide via ASMase/SMPD1 hyperactivation and lowers S1P via SphK1 suppression, confirmed in HD striatum, R6/2 mouse neurons, and HD patient-derived cells; fingolimod and siponimod are FDA-approved, CNS-penetrant S1P receptor modulators with confirmed CSF exposure that could re-engage PI3K/Akt survival signaling and suppress microglial cytokine release simultaneously; but no HD clinical trial data exists for any S1P modulator, and fingolimod trials in ALS and PD have not produced strong clinical benefit signals.",
     "limitations": [
       "All three of h098's PMID anchors document the underlying sphingolipid dysregulation, not an actual fingolimod or siponimod efficacy result in an HD model.",
-      "No HD-specific efficacy data exists for any S1P modulator \u2014 every positive neuroprotective result comes from non-HD models (ALS, PD, EAE, TBI).",
+      "No HD-specific efficacy data exists for any S1P modulator — every positive neuroprotective result comes from non-HD models (ALS, PD, EAE, TBI).",
       "Fingolimod and siponimod trials in ALS and PD have not shown strong clinical benefit, tempering optimism despite the HD-specific mechanistic rationale.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
     ],
@@ -791,12 +791,12 @@
     "status": "published",
     "title": "WASH Complex / Arp2/3-Dependent Endosomal Microautophagy in HD (h099)",
     "question": "Does restoring WASH-driven, Arp2/3-dependent endosomal microautophagy offer a genuinely orthogonal route to clear mHTT aggregates in HD neurons, distinct from the tracker's four other protein-quality-control strategies, and how far is it from a testable drug candidate compared to those more mature strategies?",
-    "method": "Scored h099 from its existing tracker rationale \u2014 two 2026 preprints on WASH's non-redundant role in endosomal microautophagy and mHTT's shifted actin-cytoskeletal interactome \u2014 compared against five named tracker comparators in the mHTT protein-quality-control space, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h099 from its existing tracker rationale — two 2026 preprints on WASH's non-redundant role in endosomal microautophagy and mHTT's shifted actin-cytoskeletal interactome — compared against five named tracker comparators in the mHTT protein-quality-control space, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "WASH is uniquely non-redundant among actin nucleation-promoting factors for endosomal microautophagy (e-MI), a lysosomal clearance route distinct from mTOR macroautophagy and chaperone-mediated autophagy, and mHTT's rewired interactome gains contacts with this same actin-organizing machinery; retromer pharmacological stabilizers already exist in preclinical Parkinson's development for the upstream WASH-recruitment step; but no selective, CNS-penetrant Arp2/3-at-late-endosomes activator exists in any form, both source citations are unreplicated 2026 preprints, and no report yet shows mHTT is an actual e-MI cargo.",
     "limitations": [
       "Both of h099's tracker citations are 2026 preprints rather than peer-reviewed papers, and this run did not re-verify either against a published version.",
       "No drug candidate exists for the core mechanistic step (selective late-endosome Arp2/3 activation), unlike several other tracked protein-quality-control strategies that already have a named, dosed compound.",
-      "The mechanistic case rests on e-MI decline tracking with neurodegeneration generally and mHTT's interactome shift toward actin machinery \u2014 neither directly demonstrates mHTT is cleared via this route.",
+      "The mechanistic case rests on e-MI decline tracking with neurodegeneration generally and mHTT's interactome shift toward actin machinery — neither directly demonstrates mHTT is cleared via this route.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
     ],
     "run_state": "completed",
@@ -816,7 +816,7 @@
     "status": "published",
     "title": "ROCK1/2 (Rho Kinase) Inhibition for Structural Rescue in HD (h100)",
     "question": "Does ROCK1/2 inhibition offer a genuinely orthogonal structural-rescue route for HD medium spiny neurons, distinct from the tracker's mHTT-lowering, autophagy/UPS, epigenetic, and inflammatory-pathway strategies, and how does its evidence and drug-development maturity compare to the tracker's other kinase-targeting entries?",
-    "method": "Scored h100 from its existing tracker rationale \u2014 a direct cell-model efficacy paper (Bauer et al. 2009) plus an in vivo RhoA-GTP elevation finding in R6/2 mouse striatum \u2014 compared against two named tracker comparators sharing a substrate or mechanism edge, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h100 from its existing tracker rationale — a direct cell-model efficacy paper (Bauer et al. 2009) plus an in vivo RhoA-GTP elevation finding in R6/2 mouse striatum — compared against two named tracker comparators sharing a substrate or mechanism edge, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "RhoA-GTP loading is elevated pre-symptomatically in R6/2 HD mouse striatum, and its downstream effectors ROCK1/2 drive neurite retraction, tau hyperphosphorylation, and Bcl-XL-mediated apoptosis in MSNs; Y-27632 reduced mHTT aggregate burden and restored neurite outgrowth in HD PC12 cells, and two ROCK inhibitors (belumosudil, fasudil) are already regulatory-approved for other indications with CNS exposure data; but no HD-specific clinical trial data exists for any ROCK inhibitor, and systemic ROCK inhibition's known vasodilation/hypotension risk limits dose escalation.",
     "limitations": [
       "Every efficacy signal for h100 is preclinical (PC12 cells or rodent HD models); belumosudil's and fasudil's human safety data come from cGvHD and cerebral vasospasm, not HD.",
@@ -841,10 +841,10 @@
     "status": "published",
     "title": "Perineuronal Net (PNN) / CSPG Targeting in Huntington's Disease (h101)",
     "question": "Does dissolving perineuronal nets release extracellular mutant huntingtin trapped by chondroitin sulfate proteoglycans in HD-vulnerable striatal tissue, and does this route complement the tracker's other extracellular-clearance strategy (glymphatic enhancers) rather than duplicate it?",
-    "method": "Scored h101 from its existing tracker rationale \u2014 a 2026 commentary proposing extracellular mHTT/PNN interaction plus cross-disease precedent for chondroitinase ABC and HSPG-stripping \u2014 compared against one named tracker comparator sharing the extracellular-clearance goal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h101 from its existing tracker rationale — a 2026 commentary proposing extracellular mHTT/PNN interaction plus cross-disease precedent for chondroitinase ABC and HSPG-stripping — compared against one named tracker comparator sharing the extracellular-clearance goal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "Secreted extracellular mHTT is proposed to be trapped by chondroitin sulfate proteoglycans in perineuronal nets, mirroring HSPG-mediated sequestration of amyloid-beta and alpha-synuclein in other neurodegenerative diseases; chondroitinase ABC carries over 100 published spinal cord injury studies with no observed systemic toxicity, the deepest CNS safety record of any PNN-dissolving agent tracked; but the core HD-specific claim rests on a single 2026 commentary rather than direct binding data, no systemic delivery route exists for ChABC, and PNN dissolution could destabilize already-vulnerable MSN synaptic connectivity.",
     "limitations": [
-      "The tracker's sole direct source is a commentary proposing that extracellular mHTT interacts with PNN CSPGs by analogy to other diseases \u2014 no cited experiment directly shows mHTT binding aggrecan or brevican.",
+      "The tracker's sole direct source is a commentary proposing that extracellular mHTT interacts with PNN CSPGs by analogy to other diseases — no cited experiment directly shows mHTT binding aggrecan or brevican.",
       "ChABC is a bacterially derived enzyme that cannot cross the blood-brain barrier; every HD application would require intrathecal or intraparenchymal delivery.",
       "PNNs also stabilize mature synaptic connections, so indiscriminate dissolution in already-vulnerable HD striatum could be net destabilizing rather than protective.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
@@ -866,10 +866,10 @@
     "status": "published",
     "title": "KCC2 (SLC12A5) Positive Allosteric Modulators for GABAergic Rescue in HD (h102)",
     "question": "Does restoring KCC2-dependent chloride extrusion in HD striatal MSNs reverse the GABA polarity switch caused by mHTT-driven KCC2 loss, and does this route act on a mechanistically distinct axis from the tracker's other excitability-restoration strategies rather than duplicating them?",
-    "method": "Scored h102 from its existing tracker rationale \u2014 a direct HD-model finding of KCC2 reduction in R6/2 and knock-in mouse striatum plus CLP290's confirmed oral bioavailability and CNS exposure in a pain model \u2014 compared against two named tracker comparators sharing the MSN excitability-restoration goal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "method": "Scored h102 from its existing tracker rationale — a direct HD-model finding of KCC2 reduction in R6/2 and knock-in mouse striatum plus CLP290's confirmed oral bioavailability and CNS exposure in a pain model — compared against two named tracker comparators sharing the MSN excitability-restoration goal, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "mHTT reduces KCC2 expression in striatal MSNs, confirmed in R6/2 and knock-in HD mouse models, shifting the GABA-A reversal potential toward depolarization so inhibitory GABAergic input paradoxically becomes excitatory; CLP257/CLP290 are KCC2-selective positive allosteric modulators, with CLP290 already an orally bioavailable, CNS-penetrant prodrug with confirmed in vivo efficacy in a spinal pain model; but no CLP257/CLP290/SW02 compound has been tested in an HD-specific rodent model, and broad KCC2 enhancement risks disrupting circuit-level excitation/inhibition balance beyond the MSNs it targets.",
     "limitations": [
-      "CLP257/CLP290's only published in vivo efficacy is in spinal chronic constriction injury pain and epilepsy models \u2014 no published data yet tests motor or cognitive outcomes in an HD mouse model.",
+      "CLP257/CLP290's only published in vivo efficacy is in spinal chronic constriction injury pain and epilepsy models — no published data yet tests motor or cognitive outcomes in an HD mouse model.",
       "KCC2 positive allosteric modulation is not MSN-selective; interneurons and other striatal cell types expressing KCC2 would also be affected, with unclear net effect on circuit-level inhibition.",
       "mHTT is reported to alter GABA-A receptor subunit composition independently of chloride gradients, so this hypothesis assumes but does not establish that fixing Cl- extrusion alone is sufficient.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
@@ -1117,8 +1117,8 @@
     "id": "EXP-051",
     "number": 51,
     "status": "published",
-    "title": "MSH3/MutS\u03b2 Inhibition to Block Somatic CAG Repeat Expansion in HD (h112)",
-    "question": "Does inhibiting MutS\u03b2 (MSH2-MSH3), the strongest human genetic modifier of HD onset age, block the ongoing somatic CAG repeat expansion that drives selective striatal neuron vulnerability -- and how does this expansion-blocking strategy compare to the tracker's HTT-expression-lowering hypotheses it explicitly names as orthogonal?",
+    "title": "MSH3/MutSβ Inhibition to Block Somatic CAG Repeat Expansion in HD (h112)",
+    "question": "Does inhibiting MutSβ (MSH2-MSH3), the strongest human genetic modifier of HD onset age, block the ongoing somatic CAG repeat expansion that drives selective striatal neuron vulnerability -- and how does this expansion-blocking strategy compare to the tracker's HTT-expression-lowering hypotheses it explicitly names as orthogonal?",
     "method": "Scored h112 from its existing tracker rationale -- the GeM-HD Consortium's 2019 genome-wide modifier study plus convergent genetic-ablation evidence across three independent HD mouse models -- against two named tracker comparators (h084, h086) that lower HTT expression through an orthogonal mechanism, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
     "summary": "The GeM-HD Consortium's genome-wide modifier study identified MSH3 as the single strongest human genetic modifier of HD onset age, delaying onset by roughly six years per minor allele copy; three independent HD mouse models (R6/1, HdhQ111, zQ175) converge on MSH3 loss blocking or substantially reducing the somatic CAG repeat expansion that accumulates in striatal neurons over decades. MSH3 inhibition never touches HTT mRNA or protein, making it orthogonal to and potentially combinable with the tracker's expression-lowering strategies, but it can only slow future expansion, not reverse mHTT burden already present, and no human has yet received an MSH3 inhibitor.",
     "limitations": [
@@ -1143,15 +1143,15 @@
     "id": "EXP-052",
     "number": 52,
     "status": "published",
-    "title": "Laquinimod's NF-\u03baB / BDNF Neuroprotective Axis in HD (h113)",
-    "question": "Does laquinimod's direct NF-\u03baB p65 nuclear-translocation block, combined with its BDNF and Bcl-xL up-regulation, offer a genuinely upstream neuroprotective mechanism for HD -- and how does its unique human clinical-trial MRI signal compare to the tracker's other neuroinflammation hypotheses that sit downstream of the same NF-\u03baB axis?",
-    "method": "Scored h113 from its existing tracker rationale -- the completed LEGATO-HD Phase 2b human trial plus R6/2 mouse data on BDNF and glial markers -- against three named tracker comparators (h001, h051, h095) acting at different points on the same NF-\u03baB-driven inflammatory cascade, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
-    "summary": "Laquinimod blocks NF-\u03baB p65 nuclear translocation directly, one step upstream of two other tracked neuroinflammation hypotheses, while also independently elevating BDNF and Bcl-xL; it is the only hypothesis in its four-way comparator set backed by a completed, randomized, placebo-controlled human HD trial (LEGATO-HD, n=398), whose exploratory high-dose arm showed roughly 30% slower cortical atrophy on MRI. It nonetheless scores lowest of the four comparators because that same trial's primary motor endpoint failed, the positive MRI signal was exploratory rather than confirmatory, and the HD development program has not visibly advanced since 2019.",
+    "title": "Laquinimod's NF-κB / BDNF Neuroprotective Axis in HD (h113)",
+    "question": "Does laquinimod's direct NF-κB p65 nuclear-translocation block, combined with its BDNF and Bcl-xL up-regulation, offer a genuinely upstream neuroprotective mechanism for HD -- and how does its unique human clinical-trial MRI signal compare to the tracker's other neuroinflammation hypotheses that sit downstream of the same NF-κB axis?",
+    "method": "Scored h113 from its existing tracker rationale -- the completed LEGATO-HD Phase 2b human trial plus R6/2 mouse data on BDNF and glial markers -- against three named tracker comparators (h001, h051, h095) acting at different points on the same NF-κB-driven inflammatory cascade, using rule-based deterministic scoring (no live PubMed access or LLM run this cycle).",
+    "summary": "Laquinimod blocks NF-κB p65 nuclear translocation directly, one step upstream of two other tracked neuroinflammation hypotheses, while also independently elevating BDNF and Bcl-xL; it is the only hypothesis in its four-way comparator set backed by a completed, randomized, placebo-controlled human HD trial (LEGATO-HD, n=398), whose exploratory high-dose arm showed roughly 30% slower cortical atrophy on MRI. It nonetheless scores lowest of the four comparators because that same trial's primary motor endpoint failed, the positive MRI signal was exploratory rather than confirmatory, and the HD development program has not visibly advanced since 2019.",
     "limitations": [
       "LEGATO-HD's primary endpoint (UHDRS-TMS at the approved 0.5mg/d dose) was not met -- a completed Phase 2b failure, not merely an absence of data.",
       "The positive MRI atrophy signal comes from an underpowered, exploratory 1.0mg/d arm that was never the trial's pre-specified confirmatory analysis.",
       "No active HD development program exists today -- reviving it would require new sponsor commitment rather than continuing an existing pipeline.",
-      "Three other tracked hypotheses already address different nodes of the same NF-\u03baB-driven cascade, two with higher scores despite lacking laquinimod's human trial data.",
+      "Three other tracked hypotheses already address different nodes of the same NF-κB-driven cascade, two with higher scores despite lacking laquinimod's human trial data.",
       "Claims were not re-verified against live PubMed in this run, since E-utilities access is blocked by this sandbox's outbound network policy."
     ],
     "run_state": "completed",
@@ -2022,8 +2022,8 @@
     "id": "EXP-114",
     "number": 114,
     "status": "published",
-    "title": "SCN4B/Nav\u03b24: Voltage-Gated Sodium Channel Subunit Restoration in HD (h180)",
-    "question": "Given a March 2026 preprint showing bidirectional causal evidence that Scn4b loss phenocopies HD-like deficits while AAV-mediated Scn4b overexpression rescues motor and cognitive phenotypes in an HD mouse model, does gene augmentation of the sodium channel auxiliary subunit SCN4B/Nav\u03b24 offer a genuinely distinct therapeutic angle compared to already-tracked MSN-excitability strategies (KCC2 potentiation, GLT-1/EAAT2 upregulation)?",
+    "title": "SCN4B/Navβ4: Voltage-Gated Sodium Channel Subunit Restoration in HD (h180)",
+    "question": "Given a March 2026 preprint showing bidirectional causal evidence that Scn4b loss phenocopies HD-like deficits while AAV-mediated Scn4b overexpression rescues motor and cognitive phenotypes in an HD mouse model, does gene augmentation of the sodium channel auxiliary subunit SCN4B/Navβ4 offer a genuinely distinct therapeutic angle compared to already-tracked MSN-excitability strategies (KCC2 potentiation, GLT-1/EAAT2 upregulation)?",
     "method": "Scored AAV9-SCN4B gene augmentation against two already-tracked comparators addressing striatal MSN excitability from different upstream nodes -- KCC2 positive allosteric modulation (h102) and GLT-1/EAAT2 upregulation (h125) -- using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew only on the single March 2026 bioRxiv preprint, which has not yet been peer-reviewed.",
     "summary": "SCN4B gene augmentation scored highest (53.2/100), driven by rare bidirectional causal evidence (loss-of-function and gain-of-function data pointing the same direction in the same HD mouse model) and a dual mechanism spanning both electrophysiology (action-potential kinetics) and dendritic spine structure. Its lower feasibility score reflects the lack of any existing small-molecule route -- unlike the repurposed comparators (KCC2 modulators, ceftriaxone), which can be tested sooner but address narrower slices of the excitability/structural phenotype.",
     "limitations": [
@@ -2047,10 +2047,10 @@
     "id": "EXP-115",
     "number": 115,
     "status": "published",
-    "title": "DTB-acid: Multi-Target KMO/Caspase-6/GSK-3\u03b2 Inhibitor in HD (h181)",
-    "question": "Does DTB-acid -- a natural-product-derived compound identified via a 695,000+-compound in silico screen as binding KMO, Caspase-6, and GSK-3\u03b2 simultaneously -- offer meaningful polypharmacology advantages over the already-tracked single-target KMO (h038) and GSK-3\u03b2 (h127) inhibitors, given it has no wet-lab validation yet?",
+    "title": "DTB-acid: Multi-Target KMO/Caspase-6/GSK-3β Inhibitor in HD (h181)",
+    "question": "Does DTB-acid -- a natural-product-derived compound identified via a 695,000+-compound in silico screen as binding KMO, Caspase-6, and GSK-3β simultaneously -- offer meaningful polypharmacology advantages over the already-tracked single-target KMO (h038) and GSK-3β (h127) inhibitors, given it has no wet-lab validation yet?",
     "method": "Scored DTB-acid against the two already-tracked single-target comparators using a deterministic rule-based rubric across evidence, feasibility, and novelty. No LLM call and no network access; scoring drew only on a February 2026 Scientific Reports in silico discovery paper (molecular docking, induced-fit docking, and ADMET profiling), with no in vitro or in vivo data available.",
-    "summary": "Both single-target comparators outscored DTB-acid (KMO inhibition 46.0/100, GSK-3\u03b2 inhibition 45.4/100, vs. DTB-acid 44.0/100), reflecting their more mature HD-specific pharmacology literature and clearer mechanistic attribution. DTB-acid leads on novelty as the first tracked hypothesis to directly target Caspase-6 -- the protease that cleaves full-length mHTT at D586 to generate the toxic N-terminal fragment -- layered on top of two already-precedented targets, but remains purely computational with no wet-lab confirmation.",
+    "summary": "Both single-target comparators outscored DTB-acid (KMO inhibition 46.0/100, GSK-3β inhibition 45.4/100, vs. DTB-acid 44.0/100), reflecting their more mature HD-specific pharmacology literature and clearer mechanistic attribution. DTB-acid leads on novelty as the first tracked hypothesis to directly target Caspase-6 -- the protease that cleaves full-length mHTT at D586 to generate the toxic N-terminal fragment -- layered on top of two already-precedented targets, but remains purely computational with no wet-lab confirmation.",
     "limitations": [
       "Purely in silico finding -- no in vitro binding assay, no cell-based or in vivo HD model data yet reported.",
       "Multi-target engagement compounds off-target/interaction risk and complicates mechanism attribution relative to single-target comparators.",
@@ -2391,6 +2391,944 @@
     "reviewed_sources": {
       "data/experiment_128_pkc_ab1_enzastaurin_report.md": "16f6274617e4659babd7447f00104ab998d40cca676204a5b4f8bf73f30d6f08",
       "data/experiment_128_pkc_ab1_enzastaurin_results.json": "3b9a370a32831a50bb810d8b0ca26a933d3df76ecd93a90d2550dbd1ee482981"
+    }
+  },
+  {
+    "id": "EXP-129",
+    "number": 129,
+    "status": "published",
+    "title": "Sonic Hedgehog/SMO Agonism: Restoring the Upstream Transcriptional Program Behind DARPP-32, Not Just the Protein or the Signal",
+    "question": "Does Strategy A: PDE10A inhibitors -- downstream cAMP/cGMP signaling restoration, human safety data (h045, comparator) score better than the tracked comparators (Strategy B: SHH/SMO agonists -- upstream GLI1/GLI2 transcriptional restoration of the full MSN identity program (h157); Strategy C: AB-1001 -- AAV-delivered DARPP-32 gene replacement, first-in-human trial underway (h028, comparator))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. SHH/SMO agonists are the tracked hypothesis with no dedicated experiment that targets the most upstream node of the three: mHTT suppresses Sonic Hedgehog pathway activity in striatal MSNs through NF-Y sequestration (reducing SHH ligand production), primary cilia disruption (blocking SMO/GLI activation), and BDNF loss (removing synergistic trophic support). SMO agonists (SAG 1.3, purmorphamine, 20(S)-hydroxycholesterol, GSA-10) bypass the ligand deficiency directly, restoring GLI1/GLI2-driven transcription of the full MSN identity gene program — DARPP-32, Enkephalin, Drd1, and Drd2 together.",
+    "summary": "PDE10A inhibitors (h045) score highest here on the strength of being the only strategy of the three with human clinical safety data and the earliest-detectable, PET-validated HD biomarker — real-world dosing experience, even from a different indication, outweighs the broader transcriptional ambition of the other two strategies in this scoring model. AB-1001 (h028) scores second: it is already in a first-in-human HD trial, the deepest disease-specific clinical stage of the three, but its single-gene DARPP-32 replacement leaves Enkephalin, Drd1, and Drd2 loss unaddressed. SHH/SMO agonists (h157) rank lowest on this composite despite targeting the most upstream and broadest node — zero human dosing data of any kind, plus a cilia-dependence liability that mHTT itself worsens, hold back a mechanism with real preclinical signal (rotarod improvement and DARPP-32 rescue in two independent HD model systems).",
+    "limitations": [
+      "No dedicated HD-specific clinical trial yet -- all human safety data comes from a different indication (schizophrenia)",
+      "Acts only on signaling downstream of existing DARPP-32 protein -- does nothing to reverse the transcriptional collapse of DARPP-32 expression itself that both h157 and h028 target directly",
+      "Zero human trial data of any kind -- SMO agonists in this class have not been dosed in any CNS disease population, HD or otherwise",
+      "Depends on functional primary cilia in surviving MSNs for SMO/GLI signal transduction, and mHTT itself disrupts cilia formation -- a potential ceiling on efficacy that neither PDE10A inhibition nor AAV gene delivery shares",
+      "Single-gene replacement does not address Enkephalin, Drd1, or Drd2 loss -- the coordinated MSN identity program h157 targets as a whole",
+      "Neurosurgical stereotactic delivery carries the same procedural, immunogenicity, and pre-existing-AAV-immunity exclusion risks as AMT-130 and other AAV programs already in this tracker"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-14",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_129_shh_smo_gli_darpp32_report.md",
+    "results": "data/experiment_129_shh_smo_gli_darpp32_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_129_shh_smo_gli_darpp32_report.md": "5c62b37688af37ac60a4e5c887c66223f2453f1a4ad1453d999e96b27920d070",
+      "data/experiment_129_shh_smo_gli_darpp32_results.json": "cd6a09ad6ec93ee04cbff1f14a5d08cb133683cbde0825f17807e3219c7e604c"
+    }
+  },
+  {
+    "id": "EXP-130",
+    "number": 130,
+    "status": "published",
+    "title": "The CDKN1A/p21 MSN Survival Axis: Direct Transcriptional Induction vs. Indirect p53-Mediated Induction vs. Downstream Protein Stabilization",
+    "question": "Does Strategy C: Flavonoids (quercetin / luteolin) -- direct p53-independent Sp1-mediated CDKN1A induction, strong safety record (h079) score better than the tracked comparators (Strategy A: CDK4/6 inhibitors -- downstream p21 protein stabilization, FDA-approved CNS-penetrant scaffold (h052, comparator); Strategy B: MDM2 inhibitors -- indirect p53-mediated CDKN1A transcriptional induction, clinical-stage oncology scaffolds (h059))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. PMID 42409247 established that CDKN1A (p21/WAF1/CIP1) has a non-canonical, cell-cycle-independent neuroprotective function specific to striatal medium spiny neurons (MSNs) — the neurons most vulnerable to mHTT toxicity. CDKN1A loss accelerates MSN death under mHTT challenge; CDKN1A upregulation is protective. Three tracked hypotheses target this single node at three different points: quercetin/luteolin (h079) activate CDKN1A transcription directly via Sp1, independent of p53 status; MDM2 inhibitors (h059) stabilize p53, which then transcriptionally upregulates CDKN1A; and CDK4/6 inhibitors (h052) act purely downstream, preventing degradation of whatever p21 protein already exists. This is the first experiment to compare all three CDKN1A-axis strategies directly against each other.",
+    "summary": "Flavonoids (h079) edge out the other two strategies by a narrow margin (49.8 vs. 47.4 vs. 47.0) — the only strategy of the three whose CDKN1A induction does not depend on p53 pathway integrity, combined with a strong human safety record from decades of dietary and supplement exposure, is enough to offset having the lowest direct evidence score of the three. CDK4/6 inhibitors (h052) score a close second: being FDA-approved with demonstrated human CNS penetration gives it the best feasibility of the three, but acting only on existing p21 protein rather than inducing new transcription caps its novelty and keeps it from pulling ahead. MDM2 inhibitors (h059) rank third, essentially tied with h052 — clinical-stage oncology scaffolds give it real human PK data, but its CDKN1A induction is entirely contingent on functional p53 signaling that HD pathology may itself compromise, a dependency neither of the other two strategies shares.",
+    "limitations": [
+      "No dedicated HD animal model or MSN-specific dosing study yet exists for either flavonoid -- the CDKN1A-Sp1 mechanism is established in other tissue contexts, not yet demonstrated in striatal MSNs under mHTT challenge",
+      "Flavonoid pharmacokinetics (low bioavailability, rapid glucuronidation/sulfation) are a known class-wide liability that could limit sustained CNS CDKN1A induction at tolerable oral doses",
+      "Acts only on protein stability of existing p21 -- does nothing to increase CDKN1A transcription, so its ceiling is capped by however much p21 mRNA the MSN is still producing",
+      "Chronic CDK4/6 inhibition carries class-wide myelosuppression and GI toxicity risk in oncology dosing, an unresolved tolerability question for indefinite CNS use in HD",
+      "p53 pathway activation carries a class-wide apoptosis-induction liability in dividing cells -- MSNs are post-mitotic, but systemic exposure still raises a p53-mediated senescence/apoptosis risk in other tissues that h079's more targeted Sp1 route may not share",
+      "CDKN1A induction here is entirely contingent on functional p53 signaling in aging or stressed MSNs, a pathway HD pathology itself may partially compromise -- a dependency neither h052 nor h079 shares"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-16",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_130_flavonoid_cdkn1a_p21_msn_report.md",
+    "results": "data/experiment_130_flavonoid_cdkn1a_p21_msn_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_130_flavonoid_cdkn1a_p21_msn_report.md": "91be2639f1de605980d54d479fff67de5037d9825178c8223cab7bc417926a94",
+      "data/experiment_130_flavonoid_cdkn1a_p21_msn_results.json": "138f0d62c735512acb59d47e7630aecf8b2cf28593319b35046db7d373d930ed"
+    }
+  },
+  {
+    "id": "EXP-131",
+    "number": 131,
+    "status": "published",
+    "title": "The MMR/BER Gap-Fill Node: RNA-Level PMS1 Depletion vs. Human-Genetics-Validated MutLβ/POLD1 Disruption vs. Base Excision Repair Polymerase Beta Inhibition",
+    "question": "Does Strategy A: RGT-0474060 -- oral PMS1 splicing modulator, first oral small molecule with CNS target engagement for somatic expansion (h072) score better than the tracked comparators (Strategy C: Polbeta / BER gap-fill inhibitors -- mechanistically orthogonal repair pathway, oncology repurposing precedent (h063); Strategy B: POLD1 inhibitors / MutLbeta complex disruptors -- strongest human genetic evidence of any somatic-expansion node, no clinical candidate yet (h067))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Somatic CAG repeat expansion proceeds through a multi-step pathway: MutSβ (MSH2-MSH3) recognizes slipped CAG hairpins, MutLβ (MLH1-PMS1) coordinates nick-cleavage, and a gap-fill polymerase re-extends the resulting single-stranded gap, fixing the expansion. Experiment #122 compared three strategies acting on the upstream MutSβ recognition step (LTS-201 AAV MSH3 knockdown, h167; somatic CRISPR editing of MSH3, h013; MSH3 ASO/small-molecule disruptors, h112). This experiment is the first to compare three strategies acting on the downstream gap-fill step instead: RGT-0474060 (h072) depletes PMS1 at the RNA level via oral splicing modulation; POLD1 inhibitors/MutLβ disruptors (h067) block the identical MutLβ node at the protein level, backed by the single largest human-genetics effect size reported for any HD onset modifier; and Polβ/BER inhibitors (h063) act on a mechanistically distinct repair pathway entirely, offering a non-redundant combination target rather than a second MMR-directed approach.",
+    "summary": "RGT-0474060 (h072) wins clearly (54.7 vs. 44.3 vs. 40.5) — it is the only strategy of the three with any in vivo dosing data at all, and the only one already in an active IND-enabling program with a disclosed first-in-human timeline. Polβ/BER inhibitors (h063) place second: their mechanistic independence from the MMR pathway both other strategies act on, plus an oncology Phase 1 repurposing precedent for PCNA modulators, outweighs having no HD animal data at all. POLD1/MutLβ disruptors (h067) place third despite having the single largest human-genetics effect size in this comparison (20-year onset delay) — with no clinical candidate, funding, or IND timeline disclosed for any POLD1- or MutLβ-directed compound, the strongest genetic validation in the tracker currently has no vehicle to act on it.",
+    "limitations": [
+      "No human safety or PK data yet -- IND-enabling studies only as of Feb 2026, first-in-human targeted for 2027",
+      "PMS1 is expressed in all proliferating tissues (intestinal epithelium, hematopoietic system) -- systemic knockdown carries a theoretical microsatellite-instability/cancer-risk liability with chronic dosing, a concern h063's dose-minimized BER approach is explicitly designed to avoid",
+      "No published HD animal study of any kind exists for Polbeta or PCNA modulators in this context -- the weakest direct evidence of the three, entirely mechanistic inference from BER pathway biology plus one review article",
+      "Somatic CAG expansion in post-mitotic neurons is thought to proceed via transcription-coupled repair rather than replication-coupled repair, and PCNA inhibitors in cancer target replication forks -- whether BER-specific selectivity is achievable in non-dividing MSNs is unproven",
+      "No disclosed clinical candidate, funding round, or IND timeline of any kind -- the least clinically advanced of the three, unlike h072's active IND-enabling program",
+      "POLD1 is essential for genome-wide DNA replication and repair -- systemic inhibition risks replication-fidelity and genome-instability toxicity that neither h072's RNA-level PMS1-only depletion nor h063's dose-minimized BER approach carries to the same degree"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-16",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_131_pms1_pold1_polb_gapfill_report.md",
+    "results": "data/experiment_131_pms1_pold1_polb_gapfill_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_131_pms1_pold1_polb_gapfill_report.md": "299232c58b0cdb6b166b8946f56059eef764325601f19b57ce6b7a987920ad2c",
+      "data/experiment_131_pms1_pold1_polb_gapfill_results.json": "7cbe66e5026349a106cf7500e0ed1ef75243874c4d2214c7e42358ff7459b055"
+    }
+  },
+  {
+    "id": "EXP-132",
+    "number": 132,
+    "status": "published",
+    "title": "The Silenced-Transcription Node: CDK8/Mediator Kinase De-repression vs. CREBBP/CBP Acetyl-Writer Restoration vs. LSD1/KDM1A Demethylase Inhibition",
+    "question": "Does Strategy A: CDK8/CycC (Mediator kinase module) inhibitors -- pharmacological de-repression of super-enhancer transcription (h081) score better than the tracked comparators (Strategy C: LSD1/KDM1A inhibitors -- REST/CoREST co-repressor de-repression at BDNF and neuron-identity genes (h078); Strategy B: CREBBP/CBP activators -- direct acetyl-writer restoration at the most consequential lost HTT contact (h070))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. A July 2026 Bayesian meta-analysis of four independent HTT affinity-proteomics datasets (preprint 10.64898/2026.07.06.736704) established that polyQ expansion strips mHTT of contact with the transcription-activation machinery it normally scaffolds: Mediator complex subunits, the ASCOM H3K4-methyltransferase (KMT2D), CREBBP, and CDK9. This loss converges with a separate, much older HD transcription mechanism — mHTT-driven nuclear accumulation of the REST/NRSF co-repressor complex (Zuccato et al., Science 2003) — on the same downstream endpoint: silencing of striatal neuroprotective and identity genes. Three tracked hypotheses target this endpoint by three genuinely different mechanisms: CDK8/CycC inhibitors (h081) pharmacologically de-repress Mediator-dependent super-enhancers; CREBBP/CBP activators (h070) directly restore the specific acetyl-writer mHTT sequesters away; and LSD1/KDM1A inhibitors (h078) block the enzymatic arm of the separate REST/CoREST repressive complex. Experiments #57 and #69 referenced h070 and h078 only as orthogonality comparators for other primary hypotheses",
+    "summary": "A near-three-way tie (52.5 vs. 51.6 vs. 51.5) — CDK8/Mediator kinase inhibitors (h081) edge out LSD1/KDM1A inhibitors (h078) and CREBBP/CBP activators (h070) by a hair, winning on the breadth of clinical-stage chemical matter (two independent Phase 1 compounds plus a CNS-penetrant tool compound) and genuine mechanistic novelty for HD, despite having the weakest direct evidence base of the three. CREBBP/CBP activators (h070) have by far the deepest and longest literature — 25 years of convergent evidence naming CBP sequestration as a core HD mechanism — but that same 25-year window without a clinical candidate reaching HD trials is itself a signal that pharmacologically activating (rather than inhibiting) an acetyltransferase is a harder chemistry problem than kinase or demethylase inhibition.",
+    "limitations": [
+      "Weakest direct evidence of the three -- rests entirely on a single 2026 proteomics meta-analysis plus oncology CDK8 biology; zero HD-specific cell or animal validation of CDK8 inhibition has been published",
+      "CDK8 has broad regulatory roles outside HD-relevant super-enhancers; de-repressing transcription genome-wide risks activating oncogenic or inflammatory programs in non-neuronal tissue, a liability neither h070 nor h078 carries to the same degree",
+      "REST complex accumulation itself is not reversed by LSD1 inhibition -- this strategy only blocks one enzymatic consequence of REST recruitment, leaving the upstream mHTT-driven REST mislocalization unaddressed, a narrower fix than h081's broader super-enhancer de-repression",
+      "No CNS-penetrance data published for iadademstat or pulrodemstat; both are oncology-optimized and would require reformulation, similar to the CNS-adaptation burden facing h070's CPI-1612",
+      "Least novel of the three by a wide margin -- CBP restoration as an HD strategy has been proposed for over two decades without a clinical candidate reaching HD-specific trials, suggesting a difficulty in drugging CBP activation (versus inhibition) that the field has not yet solved",
+      "Selectively activating a specific acetyltransferase pharmacologically is harder than the more tractable kinase-inhibition (h081) or demethylase-inhibition (h078) chemistries -- CBP/p300 bromodomain 'activator' compounds are less validated as a drug class than CDK8 or LSD1 inhibitors"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-16",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_132_cdk8_crebbp_lsd1_derepression_report.md",
+    "results": "data/experiment_132_cdk8_crebbp_lsd1_derepression_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_132_cdk8_crebbp_lsd1_derepression_report.md": "96687a12e0d34141222b725b4ce03ca56c2d4a3403a8dcb566b00fdbee6e5415",
+      "data/experiment_132_cdk8_crebbp_lsd1_derepression_results.json": "f19734a5c89cafb23fbfbee519d3a5ba66f1b4b9fb04516ffc7ff6a47ac3fcfd"
+    }
+  },
+  {
+    "id": "EXP-133",
+    "number": 133,
+    "status": "published",
+    "title": "The Third UPR Arm: ATF6alpha Chaperone Induction vs. PERK Kinase Inhibition vs. ISRIB/eIF2B Restoration",
+    "question": "Does Strategy A: ATF6alpha activators -- chaperone-induction via the third, eIF2alpha-independent UPR branch (h159) score better than the tracked comparators (Strategy C: ISRIB/eIF2B stabilizers -- downstream convergence-point restoration across all four ISR kinases (h097, Experiment #36); Strategy B: PERK (EIF2AK3) inhibitors -- upstream kinase blockade preventing eIF2alpha phosphorylation (h147, Experiment #86))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Reijonen et al. 2008 (Mol Cell Neurosci) established that mHTT expression in striatal cells activates all three parallel branches of the unfolded protein response — PERK, IRE1alpha, and ATF6alpha — with PERK most strongly activated. The HD tracker already scores two of these as primary hypotheses: PERK kinase inhibition (h147, Experiment #86) and eIF2B/ISRIB restoration (h097, Experiment #36), which acts downstream of PERK and three other ISR kinases at their shared convergence point. The third branch — ATF6alpha, which induces ER chaperones independently of eIF2alpha phosphorylation entirely — was never scored, despite h159's own tracker rationale explicitly naming this exact gap. This experiment completes the UPR triad by scoring ATF6alpha activation head-to-head against the two already-covered arms.",
+    "summary": "ATF6alpha activation (h159) edges out both already-covered UPR arms in a tight three-way spread (50.4 vs. 49.8 vs. 48.8) despite carrying the weakest direct evidence of the three — zero HD-specific animal or patient-tissue data exists for any ATF6alpha activator. It wins on mechanistic orthogonality and novelty: it is the only strategy that expands ER chaperone capacity directly rather than modulating eIF2alpha translation rate, carries no pancreatic-toxicity liability, and has the only polyQ-specific in vitro readout of the three (AA263's 42% aggregation reduction in HEK293). ISRIB/eIF2B restoration (h097) is a close second on the strength of its cross-disease neuroprotection package and broad coverage of all four convergent ISR stressors. PERK inhibition (h147) has the strongest HD-relevant human brain evidence of the three but trails on composite score, weighed down by its well-characterized pancreatic toxicity liability and its narrow single-kinase coverage. The result should be read as a genuine near-tie, not a decisive win for any one arm.",
+    "limitations": [
+      "Weakest direct evidence of the three -- zero HD-specific animal or patient-tissue data; all evidence is from HEK293 overexpression assays plus cross-disease UPR characterization, with no HD mouse model dosing published for AA147, AA263, or Compound 147",
+      "Least clinically mature -- no compound in this class has entered even Phase 1 trials for any indication, versus h147's Phase 0/1 oncology and pain candidates and h097's extensive cross-disease preclinical package",
+      "Locks eIF2B into an active state genome-wide and indefinitely, which could blunt ATF4-mediated adaptive stress responses that are protective in early/acute phases -- the same timing-matters caution Reijonen 2008's salubrinal data raised for the whole UPR system",
+      "No compound in this class has entered clinical trials for any indication despite a decade of preclinical data, unlike h147's Phase 0/1 oncology precedent",
+      "Does not address the ATF4-independent chaperone-induction arm ATF6alpha activation provides -- overriding translational shutdown does not itself expand ER folding capacity for misfolded mHTT protein",
+      "Pancreatic beta-cell toxicity is a well-characterized, mechanism-based liability (PERK loss-of-function causes Wolcott-Rallison syndrome/diabetes), requiring intermittent dosing or CNS-selective formulation that neither h097 nor h159 needs to solve"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-17",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_133_atf6_upr_third_arm_report.md",
+    "results": "data/experiment_133_atf6_upr_third_arm_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_133_atf6_upr_third_arm_report.md": "366eb69a6e6ddd5f82f226b5771358a3614553018f2572301ef8651efa9e3b99",
+      "data/experiment_133_atf6_upr_third_arm_results.json": "cb489cc66d1ef65434fae8bd22449c80e9fb1ab75da0a60996c017ed44c98732"
+    }
+  },
+  {
+    "id": "EXP-134",
+    "number": 134,
+    "status": "published",
+    "title": "Completing the Striatal HDAC Selectivity Spectrum: HDAC4 Class IIa Scaffold Displacement vs. HDAC3 Catalytic Inhibition vs. Pan-HDAC Inhibition",
+    "question": "Does Strategy B: HDAC3 direct catalytic inhibition -- same NCoR/SMRT complex, upstream deacetylase target (h130, Experiment #69) score better than the tracked comparators (Strategy A: HDAC4 Class IIa corepressor-scaffold displacement -- nuclear/cytoplasmic shuttling restoration (h155); Strategy C: Pan-HDAC (Class I/IIb) inhibition -- broad catalytic blockade across multiple deacetylase isoforms (h064, referenced only))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Mielcarek et al. 2013 (Nat Neurosci) showed that 50% genetic reduction of Hdac4 in R6/2 mice produced the strongest single-gene rescue result in the HD mouse literature — delayed onset, improved rotarod performance, reduced mHTT aggregate formation, and preserved neuronal morphology. The HD tracker already scores two other HDAC-targeting strategies as primary hypotheses: HDAC3 catalytic inhibition (h130, Experiment #69), which showed strong direct HD transcriptional and behavioral rescue in YAC128 mice, and HDAC6 selective inhibition (h088, Experiment #27), which acts on a mechanistically separate axonal-transport axis rather than the MEF2 corepressor complex. Pan-HDAC inhibitors (h064) have appeared only as a referenced comparator in both of those experiments, never scored in their own right. This experiment completes the corepressor-complex comparison by scoring HDAC4 Class IIa inhibition — the strategy backed by the single strongest genetic rescue result of the three — head-to-head against HDAC3 catalytic inhibition and pan-HDAC inhibition.",
+    "summary": "HDAC3 direct catalytic inhibition (h130) narrowly edges out HDAC4 Class IIa scaffold displacement (h155) in a tight spread (50.9 vs. 50.2), with pan-HDAC inhibition (h064) trailing (47.6). h130 wins on the strength of its direct in-vivo HD dataset — YAC128 transcriptional and motor rescue data that neither of the other two strategies can match — but h155 carries the single strongest genetic-rescue precedent of any HDAC strategy in the HD mouse literature and offers a mechanistically novel upstream intervention point that h130 does not address. h064's pan-HDAC approach has by far the most human safety and dosing experience of the three, courtesy of two FDA-approved oncology drugs, but its lack of isoform selectivity and known haematological toxicity keep it in third place despite that clinical head start. The result should be read as a genuine near-tie between h155 and h130, not a decisive win for either.",
+    "limitations": [
+      "Acts downstream of the HDAC4-MEF2 scaffold rather than addressing the CaMKII-HDAC4 phosphorylation defect that recruits the corepressor complex in the first place -- treats the catalytic consequence, not the upstream shuttling defect h155 targets",
+      "Well-characterized target since 2012 (Bhaskara, Jia) -- the least mechanistically novel of the three strategies, and a PROTAC-based next-generation compound (T247) remains preclinical",
+      "HDAC4 has minimal intrinsic catalytic activity, so the mechanism by which small-molecule 'HDAC4 inhibitors' act is itself uncertain -- most plausibly corepressor-complex displacement rather than direct deacetylase inhibition, a mechanistic gap none of the tool compounds has resolved",
+      "No compound in this class has entered clinical trials for any CNS indication; Tasquinimod's Phase 3 data comes from prostate cancer, not a neurological population",
+      "Hits HDAC1/2/3/6/8 simultaneously with no isoform selectivity -- the well-characterized haematological toxicity (thrombocytopenia, neutropenia) from Class I inhibition in bone marrow is a mechanism-based liability neither h155 nor h130 carries",
+      "No HD-specific in-vivo efficacy dataset of comparable depth to RGFP966's YAC128 data exists for any pan-HDAC inhibitor; HD relevance is inferred from the shared corepressor-complex target, not direct HD dosing studies"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-17",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_134_hdac4_class2a_striatal_selectivity_report.md",
+    "results": "data/experiment_134_hdac4_class2a_striatal_selectivity_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_134_hdac4_class2a_striatal_selectivity_report.md": "d6d822fbca0bdbd11e1ae25b68e65ccbdcdc8813994db8fe3db50bf6efaea0a0",
+      "data/experiment_134_hdac4_class2a_striatal_selectivity_results.json": "bac9441cf945972344cd54a0a10d07223d47c877373212efda35387cfa5789a4"
+    }
+  },
+  {
+    "id": "EXP-135",
+    "number": 135,
+    "status": "published",
+    "title": "Completing the N17-Domain PTM Triad on Mutant Huntingtin: HIP14/ZDHHC17 Palmitoylation vs. CK2 Phosphorylation vs. OGA O-GlcNAcylation",
+    "question": "Does Strategy B: CK2-mediated N17 Ser13/Ser16 phosphorylation blockade -- nuclear import axis (h158, Experiment #103) score better than the tracked comparators (Strategy C: OGA-mediated N17 O-GlcNAcylation restoration -- competing PTM at Ser13/Ser16 (h136, Experiment #75); Strategy A: HIP14/ZDHHC17 palmitoylation restoration -- Cys214 S-acylation, membrane trafficking rescue (h077))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. The N17 domain — the first 17 residues of huntingtin — is one of the most heavily post-translationally modified regions in the protein, and three distinct modification systems converge on it or its immediate flanking residues. The HD tracker already scores two of these systems as primary hypotheses: CK2-mediated phosphorylation at Ser13/Ser16 (h158, Experiment #103), which has the deepest direct genetic-rescue evidence of any N17 PTM strategy, and OGA-mediated O-GlcNAcylation at the same and adjacent residues (h136, Experiment #75), which competes directly with phosphorylation and already has a clinical-stage compound in an active (non-HD) trial. HIP14/ZDHHC17-mediated palmitoylation at Cys214 — chronologically the *first* huntingtin PTM discovered in the field, in 2002 — had never been scored as a primary subject, despite Hip14-/- mice independently developing an HD-like phenotype. This experiment completes the N17-adjacent PTM comparison by scoring HIP14/ZDHHC17 palmitoylation restoration head-to-head against CK2 phosphorylation blockade and OGA-mediated O-GlcNAcylation restoratio",
+    "summary": "CK2-mediated N17 phosphorylation blockade (h158) wins clearly (67.1/100), ahead of OGA-mediated O-GlcNAcylation restoration (h136, 60.9) and HIP14/ZDHHC17 palmitoylation restoration (h077, 49.0). Unlike the tighter three-way spreads in recent gap-filling experiments, this is a decisive ranking driven almost entirely by druggability rather than mechanistic merit: h158 is the only strategy of the three backed by both a direct phospho-null genetic rescue AND a clinical-stage inhibitor with demonstrated pharmacological proof-of-concept in reducing nuclear mHTT. h136 trails because it competes for the identical residues h158 targets rather than offering a fully independent mechanism, despite also having an active clinical-stage compound. h077 carries the oldest and arguably most fundamental genetic evidence of the three — Hip14-/- mice develop an HD-like phenotype on their own — but no pharmacological activator of any kind exists for a DHHC-domain acyltransferase, which is the single largest differentiator in this comparison.",
+    "limitations": [
+      "CK2 has over 300 known substrates -- selectivity for the mHTT N17 context specifically, versus broad off-target phosphoproteome effects, remains unresolved, and no HD-specific clinical trial has been run",
+      "The best-characterized and least mechanistically novel of the three -- CK2/N17 phosphorylation has been an active HD target since 2009, well before either OGA (2019) or HIP14 palmitoylation was considered a druggable comparator",
+      "Directly competes with h158 for the same Ser13/Ser16 residues rather than acting at an independent site -- mechanistically the least orthogonal of the three PTM strategies, since elevating O-GlcNAc and blocking phosphorylation at the same residues may converge on a similar net effect rather than offering a truly independent intervention point",
+      "Elevating global O-GlcNAcylation affects over 4,000 cellular substrates through the hexosamine biosynthesis pathway, carrying a broader off-target liability profile than the site-restricted mechanisms of h158 or h077",
+      "No small-molecule HIP14/ZDHHC17 activator exists in any form, tool compound or otherwise -- pharmacologically activating (rather than inhibiting) a DHHC acyltransferase is essentially unprecedented in current medicinal chemistry, and all supporting evidence for this hypothesis comes from genetic knockout or overexpression studies, never a pharmacological intervention",
+      "Every rescue data point (Hip14-/- phenotype, CAG-length correlation with palmitoylation loss) is a loss-of-function/correlative genetic finding; no study has shown that restoring palmitoylation with a drug reverses an HD phenotype, unlike h158's direct phospho-null genetic rescue in R6/2 mice"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-17",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_135_hip14_palmitoylation_n17_triad_report.md",
+    "results": "data/experiment_135_hip14_palmitoylation_n17_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_135_hip14_palmitoylation_n17_triad_report.md": "5c795d0632eb04e25e3c5e8c287b4e4efe20f73f67ee3d325381464f49a908dd",
+      "data/experiment_135_hip14_palmitoylation_n17_triad_results.json": "f0af26352e76ce4b5a6f445fbfe1771188d1373178b914c2e4879f79d19aaff8"
+    }
+  },
+  {
+    "id": "EXP-136",
+    "number": 136,
+    "status": "published",
+    "title": "Three Ways to Restore Mitochondrial Function in HD Striatal Neurons: CP2 Mitohormesis vs. Direct AMPK Activation vs. Electron-Bypass Antioxidant Shuttling",
+    "question": "Does Strategy C: Methylene Blue electron-carrier bypass -- Complex I-III shuttle around defective ETC (h069) score better than the tracked comparators (Strategy B: Direct AMPK beta-subunit allosteric activation -- functional/dysfunctional mitochondrial balance restoration (h061); Strategy A: CP2 mitohormetic Complex I partial inhibition -- PGC-1alpha/VDAC1 retrograde signaling (h076))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Mitochondrial dysfunction is one of the most consistently replicated hallmarks of HD striatal pathology, and the tracker already holds a growing family of hypotheses aimed at restoring it through different mechanisms — NAD+ metabolism (h021), cardiolipin stabilization (h044), pyruvate carrier inhibition (h047), NOX/NADPH oxidase inhibition (h105's subject), and indirect AMPK activation via metformin (h003). Two further candidates — A769662-mediated direct AMPK beta-subunit activation (h061) and Methylene Blue electron-bypass shuttling (h069) — had each surfaced only as comparators in unrelated experiments (#56 and #105), never scored on their own merits. CP2, a tricyclic pyrone mitohormetic Complex I modulator (h076), had no dedicated experiment of any kind. This experiment scores all three head-to-head as distinct strategies for correcting the same underlying bioenergetic failure.",
+    "summary": "Methylene Blue electron-bypass shuttling (h069) wins clearly, ahead of direct AMPK beta-subunit activation (h061) and CP2 mitohormetic Complex I inhibition (h076). The ranking is driven primarily by feasibility: MB is the only one of the three with an established human safety and pharmacokinetic record, and its HD-specific preclinical data comes from a direct striatal cell model rather than a borrowed disease context. A769662 (h061) scores second on the strength of the most direct human evidence of the three — a patient-fibroblast rescue in both HD and Leigh syndrome cells — but its feasibility trails MB significantly since no AMPK beta-subunit activator has demonstrated CNS penetration or advanced past early-stage metabolic-disease development. CP2 (h076) is the most mechanistically novel of the three, exploiting an adaptive hormetic response rather than directly bypassing or activating any single enzyme, but its HD-specific evidence is the thinnest and its therapeutic window the least characterized.",
+    "limitations": [
+      "Mechanistically the least novel of the three -- MB's redox-cycling antioxidant and electron-shuttle properties have been studied for over a century, and its neuroprotective mitochondrial effects are already well characterized across multiple neurodegenerative disease contexts",
+      "MB's redox cycling can itself generate reactive oxygen species at higher concentrations, and its therapeutic window for beneficial (electron-shuttling) versus harmful (pro-oxidant) effects requires careful dose calibration",
+      "A769662 itself has poor oral bioavailability and was never advanced clinically; next-generation analogs MK-8722 and PF-06409577 improved pharmacokinetics but were developed for metabolic disease (type 2 diabetes), and neither has published CNS penetration data",
+      "No HD in vivo (mouse model) data exists yet for any direct AMPK beta-subunit activator -- the evidence stops at the patient fibroblast stage, one step short of an animal efficacy readout",
+      "The 2026 preprint's primary dataset is from a schizophrenia (Gldc) mouse model, not HD -- the HD evidence is prior, less rigorously characterized work cited only in passing",
+      "No clinical trial or human dosing data of any kind exists for CP2; the therapeutic window for 'weak enough to be hormetic, not toxic' Complex I inhibition is inherently narrow and has not been established pharmacologically in any species relevant to HD"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-17",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_136_cp2_mitohormesis_complex1_triad_report.md",
+    "results": "data/experiment_136_cp2_mitohormesis_complex1_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_136_cp2_mitohormesis_complex1_triad_report.md": "93ca97e1408ade022a1e7adbd2afdb39335c6ef1043986ec601bcd08dc5fc375",
+      "data/experiment_136_cp2_mitohormesis_complex1_triad_results.json": "09130021e8945bdc3d2a09ee511a58f4da8a343b8d4149d48cf55889ecea2768"
+    }
+  },
+  {
+    "id": "EXP-137",
+    "number": 137,
+    "status": "published",
+    "title": "Three Rho-GTPase/Actin-Cytoskeleton Strategies for HD Striatal Neurons: MRTF/SRF Transcriptional Restoration vs. ROCK Inhibition vs. WASH/Arp2/3 Endosomal Actin Nucleation",
+    "question": "Does Strategy B: ROCK1/2 inhibition -- actomyosin decontraction and cofilin/LIMK1 pathway relief (h100) score better than the tracked comparators (Strategy A: MKL2/MRTFB-SRF transcriptional restoration via Rho GTPase activation (h156); Strategy C: WASH/Arp2/3 endosomal branched-actin nucleation -- microautophagy restoration (h099))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. The tracker holds three hypotheses that all touch the actin cytoskeleton in HD striatal neurons but intervene at conceptually independent points: ROCK1/2 inhibition (h100, already the primary subject of Experiment #39) relaxes actomyosin contractility, WASH/Arp2/3 endosomal nucleation (h099, already the primary subject of Experiment #38) governs microautophagy at late endosomal membranes, and MKL2/MRTFB-SRF transcriptional restoration (h156) had no dedicated experiment of any kind. This experiment scores all three head-to-head as distinct actin-pathway strategies, even though two of the three already have their own dedicated write-ups, because they had never been directly compared as competing approaches to the same broader cytoskeletal failure.",
+    "summary": "ROCK1/2 inhibition (h100) wins clearly, ahead of MKL2/MRTFB-SRF transcriptional restoration (h156) and WASH/Arp2/3 endosomal actin nucleation (h099). The ranking is driven primarily by feasibility: Fasudil and belumosudil are the only compounds among the three with established human safety records and approved indications, while neither a CNS-deliverable Rho-GTPase agonist nor a WASH/retromer activator exists as a drug-like candidate today. h156 (MKL2/MRTFB-SRF) scores second on the strength of its novelty and the direct causal rescue shown by restoring MKL2/MRTFB expression itself, but its evidence is the thinnest (a single preprint) and CNF1's status as a bacterial toxin makes CNS delivery the least tractable of the three strategies' feasibility problems. h099 (WASH/Arp2/3) trails on a clean, testable genetic mechanism (WASH's non-redundant role in e-MI) that nonetheless lacks any advanced pharmacological candidate.",
+    "limitations": [
+      "Global ROCK inhibition is not MSN-selective and carries known cardiovascular effects (vasodilation, hypotension) at systemic exposures relevant to CNS dosing",
+      "Mechanistically the least novel of the three -- ROCK inhibition has been explored across many neurodegenerative and CNS injury contexts for over a decade, without an HD-specific clinical trial reaching completion",
+      "CNF1 is a bacterial protein toxin with no established CNS delivery route at therapeutic scale; intranasal volume limits make reliable brain exposure highly uncertain, and no LPA receptor agonist has been advanced for any neurodegenerative indication",
+      "Preprint status only (not peer reviewed) and validated solely in organoid/neuron culture, not HD mouse brain tissue in vivo -- the causal chain from Rho activation to SRF target gene restoration to behavioral benefit is entirely unproven in an animal model",
+      "Pharmacologically activating Rho GTPase carries a narrow and poorly characterized therapeutic window -- Rho overactivation is independently neurotoxic at high levels, and LPA signaling is pleiotropic (cell migration, proliferation, survival) with likely off-target effects",
+      "No WASH complex activator or retromer chaperone with drug-like, CNS-penetrant properties has been identified -- the tracker entry describes a target and mechanism, not an advanced or even early-stage pharmacological candidate"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-18",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_137_mrtf_srf_actin_axis_triad_report.md",
+    "results": "data/experiment_137_mrtf_srf_actin_axis_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_137_mrtf_srf_actin_axis_triad_report.md": "3bc7f226fdd6075a228e21d2449f28544df329967b90ae2cac753b8998152475",
+      "data/experiment_137_mrtf_srf_actin_axis_triad_results.json": "1d52c640bc9a23b4952a6c8b203abb2cbb7cd7079565fb53162909890e4edb5e"
+    }
+  },
+  {
+    "id": "EXP-138",
+    "number": 138,
+    "status": "published",
+    "title": "Three Phagoptosis-Pathway Strategies for HD Striatal Neurons: PS-Masking/TAM Blockade vs. TMEM16F Scramblase Inhibition vs. Classical Complement Pathway Inhibition",
+    "question": "Does Strategy B: TMEM16F/XKR8 scramblase inhibition -- blocking PS externalization upstream (h142) score better than the tracked comparators (Strategy C: Classical complement pathway inhibition -- C1q/C3b synapse-tagging blockade (h128); Strategy A: Phosphatidylserine masking / TAM receptor blockade (h066))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. The tracker holds three hypotheses that all converge on HD 'phagoptosis' — the premature microglial elimination of stressed but still-viable neural tissue — but intervene at conceptually independent points: TMEM16F/XKR8 scramblase inhibition (h142, already the primary subject of Experiment #81) blocks PS externalization at its source, classical complement inhibition (h128, already the primary subject of Experiment #67) blocks a completely separate synapse-tagging mechanism, and PS masking/TAM receptor blockade (h066) had no dedicated experiment of any kind. This experiment scores all three head-to-head, even though two of the three already have their own dedicated write-ups, because they had never been directly compared as competing points of intervention in the same broader phagoptosis failure.",
+    "summary": "TMEM16F/XKR8 scramblase inhibition (h142) edges out classical complement pathway inhibition (h128) and PS masking/TAM receptor blockade (h066). The ranking is driven by h142's unusually deep bench of FDA/EMA-approved oral repurposing candidates (Niclosamide, Benzbromarone) with confirmed CNS penetration, despite having the thinnest direct HD in vivo efficacy data of the three. h128 (complement) scores second on the strength of its causal genetic evidence in an HD mouse model — the deepest of the three — but loses ground on novelty, since complement-mediated synapse pruning is an established mechanism already explored across multiple neurodegenerative diseases, and on the treatment burden of chronic parenteral dosing. h066 (PS masking/TAM blockade) trails despite having the only direct in vivo HD rescue data among the three, held back by Annexin-A5's uncertain CNS delivery as a ~36 kDa biologic and by TAM receptor inhibitors' broader on-target toxicity risk.",
+    "limitations": [
+      "No HD in vivo efficacy data exists for scramblase inhibition itself -- the supporting evidence is entirely biochemical/mechanistic (Ca2+-TMEM16F-PS flip) or drawn from non-neuronal cell types (T-cells, red blood cells, macrophages), unlike h066's direct Drosophila HD-model rescue",
+      "TMEM16F and XKR8/XKR4 are calcium- and caspase-activated scramblases with broad housekeeping roles across cell types (platelet activation, blood coagulation for TMEM16F specifically) -- systemic inhibition carries an off-target bleeding/coagulation risk not shared by h066 or h128",
+      "Complement-mediated synaptic pruning is a well-established mechanism already studied across Alzheimer's disease, glaucoma, and schizophrenia -- the least mechanistically novel of the three strategies in this triad, since it repurposes a concept rather than uncovering a new one for HD",
+      "Chronic IV/SC complement inhibitor dosing (weekly ANX005, twice-weekly Pegcetacoplan) for a slowly progressive neurodegenerative disease like HD represents a substantial treatment-burden and CNS-penetration challenge distinct from h142's oral small-molecule candidates",
+      "Annexin-A5 is a ~36 kDa calcium-dependent PS-binding protein with established Phase 2/3 human safety data only in a peripheral cardiac-ischaemia context; CNS/BBB delivery for a biologic of this size is unproven and 'under investigation' per its own tracker entry",
+      "TAM receptor kinase inhibitors block phagocytic recognition broadly, not neuron-selectively -- MERTK and TYRO3 have physiological roles in retinal pigment epithelium phagocytosis and peripheral immune regulation, raising an on-target toxicity risk if inhibited systemically"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-18",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_138_ps_scramblase_complement_phagoptosis_triad_report.md",
+    "results": "data/experiment_138_ps_scramblase_complement_phagoptosis_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_138_ps_scramblase_complement_phagoptosis_triad_report.md": "fe6ee054d282c12bfc0a5a6f5cd7bc3ae8279028676ef2d3c07c18bd93a0d642",
+      "data/experiment_138_ps_scramblase_complement_phagoptosis_triad_results.json": "e4d094f2ec84a107250ea36312559edea862627ebb2c1bf47a28280649c1e69e"
+    }
+  },
+  {
+    "id": "EXP-139",
+    "number": 139,
+    "status": "published",
+    "title": "Three DNA-Damage-Axis Strategies for HD Striatal Neurons: WWOX-ATM Damage-Response Stabilization vs. PARP1/2 Parthanatos Blockade vs. Somatic CRISPR Editing of Msh3",
+    "question": "Does Strategy B: PARP1/2 inhibition -- parthanatos execution blockade, downstream (h106) score better than the tracked comparators (Strategy C: Somatic CRISPR editing of Msh3 -- damage-generation blockade, upstream (h013); Strategy A: WWOX-ATM DNA damage-response stabilization (h041))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. The tracker holds three hypotheses that all converge on HD's DNA-damage-response biology in post-mitotic striatal neurons but intervene at conceptually independent points: PARP1/2 inhibition (h106, already the primary subject of Experiment #45) blocks the lethal execution step once damage-response signaling has already gone wrong, somatic CRISPR editing of Msh3 (h013, referenced as a comparator in four experiments but never itself the primary subject) blocks a major source of new DNA lesions upstream of everything else, and WWOX-ATM damage-response stabilization (h041) had no dedicated experiment of any kind. This experiment scores all three head-to-head, even though one of the three already has its own dedicated write-up, because they had never been directly compared as sequential points of intervention on the same broader damage-to-death cascade.",
+    "summary": "PARP1/2 inhibition (h106) leads clearly, ahead of somatic CRISPR editing of Msh3 (h013) and WWOX-ATM damage-response stabilization (h041). The ranking is driven almost entirely by evidence maturity: h106 is the only strategy of the three with direct in vivo HD mouse survival and histological data plus independent human CSF biomarker confirmation, and it already has three FDA-approved oral candidates. h013 scores second on the strength of MSH3's GWAS-confirmed human genetic causality — the strongest target validation in this triad — but is held back by having zero published data on CRISPR editing as the specific intervention modality and by the higher irreversibility risk of a permanent genomic edit compared to the reversible ASO (h112) and AAV-miRNA (h167) programs already pursuing the same target. h041 trails despite being the most mechanistically novel of the three, because its single supporting paper identifies the WWOX-ATM pathway without resolving which pharmacological direction — inhibition or stabilization — is actually protective.",
+    "limitations": [
+      "All three approved candidates were developed and dosed for cytotoxic anti-tumor effect (BRCA-mutant cancers), not chronic neuroprotection -- the optimal neuroprotective dose, schedule, and CNS penetration at sub-oncologic exposure remain uncharacterized",
+      "PARP1/parthanatos blockade is a well-established neuroprotection mechanism already explored in stroke, Parkinson's, and ALS models over more than a decade -- the least mechanistically novel of the three strategies in this triad, since it repurposes a broadly known concept rather than uncovering a new one for HD",
+      "No published data exists for CRISPR editing of Msh3 specifically -- this strategy has no preclinical efficacy study, no animal model result, and no delivery-construct validation of its own; the evidence above validates the MSH3 target, not the CRISPR-editing modality applied to it",
+      "A permanent genomic edit to a DNA mismatch-repair gene carries an irreversibility risk and an off-target/immunogenicity profile distinct from and generally more conservative than the reversible ASO (h112) and AAV-miRNA knockdown (h167) approaches already being pursued against the same target",
+      "AAV9-CRISPR-Cas9 CNS delivery for a repair-gene edit (rather than a disease-gene knockout) is an earlier-stage engineering problem than either the small-molecule (h106) or antibody/ASO delivery routes already in clinical use for adjacent DDR targets",
+      "The source paper identifies the WWOX-ATM pathway but does not resolve which pharmacological direction is protective -- WWOX inhibition, ATM inhibition, and DDR stabilization all remain open possibilities, and picking the wrong direction could accelerate rather than reduce neuronal DNA-damage burden"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-18",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_139_wwox_atm_ddr_axis_triad_report.md",
+    "results": "data/experiment_139_wwox_atm_ddr_axis_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_139_wwox_atm_ddr_axis_triad_report.md": "a448ff79f77a3d00526cb842ef81f9c1499a959bae5cce627cca51678dc96837",
+      "data/experiment_139_wwox_atm_ddr_axis_triad_results.json": "8c9b069d5f9b3b30153f5cde25b182d85b5ff6317e24dcc6864564d56a6cc2f8"
+    }
+  },
+  {
+    "id": "EXP-140",
+    "number": 140,
+    "status": "published",
+    "title": "Three Strategies for HD's Neuroinflammation-Mitochondria Convergence: Cortistatin Dual-Axis Modulation vs. NLRP3 Inflammasome Blockade vs. Mitochondria-Targeted Antioxidants",
+    "question": "Does Strategy B: NLRP3 inflammasome inhibition -- downstream pyroptotic execution blockade (h051) score better than the tracked comparators (Strategy C: Mitochondria-targeted antioxidants -- direct membrane/ETC protection, downstream (h138); Strategy A: Cortistatin dual-axis modulation -- upstream convergence node (h055))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. The tracker holds three hypotheses that all converge on HD's linked neuroinflammation and mitochondrial-dysfunction pathology but intervene at conceptually independent points: NLRP3 inflammasome inhibition (h051, already the primary subject of a dedicated script, Experiment #59) blocks the inflammatory complex itself; mitochondria-targeted antioxidants (h138, already the primary subject of a dedicated script, Experiment #77) directly protect mitochondrial membrane integrity and electron-transport-chain function; and cortistatin (h055) had no dedicated experiment of any kind. This experiment scores all three head-to-head because they had never been directly compared, even though two of the three already have dedicated scripts.",
+    "summary": "NLRP3 inflammasome inhibition (h051) narrowly leads, ahead of mitochondria-targeted antioxidants (h138) and cortistatin dual-axis modulation (h055). The top two strategies are close because each has a genuinely deep but narrower evidence base: h051 has the broadest cross-disease neuroprotective precedent and an immediate near-zero-cost repurposing candidate in colchicine, while h138 has the single strongest direct in vivo HD mouse dataset of the three (R6/2 lifespan, rotarod, and striatal-volume rescue) but is shadowed by CoQ10's prior HD clinical trial failure. Cortistatin (h055) trails both despite being the most mechanistically novel and the only strategy addressing both convergent drivers through one upstream node — its evidence is a single non-HD-specific paper, and it is the only strategy of the three with no existing oral or small-molecule delivery path.",
+    "limitations": [
+      "MCC950 carries an emerging systemic toxicity signal (DRESS-like reactions in early-phase studies for other indications) that requires dedicated long-term HD-dosing safety evaluation; colchicine's NLRP3 inhibition is indirect and non-selective (microtubule disruption), so its anti-inflammatory benefit may not translate to sufficient NLRP3-specific neuroprotection",
+      "NLRP3 inflammasome inhibition is a well-established neuroprotection concept already explored across ALS, Alzheimer's, and Parkinson's models for over a decade -- the least mechanistically novel of the three strategies, and it addresses only the neuroinflammation arm of HD's convergent pathology, leaving the mitochondrial-dysfunction driver untouched",
+      "CoQ10, the untargeted predecessor compound to this entire drug class, failed a large HD clinical trial (PREQ-HD, N=347, no significant benefit on TFC, Huntington Study Group 2001) -- raising an open question of whether mitochondrial targeting overcomes the structural Complex II impairment mHTT itself causes, or whether the entire antioxidant strategy has a translational ceiling in human HD",
+      "Elamipretide binds cardiolipin at the Complex I assembly site while HD's primary and best-documented defect is Complex II -- a mechanistic mismatch that may limit its translational relevance despite positive YAC128 data; SkQ1's only clinical approval (Visomitin) is an ophthalmic formulation, with systemic CNS delivery and dosing safety in humans still unestablished",
+      "Like h051, h138 addresses only one arm of HD's convergent pathology (mitochondrial dysfunction) and has no direct effect on the NF-kB/NLRP3 neuroinflammatory signaling that cortistatin and NLRP3 inhibition both target",
+      "No HD-specific preclinical model (mouse, iPSC-neuron, or otherwise) has tested cortistatin or any SSTR/GHSR/MrgX2 agonist directly -- the paper is a mechanistic/review-level analysis, not an HD efficacy study of its own"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-18",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_140_cortistatin_neuroinflam_mito_triad_report.md",
+    "results": "data/experiment_140_cortistatin_neuroinflam_mito_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_140_cortistatin_neuroinflam_mito_triad_report.md": "e787fee8d871337f422d9903ef332fbe3091ccf3e271f0d5646877b67a41a075",
+      "data/experiment_140_cortistatin_neuroinflam_mito_triad_results.json": "f4488c7e285919f2c457e48ec9f3019e005b14295aa5de96c3cc20445948a335"
+    }
+  },
+  {
+    "id": "EXP-141",
+    "number": 141,
+    "status": "published",
+    "title": "Three Kinase-Modulation Strategies in HD: HD-Phosphoproteome-Matched Kinase Inhibition vs. GSK3β Inhibition vs. DYRK1A Inhibition",
+    "question": "Does Strategy B: GSK3beta inhibition -- named hyperactive kinase, Akt/PTEN axis (h127) score better than the tracked comparators (Strategy C: DYRK1A inhibition -- named hyperactive kinase, REST/NRSF transcriptional axis (h132); Strategy A: HD-phosphoproteome-matched kinase inhibition -- broad upstream signature (h018))?",
+    "method": "Scored 3 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. The tracker holds three hypotheses that all target aberrant kinase signaling in HD but at different levels of resolution: GSK3β inhibition (h127, already the primary subject of a dedicated script, Experiment #66) and DYRK1A inhibition (h132, already the primary subject of a dedicated script, Experiment #71) each target one specific, named, hyperactive kinase reached by independent hypothesis-driven studies. HD-phosphoproteome-matched kinase inhibition (h018) had no dedicated experiment of any kind — it originates from an unbiased phosphoproteomic screen of HD patient-derived neurons that flagged a novel differentially phosphorylated node (MXRA8) without yet naming which kinase phosphorylates it. This experiment scores all three head-to-head because they had never been directly compared, even though the two single-kinase strategies already have dedicated scripts.",
+    "summary": "GSK3β inhibition (h127) leads, ahead of DYRK1A inhibition (h132) and HD-phosphoproteome-matched kinase inhibition (h018). The ranking follows directly from how far each strategy already is from a testable drug candidate: h127 has an FDA-approved compound (lithium) with decades of human dosing data despite narrow target selectivity; h132 has multiple selective preclinical tool compounds (Leucettine-L41 in particular) and a well-defined transcriptional mechanism but no human HD trial history; h018 is the most novel of the three — the only strategy built on an unbiased screen of actual HD patient neurons rather than a single hypothesis-driven target — but it has not yet identified which kinase to inhibit, putting it a full research phase behind its two comparators.",
+    "limitations": [
+      "GSK3beta inhibition has been studied for HD and other neurodegenerative diseases for over two decades, making this the least mechanistically novel of the three strategies, and lithium's therapeutic window is narrow, requiring careful serum-level monitoring that limits its use in a frail HD population",
+      "More selective GSK3beta inhibitors (Tideglusib, SB-216763, AZD2858) lack lithium's clinical safety record, so the pathway's most tractable near-term option (lithium) is also its least target-selective, creating an evidence-versus-selectivity tradeoff not present in the same form for h018 or h132",
+      "None of the four DYRK1A-directed compounds (harmine, Leucettine-L41, INDY, EHT5372) has reached a human HD clinical trial or has an FDA-approved indication of any kind, leaving this pathway without lithium's (h127) or any comparator's established human dosing safety record",
+      "Harmine, the most human-dosing-experienced of the four compounds via its use in other research contexts, carries an MAO-A co-inhibition liability that complicates its safety profile for chronic HD dosing, while the more selective tool compounds (Leucettine-L41, INDY, EHT5372) remain preclinical-only",
+      "No specific kinase has been identified as responsible for MXRA8 phosphorylation, and no inhibitor compound of any kind exists for this target -- unlike h127 and h132, which both start from a named druggable kinase with existing tool compounds, this hypothesis is one causal step further from an actionable drug candidate",
+      "The phosphoproteomic finding comes from a single paper with no independent replication and no functional validation (e.g. no MXRA8 knockdown or phospho-null rescue experiment) confirming the phosphorylation change is causal rather than a downstream correlate of general neuronal stress"
+    ],
+    "run_state": "completed",
+    "published_date": "2026-08-19",
+    "model": "rule-based scoring (no Ollama in cloud environment)",
+    "report": "data/experiment_141_kinase_signaling_triad_report.md",
+    "results": "data/experiment_141_kinase_signaling_triad_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_141_kinase_signaling_triad_report.md": "ed5d2bfaa428c1f637f473e4c4ee5f77d960523e1d9db0363b2cb8d2367ea757",
+      "data/experiment_141_kinase_signaling_triad_results.json": "ab1970393bb599d5429a82a92f6471af88eadaf56e6522f79c0d32faa793b3f0"
+    }
+  },
+  {
+    "id": "EXP-142",
+    "number": 142,
+    "status": "published",
+    "title": "MLH3 / MutLγ Nick-Endonuclease Inhibition — Blocking the Initiating Incision Step of Somatic CAG Repeat Expansion in HD",
+    "question": "How does MLH3 / MutLγ Nick-Endonuclease Inhibition — Blocking the Initiating Incision Step of Somatic CAG Repeat Expansion in HD score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Of the tracker's 177 hypotheses, h073 was one of only three (alongside h019 and h030) that had never been named in any prior experiment script or report. The tracker holds five hypotheses targeting somatic CAG repeat expansion through the DNA mismatch repair (MMR) pathway: h013 (somatic CRISPR editing of Msh3, the MutSβ recognition step), h062 (FAN1 pathway stabilizers, the protective arm that counteracts expansion), h067 and h072 (POLD1/MutLβ and RGT-0474060, both acting on the downstream gap-fill step, already scored head-to-head in Experiment #131), and h073 — the missing node until this run: MutLγ (MLH1-MLH3) nick-endonuclease inhibition, the step that makes the initiating incision between MutSβ recognition and gap-fill synthesis.",
+    "summary": "MLH3/MutLγ nick-endonuclease inhibition closes a real gap in the tracker's somatic-CAG-expansion coverage: it is the pathway's gating incision step, mechanistically distinct from recognition (h013) and gap-fill (h067, h072), and the only one of the five MMR-family hypotheses that had never been scored until this run. Its composite score lands between h067's 40.5 (strong human genetics, zero compound) and h072's 54.7 (weaker evidence, IND-enabling compound) — a fair reflection of a target with a real chemical probe series but no independently re-verified primary evidence and no disclosed path to a clinical candidate.",
+    "limitations": [
+      "This report could not independently re-verify the mouse-knockout and GeM-HD GWAS citations named in h073's tracker rationale against a primary source this run (no PubMed access) — a materially weaker evidentiary footing than h067's directly-quoted human effect sizes (20-year onset delay, n=3, p=1x10^-5) or h072's NHP dosing data, both confirmed in Experiment #131's own literature review.",
+      "NTRC compounds remain at chemical-probe stage with no disclosed PK, safety, lead-optimization, or IND timeline of any kind — behind h072's active IND-enabling program, though still ahead of h067's total absence of a compound.",
+      "The tracker's own evidence_against flags a genuine mechanistic liability unique to this target among the MMR family scored so far: MLH3 is essential for meiotic recombination, so systemic inhibition carries a theoretical fertility and cancer-risk liability requiring CNS-selective or tissue-restricted delivery for safe chronic dosing — a constraint h072's RNA-level, more selective depletion approach was not flagged with to the same degree.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-02",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_142_mlh3_mutlgamma_nick_endonuclease_report.md",
+    "results": "data/experiment_142_mlh3_mutlgamma_nick_endonuclease_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_142_mlh3_mutlgamma_nick_endonuclease_report.md": "6646aef7e13fbb3d119c06e358dd6272c4318b37cd056d0ac03dac725d97b7ef",
+      "data/experiment_142_mlh3_mutlgamma_nick_endonuclease_results.json": "8d1f4b39389e1101d89b1e1d650779e1f8f0c77fde3dc52de0e64c05e4c70191"
+    }
+  },
+  {
+    "id": "EXP-143",
+    "number": 143,
+    "status": "published",
+    "title": "Low-Intensity Focused Ultrasound (LIFU) Pallidal Neuromodulation — Scoring HD's First Non-Pharmacological Hypothesis",
+    "question": "How does Low-Intensity Focused Ultrasound (LIFU) Pallidal Neuromodulation — Scoring HD's First Non-Pharmacological Hypothesis score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #222's audit of the tracker's 177 hypotheses against every prior experiment script and report found only two hypotheses with zero coverage under their own h-number: h019 (Rifaximin / gut-brain axis) and h030 (LIFU pallidal neuromodulation). Checking h019 first found that it is not actually a gap in substance — Experiment #9 (June 2026) already scored rifaximin, sodium butyrate, and gut-to-brain mHTT propagation in detail, it simply predates the tracker's h-number tagging convention and so was invisible to an ID-matching search. h030 has no such overlap: a text search for \"LIFU\", \"focused ultrasound\", \"pallidal\", \"globus pallidus\", and \"neuromodulation\" across all 142 prior experiment reports returned zero matches. This experiment closes the genuine gap.",
+    "summary": "LIFU pallidal neuromodulation closes a real gap in the tracker's hypothesis coverage — not a mechanistic gap within the drug pipeline, but a modality gap: it is the tracker's only non-pharmacological, device-based, symptomatic-circuit intervention among 177 hypotheses. Its composite score reflects that combination directly: the highest novelty of any hypothesis scored in this tracker, above-average feasibility thanks to an already-FDA-cleared device platform and an actively recruiting trial, but evidence held back by the trial's parameter-only scope and this report's inability to independently re-verify the tracker's cited DBS and cross-indication precedents this run.",
+    "limitations": [
+      "NCT07513844 is explicitly parameter-optimization only, not a controlled efficacy trial — no HD-specific outcome data exists yet, and this report could not independently re-verify the DBS-chorea case series or cross-indication LIFU precedents named in h030's tracker rationale against a primary source this run (no PubMed access).",
+      "HD's progressive striatal degeneration means the GPi's functional role shifts across disease stages (hyperactive/choreic early, hypokinetic/rigid late), so any effective targeting protocol would need to adapt over time — a complexity with no equivalent in a single-mechanism drug hypothesis.",
+      "LIFU is symptomatic only — it does not lower mHTT, slow neurodegeneration, or address the underlying genetic cause, and (unlike a drug or gene therapy) its effects are transient, requiring repeated sessions with durability of benefit unknown in HD.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-03",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_143_lifu_pallidal_neuromodulation_report.md",
+    "results": "data/experiment_143_lifu_pallidal_neuromodulation_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_143_lifu_pallidal_neuromodulation_report.md": "19945af6b47c3740b4ad0dba7363f27900d20b0b01db00d35cdc1734c944ec37",
+      "data/experiment_143_lifu_pallidal_neuromodulation_results.json": "ea9e6c23959c0d2bf5a06258163e1a85a1029dae1b900242212db67fe921684d"
+    }
+  },
+  {
+    "id": "EXP-144",
+    "number": 144,
+    "status": "published",
+    "title": "Kynurenine Pathway Modulation (KMO/IDO1) in HD — Giving h038 Its First Dedicated Composite Score",
+    "question": "How does Kynurenine Pathway Modulation (KMO/IDO1) in HD — Giving h038 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. An audit of all 177 tracker hypotheses against every prior experiment script and report (following the h-number matching method used in Runs #222-#223) found h038 in an unusual spot: it is not an uncovered gap the way h030 was, but it has also never received a dedicated single-hypothesis experiment the way h073 (Experiment #142) or h030 (Experiment #143) did. Its only appearance across 143 prior reports is as a three-bullet \"comparator strategy\" inside Experiment #115 (DTB-acid multi-target inhibitor), scored 46.0/100 there under that experiment's 3-strategy comparison weighting — a quick reference point for scoring DTB-acid against, not a full literature review on its own terms. h038 already carries one of the tracker's richer rationale entries (tracker score 71, both evidence_for and evidence_against populated with real named compounds), which makes it a strong candidate for the same dedicated deep-dive treatment already given to h030 and h073.",
+    "summary": "The kynurenine pathway is one of the tracker's better-evidenced neuroprotection targets by breadth of source type — a validated preclinical tool compound with quantified behavioral rescue, replicating cross-compound KMO data, decades-old human post-mortem tissue biochemistry, and clinical-stage IDO1 inhibitors with real human safety data. What it lacks is any HD-specific clinical evidence at all: every KMO-inhibitor data point is preclinical, and every human clinical data point comes from a different disease (oncology). This experiment's low novelty score is deliberate — h038 was already a well-documented tracker entry before this run, and this report's contribution is closing the gap between that documentation and a proper, dedicated composite score with an itemized literature review and honest limitations section, matching the treatment already given to h030 and h073.",
+    "limitations": [
+      "No KMO or IDO1 inhibitor has entered an HD clinical trial as of this tracker entry — the pathway is validated at the preclinical/mechanistic level only; CHDI-00340246 and Ro61-8048 remain tool compounds without human PK/safety data of their own, meaning fresh IND-enabling work would be required for the best-validated mechanism specifically.",
+      "KYNA elevation from KMO inhibition also blocks alpha7 nicotinic acetylcholine receptors, a documented off-target risk with potential cognitive side effects — and IDO1 inhibitors mostly failed to show synergy with PD-1 blockade across oncology trials, raising an open question about on-target efficacy even where human safety data exists.",
+      "QUIN overproduction in HD may be secondary to microglial activation (neuroinflammation, h001's target) rather than a fully independent driver — addressing KMO/IDO1 without also controlling upstream inflammation may be mechanistically insufficient on its own.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-03",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_144_kynurenine_pathway_h038_report.md",
+    "results": "data/experiment_144_kynurenine_pathway_h038_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_144_kynurenine_pathway_h038_report.md": "6e8fcff67e3c2d4e350d42dc0fb848066807cf00340ace6e55ccd33aa15b06d9",
+      "data/experiment_144_kynurenine_pathway_h038_results.json": "e776b5390685f0652bfdfbed48a209ccee51674d40fb8858ef1066cfbaf256b3"
+    }
+  },
+  {
+    "id": "EXP-145",
+    "number": 145,
+    "status": "published",
+    "title": "Cholinergic Modulators (AChE Inhibitors) for HD Cognitive Decline — Giving h042 Its First Dedicated Composite Score",
+    "question": "How does Cholinergic Modulators (AChE Inhibitors) for HD Cognitive Decline — Giving h042 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. A review of the script range preceding this tracker's #23-#102 broken-import backlog (already fully closed as of Run #219) found a different failure mode in scripts #1-#22 and #26: rather than an `ImportError` from a function that never existed in `src/llm.py`, these scripts run end-to-end but depend on live PubMed access this sandbox does not have, so they silently produce an empty template (0 papers, 0 hypotheses) instead of a usable report. Running `run_experiment_12_kynurenine_pathway.py` directly confirmed this failure mode, and checking its target hypothesis (h038) found it is already fully covered by Experiment #144 — so #12 was left unconverted here rather than duplicating that report. Checking the next script in sequence, #13 (h039, classical complement pathway), found its hypothesis is superseded by h128's more specific, already-scored version of the same mechanism (Experiment #67, ANX005/Pegcetacoplan/Sutimlimab/PMX53). The next clean, non-duplicate pick by the same lowest-numbered rule Runs #165-#219 used for the #23-#102 backlog is #14, hypothesis h042.",
+    "summary": "h042's defining trade-off is the mirror image of most hypotheses in this tracker: it has among the strongest feasibility profiles on record — three FDA-approved, off-patent, orally dosed drugs with an extensively characterized safety record — but the lowest possible ceiling on disease impact, since it targets a symptom domain (cognition) rather than any HD disease-modifying mechanism, and even its symptomatic benefit rests on a single systematic review rather than an HD-specific trial. This experiment's primary contribution is giving h042 the dedicated literature review and itemized scoring it had never received, while explicitly avoiding two related duplicate-report traps this run identified: h038 (already covered by Experiment #144) and h039 (superseded by h128's more specific version, Experiment #67).",
+    "limitations": [
+      "The hypothesis is purely symptomatic — it does not lower mHTT, slow somatic expansion, reduce neuroinflammation, or address any disease-modifying mechanism tracked elsewhere in this repository, capping its ceiling relative to disease-modifying candidates regardless of feasibility.",
+      "No HD-specific randomized controlled trial exists; the systematic review's evidence base likely includes only small trials and observational data, and HD's subcortical cholinergic circuitry differs from the cortical basal-forebrain pathway AChE inhibitors were validated against in Alzheimer's, so mechanism transfer to HD cognition is not guaranteed.",
+      "Cholinergic modulation in HD carries a specific mechanistic risk the Alzheimer's data cannot speak to: increased cholinergic tone from AChE inhibition, layered on top of already-preserved TAN output, could worsen HD motor symptoms rather than only helping cognition — an HD-specific safety question with no existing data to answer it.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-04",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_145_cholinergic_ache_h042_report.md",
+    "results": "data/experiment_145_cholinergic_ache_h042_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_145_cholinergic_ache_h042_report.md": "75e63b381fcdea9b2d6207b0901887462a5a0ca64c2802e3b1a72a9fd4014828",
+      "data/experiment_145_cholinergic_ache_h042_results.json": "ecbb959f248b336a149f4d693f8f63694427f9f1f3c52db6c86c586f6afad454"
+    }
+  },
+  {
+    "id": "EXP-146",
+    "number": 146,
+    "status": "published",
+    "title": "MFN1/MFN2 Mitofusin Activation in HD — Giving h137 Its First Dedicated Composite Score",
+    "question": "How does MFN1/MFN2 Mitofusin Activation in HD — Giving h137 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. A scan of `src/run_experiment_*.py` against `data/experiment_*_report.md` found thirteen scripts (#76 through #88) whose hypotheses were added to `data/hypotheses_tracker.json` with a score but never converted into a dedicated markdown report the way h038 (Experiment #144) and h042 (Experiment #145) already were. h137's own script (`run_experiment_76_mfn1_mfn2_mitochondrial_fusion.py`) queries an LLM and only falls back to a hardcoded `{\"score\": 60, \"top_drug\": \"Teriflunomide\"}` default if the response cannot be parsed — the tracker's recorded score of 60 for h137 is exactly that fallback value, and no `data/experiment_076_results.json` or `data/experiment_076_*_report.md` file exists anywhere in this repository. The loop log records the script as \"staged for Jetson AGX Orin run\" (2026-07-29) — a run this cloud sandbox, with no Ollama access, cannot execute. h137 is the lowest-numbered hypothesis in this thirteen-script gap, and its target (MFN1/MFN2-mediated fusion) is confirmed non-duplicate: h108 targets DRP1-driven fission (the opposite arm of the same fission/fusion balance), a",
+    "summary": "MFN1/MFN2 fusion activation closes the fission/fusion balance the tracker only had one half of (h108's DRP1 inhibition) with genuine cross-model genetic replication behind the core disease mechanism — but the evidence for pharmacological rescue specifically, as opposed to genetic overexpression, is thin and partly borrowed from a different disease (CMT2A). Teriflunomide's decade of MS safety data is a real feasibility asset, but its mechanism reaches MFN2 only indirectly, several steps upstream of the GTPase activation event this hypothesis is actually named for. This experiment's contribution is closing the gap between h137's placeholder tracker score (60, an unexecuted LLM fallback default) and a proper, itemized, rule-based composite score and literature review — not a new biological insight.",
+    "limitations": [
+      "Every fusion-machinery *rescue* data point in the tracker rationale except MiM1 is genetic overexpression, not pharmacological activation — the field has validated that restoring MFN1/MFN2 helps, but has much thinner direct evidence that any of the three drug-class candidates achieves the same effect at a druggable dose in an HD model specifically.",
+      "The one pharmacological fusion-rescue data point (MiM1 HR1 peptide, Dorn 2019) comes from CMT2A, a peripheral neuropathy caused by a specific MFN2 point mutation (R364W) — a different disease and a different molecular lesion (protein dysfunction) than HD's transcriptional MFN2 suppression, so mechanism transfer to HD is not guaranteed.",
+      "Teriflunomide's mechanism reaches MFN2 only indirectly (DHODH inhibition -> pyrimidine depletion -> ATF4/CHOP -> Sp1-driven MFN2 transcription), several steps removed from GTPase activation itself, while the two most mechanistically direct candidates (MiM1/MiM2 peptides) require AAV or cell-penetrating-peptide CNS delivery with no oral small-molecule alternative in clinical development for any indication — the best-validated feasibility asset and the most direct mechanism do not currently sit in the same drug candidate.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-05",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_146_mfn_fusion_h137_report.md",
+    "results": "data/experiment_146_mfn_fusion_h137_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_146_mfn_fusion_h137_report.md": "36a84841f6e8c3c06af20ae9118346744634cd6c7e3943eaee94f28423981726",
+      "data/experiment_146_mfn_fusion_h137_results.json": "6e943e4c4c1ba575887c0b20df7b3037fd47b23692ef26f7cde1b431017e9d6d"
+    }
+  },
+  {
+    "id": "EXP-147",
+    "number": 147,
+    "status": "published",
+    "title": "Mitochondria-Targeted Antioxidants in HD — Giving h138 Its First Dedicated Composite Score",
+    "question": "How does Mitochondria-Targeted Antioxidants in HD — Giving h138 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #234's honest note flagged the `#76`-`#88` backlog class -- thirteen experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` with a placeholder score but never converted into a dedicated markdown report -- and named `#77` (h138) as the lowest-numbered remaining gap after `#76`/h137 was closed (Experiment #146). h138's own script (`run_experiment_77_mitoq_mitochondrial_antioxidants.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) -- so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across the `#1`-`#22`/`#26` and `#23`-`#102` backlog sweeps. The tracker's recorded score of 64 for h138 is exactly the script's hardcoded except-block fallback (`{\"score\": 64, \"top_drug\": \"SS-31 (elamipretide)\"}`), and no `data/experiment_077_results.json` or `data/experiment_077_*_report.md` file exists anywhere in this repository. h138's target (mitochondrial inner-membrane ",
+    "summary": "Mitochondria-targeted antioxidants bring broader cross-candidate, cross-model pharmacological replication than most tracked mitochondrial hypotheses (three distinct drug candidates, three distinct HD-relevant models, plus direct human post-mortem biochemistry establishing the target defect) and real clinical-stage feasibility assets in elamipretide and MitoQ. But the hypothesis carries a genuine, unresolved shadow: a large HD clinical trial of the untargeted parent compound already failed, and no targeted candidate in this class has yet been tested in a human HD trial to show that 1000x mitochondrial enrichment actually closes that gap. This experiment's contribution is closing the distance between h138's placeholder tracker score (64, an unexecuted LLM fallback default) and a proper, itemized, rule-based composite score and literature review — not a new biological insight.",
+    "limitations": [
+      "A large, adequately powered HD clinical trial (PREQ-HD, N=347) of the untargeted parent compound CoQ10 already failed to show benefit on Total Functional Capacity — the central unresolved question for this entire drug class is whether 1000x mitochondrial-membrane targeting mechanistically overcomes that failure, or whether the underlying Complex II structural impairment simply limits any antioxidant strategy regardless of targeting; this report does not assume targeting solves it.",
+      "Elamipretide's validated mechanism binds cardiolipin at the Complex I assembly site specifically, while HD's primary electron-transport defect is Complex II — the same mechanistic-mismatch caveat the tracker's own evidence_against raises — and SkQ1's only regulatory approval (Visomitin) is an ophthalmic formulation, not a systemic CNS-dosing precedent.",
+      "No member of this drug class (MitoQ, SS-31, SkQ1, MitoTEMPO) has ever been dosed in a human HD trial according to any source available to this report — all HD-specific efficacy evidence is preclinical, and the one HD-relevant human trial in this evidence base (PREQ-HD) is a negative result for a related but untargeted compound.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-06",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_147_mitoq_antioxidants_h138_report.md",
+    "results": "data/experiment_147_mitoq_antioxidants_h138_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_147_mitoq_antioxidants_h138_report.md": "efa707fc161158c731459694b212f5d45bc827f2d24addc396a99285fc12ee05",
+      "data/experiment_147_mitoq_antioxidants_h138_results.json": "93dea9e3dc78077115f4a75d19d5e82325a3a0a2abd2231027cab97f4c84161d"
+    }
+  },
+  {
+    "id": "EXP-148",
+    "number": 148,
+    "status": "published",
+    "title": "ANG1/TIE2 Pericyte-BBB Restoration in HD — Giving h139 Its First Dedicated Composite Score",
+    "question": "How does ANG1/TIE2 Pericyte-BBB Restoration in HD — Giving h139 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #235's honest note flagged the `#76`-`#88` backlog class -- thirteen experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` with a placeholder score but never converted into a dedicated markdown report -- and named `#78` (h139) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146) and `#77`/h138 (Experiment #147) were closed. h139's own script (`run_experiment_78_ang1_tie2_pericyte_bbb.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) -- so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across the `#1`-`#22`/`#26`, `#23`-`#102`, and `#76`-`#88` backlog sweeps. The tracker's recorded score of 58 for h139 is exactly the script's own `parse_score()` regex-fallback default (`return int(m.group(1)) if m else 58`), and no `data/experiment_078_results.json` or `data/experiment_078_*_report.md` file exists anywhere in this repository. h139's ta",
+    "summary": "ANG1/TIE2 pericyte-BBB restoration is the tracker's first structural-vascular hypothesis for HD neuroinflammation, supported by a converging (though partly unpublished) signal that pericyte loss and TIE2 downregulation occur early in HD disease models and human tissue. But it carries two significant, unresolved gaps relative to other tracked hypotheses at a similar evidence tier: no candidate in this drug class has ever been tested for BBB or pericyte rescue in any HD model, and the two most clinically advanced candidates (Faricimab, AKB-9778) have a genuine, unaddressed CNS-delivery mismatch. This experiment's contribution is closing the distance between h139's placeholder tracker score (58, an unexecuted regex-parse fallback default) and a proper, itemized, rule-based composite score and literature review — not a new biological insight.",
+    "limitations": [
+      "The M-peri depletion signal is shared across HD, Alzheimer's, and FTD in the same preprint -- it is not an HD-specific discovery, and the preprint itself remains unpublished with no peer-reviewed confirmation as of this run.",
+      "Zero pharmacological rescue data exists in any HD model for any candidate in this drug class -- every quantified rescue result (COMP-ANG1 in stroke, AKB-9778 in diabetic retinopathy, Faricimab in wet AMD) comes from a disease unrelated to HD; this is the single largest evidence gap relative to h138 (Experiment #147), which had three candidates each rescuing a distinct HD-relevant animal model.",
+      "A fundamental delivery-route mismatch undercuts both clinical-stage assets for HD specifically: Faricimab's only approved route is direct intravitreal (eye) injection with no established CNS reformulation path, and AKB-9778's SC dosing has no demonstrated CNS or pericyte penetrance data -- a more severe feasibility gap than most tracked repurposing candidates carry.",
+      "COMP-ANG1 and Vasculotide, the two candidates without a delivery-route mismatch concern, are the least clinically advanced of the four (preclinical and Phase 1 ARDS-only, respectively) and neither has any CNS dosing precedent.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-06",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_148_ang1_tie2_pericyte_bbb_h139_report.md",
+    "results": "data/experiment_148_ang1_tie2_pericyte_bbb_h139_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_148_ang1_tie2_pericyte_bbb_h139_report.md": "214651c83f56eece9d2f23fca17be65d8d7b864a768a972e62a7b073c1088701",
+      "data/experiment_148_ang1_tie2_pericyte_bbb_h139_results.json": "8b1e23008d17b3651936943e730132dca0e472ad460b84dc95dacb4bb8a97a02"
+    }
+  },
+  {
+    "id": "EXP-149",
+    "number": 149,
+    "status": "published",
+    "title": "GABA-B Receptor PAMs — Striatal Circuit Restoration in HD — Giving h140 Its First Dedicated Composite Score",
+    "question": "How does GABA-B Receptor PAMs — Striatal Circuit Restoration in HD — Giving h140 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #236's honest note flagged the `#76`-`#88` backlog class -- experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` but never converted into a dedicated markdown report -- and named `#79` (h140) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146), `#77`/h138 (Experiment #147), and `#78`/h139 (Experiment #148) were closed. h140's own script (`run_experiment_79_gabab_pam_striatal_circuit.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) -- so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across the `#1`-`#22`/`#26`, `#23`-`#102`, and `#76`-`#88` backlog sweeps. Unlike h138 and h139, whose tracker scores traced to unexecuted except-block/regex-fallback defaults, h140's tracker score of 62 is a genuine recorded score backed by real `evidence_for`/`evidence_against` lists dated 2026-07-30 -- but no `data/experiment_079_results.json` or `da",
+    "summary": "GABA-B receptor restoration is the tracker's first hypothesis targeting this specific metabotropic receptor complex, supported by human transcriptomic downregulation replicated across two independent HD cohorts and a direct genetic-mouse-model pharmacological rescue on both behavioral and structural endpoints — a stronger animal-model evidence base than h139 (Experiment #148) had. But it carries two significant, unresolved gaps: the animal rescue result is unreplicated single-lab work, and GABA-B agonism's sedation/motor/cognitive side-effect profile is a genuine, HD-specific safety concern that the mechanistically preferred desensitization-avoiding PAMs have not yet been tested against in any human. This experiment's contribution is closing the distance between h140's already-genuine tracker score (62, unlike h138/h139's unexecuted fallback defaults) and a proper, itemized, rule-based composite score and literature review — not a new biological insight.",
+    "limitations": [
+      "The GS39783 HD-model result is a single, unreplicated lab report — h140's own tracker `evidence_against` flags this explicitly, and no independent lab has reproduced it.",
+      "The Darras 2022 signal is small (n=10), retrospective, uncontrolled, and only ever presented as a conference poster — it was not a designed HD trial and has not been peer-reviewed.",
+      "GABA-B agonism carries a real, HD-specific safety concern: sedation, muscle weakness, and cognitive blunting compound deficits HD patients already have, and baclofen's full-agonist mechanism risks chronic receptor desensitization — the mechanistically preferred PAMs (which avoid desensitization) remain tool compounds (GS39783, CGP7930, Novartis paused development) or preclinical (BHF177, IND-enabling studies reported complete but never dosed in a human).",
+      "GABBR2's own disease-driven downregulation means a PAM has a shrinking pool of receptors to amplify as HD progresses — a target-erosion concern with no direct analog in h138 or h139's scoring.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-06",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_149_gabab_pam_h140_report.md",
+    "results": "data/experiment_149_gabab_pam_h140_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_149_gabab_pam_h140_report.md": "e5a2ef45beef8a53623d6719e488744dabc64781c923c90d617173f5582c9966",
+      "data/experiment_149_gabab_pam_h140_results.json": "c993b6fe94575db4d04a97b6ee3fa937de00881527609b88833eafce2957b3e2"
+    }
+  },
+  {
+    "id": "EXP-150",
+    "number": 150,
+    "status": "published",
+    "title": "DLK (MAP3K12) Inhibitors — Neuronal Axon-Death JNK3 Signaling in HD — Giving h141 Its First Dedicated Composite Score",
+    "question": "How does DLK (MAP3K12) Inhibitors — Neuronal Axon-Death JNK3 Signaling in HD — Giving h141 Its First Dedicated Composite Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #237's honest note flagged the `#76`-`#88` backlog class — experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` but never converted into a dedicated markdown report — and named `#80` (h141) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146), `#77`/h138 (Experiment #147), `#78`/h139 (Experiment #148), and `#79`/h140 (Experiment #149) were closed. h141's own script (`run_experiment_80_dlk_map3k12_neuronal_death_jnk.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across the `#1`-`#22`/`#26`, `#23`-`#102`, and `#76`-`#88` backlog sweeps. Like h140, h141's tracker score of 65 is a genuine recorded score backed by real `evidence_for`/`evidence_against` lists dated 2026-07-30, not an unexecuted fallback default — but no `data/experiment_080_results.json` or `data/experiment_080_*_repor",
+    "summary": "DLK inhibition has the broadest animal-model evidence base of any hypothesis closed so far in the `#76`-`#88` backlog sweep — a genetic loss-of-function rescue (Bhatt 2021) plus two independent pharmacological rescues from structurally distinct chemotypes (Bharat 2016, IACS-52825) across two different genetic HD mouse lines — and a lead candidate with completed Phase 1 human safety data. But DLK's own dual role in neuronal death versus axonal regeneration is a genuine, unresolved safety concern unique to this hypothesis among the ones scored so far, and none of its HD-model results has been independently replicated. This experiment's contribution is closing the distance between h141's already-genuine tracker score (65, like h140 not an unexecuted fallback default) and a proper, itemized, rule-based composite score and literature review — not a new biological insight.",
+    "limitations": [
+      "Both pharmacological HD-model results (Bharat 2016, IACS-52825) are single lab reports with no published independent replication.",
+      "That safety data was collected for ALS, a different disease with different dosing requirements; HD striatal-targeting pharmacokinetics at brain Kp,uu ~0.4 (adequate but modest) may not transfer directly.",
+      "DLK's dual role is this hypothesis's central unresolved risk — Shin 2012 showed complete DLK knockout impairs peripheral nerve regeneration after injury, meaning chronic DLK inhibition in HD patients carries a genuine, unquantified therapeutic-window concern with no analog in h139 or h140's scoring; JNK3's cardiac expression additionally requires chronic electrophysiology monitoring per the tracker's own evidence_against.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-07",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_150_dlk_map3k12_h141_report.md",
+    "results": "data/experiment_150_dlk_map3k12_h141_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_150_dlk_map3k12_h141_report.md": "b96aa9c811171c0fbece0eec6ed9e41a49d64f54233363c4289157bc81880ed5",
+      "data/experiment_150_dlk_map3k12_h141_results.json": "a046cdb04ac88d533ef5cf7da8a7da0340539f2b446c60e499aaa340eace140f"
+    }
+  },
+  {
+    "id": "EXP-151",
+    "number": 151,
+    "status": "published",
+    "title": "TMEM16F/XKR8 Scramblase Inhibition — Giving h142 Its Own Standalone Dedicated Report (and Correcting a Citation Error)",
+    "question": "How does TMEM16F/XKR8 Scramblase Inhibition — Giving h142 Its Own Standalone Dedicated Report (and Correcting a Citation Error) score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #238's honest note flagged the `#76`-`#88` backlog class — experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` but never converted into a dedicated markdown report — and named `#81` (h142) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146), `#77`/h138 (Experiment #147), `#78`/h139 (Experiment #148), `#79`/h140 (Experiment #149), and `#80`/h141 (Experiment #150) were closed. h142's own script (`run_experiment_81_tmem16f_scramblase.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across every prior sweep of this backlog.",
+    "summary": "TMEM16F/XKR8 scramblase inhibition has the deepest bench of approved repurposing candidates of any hypothesis in the tracker's phagoptosis family, and blocks the pathway at its most upstream, mechanistically best-supported step — but has zero direct HD in vivo efficacy data of its own, and both lead candidates carry demonstrated, not theoretical, off-target risk (platelet bleeding, hepatotoxicity). This experiment's contribution is closing the gap between h142's genuine tracker score (62, like h140/h141 not an unexecuted fallback default) and a proper standalone, itemized composite score and literature review — reusing Experiment #138's already-genuine analysis rather than inventing a new one, and correcting that report's false claim that this standalone write-up already existed.",
+    "limitations": [
+      "No HD in vivo efficacy data exists for scramblase inhibition itself — the supporting pharmacology is drawn from non-neuronal cell types (T-cells, red blood cells, macrophages), not an HD mouse model.",
+      "TMEM16F and XKR8/XKR4 have broad housekeeping roles outside the CNS — Scott syndrome demonstrates a real human bleeding phenotype from TMEM16F loss-of-function, and Benzbromarone's US market withdrawal over hepatotoxicity narrows the practical dosing options for the second lead candidate.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-07",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_151_tmem16f_scramblase_h142_report.md",
+    "results": "data/experiment_151_tmem16f_scramblase_h142_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_151_tmem16f_scramblase_h142_report.md": "701a41698a7d1d2395372b804c3cec17097934bbfc841cbc48d79327ff222bdf",
+      "data/experiment_151_tmem16f_scramblase_h142_results.json": "20ee797be0ecc1267e65e68aa56a0121bbc6c44dc8e34fb0cd71d6451ae7ac11"
+    }
+  },
+  {
+    "id": "EXP-152",
+    "number": 152,
+    "status": "published",
+    "title": "CSF1R Inhibition — Selective Depletion of the Chronically Activated HD Microglial Pool Gets Its Own Standalone Report",
+    "question": "How does CSF1R Inhibition — Selective Depletion of the Chronically Activated HD Microglial Pool Gets Its Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #239's honest note flagged the `#76`-`#88` backlog class — experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` but never converted into a dedicated markdown report — and named `#82` (h143) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146), `#77`/h138 (Experiment #147), `#78`/h139 (Experiment #148), `#79`/h140 (Experiment #149), `#80`/h141 (Experiment #150), and `#81`/h142 (Experiment #151) were closed. h143's own script (`run_experiment_82_csf1r_microglia_depletion.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across every prior sweep of this backlog. Confirmed non-duplicate: no `data/experiment_082_*.md` or `data/experiment_082_*_results.json` exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h143\"` as its primary subject.",
+    "summary": "CSF1R inhibition has the broadest single-model endpoint coverage of any hypothesis reviewed in the `#76`-`#88` backlog sweep so far — two independent compounds, one HD mouse model, and seven converging positive readouts across survival, inflammation, structure, and behavior — plus a fast realistic repurposing path via an already-FDA-approved compound. Its main open risks are unreplicated single-lab HD-model data, real (not theoretical) KIT-driven hematopoietic liability, and an unresolved strategic conflict with the tracker's own h111 (TREM2 agonism), which pursues the opposite microglial strategy. This experiment closes the gap between h143's genuine tracker score (61, like h140/h141/h142 not an unexecuted fallback default) and a proper standalone, itemized composite score and literature review.",
+    "limitations": [
+      "Both R6/2 pharmacology studies remain single-lab and unreplicated in a second HD mouse model (YAC128/BACHD); no human HD microglial functional data exists for CSF1R inhibition.",
+      "KIT off-target hematopoietic liability (ALT elevation ~10% of TGCT patients) requires monitoring; the more selective, better-characterized compounds (PLX5622, PLX73086) remain research-only with no human safety data; no HD-specific biomarker or partial-depletion dosing protocol has been established.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-08",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_152_csf1r_microglial_depletion_h143_report.md",
+    "results": "data/experiment_152_csf1r_microglial_depletion_h143_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_152_csf1r_microglial_depletion_h143_report.md": "bc6075a30261fc7a78570522192566de4d234a03759b703b49434bce449cdea3",
+      "data/experiment_152_csf1r_microglial_depletion_h143_results.json": "8a1fa7534d6dfc7be5b0f54662ddfec1ee80b5bec9f9be4fdeb3c459878aa772"
+    }
+  },
+  {
+    "id": "EXP-153",
+    "number": 153,
+    "status": "published",
+    "title": "G9a/GLP (EHMT2/EHMT1) H3K9 Dimethyltransferase Inhibitors Get Their Own Standalone Report",
+    "question": "How does G9a/GLP (EHMT2/EHMT1) H3K9 Dimethyltransferase Inhibitors Get Their Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #240's honest note flagged the `#76`-`#88` backlog class — experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` but never converted into a dedicated markdown report — and named `#83` (h144) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146) through `#82`/h143 (Experiment #152) were closed. h144's own script (`run_experiment_83_g9a_ehmt2_h3k9me2_hd.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across every prior sweep of this backlog. Confirmed non-duplicate: no `data/experiment_083_*.md` or `data/experiment_083_*_results.json` exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h144\"` as its primary subject.",
+    "summary": "G9a/GLP inhibition has a genuinely direct mechanistic anchor — a physical mHTT-G9a-RCOR1 interaction plus two independent cellular rescue systems restoring the exact genes depleted in human HD tissue — but it is the earliest-stage candidate reviewed so far in the `#76`-`#88` backlog sweep on both axes that matter for translation: zero in vivo HD animal efficacy data and zero FDA-approved or clinical-stage compounds in its mechanistic class. This experiment closes the gap between h144's genuine tracker score (67, like h140/h141/h142/h143 not an unexecuted fallback default) and a proper standalone, itemized composite score and literature review.",
+    "limitations": [
+      "h144's own evidence_against states plainly that no published in vivo HD mouse model efficacy data exists yet for UNC0642, A-366, or any candidate compound — every positive result to date is cellular, not a whole-animal rescue, placing this well below h143's two independent in vivo R6/2 pharmacological rescues.",
+      "No FDA-approved G9a inhibitor exists for any indication, and the nearest clinical-stage compound in this tracker's broader epigenetic family targets LSD1, a different enzyme entirely — a materially earlier-stage repurposing position than h140 (FDA-approved baclofen) or h143 (FDA-approved pexidartinib).",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-08",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_153_g9a_ehmt2_h144_report.md",
+    "results": "data/experiment_153_g9a_ehmt2_h144_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_153_g9a_ehmt2_h144_report.md": "e99e5931799c0f6959de591cd1412c004dbb6e5524ad8b7a3901c08dbb028f4e",
+      "data/experiment_153_g9a_ehmt2_h144_results.json": "b4a4a48a70c9fd0bc5cd7a031a7a6df047465bd77e5c4d2be06957e8918b940c"
+    }
+  },
+  {
+    "id": "EXP-154",
+    "number": 154,
+    "status": "published",
+    "title": "PTP1B (PTPN1) Inhibitors Get Their Own Standalone Report",
+    "question": "How does PTP1B (PTPN1) Inhibitors Get Their Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #241's honest note flagged the `#76`-`#88` backlog class — experiment scripts whose hypotheses were added to `data/hypotheses_tracker.json` but never converted into a dedicated markdown report — and named `#84` (h145) as the lowest-numbered remaining gap after `#76`/h137 (Experiment #146) through `#83`/h144 (Experiment #153) were closed. h145's own script (`run_experiment_84_ptp1b_ptpn1_trkb_amplifier.py`) calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across every prior sweep of this backlog. Confirmed non-duplicate: no `data/experiment_084_*.md` or `data/experiment_084_*_results.json` exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h145\"` as its primary subject.",
+    "summary": "PTP1B inhibition has the strongest feasibility position of any hypothesis reviewed in this backlog sweep so far — an active human Phase 2 trial with FDA Orphan Drug designation for its lead compound — combined with a genuine whole-animal pharmacological rescue of the same BDNF-TrkB-deprivation mechanism, albeit in an ALS rather than HD model. This experiment closes the gap between h145's genuine tracker score (62, like h140/h141/h142/h143/h144 not an unexecuted fallback default) and a proper standalone, itemized composite score and literature review.",
+    "limitations": [
+      "h145's own evidence_against states plainly that no published in vivo HD mouse model data exists yet for any PTP1B inhibitor — the ALS rescue above is real but extrapolated, placing this below h143's two independent in vivo HD-model (R6/2) rescues.",
+      "MSI-1436's IC50 (4.8 uM, allosteric) suggests a possible potency ceiling at tolerable doses, and PTP1B's role in PD-L1 dephosphorylation raises an immune off-target concern for systemic dosing that CNS-targeted delivery would need to address.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-09",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_154_ptp1b_ptpn1_h145_report.md",
+    "results": "data/experiment_154_ptp1b_ptpn1_h145_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_154_ptp1b_ptpn1_h145_report.md": "a16dee1c87ee6b9b64bb70a1e2a3b112b5614d1b3d2ae8ae3c64e3b0ae2a41f5",
+      "data/experiment_154_ptp1b_ptpn1_h145_results.json": "308762742ef4a845ccb85e9e11203d5bed4e2ef11a1f0b812c79bf5588f2f08e"
+    }
+  },
+  {
+    "id": "EXP-155",
+    "number": 155,
+    "status": "published",
+    "title": "Anle138b (mHTT Oligomer Intercalator) Gets Its Own Standalone Report",
+    "question": "How does Anle138b (mHTT Oligomer Intercalator) Gets Its Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #242's honest note re-investigated h146 (which Run #241 had flagged as \"never actually created as a tracker entry\") and found it does exist, but only as a `merged_from` sub-record nested inside h009's own tracker entry — h146 was added on 2026-07-31 as an independent duplicate (same compound anle138b, same PMID 42362792, same mHTT-oligomer mechanism) and was reconciled into h009 on 2026-09-02 once the duplication was caught. That means `#85` (`run_experiment_85_anle138b_mhtt_oligomer.py`, whose own header names anle138b and PMID 42362792) is h009's script, not a standalone h146 gap. h009's script calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call, the same stale-symbol failure class already confirmed across every prior sweep of this backlog. Confirmed non-duplicate: no `data/experiment_085_*.md` or `data/experiment_085_*_results.json` exists anywhere in this repository, and no other resul",
+    "summary": "Anle138b has the strongest HD-specific evidence base of any hypothesis reviewed in this backlog sweep so far — a direct in vivo R6/2 rescue plus a human-tissue cellular result from the same study, rather than an extrapolation from a different disease model — but that evidence rests entirely on one publication, and h009 is the only hypothesis in this sweep whose tracker `evidence_against` field was never populated, a gap this report's own reasoning only partially fills. This experiment closes the gap between h009's genuine, reconciled tracker score (66, revised 2026-09-02 from an original ungraded 90 — see `merged_from` note) and a proper standalone, itemized composite score and literature review.",
+    "limitations": [
+      "This entire HD-specific evidence base rests on a single 2025 publication with no independent replication found anywhere in this repository's own literature searches, and the mechanistic cross-reactivity from alpha-synuclein/PrP amyloid folds to polyQ beta-hairpin oligomers, while empirically demonstrated in this one study, is not otherwise structurally explained.",
+      "The only human safety data is single-ascending-dose, not chronic — a material gap given HD's likely multi-year to multi-decade treatment duration — and anle138b carries no FDA Orphan Drug designation or approved indication of any kind, unlike h145's MSI-1436 (FDA Orphan for ALS).",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-10",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_155_anle138b_mhtt_oligomer_h009_report.md",
+    "results": "data/experiment_155_anle138b_mhtt_oligomer_h009_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_155_anle138b_mhtt_oligomer_h009_report.md": "a2dabe6b5f69f7cdb4bd041f6688696e3cad364d93d6cf84cbf1dc77cd1f7cd5",
+      "data/experiment_155_anle138b_mhtt_oligomer_h009_results.json": "604644e79b84d5f7ed10add6076a7a3095a792e2f05e7f484df918b81ce31b12"
+    }
+  },
+  {
+    "id": "EXP-156",
+    "number": 156,
+    "status": "published",
+    "title": "PERK (EIF2AK3) Inhibitors Get Their Own Standalone Report",
+    "question": "How does PERK (EIF2AK3) Inhibitors Get Their Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #243's honest note named `#86` (h147, PERK) as the next lowest-numbered gap in the `#76`-`#88` backlog sweep, after `#76`/h137 through `#85`/h009 were closed, flagging that h147's tracker score of 63 (added 2026-07-31) already looked real and might only need a standalone write-up rather than a fresh review. Confirmed the same failure class as every prior gap in this sweep: `run_experiment_86_perk_eif2ak3_er_stress.py` calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call. No `data/experiment_086_*.md` or `data/experiment_086_*_results.json` exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h147\"` as its primary subject.",
+    "summary": "h147 has the strongest human-tissue corroboration of any hypothesis reviewed in this backlog sweep so far — two independent human HD brain datasets (protein and RNA-seq) both confirm the targeted pathway is chronically active in advanced human HD — but its feasibility position is the weakest of the sweep: no candidate compound has any human HD or other neurodegeneration efficacy data, and PERK's pancreatic-toxicity liability is a harder chronic-dosing constraint than any other hypothesis reviewed so far. This experiment closes the gap between h147's genuine, non-fallback tracker score (63, added 2026-07-31) and a proper standalone, itemized composite score and literature review, while surfacing a second instance (after h009) of the same empty-`evidence_against` tracking gap.",
+    "limitations": [
+      "The only pharmacological rescue evidence (Moreno 2013) is from a different disease (prion), not any HD model, and the hypothesis's own background material (Reijonen 2008) reports that the opposite pharmacological manipulation — increasing, not decreasing, p-eIF2alpha via salubrinal — was paradoxically protective in the same striatal cellular system, an unresolved tension the tracker rationale does not address.",
+      "None of the three candidate compounds has any human HD or other neurodegeneration efficacy data — GSK2606414 has never entered a clinical trial, GSK2656157's only clinical data is oncology (pancreatic cancer, non-CNS), and AMG-44's completed Phase 1 (pain) was discontinued with no disclosed reason — a materially weaker feasibility base than h009's completed PD Phase 1 plus ongoing PD Phase 2a, or h145's FDA-Orphan-designated active ALS Phase 2.",
+      "PERK is essential for pancreatic beta-cell ER homeostasis; germline loss-of-function causes Wolcott-Rallison syndrome (neonatal diabetes), so chronic systemic PERK inhibition carries a mechanism-based diabetes risk with no demonstrated pancreas-sparing or CNS-selective delivery strategy for any of the three tracked compounds — a harder chronic-dosing constraint than any other hypothesis reviewed in this backlog sweep.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-10",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_156_perk_eif2ak3_h147_report.md",
+    "results": "data/experiment_156_perk_eif2ak3_h147_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_156_perk_eif2ak3_h147_report.md": "9b14a3cae15a06dd6370baf6755e79eba7da975396f3c23e4a55fb41a2e77746",
+      "data/experiment_156_perk_eif2ak3_h147_results.json": "401ceaab40d638272afd438254b5b7b50f0409d0a623f67bd91db1a5bee7853a"
+    }
+  },
+  {
+    "id": "EXP-157",
+    "number": 157,
+    "status": "published",
+    "title": "RIPK1 Necroptosis Inhibitors Get Their Own Standalone Report",
+    "question": "How does RIPK1 Necroptosis Inhibitors Get Their Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #244's honest note named `#87` (h148, RIPK1 necroptosis) as the next lowest-numbered gap in the `#76`-`#88` backlog sweep, after `#76`/h137 through `#86`/h147 were closed, flagging that h148's tracker score of 65 (added 2026-08-01) already looked real and might only need a standalone write-up rather than a fresh review. Confirmed the same failure class as every prior gap in this sweep: `run_experiment_87_ripk1_necroptosis_mhtt_msn.py` calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call. No `data/experiment_087_*.md` or `data/experiment_087_*_results.json` exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h148\"` as its primary subject.",
+    "summary": "h148 has the strongest direct HD-model pharmacological evidence base of any hypothesis reviewed in this backlog sweep so far — two independent whole-animal rescues in genuine HD models (R6/2 and 3-NP), not a cross-disease extrapolation like h009, h145, or h147 — plus two independent human-tissue data points confirming pathway activation. Its feasibility position is solid but not the strongest reviewed: DNL788's CNS-optimized, human-CSF-confirmed RIPK1 engagement is real, but its Phase 2 ALS efficacy readout was still pending as of this hypothesis's tracker entry, and no clinical-stage candidate has yet been tested in any HD model — only the non-clinical tool compound Nec-1s has HD-model data. This experiment closes the gap between h148's genuine, non-fallback tracker score (65, added 2026-08-01) and a proper standalone, itemized composite score and literature review, while surfacing a third instance (after h009 and h147) of the same absent-`evidence_against` tracking gap.",
+    "limitations": [
+      "DNL788, the most CNS-optimized candidate, had an unread-out Phase 2 ALS trial as of this hypothesis's tracker entry, and GSK2982772's only completed human trials are short-duration, non-CNS indications (psoriasis/RA/UC) that do not establish a chronic CNS-dosing safety benchmark.",
+      "RIPK1's role in antimicrobial innate-immune signaling and RIPK3's ability to activate gasdermin-D-mediated pyroptosis independently of MLKL are two unresolved caveats the existing script's own 'Key Limitation' section already flags but does not resolve, and neither has been characterized for a chronic, multi-year HD treatment course.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-10",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_157_ripk1_necroptosis_h148_report.md",
+    "results": "data/experiment_157_ripk1_necroptosis_h148_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_157_ripk1_necroptosis_h148_report.md": "3a395e5b7f19eb11a9e136fa38045d65f4a76309a58e2188e0845033d2083af6",
+      "data/experiment_157_ripk1_necroptosis_h148_results.json": "22f663f1b02db22f7d1a4d59bd99eb9b575b3abc6e19e868af6a8edd569096cf"
+    }
+  },
+  {
+    "id": "EXP-158",
+    "number": 158,
+    "status": "published",
+    "title": "GBA1/GCase Pharmacological Chaperones Get Their Own Standalone Report",
+    "question": "How does GBA1/GCase Pharmacological Chaperones Get Their Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #245's honest note named `#88` (`run_experiment_88_gba1_gcase_pathway.py`) as the one remaining unresolved gap in the `#76`-`#88` backlog sweep, flagging that its h-number had never been identified across ten prior runs. Inspecting the script's own docstring this run found it stated plainly: \"Hypothesis h149\" — the gap was a lookup that had not yet been done, not a genuinely missing h-number. Confirmed the same failure class as every prior gap in this sweep: `run_experiment_88_gba1_gcase_pathway.py` calls `from llm import query_llm`, a function name that does not exist in the current `src/llm.py` (which exposes only `ask`/`ask_json`/`ask_vision`/`ask_with_tools`) — so the script would raise an `ImportError` before ever reaching an LLM call. No `data/experiment_088_*.md` or `data/experiment_088_*_results.json` exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h149\"` as its primary subject. This experiment resolves the gap and closes the `#76`-`#88` backlog sweep.",
+    "summary": "h149 has the strongest feasibility base of any hypothesis reviewed in this backlog sweep — an FDA-approved, oral, cheap, BBB-penetrant drug with completed human Phase 2 CNS target-engagement and cognitive-benefit data — but that data is entirely in Parkinson's disease, not HD. The target itself (GCase deficiency) is well validated as HD-relevant across four converging genetic, protein, transcriptomic, and cellular data points, yet unlike h148 (RIPK1), no pharmacological rescue of any kind has been tested in an HD model. This experiment closes the gap between h149's genuine, non-fallback tracker score (66, added 2026-08-01) and a proper standalone, itemized composite score and literature review, while surfacing a fourth instance (after h009, h147, and h148) of the same absent-`evidence_against` tracking gap, and closes the `#76`-`#88` backlog sweep with all twelve gaps now resolved.",
+    "limitations": [
+      "Unlike h148 (RIPK1), which had two whole-animal pharmacological rescues in actual HD models, h149 has zero — every drug-efficacy data point (Migdalska-Richards 2016, Silveira 2019) is cross-disease (Gaucher mouse, Parkinson's patients), the same evidentiary gap flagged for h009, h145, and h147 in this backlog sweep.",
+      "Venglustat's Phase 3 PD trial (MOVES-PD3) was stopped for futility in 2021, and ambroxol's own PD-GBA trial was a small (n=17), 6-month, early-phase cohort — no long-term or larger confirmatory human trial exists for the chaperone mechanism specifically, in any disease.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-11",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_158_gba1_gcase_h149_report.md",
+    "results": "data/experiment_158_gba1_gcase_h149_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_158_gba1_gcase_h149_report.md": "0ba5e201460a382a09e5270ca7716266ea3864254ee68a1cfe2f3840772ea814",
+      "data/experiment_158_gba1_gcase_h149_results.json": "1d6680e7007631649ad88dee05f244dc2243110d6aa54ec30f6b563a610ec875"
+    }
+  },
+  {
+    "id": "EXP-159",
+    "number": 159,
+    "status": "published",
+    "title": "Adenosine A2A Receptor Antagonism Gets Its Own Standalone Report",
+    "question": "How does Adenosine A2A Receptor Antagonism Gets Its Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. With the `#76`-`#88` backlog sweep fully closed (Run #246), this run scanned the remaining pre-#76 experiment scripts for the same broken-import failure class and found six: `#12`, `#13`, `#14`, `#18`, `#22`, `#26`. Of these, `#12` (kynurenine/h038) already has a merged report on main (Experiment #144), `#14` (cognitive pharmacotherapy/h042) and `#13` (complement/h039) have open PRs on unrelated `claude/vibrant-rubin-*` branches this loop does not touch, and `#18` (GLP-1R/h046) was already fully superseded and reconciled into `h046` by Experiment #49 (merged to main 2026-08-26). `#22` (Adenosine A2A/`h050`) is the first genuinely unaddressed gap: no `experiment_022_*` report exists anywhere in this repository, and no other results file carries `\"hypothesis_id\": \"h050\"` as its primary subject. Confirmed the same failure class as the rest of this loop's backlog sweeps: `run_experiment_22_adenosine_a2a_msnprotection.py` imports `PubMedFetcher`/`PaperAnalyzer` from `literature_agent` and `get_llm_client` from `llm` — none of which exist in the current `src/literature_agent.py` (which ex",
+    "summary": "h050 closes the first genuinely unaddressed gap in the pre-#76 script backlog (after #12, #13, #14, and #18 were found to already have coverage elsewhere). Its evidence base rests heavily on one unverified-by-PMID claim (a direct R6/2 pharmacological/genetic rescue) that, if confirmed, would be among the strongest in this loop's backlog; its feasibility rests on an FDA-approved drug (istradefylline) whose only approved indication is symptomatic rather than neuroprotective. This experiment closes the gap between h050's genuine, non-fallback tracker score (69, added 2026-07-07) and a proper standalone, itemized composite score and literature review.",
+    "limitations": [
+      "The single most important evidentiary claim behind this hypothesis (the R6/2 rescue) is not tied to a specific citation in the tracker entry — flagged here as unverified pending independent literature access, the same honest-sourcing gap this backlog sweep has surfaced repeatedly for other hypotheses' unverified claims.",
+      "Istradefylline's only approved indication is symptomatic (PD OFF-time reduction), not neuroprotection or disease modification — a weaker translational precedent than a drug already shown to move a CNS target-engagement biomarker (as ambroxol did for h149).",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-11",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_159_adenosine_a2a_h050_report.md",
+    "results": "data/experiment_159_adenosine_a2a_h050_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_159_adenosine_a2a_h050_report.md": "4cddd27e3d20ba117d252e5965d5acaf652fabc9091cb7aa053dde47d59e20a1",
+      "data/experiment_159_adenosine_a2a_h050_results.json": "8b75f5821fa0e2197f5ee4206e7ae414356ffab651719bb929e698c83ddaee22"
+    }
+  },
+  {
+    "id": "EXP-160",
+    "number": 160,
+    "status": "published",
+    "title": "Oral Pseudoexon-NMD Splice Modification Gets Its Own Standalone Report",
+    "question": "How does Oral Pseudoexon-NMD Splice Modification Gets Its Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #247's honest note named `#26` (`run_experiment_26_oral_splice_modifier_htt_lowering.py`) as the next candidate after the `#76`-`#88` backlog sweep closed and the `#12`/`#13`/`#14`/`#18`/`#22` gap review completed (Experiment #159). Unlike most scripts in this backlog, `#26` does not raise an `ImportError` -- it runs to completion -- but every PubMed E-utilities call fails with a 403 proxy error (the same network constraint confirmed in every run since #104) and every LLM call reports \"LLM not available (expected in cloud)\", so its output report's Key Findings section is a permanent placeholder (\"staged for Jetson Ollama run — findings pending\") rather than a real analysis. That placeholder output was generated and then discarded this run rather than carded into the site, consistent with this backlog's standard of only publishing experiments with real, itemized findings (the same standard applied to every #144-#159 conversion).",
+    "summary": "h087 closes the last remaining pre-#76 broken-script gap this loop's backlog sweep identified after Experiment #159 (`#12`, `#13`, `#14`, `#18`, `#22` all already had coverage or open PRs elsewhere; `#26` was the sixth and final candidate). Its evidence base is the strongest HD-specific clinical signal reviewed in this entire backlog sweep — a completed Phase 1b trial with two aligned CSF biomarkers — but the mechanism's non-allele-selective wtHTT depletion risk and the absence of a PTC518-specific off-target splicing dataset keep this hypothesis below the sweep's ceiling. This experiment closes the gap between h087's genuine, non-fallback tracker score (73, added 2026-07-16) and a proper standalone, itemized composite score and literature review.",
+    "limitations": [
+      "Non-allele-selective lowering carries the same wtHTT haploinsufficiency risk that GENERATION HD1 (tominersen) showed can manifest at high exposure; no PTC518-specific dose-ceiling study is cited to bound this risk.",
+      "No transcriptome-wide off-target splicing dataset for PTC518 itself is cited in the tracker, leaving the field's branaplam neuropathy precedent as an analogy rather than a direct comparison.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-12",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_160_oral_splice_modifier_h087_report.md",
+    "results": "data/experiment_160_oral_splice_modifier_h087_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_160_oral_splice_modifier_h087_report.md": "194e050c4cbfd43ee71d98a1a3fccc6adc291edfdbc5edd8fadef4768665a9ad",
+      "data/experiment_160_oral_splice_modifier_h087_results.json": "63aa5b44c17c4d2888e9baec78986d9ac5c18827893f68efb3eb56b720e871db"
+    }
+  },
+  {
+    "id": "EXP-161",
+    "number": 161,
+    "status": "published",
+    "title": "MLH1 CTD S2 PPI-Competition Peptidomimetics Get Their Own Standalone Report",
+    "question": "How does MLH1 CTD S2 PPI-Competition Peptidomimetics Get Their Own Standalone Report score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Run #249 (2026-09-12) added h183 to `data/hypotheses_tracker.json` as a hypothesis-only entry after finding PMID 41480639 (NAR Cancer, Dec 2025) in a fresh scan of `data/papers_full.json` -- a paper mapping a druggable MLH1 CTD PPI site (S2) that FAN1 (already h062, an HD GWAS-validated protective MMR factor) shares with MSH3 and EXO1. That run's honest note named this script (`run_experiment_161_mlh1_ctd_s2_fan1_peptide_h183.py`) as the natural next step once h183 needed a scored standalone report, following the same rule-based deterministic scoring pattern used for Experiments #144-#160.",
+    "summary": "h183 closes the gap between its genuine, non-fallback tracker score (56, added 2026-09-12) and a proper standalone, itemized composite score and literature review. It is the tracker's only MLH1 CTD S2 PPI-competition mechanism -- a genuinely novel node on an already-validated pathway -- but its earliest-discovery-stage status (cellular assay only, no named drug candidate, unsolved FAN1-selectivity risk) keeps it below this sweep's more clinically advanced entries (h087, h148, h149).",
+    "limitations": [
+      "Zero HD-specific data of any kind in the source paper (no HD mouse, no HD patient cells, no CAG-repeat expansion readout); the weakest evidence tier (cellular only) of any standalone report in this backlog sweep to date.",
+      "No drug candidate, chemotype, or company/program has ever named this target -- earliest possible discovery stage, with peptide CNS delivery (proteolytic degradation, poor BBB penetrance, short half-life) an unsolved translational bottleneck, the lowest feasibility score of this sweep's recent standalone reports.",
+      "A drug occupying the shared S2 site risks displacing protective endogenous FAN1 alongside pathological MSH3/EXO1 -- the source paper does not address MSH3/EXO1-vs-FAN1 selectivity at all, a fundamental rather than incidental gap.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-12",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_161_mlh1_ctd_s2_fan1_peptide_h183_report.md",
+    "results": "data/experiment_161_mlh1_ctd_s2_fan1_peptide_h183_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_161_mlh1_ctd_s2_fan1_peptide_h183_report.md": "c10cb098ee70f9223567dfd0260a84cb9093b49041fdd7f64bebe8aa16a8f410",
+      "data/experiment_161_mlh1_ctd_s2_fan1_peptide_h183_results.json": "aac21754e0d3bad487cbeea57e53fef250efae9d54d24800b4d79af57b43abf3"
+    }
+  },
+  {
+    "id": "EXP-162",
+    "number": 162,
+    "status": "published",
+    "title": "GLYN122 Gets Its Own Standalone Score",
+    "question": "How does GLYN122 Gets Its Own Standalone Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. h153 (GLYN122) was added to `data/hypotheses_tracker.json` with a genuine, non-fallback tracker score of 58 and a detailed rationale citing Galyan et al., *Scientific Reports* 2022 -- but its own `experiment_script` field points to `src/run_experiment_9_glyn122_polyq_binder.py`, a file that does not exist anywhere in this repository, and no report or results file was ever produced. Experiment #140's own docstring explicitly named this \"h153's stale script pointer\" as something \"flagged in prior runs without being claimed as this run's fix.\" Multiple independent coverage scans by earlier runs (the \"h001-h182 with gaps\" scan methodology recorded repeatedly in `data/loop_log.md`) confirmed across many cycles that h153 had no dedicated experiment script or report, yet it was never fixed before this run.",
+    "summary": "h153 closes the stale-script-pointer gap Experiment #140 named but deferred (a genuine tracker score of 58 with a `experiment_script` field pointing to a file that never existed) with a proper standalone, itemized composite score and literature review. It is the tracker's only mechanism directly binding the mHTT polyQ surface while also inducing autophagy in the same molecule, backed by real R6/2 in vivo data -- but its total absence of any post-2022 development program keeps it below this sweep's clinically advanced entries (h087, h148, h149) on feasibility alone.",
+    "limitations": [
+      "No independent replication exists — a single 2022 academic paper with no follow-up publication identified, and no measured PK/BBB-penetrance value beyond the functional \"CNS-active in R6/2 mice\" readout.",
+      "No named clinical or preclinical development program, no toxicology or ADME dataset, and no company or investor has taken this compound forward publicly since its 2022 publication — the earliest post-discovery stage, well below h087 (already Phase 2) or h149 (FDA-approved repurposing).",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-13",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_162_glyn122_mhtt_polyq_h153_report.md",
+    "results": "data/experiment_162_glyn122_mhtt_polyq_h153_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_162_glyn122_mhtt_polyq_h153_report.md": "3f11c7362d0c5a3f1811dc76bf03c21dc5d814916f383cd558f6c3a51a7b74ae",
+      "data/experiment_162_glyn122_mhtt_polyq_h153_results.json": "9ee955e91dc0102e36877f1bb4a210073994279eeba29af2741a3c9477bc0dfc"
+    }
+  },
+  {
+    "id": "EXP-163",
+    "number": 163,
+    "status": "published",
+    "title": "TRPML1 Agonists Get Their Own Standalone Score",
+    "question": "How does TRPML1 Agonists Get Their Own Standalone Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. h150 (TRPML1/MCOLN1 lysosomal calcium channel agonists) was added to `data/hypotheses_tracker.json` with a genuine, non-fallback tracker score of 67, status `preclinical`, and a fully populated `evidence_for` (5 citations) / `evidence_against` (4 caveats) list -- but its own `experiment_script` field points to `src/run_experiment_100_trpml1_tfe3_lysosomal_biogenesis.py`, a file that does not exist anywhere in this repository, and no report or results file was ever produced for it. Three other reports (Experiments #61, #107, #117) reference h150 only as a comparator in a table or a mechanistic aside -- none is h150's own dedicated write-up.",
+    "summary": "h150 closes the stale-script-pointer gap this run's experiment_script audit found (a genuine tracker score of 67, status `preclinical`, with a field pointing to a file that never existed) with a proper standalone, itemized composite score and literature review. It is the tracker's only calcium-channel-agonist route to TFE3 nuclear translocation, backed by real cross-disease cellular proof of concept and one HD-specific transcriptomic association -- but the total absence of any direct HD-model drug-intervention data, and of any clinical or IND-track development for any indication, keeps it below this sweep's animal-tested and clinically advanced entries (h087, h148, h149, h153) on both evidence and feasibility.",
+    "limitations": [
+      "The tracker's own evidence_against list states plainly: \"No published HD-specific TRPML1 agonism data as of 2026 -- mechanism is inferred... and cross-disease extrapolation.\" No TRPML1 agonist has ever been tested in any HD model, unlike h153 (GLYN122 tested directly in R6/2 mice) or h148 (this sweep's strongest in vivo evidence).",
+      "Every generation remains a research-grade tool compound with no IND-track asset, no toxicology package, and no company or academic group has advanced any of them into human trials for any indication -- comparable to h153's post-discovery stage, well below h087 (Phase 2) or h149 (FDA-approved repurposing).",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-14",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_163_ml_sa1_trpml1_tfe3_h150_report.md",
+    "results": "data/experiment_163_ml_sa1_trpml1_tfe3_h150_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_163_ml_sa1_trpml1_tfe3_h150_report.md": "a283ea5b024aac0eb2cec0c729b81d72eaf67a5f3aa8261457d6c709a0648510",
+      "data/experiment_163_ml_sa1_trpml1_tfe3_h150_results.json": "183a6711f10abb8b63152734a5ceb53f61f1b6fa80d2a33f9104cc40d10478a6"
+    }
+  },
+  {
+    "id": "EXP-164",
+    "number": 164,
+    "status": "published",
+    "title": "Dinaciclib/CDK2 Inhibitors Get Their Own Standalone Score",
+    "question": "How does Dinaciclib/CDK2 Inhibitors Get Their Own Standalone Score score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. h123 (Dinaciclib/CDK1-CDK2 inhibitors as CDKN1A mimetics) was added to `data/hypotheses_tracker.json` with a genuine, non-fallback tracker score of 65, status `exploring`, and a fully populated `evidence_for` (5 points) / `evidence_against` (4 caveats) list -- but its own `experiment_script` field points to `src/run_experiment_62_cdk2_cdkn1a_msn.py`, a file that does not exist anywhere in this repository, and no report or results file was ever produced for it. Experiments #65 and #71 reference dinaciclib and the CDK2 axis only as a comparator in passing -- neither is h123's own dedicated write-up.",
+    "summary": "h123 closes the last of the three stale-script-pointer gaps this backlog sweep found (a genuine tracker score of 65, status `exploring`, with a field pointing to a file that never existed) with a proper standalone, itemized composite score and literature review. It is the tracker's only CDK1/CDK2-specific MSN-neuroprotection entry, backed by a real HD-specific genetic result and the most clinically advanced compound class in this corner of the tracker -- but the total absence of any direct HD-model drug-intervention data, plus a specific, self-flagged immune-suppression risk, keeps it below this sweep's more directly HD-tested entries (h150, h153).",
+    "limitations": [
+      "The tracker's own evidence_against states the key CDKN1A paper uses genetic overexpression, not pharmacological CDK2 inhibition -- a direct, self-flagged gap. No CDK1/CDK2 inhibitor has ever been tested in any HD cell or animal model, unlike h150 (cross-disease cellular proof of concept) or h153 (direct R6/2 in vivo testing).",
+      "Zero HD-specific development for any compound in this class, and the tracker's own evidence_against flags a specific safety risk (CDK2 is essential for T-cell proliferation -- immune-suppression risk at systemic doses) that would need to be engineered around before any HD trial.",
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-14",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_164_dinaciclib_cdk2_cdkn1a_h123_report.md",
+    "results": "data/experiment_164_dinaciclib_cdk2_cdkn1a_h123_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_164_dinaciclib_cdk2_cdkn1a_h123_report.md": "0ed4a9562040e91b12e24943bafd64ec67f8fa508c58f710559cff1ab21fa97f",
+      "data/experiment_164_dinaciclib_cdk2_cdkn1a_h123_results.json": "3ff393a43812f68fb5b0c9d2e3beabc76bbe35debf1eb0b317044eeebf094f1b"
+    }
+  },
+  {
+    "id": "EXP-165",
+    "number": 165,
+    "status": "published",
+    "title": "Sequential CSF1R Depletion + TREM2 Agonism — Resequencing the Tracker's Own Unresolved Microglial Strategic Fork",
+    "question": "How does Sequential CSF1R Depletion + TREM2 Agonism — Resequencing the Tracker's Own Unresolved Microglial Strategic Fork score on evidence, feasibility and novelty against the tracked comparators?",
+    "method": "Scored 0 strategies with a deterministic rule-based rubric across evidence, feasibility and novelty. Experiment #152 (Run #240, 2026-09-08) scored h143 (CSF1R depletion) on its own terms and, in doing so, flagged a genuine, unresolved strategic fork against h111 (TREM2 agonism, scored separately in Experiment #50): both hypotheses target the same chronically activated HD striatal microglial population from opposite directions, both have independent supporting evidence, and neither's evidence base refutes the other. Run #240's honest note explicitly suggested \"a future run could design a head-to-head or combination/sequencing comparison between the two ... rather than continuing the numeric backlog sweep, if that's judged more valuable than the next raw gap.\" No combination, sequencing, or head-to-head report exists anywhere in this repository's 132 prior experiment reports (confirmed by grep for \"combin\", \"synerg\", \"versus\", \"head_to_head\", and \"comparative\" across every `data/experiment_*_report.md` file — zero matches). This report, and the new tracker entry h184 it documents, is this run's response to that open question.",
+    "summary": "Sequencing h143 (CSF1R depletion) and h111 (TREM2 agonism) rather than treating them as mutually exclusive strategies is a mechanistically motivated response to a genuine, previously unresolved tension both hypotheses' own evidence bases independently flagged — but it remains a logical synthesis, not an empirical finding. Its main strengths are that both component agents are independently de-risked (human safety data already exists for each), and that it is the tracker's first hypothesis to treat two previously tracked, opposing mechanisms as potentially complementary rather than competing. Its main weakness is that no part of the sequence itself — depletion depth, washout timing, or agonist dosing — has ever been tested, in HD or any other disease model.",
+    "limitations": [
+      "Scoring is a deterministic rule-based rubric, not an LLM-assisted or literature-search analysis; no live PubMed or ClinicalTrials.gov query was run."
+    ],
+    "run_state": "completed",
+    "published_date": "2026-09-14",
+    "model": "rule-based scoring (no Ollama, no PubMed access in cloud environment)",
+    "report": "data/experiment_165_csf1r_trem2_sequential_h184_report.md",
+    "results": "data/experiment_165_csf1r_trem2_sequential_h184_results.json",
+    "page": null,
+    "reviewed_sources": {
+      "data/experiment_165_csf1r_trem2_sequential_h184_report.md": "e6ac3b161ac522fd33291a7b4d598f6a31157f6517ae5d5b8658fa882d22aa97",
+      "data/experiment_165_csf1r_trem2_sequential_h184_results.json": "91d027eb29f9c6c440bef24aa8e31fedd5defc501dd54342d03fc17e4500e0af"
     }
   }
 ]
