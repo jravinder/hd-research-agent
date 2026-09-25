@@ -64,7 +64,7 @@ Evidence: 20 | Feasibility: 15 | Novelty: 85
 
 **Best strategy: Nifuroxazide — repurposed dual STAT1/STAT3 inhibitor (Score: 44.6/100)**
 
-Fludarabine scores highest only because it is the most direct existing pharmacological tool for the upstream STAT1 node in this axis — not because any of the three strategies has HD-specific evidence. All three scores are modest (32-35/100 on evidence) relative to hypotheses elsewhere in this tracker, reflecting that this entire axis rests on a single, partially-read 2026 publication.
+Nifuroxazide narrowly scores highest on feasibility — its decades-long, better-tolerated dosing history outweighs its weaker (dual, less selective) STAT1 action — not because either strategy has HD-specific evidence. Fludarabine sits more directly upstream in the reported axis and scores slightly higher on evidence and novelty, but its myelosuppression and neurotoxicity liability at oncology dosing caps its feasibility for chronic HD use. All three scores are modest (32-35/100 on evidence) relative to hypotheses elsewhere in this tracker, reflecting that this entire axis rests on a single, partially-read 2026 publication.
 
 Recommended next steps:
 1. Retrieve the full text of PMID 42562736 (this pipeline run could not reach PubMed) to confirm the direction of effect and experimental model

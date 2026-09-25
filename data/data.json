@@ -743,23 +743,23 @@
   "source_status": {
     "papers": {
       "status": "error",
-      "last_updated": "2026-09-12T12:03:03.432287",
-      "last_attempt": "2026-09-16T00:31:00.405089"
+      "last_updated": "2026-09-24T13:04:34.731472",
+      "last_attempt": "2026-09-25T12:30:24.596184"
     },
     "trials": {
       "status": "error",
-      "last_updated": "2026-09-12T12:03:03.432287",
-      "last_attempt": "2026-09-16T00:31:00.405089"
+      "last_updated": "2026-09-24T13:04:34.731472",
+      "last_attempt": "2026-09-25T12:30:24.596184"
     },
     "hdbuzz": {
       "status": "error",
-      "last_updated": "2026-09-12T12:03:03.432287",
-      "last_attempt": "2026-09-16T00:31:00.405089"
+      "last_updated": "2026-09-24T13:04:34.731472",
+      "last_attempt": "2026-09-25T12:30:24.596184"
     },
     "targets": {
       "status": "error",
-      "last_updated": null,
-      "last_attempt": "2026-09-16T00:31:00.405089"
+      "last_updated": "2026-09-12T12:03:03.432287",
+      "last_attempt": "2026-09-25T12:30:24.596184"
     }
   },
   "stats": {
@@ -769,27 +769,5 @@
     "targets_count": 0,
     "total_enrollment": 112195,
     "recruiting_count": 20
-  },
-  "source_status": {
-    "papers": {
-      "status": "ok",
-      "last_attempt": "2026-09-24T13:04:34.731472",
-      "last_updated": "2026-09-24T13:04:34.731472"
-    },
-    "trials": {
-      "status": "ok",
-      "last_attempt": "2026-09-24T13:04:34.731472",
-      "last_updated": "2026-09-24T13:04:34.731472"
-    },
-    "hdbuzz": {
-      "status": "ok",
-      "last_attempt": "2026-09-24T13:04:34.731472",
-      "last_updated": "2026-09-24T13:04:34.731472"
-    },
-    "targets": {
-      "status": "error",
-      "last_attempt": "2026-09-24T13:04:34.731472",
-      "last_updated": "2026-09-12T12:03:03.432287"
-    }
   }
 }

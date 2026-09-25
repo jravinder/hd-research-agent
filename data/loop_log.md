@@ -10463,3 +10463,38 @@ Registered the next 6 unregistered reports in ascending order: EXP-129 (h157, SH
 - `publications.validate_publications('.')`: 31 errors (was 37 before this run's change)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes (`87595f7`)
+
+---
+
+## Run #278 — 2026-09-25
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`87595f7`, Run #277's tip) — no new branch created. Also found PR #311 (`fix/rolling-branch-ci`, opened by a separate session, based directly on this branch's tip a few commits back), which root-caused the CI/Vercel failures every push here has hit since Run #251: this branch's forked `src/build_site.py` had no `published_experiments()` function (`tests/test_source_freshness.py` patches it, so 13 tests failed on import) and, independently, `publications.validate_publications()` was failing on unregistered experiment reports, which makes `scripts/prepare_vercel_static.py` exit non-zero and fails every Vercel preview.
+
+### What was done: ported PR #311's CI/Vercel fix, closing the registry gap in one run instead of the ~5-6 more runs Run #277 estimated
+A straight `git merge` of `origin/fix/rolling-branch-ci` hit real conflicts in `data/experiments.json` (both branches had independently registered overlapping EXP-123..134 entries with different templated wording after diverging from a common ancestor) — aborted that merge rather than risk a bad manual resolution. Took the clean path instead: `git checkout origin/fix/rolling-branch-ci -- src/build_site.py scripts/register_experiments.py research.html` to pull in only the fix itself, then ran the new `scripts/register_experiments.py` (confirmed additive/idempotent by reading it first — it keys off each report's own `report` path and only appends records for reports not already registered, never rewriting existing entries) against this branch's own already-registered 102 entries. It registered the remaining 31 reports in one command, closing `data/experiments.json` to 133/133 — full parity with the 133 report files on disk, `publications.validate_publications('.')` now returns 0 errors (was 31).
+- Regenerated `index.html`/`data/research_workspace.json` via `build_site.py --no-deploy`.
+- Verified with the actual CI test runner: `uv tool run --with requests pytest tests/ -q` — 223 passed, 220 subtests passed (0 failures; this sandbox's system Python lacks `requests`/`pytest`, so used `uv tool run` to match what GitHub Actions runs). Previously 13 of these failed on this branch.
+- `python3 scripts/check_site_links.py --local .` and `bash scripts/guardrail-check.sh` both pass.
+- Discarded unrelated side-effect writes to `data/convergence.json`/`data/evidence_brief.json`/`data/evidence_brief.md` that the test run itself produced (not part of this change).
+
+### Second fix: EXP-110's internal narrative/scoring-table inconsistency (flagged, unresolved, in Runs #... since Experiment #49)
+Run #277's own registry entry for EXP-110 explicitly flagged that the report's Conclusions prose said "Fludarabine scores highest" while its own scoring table shows Nifuroxazide (44.6) above Fludarabine (42.8) — an inconsistency left uncorrected pending "a future correction." Read the full report and results JSON to confirm the canonical scores (Nifuroxazide 44.6/Fludarabine 42.8 in both the report's own table and `experiment_110_..._results.json`), then rewrote the two contradicting sentences in `data/experiment_110_c9orf72_stat1_isg15_report.md` to correctly explain *why* Nifuroxazide edges out Fludarabine (feasibility/tolerability, not evidence) while still being honest that Fludarabine sits more directly upstream in the reported axis. Recomputed the report's sha256 and updated `reviewed_sources` in `data/experiments.json`, plus trimmed the now-resolved caveat from that entry's `summary`/`limitations` text. Re-ran `validate_publications('.')` (0 errors) and the full test suite (still 223 passed) after this change.
+
+### Data sync
+`data/data.json`'s top-level `last_updated` (2026-09-12) was well past 6h old; ran `python3 src/data_fetcher.py`. All four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) still 403 at the outbound proxy, unchanged since Run #104 — no new papers/trials/news available this run, so no new drug candidates could be sourced from live literature (ruling out improvement category (a) this run). The fetch did correctly repair a pre-existing duplicate `"source_status"` key in `data/data.json` (the file had two such blocks; the second, later one — with accurate per-source `ok`/`error` timestamps — was silently shadowing the first in every JSON parse) into one well-formed block with honest per-source timestamps.
+
+### Honest note for a future run
+The `data/experiments.json` registry backlog that consumed Runs #272-#277 is now fully closed (133/133) — Vercel previews from this branch's lineage should go green again once this run's commit lands, assuming no other unrelated cause. PR #311 itself should now be effectively redundant (its changes are ported here) and is worth a maintainer's close/merge decision alongside the still-open architecture question from Run #251 (squash-merge and restart this 260+-commit rolling PR vs. continue). Many unrelated open PRs (#309/#306/#305/#303/#301/#298/#299/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope. PubMed/ClinicalTrials.gov/HDBuzz/Open Targets access remains blocked at the outbound proxy in this sandbox — though the GitHub Actions daily job itself has working network access, so `source_status` remains a better freshness signal than this sandbox's own fetch attempts.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 133 registered entries (was 102 before this run) — full parity with reports on disk
+- `publications.validate_publications('.')`: 0 errors (was 31)
+- Test suite: 223 passed, 0 failed (was 13 failing on this branch before this run's fix)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
