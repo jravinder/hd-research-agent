@@ -1,246 +1,50 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Research Tracker | HD Research Hub</title>
-<script src="analytics.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="shared.css" rel="stylesheet"/>
-<style>.editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }</style>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Workspace | HD Research Hub</title>
+  <meta name="description" content="Explore saved Huntington's disease research experiments, methods, limitations and source artifacts. Educational research, not medical advice.">
+  <link rel="canonical" href="https://hdresearch.xyz/research.html">
+  <script src="analytics.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="shared.css" rel="stylesheet">
+  <link href="research-workspace.css" rel="stylesheet">
+  <script src="research-workspace.js" defer></script>
 </head>
-<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased" style="font-size:18px;">
-
-<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
-  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
-    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-700">arrow_back</span> HD Research Hub
-    </a>
-    <div class="flex items-center gap-3">
-      <div id="google_translate_element"></div>
-      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat</span> Ask HD Research</a>
+<body class="research-workspace">
+  <header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
+  <main class="workspace-main" id="main-content">
+    <div class="workspace-heading">
+      <div><h1>Research Workspace</h1><p id="workspace-summary">Saved experiments and source artifacts</p></div>
+      <a class="workspace-link" href="data/experiments.json" data-hd-event="source_click"><span class="material-symbols-outlined" aria-hidden="true">data_object</span> Publication record</a>
     </div>
-  </div>
-</header>
-
-<main class="max-w-5xl mx-auto px-6 py-12">
-
-  <h1 class="text-3xl font-extrabold tracking-tighter text-stone-900 mb-2">Research Workspace</h1>
-  <p class="text-stone-600 mb-10">A status view of the current research stack: what is running, what has been tested, and what still needs stronger validation.</p>
-
-  <!-- Infrastructure -->
-  <section class="mb-12">
-    <h2 class="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-600">storage</span> Current Stack
-    </h2>
-    <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
-      <table class="w-full text-left text-sm">
-        <thead><tr class="bg-amber-50 border-b border-amber-100">
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Component</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">State</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Details</th>
-        </tr></thead>
-        <tbody class="divide-y divide-stone-100">
-          <tr><td class="py-3 px-5 font-medium">Knowledge Base</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Running</span></td><td class="py-3 px-5 text-stone-600">1,571 chunks from 46 papers. This is the retrieval layer behind the chat experience.</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Vector Search (Upstash)</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Running</span></td><td class="py-3 px-5 text-stone-600">1,571 vectors, BGE-base-en-v1.5, 768 dim, cosine. Powers semantic retrieval over the corpus.</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Chat Interface</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Available</span></td><td class="py-3 px-5 text-stone-600">Source-grounded HD Q&amp;A over the research corpus, experiment outputs, and trial data.</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Daily Data Refresh</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Scheduled</span></td><td class="py-3 px-5 text-stone-600">Pulls PubMed, ClinicalTrials.gov, and HDBuzz into the site data layer each day.</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Publishing Guardrails</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Enabled</span></td><td class="py-3 px-5 text-stone-600">Checks for required medical disclaimers before changes are shipped.</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Analytics</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-stone-100 text-stone-700 rounded text-xs font-medium">Ancillary</span></td><td class="py-3 px-5 text-stone-600">Traffic measurement only. Not part of the research logic.</td></tr>
-        </tbody>
-      </table>
+    <p class="research-disclaimer">Educational research, not medical advice. AI-generated hypotheses are unvalidated; completed runs do not establish clinical benefit.</p>
+    <form class="workspace-toolbar" role="search" id="research-filters">
+      <div class="search-field"><label for="research-search">Search experiments</label><div><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="research-search" type="search" placeholder="Question, target, model or experiment" autocomplete="off"></div></div>
+      <div><label for="research-state">Run type</label><select id="research-state"><option value="all">All runs</option><option value="completed">Completed analysis</option><option value="partial">Partial analysis</option><option value="design">Design study</option></select></div>
+      <div><label for="research-sort">Order</label><select id="research-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+    </form>
+    <p id="loading-state" role="status">Loading research records...</p>
+    <div id="load-error" role="alert" hidden><h2>Research records unavailable</h2><p>The saved records could not be loaded.</p><button id="retry-load" type="button">Retry</button><a href="index.html#experiments">Published write-ups</a></div>
+    <div class="workspace-layout" id="workspace-content" hidden>
+      <aside class="experiment-browser" aria-label="Experiments">
+        <details id="experiment-browser" open>
+          <summary><span>Experiments</span><span id="result-count" role="status" aria-live="polite"></span></summary>
+          <nav id="experiment-list" aria-label="Choose an experiment"></nav>
+        </details>
+        <div id="no-results" hidden><p>No matching experiments.</p><button type="button" id="clear-filters">Clear filters</button></div>
+      </aside>
+      <article id="study-detail" tabindex="-1" aria-labelledby="study-title"></article>
     </div>
-  </section>
-
-  <!-- Experiments -->
-  <section class="mb-12">
-    <h2 class="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-600">science</span> Experiments Run
-    </h2>
-    <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
-      <table class="w-full text-left text-sm">
-        <thead><tr class="bg-amber-50 border-b border-amber-100">
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">ID</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Name</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Date</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">State</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">What Was Tested</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Report</th>
-        </tr></thead>
-        <tbody class="divide-y divide-stone-100">
-          <tr>
-            <td class="py-3 px-5 font-mono text-xs">EXP-001</td>
-            <td class="py-3 px-5 font-medium">Abstract-Level HD Paper Pass</td>
-            <td class="py-3 px-5 text-stone-600">2026-03-27</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Completed</span></td>
-            <td class="py-3 px-5 text-stone-600">Whether an LLM could extract structured targets, compounds, and candidate hypotheses from 22 HD paper abstracts.</td>
-            <td class="py-3 px-5"><a href="experiment-1.html" class="text-amber-700 underline text-xs">View</a></td>
-          </tr>
-          <tr>
-            <td class="py-3 px-5 font-mono text-xs">EXP-002</td>
-            <td class="py-3 px-5 font-medium">Full-Text Deep Analysis (16 papers)</td>
-            <td class="py-3 px-5 text-stone-600">2026-03-30</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Completed</span></td>
-            <td class="py-3 px-5 text-stone-600">What changes when the model reads full papers instead of abstracts: 16 papers, 1.9M characters, deeper mechanism extraction.</td>
-            <td class="py-3 px-5"><a href="experiment-2.html" class="text-amber-700 underline text-xs">View</a></td>
-          </tr>
-          <tr class="bg-stone-50/50">
-            <td class="py-3 px-5 font-mono text-xs">EXP-003</td>
-            <td class="py-3 px-5 font-medium">Gemma 4 vs Llama 3.1</td>
-            <td class="py-3 px-5 text-stone-600"></td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">Designed</span></td>
-            <td class="py-3 px-5 text-stone-600">Planned model-comparison pass using the same paper set to compare extraction quality and hypothesis differences.</td>
-            <td class="py-3 px-5 text-stone-400 text-xs"><a href="experiment-3.html" class="text-amber-700 underline text-xs">View</a></td>
-          </tr>
-          <tr class="bg-stone-50/50">
-            <td class="py-3 px-5 font-mono text-xs">EXP-004</td>
-            <td class="py-3 px-5 font-medium">Somatic CAG Expansion Screen</td>
-            <td class="py-3 px-5 text-stone-600">2026-04-07</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">Completed</span></td>
-            <td class="py-3 px-5 text-stone-600">Focused screen on somatic expansion modifiers. 92 relevant papers were identified and synthesized into mechanistic intervention ideas.</td>
-            <td class="py-3 px-5"><a href="experiment-4.html" class="text-amber-700 underline text-xs">View</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="text-xs text-stone-500 mt-3">This table tracks research passes, not product launches. “Completed” means the analysis was run and published, not that the conclusions are validated.</p>
-  </section>
-
-  <!-- Agents -->
-  <section class="mb-12">
-    <h2 class="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-600">smart_toy</span> Automation Status
-    </h2>
-    <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
-      <table class="w-full text-left text-sm">
-        <thead><tr class="bg-amber-50 border-b border-amber-100">
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Agent</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Last Run</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Total Runs</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Latest Outcome</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Schedule</th>
-        </tr></thead>
-        <tbody class="divide-y divide-stone-100">
-          <tr>
-            <td class="py-3 px-5 font-medium">Paper Scout</td>
-            <td class="py-3 px-5 text-stone-600">2026-03-28</td>
-            <td class="py-3 px-5 text-stone-600">1</td>
-            <td class="py-3 px-5 text-stone-600">Initial corpus build completed; future value depends on repeated runs and stronger validation.</td>
-            <td class="py-3 px-5 text-xs text-stone-500">Every 6h</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-5 font-medium">Hypothesis Refiner</td>
-            <td class="py-3 px-5 text-stone-600">2026-03-29</td>
-            <td class="py-3 px-5 text-stone-600">1</td>
-            <td class="py-3 px-5 text-stone-600">Initial tracker pass completed; score histories exist, but evidence trails are still thin.</td>
-            <td class="py-3 px-5 text-xs text-stone-500">Daily</td>
-          </tr>
-          <tr class="bg-stone-50/50">
-            <td class="py-3 px-5 font-medium">Social Watcher</td>
-            <td class="py-3 px-5 text-stone-400">Never</td>
-            <td class="py-3 px-5 text-stone-400">0</td>
-            <td class="py-3 px-5 text-stone-400">Scaffold exists, but this agent is not yet part of a trustworthy production workflow.</td>
-            <td class="py-3 px-5 text-xs text-stone-500">Daily</td>
-          </tr>
-          <tr class="bg-stone-50/50">
-            <td class="py-3 px-5 font-medium">Digest Writer</td>
-            <td class="py-3 px-5 text-stone-400">Never</td>
-            <td class="py-3 px-5 text-stone-400">0</td>
-            <td class="py-3 px-5 text-stone-400">Planned summarization layer; not yet used as a stable public artifact.</td>
-            <td class="py-3 px-5 text-xs text-stone-500">Weekly</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Hypotheses -->
-  <section class="mb-12">
-    <h2 class="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-600">lightbulb</span> Hypothesis Tracker
-    </h2>
-    <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
-      <table class="w-full text-left text-sm">
-        <thead><tr class="bg-amber-50 border-b border-amber-100">
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Drug</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Target</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Score</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Evidence Record</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Status</th>
-        </tr></thead>
-        <tbody class="divide-y divide-stone-100">
-          <tr>
-            <td class="py-3 px-5 font-medium">Tocilizumab</td>
-            <td class="py-3 px-5 text-stone-600"><span title="A protein that signals inflammation. High levels harm brain cells." style="border-bottom:1px dotted #a3a3a3;cursor:help;">IL-6</span> / neuroinflammation</td>
-            <td class="py-3 px-5"><span class="font-bold text-amber-700">80</span>/100</td>
-            <td class="py-3 px-5 text-stone-500">1 score entry; no supporting or contradicting evidence logged yet</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">Exploring</span></td>
-          </tr>
-          <tr>
-            <td class="py-3 px-5 font-medium">Metformin</td>
-            <td class="py-3 px-5 text-stone-600"><span title="mTOR: a cell-growth regulator. AMPK: an energy sensor. Autophagy: the cell's self-cleaning process. All linked to cell survival." style="border-bottom:1px dotted #a3a3a3;cursor:help;">mTOR / AMPK / autophagy</span></td>
-            <td class="py-3 px-5"><span class="font-bold text-amber-700">72</span>/100</td>
-            <td class="py-3 px-5 text-stone-500">1 score entry; rationale captured in tracker</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">Exploring</span></td>
-          </tr>
-          <tr>
-            <td class="py-3 px-5 font-medium">Rapamycin</td>
-            <td class="py-3 px-5 text-stone-600">mTOR</td>
-            <td class="py-3 px-5"><span class="font-bold text-amber-700">68</span>/100</td>
-            <td class="py-3 px-5 text-stone-500">1 score entry; still an unvalidated mechanistic lead</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">Exploring</span></td>
-          </tr>
-          <tr>
-            <td class="py-3 px-5 font-medium">Riluzole</td>
-            <td class="py-3 px-5 text-stone-600">Glutamate excitotoxicity</td>
-            <td class="py-3 px-5"><span class="font-bold text-stone-500">60</span>/100</td>
-            <td class="py-3 px-5 text-stone-500">1 known negative/limiting note in tracker</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-stone-100 text-stone-500 rounded text-xs font-medium">Known/Tested</span></td>
-          </tr>
-          <tr>
-            <td class="py-3 px-5 font-medium">Lithium</td>
-            <td class="py-3 px-5 text-stone-600"><span title="TDP-43: a protein that clumps in brain cells under stress. GSK-3B: a kinase enzyme linked to neurodegeneration." style="border-bottom:1px dotted #a3a3a3;cursor:help;">TDP-43 / GSK-3B</span></td>
-            <td class="py-3 px-5"><span class="font-bold text-stone-500">55</span>/100</td>
-            <td class="py-3 px-5 text-stone-500">1 score entry; mechanism needs stronger support</td>
-            <td class="py-3 px-5"><span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">Exploring</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="text-xs text-stone-400 mt-3">Tracker rows are pulled from the current hypothesis file, not manually curated homepage claims. Scores are AI-generated prioritization signals, not clinical probability.</p>
-  </section>
-
-  <!-- Tools + Stack -->
-  <section class="mb-12">
-    <h2 class="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-      <span class="material-symbols-outlined text-amber-600">build</span> Tooling
-    </h2>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Claude Code</p><p class="text-xs text-stone-500">Development workflow</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Google Gemma 4</p><p class="text-xs text-stone-500">Open model, two deployments</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Google AI Studio</p><p class="text-xs text-stone-500">Hosted chat inference</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Ollama on Jetson</p><p class="text-xs text-stone-500">Edge pipeline inference</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Jetson AGX Orin</p><p class="text-xs text-stone-500">Local compute</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Upstash Vector</p><p class="text-xs text-stone-500">Retrieval layer</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Sarvam AI</p><p class="text-xs text-stone-500">Language coverage</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">Vercel</p><p class="text-xs text-stone-500">Primary host</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">PubMed API</p><p class="text-xs text-stone-500">Literature source</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">ClinicalTrials.gov</p><p class="text-xs text-stone-500">Trial source</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">HDBuzz RSS</p><p class="text-xs text-stone-500">News source</p></div>
-      <div class="bg-white rounded-xl p-4 editorial-shadow text-center"><p class="font-bold text-sm">GitHub Actions</p><p class="text-xs text-stone-500">Scheduled refresh</p></div>
-    </div>
-  </section>
-
-  <div class="text-center">
-    <a href="index.html" class="text-amber-700 font-medium">Back to HD Research Hub</a>
-  </div>
-
-  <section class="border-t border-stone-200 pt-8 mt-8">
-    <p class="text-sm text-stone-400 leading-relaxed">This is not medical advice. We are data scientists, not doctors. For HD care, contact HDSA (<a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="text-amber-600 underline">hdsa.org</a>) or your clinician.</p>
-  </section>
-
-</main>
-
-<script src="shared.js"></script>
-</body></html>
+    <section class="corpus-record" aria-labelledby="corpus-heading">
+      <h2 id="corpus-heading">Paper collection</h2><p id="corpus-summary">Saved literature and full-text passages</p>
+      <div class="corpus-links"><a href="data/knowledge_base.json" data-hd-event="source_click">Knowledge base <span class="material-symbols-outlined" aria-hidden="true">download</span></a><a href="data/corpus.json" data-hd-event="source_click">Paper corpus <span class="material-symbols-outlined" aria-hidden="true">download</span></a><a href="chat.html">Ask about the papers <span class="material-symbols-outlined" aria-hidden="true">chat</span></a></div>
+    </section>
+    <noscript><p>JavaScript is required for the experiment browser. <a href="index.html#experiments">Read the published write-ups</a> or <a href="data/experiments.json">open the publication record</a>.</p></noscript>
+  </main>
+  <script src="shared.js"></script>
+</body>
+</html>
