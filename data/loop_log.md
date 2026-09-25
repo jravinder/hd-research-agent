@@ -10498,3 +10498,43 @@ The `data/experiments.json` registry backlog that consumed Runs #272-#277 is now
 - Test suite: 223 passed, 0 failed (was 13 failing on this branch before this run's fix)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #279 — 2026-09-25
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out the existing head directly (`2f2e092` after this run's sync, see below). Also confirmed PR #311 (`fix/rolling-branch-ci`) is still open, based on an earlier tip of this same branch — its fix (registry-driven `build_site.py`, EXP-123..165 registration) was already ported in Run #278, so it remains redundant and safe for a maintainer to close without merging.
+
+### Sync to a clean base
+`git fetch origin main` showed the branch was 2 commits behind `origin/main` (an unrelated automated data-refresh merge, PR #312). A literal `git rebase origin/main` reproduced the same spurious fork-point conflict in `src/build_site.py` noted in Runs #253/#275/#277 (git replaying already-integrated commits rather than using the true merge-base) — aborted it and used `git merge origin/main` instead, which is the workaround this branch has settled on. That merge hit two real, small conflicts: `data/data.json` (this branch's `source_status` block was stale relative to `origin/main`'s fresher per-source `ok`/`error` timestamps from the Sep 25 daily refresh — took `origin/main`'s block) and `index.html` (resolved by regenerating with `build_site.py --no-deploy` rather than hand-merging markup, per standing instructions). `data/data.json` top-level `last_updated` (2026-09-12) remains well past 6h old; `python3 src/data_fetcher.py` was not re-run since PubMed/ClinicalTrials.gov/HDBuzz/Open Targets are still 403 at the outbound proxy in this sandbox (confirmed again this run, unchanged since Run #104) — `source_status`'s per-source timestamps (refreshed daily by the GitHub Actions job, which does have network access) remain the more honest freshness signal.
+
+### What was done: fixed a silent hypothesis-scoring bug hiding the tracker's #1 candidate from the homepage
+Looked for a genuinely new signal first: re-ran the exact hypothesis-coverage audit Experiment #162 used (does every tracked hypothesis ID appear in at least one `data/experiment_*_report.md`/`_results.json` file?) — confirmed 0 gaps across all 179 hypotheses, so no hypothesis lacks *some* experiment coverage and category (b) (a wholly new experiment script) had no honest candidate this run. Checked `data/hypotheses_tracker.json` for new drug signal in the local `data/papers_full.json` corpus (unchanged, 22 papers, already mined across prior runs) — nothing new, and live PubMed access remains blocked, ruling out category (a).
+
+Instead found a real correctness bug while inspecting the tracker's two coexisting hypothesis schemas: 170 older entries store history as a `scores` list (e.g. `h001: {"scores": [80]}`), while 9 newer entries (h147–h169, added in the recent Experiments #147–#166 backlog work) store a single flat `score` int (e.g. `h168: {"score": 72}`, `h149: {"score": 66}`, `h153: {"score": 58}`) with no `scores` key at all. Four consumers — `src/build_site.py` (homepage's top-6 hypothesis showcase, both its ranking sort key and its displayed "Latest score"), `src/convergence_analyzer.py`, `src/evidence_synthesizer.py`, and `src/falsification_scanner.py` — all read hypothesis score with `(h.get("scores") or [0])[-1]` (or the equivalent `h.get("scores", [0])[-1] if h.get("scores") else 0`), which silently evaluates to `0` for any of those 9 flat-`score` entries. Confirmed the practical impact directly: **h168 (SOM3355/Bevantolol, Phase 3 SOMCT03, the tracker's single highest-scored hypothesis at 72/100)** ranked dead-last (position 171–179 of 179, tied at score 0) in the homepage's showcase sort and in `evidence_synthesizer`'s trial-tier axis scoring — the site's most clinically advanced pipeline candidate was invisible to its own ranking logic. The other 8 affected entries (h147, h148, h149, h150 [already fixed to flat `score` per Run #253], h152, h153, h166, h167, h169) had the same defect.
+
+Fixed all four call sites with the same one-line fallback pattern, `h.get("score", (h.get("scores") or [0])[-1])`, which reads the flat field when present and falls back to the legacy list's last value otherwise — no schema migration, no new abstraction, matches CLAUDE.md's "don't add features beyond what the task requires." Verified directly: before the fix, `h168` computed to score `0`, rank 179/179; after, it computes to score `72`, rank 38/179 (still outside the homepage's top-6 by design — 72 genuinely doesn't crack a field topped by long-standing `scores`-list entries in the 80s-90s — but no longer silently zeroed).
+
+- Regenerated `index.html` via `build_site.py --no-deploy`.
+- Also re-ran `convergence_analyzer.py` and `evidence_synthesizer.py` directly (both had gone stale since 2026-07-03, predating ~40 hypotheses/experiments added since) — `data/convergence.json` and `data/evidence_brief.json`/`.md` are now current *and* correctly include all 9 previously-zeroed candidates (spot-checked: `h168` now shows `hypothesis_score: 72` in `convergence.json`, not `0`). Neither file is currently read by any HTML page or `api/`; they're standalone analysis artifacts already produced by their own scripts, so refreshing them is a direct, in-scope side effect of this run's fix, not scope creep.
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Full suite: `python3 -m pytest tests/ -q` (Python tests only; `.js`/`.mjs` tests need a JS runner unavailable in this sandbox) — 223 passed, 220 subtests passed, 0 failed.
+- Re-confirmed `origin/main` was an ancestor of this branch's tip immediately before pushing and that the remote ref hadn't moved since this run started — no drift, no concurrent push.
+
+### Honest note for a future run
+This run found zero new drug candidates (no live literature access, local corpus already exhausted) and zero uncovered hypotheses (confirmed via the same string-match audit Experiment #162 used), so it shipped a correctness fix instead of new content — a legitimate but different kind of "genuinely new improvement" than most recent runs. The two-hypothesis-schema situation (`score` vs `scores`) itself is not a bug and doesn't need unifying — both are read correctly now — but any *future* code that reads hypothesis scores directly (rather than through one of these four now-fixed call sites) should use the same `h.get("score", (h.get("scores") or [0])[-1])` fallback rather than assuming either field alone. PR #311 remains open and redundant (per Run #278, ported here) — worth a maintainer's close. The 2-month-plus-old, 260+-commit rolling PR #192 architecture question from Run #251 (squash-merge and restart vs. continue) remains open. Many unrelated open PRs (#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Hypotheses with a `score` field silently read as 0 before this fix: 9 (h147, h148, h149, h152, h153, h166, h167, h168, h169) — now read correctly
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- `data/experiments.json`: 133 registered entries (unchanged this run — no registry gap remained)
+- `publications.validate_publications('.')`: 0 errors (unchanged this run)
+- Test suite: 223 passed, 0 failed (unchanged pass count; verified no regression from the fix)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes

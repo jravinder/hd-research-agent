@@ -74,7 +74,7 @@ def synthesize():
     rows = []
     for h in hypotheses:
         hid, label = h["id"], h["drug"]
-        score = (h.get("scores") or [0])[-1]
+        score = h.get("score", (h.get("scores") or [0])[-1])
         terms = _terms(label)
 
         # Axis signals (each normalized to a small integer "strength").

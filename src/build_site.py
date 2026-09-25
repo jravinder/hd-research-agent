@@ -254,12 +254,12 @@ def build_hypotheses_html(hypotheses):
     cards = []
     ranked = sorted(
         hypotheses,
-        key=lambda h: (h.get("scores", [0])[-1] if h.get("scores") else 0, h.get("dates", [""])[-1] if h.get("dates") else ""),
+        key=lambda h: (h.get("score", (h.get("scores") or [0])[-1]), h.get("dates", [""])[-1] if h.get("dates") else ""),
         reverse=True,
     )
 
     for h in ranked[:6]:
-        score = h.get("scores", [0])[-1] if h.get("scores") else 0
+        score = h.get("score", (h.get("scores") or [0])[-1])
         status_key = h.get("status", "exploring")
         color, status_label = status_styles.get(status_key, ("stone", text(status_key.replace("_", " ").title())))
         drug = text(h.get("drug", "Unknown"))

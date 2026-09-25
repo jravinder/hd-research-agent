@@ -74,7 +74,7 @@ def analyze():
     for h in hypotheses:
         label = h["drug"]
         terms = [t.lower() for t in _search_terms(label)]
-        hyp_score = (h.get("scores") or [0])[-1]
+        hyp_score = h.get("score", (h.get("scores") or [0])[-1])
 
         # Which experiments independently mention this candidate?
         mentioned_in = []
