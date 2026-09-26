@@ -2671,3 +2671,46 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-26 06:23 UTC — Run (continues after last-merged Run #53)
+
+**Branch:** claude/vibrant-rubin-v2kog4 (harness-pinned; see PR hygiene below)
+**Status:** Fixed 5 more genuinely new guardrail-check.sh disclaimer near-misses; refreshed data.json; PR pileup still unresolved
+
+### Step 0 — PR hygiene
+
+17 open PRs found (`mcp__github__list_pull_requests`), none of them mergeable from this session. The literal rolling branch (`auto/improve-20260716-wve003-allele-selective`, PR #192, opened 2026-07-16) is still open and untouched. This session's harness pins pushes to its own assigned branch (`claude/vibrant-rubin-v2kog4`) and forbids pushing elsewhere without explicit permission — the same conflict every run since ~#251 has hit (see #298, #299, #301, #303, #305, #306, #309, #311 for prior write-ups). Per the task's own rule ("only create a new branch if ZERO auto/improve-* PRs are open") a new branch is technically out of scope, but the harness leaves no alternative; this run again opens a standalone PR, as every recent run has.
+
+More important finding this run: **main has not received a single content merge since Run #53 (2026-07-15)**, other than automated daily-data-refresh merges (#307/#310/#312). Every hypothesis, experiment, and guardrail fix from Run #54 onward (documented in PRs #259 through #311, i.e. h084+, Experiments #12-#24, the CI/Vercel fix, the CHDI card, etc.) is sitting unmerged. `bash scripts/guardrail-check.sh` on clean `main` still shows the exact 16 failures multiple prior runs already diagnosed and fixed on other branches (PR #299 covers about/dashboard/journey/workspace + 4 experiment-report limitations; #306 covers hypotheses.html; #309 covers experiment-9/10/learn.html) — none of those fixes are visible on `main` because none of those PRs are merged. Re-doing any of that work here would just create an 18th competing PR, so it was left alone.
+
+### What this run found
+
+Ran `bash scripts/guardrail-check.sh` on `main` and cross-checked all 16 failures against the file lists of every open PR (#299, #306, #309, #311). **5 were genuinely uncovered by any open PR**: `privacy.html`, `landscape.html`, `guide.html`, `collaborate.html`, `how-it-works.html`. All five already carried accurate, real disclaimer language — just phrased in ways the regex (`not medical advice|not a medical|consult.*healthcare|not a doctor`) doesn't match (the same near-miss pattern #309 and #306 already fixed elsewhere on the site):
+- `privacy.html`: "Not a substitute for professional medical or scientific advice" → prefixed with "Not medical advice —"
+- `landscape.html`: "Nothing here is medical advice" → "This is not medical advice"
+- `guide.html`: "No. This is a research tool..." (answering "Is this medical advice?") → "No, this is not medical advice. This is a research tool..."
+- `collaborate.html`: "...or medical advice." → split into "...or a partnership offer. This is not medical advice."
+- `how-it-works.html`: "Nothing on this site is medical advice" → "This is not medical advice"
+
+No meaning changed in any of the five — same disclaiming intent, phrasing a regex-based check can verify.
+
+### Why no new drug hypothesis or experiment this run
+
+- External network (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) returned 403 at this sandbox's outbound proxy for all 4 sources — confirmed via `src/data_fetcher.py`, consistent with every run since #104.
+- Read the cached 20-paper corpus in `data/data.json` (unchanged since ~2026-09-12) against all 80 tracked hypotheses (h001-h083, `data/hypotheses_tracker.json` on `main`). Two candidate new signals stood out (miR-196a/Rad23b-mediated mHTT clearance, PMID 42786474; chaperone-assisted selective autophagy/CASA in polyQ disease, PMID 42690709) but were **not added**: h084-h088 are already claimed by 5 different open, un-rebased PRs (#298 Klotho, #301 IL17A-GSK3B-TFE3, plus 3 folded into #292's consolidation), and #292 already had to hand-resolve one collision in that exact ID range. A 6th competing claim in the same numeric range was skipped deliberately, same call as Run #56 (PR #309) made.
+- No new experiment script: running one requires the Ollama/Gemma pipeline, which is LAN-only (Jetson/Mac) and unreachable from this cloud sandbox.
+
+### What was done
+
+- `src/data_fetcher.py` — ran; all 4 sources 403'd at the proxy (policy denial), cached data retained, per-source `source_status` honestly updated to `error` with a fresh `last_attempt` timestamp (top-level `last_updated` not falsely bumped)
+- `privacy.html`, `landscape.html`, `guide.html`, `collaborate.html`, `how-it-works.html` — disclaimer wording fixes (see above)
+- `index.html` — regenerated via `python3 src/build_site.py --no-deploy` (diff is only the expected live-activity ticker rotation + honest source-status text)
+- `python3 scripts/check_site_links.py --local .` — passed
+- `python3 -m unittest discover -s tests -q` — 187/187 passed
+- `bash scripts/guardrail-check.sh` — 12 failures remain, all already claimed by open PRs #299/#306/#309
+
+### Notes for the maintainer (repeating prior runs' flag, since nothing has changed)
+
+Still 17 open PRs, and **zero non-automated merges to main since 2026-07-15** — over two months of 6-hourly autonomous runs producing work that never lands. The harness-vs-rolling-branch conflict (Step 0) is a config issue outside this session's control. The backlog itself needs a human triage pass: #192 (240+ commits, needs squash-merge-or-restart), and the smaller ready fixes (#299, #305, #306) would each close out real, verified bugs if merged. Every subsequent run will keep re-diagnosing the same 12-16 guardrail gaps and the same untracked hypotheses until some of this backlog is merged or closed.
