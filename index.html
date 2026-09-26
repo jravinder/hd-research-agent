@@ -76,6 +76,7 @@
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
         <a href="#funding" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Funding</a>
+        <a href="#evidence" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Evidence</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
         <a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Outlook</a>
         <a href="collaborate.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Collaborate</a>
@@ -371,7 +372,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">hypothesis_refiner</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Hypothesis refiner reviewed 179 drug ideas</div>
-          <div class="text-xs text-stone-500">today at 00:22 UTC</div>
+          <div class="text-xs text-stone-500">today at 12:23 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -2537,6 +2538,118 @@
       </div>
     </div>
     <p class="text-xs text-stone-500 mt-4">Source: NIH RePORTER v2, public API, no key required. Data as of 2026-07-03. Title-filtered for HD-specific projects (drops general dementia/neurodegeneration grants that only mention Huntington's in passing).</p>
+  </div>
+</section>
+
+
+<!-- Evidence Brief — triangulating every independent signal we track per candidate -->
+<section id="evidence" class="py-16 px-4 md:px-8 bg-[#f8f4e4]">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
+      <div>
+        <div class="text-sm font-bold text-green-600 uppercase tracking-wider mb-1">Triangulation, Not Confidence</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Evidence Brief: Candidates Corroborated Across Sources</h2>
+        <p class="text-stone-700 text-sm mt-1">Every candidate below is backed by 3 or more <em>independent</em> evidence axes (hypothesis score, clinical trials, convergence, funding) — not just one high model score. Tier A also has a real HD clinical trial.</p>
+      </div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-xl overflow-x-auto">
+      <table class="w-full text-left min-w-[700px]">
+        <thead>
+          <tr class="bg-[#f8f4e4] border-b border-stone-200">
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Tier</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Candidate</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Score</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Trial Status</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Experiments</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Axes Agreeing</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-bold">Tier A</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">Metformin</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">72</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">in hd trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">5</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-bold">Tier A</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">Nicotinamide Riboside (NR) / NMN</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">76</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">in hd trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">6</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">CYP46A1 activators (efavirenz)</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">88</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">drug in other trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">2</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">TET1 activators / DNMT inhibitors (ascorbate, decitabine)</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">90</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">drug in other trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">2</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">Tocilizumab</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">80</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">drug in other trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">9</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">Tcid (UCHL3 inhibitor)</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">75</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">drug in other trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">Lipid modulators / cholesterol regulators</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">70</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">drug in other trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">2</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">71</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">drug in other trials</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">2</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">Tier B</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">BIIB122 (DNL151, Denali/Biogen; LRRK2 kinase IC50 ~0.2 nM; oral; CNS-p</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">77</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">no trials found</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">94</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">3/4</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-stone-500 mt-4">Generated 2026-09-25 by <code>src/evidence_synthesizer.py</code> from this hub's own tracked hypothesis scores, clinical trial validation, cross-experiment convergence, and NIH funding data — no new data source, just combining what we already track. Full ranked list (all tiers): <a href="https://github.com/jravinder/hd-research-agent/blob/main/data/evidence_brief.md" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">data/evidence_brief.md</a>. AI-assisted synthesis for education, not medical advice.</p>
   </div>
 </section>
 

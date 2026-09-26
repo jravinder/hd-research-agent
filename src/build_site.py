@@ -19,6 +19,7 @@ ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
 FUNDING_FILE = ROOT / "data" / "funding.json"
+EVIDENCE_BRIEF_FILE = ROOT / "data" / "evidence_brief.json"
 INDEX_FILE = ROOT / "index.html"
 
 
@@ -45,6 +46,14 @@ def load_funding():
     if not FUNDING_FILE.exists():
         return None
     with open(FUNDING_FILE) as f:
+        return json.load(f)
+
+
+def load_evidence_brief():
+    """Load the cross-axis evidence brief (data/evidence_brief.json) if available."""
+    if not EVIDENCE_BRIEF_FILE.exists():
+        return None
+    with open(EVIDENCE_BRIEF_FILE) as f:
         return json.load(f)
 
 
@@ -240,6 +249,45 @@ def build_funding_orgs_html(funding):
         <span class="text-sm font-bold text-stone-900 whitespace-nowrap ml-3">${amount:,} <span class="text-stone-500 font-normal">({count})</span></span>
       </div>''')
     return "\n".join(rows)
+
+
+TIER_COLORS = {"A": "green", "B": "amber", "C": "stone", "D": "stone"}
+
+
+def build_evidence_brief_html(brief):
+    """Build HTML rows for the Tier A/B rows of the cross-axis evidence brief.
+
+    `brief` is the parsed contents of data/evidence_brief.json (written by
+    src/evidence_synthesizer.py), or None if that file doesn't exist yet.
+    Only Tier A ("multi-source strong") and Tier B ("triangulated") rows are
+    shown — those are the candidates corroborated by 3+ independent axes,
+    which is the whole point of the brief; C/D are single-axis and belong in
+    the full table, not the homepage teaser.
+    """
+    if not brief or not brief.get("candidates"):
+        return ""
+    rows = [c for c in brief["candidates"] if c.get("tier", "").startswith(("A", "B"))]
+    if not rows:
+        return ""
+    out = []
+    for c in rows:
+        tier_letter = c["tier"][0]
+        color = TIER_COLORS.get(tier_letter, "stone")
+        drug = text(c.get("drug", "")[:70])
+        score = c.get("hypothesis_score", 0)
+        trial = text((c.get("trial_verdict") or "").replace("_", " "))
+        exps = c.get("experiments", 0)
+        axes = c.get("independent_axes", 0)
+        out.append(f'''
+      <tr class="border-b border-stone-100 last:border-0">
+        <td class="py-3 px-4 md:px-6"><span class="px-2 py-1 bg-{color}-100 text-{color}-700 rounded-md text-xs font-bold">Tier {tier_letter}</span></td>
+        <td class="py-3 px-4 md:px-6 text-stone-900 text-sm font-medium">{drug}</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">{score}</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">{trial}</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">{exps}</td>
+        <td class="py-3 px-4 md:px-6 text-stone-700 text-sm">{axes}/4</td>
+      </tr>''')
+    return "\n".join(out)
 
 
 def _feed_dt(item):
@@ -881,6 +929,7 @@ def build_page(data):
     targets = data.get("targets", [])
     hypotheses = load_hypotheses()
     funding = load_funding()
+    evidence_brief = load_evidence_brief()
     live_activity_html = build_live_activity(data)
     funding_section_html = ""
     if funding and funding.get("top_projects"):
@@ -911,6 +960,44 @@ def build_page(data):
       </div>
     </div>
     <p class="text-xs text-stone-500 mt-4">Source: NIH RePORTER v2, public API, no key required. Data as of {funding_generated}. Title-filtered for HD-specific projects (drops general dementia/neurodegeneration grants that only mention Huntington's in passing).</p>
+  </div>
+</section>
+'''
+    evidence_section_html = ""
+    evidence_rows_html = build_evidence_brief_html(evidence_brief)
+    if evidence_rows_html:
+        evidence_generated = text(str(evidence_brief.get("generated_at", ""))[:10])
+        axes_available = evidence_brief.get("axes_available") or {}
+        axes_label = ", ".join(k.replace("_", " ") for k, v in axes_available.items() if v)
+        evidence_section_html = f'''
+<!-- Evidence Brief — triangulating every independent signal we track per candidate -->
+<section id="evidence" class="py-16 px-4 md:px-8 bg-[#f8f4e4]">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
+      <div>
+        <div class="text-sm font-bold text-green-600 uppercase tracking-wider mb-1">Triangulation, Not Confidence</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Evidence Brief: Candidates Corroborated Across Sources</h2>
+        <p class="text-stone-700 text-sm mt-1">Every candidate below is backed by 3 or more <em>independent</em> evidence axes ({axes_label}) — not just one high model score. Tier A also has a real HD clinical trial.</p>
+      </div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-xl overflow-x-auto">
+      <table class="w-full text-left min-w-[700px]">
+        <thead>
+          <tr class="bg-[#f8f4e4] border-b border-stone-200">
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Tier</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Candidate</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Score</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Trial Status</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Experiments</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Axes Agreeing</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+{evidence_rows_html}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-stone-500 mt-4">Generated {evidence_generated} by <code>src/evidence_synthesizer.py</code> from this hub's own tracked hypothesis scores, clinical trial validation, cross-experiment convergence, and NIH funding data — no new data source, just combining what we already track. Full ranked list (all tiers): <a href="https://github.com/jravinder/hd-research-agent/blob/main/data/evidence_brief.md" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">data/evidence_brief.md</a>. AI-assisted synthesis for education, not medical advice.</p>
   </div>
 </section>
 '''
@@ -1193,6 +1280,7 @@ def build_page(data):
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
         <a href="#funding" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Funding</a>
+        <a href="#evidence" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Evidence</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
         <a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Outlook</a>
         <a href="collaborate.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Collaborate</a>
@@ -1487,6 +1575,7 @@ def build_page(data):
   </div>
 </section>
 {funding_section_html}
+{evidence_section_html}
 <!-- Research Ideas — our published hypotheses -->
 <section id="ideas" class="py-16 px-4 md:px-8">
   <div class="max-w-5xl mx-auto">
