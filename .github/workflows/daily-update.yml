@@ -59,6 +59,10 @@ jobs:
         run: python src/funding_scout.py
         continue-on-error: true
 
+      - name: Synthesize evidence brief (triangulate score/trial/convergence/funding)
+        run: python src/evidence_synthesizer.py
+        continue-on-error: true
+
       - name: Build site
         run: python src/build_site.py --no-deploy --refresh-data
 
@@ -83,7 +87,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/preprints.json data/funding.json data/research_workspace.json index.html
+          git add data/data.json data/preprints.json data/funding.json data/evidence_brief.json data/evidence_brief.md data/research_workspace.json index.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi
