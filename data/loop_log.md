@@ -10577,3 +10577,38 @@ This run's cached NIH RePORTER data is from 2026-07-03 (14 projects, $18.3M) —
 - Test suite: 223 passed, 0 failed (unchanged)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #281 — 2026-09-26
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out its head (`auto/improve-20260716-wve003-allele-selective`) directly.
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits; `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contains `origin/main`'s tip, so no merge/rebase was needed (re-confirmed immediately before pushing — no drift). `data/data.json`'s `last_updated` (2026-09-12) is well past 6h old; did not re-run `data_fetcher.py` — outbound HTTPS to PubMed E-utilities is still 403 Forbidden at this sandbox's proxy (confirmed directly with a live `requests.get` this run, unchanged since Run #104).
+
+### Signal found (option d — a site improvement, wired into build_site.py)
+Audited every `data/*.json` file against `build_site.py` for ones never referenced. Most "unwired" hits were false positives — `data/experiment_*_results.json` files are consumed by their own report generation, and files like `clinical_validation.json`/`target_rankings.json` are already wired into `hypotheses.html`/`chat_tools.py`. But `data/evidence_brief.json` (and its markdown twin), written by `src/evidence_synthesizer.py`, was genuinely dead: generated fresh as recently as 2026-09-25 (yesterday, by a prior run's test suite side effect) but read by nothing — no HTML page, no other script. It's exactly the kind of feature CLAUDE.md calls for: it triangulates each tracked hypothesis across 4 independent axes (LLM mechanistic score, real ClinicalTrials.gov status, cross-experiment convergence, NIH funding-theme match) into tiers, rewarding agreement across independent sources rather than one model's confidence — a stronger signal than any single score.
+
+### What was done
+- `src/build_site.py`: added `EVIDENCE_BRIEF_FILE`/`load_evidence_brief()`, `build_evidence_brief_html()` (renders Tier A "multi-source strong" and Tier B "triangulated" rows — the two tiers backed by 3+ independent axes, which is the brief's whole point; skips C/D since those are single-axis and belong in the full file, not a homepage teaser), and a new `#evidence` homepage section ("Evidence Brief: Candidates Corroborated Across Sources") placed right after the Funding section, linking out to the full ranked `data/evidence_brief.md` for every tier. Added an `#evidence` nav link next to Funding.
+- Regenerated `index.html` via `build_site.py --no-deploy` — confirmed the `#evidence` section renders with 2 Tier-A rows (Metformin, Nicotinamide Riboside/NMN — both already in real HD trials) and 7 Tier-B rows.
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` (installed pytest into this sandbox first — not preinstalled) — 223 passed, 220 subtests passed, 0 failed, unchanged from before this run's change. Discarded the timestamp-only `data/convergence.json`/`data/evidence_brief.json`/`.md` side-effect writes the test run itself produces (same as Run #278/#280's note) — this run's actual content change is `index.html` + `src/build_site.py` only.
+- Re-confirmed `origin/main` was an ancestor of this branch's tip and the remote branch tip hadn't moved since this run started, immediately before pushing — no drift, no concurrent push.
+
+### Honest note for a future run
+The evidence brief's underlying data is a day old (generated 2026-09-25) and nothing currently re-runs `evidence_synthesizer.py` on a schedule — a future run should consider adding it to the daily GitHub Actions workflow (`.github/workflows/daily-update.yml`) the same way Run #280 wired in `funding_scout.py`, so the homepage table stays current as new hypotheses/trials/convergence data land. The same architecture question from Run #251 (squash-merge and restart this 260+-commit, 2-month-plus-old rolling PR #192 vs. continue) remains open for a maintainer. Many unrelated open PRs (#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- New homepage section wired in: Evidence Brief (`data/evidence_brief.json`, previously unused) — 2 Tier-A + 7 Tier-B candidates shown, full ranked list linked out
+- Test suite: 223 passed, 0 failed (unchanged)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
