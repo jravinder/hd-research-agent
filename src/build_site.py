@@ -18,6 +18,7 @@ from publications import load_publications, write_workspace
 ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
+FUNDING_FILE = ROOT / "data" / "funding.json"
 INDEX_FILE = ROOT / "index.html"
 
 
@@ -37,6 +38,14 @@ def load_hypotheses():
     with open(HYPOTHESES_FILE) as f:
         tracker = json.load(f)
     return tracker.get("hypotheses", [])
+
+
+def load_funding():
+    """Load NIH RePORTER funding data (data/funding.json) if available."""
+    if not FUNDING_FILE.exists():
+        return None
+    with open(FUNDING_FILE) as f:
+        return json.load(f)
 
 
 def sanitize_url(url):
@@ -186,6 +195,50 @@ def build_trials_html(trials):
             <td class="py-3 px-6"><span class="px-2 py-1 bg-{status_color}-100 text-{status_color}-700 rounded-md text-xs font-medium">{status_label}</span></td>
             <td class="py-3 px-6 text-stone-700 text-sm">{intervention}</td>
           </tr>''')
+    return "\n".join(rows)
+
+
+def build_funding_html(funding):
+    """Build HTML cards for the top NIH-funded HD projects.
+
+    `funding` is the parsed contents of data/funding.json (written by
+    src/funding_scout.py), or None if that file doesn't exist yet.
+    """
+    if not funding or not funding.get("top_projects"):
+        return ""
+    cards = []
+    for p in funding["top_projects"][:6]:
+        title = text(p.get("title", "")[:110])
+        org = text(p.get("organization", "")[:45])
+        pi = text(p.get("pi", ""))
+        fy = text(str(p.get("fiscal_year", "")))
+        amount = p.get("award_amount") or 0
+        cards.append(f'''
+      <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+        <div class="flex items-center justify-between mb-2 gap-3">
+          <span class="text-xs text-amber-700 font-bold uppercase">FY{fy}</span>
+          <span class="text-sm font-bold text-stone-900">${amount:,}</span>
+        </div>
+        <h3 class="text-base font-bold text-stone-900 mb-2">{title}</h3>
+        <p class="text-stone-600 text-sm">{org}{f" — {pi}" if pi else ""}</p>
+      </div>''')
+    return "\n".join(cards)
+
+
+def build_funding_orgs_html(funding):
+    """Build a compact list of the top funded organizations."""
+    if not funding or not funding.get("top_organizations"):
+        return ""
+    rows = []
+    for o in funding["top_organizations"][:8]:
+        name = text(o.get("name", "")[:50])
+        amount = o.get("total_amount") or 0
+        count = o.get("project_count") or 0
+        rows.append(f'''
+      <div class="flex items-center justify-between py-2 border-b border-stone-100 last:border-0">
+        <span class="text-sm text-stone-800">{name}</span>
+        <span class="text-sm font-bold text-stone-900 whitespace-nowrap ml-3">${amount:,} <span class="text-stone-500 font-normal">({count})</span></span>
+      </div>''')
     return "\n".join(rows)
 
 
@@ -827,7 +880,40 @@ def build_page(data):
     hdbuzz = data.get("hdbuzz", [])
     targets = data.get("targets", [])
     hypotheses = load_hypotheses()
+    funding = load_funding()
     live_activity_html = build_live_activity(data)
+    funding_section_html = ""
+    if funding and funding.get("top_projects"):
+        funding_generated = text(str(funding.get("generated_at", ""))[:10])
+        funding_total = funding.get("total_award_amount") or 0
+        funding_count = funding.get("total_projects") or 0
+        fy = funding.get("fiscal_years") or []
+        fy_label = f"FY{min(fy)}-{max(fy)}" if fy else ""
+        funding_section_html = f'''
+<!-- Funding — NIH RePORTER, a leading indicator of where HD research is headed -->
+<section id="funding" class="py-16 px-4 md:px-8">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
+      <div>
+        <div class="text-sm font-bold text-purple-600 uppercase tracking-wider mb-1">Where the Money's Going</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">NIH-Funded HD Research</h2>
+        <p class="text-stone-700 text-sm mt-1">{funding_count} HD-specific projects, ${funding_total:,} awarded ({fy_label}). Grant funding is a leading indicator — it shows what the field is betting on before the papers are published.</p>
+      </div>
+      <a href="https://reporter.nih.gov/search/0/projects?fwa=%22Huntington%20disease%22" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium flex items-center gap-1">NIH RePORTER <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+{build_funding_html(funding)}
+      </div>
+      <div class="bg-white border border-stone-200 rounded-xl p-5">
+        <h3 class="text-sm font-bold text-stone-900 uppercase tracking-wide mb-2">Top Funded Organizations</h3>
+{build_funding_orgs_html(funding)}
+      </div>
+    </div>
+    <p class="text-xs text-stone-500 mt-4">Source: NIH RePORTER v2, public API, no key required. Data as of {funding_generated}. Title-filtered for HD-specific projects (drops general dementia/neurodegeneration grants that only mention Huntington's in passing).</p>
+  </div>
+</section>
+'''
     # Persona-picker + per-group value blocks. Kept OUT of the html f-string
     # below so its inline JS object literals do not collide with f-string
     # placeholder braces.
@@ -1106,6 +1192,7 @@ def build_page(data):
       <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
+        <a href="#funding" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Funding</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
         <a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Outlook</a>
         <a href="collaborate.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Collaborate</a>
@@ -1399,7 +1486,7 @@ def build_page(data):
     </div>
   </div>
 </section>
-
+{funding_section_html}
 <!-- Research Ideas — our published hypotheses -->
 <section id="ideas" class="py-16 px-4 md:px-8">
   <div class="max-w-5xl mx-auto">
