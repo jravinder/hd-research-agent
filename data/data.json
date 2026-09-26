@@ -1,4 +1,5 @@
 {
+  "last_updated": "2026-09-12T12:03:03.432287",
   "papers": [
     {
       "pmid": "41622913",
@@ -741,35 +742,6 @@
     }
   ],
   "targets": [],
-  "last_updated": "2026-09-12T12:03:03.432287",
-  "stale_sources": [
-    "papers",
-    "trials",
-    "hdbuzz",
-    "targets"
-  ],
-  "source_status": {
-    "papers": {
-      "status": "error",
-      "last_updated": "2026-09-24T13:04:34.731472",
-      "last_attempt": "2026-09-25T12:30:24.596184"
-    },
-    "trials": {
-      "status": "error",
-      "last_updated": "2026-09-24T13:04:34.731472",
-      "last_attempt": "2026-09-25T12:30:24.596184"
-    },
-    "hdbuzz": {
-      "status": "error",
-      "last_updated": "2026-09-24T13:04:34.731472",
-      "last_attempt": "2026-09-25T12:30:24.596184"
-    },
-    "targets": {
-      "status": "error",
-      "last_updated": "2026-09-12T12:03:03.432287",
-      "last_attempt": "2026-09-25T12:30:24.596184"
-    }
-  },
   "stats": {
     "papers_count": 20,
     "trials_count": 30,
