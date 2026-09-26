@@ -10612,3 +10612,42 @@ The evidence brief's underlying data is a day old (generated 2026-09-25) and not
 - Test suite: 223 passed, 0 failed (unchanged)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #282 — 2026-09-26
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR. Checked out its head directly.
+
+### Sync to a clean base
+`git fetch origin main` showed 2 new commits (a routine auto data-refresh merge). `git merge-base --is-ancestor origin/main HEAD` was false, and a literal `git rebase origin/main` immediately hit a conflict on commit 4/259 in `src/build_site.py` — replaying all 259 unmerged commits onto the 2-commit-ahead main is not a "conflict", it's what a from-scratch rebase of a 268-commit branch does; aborted it rather than force through. Used `git merge origin/main` instead, which only surfaced the real delta: a single conflict in the auto-generated `index.html` (resolved by keeping ours, to be overwritten by regeneration anyway) plus a clean auto-merge of `data/data.json`.
+
+The `data/data.json` auto-merge left a **duplicate `source_status` block** in the file (both branches had independently edited that section on different lines, so git's line-based merge concatenated rather than conflicted). Investigating it: this sandbox's own `python3 src/data_fetcher.py` run (network still 403 to PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, unchanged since Run #104) would have "fixed" the duplicate by loading+re-dumping the JSON, but also downgraded `papers`/`trials`/`hdbuzz` status from `ok` to `error` — overwriting a genuinely successful CI refresh from ~6h earlier with this sandbox's own network-less failure. Discarded that and instead restored `origin/main`'s clean, single-`source_status` version directly (`git checkout origin/main -- data/data.json`), which was correctly `ok`/fresh and did not need re-fetching.
+
+### Signal found (option c/d — wire an existing-but-orphaned data source into the automation that keeps it fresh)
+Run #281 added the Evidence Brief homepage section fed by `src/evidence_synthesizer.py` (triangulates hypothesis score + real ClinicalTrials.gov status + cross-experiment convergence + NIH funding into tiers) but flagged in its own "honest note" that nothing re-runs the synthesizer on a schedule. Confirmed: `.github/workflows/daily-update.yml` had a "Scout NIH funding" step but no evidence-synthesis step, and `data/evidence_brief.json`/`.md` were absent from the workflow's `git add` list — so the homepage table would have silently gone stale the moment its one manual run aged out, same failure mode Run #280 had already fixed once for `funding_scout.py`.
+
+### What was done
+- `.github/workflows/daily-update.yml`: added a "Synthesize evidence brief (triangulate score/trial/convergence/funding)" step (`continue-on-error: true`, same pattern as the existing funding-scout step), placed right after "Scout NIH funding" and before "Build site" so `build_site.py` picks up fresh output the same run. Added `data/evidence_brief.json data/evidence_brief.md` to the `git add` line in the commit step.
+- Ran `python3 src/evidence_synthesizer.py` locally to confirm the new step actually works (2 Tier-A + 6-7 Tier-B rows produced cleanly, no errors) — then reverted its timestamp-only output diff, since the daily workflow will regenerate it for real once merged and this run's actual change is the workflow wiring, not a manual content refresh.
+- Regenerated `index.html` via `build_site.py --no-deploy`.
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` (installed pytest + requests into this sandbox's own `python3` environment — the pre-installed `pytest` binary was a `uv`-isolated tool with its own venv that couldn't see `requests`) — 223 passed, 220 subtests passed, 0 failed, unchanged from before this run's change. Discarded the timestamp-only `data/convergence.json`/`evidence_brief.json`/`.md` side-effect writes the test run itself produces (same as Run #278/#280/#281's note) — this run's real diff is `.github/workflows/daily-update.yml` + `index.html` only.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posted a summary comment on issue #29.
+
+### Honest note for a future run
+The same architecture question from Run #251 (squash-merge and restart this 268-commit, 2-month-plus-old rolling PR #192 vs. continue) remains open for a maintainer — this run's `git rebase` vs `git merge` finding (a straight rebase would replay all 268 commits from scratch) makes that question sharper, not less relevant. `convergence_analyzer.py` and `clinical_validator.py` — the other two axes the evidence brief depends on — are also not on any schedule; a future run could check whether they need the same daily-workflow treatment `funding_scout.py` and (now) `evidence_synthesizer.py` got. Many unrelated open PRs (#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data-freshness gap closed: Evidence Brief now regenerates daily instead of only on manual runs
+- Test suite: 223 passed, 0 failed (unchanged)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
