@@ -10538,3 +10538,42 @@ This run found zero new drug candidates (no live literature access, local corpus
 - Test suite: 223 passed, 0 failed (unchanged pass count; verified no regression from the fix)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+---
+
+## Run #280 — 2026-09-26
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open PR with an `auto/improve-*` head branch. Checked out its head (`auto/improve-20260716-wve003-allele-selective`) directly.
+
+### Sync to a clean base
+`git fetch origin main` showed no new commits since this branch's last recorded base; `git merge-base --is-ancestor origin/main HEAD` confirmed the branch already contains `origin/main`'s tip, so no merge/rebase was needed. `data/data.json`'s `last_updated` (2026-09-12) is well past 6h old; did not re-run `data_fetcher.py` — outbound HTTPS to PubMed E-utilities, ClinicalTrials.gov, HDBuzz, and Open Targets is still 403 at this sandbox's proxy (confirmed again this run with a direct `curl`, unchanged since Run #104).
+
+### Signal found (option d — a site improvement, wired into build_site.py)
+Looked for a new drug candidate first: `data/papers_full.json` is still the same 22-paper local corpus mined across prior runs and live PubMed access remains blocked, so category (a) had no honest candidate. Re-ran the hypothesis-coverage audit from Run #279: 0 of 179 tracked hypotheses lack experiment coverage, and `data/hypotheses_tracker.json` has 0 stale `experiment_script` pointers, so category (b)'s established backlog is fully closed. `bash scripts/guardrail-check.sh` and the full pytest suite (223 passed) were both already clean, so there was no correctness bug of the kind Run #279 fixed.
+
+Instead found `src/funding_scout.py` — an NIH RePORTER v2 scout (pure stdlib, free public API, no key) with real cached output already sitting in `data/funding.json` since 2026-07-03 — that had never been wired into anything. No HTML page read the file, `build_site.py` never loaded it, and the daily GitHub Actions workflow never ran the script, so the data has sat stale and invisible on disk for over two months despite being exactly the kind of free-public-API research-intelligence signal CLAUDE.md's Data Sources table calls for (grant funding is a leading indicator — what the field is betting on before the papers publish).
+
+### What was done
+- `src/build_site.py`: added `FUNDING_FILE`/`load_funding()`, `build_funding_html()` (top 6 funded projects: title, org, PI, fiscal year, award amount) and `build_funding_orgs_html()` (top 8 funded organizations by total amount), and a new `#funding` homepage section ("Where the Money's Going") between Active Trials and Research Ideas, source-linked to NIH RePORTER and honestly dated to the underlying `generated_at` timestamp. Added a `#funding` nav link.
+- `.github/workflows/daily-update.yml`: added a "Scout NIH funding (RePORTER)" step running `python src/funding_scout.py` (`continue-on-error: true`, matching the existing preprint-scout step's pattern exactly) and added `data/funding.json` to the files staged for commit, so this data source actually refreshes daily going forward instead of sitting frozen.
+- Regenerated `index.html` via `build_site.py --no-deploy` — confirmed the `#funding` section renders correctly with the existing (July) cached data: 14 HD-specific NIH projects, $18,325,696 awarded (FY2024-2025), University of Iowa the top-funded organization.
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` — 223 passed, 220 subtests passed, 0 failed (unchanged from before this run's change — no regression).
+- Discarded unrelated timestamp-only side-effect writes to `data/convergence.json`/`data/evidence_brief.json`/`data/evidence_brief.md` that running the test suite itself produced (not part of this change, same as Run #278's note).
+- Re-confirmed `origin/main` was an ancestor of this branch's tip and the remote branch tip hadn't moved since this run started, immediately before pushing — no drift, no concurrent push.
+
+### Honest note for a future run
+This run's cached NIH RePORTER data is from 2026-07-03 (14 projects, $18.3M) — the new daily-workflow step will refresh it going forward since GitHub Actions has real network access, but this sandbox cannot verify that step's live output (`api.reporter.nih.gov` is also 403 at this sandbox's proxy, confirmed directly). A future run should spot-check that the "Scout NIH funding" step actually produces a fresher `data/funding.json` after its next scheduled run. The same architecture question from Run #251 (squash-merge and restart this 260+-commit, 2-month-plus-old rolling PR #192 vs. continue) remains open for a maintainer. Many unrelated open PRs (#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- New data source wired into the homepage: NIH RePORTER (`data/funding.json`, previously unused) — 14 HD-specific projects, $18,325,696 awarded, 8 top organizations shown
+- Test suite: 223 passed, 0 failed (unchanged)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
