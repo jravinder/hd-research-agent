@@ -53,42 +53,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
     },
     {
-      "pmid": "42782432",
-      "title": "Fluid and Imaging Biomarkers in Huntington's Disease.",
-      "abstract": "Growing interest in earlier and mechanism-targeted interventions for Huntington's disease (HD) has brought focus on biomarkers capable of informing trial design and regulatory pathways. This review discusses recent advances in fluid and neuroimaging biomarkers since the introduction of the HD-Integrated Staging System (HD-ISS), focusing on candidates with the most relevant evidence for regulatory applications. Neurofilament light (NfL) has become a versatile biomarker for prognostic enrichment a",
-      "journal": "Current neurology and neuroscience reports",
-      "pub_date": "2026 Sep",
-      "authors": "Broom EL, Hanson-Baiden J, Byrne LM",
-      "keywords": [
-        "Biomarkers",
-        "Huntington\u2019s disease",
-        "Mutant huntingtin",
-        "Neurofilament light",
-        "Regulatory qualification",
-        "Structural MRI"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42782432/"
-    },
-    {
-      "pmid": "42786547",
-      "title": "Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction.",
-      "abstract": "Huntington's disease (HD) is a life-threatening neurodegenerative disease caused by a mutation in Huntingtin (HTT). Neuropathology in HD is marked by a progressive loss of neurons in the caudate putamen and the deposition of mutant HTT aggregates as cytoplasmic and nuclear inclusions. At present, no disease-modifying treatment for HD exists. Vesicular trafficking is a fundamental way to target proteins to their functional sites and thus essential for the maintenance of cellular homeostasis. HTT ",
-      "journal": "Journal of Huntington's disease",
-      "pub_date": "2026 Sep",
-      "authors": "Wu A, Li X",
-      "keywords": [
-        "GTPase-activating protein",
-        "Huntington's disease",
-        "Rab11",
-        "guanine nucleotide exchange factor",
-        "recycling endosome",
-        "vesicular trafficking"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42786547/"
-    },
-    {
       "pmid": "42759824",
       "title": "Indoleamine 2,3-dioxygenase 1 inhibitors: Molecular pharmacology, structural biology and medicinal chemistry with therapeutic perspectives for Huntington's disease.",
       "abstract": "Huntington's disease (HD) is an inherited, progressive neurodegenerative disorder caused by the expansion of the CAG repeat in the HTT (huntingtin) gene. Repeated CAG sequences in the HTT gene lead to the accumulation of a toxic form of the protein within cells that contain it. The kynurenine pathway (KP), which metabolizes the amino acid L-tryptophan, has been implicated in the pathology of HD. The enzyme indoleamine 2,3-dioxygenase 1 (IDO1) is a primary component of the KP, producing several n",
@@ -124,22 +88,40 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
     },
     {
-      "pmid": "42690709",
-      "title": "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.",
-      "abstract": "Chaperone-assisted selective autophagy (CASA) is a crucial process aimed at maintaining proteostasis in several neurodegenerative diseases associated with protein misfolding, including polyglutamine (polyQ) diseases. Autophagy is a critical lysosome-mediated degradation pathway, particularly essential in neurons, which are highly susceptible to proteotoxic stress due to their post-mitotic nature. Selective autophagy pathways, including CASA, ensure the targeted removal of misfolded proteins and ",
+      "pmid": "42786547",
+      "title": "Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction.",
+      "abstract": "Huntington's disease (HD) is a life-threatening neurodegenerative disease caused by a mutation in Huntingtin (HTT). Neuropathology in HD is marked by a progressive loss of neurons in the caudate putamen and the deposition of mutant HTT aggregates as cytoplasmic and nuclear inclusions. At present, no disease-modifying treatment for HD exists. Vesicular trafficking is a fundamental way to target proteins to their functional sites and thus essential for the maintenance of cellular homeostasis. HTT ",
       "journal": "Journal of Huntington's disease",
       "pub_date": "2026 Sep",
-      "authors": "Tedesco B, Chierichetti M, Cristofani R",
+      "authors": "Wu A, Li X",
       "keywords": [
-        "CAG repeat expansions",
-        "Huntington disease",
-        "chaperone-assisted selective autophagy",
-        "polyglutamine diseases",
-        "protein misfolding",
-        "spinal and bul muscular atrophy"
+        "GTPase-activating protein",
+        "Huntington's disease",
+        "Rab11",
+        "guanine nucleotide exchange factor",
+        "recycling endosome",
+        "vesicular trafficking"
       ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/"
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42786547/"
+    },
+    {
+      "pmid": "42782432",
+      "title": "Fluid and Imaging Biomarkers in Huntington's Disease.",
+      "abstract": "Growing interest in earlier and mechanism-targeted interventions for Huntington's disease (HD) has brought focus on biomarkers capable of informing trial design and regulatory pathways. This review discusses recent advances in fluid and neuroimaging biomarkers since the introduction of the HD-Integrated Staging System (HD-ISS), focusing on candidates with the most relevant evidence for regulatory applications. Neurofilament light (NfL) has become a versatile biomarker for prognostic enrichment a",
+      "journal": "Current neurology and neuroscience reports",
+      "pub_date": "2026 Sep",
+      "authors": "Broom EL, Hanson-Baiden J, Byrne LM",
+      "keywords": [
+        "Biomarkers",
+        "Huntington\u2019s disease",
+        "Mutant huntingtin",
+        "Neurofilament light",
+        "Regulatory qualification",
+        "Structural MRI"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42782432/"
     },
     {
       "pmid": "42735686",
@@ -162,6 +144,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42735686/"
     },
     {
+      "pmid": "42690709",
+      "title": "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.",
+      "abstract": "Chaperone-assisted selective autophagy (CASA) is a crucial process aimed at maintaining proteostasis in several neurodegenerative diseases associated with protein misfolding, including polyglutamine (polyQ) diseases. Autophagy is a critical lysosome-mediated degradation pathway, particularly essential in neurons, which are highly susceptible to proteotoxic stress due to their post-mitotic nature. Selective autophagy pathways, including CASA, ensure the targeted removal of misfolded proteins and ",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Sep",
+      "authors": "Tedesco B, Chierichetti M, Cristofani R",
+      "keywords": [
+        "CAG repeat expansions",
+        "Huntington disease",
+        "chaperone-assisted selective autophagy",
+        "polyglutamine diseases",
+        "protein misfolding",
+        "spinal and bul muscular atrophy"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/"
+    },
+    {
       "pmid": "42786474",
       "title": "miR-196a reduces mutant Huntingtin aggregates by Rad23b-mediated degradation in Huntington's disease.",
       "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by abnormal expansions of poly-glutamine repeats in the mutant Huntingtin (mHTT). The expanded proteins form pathological aggregates to disrupt neuronal functions during disease progression, suggesting the clearance of the aggregates is considered as a potential direction for development of therapy. Our previous studies have demonstrated one specific microRNA, miR-196a, downregulates mHTT aggregates and improves the pathological ph",
@@ -180,6 +180,17 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42786474/"
     },
     {
+      "pmid": "42665725",
+      "title": "A Cost-Effectiveness Analysis for Treatments of Patients with Early Stage Huntington's Disease in the USA.",
+      "abstract": "Huntington's disease (HD) is a rare neurodegenerative condition caused by mutations in the huntingtin gene. Emerging therapies such as Tominersen and AMT-130 have potential to treat HD, highlighting the importance of evaluating their cost-effectiveness. This study evaluates the cost-effectiveness of Tominersen and AMT-130 versus standard of care (SoC) for early stage HD in the US. A Markov model with four health states (early, middle, late, and death) was developed to estimate lifetime costs and",
+      "journal": "PharmacoEconomics - open",
+      "pub_date": "2026 Sep",
+      "authors": "Patil D, Slejko JF, Savitt JM",
+      "keywords": [],
+      "hd_relevance_score": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42665725/"
+    },
+    {
       "pmid": "42223016",
       "title": "Systematic Review of the Huntington's Disease Drug Development Pipeline, 2014 to 2025.",
       "abstract": "In the past decade, significant advances have improved our understanding of the mechanisms underlying HD pathobiology leading to several putative therapeutic targets for HD. The aim was to describe the Huntington's disease (HD) drug development clinical pipeline. We analyzed all HD clinical trials described in clinicaltrials.gov and the WHO International Clinical Trials Registry from January 1, 2014, to November 13, 2025. Studies were classified as interventional (pharmacological and nonpharmaco",
@@ -194,17 +205,6 @@
       ],
       "hd_relevance_score": 20,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42223016/"
-    },
-    {
-      "pmid": "42665725",
-      "title": "A Cost-Effectiveness Analysis for Treatments of Patients with Early Stage Huntington's Disease in the USA.",
-      "abstract": "Huntington's disease (HD) is a rare neurodegenerative condition caused by mutations in the huntingtin gene. Emerging therapies such as Tominersen and AMT-130 have potential to treat HD, highlighting the importance of evaluating their cost-effectiveness. This study evaluates the cost-effectiveness of Tominersen and AMT-130 versus standard of care (SoC) for early stage HD in the US. A Markov model with four health states (early, middle, late, and death) was developed to estimate lifetime costs and",
-      "journal": "PharmacoEconomics - open",
-      "pub_date": "2026 Sep",
-      "authors": "Patil D, Slejko JF, Savitt JM",
-      "keywords": [],
-      "hd_relevance_score": 20,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42665725/"
     },
     {
       "pmid": "42716230",
@@ -293,6 +293,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42150232/"
     },
     {
+      "pmid": "42787983",
+      "title": "Chorea-predominant SCA5 mimicking Huntington's disease: A case report with a novel SPTBN2 variant.",
+      "abstract": "Chorea has diverse etiologies, with Huntington's disease (HD) being the most common genetic cause. While spinocerebellar ataxias (SCAs) rarely present with chorea, SCA5 is typically regarded as a \"pure\" cerebellar syndrome. To our knowledge, chorea has not been previously reported as the predominant manifestation of SCA5. A 51-year-old male presented with progressive dysarthria and generalized chorea. Family history suggested autosomal dominant inheritance. Cranial MRI revealed cerebellar atroph",
+      "journal": "Clinical parkinsonism & related disorders",
+      "pub_date": "2026",
+      "authors": "Lei P, Chi Y, Xia J",
+      "keywords": [
+        "Chorea",
+        "Heterozygous variant",
+        "Huntington disease mimic",
+        "SCA5",
+        "SPTBN2"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42787983/"
+    },
+    {
       "pmid": "42732028",
       "title": "Decreased cerebrospinal fluid TNFRSF8 (sCD30) confirmed as a biomarker of Huntington's disease progression.",
       "abstract": "In Huntington's disease (HD), clinical heterogeneity in age at onset and disease progression poses demands on precision medicine approaches. Biofluid biomarkers are needed to monitor disease progression, but may also provide insights into pathogenic mechanisms and support the development of disease-modifying therapies (DMTs). To identify dysregulated cerebrospinal fluid (CSF) proteins in HTT gene expansion carriers (HDGECs), and to evaluate their relationship with disease progression. CSF was co",
@@ -327,17 +344,6 @@
       ],
       "hd_relevance_score": 16,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42586226/"
-    },
-    {
-      "pmid": "42607284",
-      "title": "CSF Leukocytes Transiently Increase Before Onset of Huntington Disease in Association With a Stage-Specific CSF Cytokine/Chemokine Pattern.",
-      "abstract": "CSF inflammatory biomarkers in Huntington disease (HD), a neurodegenerative CAG-triplet expansion disorder, usually increase with disease progression. CSF leukocytes as an inflammatory marker have not been explored in HD. We explored high-precision CSF-leukocyte counts across different HD stages in the multicenter prospective biosample HD study HDClarity and their association with CSF neurofilament light chain (NFL) and cytokine and chemokine patterns. A cross-sectional case-control study of the",
-      "journal": "Neurology(R) neuroimmunology & neuroinflammation",
-      "pub_date": "2026 Sep",
-      "authors": "Gao Y, \u00c1sbj\u00f6rnsd\u00f3ttir B, Vinther-Jensen T",
-      "keywords": [],
-      "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42607284/"
     }
   ],
   "trials": [
@@ -775,22 +781,22 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-09-25T13:09:10.605490",
-      "last_updated": "2026-09-25T13:09:10.605490"
+      "last_attempt": "2026-09-26T12:36:16.694963",
+      "last_updated": "2026-09-26T12:36:16.694963"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-09-25T13:09:10.605490",
-      "last_updated": "2026-09-25T13:09:10.605490"
+      "last_attempt": "2026-09-26T12:36:16.694963",
+      "last_updated": "2026-09-26T12:36:16.694963"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-09-25T13:09:10.605490",
-      "last_updated": "2026-09-25T13:09:10.605490"
+      "last_attempt": "2026-09-26T12:36:16.694963",
+      "last_updated": "2026-09-26T12:36:16.694963"
     },
     "targets": {
       "status": "error",
-      "last_attempt": "2026-09-25T13:09:10.605490",
+      "last_attempt": "2026-09-26T12:36:16.694963",
       "last_updated": "2026-09-12T12:03:03.432287"
     }
   }
