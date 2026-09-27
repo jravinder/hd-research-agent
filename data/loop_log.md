@@ -10651,3 +10651,42 @@ The same architecture question from Run #251 (squash-merge and restart this 268-
 - Test suite: 223 passed, 0 failed (unchanged)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #283 — 2026-09-27
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR (18 other unrelated open PRs exist but are out of scope, per past runs' notes). Checked out its head directly; `git merge-base --is-ancestor origin/main HEAD` was true both before and immediately before pushing, so no rebase was needed this run.
+
+### Sync to a clean base
+`data/data.json`'s top-level `last_updated` field reads 2026-09-12 (stale), but its `source_status` block shows `papers`/`trials`/`hdbuzz` last refreshed 2026-09-26T12:36 by CI — genuinely fresh, just not reflected in the unused top-level field. Confirmed outbound HTTPS is still blocked (`curl` to `eutils.ncbi.nlm.nih.gov` → 403 at the agent proxy), unchanged since Run #104, so `data_fetcher.py` was not run from this sandbox (would overwrite a real CI-fresh `ok` status with a network-less `error`, the same mistake Run #282 avoided).
+
+### Signal found (option c — a data source wired but not scheduled)
+Run #282's honest note flagged that `convergence_analyzer.py` and `clinical_validator.py` — the other two evidence axes `evidence_synthesizer.py` depends on (`data/convergence.json`, `data/clinical_validation.json`) — were not on any schedule, unlike `funding_scout.py` (Run #280) and `evidence_synthesizer.py` itself (Run #282). Confirmed both scripts exist, are functional (both already have committed output from a past manual run), and were absent from `.github/workflows/daily-update.yml` — so the Evidence Brief's clinical-trial and convergence axes would silently go stale forever, never refreshed.
+
+### What was done
+- `.github/workflows/daily-update.yml`: added two new `continue-on-error: true` steps — "Validate hypotheses against ClinicalTrials.gov" (`clinical_validator.py`) and "Analyze cross-experiment convergence" (`convergence_analyzer.py`) — inserted after "Scout NIH funding" and before "Synthesize evidence brief", matching the dependency order (`convergence_analyzer.py` reads `clinical_validation.json`; `evidence_synthesizer.py` reads both). Added `data/clinical_validation.json data/convergence.json` to the commit step's `git add` line.
+- Verified both scripts parse cleanly (`ast.parse`) and validated the new YAML with `yaml.safe_load`.
+- Ran `convergence_analyzer.py` locally as a safe sanity check (pure stdlib, no network, reads only already-committed local files) — completed with 0 errors, top-8 output unchanged in substance from the last manual run; discarded the resulting timestamp-only diff in `data/convergence.json`, since this run's real change is the workflow wiring, not a content refresh. Did **not** run `clinical_validator.py` locally — it needs live ClinicalTrials.gov access, which this sandbox does not have, and running it here would have overwritten genuine trial verdicts with false `no_trials_found` results for all 179 hypotheses (same class of mistake Run #282 avoided for `data_fetcher.py`).
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` — 223 passed, 220 subtests passed, 0 failed, unchanged from before this run. Discarded the timestamp-only `data/convergence.json`/`evidence_brief.json`/`.md` side-effect writes the test run produces (same pattern as prior runs).
+- No `index.html`/`build_site.py` change needed this run — the change is workflow-only and does not affect generated site output.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posting a summary comment on issue #29.
+
+### Honest note for a future run
+`clinical_validator.py`'s 179-hypothesis loop (up to 4 search terms each, 2 CTGOV calls with 0.5s sleep when no HD trial hits) could take up to ~10-15 minutes in CI — acceptable within the 45-minute job timeout alongside the other scout steps, but worth a maintainer's eye if the daily workflow starts timing out. The `origin/main` architecture-drift item (a canonical `data/experiments.json` registry vs. this branch's hardcoded cards) and the squash-merge-vs-continue question for this 2-month-old, 270+-commit rolling PR #192, both first raised in Run #251, remain open for a maintainer. Many unrelated open PRs (#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data-freshness gap closed: convergence + clinical-trial validation axes now regenerate daily instead of only on manual runs
+- Test suite: 223 passed, 0 failed (unchanged)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
