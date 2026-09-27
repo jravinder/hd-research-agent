@@ -30,6 +30,16 @@ DATA = ROOT / "data"
 
 TRIAL_BONUS = {"in_hd_trials": 30, "drug_in_other_trials": 12, "no_trials_found": 0}
 
+# A term that shows up in a large slice of ALL experiment reports (boilerplate
+# pharmacology language like "oral", "CNS-penetrant", "FDA-approved", or a
+# citation year like "2026") isn't a distinguishing identifier for one specific
+# candidate — matching on it manufactures fake convergence for whatever
+# hypothesis happens to generate that term. Terms this common are dropped
+# before matching. Threshold is corpus-relative so it stays sane as more
+# experiment reports are added.
+MAX_TERM_DOC_FRACTION = 0.08
+MIN_TERM_DOC_COUNT = 8
+
 
 def _search_terms(drug_label: str) -> list[str]:
     """Concrete, matchable terms from a messy hypothesis label."""
@@ -70,10 +80,21 @@ def analyze():
         num = int(m.group(1)) if m else None
         reports[md.name] = {"num": num, "text": md.read_text().lower()}
 
+    report_texts = [rep["text"] for rep in reports.values()]
+    doc_freq_cap = max(MIN_TERM_DOC_COUNT, round(MAX_TERM_DOC_FRACTION * len(report_texts)))
+    term_doc_freq = {}
+
+    def _is_distinguishing(term: str) -> bool:
+        """False for a term so common across reports it can't identify one candidate."""
+        if term not in term_doc_freq:
+            term_doc_freq[term] = sum(1 for text in report_texts if term in text)
+        return term_doc_freq[term] <= doc_freq_cap
+
     results = []
     for h in hypotheses:
         label = h["drug"]
-        terms = [t.lower() for t in _search_terms(label)]
+        raw_terms = [t.lower() for t in _search_terms(label)]
+        terms = [t for t in raw_terms if _is_distinguishing(t)]
         hyp_score = h.get("score", (h.get("scores") or [0])[-1])
 
         # Which experiments independently mention this candidate?

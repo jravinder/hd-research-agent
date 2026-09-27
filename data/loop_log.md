@@ -10690,3 +10690,43 @@ Run #282's honest note flagged that `convergence_analyzer.py` and `clinical_vali
 - Test suite: 223 passed, 0 failed (unchanged)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #284 — 2026-09-27
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR (18 other unrelated open PRs exist but are out of scope, per past runs' notes). Checked out its head directly; `git merge-base --is-ancestor origin/main HEAD` was true, so no rebase was needed this run.
+
+### Sync to a clean base
+`data/data.json`'s top-level `last_updated` field reads 2026-09-12 (stale). Ran `python3 src/data_fetcher.py` to test freshness per the standard instructions — confirmed outbound HTTPS is still blocked (403 at the agent proxy) to PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, unchanged since Run #104. The script correctly fell back to cached data, but it also flipped `source_status.papers/trials/hdbuzz/targets` from CI's genuine `ok` (refreshed 2026-09-26) to a network-less `error` — the exact mistake Run #282/#283 already identified and avoided. Discarded that diff with `git checkout -- data/data.json` rather than commit a false regression.
+
+### Signal found (option d — a real bug in an already-shipped data source, not a new feature)
+While reviewing `data/convergence.json` (the cross-experiment convergence axis Run #283 just put on a daily schedule) for a genuinely new candidate to add, the numbers themselves looked wrong: h162 (ABE8e adenine base editors) showed **132 of 133** experiment reports "mentioning" it, and a long tail of unrelated, recently-added hypotheses (h145 MSI-1436 at 119, h154 CEP-1347 at 101, h165 Setanaxib at 100, h132 Harmine at 98, h147/h149/h152/h166/h170 all in the 90s) showed implausibly high counts for compounds that only exist in their own single dedicated experiment report.
+
+Root-caused it in `src/convergence_analyzer.py`'s `_search_terms()`: it extracts matchable terms from a hypothesis's messy drug label by splitting parenthetical content on commas/semicolons and keeping any 1-3-word fragment. For h162, one such fragment was the bare citation year "**2026**" — which appears in essentially every report's citation dates, so it matched 132/133 reports by accident. For h145/h154/h165/h132/etc., the fragments extracted were generic pharmacology descriptors like "**oral**" (in 93/133 reports), "**preclinical**" (93/133), "**selective**" (82/133), "**FDA-approved**" (57/133), "**CNS-penetrant**" (36/133), "**tool compound**" (38/133) — real English words, not disqualified by the existing tiny generic-word blocklist (`{modulators, inhibitors, activators, agents, probiotics, regulators, openers}`), but so common across the corpus that matching on them manufactures fake convergence for whatever hypothesis happens to generate that fragment. This wasn't a cosmetic issue — it was silently corrupting the Evidence Brief's Tier B/C rows on the **live homepage** (`#evidence` section, wired in by Run #281): e.g. BIIB122 (h170) was shown with 94 "converged" experiments when the real number is 5.
+
+### What was done
+- `src/convergence_analyzer.py`: added a corpus document-frequency filter. Before matching, each candidate term's frequency across all experiment reports is computed once and cached; any term appearing in more than `max(8, round(0.08 * total_reports))` reports (11 of 133 currently) is dropped as non-distinguishing boilerplate before the per-hypothesis match loop runs. This is a data-driven fix (no hand-maintained stoplist to keep in sync) — it directly targets "how common is this term across the whole corpus," which is the actual property that makes a term useless as an identifier, regardless of which specific words are generic.
+- Verified the fix: h162 dropped from 132→3 experiments, h145 119→4, h154 101→10, h165 100→1, h132 98→3, h170 94→5, h147 94→7, h149 93→10, h152 93→2, h166 93→6 — all now in a plausible single-digit-to-low-teens range consistent with genuinely being referenced as comparators in a handful of later reports, not fabricated universal hits. Legitimate high-convergence hypotheses were unaffected or barely changed: h001 Tocilizumab stayed at 9 (a real, frequently-cited early comparator), h003 Metformin at 5.
+- Regenerated `data/convergence.json`, then `data/evidence_brief.json`/`.md` via `src/evidence_synthesizer.py` (Tier A unchanged: Metformin, Nicotinamide Riboside/NMN — both already genuinely convergent; Tier B list changed because it was previously being crowded by false positives), then `index.html` via `build_site.py --no-deploy`. Confirmed in the diff: the Evidence Brief's BIIB122 row on the homepage now shows "5" experiments instead of "94".
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` — 223 passed, 220 subtests passed, 0 failed, unchanged.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posting a summary comment on issue #29.
+
+### Honest note for a future run
+A separate, pre-existing bug in the same `_search_terms()` function under-counts in the other direction for labels that pack multiple drug synonyms behind a single slash inside parentheses (e.g. h061's label is `"... (A769662 / MK-8722 / PF-06409577)"`): the function only splits on `,`/`;` inside parens, not `/`, so the individual compound names A769662/MK-8722/PF-06409577 never become their own search terms — only the long descriptive prefix before the parenthesis does. h061 shows 0 experiments mentioned even though experiment #136's report explicitly discusses A769662 by name. This is a real undercount, not something this run's fix introduced (confirmed against the pre-fix `data/convergence.json`, where h061 was already 0) — a future run could extend `_search_terms()` to also split on `/` inside parens, being careful not to reintroduce short-fragment false positives. The `origin/main` architecture-drift item and squash-merge-vs-continue question for this 2-month-old, 270+-commit rolling PR #192, both first raised in Run #251, remain open for a maintainer. Many unrelated open PRs (#315/#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data quality fixed: cross-experiment convergence axis no longer produces false-positive matches from generic pharmacology terms or citation years; corrected counts now feed the live homepage Evidence Brief
+- Test suite: 223 passed, 0 failed (unchanged)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
