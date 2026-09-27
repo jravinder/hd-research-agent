@@ -10730,3 +10730,42 @@ A separate, pre-existing bug in the same `_search_terms()` function under-counts
 - Test suite: 223 passed, 0 failed (unchanged)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #285 — 2026-09-27
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR. Checked out its head, then `git merge origin/main` (a true linear rebase of this branch's 260+ commits is impractical and not how this rolling branch has ever been brought forward in practice — every prior "Merge origin/main into rolling auto-research branch" commit visible in `git log --merges` used a merge, not a rebase). Only conflict was the generated `index.html`; resolved by taking main's version and regenerating with `build_site.py` afterward, as usual.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` read 2026-09-12 (stale by the tracker's own timestamp), but the merge from `origin/main` brought in CI's genuine same-day refresh (2026-09-27, via PR #316). Confirmed outbound HTTPS is still blocked (403 at the agent proxy, `recentRelayFailures` showed a live `connect_rejected` against `eutils.ncbi.nlm.nih.gov:443` from this run) — unchanged since Run #104/#284. Did not run `data_fetcher.py` locally, since doing so would again flip `source_status.*` from CI's genuine `ok` to a network-less `error`, the exact mistake Run #282/#283/#284 already identified and avoided.
+
+### Signal found (option d — finishing the bug Run #284 explicitly flagged and left open)
+Run #284 fixed `convergence_analyzer.py`'s false-positive matching (generic terms/citation years inflating counts) but its own honest note flagged a second, opposite-direction bug in the same `_search_terms()` function: it only splits parenthetical content on `,`/`;`, not `/`. A label like h061's `"... (A769662 / MK-8722 / PF-06409577)"` tokenizes that whole piece to 5 whitespace-separated words once the `/`s are counted, fails the existing `<=3 words` filter, and the entire fragment — all three compound names — is silently dropped. h061 showed 0 experiments mentioned in `convergence.json` even though experiment #136's report (`experiment_136_cp2_mitohormesis_complex1_triad_report.md`) explicitly discusses A769662 by name. Confirmed this is a real, current bug (not fixed by anything in Run #284's diff) before touching code.
+
+### What was done
+- `src/convergence_analyzer.py`: extended the split regex from `r"[,;]"` to `r"[,;/]"` in `_search_terms()`'s parenthetical-content loop, so `"A769662 / MK-8722 / PF-06409577"` now yields three separate 1-word terms instead of one 5-word fragment that gets dropped.
+- Verified: h061 now correctly matches experiment #136 (`experiments_mentioning: [136]`), the exact case Run #284 flagged. Surveyed every hypothesis label containing `/` inside parens (100+ across the tracker) before committing — the change is a net recovery of legitimate slash-separated synonyms (e.g. h032's `RG6042 / IONIS-HTTRx`, h150's `ML-SA1 / MK6-83`), not a source of new false positives: the corpus document-frequency filter Run #284 added already suppresses any newly split fragment that turns out to be too generic across all 133 reports, so this fix composes safely with the prior run's guardrail rather than reopening the problem it solved.
+- Diffed old vs. new `convergence.json`: 40 of 179 hypotheses changed `experiment_count`, all modest increases (mostly +1 to +6; the largest, h155, went 1->14 by correctly recovering three previously-dropped compound names — TMP195, LMK-235, Tasquinimod — none of which are single generic words). No hypothesis exploded into implausible territory the way the pre-Run-284 bug did.
+- Regenerated `data/convergence.json`, then `data/evidence_brief.json`/`.md` via `src/evidence_synthesizer.py` (Tier A unchanged: Metformin, Nicotinamide Riboside/NMN — both still genuinely convergent on their own merits), then `index.html` via `python3 src/build_site.py --no-deploy`.
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` — 223 passed, 220 subtests passed, 0 failed, unchanged.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posting a summary comment on issue #29.
+
+### Honest note for a future run
+`_search_terms()`'s primary-term extraction (`re.split(r"[/(]", drug_label)[0]`) still only captures the text before the *first* `/` or `(` in the whole label. For a label shaped like `"Drug1 (details1) / Drug2 (details2) / Drug3 (details3)"` — e.g. h155 — the actual names Drug2 and Drug3 (which sit outside any parens, right before their own parenthetical details) are never extracted as their own search terms; only fragments from *inside* their parens are. This is a separate, larger fix (the current single-primary-term assumption doesn't hold once a label chains multiple `Name (details)` groups with `/`) and was left alone this run to keep the change narrowly scoped and verifiable. The `origin/main` architecture-drift item and squash-merge-vs-continue question for this 2-month-old, 280+-commit rolling PR #192, both first raised in Run #251, remain open for a maintainer. Many unrelated open PRs (#315/#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data quality fixed: cross-experiment convergence axis no longer silently drops slash-separated drug synonym lists; 40/179 hypotheses' experiment counts corrected upward, feeding the live homepage Evidence Brief
+- Test suite: 223 passed, 0 failed (unchanged)
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
