@@ -37,21 +37,39 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42714706/"
     },
     {
-      "pmid": "42562736",
-      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
-      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
-      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+      "pmid": "42782432",
+      "title": "Fluid and Imaging Biomarkers in Huntington's Disease.",
+      "abstract": "Growing interest in earlier and mechanism-targeted interventions for Huntington's disease (HD) has brought focus on biomarkers capable of informing trial design and regulatory pathways. This review discusses recent advances in fluid and neuroimaging biomarkers since the introduction of the HD-Integrated Staging System (HD-ISS), focusing on candidates with the most relevant evidence for regulatory applications. Neurofilament light (NfL) has become a versatile biomarker for prognostic enrichment a",
+      "journal": "Current neurology and neuroscience reports",
       "pub_date": "2026 Sep",
-      "authors": "Chan SC, Tung CW, Chang CY",
+      "authors": "Broom EL, Hanson-Baiden J, Byrne LM",
       "keywords": [
+        "Biomarkers",
         "Huntington\u2019s disease",
-        "Isg15",
-        "Stat1",
-        "Ubiquitin-proteasome system",
-        "Wild-type C9orf72"
+        "Mutant huntingtin",
+        "Neurofilament light",
+        "Regulatory qualification",
+        "Structural MRI"
       ],
       "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42782432/"
+    },
+    {
+      "pmid": "42409247",
+      "title": "CDKN1A protects medium spiny neurons from Huntington's disease pathology.",
+      "abstract": "Huntington's disease (HD) arises from abnormal expansion of CAG trinucleotide repeats within the HTT gene, leading to mutant huntingtin (mHTT) aggregation, progressive loss of striatal medium spiny neurons (MSNs), and progressive neurodegeneration. While the genetic cause is established, the mechanisms that confer selective MSN vulnerability, particularly those linked to aging, remain unclear. We employed a combination of miR-9/9*-124-driven reprogramming and MSN-specific transcription factors t",
+      "journal": "Neurobiology of disease",
+      "pub_date": "2026 Sep",
+      "authors": "Lee SW, Upshaw TJ, Bailey DJ",
+      "keywords": [
+        "CDKN1A",
+        "Directly reprogrammed neurons",
+        "Huntington's disease",
+        "Medium spiny neurons",
+        "Neurodegeneration"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
     },
     {
       "pmid": "42759824",
@@ -72,21 +90,21 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42759824/"
     },
     {
-      "pmid": "42409247",
-      "title": "CDKN1A protects medium spiny neurons from Huntington's disease pathology.",
-      "abstract": "Huntington's disease (HD) arises from abnormal expansion of CAG trinucleotide repeats within the HTT gene, leading to mutant huntingtin (mHTT) aggregation, progressive loss of striatal medium spiny neurons (MSNs), and progressive neurodegeneration. While the genetic cause is established, the mechanisms that confer selective MSN vulnerability, particularly those linked to aging, remain unclear. We employed a combination of miR-9/9*-124-driven reprogramming and MSN-specific transcription factors t",
-      "journal": "Neurobiology of disease",
+      "pmid": "42562736",
+      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
+      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
+      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
       "pub_date": "2026 Sep",
-      "authors": "Lee SW, Upshaw TJ, Bailey DJ",
+      "authors": "Chan SC, Tung CW, Chang CY",
       "keywords": [
-        "CDKN1A",
-        "Directly reprogrammed neurons",
-        "Huntington's disease",
-        "Medium spiny neurons",
-        "Neurodegeneration"
+        "Huntington\u2019s disease",
+        "Isg15",
+        "Stat1",
+        "Ubiquitin-proteasome system",
+        "Wild-type C9orf72"
       ],
       "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
     },
     {
       "pmid": "42786547",
@@ -105,24 +123,6 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42786547/"
-    },
-    {
-      "pmid": "42782432",
-      "title": "Fluid and Imaging Biomarkers in Huntington's Disease.",
-      "abstract": "Growing interest in earlier and mechanism-targeted interventions for Huntington's disease (HD) has brought focus on biomarkers capable of informing trial design and regulatory pathways. This review discusses recent advances in fluid and neuroimaging biomarkers since the introduction of the HD-Integrated Staging System (HD-ISS), focusing on candidates with the most relevant evidence for regulatory applications. Neurofilament light (NfL) has become a versatile biomarker for prognostic enrichment a",
-      "journal": "Current neurology and neuroscience reports",
-      "pub_date": "2026 Sep",
-      "authors": "Broom EL, Hanson-Baiden J, Byrne LM",
-      "keywords": [
-        "Biomarkers",
-        "Huntington\u2019s disease",
-        "Mutant huntingtin",
-        "Neurofilament light",
-        "Regulatory qualification",
-        "Structural MRI"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42782432/"
     },
     {
       "pmid": "42735686",
@@ -192,22 +192,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42665725/"
     },
     {
-      "pmid": "42223016",
-      "title": "Systematic Review of the Huntington's Disease Drug Development Pipeline, 2014 to 2025.",
-      "abstract": "In the past decade, significant advances have improved our understanding of the mechanisms underlying HD pathobiology leading to several putative therapeutic targets for HD. The aim was to describe the Huntington's disease (HD) drug development clinical pipeline. We analyzed all HD clinical trials described in clinicaltrials.gov and the WHO International Clinical Trials Registry from January 1, 2014, to November 13, 2025. Studies were classified as interventional (pharmacological and nonpharmaco",
-      "journal": "Movement disorders : official journal of the Movement Disorder Society",
-      "pub_date": "2026 Sep",
-      "authors": "Konstantinova P, Townhill J, Bronzova J",
-      "keywords": [
-        "Huntington's disease",
-        "disease modifying",
-        "pipeline",
-        "symptomatic"
-      ],
-      "hd_relevance_score": 20,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42223016/"
-    },
-    {
       "pmid": "42716230",
       "title": "MicroRNAs in polyglutamine diseases: Mechanistic insights, circulating biomarkers, and emerging microRNA-based therapeutic strategies.",
       "abstract": "MicroRNAs (miRNAs) have emerged as critical regulators in the pathogenesis of polyglutamine (PolyQ) diseases-a group of fatal neurodegenerative disorders caused by CAG repeat expansions, such as Huntington's disease, spinocerebellar ataxias, dentatorubral-pallidoluysian atrophy, and spinal and bulbar muscular atrophy. This review synthesizes recent advances in miRNA dysregulation across all nine PolyQ diseases, focusing on studies published since 2019. We examine how specific miRNAs modulate cor",
@@ -224,22 +208,20 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42716230/"
     },
     {
-      "pmid": "42361862",
-      "title": "Mutant huntingtin in the extracellular matrix: A new perspective on Huntington's disease pathology.",
-      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder characterized by extensive brain pathology. While its underlying cause has been attributed to intracellular mutant huntingtin (mHTT), growing evidence reveals that mHTT is also present, and biologically active, outside cells. Detected in cerebrospinal fluid, plasma, and brain tissue, extracellular mHTT can induce toxicity and spread between cells. This commentary explores a challenging, yet the largely overlooked possibility tha",
-      "journal": "Neurobiology of disease",
+      "pmid": "42223016",
+      "title": "Systematic Review of the Huntington's Disease Drug Development Pipeline, 2014 to 2025.",
+      "abstract": "In the past decade, significant advances have improved our understanding of the mechanisms underlying HD pathobiology leading to several putative therapeutic targets for HD. The aim was to describe the Huntington's disease (HD) drug development clinical pipeline. We analyzed all HD clinical trials described in clinicaltrials.gov and the WHO International Clinical Trials Registry from January 1, 2014, to November 13, 2025. Studies were classified as interventional (pharmacological and nonpharmaco",
+      "journal": "Movement disorders : official journal of the Movement Disorder Society",
       "pub_date": "2026 Sep",
-      "authors": "Trabolsi C, Cicchetti F",
+      "authors": "Konstantinova P, Townhill J, Bronzova J",
       "keywords": [
-        "Aggregates",
-        "Extracellular matrix",
         "Huntington's disease",
-        "Mutant huntingtin protein",
-        "Perineuronal nets",
-        "Proteoglycans"
+        "disease modifying",
+        "pipeline",
+        "symptomatic"
       ],
-      "hd_relevance_score": 19,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42361862/"
+      "hd_relevance_score": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42223016/"
     },
     {
       "pmid": "42436050",
@@ -260,22 +242,22 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42436050/"
     },
     {
-      "pmid": "41736445",
-      "title": "The DNA/RNA autophagy protein SIDT2 as a novel neuropathological hallmark in Huntington disease.",
-      "abstract": "The pathogenic mechanisms leading to neurodegeneration in Huntington disease (HD) are not fully understood but involve accumulation of toxic mRNA and protein products in the brain. Recent studies described an unconventional autophagic pathway involving DNA and RNA degradation through DNautophagy and RNautophagy that is regulated by the lysosomal protein SID1 transmembrane family member 2 (SIDT2). Interestingly, SIDT2 has been shown to bind to the expanded CAG repeat in the mutant huntingtin (mHT",
-      "journal": "Brain pathology (Zurich, Switzerland)",
+      "pmid": "42361862",
+      "title": "Mutant huntingtin in the extracellular matrix: A new perspective on Huntington's disease pathology.",
+      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder characterized by extensive brain pathology. While its underlying cause has been attributed to intracellular mutant huntingtin (mHTT), growing evidence reveals that mHTT is also present, and biologically active, outside cells. Detected in cerebrospinal fluid, plasma, and brain tissue, extracellular mHTT can induce toxicity and spread between cells. This commentary explores a challenging, yet the largely overlooked possibility tha",
+      "journal": "Neurobiology of disease",
       "pub_date": "2026 Sep",
-      "authors": "Gabery S, Bergh S, Huridou C",
+      "authors": "Trabolsi C, Cicchetti F",
       "keywords": [
-        "SIDT2",
-        "aggregation",
-        "huntingtin",
-        "huntingtin lowering",
-        "inclusions",
-        "neuropathology"
+        "Aggregates",
+        "Extracellular matrix",
+        "Huntington's disease",
+        "Mutant huntingtin protein",
+        "Perineuronal nets",
+        "Proteoglycans"
       ],
-      "hd_relevance_score": 18,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41736445/"
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42361862/"
     },
     {
       "pmid": "42150232",
@@ -292,6 +274,24 @@
       ],
       "hd_relevance_score": 18,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42150232/"
+    },
+    {
+      "pmid": "41736445",
+      "title": "The DNA/RNA autophagy protein SIDT2 as a novel neuropathological hallmark in Huntington disease.",
+      "abstract": "The pathogenic mechanisms leading to neurodegeneration in Huntington disease (HD) are not fully understood but involve accumulation of toxic mRNA and protein products in the brain. Recent studies described an unconventional autophagic pathway involving DNA and RNA degradation through DNautophagy and RNautophagy that is regulated by the lysosomal protein SID1 transmembrane family member 2 (SIDT2). Interestingly, SIDT2 has been shown to bind to the expanded CAG repeat in the mutant huntingtin (mHT",
+      "journal": "Brain pathology (Zurich, Switzerland)",
+      "pub_date": "2026 Sep",
+      "authors": "Gabery S, Bergh S, Huridou C",
+      "keywords": [
+        "SIDT2",
+        "aggregation",
+        "huntingtin",
+        "huntingtin lowering",
+        "inclusions",
+        "neuropathology"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41736445/"
     },
     {
       "pmid": "42787983",
@@ -329,22 +329,15 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42732028/"
     },
     {
-      "pmid": "42586226",
-      "title": "Cholesterol restores corticostriatal synaptic connectivity in Huntington's disease through BDNF/TrkB signalling, supporting a role for cholesterol pathways implicated by human genetic modifier studies.",
-      "abstract": "Corticostriatal synaptic dysfunction is an early hallmark of Huntington's disease (HD), yet the mechanisms underlying synapse loss and its reversibility remain poorly understood. Brain cholesterol is essential for neuronal and synaptic function, and dysregulated cholesterol metabolism has emerged as a key feature of HD, with reduced cholesterol biosynthesis reported in rodent models and cholesterol replenishment shown to be beneficial. Consistent with these findings, GWAS identified HD modifier ",
-      "journal": "Pharmacological research",
+      "pmid": "42607284",
+      "title": "CSF Leukocytes Transiently Increase Before Onset of Huntington Disease in Association With a Stage-Specific CSF Cytokine/Chemokine Pattern.",
+      "abstract": "CSF inflammatory biomarkers in Huntington disease (HD), a neurodegenerative CAG-triplet expansion disorder, usually increase with disease progression. CSF leukocytes as an inflammatory marker have not been explored in HD. We explored high-precision CSF-leukocyte counts across different HD stages in the multicenter prospective biosample HD study HDClarity and their association with CSF neurofilament light chain (NFL) and cytokine and chemokine patterns. A cross-sectional case-control study of the",
+      "journal": "Neurology(R) neuroimmunology & neuroinflammation",
       "pub_date": "2026 Sep",
-      "authors": "Lenci A, Villa M, Scolz A",
-      "keywords": [
-        "BDNF",
-        "Cholesterol",
-        "Corticostriatal synapse",
-        "Huntington\u2019s disease",
-        "Synaptic dysfunction",
-        "TrkB"
-      ],
+      "authors": "Gao Y, \u00c1sbj\u00f6rnsd\u00f3ttir B, Vinther-Jensen T",
+      "keywords": [],
       "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42586226/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42607284/"
     }
   ],
   "trials": [
@@ -753,22 +746,22 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-09-26T12:36:16.694963",
-      "last_updated": "2026-09-26T12:36:16.694963"
+      "last_attempt": "2026-09-27T13:37:28.617952",
+      "last_updated": "2026-09-27T13:37:28.617952"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-09-26T12:36:16.694963",
-      "last_updated": "2026-09-26T12:36:16.694963"
+      "last_attempt": "2026-09-27T13:37:28.617952",
+      "last_updated": "2026-09-27T13:37:28.617952"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-09-26T12:36:16.694963",
-      "last_updated": "2026-09-26T12:36:16.694963"
+      "last_attempt": "2026-09-27T13:37:28.617952",
+      "last_updated": "2026-09-27T13:37:28.617952"
     },
     "targets": {
       "status": "error",
-      "last_attempt": "2026-09-26T12:36:16.694963",
+      "last_attempt": "2026-09-27T13:37:28.617952",
       "last_updated": "2026-09-12T12:03:03.432287"
     }
   }
