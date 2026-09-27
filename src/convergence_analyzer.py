@@ -48,7 +48,7 @@ def _search_terms(drug_label: str) -> list[str]:
     if primary:
         terms.append(primary)
     for m in re.findall(r"\(([^)]*)\)", drug_label):
-        for piece in re.split(r"[,;]", m):
+        for piece in re.split(r"[,;/]", m):
             piece = piece.strip()
             if piece and len(piece.split()) <= 3 and not piece.lower().startswith(("e.g", "etc")):
                 terms.append(piece)
