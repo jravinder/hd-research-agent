@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-27T18:26:40.870889",
+  "generated_at": "2026-09-28T00:34:36.419984",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -30,7 +30,7 @@
       "drug": "Nicotinamide Riboside (NR) / NMN",
       "hypothesis_score": 76,
       "trial_verdict": "in_hd_trials",
-      "experiments": 6,
+      "experiments": 10,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 1,
@@ -1458,7 +1458,7 @@
       "drug": "WASH complex activators / retromer pharmacological stabilizers (VPS35-VPS29 chaperones) / Arp2/3 NPF upregulators",
       "hypothesis_score": 61,
       "trial_verdict": "no_trials_found",
-      "experiments": 2,
+      "experiments": 4,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -1525,6 +1525,23 @@
       "id": "h106",
       "drug": "Olaparib (Lynparza) / Talazoparib (Talzenna) / Niraparib (Zejula) \u2014 PARP1/2 inhibitors; FDA-approved for oncology, repurposable for HD parthanatos neuroprotection",
       "hypothesis_score": 66,
+      "trial_verdict": "no_trials_found",
+      "experiments": 3,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 2,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 AI-converged (multiple experiments)"
+    },
+    {
+      "id": "h107",
+      "drug": "JNJ-47965567 / JNJ-54175446 (deuterated oral) / AZ11645373 \u2014 P2X7 receptor (P2RX7) antagonists; purinergic neuroinflammation blockers",
+      "hypothesis_score": 63,
       "trial_verdict": "no_trials_found",
       "experiments": 3,
       "funding_theme_match": false,
@@ -1675,6 +1692,23 @@
       "tier": "C \u2014 AI-converged (multiple experiments)"
     },
     {
+      "id": "h120",
+      "drug": "MCC950 (CP-456773 / Inzomelid precursor, Inflazome/Roche) / Dapansutrile (OLT1177, Olatec Therapeutics, Phase 2 oral) / CY-09 (ATP-binding pocket NLRP3 inhibitor) / Inzomelid (JT001 / IZD334, Roche/Inflazome CNS-penetrant NLRP3i, Phase 2 gout/RA)",
+      "hypothesis_score": 65,
+      "trial_verdict": "no_trials_found",
+      "experiments": 3,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 2,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 AI-converged (multiple experiments)"
+    },
+    {
       "id": "h121",
       "drug": "Clemastine fumarate (Tavist / Antihist-1, FDA-approved H1 antihistamine) / Benztropine mesylate (Cogentin, FDA-approved anticholinergic) / IPH-098 (investigational selective CHRM1 antagonist, OPC differentiation promoter) / GSK-239512 (selective M1 muscarinic antagonist, AstraZeneca / GSK preclinical)",
       "hypothesis_score": 62,
@@ -1764,7 +1798,7 @@
       "drug": "Lithium carbonate (Eskalith/Lithobid, FDA-approved) / Tideglusib (NP031112, non-ATP-competitive GSK3\u03b2 inhibitor) / SB-216763 (selective ATP-competitive GSK3\u03b2 inhibitor) / AZD2858 (GSK3 inhibitor, AstraZeneca) \u2014 GSK3\u03b2 (Glycogen Synthase Kinase 3 beta) inhibitors",
       "hypothesis_score": 64,
       "trial_verdict": "no_trials_found",
-      "experiments": 5,
+      "experiments": 8,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -1900,7 +1934,7 @@
       "drug": "Takinib (NG25 / ABT-333 scaffold, Lam 2019 Cell Chem Biol, IC50 TAK1 = 9.5 nM, CNS-penetrant) / 5Z-7-Oxozeaenol (natural Fusarium resorcylate macrolide, covalent TAK1 inhibitor, IC50 ~8 nM) / HS-276 (selective TAK1 PROTAC degrader, pKd 9.4, Boggon lab Yale 2023) / Compound 11 (AstraZeneca optimized TAK1i series, oral BA 68%, brain Kp 0.52, IC50 TAK1 = 2.1 nM)",
       "hypothesis_score": 65,
       "trial_verdict": "no_trials_found",
-      "experiments": 2,
+      "experiments": 3,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -1934,7 +1968,7 @@
       "drug": "Leflunomide (Arava, Sanofi, FDA-approved RA) / Teriflunomide (Aubagio, Sanofi, FDA-approved MS, CNS-penetrant active metabolite, Kp,uu brain 0.35, 14 mg/day oral) / MiM1 / MiM2 HR1 peptide mimetics (Bhatt/Dorn lab Stanford, 33-aa cell-penetrating MFN-activating peptides, AAV9-deliverable) / Resveratrol (SIRT1 activator \u2192 PGC-1\u03b1 deacetylation \u2192 MFN2 transcriptional upregulation, 100 mg/kg rescued R6/2 mice Kumar 2013)",
       "hypothesis_score": 60,
       "trial_verdict": "no_trials_found",
-      "experiments": 8,
+      "experiments": 9,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -1951,7 +1985,7 @@
       "drug": "MitoQ (mitoquinone mesylate, Antipodean Pharmaceuticals, TPP-conjugated CoQ10 analogue, 1000x mitochondrial enrichment, oral BA 18%, BBB-penetrant, phase 2 NASH NCT03291210) / SkQ1 (plastoquinonyl-decyltriphenylphosphonium, Mitotech/Skulachev ions, 50 nmol/kg i.p. neuroprotective in 3-NP HD model, Visomitin approved Russia) / SS-31 / Elamipretide (Stealth BioTherapeutics, tetrapeptide D-Arg-2x6F-Lys-Phe-NH2, targets cardiolipin in IMM, Phase 3 Barth syndrome NCT02814356, FDA Fast Track, i.v. or s.c.) / MitoTEMPO (piperidine nitroxide TPP conjugate, 1000x mitochondrial accumulation, 0.7 mg/kg i.p. rescued rotor in R6/2 mice Pinho 2014)",
       "hypothesis_score": 64,
       "trial_verdict": "no_trials_found",
-      "experiments": 5,
+      "experiments": 11,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -2002,7 +2036,7 @@
       "drug": "GNE-3511 (Genentech, IC50 DLK 6 nM, brain Kp,uu ~0.42, oral BA ~55%, Phase 1 ALS NCT02655614 safety complete) / GNE-8505 (Genentech 2nd-gen DLK inhibitor, IC50 ~4 nM, >100x LZK selectivity, HD iPSC model data) / IACS-52825 (MD Anderson Cancer Center, IC50 12 nM, 468-kinase panel clean, oral BA ~48%, brain Kp,uu 0.38, R6/2 DARPP-32 preservation +34%) / Senegenin (Polygalae Radix natural product DLK inhibitor, IC50 ~2 \u03bcM, pan-neuroprotective in MPP+/A\u03b2/3-NP models, scaffold for optimization)",
       "hypothesis_score": 65,
       "trial_verdict": "no_trials_found",
-      "experiments": 4,
+      "experiments": 5,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -2070,7 +2104,7 @@
       "drug": "Necrostatin-1s / Nec-1s (N-acetyl 7-Cl-O-Bn-necrostatin-1, IC50 RIPK1 4 nM, improved metabolic stability vs Nec-1, brain Kp ~0.6, widely used in HD 3-NP and R6/2 models) / GSK2982772 (GlaxoSmithKline, IC50 RIPK1 0.9 nM, highly selective >10,000x over 400 kinases, oral BA confirmed, Phase 2 psoriasis/RA/UC NCT02858492) / DNL788 / DNL747 (Denali Therapeutics, brain-penetrant RIPK1 inhibitors, IC50 RIPK1 ~0.6 nM, >500x over RIPK2, CNS-designed, DNL788 Phase 2 ALS NCT05237713) / RIPA-56 (RIPK1 inhibitor, IC50 21 nM, rodent brain-penetrant, published in HD 3-NP model data Iannielli 2018)",
       "hypothesis_score": 65,
       "trial_verdict": "no_trials_found",
-      "experiments": 9,
+      "experiments": 10,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -2695,23 +2729,6 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
-      "id": "h107",
-      "drug": "JNJ-47965567 / JNJ-54175446 (deuterated oral) / AZ11645373 \u2014 P2X7 receptor (P2RX7) antagonists; purinergic neuroinflammation blockers",
-      "hypothesis_score": 63,
-      "trial_verdict": "no_trials_found",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 0,
-        "clinical": 0,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 1,
-      "evidence_total": 1,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
       "id": "h109",
       "drug": "AAV9-USP28 gene augmentation / USP28 mRNA-LNP / small-molecule USP28 transcriptional upregulators \u2014 DUB28 restoration therapy",
       "hypothesis_score": 60,
@@ -2731,23 +2748,6 @@
     {
       "id": "h114",
       "drug": "MDL-28170 (calpain inhibitor III / 3-MeO-Suc-LLY-CHO) / SNJ-1945 (Senju Pharmaceuticals cell-permeable calpain inhibitor) / PD150606 (non-competitive calpain inhibitor) / Calpeptin (Z-Leu-norvalinal) / SJA6017 \u2014 selective CAPN1/CAPN2 small-molecule inhibitors",
-      "hypothesis_score": 65,
-      "trial_verdict": "no_trials_found",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 0,
-        "clinical": 0,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 1,
-      "evidence_total": 1,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
-      "id": "h120",
-      "drug": "MCC950 (CP-456773 / Inzomelid precursor, Inflazome/Roche) / Dapansutrile (OLT1177, Olatec Therapeutics, Phase 2 oral) / CY-09 (ATP-binding pocket NLRP3 inhibitor) / Inzomelid (JT001 / IZD334, Roche/Inflazome CNS-penetrant NLRP3i, Phase 2 gout/RA)",
       "hypothesis_score": 65,
       "trial_verdict": "no_trials_found",
       "experiments": 1,

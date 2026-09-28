@@ -1,13 +1,13 @@
 # HD Drug Candidate Evidence Brief
 
-_Generated 2026-09-27. Axes available: hypothesis_score, clinical_trials, convergence, funding._
+_Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
 > Triangulation over confidence: tiers reward candidates corroborated by multiple *independent* evidence axes, not a single high model score.
 
 | Tier | Drug | Score | Trial | Exps | Funded | Axes |
 |------|------|-------|-------|------|--------|------|
 | A | Metformin | 72 | in hd trials | 5 | — | 3/4 |
-| A | Nicotinamide Riboside (NR) / NMN | 76 | in hd trials | 6 | — | 3/4 |
+| A | Nicotinamide Riboside (NR) / NMN | 76 | in hd trials | 10 | — | 3/4 |
 | B | CYP46A1 activators (efavirenz) | 88 | drug in other trials | 2 | — | 3/4 |
 | B | TET1 activators / DNMT inhibitors (ascor | 90 | drug in other trials | 2 | — | 3/4 |
 | B | Tocilizumab | 80 | drug in other trials | 9 | — | 3/4 |
@@ -91,11 +91,12 @@ _Generated 2026-09-27. Axes available: hypothesis_score, clinical_trials, conver
 | C | NRF2 activators (dimethyl fumarate / sul | 67 | no trials found | 5 | — | 1/4 |
 | C | ISRIB / eIF2B stabilizers (ISRIB / 2BAct | 69 | no trials found | 6 | — | 1/4 |
 | C | Fingolimod (FTY720) / siponimod (BAF312) | 67 | no trials found | 3 | — | 1/4 |
-| C | WASH complex activators / retromer pharm | 61 | no trials found | 2 | — | 1/4 |
+| C | WASH complex activators / retromer pharm | 61 | no trials found | 4 | — | 1/4 |
 | C | Fasudil (HA-1077) / Y-27632 / ripasudil  | 64 | no trials found | 3 | — | 1/4 |
 | C | CLP257 / CLP290 (prodrug) / SW02 — KCC2  | 65 | no trials found | 3 | — | 1/4 |
 | C | NestaCell® (allogeneic human dental pulp | 63 | no trials found | 3 | — | 1/4 |
 | C | Olaparib (Lynparza) / Talazoparib (Talze | 66 | no trials found | 3 | — | 1/4 |
+| C | JNJ-47965567 / JNJ-54175446 (deuterated  | 63 | no trials found | 3 | — | 1/4 |
 | C | Mdivi-1 / P110 peptide (Fis1-TM-derived) | 65 | no trials found | 3 | — | 1/4 |
 | C | AL002c (biparatopic anti-TREM2 mAb, Alec | 63 | no trials found | 6 | — | 1/4 |
 | C | Laquinimod (ABR-215062 / TV-5600) — quin | 65 | no trials found | 2 | — | 1/4 |
@@ -104,12 +105,13 @@ _Generated 2026-09-27. Axes available: hypothesis_score, clinical_trials, conver
 | C | Pegbelfermin (BMS-986036, PEGylated FGF2 | 66 | no trials found | 4 | — | 1/4 |
 | C | JQ1 (prototype BET inhibitor, Bradner/DF | 67 | no trials found | 15 | — | 1/4 |
 | C | Arimoclomol (BRX-345 / AvacTM, Orphazyme | 68 | no trials found | 2 | — | 1/4 |
+| C | MCC950 (CP-456773 / Inzomelid precursor, | 65 | no trials found | 3 | — | 1/4 |
 | C | Clemastine fumarate (Tavist / Antihist-1 | 62 | no trials found | 2 | — | 1/4 |
 | C | Dinaciclib (SCH727965 / MK-7965, Merck)  | 65 | no trials found | 10 | — | 1/4 |
 | C | VMN-01 (Disarm Therapeutics / Eli Lilly, | 62 | no trials found | 5 | — | 1/4 |
 | C | Ceftriaxone (Rocephin, FDA-approved beta | 65 | no trials found | 3 | — | 1/4 |
 | C | Trametinib (GSK1120212, Mekinist, FDA-ap | 66 | no trials found | 2 | — | 1/4 |
-| C | Lithium carbonate (Eskalith/Lithobid, FD | 64 | no trials found | 5 | — | 1/4 |
+| C | Lithium carbonate (Eskalith/Lithobid, FD | 64 | no trials found | 8 | — | 1/4 |
 | C | ANX005 (anti-C1q monoclonal antibody, An | 63 | no trials found | 5 | — | 1/4 |
 | C | Neflamapimod (VX-745, EIP Pharma) / SB20 | 65 | no trials found | 5 | — | 1/4 |
 | C | RGFP966 (HDAC3-selective inhibitor, Repl | 65 | no trials found | 5 | — | 1/4 |
@@ -117,17 +119,17 @@ _Generated 2026-09-27. Axes available: hypothesis_score, clinical_trials, conver
 | C | Harmine (beta-carboline alkaloid, IC50 D | 62 | no trials found | 3 | — | 1/4 |
 | C | PDE4 inhibitors (roflumilast / rolipram  | 64 | no trials found | 2 | — | 1/4 |
 | C | Secukinumab (Cosentyx, Novartis, anti-IL | 69 | no trials found | 8 | — | 1/4 |
-| C | Takinib (NG25 / ABT-333 scaffold, Lam 20 | 65 | no trials found | 2 | — | 1/4 |
+| C | Takinib (NG25 / ABT-333 scaffold, Lam 20 | 65 | no trials found | 3 | — | 1/4 |
 | C | MK-8719 (Merck/Alectos Therapeutics, bra | 62 | no trials found | 6 | — | 1/4 |
-| C | Leflunomide (Arava, Sanofi, FDA-approved | 60 | no trials found | 8 | — | 1/4 |
-| C | MitoQ (mitoquinone mesylate, Antipodean  | 64 | no trials found | 5 | — | 1/4 |
+| C | Leflunomide (Arava, Sanofi, FDA-approved | 60 | no trials found | 9 | — | 1/4 |
+| C | MitoQ (mitoquinone mesylate, Antipodean  | 64 | no trials found | 11 | — | 1/4 |
 | C | Faricimab (Vabysmo, Roche/Genentech, FDA | 58 | no trials found | 5 | — | 1/4 |
 | C | Baclofen (Lioresal, FDA-approved GABA-B  | 62 | no trials found | 5 | — | 1/4 |
-| C | GNE-3511 (Genentech, IC50 DLK 6 nM, brai | 65 | no trials found | 4 | — | 1/4 |
+| C | GNE-3511 (Genentech, IC50 DLK 6 nM, brai | 65 | no trials found | 5 | — | 1/4 |
 | C | Niclosamide (FDA-approved anthelmintic/s | 62 | no trials found | 3 | — | 1/4 |
 | C | Pexidartinib / PLX3397 (Turalio, FDA-app | 61 | no trials found | 11 | — | 1/4 |
 | C | UNC0642 (SGC/Vedadi-Brown lab, IC50 G9a  | 67 | no trials found | 9 | — | 1/4 |
-| C | Necrostatin-1s / Nec-1s (N-acetyl 7-Cl-O | 65 | no trials found | 9 | — | 1/4 |
+| C | Necrostatin-1s / Nec-1s (N-acetyl 7-Cl-O | 65 | no trials found | 10 | — | 1/4 |
 | C | ML-SA1 (Mucolipin Synthetic Agonist 1) / | 67 | no trials found | 5 | — | 1/4 |
 | C | GLYN122 (Galyan, Ewald, Jalencas et al., | 58 | no trials found | 5 | — | 1/4 |
 | C | CX-4945 (Silmitasertib, Corcept Therapeu | 68 | no trials found | 6 | — | 1/4 |
@@ -164,10 +166,8 @@ _Generated 2026-09-27. Axes available: hypothesis_score, clinical_trials, conver
 | D | Chondroitinase ABC (ChABC) / ADAMTS4-ADA | 56 | no trials found | 1 | — | 1/4 |
 | D | Let-7 miRNA mimetics (Let-7a / Let-7c sy | 62 | no trials found | 1 | — | 1/4 |
 | D | HTT-HAP40 complex stabilizers / HAP40-ta | 62 | no trials found | 1 | — | 1/4 |
-| D | JNJ-47965567 / JNJ-54175446 (deuterated  | 63 | no trials found | 1 | — | 1/4 |
 | D | AAV9-USP28 gene augmentation / USP28 mRN | 60 | no trials found | 1 | — | 1/4 |
 | D | MDL-28170 (calpain inhibitor III / 3-MeO | 65 | no trials found | 1 | — | 1/4 |
-| D | MCC950 (CP-456773 / Inzomelid precursor, | 65 | no trials found | 1 | — | 1/4 |
 | D | Apilimod (LAM-002A / STA-5326) / YM20163 | 63 | no trials found | 1 | — | 1/4 |
 | D | CNF1 (Cytotoxic Necrotizing Factor 1) /  | 63 | no trials found | 1 | — | 1/4 |
 | D | SAG 1.3 (Smoothened Agonist 1.3) / Purmo | 60 | no trials found | 1 | — | 1/4 |

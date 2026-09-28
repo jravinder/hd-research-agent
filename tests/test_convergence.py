@@ -25,6 +25,31 @@ def test_search_terms_extraction():
     check("drops generic word", "modulators" not in terms)
 
 
+def test_search_terms_chained_candidate_groups():
+    # h150's real label: three chained "Name (details)" candidates. Before the
+    # fix, only the text before the *first* '(' ("ML-SA1") was ever kept as a
+    # primary term — "MK6-83" and "SF22" were silently dropped, so a report
+    # naming only one of them by name (not its shared target, TRPML1) would
+    # never count as convergence for h150.
+    label = ("ML-SA1 (Mucolipin Synthetic Agonist 1) / MK6-83 (TRPML1/2 selective agonist) / "
+             "SF22 (2nd-gen TRPML1 agonist, EC50 TRPML1 ~0.4 µM, 100x selectivity over TRPML2/3) "
+             "— TRPML1/MCOLN1 lysosomal calcium channel agonists for HD")
+    terms = ca._search_terms(label)
+    check("keeps first candidate name", "ML-SA1" in terms)
+    check("keeps second candidate name", "MK6-83" in terms)
+    check("keeps third candidate name", "SF22" in terms)
+    check("drops trailing rationale text", "TRPML1/MCOLN1 lysosomal calcium channel agonists for HD" not in terms)
+
+
+def test_search_terms_slash_inside_parens_not_split_as_groups():
+    # A '/' *inside* a single candidate's parens (units, synonyms) must not be
+    # treated as a new top-level group.
+    terms = ca._search_terms("Tominersen (RG6042 / IONIS-HTTRx) — GENERATION HD2 optimized dosing")
+    check("keeps sole primary name", "Tominersen" in terms)
+    check("keeps in-paren synonym", "RG6042" in terms)
+    check("keeps other in-paren synonym", "IONIS-HTTRx" in terms)
+
+
 def test_analyze_writes_ranked_output():
     ca.analyze()
     out = json.load(open(ROOT / "data" / "convergence.json"))
@@ -48,6 +73,8 @@ def test_trial_bonus_monotonic():
 
 if __name__ == "__main__":
     test_search_terms_extraction()
+    test_search_terms_chained_candidate_groups()
+    test_search_terms_slash_inside_parens_not_split_as_groups()
     test_analyze_writes_ranked_output()
     test_sorted_descending()
     test_trial_bonus_monotonic()

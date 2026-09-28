@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-27T18:25:50.767897",
+  "generated_at": "2026-09-28T00:33:26.068321",
   "method": "convergence = 12*experiments_mentioning + 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 12 / none 0)",
   "note": "Convergence measures independent replication across the research program, not model confidence. A high convergence score means multiple experiments surfaced the candidate and/or a real trial exists \u2014 stronger evidence than a single high LLM score.",
   "ranked": [
@@ -125,6 +125,26 @@
       "convergence_score": 173.4
     },
     {
+      "id": "h021",
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "hypothesis_score": 76,
+      "experiments_mentioning": [
+        10,
+        16,
+        17,
+        19,
+        56,
+        63,
+        74,
+        124,
+        139,
+        150
+      ],
+      "experiment_count": 10,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 172.8
+    },
+    {
       "id": "h002",
       "drug": "Lithium",
       "hypothesis_score": 55,
@@ -165,6 +185,27 @@
       "experiment_count": 12,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 161.7
+    },
+    {
+      "id": "h138",
+      "drug": "MitoQ (mitoquinone mesylate, Antipodean Pharmaceuticals, TPP-conjugated CoQ10 analogue, 1000x mitochondrial enrichment, oral BA 18%, BBB-penetrant, phase 2 NASH NCT03291210) / SkQ1 (plastoquinonyl-decyltriphenylphosphonium, Mitotech/Skulachev ions, 50 nmol/kg i.p. neuroprotective in 3-NP HD model, Visomitin approved Russia) / SS-31 / Elamipretide (Stealth BioTherapeutics, tetrapeptide D-Arg-2x6F-Lys-Phe-NH2, targets cardiolipin in IMM, Phase 3 Barth syndrome NCT02814356, FDA Fast Track, i.v. or s.c.) / MitoTEMPO (piperidine nitroxide TPP conjugate, 1000x mitochondrial accumulation, 0.7 mg/kg i.p. rescued rotor in R6/2 mice Pinho 2014)",
+      "hypothesis_score": 64,
+      "experiments_mentioning": [
+        16,
+        19,
+        20,
+        39,
+        47,
+        49,
+        63,
+        105,
+        116,
+        140,
+        147
+      ],
+      "experiment_count": 11,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 151.2
     },
     {
       "id": "h143",
@@ -241,6 +282,26 @@
         135,
         154,
         164
+      ],
+      "experiment_count": 10,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 139.5
+    },
+    {
+      "id": "h148",
+      "drug": "Necrostatin-1s / Nec-1s (N-acetyl 7-Cl-O-Bn-necrostatin-1, IC50 RIPK1 4 nM, improved metabolic stability vs Nec-1, brain Kp ~0.6, widely used in HD 3-NP and R6/2 models) / GSK2982772 (GlaxoSmithKline, IC50 RIPK1 0.9 nM, highly selective >10,000x over 400 kinases, oral BA confirmed, Phase 2 psoriasis/RA/UC NCT02858492) / DNL788 / DNL747 (Denali Therapeutics, brain-penetrant RIPK1 inhibitors, IC50 RIPK1 ~0.6 nM, >500x over RIPK2, CNS-designed, DNL788 Phase 2 ALS NCT05237713) / RIPA-56 (RIPK1 inhibitor, IC50 21 nM, rodent brain-penetrant, published in HD 3-NP model data Iannielli 2018)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [
+        21,
+        28,
+        29,
+        57,
+        59,
+        105,
+        107,
+        155,
+        156,
+        157
       ],
       "experiment_count": 10,
       "clinical_verdict": "no_trials_found",
@@ -326,25 +387,6 @@
       "convergence_score": 128.1
     },
     {
-      "id": "h148",
-      "drug": "Necrostatin-1s / Nec-1s (N-acetyl 7-Cl-O-Bn-necrostatin-1, IC50 RIPK1 4 nM, improved metabolic stability vs Nec-1, brain Kp ~0.6, widely used in HD 3-NP and R6/2 models) / GSK2982772 (GlaxoSmithKline, IC50 RIPK1 0.9 nM, highly selective >10,000x over 400 kinases, oral BA confirmed, Phase 2 psoriasis/RA/UC NCT02858492) / DNL788 / DNL747 (Denali Therapeutics, brain-penetrant RIPK1 inhibitors, IC50 RIPK1 ~0.6 nM, >500x over RIPK2, CNS-designed, DNL788 Phase 2 ALS NCT05237713) / RIPA-56 (RIPK1 inhibitor, IC50 21 nM, rodent brain-penetrant, published in HD 3-NP model data Iannielli 2018)",
-      "hypothesis_score": 65,
-      "experiments_mentioning": [
-        21,
-        28,
-        57,
-        59,
-        105,
-        107,
-        155,
-        156,
-        157
-      ],
-      "experiment_count": 9,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 127.5
-    },
-    {
       "id": "h044",
       "drug": "Elamipretide (SS-31 / MTP-131)",
       "hypothesis_score": 64,
@@ -364,20 +406,23 @@
       "convergence_score": 127.2
     },
     {
-      "id": "h021",
-      "drug": "Nicotinamide Riboside (NR) / NMN",
-      "hypothesis_score": 76,
+      "id": "h137",
+      "drug": "Leflunomide (Arava, Sanofi, FDA-approved RA) / Teriflunomide (Aubagio, Sanofi, FDA-approved MS, CNS-penetrant active metabolite, Kp,uu brain 0.35, 14 mg/day oral) / MiM1 / MiM2 HR1 peptide mimetics (Bhatt/Dorn lab Stanford, 33-aa cell-penetrating MFN-activating peptides, AAV9-deliverable) / Resveratrol (SIRT1 activator \u2192 PGC-1\u03b1 deacetylation \u2192 MFN2 transcriptional upregulation, 100 mg/kg rescued R6/2 mice Kumar 2013)",
+      "hypothesis_score": 60,
       "experiments_mentioning": [
         10,
-        16,
-        17,
-        19,
-        56,
-        139
+        28,
+        58,
+        67,
+        69,
+        106,
+        123,
+        146,
+        158
       ],
-      "experiment_count": 6,
-      "clinical_verdict": "in_hd_trials",
-      "convergence_score": 124.8
+      "experiment_count": 9,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 126.0
     },
     {
       "id": "h134",
@@ -415,22 +460,22 @@
       "convergence_score": 116.4
     },
     {
-      "id": "h137",
-      "drug": "Leflunomide (Arava, Sanofi, FDA-approved RA) / Teriflunomide (Aubagio, Sanofi, FDA-approved MS, CNS-penetrant active metabolite, Kp,uu brain 0.35, 14 mg/day oral) / MiM1 / MiM2 HR1 peptide mimetics (Bhatt/Dorn lab Stanford, 33-aa cell-penetrating MFN-activating peptides, AAV9-deliverable) / Resveratrol (SIRT1 activator \u2192 PGC-1\u03b1 deacetylation \u2192 MFN2 transcriptional upregulation, 100 mg/kg rescued R6/2 mice Kumar 2013)",
-      "hypothesis_score": 60,
+      "id": "h127",
+      "drug": "Lithium carbonate (Eskalith/Lithobid, FDA-approved) / Tideglusib (NP031112, non-ATP-competitive GSK3\u03b2 inhibitor) / SB-216763 (selective ATP-competitive GSK3\u03b2 inhibitor) / AZD2858 (GSK3 inhibitor, AstraZeneca) \u2014 GSK3\u03b2 (Glycogen Synthase Kinase 3 beta) inhibitors",
+      "hypothesis_score": 64,
       "experiments_mentioning": [
-        28,
-        58,
-        67,
-        69,
-        106,
-        123,
-        146,
-        158
+        39,
+        60,
+        66,
+        71,
+        73,
+        74,
+        115,
+        141
       ],
       "experiment_count": 8,
       "clinical_verdict": "no_trials_found",
-      "convergence_score": 114.0
+      "convergence_score": 115.2
     },
     {
       "id": "h003",
@@ -889,6 +934,21 @@
       "convergence_score": 79.5
     },
     {
+      "id": "h141",
+      "drug": "GNE-3511 (Genentech, IC50 DLK 6 nM, brain Kp,uu ~0.42, oral BA ~55%, Phase 1 ALS NCT02655614 safety complete) / GNE-8505 (Genentech 2nd-gen DLK inhibitor, IC50 ~4 nM, >100x LZK selectivity, HD iPSC model data) / IACS-52825 (MD Anderson Cancer Center, IC50 12 nM, 468-kinase panel clean, oral BA ~48%, brain Kp,uu 0.38, R6/2 DARPP-32 preservation +34%) / Senegenin (Polygalae Radix natural product DLK inhibitor, IC50 ~2 \u03bcM, pan-neuroprotective in MPP+/A\u03b2/3-NP models, scaffold for optimization)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [
+        24,
+        106,
+        124,
+        148,
+        150
+      ],
+      "experiment_count": 5,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 79.5
+    },
+    {
       "id": "h167",
       "drug": "LTS-201 (Latus Bio, AAV.DB3.miMSH3) \u2014 AAV gene therapy encoding engineered microRNA (amiRNA) to knockdown MSH3 (MutS Homolog 3, DNA mismatch repair enzyme); delivered via novel proprietary AAV-DB3 capsid variant (deep brain administration); single-administration, durable; IND submission Q3 2026; $97M Series A (May 2026); ASGCT 2026 presentation",
       "hypothesis_score": 65,
@@ -902,36 +962,6 @@
       "experiment_count": 5,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 79.5
-    },
-    {
-      "id": "h127",
-      "drug": "Lithium carbonate (Eskalith/Lithobid, FDA-approved) / Tideglusib (NP031112, non-ATP-competitive GSK3\u03b2 inhibitor) / SB-216763 (selective ATP-competitive GSK3\u03b2 inhibitor) / AZD2858 (GSK3 inhibitor, AstraZeneca) \u2014 GSK3\u03b2 (Glycogen Synthase Kinase 3 beta) inhibitors",
-      "hypothesis_score": 64,
-      "experiments_mentioning": [
-        39,
-        60,
-        66,
-        74,
-        141
-      ],
-      "experiment_count": 5,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 79.2
-    },
-    {
-      "id": "h138",
-      "drug": "MitoQ (mitoquinone mesylate, Antipodean Pharmaceuticals, TPP-conjugated CoQ10 analogue, 1000x mitochondrial enrichment, oral BA 18%, BBB-penetrant, phase 2 NASH NCT03291210) / SkQ1 (plastoquinonyl-decyltriphenylphosphonium, Mitotech/Skulachev ions, 50 nmol/kg i.p. neuroprotective in 3-NP HD model, Visomitin approved Russia) / SS-31 / Elamipretide (Stealth BioTherapeutics, tetrapeptide D-Arg-2x6F-Lys-Phe-NH2, targets cardiolipin in IMM, Phase 3 Barth syndrome NCT02814356, FDA Fast Track, i.v. or s.c.) / MitoTEMPO (piperidine nitroxide TPP conjugate, 1000x mitochondrial accumulation, 0.7 mg/kg i.p. rescued rotor in R6/2 mice Pinho 2014)",
-      "hypothesis_score": 64,
-      "experiments_mentioning": [
-        49,
-        105,
-        116,
-        140,
-        147
-      ],
-      "experiment_count": 5,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 79.2
     },
     {
       "id": "h128",
@@ -1233,20 +1263,6 @@
       "convergence_score": 67.5
     },
     {
-      "id": "h141",
-      "drug": "GNE-3511 (Genentech, IC50 DLK 6 nM, brain Kp,uu ~0.42, oral BA ~55%, Phase 1 ALS NCT02655614 safety complete) / GNE-8505 (Genentech 2nd-gen DLK inhibitor, IC50 ~4 nM, >100x LZK selectivity, HD iPSC model data) / IACS-52825 (MD Anderson Cancer Center, IC50 12 nM, 468-kinase panel clean, oral BA ~48%, brain Kp,uu 0.38, R6/2 DARPP-32 preservation +34%) / Senegenin (Polygalae Radix natural product DLK inhibitor, IC50 ~2 \u03bcM, pan-neuroprotective in MPP+/A\u03b2/3-NP models, scaffold for optimization)",
-      "hypothesis_score": 65,
-      "experiments_mentioning": [
-        24,
-        106,
-        148,
-        150
-      ],
-      "experiment_count": 4,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 67.5
-    },
-    {
       "id": "h069",
       "drug": "Methylene Blue (methylthioninium chloride)",
       "hypothesis_score": 63,
@@ -1287,6 +1303,20 @@
       "experiment_count": 4,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 66.6
+    },
+    {
+      "id": "h099",
+      "drug": "WASH complex activators / retromer pharmacological stabilizers (VPS35-VPS29 chaperones) / Arp2/3 NPF upregulators",
+      "hypothesis_score": 61,
+      "experiments_mentioning": [
+        38,
+        43,
+        61,
+        137
+      ],
+      "experiment_count": 4,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 66.3
     },
     {
       "id": "h184",
@@ -1562,6 +1592,19 @@
       "convergence_score": 55.5
     },
     {
+      "id": "h120",
+      "drug": "MCC950 (CP-456773 / Inzomelid precursor, Inflazome/Roche) / Dapansutrile (OLT1177, Olatec Therapeutics, Phase 2 oral) / CY-09 (ATP-binding pocket NLRP3 inhibitor) / Inzomelid (JT001 / IZD334, Roche/Inflazome CNS-penetrant NLRP3i, Phase 2 gout/RA)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [
+        46,
+        59,
+        70
+      ],
+      "experiment_count": 3,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 55.5
+    },
+    {
       "id": "h125",
       "drug": "Ceftriaxone (Rocephin, FDA-approved beta-lactam antibiotic) / MS-153 (pyrazole GLT-1 upregulator, Mitsubishi Pharma) / LDN/OSU-0212320 (compound targeting GLT-1 mRNA translation efficiency) / Parawixin1 (Pnx1, spider venom neuropeptide) \u2014 astrocytic GLT-1 (EAAT2 / SLC1A2) upregulators",
       "hypothesis_score": 65,
@@ -1569,6 +1612,19 @@
         64,
         114,
         125
+      ],
+      "experiment_count": 3,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 55.5
+    },
+    {
+      "id": "h135",
+      "drug": "Takinib (NG25 / ABT-333 scaffold, Lam 2019 Cell Chem Biol, IC50 TAK1 = 9.5 nM, CNS-penetrant) / 5Z-7-Oxozeaenol (natural Fusarium resorcylate macrolide, covalent TAK1 inhibitor, IC50 ~8 nM) / HS-276 (selective TAK1 PROTAC degrader, pKd 9.4, Boggon lab Yale 2023) / Compound 11 (AstraZeneca optimized TAK1i series, oral BA 68%, brain Kp 0.52, IC50 TAK1 = 2.1 nM)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [
+        74,
+        102,
+        124
       ],
       "experiment_count": 3,
       "clinical_verdict": "no_trials_found",
@@ -1595,6 +1651,19 @@
         44,
         120,
         148
+      ],
+      "experiment_count": 3,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 54.9
+    },
+    {
+      "id": "h107",
+      "drug": "JNJ-47965567 / JNJ-54175446 (deuterated oral) / AZ11645373 \u2014 P2X7 receptor (P2RX7) antagonists; purinergic neuroinflammation blockers",
+      "hypothesis_score": 63,
+      "experiments_mentioning": [
+        46,
+        49,
+        59
       ],
       "experiment_count": 3,
       "clinical_verdict": "no_trials_found",
@@ -1858,18 +1927,6 @@
       "convergence_score": 43.5
     },
     {
-      "id": "h135",
-      "drug": "Takinib (NG25 / ABT-333 scaffold, Lam 2019 Cell Chem Biol, IC50 TAK1 = 9.5 nM, CNS-penetrant) / 5Z-7-Oxozeaenol (natural Fusarium resorcylate macrolide, covalent TAK1 inhibitor, IC50 ~8 nM) / HS-276 (selective TAK1 PROTAC degrader, pKd 9.4, Boggon lab Yale 2023) / Compound 11 (AstraZeneca optimized TAK1i series, oral BA 68%, brain Kp 0.52, IC50 TAK1 = 2.1 nM)",
-      "hypothesis_score": 65,
-      "experiments_mentioning": [
-        74,
-        102
-      ],
-      "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 43.5
-    },
-    {
       "id": "h116",
       "drug": "PRE-084 / SA4503 (cutamesine) / Fluvoxamine / Dextromethorphan (Nuedexta)",
       "hypothesis_score": 64,
@@ -1964,18 +2021,6 @@
       "experiment_count": 2,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 42.6
-    },
-    {
-      "id": "h099",
-      "drug": "WASH complex activators / retromer pharmacological stabilizers (VPS35-VPS29 chaperones) / Arp2/3 NPF upregulators",
-      "hypothesis_score": 61,
-      "experiments_mentioning": [
-        38,
-        61
-      ],
-      "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 42.3
     },
     {
       "id": "h042",
@@ -2146,33 +2191,11 @@
       "convergence_score": 31.5
     },
     {
-      "id": "h120",
-      "drug": "MCC950 (CP-456773 / Inzomelid precursor, Inflazome/Roche) / Dapansutrile (OLT1177, Olatec Therapeutics, Phase 2 oral) / CY-09 (ATP-binding pocket NLRP3 inhibitor) / Inzomelid (JT001 / IZD334, Roche/Inflazome CNS-penetrant NLRP3i, Phase 2 gout/RA)",
-      "hypothesis_score": 65,
-      "experiments_mentioning": [
-        59
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 31.5
-    },
-    {
       "id": "h030",
       "drug": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
       "hypothesis_score": 63,
       "experiments_mentioning": [
         143
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 30.9
-    },
-    {
-      "id": "h107",
-      "drug": "JNJ-47965567 / JNJ-54175446 (deuterated oral) / AZ11645373 \u2014 P2X7 receptor (P2RX7) antagonists; purinergic neuroinflammation blockers",
-      "hypothesis_score": 63,
-      "experiments_mentioning": [
-        46
       ],
       "experiment_count": 1,
       "clinical_verdict": "no_trials_found",
