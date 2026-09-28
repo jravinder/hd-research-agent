@@ -90,23 +90,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42759824/"
     },
     {
-      "pmid": "42562736",
-      "title": "Wild-type C9orf72 drives proteasomal dysfunction and mutant aggregates via a Stat1-Isg15 axis in Huntington's disease.",
-      "abstract": "Mutant C9orf72 has been extensively studied as a major genetic cause of amyotrophic lateral sclerosis and frontotemporal dementia, and is also known to generate Huntington's disease (HD)-like phenocopies. However, despite this strong disease association, the role of wild-type C9orf72 (wt-C9orf72) in neurodegeneration remains largely unexplored. HD is a neurodegenerative disease, and characterized by the accumulation of misfolded mutant Huntingtin (mHTT) and impaired proteostasis, yet the upstrea",
-      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
-      "pub_date": "2026 Sep",
-      "authors": "Chan SC, Tung CW, Chang CY",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "Isg15",
-        "Stat1",
-        "Ubiquitin-proteasome system",
-        "Wild-type C9orf72"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42562736/"
-    },
-    {
       "pmid": "42786547",
       "title": "Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction.",
       "abstract": "Huntington's disease (HD) is a life-threatening neurodegenerative disease caused by a mutation in Huntingtin (HTT). Neuropathology in HD is marked by a progressive loss of neurons in the caudate putamen and the deposition of mutant HTT aggregates as cytoplasmic and nuclear inclusions. At present, no disease-modifying treatment for HD exists. Vesicular trafficking is a fundamental way to target proteins to their functional sites and thus essential for the maintenance of cellular homeostasis. HTT ",
@@ -145,24 +128,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42735686/"
     },
     {
-      "pmid": "42690709",
-      "title": "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.",
-      "abstract": "Chaperone-assisted selective autophagy (CASA) is a crucial process aimed at maintaining proteostasis in several neurodegenerative diseases associated with protein misfolding, including polyglutamine (polyQ) diseases. Autophagy is a critical lysosome-mediated degradation pathway, particularly essential in neurons, which are highly susceptible to proteotoxic stress due to their post-mitotic nature. Selective autophagy pathways, including CASA, ensure the targeted removal of misfolded proteins and ",
-      "journal": "Journal of Huntington's disease",
-      "pub_date": "2026 Sep",
-      "authors": "Tedesco B, Chierichetti M, Cristofani R",
-      "keywords": [
-        "CAG repeat expansions",
-        "Huntington disease",
-        "chaperone-assisted selective autophagy",
-        "polyglutamine diseases",
-        "protein misfolding",
-        "spinal and bul muscular atrophy"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/"
-    },
-    {
       "pmid": "42786474",
       "title": "miR-196a reduces mutant Huntingtin aggregates by Rad23b-mediated degradation in Huntington's disease.",
       "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by abnormal expansions of poly-glutamine repeats in the mutant Huntingtin (mHTT). The expanded proteins form pathological aggregates to disrupt neuronal functions during disease progression, suggesting the clearance of the aggregates is considered as a potential direction for development of therapy. Our previous studies have demonstrated one specific microRNA, miR-196a, downregulates mHTT aggregates and improves the pathological ph",
@@ -179,17 +144,6 @@
       ],
       "hd_relevance_score": 21,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42786474/"
-    },
-    {
-      "pmid": "42665725",
-      "title": "A Cost-Effectiveness Analysis for Treatments of Patients with Early Stage Huntington's Disease in the USA.",
-      "abstract": "Huntington's disease (HD) is a rare neurodegenerative condition caused by mutations in the huntingtin gene. Emerging therapies such as Tominersen and AMT-130 have potential to treat HD, highlighting the importance of evaluating their cost-effectiveness. This study evaluates the cost-effectiveness of Tominersen and AMT-130 versus standard of care (SoC) for early stage HD in the US. A Markov model with four health states (early, middle, late, and death) was developed to estimate lifetime costs and",
-      "journal": "PharmacoEconomics - open",
-      "pub_date": "2026 Sep",
-      "authors": "Patil D, Slejko JF, Savitt JM",
-      "keywords": [],
-      "hd_relevance_score": 20,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42665725/"
     },
     {
       "pmid": "42716230",
@@ -260,22 +214,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42361862/"
     },
     {
-      "pmid": "42150232",
-      "title": "Sleep in Huntington's disease gene expansion carriers: A systematic review.",
-      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder characterized by an abnormal CAG repeat expansion in the huntingtin gene, resulting in motor, cognitive, and psychiatric impairments. Sleep disturbances are a prevalent yet underexplored feature in both premanifest gene carriers and individuals with manifest disease. Given their potential as early disease markers and their significant impact on quality of life, understanding these sleep alterations is clinically critical. This",
-      "journal": "Sleep medicine",
-      "pub_date": "2026 Sep",
-      "authors": "Sassi KLM, Rocha NP, Teixeira AL",
-      "keywords": [
-        "CAG repeat expansion",
-        "Circadian rhythms",
-        "Neurodegeneration",
-        "Prodromal markers"
-      ],
-      "hd_relevance_score": 18,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42150232/"
-    },
-    {
       "pmid": "41736445",
       "title": "The DNA/RNA autophagy protein SIDT2 as a novel neuropathological hallmark in Huntington disease.",
       "abstract": "The pathogenic mechanisms leading to neurodegeneration in Huntington disease (HD) are not fully understood but involve accumulation of toxic mRNA and protein products in the brain. Recent studies described an unconventional autophagic pathway involving DNA and RNA degradation through DNautophagy and RNautophagy that is regulated by the lysosomal protein SID1 transmembrane family member 2 (SIDT2). Interestingly, SIDT2 has been shown to bind to the expanded CAG repeat in the mutant huntingtin (mHT",
@@ -294,6 +232,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/41736445/"
     },
     {
+      "pmid": "42442453",
+      "title": "The nano-intervention in Huntington's disease: A theragnostic approach.",
+      "abstract": "Huntington's disease is a genetic autosomally dominant neurological disorder defined by chorea, uncontrollable movements, emotional instability, and cognitive decline. No disease-reversing therapy is available at present to treat disease. The blood brain barrier acts as a selectively permeable barrier eliminating the entry of therapeutic agents administered to provide relief rendering them ineffective in the management of the disease. Existing medicines which include tetrabenazine, deutetrabenaz",
+      "journal": "Neuroscience",
+      "pub_date": "2026 Sep",
+      "authors": "Kumar A, Dewangan JP, Kumar S",
+      "keywords": [
+        "Biomarkers",
+        "Blood-brainbarrier",
+        "Huntington\u2019sdisease",
+        "Intranasaldelivery",
+        "Nanotechnology"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42442453/"
+    },
+    {
       "pmid": "42787983",
       "title": "Chorea-predominant SCA5 mimicking Huntington's disease: A case report with a novel SPTBN2 variant.",
       "abstract": "Chorea has diverse etiologies, with Huntington's disease (HD) being the most common genetic cause. While spinocerebellar ataxias (SCAs) rarely present with chorea, SCA5 is typically regarded as a \"pure\" cerebellar syndrome. To our knowledge, chorea has not been previously reported as the predominant manifestation of SCA5. A 51-year-old male presented with progressive dysarthria and generalized chorea. Family history suggested autosomal dominant inheritance. Cranial MRI revealed cerebellar atroph",
@@ -309,6 +264,23 @@
       ],
       "hd_relevance_score": 18,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42787983/"
+    },
+    {
+      "pmid": "42752279",
+      "title": "Esketamine for treatment of depression in Huntington's disease: A case report.",
+      "abstract": "Depression and suicidal ideation are common in Huntington's disease (HD). We report a 60-year-old male with HD who suffered from treatment-resistant depression with intermittent suicidal thoughts for 20 years, irritability and apathy. Despite multiple trials of antidepressants, no sustained improvement was achieved. Under nasal esketamine treatment his mood improved dramatically after three treatment days. Beck Depression Inventory (BDI) score dropped from 29 to 5. In a three-month follow-up inv",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Sep",
+      "authors": "Saft C, Jessen J, Kiefner D",
+      "keywords": [
+        "Huntington's disease",
+        "antidepressive treatment",
+        "depression",
+        "esketamine",
+        "psychiatric symptoms"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42752279/"
     },
     {
       "pmid": "42732028",
@@ -329,72 +301,83 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42732028/"
     },
     {
-      "pmid": "42607284",
-      "title": "CSF Leukocytes Transiently Increase Before Onset of Huntington Disease in Association With a Stage-Specific CSF Cytokine/Chemokine Pattern.",
-      "abstract": "CSF inflammatory biomarkers in Huntington disease (HD), a neurodegenerative CAG-triplet expansion disorder, usually increase with disease progression. CSF leukocytes as an inflammatory marker have not been explored in HD. We explored high-precision CSF-leukocyte counts across different HD stages in the multicenter prospective biosample HD study HDClarity and their association with CSF neurofilament light chain (NFL) and cytokine and chemokine patterns. A cross-sectional case-control study of the",
-      "journal": "Neurology(R) neuroimmunology & neuroinflammation",
+      "pmid": "42754730",
+      "title": "Effects of time-restricted eating in early-stage Huntington's disease: a pilot study.",
+      "abstract": "Time-restricted eating (TRE) has shown neuroprotective potential in preclinical models of Huntington's disease (HD) but has not been tested clinically. Here, we report the results of a 12-week open-label pilot trial ( NCT06490367 ) of 8-h TRE, alongside standard-of-care diet and activity recommendations, in 20 individuals with early-stage HD. We show that TRE is feasible, well tolerated and associated with favourable changes in clinical measures of HD and plasma neurofilament light levels. Overa",
+      "journal": "Nature metabolism",
       "pub_date": "2026 Sep",
-      "authors": "Gao Y, \u00c1sbj\u00f6rnsd\u00f3ttir B, Vinther-Jensen T",
+      "authors": "Wells RG, Neilson LE, McHill AW",
       "keywords": [],
-      "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42607284/"
+      "hd_relevance_score": 15,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42754730/"
+    },
+    {
+      "pmid": "42386504",
+      "title": "Visuospatial working memory in Huntington's disease: behavioural and structural brain correlates.",
+      "abstract": "Visuospatial working memory (VSWM) deficits are among the earliest cognitive impairments evident in Huntington's disease (HD). They often precede motor symptoms and likely reflect early disruption of cortico-striatal circuits. Both the cognitive components and brain correlates are, however, poorly delineated. This study aims to characterise the progression of VSWM deficits across HD stages and identify their structural brain correlates. In this prospective international study, 92 HD mutation car",
+      "journal": "Journal of neurology, neurosurgery, and psychiatry",
+      "pub_date": "2026 Sep",
+      "authors": "Lunven M, Van Den Enden P, Gil Salcedo A",
+      "keywords": [
+        "COGNITIVE NEUROPSYCHOLOGY",
+        "HUNTINGTON'S",
+        "IMAGE ANALYSIS",
+        "MEMORY"
+      ],
+      "hd_relevance_score": 15,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42386504/"
+    },
+    {
+      "pmid": "42275650",
+      "title": "Bilateral Striatal Hypometabolism on FDG PET in a Patient With McLeod Syndrome.",
+      "abstract": "18 F-FDG PET scan performed on a 59-year-old man with progressive chorea, cognitive decline, peripheral neuropathy, and elevated creatine kinase revealed marked bilateral caudate and putamen hypometabolism. Huntington disease was suspected but HTT testing was negative. Whole-exome sequencing identified a hemizygous XK mutation (c.664C>T, p.(Arg222*)), confirming McLeod syndrome. This case highlights that bilateral striatal hypometabolism with peripheral involvement in addition to extrapyramidal ",
+      "journal": "Clinical nuclear medicine",
+      "pub_date": "2026 Sep",
+      "authors": "Xu D, Wang Y, Li Q",
+      "keywords": [
+        "FDG PET",
+        "McLeod syndrome",
+        "caudate nuclei",
+        "chorea",
+        "putamen"
+      ],
+      "hd_relevance_score": 14,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42275650/"
     }
   ],
   "trials": [
     {
-      "nct_id": "NCT03434548",
-      "title": "IMarkHD: in Vivo Longitudinal Imaging of HD Pathology",
+      "nct_id": "NCT02855476",
+      "title": "HDClarity: a Multi-site Cerebrospinal Fluid Collection Initiative to Facilitate Therapeutic Development for Huntington's Disease",
       "status": "RECRUITING",
       "phase": "N/A",
-      "sponsor": "King's College London",
-      "intervention": "PET imaging; Multi-modal MRI imaging",
-      "enrollment": 113,
-      "url": "https://clinicaltrials.gov/study/NCT03434548",
-      "start_date": "2021-07-20"
+      "sponsor": "University College, London",
+      "intervention": "",
+      "enrollment": 2500,
+      "url": "https://clinicaltrials.gov/study/NCT02855476",
+      "start_date": "2017-01-01"
     },
     {
-      "nct_id": "NCT07451613",
-      "title": "Safety and Tolerability Study of Human Neural Stem Cells for Huntington's Disease",
-      "status": "RECRUITING",
+      "nct_id": "NCT05541627",
+      "title": "A Study to Evaluate AB-1001 Striatal Administration in Adults With Early Manifest Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
       "phase": "PHASE1, PHASE2",
-      "sponsor": "Leslie Thompson",
-      "intervention": "hNSC-01",
-      "enrollment": 21,
-      "url": "https://clinicaltrials.gov/study/NCT07451613",
-      "start_date": "2026-04-06"
+      "sponsor": "AskBio France, SAS, a subsidiary of AskBio Inc.",
+      "intervention": "AB-1001 Gene Therapy",
+      "enrollment": 5,
+      "url": "https://clinicaltrials.gov/study/NCT05541627",
+      "start_date": "2022-10-12"
     },
     {
-      "nct_id": "NCT06634628",
-      "title": "iMagemHTT-009- FIH Evaluation of Novel Mutant Huntingtin PET Radioligand [11C]CHDI-00491009",
-      "status": "RECRUITING",
-      "phase": "EARLY_PHASE1",
-      "sponsor": "CHDI Foundation, Inc.",
-      "intervention": "Radioligand [11C]CHDI-00491009",
-      "enrollment": 27,
-      "url": "https://clinicaltrials.gov/study/NCT06634628",
-      "start_date": "2026-02-24"
-    },
-    {
-      "nct_id": "NCT05360082",
-      "title": "Comparison Between [11C]UCB-J and [18F]SynVest-1 PET in HD.",
+      "nct_id": "NCT07513844",
+      "title": "Optimizing Parameters of Low-Intensity Focused Ultrasound for Pallidal Modulation in Huntington's Disease",
       "status": "RECRUITING",
       "phase": "NA",
-      "sponsor": "Universitaire Ziekenhuizen KU Leuven",
-      "intervention": "[11C]UCB-J PET; [18F]SynVest-1 PET",
-      "enrollment": 35,
-      "url": "https://clinicaltrials.gov/study/NCT05360082",
-      "start_date": "2024-11-18"
-    },
-    {
-      "nct_id": "NCT06807892",
-      "title": "Comparison of Two Cognitive-Motor Rehabilitation Approaches Via Exergames: a Study of Cognitive, Motor and Behavioral Functions in Huntington's Disease Patients",
-      "status": "RECRUITING",
-      "phase": "NA",
-      "sponsor": "University Hospital, Angers",
-      "intervention": "Synergistic management; Sequential management",
-      "enrollment": 40,
-      "url": "https://clinicaltrials.gov/study/NCT06807892",
-      "start_date": "2025-07-31"
+      "sponsor": "First Affiliated Hospital of Fujian Medical University",
+      "intervention": "Low-Intensity Focused Ultrasound Stimulation\uff08LIFU\uff09",
+      "enrollment": 24,
+      "url": "https://clinicaltrials.gov/study/NCT07513844",
+      "start_date": "2026-04-20"
     },
     {
       "nct_id": "NCT06626412",
@@ -408,235 +391,26 @@
       "start_date": "2024-12-04"
     },
     {
-      "nct_id": "NCT00051324",
-      "title": "Neurobiological Predictors of Huntington's Disease (PREDICT-HD)",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Jordan Schultz",
-      "intervention": "",
-      "enrollment": 1700,
-      "url": "https://clinicaltrials.gov/study/NCT00051324",
-      "start_date": "2002-08"
-    },
-    {
-      "nct_id": "NCT06626308",
-      "title": "Early Biomarkers in Premanifest Huntington's Disease Gene Carriers: a Pilot Study",
-      "status": "RECRUITING",
-      "phase": "NA",
-      "sponsor": "University Hospital, Grenoble",
-      "intervention": "brain functional MRI",
-      "enrollment": 20,
-      "url": "https://clinicaltrials.gov/study/NCT06626308",
-      "start_date": "2025-02-20"
-    },
-    {
-      "nct_id": "NCT05596760",
-      "title": "Promoting Goals-of-Care Discussions for Patients With Memory Problems and Their Caregivers",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "NA",
-      "sponsor": "University of Washington",
-      "intervention": "Jumpstart Guide",
-      "enrollment": 1802,
-      "url": "https://clinicaltrials.gov/study/NCT05596760",
-      "start_date": "2023-09-11"
-    },
-    {
-      "nct_id": "NCT06585449",
-      "title": "A Study to Evaluate ALN-HTT02 in Adult Patients With Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE1",
-      "sponsor": "Alnylam Pharmaceuticals",
-      "intervention": "ALN-HTT02; Placebo",
-      "enrollment": 66,
-      "url": "https://clinicaltrials.gov/study/NCT06585449",
-      "start_date": "2024-10-14"
-    },
-    {
-      "nct_id": "NCT05808153",
-      "title": "Innovative Imaging and Cognitive BIOmarkers to Predict Huntington's Disease Progression",
-      "status": "RECRUITING",
-      "phase": "NA",
-      "sponsor": "Assistance Publique - H\u00f4pitaux de Paris",
-      "intervention": "radiotracer injection",
-      "enrollment": 80,
-      "url": "https://clinicaltrials.gov/study/NCT05808153",
-      "start_date": "2024-03-21"
-    },
-    {
-      "nct_id": "NCT06475898",
-      "title": "Longitudinal Endpoint Assessment of Disease Burden in HD",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Huntington Study Group",
-      "intervention": "",
-      "enrollment": 600,
-      "url": "https://clinicaltrials.gov/study/NCT06475898",
-      "start_date": "2024-06-25"
-    },
-    {
-      "nct_id": "NCT05686551",
-      "title": "GENERATION HD2. A Study to Evaluate the Safety, Biomarkers, and Efficacy of Tominersen Compared With Placebo in Participants With Prodromal and Early Manifest Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE2",
-      "sponsor": "Hoffmann-La Roche",
-      "intervention": "Tominersen; Placebo",
-      "enrollment": 301,
-      "url": "https://clinicaltrials.gov/study/NCT05686551",
-      "start_date": "2023-02-03"
-    },
-    {
-      "nct_id": "NCT03233646",
-      "title": "Retinal Imaging in Neurodegenerative Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Duke University",
-      "intervention": "Retinal and Choroidal Imaging",
-      "enrollment": 2000,
-      "url": "https://clinicaltrials.gov/study/NCT03233646",
-      "start_date": "2017-07-20"
-    },
-    {
-      "nct_id": "NCT06873334",
-      "title": "Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE2, PHASE3",
-      "sponsor": "Skyhawk Therapeutics, Inc.",
-      "intervention": "SKY-0515; SKY-0515 Placebo",
-      "enrollment": 120,
-      "url": "https://clinicaltrials.gov/study/NCT06873334",
-      "start_date": "2025-05-27"
-    },
-    {
-      "nct_id": "NCT04478734",
-      "title": "Trial of the Combined Use of Thiamine and Biotin in Patients With Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE2",
-      "sponsor": "Fundaci\u00f3n P\u00fablica Andaluza para la gesti\u00f3n de la Investigaci\u00f3n en Sevilla",
-      "intervention": "Moderate doses of Thiamine y Biotin; High doses of Thiamine y Biotin",
-      "enrollment": 24,
-      "url": "https://clinicaltrials.gov/study/NCT04478734",
-      "start_date": "2023-04-12"
-    },
-    {
-      "nct_id": "NCT05822908",
-      "title": "A Safety and Pharmacokinetics Trial of VO659 in SCA1, SCA3 and HD",
-      "status": "RECRUITING",
-      "phase": "PHASE1, PHASE2",
-      "sponsor": "Vico Therapeutics B. V.",
-      "intervention": "VO659",
-      "enrollment": 68,
-      "url": "https://clinicaltrials.gov/study/NCT05822908",
-      "start_date": "2023-02-14"
-    },
-    {
-      "nct_id": "NCT06312189",
-      "title": "Long-term Study to Evaluate Safety and Tolerability of Valbenazine in Participants With Chorea Associated With Huntington Disease in Canada",
-      "status": "ENROLLING_BY_INVITATION",
-      "phase": "PHASE3",
-      "sponsor": "Neurocrine Biosciences",
-      "intervention": "Valbenazine",
-      "enrollment": 7,
-      "url": "https://clinicaltrials.gov/study/NCT06312189",
-      "start_date": "2024-04-24"
-    },
-    {
-      "nct_id": "NCT07253038",
-      "title": "Evaluation of Three Tests to Assess Social Cognition in Huntington Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "Region Skane",
-      "intervention": "",
-      "enrollment": 40,
-      "url": "https://clinicaltrials.gov/study/NCT07253038",
-      "start_date": "2025-12-01"
-    },
-    {
-      "nct_id": "NCT07536061",
-      "title": "A First-in-human Study of the Effects of SRP-1005 in Participants With Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE1",
-      "sponsor": "Sarepta Therapeutics, Inc.",
-      "intervention": "SRP-1005; Placebo",
-      "enrollment": 32,
-      "url": "https://clinicaltrials.gov/study/NCT07536061",
-      "start_date": "2026-05-12"
-    },
-    {
-      "nct_id": "NCT02252380",
-      "title": "ExAblate Transcranial MRgFUS for the Management of Treatment-Refractory Movement Disorders",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "NA",
-      "sponsor": "InSightec",
-      "intervention": "Transcranial ExAblate System",
-      "enrollment": 10,
-      "url": "https://clinicaltrials.gov/study/NCT02252380",
-      "start_date": "2015-05"
-    },
-    {
-      "nct_id": "NCT07246941",
-      "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RG6496 in Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE1",
-      "sponsor": "Hoffmann-La Roche",
-      "intervention": "RG6496; Placebo",
-      "enrollment": 3,
-      "url": "https://clinicaltrials.gov/study/NCT07246941",
-      "start_date": "2025-11-19"
-    },
-    {
-      "nct_id": "NCT04120493",
-      "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
-      "status": "ACTIVE_NOT_RECRUITING",
-      "phase": "PHASE1, PHASE2",
-      "sponsor": "UniQure Biopharma B.V.",
-      "intervention": "intra-striatal rAAV5-miHTT; Imitation (sham) surgery",
-      "enrollment": 43,
-      "url": "https://clinicaltrials.gov/study/NCT04120493",
-      "start_date": "2019-09-06"
-    },
-    {
-      "nct_id": "NCT07609108",
-      "title": "Pridopidine Phase 3 Study in Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "PHASE3",
-      "sponsor": "Prilenia",
-      "intervention": "Pridopidine; Placebo",
-      "enrollment": 400,
-      "url": "https://clinicaltrials.gov/study/NCT07609108",
-      "start_date": "2026-07-01"
-    },
-    {
-      "nct_id": "NCT07010705",
-      "title": "Digital Measures for Clinical Trial Endpoints in Huntington's Disease",
-      "status": "RECRUITING",
-      "phase": "N/A",
-      "sponsor": "University of Rochester",
-      "intervention": "ActiGraph LEAP; Axivity AX6",
-      "enrollment": 100,
-      "url": "https://clinicaltrials.gov/study/NCT07010705",
-      "start_date": "2025-06-20"
-    },
-    {
-      "nct_id": "NCT06876857",
-      "title": "University of Central Florida CereBank",
+      "nct_id": "NCT06082713",
+      "title": "Extracellular Vesicles for HD",
       "status": "RECRUITING",
       "phase": "N/A",
       "sponsor": "University of Central Florida",
       "intervention": "",
-      "enrollment": 50000,
-      "url": "https://clinicaltrials.gov/study/NCT06876857",
-      "start_date": "2025-02-25"
+      "enrollment": 100,
+      "url": "https://clinicaltrials.gov/study/NCT06082713",
+      "start_date": "2023-10-25"
     },
     {
-      "nct_id": "NCT06546488",
-      "title": "Cognitive Assessment Tools for Huntington's Disease.",
-      "status": "RECRUITING",
+      "nct_id": "NCT06209515",
+      "title": "Sociodemographic Factors and Criminal Behaviour Preceding Neurodegenerative Disease - Retrospective Register Study",
+      "status": "ACTIVE_NOT_RECRUITING",
       "phase": "N/A",
-      "sponsor": "Ohio State University",
-      "intervention": "Assessments",
-      "enrollment": 76,
-      "url": "https://clinicaltrials.gov/study/NCT06546488",
-      "start_date": "2025-06-20"
+      "sponsor": "Kuopio University Hospital",
+      "intervention": "",
+      "enrollment": 61292,
+      "url": "https://clinicaltrials.gov/study/NCT06209515",
+      "start_date": "2022-01-01"
     },
     {
       "nct_id": "NCT05509153",
@@ -650,88 +424,319 @@
       "start_date": "2024-06-01"
     },
     {
-      "nct_id": "NCT07537075",
-      "title": "An Extension of SKY-0515 in Participants With Huntington's Disease",
-      "status": "ENROLLING_BY_INVITATION",
-      "phase": "PHASE2, PHASE3",
-      "sponsor": "Skyhawk Therapeutics, Inc.",
-      "intervention": "SKY-0515",
-      "enrollment": 500,
-      "url": "https://clinicaltrials.gov/study/NCT07537075",
-      "start_date": "2026-04-10"
+      "nct_id": "NCT06828471",
+      "title": "Social Cognition Training in Individuals With Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "Rush University Medical Center",
+      "intervention": "Social Cognition Training",
+      "enrollment": 20,
+      "url": "https://clinicaltrials.gov/study/NCT06828471",
+      "start_date": "2025-11-15"
     },
     {
-      "nct_id": "NCT06147414",
-      "title": "Development of Non-Invasive Prenatal Diagnosis for Single Gene Disorders",
+      "nct_id": "NCT05360082",
+      "title": "Comparison Between [11C]UCB-J and [18F]SynVest-1 PET in HD.",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "Universitaire Ziekenhuizen KU Leuven",
+      "intervention": "[11C]UCB-J PET; [18F]SynVest-1 PET",
+      "enrollment": 35,
+      "url": "https://clinicaltrials.gov/study/NCT05360082",
+      "start_date": "2024-11-18"
+    },
+    {
+      "nct_id": "NCT07136844",
+      "title": "Gait Analysis Parameter and Upper Limb Evaluation in Adult Patients With Neurological or Metabolic Pathology",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "Centre Hospitalier Universitaire de Liege",
+      "intervention": "Syde; Dynamometric measurements of muscle strength; The 6-minute walk test (6MWT)",
+      "enrollment": 300,
+      "url": "https://clinicaltrials.gov/study/NCT07136844",
+      "start_date": "2024-03-29"
+    },
+    {
+      "nct_id": "NCT07246941",
+      "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RG6496 in Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE1",
+      "sponsor": "Hoffmann-La Roche",
+      "intervention": "RG6496; Placebo",
+      "enrollment": 3,
+      "url": "https://clinicaltrials.gov/study/NCT07246941",
+      "start_date": "2025-11-19"
+    },
+    {
+      "nct_id": "NCT05326451",
+      "title": "Home-based Transcranial Direct Current Stimulation Open Trial for Behavioral and Cognitive Symptoms in Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "NA",
+      "sponsor": "The University of Texas Health Science Center, Houston",
+      "intervention": "active tDCS",
+      "enrollment": 10,
+      "url": "https://clinicaltrials.gov/study/NCT05326451",
+      "start_date": "2023-06-21"
+    },
+    {
+      "nct_id": "NCT05707663",
+      "title": "Longitudinal Assessment of Brain Structure and Function in Juvenile-onset Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University of Iowa",
+      "intervention": "",
+      "enrollment": 37,
+      "url": "https://clinicaltrials.gov/study/NCT05707663",
+      "start_date": "2020-01-01"
+    },
+    {
+      "nct_id": "NCT02994719",
+      "title": "Gait Analysis in Neurological Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Beth Israel Deaconess Medical Center",
+      "intervention": "Anti-Parkinson medication; Deep Brain Stimulation",
+      "enrollment": 120,
+      "url": "https://clinicaltrials.gov/study/NCT02994719",
+      "start_date": "2016-03-01"
+    },
+    {
+      "nct_id": "NCT07010705",
+      "title": "Digital Measures for Clinical Trial Endpoints in Huntington's Disease",
       "status": "RECRUITING",
       "phase": "N/A",
+      "sponsor": "University of Rochester",
+      "intervention": "ActiGraph LEAP; Axivity AX6",
+      "enrollment": 100,
+      "url": "https://clinicaltrials.gov/study/NCT07010705",
+      "start_date": "2025-06-20"
+    },
+    {
+      "nct_id": "NCT05243017",
+      "title": "Safety and Efficacy of AMT-130 in European Adults With Early Manifest Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE1, PHASE2",
+      "sponsor": "UniQure Biopharma B.V.",
+      "intervention": "intra-striatal rAAV5-miHTT",
+      "enrollment": 14,
+      "url": "https://clinicaltrials.gov/study/NCT05243017",
+      "start_date": "2021-10-07"
+    },
+    {
+      "nct_id": "NCT06312189",
+      "title": "Long-term Study to Evaluate Safety and Tolerability of Valbenazine in Participants With Chorea Associated With Huntington Disease in Canada",
+      "status": "ENROLLING_BY_INVITATION",
+      "phase": "PHASE3",
+      "sponsor": "Neurocrine Biosciences",
+      "intervention": "Valbenazine",
+      "enrollment": 7,
+      "url": "https://clinicaltrials.gov/study/NCT06312189",
+      "start_date": "2024-04-24"
+    },
+    {
+      "nct_id": "NCT05822908",
+      "title": "A Safety and Pharmacokinetics Trial of VO659 in SCA1, SCA3 and HD",
+      "status": "RECRUITING",
+      "phase": "PHASE1, PHASE2",
+      "sponsor": "Vico Therapeutics B. V.",
+      "intervention": "VO659",
+      "enrollment": 68,
+      "url": "https://clinicaltrials.gov/study/NCT05822908",
+      "start_date": "2023-02-14"
+    },
+    {
+      "nct_id": "NCT06203106",
+      "title": "NYSCF Scientific Discovery Biobank",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "New York Stem Cell Foundation Research Institute",
+      "intervention": "Biological Sample Collection",
+      "enrollment": 10000,
+      "url": "https://clinicaltrials.gov/study/NCT06203106",
+      "start_date": "2022-11-10"
+    },
+    {
+      "nct_id": "NCT06585449",
+      "title": "A Study to Evaluate ALN-HTT02 in Adult Patients With Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "PHASE1",
+      "sponsor": "Alnylam Pharmaceuticals",
+      "intervention": "ALN-HTT02; Placebo",
+      "enrollment": 66,
+      "url": "https://clinicaltrials.gov/study/NCT06585449",
+      "start_date": "2024-10-14"
+    },
+    {
+      "nct_id": "NCT06853743",
+      "title": "The NAD-HD Study: A Study to Investigate Efficacy and Safety of Nicotinamide Riboside Compared With Placebo in Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "PHASE2",
+      "sponsor": "Oslo University Hospital",
+      "intervention": "Nicotinamide Riboside (NR); Placebo",
+      "enrollment": 120,
+      "url": "https://clinicaltrials.gov/study/NCT06853743",
+      "start_date": "2025-03-18"
+    },
+    {
+      "nct_id": "NCT05808153",
+      "title": "Innovative Imaging and Cognitive BIOmarkers to Predict Huntington's Disease Progression",
+      "status": "RECRUITING",
+      "phase": "NA",
       "sponsor": "Assistance Publique - H\u00f4pitaux de Paris",
-      "intervention": "Blood sample",
-      "enrollment": 550,
-      "url": "https://clinicaltrials.gov/study/NCT06147414",
-      "start_date": "2024-10-23"
+      "intervention": "radiotracer injection",
+      "enrollment": 80,
+      "url": "https://clinicaltrials.gov/study/NCT05808153",
+      "start_date": "2024-03-21"
+    },
+    {
+      "nct_id": "NCT07378644",
+      "title": "Study to Evaluate the Pharmacodynamics, Safety and Efficacy of SKY-0515 in Participants With Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "PHASE2, PHASE3",
+      "sponsor": "Skyhawk Therapeutics, Inc.",
+      "intervention": "SKY-0515; SKY-0515 Placebo",
+      "enrollment": 400,
+      "url": "https://clinicaltrials.gov/study/NCT07378644",
+      "start_date": "2026-01-06"
+    },
+    {
+      "nct_id": "NCT06876857",
+      "title": "University of Central Florida CereBank",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "University of Central Florida",
+      "intervention": "",
+      "enrollment": 50000,
+      "url": "https://clinicaltrials.gov/study/NCT06876857",
+      "start_date": "2025-02-25"
+    },
+    {
+      "nct_id": "NCT05686551",
+      "title": "GENERATION HD2. A Study to Evaluate the Safety, Biomarkers, and Efficacy of Tominersen Compared With Placebo in Participants With Prodromal and Early Manifest Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE2",
+      "sponsor": "Hoffmann-La Roche",
+      "intervention": "Tominersen; Placebo",
+      "enrollment": 301,
+      "url": "https://clinicaltrials.gov/study/NCT05686551",
+      "start_date": "2023-02-03"
+    },
+    {
+      "nct_id": "NCT07503743",
+      "title": "Biology-Driven Cognitive Profiling in Huntington's Disease",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Fundaci\u00f3 Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau",
+      "intervention": "",
+      "enrollment": 90,
+      "url": "https://clinicaltrials.gov/study/NCT07503743",
+      "start_date": "2021-09-01"
+    },
+    {
+      "nct_id": "NCT06254482",
+      "title": "An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington's Disease (HD)",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE2",
+      "sponsor": "Novartis Pharmaceuticals",
+      "intervention": "Votoplam",
+      "enrollment": 144,
+      "url": "https://clinicaltrials.gov/study/NCT06254482",
+      "start_date": "2023-08-25"
+    },
+    {
+      "nct_id": "NCT00874783",
+      "title": "Development of IPS from Donated Somatic Cells of Patients with Neurological Diseases",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "Hadassah Medical Organization",
+      "intervention": "",
+      "enrollment": 120,
+      "url": "https://clinicaltrials.gov/study/NCT00874783",
+      "start_date": "2009-04"
+    },
+    {
+      "nct_id": "NCT07326709",
+      "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
+      "status": "RECRUITING",
+      "phase": "PHASE3",
+      "sponsor": "Novartis Pharmaceuticals",
+      "intervention": "Votoplam (blinded); Placebo",
+      "enrollment": 770,
+      "url": "https://clinicaltrials.gov/study/NCT07326709",
+      "start_date": "2026-03-24"
+    },
+    {
+      "nct_id": "NCT03434548",
+      "title": "IMarkHD: in Vivo Longitudinal Imaging of HD Pathology",
+      "status": "RECRUITING",
+      "phase": "N/A",
+      "sponsor": "King's College London",
+      "intervention": "PET imaging; Multi-modal MRI imaging",
+      "enrollment": 113,
+      "url": "https://clinicaltrials.gov/study/NCT03434548",
+      "start_date": "2021-07-20"
     }
   ],
   "hdbuzz": [
     {
-      "title": "Studying Stutters: What 900,000 genomes teach us about growing DNA repeats",
-      "link": "https://en.hdbuzz.net/studying-stutters-what-900000-genomes-teach-us-about-growing-dna-repeats/",
-      "pub_date": "Thu, 24 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f7 min read &#124; The CAG repeat that causes HD has a tendency to grow with age. New research on over 900,000 people uncovers parallel patterns and finds CAG growth can happen in many other parts of the genome.\n"
+      "title": "September 2026: This month in Huntington\u2019s disease research",
+      "link": "https://en.hdbuzz.net/september-2026-this-month-in-huntingtons-disease-research/",
+      "pub_date": "Mon, 28 Sep 2026 13:00:00 +0000",
+      "description": "September brought progress across the HD research landscape. From brain waves and visual thinking to DNA repeats, nutrition, inclusive care, new technologies, and encouraging SKY-0515 data, we round up a busy month in Huntington\u2019s disease research.\u00a0"
     },
     {
-      "title": "Highlighting Mental Health Disparities in Indigenous Communities Affected by Huntington\u2019s Disease",
-      "link": "https://en.hdbuzz.net/highlighting-mental-health-disparities-in-indigenous-communities-affected-by-huntingtons-disease/",
-      "pub_date": "Mon, 21 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f12 min read &#124; Unique research highlights an overlooked mental health disparity among Indigenous North American people with HD - and the need for care grounded in trust, community partnership, and cultural understanding.\n"
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "Encouraging news from Skyhawk, as SKY-0515 Phase 1/2 data continues to hold promise",
-      "link": "https://en.hdbuzz.net/encouraging-news-from-skyhawk-as-sky-0515-phase-1-2-data-continues-to-hold-promise/",
-      "pub_date": "Wed, 16 Sep 2026 13:00:00 +0000",
-      "description": "Skyhawk shared data at the 15 month mark for SKY-0515 treatment in people with HD in their Phase 1/2 trial. The drug is working as designed and there are some encouraging signs that it could be helpful for some symptoms of HD.\u00a0"
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka-2/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "Food for Thought: The Importance of Nutrition in Huntington\u2019s Disease",
-      "link": "https://en.hdbuzz.net/food-for-thought-the-importance-of-nutrition-in-huntingtons-disease/",
-      "pub_date": "Mon, 14 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f8 min read &#124; What if nutrition is one of the warning lights we should be checking earlier in Huntington\u2019s disease? New research suggests simple nutrition measures may help identify when people with HD need extra support. "
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka-3/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "Could Brain Waves Help Track Huntington\u2019s Disease?",
-      "link": "https://en.hdbuzz.net/could-brain-waves-help-track-huntingtons-disease/",
-      "pub_date": "Thu, 10 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f7 min read &#124; A review of 23 studies found that EEG changes were linked to disease progression and clinical measures in HD. While more research is needed, EEG holds potential to become a simple, non-invasive biomarker for monitoring HD over time. \n"
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka-4/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "Hot techniques in HD research",
-      "link": "https://en.hdbuzz.net/hot-techniques-in-hd-research/",
-      "pub_date": "Mon, 07 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f11 min read &#124; Five HD scientists discuss the cutting-edge techniques driving their work. These technical innovations will provide biological insights and move us closer to treatments. "
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka-5/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "Keeping an Eye on HD: Can Visual Thinking Skills Help Track Disease Progression?",
-      "link": "https://en.hdbuzz.net/keeping-an-eye-on-hd-can-visual-thinking-skills-help-track-disease-progression/",
-      "pub_date": "Thu, 03 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f8 min read &#124; What if Huntington\u2019s disease changes how we \u201csee\u201d the world before we even notice symptoms?  New research suggests visual thinking skills may help track HD progression over time."
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka-6/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "August 2026: This month in Huntington\u2019s disease research",
-      "link": "https://en.hdbuzz.net/august-2026-this-month-in-huntingtons-disease-research/",
-      "pub_date": "Mon, 31 Aug 2026 13:00:00 +0000",
-      "description": "August was another busy month for HD research! Learnings from past trials, new approaches to huntingtin lowering, the start of INSIGHTT and PRECISE-HD, three packed days at HD2026, and the HDBuzz Prize: we\u2019ve got you covered.\u00a0"
+      "title": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430",
+      "link": "https://en.hdbuzz.net/nagrady-i-dostizheniia-1win-ofitsialnogo-saita-chem-gorditsia-ploshchadka-7/",
+      "pub_date": "Sun, 27 Sep 2026 15:00:14 +0000",
+      "description": "\u041d\u0430\u0433\u0440\u0430\u0434\u044b \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u044f 1win \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0430\u0439\u0442\u0430: \u0427\u0435\u043c \u0433\u043e\u0440\u0434\u0438\u0442\u0441\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 1win \u2014 \u044d\u0442\u043e \u043d\u0435 \u043f\u0440\u043e\u0441\u0442\u043e \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0434\u043b\u044f \u0441\u0442\u0430\u0432\u043e\u043a, \u0430 \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u043b\u0438\u0434\u0435\u0440 \u0432 \u0441\u0432\u043e\u0435\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u0438, \u0447\u0442\u043e \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u043c\u043d\u043e\u0436\u0435\u0441\u0442\u0432\u043e\u043c \u043d\u0430\u0433\u0440\u0430\u0434 \u0438 \u0434\u043e\u0441\u0442\u0438\u0436\u0435\u043d\u0438\u0439. \u0421 \u043c\u043e\u043c\u0435\u043d\u0442\u0430 \u0441\u0432\u043e\u0435\u0433\u043e \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f, 1win \u0434\u043e\u0431\u0438\u043b\u0430\u0441\u044c \u0432\u043d\u0443\u0448\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u0430\u043c \u043a\u0430\u0447\u0435\u0441\u0442\u0432"
     },
     {
-      "title": "First participant dosed in the PRECISE-HD trial of pridopidine",
-      "link": "https://en.hdbuzz.net/first-participant-dosed-in-the-precise-hd-trial-of-pridopidine/",
-      "pub_date": "Thu, 27 Aug 2026 13:00:00 +0000",
-      "description": " The first participant has now been dosed in the Phase 3 PRECISE-HD trial of pridopidine for HD. The study will test whether the drug can slow disease progression in people most likely to benefit"
+      "title": "\u041f\u0438\u043d\u043a\u043e \u043a\u0430\u0437\u0438\u043d\u043e \u043e\u0442\u0437\u044b\u0432\u044b: \u043b\u0438\u0447\u043d\u044b\u0435 \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u0443\u0441\u043f\u0435\u0445\u0430",
+      "link": "https://en.hdbuzz.net/pinko-kazino-otzyvy-lichnye-istorii-uspekha/",
+      "pub_date": "Sun, 27 Sep 2026 10:26:05 +0000",
+      "description": "\u041f\u0438\u043d\u043a\u043e \u043a\u0430\u0437\u0438\u043d\u043e \u043e\u0442\u0437\u044b\u0432\u044b: \u043b\u0438\u0447\u043d\u044b\u0435 \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u0443\u0441\u043f\u0435\u0445\u0430 \u041c\u043d\u043e\u0433\u0438\u0435 \u0430\u0437\u0430\u0440\u0442\u043d\u044b\u0435 \u0438\u0433\u0440\u043e\u043a\u0438 \u0434\u0435\u043b\u044f\u0442\u0441\u044f \u0441\u0432\u043e\u0438\u043c\u0438 \u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0438\u0441\u0442\u043e\u0440\u0438\u044f\u043c\u0438 \u0443\u0441\u043f\u0435\u0445\u0430 \u0432 \u043a\u0430\u0437\u0438\u043d\u043e, \u0432\u043a\u043b\u044e\u0447\u0430\u044f \u041f\u0438\u043d\u043a\u043e. \u042d\u0442\u043e \u043a\u0430\u0437\u0438\u043d\u043e \u043f\u0440\u0438\u0432\u043b\u0435\u043a\u0430\u0435\u0442 \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u0435 \u043a\u0430\u043a \u043d\u0430\u0447\u0438\u043d\u0430\u044e\u0449\u0438\u0445, \u0442\u0430\u043a \u0438 \u043e\u043f\u044b\u0442\u043d\u044b\u0445 \u0438\u0433\u0440\u043e\u043a\u043e\u0432 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u044f \u0441\u0432\u043e\u0438\u043c \u043f\u0440\u0438\u0432\u043b\u0435\u043a\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u043c \u0431\u043e\u043d\u0443\u0441\u0430\u043c \u0438 \u0449\u0435\u0434\u0440\u043e\u0439 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0435 \u043b\u043e\u044f\u043b\u044c\u043d\u043e\u0441\u0442\u0438. \u0412 \u0434\u0430\u043d\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0435 \u043c\u044b \u0440\u0430\u0441\u0441\u043c\u043e\u0442\u0440\u0438\u043c"
     },
     {
-      "title": "Taking A Short Cut: New Routes to Huntingtin-Lowering Therapies",
-      "link": "https://en.hdbuzz.net/taking-a-short-cut-new-routes-to-huntingtin-lowering-therapies/",
-      "pub_date": "Mon, 24 Aug 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f5 min read &#124; New research points to HTT1a, a toxic shortened form of huntingtin, as a key driver of disease and a promising therapeutic target in HD."
+      "title": "1 Win: \u0424\u043e\u0440\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0443\u0432\u0435\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u0443 \u044e\u043d\u044b\u0445 \u0441\u043f\u043e\u0440\u0442\u0441\u043c\u0435\u043d\u043e\u0432",
+      "link": "https://en.hdbuzz.net/1-win-formirovanie-uverennosti-u-iunykh-sportsmenov/",
+      "pub_date": "Sun, 27 Sep 2026 07:57:01 +0000",
+      "description": "1 Win: \u0424\u043e\u0440\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0443\u0432\u0435\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u0443 \u044e\u043d\u044b\u0445 \u0441\u043f\u043e\u0440\u0442\u0441\u043c\u0435\u043d\u043e\u0432 \u0423\u0432\u0435\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u2014 \u043a\u043b\u044e\u0447\u0435\u0432\u043e\u0439 \u044d\u043b\u0435\u043c\u0435\u043d\u0442 \u0443\u0441\u043f\u0435\u0445\u0430 \u0432 \u0441\u043f\u043e\u0440\u0442\u0435, \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e \u0434\u043b\u044f \u043c\u043e\u043b\u043e\u0434\u044b\u0445 \u0441\u043f\u043e\u0440\u0442\u0441\u043c\u0435\u043d\u043e\u0432. \u0412 \u044d\u0442\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0435 \u043c\u044b \u0440\u0430\u0441\u0441\u043c\u043e\u0442\u0440\u0438\u043c, \u043a\u0430\u043a \u0432\u0430\u0436\u043d\u0430 \u0443\u0432\u0435\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u0434\u043b\u044f \u044e\u043d\u044b\u0445 \u0430\u0442\u043b\u0435\u0442\u043e\u0432 \u0438 \u043a\u0430\u043a\u0438\u0435 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438 \u043c\u043e\u0436\u043d\u043e \u043f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0434\u043b\u044f \u0435\u0435 \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u044f. \u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0434\u043e\u0432\u0435\u0440\u0438\u044f \u043a \u0441\u0432\u043e\u0438\u043c \u0441\u0438\u043b\u0430\u043c \u0438 \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0441\u0442\u044f\u043c \u043f\u043e\u043c"
     }
   ],
   "targets": [],
@@ -740,28 +745,28 @@
     "trials_count": 30,
     "hdbuzz_count": 10,
     "targets_count": 0,
-    "total_enrollment": 58978,
-    "recruiting_count": 20
+    "total_enrollment": 127039,
+    "recruiting_count": 19
   },
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-09-27T13:37:28.617952",
-      "last_updated": "2026-09-27T13:37:28.617952"
+      "last_attempt": "2026-09-28T16:29:08.020326",
+      "last_updated": "2026-09-28T16:29:08.020326"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-09-27T13:37:28.617952",
-      "last_updated": "2026-09-27T13:37:28.617952"
+      "last_attempt": "2026-09-28T16:29:08.020326",
+      "last_updated": "2026-09-28T16:29:08.020326"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-09-27T13:37:28.617952",
-      "last_updated": "2026-09-27T13:37:28.617952"
+      "last_attempt": "2026-09-28T16:29:08.020326",
+      "last_updated": "2026-09-28T16:29:08.020326"
     },
     "targets": {
       "status": "error",
-      "last_attempt": "2026-09-27T13:37:28.617952",
+      "last_attempt": "2026-09-28T16:29:08.020326",
       "last_updated": "2026-09-12T12:03:03.432287"
     }
   }
