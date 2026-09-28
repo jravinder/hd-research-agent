@@ -50,6 +50,21 @@ def test_search_terms_slash_inside_parens_not_split_as_groups():
     check("keeps other in-paren synonym", "IONIS-HTTRx" in terms)
 
 
+def test_search_terms_drops_bare_citation_year():
+    # h162's real label ends "... first in-vivo HD application PMID 42527584,
+    # 2026)" — the trailing citation year is not a drug name and would only
+    # ever match other reports' citation years, manufacturing false
+    # convergence (Run #287's honest note, item 3, ported to this file too
+    # since it shares the identical `len(t) < 3` gap with no year guard).
+    label = ("ABE8e / ABE8.20 (adenine base editors, David Liu lab/Broad Institute; "
+             "delivered via AAV9-PHP.eB or LNP-mRNA; base editing without double-strand "
+             "DNA breaks; IND-stage tools adapted from prime editing platform; "
+             "first in-vivo HD application PMID 42527584, 2026)")
+    terms = ca._search_terms(label)
+    check("drops bare citation year", "2026" not in terms)
+    check("keeps real candidate names", {"ABE8e", "ABE8.20"}.issubset(set(terms)))
+
+
 def test_analyze_writes_ranked_output():
     ca.analyze()
     out = json.load(open(ROOT / "data" / "convergence.json"))
@@ -75,6 +90,7 @@ if __name__ == "__main__":
     test_search_terms_extraction()
     test_search_terms_chained_candidate_groups()
     test_search_terms_slash_inside_parens_not_split_as_groups()
+    test_search_terms_drops_bare_citation_year()
     test_analyze_writes_ranked_output()
     test_sorted_descending()
     test_trial_bonus_monotonic()

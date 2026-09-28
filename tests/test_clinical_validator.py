@@ -58,6 +58,19 @@ def test_search_terms_drops_short_fragments():
     check("keeps real candidate names", {"SAG 1.3", "Purmorphamine", "GSA-10"}.issubset(set(terms)))
 
 
+def test_search_terms_drops_bare_citation_year():
+    # h162's real label: "... first in-vivo HD application PMID 42527584, 2026"
+    # — the trailing citation year is not a drug name and would only ever
+    # waste a ClinicalTrials.gov query slot (Run #287's honest note, item 3).
+    label = ("ABE8e / ABE8.20 (adenine base editors, David Liu lab/Broad Institute; "
+             "delivered via AAV9-PHP.eB or LNP-mRNA; base editing without double-strand "
+             "DNA breaks; IND-stage tools adapted from prime editing platform; "
+             "first in-vivo HD application PMID 42527584, 2026)")
+    terms = cv.search_terms_for(label)
+    check("drops bare citation year", "2026" not in terms)
+    check("keeps real candidate names", {"ABE8e", "ABE8.20"}.issubset(set(terms)))
+
+
 def test_search_terms_capped_and_deduped():
     terms = cv.search_terms_for("Metformin")
     check("no duplicate terms", len(terms) == len(set(terms)))
@@ -79,6 +92,7 @@ if __name__ == "__main__":
     test_search_terms_chained_candidate_groups()
     test_search_terms_slash_inside_parens_not_split_as_groups()
     test_search_terms_drops_short_fragments()
+    test_search_terms_drops_bare_citation_year()
     test_search_terms_capped_and_deduped()
     test_live_ctgov_smoke()
     print("\nAll clinical_validator tests passed.")

@@ -104,7 +104,9 @@ def search_terms_for(drug_label: str) -> list[str]:
     generic = {"modulators", "inhibitors", "activators", "agents", "probiotics"}
     cleaned = []
     for t in terms:
-        if t.lower() in generic or len(t) < 3:
+        # A bare citation year (e.g. "... PMID 42527584, 2026") isn't a drug
+        # name — h162's label is the confirmed live case (Run #287's note).
+        if t.lower() in generic or len(t) < 3 or re.fullmatch(r"(19|20)\d{2}", t):
             continue
         if t not in cleaned:
             cleaned.append(t)

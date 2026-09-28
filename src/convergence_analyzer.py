@@ -103,7 +103,9 @@ def _search_terms(drug_label: str) -> list[str]:
                "regulators", "openers"}
     out = []
     for t in terms:
-        if t.lower() in generic or len(t) < 3:
+        # A bare citation year (e.g. h162's "... PMID 42527584, 2026") isn't
+        # a drug name and would only ever match other papers' citation years.
+        if t.lower() in generic or len(t) < 3 or re.fullmatch(r"(19|20)\d{2}", t):
             continue
         if t not in out:
             out.append(t)
