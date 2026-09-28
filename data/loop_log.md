@@ -10769,3 +10769,44 @@ Run #284 fixed `convergence_analyzer.py`'s false-positive matching (generic term
 - Test suite: 223 passed, 0 failed (unchanged)
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #286 — 2026-09-28
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR (19 other unrelated open PRs exist, out of scope per past runs' notes). Checked out its head; `git merge-base --is-ancestor origin/main HEAD` was true, so no merge/rebase was needed this run — the branch already carried Run #285's merge of `origin/main`.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` read 2026-09-12 (stale by its own timestamp), but `source_status.*` on the branch already reflects CI's genuine 2026-09-27 refresh (via PR #316, merged into `origin/main` and brought in by Run #285's merge). Did not run `data_fetcher.py` locally — every prior run back through #104 has confirmed the sandbox's outbound HTTPS is blocked to PubMed/ClinicalTrials.gov/HDBuzz/Open Targets, and running it here would only flip CI's genuine `ok` statuses to a network-less `error` (the exact mistake Run #282/#283/#284 already identified and avoided).
+
+### Signal found (option d — finishing the bug Run #285 explicitly flagged and left open)
+Run #285 fixed `_search_terms()`'s slash-inside-parens under-counting bug but its own honest note flagged a second, larger gap in the same function: for a label chaining multiple distinct candidates as `"Name1 (details1) / Name2 (details2) / Name3 (details3) — trailing rationale"` (e.g. h150: `"ML-SA1 (...) / MK6-83 (...) / SF22 (...) — TRPML1/MCOLN1 ..."`), only the very first group's name (`ML-SA1`) was ever extracted as a term — `MK6-83` and `SF22` themselves were silently dropped, with only fragments from *inside* their own parens kept. Confirmed this is real and current: `_search_terms()` on h150's actual tracker label returned `['ML-SA1', 'TRPML1', '2 selective agonist', '2nd-gen TRPML1 agonist']` — no `MK6-83`, no `SF22`. The same pattern affects h155 (`LMK-235`, `Tasquinimod` missing), h176 (`Rilmenidine`, `Agmatine` missing), and roughly 20 other hypotheses across the tracker that use this chained-candidate label format.
+
+### What was done
+- `src/convergence_analyzer.py`: added `_split_top_level_groups()`, which walks a label tracking paren depth so `/` and a trailing rationale em-dash (`—`) only act as separators at depth 0 — a `/` inside one candidate's own parens (IC50 units, a synonym list) is left alone, matching Run #285's fix. `_search_terms()` now extracts each top-level group's own name as a term.
+- First pass split every top-level group indiscriminately and this backfired: it also treated bare descriptive continuations with no real name of their own (h014's `"RNA therapy"`, h095's `"STAT3 inhibitors"`, both the text after a `/` with no name before their own parens or none at all) as search terms, and diffing the full corpus against the actual git-committed baseline (not a same-run before/after, which would have hidden this since pytest's own `test_analyze_writes_ranked_output` had already regenerated the file with the in-progress fix) showed those two hypotheses gaining matches purely from generic phrases appearing in unrelated reports (e.g. h014 jumped 0→3 via `"RNA therapy"` matching reports #48/#114/#121, none of which mention `HTT1a`, h014's actual candidate).
+- Fixed by requiring a group *after the first* to be a single token to count as a term — real compound codes in this tracker are always one token (`MK6-83`, `GNE-3511`, `Tasquinimod`, `Nec-1s`), while a bare generic continuation reads as multiple words. Re-diffing against the git baseline after this restriction: h014 and h095's false-positive gains disappeared, while 10 hypotheses kept correctly-attributed gains (h021 NMN, h099 Arp2, h107, h120, h127, h135, h137, h138 MitoQ comparators, h141, h148) — none of the 179 hypotheses lost a match relative to the baseline.
+- Manually verified 8 of the newly-added report/term pairs by grepping the actual report text (not just trusting the term-matching logic): confirmed `Arp2` genuinely appears in reports #43/#137 (both actin-axis hypotheses), `SkQ1`/`SS-31`/`Elamipretide` genuinely appear in the mitochondrial-membrane reports #16/#47 that now correctly count toward h138 (MitoQ), and `Resveratrol` genuinely appears in report #10 for h137.
+- Added two regression tests to `tests/test_convergence.py`: one locking in that all three names in a chained `"Name (...) / Name (...) / Name (...)"` label are recovered while trailing rationale text is not treated as a name, and one confirming a `/` inside a single candidate's own parens still doesn't get split into a false extra group.
+- Regenerated `data/convergence.json`, then `data/evidence_brief.json`/`.md` via `src/evidence_synthesizer.py` (Tier A unchanged: Metformin, Nicotinamide Riboside/NMN — both still genuinely convergent on their own merits, though NMN's own experiment count corrected 6→10), then `index.html` via `python3 src/build_site.py --no-deploy`. Confirmed in the diff: the homepage Evidence Brief's Nicotinamide Riboside/NMN row now shows "10" experiments instead of "6".
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- `python3 -m pytest tests/ -q` — 225 passed (up from 223; the two new tests), 220 subtests passed, 0 failed.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posting a summary comment on issue #29.
+
+### Honest note for a future run
+`_search_terms()`'s single-token restriction on later groups is a deliberate, conservative trade-off: it will miss a legitimate two-word compound name in a later chained group (e.g. h135's `"Compound 11"`) to avoid the much larger risk of manufacturing false convergence from generic multi-word continuations. This was not verified against every one of the ~100+ labels containing `/` inside parens — only the 10 hypotheses whose `experiment_count` actually changed were individually checked against real report text. A future run could survey the full tracker for any other two-word-or-longer real compound names being missed by the single-token rule and decide whether a narrower allowlist (e.g. permitting a trailing standalone number, "Compound 11"-style) is worth the added complexity. The `origin/main` architecture-drift item and squash-merge-vs-continue question for this 2-month-old, 280+-commit rolling PR #192, both first raised in Run #251, remain open for a maintainer. Many unrelated open PRs (#315/#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data quality fixed: cross-experiment convergence axis no longer drops the 2nd/3rd+ candidate name in a chained "Name (details) / Name (details)" label; 10/179 hypotheses' experiment counts corrected upward (verified against real report text, not just the term-matching logic), feeding the live homepage Evidence Brief
+- Test suite: 225 passed (2 new regression tests added), 0 failed
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
