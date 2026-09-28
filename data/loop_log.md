@@ -2671,3 +2671,14 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-09-28 — Scheduled run (no new improvement)
+
+**Status:** Skipped implementation; PR hygiene blocker.
+
+- Open rolling PR #192 (auto/improve-20260716-wve003-allele-selective) is 283 commits ahead of main; rebase onto origin/main conflicts in src/build_site.py at commit 4 of 272. Replaying that history unattended risks losing work, so no changes were pushed to it.
+- Roughly 18 other PRs are open (guardrail fixes, Experiments #12-#15, h084-h088 consolidation). Recommend triaging/merging these before another rolling improvement is added.
+- data/data.json last_updated 2026-09-12; main received a 2026-09-28 auto data refresh.
+- No new drug candidate added, to avoid a second conflicting PR.
