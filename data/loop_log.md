@@ -10857,3 +10857,45 @@ The `origin/main` architecture-drift item and squash-merge-vs-continue question 
 - Test suite: 231 passed (6 new regression tests added, first-ever coverage for clinical_validator.py), 0 failed
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #288 — 2026-09-28
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR (20 other unrelated open PRs exist — mostly `claude/vibrant-rubin-*` branches from separate sessions — out of scope per past runs' notes). Checked out its head; a `git rebase origin/main` was attempted first and hit an immediate conflict in `src/build_site.py` at commit 4/270 (replaying a 2-month-old historical commit's `build_experiments_html` insertion against main's since-refactored `_experiment_publication_date` helper) — with 270 commits queued to replay, resolving conflicts one at a time was impractical and risky. Aborted the rebase and ran `git merge origin/main` instead, which reported "Already up to date": the branch already carries every commit on `origin/main` (confirmed separately via `git merge-base --is-ancestor origin/main HEAD`), so no actual sync work was needed — the rebase conflict was a linearization artifact, not a real content gap.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` read 2026-09-12 (stale by its own timestamp). Ran `data_fetcher.py` to confirm: all four sources (PubMed, ClinicalTrials.gov, HDBuzz, Open Targets) hit a 403 at the egress proxy, consistent with every prior run back through #104 — outbound HTTPS to these APIs is blocked from this sandbox. The script correctly fell back to cached data with `last_updated` unchanged; discarded the resulting `source_status.*` timestamp-only diff (attempt time updated, content did not) rather than commit noise.
+
+### Signal found (option d — finishing the bug Run #287 explicitly flagged and left open)
+Run #287's own honest note (item 3) flagged that `clinical_validator.py`'s `search_terms_for()` still returns a bare citation year as a search term for h162: its label ends `"... first in-vivo HD application PMID 42527584, 2026)"`, and the trailing `"2026"` passes both the length filter (4 chars) and the generic-word filter, so it gets returned as one of the 4 search terms sent to ClinicalTrials.gov — wasting a query slot on a non-drug token. Confirmed live: `search_terms_for()` on h162's real label returned `['ABE8e', 'ABE8.20', 'adenine base editors', '2026']` before this run's fix. Grepping `convergence_analyzer.py`'s `_search_terms()` (the sibling function Run #285/#286/#287 already keep in sync with this one) confirmed the identical gap — same `len(t) < 3` filter, no year guard — so a report happening to contain the literal string "2026" could in principle manufacture false convergence for h162.
+
+### What was done
+- `src/clinical_validator.py` and `src/convergence_analyzer.py`: added a `re.fullmatch(r"(19|20)\d{2}", t)` guard alongside each file's existing generic-word/length filter in the term-cleanup step, dropping any bare 4-digit-year-shaped token.
+- Verified against all 179 tracked hypotheses: h162 now returns `['ABE8e', 'ABE8.20', 'adenine base editors']` (no bare year) from both functions; a full sweep for any other 4-digit numeric term surviving the fix found zero in `clinical_validator.py` and exactly one pre-existing, unrelated case in `convergence_analyzer.py` — h043's `"2503"` from `Pepinemab (VX15/2503)`'s tight compound code, already flagged as a separate, out-of-scope bug by Run #287's own honest note (item 1) and correctly untouched by this fix since `2503` isn't year-shaped.
+- Regenerated `data/convergence.json` and confirmed h162's `experiment_count` (4) and `convergence_score` (65.7) are unchanged from before the fix — the spurious `"2026"` term was never actually matching any real report text, so this is a pure precision fix with zero regression risk to already-correct data.
+- Added one regression test to each of `tests/test_clinical_validator.py` and `tests/test_convergence.py`, using h162's real label, confirming the bare year is dropped while the real candidate names (`ABE8e`, `ABE8.20`) are kept.
+- `python3 -m pytest tests/ -q` — 233 passed (2 new), 220 subtests passed, 0 failed (up from 231 baseline).
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 src/build_site.py --no-deploy` and diffed the result: only "today at HH:MM UTC" / activity-feed ordering timestamps changed, no real content — this fix changes what `clinical_validator.py` will search the next time it runs live in CI, not any already-committed data. Discarded the timestamp-only diff, consistent with prior runs' precedent.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posting a summary comment on issue #29.
+
+### Honest note for a future run
+- The rebase-vs-merge conflict encountered this run (see PR hygiene above) is itself worth a maintainer's attention: `git rebase origin/main` on this 280+-commit rolling branch now hits a real structural conflict on old history even though the branch's actual tip content is fully current with `origin/main`. Future runs should prefer `git merge origin/main` (or first check `git merge-base --is-ancestor origin/main HEAD`) over a blind rebase to avoid this trap.
+- h043's `"VX15/2503"` tight-compound-code bug in `convergence_analyzer.py` (splits into `VX15` + a bare non-year `2503`) remains open, as previously noted by Run #287.
+- The `origin/main` architecture-drift item and squash-merge-vs-continue question for this 2-month-old, 280+-commit rolling PR #192, both first raised in Run #251, remain open for a maintainer. Many unrelated open PRs (#315/#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data quality fixed: search-term extraction in both `clinical_validator.py` and `convergence_analyzer.py` no longer leaks a bare citation year (h162's "2026") as a search/match term
+- Test suite: 233 passed (2 new regression tests added), 0 failed
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
