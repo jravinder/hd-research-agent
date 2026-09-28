@@ -10810,3 +10810,50 @@ Run #285 fixed `_search_terms()`'s slash-inside-parens under-counting bug but it
 - Test suite: 225 passed (2 new regression tests added), 0 failed
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+
+---
+
+## Run #287 — 2026-09-28
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**PR:** #192
+
+### PR hygiene
+`list_pull_requests` (open) confirmed PR #192 as the only open `auto/improve-*` PR (19 other unrelated open PRs exist, out of scope per past runs' notes). Checked out its head; it already carried `origin/main`'s tip (`git merge origin/main` reported "Already up to date"), so no merge/rebase was needed to sync.
+
+### Sync to a clean base
+`data/data.json`'s `last_updated` read 2026-09-12 (stale by its own timestamp), but `source_status.*` on the branch already reflects CI's genuine 2026-09-27 refresh. Did not run `data_fetcher.py` locally — outbound HTTPS to PubMed/ClinicalTrials.gov/HDBuzz/Open Targets is confirmed blocked from this sandbox (re-verified this run: a direct `curl` to `clinicaltrials.gov` and `eutils.ncbi.nlm.nih.gov` both got a 403 at the egress proxy), consistent with every prior run back through #104.
+
+### Signal found (option c/d — a real credibility bug in the already-scheduled clinical_validator.py)
+Run #285/#286 found and fixed a bug in `convergence_analyzer.py`'s `_search_terms()`: it only ever extracted the text before the *first* "/" or "(" in a hypothesis's drug label, silently dropping the 2nd/3rd+ candidate name in a chained label like h150's "ML-SA1 (...) / MK6-83 (...) / SF22 (...)". Grepping for the same `re.split(r"[/(]", label)[0]` pattern across `src/` turned up the identical bug, unfixed, in `src/clinical_validator.py`'s `search_terms_for()` — the function that builds the actual ClinicalTrials.gov search terms for the credibility layer PR #192 itself wired into `daily-update.yml` back in Run #283. Confirmed real and current: `search_terms_for()` on h150's live tracker label returned only `['ML-SA1', 'TRPML1/2 selective agonist', '2nd-gen TRPML1 agonist']` — no `MK6-83`, no `SF22` — meaning a genuine ClinicalTrials.gov trial for either of those two specific compounds would never be found, and the hypothesis would be silently mislabeled `no_trials_found`. This is a higher-stakes instance of the same bug class than convergence_analyzer's: it drives a live external API query, not just a local text match.
+
+### What was done
+- `src/clinical_validator.py`: added `_split_top_level_groups()` (ported from `convergence_analyzer.py`, same paren-depth-aware logic) and rewrote `search_terms_for()`'s primary-term extraction to pull each top-level group's own name, restricted to a single token for groups after the first (matching convergence_analyzer's conservative rule that avoids turning a bare continuation phrase like "RNA therapy" into a wasted query).
+- Found and fixed two edge cases while diffing all 179 hypotheses' terms against the pre-fix baseline:
+  - h157's "20(S)-hydroxycholesterol" has its *own* stereochemistry paren, not a "details" wrapper — the naive split left a bare "20" as a group-primary term. Added a `len(t) < 3` guard to the final cleanup step (clinical_validator lacked the guard convergence_analyzer already had).
+  - h043's "Pepinemab (VX15/2503)" has one compound code containing a tight, unspaced "/" — splitting the parenthetical-fragment extractor on every "/" (to catch real spaced synonym pairs like "RG6042 / IONIS-HTTRx", which the old code missed entirely since it never split on "/" at all) also broke "VX15/2503" into "VX15" + a bare "2503". Fixed by splitting only on a *spaced* "/" (`\s+/\s+`), which recovers the real synonym-pair case without breaking the tight-code case. (Confirmed `convergence_analyzer.py` has this same tight-code side effect on VX15/2503 — pre-existing there, `len(t) < 3` doesn't catch a 4-character number — but left that file alone this run to keep the change scoped to the one file with a real signal.)
+- Verified the fix against all 179 tracked hypotheses by diffing old vs. new `search_terms_for()` output: 69 hypotheses gain real, previously-dropped compound names (e.g. h100 Y-27632/ripasudil/belumosudil, h115 Dapagliflozin/Canagliflozin, h137 Teriflunomide/MiM1/Resveratrol, h166 Fenebrutinib/Ibrutinib/Evobrutinib) that had been replaced by company names, brand names ("Mekinist", "Viagra/Revatio"), or generic descriptor fragments ("FDA-approved", "oral", "brain Kp"); zero hypotheses lost a real search term; a full sweep for short (<3 char) or purely-numeric terms across all 179 found only one remaining pre-existing case (h162's citation-year "2026", present in both old and new code, unrelated to this fix, left as an honest note below).
+- Added `tests/test_clinical_validator.py` — no test file existed for this script at all before this run. Covers: basic single-candidate extraction, the chained-candidate fix (h150), slash-inside-parens-not-a-new-group (Tominersen/RG6042/IONIS-HTTRx), the short-fragment guard (h157's "20(S)-..."), dedup/cap behavior, and an optional live-network smoke test for `query_ctgov` (skips cleanly if the sandbox has no network, matching the existing pattern in `test_falsification_scanner.py`).
+- `python3 -m pytest tests/ -q` — 231 passed (6 new), 220 subtests passed, 0 failed (up from 225 baseline).
+- `python3 scripts/check_site_links.py --local .` — passed.
+- `bash scripts/guardrail-check.sh` — all checks passed, 0 failures.
+- Ran `python3 src/build_site.py --no-deploy` and diffed the result: only a `generated_at`/"today at HH:MM UTC" timestamp changed in `index.html`/`data/convergence.json`/`data/evidence_brief.json`, no real content changed (this fix doesn't touch any data file directly — it only changes what `clinical_validator.py` will search for the *next* time it actually runs against live ClinicalTrials.gov in CI). Discarded those timestamp-only diffs rather than commit noise, consistent with Run #192/#282's own precedent.
+- Re-confirmed `origin/main` and the remote branch tip hadn't moved since this run started, immediately before pushing.
+- Posting a summary comment on issue #29.
+
+### Honest note for a future run
+Two items intentionally left alone to keep this run's change scoped to the one file with a real, verified signal:
+1. `convergence_analyzer.py`'s own parenthetical-fragment splitter has the identical "VX15/2503 splits into a real term plus a bare number" side effect as clinical_validator.py had before this run's spaced-slash fix — it wasn't flagged as a bug by Run #285/#286 and this run didn't re-open that file, but a future run could port the same `\s+/\s+` refinement there for consistency (lower priority there since a wasted local text-match term is much cheaper than a wasted live API call).
+2. `src/evidence_synthesizer.py` and `src/falsification_scanner.py` both also contain the same `re.split(r"[/(]", label)[0]` "first term only" pattern, but each returns a single "primary" label for a different purpose (a display label / a falsification query's dominant candidate) rather than a list of independent search terms — it wasn't obvious these are bugs in the same sense, so they were left unexamined this run; worth a closer look by a future run to confirm whether either would also benefit from the chained-candidate fix.
+3. h162's `search_terms_for()` still returns a bare citation year ("2026", from "PMID 42527584, 2026") as a search term — pre-existing in both the old and new code, unrelated to this run's fix, and would waste one of the 4 term slots on a non-drug token. Small, separate, narrowly-scoped fix for a future run (e.g. drop any purely-4-digit-year-shaped fragment).
+
+The `origin/main` architecture-drift item and squash-merge-vs-continue question for this 2-month-old, 280+-commit rolling PR #192, both first raised in Run #251, remain open for a maintainer. Many unrelated open PRs (#315/#313/#311/#309/#306/#305/#303/#301/#299/#298/#297/#292/#288/#276 and others) remain open and out of this run's one-improvement scope.
+
+### Counts
+- Total hypotheses: 179 (unchanged this run)
+- Experiments with real output: 133 report files verified on disk (unchanged this run)
+- Data quality fixed: ClinicalTrials.gov search-term generation in `clinical_validator.py` no longer drops the 2nd/3rd+ candidate name in a chained "Name (details) / Name (details)" label; 69/179 hypotheses will get corrected, more specific search terms the next time the daily CI workflow runs this script against live ClinicalTrials.gov
+- Test suite: 231 passed (6 new regression tests added, first-ever coverage for clinical_validator.py), 0 failed
+- Guardrail check: 0 failures (unchanged this run)
+- PR #192 updated with this run's changes
