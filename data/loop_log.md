@@ -10899,3 +10899,9 @@ Run #287's own honest note (item 3) flagged that `clinical_validator.py`'s `sear
 - Test suite: 233 passed (2 new regression tests added), 0 failed
 - Guardrail check: 0 failures (unchanged this run)
 - PR #192 updated with this run's changes
+
+## Run 2026-09-29 (00:20 UTC)
+
+Open PR #192 (rolling auto/improve branch) found; no second PR opened. Rebase onto main conflicted at commit 4 of 272, so main was merged into the branch instead (only index.html conflicted, regenerated). data.json still dated 2026-09-12; refresh not attempted in cloud.
+
+Added **h185** (esketamine / ketamine / AXS-05 for HD depression, source PMID 42752279, a single case report; score 48, exploring). Verified ketamine/esketamine absent from h001-h184. No experiment card added (no report exists). Note: the 18 other open PRs (mostly claude/vibrant-rubin-*) look like stale overlap and may deserve a human triage.

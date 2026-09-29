@@ -4998,6 +4998,32 @@
       ],
       "source": "SYNTHESIS-h111-h143-CSF1R-TREM2-SEQUENCING-2026-09-14",
       "experiment_script": "src/run_experiment_165_csf1r_trem2_sequential_h184.py"
+    },
+    {
+      "id": "h185",
+      "drug": "Esketamine (Spravato, FDA-approved intranasal S-ketamine; 56-84 mg per session) / racemic ketamine (low-dose IV, off-label) / AXS-05 (dextromethorphan-bupropion, oral NMDA modulator)",
+      "target": "NMDA receptor open-channel block with downstream BDNF/mTORC1-driven synaptic potentiation, applied to depression in HD",
+      "rationale": "Depression is among the most common and burdensome HD features and is poorly served by standard antidepressants. A 2026 case report (PMID 42752279) describes esketamine for depression in an HD patient. Rapid-acting NMDA antagonism is mechanistically interesting in HD because striatal extrasynaptic GluN2B signaling is over-active while synaptic NMDA signaling is reduced; ketamine-class agents raise BDNF translation and mTORC1 signaling, both depleted in HD models. This entry tracks symptomatic (depression) benefit, distinct from h140 (baclofen) and h029 (valbenazine) which address motor symptoms, and from disease-modifying NMDA hypotheses.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-09-29T00:22:16.979778"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42752279: 2026 case report of esketamine for depression in HD",
+        "Esketamine is FDA-approved for treatment-resistant depression, so safety data and dosing infrastructure already exist",
+        "Ketamine-class agents increase BDNF/mTORC1 signaling, pathways reduced in HD models"
+      ],
+      "evidence_against": [
+        "Single case report only; no controlled HD data",
+        "NMDA antagonists can worsen cognition/psychosis and may interact with excitotoxicity in HD in unknown ways",
+        "Dissociation, blood pressure effects and abuse potential need supervised dosing",
+        "Symptomatic benefit only; no evidence of disease modification"
+      ],
+      "source": "PubMed PMID 42752279 (Esketamine for treatment of depression in Huntington's disease: A case report)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
