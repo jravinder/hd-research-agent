@@ -5024,22 +5024,48 @@
       ],
       "source": "PubMed PMID 42752279 (Esketamine for treatment of depression in Huntington's disease: A case report)",
       "experiment_script": null
+    },
+    {
+      "id": "h186",
+      "drug": "Curcumin (dietary polyphenol; low-bioavailability, formulation-dependent)",
+      "target": "Multi-pathway modulation in HD cellular models: proteostasis, oxidative stress, inflammatory cytokine signalling and peripheral immune readouts",
+      "rationale": "A 2026 Molecular Biology Reports study (PMID 42714706, Singh, Mehta, Dabhi) evaluates curcumin as an exploratory pharmacological tool in cellular models of HD, looking at protein homeostasis, mitochondrial function, oxidative stress, epigenetic regulation and inflammatory signalling; its keywords include antioxidant, cytokine and peripheral immune system. Curcumin is a tracked-nowhere candidate in our hypothesis list (it appears only in older review-style corpus text), so this entry records it as a low-cost, well-tolerated tool compound worth a structured look. Because only the abstract fragment was available to this run, effect sizes are not asserted here; the entry exists so a later experiment can pull the full text and score it against the KB. Educational, not clinical: no dosing or treatment claim is made.",
+      "scores": [
+        30
+      ],
+      "dates": [
+        "2026-09-29T06:24:39.619340"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42714706: 2026 cellular-model study evaluating curcumin on HD-relevant pathways",
+        "Curcumin is widely available and has an extensive human safety literature in other indications",
+        "Multi-pathway profile (antioxidant, anti-inflammatory) matches several disturbed HD processes"
+      ],
+      "evidence_against": [
+        "Cell-model evidence only; no in vivo or clinical HD data in this entry",
+        "Poor oral bioavailability limits brain exposure; formulation would matter",
+        "Curcumin is a promiscuous, assay-interfering compound (PAINS-like), so cell-assay hits can be artifacts",
+        "Effect sizes not verified: full text was not retrieved this run"
+      ],
+      "source": "PubMed PMID 42714706 (Evaluation of curcumin as an exploratory pharmacological tool for modulating dysregulated molecular pathways in cellular models of Huntington's disease)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 179,
-    "last_updated": "2026-09-14T18:30:00.000000"
+    "total_hypotheses": 181,
+    "last_updated": "2026-09-29T06:24:39.619340"
   },
   "meta": {
-    "total_count": 179,
-    "last_updated": "2026-09-14",
-    "total_hypotheses": 179,
-    "total": 179
+    "total_count": 181,
+    "last_updated": "2026-09-29",
+    "total_hypotheses": 181,
+    "total": 181
   },
-  "total": 179,
-  "last_updated": "2026-09-14T18:30:00.000000",
-  "total_count": 179,
-  "total_hypotheses": 179
+  "total": 181,
+  "last_updated": "2026-09-29T06:24:39.619340",
+  "total_count": 181,
+  "total_hypotheses": 181
 }

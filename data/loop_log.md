@@ -10905,3 +10905,9 @@ Run #287's own honest note (item 3) flagged that `clinical_validator.py`'s `sear
 Open PR #192 (rolling auto/improve branch) found; no second PR opened. Rebase onto main conflicted at commit 4 of 272, so main was merged into the branch instead (only index.html conflicted, regenerated). data.json still dated 2026-09-12; refresh not attempted in cloud.
 
 Added **h185** (esketamine / ketamine / AXS-05 for HD depression, source PMID 42752279, a single case report; score 48, exploring). Verified ketamine/esketamine absent from h001-h184. No experiment card added (no report exists). Note: the 18 other open PRs (mostly claude/vibrant-rubin-*) look like stale overlap and may deserve a human triage.
+
+## Run 2026-09-29 (06:25 UTC)
+
+Open PR #192 (rolling auto/improve branch) found and reused; no second PR opened. Branch already contained all of origin/main, so no rebase/merge was needed (a blind rebase conflicts on old history, as noted in an earlier run). Refreshed data/data.json via data_fetcher.py (was 17 days old).
+
+Added **h186** (curcumin, PMID 42714706, cellular-model study; score 30, exploring). Verified curcumin absent from all tracked hypotheses. Full abstract fetch via efetch returned empty in this environment, so the entry makes no effect-size claims and says so. No experiment card added (no report exists). pytest is not installed in this environment, so the test suite was not run; link check and guardrail check passed.
