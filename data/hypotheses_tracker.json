@@ -5050,6 +5050,32 @@
       ],
       "source": "PubMed PMID 42714706 (Evaluation of curcumin as an exploratory pharmacological tool for modulating dysregulated molecular pathways in cellular models of Huntington's disease)",
       "experiment_script": null
+    },
+    {
+      "id": "h187",
+      "drug": "miR-196a mimic (microRNA therapeutic; Rad23b-dependent aggregate clearance)",
+      "target": "Rad23b-mediated ubiquitin-proteasome degradation of mutant huntingtin aggregates",
+      "rationale": "A 2026 J Biomed Sci study (PMID 42786474, Tung, Chan, Chen) builds on earlier work showing miR-196a lowers mHTT aggregates and improves phenotypes in HD models. Using proteomics, it points to Rad23b, a shuttle factor for the ubiquitin-proteasome system, as the mediator of aggregate clearance. This is a distinct mechanism from HTT-lowering ASOs: it aims to clear existing aggregates rather than reduce synthesis. Only the abstract was available to this run, so effect sizes are not asserted. Delivery of microRNA mimics to the striatum is the main open question. Educational, not clinical: no treatment claim is made.",
+      "scores": [
+        40
+      ],
+      "dates": [
+        "2026-09-29T12:23:31.936918"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42786474: miR-196a reduces mHTT aggregates via Rad23b in HD models",
+        "Earlier studies reported improved pathological phenotypes with miR-196a",
+        "Proteomic analysis gives a concrete, testable mediator (Rad23b)"
+      ],
+      "evidence_against": [
+        "Preclinical only; no human HD data",
+        "microRNA delivery to striatal neurons is unsolved",
+        "Effect sizes not verified: full text not retrieved this run",
+        "Aggregate clearance benefit in patients is unproven"
+      ],
+      "source": "PubMed PMID 42786474 (miR-196a reduces mutant Huntingtin aggregates by Rad23b-mediated degradation in Huntington's disease)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",

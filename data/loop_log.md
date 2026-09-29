@@ -10911,3 +10911,11 @@ Added **h185** (esketamine / ketamine / AXS-05 for HD depression, source PMID 42
 Open PR #192 (rolling auto/improve branch) found and reused; no second PR opened. Branch already contained all of origin/main, so no rebase/merge was needed (a blind rebase conflicts on old history, as noted in an earlier run). Refreshed data/data.json via data_fetcher.py (was 17 days old).
 
 Added **h186** (curcumin, PMID 42714706, cellular-model study; score 30, exploring). Verified curcumin absent from all tracked hypotheses. Full abstract fetch via efetch returned empty in this environment, so the entry makes no effect-size claims and says so. No experiment card added (no report exists). pytest is not installed in this environment, so the test suite was not run; link check and guardrail check passed.
+
+## 2026-09-29 — Run (rolling PR #192)
+
+- Branch already contains origin/main (0 behind); full rebase would replay 286 commits and conflict on the refactored build_site.py, so no rebase was needed.
+- Refreshed data/data.json (20 papers, 30 trials).
+- Added **h187** miR-196a mimic / Rad23b aggregate clearance (PMID 42786474), score 40, exploring. Verified not previously tracked.
+- Noted for later: time-restricted eating pilot (PMID 42754730, NCT06490367) not yet tracked.
+- Regenerated index.html; check_site_links passed.
