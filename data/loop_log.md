@@ -10919,3 +10919,23 @@ Added **h186** (curcumin, PMID 42714706, cellular-model study; score 30, explori
 - Added **h187** miR-196a mimic / Rad23b aggregate clearance (PMID 42786474), score 40, exploring. Verified not previously tracked.
 - Noted for later: time-restricted eating pilot (PMID 42754730, NCT06490367) not yet tracked.
 - Regenerated index.html; check_site_links passed.
+
+---
+
+## 2026-09-29 — Run (rolling PR #192)
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** New hypothesis h188 added (Rab11 pathway modulators)
+
+### Source signal
+PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction." Frames Rab11 GEF/GAP regulation of recycling endosomes as an intervention point.
+
+### What was done
+- Merged origin/main into the rolling branch (rebase impractical: 287 commits with merge history); kept branch data, regenerated index.html
+- Refreshed data.json via data_fetcher.py (PubMed E-utilities efetch blocked by proxy; abstract taken from data.json)
+- Added **h188** (score 38, exploring); verified no prior Rab11 drug entry in tracker (h001-h187)
+- Site link check passed
+
+### Notes
+- Target-level hypothesis: no selective Rab11 small molecule known; flagged in evidence_against.
+- 12+ other open PRs (#259-#315) predate this run; not touched.

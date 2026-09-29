@@ -5076,6 +5076,32 @@
       ],
       "source": "PubMed PMID 42786474 (miR-196a reduces mutant Huntingtin aggregates by Rad23b-mediated degradation in Huntington's disease)",
       "experiment_script": null
+    },
+    {
+      "id": "h188",
+      "drug": "Rab11 pathway modulators (Rab11 GEF activators / GAP inhibitors; recycling-endosome trafficking restorers)",
+      "target": "Rab11-dependent recycling endosome vesicular trafficking (HTT-Rab11 interaction; Rab11 GEF/GAP regulation)",
+      "rationale": "A 2026 J Huntingtons Dis review (PMID 42786547, Wu and Li) frames defective membrane dynamics in HD around Rab11, a small GTPase that organizes recycling endosomes and vesicular trafficking, and that HTT helps regulate. If mutant HTT impairs Rab11 activity, restoring it through its GEFs (activators) or GAPs (inhibitors) could rebalance trafficking. This is a different axis from the axonal transport restorers and WASH/retromer entries already tracked: it targets endosomal recycling at the Rab GTPase switch. No selective Rab11 small molecule is known to this run, so this is a target-level hypothesis. Only the abstract was available (PubMed full text blocked), so effect sizes are not asserted. Educational, not clinical: no treatment claim is made.",
+      "scores": [
+        38
+      ],
+      "dates": [
+        "2026-09-29T18:40:00.000000"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42786547: review of Rab11 dysfunction and defective membrane dynamics in HD",
+        "HTT is implicated in vesicular trafficking, giving a plausible mechanistic link",
+        "Rab GEF/GAP regulation offers concrete, testable intervention points"
+      ],
+      "evidence_against": [
+        "Review article, not a new efficacy dataset",
+        "No selective, brain-penetrant Rab11 modulator is established",
+        "Effect sizes not verified: full text not retrieved this run",
+        "Overlaps partly with tracked trafficking hypotheses; distinct value needs testing"
+      ],
+      "source": "PubMed PMID 42786547 (Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
