@@ -10958,3 +10958,13 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Added **h190**: CSF sCD30/TNFRSF8 as a progression biomarker readout (PMID 42732028), score 30, exploring. Biomarker entry, no drug proposed; only the truncated abstract was available, so no effect sizes are asserted. Verified TNFRSF8/CD30 absent from the tracker.
 - Considered and skipped: IDO1 inhibitor review (PMID 42759824), already covered by kynurenine hypotheses (h038 etc.).
 - Regenerated index.html; check_site_links result above.
+
+---
+
+## 2026-09-30 — Run (rolling PR #192, 12:23 UTC)
+
+- Branch already contains origin/main; no rebase needed (aborted a rebase that only replayed merge history).
+- Ran data_fetcher.py (data.json last_updated field unchanged; content refreshed).
+- Added **h191**: SIDT2 RNautophagy/DNautophagy (PMID 41736445), score 28, exploring. Verified SIDT2 not previously tracked. Target-level only; abstract truncated, direction of effect not asserted, no selective modulator known.
+- Skipped: CAG loss-of-interruption (PMID 42735686), a genetics finding with no actionable drug candidate yet.
+- Regenerated index.html; check_site_links passed.
