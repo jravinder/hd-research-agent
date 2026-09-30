@@ -5102,6 +5102,31 @@
       ],
       "source": "PubMed PMID 42786547 (Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction)",
       "experiment_script": null
+    },
+    {
+      "id": "h189",
+      "drug": "Time-restricted eating (8-hour daily feeding window; dietary intervention)",
+      "target": "Circadian and metabolic rhythm alignment; plasma neurofilament light (NfL) as a readout",
+      "rationale": "A 2026 Nature Metabolism pilot (PMID 42754730, NCT06490367) tested 12 weeks of 8-hour time-restricted eating in 20 people with early-stage HD and reports it was feasible and well tolerated, with favourable changes in clinical measures and plasma NfL per the abstract. Circadian disruption is a recognised feature of HD models, so this is a low-cost, non-drug lever worth tracking alongside pharmacological hypotheses. Only the abstract was available, so effect sizes are not asserted. Educational, not clinical: this is not dietary advice.",
+      "scores": [
+        35
+      ],
+      "dates": [
+        "2026-09-30T00:21:52.931708"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42754730: 12-week open-label pilot, n=20, feasible and well tolerated",
+        "Abstract reports favourable changes in clinical measures and plasma NfL",
+        "Preclinical neuroprotective signal cited in the abstract"
+      ],
+      "evidence_against": [
+        "Open-label, no control arm, n=20, 12 weeks: cannot separate effect from expectation or concurrent diet and activity advice",
+        "Effect sizes not verified: only the abstract was retrieved",
+        "NfL changes over 12 weeks may not translate to clinical benefit"
+      ],
+      "source": "PubMed PMID 42754730 (Effects of time-restricted eating in early-stage Huntington's disease: a pilot study); NCT06490367",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",

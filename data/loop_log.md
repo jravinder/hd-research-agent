@@ -10939,3 +10939,13 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 ### Notes
 - Target-level hypothesis: no selective Rab11 small molecule known; flagged in evidence_against.
 - 12+ other open PRs (#259-#315) predate this run; not touched.
+
+---
+
+## 2026-09-30 — Run (rolling PR #192)
+
+- Branch already contains origin/main; merged instead of rebasing (290 commits with merge history).
+- Ran data_fetcher.py; data.json last_updated field was unchanged, minor content refresh only.
+- Added **h189** time-restricted eating pilot (PMID 42754730, NCT06490367), score 35, exploring. Verified not previously tracked. Open-label, n=20: limitations listed in evidence_against; abstract only, no effect sizes asserted.
+- Regenerated index.html; check_site_links passed.
+- Note: about 18 other open PRs (#259-#315) predate this run; not touched.
