@@ -10968,3 +10968,10 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Added **h191**: SIDT2 RNautophagy/DNautophagy (PMID 41736445), score 28, exploring. Verified SIDT2 not previously tracked. Target-level only; abstract truncated, direction of effect not asserted, no selective modulator known.
 - Skipped: CAG loss-of-interruption (PMID 42735686), a genetics finding with no actionable drug candidate yet.
 - Regenerated index.html; check_site_links passed.
+
+## 2026-09-30 (evening run)
+- PR hygiene: rolling PR #192 open; merged origin/main into it (299+ commit history makes rebase impractical; data.json/index.html conflicts resolved by taking main and regenerating)
+- Screened 20 latest PubMed papers; esketamine, miR-196a/Rad23b, IDO1, cholesterol/BDNF already tracked
+- Added **h192**: CAG loss-of-interruption genotype as stratification marker for somatic-expansion therapies (PMID 42735686, Neuron 2026); score 30, exploring; abstract-only, limitations noted
+- Regenerated index.html; site link check passed
+- Total hypotheses: 187
