@@ -5127,6 +5127,30 @@
       ],
       "source": "PubMed PMID 42754730 (Effects of time-restricted eating in early-stage Huntington's disease: a pilot study); NCT06490367",
       "experiment_script": null
+    },
+    {
+      "id": "h190",
+      "drug": "CSF sCD30 (TNFRSF8) as a progression biomarker readout (biomarker tracking; no drug)",
+      "target": "TNFRSF8 / CD30 neuroinflammatory signalling; CSF proteomics",
+      "rationale": "A 2026 J Neurol study (PMID 42732028) reports decreased CSF TNFRSF8 (sCD30) in HTT gene-expansion carriers and links it to disease progression, confirming an earlier proteomic finding. This is tracked as a candidate readout that trial designers could consider alongside NfL, not as a treatment. Only the truncated abstract was available, so no effect sizes are asserted. Educational, not clinical.",
+      "scores": [
+        30
+      ],
+      "dates": [
+        "2026-09-30T06:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42732028: decreased CSF TNFRSF8 (sCD30) reported as confirmed in HD gene-expansion carriers",
+        "Abstract frames it as related to disease progression and neuroinflammation"
+      ],
+      "evidence_against": [
+        "Only the abstract was retrieved; cohort size and effect sizes not verified",
+        "Association with progression is not evidence the marker responds to treatment",
+        "Biomarker, not a therapeutic: no intervention is proposed"
+      ],
+      "source": "PubMed PMID 42732028 (Decreased cerebrospinal fluid TNFRSF8 (sCD30) confirmed as a biomarker of Huntington's disease progression)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
@@ -5142,7 +5166,7 @@
     "total": 181
   },
   "total": 181,
-  "last_updated": "2026-09-29T06:24:39.619340",
+  "last_updated": "2026-09-30T06:30:00",
   "total_count": 181,
   "total_hypotheses": 181
 }

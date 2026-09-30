@@ -10949,3 +10949,12 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Added **h189** time-restricted eating pilot (PMID 42754730, NCT06490367), score 35, exploring. Verified not previously tracked. Open-label, n=20: limitations listed in evidence_against; abstract only, no effect sizes asserted.
 - Regenerated index.html; check_site_links passed.
 - Note: about 18 other open PRs (#259-#315) predate this run; not touched.
+
+---
+
+## 2026-09-30 — Run (rolling PR #192, 06:00 UTC)
+
+- Branch already contains origin/main; no rebase needed. Refreshed data/data.json.
+- Added **h190**: CSF sCD30/TNFRSF8 as a progression biomarker readout (PMID 42732028), score 30, exploring. Biomarker entry, no drug proposed; only the truncated abstract was available, so no effect sizes are asserted. Verified TNFRSF8/CD30 absent from the tracker.
+- Considered and skipped: IDO1 inhibitor review (PMID 42759824), already covered by kynurenine hypotheses (h038 etc.).
+- Regenerated index.html; check_site_links result above.
