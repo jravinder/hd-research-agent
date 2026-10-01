@@ -10975,3 +10975,9 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Added **h192**: CAG loss-of-interruption genotype as stratification marker for somatic-expansion therapies (PMID 42735686, Neuron 2026); score 30, exploring; abstract-only, limitations noted
 - Regenerated index.html; site link check passed
 - Total hypotheses: 187
+
+## 2026-10-01 — Run (rolling PR #192, 00:25 UTC)
+- PR hygiene: rolling PR #192 is the only auto/improve-* PR; branch already contains origin/main
+- data.json was stale (2026-09-12); re-ran data_fetcher.py: same 20 PubMed papers as already screened (h192 run), all signals already tracked (h001-h192). Open Targets returned 0 targets (fix pending in PR #305)
+- No genuinely new candidate found; no tracker or site change. data.json refresh not committed (no new papers)
+- Note: 19 open PRs, many overlapping; backlog consolidation needs the owner
