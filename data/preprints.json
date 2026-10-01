@@ -890,8 +890,30 @@
       "category": "neurology",
       "url": "https://www.medrxiv.org/content/10.64898/2026.09.26.26364085v1",
       "ingested_at": "2026-09-29T14:41:27.877352"
+    },
+    "10.64898/2026.09.29.755413": {
+      "doi": "10.64898/2026.09.29.755413",
+      "title": "The androgen receptor polyglutamine tract sets the transcriptional balance between muscle growth and atrophy",
+      "authors": "Grafton, F.; Rohani, N.; Lim, W. F.; Ng, Y. K.; Fichera, A.; Ali, S.; Scappini, V.; Speciale, A. A.; Chalcraft, R.; Garcia-Guerra, A.; Hashimoto, Y.; Frommer, J.; Pennuto, M.; Garcia Gonzalez, E.; Zanetti-Domingues, L.; Tynan, C.; Sanders, S.; Pansini, M.; Wood, M.; Rinaldi, C.",
+      "abstract": "The androgen receptor (AR) mediates the potent anabolic effects of testosterone and other androgens on skeletal muscle, yet the transcriptional mechanisms coupling this hormonal signal to muscle growth remain unresolved. AR is a ligand-inducible transcription factor whose N-terminal transactivation domain (NTD) harbours a polymorphic polyglutamine (polyQ) tract that, when pathologically expanded, causes spinal and bulbar muscular atrophy (SBMA). To define how the NTD and its polyQ tract shape muscle transcription, we combined an engineered AR allelic series in human myogenic cells with super-resolution and single-molecule imaging, genome-wide binding and expression maps, and human population genetics. Under physiological conditions, androgen-activated AR assembles into dynamic transcriptional condensates and drives an anabolic programme in skeletal muscle through activation of the AP-1 pathway. Progressive expansion of the polyQ tract destabilises AR chromatin binding and shifts its occupancy from promoters to low-affinity distal enhancers, tracking with imaging signatures of muscle aging. In SBMA, this culminates in aberrant transactivation of ectodysplasin A2 receptor (EDA2R), a ",
+      "posted_date": "2026-09-30",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.29.755413v1",
+      "ingested_at": "2026-10-01T15:08:12.207601"
+    },
+    "10.64898/2026.09.24.754172": {
+      "doi": "10.64898/2026.09.24.754172",
+      "title": "Depletion of border-associated macrophages impairs CSF flow and exacerbates extranuclear mutant Huntingtin aggregation in the zQ175DN mouse model of Huntington disease",
+      "authors": "Jiang, Y.; Sondawle, R.; Moniz, H.; Mu, E.; Duan, W.",
+      "abstract": "Huntington disease (HD) is a fatal, neurodegenerative disorder driven by a CAG trinucleotide repeat expansion in the huntingtin (HTT) gene, resulting in neuronal toxicity and brain atrophy, initially in the most vulnerable brain region striatum and expanding to the cortex and other brain regions along disease progression. While cell-autonomous mechanisms within neurons have been extensively characterized, how brain waste clearance pathways at the brain's borders change during disease progression remains poorly understood. In this study, we investigated the structural and functional adaptations of border-associated macrophages (BAMs) in the zQ175DN knock-in mouse model of HD. Immunohistochemical analysis revealed an age-dependent, selective reduction in the CD206 Lyve1 subset of leptomeningeal BAMs in 16-month-old zQ175DN mice, which tightly correlated with a profound impairment in cerebrospinal fluid (CSF) flow velocity and perivascular influx. To determine whether BAMs actively drives this CSF flow, we selectively depleted these populations of macrophages in 10-month-old zQ175DN mice via intracerebroventricular (i.c.v.) injection of clodronate liposomes (CLO). Chemical ablation of",
+      "posted_date": "2026-09-30",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.24.754172v1",
+      "ingested_at": "2026-10-01T15:08:17.686847"
     }
   },
-  "last_run": "2026-09-30T14:37:43.759073",
-  "total_preprints": 81
+  "last_run": "2026-10-01T15:09:55.464516",
+  "total_preprints": 83
 }
