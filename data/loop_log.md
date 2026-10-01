@@ -10986,3 +10986,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - PR hygiene: #192 is the only auto/improve-* PR; branch already contains origin/main (rebase would only replay merge history, so skipped).
 - Re-ran data_fetcher.py: same 20 PubMed papers as the 00:25 run; all actionable signals already tracked (h001-h192). Open Targets still returns 0 targets (fix pending in PR #305).
 - No genuinely new candidate; no tracker or site change.
+
+## 2026-10-01 — Run (rolling PR #192, 12:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; branch is 0 commits behind origin/main, no rebase needed.
+- Re-ran data_fetcher.py: same 20 PubMed papers (no new PMIDs vs. prior run); all signals already tracked (h001-h192). Open Targets still returns 0 targets (fix pending in PR #305).
+- No genuinely new candidate; no tracker or site change.
