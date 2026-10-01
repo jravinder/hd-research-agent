@@ -10981,3 +10981,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - data.json was stale (2026-09-12); re-ran data_fetcher.py: same 20 PubMed papers as already screened (h192 run), all signals already tracked (h001-h192). Open Targets returned 0 targets (fix pending in PR #305)
 - No genuinely new candidate found; no tracker or site change. data.json refresh not committed (no new papers)
 - Note: 19 open PRs, many overlapping; backlog consolidation needs the owner
+
+## 2026-10-01 — Run (rolling PR #192, 06:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; branch already contains origin/main (rebase would only replay merge history, so skipped).
+- Re-ran data_fetcher.py: same 20 PubMed papers as the 00:25 run; all actionable signals already tracked (h001-h192). Open Targets still returns 0 targets (fix pending in PR #305).
+- No genuinely new candidate; no tracker or site change.
