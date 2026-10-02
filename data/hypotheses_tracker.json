@@ -5199,6 +5199,30 @@
       ],
       "source": "PubMed PMID 42735686 (Loss of interruption in the HTT CAG repeat is associated with somatic expansion and loss of medium spiny neurons in Huntington's disease)",
       "experiment_script": null
+    },
+    {
+      "id": "h193",
+      "drug": "Neuroendocrine receptor modulators: ERβ agonists / GPER1 agonists / allopregnanolone-class neurosteroids (e.g., zuranolone and brexanolone are approved for postpartum depression, not HD)",
+      "target": "Estrogen receptor beta (ERβ), GPER1, and GABA-A receptor neurosteroid sites (allopregnanolone)",
+      "rationale": "A 2026 review (PMID 42811636, Carlson) proposes ERβ, GPER1 and progesterone-derived neurosteroids such as allopregnanolone as candidate neuroendocrine modulators in HD, framed around corticostriatal dysfunction, excitotoxicity, mitochondrial impairment and neuroinflammation. It is a translational hypothesis paper, not new experimental data. This is a new angle: existing entries do not cover GPER1 or allopregnanolone. Only the truncated abstract was reviewed, so specific claims were not verified. Educational, not clinical.",
+      "scores": [
+        28
+      ],
+      "dates": [
+        "2026-10-02T06:23:19"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42811636: review identifies ERβ, GPER1 and allopregnanolone as plausible HD-relevant neuroendocrine targets",
+        "Zuranolone and brexanolone have established human safety data in another indication (postpartum depression)"
+      ],
+      "evidence_against": [
+        "Review/hypothesis article; no HD-specific efficacy data presented in the abstract",
+        "Only the abstract was retrieved; mechanisms and effect sizes not verified",
+        "Sex-specific effects and dosing in HD are untested"
+      ],
+      "source": "PubMed PMID 42811636 (Estrogen and progesterone receptor signaling as candidate neuroendocrine modulators in Huntington's disease)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
