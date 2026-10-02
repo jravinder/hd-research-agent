@@ -11000,3 +11000,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Branch had diverged from main by ~300 commits; `git rebase` hit conflicts in src/build_site.py, so main was merged in instead (only data/data.json and index.html conflicted; data.json taken from main, index.html regenerated with build_site.py --no-deploy).
 - check_site_links.py --local passed.
 - 187 hypotheses tracked. Many other open PRs (claude/vibrant-rubin-*) also exist and may overlap; consolidation is a human decision.
+
+## 2026-10-02 — Run (rolling PR #192, 00:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; branch is 0 commits behind origin/main, no rebase needed.
+- Re-ran data_fetcher.py: same 20 PubMed papers (no new PMIDs vs. prior runs); all signals already tracked (h001-h192). Open Targets still returns 0 targets (fix pending in PR #305).
+- No genuinely new candidate; no tracker or site change.
