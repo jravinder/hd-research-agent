@@ -2,23 +2,56 @@
   "last_updated": "2026-09-12T12:03:03.432287",
   "papers": [
     {
-      "pmid": "42801535",
-      "title": "Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice.",
-      "abstract": "The accumulation of mutant huntingtin (mHTT) aggregates drives the pathology of Huntington's disease (HD), yet therapies capable of distinguishing toxic species from wild-type proteins remain elusive. Here, a synthetic gene circuit, termed ARAA, was engineered to couple the preferential recognition of aggregated polyQ species to the on-demand activation of autophagy. Utilizing a repurposed bacterial NarX-NarL system fused with a conformation-sensitive intrabody, the circuit detects pathological ",
-      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pmid": "42819037",
+      "title": "Mechanistic Differences in Adult-Onset and Juvenile-Onset Huntington's Disease and the Potential Role of Neurodevelopment.",
+      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disease that primarily affects the striatum and causes cognitive, motor, and psychiatric symptoms. HD onset before the age of 20 is considered juvenile-onset HD (JHD). This review explores the mechanisms and pathology of JHD, with a focus on how ongoing maturation of neural circuits could cause JHD to differ from adult-onset HD (AHD). We identify key mechanistic differences related to the polyglutamine expansion in the huntingtin (HTT)",
+      "journal": "Cureus",
       "pub_date": "2026 Sep",
-      "authors": "Zhu J, Xie XX, Li L",
+      "authors": "Anjur Thupil V, Satchidanand N",
       "keywords": [
-        "Huntington's disease",
-        "TFEB",
-        "autophagy",
-        "immunoliposome",
-        "neuroprotection",
-        "polyglutamine",
-        "synthetic gene circuit"
+        "huntington\u2019s disease (hd)",
+        "juvenile-onset huntington's disease",
+        "mutant huntingtin",
+        "neurodegeneration",
+        "neurodevelopment"
+      ],
+      "hd_relevance_score": 26,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42819037/"
+    },
+    {
+      "pmid": "41622913",
+      "title": "The HTT1a protein initiates HTT aggregation in a knock-in mouse model of Huntington's disease.",
+      "abstract": "The mutation that causes Huntington's disease is a CAG repeat expansion in exon 1 of the huntingtin gene (HTT) that leads to an abnormally long polyglutamine tract in the huntingtin protein (HTT). Mutant CAG repeats are unstable and increase in size in specific neurons and brain regions with age, a phenomenon that constitutes the first step in the pathogenesis of the disease. In the presence of an expanded CAG repeat, cryptic polyadenylation (polyA) sites in intron 1 of the HTT pre-mRNA can beco",
+      "journal": "Brain : a journal of neurology",
+      "pub_date": "2026 Sep",
+      "authors": "Papadopoulou AS, Landles C, Smith EJ",
+      "keywords": [
+        "HTT transcription",
+        "HTRF",
+        "HTT lowering",
+        "NEFL/BRP39/YKL40 biomarkers",
+        "transcriptional dysregulation"
+      ],
+      "hd_relevance_score": 25,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41622913/"
+    },
+    {
+      "pmid": "42714706",
+      "title": "Evaluation of curcumin as an exploratory pharmacological tool for modulating dysregulated molecular pathways in cellular models of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder caused by expansion of CAG trinucleotide repeats in the HTT gene, resulting in an aggregation-prone mutant huntingtin protein (mHTT) and progressive neuronal dysfunction. HD pathogenesis involves disturbances in protein homeostasis, mitochondrial function, oxidative stress, epigenetic regulation, and inflammatory signalling. We investigated the effects of curcumin, a naturally occurring polyphenol, on these disease-relevant proc",
+      "journal": "Molecular biology reports",
+      "pub_date": "2026 Sep",
+      "authors": "Singh S, Mehta R, Dabhi R",
+      "keywords": [
+        "Antioxidant",
+        "Curcumin",
+        "Cytokine",
+        "Huntington\u2019s disease",
+        "Peripheral immune system",
+        "Therapeutics"
       ],
       "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42801535/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42714706/"
     },
     {
       "pmid": "42782432",
@@ -39,23 +72,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42782432/"
     },
     {
-      "pmid": "42409247",
-      "title": "CDKN1A protects medium spiny neurons from Huntington's disease pathology.",
-      "abstract": "Huntington's disease (HD) arises from abnormal expansion of CAG trinucleotide repeats within the HTT gene, leading to mutant huntingtin (mHTT) aggregation, progressive loss of striatal medium spiny neurons (MSNs), and progressive neurodegeneration. While the genetic cause is established, the mechanisms that confer selective MSN vulnerability, particularly those linked to aging, remain unclear. We employed a combination of miR-9/9*-124-driven reprogramming and MSN-specific transcription factors t",
-      "journal": "Neurobiology of disease",
-      "pub_date": "2026 Sep",
-      "authors": "Lee SW, Upshaw TJ, Bailey DJ",
-      "keywords": [
-        "CDKN1A",
-        "Directly reprogrammed neurons",
-        "Huntington's disease",
-        "Medium spiny neurons",
-        "Neurodegeneration"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/"
-    },
-    {
       "pmid": "42759824",
       "title": "Indoleamine 2,3-dioxygenase 1 inhibitors: Molecular pharmacology, structural biology and medicinal chemistry with therapeutic perspectives for Huntington's disease.",
       "abstract": "Huntington's disease (HD) is an inherited, progressive neurodegenerative disorder caused by the expansion of the CAG repeat in the HTT (huntingtin) gene. Repeated CAG sequences in the HTT gene lead to the accumulation of a toxic form of the protein within cells that contain it. The kynurenine pathway (KP), which metabolizes the amino acid L-tryptophan, has been implicated in the pathology of HD. The enzyme indoleamine 2,3-dioxygenase 1 (IDO1) is a primary component of the KP, producing several n",
@@ -72,6 +88,24 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42759824/"
+    },
+    {
+      "pmid": "42690709",
+      "title": "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.",
+      "abstract": "Chaperone-assisted selective autophagy (CASA) is a crucial process aimed at maintaining proteostasis in several neurodegenerative diseases associated with protein misfolding, including polyglutamine (polyQ) diseases. Autophagy is a critical lysosome-mediated degradation pathway, particularly essential in neurons, which are highly susceptible to proteotoxic stress due to their post-mitotic nature. Selective autophagy pathways, including CASA, ensure the targeted removal of misfolded proteins and ",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Sep",
+      "authors": "Tedesco B, Chierichetti M, Cristofani R",
+      "keywords": [
+        "CAG repeat expansions",
+        "Huntington disease",
+        "chaperone-assisted selective autophagy",
+        "polyglutamine diseases",
+        "protein misfolding",
+        "spinal and bul muscular atrophy"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/"
     },
     {
       "pmid": "42735686",
@@ -94,6 +128,37 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42735686/"
     },
     {
+      "pmid": "42821422",
+      "title": "Lycium barbarum glycopeptide alleviates the neuropathology in Huntington's disease mouse models.",
+      "abstract": "Huntington's disease is a hereditary neurodegenerative disorder caused by the abnormal expansion of CAG repeats in the huntingtin (HTT) gene. The clinical manifestations of Huntington's disease include motor dysfunction, as well as psychiatric and cognitive impairments. The misfolding and aggregation of the mutated HTT protein in the central nervous system led to neuronal damage and death. Currently, there is a lack of effective clinical treatments to slow the progression of Huntington's disease",
+      "journal": "Neural regeneration research",
+      "pub_date": "2026 Sep",
+      "authors": "Wu J, Wu J, He Q",
+      "keywords": [
+        "Goji berry",
+        "Huntington\u2019s disease",
+        "KI-140Q mice",
+        "aggregation",
+        "autophagy",
+        "gliosis",
+        "motor dysfunction",
+        "mutant huntingtin protein"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42821422/"
+    },
+    {
+      "pmid": "42818184",
+      "title": "Restoring Aquaporin-4 alleviates molecular and motor phenotypes in zQ175 mouse model of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is characterized by progressive accumulation of mutant huntingtin (mHTT), neurodegeneration and motor dysfunction. Increasing evidence implicates impaired glymphatic function and loss of perivascular aquaporin-4 (AQP4) polarization in HD, suggesting that defective brain waste clearance may contribute to disease pathogenesis. Whether restoration of AQP4-mediated glymphatic transport can ameliorate HD pathology remains unknown. We tested whether genetic restoration of AQP",
+      "journal": "bioRxiv : the preprint server for biology",
+      "pub_date": "2026 Sep",
+      "authors": "Liu H, Ding Z, Wang Y",
+      "keywords": [],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42818184/"
+    },
+    {
       "pmid": "42802556",
       "title": "Planning advanced therapy trials for Huntington's Disease: ethical considerations.",
       "abstract": "Huntington's Disease (HD) is a relentlessly progressive genetic disorder characterised by cognitive, behavioural and physical impairments. The lack of effective treatments, early onset of symptoms and high rates of suicide reflect a disease of significant human suffering. The ethical imperative to pursue disease modifying treatments with gene and stem cell therapies - collectively referred to as advanced therapeutic medicinal products (ATMPs) - is therefore sound. Recent gene therapy trials have",
@@ -105,31 +170,54 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42802556/"
     },
     {
-      "pmid": "42665725",
-      "title": "A Cost-Effectiveness Analysis for Treatments of Patients with Early Stage Huntington's Disease in the USA.",
-      "abstract": "Huntington's disease (HD) is a rare neurodegenerative condition caused by mutations in the huntingtin gene. Emerging therapies such as Tominersen and AMT-130 have potential to treat HD, highlighting the importance of evaluating their cost-effectiveness. This study evaluates the cost-effectiveness of Tominersen and AMT-130 versus standard of care (SoC) for early stage HD in the US. A Markov model with four health states (early, middle, late, and death) was developed to estimate lifetime costs and",
-      "journal": "PharmacoEconomics - open",
+      "pmid": "42805015",
+      "title": "Expression of mutant Huntingtin induces proteasomal defects, mitochondrial abnormalities, and cell death in Drosophila muscles.",
+      "abstract": "Huntington's disease is an inherited neurodegenerative disorder characterized by the progressive loss of neurons, particularly in the basal ganglia, resulting from a mutation in the Huntingtin gene. Recently, skeletal muscle defects have emerged as a contributing factor in HD pathogenesis. However, the mechanistic role of mutant HTT on muscle abnormality remains elusive. In this study, we sought to elucidate the pathogenesis of Huntington's disease in skeletal muscles using Drosophila melanogast",
+      "journal": "Biochemical and biophysical research communications",
       "pub_date": "2026 Sep",
-      "authors": "Patil D, Slejko JF, Savitt JM",
-      "keywords": [],
+      "authors": "Sarath AM, Singh NT, Sahu BS",
+      "keywords": [
+        "Dorsal longitudinal muscles",
+        "Drosophila",
+        "Huntingtin",
+        "Huntington's disease",
+        "Neurodegenerative disorder"
+      ],
       "hd_relevance_score": 20,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42665725/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42805015/"
     },
     {
-      "pmid": "42150232",
-      "title": "Sleep in Huntington's disease gene expansion carriers: A systematic review.",
-      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder characterized by an abnormal CAG repeat expansion in the huntingtin gene, resulting in motor, cognitive, and psychiatric impairments. Sleep disturbances are a prevalent yet underexplored feature in both premanifest gene carriers and individuals with manifest disease. Given their potential as early disease markers and their significant impact on quality of life, understanding these sleep alterations is clinically critical. This",
-      "journal": "Sleep medicine",
+      "pmid": "42716230",
+      "title": "MicroRNAs in polyglutamine diseases: Mechanistic insights, circulating biomarkers, and emerging microRNA-based therapeutic strategies.",
+      "abstract": "MicroRNAs (miRNAs) have emerged as critical regulators in the pathogenesis of polyglutamine (PolyQ) diseases-a group of fatal neurodegenerative disorders caused by CAG repeat expansions, such as Huntington's disease, spinocerebellar ataxias, dentatorubral-pallidoluysian atrophy, and spinal and bulbar muscular atrophy. This review synthesizes recent advances in miRNA dysregulation across all nine PolyQ diseases, focusing on studies published since 2019. We examine how specific miRNAs modulate cor",
+      "journal": "Neurobiology of disease",
       "pub_date": "2026 Sep",
-      "authors": "Sassi KLM, Rocha NP, Teixeira AL",
+      "authors": "Liu Y, Cui Y, Sun M",
       "keywords": [
-        "CAG repeat expansion",
-        "Circadian rhythms",
-        "Neurodegeneration",
-        "Prodromal markers"
+        "Biomarker",
+        "Circulating miRNA",
+        "Polyglutamine disease",
+        "microRNA"
+      ],
+      "hd_relevance_score": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42716230/"
+    },
+    {
+      "pmid": "42215367",
+      "title": "Long-Term Use of Tiapride and Tetrabenazine in Huntington's Disease: A 25-Year Retrospective Single-Center Analysis.",
+      "abstract": "Chorea is a key motor feature of Huntington's disease (HD). In Germany, Austria, and Switzerland, tiapride and tetrabenazine are established and formally approved for symptomatic management of chorea in HD. However, long-term real-world comparative data are lacking, and early documentation is often incomplete. The purpose of this study was to analyze prescription patterns, tolerability, and reasons for discontinuation of both medications in a retrospective real-world HD cohort and to examine out",
+      "journal": "Clinical therapeutics",
+      "pub_date": "2026 Oct",
+      "authors": "Schwarzov\u00e1 K, Labrecque S, Hemicker G",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "Side effects",
+        "Tetrabenazine",
+        "Therapy",
+        "Tiapride"
       ],
       "hd_relevance_score": 18,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42150232/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42215367/"
     },
     {
       "pmid": "42787983",
@@ -149,6 +237,17 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42787983/"
     },
     {
+      "pmid": "42818615",
+      "title": "Computer vision-aided locomotor behavioral analysis identifies therapeutic motor signatures in a mouse model of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder characterized by progressive motor dysfunction. Traditional open-field tests quantify spontaneous locomotor parameters; however, fine mouse motor signatures, particularly disease stage-specific changes in HD motor symptoms and pharmacodynamic responses to therapeutic treatments. Here, we employed a computer vision-aided behavioral flow analysis designed to quantify fine, HD-relevant motor dysfunction in the zQ175DN HD mouse model, ranging",
+      "journal": "bioRxiv : the preprint server for biology",
+      "pub_date": "2026 Sep",
+      "authors": "Du L, Wang Z, Wu Q",
+      "keywords": [],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42818615/"
+    },
+    {
       "pmid": "42752279",
       "title": "Esketamine for treatment of depression in Huntington's disease: A case report.",
       "abstract": "Depression and suicidal ideation are common in Huntington's disease (HD). We report a 60-year-old male with HD who suffered from treatment-resistant depression with intermittent suicidal thoughts for 20 years, irritability and apathy. Despite multiple trials of antidepressants, no sustained improvement was achieved. Under nasal esketamine treatment his mood improved dramatically after three treatment days. Beck Depression Inventory (BDI) score dropped from 29 to 5. In a three-month follow-up inv",
@@ -164,6 +263,24 @@
       ],
       "hd_relevance_score": 17,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42752279/"
+    },
+    {
+      "pmid": "42732028",
+      "title": "Decreased cerebrospinal fluid TNFRSF8 (sCD30) confirmed as a biomarker of Huntington's disease progression.",
+      "abstract": "In Huntington's disease (HD), clinical heterogeneity in age at onset and disease progression poses demands on precision medicine approaches. Biofluid biomarkers are needed to monitor disease progression, but may also provide insights into pathogenic mechanisms and support the development of disease-modifying therapies (DMTs). To identify dysregulated cerebrospinal fluid (CSF) proteins in HTT gene expansion carriers (HDGECs), and to evaluate their relationship with disease progression. CSF was co",
+      "journal": "Journal of neurology",
+      "pub_date": "2026 Sep",
+      "authors": "Gr\u00e9tarsd\u00f3ttir HM, Cunningham JL, Rasmusson A",
+      "keywords": [
+        "Biomarker",
+        "Huntington\u2019s disease",
+        "Neuroinflammation",
+        "Proteomics",
+        "SCD30",
+        "TNFRSF8"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42732028/"
     },
     {
       "pmid": "42736671",
@@ -183,35 +300,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42736671/"
     },
     {
-      "pmid": "42586226",
-      "title": "Cholesterol restores corticostriatal synaptic connectivity in Huntington's disease through BDNF/TrkB signalling, supporting a role for cholesterol pathways implicated by human genetic modifier studies.",
-      "abstract": "Corticostriatal synaptic dysfunction is an early hallmark of Huntington's disease (HD), yet the mechanisms underlying synapse loss and its reversibility remain poorly understood. Brain cholesterol is essential for neuronal and synaptic function, and dysregulated cholesterol metabolism has emerged as a key feature of HD, with reduced cholesterol biosynthesis reported in rodent models and cholesterol replenishment shown to be beneficial. Consistent with these findings, GWAS identified HD modifier ",
-      "journal": "Pharmacological research",
-      "pub_date": "2026 Sep",
-      "authors": "Lenci A, Villa M, Scolz A",
-      "keywords": [
-        "BDNF",
-        "Cholesterol",
-        "Corticostriatal synapse",
-        "Huntington\u2019s disease",
-        "Synaptic dysfunction",
-        "TrkB"
-      ],
-      "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42586226/"
-    },
-    {
-      "pmid": "42744615",
-      "title": "Visualizing synaptic disruptions in the release and regulation of dopamine hotspots in Huntington's Disease.",
-      "abstract": "Dopamine neuromodulation is a critical process that facilitates learning, motivation, and motor control. Disruption of these processes has been implicated in several neurodegenerative disorders including Huntington's Disease (HD). While dopaminergic signaling is a therapeutic target for treating physical and psychiatric HD symptoms, the mechanism by which dopaminergic dysfunction occurs during HD is unknown. New tools for the visualization of dopamine dynamics at the spatiotemporal resolution of",
-      "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
-      "pub_date": "2026 Sep",
-      "authors": "Yang SJ, Komatsu N, Butler B",
-      "keywords": [],
-      "hd_relevance_score": 16,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42744615/"
-    },
-    {
       "pmid": "42754730",
       "title": "Effects of time-restricted eating in early-stage Huntington's disease: a pilot study.",
       "abstract": "Time-restricted eating (TRE) has shown neuroprotective potential in preclinical models of Huntington's disease (HD) but has not been tested clinically. Here, we report the results of a 12-week open-label pilot trial ( NCT06490367 ) of 8-h TRE, alongside standard-of-care diet and activity recommendations, in 20 individuals with early-stage HD. We show that TRE is feasible, well tolerated and associated with favourable changes in clinical measures of HD and plasma neurofilament light levels. Overa",
@@ -223,111 +311,20 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42754730/"
     },
     {
-      "pmid": "42697379",
-      "title": "Extracellular vesicles in neurodegenerative diseases: A new frontier in diagnosis and therapy.",
-      "abstract": "Neurodegenerative diseases, including Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, and Huntington's disease are among the progressive disorders of the nervous system that are characterized by the gradual destruction of neurons, the accumulation of misfolded proteins, and the limited effective therapeutic options. In recent years, numerous lines of evidence have emphasized the important role of extracellular vesicles (EVs) in the formation and progression of these dise",
-      "journal": "Behavioural brain research",
+      "pmid": "42386504",
+      "title": "Visuospatial working memory in Huntington's disease: behavioural and structural brain correlates.",
+      "abstract": "Visuospatial working memory (VSWM) deficits are among the earliest cognitive impairments evident in Huntington's disease (HD). They often precede motor symptoms and likely reflect early disruption of cortico-striatal circuits. Both the cognitive components and brain correlates are, however, poorly delineated. This study aims to characterise the progression of VSWM deficits across HD stages and identify their structural brain correlates. In this prospective international study, 92 HD mutation car",
+      "journal": "Journal of neurology, neurosurgery, and psychiatry",
       "pub_date": "2026 Sep",
-      "authors": "Mohammad SI, Vasudevan A, Oriquat G",
+      "authors": "Lunven M, Van Den Enden P, Gil Salcedo A",
       "keywords": [
-        "Alzheimer\u2019s disease",
-        "Biomarkers",
-        "Drug delivery",
-        "Extracellular vesicles",
-        "Neurodegenerative diseases",
-        "Parkinson\u2019s disease"
+        "COGNITIVE NEUROPSYCHOLOGY",
+        "HUNTINGTON'S",
+        "IMAGE ANALYSIS",
+        "MEMORY"
       ],
       "hd_relevance_score": 15,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42697379/"
-    },
-    {
-      "pmid": "42681662",
-      "title": "Mapping brain volume changes in the zQ175DN mouse model of Huntington's disease: a longitudinal MRI study.",
-      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disease affecting motor and cognitive abilities, as well as exhibiting psychiatric manifestations. Studies in people with HD (PwHD) consistently report atrophy of the caudate and putamen as an early pathological event and is therefore considered an early biomarker. Investigating whether similar phenotypic features are apparent in rodent HD models is important since it could have translational potential in evaluating the efficacy of nov",
-      "journal": "Biomarker research",
-      "pub_date": "2026 Sep",
-      "authors": "Vidas-Guscic N, Vasilkovska T, Pluym S",
-      "keywords": [
-        "Brain morphology",
-        "Brain volume",
-        "Huntington's disease",
-        "Longitudinal",
-        "Mouse model",
-        "TBM"
-      ],
-      "hd_relevance_score": 15,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42681662/"
-    },
-    {
-      "pmid": "42165282",
-      "title": "Selective Cingulum Degeneration in Huntington's Disease: A Clinically Relevant Event.",
-      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder with striatal atrophy and widespread white matter abnormalities. The cingulum bundle, central to executive and emotional functions, may be particularly vulnerable in HD. The objective of this study was to characterize cross-sectional and longitudinal diffusion magnetic resonance imaging (MRI) changes in the cingulum bundle in HD and to determine whether these changes are clinically meaningful. This longitudinal diffusion MRI study include",
-      "journal": "Movement disorders : official journal of the Movement Disorder Society",
-      "pub_date": "2026 Sep",
-      "authors": "Saini F, Demir A, Rosas HD",
-      "keywords": [
-        "Cingulum bundle",
-        "Diffusion MRI",
-        "Functional decline",
-        "Huntington's disease",
-        "NODDI"
-      ],
-      "hd_relevance_score": 15,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42165282/"
-    },
-    {
-      "pmid": "42275650",
-      "title": "Bilateral Striatal Hypometabolism on FDG PET in a Patient With McLeod Syndrome.",
-      "abstract": "18 F-FDG PET scan performed on a 59-year-old man with progressive chorea, cognitive decline, peripheral neuropathy, and elevated creatine kinase revealed marked bilateral caudate and putamen hypometabolism. Huntington disease was suspected but HTT testing was negative. Whole-exome sequencing identified a hemizygous XK mutation (c.664C>T, p.(Arg222*)), confirming McLeod syndrome. This case highlights that bilateral striatal hypometabolism with peripheral involvement in addition to extrapyramidal ",
-      "journal": "Clinical nuclear medicine",
-      "pub_date": "2026 Sep",
-      "authors": "Xu D, Wang Y, Li Q",
-      "keywords": [
-        "FDG PET",
-        "McLeod syndrome",
-        "caudate nuclei",
-        "chorea",
-        "putamen"
-      ],
-      "hd_relevance_score": 14,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42275650/"
-    },
-    {
-      "pmid": "42811636",
-      "title": "Estrogen and progesterone receptor signaling as candidate neuroendocrine modulators in Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is a genetically driven neurodegenerative disorder marked by progressive corticostriatal dysfunction, excitotoxicity, mitochondrial impairment, and neuroinflammation. Disease-modifying therapies remain limited, and the receptor-specific relevance of neuroendocrine signaling is poorly defined.This review evaluates estrogen receptor beta (ER\u03b2), G-protein-coupled estrogen receptor 1 (GPER1), and progesterone-derived neurosteroids, particularly allopregnanolone, as candidat",
-      "journal": "Neurodegenerative disease management",
-      "pub_date": "2026 Sep",
-      "authors": "Carlson J",
-      "keywords": [
-        "GPER1",
-        "Huntington\u2019s disease",
-        "allopregnanolone",
-        "estrogen receptor beta (ER\u03b2)",
-        "neuroendocrine modulation",
-        "progesterone",
-        "selective estrogen receptor modulators (SERMs)",
-        "translational hypothesis"
-      ],
-      "hd_relevance_score": 14,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42811636/"
-    },
-    {
-      "pmid": "42497610",
-      "title": "A novel machine learning approach for the classification of Huntington disease manifestation using motor features.",
-      "abstract": "Currently, diagnosis of manifest Huntington disease (HD) is made when there is\u202f\u2265\u202f99% confidence that observed motor abnormalities, rated on the Unified Huntington Disease Rating Scale (UHDRS), are due to HD (Diagnostic Confidence Level, DCL,\u202f=\u202f4). However, there are no explicit rules relating UHDRS motor score items to an appropriate DCL, leaving diagnosis potentially subjective and variable. We sought to develop algorithms to classify manifest HD, based on UHDRS motor scores. We applied supervi",
-      "journal": "Parkinsonism & related disorders",
-      "pub_date": "2026 Sep",
-      "authors": "Jeyakumar N, Woolnough D, Li G",
-      "keywords": [
-        "Huntington Disease",
-        "UHDRS",
-        "chorea",
-        "machine learning",
-        "support vector machine"
-      ],
-      "hd_relevance_score": 14,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42497610/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42386504/"
     }
   ],
   "trials": [
@@ -736,22 +733,22 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-10-01T15:09:59.937555",
-      "last_updated": "2026-10-01T15:09:59.937555"
+      "last_attempt": "2026-10-02T14:31:14.815464",
+      "last_updated": "2026-10-02T14:31:14.815464"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-10-01T15:09:59.937555",
-      "last_updated": "2026-10-01T15:09:59.937555"
+      "last_attempt": "2026-10-02T14:31:14.815464",
+      "last_updated": "2026-10-02T14:31:14.815464"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-10-01T15:09:59.937555",
-      "last_updated": "2026-10-01T15:09:59.937555"
+      "last_attempt": "2026-10-02T14:31:14.815464",
+      "last_updated": "2026-10-02T14:31:14.815464"
     },
     "targets": {
       "status": "error",
-      "last_attempt": "2026-10-01T15:09:59.937555",
+      "last_attempt": "2026-10-02T14:31:14.815464",
       "last_updated": "2026-09-12T12:03:03.432287"
     }
   }
