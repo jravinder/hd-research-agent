@@ -11011,3 +11011,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Refreshed data.json (same 20 PMIDs). Found one untracked signal: PMID 42811636 (ERβ / GPER1 / allopregnanolone neuroendocrine review).
 - Added **h193** (neuroendocrine receptor modulators; score 28, exploring). Abstract-only, flagged unverified. Regenerated index.html; check_site_links passed.
 - Skipped PMID 42801535 (ARAA synthetic autophagy circuit): overlaps existing intrabody/autophagy entries.
+
+## 2026-10-02 — Run (rolling PR #192, 12:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; 0 commits behind origin/main, no rebase needed.
+- data_fetcher.py failed for all four sources from the cloud sandbox (papers/trials/hdbuzz/targets status "error"), so data.json was left unchanged (same 20 PMIDs as the 06:25 run, all already tracked, h001-h193).
+- No genuinely new candidate; no tracker or site change.
