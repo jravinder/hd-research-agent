@@ -912,8 +912,19 @@
       "category": "neuroscience",
       "url": "https://www.biorxiv.org/content/10.64898/2026.09.24.754172v1",
       "ingested_at": "2026-10-01T15:08:17.686847"
+    },
+    "10.64898/2026.09.30.755777": {
+      "doi": "10.64898/2026.09.30.755777",
+      "title": "A New Soaking Protocol to Live Stain C. elegans with Proteostat Dye Reveals Global Patterns of Stress-Induced Protein Aggregation",
+      "authors": "Krishingner, T.; Fausett, S. R.",
+      "abstract": "Protein aggregates are a diverse array of intra- and extracellular structures containing misfolded proteins with limited macromolecular movement. Protein aggregation is induced by aging and cellular stress and is a hallmark of neurodegenerative diseases including Huntington's, Alzheimer's, and Parkinson's. Fluorescent tools to visualize global protein aggregation in whole organisms are, therefore, important for screening genes and compounds that may reduce or alter protein aggregation in connection with improved health outcomes. Fluorescent probes that report low fluidity structures in cells, such as molecular rotor dyes, are gaining popularity and overcome certain limitations of targeted markers such as tagged proteins or antibodies. However, permeability has been a key barrier preventing widespread use of such probes in whole organisms, including in C. elegans. To achieve visualization of non-specific protein aggregates in whole C. elegans nematodes without the need for strain engineering, we have developed a simple soaking protocol. Our protocol overcomes the permeability limitations of the commercially available molecular rotor dye, Proteostat, enabling widespread labeling of p",
+      "posted_date": "2026-10-02",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.30.755777v1",
+      "ingested_at": "2026-10-02T14:29:24.984370"
     }
   },
-  "last_run": "2026-10-01T15:09:55.464516",
-  "total_preprints": 83
+  "last_run": "2026-10-02T14:31:12.510975",
+  "total_preprints": 84
 }
