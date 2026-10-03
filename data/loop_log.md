@@ -2671,3 +2671,17 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-03 12:30 UTC run
+
+**Branch:** claude/vibrant-rubin-nxoy1q (no PR opened)
+**Status:** No new improvement implemented; rolling PR needs maintainer attention
+
+### Findings
+- 19 PRs are open. Only one is an auto/improve-* PR: #192 (auto/improve-20260716-wve003-allele-selective).
+- #192 is 302 commits ahead of origin/main. A rebase onto origin/main stopped on conflicts at commit 4 of ~287, so it was aborted and nothing was pushed to it.
+- Several unrelated claude/vibrant-rubin-* PRs (#259 to #315) are also open, some overlapping (guardrail fixes, hypothesis adds), which is the duplicate-PR pattern the rolling-branch rule is meant to avoid.
+- data/data.json last_updated is 2026-09-12; the scheduled refresh PRs landed on main but this file was not regenerated here.
+
+### Suggested next step (for a maintainer)
+Merge or close #192 in slices, then consolidate the stale claude/* PRs, before adding more hypotheses.
