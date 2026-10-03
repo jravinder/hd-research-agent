@@ -742,23 +742,23 @@
   },
   "source_status": {
     "papers": {
-      "status": "ok",
-      "last_attempt": "2026-10-03T13:04:14.735417",
+      "status": "error",
+      "last_attempt": "2026-10-03T18:22:03.059985",
       "last_updated": "2026-10-03T13:04:14.735417"
     },
     "trials": {
-      "status": "ok",
-      "last_attempt": "2026-10-03T13:04:14.735417",
+      "status": "error",
+      "last_attempt": "2026-10-03T18:22:03.059985",
       "last_updated": "2026-10-03T13:04:14.735417"
     },
     "hdbuzz": {
-      "status": "ok",
-      "last_attempt": "2026-10-03T13:04:14.735417",
+      "status": "error",
+      "last_attempt": "2026-10-03T18:22:03.059985",
       "last_updated": "2026-10-03T13:04:14.735417"
     },
     "targets": {
       "status": "error",
-      "last_attempt": "2026-10-03T13:04:14.735417",
+      "last_attempt": "2026-10-03T18:22:03.059985",
       "last_updated": "2026-09-12T12:03:03.432287"
     }
   }

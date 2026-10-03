@@ -2143,6 +2143,35 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h089",
+      "drug": "Berbamine (Src/AKT1/NFkB inhibitor; Src-mediated mitophagy rescue)",
+      "target": "Src / AKT1 / NFkB signaling and mitophagy",
+      "rationale": "A new Oct 2026 preclinical study (PMID 42407179) reports that berbamine, a bisbenzylisoquinoline natural product, improves motor and cognitive impairment in two HD mouse models. The proposed mechanism combines dampening Src/AKT1/NFkB neuroinflammatory signaling with relief of Src-mediated mitophagy suppression. This is distinct from tracked mitophagy activators (h-Urolithin A/PINK1) because it acts upstream through Src kinase, and from NLRP3 or cGAS-STING inhibitors because the readout is Src/AKT1. It is an early, single-study signal worth testing for reproducibility, not a treatment.",
+      "scores": [
+        52
+      ],
+      "dates": [
+        "2026-10-03T18:30:00"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42407179"
+      ],
+      "evidence_for": [
+        "Berbamine (BBM) improved motor and cognitive deficits in two HD models: 3-NP-injected mice and B6-hHTT130-N transgenic mice (PMID 42407179, Oct 2026)",
+        "Network pharmacology plus molecular assays implicate inhibition of Src/AKT1/NFkB signaling",
+        "Reported to relieve Src-mediated suppression of mitophagy, linking to mitochondrial quality control",
+        "Berbamine is an existing natural-product-derived compound with prior human use in other indications (e.g. leukopenia in China), which could shorten repurposing"
+      ],
+      "evidence_against": [
+        "Single preclinical report; 3-NP is a toxin model of striatal damage and does not replicate HTT biology",
+        "B6-hHTT130-N is an N-terminal fragment transgenic line; full-length HD models not tested",
+        "Mechanism is inferred largely from network pharmacology; target engagement in brain not demonstrated",
+        "Berbamine is a multi-target compound (also CaMKII, NFkB, others), so effects may not be Src-specific",
+        "Brain exposure at tolerable human doses is unknown"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
