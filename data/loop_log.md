@@ -2671,3 +2671,18 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## 2026-10-03 - Run (scheduled)
+
+**Branch:** claude/vibrant-rubin-6cpsc4
+**Status:** New hypothesis h089 added (Lycium barbarum glycopeptide); data.json refreshed
+
+### Source signal
+PMID 42821422 (Neural Regen Res, Sep 2026): goji berry glycopeptide alleviates neuropathology in KI-140Q HD mice (keywords: aggregation, autophagy, gliosis, motor dysfunction). Abstract was truncated, so the entry is scored conservatively (48) and flagged as unverified on effect sizes.
+
+### Notes
+- Rolling PR #192 (auto/improve-20260716-...) is 302 commits behind main and ~19 other PRs are open (several claim h084-h088), so no new PR was opened; id h089 chosen to avoid collisions with those.
+- Open Targets returned 0 targets this fetch (PR #305 addresses the query bug).
+- 81 hypotheses tracked.

@@ -2143,6 +2143,33 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h089",
+      "drug": "Lycium barbarum glycopeptide (LbGP, goji berry-derived)",
+      "target": "mutant HTT aggregation / autophagy / gliosis (KI-140Q knock-in mice)",
+      "rationale": "PMID 42821422 (Neural Regen Res, Sep 2026) reports that a glycopeptide fraction from goji berry (Lycium barbarum) alleviates neuropathology in HD mouse models, with keywords pointing to reduced mutant HTT aggregation, autophagy modulation, reduced gliosis and improved motor function in KI-140Q mice. A natural-product, orally administrable candidate that touches three pathways at once (proteostasis, glial reactivity, motor output). Worth watching as a low-cost, low-toxicity adjunct idea; the abstract available to us is truncated, so the specific mechanism and effect sizes should be read in the full paper before any weight is placed on it. Educational hypothesis only, not a clinical claim.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-10-03T00:22:13.142096"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42821422"
+      ],
+      "evidence_for": [
+        "PMID 42821422: LbGP alleviates neuropathology in HD mouse models (KI-140Q knock-in)",
+        "Keywords list aggregation, autophagy and gliosis as measured endpoints",
+        "Natural product with a long history of dietary use; oral route"
+      ],
+      "evidence_against": [
+        "Mouse data only; no HD patient data",
+        "Glycopeptide is a heterogeneous extract; standardization and active component unclear",
+        "CNS exposure after oral dosing not established in the information we reviewed",
+        "Only the truncated abstract was reviewed; effect sizes unverified"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
