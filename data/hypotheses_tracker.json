@@ -5223,18 +5223,43 @@
       ],
       "source": "PubMed PMID 42811636 (Estrogen and progesterone receptor signaling as candidate neuroendocrine modulators in Huntington's disease)",
       "experiment_script": null
+    },
+    {
+      "id": "h194",
+      "drug": "Berbamine (bisbenzylisoquinoline alkaloid; previously studied as a calcium channel blocker and in oncology and immunology research; not approved for HD)",
+      "target": "Src / AKT1 / NF-kB signaling; Src-mediated mitophagy suppression",
+      "rationale": "A 2026 mouse study (PMID 42407179, Yuan et al., Int Immunopharmacol) reports that berbamine improved motor and cognitive impairment in 3-NP-injected mice and B6-hHTT130-N transgenic mice, with network pharmacology and molecular experiments pointing to inhibition of Src/AKT1/NF-kB signaling and relief of Src-mediated mitophagy suppression. New angle: no existing entry covers berbamine or Src-driven mitophagy suppression. Preclinical only, and only the truncated abstract was reviewed, so effect sizes were not verified. Educational, not clinical.",
+      "scores": [
+        30
+      ],
+      "dates": [
+        "2026-10-04T00:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42407179: behavioral improvement in two HD mouse models (3-NP toxin model and hHTT130-N transgenic)",
+        "Mechanism links mitochondrial quality control (mitophagy) and neuroinflammation, both active HD themes"
+      ],
+      "evidence_against": [
+        "Single preclinical study; 3-NP is a toxin model that does not reproduce HD genetics",
+        "Only the abstract was retrieved; doses, effect sizes and blood-brain barrier exposure not verified",
+        "Network pharmacology predictions need independent validation",
+        "No human HD data"
+      ],
+      "source": "PubMed PMID 42407179 (Berbamine improves behavioral impairments in Huntington's disease mice models...)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 187,
+    "total_hypotheses": 189,
     "last_updated": "2026-09-30T18:45:00"
   },
   "meta": {
     "total_count": 187,
     "last_updated": "2026-09-30",
-    "total_hypotheses": 187,
+    "total_hypotheses": 189,
     "total": 187
   },
   "total": 187,
