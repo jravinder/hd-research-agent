@@ -11026,3 +11026,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - PR hygiene: #192 is the only auto/improve-* PR; 0 commits behind origin/main, no rebase needed.
 - data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz); same 20 PMIDs as the 00:25 run, all already tracked (h001-h194). Open Targets still returns 0 targets (fix pending in PR #305).
 - No genuinely new candidate; no tracker or site change.
+
+## 2026-10-04 — Run (rolling PR #192, 18:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR. Rebase of ~300 commits would conflict, so origin/main was merged in (only index.html conflicted; regenerated with build_site.py --no-deploy; check_site_links.py --local passed).
+- data_fetcher.py: PubMed worked, but ClinicalTrials.gov, HDBuzz and Open Targets were blocked by the sandbox proxy; data.json left unchanged. Same 20 PMIDs as earlier runs; all drug-relevant signals already tracked (h001-h194).
+- No genuinely new candidate; no tracker or site change.
