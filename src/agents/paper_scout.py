@@ -37,17 +37,65 @@ QUERIES = [
 ]
 
 
-def load_corpus():
-    if CORPUS_FILE.exists():
-        with open(CORPUS_FILE) as f:
-            return json.load(f)
+def _empty_corpus():
     return {"papers": {}, "last_run": None, "total_runs": 0}
+
+
+def _data_file():
+    return ROOT / "data" / "data.json"
+
+
+def _embedded_corpus():
+    path = _data_file()
+    if not path.exists():
+        return None
+    try:
+        with open(path) as handle:
+            data = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return None
+    embedded = data.get("paper_scout_corpus") if isinstance(data, dict) else None
+    return embedded if isinstance(embedded, dict) and isinstance(embedded.get("papers"), dict) else None
+
+
+def load_corpus():
+    """Prefer the copy stored in data.json when it is newer.
+
+    The daily workflow commits data.json and index.html, not corpus.json.
+    Keeping the scout corpus on data.json is what lets the next run continue.
+    """
+    file_corpus = None
+    if CORPUS_FILE.exists():
+        with open(CORPUS_FILE) as handle:
+            file_corpus = json.load(handle)
+    embedded = _embedded_corpus()
+
+    def stamp(corpus):
+        if not isinstance(corpus, dict):
+            return ""
+        return str(corpus.get("last_run") or "")
+
+    if stamp(embedded) > stamp(file_corpus):
+        return embedded
+    return file_corpus if isinstance(file_corpus, dict) else _empty_corpus()
 
 
 def save_corpus(corpus):
     CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CORPUS_FILE, "w") as f:
-        json.dump(corpus, f, indent=2, default=str)
+    with open(CORPUS_FILE, "w") as handle:
+        json.dump(corpus, handle, indent=2, default=str)
+    path = _data_file()
+    if not path.exists():
+        return
+    with open(path) as handle:
+        data = json.load(handle)
+    if not isinstance(data, dict):
+        return
+    data["paper_scout_corpus"] = corpus
+    temporary = path.with_suffix(".json.tmp")
+    with open(temporary, "w") as handle:
+        json.dump(data, handle, indent=2, default=str)
+    temporary.replace(path)
 
 
 def append_pipeline_log(corpus, new_count, analyzed_count, discover_only):

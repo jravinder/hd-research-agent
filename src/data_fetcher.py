@@ -471,7 +471,7 @@ def run():
     print(f"  Trials: {data['stats']['trials_count']} ({data['stats']['recruiting_count']} recruiting)")
     print(f"  HDBuzz articles: {data['stats']['hdbuzz_count']}")
     print(f"  Targets: {data['stats']['targets_count']}")
-    print(f"  Total patients enrolled: {data['stats']['total_enrollment']}")
+    print(f"  Enrollment field sum: {data['stats']['total_enrollment']} (actual {data['stats']['actual_enrollment']}, estimated {data['stats']['anticipated_enrollment']})")
     print(f"{'='*50}\n")
 
     return data

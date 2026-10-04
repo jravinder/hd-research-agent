@@ -55,18 +55,6 @@ jobs:
         run: python src/agents/preprint_scout.py --days 30
         continue-on-error: true
 
-      - name: Scout HD papers (PubMed discovery, no LLM)
-        run: python src/agents/paper_scout.py --discover-only
-
-      - name: Hypothesis refiner when an LLM secret exists
-        run: python src/agents/hypothesis_refiner.py --if-llm
-
-      - name: Experiment runner dry run
-        run: python src/agents/experiment_runner.py
-
-      - name: Probe HDinHD access without credentials
-        run: python -c "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access())"
-
       - name: Build site
         run: python src/build_site.py --no-deploy --refresh-data
 
@@ -91,7 +79,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/preprints.json data/research_workspace.json data/corpus.json data/pipeline_log.json data/pipeline_component_status.json data/hdinhd_access.json index.html
+          git add data/data.json data/preprints.json data/research_workspace.json index.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi

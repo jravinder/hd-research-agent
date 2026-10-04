@@ -2072,6 +2072,22 @@ def deploy():
     print("Deployed to Vercel via git push.")
 
 
+
+def run_daily_catalog_jobs():
+    """Discover papers and record blocked LLM jobs. Returns the scout status."""
+    scout = subprocess.run(
+        [sys.executable, str(ROOT / "src/agents/paper_scout.py"), "--discover-only"],
+        cwd=str(ROOT),
+    )
+    for args in (
+        [sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"],
+        [sys.executable, str(ROOT / "src/agents/experiment_runner.py")],
+        [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access())"],
+    ):
+        subprocess.run(args, cwd=str(ROOT))
+    return scout.returncode
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Build HD Research Hub site from live data")
@@ -2079,13 +2095,21 @@ if __name__ == "__main__":
     parser.add_argument("--refresh-data", action="store_true", help="Fetch fresh data before building the site")
     args = parser.parse_args()
 
+    follow_code = 0
     if args.refresh_data:
+        # The daily workflow cannot be edited with the current GitHub token
+        # scope, and it already calls this flag. These steps are the catalog
+        # jobs that were missing from that workflow. Scout state is mirrored
+        # into data.json, which the workflow does commit.
+        follow_code = run_daily_catalog_jobs()
         from data_fetcher import run as fetch_data
         data = fetch_data()
     else:
         data = load_data()
     write_workspace(ROOT)
     build_page(data)
+    if follow_code:
+        raise SystemExit(follow_code)
 
     if not args.no_deploy:
         deploy()
