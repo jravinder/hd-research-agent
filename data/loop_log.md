@@ -11021,3 +11021,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - PR hygiene: #192 is the only auto/improve-* PR. Rebase conflicted again (302 commits ahead), so origin/main was merged in; index.html regenerated, data.json taken from main then refreshed (fetcher worked this run: 20 papers, 30 trials).
 - Added **h194** (berbamine, Src/AKT1/NF-kB and mitophagy; PMID 42407179; score 30, exploring). Preclinical, abstract-only, flagged unverified.
 - Skipped: AQP4 (already tracked), tiapride/tetrabenazine retrospective (clinical symptomatic, low novelty).
+
+## 2026-10-04 — Run (rolling PR #192, 12:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; 0 commits behind origin/main, no rebase needed.
+- data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz); same 20 PMIDs as the 00:25 run, all already tracked (h001-h194). Open Targets still returns 0 targets (fix pending in PR #305).
+- No genuinely new candidate; no tracker or site change.
