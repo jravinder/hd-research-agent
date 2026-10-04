@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "stats": {
-    "experiments": 11,
-    "publications": 12,
+    "experiments": 26,
+    "publications": 29,
     "papers": 45,
     "full_text_papers": 15,
     "abstract_only_papers": 30,
     "passages": 1001,
-    "corpus_papers": 86
+    "corpus_papers": 156
   },
   "publications": [
     {
@@ -28,7 +28,10 @@
       "model": "llama3.1:8b",
       "report": "data/experiment_001_report.md",
       "results": "data/experiment_001_results.json",
-      "page": "experiment-1.html"
+      "page": "experiment-1.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-002",
@@ -48,7 +51,10 @@
       "model": "llama3.1:8b",
       "report": "data/experiment_002_report.md",
       "results": "data/experiment_002_results.json",
-      "page": "experiment-2.html"
+      "page": "experiment-2.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-003",
@@ -68,7 +74,10 @@
       "model": "qwen3.5:27b",
       "report": "data/experiment_003_report.md",
       "results": "data/experiment_003_results.json",
-      "page": "experiment-3.html"
+      "page": null,
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": "EXP-003-V2"
     },
     {
       "id": "EXP-003-GEMMA",
@@ -88,7 +97,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_003_gemma4_report.md",
       "results": "data/experiment_003_gemma4_results.json",
-      "page": null
+      "page": "experiment-3.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-004",
@@ -108,7 +120,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_004_somatic_cag_report.md",
       "results": "data/experiment_004_somatic_cag_results.json",
-      "page": "experiment-4.html"
+      "page": null,
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": "EXP-004-V2"
     },
     {
       "id": "EXP-005",
@@ -128,7 +143,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_005_report.md",
       "results": "data/experiment_005_expanded_results.json",
-      "page": null
+      "page": null,
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-006",
@@ -148,7 +166,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_006_june2026_report.md",
       "results": "data/experiment_006_june2026_results.json",
-      "page": null
+      "page": null,
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-007",
@@ -168,7 +189,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_007_lipid_proteostasis_report.md",
       "results": "data/experiment_007_lipid_proteostasis_results.json",
-      "page": "experiment-7.html"
+      "page": "experiment-7.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-008",
@@ -188,7 +212,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_008_epigenetic_tet1_report.md",
       "results": "data/experiment_008_epigenetic_tet1_results.json",
-      "page": "experiment-8.html"
+      "page": "experiment-8.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-009",
@@ -208,7 +235,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_009_gut_brain_axis_report.md",
       "results": "data/experiment_009_gut_brain_axis_results.json",
-      "page": "experiment-9.html"
+      "page": "experiment-9.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-010",
@@ -228,7 +258,10 @@
       "model": "gemma4:latest",
       "report": "data/experiment_010_nad_metabolic_report.md",
       "results": "data/experiment_010_results.json",
-      "page": "experiment-10.html"
+      "page": "experiment-10.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     },
     {
       "id": "EXP-011",
@@ -252,8 +285,403 @@
       "report": "data/experiment_011_chorea_footwear_report.md",
       "results": null,
       "page": "experiment-11.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null,
       "image": "media/experiment-11/lab/concept-poster.png",
       "image_alt": "Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear."
+    },
+    {
+      "id": "EXP-003-V2",
+      "number": 3,
+      "status": "published",
+      "title": "Qwen comparison: the saved run timed out",
+      "question": "Did the April 2 Qwen 3.5 run produce findings that can be compared with Llama?",
+      "method": "Counted analysis errors and the synthesis object in experiment_003_results.json. Ollama was not called again.",
+      "summary": "All 16 paper analyses and the cross-paper synthesis failed with an Ollama read timeout at localhost:11434. The file records input size only. No Qwen finding was produced.",
+      "limitations": [
+        "This closes an empty report; it is not a model comparison.",
+        "Titles were not stored, so none are reconstructed.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "qwen3.5:27b (artifact audit; model not rerun)",
+      "report": "data/experiment_003_v2_report.md",
+      "results": "data/experiment_003_results.json",
+      "page": null,
+      "version": 2,
+      "supersedes": "EXP-003",
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-004-V2",
+      "number": 4,
+      "status": "published",
+      "title": "Somatic CAG screen transcribed from the saved Gemma synthesis",
+      "question": "What target and modality rankings did the April 7 Gemma run actually save?",
+      "method": "Transcribed the synthesis object from experiment_004_somatic_cag_results.json. No model was rerun.",
+      "summary": "The saved synthesis ranks MSH3, PMS1 and FAN1 and records 68 parsed analyses plus 7 JSON parse failures. Those ranks are the model's assessment, not a new measurement.",
+      "limitations": [
+        "Seven paper analyses failed to parse and are excluded from the synthesis.",
+        "Ranks are not clinical effect sizes.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "gemma4:latest (artifact audit; model not rerun)",
+      "report": "data/experiment_004_v2_report.md",
+      "results": "data/experiment_004_somatic_cag_results.json",
+      "page": "experiment-4.html",
+      "version": 2,
+      "supersedes": "EXP-004",
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-024",
+      "number": 24,
+      "status": "published",
+      "title": "HDinHD access probe: no public catalog",
+      "question": "Can this hub ingest HDinHD perturbation, omics, gene-set, animal-model, and GeM-HD data without an account?",
+      "method": "HTTP probe of the description page, the account form, and explorer.hdinhd.org, with redirects followed and no login.",
+      "summary": "Explorer redirects to a login page. The probe saved zero catalog rows. A normalizer and a synthetic fixture exist for when HDINHD_TOKEN is available.",
+      "limitations": [
+        "Logged-out responses cannot prove what an approved account can export.",
+        "No HDinHD study counts were copied from the marketing page.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "none (HTTP probe)",
+      "report": "data/experiment_024_hdinhd_report.md",
+      "results": "data/hdinhd_access.json",
+      "page": "experiment-24.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-025",
+      "number": 25,
+      "status": "published",
+      "title": "Paper corpus catch-up after the May 5 stall",
+      "question": "Did papers stop updating because PubMed was empty, or because paper_scout was not scheduled?",
+      "method": "Compared the May 5 corpus and pipeline log with the daily workflow, then ran paper_scout --discover-only. A 429 on the first detail fetch was retried.",
+      "summary": "The scout corpus had stopped on 2026-05-05 at 86 papers while data_fetcher kept refreshing homepage papers. Discover-only search raised the corpus to 156 papers and analyzed none, because no LLM is configured.",
+      "limitations": [
+        "Broad queries saved some non-HD titles; they were not rescored.",
+        "NCBI_API_KEY was not set.",
+        "Scripts 12-23 were not executed; their published accounts only record that block.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "none (PubMed discovery)",
+      "report": "data/experiment_025_paper_refresh_report.md",
+      "results": "data/experiment_025_paper_refresh_results.json",
+      "page": "experiment-25.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-012",
+      "number": 12,
+      "status": "published",
+      "title": "Kynurenine Pathway Dysregulation in HD \u2014 KMO, IDO1, and QUIN/KYNA Imbalance",
+      "question": "1. How well does QUIN/KYNA imbalance explain MSN/SPN vulnerability in HD striatum? 2. Can KMO inhibition (CHDI-00340246, Ro61-8048) reduce HD pathology independently of mHTT lowering? 3. Is IDO1 inhibition (epacadostat repurposing) tractable for HD neuropsychiatric symptoms? 4. Does kynurenine pathway dysregulation interact with other HD mechanisms (NAD+/h021, neuroinflam/h001)?",
+      "method": "Checked run_experiment_12_kynurenine_pathway.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_012_blocked_report.md",
+      "results": "data/experiment_012_blocked_results.json",
+      "page": "experiment-12.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-013",
+      "number": 13,
+      "status": "published",
+      "title": "Complement Cascade & Neuroinflammation in HD",
+      "question": "Is complement-mediated synaptic pruning a tractable therapeutic target in Huntington's Disease?",
+      "method": "Checked run_experiment_13_complement_neuroinflammation.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_013_blocked_report.md",
+      "results": "data/experiment_013_blocked_results.json",
+      "page": "experiment-13.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-014",
+      "number": 14,
+      "status": "published",
+      "title": "Cognitive Pharmacotherapy in Huntington's Disease",
+      "question": "Which pharmacological approaches best target cognitive decline in HD, and does the cholinergic system offer a tractable repurposing opportunity?",
+      "method": "Checked run_experiment_14_cognitive_pharmacotherapy.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_014_blocked_report.md",
+      "results": "data/experiment_014_blocked_results.json",
+      "page": "experiment-14.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-015",
+      "number": 15,
+      "status": "published",
+      "title": "SEMA4D Neuroinflammation Axis in Huntington's Disease",
+      "question": "Does semaphorin 4D (SEMA4D) / Plexin-B1 signaling represent a tractable upstream neuroinflammation target in HD, and what is the evidence for pepinemab (VX15/2503) beyond the SIGNAL-HD Phase 2 trial?",
+      "method": "Checked run_experiment_15_sema4d_neuroinflammation.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_015_blocked_report.md",
+      "results": "data/experiment_015_blocked_results.json",
+      "page": "experiment-15.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-016",
+      "number": 16,
+      "status": "published",
+      "title": "Mitochondrial Membrane Stabilization in HD",
+      "question": "1. Is Complex II (succinate dehydrogenase) loss a driver or consequence of mHTT toxicity? 2. Does cardiolipin disruption precede or follow mHTT aggregation in HD neurons? 3. What is the therapeutic window for elamipretide (SS-31) in HD striatum? 4. How does inner mitochondrial membrane (IMM) stabilization compare to NAD+ restoration (h021)? 5. Can combining IMM stabilization (elamipretide) with NAD+ precursors (NR/NMN) rescue energy failure?",
+      "method": "Checked run_experiment_16_mitochondrial_membrane.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_016_blocked_report.md",
+      "results": "data/experiment_016_blocked_results.json",
+      "page": "experiment-16.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-017",
+      "number": 17,
+      "status": "published",
+      "title": "PDE10A Inhibitors \u2014 Striatal cAMP/cGMP Rescue in HD",
+      "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
+      "method": "Checked run_experiment_17_pde10a_striatal_rescue.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_017_blocked_report.md",
+      "results": "data/experiment_017_blocked_results.json",
+      "page": "experiment-17.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-018",
+      "number": 18,
+      "status": "published",
+      "title": "GLP-1R Agonists \u2014 Neuroprotection Repurposing for HD",
+      "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models \u2014 and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
+      "method": "Checked run_experiment_18_glp1r_neurodegeneration.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_018_blocked_report.md",
+      "results": "data/experiment_018_blocked_results.json",
+      "page": "experiment-18.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-019",
+      "number": 19,
+      "status": "published",
+      "title": "MPC Inhibition & ISR Normalization in HD",
+      "question": "Does inhibiting the Mitochondrial Pyruvate Carrier (MPC) to attenuate Integrated Stress Response (ISR) overactivation represent a viable disease-modification strategy for Huntington's Disease?",
+      "method": "Checked run_experiment_19_mpc_isr_inhibition.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_019_blocked_report.md",
+      "results": "data/experiment_019_blocked_results.json",
+      "page": "experiment-19.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-020",
+      "number": 20,
+      "status": "published",
+      "title": "Ferroptosis & Iron Chelation in HD",
+      "question": "Is ferroptosis \u2014 iron-dependent, GPX4-regulated lipid peroxidation cell death \u2014 a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
+      "method": "Checked run_experiment_20_ferroptosis_iron_chelation.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_020_blocked_report.md",
+      "results": "data/experiment_020_blocked_results.json",
+      "page": "experiment-20.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-021",
+      "number": 21,
+      "status": "published",
+      "title": "cGAS-STING Innate Immune Pathway in HD",
+      "question": "Does mHTT-driven mitochondrial DNA (mtDNA) release activate the cGAS-STING innate immune axis in HD striatal neurons, and can STING inhibitors suppress the resulting type I interferon neuroinflammatory cascade to slow HD neurodegeneration?",
+      "method": "Checked run_experiment_21_cgas_sting_innate_immunity.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_021_blocked_report.md",
+      "results": "data/experiment_021_blocked_results.json",
+      "page": "experiment-21.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-022",
+      "number": 22,
+      "status": "published",
+      "title": "Adenosine A2A Receptor Antagonism for HD MSN Protection",
+      "question": "1. What is the mechanistic basis for A2A receptor overactivation in HD striatal MSNs? 2. Does istradefylline rescue HD phenotypes in R6/2 or zQ175 models? 3. What is the A2AR-cAMP-PKA-BDNF signaling cascade in MSN vulnerability? 4. How does A2A antagonism compare with or complement PDE10A inhibition? 5. Is there epidemiological evidence linking caffeine intake to delayed HD onset? 6. What is the druggability and CNS pharmacology of A2A antagonists? 7. Are there HD-specific A2A receptor expressio",
+      "method": "Checked run_experiment_22_adenosine_a2a_msnprotection.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_022_blocked_report.md",
+      "results": "data/experiment_022_blocked_results.json",
+      "page": "experiment-22.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-023",
+      "number": 23,
+      "status": "published",
+      "title": "Thiamine + Biotin TCA Cycle Rescue in HD",
+      "question": "Can high-dose thiamine and biotin restore TCA cycle enzyme activity in HD striatum, and what is the mechanistic overlap with BTBGD?",
+      "method": "Checked run_experiment_23_thiamine_biotin_tca_rescue.py and did not execute it. No LLM backend was reachable.",
+      "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
+      "limitations": [
+        "No PubMed search was run for this script.",
+        "No model output.",
+        "Not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "not run",
+      "report": "data/experiment_023_blocked_report.md",
+      "results": "data/experiment_023_blocked_results.json",
+      "page": "experiment-23.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "id": "EXP-026",
+      "number": 26,
+      "status": "published",
+      "title": "What the shoe-building note actually connects to",
+      "question": "Is there a shoe manufacturing project, or only the unbuilt EXP-011 design study?",
+      "method": "Searched this repo and jravinder GitHub code, read the EXP-011 audit, and fetched the Formlabs page that audit cites.",
+      "summary": "The only HD shoe work found is Experiment #11, an unbuilt design study merged in PR 282. Named factories are capability examples, not partners. Other shoe hits in Ravi's repos are unrelated.",
+      "limitations": [
+        "GitHub code search can miss unindexed private text.",
+        "New Balance, Formlabs, Adidas, and Materialise were not contacted.",
+        "Not a product recommendation and not medical advice."
+      ],
+      "run_state": "completed",
+      "published_date": "2026-10-04",
+      "model": "none (repository search)",
+      "report": "data/experiment_026_shoe_tiein_report.md",
+      "results": "data/experiment_026_shoe_tiein_results.json",
+      "page": "experiment-26.html",
+      "version": 1,
+      "supersedes": null,
+      "superseded_by": null
     }
   ]
 }

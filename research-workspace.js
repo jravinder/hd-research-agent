@@ -49,9 +49,12 @@
       detail.hidden = !record;
       if (!record) return;
       const meta = element('div', null, 'study-meta');
-      meta.append(element('span', record.id), element('span', date(record.published_date)), element('span', stateLabels[record.run_state] || 'Saved run', 'run-state ' + record.run_state));
+      const state = (stateLabels[record.run_state] || 'Saved run') + (record.superseded_by ? ' · superseded' : '');
+      meta.append(element('span', record.id), element('span', date(record.published_date)), element('span', state, 'run-state ' + record.run_state));
+      if (record.version) meta.append(element('span', 'v' + record.version));
       const title = element('h2', record.title); title.id = 'study-title';
       detail.append(meta, title, element('p', record.question, 'study-question'));
+      if (record.superseded_by) detail.append(element('p', 'Superseded by ' + record.superseded_by + '. This run is kept as history and is not the featured version.', 'record-date'));
       const actions = element('div', null, 'study-actions');
       if (safeArtifact(record.page)) {
         const writeup = link(record.page, 'Read write-up', 'arrow_forward');
@@ -105,7 +108,8 @@
         row.setAttribute('aria-current', String(record.id === selected));
         const meta = element('span', null, 'experiment-label');
         meta.append(element('span', record.id), element('span', date(record.published_date)));
-        row.append(meta, element('span', record.title, 'experiment-title'), element('span', stateLabels[record.run_state] || 'Saved run', 'experiment-type'));
+        const label = (stateLabels[record.run_state] || 'Saved run') + (record.superseded_by ? ' · superseded' : '');
+        row.append(meta, element('span', record.title, 'experiment-title'), element('span', label, 'experiment-type'));
         row.addEventListener('click', event => {
           root.HDAnalytics?.track('research_item_select');
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
