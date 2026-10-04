@@ -1,4 +1,5 @@
 {
+  "last_updated": "2026-09-12T12:03:03.432287",
   "papers": [
     {
       "pmid": "41622913",
@@ -57,6 +58,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42801535/"
     },
     {
+      "pmid": "42714706",
+      "title": "Evaluation of curcumin as an exploratory pharmacological tool for modulating dysregulated molecular pathways in cellular models of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder caused by expansion of CAG trinucleotide repeats in the HTT gene, resulting in an aggregation-prone mutant huntingtin protein (mHTT) and progressive neuronal dysfunction. HD pathogenesis involves disturbances in protein homeostasis, mitochondrial function, oxidative stress, epigenetic regulation, and inflammatory signalling. We investigated the effects of curcumin, a naturally occurring polyphenol, on these disease-relevant proc",
+      "journal": "Molecular biology reports",
+      "pub_date": "2026 Sep",
+      "authors": "Singh S, Mehta R, Dabhi R",
+      "keywords": [
+        "Antioxidant",
+        "Curcumin",
+        "Cytokine",
+        "Huntington\u2019s disease",
+        "Peripheral immune system",
+        "Therapeutics"
+      ],
+      "hd_relevance_score": 24,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42714706/"
+    },
+    {
       "pmid": "42817626",
       "title": "Chaperone-mediated remodelling of mutant huntingtin.",
       "abstract": "Huntington's disease is caused by the trinucleotide repeat CAG expansion in the huntingtin gene, resulting in an N-terminal polyglutamine (polyQ) tract that renders the huntingtin protein (HTT) prone to misfolding and aggregation. Although polyQ expansion is an intrinsic driver of aggregation, the folding trajectory of HTT is strongly shaped by molecular chaperones that detect all conformational entities of HTT and as such bind to soluble HTT and suppress \u03b2-sheet formation, target HTT for protea",
@@ -90,24 +109,6 @@
       ],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42735686/"
-    },
-    {
-      "pmid": "42690709",
-      "title": "Chaperone-assisted selective autophagy (CASA) in polyglutamine-related diseases: From mechanisms to therapeutic perspectives.",
-      "abstract": "Chaperone-assisted selective autophagy (CASA) is a crucial process aimed at maintaining proteostasis in several neurodegenerative diseases associated with protein misfolding, including polyglutamine (polyQ) diseases. Autophagy is a critical lysosome-mediated degradation pathway, particularly essential in neurons, which are highly susceptible to proteotoxic stress due to their post-mitotic nature. Selective autophagy pathways, including CASA, ensure the targeted removal of misfolded proteins and ",
-      "journal": "Journal of Huntington's disease",
-      "pub_date": "2026 Sep",
-      "authors": "Tedesco B, Chierichetti M, Cristofani R",
-      "keywords": [
-        "CAG repeat expansions",
-        "Huntington disease",
-        "chaperone-assisted selective autophagy",
-        "polyglutamine diseases",
-        "protein misfolding",
-        "spinal and bul muscular atrophy"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/"
     },
     {
       "pmid": "42786474",
@@ -199,6 +200,24 @@
       ],
       "hd_relevance_score": 17,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42752279/"
+    },
+    {
+      "pmid": "42732028",
+      "title": "Decreased cerebrospinal fluid TNFRSF8 (sCD30) confirmed as a biomarker of Huntington's disease progression.",
+      "abstract": "In Huntington's disease (HD), clinical heterogeneity in age at onset and disease progression poses demands on precision medicine approaches. Biofluid biomarkers are needed to monitor disease progression, but may also provide insights into pathogenic mechanisms and support the development of disease-modifying therapies (DMTs). To identify dysregulated cerebrospinal fluid (CSF) proteins in HTT gene expansion carriers (HDGECs), and to evaluate their relationship with disease progression. CSF was co",
+      "journal": "Journal of neurology",
+      "pub_date": "2026 Sep",
+      "authors": "Gr\u00e9tarsd\u00f3ttir HM, Cunningham JL, Rasmusson A",
+      "keywords": [
+        "Biomarker",
+        "Huntington\u2019s disease",
+        "Neuroinflammation",
+        "Proteomics",
+        "SCD30",
+        "TNFRSF8"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42732028/"
     },
     {
       "pmid": "42407179",
@@ -317,23 +336,6 @@
       ],
       "hd_relevance_score": 14,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42811636/"
-    },
-    {
-      "pmid": "42811890",
-      "title": "Zebrafish as an Alternative Animal Model of Huntington's Disease: Challenges and Future Directions.",
-      "abstract": "Huntington's disease (HD) is a lethal autosomal dominant neurodegenerative disorder characterized by progressing cognitive, motor, and other behavioral deficits. Animal models, especially rodent-based, are a valuable tool to study brain disorders, including HD. Given the existence of multiple valid and predictive models of HD and other brain disorders, we are now entering a phase of mechanistic discovery, as research shifts towards phenotype-based screening and multi-omic validation. In addition",
-      "journal": "Journal of integrative neuroscience",
-      "pub_date": "2026 Sep",
-      "authors": "Cui J, Yu Z, Fu Z",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "animal model",
-        "cross-taxon analyses",
-        "translational research",
-        "zebrafish"
-      ],
-      "hd_relevance_score": 13,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42811890/"
     }
   ],
   "trials": [
@@ -671,95 +673,66 @@
   "hdbuzz": [
     {
       "title": "AMT-130 at Four Years: Hopeful Signs, Complex Controls",
-      "link": "https://en.hdbuzz.net/amt-130-at-four-years-hopeful-signs-complex-controls/",
+      "link": "https://en.hdbuzz.net/582-amt-130-at-four-years-hopeful-signs-complex-controls/",
       "pub_date": "Wed, 30 Sep 2026 13:00:00 +0000",
       "description": "uniQure reports that after 4 years, people given high-dose AMT-130 continue to show signs of slower HD progression, providing hope for their recent regulatory submission. But the new analyses are nuanced. We unpack the hopeful, but complex results."
     },
     {
       "title": "September 2026: This month in Huntington\u2019s disease research",
-      "link": "https://en.hdbuzz.net/september-2026-this-month-in-huntingtons-disease-research/",
+      "link": "https://en.hdbuzz.net/581-september-2026-this-month-in-huntingtons-disease-research/",
       "pub_date": "Mon, 28 Sep 2026 13:00:00 +0000",
       "description": "September brought progress across the HD research landscape. From brain waves and visual thinking to DNA repeats, nutrition, inclusive care, new technologies, and encouraging SKY-0515 data, we round up a busy month in Huntington\u2019s disease research.\u00a0"
     },
     {
       "title": "Studying Stutters: What 900,000 genomes teach us about growing DNA repeats",
-      "link": "https://en.hdbuzz.net/studying-stutters-what-900000-genomes-teach-us-about-growing-dna-repeats/",
+      "link": "https://en.hdbuzz.net/580-studying-stutters-what-900000-genomes-teach-us-about-growing-dna-repeats/",
       "pub_date": "Thu, 24 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f7 min read &#124; The CAG repeat that causes HD has a tendency to grow with age. New research on over 900,000 people uncovers parallel patterns and finds CAG growth can happen in many other parts of the genome.\n"
+      "description": "The CAG repeat that causes HD has a tendency to grow with age. New research on over 900,000 people uncovers parallel patterns and finds CAG growth can happen in many other parts of the genome.\n"
     },
     {
       "title": "Highlighting Mental Health Disparities in Indigenous Communities Affected by Huntington\u2019s Disease",
-      "link": "https://en.hdbuzz.net/highlighting-mental-health-disparities-in-indigenous-communities-affected-by-huntingtons-disease/",
+      "link": "https://en.hdbuzz.net/579-highlighting-mental-health-disparities-in-indigenous-communities-affected-by-huntingtons-disease/",
       "pub_date": "Mon, 21 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f12 min read &#124; Unique research highlights an overlooked mental health disparity among Indigenous North American people with HD - and the need for care grounded in trust, community partnership, and cultural understanding.\n"
+      "description": "Unique research highlights an overlooked mental health disparity among Indigenous North American people with HD - and the need for care grounded in trust, community partnership, and cultural understanding.\n"
     },
     {
       "title": "Encouraging news from Skyhawk, as SKY-0515 Phase 1/2 data continues to hold promise",
-      "link": "https://en.hdbuzz.net/encouraging-news-from-skyhawk-as-sky-0515-phase-1-2-data-continues-to-hold-promise/",
+      "link": "https://en.hdbuzz.net/578-encouraging-news-from-skyhawk-as-sky-0515-phase-1-2-data-continues-to-hold-promise/",
       "pub_date": "Wed, 16 Sep 2026 13:00:00 +0000",
       "description": "Skyhawk shared data at the 15 month mark for SKY-0515 treatment in people with HD in their Phase 1/2 trial. The drug is working as designed and there are some encouraging signs that it could be helpful for some symptoms of HD.\u00a0"
     },
     {
       "title": "Food for Thought: The Importance of Nutrition in Huntington\u2019s Disease",
-      "link": "https://en.hdbuzz.net/food-for-thought-the-importance-of-nutrition-in-huntingtons-disease/",
+      "link": "https://en.hdbuzz.net/577-food-for-thought-the-importance-of-nutrition-in-huntingtons-disease/",
       "pub_date": "Mon, 14 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f8 min read &#124; What if nutrition is one of the warning lights we should be checking earlier in Huntington\u2019s disease? New research suggests simple nutrition measures may help identify when people with HD need extra support. "
+      "description": "What if nutrition is one of the warning lights we should be checking earlier in Huntington\u2019s disease? New research suggests simple nutrition measures may help identify when people with HD need extra support. "
     },
     {
       "title": "Could Brain Waves Help Track Huntington\u2019s Disease?",
-      "link": "https://en.hdbuzz.net/could-brain-waves-help-track-huntingtons-disease/",
+      "link": "https://en.hdbuzz.net/576-could-brain-waves-help-track-huntingtons-disease/",
       "pub_date": "Thu, 10 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f7 min read &#124; A review of 23 studies found that EEG changes were linked to disease progression and clinical measures in HD. While more research is needed, EEG holds potential to become a simple, non-invasive biomarker for monitoring HD over time. \n"
+      "description": "A review of 23 studies found that EEG changes were linked to disease progression and clinical measures in HD. While more research is needed, EEG holds potential to become a simple, non-invasive biomarker for monitoring HD over time. \n"
     },
     {
       "title": "Hot techniques in HD research",
-      "link": "https://en.hdbuzz.net/hot-techniques-in-hd-research/",
+      "link": "https://en.hdbuzz.net/575-hot-techniques-in-hd-research/",
       "pub_date": "Mon, 07 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f11 min read &#124; Five HD scientists discuss the cutting-edge techniques driving their work. These technical innovations will provide biological insights and move us closer to treatments. "
+      "description": "Five HD scientists discuss the cutting-edge techniques driving their work. These technical innovations will provide biological insights and move us closer to treatments. "
     },
     {
       "title": "Keeping an Eye on HD: Can Visual Thinking Skills Help Track Disease Progression?",
-      "link": "https://en.hdbuzz.net/keeping-an-eye-on-hd-can-visual-thinking-skills-help-track-disease-progression/",
+      "link": "https://en.hdbuzz.net/574-keeping-an-eye-on-hd-can-visual-thinking-skills-help-track-disease-progression/",
       "pub_date": "Thu, 03 Sep 2026 13:00:00 +0000",
-      "description": "\u23f1\ufe0f8 min read &#124; What if Huntington\u2019s disease changes how we \u201csee\u201d the world before we even notice symptoms?  New research suggests visual thinking skills may help track HD progression over time."
+      "description": "What if Huntington\u2019s disease changes how we \u201csee\u201d the world before we even notice symptoms?  New research suggests visual thinking skills may help track HD progression over time."
     },
     {
       "title": "August 2026: This month in Huntington\u2019s disease research",
-      "link": "https://en.hdbuzz.net/august-2026-this-month-in-huntingtons-disease-research/",
+      "link": "https://en.hdbuzz.net/573-august-2026-this-month-in-huntingtons-disease-research/",
       "pub_date": "Mon, 31 Aug 2026 13:00:00 +0000",
       "description": "August was another busy month for HD research! Learnings from past trials, new approaches to huntingtin lowering, the start of INSIGHTT and PRECISE-HD, three packed days at HD2026, and the HDBuzz Prize: we\u2019ve got you covered.\u00a0"
     }
   ],
   "targets": [],
-  "last_updated": "2026-09-12T12:03:03.432287",
-  "stale_sources": [
-    "papers",
-    "trials",
-    "hdbuzz",
-    "targets"
-  ],
-  "source_status": {
-    "papers": {
-      "status": "error",
-      "last_updated": "2026-10-03T13:04:14.735417",
-      "last_attempt": "2026-10-04T00:22:30.554133"
-    },
-    "trials": {
-      "status": "error",
-      "last_updated": "2026-10-03T13:04:14.735417",
-      "last_attempt": "2026-10-04T00:22:30.554133"
-    },
-    "hdbuzz": {
-      "status": "error",
-      "last_updated": "2026-10-03T13:04:14.735417",
-      "last_attempt": "2026-10-04T00:22:30.554133"
-    },
-    "targets": {
-      "status": "error",
-      "last_updated": "2026-09-12T12:03:03.432287",
-      "last_attempt": "2026-10-04T00:22:30.554133"
-    }
-  },
   "stats": {
     "papers_count": 20,
     "trials_count": 30,
@@ -767,5 +740,27 @@
     "targets_count": 0,
     "total_enrollment": 110424,
     "recruiting_count": 23
+  },
+  "source_status": {
+    "papers": {
+      "status": "ok",
+      "last_attempt": "2026-10-04T13:44:30.235473",
+      "last_updated": "2026-10-04T13:44:30.235473"
+    },
+    "trials": {
+      "status": "ok",
+      "last_attempt": "2026-10-04T13:44:30.235473",
+      "last_updated": "2026-10-04T13:44:30.235473"
+    },
+    "hdbuzz": {
+      "status": "ok",
+      "last_attempt": "2026-10-04T13:44:30.235473",
+      "last_updated": "2026-10-04T13:44:30.235473"
+    },
+    "targets": {
+      "status": "error",
+      "last_attempt": "2026-10-04T13:44:30.235473",
+      "last_updated": "2026-09-12T12:03:03.432287"
+    }
   }
 }
