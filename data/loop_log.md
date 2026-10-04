@@ -2671,3 +2671,14 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## Run 2026-10-04 (no-op: rolling PR needs maintainer decision)
+
+**Branch:** claude/vibrant-rubin-h4ztke (log only, no PR)
+
+- Rolling PR #192 is open with 304 commits / 414 files, ~2.5 months old. Adding more to it grows an unreviewable diff, so this run did not add an improvement.
+- 20 other PRs are open (#259-#315), mostly guardrail fixes and single hypotheses. Opening another would add to the backlog.
+- Suggested maintainer action: squash-merge or split #192, then merge the small fix PRs (#311, #313, #309) so the next run starts from a clean base.
+- No new drug, experiment, query or site change this run.
