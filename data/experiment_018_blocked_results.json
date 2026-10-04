@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-018",
+  "executed": false,
+  "script": "src/run_experiment_18_glp1r_neurodegeneration.py",
+  "papers_fetched_by_this_run": 0,
+  "model_calls": 0,
+  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
+  "research_question_copied_from_script": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models \u2014 and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing"
+}

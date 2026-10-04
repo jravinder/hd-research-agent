@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "source": "synthetic-fixture-not-hdinhd",
+  "note": "Shape example only. These rows were not downloaded from HDinHD.",
+  "records": [
+    {"kind": "perturbation", "id": "fixture-pert-1", "label": "Synthetic perturbation", "organism": "mouse"},
+    {"kind": "omics", "id": "fixture-omics-1", "label": "Synthetic omics dataset", "organism": "mouse"},
+    {"kind": "gene_set", "id": "fixture-genes-1", "label": "Synthetic gene set", "organism": "human"},
+    {"kind": "animal_model", "id": "fixture-model-1", "label": "Synthetic knock-in line", "organism": "mouse"},
+    {"kind": "gem_hd", "id": "fixture-gwas-1", "label": "Synthetic modifier locus", "organism": "human"}
+  ]
+}

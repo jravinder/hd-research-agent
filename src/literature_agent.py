@@ -1,5 +1,6 @@
 """Literature Agent — fetches and analyzes recent Huntington's disease papers from PubMed."""
 
+import os
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -37,6 +38,28 @@ class Paper:
     keywords: list[str]
 
 
+
+def _pubmed_get(url, params, timeout):
+    """Retry HTTP 429. NCBI_API_KEY raises the rate limit when it is set."""
+    params = dict(params)
+    api_key = os.environ.get("NCBI_API_KEY")
+    if api_key:
+        params["api_key"] = api_key
+    delay = 2
+    response = None
+    for attempt in range(4):
+        response = requests.get(url, params=params, timeout=timeout)
+        if response.status_code != 429:
+            response.raise_for_status()
+            return response
+        if attempt == 3:
+            break
+        time.sleep(delay)
+        delay *= 2
+    response.raise_for_status()
+    return response
+
+
 def search_pubmed(query: str = "huntington disease", days: int = 30, max_results: int = 20) -> list[str]:
     """Search PubMed and return PMIDs."""
     min_date = (datetime.now() - timedelta(days=days)).strftime("%Y/%m/%d")
@@ -52,8 +75,7 @@ def search_pubmed(query: str = "huntington disease", days: int = 30, max_results
         "maxdate": max_date,
         "retmode": "json",
     }
-    resp = requests.get(PUBMED_SEARCH, params=params, timeout=30)
-    resp.raise_for_status()
+    resp = _pubmed_get(PUBMED_SEARCH, params, timeout=30)
     data = resp.json()
     return data.get("esearchresult", {}).get("idlist", [])
 
@@ -68,8 +90,7 @@ def fetch_papers(pmids: list[str]) -> list[Paper]:
         "id": ",".join(pmids),
         "retmode": "xml",
     }
-    resp = requests.get(PUBMED_FETCH, params=params, timeout=60)
-    resp.raise_for_status()
+    resp = _pubmed_get(PUBMED_FETCH, params, timeout=60)
 
     root = ET.fromstring(resp.text)
     papers = []

@@ -27,6 +27,78 @@ DATA_FILE = DATA_DIR / "data.json"
 PUBMED_SEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 CT_API = "https://clinicaltrials.gov/api/v2/studies"
+
+
+OPEN_TARGETS_QUERY = """
+    query {
+      disease(efoId: "MONDO_0007739") {
+        name
+        associatedTargets(page: {index: 0, size: 20}) {
+          rows {
+            target { approvedSymbol approvedName }
+            score
+          }
+        }
+      }
+    }
+    """
+
+
+def trial_enrollment_summary(trials):
+    """Sum enrollment from the same trial records the page renders.
+
+    ClinicalTrials.gov stores an enrollment count plus a type of ACTUAL or
+    ANTICIPATED. Those are not interchangeable, and they are not unique patients.
+    """
+    studies = [row for row in (trials or []) if isinstance(row, dict)]
+
+    def count(row):
+        try:
+            return int(row.get("enrollment") or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    actual = anticipated = untyped = 0
+    for row in studies:
+        value = count(row)
+        kind = str(row.get("enrollment_type") or "").upper()
+        if kind == "ACTUAL":
+            actual += value
+        elif kind in {"ANTICIPATED", "ESTIMATED"}:
+            anticipated += value
+        else:
+            untyped += value
+    return {
+        "studies": len(studies),
+        "recruiting": sum(1 for row in studies if row.get("status") == "RECRUITING"),
+        "actual": actual,
+        "anticipated": anticipated,
+        "untyped": untyped,
+        "total": actual + anticipated + untyped,
+    }
+
+
+def enrollment_blurb(summary):
+    """One sentence whose figures are exactly the summary of the rendered rows.
+
+    ClinicalTrials.gov calls a planned count ESTIMATED or ANTICIPATED. Those
+    must not be labeled as patients already enrolled.
+    """
+    parts = [
+        f"{summary['studies']} tracked studies",
+        f"{summary['actual']:,} recorded as actual enrollment",
+        f"{summary['anticipated']:,} recorded as estimated enrollment",
+    ]
+    if summary["untyped"]:
+        parts.append(f"{summary['untyped']:,} enrollment counts with no type")
+    parts.append(f"{summary['recruiting']} recruiting now")
+    return (
+        ", ".join(parts) + ". "
+        "These figures are the sum of the ClinicalTrials.gov enrollment fields in this table, "
+        "not a count of unique patients."
+    )
+
+
 HDBUZZ_RSS = "https://en.hdbuzz.net/feed"
 
 
@@ -228,7 +300,12 @@ def fetch_trials(condition="Huntington Disease", max_results=30):
             intervention_names = [i.get("name", "") for i in interventions[:3]]
             phases = design.get("phases", [])
             enrollment_info = design.get("enrollmentInfo", {})
-            enrollment = enrollment_info.get("count", 0) if isinstance(enrollment_info, dict) else 0
+            if isinstance(enrollment_info, dict):
+                enrollment = enrollment_info.get("count", 0) or 0
+                enrollment_type = enrollment_info.get("type") or ""
+            else:
+                enrollment = 0
+                enrollment_type = ""
 
             nct_id = ident.get("nctId", "")
             trials.append({
@@ -239,6 +316,7 @@ def fetch_trials(condition="Huntington Disease", max_results=30):
                 "sponsor": sponsor_mod.get("leadSponsor", {}).get("name", ""),
                 "intervention": "; ".join(intervention_names),
                 "enrollment": enrollment,
+                "enrollment_type": enrollment_type,
                 "url": f"https://clinicaltrials.gov/study/{nct_id}",
                 "start_date": status_mod.get("startDateStruct", {}).get("date", ""),
             })
@@ -278,23 +356,12 @@ def fetch_hdbuzz():
 def fetch_open_targets():
     """Fetch HD targets; return None on failure, [] on valid no matches."""
     print("  Open Targets: fetching HD disease associations...")
-    query = """
-    query {
-      disease(efoId: "MONDO_0007739") {
-        name
-        associatedTargets(page: {size: 20}) {
-          rows {
-            target { approvedSymbol approvedName }
-            score
-          }
-        }
-      }
-    }
-    """
+    # Platform API now requires Pagination.index (Int!). Omitting it returns
+    # a GraphQL error and has failed every refresh since 2026-09-12.
     try:
         resp = requests.post(
             "https://api.platform.opentargets.org/api/v4/graphql",
-            json={"query": query},
+            json={"query": OPEN_TARGETS_QUERY},
             timeout=15,
         )
         resp.raise_for_status()
@@ -374,13 +441,17 @@ def run():
     )
 
     # Summary stats
+    enrollment = trial_enrollment_summary(data["trials"])
     data["stats"] = {
         "papers_count": len(data["papers"]),
-        "trials_count": len(data["trials"]),
+        "trials_count": enrollment["studies"],
         "hdbuzz_count": len(data["hdbuzz"]),
         "targets_count": len(data["targets"]),
-        "total_enrollment": sum(t.get("enrollment", 0) for t in data["trials"]),
-        "recruiting_count": sum(1 for t in data["trials"] if t.get("status") == "RECRUITING"),
+        "total_enrollment": enrollment["total"],
+        "actual_enrollment": enrollment["actual"],
+        "anticipated_enrollment": enrollment["anticipated"],
+        "untyped_enrollment": enrollment["untyped"],
+        "recruiting_count": enrollment["recruiting"],
     }
 
     temporary = None

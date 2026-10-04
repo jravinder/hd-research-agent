@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-012",
+  "executed": false,
+  "script": "src/run_experiment_12_kynurenine_pathway.py",
+  "papers_fetched_by_this_run": 0,
+  "model_calls": 0,
+  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
+  "research_question_copied_from_script": "1. How well does QUIN/KYNA imbalance explain MSN/SPN vulnerability in HD striatum? 2. Can KMO inhibition (CHDI-00340246, Ro61-8048) reduce HD pathology independently of mHTT lowering? 3. Is IDO1 inhibition (epacadostat repurposing) tractable for HD neuropsychiatric symptoms? 4. Does kynurenine pathway dysregulation interact with other HD mechanisms (NAD+/h021, neuroinflam/h001)?"
+}

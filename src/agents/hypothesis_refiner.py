@@ -193,4 +193,22 @@ def run():
 
 
 if __name__ == "__main__":
+    import argparse
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).parent))
+    from llm_gate import llm_blocker
+    from experiment_runner import record
+
+    parser = argparse.ArgumentParser(description="Rescore hypotheses when an LLM is available")
+    parser.add_argument("--if-llm", action="store_true",
+                        help="Exit cleanly when no LLM is configured instead of failing the refresh")
+    args = parser.parse_args()
+    blocker = llm_blocker()
+    if blocker:
+        record("hypothesis_refiner", "blocked", blocker)
+        print(blocker)
+        raise SystemExit(0 if args.if_llm else 1)
+    record("hypothesis_refiner", "running", "LLM backend reachable; rescoring hypotheses.")
     run()
+    record("hypothesis_refiner", "ok", "Hypothesis refiner finished.")

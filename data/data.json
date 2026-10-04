@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-09-12T12:03:03.432287",
+  "last_updated": "2026-10-04T17:35:41.481127",
   "papers": [
     {
       "pmid": "41622913",
@@ -58,22 +58,22 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42801535/"
     },
     {
-      "pmid": "42714706",
-      "title": "Evaluation of curcumin as an exploratory pharmacological tool for modulating dysregulated molecular pathways in cellular models of Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is a monogenic neurodegenerative disorder caused by expansion of CAG trinucleotide repeats in the HTT gene, resulting in an aggregation-prone mutant huntingtin protein (mHTT) and progressive neuronal dysfunction. HD pathogenesis involves disturbances in protein homeostasis, mitochondrial function, oxidative stress, epigenetic regulation, and inflammatory signalling. We investigated the effects of curcumin, a naturally occurring polyphenol, on these disease-relevant proc",
-      "journal": "Molecular biology reports",
+      "pmid": "42782432",
+      "title": "Fluid and Imaging Biomarkers in Huntington's Disease.",
+      "abstract": "Growing interest in earlier and mechanism-targeted interventions for Huntington's disease (HD) has brought focus on biomarkers capable of informing trial design and regulatory pathways. This review discusses recent advances in fluid and neuroimaging biomarkers since the introduction of the HD-Integrated Staging System (HD-ISS), focusing on candidates with the most relevant evidence for regulatory applications. Neurofilament light (NfL) has become a versatile biomarker for prognostic enrichment a",
+      "journal": "Current neurology and neuroscience reports",
       "pub_date": "2026 Sep",
-      "authors": "Singh S, Mehta R, Dabhi R",
+      "authors": "Broom EL, Hanson-Baiden J, Byrne LM",
       "keywords": [
-        "Antioxidant",
-        "Curcumin",
-        "Cytokine",
+        "Biomarkers",
         "Huntington\u2019s disease",
-        "Peripheral immune system",
-        "Therapeutics"
+        "Mutant huntingtin",
+        "Neurofilament light",
+        "Regulatory qualification",
+        "Structural MRI"
       ],
-      "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42714706/"
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42782432/"
     },
     {
       "pmid": "42817626",
@@ -89,26 +89,6 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42817626/"
-    },
-    {
-      "pmid": "42735686",
-      "title": "Loss of interruption in the HTT CAG repeat is associated with somatic expansion and loss of medium spiny neurons in Huntington's disease.",
-      "abstract": "Synonymous loss-of-interruption variants in the expanded CAG repeat sequence of Huntingtin (HTT) accelerate the clinical onset and progression of Huntington's disease (HD). Medium spiny neurons (MSNs) are gradually lost in HD and undergo selective somatic CAG expansion, but it is unclear how somatic expansion relates to MSN pathology. Here, we show that MSNs with large (111-150 CAG) and very large (>150 CAG) somatic expansions are rare in early manifest HD but accumulate in proportion with durat",
-      "journal": "Neuron",
-      "pub_date": "2026 Sep",
-      "authors": "Kay C, Levesley J, M\u00e4tlik K",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "caudate nucleus",
-        "genetic modifiers",
-        "medium spiny neurons",
-        "neurodegeneration",
-        "repeat interruptions",
-        "somatic expansion",
-        "somatic instability"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42735686/"
     },
     {
       "pmid": "42786474",
@@ -336,6 +316,26 @@
       ],
       "hd_relevance_score": 14,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42811636/"
+    },
+    {
+      "pmid": "41467421",
+      "title": "Cell-based immunotherapy for neurodegenerative disease: A promising avenue.",
+      "abstract": "Neurodegenerative diseases such as amyotrophic lateral sclerosis, Alzheimer's disease, Parkinson's disease, and Huntington's disease are characterized by progressive neuronal loss and chronic neuroinflammation, with current treatments remaining largely symptomatic. This review explores the potential of cell-based immunotherapy as a disease-modifying strategy. Advances in stem cell biology and immune engineering have facilitated the development of therapies using mesenchymal stem cells, chimeric ",
+      "journal": "Neural regeneration research",
+      "pub_date": "2026 Oct",
+      "authors": "Huerta TJ, Urbina-Mu\u00f1oz V, Urra-Alvarez V",
+      "keywords": [
+        "Alzheimer\u2019s disease",
+        "Huntington\u2019s disease",
+        "Parkinson\u2019s disease",
+        "amytrophic lateral sclerosis",
+        "cell therapy",
+        "immunomodulator",
+        "immunotherapy",
+        "neurodegenerative diseases"
+      ],
+      "hd_relevance_score": 13,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41467421/"
     }
   ],
   "trials": [
@@ -347,6 +347,7 @@
       "sponsor": "Prilenia",
       "intervention": "Pridopidine; Placebo",
       "enrollment": 400,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07609108",
       "start_date": "2026-07-01"
     },
@@ -358,6 +359,7 @@
       "sponsor": "AskBio France, SAS, a subsidiary of AskBio Inc.",
       "intervention": "AB-1001 Gene Therapy",
       "enrollment": 5,
+      "enrollment_type": "ACTUAL",
       "url": "https://clinicaltrials.gov/study/NCT05541627",
       "start_date": "2022-10-12"
     },
@@ -369,6 +371,7 @@
       "sponsor": "Universitaire Ziekenhuizen KU Leuven",
       "intervention": "Diagnostic Test: 18F-SynVesT-1 PET; Volumetric MRI",
       "enrollment": 40,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06626412",
       "start_date": "2024-12-04"
     },
@@ -380,6 +383,7 @@
       "sponsor": "Skyhawk Therapeutics, Inc.",
       "intervention": "SKY-0515; SKY-0515 Placebo",
       "enrollment": 400,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07378644",
       "start_date": "2026-01-06"
     },
@@ -391,6 +395,7 @@
       "sponsor": "Neurocrine Biosciences",
       "intervention": "Valbenazine",
       "enrollment": 7,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06312189",
       "start_date": "2024-04-24"
     },
@@ -402,6 +407,7 @@
       "sponsor": "University Hospital, Grenoble",
       "intervention": "brain functional MRI",
       "enrollment": 20,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06626308",
       "start_date": "2025-02-20"
     },
@@ -413,6 +419,7 @@
       "sponsor": "The University of Texas Health Science Center at San Antonio",
       "intervention": "Transcranial direct current stimulation (tDCS); Sham tDCS",
       "enrollment": 16,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06843252",
       "start_date": "2025-09-02"
     },
@@ -424,6 +431,7 @@
       "sponsor": "Fundaci\u00f3 Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau",
       "intervention": "",
       "enrollment": 90,
+      "enrollment_type": "ACTUAL",
       "url": "https://clinicaltrials.gov/study/NCT07503743",
       "start_date": "2021-09-01"
     },
@@ -435,6 +443,7 @@
       "sponsor": "Rush University Medical Center",
       "intervention": "Social Cognition Training",
       "enrollment": 20,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06828471",
       "start_date": "2025-11-15"
     },
@@ -446,6 +455,7 @@
       "sponsor": "CHDI Foundation, Inc.",
       "intervention": "",
       "enrollment": 35000,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT01574053",
       "start_date": "2012-07"
     },
@@ -457,6 +467,7 @@
       "sponsor": "Region Skane",
       "intervention": "",
       "enrollment": 40,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07253038",
       "start_date": "2025-12-01"
     },
@@ -468,6 +479,7 @@
       "sponsor": "Beth Israel Deaconess Medical Center",
       "intervention": "Anti-Parkinson medication; Deep Brain Stimulation",
       "enrollment": 120,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT02994719",
       "start_date": "2016-03-01"
     },
@@ -479,6 +491,7 @@
       "sponsor": "Hadassah Medical Organization",
       "intervention": "",
       "enrollment": 120,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT00874783",
       "start_date": "2009-04"
     },
@@ -490,6 +503,7 @@
       "sponsor": "Skyhawk Therapeutics, Inc.",
       "intervention": "SKY-0515; SKY-0515 Placebo",
       "enrollment": 120,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06873334",
       "start_date": "2025-05-27"
     },
@@ -501,6 +515,7 @@
       "sponsor": "Assistance Publique - H\u00f4pitaux de Paris",
       "intervention": "Blood sample",
       "enrollment": 550,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06147414",
       "start_date": "2024-10-23"
     },
@@ -512,6 +527,7 @@
       "sponsor": "New York Stem Cell Foundation Research Institute",
       "intervention": "Biological Sample Collection",
       "enrollment": 10000,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06203106",
       "start_date": "2022-11-10"
     },
@@ -523,6 +539,7 @@
       "sponsor": "Sarepta Therapeutics, Inc.",
       "intervention": "SRP-1005; Placebo",
       "enrollment": 32,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07536061",
       "start_date": "2026-05-12"
     },
@@ -534,6 +551,7 @@
       "sponsor": "Leslie Thompson",
       "intervention": "hNSC-01",
       "enrollment": 21,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07451613",
       "start_date": "2026-04-06"
     },
@@ -545,6 +563,7 @@
       "sponsor": "University of Rochester",
       "intervention": "ActiGraph LEAP; Axivity AX6",
       "enrollment": 100,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07010705",
       "start_date": "2025-06-20"
     },
@@ -556,6 +575,7 @@
       "sponsor": "Kuopio University Hospital",
       "intervention": "",
       "enrollment": 61292,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06209515",
       "start_date": "2022-01-01"
     },
@@ -567,6 +587,7 @@
       "sponsor": "University Medical Center Groningen",
       "intervention": "Neuropsychological assessment",
       "enrollment": 52,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06774443",
       "start_date": "2025-09-01"
     },
@@ -578,6 +599,7 @@
       "sponsor": "University Hospital, Montpellier",
       "intervention": "Brain MRI; Lumbar Punction; Blood sample",
       "enrollment": 135,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT04012411",
       "start_date": "2020-03-03"
     },
@@ -589,6 +611,7 @@
       "sponsor": "Vico Therapeutics B. V.",
       "intervention": "VO659",
       "enrollment": 68,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT05822908",
       "start_date": "2023-02-14"
     },
@@ -600,6 +623,7 @@
       "sponsor": "IRCCS Policlinico S. Donato",
       "intervention": "",
       "enrollment": 800,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06782230",
       "start_date": "2024-08-31"
     },
@@ -611,6 +635,7 @@
       "sponsor": "CHDI Foundation, Inc.",
       "intervention": "Radioligand [11C]CHDI-00491009",
       "enrollment": 27,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06634628",
       "start_date": "2026-02-24"
     },
@@ -622,6 +647,7 @@
       "sponsor": "University of Central Florida",
       "intervention": "",
       "enrollment": 36,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06448546",
       "start_date": "2025-06"
     },
@@ -633,6 +659,7 @@
       "sponsor": "Hoffmann-La Roche",
       "intervention": "SPK-10001; Placebo Surgery Control",
       "enrollment": 53,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06826612",
       "start_date": "2025-02-21"
     },
@@ -644,6 +671,7 @@
       "sponsor": "Novartis Pharmaceuticals",
       "intervention": "Votoplam (blinded); Placebo",
       "enrollment": 770,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07326709",
       "start_date": "2026-03-24"
     },
@@ -655,6 +683,7 @@
       "sponsor": "Alnylam Pharmaceuticals",
       "intervention": "ALN-HTT02; Placebo",
       "enrollment": 66,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT06585449",
       "start_date": "2024-10-14"
     },
@@ -666,6 +695,7 @@
       "sponsor": "First Affiliated Hospital of Fujian Medical University",
       "intervention": "Low-Intensity Focused Ultrasound Stimulation\uff08LIFU\uff09",
       "enrollment": 24,
+      "enrollment_type": "ESTIMATED",
       "url": "https://clinicaltrials.gov/study/NCT07513844",
       "start_date": "2026-04-20"
     }
@@ -732,35 +762,139 @@
       "description": "August was another busy month for HD research! Learnings from past trials, new approaches to huntingtin lowering, the start of INSIGHTT and PRECISE-HD, three packed days at HD2026, and the HDBuzz Prize: we\u2019ve got you covered.\u00a0"
     }
   ],
-  "targets": [],
+  "targets": [
+    {
+      "symbol": "HTT",
+      "name": "huntingtin",
+      "score": 0.733
+    },
+    {
+      "symbol": "SLC18A2",
+      "name": "solute carrier family 18 member A2",
+      "score": 0.593
+    },
+    {
+      "symbol": "SLC6A2",
+      "name": "solute carrier family 6 member 2",
+      "score": 0.515
+    },
+    {
+      "symbol": "SLC2A3",
+      "name": "solute carrier family 2 member 3",
+      "score": 0.489
+    },
+    {
+      "symbol": "SLC6A3",
+      "name": "solute carrier family 6 member 3",
+      "score": 0.476
+    },
+    {
+      "symbol": "DRD2",
+      "name": "dopamine receptor D2",
+      "score": 0.404
+    },
+    {
+      "symbol": "ADRA2B",
+      "name": "adrenoceptor alpha 2B",
+      "score": 0.371
+    },
+    {
+      "symbol": "ADRA2C",
+      "name": "adrenoceptor alpha 2C",
+      "score": 0.37
+    },
+    {
+      "symbol": "ADRA2A",
+      "name": "adrenoceptor alpha 2A",
+      "score": 0.37
+    },
+    {
+      "symbol": "DRD3",
+      "name": "dopamine receptor D3",
+      "score": 0.336
+    },
+    {
+      "symbol": "SCN4A",
+      "name": "sodium voltage-gated channel alpha subunit 4",
+      "score": 0.286
+    },
+    {
+      "symbol": "HTR2C",
+      "name": "5-hydroxytryptamine receptor 2C",
+      "score": 0.283
+    },
+    {
+      "symbol": "SCN8A",
+      "name": "sodium voltage-gated channel alpha subunit 8",
+      "score": 0.28
+    },
+    {
+      "symbol": "NDUFS4",
+      "name": "NADH:ubiquinone oxidoreductase subunit S4",
+      "score": 0.276
+    },
+    {
+      "symbol": "HTR2A",
+      "name": "5-hydroxytryptamine receptor 2A",
+      "score": 0.275
+    },
+    {
+      "symbol": "SCN1A",
+      "name": "sodium voltage-gated channel alpha subunit 1",
+      "score": 0.275
+    },
+    {
+      "symbol": "DRD4",
+      "name": "dopamine receptor D4",
+      "score": 0.274
+    },
+    {
+      "symbol": "SCN9A",
+      "name": "sodium voltage-gated channel alpha subunit 9",
+      "score": 0.269
+    },
+    {
+      "symbol": "SCN11A",
+      "name": "sodium voltage-gated channel alpha subunit 11",
+      "score": 0.264
+    },
+    {
+      "symbol": "MT-ND6",
+      "name": "mitochondrially encoded NADH:ubiquinone oxidoreductase core subunit 6",
+      "score": 0.264
+    }
+  ],
   "stats": {
     "papers_count": 20,
     "trials_count": 30,
     "hdbuzz_count": 10,
-    "targets_count": 0,
+    "targets_count": 20,
     "total_enrollment": 110424,
+    "actual_enrollment": 95,
+    "anticipated_enrollment": 110329,
+    "untyped_enrollment": 0,
     "recruiting_count": 23
   },
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-10-04T13:44:30.235473",
-      "last_updated": "2026-10-04T13:44:30.235473"
+      "last_attempt": "2026-10-04T17:35:41.481127",
+      "last_updated": "2026-10-04T17:35:41.481127"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-10-04T13:44:30.235473",
-      "last_updated": "2026-10-04T13:44:30.235473"
+      "last_attempt": "2026-10-04T17:35:41.481127",
+      "last_updated": "2026-10-04T17:35:41.481127"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-10-04T13:44:30.235473",
-      "last_updated": "2026-10-04T13:44:30.235473"
+      "last_attempt": "2026-10-04T17:35:41.481127",
+      "last_updated": "2026-10-04T17:35:41.481127"
     },
     "targets": {
-      "status": "error",
-      "last_attempt": "2026-10-04T13:44:30.235473",
-      "last_updated": "2026-09-12T12:03:03.432287"
+      "status": "ok",
+      "last_attempt": "2026-10-04T17:35:41.481127",
+      "last_updated": "2026-10-04T17:35:41.481127"
     }
   }
 }
