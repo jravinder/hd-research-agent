@@ -1,98 +1,168 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://hd-research-agent.vercel.app/404.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://hd-research-agent.vercel.app/about.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/chat.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://hd-research-agent.vercel.app/collaborate.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://hd-research-agent.vercel.app/experiment-1.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-10.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-11.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-12.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-13.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-14.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-166.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-167.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-18.html</loc>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/experiment-2.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-22.html</loc>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-26.html</loc>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/experiment-3.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/experiment-4.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/experiment-7.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/experiment-8.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/experiment-9.html</loc>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/guide.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/how-it-works.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/hypotheses.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/journey.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/landscape.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/learn.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hd-research-agent.vercel.app/outlook.html</loc>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/privacy.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/research.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/targets.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hd-research-agent.vercel.app/terms.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-10-05</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

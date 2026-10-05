@@ -1,9 +1,0 @@
-{
-  "experiment_id": "EXP-016",
-  "executed": false,
-  "script": "src/run_experiment_16_mitochondrial_membrane.py",
-  "papers_fetched_by_this_run": 0,
-  "model_calls": 0,
-  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
-  "research_question_copied_from_script": "1. Is Complex II (succinate dehydrogenase) loss a driver or consequence of mHTT toxicity? 2. Does cardiolipin disruption precede or follow mHTT aggregation in HD neurons? 3. What is the therapeutic window for elamipretide (SS-31) in HD striatum? 4. How does inner mitochondrial membrane (IMM) stabilization compare to NAD+ restoration (h021)? 5. Can combining IMM stabilization (elamipretide) with NAD+ precursors (NR/NMN) rescue energy failure?"
-}

@@ -1,6 +1,6 @@
 # HD Drug Candidate Evidence Brief
 
-_Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, convergence, funding._
+_Generated 2026-10-05. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
 > Triangulation over confidence: tiers reward candidates corroborated by multiple *independent* evidence axes, not a single high model score.
 
@@ -30,10 +30,10 @@ _Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, conver
 | C | AMT-130 (uniQure AAV5-miHTT gene therapy | 80 | no trials found | 5 | — | 2/4 |
 | C | Pridopidine (ACR16, Huntexil) | 73 | no trials found | 5 | — | 2/4 |
 | C | BDNF-TrkB pathway activators (7,8-DHF, L | 72 | no trials found | 2 | — | 2/4 |
-| C | Kynurenine pathway modulators (KMO/IDO1  | 71 | no trials found | 2 | — | 2/4 |
+| C | Kynurenine pathway modulators (KMO/IDO1  | 71 | no trials found | 3 | — | 2/4 |
 | C | Complement cascade inhibitors (anti-C1q  | 70 | no trials found | 2 | — | 2/4 |
 | C | Pepinemab (VX15/2503) — anti-SEMA4D mono | 70 | no trials found | 3 | — | 2/4 |
-| C | GLP-1R agonists (semaglutide / liragluti | 74 | no trials found | 3 | — | 2/4 |
+| C | GLP-1R agonists (semaglutide / liragluti | 74 | no trials found | 4 | — | 2/4 |
 | C | NLRP3 inflammasome inhibitors (MCC950 /  | 71 | no trials found | 6 | — | 2/4 |
 | C | CDK4/6 inhibitors (palbociclib / abemaci | 72 | no trials found | 3 | — | 2/4 |
 | C | ALN-HTT02 (Alnylam siRNA / RNAi therapy) | 78 | no trials found | 4 | — | 2/4 |
@@ -56,7 +56,7 @@ _Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, conver
 | C | LM11A-31 (Longo lab, Stanford; dihydroch | 72 | no trials found | 2 | — | 2/4 |
 | C | TRULI (Talpaz/Camargo lab, Harvard/MGH,  | 61 | no trials found | 5 | yes | 2/4 |
 | C | CEP-1347 (KT7515, Cephalon; MLK1 IC50 ~1 | 54 | no trials found | 10 | yes | 2/4 |
-| C | TMP195 (Broad Institute/Lobera 2013, IC5 | 57 | no trials found | 14 | yes | 2/4 |
+| C | TMP195 (Broad Institute/Lobera 2013, IC5 | 57 | no trials found | 3 | yes | 2/4 |
 | C | Branaplam / LMI070 / NVS-SM2 (Novartis;  | 55 | no trials found | 4 | yes | 2/4 |
 | C | Setanaxib (GKT137831 / GKT136901, Genkyo | 62 | no trials found | 2 | yes | 2/4 |
 | C | Tolebrutinib (SAR442168, Sanofi, IC50 BT | 59 | no trials found | 12 | yes | 2/4 |
@@ -71,9 +71,9 @@ _Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, conver
 | C | MPC inhibitors (mitoglitazone / UK-5099  | 62 | no trials found | 3 | — | 1/4 |
 | C | Ferroptosis inhibitors / iron chelators  | 65 | no trials found | 4 | — | 1/4 |
 | C | cGAS-STING pathway inhibitors (H-151, am | 62 | no trials found | 2 | — | 1/4 |
-| C | Adenosine A2A receptor antagonists (istr | 69 | no trials found | 3 | — | 1/4 |
+| C | Adenosine A2A receptor antagonists (istr | 69 | no trials found | 4 | — | 1/4 |
 | C | Urolithin A / mitophagy activators (PINK | 68 | no trials found | 5 | — | 1/4 |
-| C | Thiamine (Vitamin B1) + Biotin (Vitamin  | 55 | no trials found | 2 | — | 1/4 |
+| C | Thiamine (Vitamin B1) + Biotin (Vitamin  | 55 | no trials found | 3 | — | 1/4 |
 | C | Cortistatin (CST14/CST17) | 66 | no trials found | 4 | — | 1/4 |
 | C | Memantine / amantadine (NMDA receptor an | 62 | no trials found | 4 | — | 1/4 |
 | C | Phosphatidylserine (PS) masking agents / | 67 | no trials found | 2 | — | 1/4 |
@@ -146,6 +146,9 @@ _Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, conver
 | C | DTB-acid (natural-compound-derived multi | 47 | no trials found | 2 | — | 1/4 |
 | C | HX127 (HuntX Pharma, spun out of Univers | 50 | no trials found | 2 | — | 1/4 |
 | C | Sequential CSF1R depletion + TREM2 agoni | 61 | no trials found | 4 | — | 1/4 |
+| C | Esketamine (Spravato, FDA-approved intra | 48 | no trials found | 2 | — | 1/4 |
+| C | CSF sCD30 (TNFRSF8) as a progression bio | 30 | no trials found | 4 | — | 1/4 |
+| C | CAG-interruption (loss-of-interruption,  | 30 | no trials found | 13 | — | 1/4 |
 | D | HTT1a-selective ASO/RNA therapy | 85 | no trials found | 0 | — | 1/4 |
 | D | N-Acetyl Cysteine (NAC) | 74 | no trials found | 1 | — | 2/4 |
 | D | Calcitriol / Vitamin D3 (CYP27A1-VDR axi | 70 | no trials found | 1 | — | 2/4 |
@@ -185,5 +188,12 @@ _Generated 2026-09-28. Axes available: hypothesis_score, clinical_trials, conver
 | D | WWOX-ATM DNA damage repair modulators (W | 63 | no trials found | 0 | — | 0/4 |
 | D | HTT polyQ multimerization inhibitors / T | 67 | no trials found | 0 | — | 0/4 |
 | D | Anti-mHTT passive immunotherapy (intrabo | 68 | no trials found | 0 | — | 0/4 |
+| D | Curcumin (dietary polyphenol; low-bioava | 30 | no trials found | 0 | — | 0/4 |
+| D | miR-196a mimic (microRNA therapeutic; Ra | 40 | no trials found | 0 | — | 0/4 |
+| D | Rab11 pathway modulators (Rab11 GEF acti | 38 | no trials found | 0 | — | 0/4 |
+| D | Time-restricted eating (8-hour daily fee | 35 | no trials found | 0 | — | 0/4 |
+| D | SIDT2-mediated RNautophagy/DNautophagy e | 28 | no trials found | 0 | — | 0/4 |
+| D | Neuroendocrine receptor modulators: ERβ  | 28 | no trials found | 0 | — | 0/4 |
+| D | Berbamine (bisbenzylisoquinoline alkaloi | 30 | no trials found | 0 | — | 0/4 |
 
 *AI-assisted synthesis for education. Not medical advice.*

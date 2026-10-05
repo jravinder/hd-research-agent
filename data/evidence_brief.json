@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-28T00:34:36.419984",
+  "generated_at": "2026-10-05T00:33:47.939048",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -421,7 +421,7 @@
       "drug": "Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers)",
       "hypothesis_score": 71,
       "trial_verdict": "no_trials_found",
-      "experiments": 2,
+      "experiments": 3,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 1,
@@ -472,7 +472,7 @@
       "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
       "hypothesis_score": 74,
       "trial_verdict": "no_trials_found",
-      "experiments": 3,
+      "experiments": 4,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 1,
@@ -863,7 +863,7 @@
       "drug": "TMP195 (Broad Institute/Lobera 2013, IC50 HDAC4 ~75 nM / HDAC5 ~73 nM / HDAC7 ~63 nM / HDAC9 ~56 nM; first-in-class selective Class IIa HDAC inhibitor; oral; CNS-penetrant Kp ~0.4 in mouse; commercially available from Cayman/Selleckchem) / LMK-235 (Selleckchem/academic, IC50 HDAC4 ~4 nM / HDAC5 ~12 nM, >100x selectivity over Class I HDACs, HDAC4/5-biased Class IIa inhibitor) / Tasquinimod (ABR-215050, Active Biotech/Sobi, oral clinical-stage; binds HDAC4 S1 site; Phase 3 safety data in mCRPC, NCT01234311)",
       "hypothesis_score": 57,
       "trial_verdict": "no_trials_found",
-      "experiments": 14,
+      "experiments": 3,
       "funding_theme_match": true,
       "axes": {
         "mechanistic": 0,
@@ -1118,7 +1118,7 @@
       "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
       "hypothesis_score": 69,
       "trial_verdict": "no_trials_found",
-      "experiments": 3,
+      "experiments": 4,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -1152,7 +1152,7 @@
       "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
       "hypothesis_score": 55,
       "trial_verdict": "no_trials_found",
-      "experiments": 2,
+      "experiments": 3,
       "funding_theme_match": false,
       "axes": {
         "mechanistic": 0,
@@ -2389,6 +2389,57 @@
       "tier": "C \u2014 AI-converged (multiple experiments)"
     },
     {
+      "id": "h185",
+      "drug": "Esketamine (Spravato, FDA-approved intranasal S-ketamine; 56-84 mg per session) / racemic ketamine (low-dose IV, off-label) / AXS-05 (dextromethorphan-bupropion, oral NMDA modulator)",
+      "hypothesis_score": 48,
+      "trial_verdict": "no_trials_found",
+      "experiments": 2,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 2,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 AI-converged (multiple experiments)"
+    },
+    {
+      "id": "h190",
+      "drug": "CSF sCD30 (TNFRSF8) as a progression biomarker readout (biomarker tracking; no drug)",
+      "hypothesis_score": 30,
+      "trial_verdict": "no_trials_found",
+      "experiments": 4,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 2,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 AI-converged (multiple experiments)"
+    },
+    {
+      "id": "h192",
+      "drug": "CAG-interruption (loss-of-interruption, LOI) genotype as a stratification marker for somatic-expansion-targeting therapies (MSH3/FAN1/PMS1-pathway approaches already tracked as h083, h112, h062, h067)",
+      "hypothesis_score": 30,
+      "trial_verdict": "no_trials_found",
+      "experiments": 13,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 2,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 AI-converged (multiple experiments)"
+    },
+    {
       "id": "h014",
       "drug": "HTT1a-selective ASO/RNA therapy",
       "hypothesis_score": 85,
@@ -3038,6 +3089,125 @@
       "id": "h085",
       "drug": "Anti-mHTT passive immunotherapy (intrabody-36 / MW7 VHH nanobody / N-terminal polyQ-targeting monoclonal antibodies)",
       "hypothesis_score": 68,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h186",
+      "drug": "Curcumin (dietary polyphenol; low-bioavailability, formulation-dependent)",
+      "hypothesis_score": 30,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h187",
+      "drug": "miR-196a mimic (microRNA therapeutic; Rad23b-dependent aggregate clearance)",
+      "hypothesis_score": 40,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h188",
+      "drug": "Rab11 pathway modulators (Rab11 GEF activators / GAP inhibitors; recycling-endosome trafficking restorers)",
+      "hypothesis_score": 38,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h189",
+      "drug": "Time-restricted eating (8-hour daily feeding window; dietary intervention)",
+      "hypothesis_score": 35,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h191",
+      "drug": "SIDT2-mediated RNautophagy/DNautophagy enhancement (target-level; no selective small molecule known)",
+      "hypothesis_score": 28,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h193",
+      "drug": "Neuroendocrine receptor modulators: ER\u03b2 agonists / GPER1 agonists / allopregnanolone-class neurosteroids (e.g., zuranolone and brexanolone are approved for postpartum depression, not HD)",
+      "hypothesis_score": 28,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h194",
+      "drug": "Berbamine (bisbenzylisoquinoline alkaloid; previously studied as a calcium channel blocker and in oncology and immunology research; not approved for HD)",
+      "hypothesis_score": 30,
       "trial_verdict": "no_trials_found",
       "experiments": 0,
       "funding_theme_match": false,

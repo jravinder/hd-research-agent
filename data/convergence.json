@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-28T00:33:26.068321",
+  "generated_at": "2026-10-05T00:32:57.643644",
   "method": "convergence = 12*experiments_mentioning + 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 12 / none 0)",
   "note": "Convergence measures independent replication across the research program, not model confidence. A high convergence score means multiple experiments surfaced the candidate and/or a real trial exists \u2014 stronger evidence than a single high LLM score.",
   "ranked": [
@@ -53,30 +53,6 @@
       "experiment_count": 15,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 200.1
-    },
-    {
-      "id": "h155",
-      "drug": "TMP195 (Broad Institute/Lobera 2013, IC50 HDAC4 ~75 nM / HDAC5 ~73 nM / HDAC7 ~63 nM / HDAC9 ~56 nM; first-in-class selective Class IIa HDAC inhibitor; oral; CNS-penetrant Kp ~0.4 in mouse; commercially available from Cayman/Selleckchem) / LMK-235 (Selleckchem/academic, IC50 HDAC4 ~4 nM / HDAC5 ~12 nM, >100x selectivity over Class I HDACs, HDAC4/5-biased Class IIa inhibitor) / Tasquinimod (ABR-215050, Active Biotech/Sobi, oral clinical-stage; binds HDAC4 S1 site; Phase 3 safety data in mCRPC, NCT01234311)",
-      "hypothesis_score": 57,
-      "experiments_mentioning": [
-        24,
-        30,
-        52,
-        63,
-        69,
-        112,
-        117,
-        123,
-        134,
-        151,
-        161,
-        162,
-        163,
-        164
-      ],
-      "experiment_count": 14,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 185.1
     },
     {
       "id": "h172",
@@ -163,6 +139,29 @@
       "experiment_count": 10,
       "clinical_verdict": "in_hd_trials",
       "convergence_score": 166.5
+    },
+    {
+      "id": "h192",
+      "drug": "CAG-interruption (loss-of-interruption, LOI) genotype as a stratification marker for somatic-expansion-targeting therapies (MSH3/FAN1/PMS1-pathway approaches already tracked as h083, h112, h062, h067)",
+      "hypothesis_score": 30,
+      "experiments_mentioning": [
+        1,
+        4,
+        24,
+        33,
+        51,
+        71,
+        111,
+        122,
+        131,
+        139,
+        142,
+        143,
+        161
+      ],
+      "experiment_count": 13,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 165.0
     },
     {
       "id": "h166",
@@ -1095,6 +1094,20 @@
       "convergence_score": 70.2
     },
     {
+      "id": "h046",
+      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [
+        18,
+        20,
+        49,
+        54
+      ],
+      "experiment_count": 4,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 70.2
+    },
+    {
       "id": "h087",
       "drug": "PTC518 (PTC Therapeutics oral pseudoexon-activating splice modifier / NMD-mediated HTT mRNA destabilizer)",
       "hypothesis_score": 73,
@@ -1177,6 +1190,20 @@
       "experiment_count": 4,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 69.0
+    },
+    {
+      "id": "h050",
+      "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
+      "hypothesis_score": 69,
+      "experiments_mentioning": [
+        22,
+        32,
+        72,
+        159
+      ],
+      "experiment_count": 4,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 68.7
     },
     {
       "id": "h009",
@@ -1412,19 +1439,6 @@
       "convergence_score": 58.8
     },
     {
-      "id": "h046",
-      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
-      "hypothesis_score": 74,
-      "experiments_mentioning": [
-        20,
-        49,
-        54
-      ],
-      "experiment_count": 3,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 58.2
-    },
-    {
       "id": "h052",
       "drug": "CDK4/6 inhibitors (palbociclib / abemaciclib / ribociclib)",
       "hypothesis_score": 72,
@@ -1447,6 +1461,19 @@
       ],
       "experiment_count": 2,
       "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 57.3
+    },
+    {
+      "id": "h038",
+      "drug": "Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers)",
+      "hypothesis_score": 71,
+      "experiments_mentioning": [
+        12,
+        115,
+        144
+      ],
+      "experiment_count": 3,
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 57.3
     },
     {
@@ -1501,17 +1528,18 @@
       "convergence_score": 57.0
     },
     {
-      "id": "h050",
-      "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
-      "hypothesis_score": 69,
+      "id": "h190",
+      "drug": "CSF sCD30 (TNFRSF8) as a progression biomarker readout (biomarker tracking; no drug)",
+      "hypothesis_score": 30,
       "experiments_mentioning": [
-        32,
-        72,
-        159
+        38,
+        40,
+        148,
+        161
       ],
-      "experiment_count": 3,
+      "experiment_count": 4,
       "clinical_verdict": "no_trials_found",
-      "convergence_score": 56.7
+      "convergence_score": 57.0
     },
     {
       "id": "h025",
@@ -1735,6 +1763,32 @@
       "convergence_score": 54.6
     },
     {
+      "id": "h155",
+      "drug": "TMP195 (Broad Institute/Lobera 2013, IC50 HDAC4 ~75 nM / HDAC5 ~73 nM / HDAC7 ~63 nM / HDAC9 ~56 nM; first-in-class selective Class IIa HDAC inhibitor; oral; CNS-penetrant Kp ~0.4 in mouse; commercially available from Cayman/Selleckchem) / LMK-235 (Selleckchem/academic, IC50 HDAC4 ~4 nM / HDAC5 ~12 nM, >100x selectivity over Class I HDACs, HDAC4/5-biased Class IIa inhibitor) / Tasquinimod (ABR-215050, Active Biotech/Sobi, oral clinical-stage; binds HDAC4 S1 site; Phase 3 safety data in mCRPC, NCT01234311)",
+      "hypothesis_score": 57,
+      "experiments_mentioning": [
+        52,
+        69,
+        134
+      ],
+      "experiment_count": 3,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 53.1
+    },
+    {
+      "id": "h054",
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
+      "hypothesis_score": 55,
+      "experiments_mentioning": [
+        19,
+        23,
+        167
+      ],
+      "experiment_count": 3,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 52.5
+    },
+    {
       "id": "h072",
       "drug": "RGT-0474060 (Rgenta Therapeutics oral PMS1 splicing modifier)",
       "hypothesis_score": 80,
@@ -1829,18 +1883,6 @@
       "experiment_count": 2,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 45.6
-    },
-    {
-      "id": "h038",
-      "drug": "Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers)",
-      "hypothesis_score": 71,
-      "experiments_mentioning": [
-        115,
-        144
-      ],
-      "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 45.3
     },
     {
       "id": "h039",
@@ -2035,18 +2077,6 @@
       "convergence_score": 41.7
     },
     {
-      "id": "h054",
-      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
-      "hypothesis_score": 55,
-      "experiments_mentioning": [
-        19,
-        23
-      ],
-      "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 40.5
-    },
-    {
       "id": "h182",
       "drug": "HX127 (HuntX Pharma, spun out of University of Grenoble Alpes / Saudou-Humbert lab lineage, sublicensed via SATT Linksium, \u20ac1.7M seed raised 2024) \u2014 oral small-molecule calcineurin (PP2B) inhibitor purpose-built for CNS dosing, distinct chemotype from the approved immunosuppressant FK506/tacrolimus",
       "hypothesis_score": 50,
@@ -2065,6 +2095,18 @@
       "experiments_mentioning": [
         123,
         126
+      ],
+      "experiment_count": 2,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 38.4
+    },
+    {
+      "id": "h185",
+      "drug": "Esketamine (Spravato, FDA-approved intranasal S-ketamine; 56-84 mg per session) / racemic ketamine (low-dose IV, off-label) / AXS-05 (dextromethorphan-bupropion, oral NMDA modulator)",
+      "hypothesis_score": 48,
+      "experiments_mentioning": [
+        102,
+        140
       ],
       "experiment_count": 2,
       "clinical_verdict": "no_trials_found",
@@ -2486,6 +2528,69 @@
       "experiment_count": 0,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 18.6
+    },
+    {
+      "id": "h187",
+      "drug": "miR-196a mimic (microRNA therapeutic; Rad23b-dependent aggregate clearance)",
+      "hypothesis_score": 40,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 12.0
+    },
+    {
+      "id": "h188",
+      "drug": "Rab11 pathway modulators (Rab11 GEF activators / GAP inhibitors; recycling-endosome trafficking restorers)",
+      "hypothesis_score": 38,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 11.4
+    },
+    {
+      "id": "h189",
+      "drug": "Time-restricted eating (8-hour daily feeding window; dietary intervention)",
+      "hypothesis_score": 35,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 10.5
+    },
+    {
+      "id": "h186",
+      "drug": "Curcumin (dietary polyphenol; low-bioavailability, formulation-dependent)",
+      "hypothesis_score": 30,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 9.0
+    },
+    {
+      "id": "h194",
+      "drug": "Berbamine (bisbenzylisoquinoline alkaloid; previously studied as a calcium channel blocker and in oncology and immunology research; not approved for HD)",
+      "hypothesis_score": 30,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 9.0
+    },
+    {
+      "id": "h191",
+      "drug": "SIDT2-mediated RNautophagy/DNautophagy enhancement (target-level; no selective small molecule known)",
+      "hypothesis_score": 28,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 8.4
+    },
+    {
+      "id": "h193",
+      "drug": "Neuroendocrine receptor modulators: ER\u03b2 agonists / GPER1 agonists / allopregnanolone-class neurosteroids (e.g., zuranolone and brexanolone are approved for postpartum depression, not HD)",
+      "hypothesis_score": 28,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 8.4
     }
   ]
 }

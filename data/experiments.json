@@ -383,8 +383,8 @@
     }
   },
   {
-    "id": "EXP-024",
-    "number": 24,
+    "id": "EXP-166",
+    "number": 166,
     "status": "published",
     "title": "HDinHD access probe: no public catalog",
     "question": "Can this hub ingest HDinHD perturbation, omics, gene-set, animal-model, and GeM-HD data without an account?",
@@ -398,20 +398,20 @@
     "run_state": "completed",
     "published_date": "2026-10-04",
     "model": "none (HTTP probe)",
-    "report": "data/experiment_024_hdinhd_report.md",
+    "report": "data/experiment_166_hdinhd_report.md",
     "results": "data/hdinhd_access.json",
-    "page": "experiment-24.html",
+    "page": "experiment-166.html",
     "version": 1,
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_024_hdinhd_report.md": "cda9b6e6a4b64fb49436ac8bd46a6e2db603a49c5a85b43410bccfcf468b5928",
-      "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a"
+      "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a",
+      "data/experiment_166_hdinhd_report.md": "0789777dc5b2227a754abe0dab8aa61131a6c87e1778bef551dc8c5e2cfe07c6"
     }
   },
   {
-    "id": "EXP-025",
-    "number": 25,
+    "id": "EXP-167",
+    "number": 167,
     "status": "published",
     "title": "Paper corpus catch-up after the May 5 stall",
     "question": "Did papers stop updating because PubMed was empty, or because paper_scout was not scheduled?",
@@ -420,28 +420,28 @@
     "limitations": [
       "Broad queries saved some non-HD titles; they were not rescored.",
       "NCBI_API_KEY was not set.",
-      "Scripts 12-23 were not executed; their published accounts only record that block.",
+      "Scripts 12, 13, 14, 18, 22 were not executed; their published accounts only record that block.",
       "Not medical advice."
     ],
     "run_state": "completed",
     "published_date": "2026-10-04",
     "model": "none (PubMed discovery)",
-    "report": "data/experiment_025_paper_refresh_report.md",
-    "results": "data/experiment_025_paper_refresh_results.json",
-    "page": "experiment-25.html",
+    "report": "data/experiment_167_paper_refresh_report.md",
+    "results": "data/experiment_167_paper_refresh_results.json",
+    "page": "experiment-167.html",
     "version": 1,
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_025_paper_refresh_report.md": "e3fb7c6dd8118dd8de71cc860ac4f4078083058e0dcdcd20658e0e34e76e9b86",
-      "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814"
+      "data/experiment_167_paper_refresh_report.md": "da06df940f86f913bc1c518b35a7d6013f5fb6efefc1b9c0e02f379da825f1ee",
+      "data/experiment_167_paper_refresh_results.json": "40a15fb1398b1a1543870e06b4e5ddfee9230ec7322e25b96f09c0a36a5a286f"
     }
   },
   {
     "id": "EXP-012",
     "number": 12,
     "status": "published",
-    "title": "Kynurenine Pathway Dysregulation in HD \u2014 KMO, IDO1, and QUIN/KYNA Imbalance",
+    "title": "Kynurenine Pathway Dysregulation in HD — KMO, IDO1, and QUIN/KYNA Imbalance",
     "question": "1. How well does QUIN/KYNA imbalance explain MSN/SPN vulnerability in HD striatum? 2. Can KMO inhibition (CHDI-00340246, Ro61-8048) reduce HD pathology independently of mHTT lowering? 3. Is IDO1 inhibition (epacadostat repurposing) tractable for HD neuropsychiatric symptoms? 4. Does kynurenine pathway dysregulation interact with other HD mechanisms (NAD+/h021, neuroinflam/h001)?",
     "method": "Checked run_experiment_12_kynurenine_pathway.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
@@ -519,92 +519,11 @@
     }
   },
   {
-    "id": "EXP-015",
-    "number": 15,
-    "status": "published",
-    "title": "SEMA4D Neuroinflammation Axis in Huntington's Disease",
-    "question": "Does semaphorin 4D (SEMA4D) / Plexin-B1 signaling represent a tractable upstream neuroinflammation target in HD, and what is the evidence for pepinemab (VX15/2503) beyond the SIGNAL-HD Phase 2 trial?",
-    "method": "Checked run_experiment_15_sema4d_neuroinflammation.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_015_blocked_report.md",
-    "results": "data/experiment_015_blocked_results.json",
-    "page": "experiment-15.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_015_blocked_report.md": "583a9807740234b17a8749a11413a2e8125f3a23f225ac4023fbc9d50cab3e17",
-      "data/experiment_015_blocked_results.json": "56dc743e955279e1d26462180b71eddf5b3241d05a90c6a607a4af0866b87839"
-    }
-  },
-  {
-    "id": "EXP-016",
-    "number": 16,
-    "status": "published",
-    "title": "Mitochondrial Membrane Stabilization in HD",
-    "question": "1. Is Complex II (succinate dehydrogenase) loss a driver or consequence of mHTT toxicity? 2. Does cardiolipin disruption precede or follow mHTT aggregation in HD neurons? 3. What is the therapeutic window for elamipretide (SS-31) in HD striatum? 4. How does inner mitochondrial membrane (IMM) stabilization compare to NAD+ restoration (h021)? 5. Can combining IMM stabilization (elamipretide) with NAD+ precursors (NR/NMN) rescue energy failure?",
-    "method": "Checked run_experiment_16_mitochondrial_membrane.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_016_blocked_report.md",
-    "results": "data/experiment_016_blocked_results.json",
-    "page": "experiment-16.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_016_blocked_report.md": "1bb92120553ea300fb7b50f3e46ece738d1780f529a5c62ea9c635d39937363e",
-      "data/experiment_016_blocked_results.json": "3a0e8aab56284b08180bd3c82382fdafd14ab42831fdc88cccc61aba6b0d6b01"
-    }
-  },
-  {
-    "id": "EXP-017",
-    "number": 17,
-    "status": "published",
-    "title": "PDE10A Inhibitors \u2014 Striatal cAMP/cGMP Rescue in HD",
-    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
-    "method": "Checked run_experiment_17_pde10a_striatal_rescue.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_017_blocked_report.md",
-    "results": "data/experiment_017_blocked_results.json",
-    "page": "experiment-17.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_017_blocked_report.md": "748bf58c47b758ef166182e83666c6b65a55a7011a0e4be372e30dd47f9bc0c4",
-      "data/experiment_017_blocked_results.json": "e9f6bdc35169d540c0a01f493eedb82c46369797784acd6986cf5251d4222e30"
-    }
-  },
-  {
     "id": "EXP-018",
     "number": 18,
     "status": "published",
-    "title": "GLP-1R Agonists \u2014 Neuroprotection Repurposing for HD",
-    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models \u2014 and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
+    "title": "GLP-1R Agonists — Neuroprotection Repurposing for HD",
+    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models — and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
     "method": "Checked run_experiment_18_glp1r_neurodegeneration.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -624,87 +543,6 @@
     "reviewed_sources": {
       "data/experiment_018_blocked_report.md": "bfd71b9f064cc977ff9494d155cd90c399ab263e8e2c81dc80c502e2a87a11d3",
       "data/experiment_018_blocked_results.json": "ee5c0f870bb787fb307722d3caf95aa44655ec4a4683ce6a2db11cb95fb980a4"
-    }
-  },
-  {
-    "id": "EXP-019",
-    "number": 19,
-    "status": "published",
-    "title": "MPC Inhibition & ISR Normalization in HD",
-    "question": "Does inhibiting the Mitochondrial Pyruvate Carrier (MPC) to attenuate Integrated Stress Response (ISR) overactivation represent a viable disease-modification strategy for Huntington's Disease?",
-    "method": "Checked run_experiment_19_mpc_isr_inhibition.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_019_blocked_report.md",
-    "results": "data/experiment_019_blocked_results.json",
-    "page": "experiment-19.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_019_blocked_report.md": "df951e058ee691499e4b8c830402472ed0aa595e49b789f49727006fb3ccd2cc",
-      "data/experiment_019_blocked_results.json": "46ab63e275b7000c00f0de938440e2102dbfe15c3aeb1ea3f50865566049deff"
-    }
-  },
-  {
-    "id": "EXP-020",
-    "number": 20,
-    "status": "published",
-    "title": "Ferroptosis & Iron Chelation in HD",
-    "question": "Is ferroptosis \u2014 iron-dependent, GPX4-regulated lipid peroxidation cell death \u2014 a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
-    "method": "Checked run_experiment_20_ferroptosis_iron_chelation.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_020_blocked_report.md",
-    "results": "data/experiment_020_blocked_results.json",
-    "page": "experiment-20.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_020_blocked_report.md": "a49da5ea33abc0fe231383420841f6355e5050ef16ec9a8f6b8e2e6c1da0af5a",
-      "data/experiment_020_blocked_results.json": "0648d1d6e6f5e54cc3441cc20223d8d3306866bc4c53b7bc0a3ba4f89cd1ffd1"
-    }
-  },
-  {
-    "id": "EXP-021",
-    "number": 21,
-    "status": "published",
-    "title": "cGAS-STING Innate Immune Pathway in HD",
-    "question": "Does mHTT-driven mitochondrial DNA (mtDNA) release activate the cGAS-STING innate immune axis in HD striatal neurons, and can STING inhibitors suppress the resulting type I interferon neuroinflammatory cascade to slow HD neurodegeneration?",
-    "method": "Checked run_experiment_21_cgas_sting_innate_immunity.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_021_blocked_report.md",
-    "results": "data/experiment_021_blocked_results.json",
-    "page": "experiment-21.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_021_blocked_report.md": "e0ca2e6da357bf5d9a64a0c69bc85a502a583e0dc27b91e5f2d61e4deceda69d",
-      "data/experiment_021_blocked_results.json": "143f2ffcc94b66899a2eb21bb50c9a541bc7ad14641d3bfdd2bc14dfb4a7118a"
     }
   },
   {
@@ -732,33 +570,6 @@
     "reviewed_sources": {
       "data/experiment_022_blocked_report.md": "886fd850e27a70423e6ff3b0885ce2f15242afafbeece5defb1a5912333feb05",
       "data/experiment_022_blocked_results.json": "4ed87ec95fcea8110525453942bcc3a7d092625ed341570ed788ccef939116e8"
-    }
-  },
-  {
-    "id": "EXP-023",
-    "number": 23,
-    "status": "published",
-    "title": "Thiamine + Biotin TCA Cycle Rescue in HD",
-    "question": "Can high-dose thiamine and biotin restore TCA cycle enzyme activity in HD striatum, and what is the mechanistic overlap with BTBGD?",
-    "method": "Checked run_experiment_23_thiamine_biotin_tca_rescue.py and did not execute it. No LLM backend was reachable.",
-    "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
-    "limitations": [
-      "No PubMed search was run for this script.",
-      "No model output.",
-      "Not medical advice."
-    ],
-    "run_state": "completed",
-    "published_date": "2026-10-04",
-    "model": "not run",
-    "report": "data/experiment_023_blocked_report.md",
-    "results": "data/experiment_023_blocked_results.json",
-    "page": "experiment-23.html",
-    "version": 1,
-    "supersedes": null,
-    "superseded_by": null,
-    "reviewed_sources": {
-      "data/experiment_023_blocked_report.md": "b7392f756f40bcf8c4065ab354627c703e0c9f1ef0bdca71b0e6754d46d5f1b2",
-      "data/experiment_023_blocked_results.json": "04e4048c7e9f5039e4c65c88dc000ed33b20f9f531497d403da08dcb86282ace"
     }
   },
   {

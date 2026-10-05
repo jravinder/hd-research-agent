@@ -1,4 +1,4 @@
-# Experiment #25: Why the paper corpus stopped growing
+# Experiment #167: Why the paper corpus stopped growing
 
 **Date:** October 04, 2026
 **Model:** none for discovery (LLM analysis not run)
@@ -23,21 +23,15 @@ Homepage papers in `data/data.json` were already updating through October 4 via 
 
 ### Scripts that still have no saved run
 
-These files exist and were not executed. Each now has a published blocked account (EXP-012 through EXP-023) that records the missing model and computes no findings. They still need a model backend before any science run (`OLLAMA_BASE_URL`, or `GEMINI_API_KEY` with `HD_LLM_BACKEND=aistudio`):
+This report originally claimed scripts 12 through 23 had no saved run. That was wrong for seven of them: `run_experiment_15_sema4d_neuroinflammation.py`, `run_experiment_16_mitochondrial_membrane.py`, `run_experiment_17_pde10a_striatal_rescue.py`, `run_experiment_19_mpc_isr_inhibition.py`, `run_experiment_20_ferroptosis_iron_chelation.py`, `run_experiment_21_cgas_sting_innate_immunity.py`, and `run_experiment_23_thiamine_biotin_tca_rescue.py` already had completed, published results from earlier runs (EXP-015, EXP-016, EXP-017, EXP-019, EXP-020, EXP-021, and EXP-023 respectively); the "blocked" duplicate accounts this report's run #286 created for those seven were erroneous and have been removed from the registry.
+
+Only these five files genuinely have no saved run. They still need a model backend before any science run (`OLLAMA_BASE_URL`, or `GEMINI_API_KEY` with `HD_LLM_BACKEND=aistudio`):
 
 - `run_experiment_12_kynurenine_pathway.py`
 - `run_experiment_13_complement_neuroinflammation.py`
 - `run_experiment_14_cognitive_pharmacotherapy.py`
-- `run_experiment_15_sema4d_neuroinflammation.py`
-- `run_experiment_16_mitochondrial_membrane.py`
-- `run_experiment_17_pde10a_striatal_rescue.py`
 - `run_experiment_18_glp1r_neurodegeneration.py`
-- `run_experiment_19_mpc_isr_inhibition.py`
-- `run_experiment_2.py`
-- `run_experiment_20_ferroptosis_iron_chelation.py`
-- `run_experiment_21_cgas_sting_innate_immunity.py`
 - `run_experiment_22_adenosine_a2a_msnprotection.py`
-- `run_experiment_23_thiamine_biotin_tca_rescue.py`
 
 ## Limitations
 
@@ -45,4 +39,4 @@ These files exist and were not executed. Each now has a published blocked accoun
 - `NCBI_API_KEY` was not set. Retries were enough for this run.
 - Not medical advice.
 
-updated by running the scout and recording the 429. The note that scripts 12-23 were unpublished was replaced after those blocked accounts were written. No paper findings were invented.
+updated by running the scout and recording the 429. A later run corrected the false claim that scripts 15-17/19-21/23 were unpublished (see above) and renumbered this account from EXP-025 to EXP-167 to resolve an id collision with the pre-existing EXP-025 (CRISPR HTT allele editing). No paper findings were invented.

@@ -1,9 +1,0 @@
-{
-  "experiment_id": "EXP-023",
-  "executed": false,
-  "script": "src/run_experiment_23_thiamine_biotin_tca_rescue.py",
-  "papers_fetched_by_this_run": 0,
-  "model_calls": 0,
-  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
-  "research_question_copied_from_script": "Can high-dose thiamine and biotin restore TCA cycle enzyme activity in HD striatum, and what is the mechanistic overlap with BTBGD?"
-}

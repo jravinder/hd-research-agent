@@ -13,17 +13,17 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #25 · October 4, 2026 · version 1</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #167 · October 4, 2026 · version 1</p>
   <h1 class="text-3xl font-bold mb-6">Why the paper corpus stopped on May 5</h1>
   <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
 <p>The paper corpus froze because paper_scout was not scheduled, while data_fetcher kept refreshing the homepage list.</p>
 <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
 <p>Compared pipeline_log.json, corpus.json, and the daily workflow, then ran paper_scout in discover-only mode with a 154-day lookback. No language model was called.</p>
 <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-<p>The corpus moved from 86 papers (last run 2026-05-05) to 156 papers. The first detail fetch hit HTTP 429 and was retried on a second pass. Zero abstracts were analyzed, because Ollama and GEMINI_API_KEY are unavailable. Scripts 12 through 23 were not executed. Each now has a blocked published account, EXP-012 through EXP-023, with no computed findings.</p>
-<p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_025_paper_refresh_report.md">data/experiment_025_paper_refresh_report.md</a>.</p>
+<p>The corpus moved from 86 papers (last run 2026-05-05) to 156 papers. The first detail fetch hit HTTP 429 and was retried on a second pass. Zero abstracts were analyzed, because Ollama and GEMINI_API_KEY are unavailable. Scripts 12, 13, 14, 18, and 22 were not executed. Each now has a blocked published account, EXP-012, EXP-013, EXP-014, EXP-018, and EXP-022, with no computed findings; scripts 15, 16, 17, 19, 20, 21, and 23 already have completed, published accounts from earlier runs.</p>
+<p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_167_paper_refresh_report.md">data/experiment_167_paper_refresh_report.md</a>.</p>
 <p class="mt-6 text-sm text-stone-500">updated by running the scout and recording the rate-limit retry.</p>
-  <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-025">Research log</a></p>
+  <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-167">Research log</a></p>
 </main>
 <script src="shared.js"></script>
 </body></html>

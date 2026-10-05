@@ -1,4 +1,4 @@
-# Experiment #24: What HDinHD can feed into this hub
+# Experiment #166: What HDinHD can feed into this hub
 
 **Date:** October 04, 2026
 **Model:** none (HTTP probe only)

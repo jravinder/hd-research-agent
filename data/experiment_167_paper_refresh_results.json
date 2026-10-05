@@ -1,5 +1,5 @@
 {
-  "experiment_id": "EXP-025",
+  "experiment_id": "EXP-167",
   "hypothesis": "HD papers stopped arriving in data/corpus.json because paper_scout was no longer invoked, not because PubMed had no new papers.",
   "evidence": {
     "corpus_last_run_before_this_fix": "2026-05-05T15:34:46.112052",
@@ -19,16 +19,10 @@
       "run_experiment_12_kynurenine_pathway.py",
       "run_experiment_13_complement_neuroinflammation.py",
       "run_experiment_14_cognitive_pharmacotherapy.py",
-      "run_experiment_15_sema4d_neuroinflammation.py",
-      "run_experiment_16_mitochondrial_membrane.py",
-      "run_experiment_17_pde10a_striatal_rescue.py",
       "run_experiment_18_glp1r_neurodegeneration.py",
-      "run_experiment_19_mpc_isr_inhibition.py",
-      "run_experiment_20_ferroptosis_iron_chelation.py",
-      "run_experiment_21_cgas_sting_innate_immunity.py",
-      "run_experiment_22_adenosine_a2a_msnprotection.py",
-      "run_experiment_23_thiamine_biotin_tca_rescue.py"
+      "run_experiment_22_adenosine_a2a_msnprotection.py"
     ],
-    "blocked_accounts": "EXP-012 through EXP-023"
+    "blocked_accounts": "EXP-012, EXP-013, EXP-014, EXP-018, EXP-022",
+    "correction": "This run originally listed scripts 15,16,17,19,20,21,23 as blocked too; those already had completed, published accounts (EXP-015/016/017/019/020/021/023) from earlier runs, and the duplicate blocked entries this run created for them were removed from the registry."
   }
 }
