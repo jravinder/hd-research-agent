@@ -874,22 +874,22 @@
     "papers": {
       "status": "error",
       "last_updated": "2026-10-04T17:35:41.481127",
-      "last_attempt": "2026-10-05T06:23:05.069241"
+      "last_attempt": "2026-10-05T12:23:29.737976"
     },
     "trials": {
       "status": "error",
       "last_updated": "2026-10-04T17:35:41.481127",
-      "last_attempt": "2026-10-05T06:23:05.069241"
+      "last_attempt": "2026-10-05T12:23:29.737976"
     },
     "hdbuzz": {
       "status": "error",
       "last_updated": "2026-10-04T17:35:41.481127",
-      "last_attempt": "2026-10-05T06:23:05.069241"
+      "last_attempt": "2026-10-05T12:23:29.737976"
     },
     "targets": {
       "status": "error",
       "last_updated": "2026-10-04T17:35:41.481127",
-      "last_attempt": "2026-10-05T06:23:05.069241"
+      "last_attempt": "2026-10-05T12:23:29.737976"
     }
   },
   "stats": {
