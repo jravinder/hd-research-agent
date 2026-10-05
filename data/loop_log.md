@@ -11056,3 +11056,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - PR hygiene: #192 is the only auto/improve-* PR; origin/main is already an ancestor of the branch (0 behind), so no rebase or merge needed.
 - data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz, 20 targets); same 20 PMIDs as prior runs. Rechecked 42818184 (AQP4 restoration in zQ175): AQP4 target already covered by h068 (glymphatic/AQP4 modulators), so not re-added. ARAA circuit (42801535) and tiapride/tetrabenazine retrospective (42215367, existing standard-of-care drugs) also skipped.
 - No genuinely new candidate; no tracker or site change. data.json refreshed only.
+
+## 2026-10-05 — Run (rolling PR #192, 18:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; origin/main is already an ancestor of the branch (0 behind), so no rebase needed.
+- data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz, 20 targets); same 20 PMIDs as prior runs. Rechecked miR-196a/Rad23b, esketamine case report, estrogen/progesterone signaling and sCD30/TNFRSF8: all already in the tracker.
+- No genuinely new candidate; no tracker or site change. data.json refreshed only.
