@@ -1,0 +1,24 @@
+{
+  "experiment_id": "EXP-026",
+  "executed_search": true,
+  "shoe_designed_or_built_in_this_run": false,
+  "hd_project": {
+    "id": "EXP-011",
+    "page": "experiment-11.html",
+    "report": "data/experiment_011_chorea_footwear_report.md",
+    "published_date": "2026-07-15",
+    "model": "AI-assisted design study; model not recorded",
+    "run_state": "design",
+    "pull_request": "https://github.com/jravinder/hd-research-agent/pull/282",
+    "merge_commit": "e3bb9d1e199ab13a50d2eb317f365006f4b41843",
+    "merged_at": "2026-09-13T06:55:47Z"
+  },
+  "manufacturing_connection": "illustrative capability map inside EXP-011 only; source audit says not partners and not a manufacturing specification",
+  "triplecell_correction": "source audit and the 2019 Formlabs page attribute TripleCell to New Balance and Formlabs, not 3D Systems",
+  "formlabs_page": "https://formlabs.com/blog/new-balance-formlabs-drive-footwear-performance-customization/",
+  "unrelated_shoe_hits": [
+    "jravinder/sports-ai ball-tracking distractor",
+    "jravinder/brainbox benchmark question",
+    "jravinder/schoolsupply-run test fixture: Gym shoes, non-marking"
+  ]
+}

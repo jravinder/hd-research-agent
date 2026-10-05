@@ -1734,8 +1734,990 @@
       "query": "huntington autophagy mTOR",
       "discovered": "2026-05-05T15:34:42.457821",
       "analysis": null
+    },
+    "42716374": {
+      "pmid": "42716374",
+      "title": "Opto-CRISPR technologies in translational neuropharmacology.",
+      "abstract": "Opto-CRISPR (optically controlled CRISPR/Cas) represents a major advancement in precision neurology by enabling localized gene editing within the nervous system at precise times and locations. While preclinical studies still rely largely on classical CRISPR/Cas systems, opto-CRISPR offers unprecedented opportunities to safely treat neurological diseases at their genetic roots. It achieves this by spatiotemporally correcting pathogenic mutations, halting toxic protein accumulation, repairing neur",
+      "journal": "Neuropharmacology",
+      "date": "2026 Sep",
+      "authors": "Lau CH, Xia Q, Liang Q, Guo R, Zhu H",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950860",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41467429": {
+      "pmid": "41467429",
+      "title": "Therapeutic potential of astrocyte transdifferentiated neurons.",
+      "abstract": "The permanent functional deficits resulting from the inability of adult mammalian central nervous system neurons to regenerate after injury present a significant clinical challenge. While traditional stem cell transplantation strategies continue to encounter ethical concerns and the risk of immune rejection, this impasse has shifted regenerative medicine research toward targeting endogenous astrocytes. Due to their intrinsic plasticity, widespread distribution throughout the central nervous syst",
+      "journal": "Neural regeneration research",
+      "date": "2026 Oct",
+      "authors": "Liang X, Qin R, Qin Q, Xu W, Xu H et al. (12 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950911",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42413168": {
+      "pmid": "42413168",
+      "title": "Huntington's disease in the era of somatic instability, biomarkers, and targeted therapies: A narrative review.",
+      "abstract": "Huntington's disease (HD) is a progressive, autosomal dominant neurodegenerative disorder caused by cytosine-adenine-guanine (CAG) trinucleotide repeat expansion in the huntingtin gene (HTT), resulting in mutant huntingtin (mHTT) with toxic gain-of-function and partial loss of normal huntingtin function. This narrative review summarizes recent advances in genetics, pathophysiology, clinical features, diagnostic assessment, biomarkers, and therapeutic development. Genetic testing demonstrating an",
+      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
+      "date": "2026",
+      "authors": "Cervantes-Arriaga A, Beltr\u00e1n-Torres AX, Romero-Garc\u00eda D, Rodr\u00edguez-Violante M",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950921",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42360551": {
+      "pmid": "42360551",
+      "title": "Targeting mtDNA to Modulate Mitochondrial Dysfunction in Neurodegenerative Diseases.",
+      "abstract": "Mitochondrial dysfunction is a common pathological feature of neurodegenerative diseases namely Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, and Huntington's disease. Although these disorders are primarily driven by disease-specific genetic and proteopathic mechanisms, increasing evidence suggests that secondary mitochondrial DNA (mtDNA) damage and heteroplasmy shifts may exacerbate bioenergetic failure and neuronal vulnerability. Distinguishing primary disease mechan",
+      "journal": "Molecular neurobiology",
+      "date": "2026 Jun",
+      "authors": "Pramanik S, Debnath B, Chakraborty A, Islam A, Mullick S et al. (10 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950927",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42827986": {
+      "pmid": "42827986",
+      "title": "A novel minimally humanized mouse model of aniridia for preclinical evaluation of CRISPR gene editing strategies.",
+      "abstract": "Aniridia is a rare congenital vision-loss disorder primarily caused by variants in the paired box 6 (PAX6) gene. Current treatments do not maintain vision long term, nor address the underlying disease mechanism. CRISPR-mediated genome editing holds great promise for treating genetic diseases but requires demonstration of efficacy on human DNA to support translational relevance. The aim of this work was to generate and test a minimally humanized mouse model of aniridia, carrying a FLAG-tagged Pax",
+      "journal": "Frontiers in genome editing",
+      "date": "2026",
+      "authors": "Mirjalili Mohanna SZ, Korecki AJ, Kazemian P, Lengyell TC, Adair BA et al. (7 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950948",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42786474": {
+      "pmid": "42786474",
+      "title": "miR-196a reduces mutant Huntingtin aggregates by Rad23b-mediated degradation in Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by abnormal expansions of poly-glutamine repeats in the mutant Huntingtin (mHTT). The expanded proteins form pathological aggregates to disrupt neuronal functions during disease progression, suggesting the clearance of the aggregates is considered as a potential direction for development of therapy. Our previous studies have demonstrated one specific microRNA, miR-196a, downregulates mHTT aggregates and improves the pathological ph",
+      "journal": "Journal of biomedical science",
+      "date": "2026 Sep",
+      "authors": "Tung CW, Chan SC, Chen YC, Wu PM, Cheng PH et al. (7 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950953",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42642835": {
+      "pmid": "42642835",
+      "title": "Unraveling Neurodegeneration: Common Molecular Mechanisms and Novel Therapeutic Concepts in Major Neurodegenerative Disorders.",
+      "abstract": "Although Alzheimer's disease (AD), Parkinson's disease (PD), amyotrophic lateral sclerosis (ALS), multiple sclerosis (MS), and Huntington's disease (HD) present with markedly different clinical phenotypes, these neurodegenerative diseases (NDDs) appear to converge on a shared set of underlying molecular disturbances. This review sought to integrate disease-specific causative triggers with shared pathogenic pathways, focusing on neuroinflammatory signaling, oxidative imbalance, mitochondrial impa",
+      "journal": "Brain and behavior",
+      "date": "2026 Aug",
+      "authors": "Aldaghi FS, Siahpoosh Z, Salehi Z, Mashayekhi F, Sohrabnezhad S",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950959",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41570009": {
+      "pmid": "41570009",
+      "title": "Silencing of human HTT by targeted CRISPR/dCas9-mediated epigenetic editing.",
+      "abstract": "BackgroundGene silencing is widely recognized as a promising therapeutic approach for dominant monogenic disorders. Current silencing strategies, many of which are transient, utilize RNA interference. Gene silencing may also be achieved through directed epigenetic editing using a CRISPR/dCas9 effector fused to DNA methyltransferase 3A (dCas9-DNMT3A). We used this system to direct DNA methylation to HTT, the causal gene underlying the autosomal dominant neurodegenerative disorder Huntington's dis",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Aug",
+      "authors": "Tay YL, Thomson SB, Hnatova S, Ng S, Teo SR et al. (14 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:35:40.950964",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42400823": {
+      "pmid": "42400823",
+      "title": "Update on Genetic Chorea.",
+      "abstract": "Chorea is a symptom of numerous pathophysiologically and clinically heterogeneous genetic conditions. A number of developments have been made in this field over the last years linked to improved genomic testing, large cohort collaborations and improved understanding of the molecular mechanisms. This review aims to provide an update on the new genetic conditions and phenotypes linked to chorea disorders, their modification factors and pathophysiological background. Several novel genetic condition",
+      "journal": "Current neurology and neuroscience reports",
+      "date": "2026 Jul",
+      "authors": "Ostrozovicova M, Skorvanek M",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360847",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42210302": {
+      "pmid": "42210302",
+      "title": "Temporal single-cell atlas of full-length Huntington's disease mouse model defines stage-specific signatures of corticostriatal dysfunction.",
+      "abstract": "Huntington's disease (HD) involves progressive corticostriatal dysfunction, yet the temporal dynamics and cell type-specific vulnerability patterns remain incompletely understood. While recent single-cell studies in rapidly progressing models have revealed early developmental and regional changes, temporal profiling distinguishing pathogenic mechanisms from normal aging in full-length HTT models remains lacking. Resolving stage-specific temporal dynamics across interconnected striatal and cortic",
+      "journal": "Molecular neurodegeneration",
+      "date": "2026 May",
+      "authors": "Robbins AB, Ranum PT, Huerta-Ocampo I, Kuckyr M, Davidson BL",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360887",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42549268": {
+      "pmid": "42549268",
+      "title": "Enhancing the detection of HTT1a with neoepitope antibodies in mouse models of Huntington's disease.",
+      "abstract": "Huntington's disease is an inherited neurodegenerative disorder caused by a CAG repeat expansion in exon 1 of the huntingtin (HTT) gene, encoding an expanded polyglutamine tract in the huntingtin (HTT) protein. The pathogenic CAG repeat of HTT is unstable and undergoes progressive somatic expansion in specific brain cells and peripheral tissues throughout life. Genes involved in DNA mismatch repair pathways, which promote repeat expansion, have been identified as genetic modifiers of the disease",
+      "journal": "Brain communications",
+      "date": "2026",
+      "authors": "Osborne GF, Smith EJ, Sathasivam K, Kang Z, Nita IM et al. (9 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360895",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42619717": {
+      "pmid": "42619717",
+      "title": "Targeted quantification assays for DNA repair and handling proteins and interactions in Huntington's disease models.",
+      "abstract": "Huntington's disease (HD) is a life-altering genetic neurodegenerative disorder, with cognitive, motor, and psycho-social effects that have consequential impacts on the individuals and their families. While current treatments improve disease symptoms, there are no FDA-approved therapies that prevent disease progression. Converging lines of evidence from human GWAS and mouse models point to DNA repair and handling (R/H) proteins as promising therapeutic targets due to their ability to modulate so",
+      "journal": "bioRxiv : the preprint server for biology",
+      "date": "2026 Jul",
+      "authors": "Greco TM, Hutton JE, Justice JL, Reed TJ, Vogt TF et al. (7 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360902",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42436050": {
+      "pmid": "42436050",
+      "title": "Targeting DNA mismatch repair in Huntington's disease.",
+      "abstract": "Somatic expansion of the HTT CAG repeat is a key feature of Huntington's disease (HD) pathogenesis. Mismatch repair (MMR) enzymes drive this process through erroneous DNA repair, with variants in MMR genes modifying the onset and progression of disease features. Cell-type-specific CAG repeat sizing recently confirmed that elevated somatic expansion underlies the selective vulnerability of HD medium spiny neurons, with expansion beyond certain CAG thresholds associated with distinct stages of cel",
+      "journal": "Trends in neurosciences",
+      "date": "2026 Sep",
+      "authors": "Bunting EL, Panhale A, McColgan P, Koi M, Brundin P et al. (6 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360909",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42327018": {
+      "pmid": "42327018",
+      "title": "Somatic CRISPR editing of Msh3 mitigates Huntington's disease pathology in mice.",
+      "abstract": "Huntington's disease (HD) is a fatal, dominantly inherited neurodegenerative disorder caused by a CAG repeat expansion in Huntingtin ( HTT ) exon 1. Further progressive CAG repeat expansion occurs in somatic cells, particularly in neurons, and drives the timing of clinical onset. Therefore, therapeutic strategies to slow somatic expansion are predicted to be disease-modifying. Somatic CAG expansion is driven by mismatch repair protein MSH3, a leading therapeutic target supported by human genetic",
+      "journal": "bioRxiv : the preprint server for biology",
+      "date": "2026 Jun",
+      "authors": "Oliver E, Kovalenko M, Lou\u00e7\u00e3 M, Jiang A, Westerdahl J et al. (15 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360916",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42182232": {
+      "pmid": "42182232",
+      "title": "C57BL/6 BAC-CAG Huntington's disease mice show somatic CAG expansion and responses to small interfering RNAs comparable to the FVB strain.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion in the huntingtin (HTT) gene, with longer repeats linked to earlier onset. Somatic CAG expansion, particularly in the striatum, contributes to disease progression and is influenced by HTT biology and genetic modifiers. Modulating somatic expansion is emerging as a promising approach to slow or prevent HD, and mouse models have been crucial for preclinical testing of different therapeutic strategies. The BAC-",
+      "journal": "bioRxiv : the preprint server for biology",
+      "date": "2026 May",
+      "authors": "Belgrad J, Summers A, Hildebrand S, Sapp E, Luu E et al. (13 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:35:44.360936",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "40808412": {
+      "pmid": "40808412",
+      "title": "cGAS-STING axis: A central regulator of neural homeostasis and neuroinflammatory pathogenesis.",
+      "abstract": "An increasing amount of evidence shows that type I interferon response, which is induced by cyclic guanosine monophosphate-adenosine monophosphate synthase (cGAS) and stimulator of interferon genes (STING) is closely associated with health and neuroinflammatory diseases. Abnormal activation or loss of control of the cGAS-STING axis affects the development of neuroinflammation. Thus, we examined its role in major neurological diseases, including traumatic brain injury, Alzheimer's disease, Parkin",
+      "journal": "Neural regeneration research",
+      "date": "2026 Aug",
+      "authors": "Zhang J, Li J, Li Y, Liu C, Shi L et al. (8 authors)",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632096",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42161225": {
+      "pmid": "42161225",
+      "title": "Bumetanide as a potential treatment for neurodegenerative and neurodevelopmental disorders: A systematic review.",
+      "abstract": "Neurological disorders represent a major global health burden, affecting an estimated 3.4 billion individuals worldwide. Bumetanide, a clinically approved loop-diuretic and antagonist of the Na+ -K+-Cl- cotransporter NKCC1, has recently emerged as a candidate for repurposing in the treatment of neurological disorders. Disrupted excitation-inhibition balance, driven in part by depolarizing GABAA receptor signaling resulting from altered chloride homeostasis, has been implicated across multiple ne",
+      "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+      "date": "2026 Jul",
+      "authors": "McNamara O, Delany T, Kwakowsky A",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632143",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42311464": {
+      "pmid": "42311464",
+      "title": "GLP-1 Receptor Agonists in Neurological Disorders: From Mechanisms to Clinical Translation.",
+      "abstract": "Glucagon-like peptide-1 receptor agonists, or GLP-1RAs, have been used for years to treat type 2 diabetes and obesity. More recently, it has become clear that these receptors are widely distributed throughout the central nervous system (CNS), which has raised the possibility of repurposing these drugs for neurological disorders. In this review we go through the evidence across a range of neurological conditions, discuss the main mechanisms thought to explain their neuroprotective effects, and po",
+      "journal": "Drug design, development and therapy",
+      "date": "2026",
+      "authors": "Li P, Gao Y, Liu W",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632151",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42474536": {
+      "pmid": "42474536",
+      "title": "From glycemic control to neuroprotection: alogliptin as a repurposed candidate for Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a progressive, autosomal dominant neurodegenerative disorder characterized by motor dysfunction, cognitive decline, and psychiatric disturbances, for which no disease-modifying therapies are currently available. Emerging evidence implicates metabolic impairment, mitochondrial dysfunction, oxidative stress, and neuroinflammation as central contributors to HD pathogenesis, thereby highlighting novel avenues for therapeutic intervention beyond conventional strategies. I",
+      "journal": "Metabolic brain disease",
+      "date": "2026 Jul",
+      "authors": "Choudhary G, Vashisht K, Sharma V, Ashawat MS, Kushawaha SK",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632158",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41578740": {
+      "pmid": "41578740",
+      "title": "Targeting UCHL3 attenuates pathological markers in neuronal models of Huntington's disease.",
+      "abstract": "Huntington's disease is an autosomal dominant neurodegenerative disease with a well-characterized genetic aetiology of a CAG expansion mutation in the huntingtin (HTT) gene, yet it remains without a cure. The hallmark of Huntington's disease is the accumulation of intraneuronal aggregates of mutant HTT protein and polyglutamine (polyQ)-containing fragments, which causes impaired proteostasis and is an important Huntington's disease therapeutic target. Aggregate-prone protein clearance primarily ",
+      "journal": "Brain : a journal of neurology",
+      "date": "2026 Jun",
+      "authors": "Ishtayeh H, Battistoni E, Pochtar S, McHugh TLM, Tshilenge KT et al. (12 authors)",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632180",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42432671": {
+      "pmid": "42432671",
+      "title": "The role of AI-assisted drug repurposing in neurological disorders: a systematic review of validation strategies, challenges and opportunities.",
+      "abstract": "Neurological disorders refer to a diverse group of conditions that affect the brain, peripheral nerves, and spinal cord and impair socioemotional, cognitive, motor, and sensory functions. Alzheimer's disease (AD), Multiple Sclerosis (MS), Parkinson's disease (PD), Huntington's disease (HD), and Amyotrophic Lateral Sclerosis (ALS) are some of the well-known neurodegenerative diseases that affect millions of people worldwide. Despite the advanced technologies and nano-drug delivery systems, the su",
+      "journal": "Journal of nanobiotechnology",
+      "date": "2026 Jul",
+      "authors": "Chen F, Wang L, Liu H, Khan Q, Tang B et al. (6 authors)",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632187",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42274555": {
+      "pmid": "42274555",
+      "title": "Polypharmacology of Pathway Crosstalk in Neurodegenerative Diseases: Chemical Modulation of Interconnected Signaling Networks.",
+      "abstract": "Neurodegenerative disorders, including Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), and amyotrophic lateral sclerosis (ALS), arise from highly interconnected molecular and cellular abnormalities that progressively lead to neuronal dysfunction, synaptic failure, and cell death. This review provides a unified framework to understand the interrelated molecular mechanisms driving these diseases, with a focus on identifying key disease-specific intervention nodes. Co",
+      "journal": "Cells",
+      "date": "2026 May",
+      "authors": "Khan MS, Zafar I, Noman M, Yang G, Kang KS et al. (6 authors)",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632192",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42372889": {
+      "pmid": "42372889",
+      "title": "Deciphering the interaction of tetrabenazine with lactoferrin: Insights from molecular dynamics and multi-spectroscopic approaches.",
+      "abstract": "Lactoferrin (LTF) is an iron-binding glycoprotein that has gained increasing attention in therapeutics for neurodegenerative diseases worldwide. This can be owed to its ability to cross the blood-brain barrier and modulate oxidative stress and inflammation. The present study explores the interaction of tetrabenazine (TBZ), an FDA-approved drug for Huntington's disease, with LTF using an integrated computational and experimental approach. The results from molecular docking analysis demonstrated t",
+      "journal": "International journal of biological macromolecules",
+      "date": "2026 Sep",
+      "authors": "Dinislam K, Alenad A, Zuberi A, Khan MS",
+      "query": "huntington drug repurposing",
+      "discovered": "2026-10-04T17:35:47.632196",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42435587": {
+      "pmid": "42435587",
+      "title": "Precision therapeutics and innovative clinical trial design in neurodegenerative diseases.",
+      "abstract": "Neurodegenerative diseases are biologically heterogeneous disorders characterized by progressive neuronal dysfunction, overlapping molecular pathologies, and limited disease-modifying therapies. Advances in biomarker development, molecular staging, and precision medicine are reshaping therapeutic strategies and clinical trial design across Parkinson's disease, Alzheimer's disease, frontotemporal dementia, amyotrophic lateral sclerosis, Huntington's disease, and related disorders. This review sum",
+      "journal": "Revista de investigacion clinica; organo del Hospital de Enfermedades de la Nutricion",
+      "date": "2026",
+      "authors": "Dom\u00ednguez-Garc\u00eda A, Delgado-Uriarte JC, Cervantes-Arriaga A",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-04T17:35:50.846440",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42512450": {
+      "pmid": "42512450",
+      "title": "Molecular Mechanisms of Neurodegenerative Diseases: Emerging Biomarkers and Therapeutic Targets.",
+      "abstract": "Neurodegenerative diseases (NDs), such as Alzheimer's disease (AD), Parkinson's disease (PD), Amyotrophic lateral sclerosis (ALS), and Huntington's disease (HD), involve the gradual loss of structure or function of neurons in the nervous system and are an increasing threat to the aging population worldwide. Although these disorders have different clinical features which affect cognition, movement and other vital body functions, they share key underlying molecular and cellular processes. This sta",
+      "journal": "Brain sciences",
+      "date": "2026 Jun",
+      "authors": "Yogi S, Singh A",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-04T17:35:50.846483",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42782432": {
+      "pmid": "42782432",
+      "title": "Fluid and Imaging Biomarkers in Huntington's Disease.",
+      "abstract": "Growing interest in earlier and mechanism-targeted interventions for Huntington's disease (HD) has brought focus on biomarkers capable of informing trial design and regulatory pathways. This review discusses recent advances in fluid and neuroimaging biomarkers since the introduction of the HD-Integrated Staging System (HD-ISS), focusing on candidates with the most relevant evidence for regulatory applications. Neurofilament light (NfL) has become a versatile biomarker for prognostic enrichment a",
+      "journal": "Current neurology and neuroscience reports",
+      "date": "2026 Sep",
+      "authors": "Broom EL, Hanson-Baiden J, Byrne LM",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-04T17:35:50.846491",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42607284": {
+      "pmid": "42607284",
+      "title": "CSF Leukocytes Transiently Increase Before Onset of Huntington Disease in Association With a Stage-Specific CSF Cytokine/Chemokine Pattern.",
+      "abstract": "CSF inflammatory biomarkers in Huntington disease (HD), a neurodegenerative CAG-triplet expansion disorder, usually increase with disease progression. CSF leukocytes as an inflammatory marker have not been explored in HD. We explored high-precision CSF-leukocyte counts across different HD stages in the multicenter prospective biosample HD study HDClarity and their association with CSF neurofilament light chain (NFL) and cytokine and chemokine patterns. A cross-sectional case-control study of the",
+      "journal": "Neurology(R) neuroimmunology & neuroinflammation",
+      "date": "2026 Sep",
+      "authors": "Gao Y, \u00c1sbj\u00f6rnsd\u00f3ttir B, Vinther-Jensen T, Von Essen MR, Hellem MNN et al. (11 authors)",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-04T17:35:50.846601",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42413317": {
+      "pmid": "42413317",
+      "title": "Effects of physical exercise on neurofilament light chain in multiple sclerosis and other neurological disorders: A systematic review.",
+      "abstract": "Neurofilament light chain (NfL) is a well-established biomarker of axonal damage and neurodegeneration, with critical relevance in multiple sclerosis (MS) and other neurological disorders. This systematic review primarily aims to assess the impact of physical exercise on circulating NfL concentrations in people with MS, while secondarily exploring its effects across other neurological conditions. Five databases (PubMed, Scopus, Web of Science, EBSCO, and Cochrane) were searched according to PRIS",
+      "journal": "Multiple sclerosis and related disorders",
+      "date": "2026 Sep",
+      "authors": "De Le\u00f3n-Mu\u00f1oz A, Rubio-Arias J\u00c1, \u00c1vila-Gand\u00eda V, Andreu-Caravaca L",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-04T17:35:50.846609",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42527584": {
+      "pmid": "42527584",
+      "title": "In vivo CRISPR base editing for treatment of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a fatal neurodegenerative disorder caused by an expanded CAG repeat within exon 1 of the huntingtin (HTT) gene, resulting in a mutant protein that drives neuronal dysfunction and loss. A key event in the pathogenesis of HD is proteolytic cleavage of mutant HTT, which generates aggregation-prone N-terminal fragments that contribute to toxicity. Strategies that prevent this process thus hold therapeutic potential. Here we develop CRISPR base editors that generate prote",
+      "journal": "Nature biomedical engineering",
+      "date": "2026 Jul",
+      "authors": "Shirguppe S, Gapinske M, Swami D, Shenouda K, Miskalis A et al. (25 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-04T17:35:54.187191",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42439976": {
+      "pmid": "42439976",
+      "title": "CRISPR-Cas9-based therapies for Huntington's disease and Friedreich's ataxia: mechanisms, advances, and future perspectives.",
+      "abstract": "Huntington's disease (HD) and Friedreich's ataxia (FRDA) are progressive inherited neurodegenerative disorders caused by trinucleotide repeat expansions but characterized by distinct pathogenic mechanisms. HD arises from a coding-region CAG expansion in the HTT gene that produces toxic gain-of-function effects of mutant huntingtin (mHTT), whereas FRDA results primarily from intronic GAA repeat expansion in FXN, leading to epigenetic repression and frataxin deficiency. The emergence of CRISPR-bas",
+      "journal": "Neurogenetics",
+      "date": "2026 Jul",
+      "authors": "Mundada AR, Badikol AR, Mangu K",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-04T17:35:54.187225",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42427629": {
+      "pmid": "42427629",
+      "title": "iPSC Neurodegenerative Disease Initiative isogenic CAG repeat iPSC line for Huntington's disease.",
+      "abstract": "The generation of iPSC lines expressing 21, 56 and 79 glutamine repeats within the HTT protein and homozygous KO of HTT in the KOLF2.1J background as an additional disease series within the iPSC Neurodegenerative Disease Initiative (iNDI) collection. All iPSCs, even those expressing long repeats of 79Q or HTT KO, were capable of differentiating to striatal and cortical neurons, astrocytes and microglia using established protocols. General quality control stains and morphological analyses are des",
+      "journal": "bioRxiv : the preprint server for biology",
+      "date": "2026 Jul",
+      "authors": "Salazar L, Burns MS, Stocksdale JT, Wang KQ, Cao G et al. (14 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-04T17:35:54.187235",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42576574": {
+      "pmid": "42576574",
+      "title": "Emerging Pharmacological Therapies for Huntington's Disease: Translational Insights from Recent Clinical Trials.",
+      "abstract": "Huntington's disease [HD] is a progressive, autosomal dominant neurodegenerative disorder caused by a pathogenic CAG repeat expansion in the HTT gene, resulting in mutant huntingtin [mHTT] protein accumulation, neuronal dysfunction, and selective neurodegeneration. Current pharmacological management remains largely symptomatic, with no approved therapies capable of modifying disease progression. In recent years, however, significant advances in molecular neuroscience and translational medicine h",
+      "journal": "Current pharmaceutical biotechnology",
+      "date": "2026 Jul",
+      "authors": "Semwal BC, Singh K, Sharma R, Sharma D, Sharma A et al. (7 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-04T17:35:54.187241",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42265016": {
+      "pmid": "42265016",
+      "title": "Which HTT transcript to lower?",
+      "abstract": "Huntington's disease (HD) RNA therapeutics have focused on lowering canonical huntingtin (HTT), yet clinical benefit remains uncertain. Papadopoulou et al. and Bragg et al. suggest that HTT1a-engaging strategies can produce stronger molecular rescue than full-length HTT lowering that spares HTT1a, highlighting transcript-species coverage as a key variable in HTT-lowering pharmacology.",
+      "journal": "Trends in pharmacological sciences",
+      "date": "2026 Jul",
+      "authors": "Zhang M",
+      "query": "huntington antisense oligonucleotide",
+      "discovered": "2026-10-04T17:35:57.204763",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41467439": {
+      "pmid": "41467439",
+      "title": "Microbiota-gut-brain axis and bile acids-driven neuromodulation.",
+      "abstract": "Bile acids emerge as multifunctional signaling molecules with dual hepatic and microbial origins, acting through farnesoid X receptor and Takeda G protein-coupled receptor 5 to influence inflammation and metabolism. Their dysregulation is consistently observed across various neurodegenerative diseases. The microbiota-gut-brain axis is a pivotal conduit for bile acids-driven neuromodulation, while sex-specific bile acid profiles and signaling pathways introduce critical biological heterogeneity. ",
+      "journal": "Neural regeneration research",
+      "date": "2026 Sep",
+      "authors": "Dong T, Zhang T, Wang H, Zhang J, Abdullah R et al. (7 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551010",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "40808411": {
+      "pmid": "40808411",
+      "title": "Metallothionein and neurodegenerative diseases.",
+      "abstract": "Neurodegenerative diseases, which mainly include Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, Wilson's disease, and Huntington's disease, are a group of disorders characterized by loss of neurons in the brain and spinal cord. However, the underlying pathogenetic mechanisms of these disorders remain unclear. The metal ion hypothesis is considered a possible cause of a variety of neurodegenerative diseases. This hypothesis posits that the homeostatic imbalance of metal ",
+      "journal": "Neural regeneration research",
+      "date": "2026 Aug",
+      "authors": "Cheng Y, Zhao Y, Chen C, Zhang F",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551061",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42135109": {
+      "pmid": "42135109",
+      "title": "Epigenetic noise in the aging brain: tuning neuronal vulnerability to neurodegeneration.",
+      "abstract": "Aging is the predominant risk factor for neurodegenerative diseases, yet the mechanisms linking biological aging to selective neuronal degeneration remain incompletely understood. Accumulating evidence indicates that aging progressively disrupts epigenetic regulation, manifested as increased epigenetic noise in DNA methylation, histone modifications, and chromatin accessibility, which undermines transcriptional precision and the stability of neuronal identity. Recent advances in single-cell and ",
+      "journal": "Trends in neurosciences",
+      "date": "2026 Jun",
+      "authors": "Yin X, Zhang H, Zhang R, Xue J, Hou Y",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551070",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42697520": {
+      "pmid": "42697520",
+      "title": "Microbiota-derived metabolite-GPCR signalling in neurodegeneration.",
+      "abstract": "The gut microbiome acts as a primary regulator of host homeostasis, influencing the entire body through bidirectional communication along the gut-brain axis (GBA). Dysbiosis, which is defined as a state of microbial imbalance involving alterations in community composition and function, can disrupt the synthesis of important microbiota-derived metabolites, such as short-chain fatty acids (SCFAs), bile acids and neurotransmitter precursors. This can lead to impaired essential host signalling pathw",
+      "journal": "Neuroscience",
+      "date": "2026 Nov",
+      "authors": "Sharma A, Jatana N",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551080",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41467421": {
+      "pmid": "41467421",
+      "title": "Cell-based immunotherapy for neurodegenerative disease: A promising avenue.",
+      "abstract": "Neurodegenerative diseases such as amyotrophic lateral sclerosis, Alzheimer's disease, Parkinson's disease, and Huntington's disease are characterized by progressive neuronal loss and chronic neuroinflammation, with current treatments remaining largely symptomatic. This review explores the potential of cell-based immunotherapy as a disease-modifying strategy. Advances in stem cell biology and immune engineering have facilitated the development of therapies using mesenchymal stem cells, chimeric ",
+      "journal": "Neural regeneration research",
+      "date": "2026 Oct",
+      "authors": "Huerta TJ, Urbina-Mu\u00f1oz V, Urra-Alvarez V, Villablanca C, Gomez-Perez LS et al. (8 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551087",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42598675": {
+      "pmid": "42598675",
+      "title": "Tracing neuroinflammation in neurodegeneration: insights from a scoping review on biofluid biomarkers.",
+      "abstract": "Neuroinflammation is increasingly recognized as a key pathological process in neurodegenerative disease and can be monitored using biofluid biomarkers. Objective biomarkers may aid diagnosis, prognosis and progression. We conducted a scoping review of neuroinflammation biomarkers across major neurodegenerative diseases covering the past 23 years, including Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Huntington's disease, Lewy body dementia, m",
+      "journal": "Brain communications",
+      "date": "2026",
+      "authors": "van de Zande NA, Ruiter CCC, Polman MA, Brama SCM, Roos RAC et al. (7 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551095",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42383392": {
+      "pmid": "42383392",
+      "title": "Role of Toll-like receptors and oral-gut-brain axis in neurodegenerative and neuropsychiatric disorders.",
+      "abstract": "The oral-gut-brain axis is a path connecting the gastrointestinal tract and the central nervous system (CNS). The gut microbiota influences the immune system, metabolism, and nerve cells through the production of neurotransmitters and microbial metabolites that can cross the blood-brain barrier (BBB). The interplay between neuroinflammation and altered oral and gut microbiota is a bidirectional complex path modulated by inflammatory mediators. Recent studies suggest a potential role for Toll-lik",
+      "journal": "Reviews in the neurosciences",
+      "date": "2026 Jul",
+      "authors": "Sabouri E, Shahmoradi T, Keshvari NZ, Khodaee P, Saleki K et al. (6 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551125",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42087813": {
+      "pmid": "42087813",
+      "title": "Neuroinflammation and neurodegeneration trigger a specific splice form of ribosomal protein S24.",
+      "abstract": "Neuroinflammation, particularly that involving reactive microglia, the brain's resident immune cells, is implicated in the pathogenesis of major neurodegenerative diseases (NDs). Multiple studies have reported changes in ribosomal protein (RP) expression during neurodegeneration, but the significance of these changes remains unclear. Ribosomes are evolutionarily conserved protein-synthesizing machines, and although commonly viewed as invariant, accumulating evidence suggests functional ribosome ",
+      "journal": "Brain : a journal of neurology",
+      "date": "2026 May",
+      "authors": "Magadi SS, Jonson M, Lucena PB, Caliandro MF, Almeida B et al. (23 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:00.551134",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42817119": {
+      "pmid": "42817119",
+      "title": "Neuroinflammation and Autophagy in Neurodegeneration: Cellular Mechanisms and Therapeutic Strategies.",
+      "abstract": "Neurodegenerative diseases, including Huntington's disease, Parkinson's disease, Alzheimer's disease, and Amyotrophic Lateral Sclerosis (ALS), are characterized by progressive neuronal dysfunction and loss, often accompanied by toxic protein aggregation and chronic neuroinflammation. Increasing evidence indicates that dysregulated autophagy and persistent inflammatory responses are central drivers of disease onset and progression. Autophagy, a fundamental cellular degradation and recycling proce",
+      "journal": "CNS & neurological disorders drug targets",
+      "date": "2026 Sep",
+      "authors": "Verma A, Kushwaha SKS, Kushwaha N, Dutta S, Nigam P",
+      "query": "huntington autophagy mTOR",
+      "discovered": "2026-10-04T17:36:03.807317",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42476327": {
+      "pmid": "42476327",
+      "title": "Exploring shared genetic pathways and gene interplay in major neurodegenerative diseases: a comprehensive review.",
+      "abstract": "Neurodegenerative diseases are progressive disorders that involve the loss and dysfunction of neurons. Alzheimer's disease, Parkinson's disease, Amyotrophic lateral sclerosis, Huntington's disease, Frontotemporal dementia are examples of diseases. While different clinically, these disorders have a common genetic, molecular and cellular basis. This review examines the common genetic pathways, along with the interactions between genes of major neurodegenerative diseases, with a focus on the key ge",
+      "journal": "Gene",
+      "date": "2026 Nov",
+      "authors": "Pattnaik PP, Prusty SK, Pati S, Jew KA, Bora AK et al. (7 authors)",
+      "query": "huntington autophagy mTOR",
+      "discovered": "2026-10-04T17:36:03.807354",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42560011": {
+      "pmid": "42560011",
+      "title": "Molecular switches of SQSTM1: the impact of post-translational modifications on autophagy and neurodegeneration.",
+      "abstract": "SQSTM1/p62 (sequestosome 1) is an important receptor protein involved in many cellular signaling processes, including macroautophagy/autophagy. It is a molecular hub for cellular homeostasis and cellular responses. Within autophagy, SQSTM1 targets ubiquitinated cargo for degradation, maintaining cellular proteostasis. Structurally, SQSTM1 consists of several domains that facilitate its binding to ubiquitinated cargo, the formation of SQSTM1 aggregate inclusions, interactions with MAP1LC3/LC3, an",
+      "journal": "Autophagy",
+      "date": "2026 Aug",
+      "authors": "Abrar F, Martin DDO",
+      "query": "huntington autophagy mTOR",
+      "discovered": "2026-10-04T17:36:03.807360",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42814432": {
+      "pmid": "42814432",
+      "title": "Global, Regional, and National Burden of Heart Failure, 1990-2023: A Systematic Analysis for the Global Burden of Disease Study 2023.",
+      "abstract": "Heart failure (HF) is a common condition with substantial geographical variation in its prevalence and underlying etiologies. Consistent and comparable data on the burden of HF within populations are needed to inform health system priorities. To estimate the global burden of HF. This cross-sectional study estimates disease burden using Global Burden of Diseases, Injuries, and Risk Factors Study (GBD) methodologies to integrate multiple information sources. Data come from 204 countries and territ",
+      "journal": "JAMA cardiology",
+      "date": "2026 Sep",
+      "authors": " , Johnson CO, Abbasi M, Abbasifard M, Abbastabar H et al. (1142 authors)",
+      "query": "huntington digital twin clinical trial",
+      "discovered": "2026-10-04T17:36:07.076240",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "40903965": {
+      "pmid": "40903965",
+      "title": "Role of voltage-dependent anion channel 1 in neurodegeneration: Mechanisms, implications, and therapeutic potential.",
+      "abstract": "Voltage-dependent anion channel 1 is an integral outer membrane protein of the mitochondria that governs apoptosis, enables metabolite exchange, and influences mitochondrial activity. In neurodegenerative diseases, such as amyotrophic lateral sclerosis, Parkinson's disease, Huntington's disease, and Alzheimer's disease, oxidative stress, neuroinflammation, and mitochondrial dysfunction are frequent features. Voltage-dependent anion channel 1 is a key regulator of these processes. This review des",
+      "journal": "Neural regeneration research",
+      "date": "2026 Sep",
+      "authors": "Parikh A, Cholavaram A, Chitti Babu AK, Deepankumar K, Vijayan M",
+      "query": "huntingtin protein structure drug target",
+      "discovered": "2026-10-04T17:36:10.265974",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42617409": {
+      "pmid": "42617409",
+      "title": "Current landscape and future perspectives of small-molecule therapeutics for Huntington's disease: From rational design to clinical translation.",
+      "abstract": "Huntington's disease (HD) is a devastating neurodegenerative disorder characterized by the expansion of cytosine-adenine-guanine (CAG) repeats within the huntingtin (HTT) gene. Given their therapeutic potential, small-molecule strategies have gained significant traction, leading to the design of numerous lead candidates aimed at diverse pathological hallmarks of HD. These developmental efforts target various facets of the disease, including the inhibition and degradation of mutant huntingtin (mH",
+      "journal": "European journal of medicinal chemistry",
+      "date": "2026 Dec",
+      "authors": "Jiang Y, Chen X, Xu Z, Chen X, Wang Q et al. (11 authors)",
+      "query": "huntingtin protein structure drug target",
+      "discovered": "2026-10-04T17:36:10.266030",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42679819": {
+      "pmid": "42679819",
+      "title": "Cross-species single-cell atlas of the striatum defines cell-type and subregion disease vulnerabilities.",
+      "abstract": "The striatum is critical for decision-making, movement, and reward processing, functions achieved through subregional cellular and molecular specialization. Striatal cell types and subregions are differentially implicated in neurodegenerative and neuropsychiatric disorders, but the mechanisms underlying these vulnerabilities are poorly understood. Using single-nucleus RNA sequencing across 109 human and 22 mouse samples spanning dorsal and ventral striatum, we provide a comprehensive atlas of su",
+      "journal": "Cell",
+      "date": "2026 Oct",
+      "authors": "Linville RM, James BT, Galani K, Ho LL, Shin JH et al. (29 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079095",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42525403": {
+      "pmid": "42525403",
+      "title": "Global Burden of Elevated LDL-C: Findings From the Global Burden of Disease Study 2023.",
+      "abstract": "Elevated low-density lipoprotein cholesterol (LDL-C) is a modifiable risk factor for cardiovascular disease, the leading cause of premature death worldwide. Assessing the LDL-C-related burden is critical for guiding prevention and treatment strategies. To estimate the global, regional, and national burden of ischemic heart disease and ischemic stroke attributable to elevated LDL-C (relative to 35-54 mg/dL) from 1990 to 2023 and to quantify the contributions of population growth, aging, risk-dele",
+      "journal": "JAMA",
+      "date": "2026 Aug",
+      "authors": " , Razo C, DeCleene NK, Johnson CO, Stark BA et al. (1225 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079142",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42725013": {
+      "pmid": "42725013",
+      "title": "Treatment of Parkinson's Disease-Related Psychosis.",
+      "abstract": "To provide an updated, clinically oriented overview of therapeutic strategies for Parkinson's disease-related psychosis (PDP), integrating current evidence on risk factors and available pharmacological and non-pharmacological treatments. This is a narrative, non-systematic review summarizing findings from targeted searches of PubMed, Embase, and Scopus, focusing on clinical trials, observational studies, consensus guidelines, and high-quality reviews addressing the epidemiology, pathophysiology,",
+      "journal": "Clinical pharmacology : advances and applications",
+      "date": "2026",
+      "authors": "Rocha NP, Moreira Sassi KL, Furr Stimming E, Teixeira AL",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079151",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42332177": {
+      "pmid": "42332177",
+      "title": "Trace Elements Dyshomeostasis and Toxic Metals Neurotoxicity in Neurodegenerative Diseases.",
+      "abstract": "Neurodegenerative diseases, such as Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis, are defined by the progressive loss of neurons through interconnected pathological mechanisms, including oxidative stress, mitochondrial dysfunction, protein aggregation, and neuroinflammation. Accumulating evidence implicates metal dyshomeostasis as a central and multifaceted contributor to these mechanisms, with roles ranging from a primary pathogenic driver in",
+      "journal": "Biological trace element research",
+      "date": "2026 Sep",
+      "authors": "Tang M, Fleming E, Gu J, Shi H, Xu Y et al. (6 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079156",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41808287": {
+      "pmid": "41808287",
+      "title": "Five-Year Disease Progression in Synuclein Seeding Positive Sporadic Parkinson's Disease.",
+      "abstract": "To provide a comprehensive description of disease progression in synuclein seeding assay (SAA) positive sporadic Parkinson Disease participants, using Neuronal Synuclein Disease integrated biological and functional impairment staging framework. We analyzed 5-year longitudinal data from 345 participants recruited in the Parkinson's Progression Markers Initiative with the diagnosis of early (less than 2\u2009years of clinical diagnosis at baseline and untreated) sporadic Parkinson's Disease, who were s",
+      "journal": "Annals of clinical and translational neurology",
+      "date": "2026 Sep",
+      "authors": "Gonzalez-Latapi P, Gochanour C, Choi SH, Cho H, Caspell-Garcia C et al. (20 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079587",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42276279": {
+      "pmid": "42276279",
+      "title": "Naringenin as a multi-target neuroprotective agent in neurodegenerative diseases.",
+      "abstract": "Neurodegenerative diseases (ND) such as Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), Amyotrophic lateral sclerosis (ALS), and Multiple sclerosis (MS) are characterized by progressive neuronal loss driven by complex and multifactorial pathogenic mechanisms. Naringenin (NAR), a citrus-derived flavanone, has attracted considerable interest as a neuroprotective molecule due to its pleiotropic pharmacological activities such as antioxidant, anti-inflammatory and abil",
+      "journal": "Neurochemistry international",
+      "date": "2026 Sep",
+      "authors": "Gurung N, Choi DY, Park PH",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079594",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42156213": {
+      "pmid": "42156213",
+      "title": "Dysregulation of arginase and arginine pathways in neurodegenerative diseases: Metabolic and cellular dysfunction and therapeutic implications.",
+      "abstract": "Neurodegenerative diseases are increasingly recognized as disorders associated with metabolic dysfunction with arginine metabolism emerging as a significant contributor. Arginase, by regulating the balance between arginine and ornithine, is positioned at the crossroads of multiple arginine metabolic pathways, thereby controlling a variety of cellular processes essential for proper brain homeostasis. Chronic disruption of these pathways may lead to dysfunction of neurons and glia ultimately resul",
+      "journal": "Free radical biology & medicine",
+      "date": "2026 Aug",
+      "authors": "Nalepa M, Skweres A, W\u0119grzynowicz M",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079599",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42625059": {
+      "pmid": "42625059",
+      "title": "Toward the clinical application of long-read sequencing in repeat-expansion disorders.",
+      "abstract": "Repeat-expansion disorders (REDs) are a mechanistically and clinically well-defined subgroup of rare diseases caused by the expansion of short tandem repeats (STRs). These expansions can exceed several kilobases and show complex features, such as noncanonical secondary structures, somatic instability, repeat interruptions and allele-specific methylation. These characteristics are highly relevant for understanding disease mechanisms, clinical variability, prognosis and potentially therapeutic dec",
+      "journal": "Nature genetics",
+      "date": "2026 Sep",
+      "authors": "Benarroch L, Pe\u0161ovi\u0107 J, Rossato M, Chen Z, Lucas MC et al. (37 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079603",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42557400": {
+      "pmid": "42557400",
+      "title": "Subcutaneous Amivantamab and Lazertinib in PALOMA-3: Efficacy, Safety, and Administration: A Vodcast.",
+      "abstract": "Intravenous (IV) amivantamab, an epidermal growth factor receptor (EGFR)-MET bispecific antibody, is approved for multiple indications alone or in combination for patients with EGFR-mutated advanced or metastatic nonsmall cell lung cancer (NSCLC). In the PALOMA-3 study, subcutaneous (SC) amivantamab was investigated to improve tolerability, reduce administration time, maintain efficacy, and improve patient experience. This vodcast reviews the rationale and data supporting SC amivantamab on the b",
+      "journal": "Targeted oncology",
+      "date": "2026 Sep",
+      "authors": "Nguyen D",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-04T17:36:32.079606",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42600624": {
+      "pmid": "42600624",
+      "title": "Neurological effects of encapsulated dexamethasone sodium phosphate in children aged 6-9 years with ataxia telangiectasia (NEAT): a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial.",
+      "abstract": "Ataxia telangiectasia is a rare, multisystem disorder with progressive cerebellar neurodegeneration and no approved treatments. The efficacy of corticosteroids, including erythrocyte encapsulated dexamethasone sodium phosphate (eDSP), which have been studied for two decades in this disease, has not yet been proven in randomised trials. We aimed to investigate the safety and efficacy of eDSP in children aged 6-9 years with ataxia telangiectasia. NEAT was a multicentre, randomised, double-blind, p",
+      "journal": "The Lancet. Child & adolescent health",
+      "date": "2026 Oct",
+      "authors": "Russo S, Zielen S, Pietrucha B, Trischler J, Perlman S et al. (30 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470479",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42801363": {
+      "pmid": "42801363",
+      "title": "Uncovering hidden protein networks in Huntington's disease: implications for pathogenesis and therapy.",
+      "abstract": "Huntington's Disease is a neurodegenerative disorder that progresses over time and can be passed down from parent to child. In uncontrolled motor activities, behavioural problems come into play, as well as progressive mental decline. The CAG triplet in the HTT gene found on chromosome 4 undergoes changes, leading to the production of a mutant protein called huntingtin, which consists of a bigger-than-normal polyglutamine tract that then undergoes misfolding and produces toxic oligomers and fibri",
+      "journal": "Molecular biology reports",
+      "date": "2026 Sep",
+      "authors": "Panwar C, Goel F, Garg VK",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470520",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42149299": {
+      "pmid": "42149299",
+      "title": "Human iPSC\u2011based translational and reverse translational research for neurodegenerative diseases: emphasis on ALS and key advances.",
+      "abstract": "Neurodegenerative diseases such as amyotrophic lateral sclerosis (ALS), Alzheimer's disease (AD), Parkinson's disease (PD) and Huntington's disease (HD) cause progressive loss of specific neuronal populations and currently lack curative therapies. Animal models and immortalized cell lines incompletely recapitulate human pathology and genetic heterogeneity, limiting drug discovery. Human induced pluripotent stem cells (iPSCs) provide a patient\u2011specific platform for disease modelling, drug screeni",
+      "journal": "Japanese journal of radiology",
+      "date": "2026 Sep",
+      "authors": "Morimoto S, Takahashi S, Okano H",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470620",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42716230": {
+      "pmid": "42716230",
+      "title": "MicroRNAs in polyglutamine diseases: Mechanistic insights, circulating biomarkers, and emerging microRNA-based therapeutic strategies.",
+      "abstract": "MicroRNAs (miRNAs) have emerged as critical regulators in the pathogenesis of polyglutamine (PolyQ) diseases-a group of fatal neurodegenerative disorders caused by CAG repeat expansions, such as Huntington's disease, spinocerebellar ataxias, dentatorubral-pallidoluysian atrophy, and spinal and bulbar muscular atrophy. This review synthesizes recent advances in miRNA dysregulation across all nine PolyQ diseases, focusing on studies published since 2019. We examine how specific miRNAs modulate cor",
+      "journal": "Neurobiology of disease",
+      "date": "2026 Oct",
+      "authors": "Liu Y, Cui Y, Sun M, Gong L, Liu K et al. (8 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470626",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42586226": {
+      "pmid": "42586226",
+      "title": "Cholesterol restores corticostriatal synaptic connectivity in Huntington's disease through BDNF/TrkB signalling, supporting a role for cholesterol pathways implicated by human genetic modifier studies.",
+      "abstract": "Corticostriatal synaptic dysfunction is an early hallmark of Huntington's disease (HD), yet the mechanisms underlying synapse loss and its reversibility remain poorly understood. Brain cholesterol is essential for neuronal and synaptic function, and dysregulated cholesterol metabolism has emerged as a key feature of HD, with reduced cholesterol biosynthesis reported in rodent models and cholesterol replenishment shown to be beneficial. Consistent with these findings, GWAS identified HD modifier ",
+      "journal": "Pharmacological research",
+      "date": "2026 Sep",
+      "authors": "Lenci A, Villa M, Scolz A, Birolini G, Conforti P et al. (18 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470631",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42619255": {
+      "pmid": "42619255",
+      "title": "Mitochondria-Targeted Nanotherapies in Aging Neurodegenerative Disorders: Emerging Prospects and Clinical Potential.",
+      "abstract": "Aging is a significant risk factor of neurodegenerative disorders (NDs) such as Huntington's, Alzheimer's, Parkinson's, amyotrophic lateral sclerosis (ALS), and multiple sclerosis (MS). Although several clinical, neuroimaging, and biomarker-based diagnostic approaches are available for NDs, their limited sensitivity for early-stage detection, disease specificity, and prediction of disease progression continue to present significant clinical challenges, often resulting in delayed diagnosis and th",
+      "journal": "Advanced healthcare materials",
+      "date": "2026 Sep",
+      "authors": "Gadhave DG, Jadhav AB, Waghamode NB, Khot S, Khan R et al. (9 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470636",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42667453": {
+      "pmid": "42667453",
+      "title": "Ginsenosides: potential therapeutic implications in neurodegenerative diseases by inhibiting ferroptosis.",
+      "abstract": "A positive correlation exists between the accelerating pace of population aging and the increasing prevalence of neurodegenerative diseases. Conditions such as Parkinson's disease (PD), Alzheimer's disease (AD), and amyotrophic lateral sclerosis (ALS) profoundly compromise patient quality of life, yet efficacious clinical interventions remain notably limited. The prevention and management of neurodegenerative diseases represent a critical global public health imperative. A comprehensive literatu",
+      "journal": "Molecular biology reports",
+      "date": "2026 Aug",
+      "authors": "Liu C, Zhang Y",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-04T17:36:35.470640",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42644714": {
+      "pmid": "42644714",
+      "title": "Decoding neuronal vulnerability: Multidimensional analysis of D1R- and D2R- medium-sized spiny neurons in Huntington's disease.",
+      "abstract": "Understanding the molecular mechanisms driving selective neuronal vulnerability to different neurodegenerative disorders remains a crucial, unsolved question. Here, we explored the case of Huntington's disease (HD), where the striatum and, specifically, dopamine receptor 1 (D1R) and dopamine receptor 2 (D2R) medium-sized spiny neurons (MSNs) exhibit differential susceptibility to the HTT CAG-repeat expansion mutation, with D2R-neurons being impacted earlier and more significantly. To unravel dif",
+      "journal": "Brain pathology (Zurich, Switzerland)",
+      "date": "2026 Nov",
+      "authors": "Bergonzoni G, Pellegrini M, Savino A, Lazioli M, Geurs S et al. (23 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:36:38.527700",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42735686": {
+      "pmid": "42735686",
+      "title": "Loss of interruption in the HTT CAG repeat is associated with somatic expansion and loss of medium spiny neurons in Huntington's disease.",
+      "abstract": "Synonymous loss-of-interruption variants in the expanded CAG repeat sequence of Huntingtin (HTT) accelerate the clinical onset and progression of Huntington's disease (HD). Medium spiny neurons (MSNs) are gradually lost in HD and undergo selective somatic CAG expansion, but it is unclear how somatic expansion relates to MSN pathology. Here, we show that MSNs with large (111-150 CAG) and very large (>150 CAG) somatic expansions are rare in early manifest HD but accumulate in proportion with durat",
+      "journal": "Neuron",
+      "date": "2026 Sep",
+      "authors": "Kay C, Levesley J, M\u00e4tlik K, Findlay Black H, Harvey E et al. (19 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-10-04T17:36:38.527737",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42779800": {
+      "pmid": "42779800",
+      "title": "Chemically modified CRISPR enzymes for multi-organ genome editing in vivo.",
+      "abstract": "Delivery remains the main obstacle to the development of in vivo genome editing therapies. CRISPR ribonucleoproteins confer high editing activity with transient exposure but lack intrinsic cell entry and targeting. Here we introduce PERCEPT, a delivery platform featuring reversible, covalent modification of CRISPR enzymes. PERCEPT enables modular installation of shielding polymers, amphiphilic delivery peptides and targeting ligands, allowing traceless cytosolic release of the native editor. A f",
+      "journal": "bioRxiv : the preprint server for biology",
+      "date": "2026 Sep",
+      "authors": "Baehr CM, Ressnerova A, Kang M, Zhao S, Le B et al. (23 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-04T17:36:42.756628",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42581113": {
+      "pmid": "42581113",
+      "title": "Oxidative stress and inflammation in neurodegenerative disorders.",
+      "abstract": "The brain's consumption of approximately 20% of the body's oxygen contributes to oxidative stress, a significant pathological factor in neurodegenerative diseases such as Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis. This oxidative stress, linked to low levels of antioxidant enzymes, drives neuronal death by facilitating membrane peroxidation of fatty acids, proteins, and DNA. Alzheimer's disease is characterized by amyloid-beta (A\u03b2) plaque ac",
+      "journal": "Archives of toxicology",
+      "date": "2026 Oct",
+      "authors": "Jomova K, Alomar SY, Valko R, Nepovimova E, Kuca K et al. (6 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:46.676458",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42634335": {
+      "pmid": "42634335",
+      "title": "Metformin in Neurodegenerative Diseases: Mechanisms and Therapeutic Implications.",
+      "abstract": "As the global burden of neurodegenerative disorders continues to rise with aging populations, there is growing interest in identifying widely available drugs that can be repurposed to target shared metabolic and inflammatory mechanisms underlying these conditions. Increasing evidence suggests that metabolic dysfunction, mitochondrial impairment, and chronic neuroinflammation play central roles in the pathogenesis of neurodegeneration, demonstrating the need for therapeutics that can modulate the",
+      "journal": "Current neuropharmacology",
+      "date": "2026 Aug",
+      "authors": "Langmead AP, Keane BA, Jacob JA, Ramana KV",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:46.676500",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42770357": {
+      "pmid": "42770357",
+      "title": "Designing Multi-functional Antioxidants for Neurodegenerative Disorders.",
+      "abstract": "Neurodegenerative disorders (NDs), including Alzheimer's disease, Parkinson's disease (PD), Amyotrophic Lateral Sclerosis (ALS), Huntington's disease (HD) and Multiple Sclerosis (MS), pose a major global health threat due to complex pathology, increased prevalence, and lack of effective therapies. Numerous findings have indicated that oxidative stress (OS) is a central and unifying pathological mechanism driving neuronal dysfunction and degeneration across these disorders. Excessive reactive oxy",
+      "journal": "Mini reviews in medicinal chemistry",
+      "date": "2026 Sep",
+      "authors": "Sahu K, Sahu R, Mishra M, Chhabra N, Tiwari S et al. (9 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:46.676507",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42567782": {
+      "pmid": "42567782",
+      "title": "Interleukin-6 trans-signalling as a selectively targetable driver of neurodegeneration.",
+      "abstract": "Interleukin-6 (IL-6) exerts protective and pathogenic effects in the central nervous system through distinct receptor-signalling modes. Classical signalling via membrane-bound IL-6 receptor (IL-6R) is often associated with homeostatic and reparative functions, whereas trans-signalling, mediated by soluble IL-6R, expands IL-6 responsiveness to gp130-expressing cells and may promote chronic inflammation. Emerging evidence implicates dysregulated IL-6 trans-signalling in amyotrophic lateral scleros",
+      "journal": "Trends in neurosciences",
+      "date": "2026 Sep",
+      "authors": "Risby-Jones G, Lee JD, Fung JN",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-04T17:36:46.676513",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-05-05T15:34:46.112052",
-  "total_runs": 4
+  "last_run": "2026-10-04T17:36:49.877464",
+  "total_runs": 6,
+  "last_lookback_days": 60,
+  "last_mode": "discover_only"
 }

@@ -13,7 +13,8 @@ from html import escape
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-from publications import load_publications, write_workspace
+from publications import canonical_publications, load_publications, superseded_publications, write_workspace
+from data_fetcher import enrollment_blurb, trial_enrollment_summary
 
 ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
@@ -181,11 +182,11 @@ def build_papers_html(papers):
 
 
 def build_trials_html(trials):
-    """Build HTML rows for trials table."""
+    """Build HTML rows for every tracked trial, including the enrollment field."""
     if not trials:
         return ""
     rows = []
-    for t in trials[:10]:
+    for t in trials:
         phase = text(t.get("phase", "N/A"))
         status = t.get("status", "")
         status_color = "green" if status == "RECRUITING" else "amber" if "ACTIVE" in status else "gray"
@@ -195,6 +196,11 @@ def build_trials_html(trials):
         sponsor = text(t.get("sponsor", "")[:25])
         nct_id = text(t.get("nct_id", ""))
         url = sanitize_url(t.get("url", "#"))
+        try:
+            enrollment = f"{int(t.get('enrollment') or 0):,}"
+        except (TypeError, ValueError):
+            enrollment = "0"
+        kind = text(str(t.get("enrollment_type") or "not recorded").replace("_", " ").title())
         rows.append(f'''
           <tr class="hover:bg-amber-50/50 transition-colors">
             <td class="py-3 px-6 font-bold text-stone-900"><a href="{url}" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">{nct_id}</a></td>
@@ -202,6 +208,8 @@ def build_trials_html(trials):
             <td class="py-3 px-6 text-stone-800 text-sm">{sponsor}</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">{phase}</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-{status_color}-100 text-{status_color}-700 rounded-md text-xs font-medium">{status_label}</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">{enrollment}</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">{kind}</td>
             <td class="py-3 px-6 text-stone-700 text-sm">{intervention}</td>
           </tr>''')
     return "\n".join(rows)
@@ -534,12 +542,32 @@ def experiment_count():
     return len({row["number"] for row in published_experiments()})
 
 
+def lineage_origin(exp, by_id):
+    """Walk supersedes links back to the first published run of this number."""
+    seen = set()
+    current = exp
+    while isinstance(current.get("supersedes"), str) and current["supersedes"] not in seen:
+        seen.add(current.get("id"))
+        parent = by_id.get(current["supersedes"])
+        if not parent:
+            break
+        current = parent
+    return current
+
+
 def build_experiments_html(publications=None):
-    """Render publication summaries without inferring publication from files."""
+    """Feature the latest complete version of each experiment lineage."""
     cards = []
-    records = published_experiments() if publications is None else publications
+    source = published_experiments() if publications is None else publications
+    by_id = {row.get("id"): row for row in source if isinstance(row, dict)}
+    records = canonical_publications(source)
     for exp in records:
         date_display = datetime.fromisoformat(exp["published_date"]).strftime("%b %d, %Y")
+        origin = lineage_origin(exp, by_id)
+        origin_date = datetime.fromisoformat(origin["published_date"]).strftime("%b %d, %Y")
+        first = f"First run {origin_date} · {origin.get('model') or 'model not recorded'}"
+        if origin.get("id") != exp.get("id"):
+            first += f" · this version {date_display} · {exp.get('model') or 'model not recorded'}"
         cards.append(
             f'''      <a href="research.html?experiment={escape(exp["id"], quote=True)}" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
         <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
@@ -548,12 +576,32 @@ def build_experiments_html(publications=None):
         <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">{escape(exp["title"])}</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">{escape(exp["summary"])}</p>
         <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">{escape(exp["model"])}</span>
+          <span class="text-stone-600">{escape(first)}</span>
           <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
         </div>
       </a>'''
         )
     return "\n\n".join(cards)
+
+
+def build_superseded_html(publications=None):
+    """Audit-trail links for versions that are no longer canonical."""
+    records = superseded_publications(published_experiments() if publications is None else publications)
+    if not records:
+        return ""
+    items = []
+    for row in records:
+        successor = text(row.get("superseded_by") or "a later version")
+        items.append(
+            f'<li><a href="research.html?experiment={escape(row["id"], quote=True)}" '
+            f'class="text-amber-800 underline">{escape(row["id"])}</a> '
+            f'{escape(row["title"])} — superseded by {successor}.</li>'
+        )
+    return (
+        '<div class="mt-8 text-sm text-stone-600"><p class="font-semibold text-stone-800 mb-2">'
+        'Superseded runs (kept for the audit trail, not featured)</p><ul class="space-y-1">'
+        + "".join(items) + "</ul></div>"
+    )
 
 
 def build_live_activity(data):
@@ -572,7 +620,7 @@ def build_live_activity(data):
     stats = data.get("stats", {}) or {}
     last_updated = data.get("last_updated", "")
     papers_count = stats.get("papers_count") or len(data.get("papers", []) or [])
-    trials_count = stats.get("trials_count") or len(data.get("trials", []) or [])
+    trials_count = trial_enrollment_summary(data.get("trials")).get("studies") or 0
 
     targets_count = len(data.get("targets") or [])
     hdbuzz_count = stats.get("hdbuzz_count") or len(data.get("hdbuzz", []) or [])
@@ -592,36 +640,39 @@ def build_live_activity(data):
         results = last_run.get("results", {}) or {}
         ok_count = sum(1 for v in results.values() if v == "ok")
         agent_count = len(results)
+        mode = last_run.get("mode")
         new_papers = last_run.get("new_papers_found", 0)
         if new_papers:
+            title = f"Paper scout cataloged {new_papers} new papers"
+            if mode == "discover_only":
+                title += " (not analyzed; no LLM)"
+            else:
+                title = f"Paper scout ingested {new_papers} papers"
+            events.append((run_dt, "menu_book", title, "paper_scout"))
+        # A PubMed catalog pass is not the multi-agent edge pipeline.
+        if mode != "discover_only":
             events.append((
                 run_dt,
-                "menu_book",
-                f"Paper scout ingested {new_papers} papers",
-                "paper_scout",
+                "graph_4",
+                f"Full pipeline run · {ok_count}/{agent_count} agents ok" if agent_count else "Full pipeline run",
+                "autoresearch",
             ))
-        events.append((
-            run_dt,
-            "graph_4",
-            f"Full pipeline run · {ok_count}/{agent_count} agents ok" if agent_count else "Full pipeline run",
-            "autoresearch",
-        ))
-        papers_analyzed = last_run.get("papers_analyzed", 0)
-        if papers_analyzed:
-            events.append((
-                run_dt,
-                "experiment",
-                f"Paper analyzer scored {papers_analyzed} abstracts",
-                "paper_analyzer",
-            ))
-        targets_tracked = last_run.get("targets_tracked", 0)
-        if targets_tracked:
-            events.append((
-                run_dt,
-                "track_changes",
-                f"Target tracker re-ranked {targets_tracked} HD targets",
-                "target_tracker",
-            ))
+            papers_analyzed = last_run.get("papers_analyzed", 0)
+            if papers_analyzed:
+                events.append((
+                    run_dt,
+                    "experiment",
+                    f"Paper analyzer scored {papers_analyzed} abstracts",
+                    "paper_analyzer",
+                ))
+            targets_tracked = last_run.get("targets_tracked", 0)
+            if targets_tracked:
+                events.append((
+                    run_dt,
+                    "track_changes",
+                    f"Target tracker re-ranked {targets_tracked} HD targets",
+                    "target_tracker",
+                ))
 
     # 2a) Preprint scout (biorxiv + medrxiv)
     preprints_data = _load_json_safe(data_dir / "preprints.json") or {}
@@ -858,8 +909,13 @@ def build_live_activity(data):
             edge_dt = datetime.fromisoformat(str(pipeline[-1].get("timestamp", "")).replace("Z", ""))
         except Exception:
             edge_dt = None
-    if edge_dt and (datetime.now() - edge_dt).days <= 7:
+    edge_mode = None
+    if isinstance(pipeline, list) and pipeline:
+        edge_mode = pipeline[-1].get("mode")
+    if edge_dt and (datetime.now() - edge_dt).days <= 7 and edge_mode != "discover_only":
         edge_color, edge_label = "green", "running"
+    elif edge_dt and edge_mode == "discover_only":
+        edge_color, edge_label = "amber", "catalog only"
     elif edge_dt:
         edge_color, edge_label = "amber", "runs weekly"
     else:
@@ -927,6 +983,8 @@ def build_page(data):
     trials = data.get("trials", [])
     hdbuzz = data.get("hdbuzz", [])
     targets = data.get("targets", [])
+    enrollment_summary = trial_enrollment_summary(trials)
+    enrollment_line = enrollment_blurb(enrollment_summary)
     hypotheses = load_hypotheses()
     funding = load_funding()
     evidence_brief = load_evidence_brief()
@@ -1328,7 +1386,7 @@ def build_page(data):
       </a>
       <a href="#trials" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
         <span class="text-green-300">Trials</span>
-        {stats.get('trials_count', 0)} active, {stats.get('recruiting_count', 0)} recruiting
+        {enrollment_summary['studies']} active, {enrollment_summary['recruiting']} recruiting
       </a>
       <a href="chat.html?q=What%20is%20new%20with%20AMT-130%2C%20votoplam%2C%20and%20other%20HD%20programs%20right%20now%3F" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
         <span class="text-blue-300">Programs</span>
@@ -1377,11 +1435,12 @@ def build_page(data):
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments. Methods, findings and limitations.</h2>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Open literature analyses and design studies, with saved reports, source data and explicit limitations. AI-generated hypotheses are not clinical evidence.</p>
+      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every tracked effort is an experiment: a hypothesis, a method, a result, and a published log. The cards below are the latest complete version of each one. Older runs stay in the audit trail and are marked superseded.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 {build_experiments_html()}
     </div>
+{build_superseded_html()}
     <div class="text-center mt-8">
       <a href="research.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-700 text-white rounded-lg text-sm font-semibold hover:bg-amber-800 transition-colors">
         Browse experiments <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -1496,11 +1555,11 @@ def build_page(data):
         <div class="text-xs text-stone-700 font-medium mt-1">Recent Papers</div>
       </div>
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-green-100">
-        <div class="text-2xl md:text-3xl font-extrabold text-green-600">{stats.get('trials_count', 0)}</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-green-600">{enrollment_summary['studies']}</div>
         <div class="text-xs text-stone-700 font-medium mt-1">Active Trials</div>
       </div>
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-orange-100">
-        <div class="text-2xl md:text-3xl font-extrabold text-orange-500">{stats.get('recruiting_count', 0)}</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-orange-500">{enrollment_summary['recruiting']}</div>
         <div class="text-xs text-stone-700 font-medium mt-1">Recruiting Now</div>
       </div>
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-purple-100">
@@ -1551,7 +1610,7 @@ def build_page(data):
       <div>
         <div class="text-sm font-bold text-green-600 uppercase tracking-wider mb-1">Reasons for Optimism</div>
         <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Active Clinical Trials</h2>
-        <p class="text-stone-700 text-sm mt-1">{stats.get('trials_count', 0)} trials, {stats.get('total_enrollment', 0):,} patients enrolled, {stats.get('recruiting_count', 0)} recruiting now</p>
+        <p class="text-stone-700 text-sm mt-1">{enrollment_line}</p>
       </div>
       <a href="https://clinicaltrials.gov/search?cond=Huntington+Disease&aggFilters=status:rec act" target="_blank" class="text-amber-700 text-sm font-medium flex items-center gap-1">ClinicalTrials.gov <span class="material-symbols-outlined text-sm">open_in_new</span></a>
     </div>
@@ -1564,6 +1623,8 @@ def build_page(data):
             <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Sponsor</th>
             <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Phase</th>
             <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Status</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Enrollment</th>
+            <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Enrollment type</th>
             <th class="py-3 px-4 md:px-6 text-xs font-bold uppercase tracking-wider text-stone-700">Intervention</th>
           </tr>
         </thead>
@@ -1688,7 +1749,7 @@ def build_page(data):
           </div>
           <h3 class="text-lg font-bold text-stone-900">Join a Clinical Trial</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">{stats.get('recruiting_count', 0)} HD trials are actively recruiting right now. Your participation directly accelerates the path to treatment.</p>
+        <p class="text-sm text-stone-700 mb-3">{enrollment_summary['recruiting']} HD trials are actively recruiting right now. Your participation directly accelerates the path to treatment.</p>
         <a href="https://clinicaltrials.gov/search?cond=Huntington+Disease&aggFilters=status:rec" target="_blank" class="text-green-600 text-sm font-medium inline-flex items-center gap-1">Find recruiting trials <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
       <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-6">
@@ -2187,6 +2248,22 @@ def deploy():
     print("Deployed to Vercel via git push.")
 
 
+
+def run_daily_catalog_jobs():
+    """Discover papers and record blocked LLM jobs. Returns the scout status."""
+    scout = subprocess.run(
+        [sys.executable, str(ROOT / "src/agents/paper_scout.py"), "--discover-only"],
+        cwd=str(ROOT),
+    )
+    for args in (
+        [sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"],
+        [sys.executable, str(ROOT / "src/agents/experiment_runner.py")],
+        [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access())"],
+    ):
+        subprocess.run(args, cwd=str(ROOT))
+    return scout.returncode
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Build HD Research Hub site from live data")
@@ -2194,13 +2271,21 @@ if __name__ == "__main__":
     parser.add_argument("--refresh-data", action="store_true", help="Fetch fresh data before building the site")
     args = parser.parse_args()
 
+    follow_code = 0
     if args.refresh_data:
+        # The daily workflow cannot be edited with the current GitHub token
+        # scope, and it already calls this flag. These steps are the catalog
+        # jobs that were missing from that workflow. Scout state is mirrored
+        # into data.json, which the workflow does commit.
+        follow_code = run_daily_catalog_jobs()
         from data_fetcher import run as fetch_data
         data = fetch_data()
     else:
         data = load_data()
     write_workspace(ROOT)
     build_page(data)
+    if follow_code:
+        raise SystemExit(follow_code)
 
     if not args.no_deploy:
         deploy()

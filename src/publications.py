@@ -15,7 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FIELDS = (
     "id", "number", "status", "title", "question", "method", "summary",
     "limitations", "run_state", "published_date", "model", "report", "results", "page",
+
 )
+
+# History links are optional so older records and tests still load.
+# When present they are validated and copied into the public workspace.
+OPTIONAL_FIELDS = ("version", "supersedes", "superseded_by")
 
 
 def _unique_keys(pairs):
@@ -25,6 +30,37 @@ def _unique_keys(pairs):
             raise ValueError(f"duplicate JSON key: {key}")
         result[key] = value
     return result
+
+
+
+def canonical_publications(records):
+    """Latest complete head of each lineage.
+
+    A record with superseded_by is history. A partial run is never featured,
+    even if nothing points at it yet. Design studies can be canonical when
+    the write-up itself is the finished result.
+    """
+    heads = []
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        if row.get("status") == "draft":
+            continue
+        if row.get("superseded_by"):
+            continue
+        if row.get("run_state") == "partial":
+            continue
+        heads.append(row)
+    return heads
+
+
+def superseded_publications(records):
+    """Published history, oldest experiment number first."""
+    rows = [
+        row for row in records
+        if isinstance(row, dict) and row.get("status") != "draft" and row.get("superseded_by")
+    ]
+    return sorted(rows, key=lambda row: (row.get("number") or 0, row.get("version") or 1, row.get("id") or ""))
 
 
 def load_publications(root=ROOT) -> list[dict]:
@@ -104,6 +140,17 @@ def validate_publications(root=ROOT) -> list[str]:
             fail("status must be published or draft")
         if record.get("run_state") not in ("completed", "partial", "design"):
             fail("run_state must be completed, partial or design")
+        version = record.get("version", 1)
+        if type(version) is not int or version < 1:
+            fail("version must be a positive integer")
+        for link_field in ("supersedes", "superseded_by"):
+            link = record.get(link_field)
+            if link is None:
+                continue
+            if not isinstance(link, str) or not link.strip():
+                fail(f"{link_field} must be an experiment id or null")
+        if status == "published" and record.get("run_state") == "partial" and not record.get("superseded_by"):
+            fail("a published partial run must be superseded by a complete version")
         recorded = record.get("published_date")
         try:
             if not isinstance(recorded, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", recorded):
@@ -172,6 +219,25 @@ def validate_publications(root=ROOT) -> list[str]:
                         fail("published_date does not match report-recorded date")
                 except (OSError, UnicodeError) as exc:
                     fail(f"cannot read report: {exc}")
+    by_id = {}
+    for record in records:
+        ident = record.get("id")
+        if isinstance(ident, str):
+            by_id.setdefault(ident, record)
+    for record in records:
+        label = f"publication {record.get('id', '?')}"
+        for field, back in (("supersedes", "superseded_by"), ("superseded_by", "supersedes")):
+            link = record.get(field)
+            if not isinstance(link, str):
+                continue
+            other = by_id.get(link)
+            if other is None:
+                errors.append(f"{label}: {field} points at missing id {link}")
+                continue
+            if other.get("number") != record.get("number"):
+                errors.append(f"{label}: {field} must stay on the same experiment number")
+            if other.get(back) != record.get("id"):
+                errors.append(f"{label}: {field} is not reciprocated by {link}")
     for report in sorted((root / "data").glob("experiment_*_report.md")):
         relative = report.relative_to(root).as_posix()
         if relative not in registered:
@@ -226,7 +292,7 @@ def build_workspace(root=ROOT) -> dict:
             "passages": len(passages), "corpus_papers": len(corpus_ids),
         },
         "publications": [
-            {field: row[field] for field in (*PUBLIC_FIELDS, "image", "image_alt") if field in row}
+            {field: row[field] for field in (*PUBLIC_FIELDS, *OPTIONAL_FIELDS, "image", "image_alt") if field in row}
             for row in records
         ],
     }

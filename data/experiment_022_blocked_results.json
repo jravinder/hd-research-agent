@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-022",
+  "executed": false,
+  "script": "src/run_experiment_22_adenosine_a2a_msnprotection.py",
+  "papers_fetched_by_this_run": 0,
+  "model_calls": 0,
+  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
+  "research_question_copied_from_script": "1. What is the mechanistic basis for A2A receptor overactivation in HD striatal MSNs? 2. Does istradefylline rescue HD phenotypes in R6/2 or zQ175 models? 3. What is the A2AR-cAMP-PKA-BDNF signaling cascade in MSN vulnerability? 4. How does A2A antagonism compare with or complement PDE10A inhibition? 5. Is there epidemiological evidence linking caffeine intake to delayed HD onset? 6. What is the druggability and CNS pharmacology of A2A antagonists? 7. Are there HD-specific A2A receptor expression changes in post-mortem brain? 8. What combination strategies (A2A + PDE10A, A2A + NR) might synergize?"
+}

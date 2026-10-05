@@ -18,6 +18,7 @@ from llm import ask_json
 
 ROOT = Path(__file__).parent.parent.parent
 CORPUS_FILE = ROOT / "data" / "corpus.json"
+PIPELINE_LOG = ROOT / "data" / "pipeline_log.json"
 
 # Diverse queries to cast a wide net
 QUERIES = [
@@ -36,17 +37,86 @@ QUERIES = [
 ]
 
 
-def load_corpus():
-    if CORPUS_FILE.exists():
-        with open(CORPUS_FILE) as f:
-            return json.load(f)
+def _empty_corpus():
     return {"papers": {}, "last_run": None, "total_runs": 0}
+
+
+def _data_file():
+    return ROOT / "data" / "data.json"
+
+
+def _embedded_corpus():
+    path = _data_file()
+    if not path.exists():
+        return None
+    try:
+        with open(path) as handle:
+            data = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return None
+    embedded = data.get("paper_scout_corpus") if isinstance(data, dict) else None
+    return embedded if isinstance(embedded, dict) and isinstance(embedded.get("papers"), dict) else None
+
+
+def load_corpus():
+    """Prefer the copy stored in data.json when it is newer.
+
+    The daily workflow commits data.json and index.html, not corpus.json.
+    Keeping the scout corpus on data.json is what lets the next run continue.
+    """
+    file_corpus = None
+    if CORPUS_FILE.exists():
+        with open(CORPUS_FILE) as handle:
+            file_corpus = json.load(handle)
+    embedded = _embedded_corpus()
+
+    def stamp(corpus):
+        if not isinstance(corpus, dict):
+            return ""
+        return str(corpus.get("last_run") or "")
+
+    if stamp(embedded) > stamp(file_corpus):
+        return embedded
+    return file_corpus if isinstance(file_corpus, dict) else _empty_corpus()
 
 
 def save_corpus(corpus):
     CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CORPUS_FILE, "w") as f:
-        json.dump(corpus, f, indent=2, default=str)
+    with open(CORPUS_FILE, "w") as handle:
+        json.dump(corpus, handle, indent=2, default=str)
+    path = _data_file()
+    if not path.exists():
+        return
+    with open(path) as handle:
+        data = json.load(handle)
+    if not isinstance(data, dict):
+        return
+    data["paper_scout_corpus"] = corpus
+    temporary = path.with_suffix(".json.tmp")
+    with open(temporary, "w") as handle:
+        json.dump(data, handle, indent=2, default=str)
+    temporary.replace(path)
+
+
+def append_pipeline_log(corpus, new_count, analyzed_count, discover_only):
+    """Record this scout run without calling a discover-only pass a full pipeline."""
+    entry = {
+        "timestamp": corpus["last_run"],
+        "mode": "discover_only" if discover_only else "analyze",
+        "results": {"Paper Scout": "ok"},
+        "new_papers_found": new_count,
+        "papers_analyzed": analyzed_count,
+    }
+    log = []
+    if PIPELINE_LOG.exists():
+        with open(PIPELINE_LOG) as handle:
+            loaded = json.load(handle)
+            if isinstance(loaded, list):
+                log = loaded
+    log.append(entry)
+    with open(PIPELINE_LOG, "w") as handle:
+        json.dump(log, handle, indent=2)
+        handle.write("\n")
 
 
 def analyze_paper_safe(paper):
@@ -72,21 +142,45 @@ Return JSON:
         return None
 
 
-def run():
+def _lookback_days(corpus, override):
+    """Cover the gap since the last successful scout, not only the last 60 days.
+
+    The corpus last_run was 2026-05-05. A fixed 60-day window on 2026-10-04
+    would permanently skip June and July papers.
+    """
+    if override:
+        return override
+    last = corpus.get("last_run")
+    if not last:
+        return 60
+    try:
+        previous = datetime.fromisoformat(str(last))
+    except ValueError:
+        return 60
+    gap = (datetime.now() - previous).days + 2
+    return max(60, min(gap, 400))
+
+
+def run(discover_only=False, lookback_days=None):
     corpus = load_corpus()
     seen_pmids = set(corpus["papers"].keys())
     new_count = 0
     analyzed_count = 0
+    attempts = 0
+    failures = 0
+    window = _lookback_days(corpus, lookback_days)
 
     print(f"\n{'='*50}")
     print(f"Paper Scout Agent — {datetime.now().strftime('%Y-%m-%d %H:%M')}")
     print(f"Corpus size: {len(seen_pmids)} papers")
+    print(f"Lookback: {window} days; discover_only={discover_only}")
     print(f"{'='*50}\n")
 
     for query in QUERIES:
         print(f"  Searching: {query}")
+        attempts += 1
         try:
-            pmids = search_pubmed(query, days=60, max_results=10)
+            pmids = search_pubmed(query, days=window, max_results=10)
             new_pmids = [p for p in pmids if p not in seen_pmids]
 
             if not new_pmids:
@@ -101,8 +195,14 @@ def run():
                 if paper.pmid in seen_pmids:
                     continue
 
-                print(f"    Analyzing [{paper.pmid}] {paper.title[:50]}...")
-                analysis = analyze_paper_safe(paper)
+                print(f"    Recording [{paper.pmid}] {paper.title[:50]}...")
+                if discover_only:
+                    analysis = {
+                        "status": "not_analyzed",
+                        "reason": "discover-only scout; LLM analysis was not requested",
+                    }
+                else:
+                    analysis = analyze_paper_safe(paper)
 
                 corpus["papers"][paper.pmid] = {
                     "pmid": paper.pmid,
@@ -117,22 +217,31 @@ def run():
                 }
                 seen_pmids.add(paper.pmid)
                 new_count += 1
-                if analysis:
+                if analysis and analysis.get("finding"):
                     analyzed_count += 1
                     finding = analysis.get("finding", "")
                     print(f"      -> {finding[:80]}")
 
-                time.sleep(2)  # Rate limit LLM
+                if not discover_only:
+                    time.sleep(2)  # Rate limit LLM
 
         except Exception as e:
+            failures += 1
             print(f"    Error: {e}")
             continue
 
         time.sleep(1)
 
+    if attempts and failures == attempts and new_count == 0:
+        print("All PubMed queries failed; corpus last_run unchanged")
+        return 1
+
     corpus["last_run"] = datetime.now().isoformat()
     corpus["total_runs"] = corpus.get("total_runs", 0) + 1
+    corpus["last_lookback_days"] = window
+    corpus["last_mode"] = "discover_only" if discover_only else "analyze"
     save_corpus(corpus)
+    append_pipeline_log(corpus, new_count, analyzed_count, discover_only)
 
     print(f"\n{'='*50}")
     print(f"  New papers: {new_count}")
@@ -142,4 +251,10 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    parser = argparse.ArgumentParser(description="Scout PubMed for HD papers")
+    parser.add_argument("--discover-only", action="store_true",
+                        help="Save new papers without calling an LLM")
+    parser.add_argument("--days", type=int, default=None, help="Override lookback days")
+    args = parser.parse_args()
+    raise SystemExit(run(discover_only=args.discover_only, lookback_days=args.days) or 0)

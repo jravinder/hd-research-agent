@@ -1,0 +1,45 @@
+{
+  "probed_at": "2026-10-04T22:35:33+00:00",
+  "checks": [
+    {
+      "name": "description",
+      "url": "https://enroll-hd.org/for-researchers/hdinhd/",
+      "status": 200,
+      "final_url": "https://enroll-hd.org/for-researchers/hdinhd/",
+      "blocked": false
+    },
+    {
+      "name": "account_application",
+      "url": "https://www.hdinhd.org/account-application/",
+      "status": 200,
+      "final_url": "https://www.hdinhd.org/account-application/",
+      "blocked": false
+    },
+    {
+      "name": "explorer",
+      "url": "https://explorer.hdinhd.org/",
+      "status": 200,
+      "final_url": "https://www.hdinhd.org/wp-login.php?redirect_to=https%3A%2F%2Fwww.hdinhd.org%2Foauth%2Fauthorize%3Fresponse_type%3Dcode%26client_id%3Dredacted",
+      "blocked": true
+    }
+  ],
+  "authenticated_api": false,
+  "blocker": "HDinHD Explorer requires an approved account and OAuth (logged-out request ended at https://www.hdinhd.org/wp-login.php?redirect_to=https%3A%2F%2Fwww.hdinhd.org%2Foauth%2Fauthorize%3Fresponse_type%3Dcode%26client_id%3Dredacted). Apply at the account form and accept the data-use agreement. No HDINHD_TOKEN or equivalent secret is configured, so no catalog rows were fetched.",
+  "degrees_of_possibility": [
+    {
+      "degree": "public description only",
+      "available_now": true,
+      "what": "The Enroll-HD page names perturbation studies, omics, gene sets, animal models, and GeM-HD GWAS summaries. Counts on that page are marketing copy and are not ingested as data."
+    },
+    {
+      "degree": "approved researcher account",
+      "available_now": false,
+      "what": "After account approval, Explorer can be used by a person. There is no documented anonymous bulk API for perturbation, omics, gene-set, animal-model, or GeM-HD tables."
+    },
+    {
+      "degree": "future tokenized ingest",
+      "available_now": false,
+      "what": "If CHDI exposes an export or a session cookie via HDINHD_TOKEN, ingest_catalog() already accepts that shape. Nothing is downloaded until that credential exists."
+    }
+  ]
+}

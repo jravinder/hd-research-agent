@@ -1,0 +1,12 @@
+{
+  "hypothesis_refiner": {
+    "state": "blocked",
+    "detail": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
+    "checked_at": "2026-10-04T17:35:45"
+  },
+  "experiment_runner": {
+    "state": "blocked",
+    "detail": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
+    "checked_at": "2026-10-04T17:35:45"
+  }
+}
