@@ -11046,3 +11046,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - Verification: `prepare_vercel_static.py` now completes clean (also had to run `build_research_workspace.py` and `build_site.py --no-deploy`, both independently stale since before this fix). `pytest tests/` — 240 passed, 228 subtests passed (0 failed; `rich` was missing from this sandbox's installed packages and was installed to run the suite). `check_site_links.py --local` passed.
 - Noted but out of scope: `scripts/guardrail-check.sh` flags `data/experiment_018_blocked_report.md` for a missing limitations section — pre-existing, unrelated to this fix, not CI-gating (guardrail-check.sh isn't wired into `.github/workflows/`); left for a future run.
 - Registry now has 143 publication records (was 150 with 9 duplicate ids; net -7 after dedup + the 2 renumbers).
+
+## 2026-10-05 — Run (rolling PR #192, 06:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; 0 commits behind origin/main, no rebase needed.
+- data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz, 20 targets); same 20 PMIDs as prior runs. Chaperone remodelling (42817626), HTT1a, nano-intervention and EV topics all already covered by existing entries (h001-h194).
+- No genuinely new candidate; no tracker change.
