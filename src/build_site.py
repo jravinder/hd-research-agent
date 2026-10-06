@@ -407,7 +407,11 @@ def _relative_time(iso_or_ts):
             dt = datetime.fromisoformat(str(iso_or_ts).replace("Z", ""))
     except Exception:
         return text(str(iso_or_ts))
-    now = datetime.now()
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+    else:
+        now = datetime.now()
     delta = now - dt
     days = delta.days
     if days <= 0 and dt.date() == now.date():

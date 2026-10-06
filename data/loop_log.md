@@ -11066,3 +11066,21 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - PR hygiene: #192 is the only auto/improve-* PR; origin/main is already an ancestor of the branch (0 behind), so no rebase needed (a trial rebase of ~313 commits conflicts, aborted).
 - data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz, 20 targets); same 20 PMIDs as prior runs, all already covered by the tracker (h001-h194).
 - No genuinely new candidate; no tracker or site change. data.json refreshed only.
+
+## 2026-10-06 06:25 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192; no second PR opened)
+**Status:** New hypothesis h195 added; build_site.py timezone bug fixed
+
+### Source signal
+PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate-responsive autophagy gene circuit (conformation-sensitive intrabody + NarX-NarL, TFEB-linked), reported to mitigate pathology in R6/2 mice. Abstract only reviewed.
+
+### What was done
+- Added **h195** (score 28, exploring) to data/hypotheses_tracker.json; verified no existing entry covers closed-loop aggregate-sensing autophagy circuits (h085 is passive immunotherapy).
+- Fixed `_relative_time` in src/build_site.py: mixing timezone-aware and naive datetimes raised TypeError and blocked site builds.
+- Regenerated index.html; scripts/check_site_links.py passed.
+- Branch already contained origin/main (no rebase needed).
+
+### Notes
+- data.json last updated 2026-10-04 17:35 UTC; data_fetcher not re-run (cloud APIs were blocked in earlier runs).
+- Other unchecked papers: 42817626 (chaperone remodelling of mHTT, review), 42366274 (tau-PET, biomarker, not a drug).

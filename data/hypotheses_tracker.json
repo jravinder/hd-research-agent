@@ -5248,6 +5248,32 @@
       ],
       "source": "PubMed PMID 42407179 (Berbamine improves behavioral impairments in Huntington's disease mice models...)",
       "experiment_script": null
+    },
+    {
+      "id": "h195",
+      "drug": "ARAA synthetic autophagy gene circuit (aggregate-sensing NarX-NarL intrabody circuit driving TFEB; immunoliposome delivery; preclinical research tool, not approved)",
+      "target": "Aggregated polyQ/mHTT sensing coupled to on-demand TFEB-driven autophagy",
+      "rationale": "A 2026 Advanced Science study (PMID 42801535, Zhu, Xie, Li) reports a synthetic gene circuit, ARAA, that pairs a conformation-sensitive intrabody with a repurposed bacterial NarX-NarL system so autophagy switches on only where aggregated polyQ is detected, and reports reduced pathology in R6/2 mice. New angle: existing autophagy entries use small molecules or always-on gene delivery; this is a closed-loop, aggregate-responsive design. Only the abstract was reviewed, so effect sizes, delivery efficiency and durability were not verified. Educational, not clinical.",
+      "scores": [
+        28
+      ],
+      "dates": [
+        "2026-10-06T06:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42801535: reported pathology mitigation in R6/2 mice",
+        "Keywords indicate TFEB activation and immunoliposome delivery, a testable and modular design",
+        "Conditional activation could limit off-target autophagy in cells without aggregates"
+      ],
+      "evidence_against": [
+        "Single preclinical study in a fast, severe transgenic model (R6/2)",
+        "Synthetic bacterial-derived components raise immunogenicity questions",
+        "Delivery to deep brain regions at scale is unproven",
+        "Only the abstract was retrieved; no human data"
+      ],
+      "source": "PubMed PMID 42801535 (Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
@@ -5257,13 +5283,13 @@
     "last_updated": "2026-09-30T18:45:00"
   },
   "meta": {
-    "total_count": 187,
-    "last_updated": "2026-09-30",
-    "total_hypotheses": 189,
-    "total": 187
+    "total_count": 190,
+    "last_updated": "2026-10-06",
+    "total_hypotheses": 190,
+    "total": 190
   },
-  "total": 187,
-  "last_updated": "2026-09-30T18:45:00",
-  "total_count": 187,
-  "total_hypotheses": 187
+  "total": 190,
+  "last_updated": "2026-10-06T06:30:00",
+  "total_count": 190,
+  "total_hypotheses": 190
 }
