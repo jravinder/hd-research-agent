@@ -11061,3 +11061,8 @@ PMID 42786547 (J Huntingtons Dis, Sep 2026): "Defective membrane dynamics in Hun
 - PR hygiene: #192 is the only auto/improve-* PR; origin/main is already an ancestor of the branch (0 behind), so no rebase needed.
 - data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz, 20 targets); same 20 PMIDs as prior runs. Rechecked miR-196a/Rad23b, esketamine case report, estrogen/progesterone signaling and sCD30/TNFRSF8: all already in the tracker.
 - No genuinely new candidate; no tracker or site change. data.json refreshed only.
+
+## 2026-10-06 — Run (rolling PR #192, 00:25 UTC)
+- PR hygiene: #192 is the only auto/improve-* PR; origin/main is already an ancestor of the branch (0 behind), so no rebase needed (a trial rebase of ~313 commits conflicts, aborted).
+- data_fetcher.py worked (20 papers, 30 trials, 10 HDBuzz, 20 targets); same 20 PMIDs as prior runs, all already covered by the tracker (h001-h194).
+- No genuinely new candidate; no tracker or site change. data.json refreshed only.
