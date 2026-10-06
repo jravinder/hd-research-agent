@@ -11084,3 +11084,14 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 ### Notes
 - data.json last updated 2026-10-04 17:35 UTC; data_fetcher not re-run (cloud APIs were blocked in earlier runs).
 - Other unchecked papers: 42817626 (chaperone remodelling of mHTT, review), 42366274 (tau-PET, biomarker, not a drug).
+
+## 2026-10-06 12:30 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new drug candidate found; log-only entry
+
+- Branch already contains origin/main (0 behind), so no rebase needed.
+- data_fetcher.py could not run (`requests` not installed in this cloud container); used data.json from 2026-10-04 (20 papers).
+- Screened all 20 papers against the tracker (h001-h195): HTT1a, miR-196a/Rad23b, TNFRSF8/sCD30, AQP4, berbamine, esketamine, estrogen/progesterone, EVs and chaperone remodelling are already tracked.
+- Only untracked signal: tau-PET ([18F]PI-2620, PMID 42366274). It is a biomarker, not a drug candidate, so it was not added as a hypothesis.
+- Housekeeping note: many open claude/* PRs overlap this branch's scope; worth consolidating by the maintainer.
