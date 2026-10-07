@@ -12,7 +12,7 @@
   <meta property="og:title" content="Chorea Footwear Concept Lab">
   <meta property="og:description" content="An inspectable design hypothesis, not a tested shoe. Geometry, assumptions, sources and open questions.">
   <meta property="og:url" content="https://hdresearch.xyz/experiment-11.html">
-  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster-v2.png">
+  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster-v3.png">
   <meta property="og:image:alt" content="Illustrative, unbuilt footwear concept. Not validated or for wear.">
   <meta name="twitter:card" content="summary_large_image">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,11 +38,18 @@
 
     <section class="concept-stage" aria-label="Footwear concept">
       <div id="shoe-viewer" data-viewer-state="loading" role="img" aria-label="Illustrative shoe concept with a flared base, low midsole, heel support and midfoot strap. Component descriptions follow.">
-        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster-v2.png" alt="Illustrative 3D footwear concept with a flared base, broad straps and pull loops. Unbuilt, unvalidated, not for wear."><figcaption id="viewer-status" role="status">Unbuilt concept illustration. Not validated or for wear.</figcaption></figure>
+        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster-v3.png" alt="Revised 115 mm illustrative footwear concept with broad straps and pull loops. Dimensions are not a fit recommendation. Unbuilt, unvalidated, not for wear."><figcaption id="viewer-status" role="status">Unbuilt concept illustration. Not validated or for wear.</figcaption></figure>
       </div>
-      <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">174</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
+      <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">115</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
       <div class="stage-caption lab-width"><span>CONCEPT / 011</span><span>Illustrative geometry, not a manufacturing specification</span></div>
       <div class="viewer-toolbar lab-width" id="viewer-tools" hidden>
+        <div class="base-profile-row">
+          <div class="base-profiles" role="group" aria-label="Base profile">
+            <button type="button" data-base-flare="10" aria-pressed="true">Revised <span>115 mm</span></button>
+            <button type="button" data-base-flare="39.5" aria-pressed="false">Archived width <span>174 mm</span></button>
+          </div>
+          <p class="profile-dimension"><output id="profile-width" aria-live="polite">115</output> mm wide <span>Illustrative dimensions, not a fit recommendation</span></p>
+        </div>
         <div class="view-modes" role="group" aria-label="Camera view">
           <button type="button" data-view="perspective" aria-pressed="true">3D</button>
           <button type="button" data-view="side" aria-pressed="false">Side</button>
@@ -83,8 +90,8 @@
         <p class="section-lead">A wider assumed support boundary increases the calculated margin. That is the result of this model, not evidence that this shoe prevents falls.</p>
         <div class="model-layout">
           <form class="model-controls" id="model-controls" hidden>
-            <label for="flare-mm">Added width per side <output id="flare-value" for="flare-mm">39.5 mm</output></label>
-            <input id="flare-mm" type="range" min="0" max="60" step="0.5" value="39.5">
+            <label for="flare-mm">Added width per side <output id="flare-value" for="flare-mm">10.0 mm</output></label>
+            <input id="flare-mm" type="range" min="0" max="60" step="0.5" value="10">
             <div class="range-ends"><span>0 mm</span><span>60 mm</span></div>
             <label for="height-m">Assumed pendulum length <output id="height-value" for="height-m">1.00 m</output></label>
             <input id="height-m" type="range" min="0.7" max="1.3" step="0.01" value="1">
@@ -97,13 +104,14 @@
           <div class="model-results">
             <div class="model-readouts">
               <div><span class="line-key standard"></span><h3>Reference base</h3><p class="dimension">95 <span>mm wide</span></p><p>Model margin <output id="standard-margin">-16.4 mm</output></p></div>
-              <div><span class="line-key concept"></span><h3>Concept base</h3><p class="dimension"><output id="concept-width">174</output> <span>mm wide</span></p><p>Model margin <output id="concept-margin">+23.1 mm</output></p></div>
+              <div><span class="line-key concept"></span><h3>Concept base</h3><p class="dimension"><output id="concept-width">115</output> <span>mm wide</span></p><p>Model margin <output id="concept-margin">-6.4 mm</output></p></div>
             </div>
             <figure class="model-figure" id="plot-figure" hidden>
               <canvas id="model-plot" role="img" aria-label="Calculated margin versus lateral velocity. Both lines decline; the wider assumed base has a larger margin. Values at the selected velocity appear above."></canvas>
-              <figcaption>Zero is a model boundary, <strong>not a fall threshold</strong>. Negative values do not predict a fall; positive values do not establish safety.</figcaption>
+              <figcaption>Zero is a model boundary, <strong>not a fall threshold</strong>.</figcaption>
             </figure>
-            <p class="boundary-note">At centered position, zero-crossings: <strong id="standard-boundary">14.9 cm/s</strong> reference, <strong id="concept-boundary">27.2 cm/s</strong> concept.</p>
+            <p class="boundary-note" id="model-caveat">Negative values do not predict a fall; positive values do not establish safety.</p>
+            <p class="boundary-note">At centered position, zero-crossings: <strong id="standard-boundary">14.9 cm/s</strong> reference, <strong id="concept-boundary">18.0 cm/s</strong> concept.</p>
           </div>
         </div>
         <details class="method-details">
@@ -112,14 +120,14 @@
             <p><code>omega = sqrt(g / h)</code><br><code>XCoM = x + v / omega</code><br><code>margin = base_width / 2 - XCoM</code></p>
             <p>Here <code>g = 9.81 m/s²</code>, <code>x = 0</code>, and the base is a centered, rigid support interval. The effective pendulum length <code>h</code> is an assumed center-of-mass height. Velocity is converted from cm/s to m/s before calculation. Neither input is a personal fitting parameter.</p>
             <p>This first-order illustration borrows the extrapolated center-of-mass framework from <a href="https://pubmed.ncbi.nlm.nih.gov/15519333/" target="_blank" rel="noopener noreferrer">Hof et al. (2005) <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>. It excludes stepping, ankle responses, changing contact, foot placement, material deformation and multidirectional movement. Full outsole width is only an assumed proxy for usable support.</p>
-            <p>The original numeric figure compares 95 mm with 174 mm, a width ratio of about 1.83. Its "83%" is not a measured effect or a demonstrated upper bound on benefit. The side drawing separately uses a 22 mm lengthwise extension; the sole cross-section uses 120/160 mm widths. The lab defaults to <strong>39.5 mm per side</strong> so 95 + 2 × 39.5 = 174 mm, matching the numeric model. These inconsistent archival dimensions are not a coherent shoe specification.</p>
+            <p>The original numeric figure compares 95 mm with 174 mm, a width ratio of about 1.83. Its "83%" is not a measured effect or a demonstrated upper bound on benefit. The side drawing separately uses a 22 mm lengthwise extension; the sole cross-section uses 120/160 mm widths. The revised illustration starts at <strong>10 mm per side</strong>: 95 + 2 × 10 = 115 mm. This is a visual design choice, not an evidence-based target width. The Archived width preset retains <strong>39.5 mm per side</strong>, giving 174 mm; it does not reproduce the original shoe geometry. These inconsistent archival dimensions are not a coherent shoe specification.</p>
           </div>
         </details>
         <details class="method-details">
           <summary>The uncalibrated trade-off model</summary>
           <div class="method-body tradeoff-body">
             <div><p>The archive assumes a linear geometry benefit and a quadratic penalty. Neither coefficient was fitted to gait data. This is a sensitivity sketch, not an estimate of trip risk or an optimal personal flare.</p><p><code>benefit = 0.10 × flare</code><br><code>cost = 0.0016 × weight × flare²</code></p></div>
-            <div id="tradeoff-controls" hidden><label for="penalty-weight">Assumed penalty weight <output id="penalty-value">1.0</output></label><input id="penalty-weight" type="range" min="0.5" max="3" step="0.1" value="1"><p>At the selected flare: <output id="tradeoff-net">1.45</output> arbitrary units.</p><p class="small-note">Changing the invented penalty changes the answer. No setting is a recommendation.</p></div>
+            <div id="tradeoff-controls" hidden><label for="penalty-weight">Assumed penalty weight <output id="penalty-value">1.0</output></label><input id="penalty-weight" type="range" min="0.5" max="3" step="0.1" value="1"><p>At the selected flare: <output id="tradeoff-net">0.84</output> arbitrary units.</p><p class="small-note">Changing the invented penalty changes the answer. No setting is a recommendation.</p></div>
           </div>
         </details>
       </div>

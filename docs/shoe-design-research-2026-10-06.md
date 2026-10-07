@@ -6,6 +6,8 @@ Reviewed: October 6, 2026 (America/Chicago).
 
 ## October 7 implementation
 
+Follow-up after Ravi challenged the oversized base: the visual default is now 115 mm (95 + 2 * 10), explicitly an illustrative design choice, not an evidence-based target. The 174 mm archive assumption is a separate "Archived width" preset. This restores only the width assumption, not the old geometry. The mathematical functions retain archival defaults for reproducibility; the page passes its selected flare explicitly. Reset assumptions returns to 10 mm per side; Reset view preserves the selected model inputs.
+
 - Wider 28/24 mm closure bands, open pull loops and hinged fastening inspection.
 - Illustrative cutaway with different heel/forefoot cell spacing, alongside existing views and base comparison. Geometry only: no stiffness, cushioning, usability or manufacturing validation.
 - Original equations, defaults, report, figures and retraction disclosure preserved. Updated publication summary is retrieved by the existing experiment-findings chatbot tool.

@@ -78,6 +78,10 @@ function updateModel() {
   byId('velocity-value').textContent = values.velocityCms.toFixed(1) + ' cm/s';
   byId('concept-width').textContent = model.baseWidthMm.toFixed(0);
   byId('comparison-width').textContent = model.baseWidthMm.toFixed(0);
+  byId('profile-width').textContent = model.baseWidthMm.toFixed(0);
+  document.querySelectorAll('[data-base-flare]').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.baseFlare) === values.flareMm));
+  });
   byId('standard-margin').textContent = signed(model.standardMarginMm);
   byId('concept-margin').textContent = signed(model.conceptMarginMm);
   byId('standard-boundary').textContent = model.standardBoundaryCms.toFixed(1) + ' cm/s';
@@ -96,13 +100,18 @@ Object.values(inputs).forEach(input => input.addEventListener('input', updateMod
 byId('penalty-weight').addEventListener('input', updateModel);
 byId('model-controls').addEventListener('submit', event => event.preventDefault());
 byId('model-reset').addEventListener('click', () => {
-  inputs.flareMm.value = '39.5'; inputs.heightM.value = '1'; inputs.velocityCms.value = '20';
+  inputs.flareMm.value = inputs.flareMm.defaultValue; inputs.heightM.value = '1'; inputs.velocityCms.value = '20';
   byId('penalty-weight').value = '1';
   updateModel();
 });
 const plotResize = new ResizeObserver(drawPlot);
 plotResize.observe(plot);
 updateModel();
+
+document.querySelectorAll('[data-base-flare]').forEach(button => button.addEventListener('click', () => {
+  inputs.flareMm.value = button.dataset.baseFlare;
+  updateModel();
+}));
 
 function fallback() {
   host.dataset.viewerState = 'fallback';

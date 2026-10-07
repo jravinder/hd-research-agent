@@ -430,13 +430,14 @@ async function browserTests(t) {
     const noOverflow = async (page, width) => {
       await expect.poll(() => page.evaluate(() =>
         Math.max(document.documentElement.scrollWidth, document.body.scrollWidth))).toBeLessThanOrEqual(width);
-      for (const button of await page.locator('[data-view]:visible').all()) {
+      for (const button of await page.locator('[data-view]:visible, [data-base-flare]:visible').all()) {
         assert.equal(await button.evaluate(element => {
           const range = document.createRange();
           range.selectNodeContents(element);
           const text = range.getBoundingClientRect(), box = element.getBoundingClientRect();
-          return text.left >= box.left && text.right <= box.right;
-        }), true, `View label must fit its button at ${width}px`);
+          return text.left >= box.left && text.right <= box.right &&
+            text.top >= box.top && text.bottom <= box.bottom;
+        }), true, `Viewer/profile label must fit its button at ${width}px`);
       }
     };
     const screenshot = async (page, name) => {
@@ -448,7 +449,7 @@ async function browserTests(t) {
     };
     const poster = async page => {
       const fallback = page.locator('#shoe-fallback img');
-      const expectedURL = new URL(`${labPath}/concept-poster-v2.png`, pageURL);
+      const expectedURL = new URL(`${labPath}/concept-poster-v3.png`, pageURL);
       await expect(fallback).toBeVisible();
       await expect.poll(() => fallback.evaluate(image => image.currentSrc || image.src)).toBe(expectedURL.href);
       await expect.poll(() => fallback.evaluate(image =>
@@ -490,6 +491,73 @@ async function browserTests(t) {
     };
 
     for (const width of [320, 390, 1440]) {
+      await t.test(`${width}px revised 115mm default, archived width, custom flare and resets stay synchronized`, async () => {
+        const {page, context, errors, consoleErrors} = await openDesignPage(width);
+        try {
+          await ready(page);
+          assert.equal(await page.locator('#flare-mm').inputValue(), '10',
+            'page default must be revised 10mm flare, independent of archived model defaults');
+          const revised = page.locator('[data-base-flare="10"]');
+          const original = page.locator('[data-base-flare="39.5"]');
+          for (const button of [revised, original]) {
+            await expect(button).toBeVisible();
+            await expect(button).toHaveJSProperty('tagName', 'BUTTON');
+            await expect(button).toHaveCSS('display', 'block');
+          }
+          const checkProfile = async (flare, selected) => {
+            await expect(page.locator('#flare-mm')).toHaveValue(String(flare));
+            await outputNear(page, '#profile-width', 95 + 2 * flare);
+            await outputNear(page, '#concept-width', 95 + 2 * flare);
+            await outputNear(page, '#standard-margin', -16.35508568141009);
+            await outputNear(page, '#concept-margin', -16.35508568141009 + flare);
+            await expect(revised).toHaveAttribute('aria-pressed', String(selected === 'revised'));
+            await expect(original).toHaveAttribute('aria-pressed', String(selected === 'original'));
+            await noOverflow(page, width);
+          };
+          await checkProfile(10, 'revised');
+          const canvas = page.locator('#shoe-viewer canvas').first();
+          const defaultShoe = await nonblank(canvas, `${width}px revised default`);
+          await screenshot(page, `shoe-revised-default-${width}`);
+          await original.click();
+          await checkProfile(39.5, 'original');
+          const archivedShoe = await changed(canvas, defaultShoe, `${width}px archived width base`);
+          await screenshot(page, `shoe-archived-width-${width}`);
+          await revised.click();
+          await checkProfile(10, 'revised');
+          await changed(canvas, archivedShoe, `${width}px revised profile selection`);
+          for (const reset of ['#model-reset', '#reset-view']) {
+            await original.click();
+            await checkProfile(39.5, 'original');
+            await setRange(page, '#flare-mm', 20);
+            await checkProfile(20, null);
+            const custom = await nonblank(canvas, `${width}px custom flare before ${reset}`);
+            if (reset === '#reset-view') {
+              await page.locator('[data-view="top"]').click();
+              await changed(canvas, custom, `${width}px custom top view before reset`);
+            }
+            await page.locator(reset).click();
+            if (reset === '#model-reset') {
+              await checkProfile(10, 'revised');
+              await changed(canvas, custom, `${width}px ${reset} restores revised geometry`);
+              await expect(async () => {
+                assert.ok(imageDifference(defaultShoe, await capture(canvas)) < 0.015,
+                  'Reset assumptions must restore revised geometry');
+              }).toPass({timeout: 15000});
+            } else {
+              await checkProfile(20, null);
+              await selectedView(page, 'perspective');
+              await expect(async () => {
+                assert.ok(imageDifference(custom, await capture(canvas)) < 0.015,
+                  'Reset view must restore perspective while preserving custom flare geometry');
+              }).toPass({timeout: 15000});
+            }
+          }
+          await screenshot(page, `shoe-custom-view-reset-${width}`);
+          assert.deepEqual(errors, [], 'uncaught base-profile errors');
+          assert.deepEqual(consoleErrors, [], 'base-profile console errors');
+        } finally { await context.close(); }
+      });
+
       await t.test(`${width}px Cutaway changes the nonblank canvas and view selection`, async () => {
         const {page, context, errors, consoleErrors} = await openDesignPage(width);
         try {
@@ -559,7 +627,9 @@ async function browserTests(t) {
           const compare = page.locator('#compare-bases');
           await compare.check();
           let previous = await changed(canvas, single, `${width}px comparison Cutaway`);
-          for (const flare of [0, 60]) {
+          // Exercise the full span: 10 -> 0 is too subtle in a side-on cutaway
+          // to satisfy the same pixel-change threshold as the archived default.
+          for (const flare of [60, 0]) {
             await setRange(page, '#flare-mm', flare);
             await outputNear(page, '#concept-width', 95 + 2 * flare);
             await outputNear(page, '#standard-margin', -16.35508568141009);
@@ -591,7 +661,8 @@ async function browserTests(t) {
           await ready(page);
           await expect(page.locator('[data-view="perspective"]')).toHaveAttribute('aria-pressed', 'true');
           await expect(page.locator('#compare-bases')).not.toBeChecked();
-          await expect(page.locator('#flare-mm')).toHaveValue('39.5');
+          await expect(page.locator('#flare-mm')).toHaveValue('10');
+          await outputNear(page, '#concept-width', 115);
           const canvas = page.locator('#shoe-viewer canvas').first();
           await nonblank(canvas, 'default poster scene');
           await mkdir(path.dirname(output), {recursive: true});
@@ -777,7 +848,7 @@ async function browserTests(t) {
         const tradeoffDetails = page.locator('details').filter({has: page.locator('#penalty-weight')});
         if (await tradeoffDetails.count()) await tradeoffDetails.locator('summary').click();
         for (const [id, min, max, value] of [
-          ['#flare-mm', 0, 60, 39.5], ['#height-m', 0.7, 1.3, 1],
+          ['#flare-mm', 0, 60, 10], ['#height-m', 0.7, 1.3, 1],
           ['#velocity-cms', 0, 40, 20], ['#penalty-weight', 0.5, 3, 1],
         ]) {
           await expect(page.locator(id)).toHaveAttribute('type', 'range');
@@ -785,9 +856,9 @@ async function browserTests(t) {
           near(Number(await page.locator(id).getAttribute('max')), max, `${id} max`);
           near(Number(await page.locator(id).inputValue()), value, `${id} default`);
         }
-        await outputNear(page, '#concept-width', 174);
+        await outputNear(page, '#concept-width', 115);
         await outputNear(page, '#standard-margin', -16.35508568141009);
-        await outputNear(page, '#concept-margin', 23.14491431858991);
+        await outputNear(page, '#concept-margin', -6.35508568141009);
         const canvas = page.locator('#shoe-viewer canvas').first();
         const initialShoe = await nonblank(canvas, 'initial geometry');
         const plot = page.locator('#model-plot');
@@ -807,14 +878,14 @@ async function browserTests(t) {
         await outputNear(page, '#standard-margin', 47.5);
         await outputNear(page, '#concept-margin', 107.5);
         await page.locator('#model-reset').click();
-        for (const [id, value] of [['#flare-mm', '39.5'], ['#height-m', '1'], ['#velocity-cms', '20']]) {
+        for (const [id, value] of [['#flare-mm', '10'], ['#height-m', '1'], ['#velocity-cms', '20']]) {
           await expect(page.locator(id)).toHaveValue(value);
         }
-        await outputNear(page, '#concept-width', 174);
-        await outputNear(page, '#concept-margin', 23.14491431858991);
-        await outputNear(page, '#tradeoff-net', 1.4536, 0.011);
+        await outputNear(page, '#concept-width', 115);
+        await outputNear(page, '#concept-margin', -6.35508568141009);
+        await outputNear(page, '#tradeoff-net', 0.84, 0.011);
         await setRange(page, '#penalty-weight', 3);
-        await outputNear(page, '#tradeoff-net', -3.5392, 0.011);
+        await outputNear(page, '#tradeoff-net', 0.52, 0.011);
         await expect(page.getByText(/assumed penalty/i).first()).toBeVisible();
         assert.deepEqual(errors, []);
       } finally { await context.close(); }
@@ -1006,6 +1077,12 @@ async function browserTests(t) {
       try {
         await poster(page);
         await noOverflow(page, 320);
+        const caveat = page.locator('#model-caveat');
+        await expect(caveat).toBeVisible();
+        await expect(caveat).toContainText('Negative values do not predict a fall');
+        await expect(caveat).toContainText('positive values do not establish safety');
+        await outputNear(page, '#concept-width', 115);
+        await outputNear(page, '#concept-margin', -6.35508568141009);
         const report = page.locator('a[href*="experiment_011"][href$=".md"]').first();
         const brief = page.locator('a[href*="collaboration-brief"][href$=".pdf"]').first();
         await expect(report).toBeVisible();

@@ -3,7 +3,7 @@ import { OrbitControls } from './vendor/three/examples/jsm/controls/OrbitControl
 
 // Illustration coordinates are millimetres, not a last, a fit model, or validated CAD.
 const BASE_WIDTH = 95;
-const DEFAULT_FLARE = 39.5;
+const DEFAULT_FLARE = 10;
 const PARTS = ['base', 'upper', 'heel', 'strap', 'outsole'];
 const VIEWS = {
   perspective: [0.8, 0.7, 1.25],

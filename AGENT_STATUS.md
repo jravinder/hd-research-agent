@@ -4,8 +4,11 @@ Last updated: 2026-10-07
 
 ## Active Shoe Goal
 - Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
-- PR #328: https://github.com/jravinder/hd-research-agent/pull/328. Implementation commit: `40086e6`. Local preview: http://127.0.0.1:8811/experiment-11.html (HTTP 200 verified). Telegram readiness receipt sent.
+- PR #328: https://github.com/jravinder/hd-research-agent/pull/328. Initial implementation: `40086e6`; narrower-width follow-up is on the same branch. Local preview: http://127.0.0.1:8811/experiment-11.html. Telegram readiness receipt sent.
 - User goal: latest Twitter printing/modelling research applied to an improved shoe design.
+- Follow-up: user challenged the oversized base. Default illustration now uses 115 mm total width (10 mm added per side); the 174 mm archive assumption is a separate preset. Neither width is a fit recommendation. Original equations and reports remain unchanged.
+- Narrow-base evidence: `docs/evidence/shoe-327/revised/`. Reset assumptions restores 115 mm; Reset view preserves selected dimensions. The updated fallback poster is `concept-poster-v3.png`.
+- Follow-up verification: 40 packaged browser checks passed, 3 lifecycle checks, 194 Python tests; links, workspace and publication retrieval passed. Full-style screenshots checked at 320/390/1440px. No production merge/deployment performed.
 - Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
 - Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
 - User clarified "not about CAD" and authorized building. Earlier CAD approval gate is superseded.
