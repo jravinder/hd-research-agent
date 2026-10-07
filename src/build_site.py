@@ -1175,7 +1175,7 @@ def build_page(data):
     </div>
   </div>
 </nav>
-<main id="main-content">
+<main id="main-content" class="homepage-main">
 
 <!-- Hero — Sunrise Hope, helping-people first -->
 <section class="relative rounded-xl overflow-hidden min-h-[440px] md:min-h-[520px] flex items-center justify-center text-center p-6 md:p-10 mx-3 md:mx-6 mt-6">
@@ -1222,7 +1222,7 @@ def build_page(data):
   </div>
 </section>
 <!-- Quick start -->
-<section class="px-4 md:px-8 -mt-2 md:-mt-4 mb-8">
+<section class="px-4 md:px-8 mt-6 md:mt-8 mb-8">
   <div class="max-w-6xl mx-auto">
     <div class="rounded-3xl border border-amber-200 bg-white/95 shadow-sm p-4 md:p-5">
       <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">

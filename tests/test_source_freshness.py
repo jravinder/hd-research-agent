@@ -87,7 +87,7 @@ class SourceFreshnessTests(unittest.TestCase):
 
     def test_homepage_has_skip_link_target(self):
         page = self.render({})
-        self.assertTrue('<main id="main-content">' in page, 'shared skip link needs a main landmark')
+        self.assertRegex(page, r'<main\b[^>]*\bid="main-content"[^>]*>', 'shared skip link needs a main landmark')
         self.assertEqual(page.count('</main>'), 1)
 
 

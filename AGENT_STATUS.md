@@ -1,6 +1,15 @@
 # Agent Status
 
-Last updated: 2026-09-22
+Last updated: 2026-10-06
+
+## Current Work
+- Issue #325 / PR #326: homepage quick-start card flow, duplicate mobile gutters and hero separation. Fix commit `722b0d1` pushed; awaiting merge.
+- Branch `codex/homepage-spacing-325`; worktree `/private/tmp/hd-spacing-325`.
+- Source spacing passed at 320/390/768/1024/1440px; navigation 10 passed; shoe 28 passed; chat rendering passed; source/packaged links and workspace checks passed.
+- Final verification: all 194 Python tests passed; packaged spacing passed at all five widths. See issue #325 for the PR state before merging.
+- Screenshots and exact commands: `docs/evidence/spacing-325/README.md`.
+- Next: review the spacing PR, then verify production after an approved merge. No production spacing deployment claimed yet.
+- Primary checkout/user files untouched. Analytics remains disabled; research content unchanged.
 
 ## Completed
 - PR #302 (2026-09-22): Daily Data Refresh failed every run since 2026-09-13. Cause: Vercel returns BLOCKED for refresh commits authored by `bot@hdresearchhub.dev` (not a Vercel team member); the #284 release-check step now requires that status. Fix: workflow commits as the repo owner. Evidence: `docs/evidence/vercel-blocked-302.txt`. After merge: close stale `auto/data-refresh-*` PRs; PR #192 still needs a rebase or close.
