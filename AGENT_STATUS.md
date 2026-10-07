@@ -4,6 +4,7 @@ Last updated: 2026-10-07
 
 ## Active Shoe Goal
 - Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
+- PR #328: https://github.com/jravinder/hd-research-agent/pull/328. Implementation commit: `40086e6`. Local preview: http://127.0.0.1:8811/experiment-11.html (HTTP 200 verified). Telegram readiness receipt sent.
 - User goal: latest Twitter printing/modelling research applied to an improved shoe design.
 - Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
 - Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
