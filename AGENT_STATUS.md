@@ -1,6 +1,15 @@
 # Agent Status
 
-Last updated: 2026-09-22
+Last updated: 2026-10-06
+
+## Active Shoe Goal
+- Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
+- User goal: latest Twitter printing/modelling research applied to an improved shoe design.
+- Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
+- Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
+- Recommended direction: modular zoned sole, section inspection, coherent dimensions, reproducible CAD exports and geometry verification. This requires a new pipeline; design approval is pending before implementation.
+- No shoe code changed and no manufacturing/clinical validation claimed. Goal remains active.
+- Separate homepage spacing PR #326 remains unrelated to this branch.
 
 ## Completed
 - PR #302 (2026-09-22): Daily Data Refresh failed every run since 2026-09-13. Cause: Vercel returns BLOCKED for refresh commits authored by `bot@hdresearchhub.dev` (not a Vercel team member); the #284 release-check step now requires that status. Fix: workflow commits as the repo owner. Evidence: `docs/evidence/vercel-blocked-302.txt`. After merge: close stale `auto/data-refresh-*` PRs; PR #192 still needs a rebase or close.
