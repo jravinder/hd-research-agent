@@ -9,6 +9,7 @@ Last updated: 2026-10-06
 - Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
 - Recommended direction: modular zoned sole, section inspection, coherent dimensions, reproducible CAD exports and geometry verification. This requires a new pipeline; design approval is pending before implementation.
 - No shoe code changed and no manufacturing/clinical validation claimed. Goal remains active.
+- Read-only integration audit added: open display surfaces, separate sole solids, X/Y/Z export mapping, geometry disposal, CAD test gaps and public artifact packaging. No approval reply on #327 as of this check.
 - Separate homepage spacing PR #326 remains unrelated to this branch.
 
 ## Completed

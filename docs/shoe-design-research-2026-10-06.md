@@ -54,3 +54,17 @@ Approved scope/spec and plan; implemented visible shoe changes; source-to-design
 ## Next
 
 Get approval for the recommended scope, write the engineering specification and implementation plan, then implement on codex/shoe-design-327. Goal remains active. No shoe code changed in this research pass.
+
+## Read-only integration audit
+
+Revalidated after the research handoff: issue #327 has no design-approval reply; the branch is clean at a824e39 before this audit note.
+
+- `scene.mjs` uses X for shoe length, Y for height and Z for width, in millimetres. CAD/export coordinates must explicitly transform to the chosen manufacturing coordinate system; an STL does not encode units.
+- The generic `surface()` builder generates indexed surface patches, not thickness-bearing closed solids. The upper cannot become manufacturing-ready merely by running an STL exporter.
+- `updateSole()` uses separately capped lofts for base, rim and outsole plus instanced tread. A closed individual mesh does not prove that the assembly is a non-intersecting, connected, valid solid. Export tests need kernel validity and component/volume checks, not only edge counts or a downloadable file.
+- Flare updates currently dispose and replace sole geometries. Any new lattice buffers and clipped/section materials must participate in the existing resource lifecycle, with repeated-update and WebGL-restoration coverage.
+- Existing shoe tests cover responsive canvas content, comparison framing, controls and lifecycle. They do not establish CAD watertightness, printability, dimensional tolerances or mechanical behavior.
+- No build123d/CadQuery manufacturing dependency was found in the inspected requirements or shoe sources. Choose and pin the CAD dependency during the approved implementation plan; do not add it to the Vercel runtime by default.
+- `scripts/prepare_vercel_static.py` recursively copies `data/` and `media/`, but not `docs/`. Public model exports should have deliberate artifact paths and MIME/download checks in the packaged site. Internal research notes are not automatically a public evidence feed.
+
+This audit changes no product code and does not validate a physical part. It identifies concrete compatibility and verification requirements for the pending design decision.
