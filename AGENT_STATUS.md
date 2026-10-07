@@ -3,7 +3,7 @@
 Last updated: 2026-10-06
 
 ## Current Work
-- Issue #325: homepage quick-start card flow, duplicate mobile gutters and hero separation.
+- Issue #325 / PR #326: homepage quick-start card flow, duplicate mobile gutters and hero separation. Fix commit `722b0d1` pushed; awaiting merge.
 - Branch `codex/homepage-spacing-325`; worktree `/private/tmp/hd-spacing-325`.
 - Source spacing passed at 320/390/768/1024/1440px; navigation 10 passed; shoe 28 passed; chat rendering passed; source/packaged links and workspace checks passed.
 - Final verification: all 194 Python tests passed; packaged spacing passed at all five widths. See issue #325 for the PR state before merging.
