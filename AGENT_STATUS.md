@@ -1,15 +1,16 @@
 # Agent Status
 
-Last updated: 2026-10-06
+Last updated: 2026-10-07
 
 ## Active Shoe Goal
 - Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
 - User goal: latest Twitter printing/modelling research applied to an improved shoe design.
 - Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
 - Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
-- Recommended direction: modular zoned sole, section inspection, coherent dimensions, reproducible CAD exports and geometry verification. This requires a new pipeline; design approval is pending before implementation.
-- No shoe code changed and no manufacturing/clinical validation claimed. Goal remains active.
-- Read-only integration audit added: open display surfaces, separate sole solids, X/Y/Z export mapping, geometry disposal, CAD test gaps and public artifact packaging. No approval reply on #327 as of this check.
+- User clarified "not about CAD" and authorized building. Earlier CAD approval gate is superseded.
+- Implemented wider straps, pull loops, open fastening and illustrative cutaway cells. Numeric model and original report remain unchanged. No manufacturing/clinical validation claimed.
+- Browser suites: 37 source and 37 packaged checks; lifecycle: 3; Python: 194. Links, packaging and workspace checks passed. Evidence: `docs/evidence/shoe-327/README.md`.
+- Reviewed real-style mobile/desktop captures and fallback poster. Fixed independently reported 320px tab-label overflow. Next: PR review and merge/deployment verification; not deployed in this session.
 - Separate homepage spacing PR #326 remains unrelated to this branch.
 
 ## Completed

@@ -7,8 +7,8 @@ const parts = {
   base: ['Geometry hypothesis', 'Flared base', 'Extending the base changes the boundary in a simplified balance model. It does not establish better balance in a real shoe.', 'Usable support depends on contact, loading and movement. Clearance, edge catching and turning are not modeled.', '#model', 'Inspect the model'],
   upper: ['Untested design choice', 'Upper', 'A shaped upper locates the other components in this illustration. The mesh is not a fit model or a material specification.', 'Foot shape, pressure, comfort, ventilation and wear are unmeasured. The pictured shape is not a prescribed fit.', '#artifacts', 'Original drawings'],
   heel: ['Untested design choice', 'Heel support', 'The concept includes a structured heel region. Its stiffness, height and interaction with movement remain design questions.', 'No evidence here establishes that the collar controls chorea, improves balance or avoids unwanted restriction.', '#evidence', 'Evidence boundaries'],
-  strap: ['Untested design choice', 'Midfoot strap', 'A broad closure is part of the concept. It has not been evaluated for secure fit or ease of use.', 'Fastening, release, pressure and independent use require assessment. A pictured closure does not demonstrate usability.', '#artifacts', 'Original rationale'],
-  outsole: ['Untested design choice', 'Outsole', 'The low layered sole and tread are illustrative geometry. Surface grip and stiffness are not simulated.', 'No friction, flex, contact-pressure or durability measurements exist. The tread is not certified slip-resistant.', '#evidence', 'Evidence boundaries'],
+  strap: ['Untested design choice', 'Broad straps and pull loops', 'Two wider closure bands and open pull loops form the revised fastening concept. The attachment points remain fixed when the bands open.', 'Fastening, release, pressure and independent use require assessment. Broader bands do not establish easier fastening or secure retention.', '#artifacts', 'Original rationale'],
+  outsole: ['Untested design choice', 'Outsole', 'The low layered sole and tread are illustrative geometry. The cutaway exposes different cell spacing beneath the heel and forefoot, not measured cushioning or stiffness.', 'No friction, flex, contact-pressure or durability measurements exist. The tread is not certified slip-resistant.', '#evidence', 'Evidence boundaries'],
 };
 
 function selectPart(id) {
@@ -118,8 +118,11 @@ function fallback() {
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
   scene?.setView(button.dataset.view);
   byId('spin-shoe').checked = false;
+  byId('section-caption').hidden = button.dataset.view !== 'section';
   document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  syncMotionPreference();
 }));
+byId('open-fastening').addEventListener('change', event => scene?.setOpenFastening(event.target.checked));
 byId('compare-bases').addEventListener('change', event => {
   scene?.setCompare(event.target.checked);
   byId('comparison-caption').hidden = !event.target.checked;
@@ -129,8 +132,9 @@ byId('zoom-in').addEventListener('click', () => scene?.zoomBy(1.2));
 byId('zoom-out').addEventListener('click', () => scene?.zoomBy(1 / 1.2));
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 function syncMotionPreference() {
-  byId('spin-shoe').disabled = motionPreference.matches;
-  byId('spin-shoe').parentElement.title = motionPreference.matches ? 'Rotation disabled by reduced-motion preference' : 'Rotate the concept';
+  const section = document.querySelector('[data-view="section"]').getAttribute('aria-pressed') === 'true';
+  byId('spin-shoe').disabled = motionPreference.matches || section;
+  byId('spin-shoe').parentElement.title = motionPreference.matches ? 'Rotation disabled by reduced-motion preference' : section ? 'Rotation paused for cutaway inspection' : 'Rotate the concept';
   if (motionPreference.matches) { byId('spin-shoe').checked = false; scene?.setSpin(false); }
 }
 syncMotionPreference();
@@ -138,8 +142,11 @@ motionPreference.addEventListener('change', syncMotionPreference);
 byId('reset-view').addEventListener('click', () => {
   scene?.reset();
   byId('spin-shoe').checked = false; byId('compare-bases').checked = false;
+  byId('open-fastening').checked = false;
+  byId('section-caption').hidden = true;
   byId('comparison-caption').hidden = true;
   document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === 'perspective')));
+  syncMotionPreference();
   selectPart('base');
   scene?.setFlare(state().flareMm);
 });

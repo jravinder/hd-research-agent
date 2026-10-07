@@ -430,16 +430,25 @@ async function browserTests(t) {
     const noOverflow = async (page, width) => {
       await expect.poll(() => page.evaluate(() =>
         Math.max(document.documentElement.scrollWidth, document.body.scrollWidth))).toBeLessThanOrEqual(width);
+      for (const button of await page.locator('[data-view]:visible').all()) {
+        assert.equal(await button.evaluate(element => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const text = range.getBoundingClientRect(), box = element.getBoundingClientRect();
+          return text.left >= box.left && text.right <= box.right;
+        }), true, `View label must fit its button at ${width}px`);
+      }
     };
     const screenshot = async (page, name) => {
       if (!process.env.SHOE_SCREENSHOT_DIR) return;
       const dir = path.resolve(process.env.SHOE_SCREENSHOT_DIR);
       await mkdir(dir, {recursive: true});
       await page.screenshot({path: path.join(dir, `${name}.png`), fullPage: true, animations: 'disabled'});
+      await page.locator('.concept-stage').screenshot({path: path.join(dir, `${name}-stage.png`), animations: 'disabled'});
     };
     const poster = async page => {
       const fallback = page.locator('#shoe-fallback img');
-      const expectedURL = new URL(`${labPath}/concept-poster.png`, pageURL);
+      const expectedURL = new URL(`${labPath}/concept-poster-v2.png`, pageURL);
       await expect(fallback).toBeVisible();
       await expect.poll(() => fallback.evaluate(image => image.currentSrc || image.src)).toBe(expectedURL.href);
       await expect.poll(() => fallback.evaluate(image =>
@@ -458,6 +467,117 @@ async function browserTests(t) {
       assert.ok(distance >= -1 && distance <= 200,
         `unbuilt status must stay next to the fallback, not only in a distant footer (gap ${distance}px)`);
     };
+
+    const openDesignPage = async width => {
+      const consoleErrors = [];
+      const session = await openPage({viewport: {width, height: 900}}, async page => {
+        page.on('console', message => {
+          if (message.type() !== 'error') return;
+          const url = message.location().url;
+          // External resources are deliberately blocked by this offline suite.
+          if (url && new URL(url, pageURL).origin !== origin &&
+              /Failed to load resource/.test(message.text())) return;
+          consoleErrors.push(message.text());
+        });
+      });
+      return {...session, consoleErrors};
+    };
+    const selectedView = async (page, view) => {
+      for (const button of await page.locator('[data-view]').all()) {
+        await expect(button).toHaveAttribute('aria-pressed',
+          await button.getAttribute('data-view') === view ? 'true' : 'false');
+      }
+    };
+
+    for (const width of [320, 390, 1440]) {
+      await t.test(`${width}px Cutaway changes the nonblank canvas and view selection`, async () => {
+        const {page, context, errors, consoleErrors} = await openDesignPage(width);
+        try {
+          await ready(page);
+          const canvas = page.locator('#shoe-viewer canvas').first();
+          const original = await nonblank(canvas, `${width}px closed perspective`);
+          const section = page.locator('[data-view="section"]');
+          assert.equal(await section.count(), 1, 'Cutaway view control must exist');
+          await expect(section).toHaveAccessibleName(/cutaway/i);
+          await expect(section).toHaveJSProperty('tagName', 'BUTTON');
+          await section.click();
+          await selectedView(page, 'section');
+          await changed(canvas, original, `${width}px Cutaway geometry`);
+          await noOverflow(page, width);
+          await screenshot(page, `shoe-cutaway-${width}`);
+          await page.locator('[data-view="perspective"]').click();
+          await selectedView(page, 'perspective');
+          await expect(async () => {
+            assert.ok(imageDifference(original, await capture(canvas)) < 0.002,
+              'leaving Cutaway must restore the closed perspective geometry');
+          }).toPass({timeout: 15000});
+          assert.deepEqual(errors, [], 'uncaught Cutaway errors');
+          assert.deepEqual(consoleErrors, [], 'Cutaway console errors');
+        } finally { await context.close(); }
+      });
+
+      await t.test(`${width}px opening fastening changes perspective geometry and reset closes it`, async () => {
+        const {page, context, errors, consoleErrors} = await openDesignPage(width);
+        try {
+          await ready(page);
+          const canvas = page.locator('#shoe-viewer canvas').first();
+          const original = await nonblank(canvas, `${width}px closed fastening`);
+          const fastening = page.locator('#open-fastening');
+          assert.equal(await fastening.count(), 1, 'Open fastening checkbox must exist');
+          await expect(fastening).toHaveAttribute('type', 'checkbox');
+          await expect(fastening).toHaveAccessibleName(/open.*fastening/i);
+          await expect(fastening).not.toBeChecked();
+          await fastening.check();
+          await expect(fastening).toBeChecked();
+          await selectedView(page, 'perspective');
+          const opened = await changed(canvas, original, `${width}px opened fastening geometry`);
+          await screenshot(page, `shoe-open-fastening-${width}`);
+          await page.locator('#reset-view').click();
+          await expect(fastening).not.toBeChecked();
+          await selectedView(page, 'perspective');
+          await changed(canvas, opened, `${width}px reset fastening geometry`);
+          await expect(async () => {
+            assert.ok(imageDifference(original, await capture(canvas)) < 0.002,
+              'reset must restore actual closed fastening geometry, not just uncheck the control');
+          }).toPass({timeout: 15000});
+          await noOverflow(page, width);
+          await screenshot(page, `shoe-fastening-reset-${width}`);
+          assert.deepEqual(errors, [], 'uncaught fastening errors');
+          assert.deepEqual(consoleErrors, [], 'fastening console errors');
+        } finally { await context.close(); }
+      });
+
+      await t.test(`${width}px comparison plus Cutaway stays framed at 0/60mm flare`, async () => {
+        const {page, context, errors, consoleErrors} = await openDesignPage(width);
+        try {
+          await ready(page);
+          const canvas = page.locator('#shoe-viewer canvas').first();
+          const section = page.locator('[data-view="section"]');
+          assert.equal(await section.count(), 1, 'Cutaway view control must exist');
+          await section.click();
+          const single = await nonblank(canvas, `${width}px single Cutaway`);
+          const compare = page.locator('#compare-bases');
+          await compare.check();
+          let previous = await changed(canvas, single, `${width}px comparison Cutaway`);
+          for (const flare of [0, 60]) {
+            await setRange(page, '#flare-mm', flare);
+            await outputNear(page, '#concept-width', 95 + 2 * flare);
+            await outputNear(page, '#standard-margin', -16.35508568141009);
+            await outputNear(page, '#concept-margin', -16.35508568141009 + flare);
+            await selectedView(page, 'section');
+            await expect(compare).toBeChecked();
+            previous = await changed(canvas, previous, `${width}px Cutaway flare ${flare}`);
+            await expect(async () => {
+              assertFramed(await capture(canvas), `${width}px comparison Cutaway flare ${flare}`);
+            }).toPass({timeout: 15000});
+            await noOverflow(page, width);
+            await screenshot(page, `shoe-compare-cutaway-flare-${flare}-${width}`);
+          }
+          assert.deepEqual(errors, [], 'uncaught combined-view errors');
+          assert.deepEqual(consoleErrors, [], 'combined-view console errors');
+        } finally { await context.close(); }
+      });
+    }
 
     if (process.env.SHOE_POSTER_PATH) {
       await t.test('export an original claim-neutral poster from a dedicated default scene', async () => {

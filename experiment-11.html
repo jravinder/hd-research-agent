@@ -12,7 +12,7 @@
   <meta property="og:title" content="Chorea Footwear Concept Lab">
   <meta property="og:description" content="An inspectable design hypothesis, not a tested shoe. Geometry, assumptions, sources and open questions.">
   <meta property="og:url" content="https://hdresearch.xyz/experiment-11.html">
-  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster.png">
+  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster-v2.png">
   <meta property="og:image:alt" content="Illustrative, unbuilt footwear concept. Not validated or for wear.">
   <meta name="twitter:card" content="summary_large_image">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,7 +38,7 @@
 
     <section class="concept-stage" aria-label="Footwear concept">
       <div id="shoe-viewer" data-viewer-state="loading" role="img" aria-label="Illustrative shoe concept with a flared base, low midsole, heel support and midfoot strap. Component descriptions follow.">
-        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster.png" alt="Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear."><figcaption id="viewer-status" role="status">Unbuilt concept illustration. Not validated or for wear.</figcaption></figure>
+        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster-v2.png" alt="Illustrative 3D footwear concept with a flared base, broad straps and pull loops. Unbuilt, unvalidated, not for wear."><figcaption id="viewer-status" role="status">Unbuilt concept illustration. Not validated or for wear.</figcaption></figure>
       </div>
       <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">174</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
       <div class="stage-caption lab-width"><span>CONCEPT / 011</span><span>Illustrative geometry, not a manufacturing specification</span></div>
@@ -48,6 +48,7 @@
           <button type="button" data-view="side" aria-pressed="false">Side</button>
           <button type="button" data-view="top" aria-pressed="false">Top</button>
           <button type="button" data-view="exploded" aria-pressed="false">Exploded</button>
+          <button type="button" data-view="section" aria-pressed="false">Cutaway</button>
         </div>
         <div class="viewer-options">
           <label><input type="checkbox" id="compare-bases"> Compare bases</label>
@@ -56,6 +57,7 @@
           <button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in"><span class="material-symbols-outlined" aria-hidden="true">zoom_in</span></button>
           <button type="button" id="reset-view" class="icon-button" aria-label="Reset view" title="Reset view"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span></button>
         </div>
+        <div class="inspection-options"><label><input type="checkbox" id="open-fastening"> Open fastening</label><span id="section-caption" hidden>Illustrative cutaway. Heel and forefoot cells are untested.</span></div>
       </div>
     </section>
 

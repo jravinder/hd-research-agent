@@ -138,7 +138,7 @@
   .stage-caption span:last-child { max-width: 190px; text-align: right; }
   .viewer-toolbar { gap: 7px; padding-block: 10px; }
   .view-modes { width: 100%; }
-  .view-modes button { flex: 1; padding-inline: 8px; }
+  .view-modes button { flex: 1 1 auto; padding-inline: 6px; }
   .viewer-options { width: 100%; justify-content: space-between; gap: 10px; }
   .component-section, .evidence-section, .artifact-section { padding-block: 30px !important; }
   .section-heading { gap: 9px; margin-bottom: 18px; }
@@ -169,3 +169,6 @@
   .viewer-options .icon-button { width: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .shoe-lab *, .shoe-lab *::before, .shoe-lab *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+.inspection-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; flex-basis: 100%; font-size: 12px; color: #555f59; }
+.inspection-options label { display: flex; align-items: center; gap: 7px; min-height: 36px; }
+.view-modes button { min-width: 0; }

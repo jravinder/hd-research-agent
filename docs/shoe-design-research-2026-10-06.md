@@ -1,8 +1,16 @@
 # EXP-011: current printing and modelling research
 
-Status: research and proposed direction, not an approved implementation spec.
+Status: implemented visual concept revision on October 7. The user's correction, "its not about cad", supersedes the CAD proposal below. No CAD approval is required for this bounded shoe revision.
 Issue: #327. User objective: use latest Twitter news about 3D printing and modelling to improve the shoe design.
 Reviewed: October 6, 2026 (America/Chicago).
+
+## October 7 implementation
+
+- Wider 28/24 mm closure bands, open pull loops and hinged fastening inspection.
+- Illustrative cutaway with different heel/forefoot cell spacing, alongside existing views and base comparison. Geometry only: no stiffness, cushioning, usability or manufacturing validation.
+- Original equations, defaults, report, figures and retraction disclosure preserved. Updated publication summary is retrieved by the existing experiment-findings chatbot tool.
+- Greg Isenberg's [September 16 stack](https://x.com/gregisenberg/status/2100229768385822812) was read in Chrome. It spans design, prototyping, electronics, robotics, manufacturing and fulfillment, not only CAD. It motivates inspecting a concrete concept before production; it does not validate this shoe or authorize human wear testing. Prices and business claims were not independently verified.
+- The CAD scope and completion proposal retained below are historical research recommendations, not remaining requirements for this revision.
 
 ## Current implementation
 

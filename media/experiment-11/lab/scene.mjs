@@ -10,6 +10,7 @@ const VIEWS = {
   side: [0, 0.06, 1],
   top: [0, 1, 0.001],
   exploded: [0.65, 0.6, 1.25],
+  section: [0.25, 0.22, 1],
 };
 const EXPLODE = { outsole: 0, base: 25, upper: 70, heel: 106, strap: 126 };
 const PROFILE = [
@@ -181,7 +182,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
       stitch: material({ color: comparison ? 0xe4e6e3 : 0xffffff }),
       buckle: material({ color: comparison ? 0x8f9697 : 0xae7d27, metalness: 0.5, roughness: 0.42 }),
     };
-    const shoe = { root, groups, mats, soleMeshes: [], width: BASE_WIDTH };
+    const shoe = { root, groups, mats, soleMeshes: [], fastenings: [], width: BASE_WIDTH };
 
     for (const side of [1, -1]) {
       const shell = surface(128, 28, (u, v) => {
@@ -271,21 +272,35 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     tube(groups.heel, [new THREE.Vector3(-122, 65, -8), new THREE.Vector3(-129, 93, -8),
       new THREE.Vector3(-129, 98, 8), new THREE.Vector3(-122, 65, 8)], 2.5, mats.coral);
 
-    for (const [x, bandWidth] of [[-26, 20], [12, 18]]) {
-      mesh(groups.strap, surface(12, 48, (u, v) =>
+    for (const [x, bandWidth] of [[-26, 28], [12, 24]]) {
+      const hinge = new THREE.Group();
+      hinge.position.copy(upperPoint(x, Math.PI - 0.12, 4));
+      const band = new THREE.Group();
+      band.userData.partId = 'strap';
+      band.position.copy(hinge.position).negate();
+      hinge.add(band);
+      groups.strap.add(hinge);
+      shoe.fastenings.push(hinge);
+      mesh(band, surface(12, 48, (u, v) =>
         upperPoint(x + (u - 0.5) * bandWidth, 0.12 + v * (Math.PI - 0.24), 4)), mats.strap);
       for (const edge of [-1, 1]) {
-        tube(groups.strap, Array.from({ length: 41 }, (_, i) =>
+        tube(band, Array.from({ length: 41 }, (_, i) =>
           upperPoint(x + edge * (bandWidth / 2 - 1.3), 0.12 + i * (Math.PI - 0.24) / 40, 4.6)),
         0.55, mats.stitch);
       }
       const buckle = upperPoint(x, 0.32, 6);
-      tube(groups.strap, [
+      tube(band, [
         new THREE.Vector3(buckle.x - bandWidth / 2 - 1, buckle.y - 5, buckle.z + 1),
         new THREE.Vector3(buckle.x + bandWidth / 2 + 1, buckle.y - 5, buckle.z + 1),
         new THREE.Vector3(buckle.x + bandWidth / 2 + 1, buckle.y + 6, buckle.z - 1),
         new THREE.Vector3(buckle.x - bandWidth / 2 - 1, buckle.y + 6, buckle.z - 1),
       ], 1.35, mats.buckle, true);
+      tube(band, [
+        new THREE.Vector3(x - 7, buckle.y, buckle.z + 1),
+        new THREE.Vector3(x - 9, buckle.y - 3, buckle.z + 18),
+        new THREE.Vector3(x + 9, buckle.y - 3, buckle.z + 18),
+        new THREE.Vector3(x + 7, buckle.y, buckle.z + 1),
+      ], 2.2, mats.coral, true);
     }
 
     scene.add(root);
@@ -344,6 +359,21 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     loft(shoe.groups.base, [[25, 0.935, 0], [27.8, 0.938, 0], [29, 0.93, 0]], shoe.mats.rim);
     loft(shoe.groups.outsole, [[2.5, 0.96, 0.91], [4.5, 0.983, 0.96], [7.5, 0.985, 0.96]], shoe.mats.rubber);
 
+    // Illustrative connected cells, not a stiffness or printability simulation.
+    for (const [start, end, pitch] of [[-108, -36, 18], [0, 108, 12]]) {
+      for (let x = start; x < end; x += pitch) {
+        for (const z of [-16, 0, 16]) {
+          const rise = 4 * Math.pow(Math.max(0, x) / 135, 4);
+          const points = [[x, 8 + rise, z], [x + pitch / 2, 25 + rise, z],
+            [x + pitch, 8 + rise, z]].map(p => new THREE.Vector3(...p));
+          const cell = tube(shoe.groups.base, points, 1.2, shoe.mats.rim);
+          cell.userData.lattice = true;
+          cell.visible = state.view === 'section';
+          shoe.soleMeshes.push(cell);
+        }
+      }
+    }
+
     const treadGeometry = keep(new THREE.BoxGeometry(8.5, 3.3, 1));
     const count = 15 * 2;
     const tread = new THREE.InstancedMesh(treadGeometry, shoe.mats.rubber, count);
@@ -399,6 +429,17 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
       if (!shoe) continue;
       shoe.root.visible = index === 0 || state.compare;
       shoe.root.position.copy(right).multiplyScalar(state.compare ? (index === 0 ? -178 : 178) : 0);
+      const section = state.view === 'section';
+      const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), shoe.root.position.z);
+      shoe.root.traverse(object => {
+        if (object.userData.lattice) object.visible = section;
+        if (object.material) {
+          object.material.clippingPlanes = section ? [plane] : [];
+          object.material.clipShadows = true;
+          object.material.needsUpdate = true;
+        }
+      });
+      shoe.fastenings.forEach(hinge => { hinge.rotation.x = state.openFastening ? -1.1 : 0; });
       for (const id of PARTS) shoe.groups[id].position.y = state.view === 'exploded' ? EXPLODE[id] : 0;
       const inspect = state.view === 'exploded';
       for (const mat of [shoe.mats.upper, shoe.mats.coral]) {
@@ -516,7 +557,9 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     raycaster.setFromCamera(pointer, camera);
     const roots = [concept.root];
     if (state.compare && standard) roots.push(standard.root);
-    const match = raycaster.intersectObjects(roots, true).find((entry) => entry.object.userData.partId);
+    const match = raycaster.intersectObjects(roots, true).find((entry) => entry.object.visible
+      && entry.object.userData.partId
+      && !(entry.object.material?.clippingPlanes || []).some(plane => plane.distanceToPoint(entry.point) < 0));
     return match?.object.userData.partId || null;
   }
 
@@ -573,9 +616,14 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     },
     setSpin(value) {
       if (disposed || failed) return;
-      state.spin = Boolean(value) && !motionReduced();
+      state.spin = Boolean(value) && !motionReduced() && state.view !== 'section';
       lastTime = 0;
       fitCamera();
+    },
+    setOpenFastening(value) {
+      if (disposed || failed) return;
+      state.openFastening = Boolean(value);
+      arrange();
     },
     zoomBy(factor) {
       if (disposed || failed || typeof factor !== 'number' || !Number.isFinite(factor) || factor <= 0) return;
@@ -586,7 +634,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     },
     reset() {
       if (disposed || failed) return;
-      Object.assign(state, { view: 'perspective', compare: false, flare: DEFAULT_FLARE, selected: null, spin: false });
+      Object.assign(state, { view: 'perspective', compare: false, flare: DEFAULT_FLARE, selected: null, spin: false, openFastening: false });
       for (const shoe of [concept, standard].filter(Boolean)) shoe.root.rotation.set(0, 0, 0);
       updateSole(concept, DEFAULT_FLARE);
       applySelection();
@@ -597,6 +645,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
 
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+    renderer.localClippingEnabled = true;
     canvas = renderer.domElement;
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Illustrative shoe concept, not a validated design or device');
