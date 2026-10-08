@@ -4,11 +4,11 @@ const byId = id => document.getElementById(id);
 const host = byId('shoe-viewer');
 let scene;
 const parts = {
-  base: ['Geometry hypothesis', 'Flared base', 'Extending the base changes the boundary in a simplified balance model. It does not establish better balance in a real shoe.', 'Usable support depends on contact, loading and movement. Clearance, edge catching and turning are not modeled.', '#model', 'Inspect the model'],
-  upper: ['Untested design choice', 'Upper', 'A shaped upper locates the other components in this illustration. The mesh is not a fit model or a material specification.', 'Foot shape, pressure, comfort, ventilation and wear are unmeasured. The pictured shape is not a prescribed fit.', '#artifacts', 'Original drawings'],
-  heel: ['Untested design choice', 'Heel support', 'The concept includes a structured heel region. Its stiffness, height and interaction with movement remain design questions.', 'No evidence here establishes that the collar controls chorea, improves balance or avoids unwanted restriction.', '#evidence', 'Evidence boundaries'],
-  strap: ['Untested design choice', 'Broad straps and pull loops', 'Two wider closure bands and open pull loops form the revised fastening concept. The attachment points remain fixed when the bands open.', 'Fastening, release, pressure and independent use require assessment. Broader bands do not establish easier fastening or secure retention.', '#artifacts', 'Original rationale'],
-  outsole: ['Untested design choice', 'Outsole', 'The low layered sole and tread are illustrative geometry. The cutaway exposes different cell spacing beneath the heel and forefoot, not measured cushioning or stiffness.', 'No friction, flex, contact-pressure or durability measurements exist. The tread is not certified slip-resistant.', '#evidence', 'Evidence boundaries'],
+  base: ['01', 'Flared base', 'A low sole with a wider edge.', 'Ground contact, turning and toe clearance need testing.', '#model', 'Model'],
+  upper: ['02', 'Upper', 'A shaped upper with an open instep.', 'Fit, pressure and ventilation need testing.', '#evidence', 'Sources'],
+  heel: ['03', 'Heel support', 'A raised heel panel and pull loop.', 'Stiffness and movement need testing.', '#evidence', 'Sources'],
+  strap: ['04', 'Broad straps and pull loops', 'Two wide straps open across the instep.', 'Grip, release and pressure need testing.', '#evidence', 'Sources'],
+  outsole: ['05', 'Outsole', 'A layered sole with heel and forefoot cells.', 'Friction, flex and durability need testing.', '#evidence', 'Sources'],
 };
 
 function selectPart(id) {
@@ -28,6 +28,12 @@ function selectPart(id) {
 }
 
 byId('part-controls').hidden = false;
+byId('part-source').addEventListener('click', () => { byId('research-details').open = true; });
+function revealResearchHash() {
+  if (['#model', '#evidence'].includes(location.hash)) byId('research-details').open = true;
+}
+revealResearchHash();
+window.addEventListener('hashchange', revealResearchHash);
 document.querySelectorAll('[data-part]').forEach(button => button.addEventListener('click', () => selectPart(button.dataset.part)));
 
 const inputs = {flareMm: byId('flare-mm'), heightM: byId('height-m'), velocityCms: byId('velocity-cms')};
@@ -116,7 +122,7 @@ document.querySelectorAll('[data-base-flare]').forEach(button => button.addEvent
 function fallback() {
   host.dataset.viewerState = 'fallback';
   byId('shoe-fallback').hidden = false;
-  byId('viewer-status').textContent = '3D view unavailable. Unbuilt concept illustration shown; not validated or for wear.';
+  byId('viewer-status').textContent = '3D view unavailable. Concept image shown.';
   byId('viewer-tools').hidden = true;
   byId('comparison-caption').hidden = true;
   byId('spin-shoe').checked = false;

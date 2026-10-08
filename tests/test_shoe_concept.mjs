@@ -408,8 +408,22 @@ async function browserTests(t) {
       }).toPass({timeout: 15000});
       return result;
     };
+    const openResearch = async page => {
+      const details = page.locator('#research-details');
+      await expect(details).toHaveJSProperty('tagName', 'DETAILS');
+      if (!await details.evaluate(element => element.open)) {
+        await details.locator(':scope > summary').click();
+      }
+      await expect(details).toHaveJSProperty('open', true);
+    };
+    const revealResearchFor = async (page, locator) => {
+      if (await locator.evaluate(element => Boolean(element.closest('#research-details')))) {
+        await openResearch(page);
+      }
+    };
     const setRange = async (page, id, value) => {
       const input = page.locator(id);
+      await revealResearchFor(page, input);
       await expect(input).toBeVisible();
       await expect(input).toHaveAttribute('type', 'range');
       await input.evaluate((element, next) => {
@@ -420,6 +434,7 @@ async function browserTests(t) {
       await expect(input).toHaveValue(String(value));
     };
     const outputNear = async (page, selector, value, tolerance = 0.11) => {
+      await revealResearchFor(page, page.locator(selector));
       await expect(page.locator(selector)).toBeVisible();
       await expect.poll(async () => {
         const text = (await page.locator(selector).innerText()).replace(/\u2212/g, '-');
@@ -457,16 +472,12 @@ async function browserTests(t) {
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
       assert.equal(new URL(ogImage, pageURL).pathname, expectedURL.pathname,
         'social previews must use the claim-neutral concept poster, not the archived annotated drawing');
-      const notice = page.locator('.lab-intro .concept-notice');
+      await expect(page.locator('#viewer-status')).toBeVisible();
+      await expect(page.locator('#viewer-status')).toHaveText(/^(?:Concept|3D view unavailable\. Concept image shown\.)$/);
+      const notice = page.locator('.concept-footer');
       await expect(notice).toBeVisible();
       await expect(notice).toContainText(/\bunbuilt\b/i);
-      const distance = await page.evaluate(() => {
-        const image = document.querySelector('#shoe-fallback img').getBoundingClientRect();
-        const status = document.querySelector('.lab-intro .concept-notice').getBoundingClientRect();
-        return image.top - status.bottom;
-      });
-      assert.ok(distance >= -1 && distance <= 200,
-        `unbuilt status must stay next to the fallback, not only in a distant footer (gap ${distance}px)`);
+      await expect(notice).toContainText('Not validated. Not for wear.');
     };
 
     const openDesignPage = async width => {
@@ -491,19 +502,42 @@ async function browserTests(t) {
     };
 
     for (const width of [320, 390, 1440]) {
-      await t.test(`${width}px revised 115mm default, archived width, custom flare and resets stay synchronized`, async () => {
+      await t.test(`${width}px concept is visible with Model and sources closed by default`, async () => {
+        const {page, context, errors, consoleErrors} = await openDesignPage(width);
+        try {
+          await ready(page);
+          const details = page.locator('#research-details');
+          const summary = details.locator(':scope > summary');
+          await expect(details).toHaveJSProperty('open', false);
+          await expect(summary).toBeVisible();
+          await expect(summary).toHaveText('Model and sources');
+          await expect(page.locator('#concept-width')).toBeHidden();
+          await expect(page.locator('[data-base-flare="10"]')).toBeVisible();
+          await expect(page.locator('[data-base-flare="39.5"]')).toHaveCount(0);
+          await nonblank(page.locator('#shoe-viewer canvas').first(), `${width}px concept-first canvas`);
+          await noOverflow(page, width);
+          await screenshot(page, `shoe-concept-first-${width}`);
+          await openResearch(page);
+          await expect(page.locator('#concept-width')).toBeVisible();
+          await noOverflow(page, width);
+          await summary.click();
+          await expect(details).toHaveJSProperty('open', false);
+          await expect(page.locator('#concept-width')).toBeHidden();
+          assert.deepEqual(errors, []);
+          assert.deepEqual(consoleErrors, []);
+        } finally { await context.close(); }
+      });
+
+      await t.test(`${width}px Concept preset, custom flare and resets stay synchronized`, async () => {
         const {page, context, errors, consoleErrors} = await openDesignPage(width);
         try {
           await ready(page);
           assert.equal(await page.locator('#flare-mm').inputValue(), '10',
             'page default must be revised 10mm flare, independent of archived model defaults');
           const revised = page.locator('[data-base-flare="10"]');
-          const original = page.locator('[data-base-flare="39.5"]');
-          for (const button of [revised, original]) {
-            await expect(button).toBeVisible();
-            await expect(button).toHaveJSProperty('tagName', 'BUTTON');
-            await expect(button).toHaveCSS('display', 'block');
-          }
+          await expect(revised).toBeVisible();
+          await expect(revised).toHaveJSProperty('tagName', 'BUTTON');
+          await expect(revised).toHaveAccessibleName(/concept/i);
           const checkProfile = async (flare, selected) => {
             await expect(page.locator('#flare-mm')).toHaveValue(String(flare));
             await outputNear(page, '#profile-width', 95 + 2 * flare);
@@ -511,23 +545,19 @@ async function browserTests(t) {
             await outputNear(page, '#standard-margin', -16.35508568141009);
             await outputNear(page, '#concept-margin', -16.35508568141009 + flare);
             await expect(revised).toHaveAttribute('aria-pressed', String(selected === 'revised'));
-            await expect(original).toHaveAttribute('aria-pressed', String(selected === 'original'));
             await noOverflow(page, width);
           };
           await checkProfile(10, 'revised');
           const canvas = page.locator('#shoe-viewer canvas').first();
           const defaultShoe = await nonblank(canvas, `${width}px revised default`);
           await screenshot(page, `shoe-revised-default-${width}`);
-          await original.click();
-          await checkProfile(39.5, 'original');
-          const archivedShoe = await changed(canvas, defaultShoe, `${width}px archived width base`);
-          await screenshot(page, `shoe-archived-width-${width}`);
+          await setRange(page, '#flare-mm', 20);
+          await checkProfile(20, null);
+          const customShoe = await changed(canvas, defaultShoe, `${width}px custom base`);
           await revised.click();
           await checkProfile(10, 'revised');
-          await changed(canvas, archivedShoe, `${width}px revised profile selection`);
+          await changed(canvas, customShoe, `${width}px Concept preset selection`);
           for (const reset of ['#model-reset', '#reset-view']) {
-            await original.click();
-            await checkProfile(39.5, 'original');
             await setRange(page, '#flare-mm', 20);
             await checkProfile(20, null);
             const custom = await nonblank(canvas, `${width}px custom flare before ${reset}`);
@@ -649,6 +679,34 @@ async function browserTests(t) {
       });
     }
 
+    await t.test('component notes start closed and their source links reveal research targets', async () => {
+      const {page, context, errors} = await openPage({viewport: {width: 320, height: 900}});
+      try {
+        await ready(page);
+        const notes = page.locator('.component-notes');
+        const research = page.locator('#research-details');
+        await expect(notes).toHaveJSProperty('open', false);
+        await expect(page.locator('#part-source')).toBeHidden();
+        await notes.locator(':scope > summary').click();
+        for (const part of ['base', 'upper', 'heel', 'strap', 'outsole']) {
+          if (await research.evaluate(element => element.open)) {
+            await research.locator(':scope > summary').click();
+          }
+          await page.locator(`[data-part="${part}"]`).click();
+          const source = page.locator('#part-source');
+          await expect(source).toBeVisible();
+          const target = await source.getAttribute('href');
+          assert.ok(['#model', '#evidence'].includes(target), `${part} source must point into research`);
+          await source.click();
+          await expect(research).toHaveJSProperty('open', true);
+          await expect(page.locator(target)).toBeVisible();
+          await expect.poll(() => new URL(page.url()).hash).toBe(target);
+          await noOverflow(page, 320);
+        }
+        assert.deepEqual(errors, []);
+      } finally { await context.close(); }
+    });
+
     if (process.env.SHOE_POSTER_PATH) {
       await t.test('export an original claim-neutral poster from a dedicated default scene', async () => {
         const output = path.resolve(process.env.SHOE_POSTER_PATH);
@@ -662,15 +720,14 @@ async function browserTests(t) {
           await expect(page.locator('[data-view="perspective"]')).toHaveAttribute('aria-pressed', 'true');
           await expect(page.locator('#compare-bases')).not.toBeChecked();
           await expect(page.locator('#flare-mm')).toHaveValue('10');
-          await outputNear(page, '#concept-width', 115);
+          await outputNear(page, '#profile-width', 115);
           const canvas = page.locator('#shoe-viewer canvas').first();
           await nonblank(canvas, 'default poster scene');
           await mkdir(path.dirname(output), {recursive: true});
           const exported = PNG.sync.read(await canvas.screenshot({path: output, animations: 'disabled'}));
           const bounds = assertNonblank(exported, 'exported concept poster');
           assert.equal(exported.width, 1200, 'poster must use a 600px canvas at 2x DPR');
-          assert.ok(exported.width / exported.height > 1.2 && exported.width / exported.height < 1.6,
-            'poster should be roughly 4:3, not a wide banner');
+          near(exported.height, 1040, 'poster uses the 52svh desktop canvas at 2x DPR', 2);
           assert.ok(bounds.maxX - bounds.minX > exported.width * 0.45 &&
             bounds.maxY - bounds.minY > exported.height * 0.3, 'shoe must fill a useful share of the poster');
           assert.deepEqual(errors, []);
@@ -750,6 +807,7 @@ async function browserTests(t) {
           await expect.poll(() => canvas.evaluate(element =>
             Math.abs(element.width / devicePixelRatio - element.getBoundingClientRect().width))).toBeLessThan(2);
           const pixels = await nonblank(canvas, `${width}px shoe`);
+          await openResearch(session.page);
           await nonblank(session.page.locator('#model-plot'), `${width}px model plot`);
           if (width === 320) narrow = pixels;
           if (width === 1440) {
@@ -845,8 +903,11 @@ async function browserTests(t) {
       const {page, context, errors} = await openPage();
       try {
         await ready(page);
-        const tradeoffDetails = page.locator('details').filter({has: page.locator('#penalty-weight')});
-        if (await tradeoffDetails.count()) await tradeoffDetails.locator('summary').click();
+        await openResearch(page);
+        const tradeoffDetails = page.locator('#penalty-weight').locator('xpath=ancestor::details[1]');
+        if (await tradeoffDetails.count() && !await tradeoffDetails.evaluate(element => element.open)) {
+          await tradeoffDetails.locator(':scope > summary').click();
+        }
         for (const [id, min, max, value] of [
           ['#flare-mm', 0, 60, 10], ['#height-m', 0.7, 1.3, 1],
           ['#velocity-cms', 0, 40, 20], ['#penalty-weight', 0.5, 3, 1],
@@ -1072,29 +1133,22 @@ async function browserTests(t) {
       });
     }
 
-    await t.test('without JavaScript the poster and primary evidence links remain available', async () => {
+    await t.test('without JavaScript the poster and native research disclosure remain usable', async () => {
       const {page, context} = await openPage({javaScriptEnabled: false, viewport: {width: 320, height: 900}});
       try {
         await poster(page);
         await noOverflow(page, 320);
+        await expect(page.locator('#research-details')).toHaveJSProperty('open', false);
+        await expect(page.locator('#research-details > summary')).toHaveText('Model and sources');
+        await expect(page.locator('#concept-width')).toBeHidden();
+        await openResearch(page);
         const caveat = page.locator('#model-caveat');
         await expect(caveat).toBeVisible();
         await expect(caveat).toContainText('Negative values do not predict a fall');
         await expect(caveat).toContainText('positive values do not establish safety');
         await outputNear(page, '#concept-width', 115);
         await outputNear(page, '#concept-margin', -6.35508568141009);
-        const report = page.locator('a[href*="experiment_011"][href$=".md"]').first();
-        const brief = page.locator('a[href*="collaboration-brief"][href$=".pdf"]').first();
-        await expect(report).toBeVisible();
-        await expect(brief).toBeVisible();
-        for (const link of [report, brief]) {
-          const url = new URL(await link.getAttribute('href'), pageURL);
-          assert.ok(['https:', 'http:'].includes(url.protocol), 'evidence link must have a usable URL');
-          if (url.origin === origin) {
-            const response = await context.request.get(url.href);
-            assert.equal(response.status(), 200, `evidence asset ${url.pathname}`);
-          }
-        }
+        await noOverflow(page, 320);
         await screenshot(page, 'shoe-no-js-320');
       } finally { await context.close(); }
     });

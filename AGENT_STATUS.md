@@ -1,12 +1,16 @@
 # Agent Status
 
-Last updated: 2026-10-07
+Last updated: 2026-10-08
 
 ## Active Shoe Goal
+- User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
+- Model/sources and component notes now start closed. Old-width preset and history/gallery removed from this page. Research workspace retains source corrections. One concise concept safety note remains alongside the site-wide footer.
+- Full-style desktop/mobile evidence: `docs/evidence/shoe-327/concept/`. Browser regression suite updated for disclosures, custom width and resets. No production merge/deployment this session.
+- Current verification: 44/44 source and 44/44 packaged browser checks; 194 Python tests; 3 lifecycle tests; 1 copy test; source links, static build, workspace freshness and diff checks pass. Read-only source review found no issues.
 - Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
 - PR #328: https://github.com/jravinder/hd-research-agent/pull/328. Initial implementation: `40086e6`; narrower-width follow-up is on the same branch. Local preview: http://127.0.0.1:8811/experiment-11.html. Telegram readiness receipt sent.
 - User goal: latest Twitter printing/modelling research applied to an improved shoe design.
-- Follow-up: user challenged the oversized base. Default illustration now uses 115 mm total width (10 mm added per side); the 174 mm archive assumption is a separate preset. Neither width is a fit recommendation. Original equations and reports remain unchanged.
+- Default illustration uses 115 mm total width (10 mm added per side). This is not a fit recommendation. Original equations and reports remain unchanged.
 - Narrow-base evidence: `docs/evidence/shoe-327/revised/`. Reset assumptions restores 115 mm; Reset view preserves selected dimensions. The updated fallback poster is `concept-poster-v3.png`.
 - Follow-up verification: 40 packaged browser checks passed, 3 lifecycle checks, 194 Python tests; links, workspace and publication retrieval passed. Full-style screenshots checked at 320/390/1440px. No production merge/deployment performed.
 - Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
