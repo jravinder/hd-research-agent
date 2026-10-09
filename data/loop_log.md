@@ -11157,3 +11157,14 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - Branch already contains origin/main (0 behind); a rebase conflicts on the h172 commit, so none was needed. PR #192 is the only open auto/improve-* PR.
 - data_fetcher.py ran (python3.11 with `requests`) and succeeded. 0 new PMIDs versus the 2026-10-04 snapshot, so data.json was left unchanged.
 - Tracker stays at h001-h195.
+
+## 2026-10-09 00:25 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** New hypothesis h196 added (AQP4 gene restoration)
+
+- Source: PMID 42818184 (bioRxiv preprint, zQ175 mice, genetic AQP4 restoration). Only the truncated abstract was reviewed.
+- Differentiation: h068 covers small-molecule/lifestyle glymphatic enhancers; h196 is a gene-level restoration approach.
+- data.json refreshed (was 5 days old); index.html regenerated; check_site_links passed.
+- Branch already contains origin/main, so no rebase was needed.
+- Caveat: PR backlog is large (about 20 open PRs); only #192 is an auto/improve-* PR.

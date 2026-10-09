@@ -5274,6 +5274,32 @@
       ],
       "source": "PubMed PMID 42801535 (Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice)",
       "experiment_script": null
+    },
+    {
+      "id": "h196",
+      "drug": "AQP4 gene restoration (genetic re-expression of perivascular aquaporin-4 to rebuild glymphatic clearance; preclinical, bioRxiv preprint, not approved)",
+      "target": "Perivascular AQP4 polarization / glymphatic clearance of mHTT",
+      "rationale": "A 2026 bioRxiv preprint (PMID 42818184, Liu, Ding, Wang) reports that genetic restoration of AQP4 alleviated molecular and motor phenotypes in zQ175 mice. New angle: h068 covers small-molecule and lifestyle glymphatic enhancers (melatonin, acetazolamide, AQP4 modulators); this entry is a gene-level restoration approach that tests whether AQP4 loss is causal rather than a bystander. Only the first part of the abstract was reviewed, so the delivery method, effect sizes and mHTT readouts were not verified, and the preprint is not peer reviewed. Educational, not clinical.",
+      "scores": [
+        30
+      ],
+      "dates": [
+        "2026-10-09T06:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42818184: reported improvement in molecular and motor phenotypes in zQ175 mice after AQP4 restoration",
+        "Prior literature (cited in the abstract) links impaired glymphatic function and lost AQP4 polarization to HD",
+        "Complements h068 by testing causality with a genetic rather than pharmacological lever"
+      ],
+      "evidence_against": [
+        "Preprint, not peer reviewed",
+        "Single mouse model (zQ175); no human data",
+        "Gene delivery to perivascular astrocyte endfeet at scale is unproven",
+        "Only part of the abstract was retrieved; methods and effect sizes unverified"
+      ],
+      "source": "PubMed PMID 42818184 (Restoring Aquaporin-4 alleviates molecular and motor phenotypes in zQ175 mouse model of Huntington's disease)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
