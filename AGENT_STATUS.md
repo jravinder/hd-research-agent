@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-10-10
+
+## Release Status
+- PR #328 merged on 2026-10-10 at 18:44 UTC as `1b6a35cbdcc2f1c4c787c6e498414d9240c650db`.
+- Production https://hdresearch.xyz/experiment-11.html serves that exact revision. Desktop 1440px and mobile 390px checks pass: HTTP 200, scene ready, exploded rendering changes, model disclosure works, no uncaught page errors.
+- Production screenshots and JSON test output: `docs/evidence/shoe-327/production/`; reproducible check: `docs/evidence/shoe-327/release-smoke.cjs`.
+- The older non-deployment notes below describe the October 8 session, not current status. Local preview was restarted on port 8811.
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
