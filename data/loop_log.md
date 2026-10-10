@@ -11222,3 +11222,8 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - data_fetcher.py ran (python3.11 after `pip install requests`) and succeeded. 0 new PMIDs versus the 2026-10-04 snapshot (same 20 papers, all reviewed).
 - Branch already contains origin/main (0 behind). PR #192 is the only open auto/improve-* PR.
 - Tracker stays at h001-h196.
+
+## 2026-10-10 (scheduled run)
+- Open auto/improve-* PR: #192 (313 commits ahead of origin/main). `git rebase origin/main` conflicts in src/build_site.py at commit 4 of 313 (main refactored experiment publishing), so a full replay is impractical. origin/main is already an ancestor of this branch (merge is a no-op).
+- No new drug, experiment, or site change added this run. A maintainer should decide whether to squash #192 onto a fresh branch from main.
+- Counts unchanged.
