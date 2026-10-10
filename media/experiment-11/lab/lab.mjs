@@ -4,11 +4,11 @@ const byId = id => document.getElementById(id);
 const host = byId('shoe-viewer');
 let scene;
 const parts = {
-  base: ['Geometry hypothesis', 'Flared base', 'Extending the base changes the boundary in a simplified balance model. It does not establish better balance in a real shoe.', 'Usable support depends on contact, loading and movement. Clearance, edge catching and turning are not modeled.', '#model', 'Inspect the model'],
-  upper: ['Untested design choice', 'Upper', 'A shaped upper locates the other components in this illustration. The mesh is not a fit model or a material specification.', 'Foot shape, pressure, comfort, ventilation and wear are unmeasured. The pictured shape is not a prescribed fit.', '#artifacts', 'Original drawings'],
-  heel: ['Untested design choice', 'Heel support', 'The concept includes a structured heel region. Its stiffness, height and interaction with movement remain design questions.', 'No evidence here establishes that the collar controls chorea, improves balance or avoids unwanted restriction.', '#evidence', 'Evidence boundaries'],
-  strap: ['Untested design choice', 'Midfoot strap', 'A broad closure is part of the concept. It has not been evaluated for secure fit or ease of use.', 'Fastening, release, pressure and independent use require assessment. A pictured closure does not demonstrate usability.', '#artifacts', 'Original rationale'],
-  outsole: ['Untested design choice', 'Outsole', 'The low layered sole and tread are illustrative geometry. Surface grip and stiffness are not simulated.', 'No friction, flex, contact-pressure or durability measurements exist. The tread is not certified slip-resistant.', '#evidence', 'Evidence boundaries'],
+  base: ['01', 'Flared base', 'A low sole with a wider edge.', 'Ground contact, turning and toe clearance need testing.', '#model', 'Model'],
+  upper: ['02', 'Upper', 'A shaped upper with an open instep.', 'Fit, pressure and ventilation need testing.', '#evidence', 'Sources'],
+  heel: ['03', 'Heel support', 'A raised heel panel and pull loop.', 'Stiffness and movement need testing.', '#evidence', 'Sources'],
+  strap: ['04', 'Broad straps and pull loops', 'Two wide straps open across the instep.', 'Grip, release and pressure need testing.', '#evidence', 'Sources'],
+  outsole: ['05', 'Outsole', 'A layered sole with heel and forefoot cells.', 'Friction, flex and durability need testing.', '#evidence', 'Sources'],
 };
 
 function selectPart(id) {
@@ -28,6 +28,12 @@ function selectPart(id) {
 }
 
 byId('part-controls').hidden = false;
+byId('part-source').addEventListener('click', () => { byId('research-details').open = true; });
+function revealResearchHash() {
+  if (['#model', '#evidence'].includes(location.hash)) byId('research-details').open = true;
+}
+revealResearchHash();
+window.addEventListener('hashchange', revealResearchHash);
 document.querySelectorAll('[data-part]').forEach(button => button.addEventListener('click', () => selectPart(button.dataset.part)));
 
 const inputs = {flareMm: byId('flare-mm'), heightM: byId('height-m'), velocityCms: byId('velocity-cms')};
@@ -78,6 +84,10 @@ function updateModel() {
   byId('velocity-value').textContent = values.velocityCms.toFixed(1) + ' cm/s';
   byId('concept-width').textContent = model.baseWidthMm.toFixed(0);
   byId('comparison-width').textContent = model.baseWidthMm.toFixed(0);
+  byId('profile-width').textContent = model.baseWidthMm.toFixed(0);
+  document.querySelectorAll('[data-base-flare]').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.baseFlare) === values.flareMm));
+  });
   byId('standard-margin').textContent = signed(model.standardMarginMm);
   byId('concept-margin').textContent = signed(model.conceptMarginMm);
   byId('standard-boundary').textContent = model.standardBoundaryCms.toFixed(1) + ' cm/s';
@@ -96,7 +106,7 @@ Object.values(inputs).forEach(input => input.addEventListener('input', updateMod
 byId('penalty-weight').addEventListener('input', updateModel);
 byId('model-controls').addEventListener('submit', event => event.preventDefault());
 byId('model-reset').addEventListener('click', () => {
-  inputs.flareMm.value = '39.5'; inputs.heightM.value = '1'; inputs.velocityCms.value = '20';
+  inputs.flareMm.value = inputs.flareMm.defaultValue; inputs.heightM.value = '1'; inputs.velocityCms.value = '20';
   byId('penalty-weight').value = '1';
   updateModel();
 });
@@ -104,10 +114,15 @@ const plotResize = new ResizeObserver(drawPlot);
 plotResize.observe(plot);
 updateModel();
 
+document.querySelectorAll('[data-base-flare]').forEach(button => button.addEventListener('click', () => {
+  inputs.flareMm.value = button.dataset.baseFlare;
+  updateModel();
+}));
+
 function fallback() {
   host.dataset.viewerState = 'fallback';
   byId('shoe-fallback').hidden = false;
-  byId('viewer-status').textContent = '3D view unavailable. Unbuilt concept illustration shown; not validated or for wear.';
+  byId('viewer-status').textContent = '3D view unavailable. Concept image shown.';
   byId('viewer-tools').hidden = true;
   byId('comparison-caption').hidden = true;
   byId('spin-shoe').checked = false;
@@ -118,8 +133,11 @@ function fallback() {
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
   scene?.setView(button.dataset.view);
   byId('spin-shoe').checked = false;
+  byId('section-caption').hidden = button.dataset.view !== 'section';
   document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  syncMotionPreference();
 }));
+byId('open-fastening').addEventListener('change', event => scene?.setOpenFastening(event.target.checked));
 byId('compare-bases').addEventListener('change', event => {
   scene?.setCompare(event.target.checked);
   byId('comparison-caption').hidden = !event.target.checked;
@@ -129,8 +147,9 @@ byId('zoom-in').addEventListener('click', () => scene?.zoomBy(1.2));
 byId('zoom-out').addEventListener('click', () => scene?.zoomBy(1 / 1.2));
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 function syncMotionPreference() {
-  byId('spin-shoe').disabled = motionPreference.matches;
-  byId('spin-shoe').parentElement.title = motionPreference.matches ? 'Rotation disabled by reduced-motion preference' : 'Rotate the concept';
+  const section = document.querySelector('[data-view="section"]').getAttribute('aria-pressed') === 'true';
+  byId('spin-shoe').disabled = motionPreference.matches || section;
+  byId('spin-shoe').parentElement.title = motionPreference.matches ? 'Rotation disabled by reduced-motion preference' : section ? 'Rotation paused for cutaway inspection' : 'Rotate the concept';
   if (motionPreference.matches) { byId('spin-shoe').checked = false; scene?.setSpin(false); }
 }
 syncMotionPreference();
@@ -138,8 +157,11 @@ motionPreference.addEventListener('change', syncMotionPreference);
 byId('reset-view').addEventListener('click', () => {
   scene?.reset();
   byId('spin-shoe').checked = false; byId('compare-bases').checked = false;
+  byId('open-fastening').checked = false;
+  byId('section-caption').hidden = true;
   byId('comparison-caption').hidden = true;
   document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === 'perspective')));
+  syncMotionPreference();
   selectPart('base');
   scene?.setFlare(state().flareMm);
 });
