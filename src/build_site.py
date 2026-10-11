@@ -2262,7 +2262,9 @@ def run_daily_catalog_jobs():
     for args in (
         [sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"],
         [sys.executable, str(ROOT / "src/agents/experiment_runner.py")],
-        [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access())"],
+        # Live probe goes to its own file: data/hdinhd_access.json is the reviewed,
+        # sha256-pinned evidence for finished experiment EXP-024 and must not change.
+        [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access(), 'data/hdinhd_access_live.json')"],
     ):
         subprocess.run(args, cwd=str(ROOT))
     return scout.returncode
