@@ -1,0 +1,41 @@
+Recorded October 7, 2026; implementation 40086e6.
+Excerpts from completed local tool runs, not remote CI/deployment results.
+
+$ SHOE_STATIC_ROOT=public PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node tests/test_shoe_concept.mjs --browser
+tests 37
+suites 0
+pass 37
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 59447.57
+
+$ node --experimental-vm-modules tests/test_shoe_scene_lifecycle.mjs
+tests 3
+suites 0
+pass 3
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 112.364083
+
+$ python3 -m unittest discover -s tests -p 'test_*.py'
+Ran 194 tests in 64.695s
+OK
+
+$ python3 scripts/check_site_links.py --local .
+Site link check passed.
+
+$ python3 scripts/build_research_workspace.py --check
+Research workspace is current.
+
+$ python3 scripts/prepare_vercel_static.py
+Wrote sitemap.xml (40 urls) and robots.txt
+Exit code: 0
+
+$ curl -sI http://127.0.0.1:8811/experiment-11.html
+HTTP/1.0 200 OK
+Content-type: text/html
+Content-Length: 21880

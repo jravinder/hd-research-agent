@@ -11227,3 +11227,12 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - Open auto/improve-* PR: #192 (313 commits ahead of origin/main). `git rebase origin/main` conflicts in src/build_site.py at commit 4 of 313 (main refactored experiment publishing), so a full replay is impractical. origin/main is already an ancestor of this branch (merge is a no-op).
 - No new drug, experiment, or site change added this run. A maintainer should decide whether to squash #192 onto a fresh branch from main.
 - Counts unchanged.
+
+## 2026-10-11 run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new hypothesis this run. Synced the branch with origin/main.
+
+- Rebase onto main conflicted in src/build_site.py while replaying the 332-commit history, so main was merged into the branch instead (only index.html conflicted; it was regenerated with build_site.py --no-deploy).
+- scripts/check_site_links.py --local . passes.
+- Other open PRs (#326, #315, ...) are not auto/improve-* and were left alone.
