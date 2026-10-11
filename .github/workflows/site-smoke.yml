@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install dependencies
+        run: pip install requests rich
+
       - name: Validate static links
         run: python scripts/check_site_links.py --local .
 
