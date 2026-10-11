@@ -11254,3 +11254,12 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - Full rebase onto origin/main still conflicts in src/build_site.py, so origin/main (335a671) was merged into the branch instead.
 - data_fetcher.py (python3.11) ran: 0 new PMIDs versus the 20 papers already reviewed; data.json left unchanged.
 - Tracker stays at h001-h196. PR #192 is the only open auto/improve-* PR.
+
+## 2026-10-11 (scheduled run, 4th)
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new improvement; nothing added.
+
+- PR #192 is the only open auto/improve-* PR. Branch already contains origin/main (335a671); a full rebase still conflicts, so no history rewrite.
+- data_fetcher.py ran: same 20 papers as the 2026-10-04 snapshot, 0 new PMIDs. data.json left unchanged (only last_attempt timestamps differed).
+- Tracker stays at h001-h196.
