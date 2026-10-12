@@ -11281,3 +11281,12 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR #192 is the only open auto/improve-* PR; branch is 0 commits behind origin/main (335a671).
 - data_fetcher.py ran (needed `pip install requests` in this container): same 20 papers, 0 new PMIDs. data.json left unchanged.
 - Tracker stays at h001-h196.
+
+## 2026-10-12 (scheduled run, 3rd)
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new improvement; nothing added.
+
+- PR #192 is the only open auto/improve-* PR; origin/main (335a671) is already an ancestor of the branch, so no rebase was needed (a replay of its merge commits conflicts in src/build_site.py).
+- data_fetcher.py was not re-run: two earlier runs today found the same 20 papers and 0 new PMIDs.
+- Tracker stays at h001-h196.
