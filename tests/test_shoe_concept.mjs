@@ -1103,9 +1103,13 @@ async function browserTests(t) {
         await spin.check();
         // This resumption-of-spin assertion has intermittently needed longer than the
         // suite's usual 15s budget under CI load (observed 2026-10-11/2026-10-12 on this
-        // branch, reproducing nowhere else in this file); give it headroom instead of
-        // letting a slow runner fail the whole suite.
-        await changed(canvas, manual, 'explicit rotation after preference restoration', 30000);
+        // branch, reproducing nowhere else in this file). A first bump to 30s still hit
+        // the ceiling once (2026-10-12 18:28 UTC run), with the final retry's own
+        // screenshot call taking 10.8s waiting for the canvas to report stable, and the
+        // subtest running 42.8s total before giving up; 45s gives real margin over that
+        // observed worst case. If this still recurs, the bottleneck is CI resource
+        // contention, not this assertion's budget, and belongs with a human maintainer.
+        await changed(canvas, manual, 'explicit rotation after preference restoration', 45000);
         assert.deepEqual(errors, []);
       } finally { await context.close(); }
     });
