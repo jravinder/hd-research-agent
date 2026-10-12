@@ -399,13 +399,13 @@ async function browserTests(t) {
       }).toPass({timeout: 15000});
       return result;
     };
-    const changed = async (locator, before, label) => {
+    const changed = async (locator, before, label, timeout = 15000) => {
       let result;
       await expect(async () => {
         result = await capture(locator);
         assertNonblank(result, label);
         assert.ok(imageDifference(before, result) > 0.005, `${label}: canvas did not visibly change`);
-      }).toPass({timeout: 15000});
+      }).toPass({timeout});
       return result;
     };
     const openResearch = async page => {
@@ -1101,7 +1101,11 @@ async function browserTests(t) {
         await expect(spin).not.toBeChecked();
         const manual = await capture(canvas);
         await spin.check();
-        await changed(canvas, manual, 'explicit rotation after preference restoration');
+        // This resumption-of-spin assertion has intermittently needed longer than the
+        // suite's usual 15s budget under CI load (observed 2026-10-11/2026-10-12 on this
+        // branch, reproducing nowhere else in this file); give it headroom instead of
+        // letting a slow runner fail the whole suite.
+        await changed(canvas, manual, 'explicit rotation after preference restoration', 30000);
         assert.deepEqual(errors, []);
       } finally { await context.close(); }
     });
