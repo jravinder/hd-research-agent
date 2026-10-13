@@ -5300,22 +5300,48 @@
       ],
       "source": "PubMed PMID 42818184 (Restoring Aquaporin-4 alleviates molecular and motor phenotypes in zQ175 mouse model of Huntington's disease)",
       "experiment_script": null
+    },
+    {
+      "id": "h197",
+      "drug": "Lycium barbarum glycopeptide (LbGP; goji berry-derived glycoconjugate; dietary-supplement-class research compound, not approved for HD)",
+      "target": "mHTT aggregation / autophagy / gliosis (reported pathways; mechanism unverified)",
+      "rationale": "A 2026 Neural Regeneration Research paper (PMID 42821422, Wu, Wu, He) reports that LbGP alleviated neuropathology in Huntington's disease mouse models, including the KI-140Q knock-in line. Keywords point to effects on mutant huntingtin aggregation, autophagy, gliosis and motor function. New angle: no natural-product glycopeptide is tracked yet (h186 curcumin and h194 berbamine are small molecules). Only the first part of the abstract and the keywords were reviewed, so dose, route, effect sizes and the proposed mechanism were not verified. Educational, not clinical; this is not a recommendation to take any supplement.",
+      "scores": [
+        28
+      ],
+      "dates": [
+        "2026-10-13T18:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42821422: reported amelioration of neuropathology in HD mouse models (KI-140Q)",
+        "Keywords indicate readouts on mHTT aggregation, autophagy, gliosis and motor dysfunction",
+        "Orally administered natural product class with a plausible low-cost route, if the finding replicates"
+      ],
+      "evidence_against": [
+        "Mouse data only; no human data",
+        "Glycopeptide is a heterogeneous extract fraction, so batch standardization and active component are open questions",
+        "Blood-brain barrier penetration not verified",
+        "Only part of the abstract was retrieved; methods and effect sizes unverified"
+      ],
+      "source": "PubMed PMID 42821422 (Lycium barbarum glycopeptide alleviates the neuropathology in Huntington's disease mouse models)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
   "total_refinements": 71,
   "metadata": {
-    "total_hypotheses": 189,
-    "last_updated": "2026-09-30T18:45:00"
+    "total_hypotheses": 192,
+    "last_updated": "2026-10-13"
   },
   "meta": {
-    "total_count": 190,
-    "last_updated": "2026-10-06",
-    "total_hypotheses": 190,
-    "total": 190
+    "total_count": 192,
+    "last_updated": "2026-10-13",
+    "total_hypotheses": 192,
+    "total": 192
   },
-  "total": 190,
-  "last_updated": "2026-10-06T06:30:00",
-  "total_count": 190,
-  "total_hypotheses": 190
+  "total": 192,
+  "last_updated": "2026-10-13T18:30:00",
+  "total_count": 192,
+  "total_hypotheses": 192
 }

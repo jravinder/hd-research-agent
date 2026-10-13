@@ -11318,3 +11318,13 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - data_fetcher.py could not refresh data: `requests` is not installed in this environment.
 - Merging origin/main into the rolling branch conflicts in src/build_site.py and tests/test_shoe_concept.mjs. Left unmerged this run; needs a manual resolution.
 - Other open PRs not touched. Only one auto/improve-* PR is open.
+
+## 2026-10-13 18:20 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** New hypothesis h197 added (Lycium barbarum glycopeptide).
+
+- PR #192 is the only open auto/improve-* PR. It was 325 commits behind origin/main, so a rebase was not practical; merged origin/main instead (took main's daily-update.yml and data.json, regenerated index.html). This clears the conflict left unresolved by the 12:23 run.
+- Signal: PMID 42821422 (Neural Regen Res, Sep 2026), LbGP in KI-140Q HD mice. Not previously tracked (checked "lycium"/"wolfberry"). Only the keywords and the start of the abstract were available (PubMed efetch is blocked from this container), so the entry is scored low (28) and flags unverified details.
+- Miro1 paper (PMID 42865193) is also untracked; left for a later run.
+- Tracker now h001-h197.
