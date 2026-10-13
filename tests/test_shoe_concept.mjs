@@ -1077,39 +1077,49 @@ async function browserTests(t) {
     });
 
     await t.test('live reduced-motion changes stop rotation, disable the checkbox and preserve manual control', async () => {
-      const {page, context, errors} = await openPage({reducedMotion: 'no-preference'});
+      const {page, context, errors} = await openPage({reducedMotion: 'no-preference'}, async page => {
+        await page.clock.install({time: new Date('2026-01-01T00:00:00Z')});
+      });
       try {
         await ready(page);
+        // Software WebGL can starve screenshot stability checks while spinning.
+        // Advance real animation callbacks explicitly, then capture paused frames.
+        await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
         const spin = page.locator('#spin-shoe');
         const canvas = page.locator('#shoe-viewer canvas').first();
+        const frame = async () => {
+          await page.clock.runFor(32);
+          return capture(canvas);
+        };
+        const rotates = async label => {
+          const before = await frame(); // Exclude the spin control's camera reframe.
+          await page.clock.runFor(500);
+          const after = await capture(canvas);
+          assertNonblank(after, label);
+          assert.ok(imageDifference(before, after) > 0.005, `${label}: canvas did not visibly change`);
+        };
+        const stationary = async label => {
+          const before = await frame();
+          await page.clock.runFor(500);
+          assert.ok(imageDifference(before, await capture(canvas)) < 0.001, label);
+        };
         await expect(spin).toBeEnabled();
-        const still = await nonblank(canvas, 'before motion preference change');
         await spin.check();
-        await changed(canvas, still, 'rotation before reduced motion');
+        await rotates('rotation before reduced motion');
         await page.emulateMedia({reducedMotion: 'reduce'});
         await expect(spin).toBeDisabled();
         await expect(spin).not.toBeChecked();
-        await expect(async () => {
-          assert.ok(imageDifference(await capture(canvas), await capture(canvas)) < 0.001,
-            'changing to reduced motion must stop an already rotating scene');
-        }).toPass({timeout: 15000});
+        await stationary('changing to reduced motion must stop an already rotating scene');
         const stopped = await capture(canvas);
         await page.locator('[data-view="side"]').click();
+        await page.clock.runFor(32);
         await changed(canvas, stopped, 'manual view under reduced motion');
         await page.emulateMedia({reducedMotion: 'no-preference'});
         await expect(spin).toBeEnabled();
         await expect(spin).not.toBeChecked();
-        const manual = await capture(canvas);
+        await stationary('restoring motion preference must not restart rotation without consent');
         await spin.check();
-        // This resumption-of-spin assertion has intermittently needed longer than the
-        // suite's usual 15s budget under CI load (observed 2026-10-11/2026-10-12 on this
-        // branch, reproducing nowhere else in this file). A first bump to 30s still hit
-        // the ceiling once (2026-10-12 18:28 UTC run), with the final retry's own
-        // screenshot call taking 10.8s waiting for the canvas to report stable, and the
-        // subtest running 42.8s total before giving up; 45s gives real margin over that
-        // observed worst case. If this still recurs, the bottleneck is CI resource
-        // contention, not this assertion's budget, and belongs with a human maintainer.
-        await changed(canvas, manual, 'explicit rotation after preference restoration', 45000);
+        await rotates('explicit rotation after preference restoration');
         assert.deepEqual(errors, []);
       } finally { await context.close(); }
     });

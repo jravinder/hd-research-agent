@@ -398,20 +398,23 @@ def build_hypotheses_html(hypotheses):
     return "\n".join(cards)
 
 
+def _activity_datetime(value):
+    """Normalize activity to UTC; legacy naive activity uses UTC by convention."""
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value, tz=timezone.utc)
+    stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc)
+
+
 def _relative_time(iso_or_ts):
     """Return a short relative string like 'today at 09:41 UTC' or '12 days ago'."""
     try:
-        if isinstance(iso_or_ts, (int, float)):
-            dt = datetime.fromtimestamp(iso_or_ts)
-        else:
-            dt = datetime.fromisoformat(str(iso_or_ts).replace("Z", ""))
+        dt = _activity_datetime(iso_or_ts)
     except Exception:
         return text(str(iso_or_ts))
-    if dt.tzinfo is not None:
-        dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
-        now = datetime.now(timezone.utc).replace(tzinfo=None)
-    else:
-        now = datetime.now()
+    now = datetime.now(timezone.utc)
     delta = now - dt
     days = delta.days
     if days <= 0 and dt.date() == now.date():
@@ -638,9 +641,9 @@ def build_live_activity(data):
         last_run = pipeline[-1]
         ts = last_run.get("timestamp")
         try:
-            run_dt = datetime.fromisoformat(str(ts).replace("Z", ""))
+            run_dt = _activity_datetime(ts)
         except Exception:
-            run_dt = datetime.fromtimestamp((data_dir / "pipeline_log.json").stat().st_mtime)
+            run_dt = _activity_datetime((data_dir / "pipeline_log.json").stat().st_mtime)
         results = last_run.get("results", {}) or {}
         ok_count = sum(1 for v in results.values() if v == "ok")
         agent_count = len(results)
@@ -684,9 +687,9 @@ def build_live_activity(data):
     pp_total = preprints_data.get("total_preprints", 0)
     if pp_last_run and pp_total:
         try:
-            pp_dt = datetime.fromisoformat(str(pp_last_run).replace("Z", ""))
+            pp_dt = _activity_datetime(pp_last_run)
         except Exception:
-            pp_dt = datetime.fromtimestamp((data_dir / "preprints.json").stat().st_mtime)
+            pp_dt = _activity_datetime((data_dir / "preprints.json").stat().st_mtime)
         # Count per server for the chip text
         by_server = {}
         for p in (preprints_data.get("preprints") or {}).values():
@@ -706,9 +709,9 @@ def build_live_activity(data):
     hyp_list = hypotheses_tracker.get("hypotheses", []) or []
     if hyp_last_run:
         try:
-            hyp_dt = datetime.fromisoformat(str(hyp_last_run).replace("Z", ""))
+            hyp_dt = _activity_datetime(hyp_last_run)
         except Exception:
-            hyp_dt = datetime.fromtimestamp((data_dir / "hypotheses_tracker.json").stat().st_mtime)
+            hyp_dt = _activity_datetime((data_dir / "hypotheses_tracker.json").stat().st_mtime)
         events.append((
             hyp_dt,
             "biotech",
@@ -726,7 +729,7 @@ def build_live_activity(data):
             continue
         carded_numbers.add(num)
         events.append((
-            datetime.fromisoformat(publication["published_date"]),
+            _activity_datetime(publication["published_date"]),
             "science",
             f"Experiment #{num:03d} published",
             "experiment_runner",
@@ -753,7 +756,7 @@ def build_live_activity(data):
                 continue
             try:
                 _, iso_dt, msg = line.split("|", 2)
-                git_dt = datetime.fromisoformat(iso_dt.replace("Z", "").split("+")[0])
+                git_dt = _activity_datetime(iso_dt)
             except Exception:
                 continue
             events.append((
@@ -771,7 +774,7 @@ def build_live_activity(data):
     # Without Git history, only the recorded refresh timestamp is evidence.
     if not any(e[3] == "data_fetcher" for e in events):
         try:
-            df_dt = datetime.fromisoformat(str(last_updated).replace("Z", "")).replace(tzinfo=None)
+            df_dt = _activity_datetime(last_updated)
             events.append((
                 df_dt,
                 "cloud_sync",
@@ -782,9 +785,8 @@ def build_live_activity(data):
             pass
 
     # Sort newest first, dedupe by title, cap at 7.
-    # Coerce every datetime to naive so a stray timezone-aware timestamp
-    # (e.g. one that kept a "+00:00" offset) can't crash the comparison.
-    events.sort(key=lambda e: e[0].replace(tzinfo=None), reverse=True)
+    # All activity timestamps are UTC-aware, preserving their actual order.
+    events.sort(key=lambda e: e[0], reverse=True)
     seen_titles = set()
     deduped = []
     for ev in events:
@@ -910,13 +912,13 @@ def build_live_activity(data):
     edge_dt = None
     if isinstance(pipeline, list) and pipeline:
         try:
-            edge_dt = datetime.fromisoformat(str(pipeline[-1].get("timestamp", "")).replace("Z", ""))
+            edge_dt = _activity_datetime(pipeline[-1].get("timestamp", ""))
         except Exception:
             edge_dt = None
     edge_mode = None
     if isinstance(pipeline, list) and pipeline:
         edge_mode = pipeline[-1].get("mode")
-    if edge_dt and (datetime.now() - edge_dt).days <= 7 and edge_mode != "discover_only":
+    if edge_dt and (datetime.now(timezone.utc) - edge_dt).days <= 7 and edge_mode != "discover_only":
         edge_color, edge_label = "green", "running"
     elif edge_dt and edge_mode == "discover_only":
         edge_color, edge_label = "amber", "catalog only"
