@@ -11308,3 +11308,13 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR #192 is the only open auto/improve-* PR; origin/main (335a671) is already an ancestor of the branch, so no rebase was needed.
 - data_fetcher.py ran (after `pip install requests`): same 20 papers, 0 new PMIDs. data.json left unchanged (only timestamp churn).
 - Tracker stays at h001-h196.
+
+## 2026-10-13 12:23 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new signal; no code change.
+
+- Checked the 12 newest papers in data.json (last_updated 2026-10-04). HTT1a, AQP4, miR-196a/Rad23b, the aggregate-responsive autophagy circuit and esketamine are already in the tracker. Tiapride is an established symptomatic drug from a retrospective study, not a new candidate.
+- data_fetcher.py could not refresh data: `requests` is not installed in this environment.
+- Merging origin/main into the rolling branch conflicts in src/build_site.py and tests/test_shoe_concept.mjs. Left unmerged this run; needs a manual resolution.
+- Other open PRs not touched. Only one auto/improve-* PR is open.
