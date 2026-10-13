@@ -2714,10 +2714,206 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42657466": {
+      "pmid": "42657466",
+      "title": "Na/K-ATPase Signaling in Adipocytes Promotes Atherosclerosis.",
+      "abstract": "Adipocyte dysfunction is closely associated with oxidative stress and chronic inflammation, which contribute to systemic metabolic disturbances and atherosclerosis. We previously identified the NKA (Na/K-ATPase) \u03b11 subunit as a signal transducer that activates Src-family kinases and promotes oxidative stress and inflammation in various cell types, including adipocytes and macrophages. NaKtide, a peptide inhibitor of NKA signaling, has been shown to reduce systemic oxidative stress and inflammati",
+      "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+      "date": "2026 Oct",
+      "authors": "De Souza Goncalves B, Wang Y, Pillai SS, Luu QQ, Triniac H et al. (12 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-13T15:40:55.488716",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42627134": {
+      "pmid": "42627134",
+      "title": "RNA interference (RNA)-based therapeutics for treating neurodegenerative diseases.",
+      "abstract": "",
+      "journal": "Neurodegenerative disease management",
+      "date": "2026 Aug",
+      "authors": "Mahjoubin-Tehran M, Sahebkar A",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-13T15:40:55.488749",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42595563": {
+      "pmid": "42595563",
+      "title": "Alternative splicing dysregulation in CAG repeat expansion diseases.",
+      "abstract": "Alternative splicing of RNA is a highly regulated process that increases the complexity of gene expression, with disruption of splicing leading to significant disruption of cellular function and, ultimately, disease. This spliceopathy is exemplified by myotonic dystrophy type 1, a CTG repeat expansion disease, where dysregulation of alternative splicing drives core disease symptomatology. Recent studies across murine- and patient-derived disease models have demonstrated that similar alternative ",
+      "journal": "Trends in neurosciences",
+      "date": "2026 Sep",
+      "authors": "Aliyeva A, Cleary JD, Shorrock HK, Berglund JA",
+      "query": "huntington disease treatment",
+      "discovered": "2026-10-13T15:40:55.488757",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42208269": {
+      "pmid": "42208269",
+      "title": "Beyond the brain barrier: Hybrid nanoparticles orchestrating intelligent neuro-theranostics.",
+      "abstract": "Hybrid nanoparticles (HNPs) that integrate organic and inorganic components have been recognized as one of the most sophisticated solutions in the field of nanomedicine to surpass the physiological limitations of the blood-brain barrier (BBB). By the combination of biocompatibility, flexibility, and the capacity of functionalization of the organic shells with the magnetic, optical, or structural precision of the inorganic cores, HNPs provide receptor-mediated transport, controlled drug release, ",
+      "journal": "Advances in colloid and interface science",
+      "date": "2026 Oct",
+      "authors": "Saxena S, Kaur J, Singh TG, Kumar M, Awasthi A",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-13T15:40:57.901458",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42442453": {
+      "pmid": "42442453",
+      "title": "The nano-intervention in Huntington's disease: A theragnostic approach.",
+      "abstract": "Huntington's disease is a genetic autosomally dominant neurological disorder defined by chorea, uncontrollable movements, emotional instability, and cognitive decline. No disease-reversing therapy is available at present to treat disease. The blood brain barrier acts as a selectively permeable barrier eliminating the entry of therapeutic agents administered to provide relief rendering them ineffective in the management of the disease. Existing medicines which include tetrabenazine, deutetrabenaz",
+      "journal": "Neuroscience",
+      "date": "2026 Sep",
+      "authors": "Kumar A, Dewangan JP, Kumar S, Parveen S, Sahebkar A et al. (7 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-13T15:40:57.901483",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42508540": {
+      "pmid": "42508540",
+      "title": "R-loops: Biological functions, regulatory mechanisms, and therapeutic implications in brain diseases-A review.",
+      "abstract": "R-loops are three-stranded nucleic acid structures formed by a DNA-RNA hybrid and a displaced single-stranded DNA. They regulate transcription, replication, and DNA repair, but their dysregulation causes genomic instability and inflammation, contributing to brain diseases. The nervous system exhibits selective vulnerability to R-loop stress due to ultra-long gene transcription, post-mitotic longevity, and high metabolic demands. This review synthesizes current literature from PubMed, Scopus, Web",
+      "journal": "Molecular and cellular probes",
+      "date": "2026 Oct",
+      "authors": "Sun R, Duan X, Wang X, Liu J, Li Z et al. (6 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-13T15:40:57.901489",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42802556": {
+      "pmid": "42802556",
+      "title": "Planning advanced therapy trials for Huntington's Disease: ethical considerations.",
+      "abstract": "Huntington's Disease (HD) is a relentlessly progressive genetic disorder characterised by cognitive, behavioural and physical impairments. The lack of effective treatments, early onset of symptoms and high rates of suicide reflect a disease of significant human suffering. The ethical imperative to pursue disease modifying treatments with gene and stem cell therapies - collectively referred to as advanced therapeutic medicinal products (ATMPs) - is therefore sound. Recent gene therapy trials have",
+      "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
+      "date": "2026 Sep",
+      "authors": "Cindy T, Angela B, Pavlina K, Cheney D, Anne R",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-13T15:40:57.901493",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42862306": {
+      "pmid": "42862306",
+      "title": "CRISPR/Cas9-based nanodelivery systems for precision gene editing in neuroinflammation.",
+      "abstract": "Neuroinflammation is a characteristic feature of many neurological diseases, such as Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis. Uncontrolled activation of microglia and astrocytes results in the production of proinflammatory mediators that contribute to neuronal dysfunction and degeneration. CRISPR/Cas9 genome-editing technology provides highly precise targeting of genes involved in these pathways, enabling the deletion, correction, or modu",
+      "journal": "Inflammation research : official journal of the European Histamine Research Society ... [et al.]",
+      "date": "2026 Oct",
+      "authors": "Sahu S, Jain P, Dharme KK, Yadav K",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-13T15:41:03.111946",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42833925": {
+      "pmid": "42833925",
+      "title": "Hope or hype: novel disease-modifying treatments for Huntington disease.",
+      "abstract": "Huntington disease research is living a gilded age for experimental disease-modifying therapies (DMTs), unique in the field of neurodegenerative movement disorders. Several studies are evaluating huntingtin-lowering approaches, using a multitude of molecules from antisense oligonucleotides, RNA interference therapies, and small molecule splicing modifiers. In parallel, somatic instability occurring during the life of gene carriers is increasingly recognized as a pathogenic mechanism driving clin",
+      "journal": "Parkinsonism & related disorders",
+      "date": "2026 Sep",
+      "authors": "Garg S, Mestre TA",
+      "query": "huntington antisense oligonucleotide",
+      "discovered": "2026-10-13T15:41:05.497598",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42297311": {
+      "pmid": "42297311",
+      "title": "Astrocytes exploit a neutrophil extracellular trap - like mechanism for myelin management: A new perspective on myelin-related disorders.",
+      "abstract": "The canonical innate immune functions of astrocytes play a critical role in maintaining CNS homeostasis, including myelin remodeling - a physiological process that unfolds throughout life. Elimination of aged myelin and myelin debris is necessary to support remyelination. Myelin debris are cleared by professional CNS phagocytes microglial cells by classical phagocytosis mechanism and by non-professional phagocytes astrocytes through a mechanism which is not yet fully understood. Here, we demonst",
+      "journal": "Brain, behavior, and immunity",
+      "date": "2026 Oct",
+      "authors": "Yefimova MG, Cantereau-Becq A, P\u00e9naud N, Barthelemy A, Berkati AK et al. (16 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-13T15:41:07.918986",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41772384": {
+      "pmid": "41772384",
+      "title": "Berbamine hydrochloride as a brain-penetrant galectin-3 inhibitor in a model of Huntington's disease.",
+      "abstract": "Galectin-3 (Gal3) acts as an intracellular sensor of lysosomal damage and a key driver of microglial activation and neuroinflammation in multiple neurodegenerative disorders. Despite its biological importance, no inhibitors have been identified that both modulate intracellular Gal3 activity and effectively cross the blood-brain barrier. Here, we established an innovative high-content imaging platform using microglia expressing Gal3-GFP, allowing direct visualization of Gal3 puncta formation upon",
+      "journal": "Brain : a journal of neurology",
+      "date": "2026 Oct",
+      "authors": "Siew JJ, Lee CW, Chen HM, Lin HY, Liu YL et al. (11 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-13T15:41:07.919011",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42719214": {
+      "pmid": "42719214",
+      "title": "Herbal nanoparticles in the treatment of neurodegeneration: from molecular mechanisms to therapeutic translation.",
+      "abstract": "Neurodegenerative diseases (NDDs), including Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis, are characterized by progressive neuronal loss involving multiple pathological mechanisms, including protein aggregation, oxidative stress, neuroinflammation, and mitochondrial dysfunction. Although conventional therapies provide symptomatic relief, they fail to halt disease progression and are limited by poor blood-brain barrier (BBB) penetration, off-t",
+      "journal": "3 Biotech",
+      "date": "2026 Oct",
+      "authors": "Mittal D, Solanki P, Jain GK, Jhawat V, Kesharwani P et al. (8 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-13T15:41:07.919018",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42833312": {
+      "pmid": "42833312",
+      "title": "Caloric restriction mimetics rewire the AMPK-mTOR-ULK1 signaling nexus to restore autophagic proteostasis in the aging brain.",
+      "abstract": "Brain aging is driven by progressive failure of neuronal proteostasis, culminating in the accumulation of toxic protein aggregates characteristic of Alzheimer's, Parkinson's, and Huntington's diseases. The AMPK-mTOR-autophagy signaling hub integrates cellular energy status with protein clearance machinery, making it a critical therapeutic node. Caloric restriction mimetics (CRMs), including rapamycin, metformin, resveratrol, and spermidine, exploit this axis by activating AMPK via AMP/ATP modula",
+      "journal": "Molecular and cellular neurosciences",
+      "date": "2026 Oct",
+      "authors": "Al-Jehani H, Al-Kuraishy HM, Abdelaziz AM, Mohamed AA, Mamdoh AM et al. (8 authors)",
+      "query": "huntington autophagy mTOR",
+      "discovered": "2026-10-13T15:41:10.377308",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42830602": {
+      "pmid": "42830602",
+      "title": "Redundant mispair excision mechanisms in eukaryotic DNA mismatch repair.",
+      "abstract": "DNA mismatch repair (MMR) corrects DNA replication errors, some forms of chemical damage to DNA bases, and acts in processes such as heteroduplex rejection, triplet repeat expansion, antibody maturation and cytotoxicity of alkylating agents. During MMR, the newly synthesized DNA strand containing the error must be removed and resynthesized to prevent mutations. In bacteria, this strand is displaced by the UvrD DNA helicase. In eukaryotes, this strand is excised by redundant pathways. In the firs",
+      "journal": "Nucleus (Austin, Tex.)",
+      "date": "2026 Dec",
+      "authors": "Putnam CD, Kolodner RD",
+      "query": "MSH3 FAN1 PMS1 repeat expansion",
+      "discovered": "2026-10-13T15:41:15.374740",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-10-04T17:36:49.877464",
-  "total_runs": 6,
+  "last_run": "2026-10-13T15:41:16.374892",
+  "total_runs": 7,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
