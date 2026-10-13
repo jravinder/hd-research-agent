@@ -361,6 +361,14 @@ async function browserTests(t) {
           ? route.continue() : route.abort();
       });
       const page = await context.newPage();
+      // Temporary diagnostics for the Linux runner's resumed-motion failure.
+      await page.route('**/lab/scene.mjs*', async route => {
+        const response = await route.fetch();
+        let code = await response.text();
+        code = code.replace('function requestRender() {', 'function requestRender() { window.__motionRequest = {frame, active: active(), spin: state.spin, dragging, reduced: motionReduced(), inView, hidden: doc.hidden};');
+        code = code.replace('concept.root.rotation.y += delta * 0.24;', 'concept.root.rotation.y += delta * 0.24; window.__motionFrame = {time, delta, rotation: concept.root.rotation.y};');
+        await route.fulfill({response, body: code});
+      });
       page.setDefaultTimeout(15000);
       const errors = [];
       const responses = new Map();
@@ -403,6 +411,9 @@ async function browserTests(t) {
       let result;
       await expect(async () => {
         result = await capture(locator);
+        if (label === 'explicit rotation after preference restoration') {
+          console.log(label, {difference: imageDifference(before, result), state: await locator.evaluate(() => ({frame: window.__motionFrame, request: window.__motionRequest, checked: document.querySelector('#spin-shoe').checked}))});
+        }
         assertNonblank(result, label);
         assert.ok(imageDifference(before, result) > 0.005, `${label}: canvas did not visibly change`);
       }).toPass({timeout: 15000});
