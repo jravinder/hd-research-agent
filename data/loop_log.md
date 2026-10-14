@@ -11328,3 +11328,12 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - Signal: PMID 42821422 (Neural Regen Res, Sep 2026), LbGP in KI-140Q HD mice. Not previously tracked (checked "lycium"/"wolfberry"). Only the keywords and the start of the abstract were available (PubMed efetch is blocked from this container), so the entry is scored low (28) and flags unverified details.
 - Miro1 paper (PMID 42865193) is also untracked; left for a later run.
 - Tracker now h001-h197.
+
+## 2026-10-14 00:20 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** New hypothesis h198 added (Miro1 mitochondrial trafficking target).
+
+- PR #192 is the only open auto/improve-* PR; origin/main (e012ae7) is already an ancestor, so no rebase was needed.
+- Signal: PMID 42865193 (Curr Neurovasc Res, Oct 2026), a review on Miro1 in HD mitochondrial dysfunction. Not previously tracked (checked "Miro1"). Scored low (21): it is a review, only the abstract opening was available (PubMed efetch is blocked here), and no HD-tested Miro1 compound was identified.
+- Tracker now h001-h198. index.html regenerated; link check passed.

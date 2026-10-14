@@ -5326,6 +5326,30 @@
       ],
       "source": "PubMed PMID 42821422 (Lycium barbarum glycopeptide alleviates the neuropathology in Huntington's disease mouse models)",
       "experiment_script": null
+    },
+    {
+      "id": "h198",
+      "drug": "Miro1 modulation (mitochondrial Rho GTPase 1; target-class hypothesis, no HD-tested compound identified)",
+      "target": "Miro1 / mitochondrial trafficking, mitophagy, calcium homeostasis",
+      "rationale": "A 2026 review in Current Neurovascular Research (PMID 42865193, Ahamed and Aran) proposes that Miro1 dysregulation contributes to mitochondrial dysfunction in HD, linking it to trafficking, calcium handling, mitophagy and synaptic signaling. New angle: no Miro1-focused hypothesis is tracked yet (h044 targets cardiolipin, other mitochondrial entries target dynamics or biogenesis). Only the abstract opening and keywords were available, and it is a review, so this is a target idea to examine, not a drug candidate. Educational, not clinical.",
+      "scores": [
+        21
+      ],
+      "dates": [
+        "2026-10-14T00:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42865193 review: Miro1 links mitochondrial transport, mitophagy and calcium homeostasis, all reported as disturbed in HD",
+        "Keywords also point to neuroinflammation and synaptic plasticity"
+      ],
+      "evidence_against": [
+        "Review article, not primary HD data",
+        "No Miro1-modulating compound tested in HD models identified here",
+        "Only part of the abstract reviewed; claims unverified"
+      ],
+      "source": "PubMed PMID 42865193 (Role of Miro1 in Mitochondrial Dysfunction and Neurodegeneration in Huntington's Disease)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
