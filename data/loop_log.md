@@ -2671,3 +2671,9 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-14 06:30 UTC — scheduled run (no new hypothesis)
+
+- Open PR #192 (auto/improve-20260716-wve003-allele-selective) is the rolling branch, but it is ~440 files / 3 months diverged from main, so this run did not stack onto it.
+- Refreshed data.json locally (20 papers, 30 trials, 10 HDBuzz articles). Latest-paper candidates (esketamine PMID 42752279, berbamine 42407179, Lycium barbarum glycopeptide 42821422, Miro1 42865193) are all already tracked on #192, so nothing genuinely new.
+- No drug, experiment or site change added; no new PR opened (20 PRs already open). Suggest merging or closing the backlog (#192 first) before more auto runs.
