@@ -11337,3 +11337,13 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR #192 is the only open auto/improve-* PR; origin/main (e012ae7) is already an ancestor, so no rebase was needed.
 - Signal: PMID 42865193 (Curr Neurovasc Res, Oct 2026), a review on Miro1 in HD mitochondrial dysfunction. Not previously tracked (checked "Miro1"). Scored low (21): it is a review, only the abstract opening was available (PubMed efetch is blocked here), and no HD-tested Miro1 compound was identified.
 - Tracker now h001-h198. index.html regenerated; link check passed.
+
+## 2026-10-14 12:20 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new signal; no code change.
+
+- PR #192 is the only open auto/improve-* PR; origin/main (e012ae7) is already an ancestor, so no rebase was needed.
+- data.json was about 21h old. After installing `requests`, data_fetcher.py ran but PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all flagged stale, so `last_updated` did not advance and the file lost its `paper_scout_corpus` section. I discarded that output and kept the committed data.json.
+- Reviewed the 20 papers in data.json. Degradation strategies, HTT-interacting networks, Rab11, chaperone remodelling, EV/exosome biomarkers, nano-intervention, the aggregate-responsive autophagy circuit, LbGP, Miro1, berbamine and esketamine are already in the tracker or covered by existing entries (checked by keyword). The rest are reviews, biomarker or epidemiology papers with no new candidate.
+- Tracker unchanged at h001-h198.
