@@ -11374,3 +11374,12 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - Added **h199** (Hsp70/DNAJB1/Hsp110 chaperone disaggregase machinery, target-class idea from PMID 42817626 review). Score 22, status exploring. No existing entry targets the disaggregase system itself (h119 is HSF1 co-induction).
 - Review-level evidence only; no experiment run, no card added.
 - Regenerated `index.html`; `check_site_links.py --local .` passed.
+
+## 2026-10-15 12:20 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new signal; branch already current with main.
+
+- PR #192 is the only open auto/improve-* PR; it already contains origin/main, so no rebase was needed.
+- data.json (2026-10-14 13:22 UTC) is over 6h old, but data_fetcher.py cannot run in this sandbox (`requests` not installed), so no new papers were available beyond those screened in the earlier runs.
+- Tracker unchanged at h001-h199; no index.html change needed.
