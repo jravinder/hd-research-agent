@@ -2910,10 +2910,52 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42876089": {
+      "pmid": "42876089",
+      "title": "Neurofilament Light Chain and Mutant Huntingtin Across Huntington's Disease Integrated Staging System Stages in Huntington Disease: A Cross-Sectional Multimodal Analysis.",
+      "abstract": "The Huntington's Disease Integrated Staging System (HD-ISS) provides a framework for staging HD but does not incorporate fluid biomarkers. The aim of this study was to examine neurofilament light chain (NfL) and mutant huntingtin (mHTT) and total tau across HD-ISS stages and their associations with genetic burden, neuroimaging, and clinical measures. We performed cross-sectional analysis of the Barcelona-Huntington's Disease (BCN-HD) cohort with external replication in the multicenter HDClarity ",
+      "journal": "Movement disorders : official journal of the Movement Disorder Society",
+      "date": "2026 Oct",
+      "authors": "P\u00e9rez-P\u00e9rez J, Olmedo-Saura G, Puig Davi A, P\u00e9rez Gonz\u00e1lez R, Pegueroles J et al. (30 authors)",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-15T13:07:17.817760",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42872645": {
+      "pmid": "42872645",
+      "title": "Recent Advances in Pharmacological Interventions for Huntington's Disease: Evidence from Clinical Translation.",
+      "abstract": "Huntington's Disease (HD) is a rare autosomal dominant neurodegenerative disorder characterized by progressive motor dysfunction, psychiatric disturbances, and cognitive decline. An expanded CAG trinucleotide repeat in the Huntingtin (HTT) gene causes it to repeat, leading to the production of mutant Huntingtin Protein (mHTT), which drives selective neuronal degeneration, particularly in the striatum and cortex. Despite the identification of its genetic basis over three decades ago, HD remains i",
+      "journal": "Reviews on recent clinical trials",
+      "date": "2026 Oct",
+      "authors": "Raj V, Gupta M, Kumari N, Gaur A, Sharma MC et al. (9 authors)",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-10-15T13:07:17.817823",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42875680": {
+      "pmid": "42875680",
+      "title": "Restoring Neural Homeostasis via Class II HDAC Modulation: Mechanistic Insights and Therapeutic Opportunities.",
+      "abstract": "Class II histone deacetylases (HDACs) comprise class IIa enzymes HDAC4, HDAC5, HDAC7, and HDAC9 and class IIb enzymes HDAC6 and HDAC10, which differ substantially in structure, catalytic activity, subcellular localization, and neural function. Class IIa HDACs exhibit weak intrinsic deacetylase activity and function predominantly as signal-responsive scaffolds that couple calcium and kinase signaling to transcription through nucleocytoplasmic shuttling, recruitment of HDAC3-containing NCoR/SMRT c",
+      "journal": "Molecular neurobiology",
+      "date": "2026 Oct",
+      "authors": "Gupta R, Kumar R, K S BS, Modi DK, Kumari S et al. (9 authors)",
+      "query": "huntingtin protein structure drug target",
+      "discovered": "2026-10-15T13:07:25.003838",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-10-14T13:22:34.966080",
-  "total_runs": 8,
+  "last_run": "2026-10-15T13:07:26.179802",
+  "total_runs": 9,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
