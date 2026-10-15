@@ -11366,3 +11366,11 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - data.json (2026-10-14 13:22 UTC) was over 6h old, but data_fetcher.py could not run in this cloud sandbox (`requests` not installed), so the existing corpus was reviewed instead.
 - All 20 papers screened. Drug and target signals (SOM3355/bevantolol, esketamine, berbamine, LbGP, miR-196a, Rab11, ARAA circuit, LOI genotype, extracellular vesicles) are already tracked; the remainder are reviews, epidemiology or case reports with no new candidate.
 - Tracker unchanged at h001-h198; no index.html change needed.
+
+## 2026-10-15 (06:30 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the open auto/improve-* PR; its branch already contains origin/main, so no rebase was needed.
+- `data_fetcher.py` output is a reduced `data.json` (drops enriched sections); not committed, to avoid losing data.
+- Added **h199** (Hsp70/DNAJB1/Hsp110 chaperone disaggregase machinery, target-class idea from PMID 42817626 review). Score 22, status exploring. No existing entry targets the disaggregase system itself (h119 is HSF1 co-induction).
+- Review-level evidence only; no experiment run, no card added.
+- Regenerated `index.html`; `check_site_links.py --local .` passed.

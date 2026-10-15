@@ -5350,6 +5350,30 @@
       ],
       "source": "PubMed PMID 42865193 (Role of Miro1 in Mitochondrial Dysfunction and Neurodegeneration in Huntington's Disease)",
       "experiment_script": null
+    },
+    {
+      "id": "h199",
+      "drug": "Chaperone disaggregase machinery enhancers (Hsp70 / DNAJB1 / Hsp110 system; target-class hypothesis, no HD-tested compound identified)",
+      "target": "Hsp70-DNAJB1-Hsp110 chaperone network acting on soluble and aggregated mutant HTT",
+      "rationale": "A 2026 review in Phil Trans R Soc B (PMID 42817626, Gharat and Kirstein) describes how molecular chaperones bind soluble HTT, suppress beta-sheet formation, route HTT to proteasomal degradation and can remodel aggregates. New angle: tracked proteostasis entries cover HSF1 co-induction (h119 arimoclomol), ER stress (h159), autophagy and VCP, but none targets the Hsp70/DNAJB1/Hsp110 disaggregase machinery itself. Only the abstract opening and keywords were available, and it is a review, so this is a target idea to examine, not a drug candidate. Educational, not clinical.",
+      "scores": [
+        22
+      ],
+      "dates": [
+        "2026-10-15T06:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42817626 review: chaperones recognise all conformational states of HTT and suppress beta-sheet formation",
+        "Same review describes chaperone routes to proteasomal degradation and aggregate remodelling"
+      ],
+      "evidence_against": [
+        "Review article, not primary HD data",
+        "No small molecule that boosts disaggregase activity in HD models identified here",
+        "Only part of the abstract reviewed; claims unverified"
+      ],
+      "source": "PubMed PMID 42817626 (Chaperone-mediated remodelling of mutant huntingtin)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
