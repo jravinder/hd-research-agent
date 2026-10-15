@@ -11356,3 +11356,13 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR #192 is the only open auto/improve-* PR. A rebase of its 349 commits conflicted repeatedly in build_site.py, so I merged origin/main into the branch instead (no history rewrite). Kept main's UTC timestamp fix.
 - data.json (13:22 UTC) was under 6h old, so no fetch. Reviewed the corpus already screened by the 12:20 run; nothing new beyond tracker entries.
 - Tracker unchanged at h001-h198. index.html regenerated; link check passed.
+
+## 2026-10-15 00:20 UTC run
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new signal; branch already current with main.
+
+- PR #192 is the only open auto/improve-* PR; checked out, 0 commits behind origin/main.
+- data.json (2026-10-14 13:22 UTC) was over 6h old, but data_fetcher.py could not run in this cloud sandbox (`requests` not installed), so the existing corpus was reviewed instead.
+- All 20 papers screened. Drug and target signals (SOM3355/bevantolol, esketamine, berbamine, LbGP, miR-196a, Rab11, ARAA circuit, LOI genotype, extracellular vesicles) are already tracked; the remainder are reviews, epidemiology or case reports with no new candidate.
+- Tracker unchanged at h001-h198; no index.html change needed.
