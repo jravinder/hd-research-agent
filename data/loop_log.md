@@ -11374,3 +11374,10 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - Added **h199** (Hsp70/DNAJB1/Hsp110 chaperone disaggregase machinery, target-class idea from PMID 42817626 review). Score 22, status exploring. No existing entry targets the disaggregase system itself (h119 is HSF1 co-induction).
 - Review-level evidence only; no experiment run, no card added.
 - Regenerated `index.html`; `check_site_links.py --local .` passed.
+
+## 2026-10-15 (18:20 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR. It was 8+ commits behind main with an index.html conflict, so main was merged in and index.html regenerated (`requests` had to be pip-installed in the sandbox first).
+- data.json (2026-10-15 13:07 UTC) was under 6h old, so no refetch.
+- Screened 20 papers, all trial interventions and recent HDBuzz items against the tracker. Estrogen/progesterone neurosteroids (PMID 42811636), chaperone remodelling (42817626), degradation strategies and biomarker papers are already covered. No untracked trial intervention.
+- No new signal; tracker unchanged at h001-h199. `check_site_links.py --local .` passed.
