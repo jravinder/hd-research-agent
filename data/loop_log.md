@@ -11387,3 +11387,12 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR hygiene: PR #192 is the only open auto/improve-* PR; its branch already contains origin/main (merge-base is main's tip), so no rebase needed.
 - data.json (2026-10-15 13:07 UTC) was over 6h old; installed `requests` and re-ran `data_fetcher.py`. It returned the same 20 papers (no new PMIDs); the refetch only trims data.json, so it was not committed.
 - No new drug, target or trial signal; tracker unchanged at h001-h199. No index.html change needed.
+
+## 2026-10-16 12:26 UTC: no new signal, rebase blocked
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** No new improvement implemented this run.
+
+- PR hygiene: rolling PR #192 is the only auto/improve-* PR; 20 other open PRs exist (claude/*, codex/*), not touched.
+- Rebasing the rolling branch onto origin/main (0708c2a) stops at a conflict in src/build_site.py (branch is ~357 commits ahead of main, so replay hits h170/Experiment #107 first). Needs a human decision: merge main into the branch, or squash the rolling branch.
+- No cloud LLM runs or new-drug search performed this run; no changes to the tracker or index.html.
