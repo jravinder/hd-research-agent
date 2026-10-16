@@ -11381,3 +11381,9 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - data.json (2026-10-15 13:07 UTC) was under 6h old, so no refetch.
 - Screened 20 papers, all trial interventions and recent HDBuzz items against the tracker. Estrogen/progesterone neurosteroids (PMID 42811636), chaperone remodelling (42817626), degradation strategies and biomarker papers are already covered. No untracked trial intervention.
 - No new signal; tracker unchanged at h001-h199. `check_site_links.py --local .` passed.
+
+## 2026-10-16 (00:20 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR; its branch already contains origin/main (merge-base is main's tip), so no rebase needed.
+- data.json (2026-10-15 13:07 UTC) was over 6h old; installed `requests` and re-ran `data_fetcher.py`. It returned the same 20 papers (no new PMIDs); the refetch only trims data.json, so it was not committed.
+- No new drug, target or trial signal; tracker unchanged at h001-h199. No index.html change needed.
