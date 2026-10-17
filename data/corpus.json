@@ -2952,10 +2952,38 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42882466": {
+      "pmid": "42882466",
+      "title": "Human iPSC-Derived Brain Cells, Organoids, and Organoids-on-Chips: Advancing Neurological Disease Modeling to Improve Clinical Outcome.",
+      "abstract": "Neurological disorders are the leading cause of overall disease and disability worldwide, affecting more than 3.4 billion people globally and over 180 million Americans. Yet there are no curative treatments available for any of the cardinal neurological diseases, such as Alzheimer's disease (AD), Parkinson's disease (PD), amyotrophic lateral sclerosis-frontotemporal dementia (ALS-FTD) and Huntington's disease (HD). Many compounds that demonstrate excellent activity in preclinical models fail in ",
+      "journal": "Cells",
+      "date": "2026 Sep",
+      "authors": "Burdman G, Hanna M, Arias AY, Vashist A, Lakshmana MK",
+      "query": "huntington CRISPR",
+      "discovered": "2026-10-16T13:17:55.014319",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42638592": {
+      "pmid": "42638592",
+      "title": "From metabolic intermediary to neurotransmitter: purinergic signaling in neurophysiology and vulnerability of brain circuits.",
+      "abstract": "Purinergic signaling represents an ancient intercellular communication system. Operating at the interface between bioenergetic metabolism and damage detection, extracellular purines such as adenosine 5'-triphosphate (ATP) and adenosine (ADO) are recruited into the nervous system for neurotransmission and homeostatic control. Here, we discuss how purine-dependent mechanisms modulate excitation-inhibition balance, neuroplasticity, and neurodevelopment. In the hippocampus, ADO exerts inhibitory ton",
+      "journal": "Bioscience reports",
+      "date": "2026 Sep",
+      "authors": "Marques LB, de Carvalho A, Souza RLLDS, Viero FT, Britto LRG et al. (6 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-16T13:17:58.130146",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-10-15T13:07:26.179802",
-  "total_runs": 9,
+  "last_run": "2026-10-16T13:18:02.126066",
+  "total_runs": 10,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
