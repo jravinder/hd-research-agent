@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-10-16T13:18:23.590496",
+  "last_updated": "2026-10-17T12:06:11.927880",
   "papers": [
     {
       "pmid": "42852943",
@@ -156,6 +156,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42802556/"
     },
     {
+      "pmid": "42786474",
+      "title": "miR-196a reduces mutant Huntingtin aggregates by Rad23b-mediated degradation in Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by abnormal expansions of poly-glutamine repeats in the mutant Huntingtin (mHTT). The expanded proteins form pathological aggregates to disrupt neuronal functions during disease progression, suggesting the clearance of the aggregates is considered as a potential direction for development of therapy. Our previous studies have demonstrated one specific microRNA, miR-196a, downregulates mHTT aggregates and improves the pathological ph",
+      "journal": "Journal of biomedical science",
+      "pub_date": "2026 Sep",
+      "authors": "Tung CW, Chan SC, Chen YC",
+      "keywords": [
+        "Huntington's disease",
+        "Protein aggregation",
+        "Proteomic analysis",
+        "Rad23b",
+        "Ubiquitin-proteasome system",
+        "miR-196a"
+      ],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42786474/"
+    },
+    {
       "pmid": "42836480",
       "title": "Monitoring huntingtin aggregation in Huntington's disease: methods, challenges and future opportunities.",
       "abstract": "Huntington's disease is characterized by the progressive misfolding and aggregation of mutant huntingtin, a dynamic process generating a heterogeneous spectrum of soluble oligomers, fibrillar assemblies and inclusion bodies. Increasing evidence suggests that distinct aggregation intermediates differ in their toxicity and biological function, making accurate detection of these species essential for understanding disease mechanisms and for developing effective therapeutic interventions. In this re",
@@ -189,23 +207,6 @@
       ],
       "hd_relevance_score": 20,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42716230/"
-    },
-    {
-      "pmid": "42805015",
-      "title": "Expression of mutant Huntingtin induces proteasomal defects, mitochondrial abnormalities, and cell death in Drosophila muscles.",
-      "abstract": "Huntington's disease is an inherited neurodegenerative disorder characterized by the progressive loss of neurons, particularly in the basal ganglia, resulting from a mutation in the Huntingtin gene. Recently, skeletal muscle defects have emerged as a contributing factor in HD pathogenesis. However, the mechanistic role of mutant HTT on muscle abnormality remains elusive. In this study, we sought to elucidate the pathogenesis of Huntington's disease in skeletal muscles using Drosophila melanogast",
-      "journal": "Biochemical and biophysical research communications",
-      "pub_date": "2026 Nov",
-      "authors": "Sarath AM, Singh NT, Sahu BS",
-      "keywords": [
-        "Dorsal longitudinal muscles",
-        "Drosophila",
-        "Huntingtin",
-        "Huntington's disease",
-        "Neurodegenerative disorder"
-      ],
-      "hd_relevance_score": 20,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42805015/"
     },
     {
       "pmid": "42833925",
@@ -243,22 +244,21 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42442453/"
     },
     {
-      "pmid": "41832078",
-      "title": "Plant-based models of neurodegenerative CAG repeat expansion diseases.",
-      "abstract": "Expansion of cytosine-adenine-guanine (CAG) trinucleotide repeats causes Huntington's disease and other neurodegenerative disorders, yet no disease-modifying treatments exist. Plant-based CAG models expressing mutant huntingtin protein provide novel insights into expanded CAG-induced toxicity, complementing traditional systems for studying neurodegeneration and therapeutic discovery, and may offer unique opportunities for advancing plant biology research.",
-      "journal": "Trends in biotechnology",
-      "pub_date": "2026 Oct",
-      "authors": "Saravanan M, Kittur FS, Xie J",
+      "pmid": "42752279",
+      "title": "Esketamine for treatment of depression in Huntington's disease: A case report.",
+      "abstract": "Depression and suicidal ideation are common in Huntington's disease (HD). We report a 60-year-old male with HD who suffered from treatment-resistant depression with intermittent suicidal thoughts for 20 years, irritability and apathy. Despite multiple trials of antidepressants, no sustained improvement was achieved. Under nasal esketamine treatment his mood improved dramatically after three treatment days. Beck Depression Inventory (BDI) score dropped from 29 to 5. In a three-month follow-up inv",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Sep",
+      "authors": "Saft C, Jessen J, Kiefner D",
       "keywords": [
-        "CAG repeat",
-        "Huntington\u2019s disease",
-        "mutant huntingtin gene",
-        "neurodegenerative disorder",
-        "plant science",
-        "plant-based model"
+        "Huntington's disease",
+        "antidepressive treatment",
+        "depression",
+        "esketamine",
+        "psychiatric symptoms"
       ],
-      "hd_relevance_score": 18,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41832078/"
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42752279/"
     },
     {
       "pmid": "42832484",
@@ -800,13 +800,13 @@
       "score": 0.371
     },
     {
-      "symbol": "ADRA2A",
-      "name": "adrenoceptor alpha 2A",
+      "symbol": "ADRA2C",
+      "name": "adrenoceptor alpha 2C",
       "score": 0.37
     },
     {
-      "symbol": "ADRA2C",
-      "name": "adrenoceptor alpha 2C",
+      "symbol": "ADRA2A",
+      "name": "adrenoceptor alpha 2A",
       "score": 0.37
     },
     {
@@ -879,23 +879,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-10-16T13:18:23.590496",
-      "last_updated": "2026-10-16T13:18:23.590496"
+      "last_attempt": "2026-10-17T12:06:11.927880",
+      "last_updated": "2026-10-17T12:06:11.927880"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-10-16T13:18:23.590496",
-      "last_updated": "2026-10-16T13:18:23.590496"
+      "last_attempt": "2026-10-17T12:06:11.927880",
+      "last_updated": "2026-10-17T12:06:11.927880"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-10-16T13:18:23.590496",
-      "last_updated": "2026-10-16T13:18:23.590496"
+      "last_attempt": "2026-10-17T12:06:11.927880",
+      "last_updated": "2026-10-17T12:06:11.927880"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-10-16T13:18:23.590496",
-      "last_updated": "2026-10-16T13:18:23.590496"
+      "last_attempt": "2026-10-17T12:06:11.927880",
+      "last_updated": "2026-10-17T12:06:11.927880"
     }
   },
   "paper_scout_corpus": {
@@ -3880,10 +3880,24 @@
           "status": "not_analyzed",
           "reason": "discover-only scout; LLM analysis was not requested"
         }
+      },
+      "42885744": {
+        "pmid": "42885744",
+        "title": "iPSC neurodegenerative disease initiative isogenic CAG repeat iPSC line for Huntington's disease.",
+        "abstract": "Purpose of ResearchThe generation of iPSC lines expressing 21, 56 and 79 glutamine repeats within the HTT protein and homozygous KO of HTT in the KOLF2.1J background as an additional disease series within the iPSC Neurodegenerative Disease Initiative (iNDI) collection.Major FindingsAll iPSCs, even those expressing long repeats of 79Q or HTT KO, were capable of differentiating to striatal and cortical neurons, astrocytes and microglia using established protocols. General quality control stains an",
+        "journal": "Journal of Huntington's disease",
+        "date": "2026 Oct",
+        "authors": "Salazar L, Burns MS, Stocksdale JT, Wang KQ, Cao G et al. (14 authors)",
+        "query": "huntington CRISPR",
+        "discovered": "2026-10-17T12:05:40.465609",
+        "analysis": {
+          "status": "not_analyzed",
+          "reason": "discover-only scout; LLM analysis was not requested"
+        }
       }
     },
-    "last_run": "2026-10-16T13:18:02.126066",
-    "total_runs": 10,
+    "last_run": "2026-10-17T12:05:45.007551",
+    "total_runs": 11,
     "last_lookback_days": 60,
     "last_mode": "discover_only"
   }
