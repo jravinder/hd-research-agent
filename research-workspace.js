@@ -24,6 +24,7 @@
     if (!$('research-filters')) return;
     let records = [];
     let selected = new URLSearchParams(location.search).get('experiment');
+    const initialSelection = selected;
     const element = (tag, text, className) => {
       const node = document.createElement(tag);
       if (text != null) node.textContent = text;
@@ -76,7 +77,7 @@
         }
         detail.append(section);
       }
-      const limits = element('section', null, 'study-section');
+      const limits = element('section', null, 'study-section study-limitations');
       const list = element('ul');
       for (const limitation of record.limitations || []) list.append(element('li', limitation));
       limits.append(element('h3', 'Limitations'), list); detail.append(limits);
@@ -116,7 +117,7 @@
           event.preventDefault(); selected = record.id;
           const url = new URL(location.href); url.searchParams.set('experiment', selected);
           history.pushState(null, '', url); render();
-          if (matchMedia('(max-width: 680px)').matches) {
+          if (matchMedia('(max-width: 760px)').matches) {
             $('experiment-browser').open = false;
             $('study-detail').focus({preventScroll: true});
             $('study-detail').scrollIntoView({block: 'start'});
@@ -140,17 +141,21 @@
         $('workspace-summary').textContent = `${stats.experiments} experiments / ${stats.publications} published records`;
         $('corpus-summary').textContent = `${stats.papers} papers in the knowledge base: ${stats.full_text_papers} with full text, ${stats.abstract_only_papers} abstract-only. ${stats.passages.toLocaleString()} distinct passages. ${stats.corpus_papers} papers in the broader corpus.`;
         render(); $('workspace-content').hidden = false;
-        if (selected && new URLSearchParams(location.search).has('experiment') && matchMedia('(max-width: 680px)').matches) $('experiment-browser').open = false;
+        if (initialSelection && records.some(record => record.id === initialSelection) && matchMedia('(max-width: 760px)').matches) $('experiment-browser').open = false;
       } catch (error) {
         $('load-error').hidden = false;
       } finally { $('loading-state').hidden = true; }
     }
     $('research-filters').addEventListener('submit', event => event.preventDefault());
-    $('research-search').addEventListener('input', render);
-    $('research-state').addEventListener('change', render);
-    $('research-sort').addEventListener('change', render);
+    function filterChanged() {
+      render();
+      $('experiment-browser').open = true;
+    }
+    $('research-search').addEventListener('input', filterChanged);
+    $('research-state').addEventListener('change', filterChanged);
+    $('research-sort').addEventListener('change', filterChanged);
     $('clear-filters').addEventListener('click', () => {
-      $('research-search').value = ''; $('research-state').value = 'all'; render(); $('research-search').focus();
+      $('research-search').value = ''; $('research-state').value = 'all'; filterChanged(); $('research-search').focus();
     });
     $('retry-load').addEventListener('click', load);
     window.addEventListener('popstate', () => {
