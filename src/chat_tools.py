@@ -17,6 +17,7 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 from __future__ import annotations
 
 import json
+import calendar
 import os
 import re
 import unicodedata
@@ -46,6 +47,42 @@ def _load(name: str) -> Any:
         else:
             _CACHE[name] = {}
     return _CACHE[name]
+
+
+def _publication_interval(value: Any):
+    """Internal bounds for partial dates; never expose an invented publication day."""
+    text = str(value or "").strip()
+    match = re.fullmatch(r"(\d{4})(?:[- ](\d{1,2}|[A-Za-z]+))?(?:[- ](\d{1,2}))?", text)
+    try:
+        if match:
+            year = int(match[1])
+            month_text, day_text = match[2], match[3]
+            if month_text is None:
+                return (datetime(year, 1, 1, tzinfo=timezone.utc),
+                        datetime(year, 12, 31, 23, 59, 59, tzinfo=timezone.utc), "year")
+            months = {name.lower(): index for index in range(1, 13)
+                      for name in (calendar.month_abbr[index], calendar.month_name[index])}
+            month = int(month_text) if month_text.isdigit() else months[month_text.lower()]
+            if day_text is None:
+                return (datetime(year, month, 1, tzinfo=timezone.utc),
+                        datetime(year, month, calendar.monthrange(year, month)[1], 23, 59, 59, tzinfo=timezone.utc), "month")
+            day = int(day_text)
+            return (datetime(year, month, day, tzinfo=timezone.utc),
+                    datetime(year, month, day, 23, 59, 59, tzinfo=timezone.utc), "day")
+        # Only full ISO dates/timestamps; reject permissive compact-date parsing.
+        if not re.match(r"^\d{4}-\d{2}-\d{2}T", text):
+            return None
+        stamp = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        stamp = stamp.replace(tzinfo=timezone.utc) if stamp.tzinfo is None else stamp.astimezone(timezone.utc)
+        return stamp, stamp, "timestamp"
+    except (ValueError, KeyError, OverflowError):
+        return None
+
+
+def _publication_metadata(paper: dict) -> dict:
+    raw = paper.get("pub_date") or paper.get("date") or ""
+    interval = _publication_interval(raw)
+    return {"publication_date": raw, "date_precision": interval[2] if interval else "unknown"}
 
 
 # -------- Tool: search_papers --------------------------------------------- #
@@ -79,7 +116,9 @@ def _paper_provenance(chunk: dict, paper: dict, corpus_paper: dict) -> dict:
            else f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if re.fullmatch(r"[0-9]+", pmid) else "")
     return {"pmid": pmid,
             "title": (chunk.get("title") or paper.get("title") or corpus_paper.get("title") or "")[:160],
-            "section": section, "pmcid": pmcid, "source_kind": kind, "source_url": url}
+            "section": section, "pmcid": pmcid, "source_kind": kind, "source_url": url,
+            **_publication_metadata(next((p for p in (corpus_paper, paper, chunk)
+                                          if p.get("pub_date") or p.get("date")), {}))}
 
 
 def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
@@ -99,12 +138,13 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
                 "score": r.get("score"), "score_kind": "semantic_similarity",
+                "retrieval_source": "semantic_index", "index_updated_at": "unknown",
             } for r in data.get("result", [])]
     except Exception:
         return []
 
 
-def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
+def _keyword_search(query: str, top_k: int = 8, corpus_only: bool = False) -> list[dict]:
     """Search saved passages plus corpus abstracts; scores count keyword overlap."""
     corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
     kb = _load("knowledge_base.json")
@@ -112,9 +152,10 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
     scored: list[tuple[int, dict]] = []
     seen = set()
-    chunks = list(kb.get("chunks") or [])
+    chunks = [] if corpus_only else [dict(c, retrieval_source="knowledge_base.json")
+                                       for c in (kb.get("chunks") or []) if isinstance(c, dict)]
     chunks.extend({"pmid": pmid, "title": p.get("title"), "section": "abstract",
-                   "text": p.get("abstract"), "pmcid": p.get("pmcid")}
+                   "text": p.get("abstract"), "pmcid": p.get("pmcid"), "retrieval_source": "corpus.json"}
                   for pmid, p in corpus.items())
     for chunk in chunks:
         if not isinstance(chunk, dict):
@@ -131,15 +172,36 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
             scored.append((score, {
                 **provenance,
                 "text": _evidence_excerpt(text, terms), "score": score, "score_kind": "keyword_overlap",
+                "retrieval_source": chunk.get("retrieval_source", "knowledge_base.json"),
             }))
-    scored.sort(key=lambda x: x[0], reverse=True)
+    def rank(item):
+        interval = _publication_interval(item[1].get("publication_date")) if corpus_only else None
+        return item[0], interval[0] if interval else datetime.min.replace(tzinfo=timezone.utc)
+    scored.sort(key=rank, reverse=True)
     return [c for _, c in scored[:top_k]]
 
 
 def search_papers(query: str, top_k: int = 8) -> dict:
-    """Semantic-first, keyword-fallback search over the HD research corpus."""
-    results = _upstash_search(query, top_k=top_k) or _keyword_search(query, top_k=top_k)
-    return {"query": query, "results": results, "count": len(results)}
+    """Interleave semantic passages with matching shipped corpus abstracts."""
+    top_k = max(1, min(20, int(top_k)))
+    semantic = _upstash_search(query, top_k=top_k)
+    primary = semantic or _keyword_search(query, top_k=top_k)
+    local = _keyword_search(query, top_k=top_k, corpus_only=True)
+    results, seen = [], set()
+    for index in range(max(len(primary), len(local))):
+        for group in (primary, local):
+            if index >= len(group):
+                continue
+            row = group[index]
+            key = (_normalized_pmid(row.get("pmid")), str(row.get("section", "")).strip().lower(),
+                   " ".join(unicodedata.normalize("NFKC", row.get("text") or "").split()))
+            if key not in seen:
+                results.append(row)
+                seen.add(key)
+    results = results[:top_k]
+    return {"query": query, "corpus_last_run": _load("corpus.json").get("last_run", ""),
+            "note": "Semantic similarity and keyword overlap scores are not comparable. Results are interleaved, not a confidence ranking. Corpus refresh time is not publication time; semantic index freshness is unknown.",
+            "results": results, "count": len(results)}
 
 
 # -------- Tool: get_clinical_trials --------------------------------------- #
@@ -180,7 +242,7 @@ def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
 def check_drug_trials(drug: str) -> dict:
     """Is a specific drug actually being studied in Huntington's Disease?
 
-    Reads data/clinical_validation.json — a cross-reference of the project's
+    Reads current saved trials and data/clinical_validation.json, a historical cross-reference of the project's
     tracked drug hypotheses against ClinicalTrials.gov. Lets the chatbot answer
     'is metformin in an HD trial?' with a real verdict + NCT links instead of
     just pointing users at ClinicalTrials.gov.
@@ -192,18 +254,20 @@ def check_drug_trials(drug: str) -> dict:
     results = (validation.get("results") or {}) if isinstance(validation, dict) else {}
 
     VERDICT_TEXT = {
-        "in_hd_trials": "Yes — studied in one or more real Huntington's Disease trials.",
-        "drug_in_other_trials": "Not in an HD trial in our data, but it does appear in trials for other conditions (so human safety data exists).",
-        "no_trials_found": "No clinical trials found for this drug in our cross-reference.",
+        "in_hd_trials": "Historical cross-reference recorded one or more HD trials; see its evidence date.",
+        "drug_in_other_trials": "Historical cross-reference found other-condition trials, but no HD trial in its searched set. This does not establish safety.",
+        "no_trials_found": "No trials were found in the historical searched set at its evidence date; current absence is not established.",
     }
 
     matches = []
     for hid, r in results.items():
         label = (r.get("drug", "") or "").lower()
         terms = [t.lower() for t in (r.get("search_terms") or [])]
-        if q in label or any(q in t or t in q for t in terms):
+        if q in terms or (not terms and q == label):
             matches.append({
                 "hypothesis_id": hid,
+                "evidence_source": "clinical_validation.json",
+                "evidence_as_of": validation.get("validated_at", ""),
                 "drug": r.get("drug", ""),
                 "verdict": r.get("verdict", ""),
                 "verdict_plain": VERDICT_TEXT.get(r.get("verdict", ""), ""),
@@ -211,14 +275,38 @@ def check_drug_trials(drug: str) -> dict:
                 "hd_trials": r.get("trials", [])[:3],
             })
 
+    data = _load("data.json") or {}
+    source_status = (data.get("source_status") or {}).get("trials") or {}
+    # Never relabel retained trial rows with another source's newer global refresh.
+    as_of = source_status.get("last_updated", "")
+    pattern = re.compile(r"(?<!\w)" + re.escape(q) + r"(?!\w)", re.IGNORECASE)
+    current, seen = [], set()
+    for trial in data.get("trials") or []:
+        nct = trial.get("nct_id", "")
+        if not re.fullmatch(r"NCT[0-9]{8}", nct) or nct in seen:
+            continue
+        if not any(pattern.search(str(trial.get(field) or "")) for field in ("intervention", "title")):
+            continue
+        seen.add(nct)
+        current.append({**{key: trial.get(key, "") for key in
+                          ("nct_id", "title", "intervention", "status", "phase", "sponsor")},
+                        "url": "https://clinicaltrials.gov/study/" + nct})
+    current_matches = [{"drug": drug, "verdict": "in_hd_trials",
+                        "verdict_plain": "Matching HD trial records occur in the saved daily trial subset; see their status and evidence date.",
+                        "hd_trial_count": len(current), "hd_trials": current[:3],
+                        "evidence_source": "data.json trials", "evidence_as_of": as_of}] if current else []
     return {
         "query": drug,
         "validated_at": validation.get("validated_at", ""),
-        "source": validation.get("source", "ClinicalTrials.gov cross-reference"),
-        "matches": matches,
-        "note": ("Cross-reference covers the project's tracked drug hypotheses. "
-                 "If a drug isn't listed, it isn't in our tracked set — "
-                 "ClinicalTrials.gov is the authoritative source."),
+        "source": "Saved ClinicalTrials.gov daily subset and historical hypothesis cross-reference",
+        "trial_source_status": source_status.get("status", "unknown"),
+        "trial_snapshot_as_of": as_of,
+        "note": ("Daily results are a capped active-trial subset, not a comprehensive search. "
+                 "Historical matches retain their original evidence date and may differ. Daily subset precedence does not mean its snapshot is newer. "
+                 "No match does not establish that no trial exists. Trial presence is not approval, efficacy, or safety evidence. "
+                 "Drug names are matched directly; unverified synonyms are not inferred. ClinicalTrials.gov is the authoritative source."),
+        "matches": current_matches or matches,
+        "historical_matches": matches if current else [],
     }
 
 
@@ -479,39 +567,30 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 # -------- Tool: get_latest_papers ----------------------------------------- #
 
 def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
-    """Return the most recent papers in data/corpus.json. `days` is a soft hint;
-    if publication dates are missing, the call falls back to the most recent N
-    by corpus order."""
+    """Select publication intervals overlapping the window, retaining date precision."""
     corpus = _load("corpus.json")
-    papers = corpus.get("papers") or {}
-    items = list(papers.items())
-    cutoff = datetime.now(timezone.utc) - timedelta(days=max(1, int(days)))
-    dated = []
-    undated = []
-    for pmid, p in items:
-        d = p.get("pub_date") or p.get("date") or ""
-        ts = None
-        if d:
-            try:
-                ts = datetime.fromisoformat(d.replace("Z", "+00:00"))
-            except Exception:
-                ts = None
-        if ts and ts >= cutoff:
-            dated.append((ts, pmid, p))
-        elif not ts:
-            undated.append((pmid, p))
-    dated.sort(key=lambda x: x[0], reverse=True)
-    selected = dated[:limit]
-    if len(selected) < limit:
-        # backfill from undated (corpus is roughly chronological)
-        for pmid, p in undated[: (limit - len(selected))]:
-            selected.append((None, pmid, p))
-    out = [{
-        "pmid": pmid,
-        "title": p.get("title", "")[:200],
-        "abstract_snippet": (p.get("abstract", "") or "")[:300],
-    } for _, pmid, p in selected]
-    return {"days": days, "count": len(out), "papers": out}
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=max(1, int(days)))
+    dated, undated = [], 0
+    for pmid, paper in (corpus.get("papers") or {}).items():
+        interval = _publication_interval(paper.get("pub_date") or paper.get("date"))
+        if interval is None:
+            undated += 1
+            continue
+        start, end, precision = interval
+        if end >= cutoff and start <= now:
+            dated.append((start, _normalized_pmid(pmid), paper,
+                          "definite" if start >= cutoff and end <= now else "possible"))
+    dated.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    out = [{"pmid": pmid, "title": paper.get("title", "")[:200],
+            "abstract_snippet": (paper.get("abstract", "") or "")[:300],
+            **_publication_metadata(paper), "window_match": window_match,
+            "source_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid.isdigit() else ""}
+           for _, pmid, paper, window_match in dated[:max(1, min(20, int(limit)))]]
+    return {"days": days, "undated_count": undated,
+            "corpus_last_run": corpus.get("last_run", ""),
+            "note": "Ordered by earliest possible publication date, newest first. Partial dates may only overlap the requested window; no precise day is inferred. Undated or invalid dates are excluded, not treated as latest. Naive timestamps are interpreted as UTC.",
+            "count": len(out), "papers": out}
 
 
 # -------- Tool registry --------------------------------------------------- #
@@ -521,7 +600,7 @@ TOOLS: list[dict] = [
     {
         "name": "search_papers",
         "description": (
-            "Semantic search over the HD Research Hub's full-text knowledge base "
+            "Search saved full-text passages and current corpus abstracts "
             "(PubMed papers, including figure-derived findings). Returns matching "
             "chunks with PMID, title, section, and a short text excerpt. Use this "
             "for any research-content question."
@@ -561,8 +640,8 @@ TOOLS: list[dict] = [
             "Check whether a SPECIFIC drug is actually being studied in "
             "Huntington's Disease clinical trials. Use this when the user asks "
             "if a named drug (e.g. metformin, lithium, nicotinamide riboside) "
-            "is in an HD trial. Returns a real verdict and NCT trial links from "
-            "a ClinicalTrials.gov cross-reference of the project's drug hypotheses."
+            "is in an HD trial. Returns dated evidence and NCT links from the saved daily "
+            "active-trial subset and historical cross-reference. Not an approval lookup."
         ),
         "parameters": {
             "type": "object",
@@ -609,8 +688,8 @@ TOOLS: list[dict] = [
     {
         "name": "get_latest_papers",
         "description": (
-            "Return the most recently ingested HD research papers from the "
-            "corpus. Use for 'what's new' or recency-sensitive questions."
+            "Return papers whose publication dates overlap a recent window, preserving "
+            "partial-date uncertainty. Undated papers are excluded. Use for recency-sensitive questions."
         ),
         "parameters": {
             "type": "object",
