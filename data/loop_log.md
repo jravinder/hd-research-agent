@@ -11409,3 +11409,11 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR hygiene: PR #192 is the only open auto/improve-* PR. A rebase hit conflicts again (334+ commits), so I aborted and merged origin/main (only data.json and index.html conflicted: kept main's data.json, regenerated index.html). `requests` had to be pip-installed first.
 - data.json (2026-10-17 12:06 UTC) was fresh. The 20 papers match the previous run: no new PMIDs, no untracked drug, target or trial signal.
 - Tracker unchanged; no experiment card added. `check_site_links.py --local .` passed.
+
+## Run — 2026-10-17
+
+### PR hygiene
+Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selective`). It already contains origin/main (0 commits behind), so no rebase was needed. No second PR opened.
+
+### Signal scan
+`data_fetcher.py` could not run in this cloud session (`requests` not importable), so `data/data.json` stayed at 2026-10-17T12:06 UTC (about 6h old). Scanned its 20 most recent papers against tracker h001-h199. 14 of 20 were already tracked or are reviews and biomarker papers. The untracked ones were reviews (PMIDs 42852943, 42801363, 42836480, 42716230, 42833925, 42442453), biomarker or imaging papers (42782432, 42839139, 42366274 tau-PET), a trial-ethics paper (42802556), an epidemiology survey (42832484) and a VMAT2 motor-features paper (42856384). None names a new drug candidate. Nothing genuinely new, so no hypothesis, experiment or site change this run.
