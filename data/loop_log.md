@@ -11403,3 +11403,9 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - data.json was 17h old; re-ran `data_fetcher.py` (20 targets). `check_site_links.py --local .` passed.
 - Screened 20 papers against the tracker. The untracked PMIDs are reviews on degradation strategies, protein networks, biomarkers (fluid, imaging, EVs, miRNA), aggregation assays, nano-delivery, trial ethics and epidemiology, plus VMAT2 inhibitors (already covered by the tracked chorea drugs). No new drug, target, trial or query signal.
 - Tracker unchanged; no experiment card added.
+
+## 2026-10-17 (12:25 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR. A rebase hit conflicts again (334+ commits), so I aborted and merged origin/main (only data.json and index.html conflicted: kept main's data.json, regenerated index.html). `requests` had to be pip-installed first.
+- data.json (2026-10-17 12:06 UTC) was fresh. The 20 papers match the previous run: no new PMIDs, no untracked drug, target or trial signal.
+- Tracker unchanged; no experiment card added. `check_site_links.py --local .` passed.
