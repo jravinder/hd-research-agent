@@ -11396,3 +11396,10 @@ PMID 42801535 (Zhu, Xie, Li, Advanced Science 2026): ARAA, a synthetic aggregate
 - PR hygiene: rolling PR #192 is the only auto/improve-* PR; 20 other open PRs exist (claude/*, codex/*), not touched.
 - Rebasing the rolling branch onto origin/main (0708c2a) stops at a conflict in src/build_site.py (branch is ~357 commits ahead of main, so replay hits h170/Experiment #107 first). Needs a human decision: merge main into the branch, or squash the rolling branch.
 - No cloud LLM runs or new-drug search performed this run; no changes to the tracker or index.html.
+
+## 2026-10-17 (06:30 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR. A rebase would replay 334 commits with conflicts, so origin/main was merged in instead (only index.html conflicted) and index.html was regenerated. `requests` had to be pip-installed first.
+- data.json was 17h old; re-ran `data_fetcher.py` (20 targets). `check_site_links.py --local .` passed.
+- Screened 20 papers against the tracker. The untracked PMIDs are reviews on degradation strategies, protein networks, biomarkers (fluid, imaging, EVs, miRNA), aggregation assays, nano-delivery, trial ethics and epidemiology, plus VMAT2 inhibitors (already covered by the tracked chorea drugs). No new drug, target, trial or query signal.
+- Tracker unchanged; no experiment card added.
