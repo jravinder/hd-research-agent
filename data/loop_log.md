@@ -11436,3 +11436,8 @@ Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selecti
 - PR hygiene: PR #192 is the only open auto/improve-* PR. It already contains origin/main (0 behind), so no merge was needed (a literal `git rebase` conflicts in build_site.py on the first replayed commit).
 - Installed `requests` and re-ran `data_fetcher.py`: same 20 papers (last_updated unchanged) and a much smaller data.json (-3,000 lines, partial source failures), so the refresh was discarded.
 - The 12 untracked PMIDs are the same reviews, biomarker, ethics, epidemiology and VMAT2 papers seen in earlier runs. No new drug, target, trial or query signal. Tracker, index.html and experiment cards unchanged.
+
+## 2026-10-18 (18:20 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR. It was 2 commits behind origin/main (a literal rebase conflicts in build_site.py), so I merged origin/main; only index.html conflicted and was regenerated.
+- data.json (2026-10-18 12:28 UTC) is fresh. Its 20 papers are unchanged from earlier runs; the untracked PMIDs are reviews, biomarker, ethics and epidemiology papers, plus 42805015 (proteasomal/mitochondrial defects, mechanistic, no new drug). No new drug, target, trial or query signal. Tracker and experiment cards unchanged.
