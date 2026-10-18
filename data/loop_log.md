@@ -11417,3 +11417,10 @@ Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selecti
 
 ### Signal scan
 `data_fetcher.py` could not run in this cloud session (`requests` not importable), so `data/data.json` stayed at 2026-10-17T12:06 UTC (about 6h old). Scanned its 20 most recent papers against tracker h001-h199. 14 of 20 were already tracked or are reviews and biomarker papers. The untracked ones were reviews (PMIDs 42852943, 42801363, 42836480, 42716230, 42833925, 42442453), biomarker or imaging papers (42782432, 42839139, 42366274 tau-PET), a trial-ethics paper (42802556), an epidemiology survey (42832484) and a VMAT2 motor-features paper (42856384). None names a new drug candidate. Nothing genuinely new, so no hypothesis, experiment or site change this run.
+
+## 2026-10-18 (00:30 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR. It already contains origin/main (0 behind), so no rebase or merge was needed (a literal `git rebase` replays 363 commits and conflicts in build_site.py; aborted).
+- data.json was 12h old. After `python3 -m pip install requests`, `data_fetcher.py` ran but returned the same 20 papers (last_updated unchanged) and a much smaller data.json (-3,000 lines, likely partial source failures), so the refresh was discarded and the committed data.json kept.
+- Screened the 20 papers against tracker h001-h199: the 12 untracked PMIDs are the same reviews, biomarker, ethics, epidemiology and VMAT2 papers as the last two runs. No new drug, target, trial or query signal.
+- Tracker, index.html and experiment cards unchanged.
