@@ -11457,3 +11457,8 @@ Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selecti
 
 - PR hygiene: PR #192 is the only open auto/improve-* PR. It already contains origin/main (0 behind), so no merge was needed (a literal `git rebase` conflicts in build_site.py).
 - Re-ran `data_fetcher.py`: data.json shrank by ~3,000 lines (partial source failures), so the refresh was discarded. data.json (2026-10-18 12:28 UTC) is unchanged. No new drug, target, trial or query signal beyond earlier runs. Tracker, index.html and experiment cards unchanged.
+
+## 2026-10-19 (18:20 UTC) - run on PR #192
+
+- PR hygiene: PR #192 is the only open auto/improve-* PR. It already contains origin/main (0 behind), so no merge was needed (a literal `git rebase` replays 344 commits and conflicts in build_site.py on the first one).
+- data.json (2026-10-18 12:28 UTC) is unchanged; the last four refetches returned the same 20 papers and a degraded file, so no refetch was kept. No new drug, target, trial or query signal beyond earlier runs. Tracker, index.html and experiment cards unchanged.
