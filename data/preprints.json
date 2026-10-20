@@ -989,8 +989,30 @@
       "category": "epidemiology",
       "url": "https://www.medrxiv.org/content/10.64898/2026.10.06.26364911v1",
       "ingested_at": "2026-10-13T15:40:41.908861"
+    },
+    "10.64898/2026.10.12.758592": {
+      "doi": "10.64898/2026.10.12.758592",
+      "title": "A Humanized Mouse Model of DRPLA Recapitulates Epilepsy and Demonstrates Antisense Oligonucleotide-Mediated Disease Modification",
+      "authors": "WU, Q.; Erickson, I.; Davidson, S.; Shonka, S.; Smith, V.; Gidi, B.; Knox, K.; Yu, T. W.; Khurana, V.; Carroll, J.; Korecka, J. A.; Barker-Haliski, M.",
+      "abstract": "Dentatorubral-pallidoluysian atrophy (DRPLA) is an ultra-rare progressive myoclonus epilepsy caused by a glutamine-coding CAG repeat expansion in atrophin-1 (ATN1). Mutant ATN1 (mATN1) expression results in symptoms that inversely correlate to CAG-expansion size: young-onset cases have the most CAG repeats and developmental delay, high-frequency treatment-resistant seizures, and early mortality. We sought to characterize the seizure susceptibility of a fully humanized ATN1 mouse expressing human mATN1 with 112 CAG repeats to then assess therapeutic antisense oligonucleotide (ASO) intervention on seizure-related outcomes. Atn1Q112/+ or wild-type (WT) mice were treated with investigational ASO targeting human, CAG-expanded, ATN1 or saline (P2 and then again at 4 weeks-old) before acute seizure testing, ataxia profiling, and chronic in vivo video-EEG recording for spontaneous seizures up to 8 weeks-old. Saline-treated Atn1Q112/+ mice were more seizure prone with early death. However, ASO administration to Atn1Q112/+ mice normalized seizure threshold, decreased ataxia, and protected against early death. Atn1Q112/+ mice exhibited spontaneous behavioral seizures recorded over 2 weeks, wh",
+      "posted_date": "2026-10-18",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.12.758592v1",
+      "ingested_at": "2026-10-20T13:21:52.467728"
+    },
+    "10.64898/2026.10.16.759640": {
+      "doi": "10.64898/2026.10.16.759640",
+      "title": "Loss of the UFM-1 pathway enhances the ER Unfolded Protein Response under stress to improve proteostasis and organismal health in Caenorhabditis elegans",
+      "authors": "Moores, S.; Ortiz-Gonzalez, B.; Juo, P.",
+      "abstract": "The ubiquitin-like molecule (UBL) Ubiquitin-Fold Modifier 1 (UFM1) has emerged as an important regulator of protein quality control at the endoplasmic reticulum (ER). In humans, dysfunction of the UFM1 pathway is associated with neurodevelopmental diseases and cancer, however the physiological functions of the UFM-1 pathway are not well understood. Here, we used loss-of-function mutants in C. elegans to investigate the role of the UFM-1 pathway in protein homeostasis and organismal health. We found that UFM-1 pathway mutants exhibit enhanced activation of the ER Unfolded Protein Response (UPRER) in the presence of proteotoxic stress. Loss of the UFM-1 pathway resulted in increased numbers of polyglutamine (polyQ) aggregates in muscle and a change in aggregate composition, consistent with the regulation of protein homeostasis. Interestingly, loss of the ER-anchored components of the UFM-1 pathway also increased polyQ aggregate number, suggesting that the pathway acts at the ER to regulate cytoplasmic protein aggregates. These effects are mediated by the ribosomal subunit RPL-26, a major UFMylation target involved in ribosome-associated quality control. Tissue-specific rescue experim",
+      "posted_date": "2026-10-19",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.16.759640v1",
+      "ingested_at": "2026-10-20T13:22:02.750445"
     }
   },
-  "last_run": "2026-10-18T12:27:49.374664",
-  "total_preprints": 90
+  "last_run": "2026-10-20T13:24:01.171473",
+  "total_preprints": 92
 }
