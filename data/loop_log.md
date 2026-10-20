@@ -11482,3 +11482,8 @@ Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selecti
 
 - Refreshed PubMed pull: the 20 most recent papers are the same set as the prior run; the untracked ones (e.g. PMID 42805015, 42836480, 42782432) are reviews or methods papers, not new drug candidates.
 - Nothing added to the tracker; index.html not regenerated.
+
+## 2026-10-20 18:20 UTC: no new signal
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** Merged origin/main (2 data-refresh commits) into the branch; kept the branch index.html because `requests` is not importable here, so build_site.py and data_fetcher.py cannot run. data.json (2026-10-20 13:24 UTC) was already fresh. No new drug, experiment, query or site change.
