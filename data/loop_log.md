@@ -11494,3 +11494,19 @@ Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selecti
 
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
 **Status:** PR #192 is the only open auto/improve-* PR and already contains origin/main (0 behind); a full rebase would replay 348 commits, so it was skipped. data.json (2026-10-20 13:24 UTC) is ~11h old but the fetcher cannot run in this sandbox (`requests` not importable). No new drug, experiment, query or site change; tracker and index.html unchanged.
+
+---
+
+## 2026-10-21 06:30 UTC: new hypothesis h200 (Withaferin A)
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192, 0 behind origin/main)
+**Status:** Added h200, Withaferin A (Nrf2/ARE activator, proteostasis modulator), score 24, status exploring.
+
+### Source signal
+PMID 42891785 (Molecular Neurobiology, Oct 2026): review of Withaferin A in HD covering antioxidant, anti-inflammatory and proteostasis-modulating evidence. Not previously tracked (no Withaferin A or Withania somnifera entry).
+
+### Honest limits
+- Review article only; the PubMed efetch call was blocked by the cloud proxy, so just the opening of the abstract from data.json was read. Scored low and flagged unverified.
+- Other fresh papers checked: SOM3355 (PMID 42857615) is already tracked (experiment 119); the rest are reviews or biomarker papers with no new drug.
+- data_fetcher.py was run, but its output dropped the paper_scout_corpus key from data.json, so that file was reverted and not committed. Worth a look as a possible fetcher regression.
+- index.html regenerated; check_site_links.py passed.

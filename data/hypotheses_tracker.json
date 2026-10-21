@@ -5374,6 +5374,30 @@
       ],
       "source": "PubMed PMID 42817626 (Chaperone-mediated remodelling of mutant huntingtin)",
       "experiment_script": null
+    },
+    {
+      "id": "h200",
+      "drug": "Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE activator and proteostasis modulator)",
+      "target": "Nrf2/ARE antioxidant pathway; proteostasis and autophagy modulation",
+      "rationale": "A 2026 Molecular Neurobiology review (PMID 42891785, Kumari, Gupta and Devi) summarises preclinical evidence that Withaferin A has antioxidant, anti-inflammatory and proteostasis-modulating effects relevant to HD, with Nrf2/ARE listed as a keyword. New angle: no tracked entry covers Withaferin A or Withania somnifera. Related Nrf2 or oxidative-stress entries target other compounds, so this adds a natural-product Nrf2 route. Only the first part of the abstract was available to this run, and it is a review, so this is an idea to examine, not a treatment. Educational, not clinical.",
+      "scores": [
+        24
+      ],
+      "dates": [
+        "2026-10-21T06:30:00"
+      ],
+      "status": "exploring",
+      "evidence_for": [
+        "PMID 42891785 review: Withaferin A reported to show antioxidant, anti-inflammatory and proteostasis-modulating activity",
+        "Review lists Nrf2/ARE pathway and oxidative stress as the HD-relevant mechanisms"
+      ],
+      "evidence_against": [
+        "Review article, not primary HD data",
+        "Only part of the abstract was reviewed; specific HD model results unverified",
+        "Natural product with known toxicity concerns at higher doses and no HD clinical data identified here"
+      ],
+      "source": "PubMed PMID 42891785 (Neuroprotective Role of Withaferin A in Huntington's Disease)",
+      "experiment_script": null
     }
   ],
   "last_run": "loop_run_140",
@@ -5389,7 +5413,7 @@
     "total": 192
   },
   "total": 192,
-  "last_updated": "2026-10-13T18:30:00",
-  "total_count": 192,
-  "total_hypotheses": 192
+  "last_updated": "2026-10-21T06:30:00",
+  "total_count": 195,
+  "total_hypotheses": 195
 }
