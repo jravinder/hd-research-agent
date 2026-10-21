@@ -3092,10 +3092,52 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42684544": {
+      "pmid": "42684544",
+      "title": "Psychological interventions for individuals affected by Huntington's disease: effects on depression, anxiety, and emotional well-being.",
+      "abstract": "The literature provides limited evidence on the effectiveness of psychological interventions for individuals living with Huntington's Disease (HD). This study aims to examine the role of psychological support in improving the well-being of individuals and families affected by HD. The study methodology builds on previous work conducted by the European Huntington Association (EHA). The study includes individuals across three categories: individuals at risk of HD, premanifest HD, or with an HD-nega",
+      "journal": "Journal of community genetics",
+      "date": "2026 Sep",
+      "authors": "Ciuc\u0103 A, Trif \u0218, Samoil\u0103 S, Radu M, Iruela F et al. (11 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-10-21T13:33:56.108854",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42790169": {
+      "pmid": "42790169",
+      "title": "Phytocannabinoid cannabidiol (CBD) in neurodegenerative diseases: From polypharmacology to drug development.",
+      "abstract": "Cannabidiol (CBD) is a non-intoxicating phytocannabinoid that has attracted interest as a multi-target neurotherapeutic candidate for neurodegenerative diseases. CBD is a lipophilic terpenophenolic chemotype whose phenolic redox chemistry, membrane partitioning, cytochrome P450-mediated metabolism, and formulation-dependent exposure are central to its biological activity and translational limitations. In addition, CBD engages a broad target network relevant to neurodegeneration. Major components",
+      "journal": "European journal of medicinal chemistry",
+      "date": "2026 Sep",
+      "authors": "Zhang B, Nan J, Zhang Y, Zhang B, Ke C et al. (13 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-21T13:34:04.068118",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42898978": {
+      "pmid": "42898978",
+      "title": "The Role of Astrocytes in the Inflammatory Response in Neurodiseases.",
+      "abstract": "Astrocytes have emerged as central regulators of neuroinflammation, extending far beyond their traditional roles as structural and metabolic support cells. In neurological disorders, astrocytes undergo reactive remodeling that encompasses morphological, transcriptional, metabolic, and functional changes. Rather than fitting into a fixed A1/A2 dichotomy, reactive astrocytes exist along a disease-, region-, and stage-dependent continuum shaped by local pathology and intercellular crosstalk. This r",
+      "journal": "MedComm",
+      "date": "2026 Nov",
+      "authors": "Peng S, Wang L, Ouyang J, Liu R",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-10-21T13:34:04.068142",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-10-20T13:24:16.760242",
-  "total_runs": 13,
+  "last_run": "2026-10-21T13:34:08.375655",
+  "total_runs": 14,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
