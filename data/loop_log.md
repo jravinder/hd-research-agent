@@ -11510,3 +11510,10 @@ PMID 42891785 (Molecular Neurobiology, Oct 2026): review of Withaferin A in HD c
 - Other fresh papers checked: SOM3355 (PMID 42857615) is already tracked (experiment 119); the rest are reviews or biomarker papers with no new drug.
 - data_fetcher.py was run, but its output dropped the paper_scout_corpus key from data.json, so that file was reverted and not committed. Worth a look as a possible fetcher regression.
 - index.html regenerated; check_site_links.py passed.
+
+---
+
+## 2026-10-21 12:25 UTC: no new signal
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192, 0 behind origin/main)
+**Status:** No new drug, experiment, query or site change. The 21 papers in data.json (2026-10-20 13:24 UTC) were checked against the tracker: berbamine (PMID 42407179), Withaferin A (h200), SOM3355 and the Rab11, aquaporin-4 and estrogen/progesterone papers are all already covered; the rest are reviews or biomarker papers. data_fetcher.py cannot run here (`requests` not importable, pip install unavailable), so data.json is ~23h old. Tracker and index.html unchanged.
