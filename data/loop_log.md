@@ -11487,3 +11487,10 @@ Open auto/improve-* PR found: #192 (`auto/improve-20260716-wve003-allele-selecti
 
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
 **Status:** Merged origin/main (2 data-refresh commits) into the branch; kept the branch index.html because `requests` is not importable here, so build_site.py and data_fetcher.py cannot run. data.json (2026-10-20 13:24 UTC) was already fresh. No new drug, experiment, query or site change.
+
+---
+
+## 2026-10-21 00:20 UTC: no new signal
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
+**Status:** PR #192 is the only open auto/improve-* PR and already contains origin/main (0 behind); a full rebase would replay 348 commits, so it was skipped. data.json (2026-10-20 13:24 UTC) is ~11h old but the fetcher cannot run in this sandbox (`requests` not importable). No new drug, experiment, query or site change; tracker and index.html unchanged.
