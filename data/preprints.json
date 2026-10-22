@@ -1011,8 +1011,30 @@
       "category": "cell biology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.10.16.759640v1",
       "ingested_at": "2026-10-20T13:22:02.750445"
+    },
+    "10.64898/2026.10.16.26365393": {
+      "doi": "10.64898/2026.10.16.26365393",
+      "title": "A coding CAG repeat expansion in EP400 causes Spinocerebellar Ataxia",
+      "authors": "Weckesser, S. V.; Dragasevic-Miskovic, N.; Thomsen, M.; Moller, M.; Milovanovic, A.; Hinrichs, F.; Borsche, M.; Dalski, A.; de Almeida Marcelino, A. L.; Franzenburg, S.; Kostic, V.; Kresojevic, N.; Lim, S.-Y.; Loens, S.; Marjanovic, A.; Maver, A.; Mazalica, N.; Munchau, A.; Pauly, M. G.; Salamon, A.; Stankovic, I.; Tan, A. H.; Bruggemann, N.; Klein, C.; Busch, H.; Westenberger, A.; Lohmann, K.",
+      "abstract": "Several polyglutamine-encoding repeat expansions cause spinocerebellar ataxias (SCAs) and other movement disorders. SCAs are genetically heterogeneous with a substantial diagnostic gap. We used genome sequencing data from 266 individuals of European and Asian ancestry and screened genome-wide for repeat expansions using STRling, a dedicated repeat expansion caller. The cohort comprised patients with movement disorders, predominantly dystonia and ataxia, as well as unaffected participants. Further, we screened another 436 individuals with ataxia and 427 ethnically matched controls through fragment analysis of the most promising candidate locus in EP400. We applied targeted long-read sequencing to expansion carriers and one control individual to resolve the sequence structure of the repeat locus. Finally, we used microsatellite markers in chromosome 12q24.32-33 to test for a common founder. A genome-wide outlier analysis in STRling revealed a polyglutamine-encoding repeat expansion (GRCh38 chr12:132,062,525-132,062,590) in the E1A binding protein p400 (EP400) gene in two patients with ataxia. Through screening of additional ataxia patients, we identified in total 18 patients from 14 ",
+      "posted_date": "2026-10-21",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.16.26365393v1",
+      "ingested_at": "2026-10-22T13:44:19.831246"
+    },
+    "10.64898/2026.10.19.26365884": {
+      "doi": "10.64898/2026.10.19.26365884",
+      "title": "Quantifying statistical power gains from prognostic modeling in Huntington's Disease",
+      "authors": "Noguerol Puente, C.; Brizzi, F.; Soubret, A.; McColgan, P.; Long, J.; Boareto, M.",
+      "abstract": "Background and Objectives Huntington's disease is a rare neurodegenerative disease in which optimizing clinical trial design is essential. Although baseline characteristics are known to predict disease progression, the statistical efficiency gains achievable by formally integrating prognostic predictions into trial analyses have not been systematically quantified. We aimed to benchmark prognostic modeling approaches, quantify the trial efficiency gains from prognostic covariate adjustment, and deliver a ready-to-deploy framework for immediate implementation. Methods: We developed a two-step modeling pipeline using longitudinal Enroll-HD natural history data (NCT01574053) to train nine machine learning algorithms to predict disease progression across five UHDRS endpoints. For this, we used 16 predictive baseline covariates representing stage of disease (baseline score levels), disease specific (CAP, CAG length), demographics and co-medication use that could be quantified in one clinical visit. For Total Function Capacity (TFC), frequently used as a primary endpoint in clinical trials, we also devised a minimal prognostic model based on 6 covariates. Model performance was tested usin",
+      "posted_date": "2026-10-21",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.19.26365884v1",
+      "ingested_at": "2026-10-22T13:44:19.833967"
     }
   },
-  "last_run": "2026-10-21T13:33:54.009894",
-  "total_preprints": 92
+  "last_run": "2026-10-22T13:44:26.463015",
+  "total_preprints": 94
 }
