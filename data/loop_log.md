@@ -11523,3 +11523,10 @@ PMID 42891785 (Molecular Neurobiology, Oct 2026): review of Withaferin A in HD c
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192)
 **Status:** The branch was 352 commits behind a diverged origin/main, and a commit-by-commit rebase conflicted on the first commit (build_site.py), so origin/main was merged instead (one conflict, generated index.html, resolved by regenerating). Rebuilt index.html and the link check passed. No new drug, experiment, query or site change this run.
 **Note:** 20+ other open PRs (claude/vibrant-rubin-*, codex/*) predate this run; consider closing superseded ones.
+
+---
+
+## 2026-10-22 00:30 UTC: no new signal
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192, 0 behind origin/main)
+**Status:** data.json (2026-10-21 13:34 UTC) is ~11h old; the fetcher cannot run here (`requests` not importable). The 21 papers were checked against the tracker: the untracked ones are reviews, trial-planning, epidemiology or biomarker papers, SOM3355 and VMAT2 papers are covered by existing entries, and nothing is a new drug. No new drug, experiment, query or site change; tracker and index.html unchanged.
