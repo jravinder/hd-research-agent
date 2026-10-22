@@ -11537,3 +11537,10 @@ PMID 42891785 (Molecular Neurobiology, Oct 2026): review of Withaferin A in HD c
 
 **Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192, 0 behind origin/main)
 **Status:** data.json (2026-10-21 13:34 UTC) is ~17h old; the fetcher cannot run here (`requests` not importable) and origin/main has no newer data. Nothing new to check against the tracker since the 00:30 UTC run. No new drug, experiment, query or site change; tracker and index.html unchanged.
+
+---
+
+## 2026-10-22 18:25 UTC: no new signal
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192, 0 behind origin/main)
+**Status:** data.json (2026-10-21 13:34 UTC) is ~29h old; the fetcher cannot run here (`requests` not importable) and origin/main has no newer data (PR #345 daily refresh is still open). A commit-by-commit rebase of the 355 branch commits conflicts on the first commit, but origin/main is already merged into the branch, so nothing is behind. Nothing new to check against the tracker since the last run. No new drug, experiment, query or site change; tracker and index.html unchanged.
