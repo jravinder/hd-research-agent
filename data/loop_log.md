@@ -11558,3 +11558,10 @@ PMID 42891785 (Molecular Neurobiology, Oct 2026): review of Withaferin A in HD c
 **Status:** The fetcher still cannot run here (`requests` is not importable and pip install did not make it available), and origin/main has no newer data than the 2026-10-22 refresh in open PR #345. Nothing new to check against the tracker since the 00:25 UTC run. No new drug, experiment, query or site change; tracker and index.html unchanged.
 
 ---
+
+## 2026-10-23 18:25 UTC: no new signal
+
+**Branch:** auto/improve-20260716-wve003-allele-selective (rolling PR #192, 0 behind origin/main)
+**Status:** The fetcher still cannot run here, and origin/main has no newer data than the 2026-10-21 refresh (PR #345 with the 2026-10-22 data is still open). Nothing new to check against the tracker since the 12:25 UTC run. No new drug, experiment, query or site change; tracker and index.html unchanged.
+
+---
