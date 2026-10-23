@@ -2671,3 +2671,16 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-23 (run: scheduled 6h improvement)
+
+**Branch:** claude/vibrant-rubin-3gbygh (open auto/improve-* PR #192 is 3+ months stale; not rebased, no new PR opened)
+**Status:** New hypothesis h084 added (berbamine, Src/AKT1/NF-kB and mitophagy)
+
+### Source signal
+PMID 42407179 (Oct 2026): berbamine improved behavior in 3-NP and B6-hHTT130-N HD mice via Src/AKT1/NF-kB and Src-mediated mitophagy. Single preclinical report; mechanism is network-pharmacology-derived.
+
+### Notes
+- Refreshed data.json (20 papers, 30 trials). Verified berbamine not previously tracked.
+- Also seen, not added: SOM3355 phase 2b (PMID 42857615, symptomatic chorea, abstract results truncated in data.json).
+- PubMed efetch was blocked by the sandbox proxy; used the abstract excerpt already in data.json.

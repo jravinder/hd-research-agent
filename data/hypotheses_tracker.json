@@ -2143,6 +2143,33 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h084",
+      "drug": "Berbamine (bisbenzylisoquinoline alkaloid) \u2014 Src/AKT1/NF-kB inhibition and mitophagy restoration",
+      "target": "Src kinase / AKT1 / NF-kB signaling; Src-mediated mitophagy suppression",
+      "rationale": "A new mouse study (PMID 42407179, Oct 2026) reports that berbamine improved motor and cognitive impairment in two HD models (3-nitropropionic acid mice and B6-hHTT130-N transgenic mice). Network pharmacology and molecular follow-up point to inhibition of Src/AKT1/NF-kB signaling and relief of Src-mediated mitophagy suppression, linking neuroinflammation and mitochondrial quality control. Berbamine is an existing natural-product-derived compound studied in other fields, so repurposing questions (CNS exposure, dosing) are open. Distinct from tracked mitochondrial and anti-inflammatory entries because the proposed node is Src-dependent mitophagy control.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-10-23T06:23:22.345531"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42407179"
+      ],
+      "evidence_for": [
+        "PMID 42407179: improved behavior in two HD mouse models (chemical 3-NP and hHTT transgenic)",
+        "Mechanism proposed via Src/AKT1/NF-kB and mitophagy, both implicated in HD biology",
+        "Small molecule with prior use as a research compound outside HD"
+      ],
+      "evidence_against": [
+        "Single preclinical report; no independent replication yet",
+        "3-NP is a toxin model that only partly mirrors HD genetics",
+        "Network-pharmacology targets are predictions needing direct validation",
+        "CNS penetration, safety and dosing in humans are unknown"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
