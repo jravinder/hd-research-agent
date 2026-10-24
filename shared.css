@@ -17,6 +17,32 @@
   --on-surface-light: #475569;
   --outline: #94A3B8;
   --outline-light: #E2E8F0;
+  --research-ink: #242629;
+  --research-muted: #555b63;
+  --research-rule: #e1e4e8;
+  --research-link: #2457a7;
+  --research-subtle: #f6f7f8;
+  --research-selected: #fff7e6;
+  --research-accent: #9a5700;
+  --research-surface: #ffffff;
+  --research-content-width: 1120px;
+  --research-gutter: 28px;
+  --research-top: 28px;
+  --research-heading-size: 30px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --research-gutter: 16px;
+    --research-top: 16px;
+    --research-heading-size: 26px;
+  }
+}
+
+@media (min-width: 1280px) {
+  nav[data-universal-nav] > div > div:first-child { gap: 20px; }
+  nav[data-universal-nav] #mobile-nav { gap: 12px; font-size: 13px; }
+  nav[data-universal-nav] > div > div:last-child { gap: 8px; }
 }
 
 body {
@@ -85,8 +111,8 @@ iframe.skiptranslate { display: none !important; }
   section { padding-left: 1rem !important; padding-right: 1rem !important; }
   .rounded-2xl { border-radius: 1rem; }
   .rounded-3xl { border-radius: 1rem; }
-  /* Homepage sections own their gutters; article pages use main padding. */
-  main:not(.homepage-main) { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  /* Reading workspaces own their gutters; legacy pages use main padding. */
+  main:not(.homepage-main):not(.workspace-main):not(.experiment-report) { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
 }
 
 /* Touch targets */

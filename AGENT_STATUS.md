@@ -6,10 +6,11 @@ Last updated: 2026-10-24
 - Goal: whole-site Show HN readiness, not complete.
 - Branch `codex/show-hn-integration-362`; draft PR #363; integration issue #362; umbrella #333.
 - Work only in managed worktree `show-hn-integration`. Primary checkout has unrelated user files.
-- Latest pass: #372, shared reading-level keyboard and responsive focus. See branch HEAD for its commit.
+- Latest pass: #373, consistent homepage/research header, reading tokens and Papers return links. See branch HEAD for its commit; evidence in `docs/evidence/consistency-373/`.
 - Preview: http://127.0.0.1:8817/ . Production/main untouched; no HN submission.
 
 ## Verified Locally
+- #373: 446 Python tests; shared frame and chat-to-Papers reader at 320/390/1440; homepage, catalog, Studio, navigation, reading-level, chat, 25 experiments and links passed. Broad audit hit Targets' 8s load limit twice; standalone load measured 9.291s. No full audit pass claimed for #373.
 - Final #372 pass: 446 Python tests; 43 packaged pages at 390/1440; reading-level keyboard, ten mobile-nav regressions, homepage/chat workflows and links. Evidence: `docs/evidence/reading-level-372/`.
 - Reader: all 69 saved passages for PMID 41770933 match corpus at 320/390/1440; error/retry/empty/escaping/focus.
 - Targets: five real structures render, drag and recover from injected failures; five profiles cite selected primary studies.

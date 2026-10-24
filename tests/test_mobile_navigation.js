@@ -117,7 +117,7 @@ async function main() {
             assert.equal(await page.locator('#google_translate_element').count(), 1);
             assert.equal(await page.locator('#hd-persona-slot').count(), 1);
           } else {
-            assert.equal(await menu.getByText('Start Here', {exact: true}).getAttribute('href'), route === 'index.html' ? '#pillars' : 'index.html#pillars');
+            assert.equal(await menu.getByText('Papers', {exact: true}).getAttribute('href'), 'index.html#papers');
           }
           console.log(`PASS ${route}: ${check}`);
         } catch (error) {

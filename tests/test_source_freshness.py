@@ -79,7 +79,7 @@ class SourceFreshnessTests(unittest.TestCase):
         self.assertRegex(page, r'<button[^>]*aria-controls="mobile-nav"[^>]*aria-expanded="false"[^>]*aria-label="Open menu"')
         self.assertIn('id="mobile-nav"', page)
         self.assertNotRegex(page, r'<button[^>]*onclick=[^>]*aria-controls="mobile-nav"')
-        self.assertRegex(page, r'<a href="#pillars"[^>]*>Start Here</a>')
+        self.assertRegex(page, r'<a href="index.html#papers"[^>]*>Papers</a>')
 
     def test_analytics_uses_shared_idempotent_helper(self):
         page = self.render({})

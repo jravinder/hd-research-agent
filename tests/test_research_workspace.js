@@ -99,6 +99,7 @@ async function browserTests() {
     await page.goForward();
     assert.equal(await page.locator('#research-category').inputValue(), 'project_note');
     await page.locator('#research-search').fill('no matching note');
+    await page.waitForURL(url => url.searchParams.get('search') === 'no matching note' && !url.searchParams.has('experiment'));
     assert.equal(new URL(page.url()).searchParams.get('experiment'), null);
     assert.equal(new URL(page.url()).searchParams.get('category'), 'project_note');
     await page.reload();

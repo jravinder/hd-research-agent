@@ -1,14 +1,14 @@
-.research-workspace { background: #fff; color: var(--research-ink, #292524); letter-spacing: 0; }
-.workspace-main { max-width: 1240px; margin: 0 auto; padding: 40px 32px 40px; }
-.workspace-main *, .workspace-main *::before, .workspace-main *::after { box-sizing: border-box; letter-spacing: 0; }
+.research-workspace { background: var(--research-surface); color: var(--research-ink); letter-spacing: 0; }
+.workspace-main { max-width: var(--research-content-width); margin: 0 auto; padding: var(--research-top) var(--research-gutter) 40px; }
+.workspace-main, .workspace-main *, .workspace-main *::before, .workspace-main *::after { box-sizing: border-box; letter-spacing: 0; }
 .workspace-main [hidden] { display: none !important; }
-.workspace-main h1 { font-size: 30px !important; line-height: 1.25; font-weight: 700; margin: 0 0 6px; }
+.workspace-main h1 { font-size: var(--research-heading-size) !important; line-height: 1.25; font-weight: 700; margin: 0 0 6px; }
 .workspace-main h2, .workspace-main h3 { font-size: 20px !important; line-height: 1.4; font-weight: 600; margin: 0 0 10px; }
 .workspace-main p { margin: 0; }
 .workspace-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .workspace-heading p { font-size: 14px; color: var(--research-muted, #57534e); }
 .workspace-main a { color: var(--research-link, #92400e); text-underline-offset: 3px; }
-.workspace-main :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--research-link, #92400e); outline-offset: 3px; }
+.workspace-main :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--research-link); outline-offset: 3px; }
 .workspace-main a:hover { text-decoration: underline; }
 .workspace-link, .corpus-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 .workspace-main .material-symbols-outlined { font-size: 20px; width: 20px; height: 20px; line-height: 20px; overflow: hidden; flex-shrink: 0; }
@@ -67,8 +67,7 @@
   .search-field { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
-  .workspace-main h1 { font-size: 26px !important; }
-  .workspace-main { padding: 24px 16px; }
+  .workspace-main { padding-bottom: 24px; }
   .workspace-heading { display: block; }
   .workspace-heading > a { margin-top: 10px; }
   .workspace-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }

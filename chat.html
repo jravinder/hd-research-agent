@@ -257,7 +257,8 @@ function renderSources(sources) {
       const kind = kinds[source.source_kind] || 'Paper';
       content = `<p>${escapeHtml(kind)}${source.section ? ' / ' + escapeHtml(String(source.section).slice(0, 160)) : ''}</p>`;
       if (source.excerpt) content += `<p class="mt-1">${escapeHtml(String(source.excerpt).slice(0, 600))}</p>`;
-      content += `<div class="flex flex-wrap gap-3 mt-1">${link(pubmed, 'PubMed', true)}${pmc ? link(source.source_url, 'PMC full text', true) : ''}</div>`;
+      const library = 'index.html?search=' + String(Number(pmid)) + '&coverage=all#papers';
+      content += `<div class="flex flex-wrap gap-3 mt-1">${link(library, 'View in Papers')}${link(pubmed, 'PubMed', true)}${pmc ? link(source.source_url, 'PMC full text', true) : ''}</div>`;
     }
     const title = escapeHtml(String(source.title || (source.pmid ? 'PubMed ' + source.pmid : label)).slice(0, 160));
     return `<details class="min-w-0 text-xs py-1" style="overflow-wrap:anywhere"><summary class="cursor-pointer" title="${title}">${escapeHtml(label)}: ${title}</summary><div class="mt-1 text-on-surface-variant">${content}</div></details>`;

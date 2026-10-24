@@ -78,6 +78,7 @@ jobs:
           node tests/test_research_workspace.js --browser
           node tests/test_mobile_navigation.js --browser
           node tests/test_reading_level.cjs
+          node tests/test_research_consistency.cjs
           node tests/test_home_workspace.cjs
           node tests/test_paper_reader.cjs
           node tests/test_workflow_analytics.js
@@ -94,6 +95,7 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" NAV_STATIC_ROOT=public node tests/test_mobile_navigation.js --browser
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" NAV_STATIC_ROOT=public node tests/test_reading_level.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" HOME_STATIC_ROOT=public node tests/test_home_workspace.cjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" HOME_STATIC_ROOT=public node tests/test_research_consistency.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" HOME_STATIC_ROOT=public node tests/test_paper_reader.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" node tests/test_publication_categories.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" SHOE_STATIC_ROOT=public node tests/test_shoe_concept.mjs --browser

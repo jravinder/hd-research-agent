@@ -57,6 +57,8 @@ const tests = [
     assert.ok(output.includes('href="data/experiment_011_chorea_footwear_report.md"'));
     assert.ok(output.includes('href="experiment-11.html"'));
     assert.ok(output.includes('href="https://pmc.ncbi.nlm.nih.gov/articles/PMC456/"'));
+    assert.ok(output.includes('href="index.html?search=123&amp;coverage=all#papers"'));
+    assert.ok(output.includes('View in Papers'));
     assert.ok(output.includes('<details'));
     assert.ok(output.includes('Methods'));
     assert.ok(!output.includes('<img'));
