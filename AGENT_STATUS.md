@@ -3,6 +3,7 @@
 Last updated: 2026-10-24
 
 ## Current Work
+- PR #359: https://github.com/jravinder/hd-research-agent/pull/359; implementation `2e21633` pushed. Await review; no merge/deployment. Remote CI billing blocker remains.
 - Issue #358; branch `codex/notebook-repro-358`: repaired actual notebook JSON tool parsing, registry allowlist and turn-limit composition. Synthetic figure prompt and reproduction claims corrected.
 - 14 focused tests pass both normally and with `python3 -I`; all notebook code cells parse. Full Python suite: 214 passed. Independent review found no remaining blockers. Evidence: `docs/evidence/notebook-repro-358.md`.
 - No GPU/live inference or full notebook execution verified. No production merge/deployment. Licensing and private-LAN runner portability remain open readiness gates.
