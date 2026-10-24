@@ -923,8 +923,96 @@
       "category": "cell biology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.09.30.755777v1",
       "ingested_at": "2026-10-02T14:29:24.984370"
+    },
+    "10.64898/2026.09.29.755284": {
+      "doi": "10.64898/2026.09.29.755284",
+      "title": "Polyglutamine aggregation proceeds by stochastic nucleation in the C. elegans nervous system",
+      "authors": "van Schijndel, V.; Tiggelaar, J.; Franken, M. S. E.; Remkes, D.; Joshi, M.; Sandhu, D.; Baars, K.; de Graaf, J. D. F.; Sinnige, T.",
+      "abstract": "Fibrillar protein aggregation is the hallmark of a wide variety of neurodegenerative diseases. It is still poorly understood how soluble proteins transition to fibrillar aggregates, in particular within the complex environment of cells and tissues. Here, we employ the nematode Caenorhabditis elegans to elucidate the molecular mechanisms of polyglutamine aggregation in the nervous system of a multicellular animal. By using fluorescence microscopy in combination with mathematical modelling, we find that polyglutamine aggregation occurs by stochastic nucleation in individual neurons, at a rate that is of the same order of magnitude as previously determined for muscle cells. The J-protein DNAJB6 strongly suppresses polyglutamine aggregation in both tissues, consistent with a mechanism in which aggregation is limited by primary nucleation. We confirm that the same mechanism holds true for a construct including the disease-relevant flanking regions of Huntingtin exon 1. Altogether, our data reveal that polyglutamine aggregation occurs spontaneously and largely independent of the cellular context.",
+      "posted_date": "2026-10-05",
+      "server": "biorxiv",
+      "category": "biophysics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.09.29.755284v1",
+      "ingested_at": "2026-10-13T15:36:29.555532"
+    },
+    "10.64898/2026.10.05.755959": {
+      "doi": "10.64898/2026.10.05.755959",
+      "title": "Prime editing enables high-throughput identification and characterization of selective MutS\u03b2 inhibitors",
+      "authors": "Jing, Y.; Yan, J.; Yang, D.; Chen, Y.; Senoussi, I.; Woodward, J.; Williams, K.; Kim, H.; He, K.; Daub, H.; Dahiya, V.; Thomsen, M.; Ling, J.; Ravisankar, P.; Pritykin, Y.; Balmus, G.; Cejka, P.; Hussmann, J. A.; Liu, L.; Vogt, T. F.; Finley, M.; Adamson, B.",
+      "abstract": "DNA mismatch repair (MMR) maintains genome stability but paradoxically drives expansion of pathogenic repeats responsible for trinucleotide repeat disorders. Attenuating repeat instability through targeted inhibition of MMR is therefore a therapeutic strategy of interest; however, progress is constrained by a lack of robust methods for defining and isolating MMR subpathways. We exploited features of prime editing to profile the effects of core MMR genes on thousands of programmed DNA mispairs in cells and resolved distinct MMR processes, including a noncanonical, loop-directed mechanism. Guided by these results, we built a set of scalable reporters that detect loss of separable MMR processes and screened ~72,000 small molecules for activity against MutS{beta}-directed MMR. This effort identified a novel series of MutS{beta} inhibitors that reduced (CAG)n expansion in a cell model. Altogether, this study establishes several methods for systematically interrogating MMR, with demonstrated capacity to identify inhibitors of therapeutic value.",
+      "posted_date": "2026-10-06",
+      "server": "biorxiv",
+      "category": "bioengineering",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.05.755959v1",
+      "ingested_at": "2026-10-13T15:36:42.614638"
+    },
+    "10.1101/2025.11.12.688141": {
+      "doi": "10.1101/2025.11.12.688141",
+      "title": "A dual-metric framework for quantifying the biological fidelity of scRNA-seq pipelines",
+      "authors": "Su, Q.; Long, Y.; Duan, F.; Lian, Q.",
+      "abstract": "Single-cell RNA sequencing (scRNA-seq) enables high-resolution transcriptional profiling, but early-stage processing pipelines differ markedly in barcode recovery, UMI correction, and read assignment-variations that can propagate and bias downstream analyses. We present a reproducible, parameter-aware benchmarking framework to quantify the biological fidelity of four primary pipelines-STARsolo, Cell Ranger, Kallisto|Bustools, and Alevin-fry-across simulated ground-truth datasets and complex biological contexts, including a Huntington's disease (HD) mouse model. Our approach introduces two complementary metrics: the Cluster Annotation Score (CAS), assessing concordance between direct cell-level and cluster-level consensus labels, and the Marker Concordance Score (MCS), measuring cohesion of de novo marker genes per cell type. By systematically varying highly variable gene (n_HVG) and principal component (n_PC) settings, we map how upstream quantification interacts with downstream parameter choice. Simulations show STARsolo and Kallisto|Bustools deliver high technical accuracy, but only STARsolo consistently preserves stable cell identities and coherent marker expression across param",
+      "posted_date": "2026-10-08",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.11.12.688141v1",
+      "ingested_at": "2026-10-13T15:37:40.662554"
+    },
+    "10.64898/2026.10.02.756117": {
+      "doi": "10.64898/2026.10.02.756117",
+      "title": "Autophagosome-tethering compounds selectively lower mutant ataxin-3 in preclinical models of spinocerebellar ataxia type 3",
+      "authors": "Yuan, H.; Chen, Z.; Shen, X.; Gong, Y.; Tan, Y.; He, J.; Wan, N.; Wang, C.; Wan, L.; Peng, L.; He, L.; Peng, H.; Qiu, R.; Tang, B.; Lu, B.; Jiang, H.",
+      "abstract": "Spinocerebellar ataxia type 3 (SCA3) is most common subtype of autosomal dominant spinocerebellar ataxia worldwide and the most prevalent CAG expansion disorder in the east Asian population, but disease-modifying therapies remain unavailable. SCA3 is caused by the accumulation of polyglutamine- (polyQ-) expanded mutant ataxin-3 (mAtxn3), while the wild-type ataxin-3 (wtAtxn3) plays an important cellular role. Thus, allele-selective clearance of mAtxn3 without affecting wtAtxn3 is highly desired for SCA3 treatment. To achieve this goal, we tested previously reported compounds that have been shown to selectively degrade the Huntingtons disease causing mutant HTT protein by tethering the expanded polyQ to the autophagosome protein LC3. Here, we demonstrated that two of these compounds, AN2 and GW5074, selectively reduced both soluble and aggregated mAtxn3 with expanded polyQ (84Q), but not wtAtxn3, in both cellular and mouse models of SCA3. Mechanistically, both compounds lowered mAtxn3 by enhancing its autophagic degradation without obvious activation of global autophagy. At the molecular level, both compounds increased mAtxn3-LC3 interaction and colocalization to enhance the allele-",
+      "posted_date": "2026-10-08",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.02.756117v1",
+      "ingested_at": "2026-10-13T15:37:56.768542"
+    },
+    "10.64898/2026.10.01.755968": {
+      "doi": "10.64898/2026.10.01.755968",
+      "title": "Huntingtin and Celsr3 Orchestrate Spontaneous Long-Distance Spinal Cord Regeneration",
+      "authors": "Mathiaparanam, J.; Navarro, M. F.; Granato, M.",
+      "abstract": "Spontaneous spinal cord regeneration is an endogenous process operational in diverse vertebrate and select mammalian species. Yet despite resulting in functional regeneration, axonal regrowth dynamics as well as underlying molecular programs are largely unknown. Live-cell imaging following laser axotomy of individual zebrafish spinal cord M-cell axons reveals a time-sensitive multistep process. From a genetic screen we uncover previously unrecognized roles for two evolutionary conserved genes, celsr3 and huntingtin (htt) in spontaneous spinal cord regeneration. Specifically, we find that htt is critical to initiate a transcriptional injury response in regenerating M-cells, enabling their axon to traverse the injury site. Once axons cross the injury site celsr3 functions to increase growth rates, while both celsr3 and htt function to sustain long-range axonal growth. Moreover, we show that htt is dispensable for optic nerve and peripheral motor neuron regeneration, and that reducing soma-to-injury site distance in htt mutant M-cell axons partially restores regeneration, demonstrating a selective role in long-range CNS axon regeneration. Consistent with a transport-based mechanism, g",
+      "posted_date": "2026-10-08",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.01.755968v1",
+      "ingested_at": "2026-10-13T15:37:56.769616"
+    },
+    "10.64898/2026.10.06.26364911": {
+      "doi": "10.64898/2026.10.06.26364911",
+      "title": "The Gut Microbiome-Amino Acid Pathway to Emotional Lability: A Multi-Step Mendelian Randomization Study",
+      "authors": "Chen, Z.; Jiang, T.; yang, Y.; wang, r.; li, h.",
+      "abstract": "Emotional lability (EL) is a prevalent cross-diagnostic symptom with unclear etiology. Given the potential role of the gut-brain axis in linking gut microbiota to EL, we adopted a multi-step Mendelian randomization (MR) framework to investigate the causal effects of gut microbiota on EL and the mediating role of blood metabolites. Bidirectional two-sample MR was first implemented to determine the causal relationship and direction between gut microbiota and EL, followed by multivariable MR (MVMR) to assess the direct contributions of individual microbial taxa. We then applied a multistep MR approach to identify gut microbiota specifically associated with EL-related psychopathology. Finally, the mediation effects of blood metabolites were quantified via the coefficient of variation method, and pathway analysis was conducted to verify the biological plausibility of the enriched metabolic pathways. Bidirectional MR detected 16 gut microbiota species associated with EL risk. MVMR identified three causally associated bacteria: RUG013 sp001486445 exerted the strongest positive effect (odds ratio [OR] = 1.570, 95% confidence interval [CI]: 1.090-2.261, P = 0.015), followed by CAG-485 sp002",
+      "posted_date": "2026-10-08",
+      "server": "medrxiv",
+      "category": "epidemiology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.06.26364911v1",
+      "ingested_at": "2026-10-13T15:40:41.908861"
+    },
+    "10.64898/2026.10.12.758592": {
+      "doi": "10.64898/2026.10.12.758592",
+      "title": "A Humanized Mouse Model of DRPLA Recapitulates Epilepsy and Demonstrates Antisense Oligonucleotide-Mediated Disease Modification",
+      "authors": "WU, Q.; Erickson, I.; Davidson, S.; Shonka, S.; Smith, V.; Gidi, B.; Knox, K.; Yu, T. W.; Khurana, V.; Carroll, J.; Korecka, J. A.; Barker-Haliski, M.",
+      "abstract": "Dentatorubral-pallidoluysian atrophy (DRPLA) is an ultra-rare progressive myoclonus epilepsy caused by a glutamine-coding CAG repeat expansion in atrophin-1 (ATN1). Mutant ATN1 (mATN1) expression results in symptoms that inversely correlate to CAG-expansion size: young-onset cases have the most CAG repeats and developmental delay, high-frequency treatment-resistant seizures, and early mortality. We sought to characterize the seizure susceptibility of a fully humanized ATN1 mouse expressing human mATN1 with 112 CAG repeats to then assess therapeutic antisense oligonucleotide (ASO) intervention on seizure-related outcomes. Atn1Q112/+ or wild-type (WT) mice were treated with investigational ASO targeting human, CAG-expanded, ATN1 or saline (P2 and then again at 4 weeks-old) before acute seizure testing, ataxia profiling, and chronic in vivo video-EEG recording for spontaneous seizures up to 8 weeks-old. Saline-treated Atn1Q112/+ mice were more seizure prone with early death. However, ASO administration to Atn1Q112/+ mice normalized seizure threshold, decreased ataxia, and protected against early death. Atn1Q112/+ mice exhibited spontaneous behavioral seizures recorded over 2 weeks, wh",
+      "posted_date": "2026-10-18",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.12.758592v1",
+      "ingested_at": "2026-10-20T13:21:52.467728"
+    },
+    "10.64898/2026.10.16.759640": {
+      "doi": "10.64898/2026.10.16.759640",
+      "title": "Loss of the UFM-1 pathway enhances the ER Unfolded Protein Response under stress to improve proteostasis and organismal health in Caenorhabditis elegans",
+      "authors": "Moores, S.; Ortiz-Gonzalez, B.; Juo, P.",
+      "abstract": "The ubiquitin-like molecule (UBL) Ubiquitin-Fold Modifier 1 (UFM1) has emerged as an important regulator of protein quality control at the endoplasmic reticulum (ER). In humans, dysfunction of the UFM1 pathway is associated with neurodevelopmental diseases and cancer, however the physiological functions of the UFM-1 pathway are not well understood. Here, we used loss-of-function mutants in C. elegans to investigate the role of the UFM-1 pathway in protein homeostasis and organismal health. We found that UFM-1 pathway mutants exhibit enhanced activation of the ER Unfolded Protein Response (UPRER) in the presence of proteotoxic stress. Loss of the UFM-1 pathway resulted in increased numbers of polyglutamine (polyQ) aggregates in muscle and a change in aggregate composition, consistent with the regulation of protein homeostasis. Interestingly, loss of the ER-anchored components of the UFM-1 pathway also increased polyQ aggregate number, suggesting that the pathway acts at the ER to regulate cytoplasmic protein aggregates. These effects are mediated by the ribosomal subunit RPL-26, a major UFMylation target involved in ribosome-associated quality control. Tissue-specific rescue experim",
+      "posted_date": "2026-10-19",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.16.759640v1",
+      "ingested_at": "2026-10-20T13:22:02.750445"
     }
   },
-  "last_run": "2026-10-04T13:44:27.360032",
-  "total_preprints": 84
+  "last_run": "2026-10-21T13:33:54.009894",
+  "total_preprints": 92
 }

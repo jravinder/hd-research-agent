@@ -12,14 +12,14 @@
   <meta property="og:title" content="Chorea Footwear Concept Lab">
   <meta property="og:description" content="An inspectable design hypothesis, not a tested shoe. Geometry, assumptions, sources and open questions.">
   <meta property="og:url" content="https://hdresearch.xyz/experiment-11.html">
-  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster.png">
+  <meta property="og:image" content="https://hdresearch.xyz/media/experiment-11/lab/concept-poster-v3.png">
   <meta property="og:image:alt" content="Illustrative, unbuilt footwear concept. Not validated or for wear.">
   <meta name="twitter:card" content="summary_large_image">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link href="shared.css" rel="stylesheet">
-  <link href="media/experiment-11/lab/lab.css" rel="stylesheet">
+  <link href="media/experiment-11/lab/lab.css?v=concept-20261008" rel="stylesheet">
   <link rel="modulepreload" href="media/experiment-11/lab/model.mjs">
   <link rel="modulepreload" href="media/experiment-11/lab/scene.mjs">
   <link rel="modulepreload" href="media/experiment-11/lab/vendor/three/build/three.module.min.js">
@@ -30,24 +30,28 @@
   <header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
   <main id="main-content">
     <div class="lab-intro lab-width">
-      <div class="lab-meta"><a href="research.html?experiment=EXP-011">EXP-011</a><span>Design study</span><time datetime="2026-07-15">July 15, 2026</time></div>
-      <h1>Chorea footwear concept</h1>
-      <p class="lab-question">What might a wider base change, and what would it leave unanswered?</p>
-      <p class="concept-notice"><span class="status-dot" aria-hidden="true"></span><strong>Unbuilt. Not validated. Not for wear.</strong> An AI-assisted design hypothesis for expert critique.</p>
+      <div class="lab-meta"><a href="research.html?experiment=EXP-011">EXP-011</a><span>Concept</span></div>
+      <h1>Chorea footwear</h1>
     </div>
 
     <section class="concept-stage" aria-label="Footwear concept">
       <div id="shoe-viewer" data-viewer-state="loading" role="img" aria-label="Illustrative shoe concept with a flared base, low midsole, heel support and midfoot strap. Component descriptions follow.">
-        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster.png" alt="Illustrative 3D footwear concept with a flared base and straps. Unbuilt, unvalidated, not for wear."><figcaption id="viewer-status" role="status">Unbuilt concept illustration. Not validated or for wear.</figcaption></figure>
+        <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster-v3.png" alt="115 mm footwear concept with broad straps and pull loops."><figcaption id="viewer-status" role="status">Concept</figcaption></figure>
       </div>
-      <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">174</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
-      <div class="stage-caption lab-width"><span>CONCEPT / 011</span><span>Illustrative geometry, not a manufacturing specification</span></div>
+      <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">115</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
       <div class="viewer-toolbar lab-width" id="viewer-tools" hidden>
+        <div class="base-profile-row">
+          <div class="base-profiles" role="group" aria-label="Base profile">
+            <button type="button" data-base-flare="10" aria-pressed="true" title="Reset concept width">Concept</button>
+          </div>
+          <p class="profile-dimension"><output id="profile-width" aria-live="polite">115</output> mm wide</p>
+        </div>
         <div class="view-modes" role="group" aria-label="Camera view">
           <button type="button" data-view="perspective" aria-pressed="true">3D</button>
           <button type="button" data-view="side" aria-pressed="false">Side</button>
           <button type="button" data-view="top" aria-pressed="false">Top</button>
           <button type="button" data-view="exploded" aria-pressed="false">Exploded</button>
+          <button type="button" data-view="section" aria-pressed="false">Cutaway</button>
         </div>
         <div class="viewer-options">
           <label><input type="checkbox" id="compare-bases"> Compare bases</label>
@@ -56,11 +60,12 @@
           <button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in"><span class="material-symbols-outlined" aria-hidden="true">zoom_in</span></button>
           <button type="button" id="reset-view" class="icon-button" aria-label="Reset view" title="Reset view"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span></button>
         </div>
+        <div class="inspection-options"><label><input type="checkbox" id="open-fastening"> Open fastening</label><span id="section-caption" hidden>Heel and forefoot cells</span></div>
       </div>
     </section>
 
     <section class="component-section lab-width" aria-labelledby="component-heading">
-      <div class="section-heading"><h2 id="component-heading">A design with open questions</h2><span class="section-index">01 / COMPONENTS</span></div>
+      <div class="section-heading"><h2 id="component-heading">Components</h2></div>
       <div class="component-tabs" role="group" aria-label="Concept component" id="part-controls" hidden>
         <button type="button" data-part="base" aria-pressed="true"><span class="part-number">01</span> Flared base</button>
         <button type="button" data-part="upper" aria-pressed="false"><span class="part-number">02</span> Upper</button>
@@ -69,20 +74,22 @@
         <button type="button" data-part="outsole" aria-pressed="false"><span class="part-number">05</span> Outsole</button>
       </div>
       <div class="component-detail" aria-live="polite" aria-atomic="true">
-        <div><p class="evidence-tag" id="part-status">Geometry hypothesis</p><h3 id="part-title">Flared base</h3><p id="part-description">Extending the base changes the boundary in a simplified balance model. It does not establish better balance in a real shoe.</p></div>
-        <div><h4>What remains unknown</h4><p id="part-unknown">Usable support depends on contact, loading and movement. Clearance, edge catching and turning are not modeled.</p><a id="part-source" href="#model">Inspect the model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div>
+        <div><p class="evidence-tag" id="part-status">01</p><h3 id="part-title">Flared base</h3><p id="part-description">A low sole with a wider edge.</p></div>
+        <details class="component-notes"><summary>Design notes</summary><p id="part-unknown">Ground contact, turning and toe clearance need testing.</p><a id="part-source" href="#model">Model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></details>
       </div>
-      <noscript><p>Other untested design choices include the upper, heel support, midfoot strap and outsole. The original drawings below contain the component annotations.</p></noscript>
+      <noscript><p>Upper, heel support, straps and outsole are untested.</p></noscript>
     </section>
 
+    <details class="research-details" id="research-details">
+      <summary class="lab-width">Model and sources</summary>
     <section class="model-section" id="model" aria-labelledby="model-heading">
       <div class="lab-width">
-        <div class="section-heading"><h2 id="model-heading">The geometry, not a clinical prediction</h2><span class="section-index">02 / MODEL</span></div>
-        <p class="section-lead">A wider assumed support boundary increases the calculated margin. That is the result of this model, not evidence that this shoe prevents falls.</p>
+        <div class="section-heading"><h2 id="model-heading">Geometry model</h2><span class="section-index">02</span></div>
+        <p class="section-lead">These calculations do not predict falls or shoe safety.</p>
         <div class="model-layout">
           <form class="model-controls" id="model-controls" hidden>
-            <label for="flare-mm">Added width per side <output id="flare-value" for="flare-mm">39.5 mm</output></label>
-            <input id="flare-mm" type="range" min="0" max="60" step="0.5" value="39.5">
+            <label for="flare-mm">Added width per side <output id="flare-value" for="flare-mm">10.0 mm</output></label>
+            <input id="flare-mm" type="range" min="0" max="60" step="0.5" value="10">
             <div class="range-ends"><span>0 mm</span><span>60 mm</span></div>
             <label for="height-m">Assumed pendulum length <output id="height-value" for="height-m">1.00 m</output></label>
             <input id="height-m" type="range" min="0.7" max="1.3" step="0.01" value="1">
@@ -95,78 +102,44 @@
           <div class="model-results">
             <div class="model-readouts">
               <div><span class="line-key standard"></span><h3>Reference base</h3><p class="dimension">95 <span>mm wide</span></p><p>Model margin <output id="standard-margin">-16.4 mm</output></p></div>
-              <div><span class="line-key concept"></span><h3>Concept base</h3><p class="dimension"><output id="concept-width">174</output> <span>mm wide</span></p><p>Model margin <output id="concept-margin">+23.1 mm</output></p></div>
+              <div><span class="line-key concept"></span><h3>Concept base</h3><p class="dimension"><output id="concept-width">115</output> <span>mm wide</span></p><p>Model margin <output id="concept-margin">-6.4 mm</output></p></div>
             </div>
             <figure class="model-figure" id="plot-figure" hidden>
               <canvas id="model-plot" role="img" aria-label="Calculated margin versus lateral velocity. Both lines decline; the wider assumed base has a larger margin. Values at the selected velocity appear above."></canvas>
-              <figcaption>Zero is a model boundary, <strong>not a fall threshold</strong>. Negative values do not predict a fall; positive values do not establish safety.</figcaption>
+              <figcaption>Zero is a model boundary, <strong>not a fall threshold</strong>.</figcaption>
             </figure>
-            <p class="boundary-note">At centered position, zero-crossings: <strong id="standard-boundary">14.9 cm/s</strong> reference, <strong id="concept-boundary">27.2 cm/s</strong> concept.</p>
+            <p class="boundary-note" id="model-caveat">Negative values do not predict a fall; positive values do not establish safety.</p>
+            <p class="boundary-note">At centered position, zero-crossings: <strong id="standard-boundary">14.9 cm/s</strong> reference, <strong id="concept-boundary">18.0 cm/s</strong> concept.</p>
           </div>
         </div>
         <details class="method-details">
-          <summary>Equations, assumptions and the archived 83% figure</summary>
+          <summary>Equations and assumptions</summary>
           <div class="method-body">
             <p><code>omega = sqrt(g / h)</code><br><code>XCoM = x + v / omega</code><br><code>margin = base_width / 2 - XCoM</code></p>
-            <p>Here <code>g = 9.81 m/s²</code>, <code>x = 0</code>, and the base is a centered, rigid support interval. The effective pendulum length <code>h</code> is an assumed center-of-mass height. Velocity is converted from cm/s to m/s before calculation. Neither input is a personal fitting parameter.</p>
-            <p>This first-order illustration borrows the extrapolated center-of-mass framework from <a href="https://pubmed.ncbi.nlm.nih.gov/15519333/" target="_blank" rel="noopener noreferrer">Hof et al. (2005) <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>. It excludes stepping, ankle responses, changing contact, foot placement, material deformation and multidirectional movement. Full outsole width is only an assumed proxy for usable support.</p>
-            <p>The original numeric figure compares 95 mm with 174 mm, a width ratio of about 1.83. Its "83%" is not a measured effect or a demonstrated upper bound on benefit. The side drawing separately uses a 22 mm lengthwise extension; the sole cross-section uses 120/160 mm widths. The lab defaults to <strong>39.5 mm per side</strong> so 95 + 2 × 39.5 = 174 mm, matching the numeric model. These inconsistent archival dimensions are not a coherent shoe specification.</p>
+            <p><code>g = 9.81 m/s²</code>. <code>x = 0</code>. <code>h</code> is the assumed center-of-mass height. <code>v</code> is sideways velocity in m/s. XCoM combines position and velocity.</p>
+            <p>The model assumes a rigid base with full ground contact. It excludes steps, turns and material deformation. Dimensions are not fitting advice.</p>
           </div>
         </details>
         <details class="method-details">
-          <summary>The uncalibrated trade-off model</summary>
+          <summary>Trade-off assumptions</summary>
           <div class="method-body tradeoff-body">
-            <div><p>The archive assumes a linear geometry benefit and a quadratic penalty. Neither coefficient was fitted to gait data. This is a sensitivity sketch, not an estimate of trip risk or an optimal personal flare.</p><p><code>benefit = 0.10 × flare</code><br><code>cost = 0.0016 × weight × flare²</code></p></div>
-            <div id="tradeoff-controls" hidden><label for="penalty-weight">Assumed penalty weight <output id="penalty-value">1.0</output></label><input id="penalty-weight" type="range" min="0.5" max="3" step="0.1" value="1"><p>At the selected flare: <output id="tradeoff-net">1.45</output> arbitrary units.</p><p class="small-note">Changing the invented penalty changes the answer. No setting is a recommendation.</p></div>
+            <div><p>These coefficients are assumed, not measured. They cannot determine a safe width.</p><p><code>benefit = 0.10 × flare</code><br><code>cost = 0.0016 × weight × flare²</code></p></div>
+            <div id="tradeoff-controls" hidden><label for="penalty-weight">Assumed penalty weight <output id="penalty-value">1.0</output></label><input id="penalty-weight" type="range" min="0.5" max="3" step="0.1" value="1"><p>At the selected flare: <output id="tradeoff-net">0.84</output> arbitrary units.</p><p class="small-note">Changing the invented penalty changes the answer. No setting is a recommendation.</p></div>
           </div>
         </details>
       </div>
     </section>
 
     <section class="evidence-section lab-width" id="evidence" aria-labelledby="evidence-heading">
-      <div class="section-heading"><h2 id="evidence-heading">Evidence has a boundary, too</h2><span class="section-index">03 / SOURCES</span></div>
-      <div class="evidence-row"><span class="evidence-tag">Published framework</span><div><h3>Dynamic stability model</h3><p>The extrapolated center of mass combines position and velocity. We use a simplified one-dimensional illustration, not a validated HD footwear model.</p></div><a href="https://pubmed.ncbi.nlm.nih.gov/15519333/" target="_blank" rel="noopener noreferrer">Hof et al., 2005 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
-      <div class="evidence-row"><span class="evidence-tag">HD gait research</span><div><h3>Movement deserves its own design questions</h3><p>A study of seven people with HD and seven controls found a wider base and greater step/stride-length variability. Base-width variability was not statistically significant (p = 0.064), despite stronger wording in its Discussion. The study did not test footwear.</p></div><a href="https://www.e-jmd.org/journal/view.php?doi=10.14802/jmd.17041" target="_blank" rel="noopener noreferrer">Pyo et al., 2017 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
-      <div class="evidence-row"><span class="evidence-tag assumption">Design assumption</span><div><h3>Five components, no device-level evidence</h3><p>The heel support, strap, upper, sole and flare have not been tested together. The model does not evaluate their fit, comfort, friction or clinical effect.</p></div><a href="#artifacts">Rationale and corrections <span class="material-symbols-outlined" aria-hidden="true">description</span></a></div>
-      <div class="evidence-row"><span class="evidence-tag speculative">Not established</span><div><h3>No fitted optimum. No added-mass claim.</h3><p>The archive's "patient-specific optimum" follows from invented coefficients. Its optional mass pocket is speculative and is intentionally absent from the interactive 3D model.</p></div><a href="#artifacts">Archive caveats <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></div>
+      <div class="section-heading"><h2 id="evidence-heading">Sources</h2><span class="section-index">03</span></div>
+      <div class="evidence-row"><span class="evidence-tag">Model</span><div><h3>Dynamic stability</h3><p>Position and velocity define a model boundary. This is not a footwear test.</p></div><a href="https://pubmed.ncbi.nlm.nih.gov/15519333/" target="_blank" rel="noopener noreferrer">Hof et al., 2005 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+      <div class="evidence-row"><span class="evidence-tag">Movement</span><div><h3>HD gait study</h3><p>Seven participants with HD and seven controls. The study did not test footwear.</p></div><a href="https://www.e-jmd.org/journal/view.php?doi=10.14802/jmd.17041" target="_blank" rel="noopener noreferrer">Pyo et al., 2017 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
     </section>
 
-    <section class="validation-section" aria-labelledby="validation-heading">
-      <div class="lab-width">
-        <div class="section-heading"><h2 id="validation-heading">What would earn the next claim?</h2><span class="section-index">04 / OPEN WORK</span></div>
-        <p class="section-lead">Better questions are useful progress. All of the following remain open; no prototype, gait-lab validation or human-subject study has been completed.</p>
-        <ol class="validation-list">
-          <li><span class="step-number">01</span><div><h3>Expert and lived-experience critique</h3><p>Establish whether the design question is useful, and identify needs the model misses.</p></div><span class="open-state">Not done</span></li>
-          <li><span class="step-number">02</span><div><h3>Engineering and contact assumptions</h3><p>Resolve the inconsistent geometry. Assess materials, loading, usable support and clearance before considering a wearable prototype.</p></div><span class="open-state">Not done</span></li>
-          <li><span class="step-number">03</span><div><h3>Independent safety and study design</h3><p>Any human research would require qualified clinical leadership, appropriate oversight and a protocol evaluating trade-offs, not just a favorable model output.</p></div><span class="open-state">Not done</span></li>
-        </ol>
-        <div class="research-actions"><a href="chat.html?experiment=EXP-011">Discuss the saved research <span class="material-symbols-outlined" aria-hidden="true">chat</span></a><a href="https://github.com/jravinder/hd-research-agent/issues/281" target="_blank" rel="noopener noreferrer">Review this work <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
-      </div>
-    </section>
-
-    <section class="artifact-section lab-width" id="artifacts" aria-labelledby="artifacts-heading">
-      <div class="section-heading"><h2 id="artifacts-heading">The original record</h2><span class="section-index">05 / REPRODUCIBILITY</span></div>
-      <p class="archive-notice">Preserved as written, not endorsed as current conclusions. The archived report, plots and PDF contain stronger language about recovery, "optima" and possible collaborators than the evidence supports. No partnerships are established for this concept. Read them alongside the corrections above.</p>
-      <p class="archive-correction"><strong>Retracted source:</strong> the report cites PMID 24677581. That study was retracted and is not used as supporting evidence here. Its disease-severity claim, and the report's inference about equipment, should not be relied on. <a href="https://pubmed.ncbi.nlm.nih.gov/28078767/" target="_blank" rel="noopener noreferrer">Retraction notice <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></p>
-      <div class="artifact-links">
-        <a href="data/experiment_011_chorea_footwear_report.md"><span class="material-symbols-outlined" aria-hidden="true">description</span><span><strong>Original report</strong><small>experiment_011_chorea_footwear_report.md</small></span></a>
-        <a href="https://github.com/jravinder/hd-research-agent/blob/main/src/design/chorea_shoe_render.py" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" aria-hidden="true">code</span><span><strong>Reproduce the figures</strong><small>Python source <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></small></span></a>
-        <a href="media/experiment-11/collaboration-brief-chorea-footwear.pdf" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span><span><strong>Archived concept brief</strong><small>PDF, unvalidated proposal <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></small></span></a>
-      </div>
-      <details class="method-details"><summary>Original concept drawings</summary><div class="archive-gallery">
-        <figure><a href="media/experiment-11/fig1_side_profile.png"><img loading="lazy" src="media/experiment-11/fig1_side_profile.png" alt="Archived side drawing with assumed dimensions and speculative component labels."></a><figcaption>Side profile. Dimensions differ from the numeric model.</figcaption></figure>
-        <figure><a href="media/experiment-11/fig2_recovery_base.png"><img loading="lazy" src="media/experiment-11/fig2_recovery_base.png" alt="Archived top view comparing assumed base widths."></a><figcaption>Base comparison. Geometric area is not demonstrated recovery capacity.</figcaption></figure>
-        <figure><a href="media/experiment-11/fig3_sole_section.png"><img loading="lazy" src="media/experiment-11/fig3_sole_section.png" alt="Archived sole cross-section showing conceptual layers."></a><figcaption>Sole cross-section. No material or contact testing.</figcaption></figure>
-      </div></details>
-      <details class="method-details"><summary>Original model plots and capability map</summary><div class="archive-gallery">
-        <figure><a href="media/experiment-11/fig4_margin_of_stability.png"><img loading="lazy" src="media/experiment-11/fig4_margin_of_stability.png" alt="Archived margin plot. Its fall-threshold terminology is not supported by this model."></a><figcaption>The zero line is a model boundary, not a fall threshold.</figcaption></figure>
-        <figure><a href="media/experiment-11/fig5_flare_tradeoff.png"><img loading="lazy" src="media/experiment-11/fig5_flare_tradeoff.png" alt="Archived trade-off curves with arbitrary coefficients, not measured trip-risk data."></a><figcaption>Invented coefficients cannot establish a personal optimum.</figcaption></figure>
-        <figure><a href="media/experiment-11/fig6_collab_pipeline.png"><img loading="lazy" src="media/experiment-11/fig6_collab_pipeline.png" alt="Archived capability map naming organizations. These are not partners in this project."></a><figcaption>Illustrative organizations only, not partners. The report's TripleCell example should name New Balance and <a href="https://formlabs.com/blog/new-balance-formlabs-drive-footwear-performance-customization/" target="_blank" rel="noopener noreferrer">Formlabs <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>.</figcaption></figure>
-      </div></details>
-      <p class="lab-disclaimer">Educational research, not medical advice. We are data scientists, not clinicians. Do not change footwear or care based on this concept. For HD support, visit <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> and consult your care team.</p>
-    </section>
+    </details>
+    <footer class="lab-width concept-footer"><p>Unbuilt. Not validated. Not for wear.</p><a href="research.html?experiment=EXP-011">Research</a><a href="https://github.com/jravinder/hd-research-agent/tree/main/media/experiment-11/lab" target="_blank" rel="noopener noreferrer">Source <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></footer>
   </main>
   <script src="shared.js"></script>
-  <script type="module" src="media/experiment-11/lab/lab.mjs"></script>
+  <script type="module" src="media/experiment-11/lab/lab.mjs?v=concept-20261008"></script>
 </body>
 </html>
