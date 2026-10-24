@@ -1,0 +1,28 @@
+Selected terminal output, 2026-10-24. Commands and limitations are in README.md.
+
+python3 -m unittest discover -s tests -p 'test_*.py'
+Ran 327 tests in 68.004s
+OK
+Exit code: 0
+
+EXPERIMENT_STATIC_ROOT=public node tests/test_experiment_layout.cjs
+PASS 25 pages at 390px and 1440px: surfaces, headings, overflow and return navigation
+Exit code: 0
+
+SHOE_STATIC_ROOT=public node tests/test_shoe_concept.mjs --browser
+tests 44
+pass 44
+fail 0
+cancelled 0
+skipped 0
+todo 0
+Exit code: 0
+
+python3 scripts/build_research_workspace.py --check
+Research workspace is current.
+
+python3 scripts/check_site_links.py --local public --source-root . --skip-api
+Site link check passed.
+
+Exact CI Python loop: each tests/test_*.py executed separately; aggregate exit code 0.
+No actual model/GPU scientific rerun or production deployment is represented here.

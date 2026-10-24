@@ -4,7 +4,7 @@ Last updated: 2026-10-24
 
 ## Active Integration
 - Goal: whole-site Show HN readiness; not complete.
-- Issue #362; branch `codex/show-hn-integration-362`; managed worktree `show-hn-integration`.
+- Issue #362; draft PR #363; branch `codex/show-hn-integration-362`; managed worktree `show-hn-integration`. Integration code/evidence pushed as `936ac54`.
 - Locally combined PRs #347, #349, #351, #353 (includes #326), #355, #357, #359 and #361. Original PRs and main remain unchanged.
 - Selective reconciliation of earlier drafts #339/#340 complete: filter reopening, packaged/mobile checks, trial-date/drug-name safeguards, evidence provenance and corpus reservation without reverting newer design/rank fusion. Independent review found no actionable issues.
 - Combined checks pass: 327 discovered Python tests, exact CI Python script loop, 44 shoe checks, 25-page mobile/desktop layout, research workspace, homepage, chat rendering, mobile navigation, freshness and packaged links.
@@ -13,6 +13,6 @@ Last updated: 2026-10-24
 - GitHub Actions billing blocker remains. No production merge/deployment or HN submission performed.
 
 ## Next
-- Commit/push the integration branch and open a draft PR. Preview: http://127.0.0.1:8817/ . Clarify whether user's "Approved" means license, deployment or both before either action.
+- Draft PR #363 is open with local verification evidence; main untouched. Preview: http://127.0.0.1:8817/ . Clarify whether user's "Approved" means license, deployment or both before either action.
 - Then address remaining #333 gates: intent boundaries, ingestion-to-passage coverage, actual model/GPU reproduction, licensing and deployed exact-revision workflows.
 - Preserve archived scientific artifacts and unrelated primary-checkout files. Do not treat a test fixture or screenshot as live research validation.
