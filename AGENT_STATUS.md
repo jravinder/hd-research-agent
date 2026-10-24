@@ -62,6 +62,12 @@ Last updated: 2026-10-08
 - Known limits: older truncated vectors may not deduplicate against longer local passages; top results may still concentrate on one paper. No broad relevance or scientific-validity claim.
 - No merge/deployment. Other readiness fixes remain in PRs #347, #349, #351, #353 and #355.
 >>>>>>> origin/codex/hybrid-retrieval-356
+=======
+- PR #359: https://github.com/jravinder/hd-research-agent/pull/359; implementation `2e21633` pushed. Await review; no merge/deployment. Remote CI billing blocker remains.
+- Issue #358; branch `codex/notebook-repro-358`: repaired actual notebook JSON tool parsing, registry allowlist and turn-limit composition. Synthetic figure prompt and reproduction claims corrected.
+- 14 focused tests pass both normally and with `python3 -I`; all notebook code cells parse. Full Python suite: 214 passed. Independent review found no remaining blockers. Evidence: `docs/evidence/notebook-repro-358.md`.
+- No GPU/live inference or full notebook execution verified. No production merge/deployment. Licensing and private-LAN runner portability remain open readiness gates.
+>>>>>>> origin/codex/notebook-repro-358
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
