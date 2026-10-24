@@ -298,10 +298,10 @@ function addMessage(role, content, meta = {}) {
         <div class="bg-white text-on-surface px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10">
           ${renderTools(meta.toolsUsed)}
           <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 mb-2 flex items-center gap-2">
-            <span>Grounded response</span>
+            <span>Research response</span>
             ${meta.model ? `<span class="font-mono normal-case tracking-normal text-stone-400">${escapeHtml(meta.model)}</span>` : ''}
           </div>
-          <div class="leading-relaxed">${formatResponse(content)}</div>
+          <div class="leading-relaxed">${formatResponse(content, meta.sources)}</div>
           ${renderCitationWarning(meta.citationWarning)}
           ${renderSources(meta.sources)}
         </div>
@@ -374,11 +374,26 @@ function removeTyping() {
   if (el) el.remove();
 }
 
-function formatResponse(text) {
+function formatResponse(text, sources = []) {
+  const canonicalPmid = value => {
+    if (typeof value !== 'string' && typeof value !== 'number') return null;
+    const digits = String(value).trim();
+    if (!/^\d{1,9}$/.test(digits)) return null;
+    const id = digits.replace(/^0+/, '');
+    return /^[1-9]\d{0,8}$/.test(id) ? id : null;
+  };
+  const paperIds = new Set((Array.isArray(sources) ? sources : [])
+    .filter(source => source && source.source_kind !== 'experiment_finding' && source.source_kind !== 'experiment')
+    .map(source => canonicalPmid(source.pmid)).filter(Boolean));
   text = escapeHtml(text);
   text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  text = text.replace(/\[(PMID\s+)?(\d{1,9})\]/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$2/" data-hd-event="source_click" target="_blank" rel="noopener noreferrer" class="text-primary underline">[$1$2]</a>');
+  text = text.replace(/\[(?:PMID\s*:?\s*)?(\d{1,9})\]/gi, (citation, digits) => {
+    const id = canonicalPmid(digits);
+    return paperIds.has(id)
+      ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${id}/" data-hd-event="source_click" target="_blank" rel="noopener noreferrer" class="text-primary underline">${citation}</a>`
+      : citation;
+  });
   text = text.replace(/\n\n/g, '</p><p class="mt-3">');
   text = text.replace(/\n/g, '<br>');
   return '<p>' + text + '</p>';
