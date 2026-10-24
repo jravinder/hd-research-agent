@@ -4,12 +4,12 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Drug Hypotheses | HD Research Hub</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="AI-generated Huntington's Disease drug repurposing candidates, each scored and cross-referenced against real ClinicalTrials.gov data."/>
+<meta name="description" content="AI-generated Huntington's Disease research hypotheses with uncalibrated model scores and saved ClinicalTrials.gov search matches. Not clinical validation."/>
 <link rel="canonical" href="https://hd-research-agent.vercel.app/hypotheses.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="HD Research Hub"/>
-<meta property="og:title" content="Drug Hypotheses — grounded in real clinical trials"/>
-<meta property="og:description" content="AI-scored HD drug candidates, cross-referenced against ClinicalTrials.gov so you can tell clinical momentum from speculation."/>
+<meta property="og:title" content="Drug Hypotheses | HD Research Hub"/>
+<meta property="og:description" content="Exploratory model judgments and bounded registry search results. Scores are not probabilities; trial matches do not establish safety or efficacy."/>
 <meta property="og:url" content="https://hd-research-agent.vercel.app/hypotheses.html"/>
 <meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -22,6 +22,12 @@
 <style>
 .editorial-shadow { box-shadow: 0 20px 40px rgba(30,41,59,0.04); }
 .score-bar { transition: width 0.6s ease; }
+#clinical-reality-check { overflow-wrap: anywhere; }
+#clinical-reality-check .registry-heading { flex-wrap: wrap; }
+#crc-source { flex-basis: 100%; margin-left: 0; }
+.registry-row { padding: 0.75rem 0; border-bottom: 1px solid #e7e5e4; }
+.registry-row:last-child { border-bottom: 0; }
+.registry-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
 </style>
 </head>
 <body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
@@ -42,35 +48,38 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">AI-generated drug repurposing candidates for Huntington's Disease. Each hypothesis is scored 0–100 based on mechanistic plausibility and evidence strength. Updated as new experiments run.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">AI-generated research hypotheses for Huntington's Disease. The 0–100 scores are uncalibrated model judgments, not measured evidence strength, probabilities of success, or treatment recommendations. Descriptions and stage labels below summarize saved model interpretations, not independently verified clinical conclusions.</p>
     <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
   </section>
 
-  <!-- Clinical reality check, populated from data/clinical_validation.json -->
-  <section id="clinical-reality-check" class="mb-12 hidden">
+  <!-- Saved registry searches, not clinical validation. -->
+  <section id="clinical-reality-check" class="mb-12" aria-labelledby="registry-heading">
     <div class="bg-white rounded-2xl editorial-shadow overflow-hidden border border-green-100">
-      <div class="bg-green-50 px-6 py-4 border-b border-green-100 flex items-center gap-2">
+      <div class="registry-heading bg-green-50 px-6 py-4 border-b border-green-100 flex items-center gap-2">
         <span class="material-symbols-outlined text-green-700">fact_check</span>
-        <h2 class="font-bold text-green-900">Clinical reality check</h2>
+        <h2 id="registry-heading" class="font-bold text-green-900">Saved trial registry searches</h2>
         <span class="text-xs text-green-700 ml-auto" id="crc-source"></span>
       </div>
       <div class="p-6">
-        <p class="text-stone-600 text-sm mb-5">We cross-reference every AI hypothesis against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-center">
-          <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-xs text-stone-600 mt-1">in real HD trials</div></div>
-          <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-xs text-stone-600 mt-1">in trials for other diseases<br/>(repurposing-ready)</div></div>
-          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500" id="crc-none">–</div><div class="text-xs text-stone-600 mt-1">no trials yet<br/>(speculative)</div></div>
+        <p class="text-stone-600 text-sm mb-3">Saved name-based searches of <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>. Search matches may be unrelated to the proposed intervention and do not establish safety, efficacy, or readiness for repurposing. No matches in a bounded search does not mean no trials exist.</p>
+        <p id="crc-coverage" class="text-sm text-stone-600 mb-2"></p>
+        <p id="crc-status" class="text-sm text-stone-600 mb-5" role="status">Loading saved registry searches...</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-center">
+          <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-xs text-stone-600 mt-1">records with saved HD-filtered matches</div></div>
+          <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-xs text-stone-600 mt-1">records with saved broader-search matches</div></div>
+          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500" id="crc-none">–</div><div class="text-xs text-stone-600 mt-1">completed searches with no saved matches</div></div>
+          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500" id="crc-unknown">–</div><div class="text-xs text-stone-600 mt-1">records with unknown or incomplete search outcome</div></div>
         </div>
-        <div id="crc-hd-list" class="space-y-2"></div>
+        <details><summary id="crc-records-label" class="text-sm font-semibold cursor-pointer">Saved search records</summary><div id="crc-hd-list" class="space-y-2"></div></details>
       </div>
     </div>
   </section>
 
   <!-- Score legend -->
   <div class="flex flex-wrap gap-4 mb-10 text-sm">
-    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span><span class="text-stone-600">85–100 Strong signal</span></div>
-    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400"></span><span class="text-stone-600">70–84 Promising</span></div>
-    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">&lt;70 Early exploration</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span><span class="text-stone-600">Model score 85–100</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400"></span><span class="text-stone-600">Model score 70–84</span></div>
+    <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">Model score &lt;70</span></div>
   </div>
 
   <!-- Stage filter tabs -->
@@ -90,7 +99,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">85</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:85%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -100,11 +109,12 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Exploring</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: HTT1a transcript isoform / selective mHTT lowering</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Selectively targeting the HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species, avoiding the safety concerns that limited IONIS-HTTRx at high doses.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>Selectively targeting the HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species, avoiding the safety concerns that limited IONIS-HTTRx at high doses.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Superior rescue vs canonical HTT lowering</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ ASO CNS delivery clinically validated</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No clinical trials yet on HTT1a</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Superior rescue vs canonical HTT lowering</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Delivery rationale does not validate this hypothesis</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">HTT1a trial status not established here</span>
           </div>
         </div>
       </div>
@@ -115,7 +125,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">90</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:90%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -125,11 +135,12 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Preclinical</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: mHTT oligomers / lipid raft disruption</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Oligomer inhibitor that ameliorates pathological phenotypes in HD mouse and cellular models. Exp 7 (lipid-proteostasis cascade) suggests anle138b may also stabilize membrane microdomains, making it potentially active at Stage 1 of the cascade, not just aggregate clearance.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>Oligomer inhibitor that ameliorates pathological phenotypes in HD mouse and cellular models. Exp 7 (lipid-proteostasis cascade) suggests anle138b may also stabilize membrane microdomains, making it potentially active at Stage 1 of the cascade, not just aggregate clearance.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ HD mouse model data (June 2026 paper)</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Dual mechanism: oligomers + lipid rafts</span>
-            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Preclinical only, no HD Phase 1 yet</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">HD mouse model data (June 2026 paper)</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Dual mechanism: oligomers + lipid rafts</span>
+            <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">Saved preclinical interpretation; current HD trial status unverified</span>
           </div>
         </div>
       </div>
@@ -140,7 +151,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">88</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:88%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -150,11 +161,12 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: CYP46A1 / cholesterol catabolism / lipid raft stabilization</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Exp 7 identified CYP46A1 activation as the top early-stage intervention: restoring cholesterol catabolism stabilizes lipid raft microdomains disrupted by mHTT, potentially preventing the entire downstream proteostasis cascade. Efavirenz (HIV drug) is a known CYP46A1 activator with existing CNS penetrance data.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>Exp 7 identified CYP46A1 activation as the top early-stage intervention: restoring cholesterol catabolism stabilizes lipid raft microdomains disrupted by mHTT, potentially preventing the entire downstream proteostasis cascade. Efavirenz (HIV drug) is a known CYP46A1 activator with existing CNS penetrance data.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ #1 early intervention from Exp 7 (85% confidence)</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Efavirenz already CNS-penetrant</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Antiretroviral side effects at therapeutic doses</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Exp 7 model interpretation; not a calibrated probability</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Efavirenz already CNS-penetrant</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Antiretroviral side effects at therapeutic doses</span>
           </div>
         </div>
       </div>
@@ -165,7 +177,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-amber-700">82</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-amber-500 rounded-full score-bar" style="width:82%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -175,11 +187,12 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Preclinical</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: Msh3 / somatic CAG expansion / DNA mismatch repair</p>
-          <p class="text-stone-700 leading-relaxed text-sm">June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons, without it, the repeat stays stable. One-time intervention targeting the root cause of progressive neurodegeneration, not symptoms.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons, without it, the repeat stays stable. One-time intervention targeting the root cause of progressive neurodegeneration, not symptoms.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Mitigates HD pathology in mice (2026)</span>
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Prevents CAG expansion, root cause</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Neuronal CRISPR delivery at scale unsolved</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Mitigates HD pathology in mice (2026)</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Prevents CAG expansion, root cause</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Neuronal CRISPR delivery at scale unsolved</span>
           </div>
         </div>
       </div>
@@ -190,7 +203,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">80</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:80%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -200,9 +213,10 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: IL-6 / neuroinflammation</p>
-          <p class="text-stone-700 leading-relaxed text-sm">IL-6 receptor blockade may reduce neuroinflammation driven by mHTT aggregation. NLRP3 inflammasome activation (Exp 5 signal) produces IL-6 as a downstream effector. Tocilizumab is approved for RA/cytokine storm and has CNS penetrance data in other conditions.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>IL-6 receptor blockade may reduce neuroinflammation driven by mHTT aggregation. NLRP3 inflammasome activation (Exp 5 signal) produces IL-6 as a downstream effector. Tocilizumab is approved for RA/cytokine storm and has CNS penetrance data in other conditions.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Approved drug, safety profile known</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Approved drug, safety profile known</span>
             <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Addresses downstream inflammation, not cascade root</span>
           </div>
         </div>
@@ -214,7 +228,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">75</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:75%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -224,10 +238,11 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Concept</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: UCHL3 / deubiquitinase / proteostasis</p>
-          <p class="text-stone-700 leading-relaxed text-sm">UCHL3 loss-of-function precedes major neuronal decline in HD. Modulating UCHL3 may redirect ubiquitin flux toward mHTT clearance. Exp 7: best used as mid-stage rescue alongside early lipid interventions, doesn't address root cause alone.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>UCHL3 loss-of-function precedes major neuronal decline in HD. Modulating UCHL3 may redirect ubiquitin flux toward mHTT clearance. Exp 7: best used as mid-stage rescue alongside early lipid interventions, doesn't address root cause alone.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ UCHL3 knockdown attenuates HD markers in neurons</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Counterintuitive mechanism needs validation</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">UCHL3 knockdown attenuates HD markers in neurons</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Counterintuitive mechanism needs validation</span>
           </div>
         </div>
       </div>
@@ -238,7 +253,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:72%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -248,10 +263,11 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Exploring</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: Kinesin-1 / dynein / BDNF vesicle transport</p>
-          <p class="text-stone-700 leading-relaxed text-sm">June 2026: polyQ expansions misdirect BDNF vesicle transport toward distal neuronal tips, depleting BDNF from cell bodies under neuroinflammatory stress. Restoring motor/adaptor stoichiometry on BDNF endosomes could rescue striatal neuron survival.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>June 2026: polyQ expansions misdirect BDNF vesicle transport toward distal neuronal tips, depleting BDNF from cell bodies under neuroinflammatory stress. Restoring motor/adaptor stoichiometry on BDNF endosomes could rescue striatal neuron survival.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ BDNF deficit well-validated in HD</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ No HD-specific axonal transport drug in pipeline</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">BDNF deficit well-validated in HD</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Current HD pipeline coverage not established here</span>
           </div>
         </div>
       </div>
@@ -262,7 +278,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-yellow-600">72</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-yellow-400 rounded-full score-bar" style="width:72%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -272,9 +288,10 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: mTOR / AMPK / autophagy</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Promotes autophagy which may help clear mutant HTT aggregates. AMPK activation also intersects with mitochondrial biogenesis, relevant to the Stage 2 copper/energy failure identified in Exp 7. Well-tolerated, cheap, widely available.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>Promotes autophagy which may help clear mutant HTT aggregates. AMPK activation also intersects with mitochondrial biogenesis, relevant to the Stage 2 copper/energy failure identified in Exp 7. Well-tolerated, cheap, widely available.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Excellent safety profile</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Excellent safety profile</span>
             <span class="text-xs bg-yellow-50 text-yellow-700 px-2 py-1 rounded">~ Downstream, addresses aggregates, not root cause</span>
           </div>
         </div>
@@ -286,7 +303,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">65</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:65%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -296,10 +313,11 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Early concept</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: Extracellular matrix / extracellular mHTT propagation</p>
-          <p class="text-stone-700 leading-relaxed text-sm">New 2026 perspective: mHTT is biologically active in the ECM outside cells and may propagate prion-like between neurons. ECM-targeting agents (matrix metalloproteases, hyaluronidase) could prevent mHTT seeding, a mechanism parallel to lecanemab's approach in Alzheimer's.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>New 2026 perspective: mHTT is biologically active in the ECM outside cells and may propagate prion-like between neurons. ECM-targeting agents (matrix metalloproteases, hyaluronidase) could prevent mHTT seeding, a mechanism parallel to lecanemab's approach in Alzheimer's.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Supported by CSF/plasma mHTT detection</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Propagation hypothesis still early-stage</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Supported by CSF/plasma mHTT detection</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Propagation hypothesis still early-stage</span>
           </div>
         </div>
       </div>
@@ -310,7 +328,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">68</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:68%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -320,10 +338,11 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: mTOR / autophagy induction</p>
-          <p class="text-stone-700 leading-relaxed text-sm">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models. Autophagy induction helps clear aggregates. Same Stage 3 cascade position as Metformin, but less tolerable for chronic use.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models. Autophagy induction helps clear aggregates. Same Stage 3 cascade position as Metformin, but less tolerable for chronic use.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded">✓ Preclinical mHTT clearance data</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Immunosuppression risk at chronic doses</span>
+            <span class="text-xs bg-stone-50 text-stone-700 px-2 py-1 rounded">Preclinical mHTT clearance data</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Immunosuppression risk at chronic doses</span>
           </div>
         </div>
       </div>
@@ -334,7 +353,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">55</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:55%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -344,7 +363,7 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Repurposing</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: TDP-43 / GSK-3β</p>
-          <p class="text-stone-700 leading-relaxed text-sm">May reduce TDP-43 phosphorylation and aggregation via GSK-3β inhibition. TDP-43 pathology has been observed in some HD cases. Lithium has a long clinical history but narrow therapeutic window.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>May reduce TDP-43 phosphorylation and aggregation via GSK-3β inhibition. TDP-43 pathology has been observed in some HD cases. Lithium has a long clinical history but narrow therapeutic window.</p>
         </div>
       </div>
     </div>
@@ -354,7 +373,7 @@
       <div class="flex items-start gap-4 p-6">
         <div class="shrink-0 text-center">
           <div class="text-2xl font-extrabold text-stone-400">45</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
+          <div class="text-xs text-stone-400 font-semibold">Model<br/>/100</div>
           <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-stone-300 rounded-full score-bar" style="width:45%"></div></div>
         </div>
         <div class="flex-1 min-w-0">
@@ -364,10 +383,11 @@
             <span class="text-xs px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">Known tested</span>
           </div>
           <p class="text-stone-500 text-sm mb-3">Target: Glutamate excitotoxicity</p>
-          <p class="text-stone-700 leading-relaxed text-sm">Glutamate release inhibitor, may reduce excitotoxicity in HD. Score downgraded: 2026 systematic review confirms glutamatergic drugs show limited evidence for cognitive/functional outcomes in HD, primarily motor symptom management only.</p>
+          <p class="text-stone-700 leading-relaxed text-sm"><span class="font-semibold">Recorded model rationale: </span>Glutamate release inhibitor, may reduce excitotoxicity in HD. Score downgraded: 2026 systematic review confirms glutamatergic drugs show limited evidence for cognitive/functional outcomes in HD, primarily motor symptom management only.</p>
+          <p class="mt-3 text-xs text-stone-500">Unverified model notes</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Already tested in HD, limited efficacy</span>
-            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">✗ Symptom management only, no disease modification</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Already tested in HD, limited efficacy</span>
+            <span class="text-xs bg-red-50 text-red-700 px-2 py-1 rounded">Symptom management only, no disease modification</span>
           </div>
         </div>
       </div>
@@ -377,7 +397,7 @@
 
   <!-- Disclaimer -->
   <section class="border-t border-stone-200 pt-8 mt-12">
-    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature, not clinical trial evidence. Sources: Experiments 1–7, PubMed, ClinicalTrials.gov. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates.</p>
+    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores are uncalibrated model judgments, not evidence grades or efficacy estimates. Registry search matches are not clinical validation. Sources: Experiments 1–7, PubMed, ClinicalTrials.gov. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates.</p>
   </section>
 
 </main>
@@ -399,57 +419,93 @@ function filterStage(stage) {
   });
 }
 
-// Clinical reality check, load real trial validation and render the banner.
+// Registry matches and query outcomes are independent; legacy absence is unknown.
 (function () {
-  fetch('data/clinical_validation.json')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!data || !data.results) return;
-      var results = data.results;
-      var counts = { in_hd_trials: 0, drug_in_other_trials: 0, no_trials_found: 0 };
-      var hdList = [];
-      Object.keys(results).forEach(function (hid) {
-        var r = results[hid];
-        if (counts[r.verdict] !== undefined) counts[r.verdict]++;
-        if (r.verdict === 'in_hd_trials' && r.trials && r.trials.length) {
-          hdList.push(r);
-        }
+  function object(value) { return value && typeof value === 'object' && !Array.isArray(value); }
+  function text(value) { return typeof value === 'string' ? value : ''; }
+  function day(value) {
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(value) && Number.isFinite(Date.parse(value)) ? value.slice(0, 10) : 'unknown';
+  }
+  function node(tag, value, className) {
+    var element = document.createElement(tag);
+    element.textContent = value;
+    if (className) element.className = className;
+    return element;
+  }
+  function trials(value) {
+    return Array.isArray(value) ? value.filter(function (trial) {
+      return object(trial) && typeof trial.nct_id === 'string' && /^NCT[0-9]{8}$/.test(trial.nct_id);
+    }) : [];
+  }
+  function fetchSaved(path) {
+    return fetch(path).then(function (response) { return response.ok ? response.json() : null; }).catch(function () { return null; });
+  }
+  Promise.all([fetchSaved('data/clinical_validation.json'), fetchSaved('data/hypotheses_tracker.json')]).then(function (snapshots) {
+    var data = snapshots[0], tracker = snapshots[1];
+    if (!object(data) || !object(data.results)) {
+      document.getElementById('crc-status').textContent = 'Saved registry search data unavailable. Trial coverage is unknown.';
+      return;
+    }
+    var entries = Object.entries(data.results);
+    var tracked = object(tracker) && Array.isArray(tracker.hypotheses) ? new Set(tracker.hypotheses.filter(function (h) {
+      return object(h) && typeof h.id === 'string' && h.id.trim();
+    }).map(function (h) { return h.id; })) : null;
+    var covered = tracked ? entries.filter(function (entry) { return tracked.has(entry[0]); }).length : 0;
+    document.getElementById('crc-coverage').textContent = tracked
+      ? covered + ' of ' + tracked.size + ' tracked hypotheses have saved search records. ' + (tracked.size - covered) + ' without saved searches.' +
+        (entries.length > covered ? ' ' + (entries.length - covered) + ' additional saved records are not in the current tracker.' : '')
+      : entries.length + ' saved search records; current tracked coverage unknown.';
+    var labels = {ok: 'Search attempt completed', partial: 'Search attempt incomplete', error: 'Search attempt failed'};
+    document.getElementById('crc-status').textContent = (Object.hasOwn(labels, data.status) ? labels[data.status] : 'Legacy snapshot; query success unknown') +
+      '. Match and outcome counts can overlap. All results are saved snapshots, not live trial status.';
+    var hasOutcome = Object.hasOwn(labels, data.status);
+    document.getElementById('crc-source').textContent = hasOutcome
+      ? 'Attempt: ' + day(data.checked_at) + ' | Last complete search: ' + day(data.validated_at)
+      : 'Legacy snapshot date: ' + day(data.validated_at) + ' | Search success unknown';
+    document.getElementById('crc-records-label').textContent = 'Saved search records (' + entries.length + ')';
+    var counts = {hd: 0, other: 0, none: 0, unknown: 0};
+    var list = document.getElementById('crc-hd-list');
+    entries.forEach(function (entry) {
+      var id = entry[0], record = object(entry[1]) ? entry[1] : {};
+      var hd = trials(record.trials), other = trials(record.other_trials);
+      var retained = record.evidence_status === 'retained' || record.evidence_status === 'mixed' || record.cached === true || record.stale === true;
+      var queryFailed = Array.isArray(record.query_results) && record.query_results.some(function (q) { return !object(q) || q.status !== 'ok'; });
+      var validRows = Array.isArray(record.trials) && Array.isArray(record.other_trials) && hd.length === record.trials.length && other.length === record.other_trials.length;
+      var lowerBound = record.hd_trial_count_is_lower_bound === true || record.other_trial_count_is_lower_bound === true;
+      var complete = record.status === 'ok' && record.evidence_status === 'current' && validRows && !retained && !queryFailed && !record.error && !lowerBound && data.status !== 'error';
+      var truncated = record.trials_truncated === true || record.other_trials_truncated === true ||
+        (Array.isArray(record.query_results) && record.query_results.some(function (q) { return object(q) && q.truncated === true; }));
+      if (hd.length) counts.hd++;
+      if (other.length) counts.other++;
+      if (complete && !truncated && !hd.length && !other.length && record.verdict === 'no_trials_found') counts.none++;
+      if (!complete || (!hd.length && !other.length && (truncated || record.verdict !== 'no_trials_found'))) counts.unknown++;
+      var outcome = complete ? (hd.length || other.length ? 'Search completed; saved matches below.' : truncated ? 'Search incomplete; absence unconfirmed.' : record.verdict === 'no_trials_found' ? 'No matches in the saved bounded search.' : 'Search outcome unknown.')
+        : record.status === 'partial' ? 'Partial search; absence unconfirmed.' : record.status === 'error' ? 'Search failed; absence unconfirmed.' : 'Query success unknown; absence unconfirmed.';
+      if (retained) outcome += ' Cached matches retained; not refreshed by this attempt.';
+      if (record.evidence_status === 'mixed') outcome += ' Current and cached matches may be mixed.';
+      if (lowerBound) outcome += ' Match counts are lower bounds; search coverage is incomplete.';
+      if (truncated) outcome += ' Results truncated; displayed matches are not exhaustive.';
+      var row = node('div', '', 'registry-row text-sm');
+      row.dataset.hypothesis = id;
+      row.appendChild(node('h3', text(record.drug) || id, 'font-semibold text-stone-900'));
+      row.appendChild(node('p', outcome, 'text-stone-600'));
+      var rowDate = Object.hasOwn(record, 'last_successful_at')
+        ? 'Last successful search: ' + day(record.last_successful_at)
+        : 'Snapshot date: ' + day(data.validated_at) + ' (search success unknown)';
+      row.appendChild(node('p', 'Attempt: ' + day(record.checked_at) + ' | ' + rowDate, 'text-xs text-stone-500'));
+      var links = node('div', '', 'registry-links');
+      [[hd, 'HD-filtered', 5], [other, 'Broader search', 3]].forEach(function (group) {
+        group[0].slice(0, group[2]).forEach(function (trial) {
+          var link = node('a', group[1] + ': ' + trial.nct_id + ' | ' + (text(trial.phase) || 'Phase unknown') + ' | Saved status: ' + (text(trial.status) || 'unknown'), 'text-amber-700 underline text-xs');
+          link.href = 'https://clinicaltrials.gov/study/' + trial.nct_id;
+          link.target = '_blank'; link.rel = 'noopener noreferrer';
+          links.appendChild(link);
+        });
       });
-      document.getElementById('crc-hd').textContent = counts.in_hd_trials;
-      document.getElementById('crc-other').textContent = counts.drug_in_other_trials;
-      document.getElementById('crc-none').textContent = counts.no_trials_found;
-      if (data.validated_at) {
-        document.getElementById('crc-source').textContent =
-          'Checked ' + data.validated_at.slice(0, 10);
-      }
-      var listEl = document.getElementById('crc-hd-list');
-      if (hdList.length) {
-        var header = document.createElement('div');
-        header.className = 'text-xs font-bold text-stone-400 uppercase tracking-wider mb-1';
-        header.textContent = 'Already in Huntington’s trials';
-        listEl.appendChild(header);
-      }
-      hdList.forEach(function (r) {
-        var t = r.trials[0];
-        var row = document.createElement('div');
-        row.className = 'flex flex-wrap items-center gap-2 text-sm bg-green-50 rounded-lg px-3 py-2';
-        var name = document.createElement('span');
-        name.className = 'font-semibold text-stone-900';
-        name.textContent = (r.drug.split('/')[0].split('(')[0]).trim();
-        var phase = document.createElement('span');
-        phase.className = 'text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full';
-        phase.textContent = (t.phase || 'N/A') + ' · ' + (t.status || '');
-        var link = document.createElement('a');
-        link.href = 'https://clinicaltrials.gov/study/' + t.nct_id;
-        link.target = '_blank'; link.rel = 'noopener noreferrer';
-        link.className = 'text-amber-700 underline text-xs ml-auto';
-        link.textContent = t.nct_id;
-        row.appendChild(name); row.appendChild(phase); row.appendChild(link);
-        listEl.appendChild(row);
-      });
-      document.getElementById('clinical-reality-check').classList.remove('hidden');
-    })
-    .catch(function () { /* banner stays hidden if validation data is absent */ });
+      row.appendChild(links); list.appendChild(row);
+    });
+    Object.keys(counts).forEach(function (key) { document.getElementById('crc-' + key).textContent = counts[key]; });
+  });
 })();
 </script>
 <script src="shared.js"></script>

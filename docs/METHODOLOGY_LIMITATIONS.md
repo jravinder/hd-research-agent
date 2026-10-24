@@ -22,9 +22,9 @@ The scores do not include:
 - calibration against known-true outcomes,
 - inter-rater agreement.
 
-**Consequence:** the two-significant-figure precision is false precision. A "95"
-and an "88" are not meaningfully distinguishable. Treat scores as coarse buckets
-(strong / promising / early), which is why the site bins them that way.
+**Consequence:** a "95" and an "88" have no demonstrated relationship to a
+probability of success or a measured difference in evidence quality. Numeric
+scores and any display buckets describe the model's prioritization only.
 
 ## The five weaknesses that matter most
 
@@ -51,20 +51,22 @@ and an "88" are not meaningfully distinguishable. Treat scores as coarse buckets
    systematic search for disconfirming evidence. This is the opposite of how a
    hypothesis should be stress-tested.
 
-5. **Citation integrity is not claim integrity.** Our citation validator confirms
-   every cited PMID is a *real paper* (100% on current data). It does **not**
-   verify that the paper actually supports the claim attached to it. A real
-   citation can be attached to an unsupported statement.
+5. **Citation integrity is not claim integrity.** Identifier checks can confirm
+   that a PMID resolves. They do **not** verify that the paper supports the
+   attached claim. Historical validation results cover their saved inputs,
+   not every future citation or the current corpus. A real citation can be
+   attached to an unsupported statement.
 
 ## What clinical/funding grounding does and doesn't prove
 
-Cross-referencing candidates against ClinicalTrials.gov and NIH funding is a
-genuine reality check — but it proves humans *independently found the drug
-interesting*, not that our *mechanistic rationale* is correct. Metformin scores
-well and is in a real HD trial, yet our AI experiments never independently
-derived it (convergence = 0); it was a human-seeded hypothesis. The evidence
-brief is careful to separate "AI-converged" from "clinically-real" from
-"single-axis" for exactly this reason — don't collapse them.
+ClinicalTrials.gov and NIH search matches provide registry and funding context.
+Search terms can be broad, responses can be incomplete, and records can describe
+different conditions or interventions. A match does not establish efficacy,
+safety, mechanistic correctness or independent confirmation of our hypothesis.
+No match in a bounded search does not establish that no study exists. Source
+errors must remain distinct from successful empty searches. Human-seeded
+candidates and model-generated candidates also have different provenance;
+repeated mentions should not be presented as independent discoveries.
 
 ## The ceiling: what a funded HD-informatics team would do differently
 

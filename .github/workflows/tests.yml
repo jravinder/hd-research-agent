@@ -68,6 +68,9 @@ jobs:
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright"
           node tests/test_chat_rendering.js
           node tests/test_chat_rendering.js --browser
+          node tests/test_chat_waiting.js
+          node tests/test_chat_waiting.js --browser
+          node tests/test_hypotheses_claims.cjs
           node tests/test_research_workspace.js --browser
           node tests/test_mobile_navigation.js --browser
           node tests/test_home_workspace.cjs

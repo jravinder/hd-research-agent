@@ -2,6 +2,15 @@
 
 Historical submission narrative from May 2026. Competition positioning, deployment topology, model names, latency figures and operational observations below describe that submission period, not a verified current deployment. The notebook reproduction notes have been corrected against its code cells; **GPU execution is unverified**.
 
+**Verification corrections:** the original statements below that every pipeline
+run adds chunks, that the KB refreshed every 24 hours, and that every answer is
+grounded are not established guarantees. Discovery and passage indexing were
+separate; the bounded indexing integration is documented in
+[the ingestion receipt](evidence/ingestion-366/README.md). Citation checks do not
+establish claim-level correctness, and a scheduled workflow does not establish
+successful execution. See the [current README](../README.md) for supported
+workflows and reproduction limits.
+
 **Track:** Health & Sciences ($10,000). *"Bridge the gap between humans and data. Build tools that accelerate discovery or democratize knowledge."*
 
 **Disease:** Huntington's Disease — the only Huntington's entry in the competition.

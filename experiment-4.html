@@ -54,7 +54,7 @@
         <div class="bg-white p-5 md:col-span-2 border-t border-stone-100">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Infrastructure</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-            <div><span class="text-stone-400">Model:</span> <span class="text-stone-900 font-medium"><span title="Google's open AI model used for paper analysis" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">Gemma 4</span> (26B)</span></div>
+            <div><span class="text-stone-400">Model:</span> <span class="text-stone-900 font-medium">gemma4:latest (unpinned tag)</span></div>
             <div><span class="text-stone-400">Context:</span> <span class="text-stone-900 font-medium">64K</span></div>
             <div><span class="text-stone-400">Hardware:</span> <span class="text-stone-900 font-medium">Mac M2 MBP</span></div>
             <div><span class="text-stone-400">Cost:</span> <span class="text-stone-900 font-medium">$0 (local)</span></div>
@@ -66,7 +66,7 @@
             <div><span class="text-stone-400">Discovered:</span> <span class="text-stone-900 font-medium">123 papers</span></div>
             <div><span class="text-stone-400">Relevant:</span> <span class="text-stone-900 font-medium">92 papers</span></div>
             <div><span class="text-stone-400">Analyzed:</span> <span class="text-stone-900 font-medium">75 (55 full text, 20 abstract)</span></div>
-            <div><span class="text-stone-400">Characters:</span> <span class="text-stone-900 font-medium">4,976,515</span></div>
+            <div><span class="text-stone-400">Input characters:</span> <span class="text-stone-900 font-medium">4,976,515</span></div>
           </div>
         </div>
       </div>
@@ -124,8 +124,8 @@
         </div>
         <h3 class="text-xl font-bold mb-1">siRNA/shRNA targeting MSH3</h3>
         <p class="text-xs text-stone-400 mb-3"><span title="Tested in lab or animals, not yet in humans" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">Preclinical</span> (Animal Model)</p>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">90/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:90%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">90/100</span></div>
+
         <p class="text-stone-600 text-sm">Multiple studies show that reducing MSH3 expression robustly prevents somatic CAG repeat expansion. One study demonstrated 78.1% reduction in striatal expansion with di-siRNA delivery.</p>
       </div>
 
@@ -136,8 +136,8 @@
         </div>
         <h3 class="text-xl font-bold mb-1"><span title="A drug that changes how a gene's instructions are read" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">Splice Modulators</span> (PMS1)</h3>
         <p class="text-xs text-stone-400 mb-3">Preclinical (Cell Model)</p>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">85/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:85%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">85/100</span></div>
+
         <p class="text-stone-600 text-sm">Modulating splicing of PMS1 and HTT (the gene that causes Huntington's disease) alleviates polyQ (toxic protein with excess glutamine repeats) toxicity. ASOs and small molecules both demonstrated in cell models.</p>
       </div>
 
@@ -148,8 +148,8 @@
         </div>
         <h3 class="text-xl font-bold mb-1">A4(P10A) shRNA</h3>
         <p class="text-xs text-stone-400 mb-3">Preclinical (Animal Model)</p>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">80/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:80%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">80/100</span></div>
+
         <p class="text-stone-600 text-sm">Directly targets the CAG repeat tract in HTT/ATXN3 mRNA. Addresses the source of instability rather than the repair machinery.</p>
       </div>
 
@@ -160,8 +160,8 @@
         </div>
         <h3 class="text-xl font-bold mb-1">NA / CFZ / TZD</h3>
         <p class="text-xs text-stone-400 mb-3">Preclinical (Cell Model)</p>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Confidence</span><span class="text-amber-700">75/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:75%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">75/100</span></div>
+
         <p class="text-stone-600 text-sm">Oral small molecules targeting pathway-level intervention. Mechanism varies by compound, but all show ability to alleviate polyQ toxicity in cell models.</p>
       </div>
 
@@ -178,8 +178,8 @@
           <h3 class="text-lg font-bold text-stone-900">PCNA-FAN1 Interaction Targeting</h3>
           <span class="text-xs font-bold text-stone-400 uppercase">Novelty: High</span>
         </div>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Score</span><span class="text-amber-700">88/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:88%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">88/100</span></div>
+
         <p class="text-stone-600 text-sm">Targeting the PCNA (a sliding DNA clamp protein)-FAN1 interaction point could simultaneously inhibit both the repair process and the replication stress associated with unstable repeats.</p>
       </div>
 
@@ -188,8 +188,8 @@
           <h3 class="text-lg font-bold text-stone-900">Transcription Factor Inhibition for Cell-Type-Specific MMR</h3>
           <span class="text-xs font-bold text-stone-400 uppercase">Novelty: Medium-High</span>
         </div>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Score</span><span class="text-amber-700">82/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:82%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">82/100</span></div>
+
         <p class="text-stone-600 text-sm">Inhibiting transcription factors responsible for cell-type-specific MMR (mismatch repair) dysregulation could be a more upstream and safer intervention than directly targeting MMR genes.</p>
       </div>
 
@@ -198,8 +198,8 @@
           <h3 class="text-lg font-bold text-stone-900">Epigenetic Silencing of MSH3 Promoter</h3>
           <span class="text-xs font-bold text-stone-400 uppercase">Novelty: High</span>
         </div>
-        <div class="flex justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Score</span><span class="text-amber-700">78/100</span></div>
-        <div class="h-2 w-full bg-stone-100 rounded-full overflow-hidden mb-4"><div class="h-full bg-amber-500 rounded-full" style="width:78%"></div></div>
+        <div class="flex flex-wrap gap-2 justify-between text-sm font-semibold mb-1"><span class="text-stone-600">Model score (uncalibrated)</span><span class="text-amber-700">78/100</span></div>
+
         <p class="text-stone-600 text-sm">Epigenetic modifiers to silence MSH3 promoter regions in a dose-dependent manner could offer better control and reversibility than direct gene knockdown.</p>
       </div>
 
@@ -210,7 +210,7 @@
   <section class="mb-16">
     <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">The Key Insight</h2>
     <div class="bg-white p-6 rounded-xl editorial-shadow border-l-4 border-amber-500">
-      <p class="text-stone-700 leading-relaxed">This is the first AI-driven drug screen specifically targeting somatic CAG expansion in HD. Across 75 papers and 4.97 million characters, Gemma 4 identified <strong>42 drug candidates against 5 validated targets</strong>. The strongest signal: MSH3 knockdown via siRNA consistently reduces somatic expansion across multiple studies.</p>
+      <p class="text-stone-700 leading-relaxed">The saved synthesis contains <strong>4 ranked candidate entries and 5 target-ranking entries</strong>. These are model-generated literature assessments, not experimentally validated rankings.</p>
       <p class="text-stone-700 leading-relaxed mt-4">The field is converging on <strong>two complementary strategies</strong>: reducing expansion (MSH3/PMS1 inhibition) and promoting contraction (FAN1 enhancement). Both may be needed.</p>
     </div>
   </section>
@@ -218,7 +218,7 @@
   <!-- ML Intern Validation -->
 <section class="mb-16">
   <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">Updated Drug Pipeline (via <span title="HuggingFace's autonomous ML research agent" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">ML Intern</span>)</h2>
-  <p class="text-stone-600 text-sm mb-6">Cross-referenced with <a href="https://huggingface.co/spaces/smolagents/ml-intern" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HuggingFace ML Intern</a> research agent in April 2026. ML Intern confirmed our Experiment #4 findings and surfaced additional clinical pipeline data.</p>
+  <p class="text-stone-600 text-sm mb-6">Cross-referenced with <a href="https://huggingface.co/spaces/smolagents/ml-intern" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HuggingFace ML Intern</a> research agent in April 2026. ML Intern provided additional AI literature synthesis and clinical pipeline context, not independent validation of our findings.</p>
   <div class="bg-white rounded-xl editorial-shadow overflow-x-auto">
     <table class="w-full text-left text-sm">
       <thead><tr class="bg-amber-50 border-b border-amber-100">
@@ -240,29 +240,6 @@
   <div class="mt-4 text-xs text-stone-400">Source: ML Intern synthesis of GeM-HD Consortium papers (Cell 2015, 2019), Lancet Neurology 2017, Genetics 2020, Nature Genetics 2020. AI-generated summary, not validated.</div>
 </section>
 
-  <!-- Scale Comparison -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-8">Scale Comparison</h2>
-    <div class="bg-white rounded-xl editorial-shadow overflow-x-auto">
-      <table class="w-full text-left text-sm">
-        <thead><tr class="bg-amber-50 border-b border-amber-100">
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">Metric</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">EXP-001</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">EXP-002</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider">EXP-003</th>
-          <th class="py-3 px-5 font-bold text-stone-600 uppercase text-xs tracking-wider text-amber-700">EXP-004</th>
-        </tr></thead>
-        <tbody class="divide-y divide-stone-100">
-          <tr><td class="py-3 px-5 font-medium">Papers</td><td class="py-3 px-5">22 abstracts</td><td class="py-3 px-5">16 full</td><td class="py-3 px-5">16 full</td><td class="py-3 px-5 font-bold text-amber-700">75 (55 full + 20 abstract)</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Characters</td><td class="py-3 px-5">~50K</td><td class="py-3 px-5">1.9M</td><td class="py-3 px-5">1.9M</td><td class="py-3 px-5 font-bold text-amber-700">4.97M</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Focus</td><td class="py-3 px-5">General HD</td><td class="py-3 px-5">General HD</td><td class="py-3 px-5">Model comparison</td><td class="py-3 px-5 font-bold text-amber-700">Somatic expansion drug screen</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Drug candidates</td><td class="py-3 px-5">12</td><td class="py-3 px-5">12</td><td class="py-3 px-5">12</td><td class="py-3 px-5 font-bold text-amber-700">42</td></tr>
-          <tr><td class="py-3 px-5 font-medium">Model</td><td class="py-3 px-5">Llama 3.1 8B</td><td class="py-3 px-5">Llama 3.1 8B</td><td class="py-3 px-5">Gemma 4 26B</td><td class="py-3 px-5 font-bold text-amber-700">Gemma 4 26B</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <!-- Limitations -->
   <section class="mb-16">
     <div class="bg-amber-50 border-l-8 border-amber-500 p-8 rounded-xl">
@@ -272,10 +249,16 @@
         <li>Not reviewed by HD domain experts or medicinal chemists.</li>
         <li>Drug rankings reflect AI assessment, not clinical validation.</li>
         <li>Only open-access papers analyzed. Paywalled papers were excluded.</li>
-        <li>Some papers had JSON parsing errors that were fixed mid-run.</li>
+        <li>68 paper analyses parsed; 7 failed JSON parsing. Those failures remain in the saved artifact.</li>
         <li>Abstract-only papers (20 of 75) contribute lower-confidence analysis.</li>
       </ul>
     </div>
+  </section>
+
+  <section id="source-record" class="mb-16">
+    <h2 class="text-2xl font-bold text-stone-900 mb-6">Exact Publication Sources</h2>
+    <p>This page represents EXP-004-V2: <a href="data/experiment_004_v2_report.md" class="underline">V2 report</a> and <a href="data/experiment_004_somatic_cag_results.json" class="underline">saved results</a>. V2 transcribes the existing synthesis; no model was rerun. Of 75 analyses, 68 parsed and 7 failed parsing.</p>
+    <p class="mt-4">The <a href="data/experiment_004_somatic_cag_report.md" class="underline">superseded original report</a> had empty ranking sections. It is not the source for the displayed rankings. Raw artifacts remain unchanged.</p>
   </section>
 
   <!-- Footer Links -->

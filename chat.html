@@ -313,17 +313,7 @@ function addMessage(role, content, meta = {}) {
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-// Progressive status messages — the backend doesn't stream, so we cycle
-// through honest phase guesses so the wait feels like motion, not a void.
-// Each message is a real thing Gemma 4 + the agentic loop is doing.
-const TYPING_PHASES = [
-  { at: 0,  text: 'Calling Gemma 4 (26B-A4B on Google AI Studio)…' },
-  { at: 4,  text: 'Picking the right tool from the 5 available…' },
-  { at: 9,  text: 'Searching the corpus and live data feeds…' },
-  { at: 16, text: 'Reading what Gemma 4 returned…' },
-  { at: 22, text: 'Composing the answer with citations…' },
-  { at: 32, text: 'Wrapping up the cited summary…' },
-];
+// Progressive status messages are unavailable without backend events; show elapsed wait only.
 
 let _typingTimer = null;
 
@@ -338,8 +328,7 @@ function addTyping() {
       </div>
       <div class="bg-white px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10 min-w-[320px]">
         <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5 flex items-center gap-2 flex-wrap">
-          <span>Gemma 4 thinking</span>
-          <span class="text-stone-400 font-mono normal-case tracking-normal">gemma-4-26b-a4b-it</span>
+          <span>Request pending</span>
           <span id="typing-elapsed" class="text-stone-500 font-mono normal-case tracking-normal ml-auto">0.0s</span>
         </div>
         <div class="flex items-center gap-3">
@@ -348,7 +337,7 @@ function addTyping() {
             <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
             <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
           </div>
-          <span id="typing-phase" class="text-sm text-on-surface-variant leading-tight">${TYPING_PHASES[0].text}</span>
+          <span id="typing-phase" class="text-sm text-on-surface-variant leading-tight">Waiting for a response.</span>
         </div>
       </div>
     </div>`;
@@ -363,10 +352,6 @@ function addTyping() {
     if (!el || !phaseEl) { clearInterval(_typingTimer); _typingTimer = null; return; }
     const seconds = (performance.now() - started) / 1000;
     el.textContent = seconds.toFixed(1) + 's';
-    // Pick the latest phase whose threshold has passed.
-    let phase = TYPING_PHASES[0];
-    for (const p of TYPING_PHASES) { if (seconds >= p.at) phase = p; }
-    if (phaseEl.textContent !== phase.text) phaseEl.textContent = phase.text;
   }, 200);
 }
 
