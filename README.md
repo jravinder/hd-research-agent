@@ -17,7 +17,7 @@ An open research-and-education platform for Huntington's Disease. One URL serves
 2. **Ask a research question.** Chat retrieves source context and exposes citations. English personal-decision rules and image screening are safeguards, not comprehensive clinical safety guarantees.
 3. **Review analyses.** Saved reports include model-generated hypotheses and limitations. Model scores are uncalibrated judgments, not probabilities of efficacy. Overlapping inputs and inherited prompts limit independence between runs.
 4. **Inspect trial matches.** Saved ClinicalTrials.gov searches provide registry context for candidates. A match is not clinical validation of a hypothesis, evidence of benefit, or a complete inventory of trials.
-5. **Reproduce a bounded example.** The Experiment 1 guide documents model prerequisites and isolated outputs. Offline tests verify orchestration; actual model reproduction and a fresh Kaggle GPU execution remain unverified. The notebook is a demonstration, not production-chat parity.
+5. **Reproduce a bounded example.** The Experiment 1 guide documents model prerequisites and isolated outputs. A one-paper run with an installed Gemma model passed from clean source and a fresh Python environment; [the receipt](docs/evidence/reproduction-360/README.md) records its limits. Historical Llama parity and fresh Kaggle GPU execution remain unverified. The notebook is a demonstration, not production-chat parity.
 
 ## Data and Research Jobs
 

@@ -34,6 +34,28 @@ The output directory must not already exist. Choose a new path for each run. Omi
 
 The command writes a Markdown report and raw JSON. Analysis failures are retained in the results and produce a nonzero exit status. Model scores are uncalibrated suggestions, not probabilities of clinical benefit. Changing the model or input snapshot changes the experiment.
 
+The analysis prompt includes only the first 800 characters of each saved abstract.
+The model can omit context or invent unsupported mechanisms and drug-approval
+claims; successful execution does not validate its scientific output.
+
+## Verified example
+
+On October 24, 2026, a one-paper run completed using the already-installed
+`gemma4:latest` model, including a second run from clean committed source and a
+fresh virtual environment. Both returned one analysis and five hypotheses;
+the hypothesis lists differed. This is an explicit model substitution, not a
+reproduction of the historical Llama output. The default Llama preflight was
+also verified to reject a missing model. See the [execution receipt](evidence/reproduction-360/README.md)
+for the exact source revision, dependency versions, model digest and outputs.
+
+```bash
+HD_AGENT_MODEL=gemma4:latest python3 src/run_experiment.py --check
+HD_AGENT_MODEL=gemma4:latest python3 src/run_experiment.py --limit 1 --output-dir /tmp/hd-gemma-first-run
+```
+
+This example requires that model to be installed on your configured Ollama
+server. It does not prove full-corpus or Kaggle GPU execution.
+
 The committed 22-paper snapshot includes one empty abstract. That row is recorded as a failed analysis without an inference call; a full run therefore reports partial failure even if all other calls succeed. The input snapshot is preserved, not silently repaired or relabeled.
 
 Remove `--limit 1` to analyze the full saved snapshot. Use `--input /path/to/papers.json` for a different snapshot with the same paper fields. Record the Git revision, input hash, Ollama/model version, hardware and outputs when sharing a run. A new run is not automatically part of the published registry.
