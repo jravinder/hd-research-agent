@@ -17,6 +17,7 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import re
 import unicodedata
@@ -69,6 +70,11 @@ def _normalized_pmid(value: Any) -> str:
     return str(int(text)) if re.fullmatch(r"[0-9]+", text) else text
 
 
+def _passage_hash(text: str) -> str:
+    normalized = " ".join(unicodedata.normalize("NFKC", text).split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
 def _paper_provenance(chunk: dict, paper: dict, corpus_paper: dict) -> dict:
     pmid = _normalized_pmid(chunk.get("pmid"))
     section = (chunk.get("section") or "").strip()
@@ -98,6 +104,7 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                 **_paper_provenance(r.get("metadata") or {}, {},
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
+                "_passage_hash": _passage_hash((r.get("metadata") or {}).get("text") or ""),
                 "score": r.get("score"), "score_kind": "semantic_similarity",
             } for r in data.get("result", [])]
     except Exception:
@@ -131,15 +138,56 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
             scored.append((score, {
                 **provenance,
                 "text": _evidence_excerpt(text, terms), "score": score, "score_kind": "keyword_overlap",
+                "_passage_hash": _passage_hash(text),
             }))
     scored.sort(key=lambda x: x[0], reverse=True)
     return [c for _, c in scored[:top_k]]
 
 
 def search_papers(query: str, top_k: int = 8) -> dict:
-    """Semantic-first, keyword-fallback search over the HD research corpus."""
-    results = _upstash_search(query, top_k=top_k) or _keyword_search(query, top_k=top_k)
-    return {"query": query, "results": results, "count": len(results)}
+    """Fuse ranked local and semantic passages without comparing unlike scores."""
+    query = query.strip()
+    top_k = max(1, min(20, int(top_k)))
+    if not query:
+        return {"query": query, "results": [], "count": 0}
+    candidates = top_k * 2
+    ranked = {}
+    unavailable = []
+    # Local-first insertion resolves equal fused ranks deterministically. Local
+    # metadata wins on duplicate passages; remote scores never imply confidence.
+    for method, retrieve in (
+        ("keyword", _keyword_search),
+        ("semantic", _upstash_search),
+    ):
+        try:
+            rows = retrieve(query, top_k=candidates)
+        except (OSError, ValueError, TypeError, AttributeError):
+            unavailable.append(method)
+            continue
+        seen = set()
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("text"), str):
+                continue
+            pmid = _normalized_pmid(row.get("pmid"))
+            text = " ".join(unicodedata.normalize("NFKC", row["text"]).split())
+            if not text or not re.fullmatch(r"[1-9][0-9]*", pmid):
+                continue
+            key = (pmid, row.get("_passage_hash") or _passage_hash(text))
+            if key in seen:
+                continue
+            seen.add(key)
+            if key not in ranked:
+                ranked[key] = {**{k: v for k, v in row.items() if k != "_passage_hash"},
+                               "pmid": pmid, "text": text,
+                               "rank_score": 0.0, "rank_method": "reciprocal_rank_fusion",
+                               "retrieval_methods": []}
+            ranked[key]["rank_score"] += 1.0 / (60 + len(seen))
+            ranked[key]["retrieval_methods"].append(method)
+    results = sorted(ranked.values(), key=lambda row: row["rank_score"], reverse=True)[:top_k]
+    return {"query": query, "results": results, "count": len(results),
+            "unavailable_retrievers": unavailable,
+            "ranking_note": "Combined local keyword and semantic ranks. Ranking scores are "
+                            "retrieval heuristics, not scientific confidence or evidence validation."}
 
 
 # -------- Tool: get_clinical_trials --------------------------------------- #
@@ -575,7 +623,7 @@ TOOLS: list[dict] = [
     {
         "name": "search_papers",
         "description": (
-            "Semantic search over the HD Research Hub's full-text knowledge base "
+            "Hybrid keyword and semantic search over the HD Research Hub's knowledge base "
             "(PubMed papers, including figure-derived findings). Returns matching "
             "chunks with PMID, title, section, and a short text excerpt. Use this "
             "for any research-content question."

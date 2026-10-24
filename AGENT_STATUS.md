@@ -55,6 +55,13 @@ Last updated: 2026-10-08
 - Focused checks: 13 recency tests and 33 evidence retrieval tests pass. Initial red run reproduced 4 failures and 5 errors; review edge cases are covered. Evidence: `docs/evidence/paper-recency-354.md`.
 - No production deployment. Citation grounding PR #351 and research-first homepage PR #353 remain separate review branches.
 >>>>>>> origin/codex/paper-recency-354
+=======
+- PR #357: https://github.com/jravinder/hd-research-agent/pull/357; implementation `53b0d6e` pushed. Awaiting review, not merged/deployed. Local test evidence is committed; remote CI billing blocker remains.
+- Issue #356; branch `codex/hybrid-retrieval-356`: combine local and semantic ranked evidence without short-circuiting local matches. Preserve distinct passages, provenance and labeled raw scores.
+- Focused evidence suite: 44 pass; full Python suite: 211 pass; diff check passes. Independent review found no blockers. Evidence: `docs/evidence/hybrid-retrieval-356.md`.
+- Known limits: older truncated vectors may not deduplicate against longer local passages; top results may still concentrate on one paper. No broad relevance or scientific-validity claim.
+- No merge/deployment. Other readiness fixes remain in PRs #347, #349, #351, #353 and #355.
+>>>>>>> origin/codex/hybrid-retrieval-356
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
