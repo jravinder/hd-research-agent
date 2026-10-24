@@ -2,6 +2,7 @@
 
 ## Citation Grounding (#350)
 - Branch: `codex/citation-grounding-350`; worktree: `/Users/red/.codex/worktrees/citation-grounding/hd-research-agent`.
+- PR #351: https://github.com/jravinder/hd-research-agent/pull/351. Implementation commit `4812423`; Telegram readiness receipt delivered.
 - Backend rejects unsupported paper citations and text answers without retrieved evidence; final translation must preserve citation IDs. Browser links only returned paper IDs.
 - 75 chat tests, 38 site checks, leak-backstop and Chromium rendering fixtures pass. Independent review incorporated. Tests mock providers; not a live-model evaluation.
 - Evidence: `docs/evidence/citation-grounding-350/`. Preview: `http://127.0.0.1:8814/chat.html` (static preview has no live API).
