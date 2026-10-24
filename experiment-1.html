@@ -10,9 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="shared.css" rel="stylesheet"/>
+<link href="experiment-design.css" rel="stylesheet">
 <style>.editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.06); }</style>
 </head>
-<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+<body class="experiment-page bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
 
 <header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
   <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
@@ -26,7 +27,11 @@
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-6 pb-20">
+<main class="experiment-report">
+  <nav class="experiment-navigation" aria-label="Experiment navigation">
+    <a href="research.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>All experiments</a>
+    <a href="research.html?experiment=EXP-001">Publication record</a>
+  </nav>
 
   <section class="py-12 md:py-20">
     <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">What Can an LLM Learn from 22 HD Research Papers?</h1>

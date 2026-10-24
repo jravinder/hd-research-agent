@@ -58,12 +58,13 @@
       const actions = element('div', null, 'study-actions');
       if (safeArtifact(record.page)) {
         const writeup = link(record.page, 'Read write-up', 'arrow_forward');
+        writeup.className = 'primary-action';
         writeup.dataset.hdEvent = 'source_click'; actions.append(writeup);
       }
       const question = `What did ${record.id} (${record.title}) investigate, what was saved, and what are its limitations?`;
       const chat = link('chat.html?q=' + encodeURIComponent(question), 'Ask about this study', 'chat');
       chat.dataset.hdEvent = 'contextual_chat';
-      chat.id = 'study-chat'; chat.className = 'primary-action'; actions.append(chat); detail.append(actions);
+      chat.id = 'study-chat'; actions.append(chat); detail.append(actions);
       for (const [label, content] of [['Recorded findings', record.summary], ['Method', record.method]]) {
         const section = element('section', null, 'study-section');
         section.append(element('h3', label), element('p', content));
@@ -84,7 +85,9 @@
       const links = element('div', null, 'source-links');
       for (const [key, label] of [['report', 'Research report (.md)'], ['results', 'Raw results (.json)']]) {
         if (safeArtifact(record[key])) {
-          const source = link(record[key], label, 'download'); source.dataset.source = key; links.append(source);
+          const source = link(record[key], label, 'open_in_new'); source.dataset.source = key; links.append(source);
+          source.target = '_blank'; source.rel = 'noopener noreferrer';
+          source.setAttribute('aria-label', label + ' (opens in new tab)');
           source.dataset.hdEvent = 'source_click';
         }
       }
@@ -117,7 +120,6 @@
           const url = new URL(location.href); url.searchParams.set('experiment', selected);
           history.pushState(null, '', url); render();
           if (matchMedia('(max-width: 680px)').matches) {
-            $('experiment-browser').open = false;
             $('study-detail').focus({preventScroll: true});
             $('study-detail').scrollIntoView({block: 'start'});
           }
@@ -140,7 +142,6 @@
         $('workspace-summary').textContent = `${stats.experiments} experiments / ${stats.publications} published records`;
         $('corpus-summary').textContent = `${stats.papers} papers in the knowledge base: ${stats.full_text_papers} with full text, ${stats.abstract_only_papers} abstract-only. ${stats.passages.toLocaleString()} distinct passages. ${stats.corpus_papers} papers in the broader corpus.`;
         render(); $('workspace-content').hidden = false;
-        if (selected && new URLSearchParams(location.search).has('experiment') && matchMedia('(max-width: 680px)').matches) $('experiment-browser').open = false;
       } catch (error) {
         $('load-error').hidden = false;
       } finally { $('loading-state').hidden = true; }
