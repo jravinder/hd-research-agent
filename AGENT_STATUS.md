@@ -68,6 +68,13 @@ Last updated: 2026-10-08
 - 14 focused tests pass both normally and with `python3 -I`; all notebook code cells parse. Full Python suite: 214 passed. Independent review found no remaining blockers. Evidence: `docs/evidence/notebook-repro-358.md`.
 - No GPU/live inference or full notebook execution verified. No production merge/deployment. Licensing and private-LAN runner portability remain open readiness gates.
 >>>>>>> origin/codex/notebook-repro-358
+=======
+- PR #361: https://github.com/jravinder/hd-research-agent/pull/361; implementation `f3c2364` pushed. Await review, not merged/deployed; remote CI billing blocker remains.
+- Issue #360; branch `codex/portable-experiment`: configurable local Ollama runner, preflight, bounded reruns and new output directories. Archived artifacts/registry unchanged.
+- Final focused suite: 12 pass, including real CLI/local HTTP stub. Full suite: 211 pass before final empty-abstract/default-output adjustments; focused run covers them. Source links and mobile/desktop reproduction block verified.
+- Evidence: `docs/evidence/portable-experiment-360/README.md`. Preview: http://127.0.0.1:8816/experiment-1.html.
+- No actual model inference, scientific reproduction, merge or deployment claimed. Bundled empty abstract is retained as an explicit failed analysis, not sent to the model.
+>>>>>>> origin/codex/portable-experiment
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.

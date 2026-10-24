@@ -46,6 +46,10 @@ Activity is surfaced on the homepage as a live "Autonomous research agents" stri
 
 ## Quick start
 
+For a bounded rerun of the saved abstract-analysis experiment, see
+[Experiment 1 reproduction](docs/REPRODUCE_EXPERIMENT_1.md). It documents the
+Ollama prerequisite, preflight check and separate output directories.
+
 ```bash
 pip install -r requirements.txt
 
