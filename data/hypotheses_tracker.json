@@ -2143,6 +2143,32 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h089",
+      "drug": "Berbamine (Src/AKT1/NF-\u03baB signaling inhibitor; mitophagy restorer)",
+      "target": "Src kinase \u2192 AKT1/NF-\u03baB axis; Src-mediated suppression of mitophagy",
+      "rationale": "A natural bis-benzylisoquinoline alkaloid already used clinically in China for leukopenia. PMID 42407179 (Oct 2026) reports berbamine improved behavioral impairments in HD mouse models by inhibiting Src/AKT1/NF\u03baB signaling and relieving Src-mediated suppression of mitophagy. This links neuroinflammatory signaling to mitochondrial quality control and complements mitophagy activators (h053, urolithin A) and inflammasome approaches (h051) by acting upstream at Src. Preclinical only; a model-based signal, not a treatment claim.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-10-24T12:22:24.916949"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42407179"
+      ],
+      "evidence_for": [
+        "PMID 42407179 (Oct 2026): improved behavior in HD mouse models",
+        "Proposed mechanism: Src/AKT1/NF-\u03baB inhibition and restored mitophagy",
+        "Existing human safety history as an approved agent in some regions"
+      ],
+      "evidence_against": [
+        "Evidence is limited to mouse models from a single report; not yet independently replicated",
+        "Brain penetrance and dosing in humans not established",
+        "Berbamine has multiple known targets (e.g. CaMKII, calcium channels); effects may not be Src-specific"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",

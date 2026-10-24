@@ -2671,3 +2671,16 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-24 — Run (rolling branch claude/vibrant-rubin-r8290z)
+
+**Status:** New hypothesis h089 added (Berbamine, Src/AKT1/NF-κB inhibition and mitophagy restoration)
+
+### Source signal
+PMID 42407179 (Oct 2026): berbamine improved behavioral impairments in HD mouse models via Src/AKT1/NFκB inhibition and relief of Src-mediated mitophagy suppression.
+
+### Notes
+- No open auto/improve-* PR existed; many older open PRs remain (e.g. #298 h084, #301 h085), so h089 was chosen to avoid ID collisions.
+- Verified berbamine was not in the tracker (h001-h083). Preclinical, single-report signal; scored 58 conservatively.
+- data.json was 3 days old; data_fetcher needs `requests` (use /usr/bin/python3). Papers in data.json reflect the Oct 21 refresh.
+- build_site.py --no-deploy and check_site_links.py both pass.
