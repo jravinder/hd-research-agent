@@ -3,6 +3,7 @@
 Last updated: 2026-10-24
 
 ## Current Work
+- PR #361: https://github.com/jravinder/hd-research-agent/pull/361; implementation `f3c2364` pushed. Await review, not merged/deployed; remote CI billing blocker remains.
 - Issue #360; branch `codex/portable-experiment`: configurable local Ollama runner, preflight, bounded reruns and new output directories. Archived artifacts/registry unchanged.
 - Final focused suite: 12 pass, including real CLI/local HTTP stub. Full suite: 211 pass before final empty-abstract/default-output adjustments; focused run covers them. Source links and mobile/desktop reproduction block verified.
 - Evidence: `docs/evidence/portable-experiment-360/README.md`. Preview: http://127.0.0.1:8816/experiment-1.html.
