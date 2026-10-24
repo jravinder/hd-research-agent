@@ -126,6 +126,11 @@ async function main() {
         && getComputedStyle(header.firstElementChild).display === 'flex';
     }, null, { timeout: 15000 });
     await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator('section[data-home-view]').count(), views.length,
+      'Project notes belong in the catalog, not a new homepage view');
+    const notesLink = page.locator('.home-footer a[href="research.html?category=project_note"]');
+    assert.equal(await notesLink.count(), 1, 'Expose project notes through a plain catalog link');
+    assert.equal(await notesLink.getAttribute('data-view-link'), null);
     assert.equal((await page.locator('h1').innerText()).trim(), 'HD Research Hub');
     const form = page.locator('form.home-question');
     const action = new URL(await form.getAttribute('action'), page.url());

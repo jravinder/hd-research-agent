@@ -1,5 +1,6 @@
 """Offline provenance and output contracts for the research-first homepage."""
 import json
+from html.parser import HTMLParser
 import sys
 import tempfile
 import unittest
@@ -7,6 +8,28 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import research_home as home
+
+
+class HomeLinks(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.links = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.links.append(dict(attrs))
+
+
+def publication(identifier, number, category, state="completed", **overrides):
+    return {"id": identifier, "number": number, "status": "published", "version": 1,
+            "category": category, "run_state": state, "published_date": "2026-01-01",
+            "title": identifier, "summary": "Recorded study",
+            "page": f"experiment-{number}.html", **overrides}
+
+
+def panel(html, name):
+    return html.split(f'id="{name}" data-home-view')[1].split('</section>')[0]
 
 
 class ResearchHomeTests(unittest.TestCase):
@@ -96,17 +119,65 @@ class ResearchHomeTests(unittest.TestCase):
         self.assertNotIn("Mountain peaks", html)
 
     def test_design_and_analysis_have_distinct_views(self):
-        def record(identifier, number, state):
-            return {"id": identifier, "number": number, "status": "published", "version": 1,
-                    "run_state": state, "published_date": "2026-01-01", "title": identifier,
-                    "summary": "Recorded study", "page": f"experiment-{number}.html"}
-        html = home.render_home({}, self.root, [record("EXP-001", 1, "completed"), record("EXP-011", 11, "design")], "")
+        html = home.render_home({}, self.root, [publication("EXP-001", 1, "analysis"),
+                                publication("EXP-011", 11, "concept", "design")], "")
         experiments = html.split('id="experiments" data-home-view')[1].split('</section>')[0]
         concepts = html.split('id="concepts" data-home-view')[1].split('</section>')[0]
         self.assertIn("EXP-001", experiments)
         self.assertNotIn("EXP-011", experiments)
         self.assertIn("EXP-011", concepts)
         self.assertIn("concept-poster-v3.png", concepts)
+
+    def test_explicit_categories_not_completion_state_control_home_views(self):
+        records = [publication("EXP-001", 1, "analysis"),
+                   publication("EXP-011", 11, "concept"),
+                   publication("EXP-026", 26, "project_note")]
+        html = home.render_home({}, self.root, records, "")
+        self.assertIn("EXP-001", panel(html, "experiments"))
+        self.assertNotIn("EXP-011", panel(html, "experiments"))
+        self.assertIn("EXP-011", panel(html, "concepts"))
+        self.assertIn("concept-poster-v3.png", panel(html, "concepts"))
+        self.assertIn("Open concept", panel(html, "concepts"))
+        self.assertNotIn("EXP-001", panel(html, "concepts"))
+        for view in ("experiments", "concepts"):
+            self.assertNotIn("EXP-026", panel(html, view), "Completed notes are not research analyses")
+
+    def test_completed_project_note_never_leaks_into_featured_records(self):
+        html = home.render_home({}, self.root, [publication("EXP-026", 26, "project_note")], "")
+        for view in ("experiments", "concepts"):
+            self.assertNotIn("EXP-026", panel(html, view))
+
+    def test_missing_or_unknown_category_is_not_inferred_from_run_state(self):
+        for category in (None, "", "unexpected"):
+            for state in ("completed", "design"):
+                with self.subTest(category=category, state=state):
+                    html = home.render_home({}, self.root,
+                                            [publication("EXP-011", 11, category, state)], "")
+                    for view in ("experiments", "concepts"):
+                        self.assertNotIn("EXP-011", panel(html, view))
+
+    def test_partial_analysis_stays_noncanonical(self):
+        records = [publication("EXP-001", 1, "analysis", "partial", superseded_by="EXP-001-V2"),
+                   publication("EXP-001-V2", 1, "analysis", version=2)]
+        html = home.render_home({}, self.root, records, "")
+        experiments = panel(html, "experiments")
+        self.assertIn("research.html?experiment=EXP-001-V2", experiments)
+        self.assertNotIn('research.html?experiment=EXP-001"', experiments)
+        self.assertNotIn("EXP-001", panel(html, "concepts"))
+
+    def test_unsuperseded_partial_analysis_is_not_featured(self):
+        html = home.render_home({}, self.root,
+                                [publication("EXP-001", 1, "analysis", "partial")], "")
+        for view in ("experiments", "concepts"):
+            self.assertNotIn("EXP-001", panel(html, view))
+
+    def test_project_notes_have_plain_catalog_link_not_a_home_view(self):
+        html = home.render_home({}, self.root, [publication("EXP-026", 26, "project_note")], "")
+        links = HomeLinks(html).links
+        note_links = [link for link in links if link.get("href") == "research.html?category=project_note"]
+        self.assertTrue(note_links, "Expose project notes through the filtered catalog")
+        self.assertTrue(all("data-view-link" not in link for link in note_links))
+        self.assertNotIn('id="project_note" data-home-view', html)
 
 
 if __name__ == "__main__":

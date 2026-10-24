@@ -1,6 +1,7 @@
 [
   {
     "id": "EXP-001",
+    "category": "analysis",
     "number": 1,
     "status": "published",
     "title": "First-look LLM triage: 22 HD abstracts",
@@ -28,6 +29,7 @@
   },
   {
     "id": "EXP-002",
+    "category": "analysis",
     "number": 2,
     "status": "published",
     "title": "Full-text analysis of 16 HD research papers",
@@ -55,6 +57,7 @@
   },
   {
     "id": "EXP-003",
+    "category": "analysis",
     "number": 3,
     "status": "published",
     "title": "Qwen model comparison: an incomplete run",
@@ -82,6 +85,7 @@
   },
   {
     "id": "EXP-003-GEMMA",
+    "category": "analysis",
     "number": 3,
     "status": "published",
     "title": "Gemma 4 analysis of the 16-paper corpus",
@@ -109,6 +113,7 @@
   },
   {
     "id": "EXP-004",
+    "category": "analysis",
     "number": 4,
     "status": "published",
     "title": "Somatic CAG expansion literature screen",
@@ -136,6 +141,7 @@
   },
   {
     "id": "EXP-005",
+    "category": "analysis",
     "number": 5,
     "status": "published",
     "title": "Expanded corpus: genetic and metabolic hypotheses",
@@ -163,6 +169,7 @@
   },
   {
     "id": "EXP-006",
+    "category": "analysis",
     "number": 6,
     "status": "published",
     "title": "June 2026 literature update",
@@ -190,6 +197,7 @@
   },
   {
     "id": "EXP-007",
+    "category": "analysis",
     "number": 7,
     "status": "published",
     "title": "Lipid disruption and protein clearance in HD",
@@ -217,6 +225,7 @@
   },
   {
     "id": "EXP-008",
+    "category": "analysis",
     "number": 8,
     "status": "published",
     "title": "TET1 and epigenetic regulation in HD",
@@ -244,6 +253,7 @@
   },
   {
     "id": "EXP-009",
+    "category": "analysis",
     "number": 9,
     "status": "published",
     "title": "Gut-brain and neuronal excitability hypotheses",
@@ -272,6 +282,7 @@
   },
   {
     "id": "EXP-010",
+    "category": "analysis",
     "number": 10,
     "status": "published",
     "title": "NAD+ metabolism and mitochondrial research",
@@ -299,6 +310,7 @@
   },
   {
     "id": "EXP-011",
+    "category": "concept",
     "number": 11,
     "status": "published",
     "title": "A footwear concept for chorea-related instability",
@@ -331,6 +343,7 @@
   },
   {
     "id": "EXP-003-V2",
+    "category": "project_note",
     "number": 3,
     "status": "published",
     "title": "Qwen comparison: the saved run timed out",
@@ -358,6 +371,7 @@
   },
   {
     "id": "EXP-004-V2",
+    "category": "analysis",
     "number": 4,
     "status": "published",
     "title": "Somatic CAG screen transcribed from the saved Gemma synthesis",
@@ -385,6 +399,7 @@
   },
   {
     "id": "EXP-024",
+    "category": "project_note",
     "number": 24,
     "status": "published",
     "title": "HDinHD access probe: no public catalog",
@@ -412,6 +427,7 @@
   },
   {
     "id": "EXP-025",
+    "category": "project_note",
     "number": 25,
     "status": "published",
     "title": "Paper corpus catch-up after the May 5 stall",
@@ -440,6 +456,7 @@
   },
   {
     "id": "EXP-012",
+    "category": "project_note",
     "number": 12,
     "status": "published",
     "title": "Kynurenine Pathway Dysregulation in HD \u2014 KMO, IDO1, and QUIN/KYNA Imbalance",
@@ -467,6 +484,7 @@
   },
   {
     "id": "EXP-013",
+    "category": "project_note",
     "number": 13,
     "status": "published",
     "title": "Complement Cascade & Neuroinflammation in HD",
@@ -494,6 +512,7 @@
   },
   {
     "id": "EXP-014",
+    "category": "project_note",
     "number": 14,
     "status": "published",
     "title": "Cognitive Pharmacotherapy in Huntington's Disease",
@@ -521,6 +540,7 @@
   },
   {
     "id": "EXP-015",
+    "category": "project_note",
     "number": 15,
     "status": "published",
     "title": "SEMA4D Neuroinflammation Axis in Huntington's Disease",
@@ -548,6 +568,7 @@
   },
   {
     "id": "EXP-016",
+    "category": "project_note",
     "number": 16,
     "status": "published",
     "title": "Mitochondrial Membrane Stabilization in HD",
@@ -575,6 +596,7 @@
   },
   {
     "id": "EXP-017",
+    "category": "project_note",
     "number": 17,
     "status": "published",
     "title": "PDE10A Inhibitors \u2014 Striatal cAMP/cGMP Rescue in HD",
@@ -602,6 +624,7 @@
   },
   {
     "id": "EXP-018",
+    "category": "project_note",
     "number": 18,
     "status": "published",
     "title": "GLP-1R Agonists \u2014 Neuroprotection Repurposing for HD",
@@ -629,6 +652,7 @@
   },
   {
     "id": "EXP-019",
+    "category": "project_note",
     "number": 19,
     "status": "published",
     "title": "MPC Inhibition & ISR Normalization in HD",
@@ -656,6 +680,7 @@
   },
   {
     "id": "EXP-020",
+    "category": "project_note",
     "number": 20,
     "status": "published",
     "title": "Ferroptosis & Iron Chelation in HD",
@@ -683,6 +708,7 @@
   },
   {
     "id": "EXP-021",
+    "category": "project_note",
     "number": 21,
     "status": "published",
     "title": "cGAS-STING Innate Immune Pathway in HD",
@@ -710,6 +736,7 @@
   },
   {
     "id": "EXP-022",
+    "category": "project_note",
     "number": 22,
     "status": "published",
     "title": "Adenosine A2A Receptor Antagonism for HD MSN Protection",
@@ -737,6 +764,7 @@
   },
   {
     "id": "EXP-023",
+    "category": "project_note",
     "number": 23,
     "status": "published",
     "title": "Thiamine + Biotin TCA Cycle Rescue in HD",
@@ -764,6 +792,7 @@
   },
   {
     "id": "EXP-026",
+    "category": "project_note",
     "number": 26,
     "status": "published",
     "title": "What the shoe-building note actually connects to",

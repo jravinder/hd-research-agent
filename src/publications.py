@@ -1,7 +1,8 @@
 """Canonical publication records and reproducible, artifact-backed workspace data.
 
 Publication status is independent of run state: a partial run or an unbuilt
-design can have a published report. Review hashes are manually approved inputs,
+design can have a published report. Category describes the publication's subject,
+not execution success: analysis, concept, or project_note. Review hashes are manually approved inputs,
 never regenerated here. Callers must escape prose when rendering HTML.
 """
 
@@ -13,7 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FIELDS = (
-    "id", "number", "status", "title", "question", "method", "summary",
+    "id", "number", "status", "category", "title", "question", "method", "summary",
     "limitations", "run_state", "published_date", "model", "report", "results", "page",
 
 )
@@ -138,6 +139,8 @@ def validate_publications(root=ROOT) -> list[str]:
         status = record.get("status")
         if status not in ("published", "draft"):
             fail("status must be published or draft")
+        if record.get("category") not in ("analysis", "concept", "project_note"):
+            fail("category must be analysis, concept or project_note")
         if record.get("run_state") not in ("completed", "partial", "design"):
             fail("run_state must be completed, partial or design")
         version = record.get("version", 1)

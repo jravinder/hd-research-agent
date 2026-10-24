@@ -13,6 +13,7 @@ Last updated: 2026-10-24
 - GitHub Actions billing blocker remains. No production merge/deployment or HN submission performed.
 
 ## Next
+- Issue #364 implemented on PR #363: explicit analysis/concept/project_note categories, analysis-first catalog, category-aware homepage and chat sources, preserved record deep links. 343 Python tests and packaged catalog/home/chat/25-page layout checks pass. Independent review findings fixed (conflicting-search deep links and publishing guidance). Evidence: `docs/evidence/catalog-364/`.
 - Draft PR #363 is open with local verification evidence; main untouched. Preview: http://127.0.0.1:8817/ . Clarify whether user's "Approved" means license, deployment or both before either action.
 - Then address remaining #333 gates: intent boundaries, ingestion-to-passage coverage, actual model/GPU reproduction, licensing and deployed exact-revision workflows.
 - Preserve archived scientific artifacts and unrelated primary-checkout files. Do not treat a test fixture or screenshot as live research validation.

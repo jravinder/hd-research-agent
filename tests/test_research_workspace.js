@@ -10,10 +10,22 @@ const records = [
   {id: 'EXP-003', number: 3, title: 'Model comparison', question: 'What changes?', method: 'Full text', summary: 'Synthesis timed out', limitations: ['Incomplete synthesis'], run_state: 'partial', published_date: '2026-04-02', model: 'qwen', report: 'data/experiment_003_report.md', results: null, page: null},
   {id: 'EXP-011', number: 11, title: 'Footwear concept', question: 'Can an outsole change stability?', method: 'Simulation', summary: 'A design study', limitations: ['Unbuilt'], run_state: 'design', published_date: '2026-07-15', model: 'design study', report: 'data/experiment_011_report.md', results: null, page: 'experiment-11.html'},
 ];
+records[0].category = 'analysis';
+records[1].category = 'analysis';
+records[2].category = 'concept';
+records.push({...records[0], id: 'EXP-026', title: 'Project provenance note', category: 'project_note', published_date: '2026-10-04'});
 
+assert.deepEqual(workspace.filterPublications(records, '', 'all', 'newest').map(p => p.id), ['EXP-003', 'EXP-001']);
 assert.deepEqual(workspace.filterPublications(records, 'IL-6', 'all', 'newest').map(p => p.id), ['EXP-001']);
 assert.deepEqual(workspace.filterPublications(records, 'synthesis', 'partial', 'newest').map(p => p.id), ['EXP-003']);
-assert.deepEqual(workspace.filterPublications(records, '', 'all', 'oldest').map(p => p.id), ['EXP-001', 'EXP-003', 'EXP-011']);
+assert.deepEqual(workspace.filterPublications(records, '', 'all', 'oldest', 'all').map(p => p.id), ['EXP-001', 'EXP-003', 'EXP-011', 'EXP-026']);
+assert.deepEqual(workspace.filterPublications(records, '', 'all', 'newest', 'concept').map(p => p.id), ['EXP-011']);
+assert.deepEqual(workspace.filterPublications(records, '', 'completed', 'newest', 'project_note').map(p => p.id), ['EXP-026']);
+for (const category of [undefined, null, '', 'unknown', 'all']) {
+  const invalid = {...records[3], category};
+  assert.deepEqual(workspace.filterPublications([invalid], '', 'all', 'newest'), []);
+  assert.deepEqual(workspace.filterPublications([invalid], '', 'all', 'newest', 'all'), []);
+}
 assert.equal(workspace.filterPublications(records, 'not present', 'all', 'newest').length, 0);
 assert.equal(workspace.safeArtifact('javascript:alert(1)'), null);
 assert.equal(workspace.safeArtifact('//evil.test/data/results.json'), null);
@@ -40,7 +52,8 @@ async function browserTests() {
     const page = await browser.newPage();
     await page.route('https://**/*', route => route.abort());
     let fail = false;
-    await page.route('**/data/research_workspace.json', route => route.fulfill({status: fail ? 503 : 200, contentType: 'application/json', body: JSON.stringify({schema_version: 1, stats: {experiments: 3, publications: 3, papers: 2, full_text_papers: 1, abstract_only_papers: 1, passages: 4, corpus_papers: 5}, publications: records})}));
+    let invalidCategory = false;
+    await page.route('**/data/research_workspace.json', route => route.fulfill({status: fail ? 503 : 200, contentType: 'application/json', body: JSON.stringify({schema_version: 1, stats: {experiments: 4, publications: 4, papers: 2, full_text_papers: 1, abstract_only_papers: 1, passages: 4, corpus_papers: 5}, publications: invalidCategory ? records.map(record => ({...record, category: undefined})) : records})}));
     const browserList = page.locator('#experiment-browser');
     const summary = browserList.locator('summary');
     async function collapseList() {
@@ -49,6 +62,74 @@ async function browserTests() {
       assert.equal(await browserList.evaluate(el => el.open), false);
     }
     await page.setViewportSize({width: 390, height: 900});
+    await page.goto(origin + '/research.html');
+    await page.locator('#study-title').waitFor();
+    assert.equal(await page.locator('#research-category').inputValue(), 'analysis');
+    assert.equal(await page.locator('#study-title').innerText(), 'Model comparison', 'latest analysis is the default, not the newer note or concept');
+    assert.equal(await page.locator('#experiment-list a').count(), 2);
+    await page.locator('#research-category').selectOption('concept');
+    assert.equal(await page.locator('#study-title').innerText(), 'Footwear concept');
+    assert.equal(await page.locator('.run-state').innerText(), 'Design concept');
+    await page.locator('#research-category').selectOption('project_note');
+    assert.equal(await page.locator('.run-state').innerText(), 'Completed note');
+    assert.equal(await page.locator('#workspace-summary').innerText(), '4 published records');
+    assert.ok((await page.locator('#study-chat').innerText()).includes('Ask about this record'));
+    assert.ok(new URL(await page.locator('#study-chat').getAttribute('href'), origin).searchParams.get('q').includes('document'));
+    assert.ok((await page.locator('[data-source="report"]').innerText()).includes('Report (.md)'));
+    assert.ok(!(await page.locator('#study-detail').innerText()).includes('Recorded findings'));
+    assert.equal(new URL(page.url()).searchParams.get('category'), 'project_note');
+    await page.goBack();
+    assert.equal(await page.locator('#research-category').inputValue(), 'concept');
+    await page.goForward();
+    assert.equal(await page.locator('#research-category').inputValue(), 'project_note');
+    await page.locator('#research-search').fill('no matching note');
+    assert.equal(new URL(page.url()).searchParams.get('experiment'), null);
+    assert.equal(new URL(page.url()).searchParams.get('category'), 'project_note');
+    await page.reload();
+    await page.locator('#no-results').waitFor({state: 'visible'});
+    assert.equal(await page.locator('#research-category').inputValue(), 'project_note');
+    assert.equal(await page.locator('#research-search').inputValue(), 'no matching note');
+    await page.locator('#clear-filters').click();
+    assert.equal(await page.locator('#research-category').inputValue(), 'project_note', 'reset retains the chosen category');
+    assert.equal(await page.locator('#study-title').innerText(), 'Project provenance note');
+    for (const [search, expected] of [['zzzznotfound', ''], ['project provenance', 'project provenance']]) {
+      const target = '/research.html?experiment=EXP-026&category=analysis&search=' + encodeURIComponent(search);
+      await page.goto(origin + target);
+      await page.locator('#workspace-content').waitFor({state: 'visible'});
+      async function assertExplicitRecord(context) {
+        assert.equal(await page.locator('#research-category').inputValue(), 'project_note', context);
+        assert.equal(await page.locator('#research-search').inputValue(), expected, context);
+        assert.equal(await page.locator('#study-title').innerText(), 'Project provenance note', context);
+        assert.equal(new URL(page.url()).searchParams.get('experiment'), 'EXP-026', context);
+        assert.equal(new URL(page.url()).searchParams.get('search') || '', expected, context);
+      }
+      await assertExplicitRecord('load: valid explicit record takes priority over incompatible search');
+      // Restore the incoming URL to exercise reconciliation on actual Back navigation.
+      await page.evaluate(target => history.replaceState(null, '', target), target);
+      await page.locator('#research-category').selectOption('concept');
+      await page.goBack();
+      await assertExplicitRecord('popstate: preserve the requested note and only matching search');
+      await page.goForward();
+      assert.equal(await page.locator('#research-category').inputValue(), 'concept');
+      await page.goBack();
+      await assertExplicitRecord('second Back: normalized record URL is stable');
+    }
+    await page.locator('#research-search').fill('');
+    await page.locator('#research-category').selectOption('all');
+    assert.equal(await page.locator('#experiment-list a').count(), 4);
+    await page.reload();
+    await page.locator('#study-title').waitFor();
+    assert.equal(await page.locator('#research-category').inputValue(), 'all', 'all-record view survives reload');
+    await page.goto(origin + '/research.html?experiment=EXP-026');
+    await page.locator('#study-title').waitFor();
+    assert.equal(await page.locator('#research-category').inputValue(), 'project_note', 'category-free note deep link selects its category');
+    await page.goto(origin + '/research.html?experiment=EXP-026&category=analysis');
+    await page.locator('#study-title').waitFor();
+    assert.equal(await page.locator('#research-category').inputValue(), 'project_note', 'deep-linked note selects its category');
+    assert.equal(await page.locator('#study-title').innerText(), 'Project provenance note');
+    await page.goto(origin + '/research.html?category=concept');
+    await page.locator('#study-title').waitFor();
+    assert.equal(await page.locator('#study-title').innerText(), 'Footwear concept');
     await page.goto(origin + '/research.html');
     await page.locator('#study-title').waitFor();
     assert.equal(await browserList.evaluate(el => el.open), true, 'first mobile visit exposes experiments');
@@ -61,6 +142,7 @@ async function browserTests() {
     assert.equal(await browserList.evaluate(el => el.open), true, 'search reopens a manually collapsed list');
     assert.ok(await page.locator('#experiment-list a[data-id="EXP-003"]').isVisible());
     await page.locator('#research-search').fill('');
+    await page.locator('#research-category').selectOption('all');
     await collapseList();
     await page.locator('#research-state').selectOption('design');
     assert.equal(await browserList.evaluate(el => el.open), true, 'run type reopens the list');
@@ -74,15 +156,20 @@ async function browserTests() {
     await collapseList();
     await page.locator('#clear-filters').click();
     assert.equal(await browserList.evaluate(el => el.open), true, 'clear filters reopens the list');
-    assert.equal(await page.locator('#experiment-list a').count(), 3);
+    assert.equal(await page.locator('#experiment-list a').count(), 4);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'research-search');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'research-category');
+    assert.equal(await page.locator('#research-category').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'research-state');
     assert.equal(await page.locator('#research-state').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
     for (const width of [320, 390, 680, 681, 720, 760, 761, 1440]) {
       await page.setViewportSize({width, height: 900});
-      await page.goto(origin + '/research.html?experiment=NOT-A-STUDY');
+      await page.goto(origin + '/research.html?experiment=NOT-A-STUDY&category=project_note');
       await page.locator('#study-title').waitFor();
+      assert.equal(await page.locator('#research-category').inputValue(), 'analysis');
+      assert.equal(await page.locator('#study-title').innerText(), 'Model comparison');
       assert.equal(await browserList.evaluate(el => el.open), true, `invalid deep link exposes list at ${width}px`);
       assert.equal(await page.locator('.workspace-layout').evaluate(el => getComputedStyle(el).display), width <= 680 ? 'block' : 'grid');
       await page.locator('#experiment-list a[data-id="EXP-001"]').click();
@@ -107,6 +194,7 @@ async function browserTests() {
     assert.ok(await page.locator('#no-results').isVisible());
     assert.ok(!(await page.locator('#study-detail').isVisible()), 'hidden selection must not contradict empty results');
     await page.locator('#clear-filters').click();
+    await page.locator('#research-category').selectOption('all');
     await page.locator('#research-state').selectOption('design');
     assert.equal(await page.locator('#experiment-list a').count(), 1);
     await page.locator('#experiment-list a').click();
@@ -127,6 +215,14 @@ async function browserTests() {
       await page.setViewportSize({width, height: 900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);
     }
+    invalidCategory = true;
+    await page.reload();
+    await page.locator('#load-error').waitFor({state: 'visible'});
+    assert.equal(await page.locator('#workspace-content').isVisible(), false, 'missing categories must not expose misleading analyses');
+    invalidCategory = false;
+    await page.locator('#retry-load').click();
+    await page.locator('#study-title').waitFor();
+    assert.equal(await page.locator('#load-error').isVisible(), false);
     fail = true;
     await page.reload();
     await page.locator('#load-error').waitFor({state: 'visible'});
@@ -134,7 +230,7 @@ async function browserTests() {
     await page.locator('#retry-load').click();
     await page.locator('#study-title').waitFor();
     assert.ok(!(await page.locator('#load-error').isVisible()));
-    console.log('PASS Chromium: visible mobile list, collapsed-list filters/reset, focus, 680px boundary, selection/history, empty/retry, escaped content, 320/390/680/681/720/760/761/1440px');
+    console.log('PASS Chromium: categories/defaults/deep links/history, required-category retry, visible mobile list, collapsed-list filters/reset, focus, 680px boundary, empty/retry, escaped content, 320/390/680/681/720/760/761/1440px');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

@@ -408,6 +408,8 @@ def _collect_sources(tool_results: list[dict], limit: int | None = 8) -> list[di
                       "title": str(pub.get("title") or identifier)[:160],
                       "run_state": pub.get("run_state", ""),
                       "source_url": f"research.html?experiment={identifier}"}
+            if pub.get("category") in ("analysis", "concept", "project_note"):
+                source["category"] = pub["category"]
             for field, pattern in (
                 ("report", r"data/experiment_[A-Za-z0-9_-]+_report\.md"),
                 ("results", r"data/experiment_[A-Za-z0-9_-]+_results\.json"),
@@ -532,7 +534,7 @@ def _source_fallback(sources: list[dict]) -> str:
     records = [p for p in load_publications() if p.get("status") == "published" and p["id"] in ids]
     if not records:
         return ""
-    sections = ["The model could not complete a reliable answer. Here is the saved study record:"]
+    sections = ["The model could not complete a reliable answer. Here are the saved publication records:"]
     for record in records[:2]:
         sections.append(f"**{record['id']}: {record['title']}**\n\n{record['summary']}")
         sections.append("**Limitations**\n" + "\n".join(f"- {item}" for item in record["limitations"]))

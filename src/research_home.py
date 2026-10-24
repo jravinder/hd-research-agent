@@ -139,12 +139,12 @@ def news_html(row):
 def publication_html(row):
     output = record_open(" ".join(str(row.get(key) or "") for key in ("id", "title", "summary", "run_state")))
     output += f'<div class="record-meta"><span>{text(row["id"])}</span><span>{text(row.get("published_date"))}</span><span>{text(row.get("run_state"))}</span></div>'
-    if row.get("run_state") == "design" and row.get("id") == "EXP-011":
+    if row.get("category") == "concept" and row.get("id") == "EXP-011":
         output += '<img class="record-image" src="media/experiment-11/lab/concept-poster-v3.png" alt="Chorea footwear concept with a broad sole and adjustable straps" width="960" height="600" loading="lazy">'
     output += f'<h3 class="record-title">{text(row.get("title"))}</h3><p class="record-summary">{text(row.get("summary"))}</p>'
     output += f'<div class="record-actions"><a href="research.html?experiment={text(row["id"])}">Publication record <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>'
     if re.fullmatch(r"experiment-[0-9]+\.html", str(row.get("page") or "")):
-        output += f'<a href="{text(row["page"])}">Open {"concept" if row.get("run_state") == "design" else "write-up"}</a>'
+        output += f'<a href="{text(row["page"])}">Open {"concept" if row.get("category") == "concept" else "write-up"}</a>'
     return output + '</div></article>'
 
 
@@ -161,8 +161,8 @@ def render_home(data, root, publications, freshness):
         ("papers", "Papers", f"{indexed} papers indexed; {full} with full-text passages.", "".join(map(paper_html, papers))),
         ("trials", "Trials", enrollment_blurb(trial_enrollment_summary(trials)).replace("in this table", "in these records") + " Cached records; confirm current status and eligibility with the study team.", "".join(map(trial_html, trials))),
         ("news", "News", "Reporting from HDBuzz. This feed is not comprehensive coverage of HD news.", "".join(news_html(row) for row in data.get("hdbuzz", []) if isinstance(row, dict))),
-        ("experiments", "Experiments", "Computational analyses and research notes. Completed runs are not clinical validation.", "".join(publication_html(row) for row in records if row.get("run_state") != "design")),
-        ("concepts", "Concepts", "Design studies, not validated devices or treatments.", "".join(publication_html(row) for row in records if row.get("run_state") == "design")),
+        ("experiments", "Experiments", "Computational analyses. Completed runs are not clinical validation.", "".join(publication_html(row) for row in records if row.get("category") == "analysis")),
+        ("concepts", "Concepts", "Design studies, not validated devices or treatments.", "".join(publication_html(row) for row in records if row.get("category") == "concept")),
     ]
     navigation = "".join(f'<a href="#{key}" data-view-link>{title}</a>' for key, title, _, _ in views)
     panels = "".join(f'<section id="{key}" data-home-view aria-labelledby="{key}-heading"><div class="home-view-heading"><h2 id="{key}-heading">{title}</h2><p>{text(description)}</p></div><div class="home-records">{content or "<p>No records available in this snapshot.</p>"}</div></section>' for key, title, description, content in views)
@@ -195,5 +195,5 @@ def render_home(data, root, publications, freshness):
 <div id="home-empty" hidden><h2>No matching records</h2><p>Try another search or reset the filters.</p></div>
 <div class="home-pagination" hidden><button id="home-prev" type="button" aria-label="Previous page" title="Previous page"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button><span id="home-page"></span><button id="home-next" type="button" aria-label="Next page" title="Next page"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button></div>
 <details class="home-source-status"><summary>Source refresh status</summary><p>Discovery and indexing are separate. Coverage labels require nonempty saved passages, not a successful news or paper-feed refresh.</p>{freshness}<p>{len(data.get("targets", []))} Open Targets associations in the cached source snapshot.</p></details>
-<footer class="home-footer"><p>Research tools, not care decisions.</p><div><a href="guide.html">About HD</a>{external("https://hdsa.org", "HDSA")}{external("https://en.hdbuzz.net", "HDBuzz")}{external("https://hdyo.org", "HDYO")}{external("https://github.com/jravinder/hd-research-agent", "Source code")}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></footer>
+<footer class="home-footer"><p>Research tools, not care decisions.</p><div><a href="research.html?category=project_note">Project notes</a><a href="guide.html">About HD</a>{external("https://hdsa.org", "HDSA")}{external("https://en.hdbuzz.net", "HDBuzz")}{external("https://hdyo.org", "HDYO")}{external("https://github.com/jravinder/hd-research-agent", "Source code")}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></footer>
 </div></main><script src="shared.js"></script><script src="home-workspace.js"></script></body></html>'''

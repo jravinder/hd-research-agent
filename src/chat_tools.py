@@ -396,6 +396,8 @@ def _saved_text(value: Any, budget: int) -> str:
 def _compact_publication(pub: dict) -> dict:
     compact = {key: pub.get(key) for key in
                ("id", "title", "run_state", "summary", "limitations", "report", "results", "page")}
+    if pub.get("category") in ("analysis", "concept", "project_note"):
+        compact["category"] = pub["category"]
     for key, limit in (("title", 160), ("summary", 400)):
         compact[key] = _saved_text(compact.get(key), limit)
     compact["id"] = _saved_text(compact.get("id"), 64)

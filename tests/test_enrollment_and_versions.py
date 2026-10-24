@@ -110,7 +110,7 @@ class VersionTests(unittest.TestCase):
         page.write_text("<!doctype html>", encoding="utf-8")
         import hashlib
         record = {
-            "id": "EXP-001", "number": 1, "status": "published", "title": "Partial",
+            "id": "EXP-001", "number": 1, "status": "published", "title": "Partial", "category": "analysis",
             "question": "What happened?", "method": "Called a model.", "summary": "It did not finish.",
             "limitations": ["Incomplete."], "run_state": "partial", "published_date": "2026-03-27",
             "model": "test", "report": "data/experiment_001_report.md",

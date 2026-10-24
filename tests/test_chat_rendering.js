@@ -21,6 +21,29 @@ const context = vm.createContext({
 vm.runInContext(formatter + sources, context);
 
 const tests = [
+  ['source cards distinguish category from completion state', () => {
+    for (const [category, run_state, label] of [
+      ['analysis', 'completed', 'Completed analysis'],
+      ['analysis', 'partial', 'Partial analysis'],
+      ['concept', 'design', 'Design concept'],
+      ['concept', 'completed', 'Completed concept'],
+      ['project_note', 'completed', 'Completed project note'],
+      ['project_note', 'partial', 'Partial project note'],
+    ]) {
+      const output = context.renderSources([{source_kind: 'experiment', experiment_id: 'EXP-026', category, run_state}]);
+      assert.ok(output.includes(label), output);
+      if (category !== 'analysis') assert.ok(!output.includes('analysis'), output);
+    }
+  }],
+  ['missing and malicious categories render as saved records', () => {
+    for (const category of [undefined, null, '', 'unknown', payload, '__proto__', 'constructor', [], {}]) {
+      const output = context.renderSources([{source_kind: 'experiment', experiment_id: 'EXP-026',
+        category, run_state: 'completed', title: payload}]);
+      assert.ok(output.includes('Saved record'), output);
+      assert.ok(!output.includes('Completed analysis'), output);
+      assert.ok(!output.includes('<img'), output);
+    }
+  }],
   ['source footer carries safe experiment artifacts and paper details', () => {
     const output = context.renderSources([
       {source_kind: 'experiment', experiment_id: 'EXP-011', title: payload, run_state: 'design',
@@ -257,6 +280,22 @@ async function main() {
         assert.equal(sourceResult.safeExternal, true);
       }
       console.log('PASS Chromium: source links, disclosures and attack escaping at mobile/desktop widths');
+      for (const [category, expected] of [
+        ['analysis', 'Completed analysis'], ['concept', 'Completed concept'],
+        ['project_note', 'Completed project note'], [null, 'Saved record'],
+        [payload, 'Saved record'], ['__proto__', 'Saved record'],
+      ]) {
+        await page.evaluate(({category, payload}) => {
+          document.getElementById('response').innerHTML = renderSources([
+            {source_kind: 'experiment', experiment_id: 'EXP-026', run_state: 'completed', category, title: payload},
+          ]);
+        }, {category, payload});
+        await page.locator('summary').click();
+        assert.ok((await page.locator('#response').innerText()).includes(expected));
+        assert.equal(await page.locator('#response img, #response [onerror]').count(), 0);
+        assert.equal(await page.evaluate(() => window.__chatSecurityFlag), false);
+      }
+      console.log('PASS Chromium: category-aware labels and safe unknown-category fallback');
     } finally {
       await browser.close();
     }

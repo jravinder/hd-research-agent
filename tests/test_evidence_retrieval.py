@@ -307,6 +307,23 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.save("hypotheses_tracker.json", {"hypotheses": [{"drug": "NR"}]})
         self.assertEqual(ct.get_experiment_findings(experiment=10)["tracked_hypotheses"], [])
 
+    def test_publication_category_survives_compaction_without_relabeling_findings(self):
+        for category in ("analysis", "concept", "project_note"):
+            with self.subTest(category=category):
+                self.publications((26, {"category": category, "report": "data/report.md"}))
+                (self.root / "data/report.md").write_text("Saved project context.")
+                result = ct.get_experiment_findings(experiment=26)
+                self.assertEqual(result["experiments"][0]["category"], category)
+                self.assertEqual(result["experiments"][0]["run_state"], "completed")
+                self.assertIn('"category":"' + category + '"', model_result(result))
+                self.assertEqual(result["experiment_findings"][0]["source_kind"], "experiment_report")
+
+    def test_compact_publication_does_not_infer_or_forward_invalid_category(self):
+        for category in (None, "", "unknown", "<img onerror=alert(1)>", [], {}):
+            with self.subTest(category=category):
+                self.assertNotIn("category", ct._compact_publication({"category": category}))
+        self.assertNotIn("category", ct._compact_publication({"run_state": "completed"}))
+
     def test_requested_design_metadata_survives_real_formatter_cap(self):
         self.publications((11, {"run_state": "design", "limitations": ["Not for wear"],
                                "report": "data/report.md", "page": "experiment-11.html",

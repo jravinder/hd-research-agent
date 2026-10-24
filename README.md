@@ -150,6 +150,10 @@ partial analysis or an unbuilt design. A script alone is not a publication.
 
 1. Add a registry entry for each report, including variants. Keep unfinished work
    `draft`. Record the question, method, summary, limitations and report date.
+   Set `category` for every entry, including drafts: `analysis` for saved research
+   analyses, `concept` for design studies, or `project_note` for access probes,
+   repository investigations, failed-run audits and unexecuted plans. Category is
+   independent of `run_state`; a completed note is not a completed analysis.
 2. Review the report/results against the write-up. Record explicit SHA-256 values
    in `reviewed_sources`; changed artifacts require a fresh review, not automatic
    hash updates. Dedicated HTML pages are optional; report-only studies are supported.

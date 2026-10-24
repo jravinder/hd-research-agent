@@ -236,7 +236,7 @@ function renderSources(sources) {
       const id = source.experiment_id;
       if (typeof id !== 'string' || !/^EXP-[0-9]{3,}(?:-[A-Z0-9]+)*$/.test(id)) return '';
       label = id;
-      const links = [link('research.html?experiment=' + id, 'Study')];
+      const links = [link('research.html?experiment=' + id, 'Publication record')];
       for (const [field, name, pattern] of [
         ['report', 'Report (.md)', /^data\/experiment_[A-Za-z0-9_-]+_report\.md$/],
         ['results', 'Results (.json)', /^data\/experiment_[A-Za-z0-9_-]+_results\.json$/],
@@ -244,8 +244,10 @@ function renderSources(sources) {
       ]) {
         if (typeof source[field] === 'string' && pattern.test(source[field])) links.push(link(source[field], name));
       }
-      const states = {completed: 'Completed analysis', partial: 'Partial analysis', design: 'Design study'};
-      content = `<p>${escapeHtml(states[source.run_state] || 'Saved study')}. AI-generated, unvalidated.</p><div class="flex flex-wrap gap-3 mt-1">${links.join('')}</div>`;
+      const category = new Map([['analysis', 'analysis'], ['concept', 'concept'], ['project_note', 'project note']]).get(source.category);
+      const state = new Map([['completed', 'Completed'], ['partial', 'Partial'], ['design', 'Design']]).get(source.run_state) || 'Saved';
+      const recordLabel = category ? `${state} ${category}` : 'Saved record';
+      content = `<p>${escapeHtml(recordLabel)}. AI-generated, unvalidated.</p><div class="flex flex-wrap gap-3 mt-1">${links.join('')}</div>`;
     } else {
       const pmid = String(source.pmid || '');
       if (!/^[0-9]{1,9}$/.test(pmid) || Number(pmid) === 0) return '';

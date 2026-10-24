@@ -13,7 +13,7 @@
 .workspace-link, .corpus-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 .workspace-main .material-symbols-outlined { font-size: 20px; width: 20px; height: 20px; line-height: 20px; overflow: hidden; flex-shrink: 0; }
 .research-disclaimer { color: var(--research-muted, #57534e); padding: 14px 0; border-top: 1px solid var(--research-rule, #e7e5e4); font-size: 13px; line-height: 1.7; margin: 22px 0 8px !important; }
-.workspace-toolbar { display: grid; grid-template-columns: minmax(200px, 1fr) 200px 160px; gap: 16px; padding: 0 0 22px; margin: 0; border-bottom: 1px solid #d6d3d1; }
+.workspace-toolbar { display: grid; grid-template-columns: minmax(200px, 1fr) 170px 150px 150px; gap: 16px; padding: 0 0 22px; margin: 0; border-bottom: 1px solid #d6d3d1; }
 .workspace-toolbar label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .workspace-toolbar input, .workspace-toolbar select { width: 100%; min-width: 0; height: 48px; border: 1px solid #a8a29e; border-radius: 4px; background: #fff; color: var(--research-ink, #292524); font: inherit; font-size: 16px; padding: 8px 10px; }
 .search-field > div { position: relative; }
@@ -63,7 +63,8 @@
 @media (max-width: 900px) {
   .workspace-layout { grid-template-columns: 260px minmax(0, 1fr); }
   #study-detail { padding-left: 24px; }
-  .workspace-toolbar { grid-template-columns: minmax(180px, 1fr) 175px 140px; }
+  .workspace-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .search-field { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
   .workspace-main h1 { font-size: 26px !important; }
@@ -72,6 +73,7 @@
   .workspace-heading > a { margin-top: 10px; }
   .workspace-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .search-field { grid-column: 1 / -1; }
+  .category-field { grid-column: 1 / -1; }
   .workspace-toolbar select { font-size: 16px; }
   .workspace-layout { display: block; }
   .experiment-browser { border-right: 0; border-bottom: 1px solid #d6d3d1; }
