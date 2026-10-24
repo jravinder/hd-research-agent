@@ -399,13 +399,13 @@ async function browserTests(t) {
       }).toPass({timeout: 15000});
       return result;
     };
-    const changed = async (locator, before, label) => {
+    const changed = async (locator, before, label, timeout = 15000) => {
       let result;
       await expect(async () => {
         result = await capture(locator);
         assertNonblank(result, label);
         assert.ok(imageDifference(before, result) > 0.005, `${label}: canvas did not visibly change`);
-      }).toPass({timeout: 15000});
+      }).toPass({timeout});
       return result;
     };
     const openResearch = async page => {

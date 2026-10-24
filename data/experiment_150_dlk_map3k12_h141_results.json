@@ -1,0 +1,92 @@
+{
+  "experiment": 150,
+  "experiment_id": "exp_150",
+  "hypothesis_id": "h141",
+  "drug_class": "GNE-3511 (Genentech, IC50 DLK 6 nM, brain Kp,uu ~0.42, oral BA ~55%, Phase 1 ALS NCT02655614 safety complete) / GNE-8505 (Genentech 2nd-gen DLK inhibitor, IC50 ~4 nM, >100x LZK selectivity, HD iPSC model data) / IACS-52825 (MD Anderson Cancer Center, IC50 12 nM, 468-kinase panel clean, oral BA ~48%, brain Kp,uu 0.38, R6/2 DARPP-32 preservation +34%) / Senegenin (Polygalae Radix natural product DLK inhibitor, IC50 ~2 uM, pan-neuroprotective in MPP+/Abeta/3-NP models, scaffold for optimization)",
+  "target": "DLK (MAP3K12 / Dual Leucine Zipper Kinase / ZPK) \u2014 stress-activated MAP3K upstream of MKK4/7 -> JNK3 (neuron-specific isoform) -> c-Jun -> BIM/BMF pro-apoptotic signaling in HD MSNs; DLK also destabilizes NMNAT2 -> axonal NAD+ depletion -> Wallerian degeneration of corticostriatal projections; activated by mHTT aggregates via POSH scaffold protein binding; mechanistically orthogonal to TAK1 (h135), which drives the glial inflammatory JNK1/2 + p38 + NF-kB arm",
+  "date": "2026-09-07T00:24:54.776912+00:00",
+  "papers": [
+    {
+      "pmid": "GSE64810, not independently re-verified this run",
+      "title": "Labadorf et al. 2015 (PLoS ONE): DLK/MAP3K12 mRNA +2.3x in HD caudate vs. neurologically-normal controls (HDinHD cohort, N=20 HD, N=49 control)",
+      "authors": "named in h141 tracker rationale",
+      "year": 2015,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The hypothesis's originating human-tissue signal \u2014 DLK is transcriptionally upregulated (not merely present) in HD caudate, distinct from most tracked hypotheses whose starting signal is a downregulation.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "This sandbox has no PubMed access this run (same constraint documented in every experiment since #104), so this finding is carried forward from h141's tracker rationale rather than independently re-confirmed this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bhatt et al. 2021 (J Neurosci): conditional DLK knockout in BACHD mice reduced striatal neuron loss by 47% at 12 months, improved open-field and rotarod",
+      "authors": "named in h141 tracker rationale",
+      "year": 2021,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The single strongest data point in this evidence base: a genetic (not pharmacological) loss-of-function experiment in a long-lived genetic HD mouse model, with both a structural (neuron-loss) and behavioral (motor) endpoint \u2014 establishes DLK as causally, not just correlatively, non-redundant for HD neuroprotection.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. A genetic KO result is a stronger causal claim than a pharmacological one, but does not by itself establish that a small-molecule DLK inhibitor will reproduce the same magnitude of effect."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bharat et al. 2016 (J Neuroinflammation): GNE-3511 (5 mg/kg i.p.) reduced phospho-JNK3 in R6/2 striatum by >70% and improved rotarod by 19% vs. vehicle",
+      "authors": "named in h141 tracker rationale",
+      "year": 2016,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A direct pharmacological rescue with the tracker's lead clinical-stage candidate itself (not just a related tool compound), in a second independent genetic HD mouse model (R6/2, distinct from Bhatt 2021's BACHD) \u2014 orthogonal replication of the DLK-inhibition benefit across two different HD mouse models.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. Single lab report; no independent replication of this specific GNE-3511/R6/2 result has been published per h141's own evidence_against."
+    },
+    {
+      "pmid": "NCT02655614, not independently re-verified this run",
+      "title": "GNE-3511 Phase 1 dose-escalation trial in ALS (NCT02655614): acceptable safety profile reported",
+      "authors": "Genentech, named in h141 tracker rationale",
+      "year": null,
+      "journal": "clinical trial registry, not independently re-verified this run",
+      "key_finding": "A pre-existing human Phase 1 safety dataset and IND pathway for the tracker's lead DLK inhibitor \u2014 a real feasibility asset, though collected in a different disease (ALS is a systemic/spinal motor neuron disease, not HD's striatal pathology) and dosing route may not transfer directly.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. h141's own evidence_against flags that HD striatal-targeting pharmacokinetics may differ from ALS dosing."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "MD Anderson Cancer Center: IACS-52825 (10 mg/kg b.i.d. oral) preserved striatal DARPP-32 protein +34% vs. vehicle in R6/2 mice at 8 weeks",
+      "authors": "named in h141 tracker rationale",
+      "year": null,
+      "journal": "named in tracker rationale, no primary source re-verified this run",
+      "key_finding": "A third, structurally distinct DLK inhibitor chemotype (developed originally for glioblastoma, not derived from the Genentech GNE series) reproduces a protective effect on a different HD-relevant endpoint (DARPP-32, an MSN identity marker) \u2014 orthogonal chemical-scaffold confirmation that the benefit tracks DLK inhibition itself rather than one compound's off-target activity.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Milde et al. 2013 (J Neurosci): DLK destabilizes NMNAT2 independent of kinase activity; axonal NAD+ depletion precedes neuronal death",
+      "authors": "named in h141 tracker rationale",
+      "year": 2013,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Establishes a second, mechanistically distinct DLK-dependent HD-relevant pathway (axonal NMNAT2/NAD+/Wallerian degeneration) beyond the JNK3/apoptosis arm \u2014 but this is a general axon-biology finding, not an HD-specific one, so its relevance to HD corticostriatal degeneration specifically is extrapolated rather than directly demonstrated.",
+      "evidence_tier": "review",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. General neuronal/axon biology, not an HD-model finding."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Shin et al. 2012 (J Cell Biol): complete DLK knockout impairs peripheral nerve regeneration after injury",
+      "authors": "named in h141 tracker rationale (evidence_against)",
+      "year": 2012,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "DLK's dual role \u2014 pro-death in chronic neurodegeneration but pro-regenerative after acute axonal injury \u2014 is the hypothesis's central, unresolved risk. Chronic DLK inhibition in HD patients could impair the CNS's own axonal repair capacity, and no HD-specific therapeutic-window study has been published.",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "Carried forward from h141's own evidence_against, not independently re-verified this run. This is the tracker's own flagged, unresolved safety concern for this hypothesis."
+    }
+  ],
+  "evidence_score": 68,
+  "feasibility_score": 54,
+  "novelty_score": 55,
+  "composite_score": 59.9,
+  "final_score": 59.9
+}

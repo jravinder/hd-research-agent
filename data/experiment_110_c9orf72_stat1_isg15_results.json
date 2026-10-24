@@ -1,0 +1,64 @@
+{
+  "experiment": 110,
+  "hypothesis": "h174",
+  "date": "2026-08-07T12:49:49.069351",
+  "target": "C9orf72 -> Stat1 -> Isg15 -> proteasome ISGylation axis",
+  "strategies": [
+    {
+      "id": "B",
+      "name": "Nifuroxazide \u2014 repurposed dual STAT1/STAT3 inhibitor",
+      "drug": "Nifuroxazide (FDA/EMA-approved antidiarrheal, Nelson et al. 2008 Mol Cancer Ther)",
+      "rationale": "Nifuroxazide blocks JAK-independent STAT1 and STAT3 tyrosine phosphorylation and has a substantially better long-term tolerability profile than fludarabine (decades of use as an over-the-counter antidiarrheal in some markets). It has also been explored preclinically in neuroinflammation contexts, giving it more CNS-relevant precedent than fludarabine despite weaker STAT1 selectivity.",
+      "mechanism": "Nifuroxazide \u2192 inhibits STAT1/STAT3 tyrosine phosphorylation \u2192 reduced Stat1-dependent Isg15 transcription \u2192 hypothesized reduction in proteasome ISGylation and improved mHTT clearance",
+      "evidence_score": 32,
+      "feasibility_score": 55,
+      "novelty_score": 55,
+      "scoring_notes": [
+        "+15: Favorable chronic tolerability profile vs fludarabine (approved for long-term OTC use in some markets)",
+        "+12: Prior preclinical use in neuroinflammation/neurodegeneration models gives some CNS-context precedent",
+        "-18: Dual STAT1/STAT3 action is less selective for this specific axis than a STAT1-only tool would be",
+        "-15: No HD, C9orf72, or ISGylation data exists for nifuroxazide \u2014 fully extrapolated",
+        "-12: Brain penetrance and CNS pharmacokinetics are not well characterized in public literature"
+      ],
+      "composite_score": 44.6
+    },
+    {
+      "id": "A",
+      "name": "Fludarabine \u2014 repurposed direct STAT1 inhibitor",
+      "drug": "Fludarabine (2-fluoro-ara-AMP, FDA-approved oncology drug, Frank et al. 1999 Nat Med)",
+      "rationale": "Fludarabine blocks STAT1 expression and phosphorylation at sub-cytotoxic concentrations, independent of its antimetabolite chemotherapy mechanism. If wt-C9orf72-driven Stat1 activation is upstream of the pathogenic Isg15 induction reported in PMID 42562736, STAT1 blockade is the most direct existing pharmacological entry point into this axis, even without an ISGylation-specific tool compound.",
+      "mechanism": "Fludarabine \u2192 reduced STAT1 protein level and Tyr701 phosphorylation \u2192 reduced Stat1-dependent Isg15 transcription \u2192 less ISGylation of proteasome subunits (hypothesized) \u2192 restored 26S proteasome mHTT clearance capacity",
+      "evidence_score": 35,
+      "feasibility_score": 40,
+      "novelty_score": 60,
+      "scoring_notes": [
+        "+15: FDA-approved compound with an established direct (non-JAK) STAT1 inhibition mechanism (Frank 1999)",
+        "+10: STAT1 sits directly upstream of Isg15 in the exact axis reported in PMID 42562736",
+        "-20: No HD or proteasome-ISGylation data for fludarabine exists \u2014 extrapolated from oncology/immunology pharmacology only",
+        "-18: Known myelosuppression and neurotoxicity at oncology dosing; a chronic CNS-safe HD dosing regimen is unestablished",
+        "-10: STAT1 has broad transcriptional roles beyond Isg15 \u2014 off-target immune suppression is a real concern for chronic dosing"
+      ],
+      "composite_score": 42.8
+    },
+    {
+      "id": "C",
+      "name": "USP18 / ISGylation pathway \u2014 target validation only, no compound",
+      "drug": "None \u2014 undrugged target, flagged for future tool-compound development",
+      "rationale": "The most mechanistically precise intervention point is the ISGylation step itself: USP18 (UBP43) is the principal deconjugating protease that removes ISG15 from substrate proteins, and HERC5/UBE1L are the conjugating machinery upstream. Enhancing USP18 deISGylase activity, or blocking HERC5/UBE1L conjugation, would act directly on proteasome ISGylation rather than through broad STAT1 transcriptional inhibition. No small-molecule modulator of USP18, HERC5, or UBE1L has advanced beyond research-tool status for any indication, so this strategy is included as an honest flag of the most target-precise option, not a tractable near-term candidate.",
+      "mechanism": "Hypothetical USP18 activator or HERC5/UBE1L inhibitor \u2192 reduced/reversed ISGylation of proteasome subunits \u2192 direct restoration of 26S proteasome activity, independent of upstream STAT1 transcriptional effects",
+      "evidence_score": 20,
+      "feasibility_score": 15,
+      "novelty_score": 85,
+      "scoring_notes": [
+        "+20: Most mechanistically direct point of intervention in the reported axis (acts on the modification itself, not an upstream transcription factor)",
+        "+15: Avoids the broad off-target transcriptional effects of STAT1 inhibition",
+        "-30: No USP18, HERC5, or UBE1L-directed compound exists beyond a research tool for any disease, let alone HD",
+        "-25: Feasibility is essentially zero on a near-term horizon \u2014 would require a full drug-discovery campaign from scratch",
+        "-10: Whether enhancing (vs. inhibiting) USP18/deISGylase activity is the correct therapeutic direction cannot be confirmed from the truncated source abstract available to this pipeline run"
+      ],
+      "composite_score": 34.8
+    }
+  ],
+  "best_strategy": "Nifuroxazide \u2014 repurposed dual STAT1/STAT3 inhibitor",
+  "best_score": 44.6
+}

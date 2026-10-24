@@ -1,0 +1,70 @@
+{
+  "experiment": 50,
+  "experiment_id": "exp_050",
+  "hypothesis_id": "h111",
+  "drug_class": "AL002c (Alector/AbbVie biparatopic anti-TREM2 mAb) / 4D9 (Chen 2023 mouse-surrogate anti-TREM2 agonist mAb) -- TREM2 microglial agonist antibodies",
+  "target": "TREM2 (Triggering Receptor Expressed on Myeloid cells 2) -- C-type lectin-like receptor on striatal microglia; DAP12 (TYROBP) co-receptor -> SYK/BTK -> PI3K/Akt -> mTOR -> enhanced phagocytosis of mHTT aggregates + neuroprotective disease-associated microglial (DAM) state",
+  "date": "2026-08-26T06:26:16.170144+00:00",
+  "papers": [
+    {
+      "pmid": "36563437",
+      "title": "Single-cell transcriptomics of HD patient caudate reveals TREM2+ homeostatic microglial depletion",
+      "authors": "Bhambri et al.",
+      "year": 2023,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "TREM2+ homeostatic microglial cluster is selectively depleted in manifest HD caudate; surviving microglia downregulate TREM2/DAP12/APOE/CSF1R (anti-DAM signature) while upregulating pro-inflammatory CXCL10 and CCL4.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "Direct human postmortem HD tissue finding, not a mouse model proxy -- the tracker's strongest single data point for this hypothesis. Cross-sectional design cannot establish whether TREM2 depletion precedes or follows neurodegeneration."
+    },
+    {
+      "pmid": "NCT04592341",
+      "title": "AL002c Phase 2 INVOKE-2 trial (Alzheimer disease, n=265)",
+      "authors": "Alector/AbbVie",
+      "year": 2024,
+      "journal": "clinicaltrials.gov",
+      "key_finding": "CSF sTREM2 elevated dose-dependently (confirmed CNS target engagement); CSF p217+tau reduced vs. placebo; antibody detected in CSF at ~0.3% of serum concentration; primary cognitive endpoint (CDR-SB) not met.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Completed human Phase 2 dosing with confirmed CNS biomarker engagement, but in Alzheimer disease, not HD, and the trial missed its primary clinical endpoint -- biomarker success did not translate to cognitive benefit in that indication."
+    },
+    {
+      "pmid": "36973386",
+      "title": "4D9 anti-TREM2 agonist mAb in 5xFAD and P301S tauopathy mice",
+      "authors": "Chen et al.",
+      "year": 2023,
+      "journal": "Nature Communications",
+      "key_finding": "Anti-TREM2 agonist mAb increased microglial plaque coverage, reduced inflammatory cytokines (IL-6, TNF-alpha, IL-1beta), and improved cognitive outcomes vs. isotype control.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Establishes agonist-antibody proof-of-concept in amyloid/tau aggregate models, not an HD genetic mouse model; mHTT aggregate clearance by TREM2 agonism has not been directly tested in vivo."
+    },
+    {
+      "pmid": "h039_comparator",
+      "title": "Complement cascade inhibitors -- anti-C1q mAbs, C3 inhibitors, C5aR antagonists (h039 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h039 (score 70, Experiment #13) blocks the complement cascade directly upstream of the C1q/C3-tagged synaptic pruning that microglia (including TREM2-agonized microglia) execute via CR3.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "h111's own tracker rationale names h039 as mechanistically distinct -- complement blockade prevents the pruning signal itself, while TREM2 agonism amplifies the microglial phagocytic machinery that reads that signal, creating a plausible combination-therapy tension rather than redundancy."
+    },
+    {
+      "pmid": "h043_comparator",
+      "title": "Pepinemab (VX15/2503) anti-SEMA4D monoclonal antibody (h043 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h043 (score 70, Experiment #15) blocks SEMA4D-driven microglial activation and axon damage signaling, a different upstream trigger of HD neuroinflammation than the TREM2/DAP12 phagocytic-receptor axis.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "h111's own tracker rationale lists h043 alongside h039, h051, and h107 as separate arms of HD neuroinflammation targeting; pepinemab already has human Huntington's disease Phase 2 dosing history (SIGNAL trial) that no TREM2-directed compound has yet accumulated."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 64,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}

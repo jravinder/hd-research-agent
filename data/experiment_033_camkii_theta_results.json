@@ -1,0 +1,92 @@
+{
+  "experiment": 33,
+  "experiment_id": "exp_033",
+  "hypothesis_id": "h094",
+  "drug_class": "CaMKII\u03b8 inhibitors (KN-93 / isoform-selective analogues)",
+  "target": "CaMKII theta (\u03b8) isoform (CAMK2T) -- dominant CaMKII variant in striatal MSNs -- Thr286/287 autophosphorylation site dysregulated by mHTT, driving constitutive activation, NMDA receptor hyperactivation, and dendritic spine loss",
+  "date": "2026-08-22T00:24:50.378890+00:00",
+  "papers": [
+    {
+      "pmid": "42436982",
+      "title": "Huntingtin multimerization model -- CaMKII\u03b8 co-immunoprecipitation with mHTT N-terminal fragment",
+      "authors": "HD huntingtin-interactome literature (tracker pmid_anchor)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "CaMKII\u03b8 co-immunoprecipitated with the mHTT N-terminal fragment in vivo, the direct molecular evidence linking the kinase to the aggregating protein and the tracker's sole PMID anchor for h094.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The strongest single datapoint for this hypothesis -- direct physical interaction data -- but not independently re-verified against live PubMed in this run (E-utilities blocked here)."
+    },
+    {
+      "pmid": "kn93_r62_spine_rescue",
+      "title": "KN-93 pan-CaMKII inhibition rescues dendritic spine loss in the R6/2 HD mouse model",
+      "authors": "CaMKII/HD preclinical literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "KN-93, a broad (non-isoform-selective) CaMKII inhibitor, rescued dendritic spine density in the R6/2 transgenic HD mouse model, the functional preclinical readout behind the hypothesis.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "In vivo HD-specific efficacy signal, but obtained with a pan-CaMKII compound -- it does not itself demonstrate that theta-selective inhibition alone reproduces the effect."
+    },
+    {
+      "pmid": "camk2t_allen_atlas",
+      "title": "CAMK2T (CaMKII\u03b8) striatal MSN enrichment -- Allen Brain Atlas single-cell RNA-seq",
+      "authors": "Allen Brain Atlas single-cell expression data (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Single-cell RNA-seq atlas data shows CAMK2T as the most enriched CaMKII isoform in striatal medium spiny neurons relative to CaMKII\u03b1 (hippocampus) and CaMKII\u03b4 (heart), the anatomical basis for the therapeutic-window argument.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Expression-atlas evidence for target selectivity, not functional or interventional data on its own."
+    },
+    {
+      "pmid": "psd95_camkii_scaffold",
+      "title": "mHTT disruption of the PSD-95/CaMKII scaffolding complex at MSN synapses",
+      "authors": "HD synaptic proteostasis literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Mutant huntingtin disrupts the postsynaptic PSD-95/CaMKII scaffolding complex in MSN synapses, a proposed structural link between mHTT aggregation and downstream CaMKII\u03b8/NMDA receptor dysregulation.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Mechanistic-linkage evidence rather than a direct efficacy or biomarker readout."
+    },
+    {
+      "pmid": "h065_comparator",
+      "title": "Memantine / amantadine -- NMDA receptor antagonists (h065 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h065 (score 62, exploring) blocks NMDA glutamate receptors directly -- one signalling step downstream of h094's CaMKII\u03b8 target on the same excitotoxic cascade, and already FDA-approved (Alzheimer's, Parkinson's) with extensive human safety data.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The tracker's closest mechanistic neighbor to h094: both aim to interrupt striatal MSN excitotoxicity, but h065 acts at the receptor itself (broad, symptomatic precedent) while h094 acts on an upstream kinase (narrower, unproven target)."
+    },
+    {
+      "pmid": "h102_comparator",
+      "title": "CLP257 / CLP290 / SW02 -- KCC2 (SLC12A5) positive allosteric modulators (h102 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h102 (score 65, exploring) restores chloride homeostasis via KCC2 potentiation -- a parallel route to reducing MSN excitotoxic vulnerability that does not touch CaMKII signalling at all.",
+      "evidence_tier": "cell",
+      "relevance": 3,
+      "note": "Useful boundary check: h102 and h094 both target excitotoxicity-adjacent MSN vulnerability but via non-overlapping mechanisms (chloride transport vs. kinase signalling), so the two are complementary rather than redundant."
+    },
+    {
+      "pmid": "h084_comparator",
+      "title": "WVE-003 -- stereopure allele-selective ASO targeting SNP rs362331 (h084 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h084 (score 74, clinical_trial) lowers mutant HTT mRNA at the genetic root cause. The h094 tracker entry explicitly names h084 (and h062) as combination partners: mHTT-lowering addresses cause, CaMKII\u03b8 inhibition would address the downstream excitotoxic consequence.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "Included because the tracker's own h094 rationale text raises this combination explicitly, not because the two share a mechanism -- h084 is the most clinically advanced compound in the tracker overall."
+    }
+  ],
+  "evidence_score": 72,
+  "feasibility_score": 62,
+  "novelty_score": 62,
+  "composite_score": 66.0,
+  "final_score": 66.0
+}

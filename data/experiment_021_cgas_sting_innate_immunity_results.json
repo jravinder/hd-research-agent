@@ -1,0 +1,59 @@
+{
+  "experiment": 21,
+  "experiment_id": "exp_021",
+  "hypothesis_id": "h049",
+  "drug_class": "cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
+  "target": "cGAS (cyclic GMP-AMP synthase) / STING (STimulator of INterferon Genes) / innate immune mtDNA-sensing axis in HD neurons",
+  "date": "2026-09-05T12:24:47.019472+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "pSTING/pIRF3/ISG elevation and mtDNA release documented in R6/2 and zQ175 HD mouse striatum",
+      "authors": "per h049 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Immunofluorescence and TEM evidence of upstream mHTT-driven mitochondrial membrane permeabilization and cytosolic mtDNA release, feeding a documented downstream pSTING/pIRF3/ISG activation signature in two independent HD mouse models.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "HD iPSC-derived neurons show cGAS-STING-dependent IFN-beta induction",
+      "authors": "per h049 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Human-relevant, cell-autonomous cGAS-STING activation in HD patient iPSC-derived neurons, independent of immune-cell infiltration -- a stronger translatability signal than mouse-only data alone.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "H-151 suppresses ISG expression, microglial activation, and improves motor behavior in HD mouse models",
+      "authors": "per h049 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Direct pharmacological proof of concept: a selective, CNS-penetrant STING inhibitor produces a behavioral (motor) benefit in vivo, not just a biomarker change.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale; not independently re-verified against a primary source this run."
+    },
+    {
+      "pmid": "NCT02093897",
+      "title": "Amlexanox Phase 2 NAFLD/obesity trial",
+      "authors": "per h049 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Amlexanox is FDA-approved (aphthous ulcers), oral, and CNS-penetrant, with completed Phase 2 human dosing in NAFLD/obesity -- but that trial did not demonstrate significant efficacy vs. placebo on its primary endpoint, suggesting TBK1/IKKe inhibition alone may be insufficient without more selective STING targeting.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale (evidence_for and evidence_against entries); not independently re-verified against ClinicalTrials.gov this run."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 60,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

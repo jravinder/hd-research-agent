@@ -1,0 +1,38 @@
+{
+  "experiment": 162,
+  "experiment_id": "exp_162",
+  "hypothesis_id": "h153",
+  "drug_class": "GLYN122 (Galyan, Ewald, Jalencas et al., ETH Zurich / Universitat Pompeu Fabra Barcelona, 2022) -- a small molecule (MW ~380 Da estimated, drug-like) identified by in-silico fragment scanning across the mHTT polyQ surface; CNS-active in R6/2 mice; no clinical trials or named commercial program as of this report",
+  "target": "mHTT polyQ domain surface binding site, coupled to the autophagy-lysosomal pathway -- GLYN122 directly binds a predicted allosteric surface epitope on the mutant huntingtin polyQ expansion identified by fragment-based virtual screening; binding reduces mHTT protein levels and upregulates autophagy genes in neurons. Mechanistically distinct from every other tracked strategy in its class: h014/h032/h056/h084/h087 lower mHTT mRNA/protein via ASOs, RNAi, or splice modification rather than binding the folded/expanded protein directly; h009 and h080 inhibit mHTT aggregation via different chemotypes (a repurposed PD pyrazole class, and TG2-crosslinking/multimerization blockers, respectively) without a polyQ surface-binding mechanism or a coupled autophagy effect; h002/h003/h053/h061/h099/h150/h151 induce autophagy upstream (GSK-3beta, mTOR/AMPK, mitophagy, WASH/retromer, TRPML1, p75NTR) without directly engaging mHTT itself. GLYN122 is the tracker's only entry combining direct polyQ-surface engagement with a secondary autophagy-induction effect in one molecule.",
+  "date": "2026-09-13T18:27:37.759953+00:00",
+  "papers": [
+    {
+      "pmid": "PMC9668931",
+      "title": "Fragment-based discovery of a small molecule that binds mutant huntingtin polyQ and reduces its levels via autophagy induction",
+      "authors": "Galyan S, Ewald C, Jalencas X, et al.",
+      "year": 2022,
+      "journal": "Scientific Reports 12:19642, DOI 10.1038/s41598-022-21900-2",
+      "key_finding": "In-silico fragment scanning across the full mHTT polyQ surface predicted four hit fragments; two rounds of structural analog testing identified GLYN122 as the lead. In vitro: direct binding to mHTT polyQ in an affinity assay, reduced mHTT protein levels, and upregulated an autophagy gene panel in mHTT-expressing striatal neurons. In vivo (R6/2 transgenic HD mice): reduced mHTT protein in both cortex and striatum, and improved motor symptoms in behavioral assays -- a single study spanning binding assay, cellular, and whole-animal transgenic HD-model evidence tiers.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from h153's own tracker rationale, not independently re-confirmed against the primary source (PMC9668931) this run -- no PubMed/PMC access from this cloud sandbox."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "R6/2 transgenic mouse model validity for HD motor-phenotype and mHTT-burden pharmacology",
+      "authors": "named in h153 tracker rationale as the in vivo model used",
+      "year": null,
+      "journal": "standard HD field model, not independently re-verified this run",
+      "key_finding": "R6/2 is a widely used, aggressive transgenic HD mouse model with an early, robust motor phenotype -- the same in vivo model used to validate h148 (Necrostatin-1/RIPK1) in this backlog sweep, giving GLYN122's in vivo claim a comparable model-validity baseline to that experiment's strongest evidence point.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Model-choice context, not an independent data point on GLYN122 itself."
+    }
+  ],
+  "evidence_score": 68,
+  "feasibility_score": 40,
+  "novelty_score": 70,
+  "composite_score": 58.7,
+  "final_score": 58.7,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h153 (GLYN122), a long-standing tracker entry (genuine score 58) whose experiment_script field pointed to a nonexistent file across many prior coverage-scan cycles (self-flagged in Experiment #140 as deferred, not fixed). Backed by a single study spanning binding-assay, cellular, and R6/2 in vivo evidence tiers, but capped on feasibility by the total absence of any named development program since its 2022 publication."
+}

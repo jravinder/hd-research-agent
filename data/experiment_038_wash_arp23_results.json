@@ -1,0 +1,59 @@
+{
+  "experiment": 38,
+  "experiment_id": "exp_038",
+  "hypothesis_id": "h099",
+  "drug_class": "WASH complex activators / retromer pharmacological stabilizers (VPS35-VPS29 chaperones) / Arp2/3 NPF upregulators",
+  "target": "WASH complex (WASHC1-5 / FAM21 / Strumpellin / KIAA1033) / Arp2/3 complex (ARPC1-5, ARP2/3) -- actin-nucleation-driven endosomal microautophagy (e-MI) at late endosomes/multivesicular bodies (MVBs) in HD striatal neurons",
+  "date": "2026-08-23T06:25:58.658668+00:00",
+  "papers": [
+    {
+      "pmid": "PREPRINT-10.64898-2026.07.09.737473",
+      "title": "WASH complex uniquely required for physiological endosomal microautophagy (e-MI) via Arp2/3 actin nucleation",
+      "authors": "2026 e-MI/Autophagy preprint literature (tracker source anchor)",
+      "year": 2026,
+      "journal": "Autophagy (preprint)",
+      "key_finding": "Among actin nucleation-promoting factors (WASp, SCAR, Wash), only WASH loss eliminates e-MI -- WASp and SCAR overexpression cannot compensate -- establishing WASH as the non-redundant regulator of Arp2/3-dependent branched actin assembly that drives e-MI induction and flux at late endosomal membranes.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The tracker's foundational mechanistic anchor for e-MI/WASH non-redundancy, but a general cell-biology finding, not yet tested in an HD-specific neuronal model."
+    },
+    {
+      "pmid": "PREPRINT-10.64898-2026.07.06.736704",
+      "title": "HTT interactome meta-analysis: mHTT gains contacts with the actin-cytoskeletal network relative to wtHTT",
+      "authors": "2026 HTT affinity-proteomics meta-analysis (tracker source anchor)",
+      "year": 2026,
+      "journal": "unspecified preprint server (tracker source anchor)",
+      "key_finding": "Integrating four independent HTT affinity-proteomics datasets, mHTT gains new contacts with a synaptic and actin-cytoskeletal network relative to wtHTT, placing actin-organizing machinery -- including the WASH complex -- at the epicenter of mHTT's rewired interactome.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "The convergent HD-specific signal that motivated h099's entry into the tracker; it establishes an interactome association, not a functional e-MI flux measurement in HD neurons."
+    },
+    {
+      "pmid": "h003_comparator",
+      "title": "Metformin -- mTOR-independent AMPK autophagy induction (h003 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h003 (score 72, exploring) targets AMPK-driven macroautophagy, an mTOR-linked route mechanistically distinct from the mTOR-independent e-MI pathway h099 proposes, and already carries an FDA-approved, decades-dosed repurposing candidate.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's most evidence-mature protein-quality-control comparator, useful for showing how much further along the repurposing pipeline the mTOR-macroautophagy route already is."
+    },
+    {
+      "pmid": "h022_comparator",
+      "title": "PROTACs -- ubiquitin-proteasome-directed mHTT degradation (h022 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h022 (score 83, preclinical) is the tracker's highest-scoring protein-quality-control strategy, directly tagging mHTT for proteasomal degradation via the ubiquitin-proteasome system, a mechanistically distinct and more clinically mature route than e-MI's endosomal/lysosomal clearance.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "The tracker's ceiling comparator in this mechanism family, included to show h099 sits well below the most advanced protein-clearance strategy despite its mechanistic novelty."
+    }
+  ],
+  "evidence_score": 60,
+  "feasibility_score": 45,
+  "novelty_score": 85,
+  "composite_score": 61.0,
+  "final_score": 61.0
+}

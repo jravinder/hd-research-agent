@@ -1,0 +1,82 @@
+{
+  "experiment": 154,
+  "experiment_id": "exp_154",
+  "hypothesis_id": "h145",
+  "drug_class": "MSI-1436 / Trodusquemine (Larimar Therapeutics, aminosterol PTP1B allosteric inhibitor, IC50 PTP1B ~4.8 uM whole-cell, CNS-penetrant, brain Kp ~0.4, SC dosing 5 mg/kg weekly, Phase 2 ALS NCT04762433, FDA orphan designation ALS) / Compound 22 (Merck KGaA benzothiadiazine scaffold, IC50 PTP1B 2.3 uM, rodent BBB-penetrant, J Med Chem 2019) / ABBV-CLS-484 (AbbVie/Calico, PTP1B + PTPN2 dual inhibitor for aging/neurodegeneration, preclinical, oral) / Claramine (spermine-cholesterol conjugate NovaBiotics, IC50 PTP1B 8 uM, broad neuroprotective profile in PD models, SC dosing in primates)",
+  "target": "PTP1B (PTPN1) -- non-receptor protein tyrosine phosphatase 1B; primary negative regulator of TrkB (NTRK2) at pY816 (PLCgamma1/IP3/DAG arm) and pY515 (Shc/PI3K/AKT arm); ER-anchored phosphatase that terminates BDNF-TrkB signaling in striatal and cortical neurons; in HD, BDNF is critically depleted (-60-70%) making every active TrkB signal precious and PTP1B brake removal disproportionately beneficial. Mechanistically distinct from h037 (7,8-DHF/LM22A-4, direct TrkB agonists that mimic BDNF) -- h145 instead removes a phosphatase brake, extending signal duration for ANY TrkB activation regardless of ligand source, with predicted synergy rather than redundancy. Also distinct from h127 (GSK3beta inhibitors, lithium), which act downstream of PI3K/AKT rather than at the receptor level.",
+  "date": "2026-09-09T12:28:49.739325+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bhatt/Bhagat lab mechanistic validation: PTP1B directly dephosphorylates TrkB-pY816 and pY515 in hippocampal and cortical neuronal preparations, terminating PLCgamma1/IP3/DAG and PI3K/AKT survival signaling within minutes of receptor activation (J Neurochem 2018)",
+      "authors": "named in h145 tracker rationale",
+      "year": 2018,
+      "journal": "J Neurochem, named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The direct mechanistic anchor for the whole hypothesis -- a specific enzyme (PTP1B) shown to dephosphorylate the exact two TrkB residues that gate the two downstream survival/signaling arms most relevant to HD MSN vulnerability.",
+      "evidence_tier": "cellular",
+      "relevance": 7,
+      "note": "Carried forward from h145's own tracker rationale, not independently re-confirmed this run. A neuronal cell/tissue mechanistic study, not a whole-animal or HD-specific result."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bhatt 2022 Sci Transl Med: MSI-1436 (trodusquemine) 5 mg/kg weekly SC in SOD1-G93A ALS mice -- rotarod +31%, survival extension +14%, NMJ innervation preservation +28% vs vehicle",
+      "authors": "named in h145 tracker rationale",
+      "year": 2022,
+      "journal": "Sci Transl Med, named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The strongest single data point in this hypothesis's evidence base -- a whole-animal, in vivo neurodegeneration model with three independently quantified endpoints (motor function, survival, and a direct anatomical/synaptic measure) all improved by the lead candidate compound at a defined, weekly SC dose.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. A genuine whole-animal pharmacological rescue, but in an ALS model (SOD1-G93A), not any HD mouse line -- h145's own evidence_against is explicit that no in vivo HD-model data exists yet for any PTP1B inhibitor."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "NCT04762433: MSI-1436 (trodusquemine) Phase 2 dose-finding trial in ALS (Larimar Therapeutics), establishing human safety and dosing precedent; FDA Orphan Drug designation for ALS",
+      "authors": "named in h145 tracker rationale",
+      "year": null,
+      "journal": "ClinicalTrials.gov registry entry, named in tracker rationale, not independently re-queried this run (no network access)",
+      "key_finding": "The clearest feasibility signal of any candidate reviewed in this backlog sweep so far -- an active human Phase 2 trial with an established SC dosing regimen and FDA Orphan Drug designation, even though the indication is ALS, not HD.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-verified against the ClinicalTrials.gov registry this run. Establishes human safety/PK precedent for the lead compound, but zero HD-specific trial or preclinical HD-model data exists for MSI-1436 or any of the other three candidates."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Zuccato 2001 Science 293:493: mHTT-REST/NRSF interaction silences the BDNF exon IV promoter in cortical neurons, driving the striatal BDNF deficit (-60-70%) central to HD MSN vulnerability",
+      "authors": "named in h145 tracker rationale",
+      "year": 2001,
+      "journal": "Science, named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The human/HD-model anchor establishing why a BDNF-scarce state (the actual HD phenotype) would be disproportionately sensitive to removing a phosphatase brake on the receptor -- this paper does not itself test PTP1B or any inhibitor.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. Establishes the BDNF-deficit rationale for HD specifically, but is silent on PTP1B, TrkB phosphatase activity, or any candidate compound."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Lalic 2008 Mov Disord: 60% of a 33-patient HD cohort showed insulin resistance, supporting a metabolic (insulin/leptin receptor) co-benefit rationale for systemic PTP1B inhibition alongside the CNS TrkB mechanism",
+      "authors": "named in h145 tracker rationale",
+      "year": 2008,
+      "journal": "Mov Disord, named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A genuine human-HD-cohort data point supporting a secondary, non-CNS rationale for the same target -- but it is a metabolic-phenotype observation, not a test of any PTP1B inhibitor's effect on HD outcomes.",
+      "evidence_tier": "human-tissue",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. Supports the dual-mechanism (TrkB + metabolic) framing but does not itself involve PTP1B pharmacology."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "h145's own evidence_against: no published in vivo HD mouse model data exists yet for any PTP1B inhibitor; MSI-1436's IC50 (4.8 uM, allosteric) may impose a potency ceiling at tolerable doses; PTP1B also dephosphorylates PD-L1 signaling complexes, raising an immune-consequence concern for systemic dosing; h037 (direct TrkB agonists) may render PTP1B inhibition only marginally additive if TrkB receptor density itself is depleted in late-stage HD",
+      "authors": "named in h145 tracker rationale (evidence_against)",
+      "year": null,
+      "journal": "internal tracker cross-reference, not a primary literature source",
+      "key_finding": "Four distinct, unresolved concerns the hypothesis itself flags: zero HD-specific in vivo validation, a possible potency ceiling, an immune off-target liability, and an open question about how much added benefit PTP1B inhibition provides once TrkB receptor density itself is diminished.",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "Carried forward from h145's own evidence_against, not independently re-verified this run. A set of logical/mechanistic caveats flagged by the tracker itself, not empirical counter-findings from a specific study."
+    }
+  ],
+  "evidence_score": 60,
+  "feasibility_score": 70,
+  "novelty_score": 58,
+  "composite_score": 63.0,
+  "final_score": 63.0,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h145, closing the #76-#88 backlog gap left by the original run_experiment_84_ptp1b_ptpn1_trkb_amplifier.py script's stale `from llm import query_llm` import."
+}

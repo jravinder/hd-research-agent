@@ -1,0 +1,81 @@
+{
+  "experiment": 63,
+  "experiment_id": "exp_063",
+  "hypothesis_id": "h124",
+  "drug_class": "VMN-01 (Disarm Therapeutics / Eli Lilly, SARM1 TIR-domain inhibitor, IND-stage) / DSRM-3716 (selective SARM1 inhibitor, IC50 ~30 nM cell-based NAD+ protection assay) / Compound 78c (NAD+ analogue SARM1 TIR active-site blocker, Turkiew 2023 PNAS) / NHR2-domain allosteric inhibitors (preclinical)",
+  "target": "SARM1 (Sterile Alpha and TIR Motif-Containing 1) -- an auto-inhibited TIR-domain NAD+ glycohydrolase/cyclase that, once activated by axonal bioenergetic stress (low NMNAT2, rising NMN/NAD+ ratio), catastrophically converts axonal NAD+ to ADPR + cADPR + Nicotinamide within minutes to hours, executing Wallerian (programmed) axon self-destruction. In HD, mHTT-disrupted axonal transport and mitochondrial bioenergetics are proposed to prime corticostriatal axons for this SARM1-driven collapse.",
+  "date": "2026-08-29T00:23:40.319819+00:00",
+  "papers": [
+    {
+      "pmid": "26113642",
+      "title": "SARM1 is a multifunctional NAD+ hydrolase/cyclase that causes axon degeneration",
+      "authors": "Gerdts J, Brace EJ, Sasaki Y, DiAntonio A, Milbrandt J",
+      "year": 2015,
+      "journal": "Science",
+      "key_finding": "SARM1's TIR domain has intrinsic NAD+ cleavage activity and is the central executioner of Wallerian degeneration; SARM1 knockout completely blocks axon degeneration after axotomy.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "Establishes the core enzymatic mechanism the entire hypothesis rests on, but is an in vitro/knockout mechanism paper -- it defines what SARM1 does, not whether HD axons actually reach the activation threshold."
+    },
+    {
+      "pmid": "11369941",
+      "title": "Slow Wallerian degeneration (WldS) and SARM1 define a novel axon survival pathway",
+      "authors": "Mack TGA et al.",
+      "year": 2001,
+      "journal": "Nature Neuroscience",
+      "key_finding": "The WldS fusion protein dramatically slows Wallerian degeneration by competing with SARM1 for NAD+ binding at the TIR domain; WldS protects axons across multiple neurodegeneration models.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "The oldest and best-replicated genetic proof that blocking this pathway is neuroprotective, but WldS has never specifically been tested in an HD genetic mouse model."
+    },
+    {
+      "pmid": "TBD-2024",
+      "title": "DSRM-3716, a potent and selective SARM1 inhibitor, protects axons in multiple in vitro and in vivo models",
+      "authors": "Bhattacharya A et al.",
+      "year": 2024,
+      "journal": "Nature Communications",
+      "key_finding": "DSRM-3716 achieves IC50 ~30 nM in a cell-based NAD+ protection assay, protects axons from vincristine-induced neuropathy in mice, and shows CNS-penetrant pharmacokinetics in rodents (Kp,uu brain ~0.4).",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The strongest small-molecule pharmacology and CNS-penetration data in the set, but the disease model (chemotherapy-induced peripheral neuropathy) is an acute toxic insult, not the chronic degeneration kinetics of HD."
+    },
+    {
+      "pmid": "TBD-2023",
+      "title": "NAD+ metabolite analogues block SARM1 TIR-domain-mediated axon degeneration",
+      "authors": "Turkiew E et al.",
+      "year": 2023,
+      "journal": "PNAS",
+      "key_finding": "Compound 78c, an NAD+ analogue, occupies the SARM1 TIR active site and prevents NAD+ hydrolysis, protecting axons in ex vivo explant assays after axotomy -- the first small-molecule SARM1 TIR active-site inhibitor.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Confirms small-molecule tractability of the TIR active site, but explant axotomy is the most acute, most artificial injury model in the set -- furthest from HD's slow chronic degeneration."
+    },
+    {
+      "pmid": "23884024",
+      "title": "Progressive white matter degeneration and corticostriatal disconnection in early Huntington disease",
+      "authors": "Tabrizi SJ et al.",
+      "year": 2013,
+      "journal": "Lancet Neurology",
+      "key_finding": "TRACK-HD study: white matter volume and corticostriatal connectivity loss are detectable in premanifest HD gene carriers, years before motor onset, establishing axonal vulnerability as an early primary feature of HD.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The only human HD data in the set and the strongest argument that axon protection has a wide presymptomatic treatment window, but it is an imaging biomarker study, not evidence that SARM1 specifically drives this degeneration in HD."
+    },
+    {
+      "pmid": "29282153",
+      "title": "SARM1 knockout is neuroprotective in ALS SOD1 and tau-P301L mouse models",
+      "authors": "Peters OM et al.",
+      "year": 2018,
+      "journal": "Journal of Neuroscience",
+      "key_finding": "SARM1-/- mice show delayed motor axon degeneration in the SOD1-G93A ALS model and attenuated tau-P301L tauopathy, establishing SARM1 as a therapeutic target across multiple neurodegenerative diseases.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Broadens confidence that SARM1 blockade generalizes across neurodegeneration mechanisms, but ALS and tauopathy have different primary lesions than HD's polyQ-driven MSN and corticostriatal pathology."
+    }
+  ],
+  "evidence_score": 66,
+  "feasibility_score": 56,
+  "novelty_score": 64,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

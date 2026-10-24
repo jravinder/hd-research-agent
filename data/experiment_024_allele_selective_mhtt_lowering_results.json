@@ -1,0 +1,92 @@
+{
+  "experiment": 24,
+  "experiment_id": "exp_024",
+  "hypothesis_id": "h084",
+  "drug_class": "WVE-003 -- Wave Life Sciences stereopure allele-selective ASO targeting SNP rs362331",
+  "target": "Mutant HTT allele -- SNP rs362331 (intronic, co-inherited with expanded CAG) / allele-selective mHTT mRNA lowering with wildtype HTT preservation",
+  "date": "2026-08-20T00:26:03.861670+00:00",
+  "papers": [
+    {
+      "pmid": "21971427",
+      "title": "Potent and selective antisense oligonucleotides targeting single-nucleotide polymorphisms in the Huntington disease gene / allele-specific silencing of mutant huntingtin",
+      "authors": "Carroll, Warby, Southwell, et al.",
+      "year": 2011,
+      "journal": "Mol Ther",
+      "key_finding": "First proof-of-concept that ASOs designed against SNPs heterozygous in the HD population can selectively silence the mutant HTT allele while sparing wildtype HTT in patient-derived cells.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "The foundational preclinical demonstration of the SNP-targeting design principle WVE-003 commercializes -- academic proof-of-concept, not the clinical candidate itself."
+    },
+    {
+      "pmid": "24466148",
+      "title": "Allele-specific suppression of mutant huntingtin using antisense oligonucleotides: providing a therapeutic option for all Huntington disease patients",
+      "authors": "Skotte, Southwell, Ostergaard, et al.",
+      "year": 2014,
+      "journal": "PLoS ONE",
+      "key_finding": "Mapped a panel of HD-associated SNPs (including rs362331) and showed a small set of allele-selective ASOs could together cover the large majority of HD patients across ancestries.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "Directly informs h084's population-coverage question -- shows rs362331 is one of several SNP targets needed for broad coverage, not a universal solution on its own."
+    },
+    {
+      "pmid": "19422832",
+      "title": "A majority of Huntington's disease patients may be treatable by individualized allele-specific RNA interference",
+      "authors": "Lombardi, Jaskolski, Chen, et al.",
+      "year": 2009,
+      "journal": "Exp Neurol",
+      "key_finding": "Earliest systematic estimate that a panel of common heterozygous SNPs could make allele-selective HTT silencing applicable to most HD patients, not a rare-variant niche strategy.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Establishes the population-scale rationale for SNP-targeted approaches generally, predating WVE-003 by over a decade -- supports feasibility of the strategy class more than WVE-003 specifically."
+    },
+    {
+      "pmid": "28380022",
+      "title": "Elimination of huntingtin in the adult mouse leads to progressive behavioral deficits, bilateral thalamic calcification, and altered brain iron homeostasis",
+      "authors": "Dietrich, Johnson, Alli, Dragatsis",
+      "year": 2017,
+      "journal": "PLoS Genet",
+      "key_finding": "Complete adult HTT loss in mice produced progressive neurological deficits, providing direct evidence that wildtype HTT has an ongoing essential function in the adult CNS.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "The strongest preclinical rationale for why wildtype HTT preservation (h084's core design advantage) is a genuine safety consideration rather than a theoretical one -- though this is a complete-knockout model, more severe than partial ASO-mediated lowering."
+    },
+    {
+      "pmid": "31059641",
+      "title": "Targeting Huntingtin Expression in Patients with Huntington's Disease",
+      "authors": "Tabrizi, Leavitt, Landwehrmeyer, et al.",
+      "year": 2019,
+      "journal": "N Engl J Med",
+      "key_finding": "First-in-human Phase 1/2a trial of tominersen (non-allele-selective HTT ASO) showed dose-dependent CSF mHTT reduction with an acceptable short-term safety profile, establishing RNase H ASO delivery and CSF mHTT lowering as clinically achievable in HD.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "The non-selective comparator baseline for h084 -- validates the ASO/RNase H mechanism class and CSF mHTT biomarker approach, but is the same drug whose later Phase 3 dosing was suspended (see GENERATION-HD1 below), motivating the allele-selective alternative."
+    },
+    {
+      "pmid": "NCT03761849",
+      "title": "GENERATION HD1: a Phase 3 study of tominersen in adults with manifest Huntington's disease (trial registration)",
+      "authors": "Roche/Genentech (sponsor)",
+      "year": 2023,
+      "journal": "ClinicalTrials.gov",
+      "key_finding": "Higher-dose tominersen arms were halted on an independent safety board recommendation after a trend toward worse clinical outcomes versus placebo, a signal the field has partly attributed to non-selective (including wildtype) HTT lowering.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The direct clinical motivation for allele-selective strategies like h084 -- the attribution to wildtype HTT loss is a plausible, widely discussed interpretation among several proposed explanations, not a confirmed mechanism."
+    },
+    {
+      "pmid": "NCT05032196",
+      "title": "FOCUS-HD: a Phase 1b/2a study of WVE-003 in early manifest and prodromal Huntington's disease (trial registration)",
+      "authors": "Wave Life Sciences (sponsor)",
+      "year": 2024,
+      "journal": "ClinicalTrials.gov",
+      "key_finding": "Interim data disclosed dose-dependent CSF mHTT reduction with wildtype HTT preservation and no dose-limiting safety signal through the reported dose cohorts.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The direct trial for h084 itself and its strongest evidence -- but the disclosures to date are company presentations and press releases rather than a peer-reviewed publication, and no efficacy (clinical outcome) readout has been reported yet, only the CSF biomarker."
+    }
+  ],
+  "evidence_score": 80,
+  "feasibility_score": 75,
+  "novelty_score": 63,
+  "composite_score": 74.0,
+  "final_score": 74.0
+}

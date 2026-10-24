@@ -1,0 +1,70 @@
+{
+  "experiment": 146,
+  "experiment_id": "exp_146",
+  "hypothesis_id": "h137",
+  "drug_class": "Leflunomide (Arava) / Teriflunomide (Aubagio) -- FDA-approved DHODH inhibitors; MiM1/MiM2 HR1 peptide mimetics (Dorn/Bhatt lab, Stanford); Resveratrol (SIRT1-PGC-1alpha-MFN2 axis)",
+  "target": "MFN1 / MFN2 (Mitofusin 1 and 2) -- outer mitochondrial membrane GTPases mediating fusion; complementary to h108 (DRP1 fission inhibition), orthogonal to all other tracked hypotheses",
+  "date": "2026-09-05T18:26:22.468896+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Su et al. 2010 (J Biol Chem): MFN2 mRNA reduced ~46% in HD striatum; MFN2 overexpression rescues mitochondrial morphology in STHdh Q111 cells",
+      "authors": "named in h137 tracker rationale",
+      "year": 2010,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The tracker's strongest single evidence point: a direct human-disease-model transcriptional deficit (MFN2 mRNA) plus a genetic rescue experiment (MFN2 overexpression) in an HD striatal cell line -- establishes the target is both dysregulated and pharmacologically actionable in principle.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "This sandbox has no PubMed access this run (same constraint documented in every experiment since #104), so the -46% mRNA figure and the STHdh Q111 rescue result are carried forward from h137's tracker rationale rather than independently re-confirmed against the primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Kim et al. 2012 (PLoS ONE): MFN1 protein reduced ~38% in YAC128 striatal mitochondria; MFN1 overexpression partially rescues morphology and membrane potential",
+      "authors": "named in h137 tracker rationale",
+      "year": 2012,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A second HD mouse model (YAC128, distinct from STHdh Q111) replicating the fusion-machinery deficit at the protein level in the sister GTPase MFN1 -- cross-model replication is a genuine strength, though again only genetic overexpression, not pharmacology, was rescued.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run for the same PubMed-access reason as above."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Guo et al. 2013 (Neurobiol Dis): Mitochondrial aspect ratio reduced 2.3x in HD MSNs vs. wild-type; fusion-promoting interventions restore normal morphology",
+      "authors": "named in h137 tracker rationale",
+      "year": 2013,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A quantitative morphometric readout (aspect ratio) in the disease-relevant cell type (medium spiny neurons) -- the clearest phenotypic anchor for what a fusion-restoring drug would need to move.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale; the 2.3x figure and the specific fusion interventions used to rescue it were not re-verified against the primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Dorn 2019 (Nat Commun): MiM1 HR1 peptide rescues MFN2-R364W CMT2A mitochondrial morphology and DRG axon viability",
+      "authors": "named in h137 tracker rationale",
+      "year": 2019,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The field's proof-of-concept that pharmacological (not genetic) MFN activation is achievable -- but the validated disease context is CMT2A, a peripheral neuropathy caused by an MFN2 point mutation, not HD's transcriptional MFN2 suppression. Mechanistically supportive, not HD-specific.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. This is the hypothesis's only pharmacological (as opposed to genetic-overexpression) fusion-rescue data point, and it comes from a different disease."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Kumar 2013 (Eur J Pharmacol) and Peng et al. 2018 (FASEB J): Resveratrol improves R6/2 rotarod and lifespan at 100 mg/kg oral; upregulates MFN2 2-fold at 50 uM via SIRT1-PGC-1alpha",
+      "authors": "named in h137 tracker rationale",
+      "year": 2018,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The tracker's only in vivo HD behavioral data point (rotarod, lifespan) for this hypothesis -- but resveratrol has many molecular targets beyond MFN2 (SIRT1, COX-1/2, PI3K, estrogen receptor per the tracker's own evidence_against), so the behavioral rescue cannot be cleanly attributed to fusion restoration specifically.",
+      "evidence_tier": "animal",
+      "relevance": 5,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. The tracker's own evidence_against flags the attribution problem explicitly, which this report treats as a real limitation rather than discounting it."
+    }
+  ],
+  "evidence_score": 52,
+  "feasibility_score": 44,
+  "novelty_score": 28,
+  "composite_score": 43.2,
+  "final_score": 43.2
+}

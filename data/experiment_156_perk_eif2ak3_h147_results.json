@@ -1,0 +1,82 @@
+{
+  "experiment": 156,
+  "experiment_id": "exp_156",
+  "hypothesis_id": "h147",
+  "drug_class": "GSK2606414 (GlaxoSmithKline, IC50 PERK 0.4 nM, oral, BBB-penetrant brain Kp ~0.7, effective in prion disease mice extending survival: Moreno et al. 2013 Sci Transl Med) / GSK2656157 (GSK clinical-stage analog, IC50 0.9 nM, improved metabolic stability, Phase 0 pancreatic cancer) / AMG-44 (Amgen triazolo-pyrimidine, Phase 1 pain NCT02983916 completed, IC50 ~6 nM, oral bioavailability demonstrated)",
+  "target": "PERK (EIF2AK3 / PKR-like ER Kinase) -- ER-transmembrane Ser/Thr kinase that phosphorylates eIF2alpha-Ser51 during the unfolded protein response, driving the ISR translational shutdown that depletes DARPP-32, GluR1, and PSD-95 in HD striatum; upstream activator of the ATF4-CHOP/DDIT3 pro-apoptotic axis in medium spiny neurons. Mechanistically distinct from every other tracked ISR/UPR hypothesis: h097 (eIF2B/ISRIB) acts downstream, locking eIF2B into an active decamer conformation that p-eIF2alpha cannot inhibit, without reducing p-eIF2alpha itself or touching PERK's NRF2-Thr80 phosphorylation; h096 (NRF2/KEAP1 activators) works on a PERK-independent antioxidant-response arm. h147 is the tracker's first hypothesis to target the PERK kinase directly, upstream of both.",
+  "date": "2026-09-10T12:26:59.932638+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Moreno et al. 2013 Science Translational Medicine: GSK2606414 (50 mg/kg oral BID) in prion-infected mice restored PSD-95 (+62%) and SNAP25 (+44%), prevented neurological disease signs, and extended survival, with confirmed p-eIF2alpha-Ser51 reduction in brain tissue",
+      "authors": "named in h147 tracker signal_source and run_experiment_86's DRUG_CONTEXT block",
+      "year": 2013,
+      "journal": "Science Translational Medicine, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "The strongest single data point behind this hypothesis: a whole-animal pharmacological rescue in a different neurodegenerative-proteinopathy model (prion disease), with a defined oral dose, two quantified synaptic-protein endpoints, a survival endpoint, and direct confirmation that the drug hits its intended target (reduced p-eIF2alpha) in brain tissue -- but not an HD model.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Cross-disease extrapolation, not an HD-model result. Carried forward from h147's own tracker rationale and the existing script's DRUG_CONTEXT block, not independently re-confirmed against a primary source this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Vidal et al. 2012 Journal of Neuropathology & Experimental Neurology: p-eIF2alpha-Ser51 and ATF4/CHOP significantly elevated in human HD grade 3-4 caudate versus controls",
+      "authors": "named in h147 tracker signal_source",
+      "year": 2012,
+      "journal": "J Neuropathol Exp Neurol, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Human HD post-mortem brain tissue data confirming the pathway this hypothesis targets is actually chronically activated in advanced human HD, not just in mouse or cellular models.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "The only human-tissue HD data point in this hypothesis's evidence base. Carried forward from tracker rationale, not independently re-confirmed against PubMed this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Carnemolla et al. 2009 PNAS: expanded HTT exon-1 misfolds in the ER lumen and triggers PERK phosphorylation of eIF2alpha within 2 hours of expression in striatal neurons",
+      "authors": "named in h147 tracker signal_source and run_experiment_86's DRUG_CONTEXT block",
+      "year": 2009,
+      "journal": "PNAS, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "A fast, direct cellular link between mHTT expression and PERK activation specifically (not the ISR generally), establishing the proximate mechanistic step this hypothesis proposes to block.",
+      "evidence_tier": "cellular",
+      "relevance": 7,
+      "note": "Cellular-model mechanistic data, not a pharmacological rescue. Carried forward from tracker rationale, not independently re-confirmed this run."
+    },
+    {
+      "pmid": "GSE64810",
+      "title": "GSE64810 (Labadorf et al. 2015, HD caudate RNA-seq): DDIT3/CHOP +3.1x, ATF4 +2.3x, TRIB3 (a CHOP target gene) +4.2x in HD caudate versus controls",
+      "authors": "named in h147 tracker signal_source and run_experiment_86's DRUG_CONTEXT block",
+      "year": 2015,
+      "journal": "GEO dataset GSE64810, named in tracker rationale, not independently re-queried this run",
+      "key_finding": "Transcriptomic confirmation in a second, independent human HD brain dataset that the downstream ATF4-CHOP-TRIB3 arm this hypothesis proposes to shut off is measurably elevated, corroborating the Vidal 2012 protein-level finding with an orthogonal RNA-seq method.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "A second, independent human-tissue data point supporting pathway activation, not drug efficacy. Carried forward from tracker rationale, not independently re-verified against GEO this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Reijonen et al. 2008 Molecular and Cellular Neuroscience: mHTT expression in striatal cells activates all three UPR branches (PERK, IRE1alpha, ATF6alpha); PERK most strongly activated; salubrinal (a p-eIF2alpha phosphatase inhibitor, i.e. the opposite pharmacological direction from a PERK inhibitor) was paradoxically protective in the same model",
+      "authors": "named in run_experiment_86's DRUG_CONTEXT block",
+      "year": 2008,
+      "journal": "Mol Cell Neurosci, named in existing script, not independently re-verified this run",
+      "key_finding": "The most important unresolved caveat in this hypothesis's own background material: a compound that increases p-eIF2alpha (the opposite effect of a PERK inhibitor) was protective in the same cellular system that shows PERK is the most strongly activated UPR branch, implying that ISR activation timing and degree, not simply its presence, determines whether it helps or harms HD neurons.",
+      "evidence_tier": "cellular",
+      "relevance": 6,
+      "note": "This finding argues against, not for, a simple 'more PERK activation is worse' model -- it is evidence the hypothesis's own background section surfaces but does not resolve. Carried forward from the existing script's DRUG_CONTEXT block, not independently re-confirmed this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Reasoned mechanistic caveats identified this run (h147's tracker evidence_against field is empty -- the same gap Experiment #155 found and flagged for h009)",
+      "authors": "this run's own analysis, not a literature source",
+      "year": null,
+      "journal": "internal reasoning, not a primary or secondary literature citation",
+      "key_finding": "Five unresolved concerns this run identifies by inspection, none previously logged against h147 as a formal evidence_against entry: (1) PERK is essential for pancreatic beta-cell ER homeostasis -- germline PERK loss-of-function causes Wolcott-Rallison syndrome (neonatal diabetes), so systemic PERK inhibition carries a mechanism-based diabetes risk that would require intermittent dosing, a pancreas-sparing analog, or CNS-selective delivery, none of which has been demonstrated for any of the three tracked compounds; (2) the Reijonen 2008 salubrinal result (directly above) shows the opposite pharmacological manipulation (increasing, not decreasing, p-eIF2alpha) was protective in the same cellular system, meaning the timing/degree question is genuinely unresolved, not just a theoretical concern; (3) no published study has tested any PERK inhibitor in an actual HD model (mouse, iPSC-MSN, or otherwise) -- every piece of pharmacological rescue evidence (Moreno 2013) comes from a different disease (prion); (4) GSK2656157's supporting data is from pancreatic cancer tumor models, not neurodegeneration, so its CNS efficacy is predicted from shared chemotype with GSK2606414 rather than independently demonstrated; (5) AMG-44's Phase 1 program was discontinued in its original indication (pain) with no disclosed reason, and its PERK-inhibition CNS efficacy has only preclinical (not human) brain-penetrance data (Kp,uu ~0.35, rat).",
+      "evidence_tier": "review",
+      "relevance": 5,
+      "note": "These are this run's own reasoned caveats, surfaced because h147's evidence_against list in data/hypotheses_tracker.json is empty -- the same tracking gap Experiment #155 found and flagged for h009, now confirmed as a second instance rather than a one-off. Not confirmed literature findings beyond what Reijonen 2008 itself reports; a future run with PubMed/ClinicalTrials.gov access should verify or refute each point and record it in the tracker."
+    }
+  ],
+  "evidence_score": 66,
+  "feasibility_score": 48,
+  "novelty_score": 60,
+  "composite_score": 58.2,
+  "final_score": 58.2,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h147, closing the #76-#88 backlog gap left by the original run_experiment_86_perk_eif2ak3_er_stress.py script's stale `from llm import query_llm` import. Also documents that h147's tracker evidence_against field is empty, the second such gap found in this backlog sweep after h009."
+}

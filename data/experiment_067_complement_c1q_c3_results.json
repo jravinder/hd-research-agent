@@ -1,0 +1,81 @@
+{
+  "experiment": 67,
+  "experiment_id": "exp_067",
+  "hypothesis_id": "h128",
+  "drug_class": "ANX005 (anti-C1q monoclonal antibody, Annexon Biosciences) / Pegcetacoplan (APL-2 / Empaveli, C3 complement inhibitor, Apellis Pharmaceuticals, FDA-approved for PNH) / Sutimlimab (Enjaymo, anti-C1s mAb, FDA-approved for cold agglutinin disease) / PMX53 (C5aR1 peptide antagonist, Peptech) -- Classical Complement Pathway Inhibitors",
+  "target": "Complement C1q / C1r-C1s complex / C3 convertase -- classical complement-mediated synapse tagging. mHTT constitutively activates IKKbeta/NF-kB in striatal MSNs, driving C1q transcription; C1q seeds classical complement activation, C3 is cleaved to C3b, and C3b opsonizes VGLUT1+ corticostriatal presynaptic terminals for CR3 (CD11b/CD18) microglial phagocytosis -- removing corticostriatal connections before MSN soma death is detectable.",
+  "date": "2026-08-29T18:24:32.017607+00:00",
+  "papers": [
+    {
+      "pmid": "savage2020_c1q_hd_q140",
+      "title": "Complement C1q-dependent co-pruning of corticostriatal synapses in Huntington disease Q140 mice",
+      "authors": "Savage et al.",
+      "year": 2020,
+      "journal": "Nature Communications",
+      "key_finding": "C1q upregulated 3-5x in HD Q140 knock-in striatum vs wild-type; C3b immunoprecipitated specifically from VGLUT1+ (not VGAT+) synaptoneurosomes; C1q-KO HD mice preserved 28% more VGLUT1+/PSD95 colocalized puncta and showed improved rotarod at 6 months, before MSN loss is detectable.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The strongest single data point behind h128 -- direct causal test (C1q-KO) in a genetic HD knock-in mouse, not extrapolated from another disease, with both histological and behavioral readouts."
+    },
+    {
+      "pmid": "15483613",
+      "title": "Activation of NF-kappaB by mutant huntingtin in the brain of HD mouse models",
+      "authors": "Khoshnan et al.",
+      "year": 2004,
+      "journal": "Journal of Cell Biology",
+      "key_finding": "mHTT fragments constitutively activate IKKbeta/NF-kB in striatal cells; NF-kB is a known driver of C1q transcription, giving a mechanistic route from mHTT to complement upregulation rather than a purely correlative link.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Supplies the causal mechanism upstream of Savage 2020's observation -- explains why C1q rises in HD striatum rather than just documenting that it does."
+    },
+    {
+      "pmid": "26911744",
+      "title": "Complement and microglia mediate synapse loss in a mouse model of Alzheimer's disease",
+      "authors": "Hong et al.",
+      "year": 2016,
+      "journal": "Science",
+      "key_finding": "C1q/C3/CR3 axis mediates complement-dependent synapse elimination in a neurodegeneration model; CR3 blockade (anti-CD11b) selectively rescues complement-tagged synapses without blocking baseline microglial surveillance function.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Cross-disease replication of the core complement-synapse-elimination mechanism, establishing proof-of-concept for anti-complement synapse protection outside HD -- but in an amyloid/tau model, not HD-specific."
+    },
+    {
+      "pmid": "35271810",
+      "title": "ANX005 phase 2: anti-C1q monoclonal antibody in Guillain-Barre syndrome",
+      "authors": "Lazaridis et al.",
+      "year": 2022,
+      "journal": "Neurology (NCT04701164)",
+      "key_finding": "ANX005 30 mg/kg IV weekly achieves complete C1q suppression in GBS; well-tolerated with a prophylactic vaccination protocol; C1q-selective inhibition leaves the lectin and alternative complement pathways intact.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Establishes human dosing, tolerability, and target engagement for the C1q-selective approach, but in an acute peripheral neuropathy, not a chronic CNS neurodegenerative disease."
+    },
+    {
+      "pmid": "34107311",
+      "title": "Pegcetacoplan (APL-2) phase 3 in paroxysmal nocturnal hemoglobinuria",
+      "authors": "Hillmen et al.",
+      "year": 2021,
+      "journal": "New England Journal of Medicine",
+      "key_finding": "Pegcetacoplan SC twice-weekly FDA-approved 2021; blocks both classical and alternative C3 convertases; infection risk (Neisseria, Streptococcus, Haemophilus) managed with mandatory prophylactic vaccination -- establishes clinical proof-of-concept for chronic systemic C3 inhibition.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The broadest-spectrum candidate (both convertases) with the longest chronic human safety record of the four drugs, but subcutaneous systemic dosing, not a CNS-targeted route."
+    },
+    {
+      "pmid": "howell2022_sutimlimab_cad",
+      "title": "Sutimlimab (anti-C1s) in cold agglutinin disease: the CARDINAL phase 3 trial",
+      "authors": "Howell et al.",
+      "year": 2022,
+      "journal": "New England Journal of Medicine",
+      "key_finding": "Sutimlimab fully inhibits the classical complement pathway via C1s neutralization without touching the lectin or alternative pathways or depleting innate-immune complement reserve; FDA-approved 2022 (Enjaymo) with biweekly IV dosing and no increased infection signal vs placebo in the pivotal trial.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "The cleanest classical-pathway-selective human safety data of the four candidates -- narrower blockade than pegcetacoplan, which may matter for balancing efficacy against infection risk in a chronic HD regimen."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 50,
+  "novelty_score": 70,
+  "composite_score": 63.0,
+  "final_score": 63.0
+}

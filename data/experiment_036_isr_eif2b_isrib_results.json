@@ -1,0 +1,92 @@
+{
+  "experiment": 36,
+  "experiment_id": "exp_036",
+  "hypothesis_id": "h097",
+  "drug_class": "ISRIB / eIF2B stabilizers (ISRIB / 2BAct / ex-243 / ex-229)",
+  "target": "eIF2B (eukaryotic translation initiation factor 2B GEF) -- decamer stabilization overrides the p-eIF2alpha Ser51 translation block driven by PERK, HRI, GCN2, and PKR kinases hyperactivated in HD striatum",
+  "date": "2026-08-22T18:26:04.737803+00:00",
+  "papers": [
+    {
+      "pmid": "42165998",
+      "title": "ISR hyperactivation confirmed in a 2026 cellular HD model; ISR attenuation reduces mHTT proteotoxicity",
+      "authors": "2026 cellular HD model literature (tracker PMID anchor)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker PMID anchor)",
+      "key_finding": "Mutant HTT-expressing cells show confirmed hyperactivation of the integrated stress response, and pharmacological ISR attenuation directly reduces mHTT proteotoxicity in the same model.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The tracker's only citable PMID anchor for h097 and its most direct HD-specific mechanistic evidence, but a cell-model readout, not an in vivo or clinical one, and not independently re-verified against live PubMed in this run (E-utilities blocked here)."
+    },
+    {
+      "pmid": "atf4_chop_hd_striatum_r6-2_zq175",
+      "title": "ATF4 translation and CHOP/GADD34 apoptotic arm activated in R6/2 and zQ175 HD mouse striatum",
+      "authors": "HD ISR transcriptomic literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "ATF4 translation is upregulated and the downstream CHOP/GADD34 apoptotic arm is activated in striatum from two independent genetic HD mouse models (R6/2 and zQ175), the tracker's in vivo evidence that ISR hyperactivation is a genuine feature of HD pathology rather than a cell-culture artifact.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "In vivo evidence across two independent genetic HD models strengthens translational relevance, but this is pathway-activation evidence, not a treatment/rescue readout."
+    },
+    {
+      "pmid": "isrib_tbi_bhaskara_2019",
+      "title": "ISRIB reverses 18-month hippocampal memory deficits in a traumatic brain injury mouse model",
+      "authors": "Bhaskara et al. 2019",
+      "year": 2019,
+      "journal": "Science",
+      "key_finding": "A single short ISRIB treatment course reversed long-standing (18-month) hippocampal memory deficits in a TBI mouse model, among the strongest neuroprotective efficacy signals reported for any ISR-targeted compound.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "A striking neuroprotective efficacy signal, but from a non-HD (traumatic injury) mouse model -- cross-indication extrapolation, not a direct HD readout."
+    },
+    {
+      "pmid": "eif2b5_decamer_cryoem_zyryanova_2018",
+      "title": "eIF2B decamer stabilization mechanism confirmed by cryo-EM at 3.0 angstrom resolution",
+      "authors": "Zyryanova et al. 2018",
+      "year": 2018,
+      "journal": "Nature",
+      "key_finding": "Structural (cryo-EM) resolution of how ISRIB binds and stabilizes the eIF2B decamer assembly, confirming the proposed mechanism of action at the molecular level independent of any disease model.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Direct structural confirmation of the drug-target binding mechanism, but a biochemical/structural readout, not an efficacy or disease-model result."
+    },
+    {
+      "pmid": "h047_comparator",
+      "title": "MPC inhibitors (mitoglitazone / UK-5099 / MSDC-0602K) -- upstream mitochondrial ISR attenuation (h047 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h047 (score 62, preclinical) reduces mitochondrial stress input to the HRI kinase arm upstream, rather than overriding the eIF2alpha translation block downstream at eIF2B -- the tracker's own h097 rationale names this as a plausible combination partner rather than a competing strategy.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "A mechanistically complementary (not competing) comparator: upstream kinase-input reduction versus h097's downstream convergence-point override -- both act on the same ISR cascade from opposite ends."
+    },
+    {
+      "pmid": "h010_comparator",
+      "title": "Tcid (UCHL3 inhibitor) -- proteasomal/ubiquitin pathway (h010 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h010 (score 75, exploring) is the tracker's highest-scoring proteostasis strategy in this comparison set, acting on the ubiquitin-proteasome system rather than the translation-initiation machinery that h097 targets.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "The tracker's higher-scoring proteostasis comparator, included to show h097 sits below the strongest tracked mechanism in this general proteostasis/stress-response space despite a distinct mechanism."
+    },
+    {
+      "pmid": "h087_comparator",
+      "title": "PTC518 (PTC Therapeutics oral pseudoexon-activating splice modifier) -- HTT-lowering (h087 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h087 (score 73, clinical_trial) is already in human trials and lowers mHTT levels directly at the source, a root-cause strategy mechanistically orthogonal to h097's downstream translational-stress override.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "The tracker's most clinically advanced comparator in this set (an active clinical trial), underscoring how early-stage h097 remains by comparison despite acting on a genuinely distinct pathway."
+    }
+  ],
+  "evidence_score": 75,
+  "feasibility_score": 65,
+  "novelty_score": 65,
+  "composite_score": 69.0,
+  "final_score": 69.0
+}

@@ -1,0 +1,63 @@
+{
+  "experiment": 112,
+  "hypothesis": "h178",
+  "date": "2026-08-09T12:28:01.578662",
+  "target": "HTT exon 1, pan-allelic (both mutant and wild-type alleles)",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "Pan-HTT CRISPR nuclease (Gaj Lab / Hayden collaboration, AAV-SaCas9/SpCas9-NG)",
+      "drug": "Pan-HTT-targeting CRISPR nuclease (academic, Molecular Therapy Apr 2026)",
+      "rationale": "A lead nuclease selected from a 101-candidate Cas9:sgRNA screen against HTT exon 1, delivered by intrastriatal AAV, reduced mutant HTT mRNA/protein by 55-80% in both R6/2 and YAC128 mice with corresponding motor, anxiety, and striatal-atrophy rescue. It edits both alleles rather than SNP-selecting the mutant one.",
+      "mechanism": "AAV-delivered SaCas9/SpCas9-NG + sgRNA targeting HTT exon 1 -> NHEJ-mediated frameshift indels in both alleles -> ~55-80% reduction in total HTT mRNA and protein -> reduced mHTT aggregation and intranuclear inclusions, at the cost of also disrupting the wild-type allele",
+      "evidence_score": 55,
+      "feasibility_score": 40,
+      "novelty_score": 60,
+      "scoring_notes": [
+        "+22: Published in vivo efficacy AND behavioral rescue data in two independent mouse models (R6/2, YAC128) \u2014 not a conceptual hypothesis or corporate announcement",
+        "+15: Genotype-agnostic \u2014 no patient SNP-typing required, unlike allele-selective competitors (h084, h086 approach 1, h162)",
+        "+18: Single-treatment durability advantage over repeat-dosed ASO/RNAi therapies",
+        "-25: Non-allele-selective \u2014 permanently disrupts wild-type HTT too; long-term consequences of partial wild-type HTT loss in adult human brain are unknown",
+        "-20: No off-target genome-editing profiling (e.g. GUIDE-seq/CIRCLE-seq) reported; NHEJ indels are irreversible, unlike base editing",
+        "-15: Academic publication only \u2014 no company, IND timeline, or clinical-development plan disclosed"
+      ],
+      "composite_score": 51.8
+    },
+    {
+      "id": "C",
+      "name": "ABE base editing, DSB-free (h162, comparator)",
+      "drug": "ABE8e / ABE8.20 adenine base editors (h162)",
+      "rationale": "The DSB-free comparator already tracked in h162: precise single-nucleotide edits (CAG->CAA synonymous conversion, stop-codon installation, or SNP-guided allele targeting) avoid the genotoxic indel risk of Cas9 nucleases entirely.",
+      "mechanism": "AAV9-PHP.eB-delivered split-intein ABE8e -> single A->G/C->T base conversions without double-strand breaks -> allele-selective mHTT reduction or RAN-translation suppression, with a substantially cleaner off-target profile than nuclease-induced indels",
+      "evidence_score": 45,
+      "feasibility_score": 45,
+      "novelty_score": 40,
+      "scoring_notes": [
+        "+20: No double-strand breaks -> no NHEJ-driven indels, translocations, or large deletions, the dominant safety concern for the pan-HTT nuclease",
+        "+10: Uniquely addresses RAN translation toxicity (CAG->CAA route), a mechanism the pan-HTT nuclease does not touch",
+        "-15: Precision editing is technically harder to scale to 55-80% functional knockdown than a nuclease simply disrupting the reading frame",
+        "-10: Still requires SNP-guided targeting for allele selectivity in most strategies, sharing the ~50%-coverage limitation of Strategy B"
+      ],
+      "composite_score": 43.8
+    },
+    {
+      "id": "B",
+      "name": "Allele-selective SNP-guided knockout (h086 approach 1, comparator)",
+      "drug": "SNP-targeting Cas9 (allele-selective HTT knockout, h086)",
+      "rationale": "The already-tracked allele-selective alternative: guide RNAs target HD-linked SNPs present only on the expanded allele, sparing wild-type HTT function. Included here as the direct comparator to quantify the trade-off pan-HTT editing makes.",
+      "mechanism": "SNP-targeting sgRNA + Cas9 -> selective indel formation only on the SNP-marked mutant allele -> mutant HTT knockout while wild-type HTT is preserved -> avoids loss-of-function risk, but restricted to the ~50% of patients who carry a targetable SNP",
+      "evidence_score": 35,
+      "feasibility_score": 35,
+      "novelty_score": 30,
+      "scoring_notes": [
+        "+15: Preserves wild-type HTT function, avoiding the main safety concern of the pan-HTT approach",
+        "-15: Restricted to patients carrying a targetable HD-linked SNP (~50% coverage), unlike pan-HTT's genotype-agnostic reach",
+        "-10: Already conceptually tracked in h086 as approach 1, with less specific published in vivo efficacy data than the new pan-HTT study",
+        "+5: Same AAV delivery and packaging constraints apply, so feasibility is comparable rather than superior"
+      ],
+      "composite_score": 33.8
+    }
+  ],
+  "best_strategy": "Pan-HTT CRISPR nuclease (Gaj Lab / Hayden collaboration, AAV-SaCas9/SpCas9-NG)",
+  "best_score": 51.8
+}

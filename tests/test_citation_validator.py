@@ -44,6 +44,13 @@ def test_live_validation_smoke():
     except Exception as e:
         print(f"SKIP live validation (network unavailable: {e})")
         return
+    # validate_pmids() never raises on network failure — it catches the error
+    # per-batch internally and marks every id in that batch None instead. So
+    # "unreachable" shows up as both results being None, not as an exception;
+    # treat that the same as the try/except above and skip rather than fail.
+    if res.get("41850723") is None and res.get("99999999") is None:
+        print("SKIP live validation (network unavailable: all results unknown)")
+        return
     # Real PMID should resolve True; the fake should be False or None (never a
     # false 'True').
     check("real PMID resolves", res.get("41850723") is True)

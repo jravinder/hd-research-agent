@@ -1,0 +1,81 @@
+{
+  "experiment": 60,
+  "experiment_id": "exp_060",
+  "hypothesis_id": "h121",
+  "drug_class": "Clemastine fumarate (Tavist / Antihist-1, FDA-approved H1 antihistamine + CHRM1 antagonist) / Benztropine mesylate (Cogentin, FDA-approved anticholinergic) / IPH-098 (investigational selective CHRM1 antagonist, preclinical) / GSK-239512 (selective M1 muscarinic antagonist, AstraZeneca/GSK, CNS Phase 1)",
+  "target": "CHRM1 (M1 muscarinic acetylcholine receptor, Gq/11-coupled GPCR) on oligodendrocyte precursor cells (OPCs) -- constitutive CHRM1 activation maintains OPCs in an undifferentiated, proliferating state via MEK/ERK signaling that suppresses OLIG2/NKX2.2 transcription factors required for myelin basic protein (MBP) and proteolipid protein (PLP) expression; pharmacological CHRM1 blockade de-represses the OPC-to-oligodendrocyte differentiation program -> remyelination of denuded HD white matter axons. Secondary target: PGRMC1/sigma-2 receptor, a partially CHRM1-independent contributor to clemastine's OPC effect.",
+  "date": "2026-08-28T18:23:51.719490+00:00",
+  "papers": [
+    {
+      "pmid": "41495356",
+      "title": "Oligodendroglial mHTT drives striatal neuroinflammation in PLP-150Q mice",
+      "authors": "PLP-150Q model study",
+      "year": 2025,
+      "journal": "J Neuroinflammation",
+      "key_finding": "Selective expression of mHTT in oligodendrocytes (PLP promoter) was sufficient to drive elevated TNF-alpha/IL-6 and microglial activation, establishing oligodendroglial mHTT as a causal, non-cell-autonomous driver of HD neuroinflammation independent of MSN pathology.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The only causal genetic evidence in the tracker that the oligodendrocyte compartment alone -- not just MSNs -- drives HD neuroinflammation; this is the strongest single argument for treating white matter/OPC biology as a primary rather than secondary HD target."
+    },
+    {
+      "pmid": "16871582",
+      "title": "DTI white matter integrity loss in premanifest HD gene carriers",
+      "authors": "Rosas et al.",
+      "year": 2006,
+      "journal": "Ann Neurol",
+      "key_finding": "Diffusion tensor imaging showed reduced fractional anisotropy in white matter tracts of premanifest HD gene carriers, with white matter changes detectable before striatal atrophy becomes clinically apparent.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Establishes the presymptomatic intervention window for white matter repair, but is an imaging biomarker study, not an interventional trial -- it shows the target exists early, not that treating it changes outcomes."
+    },
+    {
+      "pmid": "24993978",
+      "title": "Clemastine promotes oligodendrocyte differentiation and remyelination",
+      "authors": "Mei et al.",
+      "year": 2014,
+      "journal": "Science",
+      "key_finding": "High-content screening of FDA-approved drugs identified clemastine as a top-ranked OPC differentiation promoter; confirmed remyelination in lysolecithin and cuprizone mouse demyelination models at 10 mg/kg oral dosing.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Direct pharmacological proof-of-concept for the mechanism, but in generic demyelination models (toxin-induced), not an HD genetic model -- OPC differentiation-promoting efficacy in HD-specific white matter pathology remains untested."
+    },
+    {
+      "pmid": "nct02040298",
+      "title": "REBUILD Trial: clemastine improves VEP latency in relapsing MS",
+      "authors": "Green et al.",
+      "year": 2017,
+      "journal": "Lancet",
+      "key_finding": "Clemastine 5.36 mg BID x 3 months (n=50, crossover) significantly improved P100 visual evoked potential latency (remyelination biomarker, p=0.0167) vs placebo; effect was measured against a validated electrophysiological demyelination biomarker.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The only human CNS remyelination biomarker proof-of-concept for any small molecule in the tracker -- a genuine differentiator -- but it was powered for a biomarker endpoint in MS, not clinical function, and has no HD analog."
+    },
+    {
+      "pmid": "23770565",
+      "title": "Benztropine promotes OPC differentiation via M1 muscarinic receptor",
+      "authors": "Deshmukh et al.",
+      "year": 2013,
+      "journal": "Nat Neurosci",
+      "key_finding": "Benztropine promoted remyelination in mice at 10 mg/kg; the OPC differentiation effect was abolished in CHRM1-knockout mice, confirming M1 muscarinic receptor as the mechanistic target.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "The cleanest mechanistic confirmation in the set -- a genetic loss-of-function (M1-KO) experiment directly implicating CHRM1, which strengthens confidence the mechanism is real rather than an off-target effect of either drug alone."
+    },
+    {
+      "pmid": "h098_comparator",
+      "title": "Siponimod/fingolimod -- S1P-receptor-mediated OPC survival/migration (h098 cross-reference, tracker score 67)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h098 targets S1P5/S1P1 for OPC survival and migration (Kappos 2010 NEJM neuroprotection signal in SPMS) -- a receptor-mediated survival mechanism distinct from CHRM1-mediated removal of a differentiation brake.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "h121's own rationale frames h098 and h121 as potentially additive rather than redundant: keeping OPCs alive (h098) and releasing their differentiation brake (h121) address different steps of the same repair pathway."
+    }
+  ],
+  "evidence_score": 63,
+  "feasibility_score": 58,
+  "novelty_score": 66,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

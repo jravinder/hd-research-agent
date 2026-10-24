@@ -127,7 +127,7 @@ Return JSON only:
 def run():
     tracker = json.load(open(DATA / "hypotheses_tracker.json"))
     hyps = sorted(tracker.get("hypotheses", []),
-                  key=lambda h: (h.get("scores") or [0])[-1], reverse=True)[:TOP_N]
+                  key=lambda h: h.get("score", (h.get("scores") or [0])[-1]), reverse=True)[:TOP_N]
     have_llm = _llm_available()
     print(f"Falsification pass over top {len(hyps)} hypotheses (LLM: {'yes' if have_llm else 'no'})\n")
 

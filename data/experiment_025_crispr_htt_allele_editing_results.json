@@ -1,0 +1,114 @@
+{
+  "experiment": 25,
+  "experiment_id": "exp_025",
+  "hypothesis_id": "h086",
+  "drug_class": "CRISPR-Cas9 direct HTT allele editing -- dual-guide CAG excision / allele-selective HTT knockout / CRISPRi-dCas9-KRAB HTT silencing",
+  "target": "Mutant HTT gene (exon 1 CAG repeat region) -- direct genomic correction or allele-selective transcriptional silencing via Cas9 variants",
+  "date": "2026-08-20T18:25:43.377011+00:00",
+  "papers": [
+    {
+      "pmid": "42439976",
+      "title": "CRISPR-Cas9 approaches for Huntington's disease (2026 review)",
+      "authors": "2026 review (h086 anchor citation)",
+      "year": 2026,
+      "journal": "unspecified journal",
+      "key_finding": "Comprehensive review establishing three mechanistically distinct CRISPR strategies for HD -- allele-selective SNP-targeted knockout, dual-guide CAG excision, and CRISPRi transcriptional silencing -- as validated across multiple HD mouse models and HD patient iPSC-derived neurons.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The only citation in h086's tracker entry carrying a resolvable PMID, and the source of the three-strategy framing this experiment scores. As a review it aggregates primary work rather than contributing an independent result, so it is weighted as strong orienting evidence rather than as a standalone experimental finding."
+    },
+    {
+      "pmid": "tracker_cag_excision",
+      "title": "Dual-sgRNA CAG repeat excision reduces mHTT in YAC128 and knock-in HD mice",
+      "authors": "Dabrowska et al. (tracker-cited)",
+      "year": 2018,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Two sgRNAs flanking the expanded repeat drive NHEJ/HDR-mediated deletion of the pathogenic CAG tract, reducing repeat number below the pathogenic threshold and lowering mHTT expression in YAC128 and knock-in HD mouse models.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The first demonstration that CRISPR can reduce HD repeat *number* rather than just lower transcript levels -- the strategy's distinguishing claim. h086's tracker rationale attributes this to Nature Medicine 2018; that journal attribution does not resolve against the sources available to this script and the underlying Cas9-nickase CAG-excision work is more commonly placed elsewhere, so it is recorded here as a tracker-sourced claim with an uncertain citation rather than an independently verified one."
+    },
+    {
+      "pmid": "tracker_snp_allele_selective",
+      "title": "SNP-targeting sgRNAs achieve allele-selective HTT knockout in HD patient iPSC neurons",
+      "authors": "HD allele-selective CRISPR literature (tracker-cited)",
+      "year": 2019,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Guide RNAs designed against HD-associated SNPs distinguish the mutant from the wildtype allele with reported >100:1 mutant:wildtype specificity in HD patient iPSC-derived neurons, permanently inactivating only the expanded allele.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "The DNA-level analogue of WVE-003's RNA-level SNP targeting (h084), and the strategy that best preserves wildtype HTT function. Its evidence sits entirely in patient-derived cell models with no in vivo allele-selectivity measurement in this literature set, and the approach is intrinsically limited to the subset of patients heterozygous for a targetable SNP."
+    },
+    {
+      "pmid": "tracker_crispri_krab",
+      "title": "CRISPRi (dCas9-KRAB) silencing of the HTT promoter in HD neurons",
+      "authors": "CRISPRi HD literature (tracker-cited)",
+      "year": 2020,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Catalytically dead Cas9 fused to the KRAB repressor domain reduces HTT expression by a reported 70-90% in HD neurons with minimal off-target transcriptome changes, and without introducing double-strand breaks.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The lowest-genomic-risk member of the class -- no DSBs, no permanent sequence change -- but it is also the least allele-selective as described here: promoter repression lowers both alleles unless combined with SNP-discriminating guides, which reintroduces the wildtype-HTT-loss concern that motivates allele-selective approaches in the first place."
+    },
+    {
+      "pmid": "tracker_sacas9_single_aav",
+      "title": "SaCas9 plus dual sgRNAs packaged in a single AAV vector for HD",
+      "authors": "SaCas9 HD delivery literature (tracker-cited)",
+      "year": 2019,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "The smaller Staphylococcus aureus Cas9 with dual sgRNAs fits within single-AAV packaging capacity (~4.7 kb), demonstrated in HD mouse models, avoiding the split-intein dual-vector workaround that SpCas9 requires.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "Addresses the class's most concrete engineering barrier -- payload size -- but trades it for a worse immunogenicity position: pre-existing anti-S. aureus immunity is more prevalent in humans than anti-S. pyogenes immunity, so the packaging fix and the immune-response problem pull in opposite directions."
+    },
+    {
+      "pmid": "h033_comparator",
+      "title": "AMT-130 (AAV5-miHTT) AAV striatal delivery precedent in HD (h033 cross-reference)",
+      "authors": "uniQure AMT-130 clinical program (tracker cross-reference)",
+      "year": 2025,
+      "journal": "ClinicalTrials.gov / company disclosures (cross-reference)",
+      "key_finding": "A one-time MRI-guided intraparenchymal AAV5 delivery of an anti-HTT microRNA to human HD striatum has advanced to regulatory submission (h086's tracker sibling h033, score 80), establishing that the surgical delivery route and AAV5 capsid tolerability a CRISPR therapy would rely on are achievable in HD patients.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The single most important feasibility datapoint for h086, and the reason its delivery risk is real but not speculative -- AMT-130 de-risks the *route* (AAV, striatal, one-time) while leaving the *payload* risk (Cas9 immunogenicity, permanent off-target DSBs) entirely unaddressed. It is also the competitive benchmark: a one-and-done RNAi therapy at regulatory submission raises the bar a permanent-edit approach must clear."
+    },
+    {
+      "pmid": "h084_comparator",
+      "title": "WVE-003 stereopure allele-selective ASO targeting SNP rs362331 (h084 cross-reference)",
+      "authors": "Wave Life Sciences WVE-003 clinical program (tracker cross-reference)",
+      "year": 2025,
+      "journal": "ClinicalTrials.gov / company disclosures (cross-reference)",
+      "key_finding": "Allele-selective lowering of mutant HTT while preserving wildtype HTT has been demonstrated in humans (h084, score 74, clinical_trial status) using SNP-discriminating chemistry at the RNA level rather than the DNA level.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "The honest comparator for h086's allele-selective arm: the therapeutic *concept* of sparing wildtype HTT is already human-validated, but by a reversible, repeat-dosed modality. CRISPR's claim over WVE-003 is durability, not selectivity -- and durability is precisely the property that turns an off-target error from a dosing decision into a permanent one."
+    },
+    {
+      "pmid": "h162_h178_h179_comparator",
+      "title": "More specific genomic-medicine descendants of h086 in the tracker (h162 / h173 / h178 / h179 cross-reference)",
+      "authors": "Tracker cross-reference (ABE8e base editing; Sangamo ZFP-TF; pan-HTT CRISPR nuclease; IG-HD01 RNP-LNP)",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "Four narrower genomic hypotheses have entered the tracker since h086 was scored: h162 (ABE8e CAG->CAA base editing, 59), h173 (Sangamo zinc-finger transcriptional repressor, 65), h178 (pan-HTT CRISPR nuclease, 59), and h179 (IG-HD01 pre-formed RNP delivered by lipid nanoparticle, 57).",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Each descendant scores *below* h086 despite being more concrete. That is an artifact of aggregation worth stating plainly rather than treating as a finding: h086 is a class-level hypothesis that inherits the best available evidence from three strategies while carrying none of their program-specific execution risk, so its 66 is not evidence that the class outperforms its members."
+    },
+    {
+      "pmid": "h083_h013_comparator",
+      "title": "Somatic-expansion modifier strategies as an orthogonal genomic target (h013 / h083 cross-reference)",
+      "authors": "MSH3 / MutSbeta HD literature (tracker cross-reference)",
+      "year": 2025,
+      "journal": "tracker cross-reference",
+      "key_finding": "h013 (somatic CRISPR editing of Msh3, score 82) and h083 (MSH3 ATPase inhibitors, 76) both act on the somatic CAG expansion machinery rather than on HTT itself, and both currently outscore h086.",
+      "evidence_tier": "genetic",
+      "relevance": 6,
+      "note": "Included to make h086's boundary explicit: h013 uses the same CRISPR tooling but never touches the HTT gene, so it is a delivery-and-tooling sibling, not a mechanistic overlap. Their higher scores reflect human GWAS-anchored genetic validation of somatic expansion as an HD modifier -- an evidence class direct HTT editing does not have and does not need, since HTT causality is not in question."
+    }
+  ],
+  "evidence_score": 72,
+  "feasibility_score": 52,
+  "novelty_score": 76,
+  "composite_score": 66.0,
+  "final_score": 66.0
+}

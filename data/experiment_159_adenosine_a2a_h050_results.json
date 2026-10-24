@@ -1,0 +1,60 @@
+{
+  "experiment": 159,
+  "experiment_id": "exp_159",
+  "hypothesis_id": "h050",
+  "drug_class": "Istradefylline (Nourianz, FDA-approved oral A2A antagonist for Parkinson's disease, 20-40 mg/day, established CNS safety profile) / Caffeine (OTC non-selective adenosine receptor antagonist, epidemiological signal only) / SCH-58261 (selective A2A antagonist, preclinical tool compound, rodent HD-model data) / Preladenant (selective A2A antagonist, discontinued after Phase 3 PD futility)",
+  "target": "Adenosine A2A receptor (ADORA2A) -- the most highly expressed GPCR in indirect-pathway striatal MSNs, the neurons most vulnerable to early HD degeneration; A2AR hyperactivation suppresses Gs/olf-cAMP/PKA signaling, reducing BDNF-TrkB responsiveness and neurotrophic support. Converges with h045 (PDE10A inhibitors, already scored in Experiment #017) from the opposite direction on the same MSN cAMP-restoration axis -- A2A antagonism prevents Gi-mediated cAMP suppression upstream, while PDE10A inhibition prevents cAMP hydrolysis downstream -- and is mechanistically distinct from h037 (BDNF/TrkB direct agonism, does not act via cAMP/GPCR signaling) and h065 (NMDA receptor antagonism, targets excitotoxicity rather than cAMP tone).",
+  "date": "2026-09-11T18:25:50.434865+00:00",
+  "papers": [
+    {
+      "pmid": "42380167",
+      "title": "Topological gene-expression study (July 2026): MSN-related genes show the most widespread early disruption in HD brain, with BDNF as the primary upstream regulator",
+      "authors": "named in h050 tracker source (PMID-42380167-JULY2026)",
+      "year": 2026,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Establishes the target-cell rationale for this hypothesis: the exact MSN population undergoing the most widespread early transcriptional disruption in HD is the same population where A2A receptors are the dominant GPCR, making A2AR a plausible node for intervention in the most vulnerable cells.",
+      "evidence_tier": "human-tissue",
+      "relevance": 6,
+      "note": "Carried forward from h050's own tracker rationale, not independently re-confirmed against a primary source this run. This is a target-cell-vulnerability paper, not A2A-specific pharmacology."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "A2AR knockout and pharmacological A2A antagonism rescue striatal neuronal loss and motor phenotypes in R6/2 HD mice (multiple independent labs, named in h050 tracker evidence_for)",
+      "authors": "named in h050 tracker evidence_for, source studies not individually cited by PMID in the tracker entry",
+      "year": null,
+      "journal": "named in tracker rationale as 'multiple independent labs', not independently re-verified this run",
+      "key_finding": "The only direct in vivo HD-model pharmacological/genetic rescue data behind this hypothesis -- both A2AR genetic knockout and pharmacological A2A antagonism reportedly rescue striatal neuronal loss and motor phenotypes in the R6/2 genetic HD mouse model. If independently confirmed, this would place h050 in the same tier as h148 (RIPK1, Experiment #157) as one of the few hypotheses in this loop's backlog with a direct in-model pharmacological rescue rather than cross-disease extrapolation.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "This is the single most important evidentiary claim behind h050 and the tracker entry does not cite a specific PMID for it -- flagged here as unverified pending independent literature access, the same honest-sourcing caveat applied throughout this backlog sweep."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Istradefylline (Nourianz) FDA approval and post-marketing CNS safety data for Parkinson's disease as-needed OFF-time adjunct",
+      "authors": "FDA label / post-marketing surveillance, named in h050 tracker evidence_for",
+      "year": 2019,
+      "journal": "FDA approval record, not independently re-verified this run",
+      "key_finding": "Confirms istradefylline is an approved, orally dosed, CNS-penetrant A2A antagonist with an established human safety profile -- the fastest repurposing path of any drug candidate in this hypothesis, but the approval and safety data are for Parkinson's disease OFF-time reduction, not neuroprotection, and not HD.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Regulatory/safety precedent only -- no efficacy claim in any neurodegenerative indication beyond symptomatic PD OFF-time reduction."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Epidemiological cohort signal: caffeine intake associated with delayed HD motor onset in CAG-repeat carriers (named in h050 tracker rationale and evidence_for)",
+      "authors": "named in h050 tracker rationale as 'some cohort studies', not individually cited by PMID",
+      "year": null,
+      "journal": "named in tracker rationale, not independently re-verified this run",
+      "key_finding": "An associative human population signal consistent with the A2A-antagonism hypothesis (caffeine is a non-selective adenosine receptor antagonist), but explicitly flagged in the tracker's own evidence_against as confounded by lifestyle factors and not a controlled interventional result.",
+      "evidence_tier": "review",
+      "relevance": 4,
+      "note": "Weakest evidence tier in this hypothesis's base -- observational/epidemiological, not experimental, and the tracker itself already logs this caveat in evidence_against."
+    }
+  ],
+  "evidence_score": 66,
+  "feasibility_score": 68,
+  "novelty_score": 60,
+  "composite_score": 65.2,
+  "final_score": 65.2,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h050, closing the first genuinely unaddressed gap in the pre-#76 broken-script backlog left by the original run_experiment_22_adenosine_a2a_msnprotection.py script's stale imports (PubMedFetcher/PaperAnalyzer from literature_agent, get_llm_client from llm). Flags that this hypothesis's strongest evidence claim (an R6/2 in vivo rescue) carries no specific PMID in the tracker and should be independently verified. Unlike h009/h147/h148/h149, h050's tracker entry already has both evidence_for and evidence_against populated."
+}

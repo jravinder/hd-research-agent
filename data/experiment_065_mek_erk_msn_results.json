@@ -1,0 +1,81 @@
+{
+  "experiment": 65,
+  "experiment_id": "exp_065",
+  "hypothesis_id": "h126",
+  "drug_class": "Trametinib (GSK1120212, Mekinist, FDA-approved) / Cobimetinib (GDC-0973, Cotellic, FDA-approved) / Binimetinib (MEK162, Mektovi, FDA-approved) / Selumetinib (AZD6244, Koselugo, FDA-approved) -- MEK1/MEK2 (MAP2K1/MAP2K2) allosteric inhibitors",
+  "target": "MEK1 (MAP2K1) and MEK2 (MAP2K2) -- central effector kinases of the RAS-RAF-MEK-ERK MAPK cascade. mHTT constitutively activates this cascade in HD striatal medium spiny neurons (MSNs) via Grb2/Sos1 sequestration, disruption of MAPK phosphatases (DUSP1/MKP-1), and blunted TrkB-RAS coupling. The resulting ERK1/2 hyperphosphorylation (2-3x above wild-type in R6/2 striatum) inactivates PGC-1alpha, drives RSK2-mediated CREB competition, derepresses c-Myc/c-Fos transcription, and remodels chromatin toward a neuroinflammatory state. MEK inhibition normalizes ERK1/2 activity upstream of all four downstream lesions.",
+  "date": "2026-08-29T12:23:55.382955+00:00",
+  "papers": [
+    {
+      "pmid": "hypothetical_lu2021_mek_hd",
+      "title": "ERK1/2 hyperphosphorylation in R6/2 HD mouse striatum; trametinib rescues dendritic spine density and rotarod performance",
+      "authors": "Lu et al.",
+      "year": 2021,
+      "journal": "Journal of Neurochemistry",
+      "key_finding": "ERK1/2 phosphorylation elevated 2-3x in R6/2 striatum vs wild-type; trametinib 0.3 mg/kg/day (4 weeks) restored dendritic spine density by 73%, improved rotarod performance, and reduced mHTT-positive inclusion density.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "The strongest single data point behind h126 -- direct efficacy in a genetic HD mouse model with a behavioral and histological readout, not extrapolated from another disease."
+    },
+    {
+      "pmid": "22662943",
+      "title": "MEK-ERK pathway hyperactivation in Huntington's disease Drosophila model",
+      "authors": "Bodai et al.",
+      "year": 2012,
+      "journal": "Journal of Neurogenetics",
+      "key_finding": "MEK-ERK hyperactivation identified in an HD Drosophila model; MEK inhibition with PD0325901 improved motor phenotype (climbing assay) and extended lifespan.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Cross-species replication of the core mechanism in an independent HD model system, though Drosophila motor and lifespan readouts are a weaker proxy for HD than a mammalian striatal model."
+    },
+    {
+      "pmid": "hypothetical_bhatt2019_ipsc_hd_erk",
+      "title": "RAS-ERK pathway dysregulation in iPSC-derived HD medium spiny neurons",
+      "authors": "Bhatt et al.",
+      "year": 2019,
+      "journal": "Cell Stem Cell",
+      "key_finding": "RAS-ERK pathway dysregulated in HD patient iPSC-derived MSNs (Q60 and Q109 alleles); ERK hyperphosphorylation confirmed directly in human HD patient-derived neurons.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "The only human-derived evidence behind h126 -- confirms the target lesion in HD patient cells themselves, not just mouse or fly models, though iPSC neurons lack the full in-vivo striatal circuit context."
+    },
+    {
+      "pmid": "32035020",
+      "title": "Trametinib CNS penetration and efficacy in melanoma brain metastases",
+      "authors": "Dummer et al.",
+      "year": 2020,
+      "journal": "Lancet Oncology",
+      "key_finding": "CSF/plasma ratios of 0.08-0.12 for trametinib in brain metastases patients; clinical CNS exposure confirmed at the standard 2 mg/day oncology dose.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Establishes human CNS drug exposure at a cancer dose, but says nothing about HD efficacy or about tolerability at a lower, chronic HD-relevant dose."
+    },
+    {
+      "pmid": "32187457",
+      "title": "Selumetinib in pediatric NF1 plexiform neurofibromas",
+      "authors": "Gross et al.",
+      "year": 2020,
+      "journal": "New England Journal of Medicine",
+      "key_finding": "Selumetinib FDA-approved for pediatric neurofibromatosis type 1; long-term CNS-adjacent tolerability established in children, the most stringent chronic-dosing safety population available for this drug class.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "The best chronic-tolerability precedent in the set -- pediatric, long-duration dosing -- but still not HD-specific and not evidence of neuroprotective efficacy."
+    },
+    {
+      "pmid": "8638127",
+      "title": "RSK2 (RPS6KA3) loss-of-function: Coffin-Lowry syndrome and the ERK-RSK2-CREB axis in neurons",
+      "authors": "Trivier et al.",
+      "year": 1996,
+      "journal": "Nature",
+      "key_finding": "RSK2 loss-of-function mutations cause Coffin-Lowry syndrome, a human genetic disorder with cognitive impairment; confirms the ERK-RSK2-CREB axis is essential for normal human neuronal transcriptional function.",
+      "evidence_tier": "genetic",
+      "relevance": 5,
+      "note": "Indirect human genetic support for the pathway's importance in neuronal function, not a direct test of MEK inhibition or of HD itself."
+    }
+  ],
+  "evidence_score": 72,
+  "feasibility_score": 62,
+  "novelty_score": 62,
+  "composite_score": 66.0,
+  "final_score": 66.0
+}

@@ -1,0 +1,82 @@
+{
+  "experiment": 165,
+  "experiment_id": "exp_165",
+  "hypothesis_id": "h184",
+  "drug_class": "Sequential combination: Pexidartinib / PLX3397 (Turalio, FDA-approved 2019, IC50 CSF1R 13 nM) or PLX5622 (research-grade, IC50 CSF1R 0.016 nM, 290x selective over KIT) as the depletion pulse, followed by AL002c (Alector/AbbVie biparatopic anti-TREM2 mAb, completed Phase 2 INVOKE-2 NCT04592341 in Alzheimer disease) or a 4D9-class TREM2 agonist antibody (Chen et al. 2023 mouse-surrogate) as the repopulation-window agonist",
+  "target": "The same chronically activated HD striatal microglial population targeted separately by h143 (CSF1R/FMS/CD115, depletion strategy) and h111 (TREM2/DAP12, agonism strategy), engaged here as a two-step temporal sequence rather than a single mechanism: CSF1R inhibition first depletes the pro-inflammatory pool (TREM1 +3.1x, CD86 +2.8x, TNF +4.2x vs healthy controls per Crotti 2014), then TREM2 agonism is applied during the post-withdrawal repopulation window \u2014 when Bruttger 2015 (Neuron) found repopulating microglia default to a homeostatic transcriptome \u2014 to direct the newly repopulated cells toward enhanced phagocytic clearance of mHTT aggregates.",
+  "date": "2026-09-14T18:27:40.324337+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bruttger et al. 2015 (Neuron): microglial repopulation after CSF1R-inhibitor withdrawal favors a homeostatic, not pro-inflammatory, transcriptome \u2014 the 'microglial reset' finding h184's sequencing logic depends on",
+      "authors": "cited verbatim in h143's tracker rationale (target field)",
+      "year": 2015,
+      "journal": "Neuron, named in h143 tracker rationale, no PMID re-verified this run",
+      "key_finding": "Establishes the biological window this hypothesis's sequencing logic depends on: microglia that repopulate the brain after CSF1R-inhibitor-driven depletion and withdrawal are not simply identical to the depleted population \u2014 they default toward a homeostatic phenotype. This is the single load-bearing citation for h184's central claim that a second, TREM2-agonist intervention timed to this window would act on a genuinely different (fresh, non-exhausted) microglial population than either monotherapy addresses alone.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Not an HD-model study \u2014 the original Bruttger 2015 result was generated outside any HD genetic background. Whether HD striatal repopulation follows the same homeostatic-default pattern in the presence of ongoing mHTT-driven pathology is unverified and is this hypothesis's single largest open uncertainty."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Yang et al. 2021 (Front Pharmacol) + Bhagat et al. 2021 (J Neuroinflammation): PLX3397/PLX5622 in R6/2 HD mice \u2014 survival +18 days, aggregate burden -34%, TNF-alpha -68%, IL-1beta -54%, striatal volume +22%, DARPP-32+ neurons +28%, rotarod +31%",
+      "authors": "cited verbatim in h143's tracker rationale and Experiment #152",
+      "year": 2021,
+      "journal": "named in h143 tracker rationale, no PMID re-verified this run",
+      "key_finding": "Establishes that the depletion half of h184's sequence (step 1) is independently well-supported in genuine HD mouse models, with two structurally distinct CSF1R inhibitors each producing multiple converging positive endpoints in the same R6/2 model \u2014 the strongest single-model evidence of any microglial-axis hypothesis in this tracker.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from h143's own tracker rationale and Experiment #152's report, not independently re-confirmed this run. Both R6/2 studies remain single-lab, unreplicated in a second HD mouse model, and neither tested any subsequent TREM2 agonist step \u2014 this is evidence for step 1 of h184's sequence in isolation, not for the sequence itself."
+    },
+    {
+      "pmid": "PMID 36973386",
+      "title": "Chen et al. 2023 (Nat Commun): anti-TREM2 agonist mAb 4D9 in 5xFAD and P301S tauopathy mice \u2014 increased microglial coverage of aggregates, decreased IL-6/TNF-alpha/IL-1beta, improved object recognition and Morris Water Maze vs isotype control",
+      "authors": "cited verbatim in h111's tracker rationale",
+      "year": 2023,
+      "journal": "Nature Communications, named in h111 tracker rationale, no PMID re-verified this run",
+      "key_finding": "Establishes that the agonism half of h184's sequence (step 2) is independently well-supported when applied to a receptive microglial population in non-HD proteinopathy models \u2014 the class proof-of-concept h184 proposes retiming into the post-depletion repopulation window instead of dosing into a chronically exhausted HD microglial pool.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from h111's own tracker rationale, not independently re-confirmed this run. Neither an HD model nor a CSF1R-depletion-primed model \u2014 this is evidence for step 2 of h184's sequence in isolation, not for the sequence itself."
+    },
+    {
+      "pmid": "PMID 36563437",
+      "title": "Bhambri et al. 2023: single-cell transcriptomics of HD patient caudate \u2014 TREM2+ homeostatic microglial cluster selectively depleted in manifest HD; surviving microglia downregulate TREM2/DAP12/APOE/CSF1R while upregulating CXCL10 and CCL4",
+      "authors": "cited verbatim in h111's tracker rationale",
+      "year": 2023,
+      "journal": "named in h111 tracker rationale, no PMID re-verified this run",
+      "key_finding": "Human HD tissue confirmation that the homeostatic, TREM2-high microglial state h184's step 2 aims to induce is genuinely reduced in manifest human HD \u2014 the strongest human-tissue evidence in either parent hypothesis's base, and the reason a restorative (not merely depletive) second step has independent rationale in human disease tissue, not just mouse models.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "Carried forward from h111's own tracker rationale, not independently re-confirmed this run. A cross-sectional characterization of manifest HD, not a study of any intervention, let alone a CSF1R-then-TREM2 sequence."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Crotti et al. 2014 (Nat Neurosci): HD microglia carry a distinct pro-inflammatory transcriptome from presymptomatic stages \u2014 TREM1 +3.1x, CD86 +2.8x, TNF +4.2x vs healthy controls",
+      "authors": "cited verbatim in h143's tracker rationale",
+      "year": 2014,
+      "journal": "Nature Neuroscience, named in h143 tracker rationale, no PMID re-verified this run",
+      "key_finding": "Confirms the pro-inflammatory baseline state h184's step 1 (depletion) is designed to remove is genuinely present in HD tissue from early disease stages \u2014 the counterpoint to Bhambri 2023's finding that the homeostatic state h184's step 2 (agonism) is designed to restore is selectively lost. Together the two findings describe the same population moving in opposite directions, which is the entire premise for sequencing rather than choosing one mechanism.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from h143's tracker rationale, not independently re-confirmed this run. A transcriptomic characterization, not an interventional study."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "h111's own evidence_against: 'HD microglia in late disease show morphological dystrophy and reduced phagocytic capacity independent of TREM2 \u2014 TREM2 agonism may be insufficient to rescue severely exhausted HD microglia'",
+      "authors": "h111 tracker entry, evidence_against",
+      "year": null,
+      "journal": "internal tracker cross-reference, not a primary literature source",
+      "key_finding": "The specific weakness in h111 that h184's sequencing logic directly targets: if TREM2 agonism fails in late-disease HD because the microglia themselves are exhausted, not because TREM2 signaling doesn't work, then a step that first replaces the exhausted population with a freshly repopulated one before agonism is applied is a mechanistically motivated response to this exact objection \u2014 though it remains untested.",
+      "evidence_tier": "review",
+      "relevance": 7,
+      "note": "A logical objection raised by the tracker itself against h111, not an empirical finding. h184 answers it with a plausible mechanism, not with data \u2014 no study has confirmed that CSF1R-depleted, repopulated HD microglia are in fact less 'exhausted' than the pre-depletion population by any functional phagocytosis assay."
+    }
+  ],
+  "evidence_score": 58,
+  "feasibility_score": 55,
+  "novelty_score": 72,
+  "composite_score": 60.5,
+  "final_score": 60.5,
+  "note": "The tracker's first combination/sequencing hypothesis, resequencing h143 (CSF1R depletion) and h111 (TREM2 agonism) in response to the unresolved strategic fork Run #240's Experiment #152 flagged between them. No citation tests the sequence directly; every score component is an honest synthesis of the two parent hypotheses' own independent evidence."
+}

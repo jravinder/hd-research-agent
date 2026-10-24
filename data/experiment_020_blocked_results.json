@@ -1,9 +1,0 @@
-{
-  "experiment_id": "EXP-020",
-  "executed": false,
-  "script": "src/run_experiment_20_ferroptosis_iron_chelation.py",
-  "papers_fetched_by_this_run": 0,
-  "model_calls": 0,
-  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
-  "research_question_copied_from_script": "Is ferroptosis \u2014 iron-dependent, GPX4-regulated lipid peroxidation cell death \u2014 a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?"
-}

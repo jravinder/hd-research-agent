@@ -1,0 +1,49 @@
+{
+  "experiment": 104,
+  "run_id": 118,
+  "hypothesis_id": "h162",
+  "date": "2026-08-04",
+  "strategies": [
+    {
+      "strategy_id": "A",
+      "strategy_name": "CAG\u2192CAA synonymous conversion",
+      "scores": {
+        "mechanistic_novelty": 22,
+        "in_vivo_evidence": 20,
+        "clinical_translatability": 16,
+        "differentiation_vs_tracker": 23
+      },
+      "total": 81,
+      "max_possible": 100,
+      "notes": "CAG\u2192CAA uniquely targets RAN translation \u2014 no other approach does this. In vivo PMID 42527584 is strong. ClinTrans limited by dual-AAV complexity. Highly distinct from h086 (Cas9 DSBs) and h036 (AAV-RNAi)."
+    },
+    {
+      "strategy_id": "B",
+      "strategy_name": "Stop-codon installation upstream of polyQ",
+      "scores": {
+        "mechanistic_novelty": 18,
+        "in_vivo_evidence": 17,
+        "clinical_translatability": 18,
+        "differentiation_vs_tracker": 20
+      },
+      "total": 73,
+      "max_possible": 100,
+      "notes": "Stop-codon approach is elegant but conceptually similar to ASO knockdown. LNP-mRNA delivery precedent from NTLA-2001 is a plus. iPSC evidence strong but full in vivo mouse study needed."
+    },
+    {
+      "strategy_id": "C",
+      "strategy_name": "SNP rs362307-guided allele selectivity",
+      "scores": {
+        "mechanistic_novelty": 15,
+        "in_vivo_evidence": 18,
+        "clinical_translatability": 20,
+        "differentiation_vs_tracker": 18
+      },
+      "total": 71,
+      "max_possible": 100,
+      "notes": "SNP-guided selectivity is well-validated (WVE-003 Phase 1 precedent). Only works in ~48% of patients \u2014 limits broad applicability. Overlaps conceptually with h084 (WVE-003 ASO) though delivery differs."
+    }
+  ],
+  "best_strategy": "CAG\u2192CAA synonymous conversion",
+  "best_score": 81
+}

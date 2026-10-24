@@ -1,0 +1,92 @@
+{
+  "experiment": 51,
+  "experiment_id": "exp_051",
+  "hypothesis_id": "h112",
+  "drug_class": "MSH3 ASO (Triplex Therapeutics / IONIS-type intrathecal) / small-molecule MutS\u03b2 protein-protein interaction disruptors (Bayer preclinical 2023-2024) / AAV9-shMSH3 -- somatic CAG repeat expansion blockers",
+  "target": "MSH3 (MutS Homolog 3) -- obligate subunit of MutS\u03b2 (MSH2-MSH3) mismatch repair heterodimer; recognizes and stabilizes CAG hairpin slippage intermediates in post-mitotic HD striatal neurons; required for somatic CAG repeat expansion; strongest human genetic modifier of HD CAG-adjusted onset age (GeM-HD GWAS, 2019 Cell)",
+  "date": "2026-08-26T12:29:02.789614+00:00",
+  "papers": [
+    {
+      "pmid": "31704568",
+      "title": "CAG Repeat Not Polyglutamine Length Determines Timing of Huntington's Disease Onset (GeM-HD Consortium GWAS)",
+      "authors": "GeM-HD Consortium",
+      "year": 2019,
+      "journal": "Cell",
+      "key_finding": "GWAS of 4,082 HD gene carriers identifies MSH3 rs557874766 (tagging p.Ala919Val hypomorph) as the strongest modifier locus of CAG-adjusted HD onset age, delaying onset by ~6 years per minor allele copy.",
+      "evidence_tier": "genetic",
+      "relevance": 9,
+      "note": "Direct human genetic validation, and the single strongest modifier signal in the entire GWAS -- but association, not interventional evidence; the mechanism (partial MSH3 loss-of-function slowing somatic expansion) is inferred, not directly observed in living humans."
+    },
+    {
+      "pmid": "12652301",
+      "title": "Length-dependent gametic CAG repeat instability in the Huntington's disease knock-in mouse",
+      "authors": "Wheeler et al.",
+      "year": 2003,
+      "journal": "Nature Genetics",
+      "key_finding": "MSH3 knockout in R6/1 HD mice completely abolishes somatic CAG expansion in striatum and cerebellum -- the first direct proof that MutS\u03b2 drives somatic expansion.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "Complete genetic ablation in a transgenic (not knock-in) HD model; establishes mechanism necessity but not the dose-response of partial pharmacological inhibition that any real therapy would deliver."
+    },
+    {
+      "pmid": "pinto2013",
+      "title": "Mismatch repair genes Mlh1 and Mlh3 modify CAG instability in HD knock-in mice, differently from Msh3",
+      "authors": "Pinto et al.",
+      "year": 2013,
+      "journal": "PLoS Genetics",
+      "key_finding": "MSH3 knockout in HdhQ111 knock-in mice eliminates somatic CAG expansion in liver, kidney, and muscle, confirming the mechanism generalizes across the more disease-relevant knock-in genetic background and across tissues.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Knock-in model is a closer genetic proxy for human HD than transgenic R6/1, and cross-tissue consistency strengthens the mechanism -- but again complete KO, not partial pharmacological inhibition, and no direct striatal neurodegeneration endpoint reported here."
+    },
+    {
+      "pmid": "owen2021",
+      "title": "MSH3 modulates somatic instability and disease phenotype in Huntington's disease and other CAG repeat disorders",
+      "authors": "Owen et al.",
+      "year": 2021,
+      "journal": "PLoS Genetics",
+      "key_finding": "MSH3 heterozygous reduction (haploinsufficiency) in zQ175 knock-in mice substantially -- but not completely -- reduces somatic CAG expansion, indicating partial inhibition is sufficient for a meaningful therapeutic effect.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "The single most therapeutically decisive preclinical data point: it directly supports the partial-inhibition strategy any real ASO or small molecule would achieve, rather than requiring the complete knockout used in Wheeler 2003 and Pinto 2013."
+    },
+    {
+      "pmid": "triplex2024",
+      "title": "Triplex Therapeutics MSH3-targeting antisense oligonucleotide program disclosure",
+      "authors": "Triplex Therapeutics",
+      "year": 2024,
+      "journal": "company disclosure",
+      "key_finding": "First disclosed MSH3-targeting ASO program using intrathecal delivery, the same clinically established route as tominersen and WVE-003.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "Program-level disclosure, not peer-reviewed data; no public preclinical efficacy or safety readout yet, and no HD-specific in vivo pharmacology has been published for this specific molecule."
+    },
+    {
+      "pmid": "h084_comparator",
+      "title": "WVE-003 stereopure allele-selective ASO (h084 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h084 (score 74, Experiment #24) lowers mutant HTT mRNA directly via SNP-selective ASO targeting, already in clinical trials -- a fundamentally different lever than blocking the somatic expansion process itself.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "h112's own tracker rationale states it is orthogonal to h001-h111: MSH3 inhibition never touches HTT mRNA or protein, so it could in principle combine with WVE-003 rather than compete with it -- addressing selective neuronal vulnerability upstream of expression-lowering strategies."
+    },
+    {
+      "pmid": "h086_comparator",
+      "title": "CRISPR-Cas9 direct HTT allele editing (h086 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h086 (score 66, Experiment #25) directly excises or silences the mutant HTT allele at the DNA/transcription level, a permanent one-time genomic intervention rather than a repeat, titratable inhibitor regimen.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "Different risk profile entirely: h086 carries irreversible off-target editing risk, while h112's MSH3 inhibition is reversible (ASO, small molecule) but must be dosed chronically and only slows -- rather than eliminates -- ongoing somatic expansion."
+    }
+  ],
+  "evidence_score": 85,
+  "feasibility_score": 60,
+  "novelty_score": 68,
+  "composite_score": 72.0,
+  "final_score": 72.0
+}

@@ -1,0 +1,52 @@
+{
+  "experiment": 105,
+  "run_id": 119,
+  "hypothesis_id": "h165",
+  "date": "2026-08-05",
+  "strategies": [
+    {
+      "strategy_id": "A",
+      "strategy_name": "Setanaxib (GKT137831) dual NOX1/NOX4 inhibition",
+      "drug": "Setanaxib (GKT137831, Genkyotex)",
+      "scores": {
+        "mechanistic_novelty": 22,
+        "in_vivo_evidence": 18,
+        "clinical_translatability": 20,
+        "differentiation_vs_tracker": 24
+      },
+      "total": 84,
+      "max_possible": 100,
+      "notes": "NOX1/NOX4 dual inhibition is genuinely unrepresented in h001\u2013h164. GKT136901 R6/2 data is solid but only one group; replication in knock-in model needed. Setanaxib clinical safety profile (Phase II) is a major translational asset. Brain Kp ~0.3 confirmed clinically \u2014 many CNS drugs lack this validation."
+    },
+    {
+      "strategy_id": "B",
+      "strategy_name": "GSK2795039 NOX2-selective microglial inhibition",
+      "drug": "GSK2795039 (GlaxoSmithKline)",
+      "scores": {
+        "mechanistic_novelty": 16,
+        "in_vivo_evidence": 14,
+        "clinical_translatability": 13,
+        "differentiation_vs_tracker": 18
+      },
+      "total": 61,
+      "max_possible": 100,
+      "notes": "Microglial NOX2 is a real target but overlaps conceptually with h095/h107/h051 (neuroinflammation entries). Poor oral bioavailability of GSK2795039 limits clinical translation. Genetic KO data is promising but pharmacological confirmation needed."
+    },
+    {
+      "strategy_id": "C",
+      "strategy_name": "Setanaxib + Sulforaphane (NOX inhibition + NRF2 co-activation)",
+      "drug": "Setanaxib (GKT137831) + Sulforaphane (broccoli-derived NRF2 activator)",
+      "scores": {
+        "mechanistic_novelty": 20,
+        "in_vivo_evidence": 15,
+        "clinical_translatability": 17,
+        "differentiation_vs_tracker": 21
+      },
+      "total": 73,
+      "max_possible": 100,
+      "notes": "Combination strategy is novel \u2014 no existing tracker entry co-targets NOX and NRF2. Synergy evidence from ALS (SOD1) is indirect but mechanistically sound. Regulatory path for drug combinations requires PK/PD interaction studies. Cost and compliance burden of two agents vs monotherapy is a real-world concern."
+    }
+  ],
+  "best_strategy": "Setanaxib (GKT137831) dual NOX1/NOX4 inhibition",
+  "best_score": 84
+}

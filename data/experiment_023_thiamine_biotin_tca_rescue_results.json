@@ -1,0 +1,92 @@
+{
+  "experiment": 23,
+  "experiment_id": "exp_023",
+  "hypothesis_id": "h054",
+  "drug_class": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) -- high-dose metabolic cofactor rescue",
+  "target": "Pyruvate dehydrogenase complex (PDHc) / alpha-ketoglutarate dehydrogenase (alpha-KGDH) -- TCA cycle cofactor deficiency in HD striatum",
+  "date": "2026-08-19T18:26:12.363332+00:00",
+  "papers": [
+    {
+      "pmid": "6830174",
+      "title": "Decreased pyruvate dehydrogenase complex activity in Huntington and Alzheimer brain",
+      "authors": "Sorbi, Bird, Blass",
+      "year": 1983,
+      "journal": "Ann Neurol",
+      "key_finding": "PDH complex activity reduced in post-mortem HD brain, the thiamine-dependent enzyme that converts pyruvate to acetyl-CoA at TCA cycle entry.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The founding human post-mortem evidence for this hypothesis -- directly names the thiamine-dependent enzyme step this intervention targets, though it is observational, not interventional."
+    },
+    {
+      "pmid": "3999869",
+      "title": "Distribution of phosphate-activated glutaminase, succinic dehydrogenase, pyruvate dehydrogenase and gamma-glutamyl transpeptidase in post-mortem brain from Huntington's disease and agonal cases",
+      "authors": "Butterworth, Yates, Reynolds",
+      "year": 1985,
+      "journal": "J Neurol Sci",
+      "key_finding": "Confirmed PDH and SDH activity deficits are regionally selective to HD-affected striatum, not a global post-mortem artefact.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Strengthens the Sorbi 1983 finding by ruling out agonal-state confounding, but still correlational human tissue data with no interventional arm."
+    },
+    {
+      "pmid": "9153520",
+      "title": "Oxidative damage and metabolic dysfunction in Huntington's disease: selective vulnerability of the basal ganglia",
+      "authors": "Browne et al.",
+      "year": 1997,
+      "journal": "Ann Neurol",
+      "key_finding": "TCA cycle and oxidative phosphorylation dysfunction concentrated in HD striatum tracks with regional neuronal vulnerability.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Ties TCA cycle failure to the striatal-selective pattern of HD neurodegeneration, but does not test whether cofactor repletion can reverse it."
+    },
+    {
+      "pmid": "15931596",
+      "title": "Biotin-responsive basal ganglia disease maps to 2q36.3 and is due to mutations in SLC19A3",
+      "authors": "Zeng et al.",
+      "year": 2005,
+      "journal": "Am J Hum Genet",
+      "key_finding": "Identified SLC19A3 (thiamine transporter-2) loss-of-function as the cause of BTBGD, a striatal-selective neurodegeneration.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "Establishes the human genetic mechanism behind the disease-analogy argument -- a transporter defect, not mHTT toxicity, so the parallel to HD is by phenotype, not shared causal biology."
+    },
+    {
+      "pmid": "23731712",
+      "title": "Biotin-thiamine-responsive basal ganglia disease should be renamed biotin-thiamine-responsive neurodegeneration: a retrospective review of 18 cases",
+      "authors": "Alfadhel et al.",
+      "year": 2013,
+      "journal": "Orphanet J Rare Dis",
+      "key_finding": "High-dose thiamine + biotin reversed or halted BTBGD's HD-like striatal necrosis in most of 18 pediatric cases when started early.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "The single strongest piece of evidence that this exact drug combination can rescue striatal tissue in a genetically distinct disease -- but early treatment timing mattered and BTBGD is not HD."
+    },
+    {
+      "pmid": "10515819",
+      "title": "Mechanisms of selective neuronal cell death due to thiamine deficiency",
+      "authors": "Todd, Butterworth",
+      "year": 1999,
+      "journal": "Ann N Y Acad Sci",
+      "key_finding": "Pyrithiamine-induced thiamine deficiency in rodents produces selective, excitotoxicity-linked lesions in vulnerable basal ganglia regions.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Shows thiamine deficiency alone is sufficient to trigger basal-ganglia-selective excitotoxic death, supporting the mechanism in reverse, but the classic pyrithiamine model's best-characterized lesions are thalamic/mammillary rather than purely striatal."
+    },
+    {
+      "pmid": "NCT04478734",
+      "title": "Thiamine and Biotin as a Treatment for Huntington's Disease (trial registration)",
+      "authors": "Fundacion Publica Andaluza (sponsor)",
+      "year": 2023,
+      "journal": "ClinicalTrials.gov",
+      "key_finding": "Active Phase 2 RCT, 24 patients, testing moderate- and high-dose thiamine + biotin specifically in HD; recruiting as of the last data refresh.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The only trial testing this exact combination in HD patients rather than by disease analogy -- the most direct near-term source of an efficacy readout for h054, but no results reported yet."
+    }
+  ],
+  "evidence_score": 60,
+  "feasibility_score": 70,
+  "novelty_score": 26,
+  "composite_score": 55.0,
+  "final_score": 55.0
+}

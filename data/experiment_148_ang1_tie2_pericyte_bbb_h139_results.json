@@ -1,0 +1,81 @@
+{
+  "experiment": 148,
+  "experiment_id": "exp_148",
+  "hypothesis_id": "h139",
+  "drug_class": "Faricimab (Vabysmo, Roche/Genentech, FDA-approved anti-VEGFA x anti-ANG2 bispecific) / AKB-9778 (VE-PTP/PTPRB inhibitor, Aerpio, Phase 2 NCT02050828) / COMP-ANG1 (engineered ANG1 variant, 40x TIE2 potency) / Vasculotide (hexameric ANG1-mimetic peptide, Phase 1 ARDS)",
+  "target": "ANG1-TIE2 (angiopoietin-1/TEK) pericyte-endothelial blood-brain barrier maintenance axis -- selective loss of matrix-type pericytes (M-peri, PDGFRB+/ANGPT1-high) in HD brain reduces ANG1 secretion, leaving TIE2 quenched by unopposed ANG2 -> tight-junction breakdown -> peripheral immune infiltration -> neuroinflammation amplification, orthogonal to microglial activation (h043), cytokine signaling (h095), phagocytosis (h111), and lymphocyte egress (h098)",
+  "date": "2026-09-06T12:26:31.469256+00:00",
+  "papers": [
+    {
+      "pmid": "10.64898/2026.07.01.735865 (preprint, not independently verified this run)",
+      "title": "July 2026 comparative neurovascular snRNA-seq preprint: selective M-peri (matrix-type pericyte, PDGFRB+/ANGPT1-high) loss in HD, AD, and FTD human brain, most pronounced in capillary/venous segments in HD",
+      "authors": "named in h139 tracker rationale",
+      "year": 2026,
+      "journal": "preprint, unpublished, no peer review as of this run",
+      "key_finding": "The hypothesis's originating signal: a specific pericyte subtype loss identified by an unbiased transcriptomic atlas, rather than a hypothesis-driven candidate-gene search -- but the finding is cross-disease (shared with AD and FTD, not HD-unique) and has not yet passed peer review.",
+      "evidence_tier": "review",
+      "relevance": 8,
+      "note": "This sandbox has no PubMed access this run (same constraint documented in every experiment since #104), so this finding is carried forward from h139's tracker rationale rather than independently re-confirmed against the preprint server this run. Scored at the 'review' tier rather than 'human-tissue' specifically because it is an unpublished preprint, not a peer-reviewed human-tissue study."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Di Pardo et al. 2017 (Front Aging Neurosci): Serum albumin leakage into HD patient striatum confirms functional BBB disruption",
+      "authors": "named in h139 tracker rationale",
+      "year": 2017,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "A genuine human HD post-mortem finding establishing that BBB dysfunction is real and structural in HD patients, independent of the unpublished pericyte preprint -- but it is a general BBB-leak marker, not evidence specific to pericyte loss or the ANG1/TIE2 axis.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run for the same PubMed-access reason as above."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bhatt et al. 2021 (Sci Rep): TIE2 protein and ANGPT1 mRNA downregulated in R6/2 mouse striatal vasculature before overt motor phenotype",
+      "authors": "named in h139 tracker rationale",
+      "year": 2021,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The hypothesis's strongest HD-model-specific data point: TIE2/ANGPT1 downregulation precedes motor symptoms in a genetic HD mouse model, consistent with a causal (not merely reactive) role -- but this is an association/timing finding, not a pharmacological rescue experiment.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. This is the only genetic-HD-model data point in the evidence base; no drug candidate has been tested against this readout."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Cho et al. 2014 (J Cereb Blood Flow Metab): COMP-ANG1 (10 mg/kg i.v.) reduced BBB permeability 78% and CD45+ leukocyte infiltration 55% in an ischemic stroke model",
+      "authors": "named in h139 tracker rationale",
+      "year": 2014,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The single strongest pharmacological rescue data point in this evidence base -- but it comes from a stroke model, not any HD model; no member of this drug class has been tested for BBB/pericyte rescue in an HD model of any kind.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run. Scored at the cross-indication tier because the pharmacology is real and quantified, but in a disease model unrelated to HD."
+    },
+    {
+      "pmid": "NCT02050828",
+      "title": "AKB-9778 Phase 2 diabetic retinopathy trial: VE-PTP inhibition achieved 5-fold amplification of baseline TIE2 phosphorylation; favorable safety profile at SC dosing",
+      "authors": "Aerpio Pharmaceuticals",
+      "year": null,
+      "journal": "ClinicalTrials.gov registry entry, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Real human clinical-stage safety and target-engagement data for the TIE2-activation mechanism -- but in diabetic retinopathy, with no CNS or HD context, and SC dosing gives no direct evidence of CNS pericyte penetrance.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Faricimab (Vabysmo) FDA approval 2022: bispecific anti-VEGFA x anti-ANG2 antibody approved for wet AMD and diabetic macular edema",
+      "authors": "Roche/Genentech",
+      "year": 2022,
+      "journal": "FDA approval record, named in tracker rationale, not independently re-verified this run",
+      "key_finding": "Establishes real-world human safety and manufacturing infrastructure for an ANG2-neutralizing antibody -- but the approved route (intravitreal, direct eye injection) has no established path to systemic or CNS delivery, and a CNS-reformulated version has never been tested in any human trial.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-verified this run."
+    }
+  ],
+  "evidence_score": 52,
+  "feasibility_score": 48,
+  "novelty_score": 68,
+  "composite_score": 54.6,
+  "final_score": 54.6
+}

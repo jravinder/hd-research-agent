@@ -1,0 +1,65 @@
+{
+  "experiment": 111,
+  "hypothesis": "h177",
+  "date": "2026-08-09T09:56:00.675897",
+  "target": "FAN1 nuclease (protective arm of somatic CAG repeat instability)",
+  "strategies": [
+    {
+      "id": "A",
+      "name": "HRN001 \u2014 MISBA-platform ASO FAN1 upregulator (Harness Therapeutics)",
+      "drug": "HRN001 (Harness Therapeutics, microRNA site-blocking ASO)",
+      "rationale": "HRN001 is a named, platform-based clinical-stage candidate nominated as Harness Therapeutics' lead HD program in February 2026, with a Clinical Advisory Board formed to support first-in-human studies targeted for 2027. It works by blocking a microRNA binding site on FAN1 mRNA, relieving endogenous microRNA-mediated repression and driving controlled upregulation of FAN1 protein \u2014 a genetically validated protective modifier of HD age of onset.",
+      "mechanism": "HRN001 ASO \u2192 blocks microRNA site on FAN1 3'UTR \u2192 relieved repression \u2192 increased FAN1 nuclease protein level \u2192 enhanced cleavage of CAG-hairpin intermediates \u2192 reduced net somatic CAG repeat expansion in striatal neurons",
+      "evidence_score": 42,
+      "feasibility_score": 58,
+      "novelty_score": 70,
+      "scoring_notes": [
+        "+18: FAN1 is a genome-wide-significant GeM-HD GWAS modifier of HD age of onset \u2014 the strongest human genetic validation a target can have",
+        "+12: Real, named, platform-based candidate (MISBA) with a defined mechanism, not a conceptual placeholder",
+        "+10: ASO chemistry has multiple clinical precedents in HD (tominersen, WVE-003/h084), giving the delivery modality translational precedent",
+        "-20: Fully preclinical \u2014 no human safety, PK, or efficacy data; first-in-human trials not targeted until 2027",
+        "-15: No public disclosure yet of route of administration, dosing, or preclinical FAN1-upregulation magnitude / downstream CAG-expansion effect size",
+        "-10: Upregulating a DNA-repair-adjacent nuclease systemically carries a theoretical off-target genome-stability risk not yet characterized for HRN001"
+      ],
+      "composite_score": 53.8
+    },
+    {
+      "id": "C",
+      "name": "Combination \u2014 HRN001 (boost FAN1) + MSH3 ASO/disruptor (suppress MutS-beta)",
+      "drug": "HRN001 (Harness Therapeutics) + MSH3-targeting ASO or small-molecule disruptor (h112)",
+      "rationale": "FAN1 (protective) and MSH2/MSH3 (pathological) act on the same CAG-hairpin intermediate from opposite directions: MutS-beta stabilizes and promotes expansion of the hairpin, while FAN1 cleaves it. Simultaneously boosting FAN1 (HRN001) and suppressing MSH3 (h112) could in principle produce an additive or synergistic reduction in somatic CAG expansion rate beyond either intervention alone, since they are non-redundant nodes on the same mismatch-repair pathway.",
+      "mechanism": "HRN001 (raise FAN1 cleavage capacity) + MSH3 ASO/disruptor (reduce MutS-beta hairpin-stabilizing activity) \u2192 combined shift of the CAG-hairpin resolution/expansion balance toward net cleavage \u2192 potentially greater net suppression of somatic CAG instability than either monotherapy",
+      "evidence_score": 30,
+      "feasibility_score": 25,
+      "novelty_score": 65,
+      "scoring_notes": [
+        "+15: Mechanistically well-motivated \u2014 targets opposing nodes of the same experimentally established MMR pathway, not two unrelated mechanisms",
+        "+10: Both individual components (HRN001, MSH3-targeting agents in h112) are real, named clinical-stage or advanced-preclinical programs",
+        "-25: No combination trial exists or is planned; would require two independent sponsors/programs to align, a major practical barrier",
+        "-15: Combining two agents that each modulate DNA mismatch-repair machinery raises compounded genome-stability and off-target risk that neither monotherapy's safety data can address alone",
+        "-10: Additive/synergistic benefit is a plausible but entirely untested hypothesis at this stage"
+      ],
+      "composite_score": 37.2
+    },
+    {
+      "id": "B",
+      "name": "Small-molecule FAN1 stabilizer (conceptual, h062 framing)",
+      "drug": "None \u2014 no compound exists; hypothetical small-molecule FAN1 stabilizer/activator",
+      "rationale": "The alternative route to the same target is a small molecule that stabilizes FAN1 protein, enhances its nuclear localization, or increases its CAG-hairpin cleavage rate directly, rather than upregulating FAN1 expression via an ASO. FAN1 has published crystal structures (PDB 4RIA, 4R8C), making structure-based small-molecule screening feasible in principle, and an oral small molecule would avoid the intrathecal/parenteral delivery burden of an ASO.",
+      "mechanism": "Hypothetical small molecule \u2192 binds FAN1 nuclease domain \u2192 stabilizes active conformation or increases catalytic rate \u2192 enhanced CAG-hairpin cleavage \u2192 reduced somatic CAG expansion, independent of raising total FAN1 protein level",
+      "evidence_score": 25,
+      "feasibility_score": 35,
+      "novelty_score": 50,
+      "scoring_notes": [
+        "+15: FAN1 nuclease domain has published crystal structures, making structure-based drug design tractable in principle",
+        "+10: An oral small molecule would avoid ASO delivery burden (intrathecal dosing) if a chronic route is required",
+        "-25: No compound exists at any stage \u2014 fully hypothetical, unlike HRN001 which is a real nominated candidate",
+        "-15: Stabilizing catalytic activity is mechanistically harder to achieve pharmacologically than simply increasing expression via ASO",
+        "-10: No company or program is currently pursuing this route, versus HRN001's active clinical-development path"
+      ],
+      "composite_score": 34.2
+    }
+  ],
+  "best_strategy": "HRN001 \u2014 MISBA-platform ASO FAN1 upregulator (Harness Therapeutics)",
+  "best_score": 53.8
+}

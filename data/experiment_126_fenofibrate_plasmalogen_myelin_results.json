@@ -1,0 +1,62 @@
+{
+  "experiment": 126,
+  "hypothesis": "h171",
+  "date": "2026-08-13T06:31:49.543064",
+  "target": "Myelin glycerophospholipid and sphingolipid composition in HD white matter \u2014 plasmalogen biosynthesis, new-myelin formation, and sphingolipid synthesis as three distinct intervention nodes",
+  "strategies": [
+    {
+      "id": "B",
+      "name": "Clemastine / benztropine -- CHRM1 antagonism driving new OPC-derived remyelination (h121, comparator)",
+      "drug": "Clemastine fumarate (Tavist, FDA-approved H1 antihistamine) / Benztropine mesylate (Cogentin, FDA-approved anticholinergic) -- oral, both generic, CNS-penetrant",
+      "rationale": "The already-tracked comparator addressing HD white matter pathology by driving formation of new, correctly-composed myelin via oligodendrocyte precursor cell (OPC) differentiation, rather than correcting the lipid composition of existing myelin (h171) or its sphingolipid synthesis pathway (h169).",
+      "mechanism": "CHRM1 (M1 muscarinic receptor) antagonism relieves a differentiation brake on OPCs, promoting their maturation into myelinating oligodendrocytes. Unlike fenofibrate's biosynthesis-restoration approach, this generates new myelin sheaths outright rather than repairing the lipid composition of existing ones -- a cell-biology intervention upstream of the specific lipid chemistry PMID 42550884 describes.",
+      "evidence_score": 48,
+      "feasibility_score": 76,
+      "novelty_score": 38,
+      "scoring_notes": [
+        "+22: Clemastine has a completed, positive human randomized trial in a different demyelinating disease (ReBUILD, Green et al. 2017 Lancet, n=50, MS) showing improved visual evoked potential latency -- the only strategy of the three with positive human remyelination trial data in any indication",
+        "+12: Two independently FDA-approved, decades-generic, OTC-available compounds give redundant real-world safety data",
+        "-16: Mechanistically addresses new myelin formation, not the specific glycerophospholipid/sphingolipid composition abnormality PMID 42550884 reports in existing HD myelin -- may not correct the reported lipid deficit even if remyelination occurs",
+        "-10: Lowest novelty of the three -- clemastine remyelination is a well-established approach in the MS field already being extended to other diseases, offering the least new mechanistic ground in the HD myelin-lipid context specifically"
+      ],
+      "composite_score": 55.3
+    },
+    {
+      "id": "A",
+      "name": "Fenofibrate -- PPAR-alpha-driven plasmalogen biosynthesis restoration (h171)",
+      "drug": "Fenofibrate (Tricor/Lipofen, FDA-approved since the 1990s for hypertriglyceridemia) -- oral, generic, CNS-penetrant at high dose",
+      "rationale": "The only uncovered hypothesis whose lead compound is already fully FDA-approved for any indication, rather than clinical-stage-only or preclinical-only -- the same priority tier that selected miglustat (h169) in Experiment #123. Fenofibrate is a PPAR-alpha agonist that transcriptionally upregulates AGPS, GNPAT, and peroxisomal biogenesis genes, directly addressing the rate-limiting step in plasmalogen (PlsEt) synthesis rather than a downstream or parallel lipid pathway.",
+      "mechanism": "PPAR-alpha activation induces peroxisomal AGPS/GNPAT expression, restoring plasmenyl-phosphatidylethanolamine synthesis -- the dominant glycerophospholipid class in myelin, reported altered in HD white matter (internal capsule, dorsomedial prefrontal cortex, corpus callosum) by PMID 42550884. Batyl alcohol (a direct plasmalogen precursor bypassing AGPS) and Plasmalogen-EE (an exogenous plasmalogen supplement with a completed Phase 1 trial in early Alzheimer's, Doheny Eye Institute) are tracked as alternative delivery routes within the same hypothesis, but fenofibrate is the only one with decades of independent human dosing safety data.",
+      "evidence_score": 34,
+      "feasibility_score": 74,
+      "novelty_score": 56,
+      "scoring_notes": [
+        "+18: Fenofibrate is fully FDA-approved (not just clinical-stage) with three decades of independent human safety data across a large hyperlipidemia patient population, the only such compound among all 21 uncovered hypotheses",
+        "+10: PPAR-alpha agonism directly targets the rate-limiting synthesis step (AGPS/GNPAT), the most upstream intervention point of the three strategies compared here",
+        "-24: Zero HD-specific or neurodegeneration-specific human trial data of any kind -- the motivating lipidomic finding (PMID 42550884) is brand new (Aug 2026) and the direction of causation (does restoring plasmalogen levels help, or is the deficit a downstream marker of white matter damage) is unconfirmed",
+        "-14: CNS penetration is reported only 'at high dose' in existing pharmacokinetic data -- standard hyperlipidemia dosing may not achieve therapeutic brain exposure",
+        "-8: No prior use of fenofibrate specifically for plasmalogen restoration in any neurodegenerative disease -- Batyl alcohol and Plasmalogen-EE have that precedent in Alzheimer's/Parkinson's models, fenofibrate does not"
+      ],
+      "composite_score": 53.5
+    },
+    {
+      "id": "C",
+      "name": "Miglustat -- glucosylceramide synthase (GCS/UGCG) sphingolipid synthesis inhibition (h169, comparator, Experiment #123)",
+      "drug": "Miglustat (Zavesca, FDA-approved Gaucher type 1, EMA-approved Gaucher type 1 and Niemann-Pick type C neurological symptoms) -- oral 100 mg TID, CNS-penetrant",
+      "rationale": "The already-tracked and already-experimented (Experiment #123) comparator addressing the sphingolipid arm of the same PMID 42550884 myelin lipidomic finding that motivates h171 -- the two hypotheses were generated from the same source paper but target different myelin lipid classes (sphingolipid synthesis versus glycerophospholipid/plasmalogen synthesis).",
+      "mechanism": "Miglustat inhibits glucosylceramide synthase (GCS/UGCG), reducing glucosylceramide-derived sphingolipid accumulation in oligodendrocyte ER -- the synthesis-side sphingolipid pathway reported altered alongside glycerophospholipids in the same enriched HD myelin extracts, but a chemically distinct lipid class from the plasmalogens fenofibrate and clemastine's downstream remyelination address.",
+      "evidence_score": 44,
+      "feasibility_score": 70,
+      "novelty_score": 30,
+      "scoring_notes": [
+        "+14: Confirmed CNS penetration and regulatory approval specifically for a CNS neurological indication (Niemann-Pick type C), a stronger brain-exposure precedent than fenofibrate's uncertain high-dose-only penetration",
+        "+10: Drawn from the same source finding (PMID 42550884) as h171, giving both hypotheses an identical evidentiary anchor for the underlying myelin lipid abnormality",
+        "-20: Already directly scored on its own merits in Experiment #123 (composite 54.3/100) -- reappearing here as a comparator adds no new evidence for miglustat itself, only a new point of comparison against h171 and h121",
+        "-14: Addresses sphingolipid synthesis, a separate lipid class from the plasmalogen glycerophospholipids specifically implicated by name in the source paper's title finding -- the mechanistic link to the paper's headline result is more indirect than fenofibrate's"
+      ],
+      "composite_score": 49.6
+    }
+  ],
+  "best_strategy": "Clemastine / benztropine -- CHRM1 antagonism driving new OPC-derived remyelination (h121, comparator)",
+  "best_score": 55.3
+}

@@ -1,0 +1,59 @@
+{
+  "experiment": 102,
+  "experiment_id": "exp_102",
+  "hypothesis_id": "h152",
+  "drug_class": "TRULI (Talpaz/Camargo lab, Harvard/MGH, preclinical) / BI-4800 (Boehringer Ingelheim, preclinical) / Dasatinib (Sprycel, BMS, FDA-approved) -- LATS1/2 kinase inhibitors",
+  "target": "LATS1/LATS2 (Large Tumor Suppressor Kinase 1/2) -- the core kinases of the Hippo pathway that phosphorylate YAP1 at Ser127, causing 14-3-3 cytoplasmic sequestration and proteasomal degradation; in HD, mHTT disrupts F-actin/RhoA-mDia cytoskeletal organization that normally suppresses LATS1/2, resulting in hyperactive LATS1/2 -> YAP1 depletion -> loss of TEAD-mediated neuroprotective transcription (BIRC5, BNIP3, NRG1) in striatal MSNs.",
+  "date": "2026-09-01T06:26:48.406683+00:00",
+  "papers": [
+    {
+      "pmid": "GSE64810",
+      "title": "RNA-seq of human HD caudate (Labadorf et al. dataset)",
+      "authors": "Labadorf et al.",
+      "year": 2015,
+      "journal": "GEO dataset (postmortem human caudate, n=20 HD vs 49 control)",
+      "key_finding": "YAP1 mRNA -1.8x (FDR<0.01) and LATS2 +1.6x in human HD caudate, the correlative human-tissue signal anchoring h152.",
+      "evidence_tier": "human",
+      "relevance": 7,
+      "note": "A GEO accession, not a peer-reviewed PMID -- carried forward exactly as named in h152's own tracker signal_source rather than assigned an invented PMID. Correlative (differential mRNA), not causal."
+    },
+    {
+      "pmid": "n/a (tracker-cited)",
+      "title": "YAP1 conditional knockout in post-mitotic cortical neurons causes progressive neurodegeneration",
+      "authors": "Ugarte et al.",
+      "year": 2019,
+      "journal": "Nature Neuroscience (as cited in h152's tracker entry)",
+      "key_finding": "Genetic loss of YAP1 specifically in post-mitotic cortical neurons produced progressive soma shrinkage, synaptic loss, and neurodegeneration without cell cycle re-entry.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "The strongest causal support in this evidence set: it establishes YAP1 loss alone is sufficient to drive post-mitotic neurodegeneration, independent of any HD-specific trigger -- the premise h152 depends on for why restoring YAP1 should be neuroprotective."
+    },
+    {
+      "pmid": "n/a (unpublished)",
+      "title": "TRULI-induced LATS1/2 inhibition rescues YAP1 nuclear translocation in post-mitotic cardiomyocytes",
+      "authors": "Talpaz et al. (Camargo lab)",
+      "year": 2022,
+      "journal": "unpublished preprint / Cell Stem Cell submission (per h152 tracker entry)",
+      "key_finding": "TRULI restored YAP1 nuclear translocation and TEAD cytoprotective transcription in post-mitotic cardiomyocytes without inducing cytokinesis or uncontrolled proliferation.",
+      "evidence_tier": "preprint",
+      "relevance": 7,
+      "note": "The only source directly testing a LATS1/2 inhibitor's effect on YAP1 localization in a post-mitotic cell type, and the basis for TRULI's lead-candidate status -- but explicitly unpublished, and in cardiomyocytes rather than neurons."
+    },
+    {
+      "pmid": "n/a (tracker-cited)",
+      "title": "mHTT exon-1 reduces F-actin polymerization in striatal MSNs",
+      "authors": "Bhatt et al.",
+      "year": 2020,
+      "journal": "eLife (as cited in h152's tracker entry)",
+      "key_finding": "mHTT exon-1 expression in MSNs reduced polymerized F-actin (phalloidin staining, -35%), consistent with RhoA-mDia pathway impairment.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Supplies the upstream half of h152's mechanistic chain -- mHTT disrupts F-actin, which the hypothesis proposes releases LATS1/2 from cytoskeletal suppression -- but does not itself measure LATS or YAP1 activity, so the F-actin-to-LATS link remains inferred rather than directly shown."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 50,
+  "novelty_score": 70,
+  "composite_score": 61.0,
+  "final_score": 61.0
+}

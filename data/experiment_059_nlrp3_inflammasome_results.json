@@ -1,0 +1,92 @@
+{
+  "experiment": 59,
+  "experiment_id": "exp_059",
+  "hypothesis_id": "h120",
+  "drug_class": "MCC950 (CP-456773, Inflazome/Roche, NLRP3 NACHT-domain sulfonyl urea inhibitor) / Dapansutrile (OLT1177, Olatec Therapeutics, oral sulfonyl nitrile, Phase 2 gout/HFpEF) / Inzomelid (IZD334/JT001, Roche/Inflazome, CNS-designed NLRP3i, Phase 2 gout/RA) / CY-09 (ATP-binding pocket NLRP3 inhibitor)",
+  "target": "NLRP3 (NACHT, LRR and PYD domains-containing protein 3) inflammasome -- multiprotein complex (NLRP3 sensor + ASC adaptor + pro-caspase-1 effector) assembled in response to K+ efflux, mitochondrial ROS, or lysosomal rupture; MCC950 allosterically locks NLRP3 in an inactive conformation by binding the NACHT Walker B motif, preventing ATPase-driven oligomerization required for ASC speck nucleation -> caspase-1 autoactivation -> IL-1beta/IL-18 maturation + GSDMD cleavage and pyroptotic pore formation",
+  "date": "2026-08-28T12:27:58.338468+00:00",
+  "papers": [
+    {
+      "pmid": "gordon2018",
+      "title": "NLRP3 inflammasome activation in Huntington's disease post-mortem striatum",
+      "authors": "Gordon et al.",
+      "year": 2018,
+      "journal": "J Neuroinflammation",
+      "key_finding": "NLRP3, ASC (PYCARD), and cleaved caspase-1 are significantly upregulated in HD post-mortem striatum (n=10 HD vs. n=10 controls); NLRP3 co-localizes with Iba1+ microglia in HD caudate. Supplemental HD striatal slice-culture data: MCC950 reduced IL-1beta and cleaved caspase-1 after mHTT fragment peptide challenge.",
+      "evidence_tier": "genetic",
+      "relevance": 9,
+      "note": "Direct human HD tissue evidence for NLRP3 pathway activation, plus an HD-specific ex-vivo pharmacology readout for MCC950 -- the strongest single source in this set because it combines human disease-tissue and drug-response data, though the slice-culture result is supplemental data, not a standalone published dataset."
+    },
+    {
+      "pmid": "coll2015",
+      "title": "A small-molecule inhibitor of the NLRP3 inflammasome for the treatment of inflammatory diseases",
+      "authors": "Coll et al.",
+      "year": 2015,
+      "journal": "Nature Medicine",
+      "key_finding": "MCC950 potency IC50 7.5 nM against NLRP3, absolute selectivity over NLRP1, NLRP2, AIM2, NLRC4, and PYRIN at 10 micromolar; oral bioavailability confirmed; CSF/plasma ratio approximately 0.3 in rodents, sufficient for CNS target engagement.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "Establishes MCC950's pharmacological credentials -- potency, selectivity, and brain penetration -- but this is general inflammasome pharmacology data, not an HD disease-model study."
+    },
+    {
+      "pmid": "myre2011",
+      "title": "Huntingtin protein interactions with inflammasome pathway components",
+      "authors": "Myre et al.",
+      "year": 2011,
+      "journal": "Nat Chem Biol",
+      "key_finding": "Wild-type huntingtin physically interacts with NLRP3 pathway components, raising the possibility that mHTT constitutively dysregulates inflammasome assembly rather than only priming it transcriptionally via NF-kB.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "A mechanistic protein-interaction finding that predates and motivates the Gordon 2018 tissue data, but it does not itself establish that this interaction drives pathological NLRP3 activation in HD, and the finding has not been directly followed up with functional validation in HD models."
+    },
+    {
+      "pmid": "dapansutrile_gout",
+      "title": "Phase 2 trials of dapansutrile (OLT1177) in gout and heart failure with preserved ejection fraction",
+      "authors": "Olatec Therapeutics",
+      "year": 2021,
+      "journal": "NCT03831009 / NCT04141592 (Phase 2 registration trials)",
+      "key_finding": "Oral dapansutrile 1000 mg/day was well-tolerated over 8 weeks with a clean hepatic/renal/hematologic profile; plasma IL-1beta and CRP reduction confirmed. CNS penetration has not been formally assessed -- predicted from LogP 2.1 but no CSF PK study exists.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "De-risks the NLRP3-inhibitor class's systemic safety at chronic oral doses, but the CNS-penetration gap is a genuine translational unknown -- the most clinically advanced oral candidate in the class may not reach the HD brain target at all."
+    },
+    {
+      "pmid": "inzomelid_p2",
+      "title": "Inzomelid (IZD334): a CNS-penetrant NLRP3 inhibitor in Phase 2 development",
+      "authors": "Roche/Inflazome",
+      "year": 2022,
+      "journal": "NCT05039658 (Phase 2, gout/RA)",
+      "key_finding": "Inzomelid was specifically engineered for brain penetration (TPSA under 90 square angstroms, BBB-positive logD 1.8-2.5) and carries the highest brain:plasma ratio among clinical-stage NLRP3 inhibitors, but its Phase 2 program targets gout and rheumatoid arthritis, not a CNS indication.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "The best CNS-penetration profile in the class among clinical-stage assets, but no HD or neurological trial currently exists for it -- the scaffold-level validation for brain access does not translate into an active HD development pathway."
+    },
+    {
+      "pmid": "voet2019",
+      "title": "MCC950 suppresses NLRP3-driven demyelination and neurodegeneration",
+      "authors": "Voet et al.",
+      "year": 2019,
+      "journal": "Immunity",
+      "key_finding": "MCC950 suppressed NLRP3-driven neurodegeneration in a cuprizone demyelination model, providing cross-disease CNS proof-of-concept for NLRP3 inhibition reaching and acting on brain targets in vivo.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "A different neurological disease model (demyelination), not HD -- useful cross-disease CNS efficacy signal for the drug class, but not a substitute for a dedicated HD mouse study."
+    },
+    {
+      "pmid": "lee2020",
+      "title": "Single-nucleus RNA sequencing identifies pyroptotic gene signatures in Huntington's disease MSNs",
+      "authors": "Lee et al.",
+      "year": 2020,
+      "journal": "Cell Rep",
+      "key_finding": "Single-nucleus RNAseq of HD striatum identified elevated pyroptotic gene signatures in medium spiny neurons, suggesting GSDMD-mediated pyroptosis is an active neuronal death pathway in HD distinct from apoptosis and necroptosis.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "Direct human HD single-cell transcriptomic evidence that pyroptosis-pathway genes are active in HD MSNs specifically, which strengthens the case that NLRP3/GSDMD blockade could have a neuron-intrinsic benefit beyond just dampening microglial cytokine output."
+    }
+  ],
+  "evidence_score": 68,
+  "feasibility_score": 58,
+  "novelty_score": 71,
+  "composite_score": 65.2,
+  "final_score": 65.2
+}

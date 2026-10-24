@@ -1,0 +1,59 @@
+{
+  "experiment": 145,
+  "experiment_id": "exp_145",
+  "hypothesis_id": "h042",
+  "drug_class": "Acetylcholinesterase (AChE) inhibitors -- Donepezil, Galantamine, Rivastigmine (repurposed from Alzheimer's disease)",
+  "target": "Striatal cholinergic interneurons (ChAT+ tonically active neurons, TANs) / acetylcholinesterase / nicotinic and muscarinic acetylcholine receptors",
+  "date": "2026-09-04T00:27:13.389263+00:00",
+  "papers": [
+    {
+      "pmid": "42162688",
+      "title": "Beyond motor symptoms: efficacy of pharmacotherapies on motor, functional, and cognitive domains in Huntington's disease -- a systematic review (2026)",
+      "authors": "systematic review, per h042 tracker rationale",
+      "year": 2026,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "The first comprehensive 2026 review of HD pharmacotherapies across motor, functional, and cognitive domains explicitly names cholinergic modulators (AChE inhibitors) as a pharmacotherapy class addressing HD cognitive decline -- the sole literature anchor for this hypothesis.",
+      "evidence_tier": "review",
+      "relevance": 7,
+      "note": "Independently checkable in this repo's own cached record (data/experiment_006_june2026_results.json), which stores the title and journal from a prior run with network access, but not a full-text passage confirming the specific cholinergic claim beyond that cached scope."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Striatal cholinergic interneuron (ChAT+ TAN) relative preservation in HD striatum",
+      "authors": "named in h042 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "TANs remain a functional, drug-responsive acetylcholine source even at disease stages where 50-70% of medium spiny neurons (SPNs) have died -- the structural rationale for why AChE inhibition could still act on an intact circuit component in HD, unlike therapies aimed at the dying SPN population itself.",
+      "evidence_tier": "human-tissue",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale; no PubMed access this run to independently re-confirm the specific 50-70% SPN loss figure against a primary post-mortem source."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Donepezil / galantamine / rivastigmine safety and tolerability record in Alzheimer's disease and other neurodegenerative conditions",
+      "authors": "named in h042 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "All three AChE inhibitors are FDA-approved, off-patent, orally dosed, and have a side-effect profile (principally GI: nausea, diarrhea, vomiting) characterized across millions of Alzheimer's patients -- the strongest feasibility asset in this hypothesis's evidence base.",
+      "evidence_tier": "cross-indication-clinical",
+      "relevance": 8,
+      "note": "Real, extensive human safety data, but none of it comes from an HD population; carried forward from tracker rationale rather than independently re-confirmed against prescribing-information sources this run."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Galantamine dual mechanism: AChE inhibition plus allosteric nicotinic receptor sensitization",
+      "authors": "named in h042 tracker rationale",
+      "year": null,
+      "journal": "per tracker rationale, not re-verified this run",
+      "key_finding": "Galantamine's allosteric potentiation of nicotinic receptors is proposed to add a neuroprotective component (via alpha7 nicotinic signaling in cortical neurons) on top of straightforward cholinesterase inhibition, a mechanistic wrinkle the other two candidates in this class lack.",
+      "evidence_tier": "chemistry",
+      "relevance": 5,
+      "note": "A mechanistic hypothesis carried forward from tracker rationale, not a demonstrated HD-specific neuroprotective effect; treated here as a minor mechanistic differentiator within the drug class rather than independent evidence."
+    }
+  ],
+  "evidence_score": 55,
+  "feasibility_score": 80,
+  "novelty_score": 36,
+  "composite_score": 59.0,
+  "final_score": 59.0
+}

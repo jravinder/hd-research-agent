@@ -1,0 +1,59 @@
+{
+  "experiment": 39,
+  "experiment_id": "exp_039",
+  "hypothesis_id": "h100",
+  "drug_class": "Fasudil (HA-1077) / Y-27632 / ripasudil (K-115) / belumosudil (KD025, SLx-2119) -- ROCK1/2 inhibitors",
+  "target": "ROCK1 / ROCK2 (Rho-associated coiled-coil-containing kinase 1/2) -- downstream effectors of RhoA GTPase signaling in HD striatal neurons; substrates: MLC2, cofilin (via LIMK1), MAPT/tau, IRS-1, Bcl-XL, PTEN",
+  "date": "2026-08-23T12:24:49.713285+00:00",
+  "papers": [
+    {
+      "pmid": "19133047",
+      "title": "Y-27632 (ROCK inhibitor) reduces mHTT aggregate burden and restores neurite outgrowth in HD PC12 cells",
+      "authors": "Bauer et al.",
+      "year": 2009,
+      "journal": "J Neurochem",
+      "key_finding": "Y-27632 reduces mHTT aggregate burden ~35% in PC12 cells expressing Q103-HTT and restores neurite outgrowth length to near-WT levels, and separately restores dendritic spine density in mHTT-expressing hippocampal neurons via the ROCK-LIMK1-cofilin axis.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "The tracker's primary direct pharmacological signal for h100, but confined to a non-neuronal cell line (PC12) rather than authentic MSNs in vivo."
+    },
+    {
+      "pmid": "R6/2-RhoA-GTP-tracker-source",
+      "title": "RhoA-GTP loading elevated ~2.5x in R6/2 HD mouse striatum at 8 weeks (pre-symptom)",
+      "authors": "2026 tracker source anchor",
+      "year": 2026,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "RhoA-GTP loading is elevated ~2.5x in R6/2 HD mouse striatum vs wild-type at 8 weeks, a pre-symptomatic disease stage, positioning ROCK1/2 hyperactivation as an early, disease-stage-relevant target rather than a late compensatory change.",
+      "evidence_tier": "animal",
+      "relevance": 7,
+      "note": "In vivo HD-model confirmation that RhoA/ROCK pathway activation precedes overt symptoms, but this run did not verify the primary source behind the tracker's cited figure."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "NLRP3 inflammasome inhibitors -- MCC950/colchicine/VX-765 (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 71, preclinical) targets microglial NLRP3 inflammasome activation directly; h100's own rationale notes ROCK inhibition reduces microglial TNF-alpha/IL-1beta secretion and NLRP3 priming via a distinct, non-overlapping mechanism, making the two pathways complementary rather than redundant.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "The tracker's more evidence-mature anti-inflammatory comparator, useful for showing ROCK inhibition's inflammation benefit is a secondary effect layered on top of a mechanism led elsewhere by a more advanced candidate."
+    },
+    {
+      "pmid": "h127_comparator",
+      "title": "Lithium carbonate / Tideglusib -- GSK3beta inhibition (h127 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h127 (score 64, exploring) targets GSK3beta, a second kinase axis that also drives tau hyperphosphorylation in HD, converging with ROCK2's direct phosphorylation of tau at Thr245/Ser409 on the same downstream pathology from a different upstream kinase.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "Ties an FDA-approved repurposing candidate (lithium) to the same tau-pathology endpoint h100 targets via ROCK2, letting the two strategies be compared directly on drug-development maturity."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 55,
+  "novelty_score": 75,
+  "composite_score": 64.0,
+  "final_score": 64.0
+}

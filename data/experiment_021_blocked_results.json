@@ -1,9 +1,0 @@
-{
-  "experiment_id": "EXP-021",
-  "executed": false,
-  "script": "src/run_experiment_21_cgas_sting_innate_immunity.py",
-  "papers_fetched_by_this_run": 0,
-  "model_calls": 0,
-  "llm_blocker": "Blocked: Ollama is not reachable at http://localhost:11434 (ConnectionError). Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY (or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated.",
-  "research_question_copied_from_script": "Does mHTT-driven mitochondrial DNA (mtDNA) release activate the cGAS-STING innate immune axis in HD striatal neurons, and can STING inhibitors suppress the resulting type I interferon neuroinflammatory cascade to slow HD neurodegeneration?"
-}

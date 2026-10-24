@@ -1,0 +1,71 @@
+{
+  "experiment": 163,
+  "experiment_id": "exp_163",
+  "hypothesis_id": "h150",
+  "drug_class": "ML-SA1 (Mucolipin Synthetic Agonist 1, EC50 TRPML1 ~2 uM) / MK6-83 (TRPML1/2 agonist) / SF22 (2nd-generation TRPML1-selective agonist, Shen lab UCSF, EC50 ~0.4 uM, >100x selectivity over TRPML2/3, brain-penetrant in unpublished rodent PK, Kp brain/plasma 0.4) -- small-molecule TRPML1/MCOLN1 lysosomal calcium channel agonists; no clinical trials or named commercial HD program identified as of this report",
+  "target": "TRPML1 (Mucolipin-1, MCOLN1) -- lysosomal Ca2+ release channel. TRPML1 activation drives lysosomal Ca2+ efflux, which activates the phosphatase calcineurin (PP2B), which dephosphorylates TFE3/TFEB at the GSK3B/mTORC1 phosphosites S142/S138, permitting nuclear translocation and induction of the CLEAR network (CTSD, LAMP1, ATG9B, BECN1) -- a GSK3B-independent, calcium-channel-mediated route to the same TFE3 nuclear-translocation endpoint that h127 (GSK3B inhibitors) targets via kinase inhibition and h134 (anti-IL17A mAbs) targets via upstream cytokine neutralization.",
+  "date": "2026-09-14T00:26:22.944744+00:00",
+  "papers": [
+    {
+      "pmid": "42494065",
+      "title": "IL17A-GSK3B-TFE3 axis phosphorylation in HD striatal neurons",
+      "authors": "unnamed (tracker signal_source)",
+      "year": 2026,
+      "journal": "not independently re-verified this run",
+      "key_finding": "IL-17A, elevated in HD neuroinflammation, activates GSK3B in striatal neurons, which phosphorylates TFE3 at S138/S142, trapping it in the cytoplasm and impairing autophagy-lysosomal mHTT clearance -- establishes TFE3 nuclear translocation as a validated HD-specific therapeutic target, though the paper itself studies the GSK3B/IL17A axis, not TRPML1 agonism.",
+      "evidence_tier": "genetic",
+      "relevance": 8,
+      "note": "Validates the downstream target (TFE3 nuclear translocation) this hypothesis aims to restore, but does not itself test a TRPML1 agonist."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "ML-SA1 TRPML1 agonism activates TFEB and clears alpha-synuclein aggregates in iPSC-derived PD neurons",
+      "authors": "Tsunemi et al., 2019",
+      "year": 2019,
+      "journal": "Nature Communications",
+      "key_finding": "ML-SA1 (50 uM) reduced alpha-synuclein aggregates by 60% in iPSC-derived Parkinson's disease dopaminergic neurons via TRPML1-driven TFEB nuclear translocation -- direct cellular proof of concept that pharmacological TRPML1 agonism can clear a neurodegenerative aggregate, but in PD neurons, not HD.",
+      "evidence_tier": "cellular",
+      "relevance": 7,
+      "note": "Cross-disease proof of concept for the mechanism, not HD-specific data."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "TRPML1-calcineurin-TFEB signaling axis as a druggable lysosomal biogenesis regulator",
+      "authors": "Puertollano et al., 2018",
+      "year": 2018,
+      "journal": "Nature Reviews Molecular Cell Biology",
+      "key_finding": "Establishes TRPML1-calcineurin-TFEB as a central, druggable lysosomal biogenesis axis, validated with small-molecule agonists in Niemann-Pick type C and mucopolysaccharidosis models -- mechanistic and cross-disease validation for the pathway, not an HD dataset.",
+      "evidence_tier": "review",
+      "relevance": 6,
+      "note": "Pathway-level validation in lysosomal storage disorders, several steps removed from HD-specific efficacy."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "TRPML1 genetic/pharmacological activation rescues lysosomal exocytosis in Niemann-Pick cells; SF22 precursor characterization",
+      "authors": "Wang et al., 2015",
+      "year": 2015,
+      "journal": "Cell",
+      "key_finding": "TRPML1 activation mobilized lysosomal Ca2+ and rescued lysosomal exocytosis in Niemann-Pick disease cell models -- the medicinal-chemistry lineage underlying the 2nd-generation agonist SF22, again in a non-HD lysosomal storage disease model.",
+      "evidence_tier": "cellular",
+      "relevance": 6,
+      "note": "Chemistry/mechanism precedent for the agonist class, not HD-specific data."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "MCOLN1/TRPML1 transcript downregulation in R6/2 striatum",
+      "authors": "Bhatt et al., 2022",
+      "year": 2022,
+      "journal": "Brain (tracker-cited HD proteomics/transcriptomics dataset)",
+      "key_finding": "MCOLN1/TRPML1 transcript is downregulated 2.1-fold in R6/2 transgenic HD mouse striatum versus wild-type at 12 weeks -- the tracker's one directly HD-specific, disease-model data point, suggesting reduced TRPML1 function compounds GSK3B-driven TFE3 sequestration rather than merely correlating with it.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "The only HD transgenic-model data point in this evidence set; an expression-level association, not a drug-intervention result."
+    }
+  ],
+  "evidence_score": 60,
+  "feasibility_score": 44,
+  "novelty_score": 74,
+  "composite_score": 57.9,
+  "final_score": 57.9,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h150 (TRPML1/MCOLN1 lysosomal calcium channel agonists: ML-SA1/MK6-83/SF22), a tracker entry (genuine score 67, status preclinical) whose experiment_script field pointed to a nonexistent file. Backed by cross-disease cellular proof of concept and one HD-specific transcriptomic association, but capped by the tracker's own self-flagged gap: no TRPML1 agonist has ever been tested in any HD model, and no clinical or IND-track development exists for any indication."
+}

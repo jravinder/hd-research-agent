@@ -1,0 +1,75 @@
+{
+  "experiment": 106,
+  "hypothesis": "h166",
+  "title": "BTK Inhibitors for HD Microglial Neuroinflammation",
+  "date": "2026-08-05",
+  "target": "BTK (Bruton's Tyrosine Kinase) on CNS microglia",
+  "best_strategy": "Tolebrutinib (SAR442168, Sanofi) \u2014 highest CNS penetration",
+  "best_score": 79.3,
+  "strategies": [
+    {
+      "id": "A",
+      "name": "Tolebrutinib (SAR442168, Sanofi) \u2014 highest CNS penetration",
+      "drug": "Tolebrutinib",
+      "rationale": "Tolebrutinib is the only BTK inhibitor shown to exceed IC90 in CSF in NHP studies (Drugs R&D 2024, PMID 38965189). EMA-approved for PPMS 2025. IC50 BTK ~0.3 nM. Covalent irreversible. Direct CNS microglial engagement confirmed. Safety in n>3,000 MS patients. Oral, once-daily dosing.",
+      "mechanism": "Covalent BTK C481 inhibition \u2192 blocked TLR4/Fc\u03b3R-BTK-NF-\u03baB signaling in striatal microglia",
+      "evidence_score": 85,
+      "feasibility_score": 72,
+      "novelty_score": 78,
+      "scoring_notes": [
+        "+20: Superior CSF penetration (IC90 exceeded in NHP CSF)",
+        "+15: EMA-approved 2025 \u2014 Phase 3 safety data available for repurposing",
+        "+15: BTK directly expressed on human microglia (single-cell RNAseq confirmed)",
+        "+10: Fenebrutinib data shows BTK blocks human microglial TLR/Fc\u03b3R pathways directly",
+        "+10: HD microglial hyperactivation well-established early biomarker",
+        "+15: Covalent mechanism \u2192 prolonged target engagement even with low CNS Cmax",
+        "-10: No HD-specific animal model data (R6/2 / zQ175 IBB studies absent)",
+        "-8: Microglial BTK role < B-cell BTK role; relative contribution uncertain",
+        "-7: Immunosuppression risk in long-term HD patients"
+      ],
+      "composite_score": 79.3
+    },
+    {
+      "id": "B",
+      "name": "Fenebrutinib (GDC-0853, Genentech/Roche) \u2014 human microglial data",
+      "drug": "Fenebrutinib",
+      "rationale": "Fenebrutinib is a non-covalent, highly selective BTK inhibitor (IC50 ~1.3 nM) specifically shown to block distinct human microglial signaling pathways including Fc\u03b3R, C-type lectin receptors, and TLR pathways in primary human microglia (PMC11514909, 2024). Oral, BBB-penetrant Kp ~0.6. Phase 3 MS trials ongoing.",
+      "mechanism": "Non-covalent BTK inhibition \u2192 blocked Fc\u03b3RIII + TLR4 signaling in HD microglia \u2192 reduced TNF-\u03b1, IL-1\u03b2, CCL2 secretion",
+      "evidence_score": 78,
+      "feasibility_score": 70,
+      "novelty_score": 76,
+      "scoring_notes": [
+        "+20: Direct human microglial data (PMC11514909) \u2014 blocks Fc\u03b3R + TLR + C-type lectin",
+        "+15: Non-covalent selectivity reduces off-target inhibition vs ibrutinib (no ITK/EGFR)",
+        "+12: Oral bioavailability confirmed; Kp ~0.6 (adequate CNS exposure)",
+        "+10: Phase 3 safety data available (FENhance 1/2 MS trials n>2,000)",
+        "+10: Positive Phase 3 MS data (2025) demonstrates CNS efficacy",
+        "-12: CSF not achieving IC90 (vs tolebrutinib) \u2014 may need higher HD dose",
+        "-7: No HD-specific animal model data published",
+        "-7: FenBru is primarily anti-inflammatory, not disease-modifying for mHTT itself"
+      ],
+      "composite_score": 75.1
+    },
+    {
+      "id": "C",
+      "name": "Ibrutinib (Imbruvica) \u2014 FDA-approved with established CNS safety",
+      "drug": "Ibrutinib",
+      "rationale": "Ibrutinib is first-generation, irreversible BTK inhibitor (IC50 ~0.5 nM) FDA-approved and widely used, with CNS Kp ~0.5-0.7 established in CNS lymphoma treatment (ibrutinib crosses BBB to treat CNS relapse). 2025 EXCLI study shows ibrutinib reduces LPS-induced microglial NF-\u03baB and TLR4 activation. Decades of safety data. However, off-target ITK/EGFR inhibition limits CNS tolerability.",
+      "mechanism": "Covalent C481 BTK inhibition \u2192 reduced microglial TLR4/NF-\u03baB \u2192 reduced HD neuroinflammation; off-target ITK inhibition may also dampen T-cell infiltration",
+      "evidence_score": 70,
+      "feasibility_score": 75,
+      "novelty_score": 60,
+      "scoring_notes": [
+        "+15: FDA-approved, cheap generic available, decades safety data",
+        "+15: Directly demonstrated to reduce microglial NF-\u03baB/TLR4 activation (EXCLI 2025)",
+        "+12: BBB penetration confirmed in CNS lymphoma \u2014 Kp ~0.5-0.7",
+        "+12: Multiple HD neuroinflammation mechanisms addressed (TLR4, BTK, ITK)",
+        "+5: 2025 review names ibrutinib as candidate for HD",
+        "-15: Off-target ITK, EGFR inhibition \u2192 off-target CNS effects, lymphopenia",
+        "-10: First-gen selectivity profile inferior to tolebrutinib/fenebrutinib",
+        "-7: Cardiac arrhythmia risk (ibrutinib AF) concerns for HD patient population"
+      ],
+      "composite_score": 69.0
+    }
+  ]
+}

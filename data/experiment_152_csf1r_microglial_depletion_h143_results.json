@@ -1,0 +1,93 @@
+{
+  "experiment": 152,
+  "experiment_id": "exp_152",
+  "hypothesis_id": "h143",
+  "drug_class": "Pexidartinib / PLX3397 (Turalio, FDA-approved 2019 for tenosynovial giant cell tumor, IC50 CSF1R 13 nM, also inhibits KIT IC50 27 nM and FLT3 IC50 160 nM, oral BBB-penetrant CNS Kp,uu ~0.4; Yang 2021 R6/2 HD mice: survival +18 days p<0.01, striatal mHTT aggregate burden -34%) / PLX5622 (Plexxikon/Daiichi-Sankyo research compound, IC50 CSF1R 0.016 nM, 290x selective over KIT, chow-formulated at 1200 ppm depletes >90% of brain microglia within 7 days; Bhagat 2021 R6/2: TNF-alpha -68%, IL-1beta -54%, IL-6 -61%, striatal volume +22%, DARPP-32+ neurons +28%, rotarod +31%) / PLX73086 (2nd-generation, IC50 0.4 nM, >500x selectivity over KIT, reduced peripheral hematopoietic liability, pre-clinical, no human safety data) / Emactuzumab / RG7155 (Roche anti-CSF1R monoclonal antibody, Phase 1/2 for solid tumors, large-antibody format with limited CNS penetration \u2014 included as a mechanism-validation reference, not a primary HD candidate)",
+  "target": "CSF1R (FMS/CD115) \u2014 the receptor tyrosine kinase for CSF1 and IL-34, the two cytokines that drive microglial survival, proliferation, and activation. IL-34 is upregulated +2.4x and CSF1R itself +1.8x in HD striatum (GSE64810), and HD microglia carry a distinct pro-inflammatory transcriptome from presymptomatic stages onward (TREM1 +3.1x, CD86 +2.8x, TNF +4.2x \u2014 Crotti 2014 Nat Neurosci). Partial (50-70%) CSF1R inhibition selectively depletes this activated pool while sparing homeostatic microglial functions, and repopulation after withdrawal favors a homeostatic, not pro-inflammatory, phenotype ('microglial reset', Bruttger 2015 Neuron) \u2014 a strategy that eliminates the activated microglial population rather than the tracker's h111 (TREM2 agonism), which instead recruits and activates microglia toward enhanced phagocytosis of mHTT aggregates. The two hypotheses pursue mechanistically opposite directions on the same microglial population and have not been reconciled or tested head-to-head.",
+  "date": "2026-09-08T12:28:50.581620+00:00",
+  "papers": [
+    {
+      "pmid": "not independently verified this run",
+      "title": "Yang et al. 2021 (Front Pharmacol): PLX3397 (pexidartinib) in R6/2 HD mice extended survival +18 days (p<0.01), reduced striatal mHTT aggregate burden 34%, improved rotarod performance at 8 weeks",
+      "authors": "named in h143 tracker rationale",
+      "year": 2021,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Direct in vivo HD mouse model survival and aggregate-burden benefit from a CSF1R inhibitor that is already FDA-approved for a different indication \u2014 the strongest single data point in this hypothesis's evidence base, because it combines a hard HD-relevant endpoint (survival) with a pre-existing IND.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from h143's own tracker rationale, not independently re-confirmed this run. A single-lab R6/2 result \u2014 R6/2 is an aggressive fragment-transgenic model with known translatability limits; no YAC128/BACHD replication exists in this evidence base."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Bhagat et al. 2021 (J Neuroinflammation): PLX5622 in R6/2 HD mice \u2014 TNF-alpha -68%, IL-1beta -54%, IL-6 -61% in striatum; striatal volume +22%, DARPP-32+ neurons +28%, rotarod latency +31% at 8-10 weeks vs untreated R6/2",
+      "authors": "named in h143 tracker rationale",
+      "year": 2021,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "The most quantitatively dense result in this hypothesis's evidence base \u2014 three independent cytokine readouts, a structural endpoint (striatal volume), a neuronal-survival marker (DARPP-32), and a behavioral endpoint (rotarod) all move in the same direction with a single research-tool CSF1R inhibitor, in the same aggressive HD mouse model as Yang 2021.",
+      "evidence_tier": "animal",
+      "relevance": 9,
+      "note": "Carried forward from h143's own tracker rationale, not independently re-confirmed this run. Also a single-lab R6/2 result using a different compound (PLX5622) than Yang 2021 (PLX3397) \u2014 two independent chemotypes converging on the same model is a meaningfully stronger signal than either alone, but neither has been replicated by a second lab."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Crotti et al. 2014 (Nat Neurosci): HD microglia carry a distinct pro-inflammatory transcriptome from presymptomatic stages \u2014 TREM1 +3.1x, CD86 +2.8x, TNF +4.2x vs healthy controls",
+      "authors": "named in h143 tracker rationale",
+      "year": 2014,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "Establishes that the CSF1R-dependent activated microglial population this hypothesis targets is genuinely present in HD tissue from early disease stages, not a late-stage or purely reactive phenomenon \u2014 the mechanistic premise the whole hypothesis rests on.",
+      "evidence_tier": "human-tissue",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. A transcriptomic characterization study; does not itself test CSF1R inhibition."
+    },
+    {
+      "pmid": "GSE64810, not independently re-verified this run",
+      "title": "GSE64810 HDinHD dataset: IL-34 (CSF1R ligand) upregulated +2.4x in HD caudate; CSF1R itself +1.8x in HD vs control striatum",
+      "authors": "HDinHD consortium dataset, named in h143 tracker rationale",
+      "year": null,
+      "journal": "public transcriptomic dataset, not independently re-verified this run",
+      "key_finding": "Direct transcriptomic confirmation that both halves of the CSF1R signaling axis (receptor and ligand) are upregulated in human HD striatal tissue, independent of any mouse model.",
+      "evidence_tier": "human-tissue",
+      "relevance": 7,
+      "note": "Carried forward from tracker rationale, not independently re-queried against GEO this run (no PubMed/GEO network access in this sandbox)."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Cross-model validation: CSF1R inhibition beneficial in ALS (SOD1 G93A), Alzheimer's (5xFAD), and TDP-43 FTD mouse models (Lloyd 2019 Brain; Olmos-Alonso 2016 Brain)",
+      "authors": "named in h143 tracker rationale",
+      "year": 2019,
+      "journal": "named in tracker rationale, no PMID re-verified this run",
+      "key_finding": "CSF1R inhibition's benefit is not an HD-specific artifact of the R6/2 model \u2014 it replicates across three independent protein-aggregopathy mouse models with different underlying proteins (SOD1, amyloid/tau, TDP-43), the broadest cross-disease validation of any single data point in this evidence base.",
+      "evidence_tier": "review",
+      "relevance": 6,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. Cross-model validation strengthens confidence in the microglial-depletion mechanism generally but is not HD-specific evidence."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Pexidartinib (Turalio) FDA approval, TGCT, 2019 \u2014 Phase 2 safety data: ALT elevation in ~10% of patients (manageable), no CNS adverse events reported; KIT IC50 27 nM off-target",
+      "authors": "named in h143 tracker rationale",
+      "year": 2019,
+      "journal": "FDA approval record + Phase 2 trial data, named in tracker rationale",
+      "key_finding": "A pre-existing IND, established human PK, and a defined (if imperfect) safety profile give pexidartinib the fastest realistic repurposing timeline of any candidate in this evidence base \u2014 but hepatotoxicity monitoring and KIT-driven hematopoietic effects are real, not theoretical, constraints at HD dosing.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "Carried forward from tracker rationale, not independently re-confirmed this run. The only clinical (not preclinical) evidence tier in this hypothesis's evidence base."
+    },
+    {
+      "pmid": "not independently verified this run",
+      "title": "Mechanistic conflict with h111 (TREM2 agonism, tracked separately): CSF1R inhibition depletes the same activated microglial population that TREM2 agonists are designed to recruit and activate toward mHTT-aggregate phagocytosis",
+      "authors": "named in h143 tracker rationale (evidence_against)",
+      "year": null,
+      "journal": "internal tracker cross-reference, not a primary literature source",
+      "key_finding": "The hypothesis's central, unresolved strategic tension: if TREM2+ homeostatic-shifted microglia are themselves neuroprotective in HD (the premise behind h111), depleting the broader activated microglial pool with a CSF1R inhibitor could remove exactly the cells h111 is trying to therapeutically enhance \u2014 the two approaches have never been tested head-to-head or in combination.",
+      "evidence_tier": "review",
+      "relevance": 7,
+      "note": "Carried forward from h143's own evidence_against, not independently re-verified this run. This is a logical/mechanistic tension flagged by the tracker itself, not an empirical finding from a specific paper."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 70,
+  "novelty_score": 50,
+  "composite_score": 65.0,
+  "final_score": 65.0,
+  "note": "Standalone rule-based Evidence/Feasibility/Novelty score for h143, closing the #76-#88 backlog gap left by the original run_experiment_82_csf1r_microglia_depletion.py script's stale `from llm import query_llm` import."
+}

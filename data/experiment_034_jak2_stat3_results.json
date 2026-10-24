@@ -1,0 +1,92 @@
+{
+  "experiment": 34,
+  "experiment_id": "exp_034",
+  "hypothesis_id": "h095",
+  "drug_class": "JAK2/STAT3 inhibitors (ruxolitinib / baricitinib / fedratinib)",
+  "target": "JAK2 (Janus kinase 2) / STAT3 (Signal Transducer and Activator of Transcription 3) -- astrocytic/microglial neuroinflammatory signaling amplified by mHTT-driven IL-6 and IFN-gamma cytokine surge in HD striatum",
+  "date": "2026-08-22T06:24:51.848348+00:00",
+  "papers": [
+    {
+      "pmid": "PMC12312528",
+      "title": "Coniferaldehyde rescues 3-NP-induced HD pathology via PKM2 restoration and JAK2/STAT3 suppression",
+      "authors": "Mol Med 2025 (tracker pmid_anchor)",
+      "year": 2025,
+      "journal": "Molecular Medicine",
+      "key_finding": "Coniferaldehyde (CFA), a natural phenolic compound, reduced STAT3 pY705, microglial activation, IL-6 and IL-1beta, and improved motor function and neuronal survival in the 3-NP chemical HD mouse model -- the tracker's primary interventional datapoint for h095.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "In vivo efficacy signal for JAK2/STAT3 suppression in an HD model, but not independently re-verified against live PubMed in this run (E-utilities blocked here)."
+    },
+    {
+      "pmid": "fnagi.2026.1880374",
+      "title": "JAK/STAT signaling as an actionable target across neurodegenerative diseases including HD",
+      "authors": "Frontiers in Aging Neuroscience 2026 review (tracker-cited)",
+      "year": 2026,
+      "journal": "Frontiers in Aging Neuroscience",
+      "key_finding": "Review-level synthesis identifying JAK/STAT pathway inhibition as a cross-disease neurodegeneration target, including HD, and summarizing the cytokine-to-transcription cascade mHTT amplifies.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "A synthesis/review rather than primary HD-specific interventional data, but corroborates the mechanistic rationale independently of the CFA paper."
+    },
+    {
+      "pmid": "il6_trackhd_plasma",
+      "title": "Elevated plasma IL-6 correlating with disease severity in the TRACK-HD cohort",
+      "authors": "TRACK-HD cohort literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "IL-6 plasma levels are elevated in HD patients and correlate with disease severity, the human biomarker evidence upstream of the JAK2/STAT3 cascade this hypothesis targets.",
+      "evidence_tier": "clinical",
+      "relevance": 6,
+      "note": "Human biomarker correlation, not an interventional readout -- establishes pathway relevance in patients rather than drug efficacy."
+    },
+    {
+      "pmid": "baricitinib_ad_csf",
+      "title": "Baricitinib CNS exposure and Phase 2a neuropsychiatric efficacy signal in Alzheimer's disease",
+      "authors": "Baricitinib/AD clinical literature (tracker-cited claim)",
+      "year": 2026,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Baricitinib shows confirmed human CSF exposure and a Phase 2a efficacy signal on Alzheimer's-associated neuropsychiatric symptoms, the strongest translational-readiness datapoint for any compound in this class.",
+      "evidence_tier": "clinical",
+      "relevance": 7,
+      "note": "Clinical-stage CNS-penetrance and efficacy evidence, but in Alzheimer's disease, not HD -- cross-indication extrapolation, not a direct HD readout."
+    },
+    {
+      "pmid": "h001_comparator",
+      "title": "Tocilizumab -- IL-6 receptor monoclonal antibody (h001 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h001 (score 80, exploring) blocks the IL-6 receptor extracellularly, one signalling step upstream of h095's JAK2 target on the same cytokine axis. JAK2 inhibition additionally blocks IFN-gamma, IL-12, IL-23, and GM-CSF signalling that tocilizumab's IL-6R-only blockade does not reach.",
+      "evidence_tier": "clinical",
+      "relevance": 5,
+      "note": "The tracker's closest mechanistic neighbor to h095 and its highest-scoring immune hypothesis: both target the same cytokine cascade, but h001 blocks the receptor (broader clinical precedent, narrower cytokine coverage) while h095 blocks the intracellular kinase one step downstream (broader cytokine coverage, less clinical precedent in neurodegeneration)."
+    },
+    {
+      "pmid": "h039_comparator",
+      "title": "Complement cascade inhibitors -- anti-C1q mAbs, C3 inhibitors, C5aR antagonists (h039 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h039 (score 70, exploring) targets the complement innate-immune arm, explicitly named in h095's own tracker rationale as a mechanistically distinct neuroinflammatory strategy from the IL-6/JAK2/STAT3 cytokine axis.",
+      "evidence_tier": "clinical",
+      "relevance": 3,
+      "note": "Useful boundary check: h039 and h095 both address HD neuroinflammation but via non-overlapping innate-immune arms (complement vs. cytokine-JAK-STAT), so the two are complementary rather than redundant."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "MCC950 / colchicine / VX-765 -- NLRP3 inflammasome inhibitors (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 71, preclinical) is the tracker's highest-scoring neuroinflammatory hypothesis, targeting inflammasome-driven IL-1beta/IL-18 release rather than the IL-6/JAK2/STAT3 transcriptional cascade h095 addresses.",
+      "evidence_tier": "clinical",
+      "relevance": 4,
+      "note": "Included as the tracker's strongest neuroinflammation comparator overall; shows h095 sits mid-pack among tracked innate-immune strategies rather than being uniquely strong or weak."
+    }
+  ],
+  "evidence_score": 75,
+  "feasibility_score": 65,
+  "novelty_score": 61,
+  "composite_score": 68.0,
+  "final_score": 68.0
+}

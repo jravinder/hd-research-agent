@@ -1,0 +1,92 @@
+{
+  "experiment": 30,
+  "experiment_id": "exp_030",
+  "hypothesis_id": "h091",
+  "drug_class": "Sigma-2 receptor (TMEM97) antagonists (FA10 / CM398 / SN79 / siramesine / CT1812)",
+  "target": "Sigma-2 receptor (TMEM97) -- ER-resident chaperone / cholesterol sensor, structurally distinct from sigma-1 (SIGMAR1) -- antagonism reduces mHTT-driven ER stress and synergizes with sigma-1 agonism (pridopidine, h035)",
+  "date": "2026-08-21T06:28:08.834276+00:00",
+  "papers": [
+    {
+      "pmid": "41269403",
+      "title": "FA10 (selective sigma-2 receptor antagonist) protects primary HD mouse neurons from mHTT toxicity",
+      "authors": "Johns Hopkins HD neuroprotection literature (tracker pmid_anchor)",
+      "year": 2025,
+      "journal": "Molecular Neurobiology (tracker-cited PMID anchor)",
+      "key_finding": "FA10, a selective S2R/TMEM97 antagonist, protects primary HD mouse neurons from mutant huntingtin toxicity; combined with the sigma-1 agonist pridopidine, the effect is synergistic rather than merely additive at sub-maximal doses of each compound.",
+      "evidence_tier": "cell",
+      "relevance": 9,
+      "note": "The mechanistic anchor for the entire hypothesis and the newest data point in the tracker's h091 entry -- a resolvable 2025 PMID from a named academic group, which is a stronger provenance signal than most tracker-cited PMID anchors carry."
+    },
+    {
+      "pmid": "31604316",
+      "title": "GPR52 crystal structure and structure-activity relationship for agonist/inverse-agonist selectivity",
+      "authors": "GPCR structural biology literature (tracker pmid_anchor, cross-referenced from h090)",
+      "year": 2019,
+      "journal": "unspecified journal (tracker-cited PMID anchor)",
+      "key_finding": "Solved structural biology work on a related striatal-relevant GPCR target that h091's tracker entry lists as a second PMID anchor, though it is not S2R/TMEM97-specific -- its inclusion in the tracker anchor list appears to be a cross-target citation rather than direct TMEM97 evidence.",
+      "evidence_tier": "cell",
+      "relevance": 3,
+      "note": "Included for completeness because it is one of only two PMID anchors h091 carries in the tracker and both anchors resolve, but honestly it is off-target for the S2R antagonism mechanism -- the tracker's real evidentiary weight for h091 rests almost entirely on PMID 41269403."
+    },
+    {
+      "pmid": "tracker_ct1812",
+      "title": "CT1812 (Cognition Therapeutics): CNS-penetrant sigma-2 receptor antagonist in Phase 2 for Alzheimer disease",
+      "authors": "S2R clinical development literature (tracker-cited)",
+      "year": 2024,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "CT1812, a selective S2R/TMEM97 antagonist unrelated in chemotype to FA10, has reached Phase 2 clinical trials for Alzheimer disease, establishing that CNS-penetrant, chronically-dosed S2R antagonism is achievable and tolerated in humans.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "Not an HD-specific trial, but it is the single most important feasibility datapoint h091 has: a different chemotype from FA10 reaching the clinic de-risks the drug class itself, separate from whether FA10's specific HD signal holds up."
+    },
+    {
+      "pmid": "tracker_fa10_pridopidine_synergy",
+      "title": "FA10 + pridopidine combination: synergistic S1R/S2R dual-target neuroprotection",
+      "authors": "S1R/S2R combination pharmacology (tracker-cited)",
+      "year": 2025,
+      "journal": "unspecified journal (tracker-cited claim)",
+      "key_finding": "Co-administration of FA10 (S2R antagonist) and pridopidine (S1R agonist, h035) achieves greater neuroprotection in HD primary neuron models than either compound alone, at concentrations below each compound's individual sub-maximal dose.",
+      "evidence_tier": "cell",
+      "relevance": 7,
+      "note": "The synergy claim is what elevates h091 above a routine single-target hypothesis -- if it replicates, it opens a combination-therapy path using pridopidine (h035), which already carries extensive HD clinical trial history of its own."
+    },
+    {
+      "pmid": "h035_comparator",
+      "title": "Pridopidine (ACR16, Huntexil) -- sigma-1 receptor agonist, the mechanistic complement to h091 (h035 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h035 (score 75, known_tested) activates SIGMAR1 (sigma-1), a structurally distinct ER-resident receptor from TMEM97 (sigma-2). Pridopidine has extensive HD clinical trial history (PRIDE-HD, HD-related Phase 2/3 programs), unlike FA10, which remains a research probe.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "This is the correct comparator ID: h091's own report text (and the original broken script) mislabeled pridopidine as h032, but h032 in this tracker is Tominersen, an ASO with no receptor pharmacology in common with either sigma receptor. h035 is fixed in this rewrite."
+    },
+    {
+      "pmid": "h116_comparator",
+      "title": "PRE-084 / SA4503 / Fluvoxamine / Dextromethorphan -- other sigma-1 receptor agonists in the tracker (h116 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h116 (score 64, exploring) is a second, independent sigma-1 agonist entry in the tracker, confirming that S1R pharmacology already has multiple tracked HD candidates -- h091 is deliberately the tracker's only S2R-targeted entry, differentiating it from both h035 and h116 rather than duplicating them.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "Useful boundary check: three tracker entries now sit in the sigma-receptor space (h035, h091, h116), and only h091 targets S2R/TMEM97 rather than S1R/SIGMAR1 -- the receptors are pharmacologically adjacent in name only."
+    },
+    {
+      "pmid": "h086_comparator",
+      "title": "CRISPR-Cas9 direct HTT allele editing -- an unrelated feasibility/novelty anchor point (h086 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h086 (score 66, preclinical) edits the HTT gene directly rather than modulating ER-resident receptor signaling, and its score sits close to h091's despite a completely different mechanism class and risk profile.",
+      "evidence_tier": "cell",
+      "relevance": 3,
+      "note": "Included as a sanity check that h091's score is not an outlier relative to other preclinical-stage tracker entries with comparably early evidence, not because the mechanisms are related."
+    }
+  ],
+  "evidence_score": 65,
+  "feasibility_score": 60,
+  "novelty_score": 60,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

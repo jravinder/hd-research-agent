@@ -1,0 +1,62 @@
+{
+  "experiment": 141,
+  "hypothesis": "h018",
+  "date": "2026-08-19T00:25:03.545182",
+  "target": "HD kinase signaling \u2014 HD-phosphoproteome-matched kinase inhibition (target kinase not yet identified), GSK3beta inhibition downstream of Akt/PTEN disruption, and DYRK1A inhibition downstream of importin-beta nuclear-shuttling disruption",
+  "strategies": [
+    {
+      "id": "B",
+      "name": "GSK3beta inhibition -- named hyperactive kinase, Akt/PTEN axis (h127)",
+      "drug": "Lithium carbonate (FDA-approved) / Tideglusib / SB-216763 / AZD2858",
+      "rationale": "Primary subject of a dedicated script, Experiment #66. Included here as one of two already-covered single-kinase counterparts to h018: GSK3beta hyperactivation is a convergent downstream effector of mHTT toxicity reached via Akt sequestration and PTEN hyperactivation, mechanistically distinct from DYRK1A's importin-beta nuclear-shuttling disruption (h132) and from h018's still-unidentified MXRA8-linked kinase.",
+      "mechanism": "mHTT sequesters Akt (PKB) via PH-domain interactions, preventing Akt-mediated S9 phospho-inactivation of GSK3beta, and separately activates PTEN phosphatase activity, depleting PIP3 and blocking Akt membrane translocation -> both routes converge on persistent GSK3beta hyperactivity -> downstream consequences include tau hyperphosphorylation, beta-catenin proteasomal degradation (Wnt pathway suppression), and disrupted mHTT S421 phosphorylation (loss of a neuroprotective phospho-HTT state) -> lithium carbonate is already FDA-approved with decades of human dosing safety data, though its GSK3beta inhibition is indirect and shared with several other targets (IMPase, GSK3alpha); Tideglusib and SB-216763 are more selective GSK3beta tool compounds with HD-relevant preclinical data but no clinical safety record of their own -> unlike h018's still-unnamed kinase, GSK3beta is a well-characterized, druggable, single named target with an existing FDA-approved compound already in hand",
+      "evidence_score": 64,
+      "feasibility_score": 70,
+      "novelty_score": 30,
+      "scoring_notes": [
+        "+22: Lithium carbonate is already FDA-approved with decades of established human dosing safety data, giving this pathway the most immediate repurposing runway of the three strategies -- no new drug development is required to begin an HD dosing study",
+        "+14: The Akt/PTEN -> GSK3beta mechanistic chain is well-characterized across multiple independent HD studies (tau phosphorylation, beta-catenin degradation, S421 disruption), giving this strategy a clearer and more mechanistically complete evidence base than h018's single unresolved phosphoproteomic finding",
+        "-18: GSK3beta inhibition has been studied for HD and other neurodegenerative diseases for over two decades, making this the least mechanistically novel of the three strategies, and lithium's therapeutic window is narrow, requiring careful serum-level monitoring that limits its use in a frail HD population",
+        "-16: More selective GSK3beta inhibitors (Tideglusib, SB-216763, AZD2858) lack lithium's clinical safety record, so the pathway's most tractable near-term option (lithium) is also its least target-selective, creating an evidence-versus-selectivity tradeoff not present in the same form for h018 or h132"
+      ],
+      "composite_score": 57.6
+    },
+    {
+      "id": "C",
+      "name": "DYRK1A inhibition -- named hyperactive kinase, REST/NRSF transcriptional axis (h132)",
+      "drug": "Harmine / Leucettine-L41 / INDY / EHT5372",
+      "rationale": "Primary subject of a dedicated script, Experiment #71. Included here as the second already-covered single-kinase counterpart to h018: DYRK1A hyperactivation drives REST/NRSF nuclear retention and transcriptional silencing of BDNF, TrkB, and other trophic genes, a mechanistically distinct route from GSK3beta's Akt/PTEN-driven proteostasis effects (h127) and from h018's still-unidentified MXRA8-linked kinase.",
+      "mechanism": "DYRK1A mRNA and protein are 2.1-fold elevated in HD patient caudate (GSE3790, n=16 HD vs 20 controls, Bhattacharyya 2009); mHTT sequesters the nuclear chaperone importin-beta, disrupting DYRK1A nuclear-cytoplasmic shuttling and causing aberrant cytoplasmic DYRK1A accumulation with reduced nuclear phosphorylation of its substrates -> DYRK1A phosphorylates REST/NRSF at S861/T1017, driving its nuclear retention and silencing transcription of BDNF, TrkB, PSD-95, D1R, ChAT, and synapsin I/II in HD medium spiny neurons, and a secondary substrate axis (SRSF1/SC35) drives alternative splicing dysregulation -> Leucettine-L41 is a CNS-penetrant, DYRK1A-selective tool compound (IC50 8 nM) with the tightest target selectivity of the four candidates; harmine is a well-characterized beta-carboline with human dosing history in other contexts but co-inhibits MAO-A, creating an off-target liability -> unlike h018's still-unnamed kinase, DYRK1A is a well-characterized, druggable, single named target with multiple existing selective tool compounds, though none has yet reached human HD trials",
+      "evidence_score": 60,
+      "feasibility_score": 52,
+      "novelty_score": 44,
+      "scoring_notes": [
+        "+20: DYRK1A elevation in HD patient postmortem caudate tissue (GSE3790) is a direct human disease-tissue finding, and the REST/NRSF -> BDNF/TrkB transcriptional silencing mechanism gives this strategy a clear, well-defined downstream functional readout that h018 does not yet have",
+        "+12: Leucettine-L41 offers genuinely high target selectivity (IC50 8 nM for DYRK1A) among the four candidate compounds, and the mechanism is more novel than GSK3beta's two-decade-old target history, addressing a different node (transcriptional silencing of trophic factors) than either h018 or h127",
+        "-20: None of the four DYRK1A-directed compounds (harmine, Leucettine-L41, INDY, EHT5372) has reached a human HD clinical trial or has an FDA-approved indication of any kind, leaving this pathway without lithium's (h127) or any comparator's established human dosing safety record",
+        "-14: Harmine, the most human-dosing-experienced of the four compounds via its use in other research contexts, carries an MAO-A co-inhibition liability that complicates its safety profile for chronic HD dosing, while the more selective tool compounds (Leucettine-L41, INDY, EHT5372) remain preclinical-only"
+      ],
+      "composite_score": 53.2
+    },
+    {
+      "id": "A",
+      "name": "HD-phosphoproteome-matched kinase inhibition -- broad upstream signature (h018)",
+      "drug": "No named compound yet -- phosphoproteomic hit-matching against existing kinase inhibitor libraries (e.g. published GSK3beta, DYRK1A, CDK5 inhibitor panels) is the proposed next step",
+      "rationale": "The uncovered hypothesis with no dedicated experiment: the tracker's kinase-signaling family already includes GSK3beta inhibition (h127, primary subject of a dedicated script, Experiment #66) and DYRK1A inhibition (h132, primary subject of a dedicated script, Experiment #71), but the broader phosphoproteome-matched strategy that motivated singling out MXRA8 as a novel node in the first place had never been scored against either of the two single-kinase strategies it would, if pursued, either subsume or validate.",
+      "mechanism": "PMID 42231151 reports the first unbiased phosphoproteomic analysis of HD patient-derived neurons, finding widespread post-translational phosphorylation dysregulation across hundreds of phosphosites, with MXRA8 (matrix remodeling associated protein 8) flagged as a novel differentially phosphorylated node not previously linked to any named HD-relevant kinase -> the paper's premise is that the field's existing kinase hypotheses (GSK3beta, DYRK1A, CDK5, and others) were each identified one at a time from targeted hypothesis-driven studies, while an unbiased phosphoproteomic screen could reveal which of these signals are the dominant drivers versus downstream bystanders, and surface additional druggable nodes like MXRA8 that targeted studies would never have found -> if MXRA8 phosphorylation turns out to be downstream of GSK3beta or DYRK1A rather than an independent node, existing inhibitors for those kinases could be re-purposed without new drug development; if MXRA8 is phosphorylated by a distinct, as-yet-unidentified kinase, this becomes a genuinely new upstream target -> the paper does not yet resolve which of these two scenarios is true, and no MXRA8-directed inhibitor exists in any form",
+      "evidence_score": 38,
+      "feasibility_score": 28,
+      "novelty_score": 78,
+      "scoring_notes": [
+        "+18: The underlying phosphoproteomic dataset is a genuine unbiased screen of actual HD patient-derived neurons, not a mouse model or cell line proxy, giving the signal itself unusually direct human translational relevance",
+        "+10: If pursued, this strategy has the potential to either validate/subsume existing single-kinase hypotheses (h127, h132) by showing which one is the dominant driver, or to surface a genuinely new druggable node (MXRA8 or others) that neither targeted study would have found",
+        "-24: No specific kinase has been identified as responsible for MXRA8 phosphorylation, and no inhibitor compound of any kind exists for this target -- unlike h127 and h132, which both start from a named druggable kinase with existing tool compounds, this hypothesis is one causal step further from an actionable drug candidate",
+        "-20: The phosphoproteomic finding comes from a single paper with no independent replication and no functional validation (e.g. no MXRA8 knockdown or phospho-null rescue experiment) confirming the phosphorylation change is causal rather than a downstream correlate of general neuronal stress",
+        "-18: Even in the best case, this strategy requires a follow-on kinase-identification study (e.g. kinase-substrate mapping or an inhibitor-panel screen) before any drug candidate could be named, adding a full research phase that h127 and h132 have already completed"
+      ],
+      "composite_score": 44.5
+    }
+  ],
+  "best_strategy": "GSK3beta inhibition -- named hyperactive kinase, Akt/PTEN axis (h127)",
+  "best_score": 57.6
+}

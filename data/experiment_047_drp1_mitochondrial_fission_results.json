@@ -1,0 +1,81 @@
+{
+  "experiment": 47,
+  "experiment_id": "exp_047",
+  "hypothesis_id": "h108",
+  "drug_class": "Mdivi-1 / P110 peptide (Fis1-TM-derived) / S3 compound -- DRP1 (DNM1L) GTPase inhibitors; mitochondrial fission blockers",
+  "target": "DRP1 (Dynamin-related protein 1, DNM1L) -- cytoplasmic GTPase that oligomerizes on the outer mitochondrial membrane (OMM) to sever mitochondria; mHTT directly interacts with DRP1's TPR/GED domains, hyperactivating GTPase activity and driving excessive pathological fission in HD striatal neurons",
+  "date": "2026-08-25T12:29:17.579141+00:00",
+  "papers": [
+    {
+      "pmid": "h108_shirendeb_2011",
+      "title": "Abnormal mHTT-DRP1 interaction elevated in postmortem HD striatum and R6/2 brain",
+      "authors": "Shirendeb et al.",
+      "year": 2011,
+      "journal": "PNAS",
+      "key_finding": "Co-immunoprecipitation from postmortem HD striatum and R6/2 mouse brain showed elevated mHTT-DRP1 interaction sites; DRP1 mRNA/protein were elevated in HD and excessive mitochondrial fragmentation preceded neurodegeneration.",
+      "evidence_tier": "clinical",
+      "relevance": 9,
+      "note": "The tracker's primary mechanistic anchor for h108 -- direct biochemical evidence of the mHTT-DRP1 interaction from human postmortem tissue, not just mouse models."
+    },
+    {
+      "pmid": "h108_guo_2013",
+      "title": "S-nitrosylation of DRP1 at Cys644 accumulates in HD patient postmortem neurons",
+      "authors": "Guo et al.",
+      "year": 2013,
+      "journal": "Nat Med",
+      "key_finding": "SNO-DRP1 accumulated in HD patient postmortem neurons and caused constitutive DRP1 dimerization and unregulated fission independent of upstream GTPase activation, contributing to dendritic and synaptic injury in HD neural cultures.",
+      "evidence_tier": "clinical",
+      "relevance": 8,
+      "note": "A second, independent human postmortem mechanism (NMDA-driven nitrosylation) converging on the same DRP1 hyperactivation phenotype documented by Shirendeb 2011 -- two distinct molecular routes to the same druggable node."
+    },
+    {
+      "pmid": "h108_song_2011",
+      "title": "Mdivi-1 restores mitochondrial tubular morphology and rescues viability in STHdh Q111 cells",
+      "authors": "Song et al.",
+      "year": 2011,
+      "journal": "J Neurosci",
+      "key_finding": "Mdivi-1 treatment in HD STHdh Q111 striatal cells restored tubular mitochondrial morphology, reduced cytochrome c release, and rescued cell viability versus vehicle-treated controls.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "The tracker's direct pharmacological efficacy evidence for the lead candidate compound in an HD-genotype cell model."
+    },
+    {
+      "pmid": "h108_p110_peptide",
+      "title": "P110 peptide (Fis1-TM-derived) selectively blocks pathological DRP1-Fis1 interaction",
+      "authors": "Tracker source anchor (P110 preclinical neuroprotection literature)",
+      "year": 2026,
+      "journal": "unspecified (tracker source anchor)",
+      "key_finding": "P110 peptide selectively blocks stress-induced DRP1-Fis1 interaction without disrupting normal DRP1-dependent fission, and shows neuroprotection with good CNS penetration and tolerability across multiple neurodegeneration models (Parkinson, cardiac ischemia, ALS).",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "A more selective alternative to Mdivi-1 with a cross-disease neuroprotection track record, though not yet tested in an HD-specific model per the tracker entry."
+    },
+    {
+      "pmid": "h053_comparator",
+      "title": "Urolithin A / mitophagy activators, PINK1-Parkin pathway (h053 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h053 (score 68, preclinical) activates PINK1-Parkin-mediated mitophagy to clear already-fragmented, damaged mitochondria -- the tracker's own h108 rationale distinguishes this as acting downstream of fission (clearance) rather than preventing the fission event itself.",
+      "evidence_tier": "animal",
+      "relevance": 6,
+      "note": "Named explicitly in h108's rationale as mechanistically distinct: h108 prevents pathological fission upstream, while h053 clears the fragmented mitochondria that fission (pathological or physiological) has already produced."
+    },
+    {
+      "pmid": "h044_comparator",
+      "title": "Elamipretide (SS-31) cardiolipin stabilization (h044 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h044 (score 64, exploring) stabilizes cardiolipin on the inner mitochondrial membrane, improving electron transport chain efficiency -- a structural/lipid mechanism the tracker's h108 rationale explicitly separates from DRP1-mediated OMM fission machinery.",
+      "evidence_tier": "animal",
+      "relevance": 5,
+      "note": "Named explicitly in h108's rationale as a distinct mitochondrial-quality-control mechanism (inner-membrane lipid stabilization vs. outer-membrane fission GTPase inhibition), reducing the risk that h108 is read as a duplicate of an existing tracker entry."
+    }
+  ],
+  "evidence_score": 70,
+  "feasibility_score": 60,
+  "novelty_score": 64,
+  "composite_score": 65.0,
+  "final_score": 65.0
+}

@@ -1,0 +1,81 @@
+{
+  "experiment": 54,
+  "experiment_id": "exp_054",
+  "hypothesis_id": "h115",
+  "drug_class": "Empagliflozin (JARDIANCE, BI 10773) / Dapagliflozin (FARXIGA, BMS-512148) / Canagliflozin (INVOKANA) -- FDA-approved oral SGLT2 (SLC5A2) sodium-glucose co-transporter-2 inhibitors, repurposed for CNS neuroprotection",
+  "target": "SGLT2 (SLC5A2) in cortical, hippocampal, and striatal projection neurons and astrocytes; downstream pleiotropic mechanisms: beta-hydroxybutyrate (beta-HB) elevation -> endogenous NLRP3 inflammasome suppression; AMPK/mTOR activation -> autophagy flux restoration; PGC-1alpha upregulation -> mitochondrial biogenesis; PERK/eIF2alpha ER stress reduction; NADPH oxidase inhibition -> reduced superoxide",
+  "date": "2026-08-27T06:25:03.945579+00:00",
+  "papers": [
+    {
+      "pmid": "instone2024",
+      "title": "Empagliflozin in R6/2 Huntington's disease mice (BioRxiv preprint)",
+      "authors": "Instone et al.",
+      "year": 2024,
+      "journal": "BioRxiv (preprint)",
+      "key_finding": "Empagliflozin (10 mg/kg oral, daily) in R6/2 HD mice improved rotarod performance at 16 weeks (p<0.05 vs vehicle), reduced striatal microglial NLRP3/IL-1beta/caspase-1 by Western blot, and partially restored PGC-1alpha and TFAM mRNA.",
+      "evidence_tier": "animal",
+      "relevance": 8,
+      "note": "The only HD-specific data point for this hypothesis and the strongest single piece of evidence, but it is a single-lab, single-cohort, non-peer-reviewed preprint with no independent replication in a knock-in model (zQ175, YAC128)."
+    },
+    {
+      "pmid": "youm2015",
+      "title": "The ketone metabolite beta-hydroxybutyrate blocks NLRP3 inflammasome-mediated inflammatory disease",
+      "authors": "Youm et al.",
+      "year": 2015,
+      "journal": "Nat Med",
+      "key_finding": "Beta-hydroxybutyrate directly blocks the NLRP3 NACHT-domain ATPase without affecting NLRP1 or AIM2, establishing the mechanistic bridge between SGLT2-inhibitor-induced ketosis and inflammasome suppression that h115 depends on.",
+      "evidence_tier": "cell",
+      "relevance": 8,
+      "note": "Landmark mechanistic paper, but it is a general inflammasome-biology result, not HD tissue -- the HD-specific relevance is inferred by analogy to h051 (MCC950), not measured directly in this study."
+    },
+    {
+      "pmid": "nakamura2015",
+      "title": "SGLT2 immunoreactivity in cortical and striatal projection neurons",
+      "authors": "Nakamura et al.",
+      "year": 2015,
+      "journal": "Brain Res",
+      "key_finding": "SGLT2 protein detected in hippocampal pyramidal neurons, cortical layer V neurons, and striatal projection neurons by immunohistochemistry, and empagliflozin reaches ~0.3-0.8 micromolar brain concentrations after oral dosing in rodents.",
+      "evidence_tier": "cell",
+      "relevance": 6,
+      "note": "Establishes that the drug's direct molecular target is physically present in the striatum, but per h115's own evidence_against, brain-level SGLT2 protein expression has not been fully replicated by independent groups, and some RNA-seq datasets show much lower neuronal expression than kidney -- functional relevance is still debated."
+    },
+    {
+      "pmid": "cui2006",
+      "title": "Transcriptional repression of PGC-1alpha by mutant huntingtin",
+      "authors": "Cui et al.",
+      "year": 2006,
+      "journal": "Cell",
+      "key_finding": "mHTT represses PGC-1alpha transcription in HD striatum -- one of the most replicated transcriptional findings in HD -- providing the disease-mechanism rationale for why an SGLT2-inhibitor-driven PGC-1alpha upregulation route would matter in HD specifically.",
+      "evidence_tier": "genetic",
+      "relevance": 7,
+      "note": "Strong, well-replicated HD pathology finding, but it establishes the target pathway's relevance to HD, not that SGLT2 inhibitors restore it in HD tissue -- that link is carried only by the Instone 2024 preprint."
+    },
+    {
+      "pmid": "h051_comparator",
+      "title": "MCC950 direct NLRP3 inhibitor (h051 cross-reference)",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h051 (score 68) blocks the NLRP3 NACHT ATPase domain directly with a synthetic small molecule, the same node h115 reaches indirectly via endogenous beta-HB elevation.",
+      "evidence_tier": "cell",
+      "relevance": 5,
+      "note": "h115's own rationale names h051 as pathway-adjacent: MCC950 gives direct, titratable NLRP3 blockade, while SGLT2 inhibition gives indirect, systemic, lower-magnitude NLRP3 suppression as one of several simultaneous effects -- overlapping coverage rather than fully orthogonal mechanism."
+    },
+    {
+      "pmid": "h003_h057_comparator",
+      "title": "Metformin (h003) and direct AMPK-beta activators (h057) cross-reference",
+      "authors": "Tracker cross-reference",
+      "year": 2026,
+      "journal": "tracker cross-reference",
+      "key_finding": "h003 and h057 both act on the AMPK axis that SGLT2 inhibitors also engage (AMPK-dependent and -independent routes), so the autophagy/energy-sensor component of h115 is not unique among tracked hypotheses.",
+      "evidence_tier": "cell",
+      "relevance": 4,
+      "note": "h115's rationale explicitly flags this overlap as unresolved: no HD model data yet compares SGLT2-inhibitor AMPK activation against metformin or direct AMPK activators head-to-head, or tests whether combining them is additive or redundant."
+    }
+  ],
+  "evidence_score": 55,
+  "feasibility_score": 75,
+  "novelty_score": 55,
+  "composite_score": 62.0,
+  "final_score": 62.0
+}

@@ -1,0 +1,63 @@
+{
+  "experiment": 128,
+  "hypothesis": "h074",
+  "date": "2026-08-13T18:28:48.755704",
+  "target": "Aberrant kinase signaling at the huntingtin protein interaction interface \u2014 PKC-\u03b1/\u03b21 direct huntingtin binding, CaMKII\u03b8 NMDA-excitotoxicity signaling, and BTK microglial inflammatory signaling",
+  "strategies": [
+    {
+      "id": "B",
+      "name": "BTK inhibitors -- microglial neuroinflammation, EMA-approved for a CNS neurodegenerative disease (h166, comparator)",
+      "drug": "Tolebrutinib (SAR442168, Sanofi; EMA-approved PPMS 2025) / Ibrutinib (Imbruvica, FDA-approved) -- oral, CNS-penetrant BTK inhibitors",
+      "rationale": "The already-tracked comparator with the deepest disease-relevant regulatory approval of the three: Tolebrutinib is EMA-approved specifically for primary progressive multiple sclerosis, a progressive CNS neurodegenerative disease -- not cancer -- with safety data in over 3,000 MS patients and confirmed CSF exposure exceeding IC90 in non-human primate studies (Experiment #106).",
+      "mechanism": "BTK integrates TLR4/Fc\u03b3R/complement signaling in CNS microglia to drive NF-\u03baB-mediated pro-inflammatory cytokine release -- an inflammatory-cascade node downstream of, and mechanistically distinct from, PKC-\u03b1/\u03b21's direct physical binding to huntingtin in neurons and CaMKII\u03b8's neuronal Ca2+-calmodulin excitotoxicity signaling",
+      "evidence_score": 58,
+      "feasibility_score": 70,
+      "novelty_score": 30,
+      "scoring_notes": [
+        "+24: Only strategy of the three with a regulatory approval (EMA, Tolebrutinib) specifically for a progressive CNS neurodegenerative disease rather than cancer or no approval at all",
+        "+16: Safety data in a large, disease-relevant human population (n>3,000 MS patients) plus confirmed CSF target engagement in NHP studies",
+        "+8: A second FDA-approved BTK inhibitor (Ibrutinib) with established CNS-lymphoma penetration data provides a fallback repurposing route",
+        "-16: Acts on a downstream microglial inflammatory node rather than the direct huntingtin-protein interaction PKC-\u03b1/\u03b21 engages, so is mechanistically one step removed from primary neuronal toxicity",
+        "-14: Lowest novelty of the three -- already scored on its own merits as the primary hypothesis of Experiment #106"
+      ],
+      "composite_score": 55.2
+    },
+    {
+      "id": "A",
+      "name": "PKC-\u03b1/\u03b21 inhibitors -- direct huntingtin-kinase interaction, human HD iPSC screen hit (h074)",
+      "drug": "Enzastaurin (LY317615, Eli Lilly) -- oral, PKC\u03b2-selective, CNS-penetrant; lead screen hit GO6976 (PKC-\u03b1/\u03b21, IC50 2.3/6.2 nM) has no human data",
+      "rationale": "The uncovered hypothesis with no dedicated experiment and the most direct target-validation data of the three: a kinase inhibitor library screen in human HD iPSC-derived striatal neurons (Jiang et al., bioRxiv Sep 2025) found PKC-\u03b1 and PKC-\u03b21 physically interact with and colocalize with huntingtin, are elevated in HD cells and HD brain tissue, and that knockdown of either isoform is neuroprotective. No other kinase hypothesis in the tracker has this level of direct huntingtin-interaction evidence in a disease-relevant human cell model.",
+      "mechanism": "PKC-\u03b1/\u03b21 physically bind huntingtin and drive downstream toxicity in HD striatal neurons; GO6976 selectively inhibits both isoforms (IC50 2.3 nM / 6.2 nM), and Enzastaurin -- a PKC\u03b2-selective analog that reached Phase 2/3 oncology trials -- provides a drug-like, CNS-penetrant repurposing route to the same target, distinct from CaMKII\u03b8's NMDA-excitotoxicity axis (h094) and BTK's microglial inflammatory axis (h166)",
+      "evidence_score": 46,
+      "feasibility_score": 58,
+      "novelty_score": 62,
+      "scoring_notes": [
+        "+20: Only strategy of the three with a target identified by direct physical interaction with huntingtin itself, validated in human HD iPSC-derived striatal neurons rather than a downstream inflammatory or excitotoxic proxy",
+        "+14: Enzastaurin reached Phase 2/3 human trials (glioblastoma, DLBCL) with established oral dosing and CNS-penetration data, giving GO6976's mechanism a drug-like translation path",
+        "+10: Highest novelty of the three -- no existing tracker entry addresses the PKC-\u03b1/\u03b21-huntingtin interaction axis before this hypothesis",
+        "-18: Enzastaurin's Phase 3 DLBCL trial (PRELUDE) did not meet its primary endpoint and the compound was never approved for any indication",
+        "-14: Zero neurodegeneration-specific or CNS-disease human data -- every human data point comes from cancer trials"
+      ],
+      "composite_score": 54.2
+    },
+    {
+      "id": "C",
+      "name": "CaMKII\u03b8 inhibitors -- Ca2+-calmodulin-driven NMDA excitotoxicity (h094, comparator)",
+      "drug": "KN-93 -- tool-compound CaMKII inhibitor, no human trial data of any kind, isoform-selective analogues undeveloped",
+      "rationale": "The already-tracked comparator engaging the third distinct kinase node in HD MSN vulnerability: CaMKII\u03b8 (CAMK2T), the dominant CaMKII isoform in striatal MSNs, is constitutively activated via dysregulated Thr286/287 autophosphorylation in HD, driving NMDA-receptor-mediated excitotoxicity and dendritic spine loss -- referenced as a kinase-target comparator in Experiment #65's kinase-landscape survey.",
+      "mechanism": "CaMKII\u03b8 autophosphorylation dysregulation amplifies NMDA excitotoxic calcium signaling in MSN dendritic spines -- a neuronal excitotoxicity axis parallel to, but distinct from, PKC-\u03b1/\u03b21's direct huntingtin binding and BTK's microglial inflammatory signaling",
+      "evidence_score": 32,
+      "feasibility_score": 30,
+      "novelty_score": 48,
+      "scoring_notes": [
+        "+14: Well-characterized biochemical dysregulation (Thr286/287 autophosphorylation) directly demonstrated in HD MSN models",
+        "+10: Addresses a third, non-redundant kinase node (Ca2+-calmodulin excitotoxicity) distinct from both PKC-huntingtin binding and BTK-microglial signaling",
+        "-20: No human trial data or approved compound of any kind -- KN-93 remains a research tool compound with known off-target CaV channel effects that confound clean target engagement",
+        "-14: No isoform-selective clinical-stage analogue exists, unlike PKC-\u03b1/\u03b21 (Enzastaurin) or BTK (Tolebrutinib/Ibrutinib), leaving no near-term repurposing path"
+      ],
+      "composite_score": 35.3
+    }
+  ],
+  "best_strategy": "BTK inhibitors -- microglial neuroinflammation, EMA-approved for a CNS neurodegenerative disease (h166, comparator)",
+  "best_score": 55.2
+}
