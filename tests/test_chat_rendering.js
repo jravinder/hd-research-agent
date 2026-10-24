@@ -118,16 +118,64 @@ const tests = [
     assert.ok(context.formatResponse('&lt;img src=x onerror=flag()&gt;').includes('&amp;lt;img'));
   }],
   ['markdown and numeric citations survive', () => {
-    const output = context.formatResponse('**Evidence** and *limits* [12345678]\n\nNext line\nMore');
+    const output = context.formatResponse('**Evidence** and *limits* [12345678]\n\nNext line\nMore', [{pmid: '12345678'}]);
     assert.ok(output.includes('<strong>Evidence</strong>'));
     assert.ok(output.includes('<em>limits</em>'));
     assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/12345678/"'));
     assert.ok(output.includes('</p><p class="mt-3">Next line<br>More'));
   }],
   ['PMID-prefixed citations are linked', () => {
-    const output = context.formatResponse('[PMID 12345678]');
-    assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/12345678/"'), output);
-    assert.ok(output.includes('>[PMID 12345678]</a>'), output);
+    for (const token of ['[PMID 12345678]', '[pmid:12345678]', '[PmId : 12345678]', '[PMID12345678]']) {
+      const output = context.formatResponse(token, [{pmid: 12345678}]);
+      assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/12345678/"'), output);
+      assert.ok(output.includes('>' + token + '</a>'), output);
+    }
+  }],
+  ['citations without paper sources remain plain text', () => {
+    for (const supplied of [undefined, [], null, {}, [null, {}, {pmid: '123', source_kind: 'experiment_finding'}]]) {
+      const output = context.formatResponse('[123] [PMID 123] ' + payload, supplied);
+      assert.ok(!output.includes('<a '), output);
+      assert.ok(output.includes('[123] [PMID 123] &lt;img'), output);
+    }
+  }],
+  ['only supported canonical positive PMIDs become links', () => {
+    const output = context.formatResponse('[000123] [PMID 456] [789] [0] [000] [1234567890] [999]', [
+      {pmid: ' 00123 '}, {pmid: 456}, {pmid: '789', source_kind: 'experiment_finding'},
+      {pmid: 0}, {pmid: '1234567890'}, {pmid: '999" onclick="alert(1)'},
+    ]);
+    assert.equal((output.match(/<a /g) || []).length, 2);
+    assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/123/"'));
+    assert.ok(output.includes('>[000123]</a>'));
+    assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/456/"'));
+    assert.ok(output.includes('[789] [0] [000] [1234567890] [999]'));
+    assert.ok(context.formatResponse('[123]', [{pmid: '000123'}]).includes('/123/'));
+    assert.ok(!context.formatResponse('[456]', [{pmid: '123'}]).includes('<a '));
+  }],
+  ['raw PMID length is bounded before normalization and grouped citations stay plain', () => {
+    assert.ok(!context.formatResponse('[123]', [{pmid: '0000000123'}]).includes('<a '));
+    for (const token of ['[0000000123]', '[pmid:0000000123]', '[123, 456]', '[PMID 123; PMID 456]']) {
+      assert.equal(context.formatResponse(token, [{pmid: '123'}, {pmid: '456'}]), '<p>' + token + '</p>');
+    }
+    assert.ok(context.formatResponse('[000000123]', [{pmid: '000000123'}]).includes('/123/'));
+  }],
+  ['assistant messages pass their retrieved sources to the formatter', () => {
+    const received = [];
+    const messages = [];
+    const messageContext = vm.createContext({
+      document: {createElement: () => ({})}, messagesEl: {appendChild(node) { messages.push(node.innerHTML); }},
+      formatResponse(text, supplied) { received.push({text, supplied}); return ''; },
+      renderSources() { return ''; }, renderTools() { return ''; }, renderCitationWarning() { return ''; },
+    });
+    vm.runInContext(html.slice(html.indexOf('function addMessage('), html.indexOf('// Progressive status messages')), messageContext);
+    const supplied = [{pmid: '123'}];
+    messageContext.addMessage('assistant', '[123]', {sources: supplied});
+    assert.equal(received[0].text, '[123]');
+    assert.equal(received[0].supplied, supplied);
+    messageContext.addMessage('assistant', 'Fallback response');
+    for (const message of messages) {
+      assert.ok(message.includes('Research response'));
+      assert.ok(!message.includes('Grounded response'));
+    }
   }],
   ['source titles cannot break out of attributes', () => {
     const output = context.renderSources([{pmid: '12345678', title: 'Figure" onmouseover="window.__chatSecurityFlag=true'}]);
@@ -147,8 +195,11 @@ async function main() {
       await page.addScriptTag({content: formatter + sources});
       await page.evaluate(input => {
         window.__chatSecurityFlag = false;
-        document.getElementById('response').innerHTML = formatResponse(input);
-      }, `${payload}\n\n**Evidence** [12345678] [PMID 87654321]`);
+        document.getElementById('response').innerHTML = formatResponse(input, [
+          {pmid: '012345678'}, {pmid: 87654321}, {pmid: '0000000456'},
+          {pmid: '789', source_kind: 'experiment_finding'},
+        ]);
+      }, `${payload}\n\n**Evidence** [012345678] [pmid: 87654321] [456] [789] [00012345678]`);
       // Allow an actual image error event to fire; no production network is used.
       await page.waitForTimeout(100);
       const result = await page.evaluate(() => ({
@@ -165,6 +216,12 @@ async function main() {
         'https://pubmed.ncbi.nlm.nih.gov/87654321/',
       ]);
       assert.equal(result.bold, 'Evidence');
+      assert.ok((await page.locator('#response').innerText()).includes('[456] [789] [00012345678]'));
+      await page.evaluate(() => {
+        document.getElementById('response').innerHTML = formatResponse('[123] [PMID 456]');
+      });
+      assert.equal(await page.locator('#response a').count(), 0);
+      assert.equal(await page.locator('#response').innerText(), '[123] [PMID 456]');
       console.log('PASS Chromium: no model HTML execution; citations and formatting preserved');
       for (const width of [375, 1280]) {
         await page.setViewportSize({width, height: 800});

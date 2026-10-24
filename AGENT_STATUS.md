@@ -37,6 +37,16 @@ Last updated: 2026-10-24
 - Separate design PR #347 covers visual consistency. Remote Actions is blocked by account billing/spending before steps run. No production deployment.
 - Next: review claims PR; whole-site goal still needs research-first homepage, citation grounding and reproducibility gates from #333.
 >>>>>>> origin/codex/experiment-claims-348
+=======
+## Citation Grounding (#350)
+- Branch: `codex/citation-grounding-350`; worktree: `/Users/red/.codex/worktrees/citation-grounding/hd-research-agent`.
+- PR #351: https://github.com/jravinder/hd-research-agent/pull/351. Implementation commit `4812423`; Telegram readiness receipt delivered.
+- Backend rejects unsupported paper citations and text answers without retrieved evidence; final translation must preserve citation IDs. Browser links only returned paper IDs.
+- 75 chat tests, 38 site checks, leak-backstop and Chromium rendering fixtures pass. Independent review incorporated. Tests mock providers; not a live-model evaluation.
+- Evidence: `docs/evidence/citation-grounding-350/`. Preview: `http://127.0.0.1:8814/chat.html` (static preview has no live API).
+- Checks establish provenance membership, not claim entailment. Whole-site goal #333 remains active; research-first homepage, reproducibility and deployed verification remain.
+- Remote Actions cannot start due to account billing/spending. No merge/deployment performed.
+>>>>>>> origin/codex/citation-grounding-350
 
 Last updated: 2026-10-08
 

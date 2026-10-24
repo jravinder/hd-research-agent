@@ -1,0 +1,28 @@
+Local test output excerpts, 2026-10-24.
+
+python3 -B -m unittest discover -s tests -p 'test_chat_*.py'
+Ran 75 tests in 0.411s
+OK
+
+python3 -B tests/test_chat_leak_backstop.py
+All chat leak-backstop tests passed.
+
+python3 -B -m unittest discover -s tests -p test_site_checks.py
+Ran 38 tests in 15.866s
+OK
+
+node tests/test_chat_rendering.js
+13 rendering tests, 0 failures
+
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node tests/test_chat_rendering.js --browser
+PASS Chromium: no model HTML execution; citations and formatting preserved
+PASS Chromium: source links, disclosures and attack escaping at mobile/desktop widths
+
+Packaged-chat screenshot fixture:
+PASS packaged chat fixture at 390/1440: unsupported citation unlinked, no overflow
+
+git diff --check
+Exit 0, no output.
+
+Synthetic fixtures only. No live-provider answer quality or production deployment
+is established by these tests.

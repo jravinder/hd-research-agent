@@ -188,7 +188,19 @@ IMAGE_MEDICAL_REDIRECT = (
 # -------- Helpers --------------------------------------------------------- #
 
 def extract_pmids(text: str) -> list[str]:
-    return re.findall(r"\[(\d{4,9})\]", text or "")
+    """Recognize explicit paper references, not bare numbers or trial IDs."""
+    pattern = (
+        r"\[((?:PMID\s*:?\s*)?[0-9]{1,9}(?:\s*[,;]\s*(?:PMID\s*:?\s*)?[0-9]{1,9})*)\]"
+        r"|\bPMID(?:\s*:\s*|\s+)([0-9]{1,9})(?![A-Za-z0-9]|\.[0-9])"
+        r"|https?://pubmed\.ncbi\.nlm\.nih\.gov/([0-9]{1,9})(?=[/?#\s)]|$)"
+    )
+    found = []
+    for match in re.finditer(pattern, text or "", re.IGNORECASE):
+        value = next(group for group in match.groups() if group is not None)
+        for digits in re.findall(r"[0-9]+", value):
+            if int(digits) and str(int(digits)) not in found:
+                found.append(str(int(digits)))
+    return found
 
 
 _REASONING_PATTERNS = [
@@ -371,13 +383,16 @@ def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
-def _collect_sources(tool_results: list[dict]) -> list[dict]:
+def _collect_sources(tool_results: list[dict], limit: int | None = 8) -> list[dict]:
     """Keep bounded provenance; experiment links come only from the registry."""
     sources, seen = [], set()
     registry = None
     for tr in tool_results:
         result = tr.get("result") or {}
-        for row in result.get("experiments") or []:
+        if not isinstance(result, dict) or result.get("error"):
+            continue
+        experiments = result.get("experiments")
+        for row in experiments if isinstance(experiments, list) else []:
             if not isinstance(row, dict):
                 continue
             identifier = row.get("id", "")
@@ -405,8 +420,12 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
             sources.append(source)
             seen.add(("experiment", identifier))
         for field in ("results", "papers", "experiment_findings"):
-            for row in result.get(field) or []:
-                if not isinstance(row, dict):
+            rows = result.get(field)
+            for row in rows if isinstance(rows, list) else []:
+                if not isinstance(row, dict) or row.get("error"):
+                    continue
+                if not any(isinstance(row.get(key), str) and row[key].strip()
+                           for key in ("title", "text", "summary")):
                     continue
                 pmid = str(row.get("pmid") or "").strip()
                 if not re.fullmatch(r"[0-9]{1,9}", pmid) or int(pmid) == 0:
@@ -416,7 +435,7 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                 excerpt = str(row.get("text") or row.get("summary") or "")[:600]
                 kind = "experiment_finding" if field == "experiment_findings" else row.get("source_kind", "unknown")
                 if kind not in ("abstract", "full_text", "unknown", "experiment_finding"):
-                    kind = "unknown"
+                    continue
                 key = (pmid, section, kind, excerpt)
                 if key in seen:
                     continue
@@ -431,15 +450,59 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                 sources.append({"pmid": pmid, "title": str(row.get("title") or f"PubMed {pmid}")[:160],
                                 "section": section, "source_kind": kind, "excerpt": excerpt,
                                 "source_url": url})
-    return sources[:8]
+    return sources if limit is None else sources[:limit]
 
 
 def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
     cited = extract_pmids(response_text)
     if not cited or not sources:
-        return sources
-    order = {pmid: i for i, pmid in enumerate(cited)}
-    return sorted(sources, key=lambda s: order.get(s.get("pmid"), len(order)))[:8]
+        return sources[:8]
+    # Reserve a slot for every cited paper before adding extra passages.
+    selected = []
+    for pmid in cited:
+        source = next((s for s in sources if s.get("pmid") == pmid
+                       and s.get("source_kind") != "experiment_finding"), None)
+        if source is not None and source not in selected:
+            selected.append(source)
+    return (selected + [s for s in sources if s not in selected])[:8]
+
+
+def _citations_supported(text: str, sources: list[dict]) -> bool:
+    """Check provenance membership only, not scientific claim entailment."""
+    cited = set(extract_pmids(text))
+    available = {s["pmid"] for s in sources if s.get("pmid")
+                 and s.get("source_kind") != "experiment_finding"}
+    return len(cited) <= 8 and cited <= available
+
+
+def _has_retrieved_evidence(tool_results: list[dict], sources: list[dict]) -> bool:
+    if sources:
+        return True
+    fields = {"get_clinical_trials": "trials", "check_drug_trials": "matches",
+              "get_target_info": "matches"}
+    for item in tool_results:
+        result = item.get("result") or {}
+        if not isinstance(result, dict) or result.get("error"):
+            continue
+        field = fields.get(item.get("name"))
+        rows = result.get(field) if field else None
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or row.get("error"):
+                continue
+            name = item.get("name")
+            if name == "get_clinical_trials" and re.fullmatch(r"NCT[0-9]{8}", str(row.get("nct_id") or "")) and row.get("title"):
+                return True
+            if name == "check_drug_trials" and row.get("drug") and row.get("verdict") in (
+                "in_hd_trials", "drug_in_other_trials", "no_trials_found"
+            ):
+                return True
+            if name == "get_target_info" and row.get("symbol") and any(
+                row.get(key) for key in ("full_name", "role", "score")
+            ):
+                return True
+    return False
 
 
 # -------- Agentic loop ---------------------------------------------------- #
@@ -450,6 +513,12 @@ MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s 
 INCOMPLETE_FALLBACK = (
     "I could not complete a reliable answer to this question. "
     "Any retrieved sources are available below; please try a narrower question.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+GROUNDING_FALLBACK = (
+    "I could not connect this answer to sufficient retrieved evidence. "
+    "Any retrieved sources are available below; try a specific paper, experiment or research question.\n\n"
     "*This is AI-generated research analysis, not medical advice.*"
 )
 
@@ -538,10 +607,13 @@ def run_agentic(user_question: str, persona: str = "learner",
     # Backstop: never show leaked rule-deliberation to a user. This is the
     # catastrophic case (a caregiver asking "is there hope?" seeing the model
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
-    sources = _collect_sources(tool_results)
+    sources = _collect_sources(tool_results, limit=None)
     fallback = not text or looks_like_leaked_reasoning(text)
     if fallback:
         text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
+    elif not _has_retrieved_evidence(tool_results, sources) or not _citations_supported(text, sources):
+        fallback = True
+        text = _source_fallback(sources) or GROUNDING_FALLBACK
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
@@ -557,11 +629,13 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
     We also fetch a small text context via search_papers to ground the answer."""
     # Quick context lookup so the figure interpretation is grounded.
     ctx = dispatch("search_papers", {"query": user_question, "top_k": 5}) or {}
-    chunks = ctx.get("results") or []
+    rows = ctx.get("results") if isinstance(ctx, dict) and not ctx.get("error") else []
+    chunks = rows[:5] if isinstance(rows, list) else []
+    sources = _collect_sources([{"result": {"results": chunks}}])
     ctx_text = "\n".join(
-        f"- [{c.get('pmid','')}] {c.get('title','')[:100]} | {c.get('section','')}\n"
-        f"  {c.get('text','')[:400]}"
-        for c in chunks[:5]
+        f"- [{c['pmid']}] {c['title'][:100]} | {c['section']}\n"
+        f"  {c['excerpt'][:400]}"
+        for c in sources if c.get("source_kind") != "experiment_finding"
     )
 
     prompt = (
@@ -580,7 +654,10 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
     if fallback:
         text = INCOMPLETE_FALLBACK
 
-    sources = _collect_sources([{"result": {"results": chunks[:5]}}])
+    sources = [s for s in sources if s.get("source_kind") != "experiment_finding"]
+    if not fallback and not _citations_supported(text, sources):
+        fallback = True
+        text = GROUNDING_FALLBACK
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
@@ -776,13 +853,21 @@ class handler(BaseHTTPRequestHandler):
             else:
                 response_lang = user_lang  # may be en-IN or the detected non-English code
 
+            if (not _citations_supported(response_text, bundle["sources"])
+                    or set(extract_pmids(response_text)) != set(extract_pmids(bundle["response"]))):
+                response_text = GROUNDING_FALLBACK
+                bundle["answer_status"] = "source_fallback"
+                response_lang = "en-IN"
+
+            cited_pmids = set(extract_pmids(response_text))
+
             self._respond(200, {
                 "response": response_text,
                 "answer_status": bundle.get("answer_status", "complete"),
-                "papers_cited": len({s["pmid"] for s in bundle["sources"] if s.get("pmid")}),
+                "papers_cited": len(cited_pmids),
                 "sources": bundle["sources"],
                 "tools_used": bundle["tools_used"],
-                "has_inline_citations": bool(extract_pmids(bundle["response"])),
+                "has_inline_citations": bool(cited_pmids),
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
                 "model": os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it"),
