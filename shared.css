@@ -6,12 +6,12 @@
 :root {
   --primary: #F59E0B;
   --primary-dark: #D97706;
-  --primary-light: #FEF3C7;
+  --primary-light: #f0f1f3;
   --secondary: #92400E;
   --secondary-light: #FBBF24;
   --accent: #FB7185;
   --accent-light: #FFE4E6;
-  --surface: #FFFBEB;
+  --surface: #FFFFFF;
   --surface-white: #FFFFFF;
   --on-surface: #1E293B;
   --on-surface-light: #475569;
@@ -22,8 +22,8 @@
   --research-rule: #e1e4e8;
   --research-link: #2457a7;
   --research-subtle: #f6f7f8;
-  --research-selected: #fff7e6;
-  --research-accent: #9a5700;
+  --research-selected: #f0f1f3;
+  --research-accent: #242629;
   --research-surface: #ffffff;
   --research-content-width: 1120px;
   --research-gutter: 28px;
@@ -51,6 +51,27 @@ body {
   line-height: 1.7;
   color: var(--on-surface);
   background: var(--surface);
+}
+
+/* Keep shared chrome neutral, including static navigation before JS loads. */
+[data-universal-nav] { background: #fff !important; }
+[data-universal-nav] #mobile-nav.active { background: #fff !important; }
+[data-universal-nav] .hd-persona-trigger,
+[data-universal-nav] #google_translate_element .goog-te-combo {
+  background-color: #f6f7f8 !important;
+  border-color: #d5d8dc !important;
+  color: #242629 !important;
+}
+[data-universal-nav] .hd-persona-trigger:hover,
+[data-universal-nav] #google_translate_element .goog-te-combo:hover,
+[data-universal-nav] .hd-persona-option:hover {
+  background-color: #eceef0 !important;
+  border-color: #b7bcc3 !important;
+  color: #242629 !important;
+}
+[data-universal-nav] .hd-persona-menu {
+  border-color: #d5d8dc;
+  box-shadow: 0 12px 36px rgba(0,0,0,.1);
 }
 
 /* Google Translate: hide cruft */
@@ -85,7 +106,7 @@ iframe.skiptranslate { display: none !important; }
     top: 80px;
     left: 0;
     right: 0;
-    background: #fdf9e9;
+    background: #fff;
     padding: 16px;
     border-bottom: 1px solid #d8c3ad;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);

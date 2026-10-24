@@ -38,6 +38,8 @@ const root = path.resolve(process.env.HOME_STATIC_ROOT || path.join(__dirname, '
         assert.ok(snap.links[0][1].endsWith('/index.html#papers'));
         assert.equal(await page.locator('[data-universal-nav]').count(), 1);
         assert.equal(await page.locator('#hd-persona-slot').count(), 1);
+        assert.equal(await page.locator('[data-universal-nav]').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+        assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
         if (file === 'research.html') assert.equal(await page.locator('.corpus-links a[href="index.html#papers"]').count(), 1);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         snapshots.push(snap);
