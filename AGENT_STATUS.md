@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-10-24
+
+## Current Work
+- Issue #358; branch `codex/notebook-repro-358`: repaired actual notebook JSON tool parsing, registry allowlist and turn-limit composition. Synthetic figure prompt and reproduction claims corrected.
+- 14 focused tests pass both normally and with `python3 -I`; all notebook code cells parse. Full Python suite: 214 passed. Independent review found no remaining blockers. Evidence: `docs/evidence/notebook-repro-358.md`.
+- No GPU/live inference or full notebook execution verified. No production merge/deployment. Licensing and private-LAN runner portability remain open readiness gates.
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
