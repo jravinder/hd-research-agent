@@ -1,0 +1,31 @@
+Local verification, 2026-10-23. Executed output excerpts.
+
+python3 -B tests/test_experiment_9_claims.py -v
+Ran 10 tests in 0.007s
+OK
+
+python3 -B -m unittest discover -s tests -p test_site_checks.py
+Ran 39 tests in 16.584s
+OK
+
+python3 scripts/build_research_workspace.py --check
+Research workspace is current.
+
+python3 scripts/check_site_links.py --local public --source-root . --skip-api
+Site link check passed.
+
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright EVIDENCE_DIR=docs/evidence/experiment-claims-348 node tests/test_experiment_9_browser.cjs http://127.0.0.1:8813
+PASS desktop/mobile report, local outcome caveats, no overflow, 3 packaged evidence links
+
+git diff --exit-code -- data/experiment_009_gut_brain_axis_report.md data/experiment_009_gut_brain_axis_results.json
+Exit 0, no output: original research artifacts unchanged.
+
+git diff --check
+Exit 0, no output.
+
+Independent source review identified an overgeneralized model-setting claim
+in the newly packaged methodology document. Corrected with run-specific
+input/settings descriptions and a model-tag reproducibility limitation.
+
+Remote Actions did not run tests: account billing/spending startup failure.
+No production deployment verified or claimed.

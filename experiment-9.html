@@ -30,7 +30,7 @@
 <main class="max-w-5xl mx-auto px-6 pb-20">
 
   <section class="py-12 md:py-20">
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Does Huntington's Start in the Gut?</h1>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">What Can Gut-Brain Research Tell Us About HD?</h1>
     <p class="text-lg text-stone-500">Experiment #9 | June 29, 2026</p>
   </section>
 
@@ -43,15 +43,16 @@
         <div class="bg-white p-5"><div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">ID</div><div class="text-stone-900 font-medium">EXP-009-GUT-BRAIN-AXIS</div></div>
         <div class="bg-white p-5"><div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Date</div><div class="text-stone-900 font-medium">2026-06-29</div></div>
         <div class="bg-white p-5"><div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Type</div><div class="text-stone-900 font-medium">Systemic / Gut-Brain Analysis</div></div>
-        <div class="bg-white p-5"><div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Status</div><div class="text-stone-900 font-medium"><span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1"></span> Complete</div></div>
+        <div class="bg-white p-5"><div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Status</div><div class="text-stone-900 font-medium">Literature analysis complete; hypotheses untested</div></div>
         <div class="bg-white p-5 md:col-span-2 border-t border-stone-100">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Run</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
             <div><span class="text-stone-400">Model:</span> <span class="text-stone-900 font-medium">Gemma 4 (local)</span></div>
             <div><span class="text-stone-400">Papers:</span> <span class="text-stone-900 font-medium">35 (20 full, 15 abstract)</span></div>
-            <div><span class="text-stone-400">Characters:</span> <span class="text-stone-900 font-medium">2,355,381</span></div>
+            <div><span class="text-stone-400">Source characters:</span> <span class="text-stone-900 font-medium">2,355,381 before truncation</span></div>
             <div><span class="text-stone-400">Cost:</span> <span class="text-stone-900 font-medium">$0 (local)</span></div>
           </div>
+          <p class="text-sm text-stone-600 mt-4">Paper text was capped at 40,000 characters per input. Full-text availability does not mean the model received each complete paper.</p>
         </div>
       </div>
     </div>
@@ -59,102 +60,106 @@
 
   <section class="bg-[#f8f4e4] py-12 px-8 rounded-2xl mb-16 text-center">
     <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-6">The Question</span>
-    <p class="text-xl md:text-2xl font-medium text-stone-800 leading-relaxed max-w-3xl mx-auto">Can <span title="The two-way signalling between the gut microbiome and the brain" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">gut-targeted interventions</span> intercept HD pathology before it reaches the brain — and does HD start as a <em>systemic</em> disease, not just a brain one?</p>
+    <p class="text-xl md:text-2xl font-medium text-stone-800 leading-relaxed max-w-3xl mx-auto">What evidence could inform gut-targeted research and striatal neuron excitability in HD?</p>
   </section>
 
-  <section class="mb-16">
+  <section class="mb-16" id="recorded-outcome">
     <div class="bg-amber-700 text-white rounded-2xl p-8 text-center">
-      <div class="text-xs font-bold tracking-widest uppercase mb-3 opacity-75">Verdict</div>
-      <div class="text-3xl md:text-4xl font-extrabold mb-3">Gut-Brain Axis: Strong Evidence</div>
-      <div class="text-amber-200 text-lg">90% confidence · the upstream trigger for the whole cascade</div>
+      <div class="text-xs font-bold tracking-widest uppercase mb-3 opacity-75">Recorded outcome</div>
+      <div class="text-3xl md:text-4xl font-extrabold mb-3">Model-generated hypotheses, not validated findings</div>
+      <p class="text-amber-200 text-lg">The run proposed links between gut biology, metabolism and neuronal pathways. It did not establish that HD starts in the gut or test an intervention.</p>
+    </div>
+    <div class="mt-6 text-stone-700 leading-relaxed" id="evidence-limits">
+      <h2 class="text-xl font-bold mb-3">How to read this result</h2>
+      <p class="mb-3">The archived scores are uncalibrated model judgments, not probabilities of a mechanism being correct or a treatment working. Some related runs used overlapping paper corpora. EXP-009 also incorporates earlier conclusions in its synthesis prompt. Agreement between these runs is not independent replication.</p>
+      <p>No laboratory or clinical validation was performed by this run. The project records no HD domain-expert review of these hypotheses. See the <a href="docs/METHODOLOGY_LIMITATIONS.md" class="text-amber-700 underline">methodology and limitations</a>.</p>
     </div>
   </section>
 
   <!-- Unified cascade across Exp 7-9 -->
   <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">The Unified Cascade (Experiments 7 → 9)</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Proposed Links Across Experiments 7 to 9</h2>
     <div class="bg-white rounded-xl editorial-shadow p-8">
-      <p class="text-stone-700 leading-relaxed mb-8">Three independent experiments now assemble into one coherent model. The gut sits at the very top: <strong>dysbiosis and a leaky gut barrier</strong> drive systemic inflammation and metabolic decline, which then trigger the lipid and epigenetic failures the earlier experiments identified.</p>
+      <p class="text-stone-700 leading-relaxed mb-8">The model connected three related literature analyses into a proposed sequence. The diagram shows its interpretation, not an observed causal chain. The order, direction and relevance of these links in HD require testing.</p>
       <div class="flex flex-col items-center gap-2 py-4">
         <div class="bg-amber-50 border border-amber-200 rounded-xl px-6 py-4 text-center w-full max-w-md">
-          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">Upstream trigger — Exp 9</div>
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">Proposed peripheral link: Exp 9</div>
           <div class="font-bold text-stone-900 text-lg">Gut dysbiosis + barrier failure</div>
-          <div class="text-stone-500 text-sm mt-1">Systemic inflammation, retrograde mHTT propagation via vagus/blood</div>
+          <div class="text-stone-500 text-sm mt-1">Model-proposed inflammation and propagation routes; not verified here</div>
         </div>
         <div class="cascade-arrow">↓</div>
         <div class="bg-orange-50 border border-orange-200 rounded-xl px-6 py-4 text-center w-full max-w-md">
           <div class="text-xs font-bold text-orange-700 uppercase tracking-wider mb-1">Metabolic — Exp 8</div>
           <div class="font-bold text-stone-900 text-lg">Mitochondrial / NAD+ decline → TET1 loss</div>
-          <div class="text-stone-500 text-sm mt-1">Energy failure destabilizes the epigenome (pre-symptomatic)</div>
+          <div class="text-stone-500 text-sm mt-1">Proposed metabolic-epigenetic relationship; timing unverified</div>
         </div>
         <div class="cascade-arrow">↓</div>
         <div class="bg-red-50 border border-red-200 rounded-xl px-6 py-4 text-center w-full max-w-md">
           <div class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Membrane + proteostasis — Exp 7</div>
           <div class="font-bold text-stone-900 text-lg">Lipid raft disruption → aggregation</div>
-          <div class="text-stone-500 text-sm mt-1">Proteostasis collapse, striatal neurodegeneration</div>
+          <div class="text-stone-500 text-sm mt-1">Proposed connection to proteostasis; causal sequence unverified</div>
         </div>
       </div>
       <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl">
-        <div class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Why this matters</div>
-        <div class="text-stone-800 font-medium">If the gut is the upstream trigger, gut-targeted drugs (which don't even need to cross the blood-brain barrier) become a viable early-intervention class — a meaningfully different therapeutic angle.</div>
+        <div class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Research question</div>
+        <div class="text-stone-800 font-medium">Would changing a peripheral pathway alter a measured HD outcome? This analysis does not establish an effective intervention, its timing or its safety.</div>
       </div>
     </div>
   </section>
 
   <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Top Findings</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Model Interpretations to Investigate</h2>
     <div class="space-y-4">
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">01</div>
-        <p class="text-stone-700 leading-relaxed">HD is fundamentally a <strong>systemic disorder</strong> requiring intervention at the gut barrier and metabolic level, not just the CNS.</p>
+        <p class="text-stone-700 leading-relaxed">The model highlighted peripheral and metabolic pathways for further investigation. That does not establish where HD begins or which pathways require intervention.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">02</div>
-        <p class="text-stone-700 leading-relaxed">The <strong>Parkinson's model</strong> strongly validates that upstream metabolic failure and gut dysbiosis drive protein-propagation pathology — concepts highly conserved between PD and HD.</p>
+        <p class="text-stone-700 leading-relaxed">The synthesis used Parkinson's disease research as an analogy. A cross-disease analogy does not validate a propagation route or mechanism in HD.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">03</div>
-        <p class="text-stone-700 leading-relaxed">A multi-pronged approach: restore gut barrier/metabolism (butyrate, rifaximin), enhance proteostasis (CYP46A1), and provide symptomatic support (SPN excitability modulation).</p>
+        <p class="text-stone-700 leading-relaxed">The model grouped gut-barrier, proteostasis and neuronal-excitability ideas. Their appearance together is not evidence that a combined treatment is effective or safe.</p>
       </div>
     </div>
   </section>
 
   <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Drug Candidates</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Candidates Named by the Model</h2>
+    <p class="text-stone-700 mb-4">These are archived research suggestions, not a treatment shortlist. The original scores remain in the linked raw output; no efficacy ranking is implied here.</p>
     <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
       <table class="w-full text-sm">
         <thead class="bg-amber-50 text-amber-800">
-          <tr><th class="text-left p-4 font-bold">Candidate</th><th class="text-left p-4 font-bold">Target</th><th class="text-left p-4 font-bold">Score</th><th class="text-left p-4 font-bold">Path</th></tr>
+          <tr><th class="text-left p-4 font-bold">Candidate</th><th class="text-left p-4 font-bold">Model-proposed target</th><th class="text-left p-4 font-bold">What this run established</th></tr>
         </thead>
         <tbody class="divide-y divide-stone-100">
-          <tr><td class="p-4 font-semibold text-stone-900">Sodium Butyrate (SCFA)</td><td class="p-4 text-stone-600">Gut barrier / HDAC inhibition</td><td class="p-4"><span class="bg-amber-100 text-amber-800 font-bold px-2 py-1 rounded-full">90/100</span></td><td class="p-4 text-stone-600">Used clinically; HD formulation needed</td></tr>
-          <tr><td class="p-4 font-semibold text-stone-900">Rifaximin</td><td class="p-4 text-stone-600">Gut-specific antibiotic / dysbiosis</td><td class="p-4"><span class="bg-amber-100 text-amber-800 font-bold px-2 py-1 rounded-full">88/100</span></td><td class="p-4 text-stone-600">Approved, non-systemic — early-intervention candidate</td></tr>
-          <tr><td class="p-4 font-semibold text-stone-900">AMPA PAMs / KATP modulators</td><td class="p-4 text-stone-600">SPN excitability</td><td class="p-4"><span class="bg-yellow-100 text-yellow-800 font-bold px-2 py-1 rounded-full">75/100</span></td><td class="p-4 text-stone-600">Symptomatic adjunct, not disease-modifying</td></tr>
+          <tr><td class="p-4 font-semibold text-stone-900">Sodium Butyrate (SCFA)</td><td class="p-4 text-stone-600">Gut barrier / HDAC inhibition</td><td class="p-4 text-stone-600">Mentioned in model synthesis; no intervention tested</td></tr>
+          <tr><td class="p-4 font-semibold text-stone-900">Rifaximin</td><td class="p-4 text-stone-600">Gut microbiome / dysbiosis</td><td class="p-4 text-stone-600">Mentioned in model synthesis; no intervention tested</td></tr>
+          <tr><td class="p-4 font-semibold text-stone-900">AMPA PAMs / KATP modulators</td><td class="p-4 text-stone-600">SPN excitability</td><td class="p-4 text-stone-600">Mentioned in model synthesis; no intervention tested</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Novel Hypotheses Generated</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Untested Hypotheses</h2>
     <div class="space-y-4">
       <div class="bg-white rounded-xl editorial-shadow p-6">
-        <div class="flex items-center gap-3 mb-3"><span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">95/100</span><span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">High Confidence</span></div>
-        <p class="text-stone-800 font-medium mb-2">Gut-derived metabolites directly impair mitochondrial function in striatal neurons via receptor signalling (e.g., TLRs).</p>
-        <p class="text-stone-500 text-sm"><strong>How to test:</strong> Treat primary HD neuronal cultures with defined microbial supernatants (dysbiotic vs. eubiotic); measure mitochondrial membrane potential and ROS.</p>
+        <p class="text-stone-800 font-medium mb-2">Could gut-derived metabolites affect mitochondrial function in striatal neurons through receptor signalling?</p>
+        <p class="text-stone-500 text-sm"><strong>Proposed test, not performed:</strong> Compare mitochondrial measurements in HD neuronal cultures exposed to defined microbial products. An expert-designed protocol, controls and independent validation would be required.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6">
-        <div class="flex items-center gap-3 mb-3"><span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">90/100</span><span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Strong Signal</span></div>
-        <p class="text-stone-800 font-medium mb-2">Targeting the gut-derived inflammatory signal (LPS/DAMPs) will reduce mHTT seeding efficiency in the CNS.</p>
-        <p class="text-stone-500 text-sm"><strong>How to test:</strong> In mice, administer barrier enhancers (zinc, butyrate) before inducing HD pathology; quantify striatal mHTT spread.</p>
+        <p class="text-stone-800 font-medium mb-2">Would changing a gut-derived inflammatory signal affect mHTT seeding in an HD model?</p>
+        <p class="text-stone-500 text-sm"><strong>Proposed test, not performed:</strong> Compare relevant inflammation and mHTT measurements in an appropriate model. This page is not an experimental protocol; expert review and applicable approvals would be required.</p>
       </div>
     </div>
   </section>
 
   <section class="mb-16 bg-[#f8f4e4] rounded-2xl p-8">
     <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-4">What's Next</span>
-    <h2 class="text-2xl font-bold text-stone-900 mb-4">Experiment #10: Gut → Mitochondria metabolic link</h2>
-    <p class="text-stone-700 leading-relaxed">Quantify the direct metabolic link between gut dysbiosis and mitochondrial failure. Measure key metabolites (succinate, fumarate) and respiratory-chain activity in striatal neurons from HD models on a high-inflammatory/dysbiotic diet.</p>
+    <h2 class="text-2xl font-bold text-stone-900 mb-4">Follow-up Literature Analysis</h2>
+    <p class="text-stone-700 leading-relaxed"><a href="experiment-10.html" class="text-amber-700 underline">Experiment #10</a> explores NAD+ metabolism using literature and model synthesis. It is not the laboratory validation proposed above. Testing the proposed metabolic links remains future work.</p>
   </section>
 
   <section class="mb-16">
@@ -162,11 +167,22 @@
     <div class="bg-white rounded-xl editorial-shadow p-6">
       <div class="space-y-3 text-sm">
         <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 1–6</span><span class="text-stone-600">Foundation → somatic CAG → copper → June 2026 lipid raft signal</span></div>
-        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 7</span><span class="text-stone-600">Lipid-proteostasis cascade — lipid disruption is first</span></div>
-        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 8</span><span class="text-stone-600">Epigenetic TET1 suppression — parallel pre-symptomatic hit; ascorbate</span></div>
-        <div class="flex items-center gap-3"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold w-28 text-center shrink-0">Exp 9 ←</span><span class="text-stone-900 font-medium">Gut-brain axis — the upstream trigger; butyrate + rifaximin candidates</span></div>
+        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 7</span><span class="text-stone-600">Lipid and proteostasis hypotheses</span></div>
+        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 8</span><span class="text-stone-600">Epigenetic and metabolic hypotheses</span></div>
+        <div class="flex items-center gap-3"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold w-28 text-center shrink-0">Exp 9 ←</span><span class="text-stone-900 font-medium">Gut-brain and neuronal-excitability hypotheses</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="mb-16" id="source-record">
+    <h2 class="text-2xl font-bold text-stone-900 mb-4">Source Record</h2>
+    <p class="text-stone-700 mb-4">The original report and model output are preserved for inspection, including their overconfident wording and uncalibrated scores. This presentation corrects that framing; it does not replace or validate the archived output.</p>
+    <ul class="space-y-3">
+      <li><a href="data/experiment_009_gut_brain_axis_report.md" class="text-amber-700 underline">Original report and paper references</a></li>
+      <li><a href="data/experiment_009_gut_brain_axis_results.json" class="text-amber-700 underline">Original model output and recorded run data</a></li>
+      <li><a href="https://github.com/jravinder/hd-research-agent/blob/main/src/run_experiment_9_gut_brain_axis.py" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Analysis script and prompts <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></li>
+      <li><a href="research.html?experiment=EXP-009" class="text-amber-700 underline">Publication record</a></li>
+    </ul>
   </section>
 
   <section class="border-t border-stone-200 pt-8">

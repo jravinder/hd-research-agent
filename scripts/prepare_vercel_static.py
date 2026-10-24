@@ -82,6 +82,7 @@ def main() -> None:
             copy_file(src, PUBLIC / asset_name)
 
     copy_tree(ROOT / "data", PUBLIC / "data")
+    copy_file(ROOT / "docs/METHODOLOGY_LIMITATIONS.md", PUBLIC / "docs/METHODOLOGY_LIMITATIONS.md")
     copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
 
     revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(

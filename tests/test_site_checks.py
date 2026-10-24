@@ -43,6 +43,7 @@ class SiteChecksTest(unittest.TestCase):
             path.write_text("<!doctype html><title>Research</title>")
         self.write("experiment-11.html", '<link href="shared.css"><img src="media/figure.png">')
         self.write("shared.css", "body { color: black; }")
+        self.write("docs/METHODOLOGY_LIMITATIONS.md", "# Methodology\nUncalibrated model output.\n")
         self.write("media/figure.png", "test image")
         for route, payload in RUNTIME_DATA_FIXTURES.items():
             self.write(route.lstrip("/"), json.dumps(payload))
@@ -318,6 +319,14 @@ class SiteChecksTest(unittest.TestCase):
         self.assertEqual(checks.check_local(self.root), [])
         with self.assertRaises(SystemExit):
             self.build_public()
+
+    def test_build_publishes_linked_methodology_document(self):
+        self.write("experiment-9.html", '<a href="docs/METHODOLOGY_LIMITATIONS.md">Methodology</a>')
+        self.build_public()
+        self.assertEqual(
+            (self.root / "public/docs/METHODOLOGY_LIMITATIONS.md").read_bytes(),
+            (self.root / "docs/METHODOLOGY_LIMITATIONS.md").read_bytes(),
+        )
 
     def test_public_validation_detects_omitted_unlinked_html(self):
         self.build_public()
