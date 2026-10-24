@@ -146,7 +146,10 @@ def paper_html(row):
     if row["preview"]:
         preview = row["preview"]
         passage = preview["text"].strip()
-        output += f'<details class="passage-preview"><summary>Indexed passage: {text(preview.get("section") or "section not recorded")}</summary><blockquote>{text(passage[:700])}{"..." if len(passage) > 700 else ""}</blockquote></details>'
+        output += f'<details class="passage-preview" data-pmid="{identifier}"><summary>Indexed passage: {text(preview.get("section") or "section not recorded")}</summary>'
+        output += '<button type="button" data-read-passages hidden>Read saved passages</button><p role="status" class="passage-status"></p>'
+        output += f'<div class="passage-controls" hidden><label for="passage-{identifier}">Saved passage</label><select id="passage-{identifier}"></select></div>'
+        output += f'<blockquote>{text(passage[:700])}{"..." if len(passage) > 700 else ""}</blockquote></details>'
     return output + '</article>'
 
 

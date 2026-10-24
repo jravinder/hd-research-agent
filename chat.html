@@ -41,10 +41,6 @@ tailwind.config = { theme: { extend: { colors: {
     </a>
     <div class="flex items-center gap-2 md:gap-3 shrink-0">
       <div id="google_translate_element" class="hidden sm:block"></div>
-      <div class="flex items-center gap-1">
-        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-        <span class="text-xs text-on-surface-variant opacity-60" id="status">Grounded</span>
-      </div>
     </div>
   </div>
 </header>
@@ -89,6 +85,7 @@ tailwind.config = { theme: { extend: { colors: {
       </button>
     </div>
   </form>
+  <span class="block mt-2 text-sm text-stone-600" id="status" role="status" aria-live="polite" aria-atomic="true">Ready</span>
 
   <!-- Quick-start chip rail (re-rendered when persona changes) -->
   <div id="chip-rail" class="flex flex-wrap gap-2 mt-4 justify-center"></div>
@@ -129,6 +126,7 @@ const corpusCountEl = document.getElementById('corpus-count');
 const chipRailEl = document.getElementById('chip-rail');
 const greetingLeadEl = document.getElementById('greeting-lead');
 let history = [];
+let requestPending = false;
 
 /* Persona — read from shared.js's single source of truth. Default 'learner'
    if shared.js hasn't loaded yet (defensive). */
@@ -199,7 +197,7 @@ function renderChips(persona) {
   if (!chipRailEl) return;
   const labels = CHIPS[persona] || CHIPS.learner;
   chipRailEl.innerHTML = labels.map(l =>
-    `<button onclick="askSuggestion(this)" class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-amber-200/60 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
+    `<button onclick="askSuggestion(this)" ${requestPending ? 'disabled' : ''} class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-amber-200/60 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
   ).join('');
 }
 
@@ -448,8 +446,11 @@ function boundedHistory(turns) {
 }
 
 async function sendMessage(message) {
+  if (requestPending) return;
   message = (message || '').trim();
   if (!message && !pendingImageB64) return;
+  requestPending = true;
+  if (chipRailEl) chipRailEl.querySelectorAll('button').forEach(btn => { btn.disabled = true; });
   // Hide the empty-state welcome as soon as a real conversation begins.
   const welcome = document.getElementById('welcome-block');
   if (welcome) welcome.style.display = 'none';
@@ -459,7 +460,7 @@ async function sendMessage(message) {
   addMessage('user', userTurn);
   chatInput.value = '';
   sendBtn.disabled = true;
-  statusEl.textContent = pendingImageB64 ? 'Reading figure' : 'Calling tools';
+  statusEl.textContent = 'Waiting for response';
   addTyping();
 
   const payload = { message, history: boundedHistory(history), persona: getPersona() };
@@ -468,8 +469,8 @@ async function sendMessage(message) {
   clearPendingImage();
 
   let outcome = 'error';
-  globalThis.HDAnalytics?.track('chat_request');
   try {
+    globalThis.HDAnalytics?.track('chat_request');
     const resp = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -501,10 +502,12 @@ async function sendMessage(message) {
     removeTyping();
     addMessage('assistant', 'The chatbot is temporarily unavailable. You can browse the experiment reports or check back in a moment.');
   } finally {
-    globalThis.HDAnalytics?.track('chat_complete', {outcome});
+    requestPending = false;
+    if (chipRailEl) chipRailEl.querySelectorAll('button').forEach(btn => { btn.disabled = false; });
     sendBtn.disabled = false;
-    statusEl.textContent = 'Grounded';
-    chatInput.focus();
+    statusEl.textContent = ['error', 'http_error', 'empty_response'].includes(outcome)
+      ? 'Request failed. Please try again.' : 'Response ready';
+    globalThis.HDAnalytics?.track('chat_complete', {outcome});
   }
 }
 

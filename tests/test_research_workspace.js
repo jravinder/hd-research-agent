@@ -61,6 +61,22 @@ async function browserTests() {
       await summary.click();
       assert.equal(await browserList.evaluate(el => el.open), false);
     }
+    for (const width of [390, 680, 681, 1440]) {
+      await page.setViewportSize({width, height: 900});
+      await page.goto(origin + '/research.html');
+      const recordLink = page.locator('#experiment-list a[data-id="EXP-001"]');
+      await recordLink.waitFor({state: 'visible'});
+      await recordLink.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await page.locator('#study-title').innerText(), 'Abstract triage');
+      assert.equal(new URL(page.url()).searchParams.get('experiment'), 'EXP-001');
+      assert.equal(await recordLink.getAttribute('aria-current'), 'true');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'study-detail',
+        `keyboard selection must focus the selected detail at ${width}px`);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.querySelector('#study-detail').contains(document.activeElement)), true,
+        `Tab must continue within the selected detail at ${width}px`);
+    }
     await page.setViewportSize({width: 390, height: 900});
     await page.goto(origin + '/research.html');
     await page.locator('#study-title').waitFor();

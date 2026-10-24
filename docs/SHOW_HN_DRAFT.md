@@ -39,7 +39,7 @@ clear what evidence an answer does and does not have.
 
 ## Posting Gates (Internal, Not Submission Copy)
 
-Status basis: `AGENT_STATUS.md` at revision `013e6a1`. Recheck the ledger before
+Status basis: the integration branch ledger `AGENT_STATUS.md`. Recheck it before
 using this draft; local test receipts are not deployment receipts.
 
 - Resolve the license decision and inconsistent Apache/MIT statements. Do not
@@ -53,6 +53,7 @@ using this draft; local test receipts are not deployment receipts.
 - Resolve or explicitly disposition the GitHub Actions billing blocker and the
   remaining #333 acceptance gates. A configured daily schedule is not evidence
   of a successful refresh.
+- Complete the shared reading-level keyboard interaction tracked in #372.
 - Confirm the public submission URL against that accepted production revision.
   No submission URL is approved by this draft. Update the comment's pending-state
   paragraph only when supported by the resulting receipts, then review the final
@@ -67,6 +68,8 @@ using this draft; local test receipts are not deployment receipts.
 - `docs/evidence/intent-365/`: intent checks and provider-preview limitation.
 - `docs/evidence/claims-368/`: claim corrections and UI checks; later ledger
   entries supersede its older open outlook/synthesizer items.
+- `docs/evidence/paper-reader-371/`: saved-passage reader and research interaction
+  regressions, including exact comparisons to a committed paper's 69 passages.
 
 No novelty, speed, scientific efficacy, licensing, or future-delivery claim is
 part of this draft.

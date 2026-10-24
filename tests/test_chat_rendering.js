@@ -69,6 +69,7 @@ const tests = [
     let ok = true;
     const sendContext = vm.createContext({
       history: [], pendingImageB64: null, pendingImageName: '',
+      requestPending: false, chipRailEl: {querySelectorAll() { return []; }},
       chatInput: {value: '', focus() {}}, sendBtn: {}, statusEl: {}, corpusCountEl: {},
       document: {getElementById() { return {style: {}}; }},
       addMessage() {}, addTyping() {}, removeTyping() {}, getPersona() { return 'learner'; },

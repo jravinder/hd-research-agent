@@ -151,8 +151,8 @@
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault(); selected = record.id;
           render('push');
+          $('study-detail').focus({preventScroll: true});
           if (matchMedia('(max-width: 680px)').matches) {
-            $('study-detail').focus({preventScroll: true});
             $('study-detail').scrollIntoView({block: 'start'});
           }
         });

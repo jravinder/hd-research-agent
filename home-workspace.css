@@ -73,6 +73,13 @@ body:has(.home-main) { background: #fff; color: #292524; }
 .passage-preview { margin-top: 8px; max-width: 85ch; }
 .home-main summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-size: 14px; color: var(--home-muted); }
 .passage-preview blockquote { margin: 8px 0 12px; padding: 4px 16px; border-left: 2px solid #d6d3d1; color: #44403c; font-size: 14px; line-height: 1.8; }
+.passage-preview blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+.passage-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0; }
+.passage-controls[hidden] { display: none; }
+.passage-controls select { min-width: 0; max-width: 100%; flex: 1 1 180px; min-height: 44px; padding: 8px; border: 1px solid var(--home-rule); background: white; border-radius: 4px; }
+.passage-preview button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--home-rule); border-radius: 4px; background: white; }
+.passage-preview :is(button, select):focus-visible { outline: 2px solid #92400e; outline-offset: 3px; }
+.passage-status { font-size: 13px; color: var(--home-muted); margin: 8px 0; }
 .home-source-status { padding: 20px 0; border-top: 1px solid var(--home-rule); font-size: 13px; color: var(--home-muted); overflow-wrap: anywhere; }
 .home-source-status details { margin: 0; }
 .home-footer { border-top: 1px solid var(--home-rule); margin-top: 32px; padding-top: 20px; color: var(--home-muted); font-size: 13px; }

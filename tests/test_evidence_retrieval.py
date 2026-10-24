@@ -34,6 +34,38 @@ class EvidenceRetrievalTests(unittest.TestCase):
     def save(self, name, value):
         (self.root / "data" / name).write_text(json.dumps(value))
 
+    def test_exact_pmid_uses_only_matching_saved_evidence(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": "00123", "section": "Methods", "text": "Assay procedure"},
+            {"pmid": 123, "section": "Results", "text": "Observed signal"},
+            {"pmid": 456, "section": "Results", "text": "Mentions PMID 123"}]})
+        self.save("corpus.json", {"papers": {
+            "123": {"title": "Study", "abstract": "Saved abstract"},
+            "456": {"title": "123", "abstract": "Unrelated abstract"}}})
+        for query in ("123", " 00123 ", "PMID 123", "pmid: 00123", "PMID:123"):
+            with self.subTest(query=query), patch.object(ct, "_upstash_search") as remote:
+                rows = ct.search_papers(query)["results"]
+                remote.assert_not_called()
+                self.assertEqual(len(rows), 3)
+                self.assertEqual({r["pmid"] for r in rows}, {"123"})
+                self.assertEqual({r["section"] for r in rows}, {"Methods", "Results", "abstract"})
+                self.assertTrue(all(r["score_kind"] == "exact_pmid" for r in rows))
+                self.assertEqual(len(ct.search_papers(query, top_k=1)["results"]), 1)
+        with patch.object(ct, "_upstash_search") as remote:
+            self.assertEqual(ct.search_papers("PMID 789")["results"], [])
+            remote.assert_not_called()
+
+    def test_mixed_and_invalid_pmid_queries_keep_normal_retrieval(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": 456, "section": "Methods", "text": "Assay procedure"}]})
+        for query in ("PMID 123 assay", "123 assay", "PMID 123 OR 456", "PMID 0",
+                      "123.4", "PMID 123<script>", "1234567890"):
+            with self.subTest(query=query), patch.object(ct, "_upstash_search", return_value=[]) as remote:
+                rows = ct.search_papers(query)["results"]
+                remote.assert_called_once()
+                if "assay" in query:
+                    self.assertEqual([r["pmid"] for r in rows], ["456"])
+
     def test_section_only_match_recovers_title_and_fulltext_provenance(self):
         self.save("corpus.json", {"papers": {"123": {"title": "Recovered title", "abstract": "Other topic"}}})
         self.save("knowledge_base.json", {"papers": {}, "chunks": [

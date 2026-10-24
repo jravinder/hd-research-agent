@@ -70,6 +70,13 @@ def _normalized_pmid(value: Any) -> str:
     return str(int(text)) if re.fullmatch(r"[0-9]+", text) else text
 
 
+def _exact_pmid_query(query: str) -> str | None:
+    match = re.fullmatch(r"(?:PMID(?:\s*:\s*|\s+))?([0-9]{1,9})", query.strip(), re.IGNORECASE)
+    if not match or int(match[1]) == 0:
+        return None
+    return _normalized_pmid(match[1])
+
+
 def _passage_hash(text: str) -> str:
     normalized = " ".join(unicodedata.normalize("NFKC", text).split())
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
@@ -122,6 +129,7 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
 
 def _keyword_search(query: str, top_k: int = 8, corpus_only: bool = False) -> list[dict]:
     """Search saved passages plus corpus abstracts; scores count keyword overlap."""
+    exact_pmid = _exact_pmid_query(query)
     corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
     kb = {} if corpus_only else _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
@@ -137,17 +145,20 @@ def _keyword_search(query: str, top_k: int = 8, corpus_only: bool = False) -> li
         if not isinstance(chunk, dict):
             continue
         pmid = _normalized_pmid(chunk.get("pmid"))
+        if exact_pmid and pmid != exact_pmid:
+            continue
         text = " ".join(unicodedata.normalize("NFKC", chunk.get("text") or "").split())
         if not text or (pmid, text) in seen:
             continue
         seen.add((pmid, text))
         provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
         blob = f"{provenance['title']} {provenance['section']} {text}".lower()
-        score = sum(1 for t in terms if t in blob)
+        score = 1 if exact_pmid else sum(1 for t in terms if t in blob)
         if score:
             scored.append((score, {
                 **provenance,
-                "text": _evidence_excerpt(text, terms), "score": score, "score_kind": "keyword_overlap",
+                "text": _evidence_excerpt(text, set() if exact_pmid else terms), "score": score,
+                "score_kind": "exact_pmid" if exact_pmid else "keyword_overlap",
                 "_passage_hash": _passage_hash(text),
                 "retrieval_source": chunk["retrieval_source"],
             }))
@@ -174,6 +185,7 @@ def search_papers(query: str, top_k: int = 8) -> dict:
     if not query:
         return {"query": query, "results": [], "count": 0}
     candidates = top_k * 2
+    exact_pmid = _exact_pmid_query(query)
     ranked = {}
     unavailable = []
     corpus_rows = []
@@ -190,6 +202,9 @@ def search_papers(query: str, top_k: int = 8) -> dict:
         ("keyword", _keyword_search),
         ("semantic", _upstash_search),
     ):
+        # An identifier-only request is a local lookup, not a similarity query.
+        if exact_pmid and method == "semantic":
+            continue
         try:
             rows = retrieve(query, top_k=candidates)
         except (OSError, ValueError, TypeError, AttributeError):

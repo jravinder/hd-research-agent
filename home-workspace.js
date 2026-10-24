@@ -12,6 +12,66 @@
     if (!panels.length || !search || !coverage) return;
     main.dataset.homeReady = 'true';
 
+    let corpusRequest;
+    function savedCorpus() {
+      if (!corpusRequest) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 30000);
+        corpusRequest = fetch('data/knowledge_base.json', {signal: controller.signal})
+          .then(response => {
+            if (!response.ok) throw new Error('Corpus unavailable');
+            return response.json();
+          }).then(data => {
+            if (!Array.isArray(data?.chunks)) throw new Error('Invalid corpus');
+            return data.chunks;
+          }).catch(error => { corpusRequest = null; throw error; })
+          .finally(() => clearTimeout(timer));
+      }
+      return corpusRequest;
+    }
+    const paperId = value => /^\d+$/.test(String(value)) ? String(value).replace(/^0+(?=\d)/, '') : null;
+    for (const reader of main.querySelectorAll('.passage-preview[data-pmid]')) {
+      const button = reader.querySelector('[data-read-passages]');
+      const status = reader.querySelector('[role="status"]');
+      const select = reader.querySelector('select');
+      const quote = reader.querySelector('blockquote');
+      button.hidden = false;
+      let passages = [];
+      select.addEventListener('change', () => { quote.textContent = passages[Number(select.value)].text; });
+      button.addEventListener('click', async () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        button.setAttribute('aria-disabled', 'true');
+        status.textContent = 'Loading saved passages...';
+        try {
+          const chunks = await savedCorpus();
+          passages = chunks.filter(chunk => chunk && paperId(chunk.pmid) === reader.dataset.pmid &&
+            typeof chunk.text === 'string' && chunk.text.trim());
+          if (!passages.length) {
+            status.textContent = 'No saved passages found for this paper.';
+            return;
+          }
+          select.replaceChildren(...passages.map((chunk, index) => {
+            const option = document.createElement('option');
+            option.value = String(index);
+            const section = typeof chunk.section === 'string' && chunk.section.trim()
+              ? chunk.section.trim() : 'Section not recorded';
+            option.textContent = `${index + 1}. ${section}`;
+            return option;
+          }));
+          quote.textContent = passages[0].text;
+          reader.querySelector('summary').textContent = 'Saved passages';
+          reader.querySelector('.passage-controls').hidden = false;
+          status.textContent = `${passages.length} saved passage${passages.length === 1 ? '' : 's'}`;
+          // Do not move focus if the reader was closed or filtered away while loading.
+          if (reader.open && reader.getClientRects().length && document.activeElement === button) select.focus();
+          button.hidden = true;
+        } catch {
+          status.textContent = 'Could not load saved passages. Try again.';
+          button.textContent = 'Retry saved passages';
+        } finally { button.removeAttribute('aria-disabled'); }
+      });
+    }
+
     const views = new Set(panels.map(panel => panel.id));
     const aliases = {pillars: 'papers', ideas: 'experiments'};
     const coverages = new Set(['indexed', 'all', 'full_text', 'abstract', 'unknown', 'discovered']);
