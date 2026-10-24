@@ -1,3 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&display=swap');
+
+/* Keep the site shell familiar; editorial typography starts inside the study. */
+.research-workspace #study-title,
+.experiment-page .experiment-report h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+}
+.research-workspace #study-title { font-size: 28px !important; line-height: 1.3; }
+.research-workspace .workspace-toolbar {
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--research-rule);
+  border-bottom-color: var(--research-rule);
+}
+.research-workspace .research-disclaimer { border-top: 0; margin-top: 8px !important; padding: 8px 0 18px; }
+.research-workspace .workspace-toolbar :is(input, select) { border-color: #c6cbd1; }
+.research-workspace #experiment-list a { border-radius: 4px; margin-bottom: 4px; }
+.research-workspace #experiment-list a[aria-current='true'] { background: #f1f4f8; }
+.research-workspace #experiment-list a[aria-current='true'] .experiment-title {
+  color: var(--research-link);
+  text-decoration: none;
+}
+.research-workspace .experiment-label { font-variant-numeric: tabular-nums; }
+.research-workspace .study-actions { gap: 12px 24px; }
+.research-workspace .study-actions a.primary-action {
+  padding: 8px 14px;
+  border: 1px solid var(--research-link);
+  border-radius: 4px;
+  background: var(--research-link);
+  color: white;
+}
+.research-workspace .study-section h3 { font-size: 17px !important; }
+.research-workspace .study-section :is(p, li) { color: var(--research-ink); line-height: 1.75; }
+@media (prefers-reduced-motion: no-preference) {
+  .research-workspace #experiment-list a,
+  .research-workspace .study-actions a,
+  .experiment-page .experiment-navigation a {
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  }
+}
+@media (max-width: 680px) {
+  .research-workspace #study-title { font-size: 24px !important; }
+}
+
 /* Shared reading surface for the experiment catalog and published reports. */
 body.experiment-page, body.research-workspace {
   background: var(--research-surface);
