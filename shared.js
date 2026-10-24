@@ -240,6 +240,10 @@ function _hdBuildPersonaSwitcher() {
   var menu = document.createElement('div');
   menu.className = 'hd-persona-menu';
   menu.setAttribute('role', 'listbox');
+  menu.setAttribute('aria-label', 'Reading level');
+  _hdBuildPersonaSwitcher.sequence = (_hdBuildPersonaSwitcher.sequence || 0) + 1;
+  menu.id = 'hd-persona-options-' + _hdBuildPersonaSwitcher.sequence;
+  trigger.setAttribute('aria-controls', menu.id);
   for (var i = 0; i < order.length; i++) {
     var p = order[i];
     var opt = document.createElement('button');
@@ -248,6 +252,7 @@ function _hdBuildPersonaSwitcher() {
     opt.setAttribute('role', 'option');
     opt.setAttribute('data-persona', p);
     opt.setAttribute('aria-selected', 'false');
+    opt.tabIndex = -1;
     opt.innerHTML =
       '<span class="hd-persona-opt-icon" translate="no">' + ICONS[p] + '</span>' +
       '<span>' + window.HDPersona.LABELS[p] + '</span>' +
@@ -257,11 +262,19 @@ function _hdBuildPersonaSwitcher() {
   wrap.appendChild(menu);
 
   function isOpen() { return wrap.classList.contains('is-open'); }
+  function focusOption(index) {
+    var opts = menu.querySelectorAll('.hd-persona-option');
+    index = Math.max(0, Math.min(opts.length - 1, index));
+    for (var k = 0; k < opts.length; k++) opts[k].tabIndex = k === index ? 0 : -1;
+    if (opts[index]) opts[index].focus();
+  }
   function openMenu() {
     wrap.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
     document.addEventListener('click', onDocClick);
     wrap.addEventListener('keydown', onDocKey);
+    var opts = Array.from(menu.querySelectorAll('.hd-persona-option'));
+    focusOption(opts.findIndex(function(opt) { return opt.getAttribute('aria-selected') === 'true'; }));
   }
   function closeMenu() {
     wrap.classList.remove('is-open');
@@ -270,13 +283,35 @@ function _hdBuildPersonaSwitcher() {
     wrap.removeEventListener('keydown', onDocKey);
   }
   function onDocClick(e) { if (!wrap.contains(e.target)) closeMenu(); }
+  wrap.addEventListener('hd:close-persona', closeMenu);
   function onDocKey(e) {
     if (e.key === 'Escape') {
+      e.preventDefault();
       e.stopPropagation();
       closeMenu();
       trigger.focus();
+    } else if (e.key === 'Tab') {
+      closeMenu();
+      trigger.focus();
+    } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      var opts = Array.from(menu.querySelectorAll('.hd-persona-option'));
+      var current = opts.indexOf(document.activeElement);
+      focusOption(e.key === 'Home' ? 0 : e.key === 'End' ? opts.length - 1 :
+        current + (e.key === 'ArrowDown' ? 1 : -1));
     }
   }
+
+  trigger.addEventListener('keydown', function(e) {
+    if (!isOpen() && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      e.stopPropagation();
+      openMenu();
+    }
+  });
+  wrap.addEventListener('focusout', function(e) {
+    if (isOpen() && !wrap.contains(e.relatedTarget)) closeMenu();
+  });
 
   trigger.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -418,6 +453,12 @@ function _hdBuildPersonaSwitcher() {
     });
 
     function setOpen(open) {
+      if (!open) {
+        menu.querySelectorAll('.hd-persona-dd').forEach(function(child) {
+          child.dispatchEvent(new Event('hd:close-persona'));
+        });
+        if (menu.contains(document.activeElement)) toggle.focus();
+      }
       menu.classList.toggle('active', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -441,11 +482,21 @@ function _hdBuildPersonaSwitcher() {
     });
     var mobile = window.matchMedia('(max-width:1279px)');
     function placeControls() {
+      var focusedControl = controls.find(function(control) {
+        return control.element.contains(document.activeElement);
+      });
       setOpen(false);
       controls.forEach(function(control) {
+        control.element.querySelectorAll('.hd-persona-dd').forEach(function(child) {
+          child.dispatchEvent(new Event('hd:close-persona'));
+        });
         if (mobile.matches) menu.appendChild(control.element);
         else control.home.parentNode.insertBefore(control.element, control.home.nextSibling);
       });
+      if (focusedControl) {
+        var focusTarget = mobile.matches ? toggle : focusedControl.element.querySelector('button, select, input');
+        if (focusTarget) focusTarget.focus();
+      }
     }
     mobile.addEventListener('change', placeControls);
     placeControls();

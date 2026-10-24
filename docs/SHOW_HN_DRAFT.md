@@ -53,7 +53,7 @@ using this draft; local test receipts are not deployment receipts.
 - Resolve or explicitly disposition the GitHub Actions billing blocker and the
   remaining #333 acceptance gates. A configured daily schedule is not evidence
   of a successful refresh.
-- Complete the shared reading-level keyboard interaction tracked in #372.
+- Verify the locally repaired shared reading-level keyboard interaction (#372) on the accepted deployment.
 - Confirm the public submission URL against that accepted production revision.
   No submission URL is approved by this draft. Update the comment's pending-state
   paragraph only when supported by the resulting receipts, then review the final
