@@ -328,6 +328,41 @@ class SiteChecksTest(unittest.TestCase):
             (self.root / "docs/METHODOLOGY_LIMITATIONS.md").read_bytes(),
         )
 
+    def test_build_from_vercel_upload_filtered_context(self):
+        self.write("experiment-9.html", '<a href="docs/METHODOLOGY_LIMITATIONS.md">Methodology</a>')
+        excluded = ("docs/private.md", "docs/evidence/screenshot.png",
+                    "docs/nested/METHODOLOGY_LIMITATIONS.md", "public/old.html")
+        for name in excluded:
+            self.write(name, "Must not be uploaded")
+        self.write(".gitignore", (ROOT / ".vercelignore").read_text())
+        files = [path.relative_to(self.root).as_posix()
+                 for path in self.root.rglob("*") if path.is_file()]
+        env = {**os.environ, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True, env=env,
+                       capture_output=True)
+        result = subprocess.run(
+            ["git", "-c", f"core.excludesFile={os.devnull}", "check-ignore",
+             "--no-index", "--stdin", "-z"], cwd=self.root, env=env,
+            input="\0".join(files) + "\0", text=True, capture_output=True,
+        )
+        self.assertIn(result.returncode, (0, 1), result.stderr)
+        ignored = set(result.stdout.rstrip("\0").split("\0")) if result.stdout else set()
+        self.assertTrue(set(excluded) <= ignored, "Unrelated docs and prior output stay excluded")
+        expected = (self.root / "docs/METHODOLOGY_LIMITATIONS.md").read_bytes()
+        with tempfile.TemporaryDirectory() as upload:
+            uploaded = Path(upload)
+            for name in files:
+                if name not in ignored:
+                    destination = uploaded / name
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(self.root / name, destination)
+            with mock.patch.object(self, "root", uploaded):
+                self.build_public()
+            self.assertEqual((uploaded / "public/docs/METHODOLOGY_LIMITATIONS.md").read_bytes(), expected)
+            self.assertEqual(checks.check_local(uploaded / "public", skip_api=True, source_root=uploaded), [])
+            for name in excluded:
+                self.assertFalse((uploaded / name).exists(), name)
+
     def test_public_validation_detects_omitted_unlinked_html(self):
         self.build_public()
         (self.root / "public/experiment-11.html").unlink()

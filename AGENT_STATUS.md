@@ -13,6 +13,9 @@ Last updated: 2026-10-24
 - GitHub Actions billing blocker remains. No production merge/deployment or HN submission performed.
 
 ## Next
+- Issue #367 packaging fix verified locally: Vercel upload excluded the newly required methodology document. Narrow allowlist plus filtered-upload build regression; 40 site checks pass and installed Vercel ignore semantics checked. Confirm next exact-head preview before saying preview-ready.
+- Issue #365 in progress: replace blanket English medical substrings with explicit personal-decision checks. Baseline HTTP reproduction wrongly redirects diagnosis-context research/life-expectancy research/trial-dose questions and misses a family medication-stop request. Evidence: `docs/evidence/intent-365/`. Do not claim complete until independent adversarial review and combined tests finish.
+- Next pipeline task #366 (queued): daily discover-only refresh does not invoke `knowledge_base.build_kb` or publish `knowledge_base.json`. New abstract retrieval is not new Methods/Results indexing. Start with isolated scout -> builder -> retrieval acceptance, then bounded refresh integration and opt-in live one-paper proof; no model calls required.
 - Issue #364 implemented on PR #363: explicit analysis/concept/project_note categories, analysis-first catalog, category-aware homepage and chat sources, preserved record deep links. 343 Python tests and packaged catalog/home/chat/25-page layout checks pass. Independent review findings fixed (conflicting-search deep links and publishing guidance). Evidence: `docs/evidence/catalog-364/`.
 - Draft PR #363 is open with local verification evidence; main untouched. Preview: http://127.0.0.1:8817/ . Clarify whether user's "Approved" means license, deployment or both before either action.
 - Then address remaining #333 gates: intent boundaries, ingestion-to-passage coverage, actual model/GPU reproduction, licensing and deployed exact-revision workflows.
