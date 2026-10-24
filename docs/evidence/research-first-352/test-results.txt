@@ -1,0 +1,23 @@
+Local verification, 2026-10-24
+
+python3 -m unittest discover -s tests
+Ran 210 tests in 69.003s
+OK
+
+Packaged navigation browser suite:
+10 full-page navigation regressions, 0 failures
+
+Source and packaged homepage browser suites:
+PASS filtering, coverage, pagination, history/deep links, keyboard,
+no-JS submission, geometry at 320/390/768/1440px.
+
+python3 scripts/check_site_links.py --local public --source-root . --skip-api
+Site link check passed.
+
+Styled preview measurements (no horizontal overflow):
+320px: first visible paper 640.0625px
+390px: first visible paper 616.96875px
+1440px: first visible paper 581.09375px
+
+Desktop header geometry check passed at 1280/1440px.
+Remote CI not verified: existing account billing blocker.

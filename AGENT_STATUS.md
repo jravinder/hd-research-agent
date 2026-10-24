@@ -3,6 +3,7 @@
 Last updated: 2026-10-24
 
 ## Current Work
+- PR #353: https://github.com/jravinder/hd-research-agent/pull/353. Implementation commit `6474400` pushed. Final full Python run: 210 passed. Source/packaged homepage and packaged navigation checks passed. Await review; no merge/deployment performed.
 - Active: issue #352, branch `codex/research-first-home-352`, managed worktree `research-first-home`. Research-first homepage includes the earlier #326 spacing work and current main.
 - Five separate views, searchable indexed papers, real passage previews, compact mobile spacing, consistent footer gaps. Header matches the shared navigation controller.
 - Local preview: http://127.0.0.1:8815/. Not deployed. Latest checks: 10 renderer tests, 10 packaged navigation checks, packaged links, diff check pass. Earlier full Python run: 210 pass. Source and packaged homepage browser acceptance pass at 320/390/768/1440px, including all five views.
