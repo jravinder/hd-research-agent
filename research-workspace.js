@@ -32,6 +32,17 @@
   function init() {
     const $ = id => document.getElementById(id);
     if (!$('research-filters')) return;
+    const mobile = matchMedia('(max-width: 680px)');
+    const browserDisclosure = $('experiment-browser');
+    function updateBrowserLabel() {
+      browserDisclosure.querySelector('summary > span').textContent = mobile.matches ? 'Choose experiment' : 'Experiments';
+      $('research-search').placeholder = mobile.matches ? 'Search' : 'Question, target, model or experiment';
+    }
+    updateBrowserLabel();
+    mobile.addEventListener('change', () => {
+      browserDisclosure.open = !mobile.matches;
+      updateBrowserLabel();
+    });
     let records = [];
     let selected = new URLSearchParams(location.search).get('experiment');
     function restoreLocation() {
@@ -151,6 +162,7 @@
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault(); selected = record.id;
           render('push');
+          if (mobile.matches) browserDisclosure.open = false;
           $('study-detail').focus({preventScroll: true});
           if (matchMedia('(max-width: 680px)').matches) {
             $('study-detail').scrollIntoView({block: 'start'});
@@ -171,11 +183,13 @@
         if (data.schema_version !== 1 || !Array.isArray(data.publications) || !data.stats) throw new Error('Invalid records');
         if (!data.publications.every(hasCategory)) throw new Error('Invalid record category');
         records = data.publications;
+        const invalidSelection = selected && !records.some(record => record.id === selected);
         restoreLocation();
         const stats = data.stats;
         $('workspace-summary').textContent = `${stats.publications} published records`;
         $('corpus-summary').textContent = `${stats.papers} papers in the knowledge base: ${stats.full_text_papers} with full text, ${stats.abstract_only_papers} abstract-only. ${stats.passages.toLocaleString()} distinct passages. ${stats.corpus_papers} papers in the broader corpus.`;
         render(); $('workspace-content').hidden = false;
+        browserDisclosure.open = !mobile.matches || Boolean(invalidSelection) || !selected;
       } catch (error) {
         $('load-error').hidden = false;
       } finally { $('loading-state').hidden = true; }

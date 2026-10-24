@@ -64,6 +64,8 @@ async function browserTests() {
     for (const width of [390, 680, 681, 1440]) {
       await page.setViewportSize({width, height: 900});
       await page.goto(origin + '/research.html');
+      await page.locator('#study-title').waitFor();
+      if (width <= 680) await summary.click();
       const recordLink = page.locator('#experiment-list a[data-id="EXP-001"]');
       await recordLink.waitFor({state: 'visible'});
       await recordLink.focus();
@@ -149,12 +151,12 @@ async function browserTests() {
     assert.equal(await page.locator('#study-title').innerText(), 'Footwear concept');
     await page.goto(origin + '/research.html');
     await page.locator('#study-title').waitFor();
-    assert.equal(await browserList.evaluate(el => el.open), true, 'first mobile visit exposes experiments');
+    assert.equal(await browserList.evaluate(el => el.open), false, 'first mobile visit prioritizes the study');
     assert.ok((await summary.boundingBox()).height >= 44, 'disclosure has a touch-sized target');
+    await summary.click();
     await page.locator('#experiment-list a[data-id="EXP-001"]').click();
-    assert.equal(await browserList.evaluate(el => el.open), true, 'selection preserves the visible list');
+    assert.equal(await browserList.evaluate(el => el.open), false, 'mobile selection closes picker');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'study-detail');
-    await collapseList();
     await page.locator('#research-search').fill('synthesis');
     assert.equal(await browserList.evaluate(el => el.open), true, 'search reopens a manually collapsed list');
     assert.ok(await page.locator('#experiment-list a[data-id="EXP-003"]').isVisible());
@@ -190,15 +192,17 @@ async function browserTests() {
       assert.equal(await browserList.evaluate(el => el.open), true, `invalid deep link exposes list at ${width}px`);
       assert.equal(await page.locator('.workspace-layout').evaluate(el => getComputedStyle(el).display), width <= 680 ? 'block' : 'grid');
       await page.locator('#experiment-list a[data-id="EXP-001"]').click();
-      assert.equal(await browserList.evaluate(el => el.open), true, `selection keeps list open at ${width}px`);
+      assert.equal(await browserList.evaluate(el => el.open), width > 680, `selection closes only mobile picker at ${width}px`);
       if (width <= 680) assert.equal(await page.evaluate(() => document.activeElement.id), 'study-detail');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);
     }
     await page.setViewportSize({width: 390, height: 900});
     await page.goto(origin + '/research.html?experiment=EXP-003');
     await page.locator('#study-title').waitFor();
-    assert.equal(await browserList.evaluate(el => el.open), true, 'valid mobile deep link preserves visible list');
+    assert.equal(await browserList.evaluate(el => el.open), false, 'valid mobile deep link prioritizes study');
     await page.setViewportSize({width: 1440, height: 900});
+    await page.waitForFunction(() => document.getElementById('experiment-browser').open);
+    assert.equal(await browserList.evaluate(el => el.open), true, 'desktop resize restores the experiment sidebar');
     assert.equal(await page.locator('#study-title').innerText(), 'Model comparison');
     assert.ok((await page.locator('#study-detail').innerText()).includes('Incomplete synthesis'));
     assert.equal(await page.locator('#study-detail a[data-source="results"]').count(), 0);
@@ -247,7 +251,7 @@ async function browserTests() {
     await page.locator('#retry-load').click();
     await page.locator('#study-title').waitFor();
     assert.ok(!(await page.locator('#load-error').isVisible()));
-    console.log('PASS Chromium: categories/defaults/deep links/history, required-category retry, visible mobile list, collapsed-list filters/reset, focus, 680px boundary, empty/retry, escaped content, 320/390/680/681/720/760/761/1440px');
+    console.log('PASS Chromium: categories/defaults/deep links/history, required-category retry, mobile picker, collapsed-list filters/reset, focus, 680px boundary, empty/retry, escaped content, 320/390/680/681/720/760/761/1440px');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

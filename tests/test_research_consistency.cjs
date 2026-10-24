@@ -22,7 +22,13 @@ const root = path.resolve(process.env.HOME_STATIC_ROOT || path.join(__dirname, '
         });
         await page.goto('https://hd.test/' + file);
         await page.waitForFunction(() => typeof HDPersona?.get === 'function' && getComputedStyle(document.querySelector('[data-universal-nav] > div')).display === 'flex');
-        if (file === 'research.html') await page.locator('#study-title').waitFor();
+        if (file === 'research.html') {
+          await page.locator('#study-title').waitFor();
+          if (width <= 680) {
+            assert.equal(await page.locator('#experiment-browser').evaluate(el => el.open), false, 'mobile picker starts collapsed');
+            assert.ok((await page.locator('#study-title').boundingBox()).y < 600, 'mobile study starts before 600px');
+          }
+        }
         await page.evaluate(() => document.fonts.ready);
         const snap = await page.evaluate(() => {
           const main = document.querySelector('.home-main, .workspace-main');

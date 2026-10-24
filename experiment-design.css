@@ -59,9 +59,23 @@
   }
 }
 @media (max-width: 680px) {
+  .research-workspace .workspace-main { display: flex; flex-direction: column; }
+  .research-workspace .workspace-heading { order: 0; }
+  .research-workspace .workspace-toolbar { order: 1; }
+  .research-workspace :is(#loading-state, #load-error) { order: 2; }
+  .research-workspace .workspace-layout { order: 3; }
+  .research-workspace .research-disclaimer { order: 4; border-top: 1px solid var(--research-rule); padding-top: 16px; }
+  .research-workspace .corpus-record { order: 5; }
+  .research-workspace noscript { order: 6; }
   .research-workspace #study-title { font-size: 24px !important; }
   .research-workspace .workspace-heading > div { display: block; }
   .research-workspace .workspace-heading h1 { margin-bottom: 6px; }
+  .research-workspace .workspace-heading > a { margin: 0 0 8px; min-height: 44px; }
+  .research-workspace .workspace-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 12px; padding-bottom: 12px; gap: 10px; }
+  .research-workspace .workspace-toolbar .category-field { grid-column: auto; }
+  .research-workspace .workspace-toolbar .search-field { grid-column: auto; }
+  .research-workspace .workspace-toolbar .search-field input { padding-left: 10px; }
+  .research-workspace .search-field .material-symbols-outlined { display: none; }
   .research-workspace .workspace-layout { padding-top: 16px; }
   .research-workspace #experiment-list { max-height: 300px; }
   .research-workspace #study-detail { padding-top: 24px; }

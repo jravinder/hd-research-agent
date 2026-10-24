@@ -10,6 +10,7 @@ Last updated: 2026-10-24
 - Preview: http://127.0.0.1:8817/ . Production/main untouched; no HN submission.
 
 ## Verified Locally
+- #376 mobile fix: collapsed picker on valid phone loads/selection, filter changes reopen results, desktop resize restores sidebar. Compact two-row filters and disclaimer below study on phones. New failing-then-passing first-screen test (<600px title), catalog suite across eight widths, mobile screenshots in `docs/evidence/mobile-376/`. Homepage unchanged.
 - #375 refinement: closer Stitch proportions with a compact neutral filter band, 250px outlined browser, Source Serif headings and IBM Plex Sans content. Homepage and shared header untouched. Catalog behavior at eight widths and shared-frame checks passed. Updated screenshots: `docs/evidence/stitch-375-refined/`.
 - #375: Stitch-inspired editorial study titles, clearer selected record/actions, neutral toolbar and reduced-motion-aware hover transitions, scoped to experiment-design.css. Homepage/Papers/shared chrome unchanged. Shared-frame checks at 320/390/1440 and catalog browser tests passed; screenshots in `docs/evidence/stitch-375/`.
 - #374: removed cream shared surfaces in favor of white/neutral gray; body/header color assertions and shared frame/chat-reader checks pass at 320/390/1440. Screenshots: `docs/evidence/neutral-374/`. Local preview rebuilt; not production.
