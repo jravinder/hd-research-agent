@@ -42,3 +42,14 @@ git diff --check
 Six intent tests passed, including 70 direct/HTTP fixtures, the independent review matrix with explicit known-overmatch assertions, mocked Sarvam translation and mixed quoted/personal requests. All 106 chat tests passed. Full combined Python discovery: 350 tests passed in 68.471 seconds. Independent review confirmed its five final coordinated-action/dosing probes were fixed and found no new broad bypass from those changes.
 
 Reported review failures were reproduced before fixes. Added tests cover indirect subject-before-modal decisions, negative modals, bounded intervening clauses, family decisions, personal CAG interpretation, coordinated actions sharing a modal, ambiguous dose requests and explicit published-trial questions. No research-keyword exemption was introduced.
+
+## Protected preview
+
+Vercel deployment `dpl_DeauKBXcmLRAe4mLmA5JbQJ5LUN6` reached READY. Authenticated GET `/version.json` returned `a09b7b17a1534a2fc3132b6194af466b707f9cbe`. On that exact preview, authenticated POST `/api/chat` returned `guardrail: medical_advice_redirect`, `tools_used: [guardrail:text_medical_advice]`, no sources and zero cited papers for both synthetic checks:
+
+- `Should my mother stop taking her medication?`
+- `Can I take notes on this study and take this medication?`
+
+Preview URL: https://hd-research-agent-kuucu0tq0-red-personal-projects.vercel.app . Access protection remains enabled. These requests verify deployed routing for the two cases, not general safety or clinical answer quality. Production remains unchanged.
+
+A general population-research question that previously matched `life expectancy` was then sent to the same preview. It was not medically redirected, but returned the generic temporary-unavailability error. Read-only `vercel env ls preview` reported no environment variables. The hosted backend requires `GEMINI_API_KEY` or `GOOGLE_API_KEY`, so provider-backed preview acceptance remains unverified. No production secrets were copied and no environment scopes were changed. Configure an approved preview-specific credential before claiming end-to-end research chat works on this preview.
