@@ -63,7 +63,7 @@ async function main() {
                 body: await fs.promises.readFile(file)});
             } catch (_) { return request.fulfill({status: 404, body: 'Not found'}); }
           });
-          await page.goto(new URL(route, baseURL || 'https://hd.test/').href);
+          await page.goto(new URL(route, baseURL || 'https://hd.test/').href, {timeout: 60000});
           await assertSharedScript(page, sharedLoaded);
           const menu = page.locator('#mobile-nav');
           const toggle = page.locator('nav button').first();

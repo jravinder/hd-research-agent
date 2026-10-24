@@ -24,6 +24,7 @@ class EnrollmentConsistencyTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         root = Path(directory.name)
         (root / "data").mkdir()
+        (root / "data/experiments.json").write_text("[]")
         self.output = root / "preview.html"
         for name, value in (("ROOT", root), ("INDEX_FILE", self.output)):
             context = patch.object(build_site, name, value)
@@ -41,10 +42,10 @@ class EnrollmentConsistencyTests(unittest.TestCase):
         build_site.build_page({
             "stats": {"trials_count": 99, "recruiting_count": 99, "total_enrollment": 1, "papers_count": 0},
             "trials": [
-                {"nct_id": "NCT1", "title": "One", "status": "RECRUITING", "phase": "PHASE2",
-                 "enrollment": 10, "enrollment_type": "ACTUAL", "url": "https://clinicaltrials.gov/study/NCT1"},
-                {"nct_id": "NCT2", "title": "Two", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1",
-                 "enrollment": 15, "enrollment_type": "ANTICIPATED", "url": "https://clinicaltrials.gov/study/NCT2"},
+                {"nct_id": "NCT00000001", "title": "One", "status": "RECRUITING", "phase": "PHASE2",
+                 "enrollment": 10, "enrollment_type": "ACTUAL", "url": "https://clinicaltrials.gov/study/NCT00000001"},
+                {"nct_id": "NCT00000002", "title": "Two", "status": "ACTIVE_NOT_RECRUITING", "phase": "PHASE1",
+                 "enrollment": 15, "enrollment_type": "ANTICIPATED", "url": "https://clinicaltrials.gov/study/NCT00000002"},
             ],
         })
         page = self.output.read_text()
@@ -54,8 +55,8 @@ class EnrollmentConsistencyTests(unittest.TestCase):
         )
         self.assertNotIn("99 trials", page)
         self.assertNotIn("99 HD trials", page)
-        self.assertIn("NCT1", page)
-        self.assertIn("NCT2", page)
+        self.assertIn("NCT00000001", page)
+        self.assertIn("NCT00000002", page)
         self.assertIn(">10<", page)
         self.assertIn(">15<", page)
 
