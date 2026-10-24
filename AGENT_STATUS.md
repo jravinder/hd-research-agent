@@ -2,6 +2,7 @@
 
 ## EXP-009 Claims Correction (#348)
 - Branch: `codex/experiment-claims-348`; worktree: `/Users/red/.codex/worktrees/experiment-claims/hd-research-agent`.
+- PR #349: https://github.com/jravinder/hd-research-agent/pull/349. Implementation: `d97d2c6`. Telegram readiness/blocker receipt delivered.
 - Public report and registry now distinguish model output, uncalibrated scores, overlapping runs and unperformed lab tests. Original research artifacts/hashes preserved.
 - Ten claim tests and 39 site/package checks pass; workspace fresh; desktop/mobile browser checks and three packaged evidence links pass.
 - Evidence: `docs/evidence/experiment-claims-348/`. Preview: `http://127.0.0.1:8813/experiment-9.html`.
