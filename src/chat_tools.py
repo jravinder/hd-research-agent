@@ -478,40 +478,94 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 
 # -------- Tool: get_latest_papers ----------------------------------------- #
 
+def _publication_interval(value: Any):
+    """Return UTC bounds and precision, without treating a month as an exact day."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    value = " ".join(value.split())
+    try:
+        precision = None
+        if re.fullmatch(r"\d{4}", value):
+            start = datetime(int(value), 1, 1, tzinfo=timezone.utc)
+            end = start.replace(year=start.year + 1)
+            precision = "year"
+        elif re.fullmatch(r"\d{4}-\d{2}|\d{4} \d{1,2}", value):
+            start = datetime.strptime(value.replace(" ", "-"), "%Y-%m").replace(tzinfo=timezone.utc)
+            precision = "month"
+        elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            start = datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            precision = "day"
+        elif re.fullmatch(r"\d{4} [A-Za-z]+(?: \d{1,2})?", value):
+            parts = value.split()
+            months = ("january", "february", "march", "april", "may", "june",
+                      "july", "august", "september", "october", "november", "december")
+            month = next((i for i, name in enumerate(months, 1)
+                          if parts[1].lower() in (name, name[:3])), None)
+            if month is None:
+                return None
+            start = datetime(int(parts[0]), month, int(parts[2]) if len(parts) == 3 else 1,
+                             tzinfo=timezone.utc)
+            precision = "day" if len(parts) == 3 else "month"
+        else:
+            # Only accept explicit ISO timestamps here, not compact dates that
+            # fromisoformat would silently give day-level precision.
+            if not re.match(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}", value):
+                return None
+            start = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            start = start.replace(tzinfo=timezone.utc) if start.tzinfo is None else start.astimezone(timezone.utc)
+            return start, start, "timestamp"
+        if precision == "month":
+            end = start.replace(year=start.year + 1, month=1) if start.month == 12 else start.replace(month=start.month + 1)
+        elif precision == "day":
+            end = start + timedelta(days=1)
+        return start, end - timedelta(microseconds=1), precision
+    except (ValueError, OverflowError):
+        return None
+
+
 def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
-    """Return the most recent papers in data/corpus.json. `days` is a soft hint;
-    if publication dates are missing, the call falls back to the most recent N
-    by corpus order."""
+    """Find publication-date intervals overlapping a UTC look-back window."""
+    days = max(1, min(36500, int(days)))
+    limit = max(1, min(20, int(limit)))
     corpus = _load("corpus.json")
     papers = corpus.get("papers") or {}
-    items = list(papers.items())
-    cutoff = datetime.now(timezone.utc) - timedelta(days=max(1, int(days)))
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=days)
     dated = []
-    undated = []
-    for pmid, p in items:
+    unknown = future = 0
+    for pmid, p in papers.items():
         d = p.get("pub_date") or p.get("date") or ""
-        ts = None
-        if d:
-            try:
-                ts = datetime.fromisoformat(d.replace("Z", "+00:00"))
-            except Exception:
-                ts = None
-        if ts and ts >= cutoff:
-            dated.append((ts, pmid, p))
-        elif not ts:
-            undated.append((pmid, p))
+        interval = _publication_interval(d)
+        if interval is None:
+            unknown += 1
+            continue
+        start, end, precision = interval
+        if start > now:
+            future += 1
+            continue
+        if end < cutoff:
+            continue
+        recency = "within_window" if start >= cutoff and end <= now else "overlaps_window"
+        dated.append((start, pmid, p, d, precision, recency))
     dated.sort(key=lambda x: x[0], reverse=True)
     selected = dated[:limit]
-    if len(selected) < limit:
-        # backfill from undated (corpus is roughly chronological)
-        for pmid, p in undated[: (limit - len(selected))]:
-            selected.append((None, pmid, p))
     out = [{
+        "publication_date": d,
+        "date_precision": precision,
+        "recency": recency,
         "pmid": pmid,
         "title": p.get("title", "")[:200],
         "abstract_snippet": (p.get("abstract", "") or "")[:300],
-    } for _, pmid, p in selected]
-    return {"days": days, "count": len(out), "papers": out}
+    } for _, pmid, p, d, precision, recency in selected]
+    return {"days": days, "count": len(out),
+            "as_of": now.isoformat(), "window_start": cutoff.isoformat(),
+            "date_basis": "publication date in saved corpus",
+            "unknown_date_count": unknown, "future_date_count": future,
+            "note": "Sorted by earliest possible publication date. overlaps_window means the exact date "
+                    "is uncertain, not confirmed recent. Unknown and future dates are excluded. "
+                    "Timezone-free timestamps are interpreted as UTC. "
+                    "These dates do not establish ingestion time or full-text coverage.",
+            "papers": out}
 
 
 # -------- Tool registry --------------------------------------------------- #
@@ -609,8 +663,9 @@ TOOLS: list[dict] = [
     {
         "name": "get_latest_papers",
         "description": (
-            "Return the most recently ingested HD research papers from the "
-            "corpus. Use for 'what's new' or recency-sensitive questions."
+            "Return saved HD papers whose publication dates overlap the requested "
+            "window. Partial dates carry explicit uncertainty; this does not measure "
+            "ingestion freshness. Use for publication-recency questions."
         ),
         "parameters": {
             "type": "object",
@@ -618,7 +673,7 @@ TOOLS: list[dict] = [
                 "days": {"type": "integer",
                          "description": "Look-back window in days (default 30)."},
                 "limit": {"type": "integer",
-                          "description": "Max papers (default 8)."},
+                          "description": "Max papers (default 8, capped at 20)."},
             },
             "required": [],
         },

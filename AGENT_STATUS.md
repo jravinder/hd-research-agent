@@ -49,6 +49,12 @@ Last updated: 2026-10-24
 >>>>>>> origin/codex/citation-grounding-350
 
 Last updated: 2026-10-08
+=======
+- PR #355: https://github.com/jravinder/hd-research-agent/pull/355; implementation `46ac39f` pushed. Awaiting review, not merged/deployed. Full Python run: 211 passed before final two review tests; final recency suite: 13 passed. Remote Actions billing blocker remains.
+- Issue #354, branch `codex/paper-recency-354`: publication-date intervals for latest-paper retrieval; preserved precision and uncertainty; unknown/future backfill excluded. No corpus changes.
+- Focused checks: 13 recency tests and 33 evidence retrieval tests pass. Initial red run reproduced 4 failures and 5 errors; review edge cases are covered. Evidence: `docs/evidence/paper-recency-354.md`.
+- No production deployment. Citation grounding PR #351 and research-first homepage PR #353 remain separate review branches.
+>>>>>>> origin/codex/paper-recency-354
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
