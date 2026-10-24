@@ -3,6 +3,10 @@
 Last updated: 2026-10-24
 
 ## Current Work
+- Active: issue #352, branch `codex/research-first-home-352`, managed worktree `research-first-home`. Research-first homepage includes the earlier #326 spacing work and current main.
+- Five separate views, searchable indexed papers, real passage previews, compact mobile spacing, consistent footer gaps. Header matches the shared navigation controller.
+- Local preview: http://127.0.0.1:8815/. Not deployed. Latest checks: 10 renderer tests, 10 packaged navigation checks, packaged links, diff check pass. Earlier full Python run: 210 pass. Source and packaged homepage browser acceptance pass at 320/390/768/1440px, including all five views.
+- Screenshots: `docs/evidence/research-first-352/`. CI account billing failure remains external to this work. Do not claim remote CI passed.
 - Issue #325 / PR #326: homepage quick-start card flow, duplicate mobile gutters and hero separation. Fix commit `722b0d1` pushed; awaiting merge.
 - Branch `codex/homepage-spacing-325`; worktree `/private/tmp/hd-spacing-325`.
 - Source spacing passed at 320/390/768/1024/1440px; navigation 10 passed; shoe 28 passed; chat rendering passed; source/packaged links and workspace checks passed.

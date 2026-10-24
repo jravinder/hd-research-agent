@@ -17,6 +17,7 @@ class SourceFreshnessTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         (self.root / "data").mkdir()
+        (self.root / "data/experiments.json").write_text("[]")
         self.output = self.root / "preview.html"
         for name, value in (("ROOT", self.root), ("INDEX_FILE", self.output)):
             context = patch.object(build_site, name, value)

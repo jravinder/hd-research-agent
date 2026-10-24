@@ -63,7 +63,7 @@ class ActivityTimezoneTests(unittest.TestCase):
                 os.environ['TZ'] = previous
             time.tzset()
 
-    def test_full_page_with_mixed_activity_sources(self):
+    def test_activity_panel_with_mixed_activity_sources(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'data').mkdir()
@@ -79,8 +79,7 @@ class ActivityTimezoneTests(unittest.TestCase):
                  patch.object(build_site, 'load_hypotheses', return_value=[]), \
                  patch.object(build_site, 'published_experiments', return_value=[]), \
                  patch.object(build_site.subprocess, 'run', return_value=SimpleNamespace(stdout='')):
-                build_site.build_page({'last_updated': '2026-10-13T03:30:00-07:00'})
-            page = output.read_text()
+                page = build_site.build_live_activity({'last_updated': '2026-10-13T03:30:00-07:00'})
             titles = ['Daily data refreshed', 'Full pipeline run', 'Hypothesis refiner reviewed', 'Preprint scout indexed']
             positions = [page.index(title) for title in titles]
             self.assertEqual(positions, sorted(positions))
