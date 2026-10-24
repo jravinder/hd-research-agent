@@ -2,7 +2,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const workspace = require('../research-workspace.js');
+const staticRoot = path.resolve(__dirname, '..', process.env.RESEARCH_STATIC_ROOT || '.');
+const workspace = require(path.join(staticRoot, 'research-workspace.js'));
 
 const records = [
   {id: 'EXP-001', number: 1, title: 'Abstract triage', question: 'What does IL-6 do?', method: 'Abstract review', summary: 'Unvalidated', limitations: ['No clinical validation'], run_state: 'completed', published_date: '2026-03-27', model: 'llama', report: 'data/experiment_001_report.md', results: 'data/experiment_001_results.json', page: 'experiment-1.html'},
@@ -24,7 +25,7 @@ console.log('PASS workspace search, filters, ordering and artifact safety');
 async function browserTests() {
   const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   const http = require('node:http');
-  const root = path.resolve(__dirname, '..');
+  const root = staticRoot;
   const server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
     const local = path.join(root, name === '/' ? 'research.html' : name);
@@ -40,8 +41,60 @@ async function browserTests() {
     await page.route('https://**/*', route => route.abort());
     let fail = false;
     await page.route('**/data/research_workspace.json', route => route.fulfill({status: fail ? 503 : 200, contentType: 'application/json', body: JSON.stringify({schema_version: 1, stats: {experiments: 3, publications: 3, papers: 2, full_text_papers: 1, abstract_only_papers: 1, passages: 4, corpus_papers: 5}, publications: records})}));
+    const browserList = page.locator('#experiment-browser');
+    const summary = browserList.locator('summary');
+    async function collapseList() {
+      assert.equal(await browserList.evaluate(el => el.open), true);
+      await summary.click();
+      assert.equal(await browserList.evaluate(el => el.open), false);
+    }
+    await page.setViewportSize({width: 390, height: 900});
+    await page.goto(origin + '/research.html');
+    await page.locator('#study-title').waitFor();
+    assert.equal(await browserList.evaluate(el => el.open), true, 'first mobile visit exposes experiments');
+    assert.ok((await summary.boundingBox()).height >= 44, 'disclosure has a touch-sized target');
+    await page.locator('#experiment-list a[data-id="EXP-001"]').click();
+    assert.equal(await browserList.evaluate(el => el.open), true, 'selection preserves the visible list');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'study-detail');
+    await collapseList();
+    await page.locator('#research-search').fill('synthesis');
+    assert.equal(await browserList.evaluate(el => el.open), true, 'search reopens a manually collapsed list');
+    assert.ok(await page.locator('#experiment-list a[data-id="EXP-003"]').isVisible());
+    await page.locator('#research-search').fill('');
+    await collapseList();
+    await page.locator('#research-state').selectOption('design');
+    assert.equal(await browserList.evaluate(el => el.open), true, 'run type reopens the list');
+    assert.ok(await page.locator('#experiment-list a[data-id="EXP-011"]').isVisible());
+    await page.locator('#research-state').selectOption('all');
+    await collapseList();
+    await page.locator('#research-sort').selectOption('oldest');
+    assert.equal(await browserList.evaluate(el => el.open), true, 'sort reopens the list');
+    assert.equal(await page.locator('#experiment-list a').first().getAttribute('data-id'), 'EXP-001');
+    await page.locator('#research-search').fill('missing');
+    await collapseList();
+    await page.locator('#clear-filters').click();
+    assert.equal(await browserList.evaluate(el => el.open), true, 'clear filters reopens the list');
+    assert.equal(await page.locator('#experiment-list a').count(), 3);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'research-search');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'research-state');
+    assert.equal(await page.locator('#research-state').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+    for (const width of [320, 390, 680, 681, 720, 760, 761, 1440]) {
+      await page.setViewportSize({width, height: 900});
+      await page.goto(origin + '/research.html?experiment=NOT-A-STUDY');
+      await page.locator('#study-title').waitFor();
+      assert.equal(await browserList.evaluate(el => el.open), true, `invalid deep link exposes list at ${width}px`);
+      assert.equal(await page.locator('.workspace-layout').evaluate(el => getComputedStyle(el).display), width <= 680 ? 'block' : 'grid');
+      await page.locator('#experiment-list a[data-id="EXP-001"]').click();
+      assert.equal(await browserList.evaluate(el => el.open), true, `selection keeps list open at ${width}px`);
+      if (width <= 680) assert.equal(await page.evaluate(() => document.activeElement.id), 'study-detail');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);
+    }
+    await page.setViewportSize({width: 390, height: 900});
     await page.goto(origin + '/research.html?experiment=EXP-003');
     await page.locator('#study-title').waitFor();
+    assert.equal(await browserList.evaluate(el => el.open), true, 'valid mobile deep link preserves visible list');
+    await page.setViewportSize({width: 1440, height: 900});
     assert.equal(await page.locator('#study-title').innerText(), 'Model comparison');
     assert.ok((await page.locator('#study-detail').innerText()).includes('Incomplete synthesis'));
     assert.equal(await page.locator('#study-detail a[data-source="results"]').count(), 0);
@@ -81,7 +134,7 @@ async function browserTests() {
     await page.locator('#retry-load').click();
     await page.locator('#study-title').waitFor();
     assert.ok(!(await page.locator('#load-error').isVisible()));
-    console.log('PASS Chromium: selection/history, filters, empty/retry, escaped content, 320/390/1440px');
+    console.log('PASS Chromium: visible mobile list, collapsed-list filters/reset, focus, 680px boundary, selection/history, empty/retry, escaped content, 320/390/680/681/720/760/761/1440px');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

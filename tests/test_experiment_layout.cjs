@@ -55,9 +55,10 @@ const evidence = process.env.EVIDENCE_DIR;
         assert.equal(state.reportOverflow, false, file + ' report overflow');
         if (file !== 'research.html') {
           assert.equal(state.navs, 1, file + ' navigation');
-          const href = await page.getByRole('link', {name:'Publication record', exact:true}).getAttribute('href');
+          const navigation = page.getByRole('navigation', {name:'Experiment navigation', exact:true});
+          const href = await navigation.getByRole('link', {name:'Publication record', exact:true}).getAttribute('href');
           assert.match(href, /^research\.html\?experiment=EXP-/);
-          await page.getByRole('link', {name:'All experiments', exact:true}).click();
+          await navigation.getByRole('link', {name:'All experiments', exact:true}).click();
           await page.locator('#study-title').waitFor();
           assert.ok(new URL(page.url()).pathname.endsWith('/research.html'));
           await page.goto(base + '/' + file);
