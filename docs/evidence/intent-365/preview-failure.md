@@ -18,4 +18,6 @@ The local package test had the full checkout; Vercel's upload removed `docs/`. R
 
 Fix: allow the parent directory, exclude its children by default, and allow only `docs/METHODOLOGY_LIMITATIONS.md`. The filtered-context regression reproduced the original FileNotFoundError before the fix, then packaged the required file and passed link validation while keeping private/nested docs and stale public output excluded. Installed Vercel `ignore@4.0.6` confirmed these patterns' inclusion/exclusion behavior.
 
-`python3 tests/test_site_checks.py`: 40 tests passed. `git diff --check`: passed. Exact-head preview verification is still required after push.
+`python3 tests/test_site_checks.py`: 40 tests passed. `git diff --check`: passed.
+
+After push, Vercel deployment `dpl_DnotEoF3bGkEUbxdnmhNcfsDcq9o` reached READY. Authenticated `vercel curl /version.json --deployment https://hd-research-agent-o340o5e4e-red-personal-projects.vercel.app` returned revision `a8f432f960ac31e58a0b5bf2c59a7576e76e9f34`. An authenticated HEAD for `/docs/METHODOLOGY_LIMITATIONS.md` returned HTTP 200, `text/markdown; charset=utf-8`, length 4958. Anonymous access remains protected; access controls were not disabled. This verifies the preview packaging fix, not production or the later intent commit.

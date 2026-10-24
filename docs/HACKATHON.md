@@ -18,7 +18,7 @@ The Health & Sciences track asks two things: *bridge humans and data*, and *demo
 
 Anyone — patient, caregiver, newly-diagnosed family member, curious clinician — can land on [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) and ask plain-language questions ("what is somatic CAG expansion?", "what trials are open?", "what's the state of HTT lowering?"). Every answer is grounded in real PubMed papers and cites the PMID inline. Available in **22 Indian languages** via Sarvam AI plus English.
 
-When the question crosses into personal medical territory — "should I take X?", "should I get tested?", an uploaded brain scan — Gemma 4 catches it (text patterns + a vision classifier on uploads) and redirects to **HDSA, HDBuzz, HDYO, and the user's neurologist or genetic counselor**. We're a research tool, not a clinic, and the guardrail is hard.
+Explicit personal medical decisions such as "should I take X?" or "should I get tested?" are screened by deterministic English intent rules before inference. Uploaded images have a separate model-based screening step. Research-only model instructions supplement these checks; none guarantees detection of every phrasing or language. Redirects point to **HDSA, HDBuzz, HDYO, and the user's neurologist or genetic counselor**. The tool is not suitable for personal care decisions.
 
 ### 2. Run the data and the papers yourself
 
@@ -109,7 +109,7 @@ The historical application architecture used `src/llm.py`, switched by `HD_LLM_B
 | **Democratizes knowledge** | Public source and a notebook demonstration intended for inspection and experimentation. GPU execution remains unverified. The product aims to provide source-linked research answers and redirect personal medical questions to appropriate support. |
 | **Open lane** | Only Huntington's Disease entry in the competition. Only research-acceleration platform in a field of end-user assistants. |
 | **Native Gemma 4 features used** | Multimodal vision (figure interpretation + image guardrail), native function calling (5 tools), edge inference on a Jetson AGX Orin, runs on hosted AI Studio for the live serverless chatbot. |
-| **Safety stance** | Hard medical-redirect guardrail on both text and image input. Not clinical, on purpose. No "patients dying" framing. Every output disclaims. |
+| **Safety stance** | English personal-decision routing, image screening and research-only model instructions. These are limited safeguards, not clinical validation or a comprehensive safety guarantee. |
 
 ## The moat: chat with the actual research
 

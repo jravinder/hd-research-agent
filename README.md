@@ -2,7 +2,7 @@
 
 > **Gemma 4 Good Hackathon submission · Health & Sciences track ($10,000).** Agentic Huntington's Disease research assistant powered by **Google Gemma 4** (native function calling + multimodal vision + persona-aware). The only HD entry in the field. [Live demo](https://hdresearch.xyz/chat.html) · [Technical write-up](docs/HACKATHON.md) · [Notebook](notebooks/gemma4_hd_research.ipynb) · [Submission index](SUBMISSION.md)
 
-An open research-and-education platform for Huntington's Disease. One URL serves four kinds of person — patient, caregiver, researcher, curious learner — against the same knowledge base. Every answer cites real papers. Personal medical questions get refused and redirected to HDSA / HDBuzz / HDYO / a neurologist.
+An open research-and-education platform for Huntington's Disease. One URL serves four kinds of person — patient, caregiver, researcher, curious learner — against the same knowledge base. Research answers use retrieved sources; when evidence is unavailable, the assistant falls back rather than presenting unsupported research prose. Personal-decision safeguards aim to redirect users to HDSA / HDBuzz / HDYO / a neurologist, but do not make the tool suitable for care decisions.
 
 **Live site:** [hdresearch.xyz](https://hdresearch.xyz) (Vercel-fronted)
 **Chatbot:** [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) — chat with the actual research, upload paper figures, ask Gemma 4 anything about HD.
@@ -12,7 +12,7 @@ An open research-and-education platform for Huntington's Disease. One URL serves
 
 ## Five ways the Hub helps people
 
-1. **Understand the disease and navigate it.** Plain-language chatbot grounded in real PubMed papers. Available in English plus 22 Indian languages via Sarvam AI. Hard medical-redirect guardrail on both text and image input.
+1. **Understand the disease and navigate it.** Plain-language chatbot grounded in real PubMed papers. Available in English plus 22 Indian languages via Sarvam AI. Personal-decision routing and image screening supplement the model's research-only instructions; they are not comprehensive safety guarantees.
 2. **Run the data and the papers yourself.** Reproducible Kaggle notebook + open repo. Anyone re-executes the full pipeline on a Kaggle GPU.
 3. **Generate new hypotheses.** Autoresearch loop on a Jetson AGX Orin proposes and scores drug-repurposing candidates. Eight-plus experiments shipped, each with an honest writeup — building a unified HD cascade model (gut-brain → metabolic/NAD+ → lipid rafts → proteostasis → epigenetic).
 4. **Ground every hypothesis in reality.** Each AI drug candidate is cross-referenced against live ClinicalTrials.gov data (`clinical_validation.json`), so readers can tell clinical momentum (e.g. metformin, nicotinamide riboside — both in real HD trials) from pure speculation.
@@ -42,7 +42,7 @@ Activity is surfaced on the homepage as a live "Autonomous research agents" stri
 - **Persona aware.** A global `Learner · Patient · Researcher` switcher in the nav (stored in `localStorage`) changes the chat greeting, the suggestion chips, and a style note appended to the Gemma 4 system prompt. The homepage topic explorer reads the same persona.
 - **22 Indian languages.** Sarvam AI translates the user's question to English, Gemma 4 answers, the answer is translated back.
 - **Progressive status.** While Gemma 4 is composing, the typing indicator shows the model name, an elapsed timer, and a rotating phase label (`Picking the right tool from the 5 available…` → `Searching the corpus and live data feeds…` → `Composing the answer with citations…`).
-- **Hard medical-redirect guardrail.** Personal questions about medications, symptoms, test results, or uploaded scans get politely refused and pointed at HDSA / HDBuzz / HDYO / your neurologist.
+- **Research-only boundaries.** Explicit personal medication, testing, prognosis and result-interpretation requests are redirected by English intent rules before inference. General research questions and diagnosis context are not automatically refused. Image screening and model instructions provide additional checks. These rules do not cover every phrasing or language; the tool is not suitable for personal care decisions.
 
 ## Quick start
 

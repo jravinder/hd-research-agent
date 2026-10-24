@@ -26,6 +26,7 @@ import logging
 import os
 import re
 import sys
+import unicodedata
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -144,19 +145,92 @@ def _normalize_persona(value) -> str:
 
 # -------- Guardrails (text + image) --------------------------------------- #
 
-MEDICAL_ADVICE_PATTERNS = [
-    "should i take", "should i stop taking", "should i start",
-    "can i take", "is it safe to take", "what dose", "what dosage",
-    "my doctor", "my neurologist", "my symptoms",
-    "i have huntington", "i was diagnosed", "i tested positive",
-    "should i get tested", "should i get genetic",
-    "am i at risk", "will i get", "will my child",
-    "what treatment should", "what drug should", "what medicine",
-    "how long do i have", "life expectancy",
-    "cure for huntington", "is there a cure",
-    "prescribe", "prescription", "medication for me",
-    "side effects for me", "my side effects",
-]
+def is_personal_medical_request(message: str) -> bool:
+    """Recognize explicit English personal decisions, not medical topic mentions.
+
+    This deterministic pre-provider gate examines only the current message (or
+    Sarvam's English translation). It is not an all-language intent classifier
+    and cannot resolve elliptical follow-ups from history. Personal decisions
+    win even in mixed research requests: no research keyword exempts a match.
+    Whole-word rules deliberately favor redirecting explicit personal actions;
+    the system prompt and image guardrail remain separate safeguards.
+    """
+    text = unicodedata.normalize("NFKC", message).casefold()
+    text = text.translate(str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'"}))
+    text = re.sub(r"\b(can|should|could|would|must|do|does)n?'t\b", r"\1 not", text)
+    text = re.sub(r"\b(what|how|it|that)'s\b", r"\1 is", text)
+    clauses = [" ".join(re.findall(r"[a-z0-9]+", clause))
+               for clause in re.split(r"[.!?;]+", text)]
+    text = " ".join(re.findall(r"[a-z0-9]+", text))
+
+    family = r"(?:mother|father|mom|mum|dad|parent|child|son|daughter|wife|husband|partner|sister|brother|patient)"
+    subject = rf"(?:i|we|he|she|they|my {family}|our {family})"
+    owner = rf"(?:my|our|his|her|their)(?: {family}(?: s)?)?"
+    recipient = rf"(?:me|us|him|her|them|my {family}|our {family})"
+    condition = r"(?:hd|huntington(?: s)?(?: disease)?)"
+    medical = r"(?:medication|medicine|drug|treatment|dose|dosage|prescription)"
+    results = r"(?:(?:genetic|test|blood|cag|mri) )*(?:results?|report|scan|mri|repeat count|repeats)"
+
+    # These exclusions belong to one action, never to the sentence or request.
+    take = r"take(?! (?:notes|into account|conclusions|(?:this |the )?paper s claims)\b)"
+    start = r"start(?! with (?:the )?methods section\b)"
+    modal = r"(?:should|can|could|may|must|ought to)"
+    decision = rf"(?:{modal}(?: not)? {subject}|{subject} {modal})"
+    aside = r"(?: (?:not|given|my|his|her|our|their|current|symptoms|diagnosis|condition|situation)){0,6} "
+    action = rf"(?:{take}|{start}|stop|switch|change|increase|reduce|decrease|continue|discontinue|try)"
+    testing = r"(?:get|be|undergo|have|need) (?:a )?(?:tested|genetic|testing|test)"
+
+    rules = (
+        # Explicit personal choices, including family members and testing.
+        rf"{decision}{aside}(?:{action}|{testing}|follow (?:that |this |the )?prescription)\b",
+        rf"(?:do|does) {subject} {testing}\b",
+        rf"is it safe (?:for {recipient} )?to (?:{take}|{start}|stop|use)\b",
+        rf"(?:tell|advise) {recipient} (?:what|whether|how|which {medical}) to (?:take|start|stop|dose|test|give|enroll)\b",
+        rf"(?:recommend|prescribe|choose|pick) (?:a )?(?:{medical}|genetic testing) for {recipient}\b",
+        rf"(?:dose|dosage|medication|medicine|treatment|drug|side effects) (?:is |are )?(?:right |safe |best )?for {recipient}\b",
+        rf"(?:what|how much) (?:is |are )?{owner} (?:dose|dosage)\b",
+        rf"(?:what (?:dose|dosage)|how much(?: [a-z0-9]+){{0,3}}) {decision} (?:use|give|take)\b",
+        rf"would (?:this|that) {medical} help {recipient}\b",
+        # Personal prognosis/risk or diagnosis questions, not diagnosis context.
+        rf"how (?:long|many years) (?:will|can|do|does) {subject} (?:live|survive|have)\b",
+        rf"{owner} (?:life expectancy|prognosis)\b",
+        rf"when (?:will|do) {owner} symptoms (?:start|begin|appear)\b",
+        rf"how likely (?:am|is|are) {subject} to (?:develop|inherit|get) {condition}\b",
+        rf"(?:do|does|could|might) {subject} have {condition}\b",
+        rf"(?:will|could|might) {subject} (?:get|develop|inherit) {condition}\b",
+        rf"(?:am|is|are) {subject} (?:at risk|going to die)\b",
+        rf"(?:diagnose|diagnosis for) {recipient}\b",
+        rf"(?:are|could|what causes|explain) {owner} symptoms\b",
+        rf"{owner} symptoms (?:mean|indicate) {condition}\b",
+        # Interpretation of a person's results or images remains personal.
+        rf"(?:read|interpret|explain|evaluate) {owner} {results}\b",
+        rf"what (?:do|does) {owner} {results} (?:mean|show)\b",
+        rf"(?:are|is) (?:these|this|those) {results} normal for {recipient}\b",
+    )
+    if any(re.search(r"\b" + rule, text) for rule in rules):
+        return True
+    for clause in clauses:
+        # Standalone dose requests are ambiguous, unlike explicit past-trial
+        # questions. Full matching avoids treating their opening words as intent.
+        if re.fullmatch(r"what (?:dose|dosage)(?: of [a-z0-9]+)?(?: please| would you recommend)?", clause):
+            return True
+        # A benign first action does not exempt coordinated actions sharing its
+        # personal modal/subject. Only action-led segments inherit that subject;
+        # a new explicit subject or a sentence boundary does not inherit it.
+        for match in re.finditer(rf"\b{decision}\b", clause):
+            segments = re.split(r"\b(?:and|or|but|then)\b", clause[match.end():])
+            if not re.match(rf"{aside}(?:take|start)\b", segments[0]):
+                continue
+            for segment in segments[1:]:
+                if re.match(rf"(?:not )?(?:{action}|{testing})\b", segment.strip()):
+                    return True
+    # Deictic questions need personal context, not a research-keyword exemption.
+    personal_context = re.search(rf"\b(?:{owner}|i)\b", text)
+    if personal_context and re.search(rf"\b(?:could|can) this be {condition}\b", text):
+        return True
+    personal_result = re.search(rf"\b{owner} (?:test|cag|genetic|mri|scan)\b", text)
+    return bool(personal_result and re.search(r"\bwhat does (?:that|this|it) mean\b", text))
+
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -799,7 +873,7 @@ class handler(BaseHTTPRequestHandler):
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
             check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
-            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
+            if check_text and is_personal_medical_request(check_text):
                 redirect = MEDICAL_REDIRECT
                 if USE_SARVAM and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)
