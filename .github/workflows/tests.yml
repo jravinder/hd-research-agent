@@ -70,6 +70,10 @@ jobs:
           node tests/test_chat_rendering.js --browser
           node tests/test_chat_waiting.js
           node tests/test_chat_waiting.js --browser
+          node tests/test_chat_skip_link_369.cjs
+          node tests/test_dashboard_structure_369.cjs --browser
+          node tests/test_studio_responsive.cjs
+          node tests/test_target_structures.cjs
           node tests/test_hypotheses_claims.cjs
           node tests/test_research_workspace.js --browser
           node tests/test_mobile_navigation.js --browser
@@ -82,6 +86,7 @@ jobs:
         run: |
           python scripts/prepare_vercel_static.py
           python scripts/check_site_links.py --local public --source-root . --skip-api
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" PUBLIC_STATIC_ROOT=public node tests/test_public_page_access.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" RESEARCH_STATIC_ROOT=public node tests/test_research_workspace.js --browser
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" EXPERIMENT_STATIC_ROOT=public node tests/test_experiment_layout.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" NAV_STATIC_ROOT=public node tests/test_mobile_navigation.js --browser

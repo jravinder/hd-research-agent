@@ -11,7 +11,15 @@
 <link href="shared.css" rel="stylesheet"/>
 <style>
   .editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }
-  .structure-viewer { width: 100%; height: 350px; position: relative; border-radius: 0.75rem; overflow: hidden; }
+  .structure-viewer { width: 100%; height: 350px; min-width: 0; position: relative; border-radius: 0.5rem; overflow: hidden; }
+  .structure-viewer > .structure-canvas { position: absolute; inset: 0; }
+  .structure-status { position: absolute; inset: 0; display: grid; place-content: center; padding: 1rem; text-align: center; background: #f5f5f4; z-index: 2; font-size: 14px; }
+  .structure-status[hidden] { display: none; }
+  .structure-status button { margin-top: .75rem; text-decoration: underline; }
+  .structure-source { font-size: 12px; margin-top: .5rem; overflow-wrap: anywhere; }
+  .structure-source a { color: #92400e; text-decoration: underline; }
+  .structure-source .material-symbols-outlined { font-size: 14px; vertical-align: middle; }
+  section .grid > div { min-width: 0; }
 </style>
 <!-- PDBe Molstar for 3D protein structures -->
 <link rel="stylesheet" href="https://www.ebi.ac.uk/pdbe/pdb-component-library/css/pdbe-molstar-3.1.0.css"/>
@@ -35,7 +43,7 @@
 
   <section class="py-12 md:py-16">
     <h1 class="text-3xl md:text-4xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-3">Somatic Expansion Targets</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">The 5 validated <span title="A specific molecule in the body that a drug could interact with" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">drug targets</span> for slowing <span title="A DNA mutation that grows worse over time in brain cells" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">somatic CAG repeat expansion</span> in Huntington's Disease. 3D protein structures from <span title="Google's AI that predicts the 3D shape of proteins" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">AlphaFold</span>.</p>
+    <p class="text-lg text-stone-500 max-w-2xl">Five research targets discussed in the somatic CAG repeat expansion literature, with predicted protein structures from AlphaFold. Research hypotheses, not validated treatments.</p>
   </section>
 
   <!-- The Pathway -->
@@ -75,7 +83,7 @@
           <p class="text-sm text-green-700 font-medium mb-4">High. <span title="A molecule that silences a specific gene" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">siRNA</span>/shRNA knockdown demonstrated in animal models. Multiple companies developing MSH3-targeted drugs.</p>
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Key Drug Candidates</div>
           <ul class="text-stone-600 text-sm space-y-1">
-            <li>siRNA/shRNA targeting MSH3 (90/100 confidence)</li>
+            <li>siRNA/shRNA targeting MSH3 (saved model score: 90/100, uncalibrated)</li>
             <li>LQT-23 (LoQus23, allosteric inhibitor, <span title="Investigational New Drug application: the FDA filing required before human trials can begin" style="border-bottom:1px dotted #a3a3a3;cursor:help;">IND</span> 2026)</li>
             <li>Di-valent siRNA (single dose blocks expansion 4 months)</li>
           </ul>
@@ -83,7 +91,12 @@
         </div>
         <div class="bg-stone-50 p-4 flex flex-col">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">AlphaFold Predicted Structure</div>
-          <div id="msh3-viewer" class="structure-viewer bg-stone-100" role="img" aria-label="Interactive 3D protein structure of MSH3 predicted by AlphaFold"></div>
+          <div id="msh3-viewer" class="structure-viewer bg-stone-100" data-accession="P20585" data-state="loading" aria-label="AlphaFold predicted structure of MSH3">
+            <div class="structure-canvas"></div>
+            <div class="structure-status" role="status"><span>Loading predicted structure...</span><button type="button" hidden>Retry structure</button></div>
+          </div>
+          <p class="structure-source"><a href="https://alphafold.ebi.ac.uk/entry/P20585" target="_blank" rel="noopener noreferrer">AlphaFold P20585 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> <span class="structure-version"></span></p>
+          <noscript><p class="structure-source">Enable JavaScript for the viewer, or open the AlphaFold source above.</p></noscript>
           <p class="text-xs text-stone-400 mt-2 text-center">Interactive 3D structure. Drag to rotate, scroll to zoom.</p>
         </div>
       </div>
@@ -112,7 +125,12 @@
         </div>
         <div class="bg-stone-50 p-4 flex flex-col">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">AlphaFold Predicted Structure</div>
-          <div id="fan1-viewer" class="structure-viewer bg-stone-100" role="img" aria-label="Interactive 3D protein structure of FAN1 predicted by AlphaFold"></div>
+          <div id="fan1-viewer" class="structure-viewer bg-stone-100" data-accession="Q9Y2M0" data-state="loading" aria-label="AlphaFold predicted structure of FAN1">
+            <div class="structure-canvas"></div>
+            <div class="structure-status" role="status"><span>Loading predicted structure...</span><button type="button" hidden>Retry structure</button></div>
+          </div>
+          <p class="structure-source"><a href="https://alphafold.ebi.ac.uk/entry/Q9Y2M0" target="_blank" rel="noopener noreferrer">AlphaFold Q9Y2M0 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> <span class="structure-version"></span></p>
+          <noscript><p class="structure-source">Enable JavaScript for the viewer, or open the AlphaFold source above.</p></noscript>
           <p class="text-xs text-stone-400 mt-2 text-center">Interactive 3D structure. Drag to rotate, scroll to zoom.</p>
         </div>
       </div>
@@ -129,7 +147,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
         <div class="p-6">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Role in Somatic Expansion</div>
-          <p class="text-stone-700 text-sm leading-relaxed mb-4">Part of the MutL family. Homozygous PMS1 inactivation reduces CAG repeat expansion. A pseudoexon in PMS1 can be targeted by <span title="A drug that changes how a gene's instructions are read" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">splice modulators</span> to reduce PMS1 protein levels dose-dependently, suppressing somatic expansion while preserving enough normal MMR to avoid cancer risk.</p>
+          <p class="text-stone-700 text-sm leading-relaxed mb-4">PMS1 splice modulation is being investigated for suppressing repeat expansion. Effects on normal DNA repair and long-term safety require evaluation; a proposed mechanism does not establish cancer safety.</p>
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Druggability</div>
           <p class="text-sm text-green-700 font-medium mb-4">High. Splice modulation demonstrated. SKY-0515 (Skyhawk) already in Phase 2/3 <span title="A study testing a treatment in real patients" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">clinical trial</span> (FALCON-HD).</p>
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">Key Drug Candidates</div>
@@ -142,7 +160,12 @@
         </div>
         <div class="bg-stone-50 p-4 flex flex-col">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">AlphaFold Predicted Structure</div>
-          <div id="pms1-viewer" class="structure-viewer bg-stone-100" role="img" aria-label="Interactive 3D protein structure of PMS1 predicted by AlphaFold"></div>
+          <div id="pms1-viewer" class="structure-viewer bg-stone-100" data-accession="P54277" data-state="loading" aria-label="AlphaFold predicted structure of PMS1">
+            <div class="structure-canvas"></div>
+            <div class="structure-status" role="status"><span>Loading predicted structure...</span><button type="button" hidden>Retry structure</button></div>
+          </div>
+          <p class="structure-source"><a href="https://alphafold.ebi.ac.uk/entry/P54277" target="_blank" rel="noopener noreferrer">AlphaFold P54277 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> <span class="structure-version"></span></p>
+          <noscript><p class="structure-source">Enable JavaScript for the viewer, or open the AlphaFold source above.</p></noscript>
           <p class="text-xs text-stone-400 mt-2 text-center">Interactive 3D structure. Drag to rotate, scroll to zoom.</p>
         </div>
       </div>
@@ -171,7 +194,12 @@
         </div>
         <div class="bg-stone-50 p-4 flex flex-col">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">AlphaFold Predicted Structure</div>
-          <div id="mlh1-viewer" class="structure-viewer bg-stone-100" role="img" aria-label="Interactive 3D protein structure of MLH1 predicted by AlphaFold"></div>
+          <div id="mlh1-viewer" class="structure-viewer bg-stone-100" data-accession="P40692" data-state="loading" aria-label="AlphaFold predicted structure of MLH1">
+            <div class="structure-canvas"></div>
+            <div class="structure-status" role="status"><span>Loading predicted structure...</span><button type="button" hidden>Retry structure</button></div>
+          </div>
+          <p class="structure-source"><a href="https://alphafold.ebi.ac.uk/entry/P40692" target="_blank" rel="noopener noreferrer">AlphaFold P40692 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> <span class="structure-version"></span></p>
+          <noscript><p class="structure-source">Enable JavaScript for the viewer, or open the AlphaFold source above.</p></noscript>
           <p class="text-xs text-stone-400 mt-2 text-center">Interactive 3D structure. Drag to rotate, scroll to zoom.</p>
         </div>
       </div>
@@ -200,7 +228,12 @@
         </div>
         <div class="bg-stone-50 p-4 flex flex-col">
           <div class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">AlphaFold Predicted Structure</div>
-          <div id="lig1-viewer" class="structure-viewer bg-stone-100" role="img" aria-label="Interactive 3D protein structure of LIG1 predicted by AlphaFold"></div>
+          <div id="lig1-viewer" class="structure-viewer bg-stone-100" data-accession="P18858" data-state="loading" aria-label="AlphaFold predicted structure of LIG1">
+            <div class="structure-canvas"></div>
+            <div class="structure-status" role="status"><span>Loading predicted structure...</span><button type="button" hidden>Retry structure</button></div>
+          </div>
+          <p class="structure-source"><a href="https://alphafold.ebi.ac.uk/entry/P18858" target="_blank" rel="noopener noreferrer">AlphaFold P18858 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> <span class="structure-version"></span></p>
+          <noscript><p class="structure-source">Enable JavaScript for the viewer, or open the AlphaFold source above.</p></noscript>
           <p class="text-xs text-stone-400 mt-2 text-center">Interactive 3D structure. Drag to rotate, scroll to zoom.</p>
         </div>
       </div>
@@ -230,31 +263,153 @@
 <!-- Initialize AlphaFold 3D viewers -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  var targets = [
-    { id: 'msh3-viewer', alphafold: 'AF-P20585-F1' },
-    { id: 'fan1-viewer', alphafold: 'AF-Q9Y2M0-F1' },
-    { id: 'pms1-viewer', alphafold: 'AF-P54277-F1' },
-    { id: 'mlh1-viewer', alphafold: 'AF-P40692-F1' },
-    { id: 'lig1-viewer', alphafold: 'AF-P18858-F1' },
-  ];
+  async function fetchChecked(url, signal) {
+    const response = await fetch(url, { signal: signal });
+    if (!response.ok) throw new Error('Source returned HTTP ' + response.status);
+    return response;
+  }
 
-  targets.forEach(function(t) {
-    var el = document.getElementById(t.id);
-    if (!el) return;
+  document.querySelectorAll('.structure-viewer[data-accession]').forEach(function(el) {
+    const status = el.querySelector('.structure-status');
+    const message = status.querySelector('span');
+    const retry = status.querySelector('button');
+    const canvas = el.querySelector('.structure-canvas');
+    const version = el.nextElementSibling.querySelector('.structure-version');
+    let busy = false;
+    let generation = 0;
 
-    var viewer = new PDBeMolstarPlugin();
-    viewer.render(el, {
-      customData: {
-        url: 'https://alphafold.ebi.ac.uk/files/' + t.alphafold + '-model_v4.cif',
-        format: 'cif',
-      },
-      alphafoldView: true,
-      hideControls: true,
-      bgColor: { r: 245, g: 245, b: 244 },
-      sequencePanel: false,
-      landscape: true,
-      reactive: true,
+    async function load() {
+      if (busy) return;
+      busy = true;
+      const attempt = ++generation;
+      const mount = document.createElement('div');
+      mount.style.cssText = 'position:absolute;inset:0';
+      canvas.replaceChildren(mount);
+      el.dataset.state = 'loading';
+      delete el.dataset.modelUrl;
+      el.setAttribute('aria-busy', 'true');
+      status.hidden = false;
+      retry.hidden = true;
+      message.textContent = 'Loading predicted structure...';
+      version.textContent = '';
+      const controller = new AbortController();
+      let viewer;
+      let objectUrl;
+      let finished = false;
+      let ready = false;
+      let disposed = false;
+      function disposeViewer() {
+        if (viewer && viewer.plugin && !disposed) {
+          viewer.plugin.dispose();
+          disposed = true;
+        }
+      }
+      function fail(error) {
+        if (finished) return;
+        finished = true;
+        controller.abort();
+        disposeViewer();
+        if (attempt !== generation) return;
+        canvas.replaceChildren();
+        el.dataset.state = 'error';
+        message.textContent = 'Structure unavailable. ' + error.message + '. Open the AlphaFold source or retry.';
+        status.hidden = false;
+        retry.hidden = false;
+        console.warn('AlphaFold viewer ' + el.dataset.accession + ':', error);
+      }
+      const timeout = setTimeout(function() {
+        fail(new Error('Loading timed out'));
+        if (attempt === generation) {
+          busy = false;
+          el.setAttribute('aria-busy', 'false');
+        }
+      }, 60000);
+      try {
+        if (typeof PDBeMolstarPlugin !== 'function') throw new Error('Viewer library unavailable');
+        const accession = el.dataset.accession;
+        const metadata = await (await fetchChecked('https://alphafold.ebi.ac.uk/api/prediction/' + accession, controller.signal)).json();
+        const record = Array.isArray(metadata) && metadata.find(function(row) {
+          return row.uniprotAccession === accession && (row.modelEntityId || row.entryId) === 'AF-' + accession + '-F1';
+        });
+        if (!record || !record.cifUrl) throw new Error('No matching AlphaFold model');
+        const url = new URL(record.cifUrl);
+        if (url.origin !== 'https://alphafold.ebi.ac.uk' || !url.pathname.startsWith('/files/AF-' + accession + '-F1-model_')) {
+          throw new Error('Unexpected structure source');
+        }
+        const cif = await (await fetchChecked(url.href, controller.signal)).text();
+        if (!/^data_/m.test(cif) || !cif.includes('_atom_site.')) throw new Error('Source did not return mmCIF structure data');
+        if (finished || attempt !== generation) return;
+        objectUrl = URL.createObjectURL(new Blob([cif], { type: 'text/plain' }));
+        viewer = new PDBeMolstarPlugin();
+        // PDBe 3.1.0 render starts load without awaiting it. Observe that exact
+        // per-instance promise so parse/WebGL errors reach the visible state.
+        const originalLoad = viewer.load.bind(viewer);
+        let loaded;
+        viewer.load = function() {
+          loaded = originalLoad.apply(viewer, arguments).then(function() {
+            return true;
+          }, function(error) {
+            fail(error);
+            return false;
+          });
+          return loaded;
+        };
+        await viewer.render(mount, {
+          customData: { url: objectUrl, format: 'mmcif' },
+          alphafoldView: true,
+          hideControls: true,
+          bgColor: { r: 245, g: 245, b: 244 },
+          sequencePanel: false,
+          landscape: true,
+          reactive: true
+        });
+        if (!loaded) throw new Error('Viewer did not start structure loading');
+        if (!(await loaded) || finished || attempt !== generation) return;
+        const structures = viewer.plugin.managers.structure.hierarchy.current.structures;
+        if (!structures.some(function(structure) { return structure.cell.obj?.data?.elementCount > 0; })) {
+          throw new Error('Loaded structure contains no atoms');
+        }
+        const validCoordinates = structures.every(function(structure) {
+          const models = structure.cell.obj?.data?.models || [];
+          return models.length > 0 && models.every(function(model) {
+            const atomSite = model.sourceData?.data?.db?.atom_site;
+            const columns = ['Cartn_x', 'Cartn_y', 'Cartn_z'].map(function(name) { return atomSite?.[name]; });
+            return columns.every(function(column) {
+              if (!column?.isDefined || !column.rowCount) return false;
+              for (let row = 0; row < column.rowCount; row++) {
+                if (column.valueKind(row) !== 0 || !Number.isFinite(column.value(row))) return false;
+              }
+              return true;
+            });
+          });
+        });
+        if (!validCoordinates) throw new Error('Structure has missing or invalid atomic coordinates');
+        ready = true;
+        finished = true;
+        el.dataset.state = 'ready';
+        el.dataset.modelUrl = url.href;
+        status.hidden = true;
+        version.textContent = 'Model version ' + record.latestVersion;
+      } catch (error) {
+        fail(error);
+      } finally {
+        clearTimeout(timeout);
+        if (!ready) disposeViewer();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        if (attempt === generation) {
+          busy = false;
+          el.setAttribute('aria-busy', 'false');
+        }
+      }
+    }
+    retry.addEventListener('click', function() {
+      if (typeof PDBeMolstarPlugin !== 'function') {
+        window.location.reload();
+        return;
+      }
+      load();
     });
+    load();
   });
 });
 </script>
