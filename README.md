@@ -171,6 +171,22 @@ overrides it). Incomplete or drafting-only output is not published as an answer;
 the API returns `answer_status: source_fallback` with reviewed study context when
 available. Failed image classification stops before interpretation.
 
+### Passage Indexing
+
+Discovery alone adds paper metadata, not Methods or Results. The daily refresh
+discovers papers, attempts a bounded 20-paper PMC indexing batch (900-second
+timeout), then generates the site. Valid cached passages survive source outages.
+Partial success is published with explicit failure counts; total failure stops
+publication. The status panel separates indexing attempts from content changes.
+
+Run `python3 src/knowledge_base.py --max-papers 20` for a bounded local batch.
+Omitting the limit requests a full refresh. `--data-dir PATH` isolates the corpus
+and KB. This does not refresh the optional remote semantic index.
+
+The opt-in `scripts/check_live_ingestion.py --live --pmid PMID --output-dir NEW_DIR`
+checks actual PubMed discovery, PMC ingestion, and Methods/Results retrieval in
+an empty directory, without model calls. See [verification scope and evidence](docs/evidence/ingestion-366/README.md).
+
 ## License
 
 Apache 2.0. Gemma is a trademark of Google LLC.

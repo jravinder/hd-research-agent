@@ -898,7 +898,9 @@ def deploy():
     """Git commit and push to trigger Vercel auto-deploy."""
     import subprocess
     os.chdir(ROOT)
-    subprocess.run(["git", "add", "data/data.json", "index.html"], check=True)
+    subprocess.run(["git", "add", "data/data.json", "data/corpus.json",
+                    "data/knowledge_base.json", "data/preprints.json",
+                    "data/research_workspace.json", "index.html"], check=True)
 
     # Check if there are changes
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
@@ -914,11 +916,25 @@ def deploy():
 
 
 def run_daily_catalog_jobs():
-    """Discover papers and record blocked LLM jobs. Returns the scout status."""
+    """Discover and index a bounded batch; accept zero-exit partial success."""
     scout = subprocess.run(
         [sys.executable, str(ROOT / "src/agents/paper_scout.py"), "--discover-only"],
         cwd=str(ROOT),
     )
+    if scout.returncode:
+        return scout.returncode
+    try:
+        indexing = subprocess.run(
+            [sys.executable, str(ROOT / "src/knowledge_base.py"), "--max-papers", "20"],
+            cwd=str(ROOT), timeout=900,
+        )
+    except subprocess.TimeoutExpired:
+        print("Knowledge base indexing timed out; aborting publication without claiming fresh coverage.")
+        return 124
+    if indexing.returncode:
+        return indexing.returncode
+    # Per-paper failures and retry metadata belong to the KB CLI. Its zero exit
+    # permits publication of partial success; only a nonzero exit blocks here.
     for args in (
         [sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"],
         [sys.executable, str(ROOT / "src/agents/experiment_runner.py")],
@@ -930,28 +946,30 @@ def run_daily_catalog_jobs():
     return scout.returncode
 
 
-if __name__ == "__main__":
+def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description="Build HD Research Hub site from live data")
     parser.add_argument("--no-deploy", action="store_true", help="Skip git push")
     parser.add_argument("--refresh-data", action="store_true", help="Fetch fresh data before building the site")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     follow_code = 0
     if args.refresh_data:
-        # The daily workflow cannot be edited with the current GitHub token
-        # scope, and it already calls this flag. These steps are the catalog
-        # jobs that were missing from that workflow. Scout state is mirrored
-        # into data.json, which the workflow does commit.
+        # Block discovery errors, indexing total failure and timeouts, not
+        # zero-exit partial success reported in the KB's persisted metadata.
         follow_code = run_daily_catalog_jobs()
+        if follow_code:
+            return follow_code
         from data_fetcher import run as fetch_data
         data = fetch_data()
     else:
         data = load_data()
     write_workspace(ROOT)
     build_page(data)
-    if follow_code:
-        raise SystemExit(follow_code)
-
     if not args.no_deploy:
         deploy()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -36,6 +36,7 @@ class RefreshStagingTests(unittest.TestCase):
             save('corpus.json', {'papers': {'1': {'pmid': '1'}}})
             save('data.json', {})
             save('preprints.json', {})
+            save('archived_science.json', {'reviewed': 'original'})
             (root / 'index.html').write_text('<!doctype html>')
             write_workspace(root)
             git('init', '-q')
@@ -45,8 +46,15 @@ class RefreshStagingTests(unittest.TestCase):
             refreshed = {'papers': {'1': {'pmid': '1'}, '2': {'pmid': '2'}}}
             save('corpus.json', refreshed)
             save('data.json', {'paper_scout_corpus': refreshed})
+            indexed = {'built': '2026-10-24T00:00:00', 'papers': {'2': {'pmid': '2'}},
+                       'chunks': [{'pmid': '2', 'pmcid': 'PMC2', 'section': 'Methods',
+                                   'text': 'New indexed methods passage'}]}
+            save('knowledge_base.json', indexed)
             write_workspace(root)
             save('unreviewed.json', {'must_not_publish': True})
+            save('analysis_log.json', {'must_not_publish': True})
+            save('experiment_999_results.json', {'must_not_publish': True})
+            save('archived_science.json', {'reviewed': 'unrelated local modification'})
             subprocess.run(commands[0], cwd=root, check=True, capture_output=True)
             git('checkout-index', '--all', f'--prefix={clean}/')
 
@@ -54,10 +62,15 @@ class RefreshStagingTests(unittest.TestCase):
                              workspace_bytes(build_workspace(clean)),
                              'Staged workspace must match staged source inputs')
             self.assertEqual(json.loads((clean / 'data/corpus.json').read_text()), refreshed)
+            self.assertEqual(json.loads((clean / 'data/knowledge_base.json').read_text()), indexed)
             self.assertEqual(json.loads((clean / 'data/data.json').read_text())['paper_scout_corpus'],
                              refreshed)
             self.assertFalse((clean / 'data/unreviewed.json').exists(),
                              'Do not fix omitted inputs by staging all research outputs')
+            self.assertFalse((clean / 'data/analysis_log.json').exists())
+            self.assertFalse((clean / 'data/experiment_999_results.json').exists())
+            self.assertEqual(json.loads((clean / 'data/archived_science.json').read_text()),
+                             {'reviewed': 'original'}, 'Tracked science edits are not daily outputs')
 
 
 if __name__ == '__main__':

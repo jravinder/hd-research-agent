@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -26,6 +26,42 @@ def load_json(path, default):
 def pmid(value):
     value = str(value or "").strip()
     return str(int(value)) if re.fullmatch(r"[0-9]{1,9}", value) and int(value) else None
+
+
+def indexing_status(root):
+    """Report saved attempt metadata without treating an attempt as new content."""
+    kb = load_json(Path(root) / "data/knowledge_base.json", {})
+
+    def timestamp(value):
+        if isinstance(value, str) and len(value) <= 64:
+            try:
+                stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                if stamp.tzinfo is not None:
+                    return text(stamp.astimezone(timezone.utc).strftime("%B %d, %Y at %I:%M %p UTC"))
+                return text(stamp.strftime("%B %d, %Y at %I:%M %p (timezone not recorded)"))
+            except (ValueError, OverflowError):
+                pass
+        return "Not recorded"
+
+    content = f'<p>Passage content last changed: {timestamp(kb.get("built"))}.</p>'
+    attempt = kb.get("indexing")
+    if not isinstance(attempt, dict) or not attempt:
+        return '<p>Indexing attempt not recorded.</p>' + content
+    labels = {"ok": "Completed", "partial": "Partially completed",
+              "error": "Failed", "no_work": "No work needed"}
+    status = attempt.get("status")
+    label = labels.get(status, "Unknown") if isinstance(status, str) else "Unknown"
+    counts = []
+    for key, name in (("attempted_papers", "attempted"),
+                      ("full_text_ingested", "full text ingested"),
+                      ("abstracts_ingested", "abstracts ingested"),
+                      ("failed_papers", "failed"), ("deferred_papers", "deferred")):
+        value = attempt.get(key)
+        count = str(value) if type(value) is int and value >= 0 else "unknown"
+        counts.append(f"{name}: {count}")
+    return (f'<p>Passage indexing: {text(label)}. '
+            f'Last attempt: {timestamp(attempt.get("attempted_at"))}. '
+            f'Papers {"; ".join(counts)}.</p>' + content)
 
 
 def date_key(value):
@@ -194,6 +230,6 @@ def render_home(data, root, publications, freshness):
 {panels}
 <div id="home-empty" hidden><h2>No matching records</h2><p>Try another search or reset the filters.</p></div>
 <div class="home-pagination" hidden><button id="home-prev" type="button" aria-label="Previous page" title="Previous page"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button><span id="home-page"></span><button id="home-next" type="button" aria-label="Next page" title="Next page"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button></div>
-<details class="home-source-status"><summary>Source refresh status</summary><p>Discovery and indexing are separate. Coverage labels require nonempty saved passages, not a successful news or paper-feed refresh.</p>{freshness}<p>{len(data.get("targets", []))} Open Targets associations in the cached source snapshot.</p></details>
+<details class="home-source-status"><summary>Source refresh status</summary><p>Discovery and indexing are separate. Coverage labels require nonempty saved passages, not a successful news or paper-feed refresh.</p>{indexing_status(root)}{freshness}<p>{len(data.get("targets", []))} Open Targets associations in the cached source snapshot.</p></details>
 <footer class="home-footer"><p>Research tools, not care decisions.</p><div><a href="research.html?category=project_note">Project notes</a><a href="guide.html">About HD</a>{external("https://hdsa.org", "HDSA")}{external("https://en.hdbuzz.net", "HDBuzz")}{external("https://hdyo.org", "HDYO")}{external("https://github.com/jravinder/hd-research-agent", "Source code")}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></footer>
 </div></main><script src="shared.js"></script><script src="home-workspace.js"></script></body></html>'''

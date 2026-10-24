@@ -42,6 +42,73 @@ class ResearchHomeTests(unittest.TestCase):
     def save(self, name, data):
         (self.root / "data" / name).write_text(json.dumps(data))
 
+    def test_indexing_partial_status_inside_source_disclosure(self):
+        self.save("knowledge_base.json", {
+            "built": "2026-01-01T10:00:00", "indexing": {
+                "attempted_at": "2026-01-02T11:00:00Z", "status": "partial",
+                "attempted_papers": 4, "full_text_ingested": 1,
+                "abstracts_ingested": 2, "failed_papers": 1, "deferred_papers": 6}})
+        html = home.render_home({}, self.root, [], "<p>Feed refresh fixture</p>")
+        disclosure = html.split('<details class="home-source-status">')[1].split('</details>')[0]
+        self.assertIn("Passage indexing: Partially completed", disclosure)
+        self.assertIn("Last attempt: January 02, 2026 at 11:00 AM UTC", disclosure)
+        self.assertIn("Passage content last changed: January 01, 2026 at 10:00 AM (timezone not recorded)", disclosure)
+        self.assertIn("attempted: 4; full text ingested: 1; abstracts ingested: 2; failed: 1; deferred: 6", disclosure)
+        self.assertIn("Feed refresh fixture", disclosure)
+        self.assertEqual(html.count("Passage indexing:"), 1)
+
+    def test_indexing_failure_does_not_advance_content_timestamp(self):
+        self.save("knowledge_base.json", {"built": "2025-12-01T00:00:00",
+            "indexing": {"status": "error", "attempted_at": "2026-01-02T00:00:00",
+                         "attempted_papers": 2, "full_text_ingested": 0,
+                         "abstracts_ingested": 0, "failed_papers": 2, "deferred_papers": 0}})
+        html = home.indexing_status(self.root)
+        self.assertIn("Passage indexing: Failed", html)
+        self.assertIn("full text ingested: 0", html)
+        self.assertIn("failed: 2", html)
+        self.assertIn("Passage content last changed: December 01, 2025 at 12:00 AM (timezone not recorded)", html)
+        self.assertNotIn("Passage content last changed: January", html)
+
+    def test_indexing_legacy_and_missing_metadata_claim_no_freshness(self):
+        self.assertIn("Indexing attempt not recorded", home.indexing_status(self.root))
+        for metadata in (None, {}, [], "invalid"):
+            self.save("knowledge_base.json", {"built": "2025-12-01T00:00:00", "indexing": metadata})
+            html = home.indexing_status(self.root)
+            self.assertIn("Indexing attempt not recorded", html)
+            self.assertNotIn("Last attempt:", html)
+            self.assertIn("Passage content last changed: December 01, 2025 at 12:00 AM (timezone not recorded)", html)
+
+    def test_indexing_timestamps_convert_offsets_and_drop_microseconds(self):
+        self.save("knowledge_base.json", {"built": "2026-03-29T11:11:22.057974",
+            "indexing": {"status": "partial", "attempted_at": "2026-01-02T23:30:22.123456-06:00"}})
+        html = home.indexing_status(self.root)
+        self.assertIn("Last attempt: January 03, 2026 at 05:30 AM UTC", html)
+        self.assertIn("Passage content last changed: March 29, 2026 at 11:11 AM (timezone not recorded)", html)
+        self.assertNotIn("057974", html)
+        self.assertNotIn("123456", html)
+
+    def test_indexing_bad_values_are_unknown_and_never_markup(self):
+        for value in (None, [], {}, True, -1, 1.5, '<img src=x onerror=alert(1)>'):
+            with self.subTest(value=value):
+                self.save("knowledge_base.json", {"built": value, "indexing": {
+                    "status": value, "attempted_at": value, "attempted_papers": value,
+                    "full_text_ingested": value, "abstracts_ingested": value,
+                    "failed_papers": value, "deferred_papers": value}})
+                html = home.indexing_status(self.root)
+                self.assertIn("Passage indexing: Unknown", html)
+                self.assertIn("Last attempt: Not recorded", html)
+                self.assertIn("Passage content last changed: Not recorded", html)
+                self.assertEqual(html.count(": unknown"), 5)
+                self.assertNotIn("<img", html)
+
+    def test_indexing_known_states_and_unknown_future_state(self):
+        for status, label in (("ok", "Completed"), ("no_work", "No work needed"),
+                              ("future_state", "Unknown")):
+            self.save("knowledge_base.json", {"indexing": {"status": status}})
+            html = home.indexing_status(self.root)
+            self.assertIn(f"Passage indexing: {label}", html)
+            self.assertIn("Passage content last changed: Not recorded", html)
+
     def test_coverage_comes_from_nonempty_passages_not_metadata(self):
         self.save("knowledge_base.json", {"papers": {"1": {"pmid": 1, "chunk_count": 99}}, "chunks": [
             {"pmid": 2, "section": "Abstract", "text": "Abstract evidence"},
