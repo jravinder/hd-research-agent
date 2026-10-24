@@ -76,6 +76,21 @@ async function coloredPixels(page, png) {
       await page.mouse.up();
       await page.waitForTimeout(400);
       assert.notDeepEqual(await canvas.screenshot(), before, 'drag must change structure pixels');
+      const archive = page.locator('#target-archive details');
+      await archive.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await archive.evaluate(el => el.open), true, 'archive opens by keyboard');
+      assert.equal(await archive.locator('tbody tr').count(), 5);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false,
+        'expanded archive must not overflow the page');
+      if (evidence) await archive.screenshot({path: path.join(evidence, `archive-${width}.png`)});
+      await page.keyboard.press('Enter');
+      assert.equal(await archive.evaluate(el => el.open), false, 'archive closes by keyboard');
+      if (evidence) {
+        await page.locator('#msh3').screenshot({path: path.join(evidence, `profile-${width}.png`),
+          style: '[data-universal-nav] { visibility: hidden !important; }'});
+        await page.screenshot({path: path.join(evidence, `page-${width}.png`), fullPage:true});
+      }
       assert.deepEqual(errors, [], 'unhandled browser errors');
       console.log('PASS live structures and drag at ' + width);
       await page.close();

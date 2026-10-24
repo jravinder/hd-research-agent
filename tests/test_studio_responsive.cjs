@@ -50,6 +50,21 @@ const evidence = process.env.STUDIO_EVIDENCE_DIR;
         await page.locator('#nav-' + id).focus();
         await page.keyboard.press('Enter');
         await page.waitForFunction(id => document.querySelector('.tab.active')?.dataset.tab === id, id);
+        if (id === 'targets') {
+          await page.waitForFunction(() => {
+            const frame = document.getElementById('content-frame');
+            return frame.contentDocument?.readyState === 'complete' &&
+              frame.contentWindow.location.pathname.endsWith('/targets.html') &&
+              typeof frame.contentWindow.HDPersona?.get === 'function';
+          });
+          const embedded = page.frameLocator('#content-frame');
+          await embedded.locator('h1').waitFor({state: 'visible'});
+          for (const target of ['msh3', 'fan1', 'pms1', 'mlh1', 'lig1']) {
+            assert.equal(await embedded.locator('#' + target + '-heading').isVisible(), true,
+              'embedded gene heading: ' + target);
+          }
+          assert.equal(await embedded.getByRole('navigation', {name: 'Research targets'}).isVisible(), true);
+        }
       }
       assert.equal(await page.locator('#content-frame').getAttribute('src'), 'learn.html');
       const expanded = await measure();
