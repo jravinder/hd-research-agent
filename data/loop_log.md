@@ -2671,3 +2671,13 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-25 run (no new PR)
+
+### What was done
+- PR hygiene: no open auto/improve-* PR, but 25+ unmerged claude/* and codex/* PRs are open (e.g. #271-#315, #339-#363), several touching the same tracker and index.html.
+- Opened no new PR: another one would add to the backlog and the conflicts between them. Recommend merging or closing the existing PRs first.
+- data.json last_updated 2026-10-21 (older than 6h); no refresh run in this session.
+
+### Notes
+- No hypothesis, experiment or site change made this run.
