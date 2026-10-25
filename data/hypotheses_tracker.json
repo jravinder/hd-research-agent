@@ -2143,6 +2143,32 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h084",
+      "drug": "Berbamine",
+      "target": "Src/AKT1/NF-\u03baB signaling; Src-mediated mitophagy suppression",
+      "rationale": "Berbamine, a bis-benzylisoquinoline alkaloid from Berberis species with an existing safety record in other settings, improved behavioral impairments in HD mouse models in a recent study (PMID 42407179). The proposed mechanism is inhibition of the Src/AKT1/NF-\u03baB axis, which relieves Src-mediated suppression of mitophagy and so supports clearance of damaged mitochondria. This gives a small-molecule route to mitochondrial quality control that is distinct from tracked autophagy inducers (h085) and from elamipretide/cardiolipin (h044). Hypothesis only: preclinical, mouse data, CNS exposure in humans unverified.",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-10-25T12:22:59.227278"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42407179"
+      ],
+      "evidence_for": [
+        "PMID 42407179: berbamine improved behavior in HD mouse models",
+        "Proposed Src/AKT1/NF-\u03baB inhibition restores mitophagy, a pathway implicated in HD mitochondrial dysfunction",
+        "Natural product scaffold with prior human-use history in other indications"
+      ],
+      "evidence_against": [
+        "Single preclinical study; no independent replication yet",
+        "Blood-brain barrier penetration and dosing in humans not established",
+        "Src and NF-\u03baB inhibition are broad, so off-target effects are possible"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
