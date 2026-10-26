@@ -17,6 +17,7 @@ class SourceFreshnessTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         (self.root / "data").mkdir()
+        (self.root / "data/experiments.json").write_text("[]")
         self.output = self.root / "preview.html"
         for name, value in (("ROOT", self.root), ("INDEX_FILE", self.output)):
             context = patch.object(build_site, name, value)
@@ -78,7 +79,7 @@ class SourceFreshnessTests(unittest.TestCase):
         self.assertRegex(page, r'<button[^>]*aria-controls="mobile-nav"[^>]*aria-expanded="false"[^>]*aria-label="Open menu"')
         self.assertIn('id="mobile-nav"', page)
         self.assertNotRegex(page, r'<button[^>]*onclick=[^>]*aria-controls="mobile-nav"')
-        self.assertRegex(page, r'<a href="#pillars"[^>]*>Start Here</a>')
+        self.assertRegex(page, r'<a href="index.html#papers"[^>]*>Papers</a>')
 
     def test_analytics_uses_shared_idempotent_helper(self):
         page = self.render({})
@@ -87,7 +88,7 @@ class SourceFreshnessTests(unittest.TestCase):
 
     def test_homepage_has_skip_link_target(self):
         page = self.render({})
-        self.assertTrue('<main id="main-content">' in page, 'shared skip link needs a main landmark')
+        self.assertRegex(page, r'<main\b[^>]*\bid="main-content"[^>]*>', 'shared skip link needs a main landmark')
         self.assertEqual(page.count('</main>'), 1)
 
 

@@ -43,6 +43,7 @@ class SiteChecksTest(unittest.TestCase):
             path.write_text("<!doctype html><title>Research</title>")
         self.write("experiment-11.html", '<link href="shared.css"><img src="media/figure.png">')
         self.write("shared.css", "body { color: black; }")
+        self.write("docs/METHODOLOGY_LIMITATIONS.md", "# Methodology\nUncalibrated model output.\n")
         self.write("media/figure.png", "test image")
         for route, payload in RUNTIME_DATA_FIXTURES.items():
             self.write(route.lstrip("/"), json.dumps(payload))
@@ -319,6 +320,49 @@ class SiteChecksTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.build_public()
 
+    def test_build_publishes_linked_methodology_document(self):
+        self.write("experiment-9.html", '<a href="docs/METHODOLOGY_LIMITATIONS.md">Methodology</a>')
+        self.build_public()
+        self.assertEqual(
+            (self.root / "public/docs/METHODOLOGY_LIMITATIONS.md").read_bytes(),
+            (self.root / "docs/METHODOLOGY_LIMITATIONS.md").read_bytes(),
+        )
+
+    def test_build_from_vercel_upload_filtered_context(self):
+        self.write("experiment-9.html", '<a href="docs/METHODOLOGY_LIMITATIONS.md">Methodology</a>')
+        excluded = ("docs/private.md", "docs/evidence/screenshot.png",
+                    "docs/nested/METHODOLOGY_LIMITATIONS.md", "public/old.html")
+        for name in excluded:
+            self.write(name, "Must not be uploaded")
+        self.write(".gitignore", (ROOT / ".vercelignore").read_text())
+        files = [path.relative_to(self.root).as_posix()
+                 for path in self.root.rglob("*") if path.is_file()]
+        env = {**os.environ, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True, env=env,
+                       capture_output=True)
+        result = subprocess.run(
+            ["git", "-c", f"core.excludesFile={os.devnull}", "check-ignore",
+             "--no-index", "--stdin", "-z"], cwd=self.root, env=env,
+            input="\0".join(files) + "\0", text=True, capture_output=True,
+        )
+        self.assertIn(result.returncode, (0, 1), result.stderr)
+        ignored = set(result.stdout.rstrip("\0").split("\0")) if result.stdout else set()
+        self.assertTrue(set(excluded) <= ignored, "Unrelated docs and prior output stay excluded")
+        expected = (self.root / "docs/METHODOLOGY_LIMITATIONS.md").read_bytes()
+        with tempfile.TemporaryDirectory() as upload:
+            uploaded = Path(upload)
+            for name in files:
+                if name not in ignored:
+                    destination = uploaded / name
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(self.root / name, destination)
+            with mock.patch.object(self, "root", uploaded):
+                self.build_public()
+            self.assertEqual((uploaded / "public/docs/METHODOLOGY_LIMITATIONS.md").read_bytes(), expected)
+            self.assertEqual(checks.check_local(uploaded / "public", skip_api=True, source_root=uploaded), [])
+            for name in excluded:
+                self.assertFalse((uploaded / name).exists(), name)
+
     def test_public_validation_detects_omitted_unlinked_html(self):
         self.build_public()
         (self.root / "public/experiment-11.html").unlink()
@@ -329,7 +373,7 @@ class SiteChecksTest(unittest.TestCase):
     def test_current_repository_build_and_local_checks_pass(self):
         for path in ROOT.glob("*.html"):
             shutil.copy2(path, self.root / path.name)
-        for name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg"):
+        for name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "home-workspace.css", "home-workspace.js", "experiment-design.css", "favicon.svg", "og-image.svg"):
             shutil.copy2(ROOT / name, self.root / name)
         for name in ("data", "media"):
             shutil.copytree(ROOT / name, self.root / name, dirs_exist_ok=True)

@@ -23,6 +23,9 @@ urllib3/
 werkzeug/
 tmp-*.png
 docs/
+!docs/
+docs/*
+!docs/METHODOLOGY_LIMITATIONS.md
 notebooks/
 public/
 txgnn_lib/

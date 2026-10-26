@@ -6,17 +6,43 @@
 :root {
   --primary: #F59E0B;
   --primary-dark: #D97706;
-  --primary-light: #FEF3C7;
+  --primary-light: #f0f1f3;
   --secondary: #92400E;
   --secondary-light: #FBBF24;
   --accent: #FB7185;
   --accent-light: #FFE4E6;
-  --surface: #FFFBEB;
+  --surface: #FFFFFF;
   --surface-white: #FFFFFF;
   --on-surface: #1E293B;
   --on-surface-light: #475569;
   --outline: #94A3B8;
   --outline-light: #E2E8F0;
+  --research-ink: #242629;
+  --research-muted: #555b63;
+  --research-rule: #e1e4e8;
+  --research-link: #2457a7;
+  --research-subtle: #f6f7f8;
+  --research-selected: #f0f1f3;
+  --research-accent: #242629;
+  --research-surface: #ffffff;
+  --research-content-width: 1120px;
+  --research-gutter: 28px;
+  --research-top: 28px;
+  --research-heading-size: 30px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --research-gutter: 16px;
+    --research-top: 16px;
+    --research-heading-size: 26px;
+  }
+}
+
+@media (min-width: 1280px) {
+  nav[data-universal-nav] > div > div:first-child { gap: 20px; }
+  nav[data-universal-nav] #mobile-nav { gap: 12px; font-size: 13px; }
+  nav[data-universal-nav] > div > div:last-child { gap: 8px; }
 }
 
 body {
@@ -25,6 +51,27 @@ body {
   line-height: 1.7;
   color: var(--on-surface);
   background: var(--surface);
+}
+
+/* Keep shared chrome neutral, including static navigation before JS loads. */
+[data-universal-nav] { background: #fff !important; }
+[data-universal-nav] #mobile-nav.active { background: #fff !important; }
+[data-universal-nav] .hd-persona-trigger,
+[data-universal-nav] #google_translate_element .goog-te-combo {
+  background-color: #f6f7f8 !important;
+  border-color: #d5d8dc !important;
+  color: #242629 !important;
+}
+[data-universal-nav] .hd-persona-trigger:hover,
+[data-universal-nav] #google_translate_element .goog-te-combo:hover,
+[data-universal-nav] .hd-persona-option:hover {
+  background-color: #eceef0 !important;
+  border-color: #b7bcc3 !important;
+  color: #242629 !important;
+}
+[data-universal-nav] .hd-persona-menu {
+  border-color: #d5d8dc;
+  box-shadow: 0 12px 36px rgba(0,0,0,.1);
 }
 
 /* Google Translate: hide cruft */
@@ -59,7 +106,7 @@ iframe.skiptranslate { display: none !important; }
     top: 80px;
     left: 0;
     right: 0;
-    background: #fdf9e9;
+    background: #fff;
     padding: 16px;
     border-bottom: 1px solid #d8c3ad;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
@@ -85,12 +132,15 @@ iframe.skiptranslate { display: none !important; }
   section { padding-left: 1rem !important; padding-right: 1rem !important; }
   .rounded-2xl { border-radius: 1rem; }
   .rounded-3xl { border-radius: 1rem; }
-  main { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+  /* Reading workspaces own their gutters; legacy pages use main padding. */
+  main:not(.homepage-main):not(.workspace-main):not(.experiment-report) { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
 }
 
 /* Touch targets */
 @media (max-width: 768px) {
-  a, button { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Keep each component's layout: prose links inline, cards block, controls flex. */
+  a, button { min-height: 44px; }
+  nav a, table a { display: inline-flex; align-items: center; }
   input { min-height: 48px; font-size: 16px !important; }
   /* Prevent horizontal scroll */
   body { overflow-x: hidden; }

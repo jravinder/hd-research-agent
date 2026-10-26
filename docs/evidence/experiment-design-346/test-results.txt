@@ -1,0 +1,30 @@
+Verification receipt, 2026-10-23. Output excerpts from executed commands.
+
+python3 -B tests/test_experiment_design.py
+Ran 6 tests in 0.047s
+OK
+
+node tests/test_shoe_concept.mjs
+tests 12
+pass 12
+fail 0
+
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright node --test-name-pattern='^(EXP-011 browser acceptance|.*320px comparison plus Cutaway.*|.*390px concept is visible.*|.*320/390/1440px: visible geometry.*)$' tests/test_shoe_concept.mjs --browser
+EXP-011 browser acceptance (189546.834916ms)
+tests 32
+pass 32
+fail 0
+cancelled 0
+skipped 0
+
+PLAYWRIGHT_MODULE=/Users/red/.agents/skills/gstack/node_modules/playwright EXPERIMENT_STATIC_ROOT=public EVIDENCE_DIR=docs/evidence/experiment-design-346 node tests/test_experiment_layout.cjs
+PASS 25 pages at 390px and 1440px: surfaces, headings, overflow and return navigation
+
+python3 scripts/check_site_links.py --local public --source-root . --skip-api
+Site link check passed.
+
+git diff --check
+Exit 0, no output.
+
+All commands above exited 0. Browser screenshots in this directory are local
+packaged preview evidence, not proof of a production deployment.

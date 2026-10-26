@@ -71,7 +71,7 @@
         <div class="w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
         <div>
           <h3 class="font-bold text-stone-900 mb-1">Ask the AI Chatbot</h3>
-          <p class="text-sm text-gray-500">Our <a href="chat.html" class="text-amber-700 underline">AI assistant</a> can answer questions about HD research. It's grounded in our corpus of analyzed papers, so it cites real sources, not hallucinations. Try: "What drugs might help with HD neuroinflammation?"</p>
+          <p class="text-sm text-gray-500">Our <a href="chat.html" class="text-amber-700 underline">AI assistant</a> retrieves saved research passages and cites sources, but can still make unsupported statements. Check the cited passages. Try: "What do papers in the collection report about HD neuroinflammation?"</p>
         </div>
       </div>
 
@@ -101,12 +101,13 @@
 
       <div class="flex gap-4">
         <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">6</div>
-        <div>
+        <div class="min-w-0 flex-1">
           <h3 class="font-bold text-stone-900 mb-1">Run It Yourself</h3>
-          <p class="text-sm text-gray-500">Everything is open source. Clone the <a href="https://github.com/jravinder/hd-research-agent" class="text-amber-700 underline" target="_blank" rel="noopener noreferrer">GitHub repo</a>, install Python and Ollama, and run the research agents on your own machine. Zero cost.</p>
+          <p class="text-sm text-gray-500">Clone the <a href="https://github.com/jravinder/hd-research-agent" class="text-amber-700 underline" target="_blank" rel="noopener noreferrer">GitHub repo</a> and follow the <a href="https://github.com/jravinder/hd-research-agent/blob/main/docs/REPRODUCE_EXPERIMENT_1.md" class="text-amber-700 underline" target="_blank" rel="noopener noreferrer">setup guide</a>. You need Python, a running Ollama server and an installed model. Check the prerequisites before running a one-paper example.</p>
           <pre class="bg-gray-50 border border-gray-200 rounded-lg p-3 mt-2 text-xs overflow-x-auto"><code>git clone https://github.com/jravinder/hd-research-agent
 cd hd-research-agent && pip install -r requirements.txt
-python src/run_experiment.py</code></pre>
+python src/run_experiment.py --check
+python src/run_experiment.py --limit 1 --output-dir ./my-run</code></pre>
         </div>
       </div>
     </div>

@@ -7,24 +7,30 @@
 
 ## How the numbers are actually produced
 
-Every hypothesis score (e.g. "Nicotinamide Riboside — 95/100") comes from **a
-single call to one model** — Gemma 4 (8B, 4-bit quantized) — reading retrieved
-paper text at temperature 0.1. There is:
+Hypothesis scores are model-generated judgments, not measured probabilities.
+Their inputs and generation settings vary by run. For example, EXP-009's
+synthesis receives counts, up to 20 abbreviated model summaries, and earlier
+experiments' conclusions. It does not receive every complete source paper.
+EXP-010's hypothesis-generation call uses temperature 0.3, not 0.1.
+The saved model tag `gemma4:latest` is not a pinned model artifact and does not
+by itself establish parameter count, quantization or reproducibility.
 
-- **no ensemble** (one model, not several),
-- **no repeated sampling** (one run, not a distribution),
-- **no calibration** against known-true outcomes,
-- **no inter-rater agreement** (nothing to agree with).
+The scores do not include:
 
-**Consequence:** the two-significant-figure precision is false precision. A "95"
-and an "88" are not meaningfully distinguishable. Treat scores as coarse buckets
-(strong / promising / early), which is why the site bins them that way.
+- an ensemble-based uncertainty estimate,
+- a distribution from repeated sampling,
+- calibration against known-true outcomes,
+- inter-rater agreement.
+
+**Consequence:** a "95" and an "88" have no demonstrated relationship to a
+probability of success or a measured difference in evidence quality. Numeric
+scores and any display buckets describe the model's prioritization only.
 
 ## The five weaknesses that matter most
 
 1. **"Convergence" is not full independence.** Our convergence metric counts how
    many experiments surfaced a drug. But experiments 6–10 draw from *overlapping*
-   PubMed corpora, and each was prompted using the previous one's findings. So
+   PubMed corpora in some runs, and later prompts incorporate earlier findings. So
    convergence partly measures **prompt momentum**, not independent rediscovery.
    The NAD+ result looks strong partly because Experiment #10 was explicitly
    designed to investigate NAD+ — that is confirmation, not replication.
@@ -34,30 +40,33 @@ and an "88" are not meaningfully distinguishable. Treat scores as coarse buckets
    coherent* — precisely what language models produce fluently whether or not
    it's true.
 
-3. **A small model on frontier science.** An 8B quantized model will miss nuance,
-   conflate mechanisms, and cannot judge the statistical validity of the studies
-   it reads. It reads abstracts and some full text; it does not evaluate methods,
-   sample sizes, or reproducibility.
+3. **Model synthesis is not a methods audit.** A model can miss nuance and
+   conflate mechanisms. These runs read abstracts and selected or truncated
+   full text; their outputs do not establish study validity, adequate sample
+   sizes or reproducibility. The saved model tag is insufficient to verify
+   the exact model configuration used for a historical run.
 
 4. **The pipeline is built to confirm, not to falsify.** Search queries are
    chosen to find support for a hypothesis; the model then finds it. There is no
    systematic search for disconfirming evidence. This is the opposite of how a
    hypothesis should be stress-tested.
 
-5. **Citation integrity is not claim integrity.** Our citation validator confirms
-   every cited PMID is a *real paper* (100% on current data). It does **not**
-   verify that the paper actually supports the claim attached to it. A real
-   citation can be attached to an unsupported statement.
+5. **Citation integrity is not claim integrity.** Identifier checks can confirm
+   that a PMID resolves. They do **not** verify that the paper supports the
+   attached claim. Historical validation results cover their saved inputs,
+   not every future citation or the current corpus. A real citation can be
+   attached to an unsupported statement.
 
 ## What clinical/funding grounding does and doesn't prove
 
-Cross-referencing candidates against ClinicalTrials.gov and NIH funding is a
-genuine reality check — but it proves humans *independently found the drug
-interesting*, not that our *mechanistic rationale* is correct. Metformin scores
-well and is in a real HD trial, yet our AI experiments never independently
-derived it (convergence = 0); it was a human-seeded hypothesis. The evidence
-brief is careful to separate "AI-converged" from "clinically-real" from
-"single-axis" for exactly this reason — don't collapse them.
+ClinicalTrials.gov and NIH search matches provide registry and funding context.
+Search terms can be broad, responses can be incomplete, and records can describe
+different conditions or interventions. A match does not establish efficacy,
+safety, mechanistic correctness or independent confirmation of our hypothesis.
+No match in a bounded search does not establish that no study exists. Source
+errors must remain distinct from successful empty searches. Human-seeded
+candidates and model-generated candidates also have different provenance;
+repeated mentions should not be presented as independent discoveries.
 
 ## The ceiling: what a funded HD-informatics team would do differently
 
@@ -82,5 +91,5 @@ more useful than another confident-looking score.
 The Hub is a fast, cheap, transparent **triage and exploration** tool. Its value
 is surfacing directions and letting anyone chat with real papers — not deciding
 what is true. Every experiment page and hypothesis carries a disclaimer; this
-page is the fuller version of it. We are data scientists, not doctors, and an 8B
-model is not a substitute for a lab.
+page is the fuller version of it. We are data scientists, not doctors, and a
+model synthesis is not a substitute for a lab.

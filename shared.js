@@ -240,6 +240,10 @@ function _hdBuildPersonaSwitcher() {
   var menu = document.createElement('div');
   menu.className = 'hd-persona-menu';
   menu.setAttribute('role', 'listbox');
+  menu.setAttribute('aria-label', 'Reading level');
+  _hdBuildPersonaSwitcher.sequence = (_hdBuildPersonaSwitcher.sequence || 0) + 1;
+  menu.id = 'hd-persona-options-' + _hdBuildPersonaSwitcher.sequence;
+  trigger.setAttribute('aria-controls', menu.id);
   for (var i = 0; i < order.length; i++) {
     var p = order[i];
     var opt = document.createElement('button');
@@ -248,6 +252,7 @@ function _hdBuildPersonaSwitcher() {
     opt.setAttribute('role', 'option');
     opt.setAttribute('data-persona', p);
     opt.setAttribute('aria-selected', 'false');
+    opt.tabIndex = -1;
     opt.innerHTML =
       '<span class="hd-persona-opt-icon" translate="no">' + ICONS[p] + '</span>' +
       '<span>' + window.HDPersona.LABELS[p] + '</span>' +
@@ -257,11 +262,19 @@ function _hdBuildPersonaSwitcher() {
   wrap.appendChild(menu);
 
   function isOpen() { return wrap.classList.contains('is-open'); }
+  function focusOption(index) {
+    var opts = menu.querySelectorAll('.hd-persona-option');
+    index = Math.max(0, Math.min(opts.length - 1, index));
+    for (var k = 0; k < opts.length; k++) opts[k].tabIndex = k === index ? 0 : -1;
+    if (opts[index]) opts[index].focus();
+  }
   function openMenu() {
     wrap.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
     document.addEventListener('click', onDocClick);
     wrap.addEventListener('keydown', onDocKey);
+    var opts = Array.from(menu.querySelectorAll('.hd-persona-option'));
+    focusOption(opts.findIndex(function(opt) { return opt.getAttribute('aria-selected') === 'true'; }));
   }
   function closeMenu() {
     wrap.classList.remove('is-open');
@@ -270,13 +283,35 @@ function _hdBuildPersonaSwitcher() {
     wrap.removeEventListener('keydown', onDocKey);
   }
   function onDocClick(e) { if (!wrap.contains(e.target)) closeMenu(); }
+  wrap.addEventListener('hd:close-persona', closeMenu);
   function onDocKey(e) {
     if (e.key === 'Escape') {
+      e.preventDefault();
       e.stopPropagation();
       closeMenu();
       trigger.focus();
+    } else if (e.key === 'Tab') {
+      closeMenu();
+      trigger.focus();
+    } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      var opts = Array.from(menu.querySelectorAll('.hd-persona-option'));
+      var current = opts.indexOf(document.activeElement);
+      focusOption(e.key === 'Home' ? 0 : e.key === 'End' ? opts.length - 1 :
+        current + (e.key === 'ArrowDown' ? 1 : -1));
     }
   }
+
+  trigger.addEventListener('keydown', function(e) {
+    if (!isOpen() && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      e.stopPropagation();
+      openMenu();
+    }
+  });
+  wrap.addEventListener('focusout', function(e) {
+    if (isOpen() && !wrap.contains(e.relatedTarget)) closeMenu();
+  });
 
   trigger.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -317,12 +352,10 @@ function _hdBuildPersonaSwitcher() {
   return wrap;
 }
 
-/* Universal nav — injected on every subpage so it matches index.html.
-   Skips index.html itself (it owns the canonical nav markup) and skips
-   anything explicitly opted out via data-skip-universal-nav. */
+/* One runtime navigation for the homepage and research pages. Static markup
+   remains the no-JavaScript fallback. */
 (function() {
   var path = window.location.pathname;
-  if (path === '/' || path.endsWith('/index.html') || path.endsWith('index.html')) return;
   if (document.querySelector('[data-skip-universal-nav]')) return;
   // On chat.html, swap the "Ask HD Research" CTA for a "Home" link so the
   // top-right click doesn't reload chat.html and wipe the in-memory history.
@@ -336,16 +369,17 @@ function _hdBuildPersonaSwitcher() {
   // jump back into the landing page sections from any subpage.
   var nav = document.createElement('nav');
   nav.setAttribute('data-universal-nav', 'true');
+  nav.setAttribute('aria-label', 'Main navigation');
   nav.className = 'bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm';
   nav.innerHTML =
     '<div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-3">' +
       '<div class="flex items-center gap-3 md:gap-8 min-w-0">' +
-        '<a href="index.html" class="text-lg md:text-2xl font-bold tracking-tighter text-amber-700 shrink-0 whitespace-nowrap" style="text-decoration:none;"><span class="hidden md:inline">HD Research Hub</span><span class="md:hidden">HD Hub</span></a>' +
+        '<a href="index.html" class="text-lg md:text-2xl font-bold text-amber-700 shrink-0 whitespace-nowrap" style="text-decoration:none;letter-spacing:0;"><span class="hidden md:inline">HD Research Hub</span><span class="md:hidden">HD Hub</span></a>' +
         '<button type="button" data-mobile-nav-toggle aria-controls="mobile-nav" aria-expanded="false" class="md:hidden p-2" aria-label="Open menu">' +
           '<span class="material-symbols-outlined" aria-hidden="true">menu</span>' +
         '</button>' +
         '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium whitespace-nowrap">' +
-          '<a href="index.html#pillars" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>' +
+          '<a href="index.html#papers" class="text-stone-800 hover:text-amber-700 transition-colors">Papers</a>' +
           '<a href="index.html#trials" class="text-stone-800 hover:text-amber-700 transition-colors">Trials</a>' +
           '<a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors">Experiments</a>' +
           '<a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors">Outlook</a>' +
@@ -418,6 +452,12 @@ function _hdBuildPersonaSwitcher() {
     });
 
     function setOpen(open) {
+      if (!open) {
+        menu.querySelectorAll('.hd-persona-dd').forEach(function(child) {
+          child.dispatchEvent(new Event('hd:close-persona'));
+        });
+        if (menu.contains(document.activeElement)) toggle.focus();
+      }
       menu.classList.toggle('active', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -441,11 +481,21 @@ function _hdBuildPersonaSwitcher() {
     });
     var mobile = window.matchMedia('(max-width:1279px)');
     function placeControls() {
+      var focusedControl = controls.find(function(control) {
+        return control.element.contains(document.activeElement);
+      });
       setOpen(false);
       controls.forEach(function(control) {
+        control.element.querySelectorAll('.hd-persona-dd').forEach(function(child) {
+          child.dispatchEvent(new Event('hd:close-persona'));
+        });
         if (mobile.matches) menu.appendChild(control.element);
         else control.home.parentNode.insertBefore(control.element, control.home.nextSibling);
       });
+      if (focusedControl) {
+        var focusTarget = mobile.matches ? toggle : focusedControl.element.querySelector('button, select, input');
+        if (focusTarget) focusTarget.focus();
+      }
     }
     mobile.addEventListener('change', placeControls);
     placeControls();

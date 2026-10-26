@@ -1,0 +1,92 @@
+[
+  {
+    "id": "msh3",
+    "width": 320,
+    "colored": 3775,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P20585-F1-model_v6.cif"
+  },
+  {
+    "id": "fan1",
+    "width": 320,
+    "colored": 2882,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y2M0-F1-model_v6.cif"
+  },
+  {
+    "id": "pms1",
+    "width": 320,
+    "colored": 4197,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P54277-F1-model_v6.cif"
+  },
+  {
+    "id": "mlh1",
+    "width": 320,
+    "colored": 2810,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-model_v6.cif"
+  },
+  {
+    "id": "lig1",
+    "width": 320,
+    "colored": 2625,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P18858-F1-model_v6.cif"
+  },
+  {
+    "id": "msh3",
+    "width": 390,
+    "colored": 6482,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P20585-F1-model_v6.cif"
+  },
+  {
+    "id": "fan1",
+    "width": 390,
+    "colored": 4904,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y2M0-F1-model_v6.cif"
+  },
+  {
+    "id": "pms1",
+    "width": 390,
+    "colored": 7520,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P54277-F1-model_v6.cif"
+  },
+  {
+    "id": "mlh1",
+    "width": 390,
+    "colored": 4772,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-model_v6.cif"
+  },
+  {
+    "id": "lig1",
+    "width": 390,
+    "colored": 4360,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P18858-F1-model_v6.cif"
+  },
+  {
+    "id": "msh3",
+    "width": 1440,
+    "colored": 7260,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P20585-F1-model_v6.cif"
+  },
+  {
+    "id": "fan1",
+    "width": 1440,
+    "colored": 5463,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y2M0-F1-model_v6.cif"
+  },
+  {
+    "id": "pms1",
+    "width": 1440,
+    "colored": 8463,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P54277-F1-model_v6.cif"
+  },
+  {
+    "id": "mlh1",
+    "width": 1440,
+    "colored": 5310,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P40692-F1-model_v6.cif"
+  },
+  {
+    "id": "lig1",
+    "width": 1440,
+    "colored": 4768,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P18858-F1-model_v6.cif"
+  }
+]

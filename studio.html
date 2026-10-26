@@ -10,7 +10,24 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <style>
-  body { font-family: 'Inter', sans-serif; margin: 0; overflow: hidden; height: 100vh; }
+  body { font-family: 'Inter', sans-serif; margin: 0; }
+  .studio-shell { display: flex; height: 100dvh; }
+  .studio-workspace { min-height: 0; }
+  .studio-workspace > main { display: flex; min-height: 0; }
+  .studio-header { height: auto; min-height: 40px; flex-wrap: wrap; gap: 8px; }
+  #tab-bar { min-width: 0; flex: 1 1 240px; overflow-x: auto; }
+  #tab-bar .tab { flex-shrink: 0; white-space: nowrap; }
+  .tab > button { padding: 8px; }
+  .tab > button:focus-visible, .sidebar-item:focus-visible { outline: 2px solid #f59e0b; outline-offset: -2px; }
+  .studio-footer { height: auto; min-height: 24px; flex-wrap: wrap; gap: 8px; }
+  .studio-footer > div { flex-wrap: wrap; }
+  @media (max-width: 767px) {
+    .studio-shell { flex-direction: column; height: auto; min-height: 100dvh; }
+    .studio-shell > aside { width: 100%; height: auto; }
+    .studio-shell > aside > nav { max-height: 180px; flex: none; }
+    .studio-shell .studio-workspace { flex: none; height: 100dvh; }
+    .studio-footer { padding-top: 8px; padding-bottom: 8px; }
+  }
   .sidebar-item { transition: all 0.15s; }
   .sidebar-item:hover { background: rgba(255,255,255,0.05); }
   .sidebar-item.active { background: rgba(180,83,9,0.15); border-left: 2px solid #b45309; }
@@ -22,19 +39,19 @@
   .status-dot { width: 6px; height: 6px; border-radius: 50%; }
   .status-live { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.5); }
   .mono { font-family: 'JetBrains Mono', monospace; }
-  #content-frame { border: none; width: 100%; height: 100%; background: #fafafa; }
+  #content-frame { display: block; flex: 1; min-width: 0; border: none; width: 100%; height: auto; background: #fafafa; }
 </style>
 </head>
 <body class="bg-[#0A0A0A] text-white" data-skip-universal-nav="true">
 
-<div class="flex h-screen">
+<div class="studio-shell">
 
   <!-- Sidebar -->
   <aside class="w-60 bg-[#141414] border-r border-zinc-800/50 flex flex-col h-full shrink-0">
     <div class="px-5 py-5 border-b border-zinc-800/50">
       <div class="flex items-center gap-2.5">
         <div class="status-dot status-live"></div>
-        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-300">HD Research</span>
+        <h1 class="text-[16px] font-bold text-zinc-300">HD Research Studio</h1>
       </div>
       <div class="text-[10px] text-zinc-600 uppercase tracking-widest mt-1 mono">Studio v1.0</div>
     </div>
@@ -142,33 +159,23 @@
   </aside>
 
   <!-- Main area -->
-  <div class="flex-1 flex flex-col min-w-0">
-    <header class="h-10 bg-[#1A1A1A] border-b border-zinc-800/50 flex items-center px-4 shrink-0">
+  <div class="studio-workspace flex-1 flex flex-col min-w-0">
+    <header class="studio-header bg-[#1A1A1A] border-b border-zinc-800/50 flex items-center px-4 shrink-0">
       <div class="flex items-center gap-1" id="tab-bar">
-        <div class="tab active px-4 py-2 flex items-center gap-2 cursor-pointer rounded-t" data-tab="dashboard" onclick="loadPage('index.html','dashboard')">
-          <span class="text-[11px] font-semibold text-zinc-300">Dashboard</span>
+        <div class="tab active flex items-center rounded-t" data-tab="dashboard">
+          <button type="button" class="text-[11px] font-semibold text-zinc-300" aria-pressed="true" onclick="loadPage('index.html','dashboard')">Dashboard</button>
         </div>
-      </div>
-      <div class="ml-auto flex items-center gap-4">
-        <div class="flex items-center gap-2">
-          <span class="status-dot status-live"></span>
-          <span class="text-[10px] mono text-zinc-500">Auto-refresh active</span>
-        </div>
-        <span class="text-[10px] mono text-zinc-600">gemma4:26b</span>
       </div>
     </header>
 
     <main class="flex-1 overflow-hidden">
-      <iframe id="content-frame" src="index.html"></iframe>
+      <iframe id="content-frame" title="Research workspace" src="index.html"></iframe>
     </main>
 
-    <footer class="h-6 bg-[#1A1A1A] border-t border-zinc-800/50 flex items-center px-4 shrink-0">
+    <footer class="studio-footer bg-[#1A1A1A] border-t border-zinc-800/50 flex items-center px-4 shrink-0">
       <div class="flex items-center gap-6 text-[10px] mono text-zinc-600">
         <span>Huntington's Disease</span>
-        <span>65 papers</span>
-        <span>42 candidates</span>
         <span>5 targets</span>
-        <span class="text-amber-600">$0 cloud cost</span>
       </div>
       <div class="ml-auto text-[10px] mono text-zinc-700">MIT License</div>
     </footer>
@@ -185,33 +192,52 @@ function loadPage(url, navId) {
 
   var tabBar = document.getElementById('tab-bar');
   var existingTab = tabBar.querySelector('[data-tab="' + navId + '"]');
-  tabBar.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+  tabBar.querySelectorAll('.tab').forEach(function(t) {
+    t.classList.remove('active');
+    t.querySelector('button').setAttribute('aria-pressed', 'false');
+  });
 
   if (existingTab) {
     existingTab.classList.add('active');
+    existingTab.querySelector('button').setAttribute('aria-pressed', 'true');
   } else {
     var label = navEl ? navEl.querySelector('span.text-\\[12px\\], span.text-\\[11px\\]').textContent : navId;
     var tab = document.createElement('div');
-    tab.className = 'tab active px-4 py-2 flex items-center gap-2 cursor-pointer rounded-t';
+    tab.className = 'tab active flex items-center rounded-t';
     tab.setAttribute('data-tab', navId);
-    tab.innerHTML = '<span class="text-[11px] font-semibold text-zinc-300">' + label + '</span>' +
-      '<span class="text-zinc-600 hover:text-zinc-400 text-[14px] leading-none" onclick="event.stopPropagation(); closeTab(this)">&times;</span>';
-    tab.onclick = function() { loadPage(url, navId); };
+    var openButton = document.createElement('button');
+    openButton.type = 'button';
+    openButton.className = 'text-[11px] font-semibold text-zinc-300';
+    openButton.textContent = label;
+    openButton.setAttribute('aria-pressed', 'true');
+    openButton.onclick = function() { loadPage(url, navId); };
+    var closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'text-zinc-400 text-[14px] leading-none';
+    closeButton.textContent = '\u00d7';
+    closeButton.setAttribute('aria-label', 'Close ' + label);
+    closeButton.onclick = function() { closeTab(this); };
+    tab.append(openButton, closeButton);
     tabBar.appendChild(tab);
   }
+  tabBar.querySelector('.tab.active').scrollIntoView({ block: 'nearest', inline: 'nearest' });
   return false;
 }
 
 function closeTab(closeBtn) {
   var tab = closeBtn.parentElement;
   var wasActive = tab.classList.contains('active');
+  var hadFocus = tab.contains(document.activeElement);
   tab.remove();
   if (wasActive) {
     var remaining = document.querySelectorAll('.tab');
     if (remaining.length > 0) {
-      remaining[remaining.length - 1].classList.add('active');
-      remaining[remaining.length - 1].click();
+      var nextButton = remaining[remaining.length - 1].querySelector('button');
+      nextButton.click();
+      nextButton.focus();
     }
+  } else if (hadFocus) {
+    document.querySelector('.tab.active > button').focus();
   }
 }
 </script>

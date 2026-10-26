@@ -18,7 +18,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <link href="shared.css" rel="stylesheet">
+<link href="shared.css" rel="stylesheet">
+<link href="experiment-design.css" rel="stylesheet">
   <link href="media/experiment-11/lab/lab.css?v=concept-20261008" rel="stylesheet">
   <link rel="modulepreload" href="media/experiment-11/lab/model.mjs">
   <link rel="modulepreload" href="media/experiment-11/lab/scene.mjs">
@@ -26,26 +27,27 @@
   <link rel="modulepreload" href="media/experiment-11/lab/vendor/three/build/three.core.min.js">
   <link rel="modulepreload" href="media/experiment-11/lab/vendor/three/examples/jsm/controls/OrbitControls.js">
 </head>
-<body class="shoe-lab">
+<body class="experiment-page shoe-lab">
   <header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
-  <main id="main-content">
+<main id="main-content">
     <div class="lab-intro lab-width">
-      <div class="lab-meta"><a href="research.html?experiment=EXP-011">EXP-011</a><span>Concept</span></div>
+  <nav class="experiment-navigation" aria-label="Experiment navigation">
+    <a href="research.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>All experiments</a>
+    <a href="research.html?experiment=EXP-011">Publication record</a>
+  </nav>
       <h1>Chorea footwear</h1>
+      <p class="concept-label">Concept / 011</p>
+      <p class="intro-lead">A footwear concept for people living with Huntington's disease. It explores a wider base, an open instep and broad straps as starting points for movement and fit research.</p>
+      <p class="intro-context">Why footwear? A small <a href="https://pubmed.ncbi.nlm.nih.gov/28851209/" target="_blank" rel="noopener noreferrer">HD gait study <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a> found more variable steps and a wider walking base. That motivates a design question, not a footwear prescription: could the shape and fastening of a shoe better accommodate changing movement?</p>
     </div>
 
+    <div class="concept-workspace">
     <section class="concept-stage" aria-label="Footwear concept">
       <div id="shoe-viewer" data-viewer-state="loading" role="img" aria-label="Illustrative shoe concept with a flared base, low midsole, heel support and midfoot strap. Component descriptions follow.">
         <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster-v3.png" alt="115 mm footwear concept with broad straps and pull loops."><figcaption id="viewer-status" role="status">Concept</figcaption></figure>
       </div>
       <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">115</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
       <div class="viewer-toolbar lab-width" id="viewer-tools" hidden>
-        <div class="base-profile-row">
-          <div class="base-profiles" role="group" aria-label="Base profile">
-            <button type="button" data-base-flare="10" aria-pressed="true" title="Reset concept width">Concept</button>
-          </div>
-          <p class="profile-dimension"><output id="profile-width" aria-live="polite">115</output> mm wide</p>
-        </div>
         <div class="view-modes" role="group" aria-label="Camera view">
           <button type="button" data-view="perspective" aria-pressed="true">3D</button>
           <button type="button" data-view="side" aria-pressed="false">Side</button>
@@ -54,7 +56,7 @@
           <button type="button" data-view="section" aria-pressed="false">Cutaway</button>
         </div>
         <div class="viewer-options">
-          <label><input type="checkbox" id="compare-bases"> Compare bases</label>
+          <label><input type="checkbox" id="compare-bases" aria-label="Compare bases"> Compare</label>
           <label title="Rotate the concept"><input type="checkbox" id="spin-shoe"> Rotate</label>
           <button type="button" id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out"><span class="material-symbols-outlined" aria-hidden="true">zoom_out</span></button>
           <button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in"><span class="material-symbols-outlined" aria-hidden="true">zoom_in</span></button>
@@ -74,10 +76,34 @@
         <button type="button" data-part="outsole" aria-pressed="false"><span class="part-number">05</span> Outsole</button>
       </div>
       <div class="component-detail" aria-live="polite" aria-atomic="true">
-        <div><p class="evidence-tag" id="part-status">01</p><h3 id="part-title">Flared base</h3><p id="part-description">A low sole with a wider edge.</p></div>
+        <div><p class="evidence-tag" id="part-status">01</p><h3 id="part-title">Flared base</h3><p id="part-description">A low sole with a wider edge, exploring more lateral contact without a tall platform.</p></div>
         <details class="component-notes"><summary>Design notes</summary><p id="part-unknown">Ground contact, turning and toe clearance need testing.</p><a id="part-source" href="#model">Model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></details>
       </div>
+      <div class="detail-actions" id="detail-actions" hidden>
+        <button type="button" id="focus-part"><span class="material-symbols-outlined" aria-hidden="true">center_focus_strong</span>Inspect detail</button>
+        <button type="button" id="whole-shoe"><span class="material-symbols-outlined" aria-hidden="true">fit_screen</span>Whole shoe</button>
+      </div>
+      <div class="studio-width" id="studio-width" hidden>
+        <div class="base-profile-row">
+          <label for="studio-flare">Base width</label>
+          <p class="profile-dimension"><output id="profile-width" aria-live="polite">115</output> mm</p>
+        </div>
+        <input id="studio-flare" type="range" min="0" max="60" step="0.5" value="10" aria-label="Added base width per side">
+        <div class="range-ends"><span>95 mm</span><span>215 mm</span></div>
+        <div class="base-profiles" role="group" aria-label="Base profile"><button type="button" data-base-flare="10" aria-pressed="true" title="Reset concept width">Concept</button></div>
+      </div>
       <noscript><p>Upper, heel support, straps and outsole are untested.</p></noscript>
+    </section>
+    </div>
+
+    <section class="concept-brief lab-width" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Why these features?</h2>
+      <dl class="design-rationale">
+        <div><dt>Wider, low base</dt><dd>The flared edge explores a larger contact area. More width also raises questions about toe clearance and turning; the geometry model cannot settle that trade-off.</dd></div>
+        <div><dt>Straps and pull loops</dt><dd>An open instep and broad fastening replace small laces in this concept. The intent is simpler handling, but grip, closure force and pressure still need to be measured.</dd></div>
+        <div><dt>Heel and sole structure</dt><dd>The heel panel explores how the foot could be held, while separate sole regions explore flex. Their shape is a proposal, not a tested material or support system.</dd></div>
+      </dl>
+      <div class="concept-next"><h3>What comes next?</h3><p>Co-design with people living with HD, caregivers and footwear specialists, then fit and handling prototypes. Any claim about walking would require a separate gait study. This version is a digital concept, not a wearable prototype.</p></div>
     </section>
 
     <details class="research-details" id="research-details">

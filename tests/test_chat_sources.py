@@ -7,6 +7,52 @@ from test_chat_security import chat, request
 
 
 class ChatSourceTests(unittest.TestCase):
+    def test_project_note_fallback_uses_neutral_publication_wording(self):
+        note = {"id": "EXP-026", "status": "published", "category": "project_note",
+                "title": "Project connections", "summary": "Saved project context.",
+                "limitations": ["No new experiment was run."]}
+        concept = {"id": "EXP-011", "status": "published", "category": "concept",
+                   "title": "Footwear concept", "summary": "Illustrative design.",
+                   "limitations": ["Not for wear."]}
+        disclaimer = "*This is AI-generated research analysis, not medical advice.*"
+        for records in ([note], [note, concept]):
+            with self.subTest(categories=[record["category"] for record in records]):
+                sources = [{"source_kind": "experiment", "experiment_id": record["id"]}
+                           for record in records]
+                with patch("src.publications.load_publications", return_value=records):
+                    fallback = chat._source_fallback(sources)
+                self.assertTrue(fallback.endswith(disclaimer))
+                prose = fallback[:-len(disclaimer)]
+                self.assertIn("saved publication record", prose)
+                self.assertNotRegex(prose.lower(), r"\b(study|analysis)\b")
+                for record in records:
+                    self.assertIn(record["summary"], prose)
+                    for limitation in record["limitations"]:
+                        self.assertIn(limitation, prose)
+
+    def test_source_category_comes_from_registry_not_tool_output(self):
+        for category in ("analysis", "concept", "project_note"):
+            with self.subTest(category=category):
+                pub = {"id": "EXP-026", "status": "published", "category": category,
+                       "run_state": "completed", "title": "Saved record"}
+                with patch("src.publications.load_publications", return_value=[pub]):
+                    source = chat._collect_sources([{"result": {"experiments": [
+                        {"id": "EXP-026", "category": "forged"}]} }])[0]
+                self.assertEqual(source["category"], category)
+                self.assertEqual(source["run_state"], "completed")
+                self.assertEqual(source["source_kind"], "experiment")
+
+    def test_source_category_rejects_missing_and_invalid_values(self):
+        for category in (None, "", "unknown", "<img onerror=alert(1)>", [], {}):
+            with self.subTest(category=category):
+                pub = {"id": "EXP-026", "status": "published", "category": category}
+                if category is None:
+                    del pub["category"]
+                with patch("src.publications.load_publications", return_value=[pub]):
+                    source = chat._collect_sources([{"result": {"experiments": [
+                        {"id": "EXP-026", "category": "analysis"}]} }])[0]
+                self.assertNotIn("category", source)
+
     def test_experiment_source_is_not_counted_as_a_paper_by_handler(self):
         with patch.object(chat, "ask_with_tools", side_effect=[
             ("", [{"name": "get_experiment_findings", "args": {"experiment": "EXP-011"}}]),
@@ -72,12 +118,13 @@ class ChatSourceTests(unittest.TestCase):
         self.assertEqual(sources[1]["source_kind"], "experiment_finding")
         self.assertLessEqual(len(sources[1]["excerpt"]), 600)
         ranked = chat._prioritize_cited("[10000010]", sources)
-        self.assertEqual(ranked[0]["pmid"], "10000010")
+        self.assertEqual(ranked[0]["experiment_id"], "EXP-011")
+        self.assertFalse(chat._citations_supported("[10000010]", sources))
         self.assertTrue(any(s.get("experiment_id") == "EXP-011" for s in ranked))
 
     def test_untrusted_paper_urls_and_invalid_pmids_are_not_forwarded(self):
         sources = chat._collect_sources([{"result": {"results": [
-            {"pmid": "123", "source_url": "javascript:alert(1)", "pmcid": "PMC456/../../evil"},
+            {"pmid": "123", "title": "Retrieved paper", "source_url": "javascript:alert(1)", "pmcid": "PMC456/../../evil"},
             {"pmid": "//evil.example"}, {"pmid": "0"},
         ]}}])
         self.assertEqual(len(sources), 1)

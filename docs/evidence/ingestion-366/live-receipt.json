@@ -1,0 +1,39 @@
+{
+  "mode": "live_transport_no_model",
+  "pmid": "41639620",
+  "started_at": "2026-10-24T06:50:05.127203+00:00",
+  "scope": "New to an isolated corpus, not necessarily newly published; local retrieval only.",
+  "evidence": [
+    {
+      "section": "Methods",
+      "pmid": "41639620",
+      "pmcid": "PMC12964631",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12964631/",
+      "passage_characters": 420,
+      "passage_sha256": "9b45d21460b5458f32b005ca0e48707fb4b0bc6e2f17f9a8b1bd55d2bf2566e0",
+      "retrieved_characters": 420
+    },
+    {
+      "section": "Results",
+      "pmid": "41639620",
+      "pmcid": "PMC12964631",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12964631/",
+      "passage_characters": 1387,
+      "passage_sha256": "45752c382bc3c23ebf8a43870c2d9bf711da054d8c727ab8f6eaa46b768a442c",
+      "retrieved_characters": 600
+    }
+  ],
+  "indexing": {
+    "attempted_at": "2026-10-24T06:50:07.715943+00:00",
+    "status": "ok",
+    "attempted_papers": 1,
+    "full_text_ingested": 1,
+    "abstracts_ingested": 0,
+    "failed_papers": 0,
+    "deferred_papers": 0,
+    "retry_papers": 0,
+    "conversion_failed_papers": 0
+  },
+  "status": "passed",
+  "finished_at": "2026-10-24T06:50:09.948554+00:00"
+}

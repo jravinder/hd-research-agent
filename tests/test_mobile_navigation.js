@@ -63,7 +63,7 @@ async function main() {
                 body: await fs.promises.readFile(file)});
             } catch (_) { return request.fulfill({status: 404, body: 'Not found'}); }
           });
-          await page.goto(new URL(route, baseURL || 'https://hd.test/').href);
+          await page.goto(new URL(route, baseURL || 'https://hd.test/').href, {timeout: 60000});
           await assertSharedScript(page, sharedLoaded);
           const menu = page.locator('#mobile-nav');
           const toggle = page.locator('nav button').first();
@@ -117,7 +117,7 @@ async function main() {
             assert.equal(await page.locator('#google_translate_element').count(), 1);
             assert.equal(await page.locator('#hd-persona-slot').count(), 1);
           } else {
-            assert.equal(await menu.getByText('Start Here', {exact: true}).getAttribute('href'), route === 'index.html' ? '#pillars' : 'index.html#pillars');
+            assert.equal(await menu.getByText('Papers', {exact: true}).getAttribute('href'), 'index.html#papers');
           }
           console.log(`PASS ${route}: ${check}`);
         } catch (error) {

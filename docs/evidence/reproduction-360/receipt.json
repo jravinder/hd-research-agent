@@ -1,0 +1,60 @@
+{
+  "kind": "execution_acceptance_not_scientific_validation",
+  "verified_on": "2026-10-24",
+  "source_revision": "085d351c38940e560982dfd5984e3a5e68b73847",
+  "source": "Clean git archive and fresh virtual environment",
+  "command": "HD_AGENT_MODEL=gemma4:latest OLLAMA_BASE_URL=http://localhost:11434 venv/bin/python src/run_experiment.py --limit 1 --output-dir NEW_DIRECTORY",
+  "exit_code": 0,
+  "python": "3.14.7",
+  "ollama": "0.40.7",
+  "hardware": {
+    "model": "Mac14,7",
+    "memory_bytes": 25769803776
+  },
+  "model": {
+    "tag": "gemma4:latest",
+    "installed_digest": "9ec987e7d0683d0f26056754a4e7c8dfec07f443f1b16b4cc70ebc676466aed5",
+    "reported_parameter_size": "8.0B",
+    "reported_quantization": "Q4_K_M",
+    "request_temperature": 0.1
+  },
+  "input": {
+    "path": "data/papers_full.json",
+    "sha256": "70748922a8ce28b5d12f219b90367168de87f63ec8a3d87957ff765e63509468",
+    "paper_limit": 1,
+    "pmid": "41233526",
+    "abstract_characters_sent": 800
+  },
+  "outcome": {
+    "analyses": 1,
+    "analysis_failures": 0,
+    "hypotheses": 5
+  },
+  "dependencies": {
+    "certifi": "2026.10.23",
+    "charset-normalizer": "3.5.2",
+    "idna": "3.20",
+    "markdown-it-py": "4.2.0",
+    "mdurl": "0.1.2",
+    "numpy": "2.5.4",
+    "Pygments": "2.21.0",
+    "redis": "8.1.0",
+    "requests": "2.34.2",
+    "rich": "15.0.0",
+    "urllib3": "2.8.0"
+  },
+  "artifacts": {
+    "clean-run-results.json": "653ed829787427727f63a2c3fdcd95097a7d524d7b7b88e4cb6bf6b763a684b3",
+    "clean-run-report.md": "2cda02f0026f7907503243c385ea95454f3f96ecb795a86549df2566ae2af169"
+  },
+  "original_results_sha256": "c7896698b44d6104a6d175f725e7bfc99a3d6363eaf31b786720a479ae496400",
+  "results_semantically_equal": true,
+  "timestamp": "2026-10-24T02:15:19.294887",
+  "limitations": [
+    "Execution acceptance only; no claim-level, drug-approval, efficacy or safety verification.",
+    "Explicit alternate model, not historical llama3.1:8b reproduction.",
+    "One paper, not the complete snapshot or Kaggle GPU execution.",
+    "Generated hypotheses differed between the two successful runs.",
+    "JSON evidence copy adds a trailing newline; semantic equality and both hashes recorded."
+  ]
+}

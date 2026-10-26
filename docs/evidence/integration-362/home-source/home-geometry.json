@@ -1,0 +1,2022 @@
+[
+  {
+    "width": 320,
+    "view": "papers",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 553.875,
+      "bottom": 581.875,
+      "left": 16,
+      "right": 304,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 640.0625,
+      "bottom": 1148.84375,
+      "left": 16,
+      "right": 304,
+      "height": 508.78125
+    },
+    "firstRecordHeading": {
+      "top": 710.65625,
+      "bottom": 762.84375,
+      "left": 16,
+      "right": 304,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 304,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 304,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 304,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 304,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 524.4375,
+          "left": 16,
+          "right": 304,
+          "height": 156.875
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 532.4375,
+          "bottom": 553.875,
+          "left": 16,
+          "right": 304,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 553.875,
+      "bottom": 632.0625,
+      "left": 16,
+      "right": 304,
+      "height": 78.1875
+    }
+  },
+  {
+    "width": 320,
+    "view": "trials",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 304,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 748.578125,
+      "bottom": 1024.109375,
+      "left": 16,
+      "right": 304,
+      "height": 275.53125
+    },
+    "firstRecordHeading": {
+      "top": 791.375,
+      "bottom": 843.5625,
+      "left": 16,
+      "right": 304,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 304,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 304,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 304,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 304,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 304,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 304,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 740.578125,
+      "left": 16,
+      "right": 304,
+      "height": 216.75
+    }
+  },
+  {
+    "width": 320,
+    "view": "news",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 304,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 610.015625,
+      "bottom": 964.75,
+      "left": 16,
+      "right": 304,
+      "height": 354.734375
+    },
+    "firstRecordHeading": {
+      "top": 652.8125,
+      "bottom": 705,
+      "left": 16,
+      "right": 304,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 304,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 304,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 304,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 304,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 304,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 304,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 602.015625,
+      "left": 16,
+      "right": 304,
+      "height": 78.1875
+    }
+  },
+  {
+    "width": 320,
+    "view": "experiments",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 304,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 633.109375,
+      "bottom": 935.34375,
+      "left": 16,
+      "right": 304,
+      "height": 302.234375
+    },
+    "firstRecordHeading": {
+      "top": 675.90625,
+      "bottom": 728.09375,
+      "left": 16,
+      "right": 304,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 304,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 304,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 304,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 304,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 304,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 304,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 625.109375,
+      "left": 16,
+      "right": 304,
+      "height": 101.28125
+    }
+  },
+  {
+    "width": 320,
+    "view": "concepts",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 304,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 610.015625,
+      "bottom": 1301.75,
+      "left": 16,
+      "right": 304,
+      "height": 691.734375
+    },
+    "firstRecordHeading": {
+      "top": 884.8125,
+      "bottom": 937,
+      "left": 16,
+      "right": 304,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 304,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 304,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 304,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 304,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 304,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 304,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 602.015625,
+      "left": 16,
+      "right": 304,
+      "height": 78.1875
+    }
+  },
+  {
+    "width": 390,
+    "view": "papers",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 553.875,
+      "bottom": 581.875,
+      "left": 16,
+      "right": 374,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 616.96875,
+      "bottom": 1001.453125,
+      "left": 16,
+      "right": 374,
+      "height": 384.484375
+    },
+    "firstRecordHeading": {
+      "top": 663.765625,
+      "bottom": 715.953125,
+      "left": 16,
+      "right": 374,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 374,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 374,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 374,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 374,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 524.4375,
+          "left": 16,
+          "right": 374,
+          "height": 156.875
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 532.4375,
+          "bottom": 553.875,
+          "left": 16,
+          "right": 374,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 553.875,
+      "bottom": 608.96875,
+      "left": 16,
+      "right": 374,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 390,
+    "view": "trials",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 374,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 725.484375,
+      "bottom": 1001.015625,
+      "left": 16,
+      "right": 374,
+      "height": 275.53125
+    },
+    "firstRecordHeading": {
+      "top": 768.28125,
+      "bottom": 820.46875,
+      "left": 16,
+      "right": 374,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 374,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 374,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 374,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 374,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 374,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 374,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 717.484375,
+      "left": 16,
+      "right": 374,
+      "height": 193.65625
+    }
+  },
+  {
+    "width": 390,
+    "view": "news",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 374,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 610.015625,
+      "bottom": 938.5,
+      "left": 16,
+      "right": 374,
+      "height": 328.484375
+    },
+    "firstRecordHeading": {
+      "top": 652.8125,
+      "bottom": 705,
+      "left": 16,
+      "right": 374,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 374,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 374,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 374,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 374,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 374,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 374,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 602.015625,
+      "left": 16,
+      "right": 374,
+      "height": 78.1875
+    }
+  },
+  {
+    "width": 390,
+    "view": "experiments",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 374,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 610.015625,
+      "bottom": 886,
+      "left": 16,
+      "right": 374,
+      "height": 275.984375
+    },
+    "firstRecordHeading": {
+      "top": 652.8125,
+      "bottom": 705,
+      "left": 16,
+      "right": 374,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 374,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 374,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 374,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 374,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 374,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 374,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 602.015625,
+      "left": 16,
+      "right": 374,
+      "height": 78.1875
+    }
+  },
+  {
+    "width": 390,
+    "view": "concepts",
+    "heading": {
+      "top": 96,
+      "bottom": 133.5,
+      "left": 16,
+      "right": 271.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 523.828125,
+      "bottom": 551.828125,
+      "left": 16,
+      "right": 374,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 586.921875,
+      "bottom": 1278.65625,
+      "left": 16,
+      "right": 374,
+      "height": 691.734375
+    },
+    "firstRecordHeading": {
+      "top": 914.21875,
+      "bottom": 966.40625,
+      "left": 16,
+      "right": 374,
+      "height": 52.1875
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 96,
+          "bottom": 164.25,
+          "left": 16,
+          "right": 374,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 174.25,
+          "bottom": 251.6875,
+          "left": 16,
+          "right": 374,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 259.6875,
+          "bottom": 302.5625,
+          "left": 16,
+          "right": 374,
+          "height": 42.875
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 312.5625,
+          "bottom": 357.5625,
+          "left": 16,
+          "right": 374,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 367.5625,
+          "bottom": 494.390625,
+          "left": 16,
+          "right": 374,
+          "height": 126.828125
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 502.390625,
+          "bottom": 523.828125,
+          "left": 16,
+          "right": 374,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 523.828125,
+      "bottom": 578.921875,
+      "left": 16,
+      "right": 374,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 768,
+    "view": "papers",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 28,
+      "right": 283.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 28,
+      "right": 740,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 868.734375,
+      "left": 28,
+      "right": 740,
+      "height": 287.640625
+    },
+    "firstRecordHeading": {
+      "top": 631.890625,
+      "bottom": 657.984375,
+      "left": 28,
+      "right": 740,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 28,
+          "right": 740,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 28,
+          "right": 740,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 28,
+          "right": 740,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 28,
+          "right": 740,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 28,
+      "right": 740,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 768,
+    "view": "trials",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 28,
+      "right": 283.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 28,
+      "right": 740,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 627.28125,
+      "bottom": 858.46875,
+      "left": 28,
+      "right": 740,
+      "height": 231.1875
+    },
+    "firstRecordHeading": {
+      "top": 674.078125,
+      "bottom": 700.171875,
+      "left": 28,
+      "right": 740,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 28,
+          "right": 740,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 28,
+          "right": 740,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 28,
+          "right": 740,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 28,
+          "right": 740,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 611.28125,
+      "left": 28,
+      "right": 740,
+      "height": 101.28125
+    }
+  },
+  {
+    "width": 768,
+    "view": "news",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 28,
+      "right": 283.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 28,
+      "right": 740,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 812.734375,
+      "left": 28,
+      "right": 740,
+      "height": 231.640625
+    },
+    "firstRecordHeading": {
+      "top": 627.890625,
+      "bottom": 653.984375,
+      "left": 28,
+      "right": 740,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 28,
+          "right": 740,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 28,
+          "right": 740,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 28,
+          "right": 740,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 28,
+          "right": 740,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 28,
+      "right": 740,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 768,
+    "view": "experiments",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 28,
+      "right": 283.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 28,
+      "right": 740,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 786.484375,
+      "left": 28,
+      "right": 740,
+      "height": 205.390625
+    },
+    "firstRecordHeading": {
+      "top": 627.890625,
+      "bottom": 653.984375,
+      "left": 28,
+      "right": 740,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 28,
+          "right": 740,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 28,
+          "right": 740,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 28,
+          "right": 740,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 28,
+          "right": 740,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 28,
+      "right": 740,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 768,
+    "view": "concepts",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 28,
+      "right": 283.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 28,
+      "right": 740,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 917.734375,
+      "left": 28,
+      "right": 740,
+      "height": 336.640625
+    },
+    "firstRecordHeading": {
+      "top": 627.890625,
+      "bottom": 653.984375,
+      "left": 28,
+      "right": 740,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 28,
+          "right": 740,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 28,
+          "right": 740,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 28,
+          "right": 740,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 28,
+          "right": 740,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 28,
+          "right": 740,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 28,
+      "right": 740,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 1440,
+    "view": "papers",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 188,
+      "right": 443.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 188,
+      "right": 1252,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 868.734375,
+      "left": 188,
+      "right": 1252,
+      "height": 287.640625
+    },
+    "firstRecordHeading": {
+      "top": 631.890625,
+      "bottom": 657.984375,
+      "left": 188,
+      "right": 1137.9375,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 188,
+          "right": 1252,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 188,
+          "right": 1252,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 188,
+          "right": 1252,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 188,
+          "right": 1252,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 188,
+      "right": 1252,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 1440,
+    "view": "trials",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 188,
+      "right": 443.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 188,
+      "right": 1252,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 604.1875,
+      "bottom": 835.375,
+      "left": 188,
+      "right": 1252,
+      "height": 231.1875
+    },
+    "firstRecordHeading": {
+      "top": 650.984375,
+      "bottom": 677.078125,
+      "left": 188,
+      "right": 1137.9375,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 188,
+          "right": 1252,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 188,
+          "right": 1252,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 188,
+          "right": 1252,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 188,
+          "right": 1252,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 588.1875,
+      "left": 188,
+      "right": 1252,
+      "height": 78.1875
+    }
+  },
+  {
+    "width": 1440,
+    "view": "news",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 188,
+      "right": 443.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 188,
+      "right": 1252,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 812.734375,
+      "left": 188,
+      "right": 1252,
+      "height": 231.640625
+    },
+    "firstRecordHeading": {
+      "top": 627.890625,
+      "bottom": 653.984375,
+      "left": 188,
+      "right": 1137.9375,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 188,
+          "right": 1252,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 188,
+          "right": 1252,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 188,
+          "right": 1252,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 188,
+          "right": 1252,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 188,
+      "right": 1252,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 1440,
+    "view": "experiments",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 188,
+      "right": 443.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 188,
+      "right": 1252,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 786.484375,
+      "left": 188,
+      "right": 1252,
+      "height": 205.390625
+    },
+    "firstRecordHeading": {
+      "top": 627.890625,
+      "bottom": 653.984375,
+      "left": 188,
+      "right": 1137.9375,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 188,
+          "right": 1252,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 188,
+          "right": 1252,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 188,
+          "right": 1252,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 188,
+          "right": 1252,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 188,
+      "right": 1252,
+      "height": 55.09375
+    }
+  },
+  {
+    "width": 1440,
+    "view": "concepts",
+    "heading": {
+      "top": 108,
+      "bottom": 145.5,
+      "left": 188,
+      "right": 443.703125,
+      "height": 37.5
+    },
+    "viewHeading": {
+      "top": 510,
+      "bottom": 538,
+      "left": 188,
+      "right": 1252,
+      "height": 28
+    },
+    "firstRecord": {
+      "top": 581.09375,
+      "bottom": 843.890625,
+      "left": 188,
+      "right": 1252,
+      "height": 262.796875
+    },
+    "firstRecordHeading": {
+      "top": 627.890625,
+      "bottom": 653.984375,
+      "left": 188,
+      "right": 1137.9375,
+      "height": 26.09375
+    },
+    "flow": [
+      {
+        "selector": ".home-heading",
+        "box": {
+          "top": 108,
+          "bottom": 176.25,
+          "left": 188,
+          "right": 1252,
+          "height": 68.25
+        }
+      },
+      {
+        "selector": "form.home-question",
+        "box": {
+          "top": 194.25,
+          "bottom": 271.6875,
+          "left": 188,
+          "right": 1252,
+          "height": 77.4375
+        }
+      },
+      {
+        "selector": ".home-disclaimer",
+        "box": {
+          "top": 291.6875,
+          "bottom": 313.125,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      },
+      {
+        "selector": ".home-views",
+        "box": {
+          "top": 329.125,
+          "bottom": 374.125,
+          "left": 188,
+          "right": 1252,
+          "height": 45
+        }
+      },
+      {
+        "selector": "#home-controls",
+        "box": {
+          "top": 390.125,
+          "bottom": 464.5625,
+          "left": 188,
+          "right": 1252,
+          "height": 74.4375
+        }
+      },
+      {
+        "selector": "#home-result-count",
+        "box": {
+          "top": 488.5625,
+          "bottom": 510,
+          "left": 188,
+          "right": 1252,
+          "height": 21.4375
+        }
+      }
+    ],
+    "panelHeading": {
+      "top": 510,
+      "bottom": 565.09375,
+      "left": 188,
+      "right": 1252,
+      "height": 55.09375
+    }
+  }
+]

@@ -25,7 +25,7 @@ class PublicationTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "data").mkdir()
         self.record = {
-            "id": "EXP-001", "number": 1, "status": "published",
+            "id": "EXP-001", "number": 1, "status": "published", "category": "analysis",
             "title": "A literature experiment", "question": "What patterns recur?",
             "method": "Read abstracts.", "summary": "A hypothesis, not a finding.",
             "limitations": ["Not clinically validated."], "run_state": "completed",
@@ -76,6 +76,64 @@ class PublicationTests(unittest.TestCase):
         workspace = self.api.build_workspace(self.root)
         self.assertEqual(workspace["stats"]["publications"], 1)
         self.assertEqual([p["id"] for p in workspace["publications"]], ["EXP-001"])
+
+    def test_category_is_required_even_for_drafts(self):
+        for status in ("published", "draft"):
+            with self.subTest(status=status):
+                record = dict(self.record, status=status)
+                del record["category"]
+                self.save([record])
+                errors = self.api.validate_publications(self.root)
+                self.assertTrue(any("missing field category" in error for error in errors))
+                with self.assertRaises(ValueError):
+                    self.api.build_workspace(self.root)
+
+    def test_invalid_categories_are_rejected_without_crashing(self):
+        for category in (None, "", "Analysis", "completed", " analysis ", [], {}, True, 1):
+            with self.subTest(category=category):
+                self.save([dict(self.record, category=category)])
+                errors = self.api.validate_publications(self.root)
+                self.assertTrue(any("category must be" in error for error in errors))
+                with self.assertRaises(ValueError):
+                    self.api.build_workspace(self.root)
+
+    def test_categories_are_exported_independently_of_run_state(self):
+        for category in ("analysis", "concept", "project_note"):
+            for run_state in ("completed", "design", "partial"):
+                with self.subTest(category=category, run_state=run_state):
+                    record = dict(self.record, category=category, run_state=run_state)
+                    if run_state == "partial":
+                        record["status"] = "draft"
+                    self.save([record])
+                    self.assertEqual(self.api.validate_publications(self.root), [])
+                    if record["status"] == "published":
+                        exported = self.api.build_workspace(self.root)["publications"][0]
+                        self.assertEqual(exported["category"], category)
+                        self.assertEqual(exported["run_state"], run_state)
+
+    def test_category_does_not_change_canonical_lineage_selection(self):
+        for category in ("analysis", "concept", "project_note"):
+            with self.subTest(category=category):
+                head = dict(self.record, category=category)
+                rows = [head, dict(head, superseded_by="EXP-001-V2"),
+                        dict(head, run_state="partial"), dict(head, status="draft")]
+                self.assertEqual(self.api.canonical_publications(rows), [head])
+
+    def test_reviewed_catalog_categories(self):
+        # The originals are analysis attempts; V2 of EXP-003 audits the failure.
+        analyses = {f"EXP-{number:03d}" for number in range(1, 11)}
+        analyses.update({"EXP-003-GEMMA", "EXP-004-V2"})
+        notes = {f"EXP-{number:03d}" for number in range(12, 27)}
+        notes.add("EXP-003-V2")
+        expected = {identifier: "analysis" for identifier in analyses}
+        expected.update({identifier: "project_note" for identifier in notes})
+        expected["EXP-011"] = "concept"
+        records = self.api.load_publications(ROOT)
+        self.assertEqual(len(records), 29)
+        self.assertEqual({row["id"]: row.get("category") for row in records}, expected)
+        self.assertEqual(self.api.validate_publications(ROOT), [])
+        workspace = self.api.build_workspace(ROOT)
+        self.assertEqual({row["id"]: row["category"] for row in workspace["publications"]}, expected)
 
     def test_distinct_reports_can_share_experiment_number_but_not_route(self):
         second = copy.deepcopy(self.record)

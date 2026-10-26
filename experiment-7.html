@@ -4,12 +4,12 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Experiment #7: Lipid-Proteostasis Cascade | HD Research Hub</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="AI analysis of 30 HD papers: does lipid raft disruption come first in Huntington's Disease? Verdict, cascade model, and drug candidates."/>
+<meta name="description" content="AI analysis of 30 HD papers: does lipid raft disruption come first in Huntington's Disease? Model-generated cascade hypotheses and drug candidates."/>
 <link rel="canonical" href="https://hd-research-agent.vercel.app/experiment-7.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="HD Research Hub"/>
 <meta property="og:title" content="Experiment #7: The lipid-proteostasis cascade in HD"/>
-<meta property="og:description" content="30 papers analyzed. Verdict: lipid raft disruption comes first, driving proteostasis collapse. Best early-intervention target: CYP46A1."/>
+<meta property="og:description" content="Model-generated lipid-first hypothesis from 30 papers, with uncalibrated scores and proposed intervention targets."/>
 <meta property="og:url" content="https://hd-research-agent.vercel.app/experiment-7.html"/>
 <meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -20,11 +20,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="shared.css" rel="stylesheet"/>
+<link href="experiment-design.css" rel="stylesheet">
 <style>.editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }
 .cascade-arrow { color: #d97706; font-size: 2rem; line-height: 1; }
 </style>
 </head>
-<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+<body class="experiment-page bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
 
 <header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
   <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
@@ -38,7 +39,11 @@
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-6 pb-20">
+<main class="experiment-report">
+  <nav class="experiment-navigation" aria-label="Experiment navigation">
+    <a href="research.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>All experiments</a>
+    <a href="research.html?experiment=EXP-007">Publication record</a>
+  </nav>
 
   <!-- Title -->
   <section class="py-12 md:py-20">
@@ -85,44 +90,45 @@
     <p class="text-xl md:text-2xl font-medium text-stone-800 leading-relaxed max-w-3xl mx-auto">In Huntington's Disease, does <span title="The cell membrane is organized into specialized zones called lipid rafts that coordinate signaling" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">lipid raft disruption</span> cause <span title="The cell's ability to maintain healthy protein folding and clearance" style="border-bottom: 1px dotted #a3a3a3; cursor: help;">proteostasis failure</span>, or do both break independently?</p>
   </section>
 
-  <!-- Verdict Banner -->
-  <section class="mb-16">
+  <!-- Recorded model outcome -->
+  <section id="recorded-outcome" class="mb-16">
     <div class="bg-amber-700 text-white rounded-2xl p-8 text-center">
-      <div class="text-xs font-bold tracking-widest uppercase mb-3 opacity-75">Verdict</div>
-      <div class="text-3xl md:text-4xl font-extrabold mb-3">Lipid Disruption Comes First</div>
-      <div class="text-amber-200 text-lg">85% confidence across 30 papers</div>
+      <div class="text-xs font-bold tracking-widest uppercase mb-3 opacity-75">Recorded model hypothesis</div>
+      <div class="text-3xl md:text-4xl font-extrabold mb-3">Hypothesis: Lipid Disruption May Come First</div>
+      <div class="text-amber-200 text-lg">Uncalibrated model score: 85/100; synthesis of 30 papers</div>
+      <p class="mt-4 text-sm">These are model-generated hypotheses, not validated findings. Scores are not probabilities. Related runs use overlapping paper corpora and earlier conclusions, not independent replication. See <a class="underline" href="docs/METHODOLOGY_LIMITATIONS.md">methodology and limitations</a>.</p>
     </div>
   </section>
 
-  <!-- The Cascade Model -->
+  <!-- The Proposed Cascade Model -->
   <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">The Cascade Model</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">The Proposed Cascade Model</h2>
     <div class="bg-white rounded-xl editorial-shadow p-8">
-      <p class="text-stone-700 leading-relaxed mb-8">The evidence strongly suggests that mutant huntingtin (mHTT) initiates cellular dysfunction by disrupting fundamental lipid membrane organization, specifically targeting <strong>lipid rafts and cholesterol catabolism</strong>. This initial lipid disruption compromises the structural integrity of organelles and signaling platforms. The subsequent failure in proteostasis, protein aggregation and impaired clearance, is a <strong>downstream consequence</strong> of this primary metabolic stress.</p>
+      <p class="text-stone-700 leading-relaxed mb-8">The model proposes that disruption of <strong>lipid rafts and cholesterol catabolism</strong> could precede proteostasis failure. This causal ordering is a literature-synthesis hypothesis, not a mechanism established by this run.</p>
 
       <!-- Visual cascade -->
       <div class="flex flex-col items-center gap-2 py-4">
         <div class="bg-amber-50 border border-amber-200 rounded-xl px-6 py-4 text-center w-full max-w-md">
-          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">Stage 1: Root Cause</div>
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">Stage 1: Proposed Initiating Event</div>
           <div class="font-bold text-stone-900 text-lg">mHTT hijacks lipid rafts</div>
           <div class="text-stone-500 text-sm mt-1">Disrupts cholesterol catabolism, destabilizes membrane microdomains</div>
         </div>
         <div class="cascade-arrow">↓</div>
         <div class="bg-orange-50 border border-orange-200 rounded-xl px-6 py-4 text-center w-full max-w-md">
-          <div class="text-xs font-bold text-orange-700 uppercase tracking-wider mb-1">Stage 2: Early Consequence</div>
+          <div class="text-xs font-bold text-orange-700 uppercase tracking-wider mb-1">Stage 2: Proposed Early Consequence</div>
           <div class="font-bold text-stone-900 text-lg">Mitochondrial + copper stress</div>
           <div class="text-stone-500 text-sm mt-1">Cuproptosis, energy failure, oxidative damage</div>
         </div>
         <div class="cascade-arrow">↓</div>
         <div class="bg-red-50 border border-red-200 rounded-xl px-6 py-4 text-center w-full max-w-md">
-          <div class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Stage 3: Downstream Failure</div>
+          <div class="text-xs font-bold text-red-700 uppercase tracking-wider mb-1">Stage 3: Proposed Downstream Failure</div>
           <div class="font-bold text-stone-900 text-lg">Proteostasis collapse (UCHL3, UPS)</div>
           <div class="text-stone-500 text-sm mt-1">Protein aggregation, impaired clearance, neurodegeneration</div>
         </div>
       </div>
 
       <div class="mt-8 p-4 bg-green-50 border border-green-200 rounded-xl">
-        <div class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Best Intervention Window</div>
+        <div class="text-xs font-bold text-green-700 uppercase tracking-wider mb-1">Proposed Intervention Window</div>
         <div class="text-stone-800 font-medium">Early, before aggregates form. Target lipid raft stabilization and cholesterol catabolism <em>before</em> UCHL3/UPS failure.</div>
       </div>
     </div>
@@ -134,15 +140,15 @@
     <div class="space-y-4">
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">01</div>
-        <p class="text-stone-700 leading-relaxed">The primary pathogenic event is mHTT disrupting cellular membrane microdomains, establishing a <strong>lipid → proteostasis failure cascade</strong>. This reframes HD from a protein aggregation disease to a membrane organization disease.</p>
+        <p class="text-stone-700 leading-relaxed">The model hypothesizes that mHTT disruption of membrane microdomains could precede proteostasis failure. This run did not establish a primary pathogenic event.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">02</div>
-        <p class="text-stone-700 leading-relaxed">Metabolic dysregulation, particularly <strong>cholesterol catabolism failure</strong> and cuproptosis, is an early, critical vulnerability. CYP46A1 (the enzyme that converts cholesterol to oxysterols) is disrupted early in HD neurons.</p>
+        <p class="text-stone-700 leading-relaxed">The model proposes <strong>cholesterol catabolism failure</strong> and cuproptosis as early vulnerabilities, with CYP46A1 as a candidate target. This run did not establish their timing or causal role.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">03</div>
-        <p class="text-stone-700 leading-relaxed">Targeting the initial lipid disruption offers the highest potential for therapeutic intervention, UCHL3 and UPS interventions remain valuable but work better as <strong>downstream rescue</strong>, not primary treatment.</p>
+        <p class="text-stone-700 leading-relaxed">The model proposes comparing lipid-directed interventions with UCHL3 and UPS approaches. Their relative therapeutic value was not tested in this run.</p>
       </div>
     </div>
   </section>
@@ -159,14 +165,14 @@
         </div>
         <div class="p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start gap-3">
-            <div class="shrink-0 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">88/100</div>
+            <div class="shrink-0 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 88/100</div>
             <div>
               <div class="font-semibold text-stone-900">CYP46A1 activators (efavirenz)</div>
-              <div class="text-stone-600 text-sm mt-1">Restores cholesterol catabolism, stabilizes lipid raft microdomains disrupted by mHTT. Efavirenz (HIV drug) is a known CYP46A1 activator with existing CNS penetrance data.</div>
+              <div class="text-stone-600 text-sm mt-1">The model proposes CYP46A1 activation as a way to investigate cholesterol catabolism and lipid raft stability. This run did not test efavirenz's effect on the proposed cascade.</div>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-start gap-3">
-            <div class="shrink-0 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">90/100</div>
+            <div class="shrink-0 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 90/100</div>
             <div>
               <div class="font-semibold text-stone-900">anle138b</div>
               <div class="text-stone-600 text-sm mt-1">Oligomer inhibitor. Exp 7 suggests its mechanism may include lipid raft stabilization before aggregate formation, targeting Stage 1 as well as Stage 3. Preclinical data in HD mouse models.</div>
@@ -182,10 +188,10 @@
         </div>
         <div class="p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start gap-3">
-            <div class="shrink-0 bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1 rounded-full">78/100</div>
+            <div class="shrink-0 bg-orange-100 text-orange-800 text-xs font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 78/100</div>
             <div>
               <div class="font-semibold text-stone-900">Copper chelators + mitochondrial antioxidants</div>
-              <div class="text-stone-600 text-sm mt-1">Cuproptosis (copper-dependent cell death) is a secondary consequence of lipid raft disruption. Chelators like tetrathiomolybdate may interrupt the cascade here.</div>
+              <div class="text-stone-600 text-sm mt-1">The model proposes that cuproptosis (copper-dependent cell death) could follow lipid raft disruption, and suggests investigating chelators such as tetrathiomolybdate. Neither the causal sequence nor this intervention was tested here.</div>
             </div>
           </div>
         </div>
@@ -198,17 +204,17 @@
         </div>
         <div class="p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start gap-3">
-            <div class="shrink-0 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full">75/100</div>
+            <div class="shrink-0 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 75/100</div>
             <div>
               <div class="font-semibold text-stone-900">UCHL3 inhibitors (Tcid)</div>
-              <div class="text-stone-600 text-sm mt-1">Targets the deubiquitinase failure downstream. Best used as a combination therapy alongside Stage 1 intervention, doesn't address root cause alone.</div>
+              <div class="text-stone-600 text-sm mt-1">Model-proposed downstream target and combination strategy; comparative efficacy was not tested.</div>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-start gap-3">
-            <div class="shrink-0 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full">72/100</div>
+            <div class="shrink-0 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 72/100</div>
             <div>
               <div class="font-semibold text-stone-900">Metformin / Rapamycin (autophagy)</div>
-              <div class="text-stone-600 text-sm mt-1">mTOR inhibition and autophagy induction help clear aggregates. Downstream rescue only, but well-validated in preclinical models.</div>
+              <div class="text-stone-600 text-sm mt-1">The model proposes autophagy-related candidates for a downstream role in its cascade. This run did not validate that placement or compare their efficacy.</div>
             </div>
           </div>
         </div>
@@ -222,17 +228,17 @@
     <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Novel Hypotheses Generated</h2>
     <div class="space-y-4">
       <div class="bg-white rounded-xl editorial-shadow p-6">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">92/100</span>
-          <span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">High Confidence</span>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 92/100</span>
+          <span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Model-generated hypothesis</span>
         </div>
         <p class="text-stone-800 font-medium mb-2">mHTT disrupts specific lipid rafts, leading to impaired localization of key proteostasis enzymes (HSP70/HSP110), causing secondary aggregation failure.</p>
-        <p class="text-stone-500 text-sm"><strong>How to test:</strong> Co-localization studies using super-resolution microscopy in HD models, track spatial relationship between mHTT aggregates, lipid raft markers (GM1), and HSP70 following acute lipid perturbation.</p>
+        <p class="text-stone-500 text-sm"><strong>Proposed test, not performed:</strong> Co-localization studies using super-resolution microscopy in HD models, track spatial relationship between mHTT aggregates, lipid raft markers (GM1), and HSP70 following acute lipid perturbation.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">85/100</span>
-          <span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Strong Signal</span>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">Model score (uncalibrated): 85/100</span>
+          <span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Model-generated hypothesis</span>
         </div>
         <p class="text-stone-800 font-medium mb-2">Cholesterol catabolism failure exacerbates mitochondrial dysfunction by altering membrane potential gradients necessary for copper handling.</p>
         <p class="text-stone-500 text-sm"><strong>How to test:</strong> Seahorse analysis in HD patient iPSC-derived neurons (iPSC: stem cells from patient tissue) after simultaneous CYP46A1 inhibition and mitochondrial complex inhibition. Measure OCR and ECAR (readouts of cellular energy use).</p>
@@ -255,8 +261,8 @@
         <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 1–3</span><span class="text-stone-600">Foundation, PubMed corpus, LLM analysis pipeline, first drug hypotheses</span></div>
         <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 4</span><span class="text-stone-600">Somatic CAG expansion screen, GWAS (genome-wide association study) modifier genes as therapeutic targets</span></div>
         <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 5</span><span class="text-stone-600">Expanded corpus, copper homeostasis signal, gut-brain axis, two-track pathology</span></div>
-        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 6</span><span class="text-stone-600">June 2026 papers, mHTT lipid raft hijacking [95/100], anle138b candidate</span></div>
-        <div class="flex items-center gap-3"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold w-28 text-center shrink-0">Exp 7 ←</span><span class="text-stone-900 font-medium">Lipid-proteostasis cascade, lipid disruption confirmed as the primary event</span></div>
+        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 6</span><span class="text-stone-600">June 2026 papers, mHTT lipid raft hypothesis [uncalibrated model score: 95/100], anle138b candidate</span></div>
+        <div class="flex items-center gap-3"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold w-28 text-center shrink-0">Exp 7 ←</span><span class="text-stone-900 font-medium">Model-proposed lipid-proteostasis cascade; causal ordering remains unvalidated</span></div>
       </div>
     </div>
   </section>

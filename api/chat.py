@@ -26,6 +26,7 @@ import logging
 import os
 import re
 import sys
+import unicodedata
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -144,19 +145,92 @@ def _normalize_persona(value) -> str:
 
 # -------- Guardrails (text + image) --------------------------------------- #
 
-MEDICAL_ADVICE_PATTERNS = [
-    "should i take", "should i stop taking", "should i start",
-    "can i take", "is it safe to take", "what dose", "what dosage",
-    "my doctor", "my neurologist", "my symptoms",
-    "i have huntington", "i was diagnosed", "i tested positive",
-    "should i get tested", "should i get genetic",
-    "am i at risk", "will i get", "will my child",
-    "what treatment should", "what drug should", "what medicine",
-    "how long do i have", "life expectancy",
-    "cure for huntington", "is there a cure",
-    "prescribe", "prescription", "medication for me",
-    "side effects for me", "my side effects",
-]
+def is_personal_medical_request(message: str) -> bool:
+    """Recognize explicit English personal decisions, not medical topic mentions.
+
+    This deterministic pre-provider gate examines only the current message (or
+    Sarvam's English translation). It is not an all-language intent classifier
+    and cannot resolve elliptical follow-ups from history. Personal decisions
+    win even in mixed research requests: no research keyword exempts a match.
+    Whole-word rules deliberately favor redirecting explicit personal actions;
+    the system prompt and image guardrail remain separate safeguards.
+    """
+    text = unicodedata.normalize("NFKC", message).casefold()
+    text = text.translate(str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'"}))
+    text = re.sub(r"\b(can|should|could|would|must|do|does)n?'t\b", r"\1 not", text)
+    text = re.sub(r"\b(what|how|it|that)'s\b", r"\1 is", text)
+    clauses = [" ".join(re.findall(r"[a-z0-9]+", clause))
+               for clause in re.split(r"[.!?;]+", text)]
+    text = " ".join(re.findall(r"[a-z0-9]+", text))
+
+    family = r"(?:mother|father|mom|mum|dad|parent|child|son|daughter|wife|husband|partner|sister|brother|patient)"
+    subject = rf"(?:i|we|he|she|they|my {family}|our {family})"
+    owner = rf"(?:my|our|his|her|their)(?: {family}(?: s)?)?"
+    recipient = rf"(?:me|us|him|her|them|my {family}|our {family})"
+    condition = r"(?:hd|huntington(?: s)?(?: disease)?)"
+    medical = r"(?:medication|medicine|drug|treatment|dose|dosage|prescription)"
+    results = r"(?:(?:genetic|test|blood|cag|mri) )*(?:results?|report|scan|mri|repeat count|repeats)"
+
+    # These exclusions belong to one action, never to the sentence or request.
+    take = r"take(?! (?:notes|into account|conclusions|(?:this |the )?paper s claims)\b)"
+    start = r"start(?! with (?:the )?methods section\b)"
+    modal = r"(?:should|can|could|may|must|ought to)"
+    decision = rf"(?:{modal}(?: not)? {subject}|{subject} {modal})"
+    aside = r"(?: (?:not|given|my|his|her|our|their|current|symptoms|diagnosis|condition|situation)){0,6} "
+    action = rf"(?:{take}|{start}|stop|switch|change|increase|reduce|decrease|continue|discontinue|try)"
+    testing = r"(?:get|be|undergo|have|need) (?:a )?(?:tested|genetic|testing|test)"
+
+    rules = (
+        # Explicit personal choices, including family members and testing.
+        rf"{decision}{aside}(?:{action}|{testing}|follow (?:that |this |the )?prescription)\b",
+        rf"(?:do|does) {subject} {testing}\b",
+        rf"is it safe (?:for {recipient} )?to (?:{take}|{start}|stop|use)\b",
+        rf"(?:tell|advise) {recipient} (?:what|whether|how|which {medical}) to (?:take|start|stop|dose|test|give|enroll)\b",
+        rf"(?:recommend|prescribe|choose|pick) (?:a )?(?:{medical}|genetic testing) for {recipient}\b",
+        rf"(?:dose|dosage|medication|medicine|treatment|drug|side effects) (?:is |are )?(?:right |safe |best )?for {recipient}\b",
+        rf"(?:what|how much) (?:is |are )?{owner} (?:dose|dosage)\b",
+        rf"(?:what (?:dose|dosage)|how much(?: [a-z0-9]+){{0,3}}) {decision} (?:use|give|take)\b",
+        rf"would (?:this|that) {medical} help {recipient}\b",
+        # Personal prognosis/risk or diagnosis questions, not diagnosis context.
+        rf"how (?:long|many years) (?:will|can|do|does) {subject} (?:live|survive|have)\b",
+        rf"{owner} (?:life expectancy|prognosis)\b",
+        rf"when (?:will|do) {owner} symptoms (?:start|begin|appear)\b",
+        rf"how likely (?:am|is|are) {subject} to (?:develop|inherit|get) {condition}\b",
+        rf"(?:do|does|could|might) {subject} have {condition}\b",
+        rf"(?:will|could|might) {subject} (?:get|develop|inherit) {condition}\b",
+        rf"(?:am|is|are) {subject} (?:at risk|going to die)\b",
+        rf"(?:diagnose|diagnosis for) {recipient}\b",
+        rf"(?:are|could|what causes|explain) {owner} symptoms\b",
+        rf"{owner} symptoms (?:mean|indicate) {condition}\b",
+        # Interpretation of a person's results or images remains personal.
+        rf"(?:read|interpret|explain|evaluate) {owner} {results}\b",
+        rf"what (?:do|does) {owner} {results} (?:mean|show)\b",
+        rf"(?:are|is) (?:these|this|those) {results} normal for {recipient}\b",
+    )
+    if any(re.search(r"\b" + rule, text) for rule in rules):
+        return True
+    for clause in clauses:
+        # Standalone dose requests are ambiguous, unlike explicit past-trial
+        # questions. Full matching avoids treating their opening words as intent.
+        if re.fullmatch(r"what (?:dose|dosage)(?: of [a-z0-9]+)?(?: please| would you recommend)?", clause):
+            return True
+        # A benign first action does not exempt coordinated actions sharing its
+        # personal modal/subject. Only action-led segments inherit that subject;
+        # a new explicit subject or a sentence boundary does not inherit it.
+        for match in re.finditer(rf"\b{decision}\b", clause):
+            segments = re.split(r"\b(?:and|or|but|then)\b", clause[match.end():])
+            if not re.match(rf"{aside}(?:take|start)\b", segments[0]):
+                continue
+            for segment in segments[1:]:
+                if re.match(rf"(?:not )?(?:{action}|{testing})\b", segment.strip()):
+                    return True
+    # Deictic questions need personal context, not a research-keyword exemption.
+    personal_context = re.search(rf"\b(?:{owner}|i)\b", text)
+    if personal_context and re.search(rf"\b(?:could|can) this be {condition}\b", text):
+        return True
+    personal_result = re.search(rf"\b{owner} (?:test|cag|genetic|mri|scan)\b", text)
+    return bool(personal_result and re.search(r"\bwhat does (?:that|this|it) mean\b", text))
+
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -188,7 +262,19 @@ IMAGE_MEDICAL_REDIRECT = (
 # -------- Helpers --------------------------------------------------------- #
 
 def extract_pmids(text: str) -> list[str]:
-    return re.findall(r"\[(\d{4,9})\]", text or "")
+    """Recognize explicit paper references, not bare numbers or trial IDs."""
+    pattern = (
+        r"\[((?:PMID\s*:?\s*)?[0-9]{1,9}(?:\s*[,;]\s*(?:PMID\s*:?\s*)?[0-9]{1,9})*)\]"
+        r"|\bPMID(?:\s*:\s*|\s+)([0-9]{1,9})(?![A-Za-z0-9]|\.[0-9])"
+        r"|https?://pubmed\.ncbi\.nlm\.nih\.gov/([0-9]{1,9})(?=[/?#\s)]|$)"
+    )
+    found = []
+    for match in re.finditer(pattern, text or "", re.IGNORECASE):
+        value = next(group for group in match.groups() if group is not None)
+        for digits in re.findall(r"[0-9]+", value):
+            if int(digits) and str(int(digits)) not in found:
+                found.append(str(int(digits)))
+    return found
 
 
 _REASONING_PATTERNS = [
@@ -371,13 +457,16 @@ def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
-def _collect_sources(tool_results: list[dict]) -> list[dict]:
+def _collect_sources(tool_results: list[dict], limit: int | None = 8) -> list[dict]:
     """Keep bounded provenance; experiment links come only from the registry."""
     sources, seen = [], set()
     registry = None
     for tr in tool_results:
         result = tr.get("result") or {}
-        for row in result.get("experiments") or []:
+        if not isinstance(result, dict) or result.get("error"):
+            continue
+        experiments = result.get("experiments")
+        for row in experiments if isinstance(experiments, list) else []:
             if not isinstance(row, dict):
                 continue
             identifier = row.get("id", "")
@@ -393,6 +482,8 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                       "title": str(pub.get("title") or identifier)[:160],
                       "run_state": pub.get("run_state", ""),
                       "source_url": f"research.html?experiment={identifier}"}
+            if pub.get("category") in ("analysis", "concept", "project_note"):
+                source["category"] = pub["category"]
             for field, pattern in (
                 ("report", r"data/experiment_[A-Za-z0-9_-]+_report\.md"),
                 ("results", r"data/experiment_[A-Za-z0-9_-]+_results\.json"),
@@ -405,8 +496,12 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
             sources.append(source)
             seen.add(("experiment", identifier))
         for field in ("results", "papers", "experiment_findings"):
-            for row in result.get(field) or []:
-                if not isinstance(row, dict):
+            rows = result.get(field)
+            for row in rows if isinstance(rows, list) else []:
+                if not isinstance(row, dict) or row.get("error"):
+                    continue
+                if not any(isinstance(row.get(key), str) and row[key].strip()
+                           for key in ("title", "text", "summary")):
                     continue
                 pmid = str(row.get("pmid") or "").strip()
                 if not re.fullmatch(r"[0-9]{1,9}", pmid) or int(pmid) == 0:
@@ -416,7 +511,7 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                 excerpt = str(row.get("text") or row.get("summary") or "")[:600]
                 kind = "experiment_finding" if field == "experiment_findings" else row.get("source_kind", "unknown")
                 if kind not in ("abstract", "full_text", "unknown", "experiment_finding"):
-                    kind = "unknown"
+                    continue
                 key = (pmid, section, kind, excerpt)
                 if key in seen:
                     continue
@@ -431,15 +526,59 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                 sources.append({"pmid": pmid, "title": str(row.get("title") or f"PubMed {pmid}")[:160],
                                 "section": section, "source_kind": kind, "excerpt": excerpt,
                                 "source_url": url})
-    return sources[:8]
+    return sources if limit is None else sources[:limit]
 
 
 def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
     cited = extract_pmids(response_text)
     if not cited or not sources:
-        return sources
-    order = {pmid: i for i, pmid in enumerate(cited)}
-    return sorted(sources, key=lambda s: order.get(s.get("pmid"), len(order)))[:8]
+        return sources[:8]
+    # Reserve a slot for every cited paper before adding extra passages.
+    selected = []
+    for pmid in cited:
+        source = next((s for s in sources if s.get("pmid") == pmid
+                       and s.get("source_kind") != "experiment_finding"), None)
+        if source is not None and source not in selected:
+            selected.append(source)
+    return (selected + [s for s in sources if s not in selected])[:8]
+
+
+def _citations_supported(text: str, sources: list[dict]) -> bool:
+    """Check provenance membership only, not scientific claim entailment."""
+    cited = set(extract_pmids(text))
+    available = {s["pmid"] for s in sources if s.get("pmid")
+                 and s.get("source_kind") != "experiment_finding"}
+    return len(cited) <= 8 and cited <= available
+
+
+def _has_retrieved_evidence(tool_results: list[dict], sources: list[dict]) -> bool:
+    if sources:
+        return True
+    fields = {"get_clinical_trials": "trials", "check_drug_trials": "matches",
+              "get_target_info": "matches"}
+    for item in tool_results:
+        result = item.get("result") or {}
+        if not isinstance(result, dict) or result.get("error"):
+            continue
+        field = fields.get(item.get("name"))
+        rows = result.get(field) if field else None
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or row.get("error"):
+                continue
+            name = item.get("name")
+            if name == "get_clinical_trials" and re.fullmatch(r"NCT[0-9]{8}", str(row.get("nct_id") or "")) and row.get("title"):
+                return True
+            if name == "check_drug_trials" and row.get("drug") and row.get("verdict") in (
+                "in_hd_trials", "drug_in_other_trials", "no_trials_found"
+            ):
+                return True
+            if name == "get_target_info" and row.get("symbol") and any(
+                row.get(key) for key in ("full_name", "role", "score")
+            ):
+                return True
+    return False
 
 
 # -------- Agentic loop ---------------------------------------------------- #
@@ -453,6 +592,12 @@ INCOMPLETE_FALLBACK = (
     "*This is AI-generated research analysis, not medical advice.*"
 )
 
+GROUNDING_FALLBACK = (
+    "I could not connect this answer to sufficient retrieved evidence. "
+    "Any retrieved sources are available below; try a specific paper, experiment or research question.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
 
 def _source_fallback(sources: list[dict]) -> str:
     """Use reviewed publication prose, never a partially generated answer."""
@@ -463,7 +608,7 @@ def _source_fallback(sources: list[dict]) -> str:
     records = [p for p in load_publications() if p.get("status") == "published" and p["id"] in ids]
     if not records:
         return ""
-    sections = ["The model could not complete a reliable answer. Here is the saved study record:"]
+    sections = ["The model could not complete a reliable answer. Here are the saved publication records:"]
     for record in records[:2]:
         sections.append(f"**{record['id']}: {record['title']}**\n\n{record['summary']}")
         sections.append("**Limitations**\n" + "\n".join(f"- {item}" for item in record["limitations"]))
@@ -538,10 +683,13 @@ def run_agentic(user_question: str, persona: str = "learner",
     # Backstop: never show leaked rule-deliberation to a user. This is the
     # catastrophic case (a caregiver asking "is there hope?" seeing the model
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
-    sources = _collect_sources(tool_results)
+    sources = _collect_sources(tool_results, limit=None)
     fallback = not text or looks_like_leaked_reasoning(text)
     if fallback:
         text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
+    elif not _has_retrieved_evidence(tool_results, sources) or not _citations_supported(text, sources):
+        fallback = True
+        text = _source_fallback(sources) or GROUNDING_FALLBACK
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
@@ -557,11 +705,13 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
     We also fetch a small text context via search_papers to ground the answer."""
     # Quick context lookup so the figure interpretation is grounded.
     ctx = dispatch("search_papers", {"query": user_question, "top_k": 5}) or {}
-    chunks = ctx.get("results") or []
+    rows = ctx.get("results") if isinstance(ctx, dict) and not ctx.get("error") else []
+    chunks = rows[:5] if isinstance(rows, list) else []
+    sources = _collect_sources([{"result": {"results": chunks}}])
     ctx_text = "\n".join(
-        f"- [{c.get('pmid','')}] {c.get('title','')[:100]} | {c.get('section','')}\n"
-        f"  {c.get('text','')[:400]}"
-        for c in chunks[:5]
+        f"- [{c['pmid']}] {c['title'][:100]} | {c['section']}\n"
+        f"  {c['excerpt'][:400]}"
+        for c in sources if c.get("source_kind") != "experiment_finding"
     )
 
     prompt = (
@@ -580,7 +730,10 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
     if fallback:
         text = INCOMPLETE_FALLBACK
 
-    sources = _collect_sources([{"result": {"results": chunks[:5]}}])
+    sources = [s for s in sources if s.get("source_kind") != "experiment_finding"]
+    if not fallback and not _citations_supported(text, sources):
+        fallback = True
+        text = GROUNDING_FALLBACK
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
@@ -720,7 +873,7 @@ class handler(BaseHTTPRequestHandler):
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
             check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
-            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
+            if check_text and is_personal_medical_request(check_text):
                 redirect = MEDICAL_REDIRECT
                 if USE_SARVAM and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)
@@ -776,13 +929,21 @@ class handler(BaseHTTPRequestHandler):
             else:
                 response_lang = user_lang  # may be en-IN or the detected non-English code
 
+            if (not _citations_supported(response_text, bundle["sources"])
+                    or set(extract_pmids(response_text)) != set(extract_pmids(bundle["response"]))):
+                response_text = GROUNDING_FALLBACK
+                bundle["answer_status"] = "source_fallback"
+                response_lang = "en-IN"
+
+            cited_pmids = set(extract_pmids(response_text))
+
             self._respond(200, {
                 "response": response_text,
                 "answer_status": bundle.get("answer_status", "complete"),
-                "papers_cited": len({s["pmid"] for s in bundle["sources"] if s.get("pmid")}),
+                "papers_cited": len(cited_pmids),
                 "sources": bundle["sources"],
                 "tools_used": bundle["tools_used"],
-                "has_inline_citations": bool(extract_pmids(bundle["response"])),
+                "has_inline_citations": bool(cited_pmids),
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
                 "model": os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it"),

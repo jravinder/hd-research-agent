@@ -1,0 +1,16 @@
+Selected terminal output, 2026-10-24.
+
+python3 -m unittest discover -s tests -p 'test_*.py'
+Ran 343 tests in 67.810s
+OK
+Exit code 0
+
+node tests/test_publication_categories.cjs
+PASS real registry: analyses default, concept/note deep links, category lists, homepage boundaries and note navigation at 390/1440px
+Exit code 0
+
+python3 scripts/build_research_workspace.py --check
+Research workspace is current.
+
+python3 scripts/check_site_links.py --local public --source-root . --skip-api
+Site link check passed.

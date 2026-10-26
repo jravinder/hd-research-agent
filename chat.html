@@ -41,16 +41,12 @@ tailwind.config = { theme: { extend: { colors: {
     </a>
     <div class="flex items-center gap-2 md:gap-3 shrink-0">
       <div id="google_translate_element" class="hidden sm:block"></div>
-      <div class="flex items-center gap-1">
-        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-        <span class="text-xs text-on-surface-variant opacity-60" id="status">Grounded</span>
-      </div>
     </div>
   </div>
 </header>
 
 <!-- One unified chat panel — welcome, input, chips, fine print, conversation, all in one flow. -->
-<div class="flex-1 flex flex-col max-w-2xl mx-auto w-full px-4 md:px-6 pt-10 md:pt-16 pb-10">
+<main id="main-content" class="flex-1 flex flex-col max-w-2xl mx-auto w-full px-4 md:px-6 pt-10 md:pt-16 pb-10">
 
   <!-- Welcome — emotional, not technical. Swaps per persona. Hides on first send. -->
   <div id="welcome-block" class="text-center mb-8">
@@ -78,6 +74,7 @@ tailwind.config = { theme: { extend: { colors: {
       </button>
       <input
         id="chat-input"
+        aria-label="Ask about Huntington's disease"
         type="text"
         placeholder="Ask anything about Huntington's Disease..."
         class="flex-grow bg-transparent border-none focus:ring-0 px-2 py-3 text-on-surface font-medium placeholder:text-on-surface-variant/50 text-lg"
@@ -88,6 +85,7 @@ tailwind.config = { theme: { extend: { colors: {
       </button>
     </div>
   </form>
+  <span class="block mt-2 text-sm text-stone-600" id="status" role="status" aria-live="polite" aria-atomic="true">Ready</span>
 
   <!-- Quick-start chip rail (re-rendered when persona changes) -->
   <div id="chip-rail" class="flex flex-wrap gap-2 mt-4 justify-center"></div>
@@ -116,7 +114,7 @@ tailwind.config = { theme: { extend: { colors: {
   <span id="greeting-lead" class="sr-only">Curious about HD? Ask anything in plain language.</span>
   <!-- Legacy starter-panel id kept so sendMessage's existing hide-on-send still works without JS edits -->
   <div id="starter-panel" class="hidden"></div>
-</div>
+</main>
 
 <script>
 const messagesEl = document.getElementById('messages');
@@ -128,6 +126,7 @@ const corpusCountEl = document.getElementById('corpus-count');
 const chipRailEl = document.getElementById('chip-rail');
 const greetingLeadEl = document.getElementById('greeting-lead');
 let history = [];
+let requestPending = false;
 
 /* Persona — read from shared.js's single source of truth. Default 'learner'
    if shared.js hasn't loaded yet (defensive). */
@@ -198,7 +197,7 @@ function renderChips(persona) {
   if (!chipRailEl) return;
   const labels = CHIPS[persona] || CHIPS.learner;
   chipRailEl.innerHTML = labels.map(l =>
-    `<button onclick="askSuggestion(this)" class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-amber-200/60 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
+    `<button onclick="askSuggestion(this)" ${requestPending ? 'disabled' : ''} class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-amber-200/60 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
   ).join('');
 }
 
@@ -236,7 +235,7 @@ function renderSources(sources) {
       const id = source.experiment_id;
       if (typeof id !== 'string' || !/^EXP-[0-9]{3,}(?:-[A-Z0-9]+)*$/.test(id)) return '';
       label = id;
-      const links = [link('research.html?experiment=' + id, 'Study')];
+      const links = [link('research.html?experiment=' + id, 'Publication record')];
       for (const [field, name, pattern] of [
         ['report', 'Report (.md)', /^data\/experiment_[A-Za-z0-9_-]+_report\.md$/],
         ['results', 'Results (.json)', /^data\/experiment_[A-Za-z0-9_-]+_results\.json$/],
@@ -244,8 +243,10 @@ function renderSources(sources) {
       ]) {
         if (typeof source[field] === 'string' && pattern.test(source[field])) links.push(link(source[field], name));
       }
-      const states = {completed: 'Completed analysis', partial: 'Partial analysis', design: 'Design study'};
-      content = `<p>${escapeHtml(states[source.run_state] || 'Saved study')}. AI-generated, unvalidated.</p><div class="flex flex-wrap gap-3 mt-1">${links.join('')}</div>`;
+      const category = new Map([['analysis', 'analysis'], ['concept', 'concept'], ['project_note', 'project note']]).get(source.category);
+      const state = new Map([['completed', 'Completed'], ['partial', 'Partial'], ['design', 'Design']]).get(source.run_state) || 'Saved';
+      const recordLabel = category ? `${state} ${category}` : 'Saved record';
+      content = `<p>${escapeHtml(recordLabel)}. AI-generated, unvalidated.</p><div class="flex flex-wrap gap-3 mt-1">${links.join('')}</div>`;
     } else {
       const pmid = String(source.pmid || '');
       if (!/^[0-9]{1,9}$/.test(pmid) || Number(pmid) === 0) return '';
@@ -256,7 +257,8 @@ function renderSources(sources) {
       const kind = kinds[source.source_kind] || 'Paper';
       content = `<p>${escapeHtml(kind)}${source.section ? ' / ' + escapeHtml(String(source.section).slice(0, 160)) : ''}</p>`;
       if (source.excerpt) content += `<p class="mt-1">${escapeHtml(String(source.excerpt).slice(0, 600))}</p>`;
-      content += `<div class="flex flex-wrap gap-3 mt-1">${link(pubmed, 'PubMed', true)}${pmc ? link(source.source_url, 'PMC full text', true) : ''}</div>`;
+      const library = 'index.html?search=' + String(Number(pmid)) + '&coverage=all#papers';
+      content += `<div class="flex flex-wrap gap-3 mt-1">${link(library, 'View in Papers')}${link(pubmed, 'PubMed', true)}${pmc ? link(source.source_url, 'PMC full text', true) : ''}</div>`;
     }
     const title = escapeHtml(String(source.title || (source.pmid ? 'PubMed ' + source.pmid : label)).slice(0, 160));
     return `<details class="min-w-0 text-xs py-1" style="overflow-wrap:anywhere"><summary class="cursor-pointer" title="${title}">${escapeHtml(label)}: ${title}</summary><div class="mt-1 text-on-surface-variant">${content}</div></details>`;
@@ -298,10 +300,10 @@ function addMessage(role, content, meta = {}) {
         <div class="bg-white text-on-surface px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10">
           ${renderTools(meta.toolsUsed)}
           <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 mb-2 flex items-center gap-2">
-            <span>Grounded response</span>
+            <span>Research response</span>
             ${meta.model ? `<span class="font-mono normal-case tracking-normal text-stone-400">${escapeHtml(meta.model)}</span>` : ''}
           </div>
-          <div class="leading-relaxed">${formatResponse(content)}</div>
+          <div class="leading-relaxed">${formatResponse(content, meta.sources)}</div>
           ${renderCitationWarning(meta.citationWarning)}
           ${renderSources(meta.sources)}
         </div>
@@ -311,17 +313,7 @@ function addMessage(role, content, meta = {}) {
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-// Progressive status messages — the backend doesn't stream, so we cycle
-// through honest phase guesses so the wait feels like motion, not a void.
-// Each message is a real thing Gemma 4 + the agentic loop is doing.
-const TYPING_PHASES = [
-  { at: 0,  text: 'Calling Gemma 4 (26B-A4B on Google AI Studio)…' },
-  { at: 4,  text: 'Picking the right tool from the 5 available…' },
-  { at: 9,  text: 'Searching the corpus and live data feeds…' },
-  { at: 16, text: 'Reading what Gemma 4 returned…' },
-  { at: 22, text: 'Composing the answer with citations…' },
-  { at: 32, text: 'Wrapping up the cited summary…' },
-];
+// Progressive status messages are unavailable without backend events; show elapsed wait only.
 
 let _typingTimer = null;
 
@@ -336,8 +328,7 @@ function addTyping() {
       </div>
       <div class="bg-white px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10 min-w-[320px]">
         <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5 flex items-center gap-2 flex-wrap">
-          <span>Gemma 4 thinking</span>
-          <span class="text-stone-400 font-mono normal-case tracking-normal">gemma-4-26b-a4b-it</span>
+          <span>Request pending</span>
           <span id="typing-elapsed" class="text-stone-500 font-mono normal-case tracking-normal ml-auto">0.0s</span>
         </div>
         <div class="flex items-center gap-3">
@@ -346,7 +337,7 @@ function addTyping() {
             <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
             <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
           </div>
-          <span id="typing-phase" class="text-sm text-on-surface-variant leading-tight">${TYPING_PHASES[0].text}</span>
+          <span id="typing-phase" class="text-sm text-on-surface-variant leading-tight">Waiting for a response.</span>
         </div>
       </div>
     </div>`;
@@ -361,10 +352,6 @@ function addTyping() {
     if (!el || !phaseEl) { clearInterval(_typingTimer); _typingTimer = null; return; }
     const seconds = (performance.now() - started) / 1000;
     el.textContent = seconds.toFixed(1) + 's';
-    // Pick the latest phase whose threshold has passed.
-    let phase = TYPING_PHASES[0];
-    for (const p of TYPING_PHASES) { if (seconds >= p.at) phase = p; }
-    if (phaseEl.textContent !== phase.text) phaseEl.textContent = phase.text;
   }, 200);
 }
 
@@ -374,11 +361,26 @@ function removeTyping() {
   if (el) el.remove();
 }
 
-function formatResponse(text) {
+function formatResponse(text, sources = []) {
+  const canonicalPmid = value => {
+    if (typeof value !== 'string' && typeof value !== 'number') return null;
+    const digits = String(value).trim();
+    if (!/^\d{1,9}$/.test(digits)) return null;
+    const id = digits.replace(/^0+/, '');
+    return /^[1-9]\d{0,8}$/.test(id) ? id : null;
+  };
+  const paperIds = new Set((Array.isArray(sources) ? sources : [])
+    .filter(source => source && source.source_kind !== 'experiment_finding' && source.source_kind !== 'experiment')
+    .map(source => canonicalPmid(source.pmid)).filter(Boolean));
   text = escapeHtml(text);
   text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  text = text.replace(/\[(PMID\s+)?(\d{1,9})\]/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$2/" data-hd-event="source_click" target="_blank" rel="noopener noreferrer" class="text-primary underline">[$1$2]</a>');
+  text = text.replace(/\[(?:PMID\s*:?\s*)?(\d{1,9})\]/gi, (citation, digits) => {
+    const id = canonicalPmid(digits);
+    return paperIds.has(id)
+      ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${id}/" data-hd-event="source_click" target="_blank" rel="noopener noreferrer" class="text-primary underline">${citation}</a>`
+      : citation;
+  });
   text = text.replace(/\n\n/g, '</p><p class="mt-3">');
   text = text.replace(/\n/g, '<br>');
   return '<p>' + text + '</p>';
@@ -445,8 +447,11 @@ function boundedHistory(turns) {
 }
 
 async function sendMessage(message) {
+  if (requestPending) return;
   message = (message || '').trim();
   if (!message && !pendingImageB64) return;
+  requestPending = true;
+  if (chipRailEl) chipRailEl.querySelectorAll('button').forEach(btn => { btn.disabled = true; });
   // Hide the empty-state welcome as soon as a real conversation begins.
   const welcome = document.getElementById('welcome-block');
   if (welcome) welcome.style.display = 'none';
@@ -456,7 +461,7 @@ async function sendMessage(message) {
   addMessage('user', userTurn);
   chatInput.value = '';
   sendBtn.disabled = true;
-  statusEl.textContent = pendingImageB64 ? 'Reading figure' : 'Calling tools';
+  statusEl.textContent = 'Waiting for response';
   addTyping();
 
   const payload = { message, history: boundedHistory(history), persona: getPersona() };
@@ -465,8 +470,8 @@ async function sendMessage(message) {
   clearPendingImage();
 
   let outcome = 'error';
-  globalThis.HDAnalytics?.track('chat_request');
   try {
+    globalThis.HDAnalytics?.track('chat_request');
     const resp = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -498,10 +503,12 @@ async function sendMessage(message) {
     removeTyping();
     addMessage('assistant', 'The chatbot is temporarily unavailable. You can browse the experiment reports or check back in a moment.');
   } finally {
-    globalThis.HDAnalytics?.track('chat_complete', {outcome});
+    requestPending = false;
+    if (chipRailEl) chipRailEl.querySelectorAll('button').forEach(btn => { btn.disabled = false; });
     sendBtn.disabled = false;
-    statusEl.textContent = 'Grounded';
-    chatInput.focus();
+    statusEl.textContent = ['error', 'http_error', 'empty_response'].includes(outcome)
+      ? 'Request failed. Please try again.' : 'Response ready';
+    globalThis.HDAnalytics?.track('chat_complete', {outcome});
   }
 }
 

@@ -1,5 +1,16 @@
 # HD Research Hub — Gemma 4 Good Hackathon Submission
 
+Historical submission narrative from May 2026. Competition positioning, deployment topology, model names, latency figures and operational observations below describe that submission period, not a verified current deployment. The notebook reproduction notes have been corrected against its code cells; **GPU execution is unverified**.
+
+**Verification corrections:** the original statements below that every pipeline
+run adds chunks, that the KB refreshed every 24 hours, and that every answer is
+grounded are not established guarantees. Discovery and passage indexing were
+separate; the bounded indexing integration is documented in
+[the ingestion receipt](evidence/ingestion-366/README.md). Citation checks do not
+establish claim-level correctness, and a scheduled workflow does not establish
+successful execution. See the [current README](../README.md) for supported
+workflows and reproduction limits.
+
 **Track:** Health & Sciences ($10,000). *"Bridge the gap between humans and data. Build tools that accelerate discovery or democratize knowledge."*
 
 **Disease:** Huntington's Disease — the only Huntington's entry in the competition.
@@ -16,13 +27,15 @@ The Health & Sciences track asks two things: *bridge humans and data*, and *demo
 
 Anyone — patient, caregiver, newly-diagnosed family member, curious clinician — can land on [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) and ask plain-language questions ("what is somatic CAG expansion?", "what trials are open?", "what's the state of HTT lowering?"). Every answer is grounded in real PubMed papers and cites the PMID inline. Available in **22 Indian languages** via Sarvam AI plus English.
 
-When the question crosses into personal medical territory — "should I take X?", "should I get tested?", an uploaded brain scan — Gemma 4 catches it (text patterns + a vision classifier on uploads) and redirects to **HDSA, HDBuzz, HDYO, and the user's neurologist or genetic counselor**. We're a research tool, not a clinic, and the guardrail is hard.
+Explicit personal medical decisions such as "should I take X?" or "should I get tested?" are screened by deterministic English intent rules before inference. Uploaded images have a separate model-based screening step. Research-only model instructions supplement these checks; none guarantees detection of every phrasing or language. Redirects point to **HDSA, HDBuzz, HDYO, and the user's neurologist or genetic counselor**. The tool is not suitable for personal care decisions.
 
 ### 2. Run the data and the papers yourself
 
-Everything is open and reproducible. The Kaggle notebook `notebooks/gemma4_hd_research.ipynb` runs the *same* `src/llm.py` the live site uses, top-to-bottom on a fresh Kaggle GPU. It pulls real PMC HD papers, reads their figures with Gemma 4 vision, runs the same agentic chatbot, and prints the evaluation. Anyone with a Kaggle account and curiosity can re-execute the entire pipeline in under 10 minutes.
+The source and demonstration notebook are available for inspection. `notebooks/gemma4_hd_research.ipynb` first attempts to load attached Kaggle weights through a custom Transformers adapter. Only its fallback imports `src.llm`, using the configured Ollama or AI Studio backend. The Kaggle adapter uses a prompted JSON tool protocol, not the production backend's native tool-call transport.
 
-The chatbot itself lets researchers ask questions against the **actual Methods, Results, and Discussion sections** of full-text papers — not journalist summaries, not abstracts. Upload a paper figure and Gemma 4 reads it (axes, effect sizes, p-values where legible). Apache 2.0, MIT-style permissive.
+The notebook generates two synthetic HD-style figures with matplotlib and sends them to `ask_vision`; it does not ingest real PMC papers or figures, or persist figure findings into the knowledge base. It imports the repository's tool registry and dispatcher for a simplified demonstration loop over available data. That is not production-chat parity. GPU execution, a complete fresh-session run and runtime have not been verified; there is no supported under-ten-minute claim.
+
+The product's research-chat design lets researchers ask questions against indexed **Methods, Results, and Discussion sections** where full text is available. Its image-upload path is separate from the notebook's synthetic-figure demonstration. Neither a demonstration response nor a citation alone establishes that an answer is supported by the paper.
 
 ### 3. Generate new hypotheses
 
@@ -39,7 +52,7 @@ Every 24 hours, GitHub Actions runs `src/data_fetcher.py` (PubMed E-utilities, C
 | Pillar | Gemma 4 capability used |
 |---|---|
 | Understand & navigate | Native function calling (5 tools) + Sarvam translation + text/image medical guardrail |
-| Run the data | The shared `src/llm.py` running on Kaggle GPU; multimodal figure reading; agentic loop with the same tools |
+| Run the data | Custom Kaggle Transformers adapter, with `src.llm` fallback; synthetic-figure prompts; simplified loop importing the repository tools. GPU execution unverified. |
 | Generate hypotheses | Edge inference on Jetson AGX Orin (Ollama `gemma4:latest`) for the daily repurposing scanner + experiments |
 | Scout new data | Edge inference on Jetson for full-text paper analysis and hypothesis refinement on each ingestion |
 
@@ -86,14 +99,15 @@ User question → Gemma 4 emits a tool call → we execute → results feed back
                        |   22 Indian languages    |
                        +--------------------------+
 
-  Reproducible: notebooks/gemma4_hd_research.ipynb
-                runs the same src/llm.py on Kaggle GPU
+  Demo notebook: notebooks/gemma4_hd_research.ipynb
+                 custom Kaggle adapter; src.llm fallback
+                 GPU execution unverified
 
   Backup mirror: same code also runs on Vercel serverless at
                  hd-research-agent.vercel.app
 ```
 
-One `src/llm.py` switched by `HD_LLM_BACKEND` (`ollama` for the edge pipeline, `aistudio` for the Cloud Run chatbot). The Kaggle notebook imports the same module.
+The historical application architecture used `src/llm.py`, switched by `HD_LLM_BACKEND` (`ollama` for the edge pipeline, `aistudio` for the hosted chatbot). The notebook's attached-weight path instead defines its own `ask`, `ask_vision` and `ask_with_tools` adapters; it imports `src.llm` only if attached-weight loading fails. Matching entry-point names do not establish equivalent inference or chat behavior.
 
 ## Why this wins the Health & Sciences track
 
@@ -101,23 +115,25 @@ One `src/llm.py` switched by `HD_LLM_BACKEND` (`ollama` for the edge pipeline, `
 |---|---|
 | **Bridges humans and data** | One URL serves four kinds of user — patient, caregiver, researcher, data scientist — against the same knowledge base. Multilingual (22 Indian languages + English). |
 | **Accelerates discovery** | Daily autonomous pipeline ingests new papers, runs Gemma 4 analyses, refines hypotheses. Five experiments shipped end-to-end, transparently rated. |
-| **Democratizes knowledge** | Open source (Apache 2.0). Free for users. Reproducible on Kaggle GPU. Cites every claim back to PubMed. Refuses clinical advice and redirects to HDSA / HDBuzz / HDYO. |
+| **Democratizes knowledge** | Public source and a notebook demonstration intended for inspection and experimentation. GPU execution remains unverified. The product aims to provide source-linked research answers and redirect personal medical questions to appropriate support. |
 | **Open lane** | Only Huntington's Disease entry in the competition. Only research-acceleration platform in a field of end-user assistants. |
 | **Native Gemma 4 features used** | Multimodal vision (figure interpretation + image guardrail), native function calling (5 tools), edge inference on a Jetson AGX Orin, runs on hosted AI Studio for the live serverless chatbot. |
-| **Safety stance** | Hard medical-redirect guardrail on both text and image input. Not clinical, on purpose. No "patients dying" framing. Every output disclaims. |
+| **Safety stance** | English personal-decision routing, image screening and research-only model instructions. These are limited safeguards, not clinical validation or a comprehensive safety guarantee. |
 
 ## The moat: chat with the actual research
 
 Most HD resources show titles, abstracts, or journalist summaries. We pull full-text papers from PubMed Central, chunk them by section, and let Gemma 4 + the five tools answer against the actual Methods, Results, and Discussion text. Every pipeline run adds chunks. Every experiment adds hypotheses. The chatbot gets sharper as the corpus grows.
 
-## What worked
+## Submission-period observations
+
+These are historical application observations, not results established by executing the notebook. Its checked-in code cells have no saved execution outputs.
 
 - The agentic loop reliably picks the right tool: trial questions go to `get_clinical_trials`, target lookups to `get_target_info`, research questions to `search_papers`. Gemma 4 chains tools when needed.
 - Multimodal vision works on both backends with the same `ask_vision()` call site — Ollama on Jetson, AI Studio for the live site.
 - The medical-advice guardrail catches text patterns *and* uploaded personal medical images. Gemma 4 is the classifier for the image side.
 - The daily pipeline already runs in production via GitHub Actions and has been refreshing the knowledge base every 24 hours for weeks.
 - The Sarvam AI translation wrapper survived the rewrite unchanged — Gemma 4 sees English, the user gets their language back.
-- The Kaggle notebook executes top-to-bottom on a fresh GPU session in under 10 minutes against the attached `google/gemma-4` model.
+- Notebook inspection confirms two synthetic-figure prompts, imported repository tools and a five-question first-tool selection check. It does not establish successful GPU execution, complete fresh-session execution, timing, answer quality or production-chat parity.
 
 ## What did not ship (and why)
 
@@ -135,9 +151,26 @@ Other entries in the competition aim at clinical decision support. We deliberate
 
 ## Reproducibility
 
-`notebooks/gemma4_hd_research.ipynb` runs the exact same `src/llm.py` top-to-bottom on a fresh Kaggle GPU session. It demonstrates both multimodal figure reading and native function calling against the shipped `data/` snapshot. Apache 2.0 licensed.
+`notebooks/gemma4_hd_research.ipynb` is demonstration code, not a verified reproduction of the deployed chatbot or ingestion pipeline.
 
-## Stack
+- **Setup:** the notebook locates a checkout under `/kaggle/working/hd-research-agent` or clones the repository. A clone requires network access and follows the repository's default branch rather than a pinned revision. Record the commit and dependency versions for any attempted run.
+- **Attached weights:** the notebook searches `/kaggle/input` for candidate weights and attempts to load them with `AutoProcessor` and `AutoModelForImageTextToText`. That path uses a custom adapter and a prompted JSON tool-call protocol. Model access, compatible dependencies and adequate GPU memory are prerequisites, not verified outcomes.
+- **Fallback:** if attached-weight loading fails, it imports `src.llm`. `HD_LLM_BACKEND` defaults to `ollama` unless already set; the selected backend needs a reachable inference service or, for AI Studio, credentials. It does not automatically prove that both fallback backends work.
+- **Figures and data:** the two figures are synthetic, including their statistical annotations. They are not research evidence. The notebook reads available repository data through imported tools; it does not run PMC ingestion or write figure-derived KB chunks. Synthetic image creation alone does not make the whole notebook offline.
+- **Chat scope:** `run_agent` is a compact notebook helper, not `api/chat.py::run_agentic`. Shared tools do not reproduce the production request handling, medical/image guardrails, translation, citation checks or UI. Do not treat its short system prompt as equivalent safety coverage.
+- **Evaluation:** the five-question check compares the first selected tool with an expected name. It does not validate answer accuracy, citation support, clinical safety or production parity. No measured accuracy or runtime is reported here.
+
+Offline parser and adapter regression command, from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -p test_notebook_tool_protocol.py
+```
+
+This command targets tool-protocol parsing only; it is not a GPU or end-to-end notebook test. **GPU execution is unverified**, and there is no fresh-session completion or under-ten-minute guarantee. Retain actual outputs, backend identification, hardware, dependency versions and timings before making those claims. Repository/model licensing assertions remain unresolved in this document.
+
+## Historical submission stack
+
+The following records the submission's infrastructure narrative, not a current hosting or model-availability check. It is not a notebook execution specification.
 
 - **Google Cloud Run** — containerized Python server hosting the live chatbot + static site (primary). Same Google network as AI Studio → ~36% faster than the Vercel mirror on agentic tool questions (27.9 s vs 43.6 s on the same prompt).
 - **Vercel** — second deployment kept live as a backup mirror.
@@ -150,7 +183,9 @@ Other entries in the competition aim at clinical decision support. We deliberate
 
 Google-on-Google: Gemma 4 (model) → Google AI Studio (API) → Google Cloud Run (host). One company, one stack.
 
-## Links
+## Submission links
+
+These were listed for the submission; endpoint availability and deployment identity have not been reverified here.
 
 - Live demo: [hdresearch.xyz](https://hdresearch.xyz)
 - Chatbot: [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html)

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 sys.path.insert(0, str(ROOT / "src"))
 from publications import build_workspace, workspace_bytes
-from build_site import build_experiments_html
+from build_site import render_page
 
 
 def _validate_workspace() -> None:
@@ -37,7 +37,8 @@ def _validate_workspace() -> None:
             urlsplit(value).path == "research.html" and "experiment" in parse_qs(urlsplit(value).query)
             for _, value in links.links
         )
-        if stale_empty or (records and build_experiments_html(records) not in index):
+        current_home = render_page(json.loads((ROOT / "data/data.json").read_text(encoding="utf-8")), root=ROOT) if records else None
+        if stale_empty or (records and current_home != index):
             raise ValueError("The homepage experiment catalog is stale; run src/build_site.py --no-deploy")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise SystemExit(f"Publication validation failed: {exc}") from exc
@@ -75,13 +76,14 @@ def main() -> None:
     for html in ROOT.glob("*.html"):
         copy_file(html, PUBLIC / html.name)
 
-    for asset_name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg",
+    for asset_name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "home-workspace.css", "home-workspace.js", "experiment-design.css", "favicon.svg", "og-image.svg",
                        "sitemap.xml", "robots.txt"):
         src = ROOT / asset_name
         if src.exists():
             copy_file(src, PUBLIC / asset_name)
 
     copy_tree(ROOT / "data", PUBLIC / "data")
+    copy_file(ROOT / "docs/METHODOLOGY_LIMITATIONS.md", PUBLIC / "docs/METHODOLOGY_LIMITATIONS.md")
     copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
 
     revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(

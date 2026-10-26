@@ -1,0 +1,18 @@
+Selected terminal output, 2026-10-24.
+
+python3 tests/test_chat_intent.py
+Ran 6 tests in 0.024s
+OK
+
+python3 -m unittest discover -s tests -p 'test_*.py'
+Ran 350 tests in 68.471s
+OK
+
+Independent challenge: 75/77 desired classifications; all 50 personal cases redirected.
+Two conservative false positives are explicitly retained and documented, not counted as correct.
+
+Packaging preview:
+readyState: READY
+revision: a8f432f960ac31e58a0b5bf2c59a7576e76e9f34
+/docs/METHODOLOGY_LIMITATIONS.md: HTTP 200, text/markdown, content-length 4958
+No production deployment performed.

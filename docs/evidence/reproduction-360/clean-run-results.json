@@ -1,0 +1,109 @@
+{
+  "timestamp": "2026-10-24T02:15:19.294887",
+  "model": "gemma4:latest",
+  "run_status": "completed",
+  "papers_count": 1,
+  "analyses": [
+    {
+      "paper": {
+        "pmid": "41233526",
+        "title": "Huntington disease: somatic expansion, pathobiology and therapeutics.",
+        "abstract": "Expansion of simple DNA repeats causes over 45 human, predominantly neurodegenerative, inherited disorders. Huntington disease is a fatal, inherited, neurodegenerative disease caused by a CAG repeat expansion in the huntingtin gene (HTT), resulting in a toxic polyglutamine tract in the huntingtin protein. The disease leads to progressive motor, cognitive and psychiatric decline, primarily resulting from loss of medium spiny neurons in the striatum. Although Huntington disease has long been viewed as a consequence of age-dependent toxicity from mutant huntingtin, genome-wide association studies have identified genetic modifiers, mostly DNA repair genes, that significantly influence disease onset and progression. These findings point to somatic CAG repeat expansions in affected tissues as a key pathological mechanism. This emerging paradigm suggests that disease progression is not solely protein-driven but also shaped at the DNA level, a mechanism that is shared among other repeat expansion disorders. Therapeutically, this discovery opens new opportunities: interventions to limit somatic repeat expansion might be effective across multiple repeat expansion diseases and, when combined with disease-specific approaches, such as huntingtin lowering in Huntington disease, might offer more effective and longer-lasting clinical benefits than either strategy in isolation. This approach also poses challenges, determining the optimal point for therapeutic intervention and how best to establish phenotypic improvement in clinical trials when the target tissue is the brain.",
+        "journal": "Nature reviews. Neurology",
+        "date": "2026 Jan",
+        "query": "HD treatment"
+      },
+      "analysis": {
+        "category": "review",
+        "targets": [
+          "huntingtin gene (HTT)",
+          "CAG repeat expansion",
+          "polyglutamine tract",
+          "medium spiny neurons",
+          "DNA repair genes"
+        ],
+        "compounds": [],
+        "finding": "The understanding of Huntington's disease is shifting from simple age-dependent toxicity to recognizing the critical role of somatic CAG repeat expansions and genetic modifiers in disease onset and progression.",
+        "relevance": "high",
+        "repurposing_signal": false,
+        "novel_target": true
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "drug": "N-acetylcysteine (NAC)",
+      "original_use": "Antioxidant/Mucolytic agent",
+      "hd_target": "Mitochondrial oxidative stress and proteostasis failure",
+      "rationale": "NAC boosts glutathione levels, directly mitigating the severe oxidative stress implicated in HD progression. By enhancing antioxidant capacity, it could stabilize mitochondrial function and reduce the burden of reactive oxygen species on mutant huntingtin protein.",
+      "confidence": "medium",
+      "score": 75,
+      "next_experiment": "Measure NAC's effect on mitochondrial membrane potential and glutathione reductase activity in patient-derived induced pluripotent stem cell (iPSC) neurons."
+    },
+    {
+      "drug": "Methotrexate (MTX)",
+      "original_use": "Folic acid antagonist/Immunosuppressant",
+      "hd_target": "Epigenetic dysregulation and DNA methylation patterns",
+      "rationale": "MTX inhibits dihydrofolate reductase, disrupting the one-carbon metabolism cycle crucial for methylation. This could potentially normalize aberrant DNA methylation patterns observed at key neuroprotective loci, addressing the epigenetic component of HD pathogenesis.",
+      "confidence": "medium",
+      "score": 70,
+      "next_experiment": "Perform ChIP-sequencing on HD patient iPSC neurons treated with MTX to identify changes in histone modification marks (e.g., H3K9me3) at the *HTT* locus."
+    },
+    {
+      "drug": "Idebenone",
+      "original_use": "Mitochondrial antioxidant/Coenzyme Q10 analog",
+      "hd_target": "Mitochondrial dysfunction and energy deficit",
+      "rationale": "Idebenone acts as an electron donor in the mitochondrial electron transport chain, bypassing potential damage to Complex I. Restoring mitochondrial bioenergetics is critical, as energy deficits are a hallmark of HD neurodegeneration.",
+      "confidence": "high",
+      "score": 85,
+      "next_experiment": "Assess Idebenone's ability to rescue ATP production and oxygen consumption rates in HD patient fibroblasts using Seahorse XF analysis."
+    },
+    {
+      "drug": "Ribavirin",
+      "original_use": "Antiviral agent",
+      "hd_target": "Somatic CAG repeat instability and toxic RNA transcripts",
+      "rationale": "As a nucleoside analog, Ribavirin may interfere with the mechanisms driving somatic CAG repeat expansion or stabilize the fragile repeat region. It could also reduce the toxic accumulation of mutant huntingtin mRNA transcripts, thereby lowering the mHTT protein load.",
+      "confidence": "low",
+      "score": 65,
+      "next_experiment": "Test Ribavirin's effect on the rate of CAG repeat length change (instability) in cultured neuronal cells over a 6-month period."
+    },
+    {
+      "drug": "Donepezil",
+      "original_use": "Acetylcholinesterase inhibitor (Alzheimer's)",
+      "hd_target": "Synaptic plasticity and cholinergic deficit",
+      "rationale": "While not directly targeting mHTT, Donepezil enhances synaptic acetylcholine levels, improving synaptic function and plasticity, which are severely compromised in HD. This neuroprotective effect could mitigate the secondary synaptic failure caused by mHTT toxicity.",
+      "confidence": "medium",
+      "score": 78,
+      "next_experiment": "Measure the long-term potentiation (LTP) in hippocampal slices from HD model organisms following Donepezil treatment to quantify synaptic rescue."
+    }
+  ],
+  "top_targets": [
+    [
+      "huntingtin gene (htt)",
+      1
+    ],
+    [
+      "cag repeat expansion",
+      1
+    ],
+    [
+      "polyglutamine tract",
+      1
+    ],
+    [
+      "medium spiny neurons",
+      1
+    ],
+    [
+      "dna repair genes",
+      1
+    ]
+  ],
+  "top_compounds": [],
+  "stats": {
+    "analysis_failures": 0,
+    "high_relevance": 1,
+    "repurposing_signals": 0,
+    "novel_targets": 1
+  }
+}

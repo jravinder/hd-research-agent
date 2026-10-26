@@ -1,46 +1,40 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-10-26
 
-## Active Shoe Goal
-- User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
-- Model/sources and component notes now start closed. Old-width preset and history/gallery removed from this page. Research workspace retains source corrections. One concise concept safety note remains alongside the site-wide footer.
-- Full-style desktop/mobile evidence: `docs/evidence/shoe-327/concept/`. Browser regression suite updated for disclosures, custom width and resets. No production merge/deployment this session.
-- Current verification: 44/44 source and 44/44 packaged browser checks; 194 Python tests; 3 lifecycle tests; 1 copy test; source links, static build, workspace freshness and diff checks pass. Read-only source review found no issues.
-- Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
-- PR #328: https://github.com/jravinder/hd-research-agent/pull/328. Initial implementation: `40086e6`; narrower-width follow-up is on the same branch. Local preview: http://127.0.0.1:8811/experiment-11.html. Telegram readiness receipt sent.
-- User goal: latest Twitter printing/modelling research applied to an improved shoe design.
-- Default illustration uses 115 mm total width (10 mm added per side). This is not a fit recommendation. Original equations and reports remain unchanged.
-- Narrow-base evidence: `docs/evidence/shoe-327/revised/`. Reset assumptions restores 115 mm; Reset view preserves selected dimensions. The updated fallback poster is `concept-poster-v3.png`.
-- Follow-up verification: 40 packaged browser checks passed, 3 lifecycle checks, 194 Python tests; links, workspace and publication retrieval passed. Full-style screenshots checked at 320/390/1440px. No production merge/deployment performed.
-- Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
-- Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
-- User clarified "not about CAD" and authorized building. Earlier CAD approval gate is superseded.
-- Implemented wider straps, pull loops, open fastening and illustrative cutaway cells. Numeric model and original report remain unchanged. No manufacturing/clinical validation claimed.
-- Browser suites: 37 source and 37 packaged checks; lifecycle: 3; Python: 194. Links, packaging and workspace checks passed. Evidence: `docs/evidence/shoe-327/README.md`.
-- Reviewed real-style mobile/desktop captures and fallback poster. Fixed independently reported 320px tab-label overflow. Next: PR review and merge/deployment verification; not deployed in this session.
-- Separate homepage spacing PR #326 remains unrelated to this branch.
+## Active
+- Goal: whole-site Show HN readiness, not complete.
+- Branch `codex/show-hn-integration-362`; draft PR #363; integration issue #362; umbrella #333.
+- Work only in managed worktree `show-hn-integration`. Primary checkout has unrelated user files.
+- Latest: #377 shoe inspection workspace, component closeups and visible width control. Homepage/Papers unchanged. Evidence: `docs/evidence/shoe-377/`; 47 acceptance, 4 scene and 1 copy tests pass. Local preview rebuilt; no production deployment.
+- Preview: http://127.0.0.1:8817/ . Production/main untouched; no HN submission.
+- #377 follow-up: restored visible concept introduction, sourced gait motivation, feature rationale and next prototype steps. "No history" does not mean no purpose or explanation. Copy and 320/390/1440px reading-flow checks pass; updated evidence `intro-*.png` in the same folder.
 
-## Completed
-- PR #302 (2026-09-22): Daily Data Refresh failed every run since 2026-09-13. Cause: Vercel returns BLOCKED for refresh commits authored by `bot@hdresearchhub.dev` (not a Vercel team member); the #284 release-check step now requires that status. Fix: workflow commits as the repo owner. Evidence: `docs/evidence/vercel-blocked-302.txt`. After merge: close stale `auto/data-refresh-*` PRs; PR #192 still needs a rebase or close.
-- Issue #284: mobile navigation, source freshness and aggregate workflow instrumentation.
-- Branch `codex/audit-fixes-284`; worktree `/private/tmp/hd-audit-fixes-284`.
-- PR #286 merged normally as `2e5b5d3525d7edb389616928d9219fe6c1cba826`; exact production revision and route/API checks passed. Issue #284 closed.
-- CI run 34767146145 passed on final PR head `1774424`; all ten live navigation checks passed. Production screenshots/test output are in `docs/evidence/audit-284/`.
-- Mobile/tablet navigation exposes language/reading controls and closes on selection. Homepage now loads the shared controller and has a main landmark.
-- Source attempts and successes are distinct; counts no longer borrow unrelated rankings.
-- Analytics wired but disabled by default, including prior page views. Verify GA automatic collection settings before separate reviewed enablement. No usage counts obtained.
-- Evidence: `docs/evidence/audit-284/README.md`; analytics contract: `docs/analytics.md`.
-- Prior shoe PR #282 merged as `e3bb9d1` and all ten passes completed; retain its scientific guardrails.
+## Verified Locally
+- #376 mobile fix: collapsed picker on valid phone loads/selection, filter changes reopen results, desktop resize restores sidebar. Compact two-row filters and disclaimer below study on phones. New failing-then-passing first-screen test (<600px title), catalog suite across eight widths, mobile screenshots in `docs/evidence/mobile-376/`. Homepage unchanged.
+- #375 refinement: closer Stitch proportions with a compact neutral filter band, 250px outlined browser, Source Serif headings and IBM Plex Sans content. Homepage and shared header untouched. Catalog behavior at eight widths and shared-frame checks passed. Updated screenshots: `docs/evidence/stitch-375-refined/`.
+- #375: Stitch-inspired editorial study titles, clearer selected record/actions, neutral toolbar and reduced-motion-aware hover transitions, scoped to experiment-design.css. Homepage/Papers/shared chrome unchanged. Shared-frame checks at 320/390/1440 and catalog browser tests passed; screenshots in `docs/evidence/stitch-375/`.
+- #374: removed cream shared surfaces in favor of white/neutral gray; body/header color assertions and shared frame/chat-reader checks pass at 320/390/1440. Screenshots: `docs/evidence/neutral-374/`. Local preview rebuilt; not production.
+- #373: 446 Python tests; shared frame and chat-to-Papers reader at 320/390/1440; homepage, catalog, Studio, navigation, reading-level, chat, 25 experiments and links passed. Broad audit hit Targets' 8s load limit twice; standalone load measured 9.291s. No full audit pass claimed for #373.
+- Final #372 pass: 446 Python tests; 43 packaged pages at 390/1440; reading-level keyboard, ten mobile-nav regressions, homepage/chat workflows and links. Evidence: `docs/evidence/reading-level-372/`.
+- Reader: all 69 saved passages for PMID 41770933 match corpus at 320/390/1440; error/retry/empty/escaping/focus.
+- Targets: five real structures render, drag and recover from injected failures; five profiles cite selected primary studies.
+- Ingestion: isolated actual PMID 41639620 / PMC12964631 Methods/Results retrieval. Not a production corpus refresh.
+- Reproduction: two actual bounded one-paper Gemma runs, including clean source/fresh environment. Local example works.
+- Fresh Kaggle GPU execution and historical Llama parity remain unverified; public reproduction instructions explicitly limit their claims.
+- Intent matrix and synthetic preview redirects verified; provider-backed research answer acceptance is still pending.
 
-## Next
-1. No implementation remains for issue #284. Completion evidence is a documentation-only branch follow-up; deployed code remains `2e5b5d3`.
-2. Retain the full-page source and packaged navigation checks for future shared-header edits.
-3. Do not enable analytics until property settings and outgoing requests are verified.
+## Remaining Gates
+- Local #372 checks complete. Remaining whole-site acceptance: `docs/SHOW_HN_ACCEPTANCE.md`.
+- License decision: README Apache 2.0 versus MIT page statements; no root grant added without owner choice.
+- Preview provider credential authorization: preview has no configured provider variables. Do not copy production secrets.
+- Actions billing: run 40077638973 at `4e17e87` never started; Vercel built that preview. Revalidate before release.
+- Explicit production merge/deploy authorization and exact-revision deployed routes, artifacts and realistic research-chat acceptance.
+- Reproduction gate uses the supported bounded local example. #358 requires honest notebook limits, not a GPU run; fresh Kaggle execution remains unverified and must not be claimed.
+- Show HN title/comment remain unpublished in `docs/SHOW_HN_DRAFT.md`; posting requires separate authorization.
 
-## Guardrails
-- The shoe is illustrative, unbuilt, unvalidated and not for wear.
-- Source audit found a retracted citation and overstated model claims; current page and publication metadata explicitly correct them.
-- Original report, six figures, PDF and renderer are unchanged. New neutral poster was visually reviewed and explicitly hash-registered.
-- Primary checkout and unrelated user artifacts remain untouched.
-- Credential rotation #273 remains separate; no credentials changed. Broader roadmap #222 remains open.
+## Evidence
+- `docs/evidence/paper-reader-371/`, `target-profiles-368/`, `targets-370/`, `public-access-369/`.
+- `docs/evidence/reproduction-360/`, `ingestion-366/`, `intent-365/`, `claims-368/`, `outlook-368/`, `catalog-364/`.
+- Historical integration receipts: `docs/evidence/integration-362/HANDOFF_HISTORY_2026-10-24.md` (superseded status, not current gates).
+- Preserve archived `data/` and unrelated work. Tests/screenshots do not establish scientific or clinical validity.
