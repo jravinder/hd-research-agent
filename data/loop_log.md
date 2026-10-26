@@ -2671,3 +2671,20 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-26 — Run (scheduled, cloud)
+
+**Branch:** claude/vibrant-rubin-efkzus
+**Status:** New hypothesis h090 added (SOM3355 / bevantolol, VMAT1/2 inhibitor + beta-1 blocker)
+
+### Source signal
+PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, placebo-controlled, dose-ranging study of SOM3355 in HD chorea.
+
+### What was done
+- Added **h090** to data/hypotheses_tracker.json [score: 62, status: clinical]. ID chosen above h088 to avoid colliding with unmerged h084-h088 PRs.
+- Regenerated index.html (build_site.py --no-deploy); check_site_links.py passed.
+
+### Notes
+- No open auto/improve-* PR existed; many older claude/* and codex/* PRs remain open (backlog of ~30). Not adding to them.
+- PubMed E-utilities returned 403 from the cloud proxy this run, so data.json papers were not refreshed and the abstract was truncated. Score is provisional; outcome numbers need the full text.
+- Already tracked check: SOM3355/bevantolol/berbamine absent from tracker before this run. Berbamine (PMID 42407179, Src/AKT1/NFkB) is a candidate for a future run.
