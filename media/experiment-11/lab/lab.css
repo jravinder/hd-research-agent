@@ -1,7 +1,7 @@
 .shoe-lab { margin: 0; background: #fff; color: #252525; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.65; }
 .shoe-lab *, .shoe-lab *::before, .shoe-lab *::after { box-sizing: border-box; letter-spacing: 0 !important; }
 .shoe-lab [hidden] { display: none !important; }
-.shoe-lab main { width: 100%; padding-inline: 0 !important; }
+.shoe-lab main#main-content { width: 100%; padding-inline: 0 !important; }
 .shoe-lab main section[id] { scroll-margin-top: 104px; }
 .shoe-lab main h1, .shoe-lab main h2, .shoe-lab main h3, .shoe-lab main h4, .shoe-lab main p, .shoe-lab main figure { margin: 0; }
 .shoe-lab main a { color: #8b4217; text-underline-offset: 4px; }
@@ -186,3 +186,53 @@
 .inspection-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; flex-basis: 100%; font-size: 12px; color: #555f59; }
 .inspection-options label { display: flex; align-items: center; gap: 7px; min-height: 36px; }
 .view-modes button { min-width: 0; }
+
+/* An unframed product stage with an adjacent component inspector. */
+.lab-intro { position: relative; padding-block: 18px; }
+.concept-label { color: #666; font-size: 12px; margin-top: 6px !important; }
+.concept-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border-block: 1px solid #dfe3e8; }
+.concept-workspace .concept-stage { display: flex; flex-direction: column; min-width: 0; }
+.concept-workspace #shoe-viewer { order: 2; height: clamp(360px, 52svh, 640px); }
+.concept-workspace .viewer-toolbar { order: 1; width: calc(100% - 40px); margin: 0 auto; border-top: 0; border-bottom: 1px solid #d8dada; gap: 10px; padding: 14px 0; }
+.concept-workspace .comparison-caption { order: 3; width: 100%; padding: 10px 16px; }
+.concept-workspace .view-modes { border: 0; border-radius: 0; padding: 0; gap: 3px; }
+.concept-workspace .view-modes button { min-height: 44px; padding-inline: 12px; }
+.concept-workspace .viewer-options { gap: 10px; }
+.concept-workspace .icon-button { width: 44px; height: 44px; }
+.concept-workspace .viewer-options label, .concept-workspace .inspection-options label { min-height: 44px; }
+.concept-workspace .inspection-options { flex-basis: auto; }
+.concept-workspace .component-section { width: 100%; min-width: 0; padding: 24px !important; border-left: 1px solid #dfe3e8; background: #fff; }
+.concept-workspace .section-heading { margin-bottom: 16px; }
+.concept-workspace .section-heading h2 { font-size: 18px !important; }
+.concept-workspace .component-tabs { grid-template-columns: 1fr; border: 0; gap: 4px; }
+.concept-workspace .component-tabs button { display: flex; align-items: center; min-height: 44px; border: 1px solid transparent; border-radius: 4px; padding: 10px; }
+.concept-workspace .component-tabs button[aria-pressed="true"] { color: #2457a7; background: #eef3fb; border-color: #d6e2f5; }
+.concept-workspace .part-number { margin: 0; }
+.concept-workspace .component-detail { grid-template-columns: 1fr; gap: 8px; padding-top: 20px; min-height: 0; }
+.concept-workspace .component-detail .evidence-tag { display: none; }
+.concept-workspace .component-detail h3 { font-size: 16px !important; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.detail-actions button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #cbd1d8; background: #fff; color: #2457a7; border-radius: 4px; padding: 8px 10px; min-height: 44px; font-size: 12px !important; }
+.studio-width { margin-top: 24px; border-top: 1px solid #dfe3e8; padding-top: 16px; }
+.studio-width .base-profile-row { border: 0; padding: 0; font-size: 13px; }
+.studio-width .base-profiles { margin-top: 12px; border: 0; padding: 0; }
+.studio-width .base-profiles button { min-height: 44px; }
+.shoe-lab .studio-width input { accent-color: #2457a7; }
+@media (max-width: 900px) {
+  .concept-workspace { grid-template-columns: minmax(0, 1fr) 260px; }
+  .concept-workspace .component-section { padding: 18px !important; }
+  .concept-workspace .viewer-toolbar { width: calc(100% - 28px); }
+}
+@media (max-width: 680px) {
+  .concept-workspace { display: block; }
+  .concept-workspace #shoe-viewer { height: 320px; }
+  .concept-workspace .viewer-toolbar { gap: 6px; padding: 8px 0; }
+  .concept-workspace .view-modes { width: 100%; }
+  .concept-workspace .view-modes button { flex: 1; padding-inline: 0; }
+  .concept-workspace .viewer-options { width: 100%; gap: 6px; }
+  .concept-workspace .inspection-options { width: 100%; }
+  .concept-workspace .component-section { border-left: 0; border-top: 1px solid #dfe3e8; }
+  .concept-workspace .component-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concept-workspace .component-tabs button { font-size: 12px !important; }
+  .concept-workspace .component-detail { padding-top: 16px; }
+}

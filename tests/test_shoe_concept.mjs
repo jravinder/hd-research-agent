@@ -355,6 +355,13 @@ async function browserTests(t) {
     browser = await chromium.launch({headless: true, args: ['--enable-unsafe-swiftshader']});
     async function openPage(options = {}, setup) {
       const context = await browser.newContext({viewport: {width: 1440, height: 1000}, reducedMotion: 'reduce', ...options});
+      await context.addInitScript(() => {
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, attributes) {
+          return getContext.call(this, type, /webgl/.test(type)
+            ? {...attributes, preserveDrawingBuffer: true} : attributes);
+        };
+      });
       await context.route('**/*', route => {
         const url = new URL(route.request().url());
         return url.origin === origin || !['http:', 'https:'].includes(url.protocol)
@@ -390,7 +397,17 @@ async function browserTests(t) {
       await expect(page.locator('#shoe-viewer canvas').first()).toBeVisible();
       await expect(page.locator('#spin-shoe')).not.toBeChecked();
     };
-    const capture = async locator => PNG.sync.read(await locator.screenshot({animations: 'disabled'}));
+    const pausedClocks = new WeakSet();
+    const capture = async locator => {
+      // Read rendered pixels without viewport screenshot rounding or scroll offsets.
+      await locator.evaluate(element => element.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'}));
+      if (!pausedClocks.has(locator.page())) {
+        await locator.evaluate(() => new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+      const dataURL = await locator.evaluate(element => element.toDataURL('image/png'));
+      return PNG.sync.read(Buffer.from(dataURL.split(',')[1], 'base64'));
+    };
     const nonblank = async (locator, label) => {
       let result;
       await expect(async () => {
@@ -502,6 +519,41 @@ async function browserTests(t) {
     };
 
     for (const width of [320, 390, 1440]) {
+      await t.test(`${width}px studio closeups and visible width control update geometry`, async () => {
+        const {page, context, errors} = await openDesignPage(width);
+        try {
+          await ready(page);
+          const canvas = page.locator('#shoe-viewer canvas').first();
+          await expect(page.locator('#studio-width')).toBeVisible();
+          await expect(page.locator('#detail-actions')).toBeVisible();
+          if (width === 1440) {
+            const inspector = await page.locator('.component-section').boundingBox();
+            const stage = await canvas.boundingBox();
+            assert.ok(inspector.x >= stage.x + stage.width - 1, 'inspector sits beside the shoe');
+          }
+          for (const part of ['heel', 'strap', 'base']) {
+            await page.locator(`[data-part="${part}"]`).click();
+            await page.locator('#whole-shoe').click();
+            const overview = await nonblank(canvas, `${width}px ${part} overview`);
+            await page.locator('#focus-part').click();
+            await changed(canvas, overview, `${width}px ${part} closeup`);
+            await screenshot(page, `shoe-studio-${part}-${width}`);
+            await page.locator('#whole-shoe').click();
+          }
+          await page.locator('#studio-flare').evaluate(input => {
+            input.value = '25'; input.dispatchEvent(new Event('input', {bubbles: true}));
+          });
+          await outputNear(page, '#profile-width', 145);
+          await expect(page.locator('#flare-mm')).toHaveValue('25');
+          await page.locator('[data-base-flare="10"]').click();
+          await expect(page.locator('#studio-flare')).toHaveValue('10');
+          await outputNear(page, '#profile-width', 115);
+          await page.locator('#reset-view').click();
+          await noOverflow(page, width);
+          await screenshot(page, `shoe-studio-${width}`);
+          assert.deepEqual(errors, []);
+        } finally { await context.close(); }
+      });
       await t.test(`${width}px concept is visible with Model and sources closed by default`, async () => {
         const {page, context, errors, consoleErrors} = await openDesignPage(width);
         try {
@@ -1085,6 +1137,7 @@ async function browserTests(t) {
         // Software WebGL can starve screenshot stability checks while spinning.
         // Advance real animation callbacks explicitly, then capture paused frames.
         await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
+        pausedClocks.add(page);
         const spin = page.locator('#spin-shoe');
         const canvas = page.locator('#shoe-viewer canvas').first();
         const frame = async () => {

@@ -96,7 +96,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
   const doc = host.ownerDocument;
   const win = doc.defaultView;
   const media = win.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const state = { view: 'perspective', compare: false, flare: DEFAULT_FLARE, selected: null, spin: false };
+  const state = { view: 'perspective', compare: false, flare: DEFAULT_FLARE, selected: null, focusedPart: null, spin: false };
   const resources = { instances: new Set(), geometries: new Set(), materials: new Set(), textures: new Set() };
   const listeners = [];
   let renderer, canvas, controls, concept, standard, resizeObserver, intersectionObserver;
@@ -458,7 +458,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     const shoeBounds = [];
     for (const shoe of [concept, standard].filter((s) => s?.root.visible)) {
       shoe.root.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(shoe.root);
+      const box = new THREE.Box3().setFromObject(state.focusedPart ? shoe.groups[state.focusedPart] : shoe.root);
       if (state.spin) {
         const radius = Math.hypot(137, shoe.width / 2 + 8);
         box.min.x = shoe.root.position.x - radius;
@@ -470,7 +470,10 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
       shoeBounds.push(box);
     }
     const center = bounds.getCenter(new THREE.Vector3());
-    const direction = preset ? new THREE.Vector3(...VIEWS[state.view]).normalize()
+    const focusDirection = state.focusedPart === 'heel' ? [-1, 0.45, 1]
+      : state.focusedPart === 'strap' ? [0.1, 1, 1]
+      : ['base', 'outsole'].includes(state.focusedPart) ? [0.2, 0.25, 1] : VIEWS.perspective;
+    const direction = preset ? new THREE.Vector3(...(state.focusedPart ? focusDirection : VIEWS[state.view])).normalize()
       : camera.position.clone().sub(controls.target).normalize();
     camera.position.copy(center).addScaledVector(direction, 900);
     camera.up.set(0, 1, 0);
@@ -587,6 +590,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     setView(name) {
       if (disposed || failed || !Object.hasOwn(VIEWS, name)) return;
       state.view = name;
+      state.focusedPart = null;
       state.spin = false;
       lastTime = 0;
       for (const shoe of [concept, standard].filter(Boolean)) shoe.root.rotation.set(0, 0, 0);
@@ -595,6 +599,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     setCompare(value) {
       if (disposed || failed) return;
       state.compare = Boolean(value);
+      state.focusedPart = null;
       if (state.compare && !standard) standard = makeShoe(true);
       if (standard) standard.root.rotation.copy(concept.root.rotation);
       applySelection();
@@ -612,11 +617,20 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
       if (disposed || failed || (id !== null && !PARTS.includes(id))) return;
       state.selected = id;
       applySelection();
+      if (state.focusedPart) { state.focusedPart = id; fitCamera(true); }
       requestRender();
+    },
+    focusPart(id) {
+      if (disposed || failed || (id !== null && !PARTS.includes(id))) return;
+      state.focusedPart = id;
+      state.spin = false;
+      lastTime = 0;
+      fitCamera(true);
     },
     setSpin(value) {
       if (disposed || failed) return;
       state.spin = Boolean(value) && !motionReduced() && state.view !== 'section';
+      if (state.spin) state.focusedPart = null;
       lastTime = 0;
       fitCamera();
     },
@@ -634,7 +648,7 @@ export function createScene(host, { onSelect, onReady, onError, reducedMotion = 
     },
     reset() {
       if (disposed || failed) return;
-      Object.assign(state, { view: 'perspective', compare: false, flare: DEFAULT_FLARE, selected: null, spin: false, openFastening: false });
+      Object.assign(state, { view: 'perspective', compare: false, flare: DEFAULT_FLARE, selected: null, focusedPart: null, spin: false, openFastening: false });
       for (const shoe of [concept, standard].filter(Boolean)) shoe.root.rotation.set(0, 0, 0);
       updateSole(concept, DEFAULT_FLARE);
       applySelection();

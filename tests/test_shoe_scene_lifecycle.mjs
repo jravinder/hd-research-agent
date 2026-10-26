@@ -12,6 +12,7 @@ const source = await readFile(sceneURL, 'utf8');
 async function mount(t) {
   const frames = new Map();
   const treads = new Map();
+  let camera, controls;
   let frameId = 0, now = 0, ready = 0;
   class Element extends EventTarget {
     style = {};
@@ -47,7 +48,8 @@ async function mount(t) {
     getContext() { return {isContextLost: () => false}; }
     dispose() {}
     forceContextLoss() {}
-    render(scene) {
+    render(scene, renderedCamera) {
+      camera = renderedCamera;
       scene.traverse(object => {
         if (!object.isInstancedMesh || treads.has(object)) return;
         const record = {instanceDisposals: 0, geometryDisposals: 0};
@@ -58,6 +60,7 @@ async function mount(t) {
     }
   }
   class Controls extends THREE.EventDispatcher {
+    constructor() { super(); controls = this; }
     target = new THREE.Vector3();
     touches = {};
     update() {}
@@ -93,8 +96,22 @@ async function mount(t) {
   renderFrame();
   assert.equal(ready, 1, 'Scene must initialize successfully');
   assert.equal(treads.size, 1, 'The concept must render an instanced tread');
-  return {api, treads, frames, renderFrame};
+  return {api, treads, frames, renderFrame, camera, controls};
 }
+
+test('focused width changes preserve the manually chosen camera direction', async t => {
+  const {api, camera, controls, renderFrame} = await mount(t);
+  api.focusPart('heel');
+  const direction = new THREE.Vector3(1, 0.7, -1).normalize();
+  camera.position.copy(controls.target).addScaledVector(direction, 900);
+  api.setFlare(25);
+  renderFrame();
+  const actual = camera.position.clone().sub(controls.target).normalize();
+  assert.ok(actual.distanceTo(direction) < 1e-9, 'Width changes must not snap back to the focus preset');
+  api.focusPart(null);
+  assert.ok(camera.position.clone().sub(controls.target).normalize().distanceTo(direction) > 0.1,
+    'Whole shoe must restore its preset');
+});
 
 function assertDisposed(record, label) {
   assert.equal(record.geometryDisposals, 1, `${label}: dispose tread geometry once`);

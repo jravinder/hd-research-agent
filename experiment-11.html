@@ -36,20 +36,16 @@
     <a href="research.html?experiment=EXP-011">Publication record</a>
   </nav>
       <h1>Chorea footwear</h1>
+      <p class="concept-label">Concept / 011</p>
     </div>
 
+    <div class="concept-workspace">
     <section class="concept-stage" aria-label="Footwear concept">
       <div id="shoe-viewer" data-viewer-state="loading" role="img" aria-label="Illustrative shoe concept with a flared base, low midsole, heel support and midfoot strap. Component descriptions follow.">
         <figure id="shoe-fallback"><img src="media/experiment-11/lab/concept-poster-v3.png" alt="115 mm footwear concept with broad straps and pull loops."><figcaption id="viewer-status" role="status">Concept</figcaption></figure>
       </div>
       <div class="comparison-caption lab-width" id="comparison-caption" hidden><span><i aria-hidden="true"></i> Concept: <output id="comparison-width">115</output> mm</span><span><i aria-hidden="true"></i> Reference: 95 mm</span></div>
       <div class="viewer-toolbar lab-width" id="viewer-tools" hidden>
-        <div class="base-profile-row">
-          <div class="base-profiles" role="group" aria-label="Base profile">
-            <button type="button" data-base-flare="10" aria-pressed="true" title="Reset concept width">Concept</button>
-          </div>
-          <p class="profile-dimension"><output id="profile-width" aria-live="polite">115</output> mm wide</p>
-        </div>
         <div class="view-modes" role="group" aria-label="Camera view">
           <button type="button" data-view="perspective" aria-pressed="true">3D</button>
           <button type="button" data-view="side" aria-pressed="false">Side</button>
@@ -58,7 +54,7 @@
           <button type="button" data-view="section" aria-pressed="false">Cutaway</button>
         </div>
         <div class="viewer-options">
-          <label><input type="checkbox" id="compare-bases"> Compare bases</label>
+          <label><input type="checkbox" id="compare-bases" aria-label="Compare bases"> Compare</label>
           <label title="Rotate the concept"><input type="checkbox" id="spin-shoe"> Rotate</label>
           <button type="button" id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out"><span class="material-symbols-outlined" aria-hidden="true">zoom_out</span></button>
           <button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in"><span class="material-symbols-outlined" aria-hidden="true">zoom_in</span></button>
@@ -81,8 +77,22 @@
         <div><p class="evidence-tag" id="part-status">01</p><h3 id="part-title">Flared base</h3><p id="part-description">A low sole with a wider edge.</p></div>
         <details class="component-notes"><summary>Design notes</summary><p id="part-unknown">Ground contact, turning and toe clearance need testing.</p><a id="part-source" href="#model">Model <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a></details>
       </div>
+      <div class="detail-actions" id="detail-actions" hidden>
+        <button type="button" id="focus-part"><span class="material-symbols-outlined" aria-hidden="true">center_focus_strong</span>Inspect detail</button>
+        <button type="button" id="whole-shoe"><span class="material-symbols-outlined" aria-hidden="true">fit_screen</span>Whole shoe</button>
+      </div>
+      <div class="studio-width" id="studio-width" hidden>
+        <div class="base-profile-row">
+          <label for="studio-flare">Base width</label>
+          <p class="profile-dimension"><output id="profile-width" aria-live="polite">115</output> mm</p>
+        </div>
+        <input id="studio-flare" type="range" min="0" max="60" step="0.5" value="10" aria-label="Added base width per side">
+        <div class="range-ends"><span>95 mm</span><span>215 mm</span></div>
+        <div class="base-profiles" role="group" aria-label="Base profile"><button type="button" data-base-flare="10" aria-pressed="true" title="Reset concept width">Concept</button></div>
+      </div>
       <noscript><p>Upper, heel support, straps and outsole are untested.</p></noscript>
     </section>
+    </div>
 
     <details class="research-details" id="research-details">
       <summary class="lab-width">Model and sources</summary>

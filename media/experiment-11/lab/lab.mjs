@@ -3,6 +3,7 @@ import {marginModel, tradeoffModel} from './model.mjs';
 const byId = id => document.getElementById(id);
 const host = byId('shoe-viewer');
 let scene;
+let selectedPart = 'base';
 const parts = {
   base: ['01', 'Flared base', 'A low sole with a wider edge.', 'Ground contact, turning and toe clearance need testing.', '#model', 'Model'],
   upper: ['02', 'Upper', 'A shaped upper with an open instep.', 'Fit, pressure and ventilation need testing.', '#evidence', 'Sources'],
@@ -14,6 +15,7 @@ const parts = {
 function selectPart(id) {
   const entry = parts[id];
   if (!entry) return;
+  selectedPart = id;
   ['part-status', 'part-title', 'part-description', 'part-unknown'].forEach((key, i) => { byId(key).textContent = entry[i]; });
   const link = byId('part-source');
   link.href = entry[4];
@@ -85,6 +87,7 @@ function updateModel() {
   byId('concept-width').textContent = model.baseWidthMm.toFixed(0);
   byId('comparison-width').textContent = model.baseWidthMm.toFixed(0);
   byId('profile-width').textContent = model.baseWidthMm.toFixed(0);
+  byId('studio-flare').value = String(values.flareMm);
   document.querySelectorAll('[data-base-flare]').forEach(button => {
     button.setAttribute('aria-pressed', String(Number(button.dataset.baseFlare) === values.flareMm));
   });
@@ -100,6 +103,10 @@ function updateModel() {
 }
 
 byId('model-controls').hidden = false;
+byId('studio-flare').addEventListener('input', event => {
+  inputs.flareMm.value = event.target.value;
+  updateModel();
+});
 byId('tradeoff-controls').hidden = false;
 byId('plot-figure').hidden = !context;
 Object.values(inputs).forEach(input => input.addEventListener('input', updateModel));
@@ -124,6 +131,8 @@ function fallback() {
   byId('shoe-fallback').hidden = false;
   byId('viewer-status').textContent = '3D view unavailable. Concept image shown.';
   byId('viewer-tools').hidden = true;
+  byId('detail-actions').hidden = true;
+  byId('studio-width').hidden = true;
   byId('comparison-caption').hidden = true;
   byId('spin-shoe').checked = false;
   host.querySelectorAll('canvas').forEach(canvas => { canvas.hidden = true; });
@@ -145,6 +154,19 @@ byId('compare-bases').addEventListener('change', event => {
 byId('spin-shoe').addEventListener('change', event => scene?.setSpin(event.target.checked));
 byId('zoom-in').addEventListener('click', () => scene?.zoomBy(1.2));
 byId('zoom-out').addEventListener('click', () => scene?.zoomBy(1 / 1.2));
+byId('focus-part').addEventListener('click', () => {
+  document.querySelector('[data-view="perspective"]').click();
+  byId('compare-bases').checked = false;
+  byId('comparison-caption').hidden = true;
+  scene?.setCompare(false);
+  scene?.focusPart(selectedPart);
+  if (matchMedia('(max-width: 680px)').matches) host.scrollIntoView({block: 'center'});
+});
+byId('whole-shoe').addEventListener('click', () => {
+  byId('spin-shoe').checked = false;
+  scene?.focusPart(null);
+  if (matchMedia('(max-width: 680px)').matches) host.scrollIntoView({block: 'center'});
+});
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 function syncMotionPreference() {
   const section = document.querySelector('[data-view="section"]').getAttribute('aria-pressed') === 'true';
@@ -175,6 +197,8 @@ try {
       host.querySelectorAll('canvas').forEach(canvas => { canvas.hidden = false; });
       byId('shoe-fallback').hidden = true;
       byId('viewer-tools').hidden = false;
+      byId('detail-actions').hidden = false;
+      byId('studio-width').hidden = false;
       byId('comparison-caption').hidden = !byId('compare-bases').checked;
     },
     onError: fallback,

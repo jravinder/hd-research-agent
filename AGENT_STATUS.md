@@ -1,12 +1,12 @@
 # Agent Status
 
-Last updated: 2026-10-24
+Last updated: 2026-10-26
 
 ## Active
 - Goal: whole-site Show HN readiness, not complete.
 - Branch `codex/show-hn-integration-362`; draft PR #363; integration issue #362; umbrella #333.
 - Work only in managed worktree `show-hn-integration`. Primary checkout has unrelated user files.
-- Latest pass: #373, consistent homepage/research header, reading tokens and Papers return links. See branch HEAD for its commit; evidence in `docs/evidence/consistency-373/`.
+- Latest: #377 shoe inspection workspace, component closeups and visible width control. Homepage/Papers unchanged. Evidence: `docs/evidence/shoe-377/`; 47 acceptance, 4 scene and 1 copy tests pass. Local preview rebuilt; no production deployment.
 - Preview: http://127.0.0.1:8817/ . Production/main untouched; no HN submission.
 
 ## Verified Locally
