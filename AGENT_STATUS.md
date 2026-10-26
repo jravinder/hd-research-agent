@@ -8,6 +8,7 @@ Last updated: 2026-10-26
 - Work only in managed worktree `show-hn-integration`. Primary checkout has unrelated user files.
 - Latest: #377 shoe inspection workspace, component closeups and visible width control. Homepage/Papers unchanged. Evidence: `docs/evidence/shoe-377/`; 47 acceptance, 4 scene and 1 copy tests pass. Local preview rebuilt; no production deployment.
 - Preview: http://127.0.0.1:8817/ . Production/main untouched; no HN submission.
+- #377 follow-up: restored visible concept introduction, sourced gait motivation, feature rationale and next prototype steps. "No history" does not mean no purpose or explanation. Copy and 320/390/1440px reading-flow checks pass; updated evidence `intro-*.png` in the same folder.
 
 ## Verified Locally
 - #376 mobile fix: collapsed picker on valid phone loads/selection, filter changes reopen results, desktop resize restores sidebar. Compact two-row filters and disclaimer below study on phones. New failing-then-passing first-screen test (<600px title), catalog suite across eight widths, mobile screenshots in `docs/evidence/mobile-376/`. Homepage unchanged.

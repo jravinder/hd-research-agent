@@ -5,11 +5,11 @@ const host = byId('shoe-viewer');
 let scene;
 let selectedPart = 'base';
 const parts = {
-  base: ['01', 'Flared base', 'A low sole with a wider edge.', 'Ground contact, turning and toe clearance need testing.', '#model', 'Model'],
-  upper: ['02', 'Upper', 'A shaped upper with an open instep.', 'Fit, pressure and ventilation need testing.', '#evidence', 'Sources'],
-  heel: ['03', 'Heel support', 'A raised heel panel and pull loop.', 'Stiffness and movement need testing.', '#evidence', 'Sources'],
-  strap: ['04', 'Broad straps and pull loops', 'Two wide straps open across the instep.', 'Grip, release and pressure need testing.', '#evidence', 'Sources'],
-  outsole: ['05', 'Outsole', 'A layered sole with heel and forefoot cells.', 'Friction, flex and durability need testing.', '#evidence', 'Sources'],
+  base: ['01', 'Flared base', 'A low sole with a wider edge, exploring more lateral contact without a tall platform.', 'Ground contact, turning and toe clearance need testing.', '#model', 'Model'],
+  upper: ['02', 'Upper', 'An open instep explores room for entry and fit adjustment beneath the straps.', 'Fit, pressure and ventilation need testing.', '#evidence', 'Sources'],
+  heel: ['03', 'Heel support', 'A raised panel explores heel fit; the pull loop adds a handling point.', 'Stiffness and movement need testing.', '#evidence', 'Sources'],
+  strap: ['04', 'Broad straps and pull loops', 'Two wide straps replace laces, exploring a larger fastening surface and opening.', 'Grip, release and pressure need testing.', '#evidence', 'Sources'],
+  outsole: ['05', 'Outsole', 'Separate heel and forefoot regions explore where the sole could flex.', 'Friction, flex and durability need testing.', '#evidence', 'Sources'],
 };
 
 function selectPart(id) {

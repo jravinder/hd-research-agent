@@ -8,6 +8,20 @@ the selected component; Whole shoe restores the overview. The visible base-width
 slider updates the existing geometry and numeric model. Research stays collapsed.
 Homepage, Papers and shared styles are unchanged. No production deployment.
 
+## Context Follow-up
+
+The page now opens with who the concept is for, its design question and a direct
+link to Pyo et al. (PMID 28851209). The visible "Why these features?" section
+explains the base, fastening, heel and sole intentions, then the next prototype
+steps. Basic context is not hidden under Model and sources. No design history
+or archived performance claims were restored.
+
+- `intro-320.png`, `intro-390.png`, `intro-1440.png`: updated page screenshots.
+- Network-enabled browser assertions pass at all three widths: intro and
+  rationale visible, intro before the workspace, no horizontal overflow.
+- Copy tests: 2 pass, including the new missing-context regression.
+- Packaged acceptance after context changes: all 47 pass (93.2 seconds).
+
 ## Visual Evidence
 
 - `studio-desktop.png`: 1440px, network-enabled local preview.
