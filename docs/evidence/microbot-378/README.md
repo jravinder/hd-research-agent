@@ -2,6 +2,7 @@
 
 Issue #378. Isolated main-based branch `codex/microbot-delivery-378`; do not
 merge the broader integration PR #363 to release this page.
+Draft PR: https://github.com/jravinder/hd-research-agent/pull/379
 
 ## Scope
 
@@ -15,6 +16,7 @@ Mobile and desktop have separately composed, locally hosted schematics.
 
 - `python3 -m unittest discover -s tests -p 'test_*.py'`: 204 tests pass.
 - `python3 tests/test_microbot_concept.py`: 4 tests pass, included above.
+- Captured focused test output: `test-output.txt`.
 - `python3 scripts/build_research_workspace.py --check`: current.
 - `python3 scripts/prepare_vercel_static.py`: passes, including local link checks.
 - `python3 -m pip_audit -r requirements.txt`: no known vulnerabilities found
@@ -31,7 +33,9 @@ GitHub Tests run 40276610373 (prior integration head) did not start because
 recent account payments failed or the spending limit needs increasing. The
 annotation does not identify which of those two causes applies. Local checks
 are not a substitute for a passing exact-head release check. Do not bypass CI.
-No production release is claimed.
+No production release is claimed. Candidate Tests run40277623013 subsequently
+confirmed the same no-start billing restriction for dd12927; Vercel Preview
+succeeded. No merge or production promotion was performed.
 
 LinkedIn draft: `docs/MICROBOT_LINKEDIN_DRAFT.md`. The earlier post URL and
 comment-versus-new-post choice remain unknown. Do not post a non-live link.
