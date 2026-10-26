@@ -14,6 +14,30 @@ Mobile and desktop have separately composed, locally hosted schematics.
 
 ## Verification
 
+### Interactive Follow-up
+
+The delivery path now has four selectable stages and two access-route modes.
+Stage and route selection change the actual SVG illustration and explanatory
+text, rather than generating biological predictions. Dark charcoal, coral
+vessel walls, green tissue and gold payloads replace the pale schematic as the
+primary view. The static source image remains the no-JavaScript fallback.
+
+- `python3 -m unittest discover -s tests -p 'test_*.py'`: 205 pass after changes.
+- `python3 tests/test_microbot_concept.py`: 5 pass; current `test-output.txt`.
+- Browser command: `PLAYWRIGHT_MODULE=/path/to/playwright MICROBOT_BASE_URL=http://127.0.0.1:8824/microbot-delivery.html node tests/test_microbot_walkthrough.cjs`.
+- Tests cover every route/stage at 320/390/1440px, actual SVG pixel changes,
+  native Tab/Enter, previous/next boundaries, stable stage height, reduced
+  motion, no-JS fallback, clipping, overflow and uncaught page errors.
+- Browser output: `walkthrough-test-output.txt`; screenshots `interactive-*.png`.
+- Final browser result: 9 tests pass, zero failures (32.9 seconds).
+- A reproduced 320px caption-wrap shift was corrected by reserving the caption
+  height. Stage copy reserves space for the longest text at each breakpoint.
+- Interactive scientific wording was self-reviewed after the independent
+  review agent became unavailable. The earlier static wording had passed its
+  independent review. Neither review establishes biological validity.
+
+### Initial Publication Candidate
+
 - `python3 -m unittest discover -s tests -p 'test_*.py'`: 204 tests pass.
 - `python3 tests/test_microbot_concept.py`: 4 tests pass, included above.
 - Captured focused test output: `test-output.txt`.

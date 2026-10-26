@@ -53,6 +53,20 @@ class MicrobotConceptTest(unittest.TestCase):
             self.assertTrue(image.get("alt"))
             self.assertTrue((ROOT / image["src"]).is_file())
 
+    def test_walkthrough_has_stages_routes_and_an_honest_fallback(self):
+        html = (ROOT / "microbot-delivery.html").read_text()
+        document = Document(html)
+        self.assertTrue({"delivery-stage", "delivery-scene", "stage-navigation", "route-controls",
+                         "stage-title", "stage-text", "stage-evidence", "route-note",
+                         "walkthrough-prev", "walkthrough-next"} <= document.ids)
+        for step in ("navigate", "access", "release", "clear"):
+            self.assertIn(f'data-delivery-step="{step}"', html)
+            self.assertIn(f'data-scene-step="{step}"', html)
+        self.assertIn('data-delivery-route="vascular"', html)
+        self.assertIn('data-delivery-route="direct"', html)
+        self.assertIn("Not a biological simulation", html)
+        self.assertIn('class="delivery-figure"', html)
+
     def test_hypothesis_is_discoverable_without_a_fake_completed_run(self):
         document = Document((ROOT / "research.html").read_text())
         self.assertIn("microbot-delivery.html", {link.get("href") for link in document.links})

@@ -10,6 +10,12 @@ Last updated: 2026-10-26
 - Preview: http://127.0.0.1:8824/microbot-delivery.html
 
 ## Verified
+- Interactive follow-up: stronger-contrast vessel/tissue walkthrough with four
+  stages, bloodstream/direct-access routes, native keyboard controls and no-JS
+  fallback. All illustrations remain conceptual, not a biological simulation.
+- Python suite after interaction changes: 205 tests pass; 9 browser regression
+  tests pass, including stable controls at 320/390/1440px. Output:
+  `docs/evidence/microbot-378/walkthrough-test-output.txt`.
 - 204 Python tests, packaged links, workspace freshness and dependency audit pass.
 - Playwright 320/390/1440px: responsive assets, content, no overflow/page errors.
 - Scientific wording distinguishes in-vitro release, animal navigation and direct

@@ -1,5 +1,6 @@
-.microbot-page { margin: 0; color: #22272c; background: #fff; font: 17px/1.65 Inter, sans-serif; }
+.microbot-page { margin: 0; color: #202422; background: #fff; font: 17px/1.65 Inter, sans-serif; --surface: #fff; }
 .microbot-page *, .microbot-page *::before, .microbot-page *::after { box-sizing: border-box; letter-spacing: 0; }
+.microbot-page > [data-universal-nav], .microbot-page #mobile-nav.active { background: #fff !important; }
 .microbot-page main.concept-main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 24px 0 0 !important; }
 .microbot-page main h1, .microbot-page main h2, .microbot-page main h3, .microbot-page main p, .microbot-page main figure { margin: 0; }
 .concept-main a { color: #2859a0; text-underline-offset: 4px; }
@@ -37,6 +38,51 @@
 .test-verdict { font-size: 14px; color: #505962; }
 .concept-footer { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 26px 0; font-size: 12px; }
 .concept-footer p { flex-basis: 100%; color: #626a73; }
+.microbot-page [hidden] { display: none !important; }
+.microbot-page .concept-main section { padding-inline: 0 !important; }
+.concept-main .concept-intro { border-bottom: 0; padding-bottom: 8px; }
+.concept-main #delivery-path { padding-top: 18px; }
+.walkthrough { background: #242727; color: #f5f6f2; }
+.stage-navigation { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #4b5350; }
+.stage-navigation button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #d4dcd6; font: 600 14px Inter, sans-serif; cursor: pointer; padding: 10px 8px; }
+.stage-navigation button span { font-size: 11px; color: #abb7ad; }
+.stage-navigation button[aria-pressed="true"] { color: #fff; border-bottom-color: #f4c344; background: #363c38; }
+.stage-navigation button:hover { background: #363c38; }
+.walkthrough-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; }
+.scene-area { min-width: 0; padding: 22px 24px 14px; }
+.scene-legend { display: flex; gap: 18px; font-size: 11px; color: #d4dcd6; }
+.scene-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.scene-legend i { width: 9px; height: 9px; display: inline-block; }
+.legend-carrier { background: #f2e7d6; border-radius: 2px; }
+.legend-payload { background: #f4c344; border-radius: 50%; }
+.legend-tissue { background: #9fbea3; border-radius: 2px; }
+#delivery-scene { display: block; width: 100%; height: 340px; }
+#delivery-scene [data-scene-step][aria-hidden="true"] { display: none; }
+.walkthrough[data-route="vascular"] [data-route-only="direct"], .walkthrough[data-route="direct"] [data-route-only="vascular"] { display: none; }
+.scene-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: #bac6bd; }
+.scene-caption span:first-child { color: #f4c344; }
+.stage-detail { display: flex; flex-direction: column; border-left: 1px solid #4b5350; padding: 24px; }
+.route-controls { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid #738079; border-radius: 4px; gap: 3px; }
+.route-controls button { min-height: 40px; display: inline-flex; justify-content: center; align-items: center; padding: 6px; border: 0; border-radius: 2px; background: transparent; color: #dce4df; font: 500 12px Inter, sans-serif; cursor: pointer; }
+.route-controls button[aria-pressed="true"] { background: #f4f5ef; color: #242727; }
+.stage-copy { min-height: 300px; padding-top: 24px; }
+.stage-copy .stage-evidence { color: #f4c344; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+.concept-main .stage-copy h3 { font-size: 20px; line-height: 1.35; color: #fff; margin-bottom: 12px; }
+.stage-copy #stage-text { font-size: 14px; line-height: 1.65; color: #e2e8e3; }
+.stage-copy #route-note { font-size: 11px; line-height: 1.6; color: #becbc1; margin-top: 14px; }
+.walkthrough-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; }
+.walkthrough-actions > span { margin-right: auto; font-size: 12px; font-variant-numeric: tabular-nums; color: #d4dcd6; }
+.walkthrough-actions button { display: inline-grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 4px; border: 1px solid #738079; background: transparent; color: #fff; cursor: pointer; }
+.walkthrough-actions button:disabled { color: #7b877f; border-color: #48534c; cursor: default; }
+.walkthrough button:focus-visible { outline: 3px solid #f4c344; outline-offset: -3px; }
+.concept-main .walkthrough-boundary { max-width: none; margin: 0; padding: 12px 24px; border-top: 1px solid #4b5350; color: #bac6bd; font-size: 11px; }
+@keyframes payload-arrive { from { transform: translateX(-10px); } to { transform: translateX(0); } }
+.payload-motion { animation: payload-arrive 320ms ease-out; }
+@media (max-width: 900px) {
+  .walkthrough-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+  .scene-area { padding-inline: 16px; }
+  .stage-copy { min-height: 340px; }
+}
 @media (max-width: 680px) {
   .microbot-page main.concept-main { width: calc(100% - 36px); padding-top: 18px !important; }
   .concept-main h1 { font-size: 30px; }
@@ -47,4 +93,17 @@
   .evidence-entry { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .test-outcomes > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
   .delivery-figure figcaption { padding: 0 12px 14px; }
+  .stage-navigation button { gap: 0; flex-direction: column; font-size: 12px; min-height: 58px; }
+  .walkthrough-layout { grid-template-columns: minmax(0, 1fr); }
+  .scene-area { padding: 16px 14px 12px; }
+  #delivery-scene { height: 235px; }
+  .scene-caption { font-size: 10px; min-height: 38px; align-content: start; }
+  .stage-detail { border-left: 0; border-top: 1px solid #4b5350; padding: 18px; }
+  .stage-copy { min-height: 300px; padding-top: 18px; }
+  .route-controls button { min-height: 44px; }
+  .walkthrough-actions button { min-height: 44px; width: 44px; height: 44px; flex-basis: 44px; }
+  .concept-main .walkthrough-boundary { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walkthrough *, .walkthrough *::before, .walkthrough *::after { animation: none !important; transition: none !important; }
 }
