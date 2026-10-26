@@ -2671,3 +2671,17 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+---
+
+## Run 2026-10-26 (scheduled 6h improve loop)
+
+**Branch:** claude/vibrant-rubin-erzv97 (no PR opened)
+**Status:** No new improvement; log-only run
+
+### What was checked
+- Open PRs: no `auto/improve-*` PR exists, but ~25 open `claude/vibrant-rubin-*` and `codex/*` PRs are unmerged (h084-h088 consolidation #292, GluN2B #315, EXP-15 #271, and others). Adding another branch would worsen the backlog and risk h-ID collisions (unmerged branches already use ids up to h200).
+- Fresh fetch (data.json was 5 days old) surfaced 20 papers. Candidates reviewed: berbamine (PMID 42407179, already tracked on unmerged branches), AQP4 restoration (glymphatic AQP4 already tracked), SOM3355/bevantolol (already in repurposing_scanner.py), estrogen signaling (already tracked), Rab11 and chaperone papers (mechanism reviews, no druggable candidate).
+
+### Suggested human action
+Triage and merge or close the stale PR backlog so the rolling loop has a clean base.
