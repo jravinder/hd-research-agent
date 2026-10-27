@@ -2671,3 +2671,16 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-27 06:00 UTC — Loop run (no new change)
+
+**Branch:** claude/vibrant-rubin-mgwn7t (log only, no PR)
+**Status:** Skipped new improvement to avoid colliding with the open PR backlog
+
+### Why
+- No open `auto/improve-*` PR exists, but about 30 other PRs are open (claude/*, codex/*, auto/data-refresh-*). Several already add hypotheses on top of main's h083 (h084-h090, e.g. #292, #298, #301, #380), so a new hypothesis ID or index.html regeneration here would conflict with them.
+- main's data/data.json was last updated 2026-10-21; the daily refresh PRs (#341, #345) are still unmerged.
+- The `gh` CLI cannot list PRs from cloud sessions (GraphQL blocked); the GitHub MCP tools were used instead.
+
+### Suggested next step
+Merge or close the backlog (starting with data refresh PRs #341/#345 and hypothesis PRs #292/#298/#301/#380), then the loop can resume with one rolling PR.
