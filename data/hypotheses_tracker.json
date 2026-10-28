@@ -2224,6 +2224,33 @@
         "Rab11 is broadly essential, so on-target toxicity is a concern",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h093",
+      "drug": "Aggregate-responsive synthetic autophagy gene circuit (ARAA; conformation-sensitive intrabody driving TFEB-linked autophagy)",
+      "target": "Aggregated polyQ mHTT species; TFEB-linked autophagy activation",
+      "rationale": "A Sep 2026 Advanced Science report (PMID 42801535, Zhu et al.) engineered a synthetic gene circuit (ARAA) that couples recognition of aggregated polyQ species, via a conformation-sensitive intrabody on a repurposed bacterial NarX-NarL sensor, to on-demand autophagy activation, and reports reduced pathology in R6/2 mice. Keywords indicate TFEB and immunoliposome delivery. Not previously tracked: existing autophagy entries (e.g. h053 urolithin A mitophagy) are small-molecule or pathway modulators, not aggregate-gated gene circuits. The appeal is selectivity for toxic species over wild-type protein. Details beyond the abstract excerpt were not reviewed.",
+      "scores": [
+        41
+      ],
+      "dates": [
+        "2026-10-28T18:23:12.277967"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42801535"
+      ],
+      "evidence_for": [
+        "PMID 42801535 reports mitigated disease pathology in R6/2 mice",
+        "Aggregate-gated activation could spare wild-type huntingtin",
+        "Autophagy/TFEB is a well-studied clearance route"
+      ],
+      "evidence_against": [
+        "Single preclinical report in a fast, severe transgenic model",
+        "Synthetic circuit with bacterial components raises immunogenicity and delivery questions",
+        "Brain delivery via immunoliposomes is unproven in humans",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
