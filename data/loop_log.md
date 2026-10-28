@@ -2682,3 +2682,13 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Honest limits: single preclinical report, network-pharmacology-derived mechanism, no human CNS data. Score 58.
 - Refreshed data.json, regenerated index.html, link check passed.
 - Note: many stale open PRs exist (#288-#380, several claude/vibrant-rubin-*); main tracker stops at h083 while PR #380 uses h090, so id renumbering may be needed when those merge. No auto/improve-* PR was open.
+
+## 2026-10-28 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h091 added (allopregnanolone / GPER1 / ERβ neuroendocrine modulators)
+
+- Source: PMID 42811636 (Sep 2026 review). Not previously tracked (h057 genistein is a separate phytoestrogen entry).
+- Honest limits: review-level hypothesis, no new HD experimental data, score 52.
+- Used id h091 to avoid colliding with h085/h090 in other open PRs.
+- Regenerated index.html, link check passed.
