@@ -2701,3 +2701,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Source: PMID 42786547 (Sep 2026 review). Not previously tracked (h015 covers axonal transport motors only).
 - Honest limits: review-level, no selective Rab11 drugs exist, score 44.
 - data.json not refreshed this run (still 2026-10-21); index.html regenerated, link check passed.
+
+## 2026-10-28 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h093 added (aggregate-responsive ARAA autophagy gene circuit)
+
+- Source: PMID 42801535 (Sep 2026, Adv Sci), R6/2 mice. Not previously tracked.
+- Honest limits: single preclinical report, abstract excerpt only reviewed, delivery/immunogenicity unknown, score 41.
+- Refreshed data.json (needed `pip install requests`), regenerated index.html, link check passed.
