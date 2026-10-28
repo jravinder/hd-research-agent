@@ -2197,6 +2197,33 @@
         "Peripheral dosing of brexanolone/zuranolone has not been tested in HD models",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h092",
+      "drug": "Rab11 pathway modulators (Rab11 GEF/GAP activity restorers, recycling-endosome trafficking enhancers)",
+      "target": "Rab11 GTPase; recycling endosome vesicular trafficking",
+      "rationale": "A Sep 2026 review (PMID 42786547) summarizes how mutant HTT disrupts Rab11-dependent recycling endosome trafficking and membrane dynamics, and highlights the Rab11 GEF/GAP regulators as candidate handles for restoring vesicular trafficking. Not previously tracked: h015 covers axonal transport motors, not Rab11 recycling-endosome biology. Review-level hypothesis; no selective drug-like Rab11 modulators exist yet.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-10-28T12:40:35.835007"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42786547"
+      ],
+      "evidence_for": [
+        "PMID 42786547 reviews Rab11 dysfunction and defective membrane dynamics in HD",
+        "HTT is implicated in vesicular trafficking, giving a plausible mechanistic link",
+        "Rab11 GEF/GAP regulators offer more tractable nodes than the GTPase itself"
+      ],
+      "evidence_against": [
+        "Review article, no new experimental data",
+        "No selective, brain-penetrant Rab11 modulators are available",
+        "Rab11 is broadly essential, so on-target toxicity is a concern",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
