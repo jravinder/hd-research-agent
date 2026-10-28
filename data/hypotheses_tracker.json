@@ -2143,6 +2143,33 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h084",
+      "drug": "Berbamine (BBM)",
+      "target": "Src/AKT1/NF-kB signaling; Src-mediated mitophagy suppression",
+      "rationale": "A bisbenzylisoquinoline alkaloid that improved motor and cognitive deficits in two HD mouse models (3-NP and B6-hHTT130-N transgenic) in PMID 42407179 (Oct 2026). Network pharmacology and molecular assays point to inhibition of Src/AKT1/NF-kB signaling and relief of Src-mediated mitophagy suppression, linking neuroinflammation and mitochondrial quality control. Preclinical only, from a single report; the mechanism comes from network pharmacology plus follow-up assays and needs independent replication. Distinct from tracked mitochondrial and anti-inflammatory entries because it targets the Src kinase node.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-10-28T00:22:26.658887"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42407179"
+      ],
+      "evidence_for": [
+        "PMID 42407179: improved motor and cognitive outcomes in 3-NP and hHTT130-N transgenic mice",
+        "Convergent network pharmacology and molecular readouts on Src/AKT1/NF-kB",
+        "Targets mitophagy, a pathway of interest in HD mitochondrial dysfunction"
+      ],
+      "evidence_against": [
+        "Single study, no independent replication",
+        "3-NP is a toxin model that only partly mirrors HD genetics",
+        "CNS exposure, dosing and safety of berbamine in humans for HD are not established",
+        "Network pharmacology predictions can overstate target specificity"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
