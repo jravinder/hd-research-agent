@@ -2671,3 +2671,14 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-10-28 — scheduled improvement run
+
+**Branch:** auto/improve-20261028
+**Status:** New hypothesis h084 added (berbamine, Src/AKT1/NF-kB, mitophagy)
+
+- Source: PMID 42407179 (Oct 2026), berbamine improved motor/cognitive deficits in 3-NP and hHTT130-N mouse models.
+- Not previously tracked (verified by search of tracker; no open PR mentions it).
+- Honest limits: single preclinical report, network-pharmacology-derived mechanism, no human CNS data. Score 58.
+- Refreshed data.json, regenerated index.html, link check passed.
+- Note: many stale open PRs exist (#288-#380, several claude/vibrant-rubin-*); main tracker stops at h083 while PR #380 uses h090, so id renumbering may be needed when those merge. No auto/improve-* PR was open.
