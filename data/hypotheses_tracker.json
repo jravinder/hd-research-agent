@@ -2170,6 +2170,33 @@
         "CNS exposure, dosing and safety of berbamine in humans for HD are not established",
         "Network pharmacology predictions can overstate target specificity"
       ]
+    },
+    {
+      "id": "h091",
+      "drug": "Allopregnanolone / GPER1 and ER\u03b2 neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
+      "target": "GABA-A neurosteroid site; GPER1; estrogen receptor beta",
+      "rationale": "A Sep 2026 review (PMID 42811636) frames ER\u03b2, GPER1 and progesterone-derived neurosteroids such as allopregnanolone as candidate modulators of excitotoxicity, mitochondrial stress and neuroinflammation in HD. Approved neurosteroid GABA-A modulators (brexanolone, zuranolone) offer a repurposing route for testing. Review-level translational hypothesis only; distinct from h057 genistein, which is a single phytoestrogen acting on several pathways.",
+      "scores": [
+        52
+      ],
+      "dates": [
+        "2026-10-28T06:22:34.114506"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42811636"
+      ],
+      "evidence_for": [
+        "PMID 42811636 review proposes receptor-specific neuroendocrine modulation in HD",
+        "Approved neurosteroid drugs already exist with known human safety profiles",
+        "Genistein (h057) shows benefit in female R6/1 mice, hinting at estrogen-pathway relevance"
+      ],
+      "evidence_against": [
+        "Review article, no new HD experimental data",
+        "Sex-specific effects and hormone-sensitive risks need careful study",
+        "Peripheral dosing of brexanolone/zuranolone has not been tested in HD models",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
