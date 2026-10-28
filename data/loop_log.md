@@ -2692,3 +2692,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Honest limits: review-level hypothesis, no new HD experimental data, score 52.
 - Used id h091 to avoid colliding with h085/h090 in other open PRs.
 - Regenerated index.html, link check passed.
+
+## 2026-10-28 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h092 added (Rab11 recycling-endosome trafficking modulators)
+
+- Source: PMID 42786547 (Sep 2026 review). Not previously tracked (h015 covers axonal transport motors only).
+- Honest limits: review-level, no selective Rab11 drugs exist, score 44.
+- data.json not refreshed this run (still 2026-10-21); index.html regenerated, link check passed.
