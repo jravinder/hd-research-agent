@@ -2719,3 +2719,11 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - PubMed E-utilities was unreachable from this environment (proxy 403), so only the cached data.json corpus (2026-10-21) could be scanned.
 - Candidates checked: PMID 42818184 (AQP4 restoration, zQ175 preprint) is already covered by the existing glymphatic/AQP4 hypothesis; remaining recent papers are reviews or already tracked (h084, h091-h093, SOM3355).
 - Many stale open PRs remain (#288-#380); id renumbering may be needed when they merge.
+
+## 2026-10-29 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the egress proxy; cached corpus (2026-10-21) was already scanned earlier today.
+- No code or site changes this run.
