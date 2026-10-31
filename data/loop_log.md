@@ -2775,3 +2775,11 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 - PubMed E-utilities still unreachable from the cloud egress proxy; cached corpus (2026-10-21) already scanned in earlier runs.
 - No code or site changes this run.
+
+## 2026-10-31 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still unreachable from the cloud egress proxy (CONNECT 403); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
