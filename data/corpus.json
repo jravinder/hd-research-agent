@@ -3134,10 +3134,192 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42951910": {
+      "pmid": "42951910",
+      "title": "Computational modeling and preclinical evaluation support targeting somatic instability for Huntington's disease treatment.",
+      "abstract": "Genetic modifiers of Huntington's disease (HD) disease onset and progression implicate somatic instability (SI) of the expanded CAG repeat as a key pathogenic driver, with MSH3 emerging as a therapeutic target. Here, we generated a computational model that uses HD patient data to infer therapeutic effects of reducing SI and in parallel designed an artificial miRNA to lower MSH3 mRNA (miMSH3) after delivery with AAV-DB-3, a previously described medium spiny neuron (MSN)-targeting AAV capsid varia",
+      "journal": "Nature communications",
+      "date": "2026 Oct",
+      "authors": "Simpson BP, Ranum PT, Leib DE, Tecedor L, Giovenco RC et al. (17 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-01T14:53:01.088545",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42869902": {
+      "pmid": "42869902",
+      "title": "Huntington's disease vasculopathy is barrier-type-selective and arteriolar-dominant with spatially-coupled astrogliosis and reversible by S1pr1 stimulation.",
+      "abstract": "Brain vascular barriers are dysfunctional in many neurological disorders, including Huntington's disease (HD), but which vessels are affected and how remains unclear. Using in vivo two-photon microscopy in R6/2 HD-model mice, we reveal a striking divergence in barrier dysfunction. Surface vessels of the blood-cerebrospinal fluid barrier (BCSFB) drive pathology\u00a0in HD by paracellular leakage, while parenchymal vessels forming the blood-brain barrier (BBB) exhibit increased vesicular transport and ",
+      "journal": "Nature communications",
+      "date": "2026 Sep",
+      "authors": "Kucharz K, Soylu-Kucharz R, Saint-Pierre M, Alpaugh M, Qvist FL et al. (9 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-01T14:53:01.088573",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42752279": {
+      "pmid": "42752279",
+      "title": "Esketamine for treatment of depression in Huntington's disease: A case report.",
+      "abstract": "Depression and suicidal ideation are common in Huntington's disease (HD). We report a 60-year-old male with HD who suffered from treatment-resistant depression with intermittent suicidal thoughts for 20 years, irritability and apathy. Despite multiple trials of antidepressants, no sustained improvement was achieved. Under nasal esketamine treatment his mood improved dramatically after three treatment days. Beck Depression Inventory (BDI) score dropped from 29 to 5. In a three-month follow-up inv",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Sep",
+      "authors": "Saft C, Jessen J, Kiefner D, Juckel G",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-01T14:53:01.088582",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42933736": {
+      "pmid": "42933736",
+      "title": "Circadian aging and neurodegeneration: the emerging role of the melatonin-cortisol axis in brain homeostasis, disease progression, and precision chronomedicine.",
+      "abstract": "Circadian aging may promote neurodegenerative illnesses by dysregulating the melatonin-cortisol axis. Low nighttime melatonin synthesis, blunted cortisol circadian cycles, abnormal clock-gene oscillation patterns, and sleep-wake architecture undermine central and peripheral circadian equilibrium with age. Neuroendocrine alterations produce oxidative stress, mitochondrial failure, pervasive neuroinflammation (CNS immune function loss), and proteostasis. Increasing Alzheimer's, Parkinson's, ALS, H",
+      "journal": "Frontiers in neuroendocrinology",
+      "date": "2026 Oct",
+      "authors": "Chakraborty W, Anand A, Kumar S, Roy KK",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-01T14:53:01.088587",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42801535": {
+      "pmid": "42801535",
+      "title": "Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice.",
+      "abstract": "The accumulation of mutant huntingtin (mHTT) aggregates drives the pathology of Huntington's disease (HD), yet therapies capable of distinguishing toxic species from wild-type proteins remain elusive. Here, a synthetic gene circuit, termed ARAA, was engineered to couple the preferential recognition of aggregated polyQ species to the on-demand activation of autophagy. Utilizing a repurposed bacterial NarX-NarL system fused with a conformation-sensitive intrabody, the circuit detects pathological ",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "date": "2026 Sep",
+      "authors": "Zhu J, Xie XX, Li L, Tian C, Wang HT et al. (9 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-01T14:53:01.088592",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42742463": {
+      "pmid": "42742463",
+      "title": "Rethinking the concept of disease modification in an evolving Parkinson's disease treatment landscape.",
+      "abstract": "We are in an era in which increasing numbers of potentially disease-modifying treatments for Parkinson's disease are being tested in clinical development. Current definitions of disease modification have inherent limitations; hence there is a need to establish a clear, unified definition. This unified definition of disease modification should be applicable to both idiopathic and genetic forms of Parkinson's disease. In addition to motor function, it must address important milestones (e.g., cogni",
+      "journal": "Journal of Parkinson's disease",
+      "date": "2026 Sep",
+      "authors": "Antonini A, Gross RE, De Leon M, Kwok K, Foltynie T et al. (11 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-11-01T14:53:03.393399",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42906305": {
+      "pmid": "42906305",
+      "title": "Beyond inherited repeat length: somatic expansions in Huntington disease.",
+      "abstract": "Huntington disease (HD) is a rare, genetic, autosomal dominant neurodegenerative disease, caused by an unstable CAG repeat expansion in the HTT gene. Over the past decade, somatic instability has become a major focus of investigation. Large genome-wide association studies together with work on post-mortem tissue, animal and cellular models, have brought this mechanism to the forefront, linking it to age at onset, disease severity and progression, reshaping our understanding of HD as a dynamic DN",
+      "journal": "Current opinion in genetics & development",
+      "date": "2026 Oct",
+      "authors": "Heinzmann A, Humbert S, Durr A",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-11-01T14:53:03.393421",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42950818": {
+      "pmid": "42950818",
+      "title": "Multimodal spatial transcriptomics redefines cortical pathology in Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is caused by CAG expansion in the huntingtin gene (HTT), yet how somatic repeat instability and HTT inclusions relate to selective cell loss in the human brain remains unclear. We have developed a multimodal spatial transcriptomics approach that enables the definition of transcriptional programs with subcellular resolution, somatic CAG repeat lengths, and eight other pathology markers, including HTT inclusions, in every cell of intact brain sections. Imaging 428,173 cel",
+      "journal": "Cell",
+      "date": "2026 Oct",
+      "authors": "Vazquez-Sanchez S, Arnold-Garcia O, Chillon-Marinas C, Maimon R, Cui J et al. (13 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-11-01T14:53:05.670581",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42950817": {
+      "pmid": "42950817",
+      "title": "Somatic DNA-repeat expansions initiate distinct yet analogous changes in Huntington's disease cortical and striatal neurons.",
+      "abstract": "Huntington's disease (HD) affects the neocortex and striatum with different timing, severity, and gene-expression changes. These pathologies have long been proposed to involve different pathogenic mechanisms, with one brain area's degeneration leading to the other's. Striatal neurons degenerate in HD as their huntingtin (HTT) CAG-repeat tracts expand somatically beyond 150 CAGs. Here, we find that cortical pyramidal neurons in HD undergo biological changes analogous to those in striatal neurons-",
+      "journal": "Cell",
+      "date": "2026 Oct",
+      "authors": "Kashin S, Lee WS, McDonald TM, Morris K, Handsaker RE et al. (13 authors)",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-11-01T14:53:05.670605",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42269392": {
+      "pmid": "42269392",
+      "title": "Associations of serum neurofilament light chain concentration with able life and healthy life in older adults: The Cardiovascular Health Study.",
+      "abstract": "Serum neurofilament light chain (NfL) is a biomarker of brain injury. We examined the associations of serum NfL concentration with able life and healthy life among older adults. We analyzed Cardiovascular Health Study participants with measured NfL and no history of stroke or transient ischemic attack (TIA). Over 13 years' follow-up, outcomes were years of life (YOL), years of able life (YAL), years of healthy life (YHL), and proportion of follow-up spent able (YAL/YOL%) or healthy (YHL/YOL%). \"",
+      "journal": "Archives of gerontology and geriatrics",
+      "date": "2026 Nov",
+      "authors": "Hsieh JY, Longstreth WT, Diehr PH, Sitlani CM, Odden MC et al. (8 authors)",
+      "query": "huntington biomarker neurofilament",
+      "discovered": "2026-11-01T14:53:08.171657",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42905851": {
+      "pmid": "42905851",
+      "title": "Cas9 nickase-mediated contraction of CAG/CTG repeats is associated with phenotypic improvements in a Huntington's disease mouse model.",
+      "abstract": "Expanded CAG/CTG repeats cause more than 15 different diseases that all remain without a disease-modifying treatment. Because repeat length accounts for most of the variation in disease severity, contracting CAG/CTG repeats presents an attractive therapeutic avenue. Here, we show that the CRISPR-Cas9 nickase targeted to CAG/CTG repeats leads to efficient repeat contractions in Huntington's disease (HD) patient-derived neurons and astrocytes and in myotonic dystrophy type 1 patient-derived neuron",
+      "journal": "Science translational medicine",
+      "date": "2026 Oct",
+      "authors": "Murillo A, Alpaugh M, Peter Durairaj RR, Randall EL, Larin M et al. (25 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-11-01T14:53:10.444282",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42880056": {
+      "pmid": "42880056",
+      "title": "Harnessing cGAS-STING in neurodegeneration: From mitochondrial DNA leakage and microglial reactivity to species-specific translational barriers.",
+      "abstract": "The cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway, a cornerstone of innate immunity, has emerged as a critical driver of sterile neuroinflammation in the aging brain. Age-related decline in mitochondrial quality control, coupled with nuclear and lysosomal erosion, fosters the aberrant accumulation of cytosolic self-DNA, establishing a permissive environment for chronic cGAS-STING activation. This review synthesizes recent breakthroughs elucidating how major neurod",
+      "journal": "Cytokine & growth factor reviews",
+      "date": "2026 Oct",
+      "authors": "Wang M, Li J, Wang X, Chai X, Luo J et al. (9 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-01T14:53:12.956057",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42895147": {
+      "pmid": "42895147",
+      "title": "Mechanistic Evaluation of Psilocybin in Neurodegenerative Disorders: Relevance of 5-HT2A Receptors and Downstream Pathways.",
+      "abstract": "More than fifty million individuals worldwide are experiencing neurodegenerative disorders, which include Parkinson's disease, Alzheimer's disease, amyotrophic lateral sclerosis, Huntington's disease, multiple sclerosis, and frontotemporal dementia. These disorders have a significant role in the gradual degradation of cognition and motor skills. Most current treatment approaches have little effect on changing the course of the disease and are largely symptomatic. Psilocybin, a naturally occurrin",
+      "journal": "CNS & neurological disorders drug targets",
+      "date": "2026 Oct",
+      "authors": "Chaudhary S, Dhankhar S, Saini M, Singh TG, Chauhan S et al. (6 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-01T14:53:12.956079",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-10-21T13:34:08.375655",
-  "total_runs": 14,
+  "last_run": "2026-11-01T14:53:16.632574",
+  "total_runs": 15,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }

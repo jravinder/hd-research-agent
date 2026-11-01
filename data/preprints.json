@@ -1011,8 +1011,118 @@
       "category": "cell biology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.10.16.759640v1",
       "ingested_at": "2026-10-20T13:22:02.750445"
+    },
+    "10.64898/2026.10.16.758452": {
+      "doi": "10.64898/2026.10.16.758452",
+      "title": "VO659, a CAG repeat-targeting antisense oligonucleotide, lowers multiple neurotoxic mutant huntingtin proteins in Huntington's disease",
+      "authors": "Ro\u0308ttgering, B.; Weij, R.; Bijl, S.; Verheul, R.; Testerink, J.; Toonen, L.; Bragg, R.; Carroll, J. B.; Beekman, C.; Datson, N.",
+      "abstract": "Huntington's disease (HD) is caused by a CAG repeat expansion in the huntingtin (HTT) gene, encoding an elongated polyglutamine stretch in the corresponding mutant HTT (mHTT) protein. HD pathogenesis is driven by multiple neurotoxic mHTT protein species, including HTT1a and repeat-associated non-AUG translation (RAN) proteins, which increase in expression as mutant CAG repeats lengthen due to somatic expansion. VO659 is an investigational CAG repeat-targeting antisense oligonucleotide (ASO) that lowers mHTT protein levels by blocking translation. Here, we show that VO659 allele-preferentially lowers levels of multiple neurotoxic mHTT protein species in a CAG repeat length-dependent manner, relatively sparing wild-type HTT, while becoming more efficacious as somatic expansion occurs. VO659 reduced HTT1a mRNA levels in HD fibroblasts with an ultra-long CAG repeat, blocked the translation of HTT1a and polyalanine-containing RAN proteins derived from HTT exon 1 overexpression constructs, and displayed a long tissue half-life in mouse brain, supporting an infrequent dosing regimen. A first-in-human, open-label phase 1/2a clinical trial (NCT05822908) is currently ongoing in HD patients. ",
+      "posted_date": "2026-10-22",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.16.758452v1",
+      "ingested_at": "2026-11-01T14:45:29.783528"
+    },
+    "10.64898/2026.10.23.761456": {
+      "doi": "10.64898/2026.10.23.761456",
+      "title": "Androgen Receptor SUMO site mutations ameliorate toxicity in Drosophila models of SBMA",
+      "authors": "Richardson, K.; Prifti, M. V.; Kula, T.; Hussein, F. H.; Todi, S. V.",
+      "abstract": "Spinal and bulbar muscular atrophy (SBMA) is an X-linked neurodegenerative disorder caused by a CAG trinucleotide repeat expansion in the androgen receptor (AR) gene that produces a toxic, polyglutamine-expanded protein. SBMA is part of a broader class of polyglutamine (polyQ) diseases characterized by protein misfolding, aggregation, and progressive neuronal dysfunction, for which no disease-modifying therapies exist. Post-translational modification of AR, including SUMOylation, is an important regulator of its transcriptional activity, stability, and cellular localization. Disease protein modification by SUMO is implicated in various neurodegenerative diseases and can influence protein aggregation and toxicity in polyQ disorders. Prior studies suggest that preventing AR SUMOylation positively modifies disease phenotypes. Here, we generated Drosophila models expressing polyQ-expanded human AR in which the canonical SUMO acceptor lysine sites were mutated into arginines to prevent SUMOylation of AR. Using tissue-specific expression in neurons and muscle, we assessed effects on lifespan, motor behavior, AR localization, and gene expression. Mutation of AR SUMOylation sites leads to ",
+      "posted_date": "2026-10-24",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.23.761456v1",
+      "ingested_at": "2026-11-01T14:46:26.808418"
+    },
+    "10.64898/2026.10.21.760655": {
+      "doi": "10.64898/2026.10.21.760655",
+      "title": "Glial Mutant Huntingtin Expression Initiates a Progressive Pathological Cascade Toward Neuronal Involvement in Drosophila",
+      "authors": "Chatterjee, D.; Gupta, J.; Yadav, M.; Mittal, P.; Agrawal, N.; Shrivastava, A.",
+      "abstract": "The mechanisms of involvement of glial cells in the progression of Huntingtons disease remain sparingly elucidated. Using the Drosophila melanogaster model, we investigated the temporal course of the disease pathogenesis induced by pan-glial expression of HTTex1pQ93 in comparison to the temporal course of pathology induced by pan-neuronal expression. Our behavioural data were supported by quantitative confocal microscopy, quantification of aggregate formation and its morphometry, Manders M2 colocalization index, and correlative holotomography. Expression of mHTT in glial cells led to developmental defects and subsequent delayed onset of motor dysfunction and death with increasing amounts of HTT and changes in the immunoreactivity of glial cells. In spite of the progressive increase in HTT accumulation, glial aggregates showed stability after their initial formation, while neuronal mHTT revealed distinct age-dependent remodelling of its aggregates. Importantly, there was an initial preference of glial mHTT for glial compartments followed by a progressively increasing number of HTT in the neurons with aging. Correlative holotomography provided spatial evidence of the neuronal associa",
+      "posted_date": "2026-10-24",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.21.760655v1",
+      "ingested_at": "2026-11-01T14:46:26.808526"
+    },
+    "10.64898/2025.12.09.688862": {
+      "doi": "10.64898/2025.12.09.688862",
+      "title": "Somatic DNA-repeat expansions initiate distinct yet analogous changes in Huntington's disease cortical and striatal neurons",
+      "authors": "Kashin, S.; Lee, W.-S.; McDonald, T. M.; Morris, K.; Handsaker, R. E.; Mello, C.; Spina, L.; Reed, N. M.; de Rivera, H.; Jana, S. H.; Hogan, M.; Berretta, S.; McCarroll, S. A.",
+      "abstract": "Huntington's disease (HD) affects the neocortex and striatum with different timing, severity, and gene-expression changes. These pathologies have long been proposed to involve different pathogenic mechanisms, with one brain area's degeneration leading to the other's. Striatal neurons degenerate in HD as their huntingtin (HTT) CAG-repeat tracts expand somatically beyond 150 CAGs. Here we find that cortical pyramidal neurons in HD undergo biological changes analogous to those in striatal neurons -- the same sequence of pathological phases, with toxicity also commencing at about 150 CAGs yet then changing their gene expression in distinct ways. Pyramidal neurons' precise molecular identities, rather than their areal or laminar locations, appeared to determine the extent of this somatic DNA-repeat expansion, which varied up to 20-fold among pyramidal neuron subtypes. Cortical and striatal neurons also shared a key pathological feature: nuclear inclusions of aggregated HTT protein in those nuclei with expansions well beyond 150 CAGs.",
+      "posted_date": "2026-10-25",
+      "server": "biorxiv",
+      "category": "genetics",
+      "url": "https://www.biorxiv.org/content/10.64898/2025.12.09.688862v1",
+      "ingested_at": "2026-11-01T14:46:49.456985"
+    },
+    "10.64898/2026.03.17.712455": {
+      "doi": "10.64898/2026.03.17.712455",
+      "title": "HERCULES: a deep-learning framework for RNA-binding region localization and mutation-effect prediction",
+      "authors": "Fiorentino, J.; Monti, M.; Armaos, A.; Vrachnos, D. M.; Di Rienzo, L.; Venturi, V.; Botta Orfila, M. T.; Marti Puig, E.; Tartaglia, G. G.",
+      "abstract": "RNA-binding proteins regulate essential steps of RNA metabolism, yet identifying RNA-interacting regions and prioritizing sequence variants that alter binding remain challenging from protein sequence alone. Here we present catRAPID signature 2.0 HERCULES (Hybrid framEwoRk for RNA-binding domain loCalization and mUtation anaLysis using physicochemical and languagE modelS), an approach combining a fine-tuned ProteinBERT model with residue-level physicochemical descriptors to predict global RNA-binding propensity, localize interaction sites and estimate the impact of amino acid substitutions. The language model captures domain-scale sequence context, whereas the physicochemical module provides sensitivity to local residue changes. On an independent benchmark, HERCULES discriminates RBPs from non-RBPs with an AUROC of 0.86. At residue resolution, it enriches high-scoring positions within annotated interaction regions across canonical, non-canonical and putative domain classes, while maintaining strong performance on an independent InterPro benchmark. Protein microarray experiments using disease-associated repeat RNAs (CGG, CAG and interrupted CAACAG repeats) independently support multi",
+      "posted_date": "2026-10-27",
+      "server": "biorxiv",
+      "category": "biochemistry",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.03.17.712455v1",
+      "ingested_at": "2026-11-01T14:47:32.118324"
+    },
+    "10.64898/2026.10.23.761349": {
+      "doi": "10.64898/2026.10.23.761349",
+      "title": "The human-specific lncRNA HD-LINC drives lipid droplet-associated neurodegeneration in Huntington's disease",
+      "authors": "Kwon, J.-S.; Wang, L.; Ganti, N. R.; Li, J.; Xia, S.; Al-Dalahmah, O.; Yoo, A. S.",
+      "abstract": "Huntington's disease (HD) is characterized by degeneration of striatal medium spiny neurons (MSNs), yet the human-specific regulatory mechanisms that contribute to neuronal vulnerability remain poorly understood. Here, we identify HD-LINC (LINC01139), a human-specific long intergenic noncoding RNA selectively induced in symptomatic HD patient-derived MSNs (HD-MSNs) and human HD caudate. Single-cell transcriptomic analysis in HD-MSNs revealed that HD-LINC was enriched in a symptomatic HD neuronal state associated with lipid metabolic and protein clearance regulation, while not observed in non-degenerative reprogrammed MSNs derived from pre-manifest HD individuals. Reducing HD-LINC attenuated mutant HTT aggregation, dystrophic neurites, DNA damage, and neuronal death, whereas HD-LINC overexpression exacerbated these phenotypes. Transcriptomic and lipidomic analyses further implicated HD-LINC in neuronal lipid regulation. We found that HD-MSNs exhibited aberrant accumulation of enlarged, low-mobility lipid droplets (LDs) within neurites, a previously unrecognized phenotype in patient-derived neurons. Critically, increased lipid peroxidation was observed within LD-enriched dystrophic n",
+      "posted_date": "2026-10-27",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.23.761349v1",
+      "ingested_at": "2026-11-01T14:47:32.119604"
+    },
+    "10.64898/2026.10.30.762787": {
+      "doi": "10.64898/2026.10.30.762787",
+      "title": "Single-AAV Delivery of the SpCas9 Nickase Improves CAG/CTG Repeat contraction in a mouse model of Huntington's disease",
+      "authors": "Murillo, A.; Aston, A. N.; Lelos, M.; Dion, V.",
+      "abstract": "The best studied Cas9 enzyme, from Streptococcus pyogenes, is thought to be too large to be efficiently packaged into a single adeno-associated virus (AAV) together with a single-guide (sg) RNA cassette, requiring a dual-vector system. Here we have circumvented this limitation and packaged the full CRISPR system into a single AAV by using a single promoter driving the expression of both the Cas9 enzyme and a sgRNA. We compared the ability of the dual and single vector systems to induce contraction of CAG/CTG repeats in the striatum of a Huntington's disease model. We show that the all-in-one system led to larger contractions of the CAG/CTG repeats. This approach provides a more efficient and less costly approach for in vivo gene editing and improves the translational potential of AAV-mediated delivery of Cas9.",
+      "posted_date": "2026-10-30",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.30.762787v1",
+      "ingested_at": "2026-11-01T14:50:07.721922"
+    },
+    "10.64898/2026.10.16.26365393": {
+      "doi": "10.64898/2026.10.16.26365393",
+      "title": "A coding CAG repeat expansion in EP400 causes Spinocerebellar Ataxia",
+      "authors": "Weckesser, S. V.; Dragasevic-Miskovic, N.; Thomsen, M.; Moller, M.; Milovanovic, A.; Hinrichs, F.; Borsche, M.; Dalski, A.; de Almeida Marcelino, A. L.; Franzenburg, S.; Kostic, V.; Kresojevic, N.; Lim, S.-Y.; Loens, S.; Marjanovic, A.; Maver, A.; Mazalica, N.; Munchau, A.; Pauly, M. G.; Salamon, A.; Stankovic, I.; Tan, A. H.; Bruggemann, N.; Klein, C.; Busch, H.; Westenberger, A.; Lohmann, K.",
+      "abstract": "Several polyglutamine-encoding repeat expansions cause spinocerebellar ataxias (SCAs) and other movement disorders. SCAs are genetically heterogeneous with a substantial diagnostic gap.\n\nWe used genome sequencing data from 266 individuals of European and Asian ancestry and screened genome-wide for repeat expansions using STRling, a dedicated repeat expansion caller. The cohort comprised patients with movement disorders, predominantly dystonia and ataxia, as well as unaffected participants. Further, we screened another 436 individuals with ataxia and 427 ethnically matched controls through fragment analysis of the most promising candidate locus in EP400. We applied targeted long-read sequencing to expansion carriers and one control individual to resolve the sequence structure of the repeat locus. Finally, we used microsatellite markers in chromosome 12q24.32-33 to test for a common founder.\n\nA genome-wide outlier analysis in STRling revealed a polyglutamine-encoding repeat expansion (GRCh38 chr12:132,062,525-132,062,590) in the E1A binding protein p400 (EP400) gene in two patients with ataxia. Through screening of additional ataxia patients, we identified in total 18 patients from 1",
+      "posted_date": "2026-10-21",
+      "server": "medrxiv",
+      "category": "genetic and genomic medicine",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.16.26365393v1",
+      "ingested_at": "2026-11-01T14:52:23.886168"
+    },
+    "10.64898/2026.10.19.26365884": {
+      "doi": "10.64898/2026.10.19.26365884",
+      "title": "Quantifying statistical power gains from prognostic modeling in Huntington's Disease",
+      "authors": "Noguerol Puente, C.; Brizzi, F.; Soubret, A.; McColgan, P.; Long, J.; Boareto, M.",
+      "abstract": "Background and ObjectivesHuntingtons disease is a rare neurodegenerative disease in which optimizing clinical trial design is essential. Although baseline characteristics are known to predict disease progression, the statistical efficiency gains achievable by formally integrating prognostic predictions into trial analyses have not been systematically quantified. We aimed to benchmark prognostic modeling approaches, quantify the trial efficiency gains from prognostic covariate adjustment, and deliver a ready-to-deploy framework for immediate implementation.\n\nMethodsWe developed a two-step modeling pipeline using longitudinal Enroll-HD natural history data (NCT01574053) to train nine machine learning algorithms to predict disease progression across five UHDRS endpoints. For this, we used 16 predictive baseline covariates representing stage of disease (baseline score levels), disease specific (CAP, CAG length), demographics and co-medication use that could be quantified in one clinical visit. For Total Function Capacity (TFC), frequently used as a primary endpoint in clinical trials, we also devised a minimal prognostic model based on 6 covariates. Model performance was tested using t",
+      "posted_date": "2026-10-21",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.19.26365884v1",
+      "ingested_at": "2026-11-01T14:52:24.859048"
+    },
+    "10.64898/2026.10.26.26366525": {
+      "doi": "10.64898/2026.10.26.26366525",
+      "title": "CSF Alzheimer's Disease Biomarkers in Relation to Functional Status and Tofersen Treatment Response in ALS",
+      "authors": "Eberle, F.; Bersen, S.; Rachel, F.; Widmann, C.; Weydt, P.; Castro Gomez, S.",
+      "abstract": "Amyotrophic lateral sclerosis (ALS) is a neurodegenerative disease primarily affecting motor neurons but also frequently involving cognitive impairment. Cerebrospinal fluid (CSF) measurements of {beta} amyloid peptides (A{beta}40, A{beta}42), tau proteins, and neurofilaments are clinically established biomarkers in neurodegenerative disorders such as Alzheimer's disease (AD). Emerging evidence suggests that AD-related pathological changes and AD-related biomarkers may appear in ALS, yet their diagnostic and prognostic significance remains unclear. In this retrospective study, we analyzed clinical and CSF biomarker data from patients with ALS, AD, Huntington's disease (HD), and other disease controls recruited in a real-world clinical setting. The dataset comprised A{beta}40, A{beta}42, total tau (t-Tau), phosphorylated tau181 (pTau181), phosphorylated neurofilament heavy chain (pNfH), and relevant serum markers. Additionally, longitudinal CSF sampling over one year was evaluated in three ALS patients receiving tofersen treatment. In this real-world cohort, AD-related CSF biomarkers demonstrated no diagnostic value for distinguishing ALS from other neurodegenerative conditions. Howe",
+      "posted_date": "2026-10-28",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.26.26366525v1",
+      "ingested_at": "2026-11-01T14:52:48.160160"
     }
   },
-  "last_run": "2026-10-21T13:33:54.009894",
-  "total_preprints": 92
+  "last_run": "2026-11-01T14:52:59.168590",
+  "total_preprints": 102
 }
