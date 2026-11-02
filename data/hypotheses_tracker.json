@@ -2251,6 +2251,33 @@
         "Brain delivery via immunoliposomes is unproven in humans",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h094",
+      "drug": "Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE pathway activator)",
+      "target": "Nrf2/ARE antioxidant response; proteostasis and autophagy modulation; NF-kB neuroinflammation",
+      "rationale": "An Oct 2026 Molecular Neurobiology review (PMID 42891785, Kumari, Gupta, Devi) summarizes evidence that Withaferin A has antioxidant, anti-inflammatory and proteostasis-modulating activity relevant to HD biology (mHTT aggregation, impaired autophagy, mitochondrial dysfunction, oxidative stress). Keywords point to the Nrf2/ARE pathway. Not previously tracked as a hypothesis: h027 (NAC) and h057 (genistein) address oxidative stress or proteostasis but not through a withanolide Nrf2 activator. Only the truncated abstract was reviewed, and this is a review of mostly preclinical work, so specific effect sizes are unknown to us.",
+      "scores": [
+        38
+      ],
+      "dates": [
+        "2026-11-02T12:30:41.309154"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42891785"
+      ],
+      "evidence_for": [
+        "PMID 42891785 reviews antioxidant, anti-inflammatory and proteostasis effects in HD-relevant models",
+        "Nrf2/ARE activation is a mechanistically coherent route to reduce oxidative stress",
+        "Natural-product origin with existing human use of Withania extracts"
+      ],
+      "evidence_against": [
+        "Review article, not a new controlled experiment; underlying models are mostly toxin or cell based",
+        "Withaferin A is a reactive electrophile with a narrow therapeutic window and brain exposure is unclear",
+        "No HD clinical data for purified Withaferin A",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
