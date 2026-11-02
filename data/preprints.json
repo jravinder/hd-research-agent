@@ -1121,8 +1121,30 @@
       "category": "neurology",
       "url": "https://www.medrxiv.org/content/10.64898/2026.10.26.26366525v1",
       "ingested_at": "2026-11-01T14:52:48.160160"
+    },
+    "10.64898/2026.10.30.760220": {
+      "doi": "10.64898/2026.10.30.760220",
+      "title": "Autophagy activator AA-20 engages CDK5 to promote lipophagy and improve neurodegeneration-associated phenotypes",
+      "authors": "Tan, E. P.; Ambaye, L.; Mahul-Mellier, A.-L.; Zhang, Y.; Martinez-Botia, P.; Labra, S. R.; Massey, L. A.; Gao, Z.; Ahmed, Z.; Nugroho, K.; Ash, C.; Ren, W.; Cole, C. M.; Wu, Y.; Ly, S.; Compher, J.; Almaraz, M.; Lederberg, O.; Matthewson, A.; Rhoades, D.; Cuoco, C. A.; Garza, D.; Powers, E. T.; Paulo, J. A.; Finley, D.; Gygi, S. P.; Petrascheck, M.; Lipton, S. A.; Hansen, M.; Forli, S.; Prado, M. A.; Lashuel, H. A.; Kelly, J. W.",
+      "abstract": "Lipophagy, the selective degradation of lipid droplets (LDs) by autophagy, has the potential to ameliorate neurodegenerative diseases such as Parkinson's (PD) and Alzheimer's (AD), wherein LD accumulation has been linked to the exacerbation of the proteinopathy component of neurodegeneration. Pharmacological lipophagy inducers remain scarce. We previously identified AA-20 as a novel autophagy activator that acts independently of mTORC1 inhibition, thereby providing a means of stimulating autophagy while avoiding the immunosuppressive side effects associated with direct mTORC1 inhibition. Prior work also showed that AA-20 treatment reduces PolyQ aggregate levels in several C. elegans tissues. Here, we demonstrate that AA-20 enhances LD recruitment to autophagosomes and promotes LD degradation via lysosomal acid lipase activation in murine hippocampal neuronal cells, consistent with lipophagy activation. In human Swedish Amyloid Precursor Protein mutated cerebral organoids, two weeks of AA-20 treatment normalized aberrant lipidomic profiles by selectively reducing various disease-associated lipids, while also correcting the AD-associated electrical hyperexcitability phenotype. Moreov",
+      "posted_date": "2026-11-02",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.30.760220v1",
+      "ingested_at": "2026-11-02T17:47:19.912231"
+    },
+    "10.64898/2026.10.30.760413": {
+      "doi": "10.64898/2026.10.30.760413",
+      "title": "Modeling ATN1 mutations in human iPSCs reveals early developmental roles of atrophin-1",
+      "authors": "Kozlowska, E.; Ziojla, N.; Nowak, B.; Joachimiak, P.; Dabrowska-Maroszek, M.; Sikora, M.; Brodka, O.; Olejniczak, M.; Fiszer, A.",
+      "abstract": "Atrophin-1 (ATN1), encoded by the ATN1 gene, is an evolutionarily conserved transcriptional corepressor implicated in neuronal development and severe incurable disorders, including the polyglutamine (polyQ) disease - dentatorubral-pallidoluysian atrophy (DRPLA), and the neurodevelopmental syndrome CHEDDA. However, the cellular function of ATN1 and its role during early human development remain largely uncharacterized. Here, we generated an isogenic panel of human induced pluripotent stem cell (iPSC) lines, establishing a novel resource for comprehensive studies of ATN1 function and dysfunction. This panel includes a DRPLA patient-derived line (wt/mut), CRISPR-Cas9-corrected wild-type controls (wt/wt), complete ATN1 knock-out clones (-/-), and heterozygous lines expressing either a wild-type or a mutant allele (wt/- and -/mut). While pluripotency markers remained unaffected across all variants, further characterization revealed marked proliferation deficits in ATN1 knock-out lines and heterozygous iPSCs without wild-type allele expression. Moreover, the formation of punctate ATN1 assemblies was enhanced in iPSCs with -/mut variants. The pronounced phenotype observed in cells express",
+      "posted_date": "2026-11-02",
+      "server": "biorxiv",
+      "category": "cell biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.30.760413v1",
+      "ingested_at": "2026-11-02T17:47:21.615947"
     }
   },
-  "last_run": "2026-11-01T14:52:59.168590",
-  "total_preprints": 102
+  "last_run": "2026-11-02T17:48:31.300786",
+  "total_preprints": 104
 }

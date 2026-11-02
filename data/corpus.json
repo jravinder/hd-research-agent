@@ -3316,10 +3316,52 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42865193": {
+      "pmid": "42865193",
+      "title": "Role of Miro1 in Mitochondrial Dysfunction and Neurodegeneration in Huntington's Disease.",
+      "abstract": "Huntington's Disease (HD) is an autosomal dominant neurodegenerative disorder that is caused by expansion of Cytosine-Adenine-Guanine (CAG) repeats in the Huntingtin (HTT) gene and leads to progressive motor, cognitive, and psychiatric dysfunction. Mitochondrial dysfunction is a major pathological feature of HD. Mitochondrial Rho GTPase 1 (Miro1) controls mitochondrial trafficking, calcium homeostasis, mitophagy, and neuronal signaling, and its dysregulation may contribute significantly to the p",
+      "journal": "Current neurovascular research",
+      "date": "2026 Oct",
+      "authors": "Ahamed M, Aran KR",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-11-02T17:48:33.728477",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42821422": {
+      "pmid": "42821422",
+      "title": "Lycium barbarum glycopeptide alleviates the neuropathology in Huntington's disease mouse models.",
+      "abstract": "Huntington's disease is a hereditary neurodegenerative disorder caused by the abnormal expansion of CAG repeats in the huntingtin ( HTT ) gene. The clinical manifestations of Huntington's disease include motor dysfunction, as well as psychiatric and cognitive impairments. The misfolding and aggregation of the mutated HTT protein in the central nervous system led to neuronal damage and death. Currently, there is a lack of effective clinical treatments to slow the progression of Huntington's disea",
+      "journal": "Neural regeneration research",
+      "date": "2026 Sep",
+      "authors": "Wu J, Wu J, He Q, Shi C, Lin Y et al. (24 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-11-02T17:48:33.728502",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42732028": {
+      "pmid": "42732028",
+      "title": "Decreased cerebrospinal fluid TNFRSF8 (sCD30) confirmed as a biomarker of Huntington's disease progression.",
+      "abstract": "In Huntington's disease (HD), clinical heterogeneity in age at onset and disease progression poses demands on precision medicine approaches. Biofluid biomarkers are needed to monitor disease progression, but may also provide insights into pathogenic mechanisms and support the development of disease-modifying therapies (DMTs). To identify dysregulated cerebrospinal fluid (CSF) proteins in HTT gene expansion carriers (HDGECs), and to evaluate their relationship with disease progression. CSF was co",
+      "journal": "Journal of neurology",
+      "date": "2026 Sep",
+      "authors": "Gr\u00e9tarsd\u00f3ttir HM, Cunningham JL, Rasmusson A, Burman J, Kultima K et al. (9 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-02T17:48:42.073889",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-01T14:53:16.632574",
-  "total_runs": 15,
+  "last_run": "2026-11-02T17:48:46.517437",
+  "total_runs": 16,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
