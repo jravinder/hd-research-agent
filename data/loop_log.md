@@ -2848,3 +2848,13 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 - PubMed E-utilities unreachable from the cloud egress proxy (no response); cached corpus already scanned in earlier runs.
 - No code or site changes this run.
+
+## 2026-11-02 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h094 added (Withaferin A, Nrf2/ARE activator)
+
+- Source: PMID 42891785 (Molecular Neurobiology, Oct 2026), a review of Withaferin A in HD; found in the cached 2026-11-01 corpus. Not previously a tracked hypothesis (checked h001-h093).
+- Only the truncated abstract was available; score is low (38) and the entry flags that it is a review of mostly preclinical work.
+- PubMed live fetch not attempted beyond cached data.json (egress proxy blocks E-utilities in earlier runs).
+- index.html regenerated; link check passed.
