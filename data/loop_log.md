@@ -2831,3 +2831,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 - PubMed E-utilities still refused by the cloud egress proxy (CONNECT 403); `requests` not installed in this sandbox. Cached corpus (2026-10-21) already scanned in earlier runs.
 - No code or site changes this run.
+
+## 2026-11-02 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, rebased onto origin/main incl. 2026-11-01 data refresh)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities refused by the cloud egress proxy (connect_rejected); data.json (2026-11-01) is the latest available and was kept from main. Cached corpus already scanned in earlier runs.
+- Rebase conflicts in data.json/index.html resolved by taking main's versions; all hypotheses (h084, h091-h093) retained.
+- No code or site changes this run.
