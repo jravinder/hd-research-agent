@@ -2858,3 +2858,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Only the truncated abstract was available; score is low (38) and the entry flags that it is a review of mostly preclinical work.
 - PubMed live fetch not attempted beyond cached data.json (egress proxy blocks E-utilities in earlier runs).
 - index.html regenerated; link check passed.
+
+## 2026-11-03 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, rebased onto origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities refused by the cloud egress proxy (connect_rejected); `requests` unavailable in this sandbox, so data_fetcher/build_site could not run. Cached corpus already scanned in earlier runs.
+- index.html conflict resolved by keeping the branch version; site link check passes. Tracker intact (85 hypotheses incl. h094).
+- No code or site changes this run.
