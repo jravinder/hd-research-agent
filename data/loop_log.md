@@ -2865,3 +2865,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Refreshed data.json (was ~18h old).
 - Added **h095** Miro1 (RHOT1) modulators from PMID 42865193 (Oct 2026 review). Verified not tracked (no Miro1/Crym in tracker); distinct from h015 (transport motors) and h053 (mitophagy). Score 34, preclinical. Abstract truncated; review only.
 - Noted but not added: Striatal astrocyte Crym loss (PMID 42863471), candidate for a future run.
+
+## 2026-11-03 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, rebased locally onto origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities unreachable from the cloud egress proxy; cached corpus already scanned in earlier runs.
+- Rebase conflicts in data.json/index.html resolved by taking main's data and regenerating index.html; tracker intact (86 unique hypotheses).
+- Force push of the rebased branch was blocked, so PR #381 is not yet updated.
