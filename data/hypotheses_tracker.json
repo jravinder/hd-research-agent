@@ -2278,6 +2278,33 @@
         "No HD clinical data for purified Withaferin A",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h095",
+      "drug": "Miro1 (RHOT1) modulators (mitochondrial trafficking and mitophagy restorers; Miro1 reducers/stabilizers)",
+      "target": "Miro1/RHOT1 (mitochondrial Rho GTPase 1); mitochondrial transport, Ca2+ homeostasis, PINK1-Parkin mitophagy",
+      "rationale": "An Oct 2026 review in Current Neurovascular Research (PMID 42865193, Ahamed and Aran) argues that Miro1 dysregulation may contribute to mitochondrial dysfunction in HD through impaired mitochondrial trafficking, calcium handling and mitophagy. Not previously tracked: h015 covers kinesin/dynein axonal transport motors and h053 covers urolithin A/PINK1-Parkin mitophagy, but neither targets the Miro1 adaptor that links mitochondria to those motors. Only the truncated abstract was reviewed, and this is a review rather than new experimental data, so effect sizes and the best direction of modulation are unknown to us. No selective Miro1 drug is known to us, so this is a target-level idea.",
+      "scores": [
+        34
+      ],
+      "dates": [
+        "2026-11-03T12:22:27.376599"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42865193"
+      ],
+      "evidence_for": [
+        "PMID 42865193 reviews Miro1 roles in mitochondrial trafficking, calcium homeostasis and mitophagy in HD",
+        "Mitochondrial dysfunction is a well-established HD feature, making trafficking adaptors a coherent target",
+        "Miro1 sits at the junction of two already-tracked themes (axonal transport h015, mitophagy h053)"
+      ],
+      "evidence_against": [
+        "Review article, not a new controlled experiment",
+        "No selective, brain-penetrant Miro1 modulator is known to us",
+        "Direction of benefit (more or less Miro1) is unresolved",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
