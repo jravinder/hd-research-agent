@@ -1143,8 +1143,19 @@
       "category": "cell biology",
       "url": "https://www.biorxiv.org/content/10.64898/2026.10.30.760413v1",
       "ingested_at": "2026-11-02T17:47:21.615947"
+    },
+    "10.64898/2026.10.28.762701": {
+      "doi": "10.64898/2026.10.28.762701",
+      "title": "Refining RNA-Seq Transcriptome Profiles with Transcript-Specific Minimal-Shared Regions",
+      "authors": "Su, Q.",
+      "abstract": "Accurate transcript quantification remains a critical challenge in RNA sequencing (RNA-seq) due to ambiguities in read assignment caused by shared regions among transcripts. Beyond shared exons among homologous isoforms, we identified the widespread presence of extensive undefined shared regions-overlapping sequences common to exons or transcripts of heterologous genes-across diverse species, including animals and plants. To overcome this issue, we developed a minimal-sharing strategy that partitions transcripts into unique sets of k-mers and systematically evaluates overlap across all transcripts. By isolating minimal-shared regions specific to each isoform, our approach reduces mapping uncertainty, thereby minimizing false positives and false negatives in transcript detection. Comprehensive evaluations using both in silico simulations and empirical sequencing data demonstrated that our method outperforms traditional probabilistic model-based quantification methods. This strategy improves isoform abundance estimates, enhances gene ontology annotations, and identifies distinct transcript isoforms critical for understanding biological processes, as exemplified in a Huntington's dise",
+      "posted_date": "2026-11-02",
+      "server": "biorxiv",
+      "category": "bioinformatics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.28.762701v1",
+      "ingested_at": "2026-11-03T15:48:25.462692"
     }
   },
-  "last_run": "2026-11-02T17:48:31.300786",
-  "total_preprints": 104
+  "last_run": "2026-11-03T15:49:56.847800",
+  "total_preprints": 105
 }
