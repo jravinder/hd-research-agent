@@ -1154,8 +1154,19 @@
       "category": "bioinformatics",
       "url": "https://www.biorxiv.org/content/10.64898/2026.10.28.762701v1",
       "ingested_at": "2026-11-03T15:48:25.462692"
+    },
+    "10.64898/2026.10.29.762832": {
+      "doi": "10.64898/2026.10.29.762832",
+      "title": "Allocating resources across time in a cumulative allocation game",
+      "authors": "Wi, Y. E.; Ota, K.; Dekker, T.; Maloney, L. T.",
+      "abstract": "We investigate an alternative to decision under risk where players begin with an endowment of wealth, and their goal is to increase this wealth as rapidly as possible by repeatedly investing part of it. In such a Cumulative Allocation Game (CAG), expected wealth can grow exponentially but - if wealth ever goes to zero - the game is over and the participant wins nothing (ruin). CAGs can be used to model a wide range of biological and economic activity from casino gambling to animal foraging to stock market investment (Kelly Criterion). However, there is little previous research concerning human performance in CAGs and how it relates to human performance in similar decision-under-risk tasks. In two experiments we asked participants to complete four CAGs designed to allow us to test a series of hypotheses about human performance and compare it to normative play maximizing their log rate of growth. In the main experimental conditions, participants performance was initially close to normative but their proportion bet decreased by almost a factor of two over the course of the experiment. This reduction in proportion-bet decreased their expected rate of growth by roughly 25% - a substanti",
+      "posted_date": "2026-11-03",
+      "server": "biorxiv",
+      "category": "animal behavior and cognition",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.10.29.762832v1",
+      "ingested_at": "2026-11-04T15:59:44.407680"
     }
   },
-  "last_run": "2026-11-03T15:49:56.847800",
-  "total_preprints": 105
+  "last_run": "2026-11-04T16:01:50.379322",
+  "total_preprints": 106
 }
