@@ -3372,10 +3372,38 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42912861": {
+      "pmid": "42912861",
+      "title": "Antidopaminergic Medications and Clinical Outcomes in Huntington Disease: Evidence From the PROOF-HD Placebo-Controlled Trial.",
+      "abstract": "Antidopaminergic medications (ADMs), including vesicular monoamine transporter-2 (VMAT2) inhibitors and antipsychotics, are widely used to manage motor and psychiatric symptoms in Huntington disease (HD). Observational evidence suggests that ADM use may be associated with accelerated worsening of clinical outcome measures used in HD trials, but this relationship has not been examined in a controlled trial setting. We assessed the association between ADM exposure and longitudinal clinical outcome",
+      "journal": "Neurology",
+      "date": "2026 Nov",
+      "authors": "Anderson KE, Tan AM, Feigin A, Reilmann R, Rosser AE et al. (13 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-05T16:15:28.298359",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42748981": {
+      "pmid": "42748981",
+      "title": "The double-edged sentinel: cGAS-STING as a context-dependent regulator of microglial senescence and neuronal genotoxic stress in neurodegeneration.",
+      "abstract": "Neurodegenerative diseases may continue to progress even when a pathogenic protein aggregate is reduced, suggesting that downstream inflammatory and genotoxic circuits can become partly autonomous. This narrative review examines cGAS-STING as a context-dependent regulator of DNA-stress responses in the ageing and proteinopathic brain. PubMed/MEDLINE, Scopus, Web of Science, and Google Scholar were searched for mechanistic, translational, and human-tissue studies of cGAS-STING, DNA damage, mitoch",
+      "journal": "Brain research bulletin",
+      "date": "2026 Oct",
+      "authors": "Zhang C, Yang Z",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-05T16:15:36.556360",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-03T15:50:07.585412",
-  "total_runs": 17,
+  "last_run": "2026-11-05T16:15:40.678419",
+  "total_runs": 18,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
