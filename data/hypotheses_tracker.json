@@ -2305,6 +2305,33 @@
         "Direction of benefit (more or less Miro1) is unresolved",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h096",
+      "drug": "Astrocytic mu-crystallin (CRYM) restoration (astrocyte-targeted AAV CRYM gene delivery)",
+      "target": "Striatal astrocyte CRYM / mu-crystallin; astrocyte-neuron support of striatal circuit function",
+      "rationale": "An Oct 2026 Neuron report (PMID 42863471, Ollivier et al.) found astrocytic Crym and mu-crystallin reduced in human HD tissue, CSF and HD mouse models. Selective astrocytic mu-crystallin restoration in an HD mouse model improved astrocyte and neuronal morphology, electrophysiology, gene expression and early-stage compulsive and repetitive behaviors. Not previously tracked: existing entries target neurons, HTT lowering or glial inflammation, not restoring a depleted astrocyte subpopulation marker. CSF mu-crystallin also suggests a possible biomarker. Based on the abstract excerpt only; full text not reviewed.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-05T18:22:35.046373"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42863471"
+      ],
+      "evidence_for": [
+        "PMID 42863471: astrocytic CRYM restoration improved morphology, electrophysiology and early behaviors in an HD mouse model",
+        "Reduced CRYM seen across human tissue, CSF and mouse models, so the signal is consistent across species",
+        "Astrocyte-targeted AAV tools already exist"
+      ],
+      "evidence_against": [
+        "Single preclinical report; only early-stage phenotypes rescued",
+        "Effect on late disease or survival is not shown",
+        "Astrocyte-specific human brain delivery is unproven",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
