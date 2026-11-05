@@ -2305,6 +2305,33 @@
         "Direction of benefit (more or less Miro1) is unresolved",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h096",
+      "drug": "Astrocytic \u03bc-crystallin (Crym) restoration (astrocyte-targeted gene-expression strategies)",
+      "target": "Crym / \u03bc-crystallin in striatal astrocytes; astrocyte-neuron signaling and perseverative behavior circuits",
+      "rationale": "A Oct 2026 Neuron paper (PMID 42863471, Ollivier, Xia, Cankar et al.) reports that astrocytic Crym and \u03bc-crystallin protein are reduced in human HD tissue, cerebrospinal fluid and HD mouse models, and that selective astrocytic \u03bc-crystallin restoration in an HD mouse model improved astrocyte and neuronal morphology, electrophysiology, gene expression and early-stage compulsive and repetitive behaviors. Not previously tracked. The CSF finding also suggests a possible biomarker angle. Only the truncated abstract was reviewed; the restoration was genetic in mice, and no drug is known to us that raises astrocytic Crym, so this is a target-level idea.",
+      "scores": [
+        52
+      ],
+      "dates": [
+        "2026-11-05T00:30:00"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42863471"
+      ],
+      "evidence_for": [
+        "Peer-reviewed Neuron paper with human tissue, CSF and mouse model data",
+        "Restoration in an HD mouse model improved cellular and behavioral readouts",
+        "CSF reduction hints at a measurable biomarker"
+      ],
+      "evidence_against": [
+        "Mouse restoration was genetic, not pharmacological",
+        "Only early-stage behavioral phenotypes reported in the abstract we saw",
+        "No known Crym-raising compound; translation path unclear",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
