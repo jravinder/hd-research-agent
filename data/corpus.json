@@ -3400,10 +3400,108 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42839139": {
+      "pmid": "42839139",
+      "title": "Extracellular Vesicles and Exosomes as Biomarkers in Huntington's Disease: Uncovering Pathogenic Insights and Pioneering Therapies.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by the expression of the mutant huntingtin protein (mHTT), characterized by a progressive decline in motor function, cognitive abilities, and psychiatric symptoms. Exosomes, a distinct class of small extracellular vesicles, have emerged as promising diagnostic biomarkers and potential therapeutic tools for early disease detection and intervention. This is largely attributed to their molecular stability, cell type-specific cargo, an",
+      "journal": "Molecular neurobiology",
+      "date": "2026 Oct",
+      "authors": "Vafadar A, Shaghaghian D, Charami H, Hadinia F, Didehdar D et al. (7 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-06T15:43:14.594721",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "41832078": {
+      "pmid": "41832078",
+      "title": "Plant-based models of neurodegenerative CAG repeat expansion diseases.",
+      "abstract": "Expansion of cytosine-adenine-guanine (CAG) trinucleotide repeats causes Huntington's disease and other neurodegenerative disorders, yet no disease-modifying treatments exist. Plant-based CAG models expressing mutant huntingtin protein provide novel insights into expanded CAG-induced toxicity, complementing traditional systems for studying neurodegeneration and therapeutic discovery, and may offer unique opportunities for advancing plant biology research.",
+      "journal": "Trends in biotechnology",
+      "date": "2026 Oct",
+      "authors": "Saravanan M, Kittur FS, Xie J",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-06T15:43:14.594752",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "40903936": {
+      "pmid": "40903936",
+      "title": "O-GlcNAcylation: A molecular switch linking brain health to neurodegeneration.",
+      "abstract": "Neurodegenerative disorders are typically caused by harmful protein accumulation and nerve cell damage. A post-translational modification called O-linked N-acetylglucosamine ylation acts as a critical regulator in these disorders by controlling protein behavior, cell signaling, and energy balance. This modification is dynamically balanced through the cooperative actions of O-linked N-acetylglucosamine transferase and O-GlcNAcase. In healthy brains, O-GlcNAcylation supports nerve cell function an",
+      "journal": "Neural regeneration research",
+      "date": "2026 Oct",
+      "authors": "Shao N, Zhang X, Ge Y, Tang J, Gao H et al. (7 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-06T15:43:14.594759",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42988005": {
+      "pmid": "42988005",
+      "title": "Forecasting and Dynamics of Huntington's disease: A Machine Learning approach for Fractional-Order Mathematical Model.",
+      "abstract": "Huntington's disease (HD) is an autosomal dominant neurodegenerative disorder caused by expansion of CAG repeats in the HTT gene, leading to accumulation of mutant huntingtin and progressive neuronal dysfunction, particularly in vulnerable brain regions such as the striatum. Although length of CAG repeats is a major determinant of the risk of disease, it does not account for all the variance in age of onset, rate of progression or region of neurodegeneration. The aim of this work was to construc",
+      "journal": "Journal of advanced research",
+      "date": "2026 Nov",
+      "authors": "Talib A, Farman M, Nisar KS, Bayram M",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-11-06T15:43:17.362786",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42988851": {
+      "pmid": "42988851",
+      "title": "Positional replication fork instability drives PARP inhibitor cytotoxicity.",
+      "abstract": "Although poly(ADP-ribose) polymerase inhibitors (PARPi) show promise for treating homologous recombination-deficient cancers, the observed PARPi hypersensitivity in additional genetic contexts expands their potential use in precision oncology. Yet, the DNA lesions driving PARPi-induced cytotoxicity remain poorly defined. Here we uncover distinct replication-fork lesions in specific genomic regions as key determinants of PARPi cytotoxicity. Using CRISPR screens, we identify that loss of replicati",
+      "journal": "Nature cell biology",
+      "date": "2026 Nov",
+      "authors": "Gupta D, Ding X, Zhang L, Coleman KE, Tang G et al. (14 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-11-06T15:43:22.612828",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42925434": {
+      "pmid": "42925434",
+      "title": "Unlocking therapeutic potential of Wnt signaling pathway in neurodegenerative diseases.",
+      "abstract": "The Wnt Signaling pathway is a regulatory network that is highly conserved in the central nervous system and is essential for the survival of neurons, synaptic plasticity, and the blood-brain barrier's integrity. The pathophysiology of major neurodegenerative and neurological disorders, including Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), amyotrophic lateral sclerosis (ALS), and traumatic brain injury (TBI), is highly influenced by canonical and non-canonical ",
+      "journal": "Metabolic brain disease",
+      "date": "2026 Oct",
+      "authors": "Shah A, Godad A, Bagwe Parab S",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-06T15:43:25.417345",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42901442": {
+      "pmid": "42901442",
+      "title": "Obesity-induced oxidative stress and cGMP depletion suppress cerebellar \u03b12,3-Na+,K+-ATPase activity in female mice.",
+      "abstract": "Obesity is a major metabolic disorder linked to neuroinflammation and cognitive decline. Beyond hypothalamic alterations, emerging evidence indicates that extra-hypothalamic regions, including the cerebellum, are vulnerable to obesity-induced neurotoxicity. This study investigated whether high-fat diet (HFD)-induced obesity causes cerebellar oxidative stress, impairs Na+,K+-ATPase (NKA) activity, and triggers molecular features resembling brain aging in female Balb/C mice. Chronic 10-week HFD in",
+      "journal": "Neuroscience",
+      "date": "2026 Oct",
+      "authors": "Ribeiro MR, de Morais Lima G, Siena A, Leite JA, Alves VF et al. (16 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-06T15:43:25.417372",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-05T16:15:40.678419",
-  "total_runs": 18,
+  "last_run": "2026-11-06T15:43:29.713515",
+  "total_runs": 19,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
