@@ -2305,6 +2305,33 @@
         "Direction of benefit (more or less Miro1) is unresolved",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h096",
+      "drug": "CAG/CTG repeat contraction via targeted Cas9 nickase (repeat-targeted nickase editing)",
+      "target": "Expanded CAG repeat in HTT (somatic and germline length); repeat contraction rather than HTT knockdown",
+      "rationale": "A Science Translational Medicine report (PMID 42905851, Murillo et al., Oct 2026) shows a CRISPR-Cas9 nickase targeted to CAG/CTG repeats drives efficient repeat contractions in HD patient-derived neurons and astrocytes, and is associated with phenotypic improvement in an HD mouse model. Because repeat length explains most variation in disease severity, shortening the repeat is a distinct mechanism from MSH3 inhibition (h083), Msh3 knockout (h013) or HTT lowering. Not previously tracked. Only the truncated abstract was reviewed; delivery, off-target nicking and durability are open questions.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-07T00:24:39.507960"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42905851"
+      ],
+      "evidence_for": [
+        "PMID 42905851 reports repeat contraction in patient-derived neurons and astrocytes",
+        "Phenotypic improvement reported in an HD mouse model",
+        "Repeat length is the major determinant of disease severity"
+      ],
+      "evidence_against": [
+        "Abstract-only review; magnitude and durability of contraction not assessed",
+        "Brain-wide in vivo delivery of editors is unsolved in humans",
+        "Off-target nicking and genome-integrity risks need study",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
