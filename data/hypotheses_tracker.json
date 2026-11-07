@@ -2332,6 +2332,32 @@
         "Off-target nicking and genome-integrity risks need study",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h097",
+      "drug": "Astrocytic mu-crystallin (Crym) restoration (astrocyte-targeted gene or expression-restoring approach)",
+      "target": "Crym / mu-crystallin in striatal astrocytes; also a candidate CSF biomarker",
+      "rationale": "A Neuron paper (PMID 42863471, Ollivier et al., Oct 2026) reports reduced astrocytic Crym and mu-crystallin in human HD tissue, CSF and HD mouse models, and that selective astrocytic mu-crystallin restoration in an HD mouse model improved astrocyte and neuronal morphology, electrophysiology, gene expression and early compulsive/repetitive behaviours. This is an astrocyte-centred, non-HTT-lowering angle not previously tracked (no Crym entry in h001-h096). The CSF finding also suggests a biomarker use. Only the truncated abstract was reviewed; how to restore Crym pharmacologically is unknown.",
+      "scores": [
+        40
+      ],
+      "dates": [
+        "2026-11-07T06:22:12.929447"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42863471"
+      ],
+      "evidence_for": [
+        "PMID 42863471: Crym reduced in human HD tissue, CSF and mouse models",
+        "Astrocyte-selective restoration improved cellular and early behavioural phenotypes in a mouse model"
+      ],
+      "evidence_against": [
+        "Abstract-only review; effect sizes and durability not assessed",
+        "No drug-like way to raise Crym is established; would need gene delivery",
+        "Mouse-model findings may not translate to humans",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
