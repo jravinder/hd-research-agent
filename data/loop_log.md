@@ -2871,3 +2871,9 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Rebased auto/improve-20261028 onto origin/main (conflicts in index.html/data.json resolved by regenerating / taking main's data.json).
 - Added **h096** Cas9 nickase CAG repeat contraction from PMID 42905851 (Sci Transl Med, Oct 2026). Verified no nickase/contraction entries in tracker; distinct from h013, h083. Score 44, preclinical. Abstract truncated.
 - Noted for later: Crym astrocyte loss (PMID 42863471), NfL/mHTT staging (PMID 42876089).
+
+## 2026-11-07 (second run, rolling PR #381)
+
+- data_fetcher not re-run (no `requests` in the cloud image at start; cached 2026-11-06 corpus used).
+- Added **h097** astrocytic Crym (mu-crystallin) restoration from PMID 42863471 (Neuron, Oct 2026). Verified no Crym entry in tracker. Score 40, preclinical, abstract-only.
+- Methylene blue (PMID 42939402) already tracked, skipped. Still pending: NfL/mHTT staging (PMID 42876089).
