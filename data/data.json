@@ -861,7 +861,6 @@
   },
   "source_status": {
     "papers": {
-<<<<<<< HEAD
       "status": "ok",
       "last_attempt": "2026-11-06T15:43:47.471804",
       "last_updated": "2026-11-06T15:43:47.471804"
@@ -880,26 +879,6 @@
       "status": "ok",
       "last_attempt": "2026-11-06T15:43:47.471804",
       "last_updated": "2026-11-06T15:43:47.471804"
-=======
-      "status": "error",
-      "last_attempt": "2026-11-03T12:22:08.571303",
-      "last_updated": "2026-11-02T17:48:56.686951"
-    },
-    "trials": {
-      "status": "error",
-      "last_attempt": "2026-11-03T12:22:08.571303",
-      "last_updated": "2026-11-02T17:48:56.686951"
-    },
-    "hdbuzz": {
-      "status": "error",
-      "last_attempt": "2026-11-03T12:22:08.571303",
-      "last_updated": "2026-11-02T17:48:56.686951"
-    },
-    "targets": {
-      "status": "error",
-      "last_attempt": "2026-11-03T12:22:08.571303",
-      "last_updated": "2026-11-02T17:48:56.686951"
->>>>>>> af1ccf6 (feat: add h095 Miro1 (RHOT1) mitochondrial trafficking hypothesis + data refresh)
     }
   },
   "paper_scout_corpus": {
