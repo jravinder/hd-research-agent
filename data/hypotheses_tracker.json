@@ -2358,6 +2358,32 @@
         "Mouse-model findings may not translate to humans",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h098",
+      "drug": "Rhes (RASD2) modulators (e.g. farnesylation-pathway or Rhes-mHTT interaction blockers) acting on PINK1/Parkin mitophagy",
+      "target": "Rhes (striatum-enriched small GTPase) / PINK1-Parkin mitophagy axis",
+      "rationale": "A Journal of Integrative Neuroscience review (PMID 42979923, Oct 2026) proposes Rhes, a striatum-enriched protein, as a possible modulator of PINK1/Parkin-dependent mitophagy in HD, offering one explanation for why striatal neurons are selectively vulnerable despite widespread mHTT expression. No Rhes entry exists in h001-h097; distinct from h053 (urolithin A, general mitophagy activation) and h095 (Miro1 trafficking). Because Rhes is largely striatum-restricted, targeting it could in principle be more tissue-selective than global mitophagy activators. Only the truncated abstract of a review was read; this is a hypothesis, and no Rhes-directed drug is established.",
+      "scores": [
+        32
+      ],
+      "dates": [
+        "2026-11-07T18:22:07.611219"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42979923"
+      ],
+      "evidence_for": [
+        "PMID 42979923: review proposes Rhes as a modulator of PINK1/Parkin mitophagy in HD",
+        "Rhes expression is enriched in striatum, matching the region of selective vulnerability"
+      ],
+      "evidence_against": [
+        "Review article, not primary data; abstract-only reading",
+        "No validated Rhes-targeting drug; druggability of a small GTPase is uncertain",
+        "Direction of effect (inhibit vs. restore) not established here",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
