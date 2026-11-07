@@ -2358,6 +2358,33 @@
         "Mouse-model findings may not translate to humans",
         "Educational hypothesis only, not clinical advice"
       ]
+    },
+    {
+      "id": "h098",
+      "drug": "Border-associated macrophage (BAM) support / CSF-clearance preservation (BAM-sparing or BAM-restoring strategies)",
+      "target": "Perivascular and meningeal border-associated macrophages; CSF flow and extranuclear mutant HTT clearance",
+      "rationale": "A bioRxiv preprint (PMID 42856241, Jiang et al., Oct 2026) reports that depleting border-associated macrophages in the zQ175DN HD mouse model impaired CSF flow and worsened extranuclear mutant huntingtin aggregation. This points to brain-border macrophages as a possible clearance-supporting cell type, distinct from h068 (glymphatic drugs such as melatonin/acetazolamide/AQP4 modulators) and from microglia-focused hypotheses. No BAM entry exists in h001-h097. Only the truncated abstract was reviewed, and the paper is a preprint (not peer reviewed). No drug is known to restore BAMs.",
+      "scores": [
+        30
+      ],
+      "dates": [
+        "2026-11-07T12:21:49.858616"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42856241"
+      ],
+      "evidence_for": [
+        "PMID 42856241: BAM depletion impaired CSF flow in an HD mouse model",
+        "BAM depletion exacerbated extranuclear mutant HTT aggregation"
+      ],
+      "evidence_against": [
+        "Preprint, not peer reviewed; abstract-only review",
+        "Single mouse model (zQ175DN); human relevance unknown",
+        "Depletion experiments show necessity, not that boosting BAMs would help",
+        "No established way to restore or enhance BAMs",
+        "Educational hypothesis only, not clinical advice"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",

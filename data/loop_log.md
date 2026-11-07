@@ -2877,3 +2877,9 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data_fetcher not re-run (no `requests` in the cloud image at start; cached 2026-11-06 corpus used).
 - Added **h097** astrocytic Crym (mu-crystallin) restoration from PMID 42863471 (Neuron, Oct 2026). Verified no Crym entry in tracker. Score 40, preclinical, abstract-only.
 - Methylene blue (PMID 42939402) already tracked, skipped. Still pending: NfL/mHTT staging (PMID 42876089).
+
+## 2026-11-07 (third run, rolling PR #381)
+
+- Added **h098** border-associated macrophage / CSF-clearance support from PMID 42856241 (bioRxiv preprint, Oct 2026). Verified no BAM/macrophage entry in tracker; distinct from h068 (glymphatic drugs). Score 30, preclinical, abstract-only, preprint.
+- Pushed to the session's designated branch claude/vibrant-rubin-ntjyp7 (based on auto/improve-20261028) rather than the PR branch itself.
+- Still pending: NfL/mHTT staging (PMID 42876089), a biomarker rather than a drug.
