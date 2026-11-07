@@ -2865,3 +2865,9 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Refreshed data.json (was ~18h old).
 - Added **h095** Miro1 (RHOT1) modulators from PMID 42865193 (Oct 2026 review). Verified not tracked (no Miro1/Crym in tracker); distinct from h015 (transport motors) and h053 (mitophagy). Score 34, preclinical. Abstract truncated; review only.
 - Noted but not added: Striatal astrocyte Crym loss (PMID 42863471), candidate for a future run.
+
+## 2026-11-07 (rolling PR #381)
+
+- Rebased auto/improve-20261028 onto origin/main (conflicts in index.html/data.json resolved by regenerating / taking main's data.json).
+- Added **h096** Cas9 nickase CAG repeat contraction from PMID 42905851 (Sci Transl Med, Oct 2026). Verified no nickase/contraction entries in tracker; distinct from h013, h083. Score 44, preclinical. Abstract truncated.
+- Noted for later: Crym astrocyte loss (PMID 42863471), NfL/mHTT staging (PMID 42876089).
