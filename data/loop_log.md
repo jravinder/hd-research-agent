@@ -2892,3 +2892,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Branch already contains origin/main (merged, no history rewrite).
 - PubMed E-utilities still unreachable from the cloud sandbox; no fresh papers. Cached corpus already scanned; no new drug candidate. Pending non-drug item: NfL/mHTT staging (PMID 42876089).
 - Site link check passes. No hypothesis added.
+
+## 2026-11-08 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381, merged origin/main, index.html regenerated)
+**Status:** New hypothesis h098 added (Rhes-pathway inhibitors, lonafarnib repurposing)
+
+- Source: PMID 42979923 (Oct 2026), Rhes as a modulator of PINK1/Parkin mitophagy. Rhes/farnesyltransferase not previously tracked.
+- Hypothesis only, scored 58; evidence-against lists review-level evidence and off-target risk.
+- data.json fresh (2026-11-08T15:06). data_fetcher not run (`requests` missing in sandbox).
