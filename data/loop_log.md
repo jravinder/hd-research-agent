@@ -2877,3 +2877,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data_fetcher not re-run (no `requests` in the cloud image at start; cached 2026-11-06 corpus used).
 - Added **h097** astrocytic Crym (mu-crystallin) restoration from PMID 42863471 (Neuron, Oct 2026). Verified no Crym entry in tracker. Score 40, preclinical, abstract-only.
 - Methylene blue (PMID 42939402) already tracked, skipped. Still pending: NfL/mHTT staging (PMID 42876089).
+
+## 2026-11-08 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, origin/main merged in; no history rewrite)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities refused by the cloud egress proxy (CONNECT 403); data.json (2026-11-07) kept. Cached corpus already scanned.
+- index.html conflict resolved by regenerating; hypotheses h084, h091-h097 retained.
+- No code or site changes this run.
