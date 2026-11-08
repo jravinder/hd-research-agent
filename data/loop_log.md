@@ -2877,3 +2877,9 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data_fetcher not re-run (no `requests` in the cloud image at start; cached 2026-11-06 corpus used).
 - Added **h097** astrocytic Crym (mu-crystallin) restoration from PMID 42863471 (Neuron, Oct 2026). Verified no Crym entry in tracker. Score 40, preclinical, abstract-only.
 - Methylene blue (PMID 42939402) already tracked, skipped. Still pending: NfL/mHTT staging (PMID 42876089).
+
+## 2026-11-08 (rolling PR #381)
+
+- Rebased auto/improve-20261028 onto origin/main (index.html/data.json conflicts resolved by taking main's data.json and regenerating index.html). Refreshed data.json (installed `requests` first).
+- Added **h098** Rhes modulators (striatal Rhes / PINK1-Parkin mitophagy) from PMID 42979923 (J Integr Neurosci, Oct 2026). Verified no Rhes entry in tracker; distinct from h053 (general mitophagy). Score 30, preclinical, review-level, abstract-only.
+- Noted for later: border-associated macrophages / CSF flow (PMID 42856241, bioRxiv preprint), NfL/mHTT staging (PMID 42876089).
