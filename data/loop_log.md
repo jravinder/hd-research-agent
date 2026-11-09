@@ -2918,3 +2918,11 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 - PubMed E-utilities unreachable from the sandbox (HTTP 000); `requests` not installable, so data_fetcher not run. data.json (2026-11-08T15:06) kept.
 - Tracker unchanged (h098 latest). No code or site changes.
+
+## 2026-11-09 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the egress proxy (connect_rejected); data.json (2026-11-08T15:06) kept.
+- Tracker unchanged (h098 latest). No code or site changes, so index.html not regenerated.
