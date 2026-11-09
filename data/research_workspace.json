@@ -223,11 +223,12 @@
       "status": "published",
       "title": "Gut-brain and neuronal excitability hypotheses",
       "question": "What evidence could inform gut-targeted research and striatal neuron excitability in HD?",
-      "method": "Analyzed 35 papers with Gemma 4, using 20 full-text inputs and 15 abstracts, and compared peripheral propagation and neuronal excitability hypotheses.",
+      "method": "Recorded 35 paper analyses with Gemma 4: 20 full-text sources and 15 abstracts. Paper text was capped at 40,000 characters per input. The synthesis compared peripheral propagation and neuronal excitability hypotheses.",
       "summary": "The report proposes links among gut barrier function, systemic metabolism and neuronal pathways. It draws on Parkinson's disease analogies, which do not establish that HD begins in the gut.",
       "limitations": [
         "Cross-disease analogies cannot verify a propagation route or causal mechanism in HD.",
-        "The report's strong-evidence wording and confidence scores are model-generated judgments.",
+        "The archived confidence scores are uncalibrated model judgments, not probabilities or validated effects.",
+        "Some related runs share papers; EXP-009 also incorporates earlier conclusions in its synthesis prompt. Agreement is not independent replication.",
         "Gut-targeted candidates and neuronal interventions remain research hypotheses, not medical advice."
       ],
       "run_state": "completed",
