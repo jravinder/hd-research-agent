@@ -2910,3 +2910,11 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - PubMed E-utilities still refused by the cloud egress proxy (CONNECT 403); data.json (2026-11-08T15:06) kept, cached corpus already scanned.
 - Tracker unchanged (h098 latest). Pending non-drug item: NfL/mHTT staging (PMID 42876089).
 - A commit-by-commit rebase of this branch conflicts on generated files, so origin/main stays merged in rather than rebased; no history rewrite.
+
+## 2026-11-09 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities unreachable from the sandbox (HTTP 000); `requests` not installable, so data_fetcher not run. data.json (2026-11-08T15:06) kept.
+- Tracker unchanged (h098 latest). No code or site changes.
