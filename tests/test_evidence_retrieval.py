@@ -85,9 +85,109 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.save("knowledge_base.json", {"chunks": [{"pmid": 123, "text": "Assay signal"}]})
         self.assertEqual(ct.search_papers("assay")["results"][0]["source_kind"], "unknown")
 
-    def test_semantic_results_still_take_precedence(self):
+    def test_semantic_only_match_remains_available(self):
         with patch.object(ct, "_upstash_search", return_value=[{"pmid": "9", "text": "Vector hit", "score": .8}]):
             self.assertEqual(ct.search_papers("assay")["results"][0]["text"], "Vector hit")
+
+    def test_weak_vector_result_does_not_hide_exact_local_title(self):
+        self.save("corpus.json", {"papers": {"123": {
+            "title": "Somatic CAG expansion", "abstract": "Measured expansion in striatal cells"}}})
+        vector = [{"pmid": "9", "text": "Unrelated passage", "score": .01,
+                   "score_kind": "semantic_similarity"}]
+        with patch.object(ct, "_upstash_search", return_value=vector):
+            rows = ct.search_papers("Somatic CAG expansion", top_k=2)["results"]
+            one = ct.search_papers("Somatic CAG expansion", top_k=1)["results"]
+        self.assertEqual([r["pmid"] for r in rows], ["123", "9"])
+        self.assertEqual(one[0]["pmid"], "123")
+        self.assertEqual(rows[0]["score_kind"], "keyword_overlap")
+        self.assertEqual(rows[1]["score_kind"], "semantic_similarity")
+
+    def test_shared_passage_fuses_ranks_and_preserves_local_provenance(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": "123", "pmcid": "PMC123", "section": "Results", "text": "Assay signal"}]})
+        vector = [{"pmid": "00123", "text": " Assay  signal\n", "score": .81}]
+        with patch.object(ct, "_upstash_search", return_value=vector):
+            rows = ct.search_papers("assay")["results"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["section"], "Results")
+        self.assertEqual(rows[0]["source_url"], "https://pmc.ncbi.nlm.nih.gov/articles/PMC123/")
+        self.assertEqual(rows[0]["retrieval_methods"], ["keyword", "semantic"])
+        self.assertEqual(rows[0]["rank_method"], "reciprocal_rank_fusion")
+        self.assertNotIn("confidence", rows[0])
+
+    def test_duplicate_semantic_rows_do_not_consume_result_slots(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": "123", "section": "Results", "text": "Assay result"},
+            {"pmid": "123", "section": "Methods", "text": "Assay method"}]})
+        vector = [{"pmid": "9", "text": "Synonym passage", "score": .9}] * 10
+        with patch.object(ct, "_upstash_search", return_value=vector):
+            rows = ct.search_papers("assay", top_k=3)["results"]
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(len({(r["pmid"], r["text"]) for r in rows}), 3)
+
+    def test_empty_vector_rows_cannot_suppress_local_evidence(self):
+        self.save("corpus.json", {"papers": {"123": {"title": "Assay", "abstract": "Assay finding"}}})
+        with patch.object(ct, "_upstash_search", return_value=[{}, {"pmid": "9", "text": "   "}]):
+            rows = ct.search_papers("assay")["results"]
+        self.assertEqual([r["pmid"] for r in rows], ["123"])
+
+    def test_empty_query_never_calls_vector_backend(self):
+        with patch.object(ct, "_upstash_search") as vector:
+            self.assertEqual(ct.search_papers("   ")["results"], [])
+        vector.assert_not_called()
+
+    def test_result_limit_is_bounded_and_deterministic(self):
+        vector = [{"pmid": str(i), "text": f"Passage {i}"} for i in range(1, 50)]
+        with patch.object(ct, "_upstash_search", return_value=vector):
+            first = ct.search_papers("assay", top_k=1000)
+            self.assertEqual(first, ct.search_papers("assay", top_k=1000))
+            self.assertEqual(first["count"], 20)
+            self.assertEqual(ct.search_papers("assay", top_k=-1)["count"], 1)
+
+    def test_same_long_passage_deduplicates_despite_different_excerpts(self):
+        passage = "Background. " * 80 + "RareAssay result."
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": 123, "section": "Results", "text": passage}]})
+        payload = {"result": [{"score": .8, "metadata": {
+            "pmid": "123", "section": "Results", "text": passage}}]}
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
+                patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
+            rows = ct.search_papers("RareAssay")["results"]
+        self.assertEqual(len(rows), 1)
+        self.assertIn("RareAssay", rows[0]["text"])
+        self.assertEqual(rows[0]["retrieval_methods"], ["keyword", "semantic"])
+        self.assertNotIn("_passage_hash", rows[0])
+
+    def test_distinct_passages_sharing_display_prefix_do_not_collapse(self):
+        prefix = "Background. " * 80
+        payload = {"result": [{"score": .8, "metadata": {
+            "pmid": "123", "text": prefix + ending}} for ending in ("First result", "Second result")]}
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
+                patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
+            rows = ct.search_papers("assay")["results"]
+        self.assertEqual(len(rows), 2)
+
+    def test_raw_score_magnitudes_do_not_change_fused_order(self):
+        self.save("corpus.json", {"papers": {"123": {"title": "Assay", "abstract": "Assay finding"}}})
+        order = []
+        for score in (.01, 9999):
+            with patch.object(ct, "_upstash_search", return_value=[{"pmid": "9", "text": "Other", "score": score}]):
+                order.append([r["pmid"] for r in ct.search_papers("assay")["results"]])
+        self.assertEqual(order[0], order[1])
+
+    def test_local_cache_failure_keeps_available_semantic_results(self):
+        (self.root / "data" / "knowledge_base.json").write_text("invalid JSON")
+        with patch.object(ct, "_upstash_search", return_value=[{"pmid": "9", "text": "Vector passage"}]):
+            result = ct.search_papers("assay")
+        self.assertEqual(result["results"][0]["pmid"], "9")
+        self.assertEqual(result["unavailable_retrievers"], ["keyword"])
+
+    def test_vector_http_failure_keeps_local_results(self):
+        self.save("corpus.json", {"papers": {"123": {"title": "Assay", "abstract": "Assay finding"}}})
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
+                patch.object(ct.urllib.request, "urlopen", side_effect=OSError("offline")):
+            result = ct.search_papers("assay")
+        self.assertEqual(result["results"][0]["pmid"], "123")
 
     def test_excerpt_includes_match_near_end_of_passage(self):
         self.save("knowledge_base.json", {"chunks": [
