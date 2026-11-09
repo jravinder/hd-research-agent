@@ -1,46 +1,32 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-10-26
 
-## Active Shoe Goal
-- User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
-- Model/sources and component notes now start closed. Old-width preset and history/gallery removed from this page. Research workspace retains source corrections. One concise concept safety note remains alongside the site-wide footer.
-- Full-style desktop/mobile evidence: `docs/evidence/shoe-327/concept/`. Browser regression suite updated for disclosures, custom width and resets. No production merge/deployment this session.
-- Current verification: 44/44 source and 44/44 packaged browser checks; 194 Python tests; 3 lifecycle tests; 1 copy test; source links, static build, workspace freshness and diff checks pass. Read-only source review found no issues.
-- Issue #327; branch `codex/shoe-design-327`; worktree `/private/tmp/hd-shoe-design-327`.
-- PR #328: https://github.com/jravinder/hd-research-agent/pull/328. Initial implementation: `40086e6`; narrower-width follow-up is on the same branch. Local preview: http://127.0.0.1:8811/experiment-11.html. Telegram readiness receipt sent.
-- User goal: latest Twitter printing/modelling research applied to an improved shoe design.
-- Default illustration uses 115 mm total width (10 mm added per side). This is not a fit recommendation. Original equations and reports remain unchanged.
-- Narrow-base evidence: `docs/evidence/shoe-327/revised/`. Reset assumptions restores 115 mm; Reset view preserves selected dimensions. The updated fallback poster is `concept-poster-v3.png`.
-- Follow-up verification: 40 packaged browser checks passed, 3 lifecycle checks, 194 Python tests; links, workspace and publication retrieval passed. Full-style screenshots checked at 320/390/1440px. No production merge/deployment performed.
-- Research completed across three recent X searches and primary CAD/printing sources. Search coverage is incomplete; recent marketing claims are not engineering evidence.
-- Evidence and proposed scope: `docs/shoe-design-research-2026-10-06.md`.
-- User clarified "not about CAD" and authorized building. Earlier CAD approval gate is superseded.
-- Implemented wider straps, pull loops, open fastening and illustrative cutaway cells. Numeric model and original report remain unchanged. No manufacturing/clinical validation claimed.
-- Browser suites: 37 source and 37 packaged checks; lifecycle: 3; Python: 194. Links, packaging and workspace checks passed. Evidence: `docs/evidence/shoe-327/README.md`.
-- Reviewed real-style mobile/desktop captures and fallback poster. Fixed independently reported 320px tab-label overflow. Next: PR review and merge/deployment verification; not deployed in this session.
-- Separate homepage spacing PR #326 remains unrelated to this branch.
+## Active
+- Issue #378: microbot drug-delivery concept requested for publication and LinkedIn.
+- Branch `codex/microbot-delivery-378`, based on production main `95f6ee6`.
+- Draft PR #379: https://github.com/jravinder/hd-research-agent/pull/379
+- This branch excludes the unfinished redesign in draft PR #363.
+- Preview: http://127.0.0.1:8824/microbot-delivery.html
 
-## Completed
-- PR #302 (2026-09-22): Daily Data Refresh failed every run since 2026-09-13. Cause: Vercel returns BLOCKED for refresh commits authored by `bot@hdresearchhub.dev` (not a Vercel team member); the #284 release-check step now requires that status. Fix: workflow commits as the repo owner. Evidence: `docs/evidence/vercel-blocked-302.txt`. After merge: close stale `auto/data-refresh-*` PRs; PR #192 still needs a rebase or close.
-- Issue #284: mobile navigation, source freshness and aggregate workflow instrumentation.
-- Branch `codex/audit-fixes-284`; worktree `/private/tmp/hd-audit-fixes-284`.
-- PR #286 merged normally as `2e5b5d3525d7edb389616928d9219fe6c1cba826`; exact production revision and route/API checks passed. Issue #284 closed.
-- CI run 34767146145 passed on final PR head `1774424`; all ten live navigation checks passed. Production screenshots/test output are in `docs/evidence/audit-284/`.
-- Mobile/tablet navigation exposes language/reading controls and closes on selection. Homepage now loads the shared controller and has a main landmark.
-- Source attempts and successes are distinct; counts no longer borrow unrelated rankings.
-- Analytics wired but disabled by default, including prior page views. Verify GA automatic collection settings before separate reviewed enablement. No usage counts obtained.
-- Evidence: `docs/evidence/audit-284/README.md`; analytics contract: `docs/analytics.md`.
-- Prior shoe PR #282 merged as `e3bb9d1` and all ten passes completed; retain its scientific guardrails.
+## Verified
+- Interactive follow-up: stronger-contrast vessel/tissue walkthrough with four
+  stages, bloodstream/direct-access routes, native keyboard controls and no-JS
+  fallback. All illustrations remain conceptual, not a biological simulation.
+- Python suite after interaction changes: 205 tests pass; 9 browser regression
+  tests pass, including stable controls at 320/390/1440px. Output:
+  `docs/evidence/microbot-378/walkthrough-test-output.txt`.
+- 204 Python tests, packaged links, workspace freshness and dependency audit pass.
+- Playwright 320/390/1440px: responsive assets, content, no overflow/page errors.
+- Scientific wording distinguishes in-vitro release, animal navigation and direct
+  surgical access. No completed experiment or clinical benefit is claimed.
+- Screenshots and receipt: `docs/evidence/microbot-378/`.
 
 ## Next
-1. No implementation remains for issue #284. Completion evidence is a documentation-only branch follow-up; deployed code remains `2e5b5d3`.
-2. Retain the full-page source and packaged navigation checks for future shared-header edits.
-3. Do not enable analytics until property settings and outgoing requests are verified.
-
-## Guardrails
-- The shoe is illustrative, unbuilt, unvalidated and not for wear.
-- Source audit found a retracted citation and overstated model claims; current page and publication metadata explicitly correct them.
-- Original report, six figures, PDF and renderer are unchanged. New neutral poster was visually reviewed and explicitly hash-registered.
-- Primary checkout and unrelated user artifacts remain untouched.
-- Credential rotation #273 remains separate; no credentials changed. Broader roadmap #222 remains open.
+- Restore GitHub Actions execution, then require passing exact-head Tests/Vercel
+  before merging and verifying production. Candidate run40277623013 never
+  started: confirmed account payment/spending-limit restriction. Vercel preview
+  built successfully for dd12927. Do not bypass CI.
+- Get earlier LinkedIn post URL and comment-versus-new-post intent. Draft in
+  `docs/MICROBOT_LINKEDIN_DRAFT.md`; do not send until the destination and live
+  concept URL are verified. Nothing posted or released to production yet.

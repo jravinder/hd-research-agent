@@ -1,0 +1,27 @@
+Microbot walkthrough target: http://127.0.0.1:8824/microbot-delivery.html
+PASS 320px: 8 states, distinct stage and route SVG pixels, next/previous, Tab/Enter
+✔ 320px: both routes, every stage, SVG pixels, buttons and native keyboard (10114.486417ms)
+PASS 320px: reduced-motion preference, 8 states, no animated transitions
+✔ 320px: reduced motion preserves all states without animated transitions (1938.449916ms)
+PASS 320px: JavaScript disabled, loaded local image, hidden controls, no overflow
+✔ 320px: JavaScript disabled keeps local image fallback and hides controls (414.608834ms)
+PASS 390px: 8 states, distinct stage and route SVG pixels, next/previous, Tab/Enter
+✔ 390px: both routes, every stage, SVG pixels, buttons and native keyboard (10445.449708ms)
+PASS 390px: reduced-motion preference, 8 states, no animated transitions
+✔ 390px: reduced motion preserves all states without animated transitions (2431.861125ms)
+PASS 390px: JavaScript disabled, loaded local image, hidden controls, no overflow
+✔ 390px: JavaScript disabled keeps local image fallback and hides controls (366.767083ms)
+PASS 1440px: 8 states, distinct stage and route SVG pixels, next/previous, Tab/Enter
+✔ 1440px: both routes, every stage, SVG pixels, buttons and native keyboard (5150.721583ms)
+PASS 1440px: reduced-motion preference, 8 states, no animated transitions
+✔ 1440px: reduced motion preserves all states without animated transitions (1604.481125ms)
+PASS 1440px: JavaScript disabled, loaded local image, hidden controls, no overflow
+✔ 1440px: JavaScript disabled keeps local image fallback and hides controls (375.120084ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32870.215084
