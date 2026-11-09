@@ -329,7 +329,7 @@ class SiteChecksTest(unittest.TestCase):
     def test_current_repository_build_and_local_checks_pass(self):
         for path in ROOT.glob("*.html"):
             shutil.copy2(path, self.root / path.name)
-        for name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg"):
+        for name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "experiment-design.css", "favicon.svg", "og-image.svg"):
             shutil.copy2(ROOT / name, self.root / name)
         for name in ("data", "media"):
             shutil.copytree(ROOT / name, self.root / name, dirs_exist_ok=True)

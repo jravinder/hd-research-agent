@@ -1,5 +1,18 @@
 # Agent Status
 
+## Experiment Design Consistency (#346)
+- Branch: `codex/experiment-design-346`; worktree: `/Users/red/.codex/worktrees/experiment-design/hd-research-agent`.
+- Shared experiment stylesheet and static return navigation cover the catalog and all 24 reports.
+- Index layout tightened; mobile list stays visible. Study content and saved artifacts preserved.
+- Evidence and test commands: `docs/evidence/experiment-design-346/README.md`.
+- Preview: `http://127.0.0.1:8812/research.html`. Not deployed.
+- Six design-contract tests, 38 site checks, workspace Chromium and all-page layout checks pass.
+- Shoe verification: 12 model/static tests and 32 browser checks pass. Final color/spacing pass adds blue source links, amber selection and wider section spacing.
+- PR #347: https://github.com/jravinder/hd-research-agent/pull/347. Implementation commit: `6451115`. Issue #346 remains in progress pending review/merge.
+- Final packaged browser check passed all 25 pages at 390/1440px. Screenshot and test-result evidence is committed under `docs/evidence/experiment-design-346/`.
+- Next: review PR/CI, then merge and verify deployment when authorized. Not published to production.
+- Telegram readiness receipt sent via Homenest; review handoff is complete.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal
