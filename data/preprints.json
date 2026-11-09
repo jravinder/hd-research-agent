@@ -1176,8 +1176,30 @@
       "category": "bioinformatics",
       "url": "https://www.biorxiv.org/content/10.64898/2026.11.05.764680v1",
       "ingested_at": "2026-11-07T14:41:43.689956"
+    },
+    "10.64898/2026.11.06.764769": {
+      "doi": "10.64898/2026.11.06.764769",
+      "title": "SAMP1/TMEM201 protects alveolar type 2 cells from DNA damage-associated senescence and restrains pulmonary fibrosis",
+      "authors": "Serebryannyy, L. A.; Ball, D. A.",
+      "abstract": "Idiopathic pulmonary fibrosis (IPF) is a progressive interstitial lung disease in which repetitive injury to the alveolar epithelium and senescence of alveolar type 2 (AT2) cells drive persistent myofibroblast activation and extracellular matrix deposition. Inner nuclear membrane (INM) proteins organise nuclear architecture and participate in the DNA damage response, but whether they influence epithelial senescence and fibrogenesis is unknown. Here we identify SAMP1/TMEM201, an INM protein that binds lamin A/C, emerin and LINC-complex components, as a compartment-selective protector of AT2 cells. In the bleomycin model of pulmonary fibrosis, SAMP1 was reduced in AT2 cells but unchanged in lung fibroblasts. AT2 cell-specific deletion of Samp1 (Sftpc-Cre^ERT2^; Samp1^flox/flox^) aggravated fibrosis at day 21, with higher Ashcroft scores and increased pulmonary Tnfa and Acta2 expression, whereas intratracheal delivery of AAV6-CAG-Samp1 before bleomycin attenuated both histological fibrosis and these transcriptional responses. In primary AT2 cells analysed immediately after isolation without in vitro stimulation, SAMP1 loss was accompanied by reduced 53BP1 protein, comparable gammaH2AX",
+      "posted_date": "2026-11-09",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.06.764769v1",
+      "ingested_at": "2026-11-09T18:27:23.034921"
+    },
+    "10.64898/2026.11.06.764921": {
+      "doi": "10.64898/2026.11.06.764921",
+      "title": "Dual-reporter assay for selective small molecule inhibition of expanded toxic huntingtin",
+      "authors": "Kraichely, E. A.; Kim, S.; Wang, J.-C.; Jung, K. W.; Chung, P.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by an expansion of CAG repeats in exon 1 of the human huntingtin gene (HTT). The resultant pathogenic allele (mHTT) produces a mutant huntingtin protein (mHtt) containing an expanded polyglutamine tract. Because mHtt drives neurodegeneration while wildtype huntingtin (Htt) remains critical for regulation of gene transcription and cell survival, an ideal therapeutic would specifically downregulate mHtt expression while preserving Htt. Small molecules are attractive candidates for HD given their ability to penetrate the blood-brain barrier and amenability to oral dosing, but there remains no high-throughput platform that reports both efficacy and allele selectivity. Here, we present a bacterial assay in which exon 1 of HTT and mHTT, each fused to spectrally distinct fluorescent proteins, are co-expressed in the same cell, allowing simultaneous quantification of their expression in the presence of small molecules. This high-throughput assay isolates the effect of small molecules on huntingtin expression without confounding factors present in mammalian cells, such as endogenous Htt or human RNA-binding proteins. To valida",
+      "posted_date": "2026-11-09",
+      "server": "biorxiv",
+      "category": "biophysics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.06.764921v1",
+      "ingested_at": "2026-11-09T18:27:32.376408"
     }
   },
-  "last_run": "2026-11-08T15:06:23.797429",
-  "total_preprints": 107
+  "last_run": "2026-11-09T18:30:03.225484",
+  "total_preprints": 109
 }

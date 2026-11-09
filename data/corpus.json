@@ -3526,10 +3526,24 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42873357": {
+      "pmid": "42873357",
+      "title": "The small giant actor in the pathogenesis of neurodegenerative diseases: Microtubules.",
+      "abstract": "Neurodegenerative diseases are a clinically and pathologically diverse group of disorders characterized by progressive neuronal dysfunction, synaptic impairment, and neuronal loss. Although research has traditionally focused on disease-associated protein misfolding and aggregation, increasing evidence implicates abnormalities of cytoskeletal organization and intracellular transport in several neurodegenerative conditions. Microtubules contribute to neuronal polarity, axonal and dendritic transpo",
+      "journal": "Metabolic brain disease",
+      "date": "2026 Oct",
+      "authors": "G\u00fcndo\u011fdu AA, \u00d6zkan NG, Adap\u0131nar D\u00d6",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-09T18:30:05.297133",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-08T15:06:36.790090",
-  "total_runs": 21,
+  "last_run": "2026-11-09T18:30:14.904973",
+  "total_runs": 22,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
