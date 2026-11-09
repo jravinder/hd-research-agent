@@ -76,7 +76,9 @@ class ChatSecurityTests(unittest.TestCase):
         }
         self.post = self.stack.enter_context(patch.object(llm.requests, "post", return_value=response))
         # Vision context lookup would otherwise read the production knowledge base.
-        self.dispatch = self.stack.enter_context(patch.object(chat, "dispatch", return_value={"results": []}))
+        self.dispatch = self.stack.enter_context(patch.object(chat, "dispatch", return_value={"results": [
+            {"pmid": "12345678", "title": "Test paper", "text": "Retrieved evidence", "source_kind": "abstract"}
+        ]}))
 
     def assert_bad_request(self, raw, content_length=None):
         with patch.object(chat, "detect_language", return_value="en-IN") as detect, \
@@ -200,6 +202,12 @@ class ChatSecurityTests(unittest.TestCase):
             file_open.assert_called_once_with("/trusted/figure.png", "rb")
 
     def test_text_chat_still_returns_answer_and_citations(self):
+        initial = Mock()
+        initial.json.return_value = {"candidates": [{"content": {"parts": [
+            {"functionCall": {"name": "search_papers", "args": {"query": "research"}}}
+        ]}}]}
+        final = self.post.return_value
+        self.post.side_effect = [initial, final]
         status, body = request(b'{"message":"Explain this research","persona":"learner"}')
         self.assertEqual(status, 200)
         self.assertEqual(body["response"], "Research answer [12345678].")

@@ -72,12 +72,13 @@ class ChatSourceTests(unittest.TestCase):
         self.assertEqual(sources[1]["source_kind"], "experiment_finding")
         self.assertLessEqual(len(sources[1]["excerpt"]), 600)
         ranked = chat._prioritize_cited("[10000010]", sources)
-        self.assertEqual(ranked[0]["pmid"], "10000010")
+        self.assertEqual(ranked[0]["experiment_id"], "EXP-011")
+        self.assertFalse(chat._citations_supported("[10000010]", sources))
         self.assertTrue(any(s.get("experiment_id") == "EXP-011" for s in ranked))
 
     def test_untrusted_paper_urls_and_invalid_pmids_are_not_forwarded(self):
         sources = chat._collect_sources([{"result": {"results": [
-            {"pmid": "123", "source_url": "javascript:alert(1)", "pmcid": "PMC456/../../evil"},
+            {"pmid": "123", "title": "Retrieved paper", "source_url": "javascript:alert(1)", "pmcid": "PMC456/../../evil"},
             {"pmid": "//evil.example"}, {"pmid": "0"},
         ]}}])
         self.assertEqual(len(sources), 1)

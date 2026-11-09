@@ -101,7 +101,12 @@ def test_run_agentic_swaps_leak_for_fallback():
 
 
 def test_run_agentic_keeps_good_answer():
-    with patch.object(chat, "ask_with_tools", return_value=(GOOD_ANSWER, [])):
+    with patch.object(chat, "ask_with_tools", side_effect=[
+        ("", [{"name": "search_papers", "args": {"query": "AMT-130"}}]),
+        (GOOD_ANSWER, []),
+    ]), patch.object(chat, "dispatch", return_value={"results": [
+        {"pmid": "12345678", "title": "Test paper", "text": "Retrieved evidence"}
+    ]}):
         out = chat.run_agentic("What is AMT-130?", persona="learner")
     check("good answer preserved", "AMT-130" in out["response"])
     check("good answer not replaced by fallback", "active progress" not in out["response"].lower())

@@ -121,9 +121,14 @@ class ChatCompletionTests(unittest.TestCase):
         response.json.return_value = candidate([{
             "text": "<think>Private drafting text.</think><answer>**Summary**\nAn unbuilt concept.</answer>"
         }])
+        initial = Mock()
+        initial.json.return_value = candidate([{
+            "functionCall": {"name": "get_experiment_findings", "args": {"experiment": "EXP-011"}}
+        }])
         with patch.object(llm, "BACKEND", "aistudio"), \
                 patch.object(llm, "AISTUDIO_KEY", "synthetic-test-key"), \
-                patch.object(llm.requests, "post", return_value=response):
+                patch.object(llm.requests, "post", side_effect=[initial, response]), \
+                patch.object(chat, "dispatch", return_value=STUDY_RESULT):
             status, body = request(b'{"message":"Explain EXP-011"}')
         self.assertEqual(status, 200)
         self.assertEqual(body["answer_status"], "complete")
