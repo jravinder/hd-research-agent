@@ -2901,3 +2901,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Source: PMID 42979923 (Oct 2026), Rhes as a modulator of PINK1/Parkin mitophagy. Rhes/farnesyltransferase not previously tracked.
 - Hypothesis only, scored 58; evidence-against lists review-level evidence and off-target risk.
 - data.json fresh (2026-11-08T15:06). data_fetcher not run (`requests` missing in sandbox).
+
+## 2026-11-09 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main ad50ccf)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the cloud egress proxy (CONNECT 403); data.json (2026-11-08T15:06) kept, cached corpus already scanned.
+- Tracker unchanged (h098 latest). Pending non-drug item: NfL/mHTT staging (PMID 42876089).
+- A commit-by-commit rebase of this branch conflicts on generated files, so origin/main stays merged in rather than rebased; no history rewrite.
