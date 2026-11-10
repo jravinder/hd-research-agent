@@ -2385,6 +2385,33 @@
         "CNS penetrance of lonafarnib is unconfirmed",
         "No HD-specific lonafarnib data was found in this run"
       ]
+    },
+    {
+      "id": "h099",
+      "drug": "Border-associated macrophage (BAM) preservation / CSF-flow support (CSF1R-sparing immunomodulation; caution flag on pan-macrophage CSF1R-inhibitor depletion such as PLX3397/PLX5622)",
+      "target": "Border-associated (perivascular, meningeal, choroid plexus) macrophages; CSF flow and brain-border waste clearance",
+      "rationale": "PMID 42856241 (bioRxiv preprint, Oct 2026) reports that depleting border-associated macrophages (BAMs) in the zQ175DN HD mouse impairs CSF flow and worsens extranuclear mutant huntingtin aggregation. That points to BAMs as a protective, clearance-supporting cell type at the brain's borders, separate from parenchymal microglia. Two testable ideas follow: (1) strategies that preserve or support BAM function could help clearance of extranuclear mHTT, and (2) CSF1R inhibitors, which deplete microglia and BAMs and have been explored in HD mouse models for microglial depletion, may carry a hidden clearance cost that should be measured. Hypothesis only: single mouse-model preprint, only the title, keywords and abstract opening were available in this run. Distinct from h068 (glymphatic enhancers acting on AQP4 / sleep / CSF production) because the target here is the macrophage population that regulates border CSF dynamics, and distinct from h001/h039/h043/h051 which aim to suppress inflammation rather than preserve a protective immune cell.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-11-10T18:23:16.332099"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42856241"
+      ],
+      "evidence_for": [
+        "PMID 42856241 (Oct 2026 preprint): BAM depletion in zQ175DN mice impairs CSF flow and exacerbates extranuclear mHTT aggregation",
+        "Links an immune cell population to brain-border waste clearance in an established HD knock-in model",
+        "Gives a concrete safety readout (CSF flow, extranuclear mHTT) for any CSF1R-inhibitor microglia-depletion approach in HD"
+      ],
+      "evidence_against": [
+        "Single preprint, not yet peer reviewed; mouse model only",
+        "Loss-of-function result: showing depletion harms does not show that boosting BAMs helps",
+        "No BAM-selective drug exists today; CSF1/IL-34 axis agonism would also act on microglia",
+        "Full text was not retrieved in this run (PubMed API blocked by proxy); claims limited to title, keywords and abstract opening"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",

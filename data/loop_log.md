@@ -2935,3 +2935,23 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - PubMed E-utilities still refused by the egress proxy (connect_rejected); data.json (2026-11-08T15:06) kept.
 - Tracker unchanged (h098 latest). No code or site changes, so index.html not regenerated.
 - Skipped a commit-by-commit rebase (conflicts on generated files; would force-push); branch already contains origin/main.
+
+## 2026-11-10 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h099 added (border-associated macrophage preservation / CSF-flow support)
+
+### Source signal
+PMID 42856241 (bioRxiv preprint, Oct 2026): depleting border-associated macrophages (BAMs) in zQ175DN mice impairs CSF flow and worsens extranuclear mutant huntingtin aggregation.
+
+### What was done
+- Added **h099** to data/hypotheses_tracker.json [score: 48, status: exploring]. Framed as a two-sided hypothesis: support BAM function for border clearance, and flag CSF1R-inhibitor microglia depletion (PLX3397/PLX5622) as needing a CSF-flow safety readout in HD.
+- Regenerated index.html via build_site.py --no-deploy (90 drug ideas); site link check passed.
+
+### Differentiation
+- h068 = glymphatic enhancers (AQP4, melatonin, acetazolamide): fluid-pathway level, not an immune cell.
+- h001/h039/h043/h051 = suppress inflammation; h099 = preserve a protective immune cell population.
+
+### Honest limits
+- Single mouse-model preprint; loss-of-function only (depletion harms does not prove boosting helps).
+- PubMed E-utilities still refused by the egress proxy; only title, keywords and abstract opening from data.json (2026-11-08) were used.
