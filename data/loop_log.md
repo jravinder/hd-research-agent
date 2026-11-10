@@ -2926,3 +2926,12 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 - PubMed E-utilities still refused by the egress proxy (connect_rejected); data.json (2026-11-08T15:06) kept.
 - Tracker unchanged (h098 latest). No code or site changes, so index.html not regenerated.
+
+## 2026-11-10 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the egress proxy (connect_rejected); data.json (2026-11-08T15:06) kept.
+- Tracker unchanged (h098 latest). No code or site changes, so index.html not regenerated.
+- Skipped a commit-by-commit rebase (conflicts on generated files; would force-push); branch already contains origin/main.
