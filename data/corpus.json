@@ -3526,10 +3526,52 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42862012": {
+      "pmid": "42862012",
+      "title": "Rethinking Obstructive Sleep Apnea Care in Obesity: Continuous Positive Airway Pressure, Incretin-Based Therapy, or Both?",
+      "abstract": "Obesity is a primary driver of obstructive sleep apnea and contributes substantially to its associated cardiovascular morbidity and mortality. Although continuous positive airway pressure remains the standard treatment, its efficacy is often limited by suboptimal patient adherence and its impact on cardiovascular outcomes has yet to be consistently established in major clinical trials. Treatments aimed at the underlying problem, excess adiposity, are therefore needed. Weight loss, whether achiev",
+      "journal": "Obesity reviews : an official journal of the International Association for the Study of Obesity",
+      "date": "2026 Oct",
+      "authors": "Maiolino G, Martinez Garcia MA, Gozal D, Lombardi C, Fioretto P et al. (8 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-10T16:06:07.418805",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42998215": {
+      "pmid": "42998215",
+      "title": "Contemporary Inhaled Maintenance Therapy Patterns and Treatment Progression for Chronic Obstructive Pulmonary Disease (COPD) in the United States: Findings from the DUALITY Patient Journey Study.",
+      "abstract": "Inhaled maintenance therapy (long-acting \u03b22-agonists [LABA], long-acting muscarinic antagonists [LAMA], and inhaled corticosteroids [ICS], used alone or in combination) is the cornerstone of chronic obstructive pulmonary disease (COPD) management. This study described contemporary real-world COPD treatment patterns in the USA. Retrospective data for patients aged \u2265\u200940\u00a0years with COPD were obtained from Komodo Research Data (01/01/2016-06/30/2024). The index date was January 1, 2022 for patients ",
+      "journal": "Pulmonary therapy",
+      "date": "2026 Nov",
+      "authors": "Siddharthan T, Germack HD, DeMartino JK, Carstens DD, Baudy PS et al. (14 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-10T16:06:07.418849",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42826598": {
+      "pmid": "42826598",
+      "title": "Acidic cannabinoids in brain disorders: Neurobiological mechanisms, preclinical evidence, and translational challenges.",
+      "abstract": "Acidic cannabinoids, including tetrahydrocannabinolic acid (THCA), cannabidiolic acid (CBDA), cannabigerolic acid (CBGA), and related biosynthetic precursors, represent the predominant phytocannabinoid forms naturally produced by Cannabis sativa. Long considered pharmacologically inactive intermediates, these compounds are now increasingly recognized as bioactive molecules with potential therapeutic relevance for brain disorders. Compared with their decarboxylated counterparts, acidic cannabinoi",
+      "journal": "Neuroscience and biobehavioral reviews",
+      "date": "2026 Dec",
+      "authors": "Rava A, Di Trapano M, Tse C, Ji L, Bid HK et al. (6 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-11-10T16:06:14.541008",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-08T15:06:36.790090",
-  "total_runs": 21,
+  "last_run": "2026-11-10T16:06:18.027907",
+  "total_runs": 22,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
