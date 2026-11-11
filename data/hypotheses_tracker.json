@@ -2412,8 +2412,36 @@
         "No BAM-selective drug exists today; CSF1/IL-34 axis agonism would also act on microglia",
         "Full text was not retrieved in this run (PubMed API blocked by proxy); claims limited to title, keywords and abstract opening"
       ]
+    },
+    {
+      "id": "h100",
+      "drug": "Autophagosome-tethering compounds (ATTECs) for allele-selective mHTT clearance",
+      "target": "LC3B (autophagosome membrane protein) tethered to the expanded-polyQ form of huntingtin, routing mHTT into autophagic degradation",
+      "rationale": "PMID 42852943 (Journal of Huntington's Disease, Oct 2026; Wavreil, Schipper-Krom, Reits) reviews strategies that direct mutant huntingtin toward degradation, with keywords spanning autophagy, proteasome, proteostasis, intrabodies and small-molecule compounds. The tracker already covers proteasome-routing degraders (h022, PROTACs) and an engineered autophagy gene circuit (h093), but not the small-molecule autophagy-tethering class. ATTECs are bifunctional small molecules that bind LC3B on one end and the expanded polyQ conformation on the other, physically delivering mHTT to the autophagosome without needing an E3 ligase or a ubiquitin tag. Because binding depends on the expanded-polyQ conformation rather than on HTT mRNA, this class is a candidate route to lowering mutant HTT while sparing wild-type HTT, which is the main liability of non-selective HTT-lowering approaches (h002, h015). Hypothesis only: the degradation-strategy evidence here is preclinical, and only the review's title, keywords and abstract opening were available in this run.",
+      "scores": [
+        55
+      ],
+      "dates": [
+        "2026-11-11T00:23:47.743632"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42852943"
+      ],
+      "evidence_for": [
+        "PMID 42852943 (Oct 2026 review): directing mHTT toward degradation is an active strategy space spanning autophagy, proteasome and small-molecule routes",
+        "Mechanism is ubiquitin-independent, so it does not depend on the E3-ligase recruitment step that PROTAC approaches (h022) rely on",
+        "Conformation-dependent binding offers a path to lowering mutant HTT while sparing wild-type HTT, unlike mRNA-level lowering (h002, h015)",
+        "Complements h093 (engineered autophagy circuit) with a deliverable small-molecule modality"
+      ],
+      "evidence_against": [
+        "No ATTEC has reported human clinical data in HD; the class is preclinical",
+        "Tethering compounds need both target engagement and intact autophagic flux, which is itself impaired in HD neurons (h003, h053)",
+        "Selectivity for expanded over normal polyQ is hard to demonstrate and has to be measured directly, not assumed",
+        "Full text was not retrieved in this run (PubMed E-utilities blocked by the egress proxy); claims limited to title, keywords and abstract opening"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-11-11T00:23:47.743654",
+  "total_refinements": 52
 }

@@ -2955,3 +2955,26 @@ PMID 42856241 (bioRxiv preprint, Oct 2026): depleting border-associated macropha
 ### Honest limits
 - Single mouse-model preprint; loss-of-function only (depletion harms does not prove boosting helps).
 - PubMed E-utilities still refused by the egress proxy; only title, keywords and abstract opening from data.json (2026-11-08) were used.
+
+## 2026-11-11 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381) + claude/vibrant-rubin-r6swbe (this run's designated branch, branched from it)
+**Status:** New hypothesis h100 added (ATTECs — autophagosome-tethering compounds for mHTT clearance)
+
+### Source signal
+PMID 42852943 (Journal of Huntington's Disease, Oct 2026; Wavreil, Schipper-Krom, Reits): review of strategies that direct mutant huntingtin toward degradation. Keywords: autophagy, proteasome, proteostasis, intrabodies, small molecule compounds.
+
+### What was done
+- Added **h100** to data/hypotheses_tracker.json [score: 55, status: preclinical].
+- Regenerated index.html via `python3 src/build_site.py --no-deploy` (91 drug ideas); `scripts/check_site_links.py --local .` passed.
+- Refreshed data/data.json was discarded: PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the egress proxy (403 on the proxy tunnel), so the fetch would only have rewritten timestamps over the cached 2026-11-08 corpus.
+
+### Differentiation from existing entries
+- h022 = PROTACs: ubiquitin/E3-ligase-dependent routing to the proteasome.
+- h093 = engineered aggregate-responsive autophagy gene circuit (biologic/gene-circuit modality).
+- h100 = bifunctional small molecules that tether LC3B directly to expanded-polyQ HTT; ubiquitin-independent, small-molecule modality.
+
+### Honest limits
+- Preclinical class; no ATTEC has reported human HD clinical data.
+- Only the review's title, keywords and abstract opening were available (PubMed full text blocked by the proxy), so the entry is framed as a hypothesis, not a validated finding.
+- Allele selectivity is asserted as a mechanistic possibility to be measured, not an established property.
