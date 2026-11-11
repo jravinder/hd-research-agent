@@ -2955,3 +2955,22 @@ PMID 42856241 (bioRxiv preprint, Oct 2026): depleting border-associated macropha
 ### Honest limits
 - Single mouse-model preprint; loss-of-function only (depletion harms does not prove boosting helps).
 - PubMed E-utilities still refused by the egress proxy; only title, keywords and abstract opening from data.json (2026-11-08) were used.
+
+## 2026-11-11 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h100 added (isozyme-selective GSK-3α / GSK-3β inhibitors)
+
+### Source signal
+PMID 43001729 (J Neurochem, Nov 2026): isozyme-specific inhibition of GSK-3α vs GSK-3β gives distinct cellular responses in patient-derived HD fibroblasts (keywords: mTORC1, lysosome, mitochondria, cytoskeleton, proteomics). Found in the open 2026-11-10 data refresh (PR #391), which is not yet merged into main.
+
+### What was done
+- Added **h100** to data/hypotheses_tracker.json [score: 50, status: exploring].
+- Regenerated index.html via build_site.py --no-deploy (91 drug ideas); site link check passed.
+
+### Differentiation
+- h002 = lithium, a non-selective GSK-3 inhibitor framed around TDP-43. h100 = choosing one isozyme to keep benefit and avoid pan-GSK-3 liabilities (e.g. Wnt/beta-catenin activation).
+
+### Honest limits
+- Fibroblasts only; abstract truncated in our corpus, so the direction of effect for each isozyme is not confirmed here. BRD0705 / BRD3731 are named as example tool compounds, not as the compounds used in the paper.
+- PubMed and ClinicalTrials.gov still refused by the egress proxy (connect_rejected); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import.
