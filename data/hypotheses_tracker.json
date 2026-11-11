@@ -2439,8 +2439,37 @@
         "No isozyme-selective GSK-3 inhibitor has been tested in HD patients; available compounds are research tools",
         "Source paper came from the open 2026-11-10 data refresh (PR #391), not yet merged into main's data.json"
       ]
+    },
+    {
+      "id": "h101",
+      "drug": "miR-196a replacement therapy (AAV-delivered miR-196a or synthetic miR-196a mimic)",
+      "target": "miR-196a / RAD23B-mediated proteasomal clearance of mutant huntingtin aggregates",
+      "rationale": "PMID 42786474 (J Biomed Sci, Sep 2026) reports that the microRNA miR-196a lowers mutant huntingtin aggregates, and identifies Rad23b-mediated degradation as the mechanism, building on the same group's earlier work showing miR-196a improves pathological phenotypes in HD models. RAD23B is a ubiquitin-receptor shuttle that hands poly-ubiquitinated substrates to the proteasome, so this points at a clearance route that is distinct from the autophagy-centred ideas already tracked. The testable idea: restore or raise miR-196a in striatum (AAV-delivered miR-196a cassette, or a synthetic mimic) and ask whether RAD23B-dependent proteasomal clearance of aggregates follows. Distinct from h033 (AMT-130), which uses an artificial miRNA scaffold to silence HTT mRNA before it is translated; h101 acts downstream on the protein that is already made and aggregated, which would also matter for carriers who are already symptomatic. PMID 42716230 (Neurobiol Dis, Oct 2026) is a review framing miRNA dysregulation across polyglutamine diseases as both a biomarker and a therapeutic axis, which supports the general direction.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-11-11T12:24:56.608529"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42786474",
+        "42716230"
+      ],
+      "evidence_for": [
+        "PMID 42786474 (Sep 2026): miR-196a reduces mutant huntingtin aggregates via Rad23b-mediated degradation",
+        "Follows the same group's earlier reports that miR-196a improves pathological phenotypes in HD models",
+        "Targets protein already aggregated, so it is complementary to HTT-lowering approaches (ASOs, AMT-130) rather than competing with them",
+        "AAV delivery of a miRNA cassette to striatum is an established route in HD (AMT-130 uses the same delivery class)"
+      ],
+      "evidence_against": [
+        "Single group's line of work; independent replication of the Rad23b mechanism was not found in our corpus",
+        "A microRNA has many targets, so off-target transcript effects in neurons are a real risk and were not assessed here",
+        "Abstract in our corpus is truncated and full text was not retrieved (PubMed blocked by the egress proxy this run), so model system, dose and effect size are not confirmed",
+        "No human data; no miR-196a product exists for any indication"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
+  "last_run": "2026-11-11T12:24:56.609529",
   "total_refinements": 51
 }

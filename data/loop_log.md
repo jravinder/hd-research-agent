@@ -2974,3 +2974,25 @@ PMID 43001729 (J Neurochem, Nov 2026): isozyme-specific inhibition of GSK-3α vs
 ### Honest limits
 - Fibroblasts only; abstract truncated in our corpus, so the direction of effect for each isozyme is not confirmed here. BRD0705 / BRD3731 are named as example tool compounds, not as the compounds used in the paper.
 - PubMed and ClinicalTrials.gov still refused by the egress proxy (connect_rejected); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import.
+
+## 2026-11-11 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h101 added (miR-196a replacement / RAD23B-mediated aggregate clearance)
+
+### Source signal
+PMID 42786474 (J Biomed Sci, Sep 2026): miR-196a reduces mutant huntingtin aggregates through Rad23b-mediated degradation. Already sitting unanalyzed in data/corpus.json from the 2026-10-04 paper scout, never turned into a hypothesis. Supported by PMID 42716230 (Neurobiol Dis, Oct 2026), a review of miRNA dysregulation across polyglutamine diseases.
+
+### What was done
+- Added **h101** to data/hypotheses_tracker.json [score: 48, status: exploring].
+- Rewrote the tracker with ensure_ascii=False so Greek letters and en dashes stay readable instead of re-escaping the whole file on every run.
+- Regenerated index.html via build_site.py --no-deploy (92 drug ideas); site link check passed.
+
+### Differentiation
+- h033 (AMT-130) uses an artificial miRNA scaffold to silence HTT mRNA before translation. h101 acts downstream, on protein already made and aggregated, via a proteasome shuttle (RAD23B) rather than autophagy.
+- Distinct from the autophagy-centred clearance hypotheses already tracked (h006 and the TFEB/lysosome family).
+
+### Honest limits
+- Single group's line of work; no independent replication of the Rad23b mechanism in our corpus.
+- A microRNA has many targets; off-target transcript effects in neurons were not assessed.
+- Abstract truncated in our corpus and full text not retrieved: PubMed and ClinicalTrials.gov are still refused by the egress proxy (connect_rejected), `requests` is not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
