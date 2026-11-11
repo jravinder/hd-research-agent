@@ -2412,6 +2412,33 @@
         "No BAM-selective drug exists today; CSF1/IL-34 axis agonism would also act on microglia",
         "Full text was not retrieved in this run (PubMed API blocked by proxy); claims limited to title, keywords and abstract opening"
       ]
+    },
+    {
+      "id": "h100",
+      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3α-selective vs GSK-3β-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
+      "target": "GSK3A vs GSK3B isozymes; downstream mTORC1-lysosome, mitochondrial and cytoskeletal signaling",
+      "rationale": "PMID 43001729 (J Neurochem, Nov 2026) treated patient-derived HD fibroblasts with inhibitors selective for GSK-3α or for GSK-3β and reports that the two isozymes drive distinct cellular responses, with keywords pointing to mTORC1, lysosome, mitochondria and cytoskeleton readouts from proteomic analysis. The testable idea: picking the right isozyme could keep the HD-relevant benefit of GSK-3 inhibition while avoiding the on-target liabilities of blocking both (for example Wnt/beta-catenin activation, which pan-GSK-3 inhibition triggers and GSK-3α-selective inhibition was designed to avoid). Distinct from h002 (lithium), which inhibits both isozymes non-selectively and was framed around TDP-43. Hypothesis only: the abstract in our corpus is truncated, so which isozyme looked more favourable in HD cells, and which exact compounds were used, are not confirmed in this run; BRD0705 / BRD3731 are named as examples of published isozyme-selective tools, not as the compounds in this paper.",
+      "scores": [
+        50
+      ],
+      "dates": [
+        "2026-11-11T06:26:05.468442"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "43001729"
+      ],
+      "evidence_for": [
+        "PMID 43001729 (Nov 2026): GSK-3α- and GSK-3β-selective inhibition produce distinct cellular responses in patient-derived HD fibroblasts",
+        "Readouts span pathways already implicated in HD (mTORC1, lysosome, mitochondria, cytoskeleton), measured by proteomics in human patient cells",
+        "Lithium (h002), a non-selective GSK-3 inhibitor, is already tracked; isozyme selectivity is a concrete way to refine that idea"
+      ],
+      "evidence_against": [
+        "Fibroblasts are not neurons; striatal neuron and in vivo data are still needed",
+        "Abstract was truncated in our corpus and full text not retrieved (PubMed blocked by proxy); direction of effect per isozyme not confirmed here",
+        "No isozyme-selective GSK-3 inhibitor has been tested in HD patients; available compounds are research tools",
+        "Source paper came from the open 2026-11-10 data refresh (PR #391), not yet merged into main's data.json"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
