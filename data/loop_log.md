@@ -2996,3 +2996,24 @@ PMID 42786474 (J Biomed Sci, Sep 2026): miR-196a reduces mutant huntingtin aggre
 - Single group's line of work; no independent replication of the Rad23b mechanism in our corpus.
 - A microRNA has many targets; off-target transcript effects in neurons were not assessed.
 - Abstract truncated in our corpus and full text not retrieved: PubMed and ClinicalTrials.gov are still refused by the egress proxy (connect_rejected), `requests` is not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
+
+## 2026-11-11 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h102 added (Lycium barbarum glycopeptide, LbGP)
+
+### Source signal
+PMID 42821422 (Neural Regen Res, Sep 2026): Lycium barbarum glycopeptide alleviates neuropathology in HD mouse models. Sitting unanalyzed in data/corpus.json since the 2026-11-02 paper scout. No Lycium / goji / LbGP entry existed in the tracker.
+
+### What was done
+- Added **h102** to data/hypotheses_tracker.json [score: 44, status: exploring]. Framed as a cheap, fast independent-replication target with pre-registered endpoints.
+- Regenerated index.html via build_site.py --no-deploy (93 drug ideas); site link check passed.
+
+### Differentiation
+- h094 (Withaferin A) is a single steroidal lactone acting via Nrf2/ARE; LbGP is a glycopeptide fraction with separate chemistry and evidence.
+
+### Honest limits
+- Abstract truncated before the results; mechanism, models, dose and effect sizes are not confirmed here.
+- Natural-product fractions raise standardisation and brain-exposure questions; mouse data only.
+- PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. Newest refresh (PR #392, 2026-11-11) was scanned read-only; its 20 papers were already tracked or not drug signals.
+- Considered and deferred: PMID 42567782 (IL-6 trans-signalling review, sgp130Fc-style selective blockade). Overlaps h001 (tocilizumab) and is a non-HD-specific review; a candidate for a future run if HD data appears.

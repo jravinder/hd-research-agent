@@ -2468,8 +2468,36 @@
         "Abstract in our corpus is truncated and full text was not retrieved (PubMed blocked by the egress proxy this run), so model system, dose and effect size are not confirmed",
         "No human data; no miR-196a product exists for any indication"
       ]
+    },
+    {
+      "id": "h102",
+      "drug": "Lycium barbarum glycopeptide (LbGP; goji berry-derived glycoconjugate)",
+      "target": "Mutant huntingtin aggregation and downstream striatal neuropathology (precise molecular target not confirmed in our corpus)",
+      "rationale": "PMID 42821422 (Neural Regeneration Research, Sep 2026; 24 authors) reports that Lycium barbarum glycopeptide (LbGP), a purified glycoconjugate from goji berry, alleviates neuropathology in Huntington's disease mouse models. This paper sat in data/corpus.json since the 2026-11-02 paper scout without being turned into a hypothesis. LbGP is interesting for a data-driven reason: it is a defined, orally deliverable natural-product fraction with a prior research record in other neurodegeneration and retinal models, which makes it a candidate for a fast, low-cost confirmatory study rather than a long discovery programme. The testable idea: replicate the reported neuropathology rescue in an independent HD mouse model (for example zQ175) with pre-registered endpoints (mHTT aggregate load, striatal volume, motor tests) and identify which mechanism carries the effect. Distinct from h094 (Withaferin A), which is a single small-molecule steroidal lactone acting through Nrf2/ARE; LbGP is a glycopeptide fraction with a different chemistry and a separate evidence trail.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-11T18:22:42.046223"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42821422"
+      ],
+      "evidence_for": [
+        "PMID 42821422 (Sep 2026): LbGP alleviates neuropathology in HD mouse models (plural models per the title)",
+        "Large multi-author study (24 authors), suggesting a substantial body of work rather than a single pilot",
+        "Orally deliverable natural-product fraction, so a confirmatory animal study is cheap and fast",
+        "Complements HTT-lowering approaches: if it acts on downstream pathology it could be combined rather than compete"
+      ],
+      "evidence_against": [
+        "Abstract in our corpus is truncated before the results; mechanism, dose, models and effect sizes are not confirmed here",
+        "Natural-product fractions vary batch to batch; standardisation and pharmacokinetics (including brain exposure of a glycopeptide) are open questions",
+        "Mouse data only; no human HD data and no independent replication found in our corpus",
+        "Natural-product neuroprotection claims in HD have a mixed translation record, so the prior should stay modest (score 44)"
+      ]
     }
   ],
-  "last_run": "2026-11-11T12:24:56.609529",
-  "total_refinements": 51
+  "last_run": "2026-11-11T18:22:42.046223",
+  "total_refinements": 52
 }
