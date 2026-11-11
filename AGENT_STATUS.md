@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-11-11
+
+## AlphaGenome + HD page (draft, not merged)
+- Page `alphagenome.html` (linked from outlook.html): detective-style, source-linked plan for what AlphaGenome could test (noncoding modifier variants near FAN1/MSH3/PMS1/LIG1; HTT exon 1 / HTT1a splicing), honest limits, what the site has, open questions.
+- Branch `feat/alphagenome-hd-page`; worktree `.claude/worktrees/alphagenome-hd`; PR #393 (draft): https://github.com/jravinder/hd-research-agent/pull/393
+- Vercel preview (team login required): https://hd-research-agent-git-feat-alphage-fae947-red-personal-projects.vercel.app/alphagenome.html. Not attached to hdresearch.xyz or production.
+- Checks: link checker passes; 236 Python tests pass; desktop and phone screenshots in `docs/evidence/alphagenome-page/` (no overflow, no console errors).
+- Open: "about 50 noncoding variants" has no source (page uses no count); no AlphaGenome scores run yet; repo is private while about.html says open source (MIT).
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
