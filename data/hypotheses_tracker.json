@@ -2524,8 +2524,36 @@
         "Requires supervised administration with blood pressure and dissociation monitoring, which limits access",
         "Symptomatic only: no expectation of slowing HD progression. Not medical advice; any use is a clinician's decision"
       ]
+    },
+    {
+      "id": "h104",
+      "drug": "Class II HDAC modulation: HDAC6-selective inhibitors (tubastatin A, ricolinostat/ACY-1215) and HDAC4 reduction",
+      "target": "Class IIb HDAC6 (alpha-tubulin deacetylase; axonal transport) and class IIa HDAC4 (cytoplasmic mHTT aggregation / MEF2 signalling)",
+      "rationale": "PMID 42875680 (Molecular Neurobiology, Oct 2026; Gupta et al.) reviews class II histone deacetylases as neural-homeostasis targets: class IIa enzymes (HDAC4/5/7/9) act mainly as signal-responsive scaffolds that shuttle between nucleus and cytoplasm, while class IIb HDAC6 is a cytoplasmic deacetylase of alpha-tubulin. This paper sat unanalyzed in the paper-scout corpus since 2026-10-15 and was flagged in the 2026-11-11 and 2026-11-12 loop logs as uncovered: the tracker's only HDAC hypothesis (h064) targets class I HDAC1/2/3 for p21 induction. Two HD-specific lines of earlier work make class II worth a separate entry. (1) HDAC6: tubulin acetylation is reduced in HD brain, and HDAC6 inhibition restored microtubule-dependent BDNF vesicle transport in HD cell models (Dompierre et al., J Neurosci 2007). (2) HDAC4: genetic reduction of HDAC4 in R6/2 mice reduced cytoplasmic mHTT aggregates, restored synaptic and transcriptional readouts and extended survival, through a mechanism independent of histone deacetylase activity (Mielcarek et al., PLoS Biology 2013). The testable idea: compare a brain-penetrant HDAC6-selective inhibitor against HDAC4-lowering (antisense) in the same HD model, with axonal-transport, aggregate and motor endpoints, to learn which class II arm carries the benefit. Distinct from h064 (class I, nuclear chromatin, p21) and h070 (CBP acetyltransferase writer).",
+      "scores": [
+        46
+      ],
+      "dates": [
+        "2026-11-12T12:22:53.141180"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42875680"
+      ],
+      "evidence_for": [
+        "PMID 42875680 (Oct 2026): review positions class IIa and IIb HDACs as mechanistically distinct, neural-specific targets rather than generic chromatin regulators",
+        "HDAC6 inhibition increased tubulin acetylation and rescued BDNF vesicle transport deficits in HD cell models (Dompierre et al., J Neurosci 2007)",
+        "HDAC4 reduction delayed cytoplasmic mHTT aggregation and improved phenotype and survival in R6/2 mice (Mielcarek et al., PLoS Biol 2013)",
+        "Selective HDAC6 inhibitors (ricolinostat/ACY-1215) have human safety data from oncology trials and avoid much of the haematologic toxicity of pan-HDAC inhibitors"
+      ],
+      "evidence_against": [
+        "Source is a broad review, not new HD data; abstract truncated in our corpus and full text not retrieved this run",
+        "HDAC6 genetic knockout did not improve the R6/2 phenotype despite raised tubulin acetylation (Bobrowska et al., PLoS One 2011), so HDAC6 alone may not be sufficient",
+        "HDAC4 benefit appears scaffold-dependent rather than catalytic, so small-molecule catalytic inhibitors may not reproduce it; lowering approaches (antisense) would be needed",
+        "Brain penetration of current HDAC6-selective inhibitors is limited; chronic CNS exposure data are sparse. Not medical advice"
+      ]
     }
   ],
-  "last_run": "2026-11-12T06:23:54.687056",
+  "last_run": "2026-11-12T12:22:53.141180",
   "total_refinements": 53
 }

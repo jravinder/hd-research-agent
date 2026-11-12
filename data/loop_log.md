@@ -3037,3 +3037,25 @@ PMID 42752279 (Journal of Huntington's Disease, Sep 2026; Saft et al.): case rep
 - n=1 case report: no control, cannot estimate a response rate; HD-specific tolerability (cognition, movement, blood pressure) unknown. Symptomatic only. Not medical advice.
 - PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept; newest refresh corpus (PR #392) scanned read-only.
 - Considered for a future run: PMID 42875680 (class II HDAC modulation review; HDAC4/HDAC6 are not covered by h064, which is class I), and PMID 42567782 (IL-6 trans-signalling).
+
+## 2026-11-12 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h104 added (class II HDAC modulation: HDAC6-selective inhibitors and HDAC4 reduction)
+
+### Source signal
+PMID 42875680 (Molecular Neurobiology, Oct 2026; Gupta et al.): review of class IIa (HDAC4/5/7/9) and class IIb (HDAC6/10) histone deacetylases as neural-homeostasis targets. Unanalyzed in the paper-scout corpus since 2026-10-15 and flagged by the two previous runs as uncovered. The tracker's only HDAC hypothesis (h064) is class I (HDAC1/2/3).
+
+### What was done
+- Added **h104** to data/hypotheses_tracker.json [score: 46, status: exploring]. Testable idea: head-to-head of a brain-penetrant HDAC6-selective inhibitor vs HDAC4 lowering in one HD model, with axonal-transport, aggregate and motor endpoints.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- h064 acts on nuclear chromatin (class I, p21); h070 activates the CBP writer. h104 targets cytoplasmic deacetylases: tubulin acetylation / BDNF transport (HDAC6) and cytoplasmic mHTT aggregation (HDAC4, scaffold function).
+
+### Honest limits
+- Source is a review, not new HD data; abstract truncated and full text not retrieved.
+- Supporting HD work cited by author/year (Dompierre 2007, Mielcarek 2013, Bobrowska 2011) from prior knowledge; PMIDs not re-verified this run because PubMed is unreachable.
+- HDAC6 knockout did not rescue R6/2 mice; HDAC4 benefit is scaffold-dependent, so catalytic inhibitors may not reproduce it.
+- PubMed E-utilities still refused by the egress proxy; `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
+- Still deferred: PMID 42567782 (IL-6 trans-signalling review; overlaps h001).
