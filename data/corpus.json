@@ -3526,10 +3526,52 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42523174": {
+      "pmid": "42523174",
+      "title": "Psychosis in Huntington's disease: A case supporting multidisciplinary and early palliative care.",
+      "abstract": "Following an abrupt medication switch from olanzapine to aripiprazole, a 61-year-old female with Huntington's disease developed psychosis that persisted despite olanzapine reinstitution. Subsequent hospitalization led to significant complications, including medication adverse effects, infections (parotitis, endocarditis, cystitis), trauma in the setting of restraints, and malnutrition. This case illustrates the risk of medical and pharmacologic complications during prolonged hospitalization, dia",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Nov",
+      "authors": "Le V, Sigler E, Liu J, Abualama H, Surineni K",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-12T16:40:42.791432",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42446188": {
+      "pmid": "42446188",
+      "title": "Practical recommendations for the treatment of chorea associated with Huntington's disease: An expert consensus.",
+      "abstract": "Huntington's disease (HD) is a rare, autosomal dominant neurodegenerative disorder caused by a pathogenic CAG expansion in the huntingtin gene, classically characterized by a triad of cognitive, psychiatric, and motor symptoms. Involuntary movements known as chorea are the most notable feature of HD. Despite the negative impact chorea can have on many aspects of day-to-day life, pharmacologic treatment remains underutilized in clinical practice. Barriers include anosognosia, a complex treatment ",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Nov",
+      "authors": "Furr Stimming E, Bang J, Brown A, Bulica B, Frank S et al. (11 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-12T16:40:42.791474",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43004989": {
+      "pmid": "43004989",
+      "title": "Genome Editing of Mitochondrial Dysfunction in Neurological Disease: Progress and Translational Barriers.",
+      "abstract": "Mitochondrial dysfunction is increasingly recognized as a shared mechanism across neurological disease. Specifically, impaired oxidative phosphorylation, oxidative stress, and mitochondrial DNA damage are factors in primary mitochondrial disorders and major neurodegenerative diseases such as Parkinson, Alzheimer, and Huntington diseases, and amyotrophic lateral sclerosis. This review surveys the mechanisms driving mitochondrial dysfunction and evaluates the current landscape of gene-editing tech",
+      "journal": "The Yale journal of biology and medicine",
+      "date": "2026 Sep",
+      "authors": "Sharma R, Niranjan N, Long A, Sharma R, Safieh F et al. (8 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-11-12T16:40:48.295438",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-08T15:06:36.790090",
-  "total_runs": 21,
+  "last_run": "2026-11-12T16:40:52.872301",
+  "total_runs": 22,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
