@@ -3017,3 +3017,25 @@ PMID 42821422 (Neural Regen Res, Sep 2026): Lycium barbarum glycopeptide allevia
 - Natural-product fractions raise standardisation and brain-exposure questions; mouse data only.
 - PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. Newest refresh (PR #392, 2026-11-11) was scanned read-only; its 20 papers were already tracked or not drug signals.
 - Considered and deferred: PMID 42567782 (IL-6 trans-signalling review, sgp130Fc-style selective blockade). Overlaps h001 (tocilizumab) and is a non-HD-specific review; a candidate for a future run if HD data appears.
+
+## 2026-11-12 — scheduled improvement run
+
+**Branch:** claude/vibrant-rubin-uy7qvq (rolling PR #381's branch auto/improve-20261028 rebased onto origin/main, plus this run's commit; session is restricted to pushing this branch, so it was not pushed to auto/improve-20261028 directly)
+**Status:** New hypothesis h103 added (Class II HDAC modulation: HDAC4 scaffold lowering, HDAC6 arm)
+
+### Source signal
+PMID 42875680 (Mol Neurobiol, Oct 2026): review of class II HDACs. Class IIa enzymes (HDAC4/5/7/9) have weak deacetylase activity and work mainly as signal-responsive transcriptional scaffolds (nucleocytoplasmic shuttling, HDAC3-NCoR/SMRT recruitment). Unanalyzed in the paper scout corpus since 2026-10-15.
+
+### What was done
+- Added **h103** to data/hypotheses_tracker.json [score: 50, status: exploring].
+- Regenerated index.html via build_site.py --no-deploy (94 drug ideas); site link check passed.
+- Rebase of the rolling branch onto origin/main: index.html conflicts resolved by taking main's copy and regenerating; all hypotheses h084, h091-h103 kept.
+
+### Differentiation
+- h064 is class I pan-HDAC inhibition (vorinostat, panobinostat, entinostat). h103 targets class II, where the proposed HD benefit is scaffold-driven rather than catalytic, favouring HDAC4 protein lowering over active-site inhibitors.
+
+### Honest limits
+- Source is a broad review, not an HD primary study; abstract truncated in our corpus.
+- Prior HD mouse findings on HDAC4 reduction are cited from background knowledge and were not re-verified against PubMed this run.
+- PubMed and ClinicalTrials.gov still refused by the egress proxy (CONNECT 403); `requests` not installed, so data_fetcher.py was not run and build_site.py ran with a local stub. Newest refresh (PR #392, 2026-11-11) was scanned read-only.
+- Considered and deferred: psilocybin/5-HT2A review (PMID 42895147, not HD-specific), HD vasculopathy (PMID 42869902, mechanism not drug-specific).
