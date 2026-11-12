@@ -3059,3 +3059,22 @@ PMID 42875680 (Molecular Neurobiology, Oct 2026; Gupta et al.): review of class 
 - HDAC6 knockout did not rescue R6/2 mice; HDAC4 benefit is scaffold-dependent, so catalytic inhibitors may not reproduce it.
 - PubMed E-utilities still refused by the egress proxy; `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
 - Still deferred: PMID 42567782 (IL-6 trans-signalling review; overlaps h001).
+
+## 2026-11-12 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** Refined existing hypothesis h057 (genistein). No new drug added, to avoid a duplicate.
+
+### Source signal
+PMID 42500999 (Journal of Huntington's Disease, Nov 2026; Gaffke, Rintz, Podlacha et al.): early, pre-symptomatic administration of genistein (4',5,7-trihydroxyisoflavone) in R6/1 mice, testing prevention of severe HD symptoms. It is in the newest daily refresh (PR #394, 2026-11-12). Genistein is already tracked as h057, so this is new evidence for that entry, not a new candidate.
+
+### What was done
+- h057: appended the refinement to the rationale, added PMID 42500999 to source_pmids (a new field on this entry, which records both PMIDs), added one evidence_for item and one evidence_against item, and logged a re-review score (held at 74). total_refinements 53 to 54.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Honest limits
+- Score held, not raised: both in vivo genistein studies come from the same group and the same exon-1 R6/1 model. Independent replication in a full-length model (e.g. zQ175) is still missing.
+- Abstract truncated in our corpus; effect sizes were not verified.
+- PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept; PR #394 corpus scanned read-only.
+- The rest of the PR #394 refresh was checked: those papers were either tracked already (BAMs h099, Cas9 nickase h096, esketamine h103, somatic expansion h013/h083) or are not drug signals (NfL staging, myelin lipidomics, fetal progenitors, rhythm training, chorea guidelines).
+- Still deferred: PMID 42567782 (IL-6 trans-signalling; overlaps h001).

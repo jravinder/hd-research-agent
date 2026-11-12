@@ -1380,12 +1380,14 @@
       "id": "h057",
       "drug": "Genistein (soy isoflavone)",
       "target": "mTOR/autophagy / HSP70 chaperone / ERβ / NF-κB / HDAC",
-      "rationale": "PMID 42411471 (2026, Frontiers in Bioscience): genistein, a naturally occurring soy isoflavone, reduces HD symptoms in female R6/1 mice. Genistein activates autophagy via mTOR inhibition (parallel to rapamycin/metformin but safer), upregulates heat-shock protein chaperones (HSP70) that assist misfolded mHTT refolding/clearance, inhibits NF-κB-driven neuroinflammation, and acts as an ERβ agonist — providing estrogen receptor-mediated neuroprotection that may explain the observed sex-specific efficacy. Genistein also has mild HDAC inhibitory activity, converging with the epigenetic angle (h017 TET1). Human safety is well-established: studied in Phase 2/3 trials for lysosomal storage diseases (MPS I, MPS III) and has blood-brain barrier penetrance. Repurposing path is clear: dietary supplement grade, low cost, and multiple HD-relevant mechanisms.",
+      "rationale": "PMID 42411471 (2026, Frontiers in Bioscience): genistein, a naturally occurring soy isoflavone, reduces HD symptoms in female R6/1 mice. Genistein activates autophagy via mTOR inhibition (parallel to rapamycin/metformin but safer), upregulates heat-shock protein chaperones (HSP70) that assist misfolded mHTT refolding/clearance, inhibits NF-κB-driven neuroinflammation, and acts as an ERβ agonist — providing estrogen receptor-mediated neuroprotection that may explain the observed sex-specific efficacy. Genistein also has mild HDAC inhibitory activity, converging with the epigenetic angle (h017 TET1). Human safety is well-established: studied in Phase 2/3 trials for lysosomal storage diseases (MPS I, MPS III) and has blood-brain barrier penetrance. Repurposing path is clear: dietary supplement grade, low cost, and multiple HD-relevant mechanisms. Refinement 2026-11-12: PMID 42500999 (Journal of Huntington's Disease, Nov 2026; Gaffke, Rintz, Podlacha et al.) tested genistein given early, before symptom onset, in R6/1 mice, asking whether it can prevent the appearance of severe HD symptoms rather than only correct them after onset. This changes the testable question from treatment to timing: a premanifest-start design with behavioural, biochemical and haematological endpoints. Score held at 74 because the new study comes from the same group and the same exon-1 model, so it is not an independent replication.",
       "scores": [
+        74,
         74
       ],
       "dates": [
-        "2026-07-09T00:04:17.000000"
+        "2026-07-09T00:04:17.000000",
+        "2026-11-12T18:22:49.908618"
       ],
       "status": "exploring",
       "evidence_for": [
@@ -1393,16 +1395,22 @@
         "Multi-mechanism: autophagy (mTOR inhibition), chaperone induction (HSP70), anti-inflammatory (NF-κB), epigenetic (HDAC mild), ERβ neuroprotection",
         "Human safety established: Phase 2/3 trials in lysosomal storage diseases; FDA GRAS status",
         "BBB penetrance confirmed in CNS pharmacology studies",
-        "Converges with h017 (epigenetic TET1), h003 (autophagy), h001 (neuroinflammation) — mechanistic overlap validates shared pathway"
+        "Converges with h017 (epigenetic TET1), h003 (autophagy), h001 (neuroinflammation) — mechanistic overlap validates shared pathway",
+        "PMID 42500999 (Nov 2026): early (pre-symptomatic) genistein administration in R6/1 mice assessed for prevention of severe HD symptoms, with behavioural, biochemical and haematological markers; extends the earlier post-onset studies"
       ],
       "evidence_against": [
         "Efficacy observed in female R6/1 mice only — sex-specific effect raises questions about male HD patients",
         "R6/1 model expresses truncated HTT (exon 1 only) — may not fully replicate full-length mHTT pathology",
         "Genistein bioavailability is variable — gut microbiome converts genistein glucoside to aglycone (active form) with high inter-individual variation",
         "Phytoestrogen effects may be contraindicated in hormone-sensitive contexts",
-        "Effect sizes in mice not yet reported in full — abstract truncated in corpus"
+        "Effect sizes in mice not yet reported in full — abstract truncated in corpus",
+        "Both in vivo HD studies (PMID 42411471, 42500999) come from the same research group in the same R6/1 model; independent replication in a full-length HTT model (e.g. zQ175) is still missing. Abstract of 42500999 truncated in our corpus, so effect sizes were not verified this run"
       ],
-      "source": "PMID-42411471-2026"
+      "source": "PMID-42411471-2026",
+      "source_pmids": [
+        "42411471",
+        "42500999"
+      ]
     },
     {
       "id": "h058",
@@ -2555,5 +2563,5 @@
     }
   ],
   "last_run": "2026-11-12T12:22:53.141180",
-  "total_refinements": 53
+  "total_refinements": 54
 }
