@@ -2496,8 +2496,37 @@
         "Mouse data only; no human HD data and no independent replication found in our corpus",
         "Natural-product neuroprotection claims in HD have a mixed translation record, so the prior should stay modest (score 44)"
       ]
+    },
+    {
+      "id": "h103",
+      "drug": "Class II HDAC modulators (HDAC4 scaffold-function reducers such as HDAC4-targeted ASO/siRNA; class IIa inhibitor tool compounds; selective HDAC6 inhibitors as a separate arm)",
+      "target": "Class IIa HDAC4 (signal-responsive transcriptional scaffold, nucleocytoplasmic shuttling, HDAC3-NCoR/SMRT recruitment) and class IIb HDAC6 (cytoplasmic tubulin deacetylase, axonal transport)",
+      "rationale": "PMID 42875680 (Molecular Neurobiology, Oct 2026) reviews class II HDACs and makes a point that matters for HD: class IIa enzymes (HDAC4, 5, 7, 9) have weak intrinsic deacetylase activity and act mainly as signal-responsive scaffolds that couple calcium and kinase signalling to transcription by shuttling between nucleus and cytoplasm and recruiting HDAC3-containing NCoR/SMRT complexes. That reframes the drug question. Our tracker already covers class I pan-HDAC inhibitors (h064: vorinostat, panobinostat, entinostat), but nothing on class II, where the HD-specific biology is different. Earlier HD literature (recalled from background knowledge, not re-verified this run) reported that genetic HDAC4 reduction delayed cytoplasmic mHTT aggregation and improved phenotypes in HD mice, apparently independent of HDAC4 catalytic activity, which would favour lowering or displacing HDAC4 protein (ASO/siRNA, scaffold disruptors) over classic active-site inhibitors. HDAC6 is a separate arm: its inhibition increases tubulin acetylation, a proposed route to restoring BDNF vesicle transport. The testable idea: compare HDAC4 protein lowering against a class IIa catalytic inhibitor in the same HD model, reading out cytoplasmic aggregate load, striatal transcription and synaptic markers, to test whether the scaffold-not-enzyme model holds in HD.",
+      "scores": [
+        50
+      ],
+      "dates": [
+        "2026-11-12T00:23:47.887763"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42875680"
+      ],
+      "evidence_for": [
+        "PMID 42875680 (Oct 2026): class IIa HDACs act mainly as signal-responsive scaffolds rather than strong enzymes, giving a mechanistic reason why HD effects could come from scaffold function",
+        "Fills a gap: h064 covers class I HDAC inhibition only; no class II hypothesis was tracked",
+        "Prior HD mouse work (background, not re-verified this run) linked HDAC4 reduction to delayed cytoplasmic aggregation and phenotypic benefit",
+        "Two distinct, testable arms (HDAC4 lowering vs HDAC6 inhibition) with existing tool compounds and oligonucleotide modalities"
+      ],
+      "evidence_against": [
+        "Source is a broad review, not an HD primary study; abstract in our corpus is truncated, so HD-specific statements in it are not confirmed here",
+        "If benefit is catalytic-independent, small-molecule class IIa inhibitors may not work, and HDAC4 lowering needs CNS oligonucleotide delivery",
+        "HDAC4 has important roles in muscle, bone and memory; chronic reduction may carry on-target safety risks",
+        "HDAC6 genetic loss has, to our knowledge, shown limited benefit in HD mice, so the HDAC6 arm should be scored cautiously",
+        "Prior HD findings cited here come from background knowledge and were not re-checked against PubMed this run (PubMed blocked by the egress proxy)"
+      ]
     }
   ],
-  "last_run": "2026-11-11T18:22:42.046223",
+  "last_run": "2026-11-12T00:23:47.887763",
   "total_refinements": 52
 }
