@@ -3017,3 +3017,23 @@ PMID 42821422 (Neural Regen Res, Sep 2026): Lycium barbarum glycopeptide allevia
 - Natural-product fractions raise standardisation and brain-exposure questions; mouse data only.
 - PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. Newest refresh (PR #392, 2026-11-11) was scanned read-only; its 20 papers were already tracked or not drug signals.
 - Considered and deferred: PMID 42567782 (IL-6 trans-signalling review, sgp130Fc-style selective blockade). Overlaps h001 (tocilizumab) and is a non-HD-specific review; a candidate for a future run if HD data appears.
+
+## 2026-11-12 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h103 added (intranasal esketamine for treatment-resistant depression in HD)
+
+### Source signal
+PMID 42752279 (Journal of Huntington's Disease, Sep 2026; Saft et al.): case report of a person with HD and long-standing treatment-resistant depression who improved within three days of intranasal esketamine (BDI 29 to 5), sustained at three-month follow-up. Unanalyzed in the paper-scout corpus since 2026-11-01. No ketamine / esketamine entry existed in the tracker.
+
+### What was done
+- Added **h103** to data/hypotheses_tracker.json [score: 38, status: exploring]. Framed as a quality-of-life / symptomatic hypothesis, testable through observational records (for example Enroll-HD) or a small monitored case series at HD specialist centres.
+- Regenerated index.html via build_site.py --no-deploy (94 drug ideas); site link check passed.
+
+### Differentiation
+- h090 (SOM3355) targets chorea; the glutamate hypotheses already tracked aim at neuroprotection. h103 is the first tracked hypothesis aimed at HD mood symptoms.
+
+### Honest limits
+- n=1 case report: no control, cannot estimate a response rate; HD-specific tolerability (cognition, movement, blood pressure) unknown. Symptomatic only. Not medical advice.
+- PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept; newest refresh corpus (PR #392) scanned read-only.
+- Considered for a future run: PMID 42875680 (class II HDAC modulation review; HDAC4/HDAC6 are not covered by h064, which is class I), and PMID 42567782 (IL-6 trans-signalling).

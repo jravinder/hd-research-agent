@@ -2496,8 +2496,36 @@
         "Mouse data only; no human HD data and no independent replication found in our corpus",
         "Natural-product neuroprotection claims in HD have a mixed translation record, so the prior should stay modest (score 44)"
       ]
+    },
+    {
+      "id": "h103",
+      "drug": "Esketamine (intranasal; NMDA receptor modulator) for treatment-resistant depression in HD",
+      "target": "NMDA receptor / glutamatergic signalling; symptomatic target: depression and mood symptoms in HD (not disease modification)",
+      "rationale": "PMID 42752279 (Journal of Huntington's Disease, Sep 2026; Saft, Jessen, Kiefner, Juckel) reports a person with HD and long-standing treatment-resistant depression whose mood improved markedly within three days of intranasal esketamine (Beck Depression Inventory 29 to 5), with benefit described at three-month follow-up. This paper sat in the paper-scout corpus since 2026-11-01 without becoming a hypothesis, and no ketamine or esketamine entry existed in the tracker. Mood symptoms are among the most impactful parts of HD for families, and esketamine is already an approved medicine for treatment-resistant depression in several regions, so the open question is not 'does the drug exist' but 'does it behave the same way in the HD brain'. The testable idea: use existing observational infrastructure (for example Enroll-HD clinical records) or a small, carefully monitored open-label case series run by HD specialist centres to measure response rate, durability and tolerability, with particular attention to chorea, cognition and blood pressure. Distinct from h090 (SOM3355, chorea) and from the glutamate-excitotoxicity hypotheses already tracked, which aim at neuroprotection; h103 is explicitly a quality-of-life / symptomatic hypothesis.",
+      "scores": [
+        38
+      ],
+      "dates": [
+        "2026-11-12T06:23:54.687056"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42752279"
+      ],
+      "evidence_for": [
+        "PMID 42752279 (Sep 2026): single HD case with large, fast improvement in a validated depression scale (BDI 29 to 5) after intranasal esketamine, sustained at three-month follow-up",
+        "Reported by an established HD specialist clinic in a peer-reviewed HD-focused journal",
+        "Esketamine is an already-approved therapy for treatment-resistant depression, so safety monitoring frameworks and dosing protocols exist",
+        "Rapid-onset mechanism differs from monoaminergic antidepressants, which is relevant when several standard antidepressants have not helped"
+      ],
+      "evidence_against": [
+        "n=1 case report: no control group, possible regression to the mean and expectancy effects; cannot estimate a response rate",
+        "NMDA modulation in a disease with altered glutamatergic signalling could interact with cognition, psychiatric symptoms or movement; HD-specific tolerability is unknown",
+        "Requires supervised administration with blood pressure and dissociation monitoring, which limits access",
+        "Symptomatic only: no expectation of slowing HD progression. Not medical advice; any use is a clinician's decision"
+      ]
     }
   ],
-  "last_run": "2026-11-11T18:22:42.046223",
-  "total_refinements": 52
+  "last_run": "2026-11-12T06:23:54.687056",
+  "total_refinements": 53
 }
