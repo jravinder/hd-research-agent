@@ -3100,3 +3100,18 @@ PMID 41770933 (PNAS, Mar 2026; Lee, Kim, Beier, Kovalenko et al.): an HD onset-m
 - Abstract truncated in our corpus and full text not retrieved: PubMed E-utilities are still refused by the egress proxy (CONNECT 403) and `requests` is not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
 - Expansion suppression would be expected to slow progression at best, and its clinical benefit in people has not been shown.
 - Considered and deferred: PMID 41672134 (P2X7 receptor blockers, non-HD-specific review; overlaps the neuroinflammation entries) and PMID 41841355 (thienopyrazine RNA-splicing modulators, which overlap h023/h024/h072). PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-13 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added this run. Tracker unchanged at 96 entries (h001-h105).
+
+### What was done
+- PR hygiene: reused rolling PR #381; no new branch or PR opened. Branch was 0 commits behind origin/main.
+- Scanned data/corpus.json (214 papers) for PMIDs not yet referenced in the tracker or this log: 191 remain unreferenced, most of them reviews or non-HD papers.
+- A tracker edit for one candidate was started but did not complete, so nothing was written. index.html was not regenerated because no input changed.
+
+### Notes for the next run
+- `requests` now installs with `python3 -m pip install requests`, so build_site.py no longer needs the local import stub.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets are still refused by the egress proxy (CONNECT 403, policy denial), so data_fetcher.py was not run. data.json (2026-11-08) kept.
+- Unreferenced HD-specific corpus papers with original data that a future run could assess: PMID 42037491 (iloperidone, juvenile HD neurons), PMID 42474536 (alogliptin), PMID 41591821 (pazopanib, 3-NP model). None was evaluated in depth this run.
