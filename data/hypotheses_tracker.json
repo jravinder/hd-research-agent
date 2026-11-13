@@ -2588,8 +2588,37 @@
         "Abstract truncated in our corpus and full text not retrieved this run (PubMed unreachable from this environment), so effect sizes and the model background were not verified here",
         "Suppressing somatic expansion is expected to slow progression at best, not reverse existing neuronal loss, and the clinical benefit of expansion suppression has not been demonstrated in people. Not medical advice"
       ]
+    },
+    {
+      "id": "h106",
+      "drug": "Iloperidone (FDA-approved atypical antipsychotic, proposed sigma-1 receptor modulation) for juvenile-onset HD",
+      "target": "Sigma-1 receptor (S1R), proposed; established pharmacology is dopamine D2 / serotonin 5-HT2A antagonism",
+      "rationale": "PMID 42037491 (The FEBS Journal, Apr 2026; Fornetti, Galluzzi, Frezzini, Exertier, Brufani et al.) tested the FDA-approved drug iloperidone on disease-related phenotypes in juvenile HD (jHD) cortical neurons and reports that treatment mitigates the jHD phenotype, possibly via sigma-1 receptor modulation. The paper has been in the paper-scout corpus since 2026-04-30 and was never assessed for the tracker. Why it is a distinct entry: (1) it is the first tracker entry aimed specifically at juvenile-onset HD, which has neurodevelopmental as well as neurodegenerative features and is poorly served by adult-onset models; (2) the only other sigma-1 entry is pridopidine (h035), a selective S1R agonist with no approved indication, whereas iloperidone is an already-marketed drug with a known human safety profile, so a repurposing path would be shorter if the signal holds; (3) antipsychotics are already used for symptoms in HD, so a member of that class with an added S1R-linked cellular benefit would be a useful thing to know about. Testable next steps that need no new chemistry: repeat the neuronal phenotype rescue with an S1R antagonist (e.g. NE-100) or S1R knockdown to check whether the effect really depends on S1R and not on D2/5-HT2A blockade; compare head-to-head with pridopidine in the same jHD lines; and check whether the effect appears at concentrations reachable in brain at approved doses.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-13T12:22:44.793551"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42037491"
+      ],
+      "evidence_for": [
+        "PMID 42037491 (The FEBS Journal, Apr 2026): iloperidone mitigated disease-related phenotypes in juvenile HD cortical neurons",
+        "Iloperidone is FDA-approved (schizophrenia), so human pharmacokinetics and safety are already characterized",
+        "Sigma-1 receptor biology is independently supported in HD through the pridopidine program (h035)",
+        "Juvenile-onset HD was not covered by any existing tracker entry"
+      ],
+      "evidence_against": [
+        "Single in vitro study in cultured neurons; no animal or human efficacy data for iloperidone in HD",
+        "The sigma-1 mechanism is described by the authors as possible, not established; D2/5-HT2A effects could explain part of the result",
+        "Abstract truncated in our corpus and full text not retrieved (PubMed unreachable from this environment), so effect sizes, cell model details and concentrations were not verified. The mechanism note in our corpus came from an automated LLM summary of that truncated abstract",
+        "Iloperidone carries known class risks (QT prolongation, orthostatic hypotension, sedation) and antipsychotic use in children needs specialist care. Pridopidine, the selective S1R agonist, did not meet its primary endpoint in the PROOF-HD phase 3 trial",
+        "Educational hypothesis only, not medical advice"
+      ]
     }
   ],
-  "last_run": "2026-11-13T00:22:53.336996",
+  "last_run": "2026-11-13T12:22:44.793551",
   "total_refinements": 55
 }

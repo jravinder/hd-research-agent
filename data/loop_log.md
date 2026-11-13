@@ -3115,3 +3115,27 @@ PMID 41770933 (PNAS, Mar 2026; Lee, Kim, Beier, Kovalenko et al.): an HD onset-m
 - `requests` now installs with `python3 -m pip install requests`, so build_site.py no longer needs the local import stub.
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets are still refused by the egress proxy (CONNECT 403, policy denial), so data_fetcher.py was not run. data.json (2026-11-08) kept.
 - Unreferenced HD-specific corpus papers with original data that a future run could assess: PMID 42037491 (iloperidone, juvenile HD neurons), PMID 42474536 (alogliptin), PMID 41591821 (pazopanib, 3-NP model). None was evaluated in depth this run.
+
+## 2026-11-13 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h106 added (iloperidone, juvenile-onset HD)
+
+### Source signal
+PMID 42037491 (The FEBS Journal, Apr 2026; Fornetti, Galluzzi, Frezzini, Exertier, Brufani et al.): the FDA-approved antipsychotic iloperidone mitigated disease-related phenotypes in juvenile HD cortical neurons, possibly via sigma-1 receptor modulation. In data/corpus.json since 2026-04-30 and listed by the previous run as worth assessing. Iloperidone did not appear anywhere in the tracker.
+
+### What was done
+- Added **h106** to data/hypotheses_tracker.json [score: 44, status: exploring]. Tracker now holds 97 entries.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- h035 (pridopidine) is the only other sigma-1 entry: a selective S1R agonist with no approved indication. Iloperidone is a marketed drug whose main pharmacology is D2/5-HT2A antagonism, with S1R as a proposed extra mechanism.
+- First tracker entry aimed specifically at juvenile-onset HD.
+
+### Honest limits
+- One in vitro study in cultured neurons. No animal or human efficacy data for iloperidone in HD, hence the low score.
+- The authors call the sigma-1 mechanism possible, not shown. The suggested first experiment is an S1R antagonist or knockdown control.
+- Abstract truncated in our corpus and full text not retrieved, so effect sizes, cell model details and concentrations were not verified. The mechanism note in the corpus came from an automated summary of the truncated abstract.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets are still unreachable from this environment (egress policy), so data_fetcher.py was not run. data.json (2026-11-08) kept; the 2026-11-12 refresh (PR #394) was scanned read-only and held no untracked drug signal.
+- Note for future runs: this branch contains merge commits, so `git rebase origin/main` rewrites it even when it is already up to date. Check `git merge-base --is-ancestor origin/main HEAD` first and skip the rebase when it passes.
+- Still unassessed: PMID 42474536 (alogliptin, review) and PMID 41591821 (pazopanib, 3-NP toxin model). PMID 42567782 (IL-6 trans-signalling) still deferred.
