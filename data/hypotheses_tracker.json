@@ -2560,8 +2560,36 @@
         "HDAC4 benefit appears scaffold-dependent rather than catalytic, so small-molecule catalytic inhibitors may not reproduce it; lowering approaches (antisense) would be needed",
         "Brain penetration of current HDAC6-selective inhibitors is limited; chronic CNS exposure data are sparse. Not medical advice"
       ]
+    },
+    {
+      "id": "h105",
+      "drug": "LIG1 fidelity modulation (DNA ligase 1 high-fidelity mimetics, K845N-like substrate discrimination)",
+      "target": "DNA ligase 1 (LIG1), the nick-sealing step of the somatic CAG expansion pathway (MutSbeta -> MutLgamma -> Pol-delta -> LIG1, opposed by FAN1)",
+      "rationale": "PMID 41770933 (PNAS, Mar 2026; Lee, Kim, Beier, Kovalenko et al.) reports that an HD modifier variant in LIG1 increases ligase fidelity and suppresses somatic CAG repeat expansion. The paper has been sitting unanalyzed in the paper-scout corpus since 2026-03-28, and LIG1 appears only as a pathway label in the EXP-004 somatic-CAG experiment; no tracker entry covered it. The tracker already holds every other node of that pathway: MSH3 (h013 genetic KO, h083 ATPase inhibitors), PMS1 (h067, h072), MLH3 (h073), Pol-beta/BER gap-fill (h063) and FAN1 (h062). LIG1 was the missing final step. What makes it a distinct hypothesis rather than another inhibitor idea: the human-genetics signal points to a ligase that discriminates substrates better, i.e. a gain of selectivity, so the therapeutic goal is to bias LIG1 toward high-fidelity ligation (or to mimic the variant's altered active-site behaviour) rather than to block the enzyme, which is essential for replication. Testable first step with no new chemistry: use the published K845N knock-in mice and LIG1-variant iPSC lines to ask whether the expansion-suppressing effect holds in a full-length HD model (e.g. zQ175 or BAC-CAG, PMID 42182232 in our corpus) and whether it is additive with Msh3 lowering. In parallel, a structure-guided screen for small molecules that shift LIG1 fidelity is a cheap computational starting point, since the variant gives a concrete structural hypothesis for what such a molecule should do.",
+      "scores": [
+        52
+      ],
+      "dates": [
+        "2026-11-13T00:22:53.336237"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "41770933"
+      ],
+      "evidence_for": [
+        "PMID 41770933 (PNAS, Mar 2026): HD modifier variant in LIG1 raises ligase fidelity and suppresses somatic CAG repeat expansion in mice",
+        "LIG1 sits in the same DNA-repair modifier pathway that GWAS identified as the strongest genetic modifier of HD onset, alongside MSH3, FAN1, PMS1 and MLH1",
+        "Somatic expansion in medium spiny neurons is independently supported in our corpus as a driver of selective vulnerability (PMID 42906305, 42950817, 42735686)",
+        "The variant is a human genetic experiment already run: it shows the direction of effect is achievable without abolishing an essential enzyme"
+      ],
+      "evidence_against": [
+        "LIG1 is essential for DNA replication, so any approach must change fidelity without reducing overall ligase activity. A plain inhibitor would likely be unsafe",
+        "No small molecule is known to modulate LIG1 fidelity. This is a target hypothesis, not a drug candidate",
+        "Abstract truncated in our corpus and full text not retrieved this run (PubMed unreachable from this environment), so effect sizes and the model background were not verified here",
+        "Suppressing somatic expansion is expected to slow progression at best, not reverse existing neuronal loss, and the clinical benefit of expansion suppression has not been demonstrated in people. Not medical advice"
+      ]
     }
   ],
-  "last_run": "2026-11-12T12:22:53.141180",
-  "total_refinements": 54
+  "last_run": "2026-11-13T00:22:53.336996",
+  "total_refinements": 55
 }

@@ -3078,3 +3078,25 @@ PMID 42500999 (Journal of Huntington's Disease, Nov 2026; Gaffke, Rintz, Podlach
 - PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept; PR #394 corpus scanned read-only.
 - The rest of the PR #394 refresh was checked: those papers were either tracked already (BAMs h099, Cas9 nickase h096, esketamine h103, somatic expansion h013/h083) or are not drug signals (NfL staging, myelin lipidomics, fetal progenitors, rhythm training, chorea guidelines).
 - Still deferred: PMID 42567782 (IL-6 trans-signalling; overlaps h001).
+
+## 2026-11-13 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h105 added (LIG1 fidelity modulation)
+
+### Source signal
+PMID 41770933 (PNAS, Mar 2026; Lee, Kim, Beier, Kovalenko et al.): an HD onset-modifier variant in LIG1 increases ligase fidelity and suppresses somatic CAG repeat expansion. It has been sitting unanalyzed in data/corpus.json since the 2026-03-28 paper scout. LIG1 appears in the EXP-004 somatic-CAG report only as a pathway label; no tracker entry covered it.
+
+### What was done
+- Added **h105** to data/hypotheses_tracker.json [score: 52, status: exploring].
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- The tracker already held every other node of the somatic expansion pathway: MSH3 (h013 genetic KO, h083 ATPase inhibitors), PMS1 (h067, h072), MLH3 (h073), Pol-beta/BER gap-fill (h063), FAN1 (h062). LIG1, the final nick-sealing step, was the missing one.
+- Direction of effect is the opposite of the other entries: the human genetics point to a ligase that discriminates substrates better, so the goal is to bias LIG1 toward high-fidelity ligation, not to block an enzyme that is essential for replication.
+
+### Honest limits
+- No small molecule is known to modulate LIG1 fidelity. This is a target hypothesis, not a drug candidate.
+- Abstract truncated in our corpus and full text not retrieved: PubMed E-utilities are still refused by the egress proxy (CONNECT 403) and `requests` is not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
+- Expansion suppression would be expected to slow progression at best, and its clinical benefit in people has not been shown.
+- Considered and deferred: PMID 41672134 (P2X7 receptor blockers, non-HD-specific review; overlaps the neuroinflammation entries) and PMID 41841355 (thienopyrazine RNA-splicing modulators, which overlap h023/h024/h072). PMID 42567782 (IL-6 trans-signalling) still deferred.
