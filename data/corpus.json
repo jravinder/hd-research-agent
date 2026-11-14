@@ -3526,10 +3526,66 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42599294": {
+      "pmid": "42599294",
+      "title": "Real-world treatment patterns and outcomes of deutetrabenazine in patients with chorea associated with Huntington disease: A retrospective chart review study.",
+      "abstract": "IntroductionReal-world evidence of deutetrabenazine (DTBZ) treatment for Huntington disease (HD)-associated chorea is limited.MethodsThis is a non-interventional, retrospective chart review study from a Huntington's Disease Society of America clinical practice at the University of Alabama at Birmingham (UAB). Patients had a diagnosis of HD-associated chorea, DTBZ initiation (4/2017-12/2021), \u22652 visits at UAB, and \u22653 months of chorea-related care records post DTBZ initiation. The last Unified HD ",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Nov",
+      "authors": "Sung V, White A, Romdhani H, Sethi S, Goldschmidt D et al. (11 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-14T14:48:17.662304",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42446188": {
+      "pmid": "42446188",
+      "title": "Practical recommendations for the treatment of chorea associated with Huntington's disease: An expert consensus.",
+      "abstract": "Huntington's disease (HD) is a rare, autosomal dominant neurodegenerative disorder caused by a pathogenic CAG expansion in the huntingtin gene, classically characterized by a triad of cognitive, psychiatric, and motor symptoms. Involuntary movements known as chorea are the most notable feature of HD. Despite the negative impact chorea can have on many aspects of day-to-day life, pharmacologic treatment remains underutilized in clinical practice. Barriers include anosognosia, a complex treatment ",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Nov",
+      "authors": "Furr Stimming E, Bang J, Brown A, Bulica B, Frank S et al. (11 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-14T14:48:17.662335",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42873357": {
+      "pmid": "42873357",
+      "title": "The small giant actor in the pathogenesis of neurodegenerative diseases: Microtubules.",
+      "abstract": "Neurodegenerative diseases are a clinically and pathologically diverse group of disorders characterized by progressive neuronal dysfunction, synaptic impairment, and neuronal loss. Although research has traditionally focused on disease-associated protein misfolding and aggregation, increasing evidence implicates abnormalities of cytoskeletal organization and intracellular transport in several neurodegenerative conditions. Microtubules contribute to neuronal polarity, axonal and dendritic transpo",
+      "journal": "Metabolic brain disease",
+      "date": "2026 Oct",
+      "authors": "G\u00fcndo\u011fdu AA, \u00d6zkan NG, Adap\u0131nar D\u00d6",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-14T14:48:17.662342",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43004989": {
+      "pmid": "43004989",
+      "title": "Genome Editing of Mitochondrial Dysfunction in Neurological Disease: Progress and Translational Barriers.",
+      "abstract": "Mitochondrial dysfunction is increasingly recognized as a shared mechanism across neurological disease. Specifically, impaired oxidative phosphorylation, oxidative stress, and mitochondrial DNA damage are factors in primary mitochondrial disorders and major neurodegenerative diseases such as Parkinson, Alzheimer, and Huntington diseases, and amyotrophic lateral sclerosis. This review surveys the mechanisms driving mitochondrial dysfunction and evaluates the current landscape of gene-editing tech",
+      "journal": "The Yale journal of biology and medicine",
+      "date": "2026 Sep",
+      "authors": "Sharma R, Niranjan N, Long A, Sharma R, Safieh F et al. (8 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-11-14T14:48:22.841073",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-08T15:06:36.790090",
-  "total_runs": 21,
+  "last_run": "2026-11-14T14:48:27.073009",
+  "total_runs": 22,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
