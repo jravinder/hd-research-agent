@@ -2617,8 +2617,37 @@
         "Iloperidone carries known class risks (QT prolongation, orthostatic hypotension, sedation) and antipsychotic use in children needs specialist care. Pridopidine, the selective S1R agonist, did not meet its primary endpoint in the PROOF-HD phase 3 trial",
         "Educational hypothesis only, not medical advice"
       ]
+    },
+    {
+      "id": "h107",
+      "drug": "Pazopanib (FDA-approved VEGFR/PDGFR kinase inhibitor) as a necroptosis (RIPK1/RIPK3/MLKL) modulator",
+      "target": "Necroptosis axis RIPK1/RIPK3/MLKL and the PGAM5/DRP1 mitochondrial fission branch; established pharmacology is VEGFR1-3 / PDGFR / c-Kit inhibition",
+      "rationale": "PMID 41591821 (Drug Development Research, Apr 2026; Eltarzy, Rabie, Sayed, Ahmed, Ahmedy) tested the anti-cancer drug pazopanib in the 3-nitropropionic acid (3-NP) rat model of HD and reports modulation of the RIPK1/RIPK3/MLKL necroptosis pathway and the downstream PGAM5/DRP1 mitochondrial fission branch. The paper has been in the paper-scout corpus since 2026-04-09 and was never assessed for the tracker. Why it is a distinct entry: (1) no tracker entry covers necroptosis, a programmed cell-death route that also feeds neuroinflammation through TNF-alpha/RIPK1 signalling; (2) existing mitochondrial entries address cristae (h044), NAD+ (h021), pyruvate import (h047) and mitophagy (h053), not the RIPK3-PGAM5-DRP1 link between cell-death signalling and fission; (3) pazopanib is already marketed, and a cell-based screen in the literature (Fauster et al., Cell Death Dis 2015) had independently flagged it as a necroptosis inhibitor, so the HD result fits a known off-target activity rather than appearing from nowhere. Testable next steps that need no new chemistry: confirm the effect in a genetic HD model (R6/2 or zQ175) rather than a toxin model; measure phospho-MLKL in striatum to show the pathway is actually engaged; compare against a selective, brain-penetrant RIPK1 inhibitor to separate necroptosis effects from VEGFR/PDGFR effects; and measure brain-to-plasma exposure at the dose used.",
+      "evidence_for": [
+        "PMID 41591821 (Drug Development Research, Apr 2026): pazopanib modulated RIPK1/RIPK3/MLKL and PGAM5/DRP1 signalling in the 3-NP HD rat model",
+        "Pazopanib is FDA-approved (renal cell carcinoma, soft-tissue sarcoma), so human pharmacokinetics and safety are characterized",
+        "An independent cell-based screen (Fauster et al., Cell Death Dis 2015) reported pazopanib as a necroptosis inhibitor, supporting the proposed mechanism",
+        "Necroptosis and the RIPK3-PGAM5-DRP1 fission link were not covered by any existing tracker entry"
+      ],
+      "evidence_against": [
+        "Single study in a mitochondrial-toxin (3-NP) model, which reproduces striatal lesions but not the genetic cause of HD; no genetic-model or human data",
+        "Abstract truncated in our corpus (500 characters) and full text not retrieved (PubMed unreachable from this environment), so doses, effect sizes and behavioural outcomes were not verified. The mechanism note came from an automated summary of that truncated abstract",
+        "Pazopanib is a P-gp/BCRP efflux substrate with limited brain penetration, so CNS exposure at tolerable doses is uncertain",
+        "Carries a boxed warning for hepatotoxicity and other kinase-inhibitor risks (hypertension, bleeding), which is a high bar for chronic use in a slowly progressive disease",
+        "Educational hypothesis only, not medical advice"
+      ],
+      "scores": [
+        40
+      ],
+      "source_pmids": [
+        "41591821"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-15T12:22:17.884040"
+      ]
     }
   ],
-  "last_run": "2026-11-13T12:22:44.793551",
+  "last_run": "2026-11-15T12:22:17.884040",
   "total_refinements": 55
 }

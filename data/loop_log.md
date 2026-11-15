@@ -3139,3 +3139,25 @@ PMID 42037491 (The FEBS Journal, Apr 2026; Fornetti, Galluzzi, Frezzini, Exertie
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets are still unreachable from this environment (egress policy), so data_fetcher.py was not run. data.json (2026-11-08) kept; the 2026-11-12 refresh (PR #394) was scanned read-only and held no untracked drug signal.
 - Note for future runs: this branch contains merge commits, so `git rebase origin/main` rewrites it even when it is already up to date. Check `git merge-base --is-ancestor origin/main HEAD` first and skip the rebase when it passes.
 - Still unassessed: PMID 42474536 (alogliptin, review) and PMID 41591821 (pazopanib, 3-NP toxin model). PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-15 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h107 added (pazopanib, necroptosis RIPK1/RIPK3/MLKL)
+
+### Source signal
+PMID 41591821 (Drug Development Research, Apr 2026; Eltarzy, Rabie, Sayed, Ahmed, Ahmedy): the anti-cancer kinase inhibitor pazopanib modulated RIPK1/RIPK3/MLKL necroptosis and PGAM5/DRP1 fission signalling in the 3-NP rat model of HD. In data/corpus.json since 2026-04-09 and listed by earlier runs as worth assessing. Pazopanib and necroptosis did not appear anywhere in the tracker.
+
+### What was done
+- Added **h107** to data/hypotheses_tracker.json [score: 40, status: exploring]. Tracker now holds 98 entries.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- First tracker entry on necroptosis. Mitochondrial entries so far cover cristae (h044), NAD+ (h021), pyruvate import (h047) and mitophagy (h053), not the RIPK3-PGAM5-DRP1 link.
+
+### Honest limits
+- One toxin-model (3-NP) study; no genetic-model or human data, hence the low score.
+- Abstract truncated to 500 characters in our corpus; doses and effect sizes not verified.
+- Pazopanib has limited brain penetration (efflux substrate) and a hepatotoxicity boxed warning.
+- PubMed, ClinicalTrials.gov and Open Targets are still refused by the egress proxy, so data_fetcher.py was not run. data.json (2026-11-08) kept.
+- Still unassessed: PMID 42474536 (alogliptin, review article, no original data). PMID 42567782 (IL-6 trans-signalling) still deferred.
