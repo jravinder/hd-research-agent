@@ -3161,3 +3161,32 @@ PMID 41591821 (Drug Development Research, Apr 2026; Eltarzy, Rabie, Sayed, Ahmed
 - Pazopanib has limited brain penetration (efflux substrate) and a hepatotoxicity boxed warning.
 - PubMed, ClinicalTrials.gov and Open Targets are still refused by the egress proxy, so data_fetcher.py was not run. data.json (2026-11-08) kept.
 - Still unassessed: PMID 42474536 (alogliptin, review article, no original data). PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-15 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; 0 commits behind origin/main)
+**Status:** New hypothesis h108 added (miMSH3, AAV-delivered artificial miRNA against MSH3)
+
+### Source signal
+PMID 42951910 (Nature Communications, Oct 2026; Simpson BP, Ranum PT, Leib DE et al.), "Computational modeling and preclinical evaluation support targeting somatic instability for Huntington's disease treatment." Two parts: a computational model built on HD patient data that infers the therapeutic effect of reducing somatic instability, and an artificial miRNA (miMSH3) lowering MSH3 mRNA delivered with AAV-DB-3, an MSN-targeting capsid variant. Neither miMSH3 nor AAV-DB-3 appeared anywhere in the tracker.
+
+### What was done
+- PR hygiene: reused rolling PR #381, no new branch or PR. Verified it is the only open `auto/improve-*` PR and already contains origin/main (`git merge-base --is-ancestor origin/main HEAD` passes), so no rebase was needed and none was run, per the note left by the 2026-11-13 run about merge commits.
+- Added **h108** to data/hypotheses_tracker.json [score: 62, status: preclinical]. Tracker now holds 99 entries.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Differentiation
+- h083 is the same protein by a different modality: reversible oral small molecule against the MSH3 ATPase domain. h013 is CRISPR knockout of Msh3. h033/h034/h056 lower HTT, not MSH3. h108 is specifically the one-time AAV-miRNA MSH3 knockdown with cell-type-selective delivery.
+- The computational dose-response piece is new to the whole somatic-instability family (h013, h062, h067, h073, h083, h096, h105), which until now has had no estimate of how much SI reduction is worth clinically.
+
+### Honest limits
+- Abstract truncated at 500 characters in our corpus and PubMed is unreachable from here, so the reported knockdown level, CAG-sizing effect, animal model and the model's assumptions are unverified. The tracker entry says so: the design is what we know, not the results.
+- MSH3 is a DNA-repair gene, and a one-time irreversible AAV knockdown is unforgiving if the right dose turns out to be partial.
+- Egress proxy still refuses PubMed, ClinicalTrials.gov and Open Targets (CONNECT 403), so data_fetcher.py was not run and data/data.json (2026-11-08) is unchanged on this branch. The open daily-refresh PR #397 (data.json 2026-11-15) was read read-only for signal; its data files were deliberately not merged here to keep the rolling PR a single-purpose diff.
+- `python3 -m pip install requests` is still needed in a fresh container before build_site.py will run.
+
+### Still unassessed (for the next run)
+- PMID 42550884 (myelin sphingolipid/glycerophospholipid profiles in HD white matter) — mechanism, no drug yet.
+- PMID 42910642 and 42978039 (fetal/developing striatum single-cell work, neurodevelopmental component) — target-discovery leads, no drug.
+- PMID 43033885 (computer-vision locomotor phenotyping in zQ175DN, Pharmacological Research) — candidate for a methods/tooling improvement rather than a hypothesis.
+- PMID 42474536 (alogliptin, review article, no original data) and PMID 42567782 (IL-6 trans-signalling) still deferred.
