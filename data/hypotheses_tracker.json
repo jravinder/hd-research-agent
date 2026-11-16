@@ -751,12 +751,14 @@
       "id": "h035",
       "drug": "Pridopidine (ACR16, Huntexil)",
       "target": "Sigma-1 receptor (S1R) \u2014 BDNF secretion, ER-mitochondria calcium homeostasis, neuroprotection",
-      "rationale": "Pridopidine is an oral sigma-1 receptor (S1R) agonist that has completed a Phase 3 trial in HD (PRIDE-HD, NCT02006472, ~437 patients, 52 weeks). While the pre-specified primary endpoint (UHDRS Total Motor Score) was not met, the 45mg dose showed a clinically significant, sustained improvement in Total Functional Capacity (TFC) at 52 weeks \u2014 a measure of independence in daily activities \u2014 in a pre-planned analysis. Mechanism: S1R agonism promotes BDNF secretion from neurons, restores ER-mitochondria calcium exchange dysregulated by mHTT, reduces calcium overload-driven mitochondrial stress, and upregulates neuroprotective signaling (mTOR, CREB). This mechanistic axis is completely absent from all h001-h034. S1R also modulates dopamine-glutamate receptor interactions stabilizing striatal circuits specifically impacted by HD. Pridopidine is oral, once-daily, and showed excellent tolerability across HART (Phase 2) and PRIDE-HD (Phase 3). The original Teva program was spun off to Prilenia Therapeutics, which is continuing pridopidine research in HD and ALS. The TFC secondary signal at 45mg suggests a possible patient-selection or dose-refinement strategy for a future trial. No other S1R agonist appears in h001-h034, making this a mechanistically novel addition.",
+      "rationale": "Pridopidine is an oral sigma-1 receptor (S1R) agonist that has completed a Phase 3 trial in HD (PRIDE-HD, NCT02006472, ~437 patients, 52 weeks). While the pre-specified primary endpoint (UHDRS Total Motor Score) was not met, the 45mg dose showed a clinically significant, sustained improvement in Total Functional Capacity (TFC) at 52 weeks \u2014 a measure of independence in daily activities \u2014 in a pre-planned analysis. Mechanism: S1R agonism promotes BDNF secretion from neurons, restores ER-mitochondria calcium exchange dysregulated by mHTT, reduces calcium overload-driven mitochondrial stress, and upregulates neuroprotective signaling (mTOR, CREB). This mechanistic axis is completely absent from all h001-h034. S1R also modulates dopamine-glutamate receptor interactions stabilizing striatal circuits specifically impacted by HD. Pridopidine is oral, once-daily, and showed excellent tolerability across HART (Phase 2) and PRIDE-HD (Phase 3). The original Teva program was spun off to Prilenia Therapeutics, which is continuing pridopidine research in HD and ALS. The TFC secondary signal at 45mg suggests a possible patient-selection or dose-refinement strategy for a future trial. No other S1R agonist appears in h001-h034, making this a mechanistically novel addition. Refinement 2026-11-16: this entry previously described only PRIDE-HD. The follow-up Phase 3, PROOF-HD (NCT04556656; 499 participants, 45mg once daily vs placebo, 65 weeks), did not meet its primary endpoint (change in UHDRS Total Functional Capacity at week 65), as summarised in a clinical-trials review already in our knowledge base. New signal: PMID 42912861 (Neurology, Nov 2026; Anderson KE, Tan AM, Feigin A et al.) uses the PROOF-HD placebo-controlled data to ask whether exposure to antidopaminergic medications (ADMs: VMAT2 inhibitors and antipsychotics) is associated with faster worsening on standard HD outcome measures, a link previously seen only in observational cohorts. Why it matters here: the pridopidine sponsor has argued that ADM use masked a drug effect, and this paper tests the ADM-outcome association itself inside a randomized trial. Either way, the result is a trial-design lesson for every symptomatic and disease-modifying HD study: ADM use should be stratified or pre-specified as a covariate. The abstract is truncated in our corpus, so the direction and size of the association, and whether it differs by treatment arm, are not verified this run. Score lowered from 73 to 62 because two Phase 3 trials have now missed their primary endpoints, and the remaining signal depends on a subgroup defined by concomitant medication.",
       "scores": [
-        73
+        73,
+        62
       ],
       "dates": [
-        "2026-07-03T06:00:00.000000"
+        "2026-07-03T06:00:00.000000",
+        "2026-11-16T00:22:59.444985"
       ],
       "status": "known_tested",
       "evidence_for": [
@@ -765,16 +767,25 @@
         "Oral once-daily, excellent tolerability: no serious adverse events attributable to pridopidine in HART (Phase 2, 227 patients) or PRIDE-HD (Phase 3, 437 patients)",
         "Mechanistically distinct from all h001-h034: sigma-1 receptor is not targeted by any existing hypothesis in the tracker",
         "HART Phase 2 (NCT00724048): dose-finding study confirmed 45mg optimal dose for receptor occupancy; established human PK/PD for S1R engagement in CNS",
-        "Teva \u2192 Prilenia Therapeutics dedicated spin-off: company committed solely to pridopidine in HD and ALS, suggesting continued mechanistic investment and potential for refined trial design"
+        "Teva \u2192 Prilenia Therapeutics dedicated spin-off: company committed solely to pridopidine in HD and ALS, suggesting continued mechanistic investment and potential for refined trial design",
+        "PMID 42912861 (Neurology, Nov 2026): first look at antidopaminergic medication exposure and clinical outcomes inside a placebo-controlled HD trial (PROOF-HD), which gives a controlled basis for stratifying ADM use in future pridopidine or other HD trials"
       ],
       "evidence_against": [
         "Primary endpoint MISSED: PRIDE-HD did not meet UHDRS-TMS (Total Motor Score) improvement at any dose \u2014 the signal was in a secondary functional endpoint, limiting regulatory path",
         "TFC benefit was in a pre-planned but secondary subgroup analysis (45mg arm), not the pre-specified primary endpoint \u2014 subject to type I error inflation from multiple comparisons",
-        "No HD Phase 3 trials planned as of 2025: Prilenia Therapeutics has not announced a new Phase 3 HD registration trial; emphasis has shifted to ALS program",
+        "Corrected 2026-11-16: an earlier version of this entry said no further HD Phase 3 was planned. In fact a second Phase 3, PROOF-HD (NCT04556656, 499 participants, 65 weeks), was run and did not meet its primary TFC endpoint. Two Phase 3 misses on primary endpoints",
+        "Any benefit argued for participants not taking antidopaminergic medications is a post-hoc or subgroup finding; PMID 42912861 abstract is truncated in our corpus, so its actual results were not verified this run",
         "Indirect neuroprotective mechanism: unlike mHTT-lowering approaches (h014, h022, h023, h032, h033), pridopidine does not reduce the causative mHTT protein \u2014 addresses downstream consequences, not root cause",
         "Dopamine-stabilizing mechanism overlap: pridopidine has dopamine-stabilizing properties that could overlap functionally with valbenazine (h029) for symptomatic management, though mechanism is different"
       ],
-      "source": "NCT02006472-PRIDE-HD-PHASE3-PRIDOPIDINE-TEVA"
+      "source": "NCT02006472-PRIDE-HD-PHASE3-PRIDOPIDINE-TEVA",
+      "source_pmids": [
+        "42912861"
+      ],
+      "related_trials": [
+        "NCT02006472",
+        "NCT04556656"
+      ]
     },
     {
       "id": "h036",
@@ -2677,6 +2688,6 @@
       ]
     }
   ],
-  "last_run": "2026-11-15T12:22:17.884040",
-  "total_refinements": 55
+  "last_run": "2026-11-16T00:22:59.444985",
+  "total_refinements": 56
 }

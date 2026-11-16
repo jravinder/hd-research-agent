@@ -3190,3 +3190,29 @@ PMID 42951910 (Nature Communications, Oct 2026; Simpson BP, Ranum PT, Leib DE et
 - PMID 42910642 and 42978039 (fetal/developing striatum single-cell work, neurodevelopmental component) — target-discovery leads, no drug.
 - PMID 43033885 (computer-vision locomotor phenotyping in zQ175DN, Pharmacological Research) — candidate for a methods/tooling improvement rather than a hypothesis.
 - PMID 42474536 (alogliptin, review article, no original data) and PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-16 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** Refinement of h035 (pridopidine) with PROOF-HD context and PMID 42912861
+
+### Source signal
+PMID 42912861 (Neurology, Nov 2026; Anderson KE, Tan AM, Feigin A et al.), "Antidopaminergic Medications and Clinical Outcomes in Huntington Disease: Evidence From the PROOF-HD Placebo-Controlled Trial." Present in the 2026-11-15 refresh (open PR #397) and not assessed by any earlier run. It tests, inside a randomized trial, the observational link between antidopaminergic medication (VMAT2 inhibitors, antipsychotics) use and faster worsening on HD outcome measures.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR; `git merge-base --is-ancestor origin/main HEAD` passes, so no rebase needed.
+- Refined **h035** in data/hypotheses_tracker.json: added PROOF-HD (NCT04556656, 499 participants, 65 weeks, primary TFC endpoint not met; grounded in a trials review already in data/knowledge_base.json), added PMID 42912861 to evidence and `source_pmids`, and corrected the stale claim that no further HD Phase 3 had been planned. Score 73 -> 62. total_refinements 55 -> 56.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Why a refinement, not a new entry
+Pridopidine is already h035; adding a duplicate would violate the no-repeat rule. The ADM finding is a trial-design lesson (stratify ADM use) that touches h029 valbenazine and other symptomatic entries too, but it has no new drug of its own.
+
+### Honest limits
+- Abstract truncated at 500 characters in our corpus and PubMed is still refused by the egress proxy (CONNECT 403), so the direction and size of the ADM association were not verified. The entry says so.
+- data_fetcher.py not run (same proxy refusal); data/data.json on this branch remains 2026-11-08. PR #397 was read read-only.
+
+### Still unassessed (for the next run)
+- PMID 42599294 (real-world deutetrabenazine chorea outcomes, UAB chart review) could refine the existing deutetrabenazine context.
+- PMID 42446188 (expert consensus on HD chorea treatment) and 42983621 (systematic review of psychiatric treatment): reviews, no new drug.
+- PMID 42885744 (iNDI isogenic CAG iPSC series): candidate for a resources/tooling page, not a hypothesis.
+- Carried over: 42550884, 42910642, 42978039, 43033885, 42474536, 42567782.
