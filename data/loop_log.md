@@ -3267,3 +3267,31 @@ Checked the tracker: no rhythm, cueing or rehabilitation entry existed. "exercis
 - PMID 42567782 (IL-6 trans-signalling review, Trends Neurosci): would justify a selective sgp130Fc/olamkicept entry distinct from h001 tocilizumab, but the abstract names ALS and the HD-specific content is unverified.
 - PMID 42950817 (Cell, Oct 2026: somatic expansion drives analogous cortical and striatal neuron changes) could refine the somatic-instability family (h013, h083, h108).
 - PMID 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-16 — scheduled improvement run (fourth)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** New hypothesis h111 added (SNP-targeted allele-selective HTT-lowering ASOs)
+
+### Source signal
+PMID 43036698 (Mol Ther Nucleic Acids, Dec 2026; Lahaye RA, Lemesle A, Cotter L), "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis and BDNF transport." Present in the 2026-11-16 refresh (open PR #398) and not assessed by any earlier run. Pan-allelic ASOs are compared head to head with ASOs targeting a SNP in the sequence encoding the mutant isoform, in human iPSC-derived cortical neurons carrying 69Q or 109Q.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR; `git log HEAD..origin/main` is empty, so no rebase was needed and none was run.
+- Added **h111** to data/hypotheses_tracker.json [score: 58, status: exploring]. Tracker now holds 102 entries.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy` (needs `python3 -m pip install requests` first in a fresh container); `scripts/check_site_links.py --local .` passed.
+
+### Why it earns an entry
+The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-HTT02, h033 AMT-130) or selective by CAG repeat (h026 VO659). Discrimination by a heterozygous SNP in the transcript is a different selectivity mechanism and had no entry. The paper also puts a number on the question the whole family turns on: how much wild-type huntingtin, with its BDNF-transport role, a therapy can afford to remove.
+
+### Honest limits
+- In vitro only, iPSC-derived neurons, no in vivo or human data in this report.
+- Abstract truncated at 500 characters in our corpus and PubMed, ClinicalTrials.gov and Open Targets are still refused by the egress proxy (CONNECT 403), so the direction and size of the BDNF-transport difference, the sequences and the lowering depths were not verified. The entry says so.
+- A homeostasis difference between the two strategies could come from unequal total lowering rather than selectivity; that confound cannot be excluded from the abstract.
+- SNP targeting only covers people carrying the targeted SNP in phase with the expanded allele, and earlier SNP-targeted clinical attempts in HD did not show target engagement at the doses tested.
+- data_fetcher.py not run (proxy refusal); data/data.json on this branch stays at 2026-11-08. PR #398 (data.json 2026-11-16) was read read-only for signal and its data files deliberately not merged here.
+
+### Still unassessed (for the next run)
+- PMID 43033059 (protein-homeostasis repair rescues REM sleep dysfunction in HD mice, Sleep) — would be the first sleep-mechanism entry; h068 and h099 are glymphatic/CSF, not sleep architecture.
+- PMID 42998188 (hepatic secretome-microglia axis), 43032329 (oxidative-stress strategies review), 42979923 (Rhes/PINK1-Parkin mitophagy review), 42988005 and 42478714 (machine-learning prognosis), 42644714 (D1R/D2R MSN vulnerability).
+- Carried over: 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.

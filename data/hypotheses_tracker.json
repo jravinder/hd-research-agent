@@ -2751,8 +2751,39 @@
       "dates": [
         "2026-11-16T12:22:43"
       ]
+    },
+    {
+      "id": "h111",
+      "drug": "SNP-targeted allele-selective huntingtin-lowering ASOs (single-nucleotide-polymorphism antisense oligonucleotides, e.g. the WVE-003 stereopure class)",
+      "target": "Mutant HTT mRNA, discriminated from the wild-type allele by a heterozygous SNP in the transcript rather than by the CAG repeat; aim is to lower mutant huntingtin while leaving wild-type HTT, and its BDNF-transport and synaptic functions, intact",
+      "rationale": "Every HTT-lowering entry tracked so far either lowers both alleles (h032 tominersen, h056 ALN-HTT02, h033 AMT-130) or discriminates by the CAG repeat itself (h026 VO659). Discriminating by a heterozygous SNP in the HTT transcript is a distinct selectivity mechanism, and until now the tracker had no entry for it. PMID 43036698 (Molecular Therapy Nucleic Acids, Dec 2026; Lahaye RA, Lemesle A, Cotter L) compares pan-allelic ASOs against allele-selective ASOs targeting a SNP in the sequence encoding the mutant isoform, in human iPSC-derived cortical neurons carrying 69Q or 109Q repeats, and reports that the two strategies differ in their effects on neuronal homeostasis and BDNF transport. That is the central open question for the whole HTT-lowering family: wild-type huntingtin supports BDNF vesicle transport and synaptic maintenance, so how much of it a therapy may safely remove is not settled, and the GENERATION HD1 dose-related harms with pan-allelic tominersen are the clinical reason to care. The hypothesis tracked here: SNP-targeted allele-selective lowering preserves wild-type HTT function and so widens the therapeutic window relative to pan-allelic lowering, at the cost of only covering the subset of people who carry the targeted SNP in phase with their expanded allele. Testable next steps: read the full text for the size of the BDNF-transport difference and whether it tracks lowering depth or allele selectivity specifically; check which SNPs give workable patient coverage; and watch whether any SNP-targeted program re-enters the clinic after the earlier Wave Life Sciences precision-medicine attempts.",
+      "evidence_for": [
+        "PMID 43036698 (Mol Ther Nucleic Acids, Dec 2026): head-to-head comparison of pan-allelic and SNP-targeted allele-selective ASOs in human iPSC-derived cortical neurons carrying 69Q or 109Q repeats, reporting differential effects on neuronal homeostasis and BDNF transport",
+        "Human neuronal model rather than rodent, and an isogenic-style comparison of the two strategies in the same system, which is the right design for the selectivity question",
+        "Wild-type huntingtin has established roles in BDNF vesicle transport and synaptic function, so sparing it is a mechanistically grounded goal, not an abstract preference",
+        "Clinical motivation is concrete: pan-allelic tominersen (h032) showed dose-related harms in GENERATION HD1 and is now being retested at lower doses in GENERATION HD2",
+        "SNP targeting is complementary to the CAG-repeat-directed selectivity of VO659 (h026): different discriminating feature, so the two can fail or succeed independently"
+      ],
+      "evidence_against": [
+        "In vitro only: iPSC-derived cortical neurons, no in vivo or human data in this report, and HD is a decades-long disease",
+        "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy refuses the connection), so the direction and magnitude of the BDNF-transport difference, the ASO sequences, the doses and the lowering depths were not verified",
+        "A difference in neuronal homeostasis between the two strategies could reflect unequal total lowering rather than allele selectivity as such; that confound cannot be ruled out from the abstract",
+        "Coverage problem: each SNP-targeted ASO only serves people heterozygous for that SNP with the variant on the expanded allele, so a program needs several drugs plus genotyping to reach most patients",
+        "Earlier SNP-targeted clinical attempts in HD did not deliver target engagement at the doses tested, so the modality has an unencouraging clinical track record to overcome",
+        "Educational hypothesis only, not medical advice, and we are data scientists rather than clinicians"
+      ],
+      "scores": [
+        58
+      ],
+      "source_pmids": [
+        "43036698"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-16T18:30:00"
+      ]
     }
   ],
-  "last_run": "2026-11-16T12:22:43",
+  "last_run": "2026-11-16T18:30:00",
   "total_refinements": 56
 }
