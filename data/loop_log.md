@@ -3216,3 +3216,28 @@ Pridopidine is already h035; adding a duplicate would violate the no-repeat rule
 - PMID 42446188 (expert consensus on HD chorea treatment) and 42983621 (systematic review of psychiatric treatment): reviews, no new drug.
 - PMID 42885744 (iNDI isogenic CAG iPSC series): candidate for a resources/tooling page, not a hypothesis.
 - Carried over: 42550884, 42910642, 42978039, 43033885, 42474536, 42567782.
+
+## 2026-11-16 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h109 added (deutetrabenazine, AUSTEDO / AUSTEDO XR)
+
+### Source signal
+PMID 42599294 (J Huntingtons Dis, Nov 2026; Sung V, White A, Romdhani H et al.), a retrospective chart review of deutetrabenazine for HD chorea at the UAB HDSA clinic (initiations 4/2017-12/2021, at least 3 months of follow-up records). Flagged as unassessed by the previous run. Paired with PMID 42446188 (expert consensus on HD chorea treatment, underuse of pharmacologic treatment). Deutetrabenazine had appeared only as context text inside h029 (valbenazine), never as its own entry; checked the full drug-name list before adding.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR; `git log HEAD..origin/main` is empty, so no rebase was needed.
+- Added **h109** to data/hypotheses_tracker.json [score: 60, status: known_tested]. Tracker now holds 100 entries.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Why it earns an entry
+The VMAT2 class is not new (h029), but deutetrabenazine is a distinct approved drug and the new evidence is real-world use, not trial efficacy. Linked explicitly to the PROOF-HD antidopaminergic-medication question recorded in h035 yesterday.
+
+### Honest limits
+- Single-center retrospective chart review with no control arm and a follow-up-based inclusion filter, so benefit and persistence are likely biased upward.
+- Abstract truncated at 500 characters in our corpus; cohort size, doses, chorea change and adverse-event rates were not verified. PubMed, ClinicalTrials.gov still refused by the egress proxy (CONNECT 403), so data_fetcher.py was not run and data/data.json stays at 2026-11-08 on this branch. PR #397 data was read read-only.
+- Symptomatic only; boxed warning for depression and suicidality in HD.
+
+### Still unassessed (for the next run)
+- PMID 42983621 (systematic review of psychiatric treatment in HD) and 42885744 (iNDI isogenic CAG iPSC series, resources page candidate).
+- Carried over: 42550884, 42910642, 42978039, 43033885, 42474536, 42567782.

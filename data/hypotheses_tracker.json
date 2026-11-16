@@ -2686,8 +2686,41 @@
       "dates": [
         "2026-11-15T18:00:00"
       ]
+    },
+    {
+      "id": "h109",
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "target": "VMAT2 (SLC18A2) / presynaptic dopamine depletion for chorea associated with HD; deuteration slows CYP2D6 metabolism of the active dihydrotetrabenazine metabolites",
+      "rationale": "Deutetrabenazine has been named in the tracker only as context inside h029 (valbenazine), never as its own entry, even though it was the first VMAT2 inhibitor approved for HD chorea after tetrabenazine (FDA, April 2017, on the First-HD randomized trial run by the Huntington Study Group). Two November 2026 Journal of Huntington's Disease papers make this worth tracking separately. PMID 42599294 (Sung V, White A, Romdhani H et al.) is a non-interventional retrospective chart review from the HDSA Center of Excellence at the University of Alabama at Birmingham: patients with HD-associated chorea who started deutetrabenazine between 4/2017 and 12/2021, had at least two clinic visits and at least three months of chorea-related care records afterwards, with chorea scored on the UHDRS. PMID 42446188 (Furr Stimming E, Bang J, Brown A et al., 11 authors) is an expert consensus noting that pharmacologic chorea treatment is underused in practice, with barriers including anosognosia and a complex treatment landscape. Together they shift the question from 'does a VMAT2 inhibitor reduce chorea in a trial' (answered) to 'what happens in routine care, and who is left untreated' (open). The hypothesis tracked here is practical, not mechanistic: real-world deutetrabenazine dosing and persistence data, combined with the PROOF-HD signal that antidopaminergic medication use may track with clinical outcomes (h035, PMID 42912861), can help define when chorea treatment helps daily function and when it should be weighed against mood and functional effects. Testable next steps: read the full chart review for dose titration, discontinuation reasons, depression and suicidality monitoring and UHDRS chorea change; compare with valbenazine real-world data (h029); and check whether ADM-stratified analyses in future disease-modifying trials separate deutetrabenazine from antipsychotics.",
+      "evidence_for": [
+        "FDA approved April 2017 for chorea associated with Huntington's disease on the First-HD randomized, placebo-controlled trial (Huntington Study Group), which reported improved total maximal chorea score versus placebo",
+        "Deuteration lengthens the half-life of the active metabolites versus tetrabenazine, allowing lower, less frequent dosing (twice daily; once-daily AUSTEDO XR approved later), with smoother plasma levels",
+        "PMID 42599294 (J Huntingtons Dis, Nov 2026): real-world chart review from the UAB HDSA clinic, 4/2017-12/2021 initiations with at least 3 months of follow-up records, adds routine-care evidence that the source paper itself says has been limited",
+        "PMID 42446188 (J Huntingtons Dis, Nov 2026): expert consensus on HD chorea treatment highlights underuse of pharmacologic treatment and gives practical recommendations, so better real-world data has a direct clinical audience",
+        "Well-characterized target class (VMAT2) with tetrabenazine, deutetrabenazine and valbenazine all approved for HD chorea, which makes head-to-head real-world comparison feasible"
+      ],
+      "evidence_against": [
+        "Symptomatic only: reduces chorea, does not lower mutant huntingtin or slow neurodegeneration",
+        "Carries a boxed warning for depression and suicidality in HD, a population already at elevated psychiatric risk; monitoring burden is real",
+        "PMID 42599294 is a single-center retrospective chart review: no control arm, selection limited to patients with at least two visits and 3 months of records, so persistence and benefit estimates are likely biased upward",
+        "Abstract truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so the reported cohort size, doses, chorea change and adverse-event rates were not verified",
+        "PROOF-HD analysis (PMID 42912861, see h035) raises the open question whether antidopaminergic medication use tracks with faster worsening on some HD outcomes; direction and causality not verified here",
+        "Not mechanistically new relative to h029 valbenazine; tracked separately because it is a distinct approved drug with its own new real-world evidence, not a new mechanism",
+        "Educational hypothesis only, not medical advice"
+      ],
+      "scores": [
+        60
+      ],
+      "source_pmids": [
+        "42599294",
+        "42446188"
+      ],
+      "status": "known_tested",
+      "dates": [
+        "2026-11-16T18:00:00"
+      ]
     }
   ],
-  "last_run": "2026-11-16T00:22:59.444985",
+  "last_run": "2026-11-16T06:22:26.403439",
   "total_refinements": 56
 }
