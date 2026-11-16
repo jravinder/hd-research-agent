@@ -3241,3 +3241,29 @@ The VMAT2 class is not new (h029), but deutetrabenazine is a distinct approved d
 ### Still unassessed (for the next run)
 - PMID 42983621 (systematic review of psychiatric treatment in HD) and 42885744 (iNDI isogenic CAG iPSC series, resources page candidate).
 - Carried over: 42550884, 42910642, 42978039, 43033885, 42474536, 42567782.
+
+## 2026-11-16 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** New hypothesis h110 added (rhythmic auditory cueing training, non-pharmacological)
+
+### Source signal
+Two pilot RCTs in the 2026-11-15 refresh (open PR #397), not assessed by any earlier run:
+- PMID 42922411 (Mov Disord Clin Pract, Oct 2026; Laguna, Ioakeimidis, Drew): HD-DRUM, a tablet rhythmic-cueing app, 8 weeks at home vs usual activity, two-arm pilot RCT with feasibility, motor and brain microstructural outcomes.
+- PMID 42610977 (J Huntingtons Dis, Nov 2026; Capato, Nonnekes, Ramjith): double-blind three-arm phase 1 pilot RCT of multimodal physiotherapy balance training supported by rhythmical auditory cueing (56 screened, 36 randomized).
+Checked the tracker: no rhythm, cueing or rehabilitation entry existed. "exercise" appears only as context inside h076.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR and already contains origin/main, so no rebase was needed.
+- Added **h110** to data/hypotheses_tracker.json [score: 52, status: exploring]. Tracker now holds 101 entries. It is the first rehabilitation entry; h030 (LIFU) was the only earlier non-drug one.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- Both are small feasibility pilots; motor and MRI signals are exploratory. Abstracts are truncated at 500 characters in our corpus and PubMed is still unreachable from here (curl returns no connection), so effect sizes, adherence and MRI measures were not verified.
+- Symptomatic/functional only. Durability after training stops is unknown.
+- data_fetcher.py not run (no PubMed egress); data/data.json on this branch stays at 2026-11-08. PR #397 data was read read-only.
+
+### Still unassessed (for the next run)
+- PMID 42567782 (IL-6 trans-signalling review, Trends Neurosci): would justify a selective sgp130Fc/olamkicept entry distinct from h001 tocilizumab, but the abstract names ALS and the HD-specific content is unverified.
+- PMID 42950817 (Cell, Oct 2026: somatic expansion drives analogous cortical and striatal neuron changes) could refine the somatic-instability family (h013, h083, h108).
+- PMID 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.

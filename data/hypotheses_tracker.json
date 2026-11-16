@@ -2719,8 +2719,40 @@
       "dates": [
         "2026-11-16T18:00:00"
       ]
+    },
+    {
+      "id": "h110",
+      "drug": "Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological)",
+      "target": "Basal ganglia predictive timing loss / external-cue compensation via auditory-motor (cerebellar-cortical) timing circuits; gait, balance and paced movement",
+      "rationale": "The tracker has so far held drugs, gene therapies and one device (h030 LIFU), but no rehabilitation intervention, even though non-drug approaches can be tested in people today. Two pilot randomized trials published in Oct/Nov 2026 make rhythmic cueing a concrete, testable entry. PMID 42922411 (Mov Disord Clin Pract, Oct 2026; Laguna PL, Ioakeimidis V, Drew CJG) evaluated HD-DRUM, a tablet-based rhythmic cueing app for training paced movements at home, for 8 weeks versus a usual-activity control in a two-arm pilot RCT, reporting feasibility plus exploratory motor and brain microstructural (MRI) signals. The authors state no remote rhythmic training app had previously been developed or evaluated in HD. PMID 42610977 (J Huntingtons Dis, Nov 2026; Capato TT, Nonnekes J, Ramjith J) ran a double-blind, three-arm phase 1 pilot RCT (56 screened, 36 randomized, genetically confirmed HD) of multimodal physiotherapy balance training supported by rhythmical auditory cueing. The shared rationale: basal ganglia degeneration erodes internally generated timing, and an external beat may let other timing circuits compensate, the same logic behind cueing in Parkinson's disease gait rehabilitation. The hypothesis tracked here: structured, remotely deliverable rhythmic training gives measurable gains in paced movement and balance in HD, and may pair with symptomatic drugs (h029 valbenazine, h109 deutetrabenazine) or serve as a low-cost background therapy in disease-modifying trials. Testable next steps: read both full texts for effect sizes, adherence and the MRI measures used; check whether gains persist after training stops; and look for a properly powered multi-site trial with falls as an outcome.",
+      "evidence_for": [
+        "PMID 42922411 (Mov Disord Clin Pract, Oct 2026): HD-DRUM, a tablet-based home rhythmic cueing app, tested for 8 weeks versus usual activity in a two-arm pilot RCT with feasibility, motor and brain microstructural outcomes; the authors describe it as the first remote rhythmic training app evaluated in HD",
+        "PMID 42610977 (J Huntingtons Dis, Nov 2026): double-blind, three-arm phase 1 pilot RCT of multimodal physiotherapy balance training with rhythmical auditory cueing; 56 people with genetically confirmed HD screened, 36 randomized",
+        "Clear mechanistic rationale: the basal ganglia support internally timed movement, and external auditory cues are an established compensation strategy in Parkinson's disease gait rehabilitation",
+        "Low risk, low cost and home-deliverable (HD-DRUM is an app), so it could reach people far from HD specialist centers and be layered on top of any drug",
+        "Balance problems and falls in HD have few targeted treatments, so even modest gains would address a real need"
+      ],
+      "evidence_against": [
+        "Both studies are small pilots designed mainly to test feasibility, not efficacy; any motor or MRI signal is exploratory",
+        "Abstracts are truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so effect sizes, adherence, control-arm details and which MRI measures changed were not verified",
+        "Symptomatic and functional at best: no expected effect on mutant huntingtin or neurodegeneration",
+        "Cueing benefits in Parkinson's disease often fade once training stops; durability in HD is unknown",
+        "Cognitive and behavioral symptoms in HD may limit adherence to home training as the disease progresses",
+        "Educational hypothesis only, not medical advice; physiotherapy decisions belong with an HD care team"
+      ],
+      "scores": [
+        52
+      ],
+      "source_pmids": [
+        "42922411",
+        "42610977"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-16T12:22:43"
+      ]
     }
   ],
-  "last_run": "2026-11-16T06:22:26.403439",
+  "last_run": "2026-11-16T12:22:43",
   "total_refinements": 56
 }
