@@ -3340,3 +3340,14 @@ The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-
 - PubMed, ClinicalTrials.gov, Open Targets and HDBuzz all unreachable from the cloud egress proxy (CONNECT 403 / no connection), so data_fetcher.py could not refresh data.json.
 - Scanned the newest available corpus instead: the 2026-11-16 data.json on open refresh PR #398 (20 papers). Every PMID is either already tracked (h096-h113) or was reviewed and set aside in earlier runs (e.g. 43032329 oxidative-stress review, 42550884 myelin lipids, 43033885 computer-vision locomotor analysis).
 - Rebase conflicts in index.html/data.json resolved by taking main's versions; all hypotheses h084, h091-h113 retained (104 total). index.html regenerated with build_site.py --no-deploy; check_site_links.py --local passed.
+
+## 2026-11-17 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only open `auto/improve-*` PR; no second PR opened.
+- PubMed E-utilities and ClinicalTrials.gov still refused by the egress proxy (CONNECT 403), so data_fetcher.py was not run.
+- Scanned the newest available corpus read-only: data.json on refresh PR #399 (last_updated 2026-11-17T17:26 UTC). It holds the same 20 papers as #398. Every PMID is either tracked (h096-h113) or was assessed and set aside in earlier runs. The paper_scout_corpus has no PMID that is not already in the tracker or this log.
+- 11 trial NCT IDs are not referenced in the tracker, but all are observational, biobank, imaging or rehabilitation studies (e.g. NCT07010705 digital endpoints, NCT05360082 SynVest-1 PET), so none is a drug candidate.
+- No code or index.html changes this run.
