@@ -3312,3 +3312,22 @@ The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-
 
 ### Still unassessed (for the next run)
 - PMID 42998188, 43032329, 42979923, 42988005, 42478714, 42644714, 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-17 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git merge origin/main` reported already up to date)
+**Status:** New hypothesis h113 added (liver-brain axis: hepatic secretome and microglial inflammation)
+
+### What was done
+- PR hygiene: #381 is still the only open `auto/improve-*` PR; this run built on it.
+- Added **h113** from PMID 42998188 (Metabolic Brain Disease, Nov 2026 review) [score: 40, status: exploring]. Tracker now holds 104 entries. It is the first entry that treats the liver as the entry point; h019 covers the gut route, and h043/h051/h066 cover microglial inflammation inside the brain.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy` (needed `python3 -m pip install requests` first); `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- The source is a narrative review, so the axis is proposed, not shown in an HD intervention study. Liver changes may be a consequence of HD rather than a driver.
+- Abstract truncated at 500 characters and PubMed still refused by the egress proxy (CONNECT 403), so the specific hepatokines named in the review were not verified; the entry names a mechanism class, not a drug.
+- data_fetcher.py not run (proxy refusal); data/data.json on this branch stays at 2026-11-08. PR #398's data.json was read read-only for signal.
+
+### Still unassessed (for the next run)
+- PMID 42644714 (D1R vs D2R MSN vulnerability), 43032329 (oxidative-stress strategies review), 42979923 (Rhes/PINK1-Parkin mitophagy review; may refine h098 rather than add), 42988005 and 42478714 (machine-learning prognosis).
+- Carried over: 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.

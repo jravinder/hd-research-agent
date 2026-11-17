@@ -2811,8 +2811,37 @@
       "dates": [
         "2026-11-17T06:00:00"
       ]
+    },
+    {
+      "id": "h113",
+      "drug": "Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet)",
+      "target": "Hepatic secretome (hepatokines and other liver-derived circulating factors) acting on brain microglia; peripheral hepatic mitochondrial and metabolic function as the upstream lever",
+      "rationale": "Every entry in the tracker so far targets the brain directly or, in h019 (gut-brain route), the gut. None treats the liver as a therapeutic entry point, even though HD is increasingly described as a whole-body disorder. PMID 42998188 (Metabolic Brain Disease, Nov 2026; Bisht G, Sharma A, Thakur H) is a review proposing a hepatic secretome-microglia axis: hepatic mitochondrial and metabolic dysfunction in HD changes what the liver secretes (hepatokines), and those circulating factors may push microglia toward an inflammatory state. The hypothesis tracked here: correcting liver metabolism, or blocking or replacing specific hepatokines, could lower neuroinflammation without needing to cross the blood-brain barrier. That is attractive because peripheral drugs are easier to deliver and dose, and because blood hepatokine levels could become accessible biomarkers. Testable next steps: read the full review to list the specific hepatokines it nominates; check whether any of them are measured in HD biofluid datasets (for example Enroll-HD plasma studies); and look for liver-targeted HTT lowering or liver-specific mHTT knockdown in HD mice to test whether brain inflammation changes.",
+      "evidence_for": [
+        "PMID 42998188 (Nov 2026 review): frames HD as systemic, with hepatic mitochondrial, metabolic and immune dysfunction, and links the liver secretome to microglial neuroinflammation (keywords: hepatokines, liver-brain axis, microglia)",
+        "Peripheral targets avoid the blood-brain barrier problem that limits many brain-directed approaches in the tracker",
+        "Complements h019 (gut-to-brain mHTT propagation) and the microglia/inflammation entries (h043 pepinemab, h051 NLRP3, h066 PS masking): together they point to several peripheral organs feeding into brain inflammation",
+        "Circulating hepatokines are measurable in blood, so the idea comes with a built-in candidate biomarker route"
+      ],
+      "evidence_against": [
+        "Source is a narrative review, not new experimental data; the axis is proposed, not demonstrated in an HD intervention study",
+        "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy CONNECT 403), so the specific hepatokines and supporting studies cited in the review were not verified; the entry names a mechanism class, not a drug",
+        "Liver changes could be a consequence of HD rather than a driver of brain pathology; fixing them might help general health without changing neurodegeneration",
+        "Microglial inflammation in HD has many inputs, and a peripheral signal may be a small contributor",
+        "Educational hypothesis only, not medical advice, and we are data scientists rather than clinicians"
+      ],
+      "scores": [
+        40
+      ],
+      "source_pmids": [
+        "42998188"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-17T12:00:00"
+      ]
     }
   ],
-  "last_run": "2026-11-17T06:00:00",
+  "last_run": "2026-11-17T12:00:00",
   "total_refinements": 57
 }
