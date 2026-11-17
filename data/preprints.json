@@ -1176,8 +1176,85 @@
       "category": "bioinformatics",
       "url": "https://www.biorxiv.org/content/10.64898/2026.11.05.764680v1",
       "ingested_at": "2026-11-07T14:41:43.689956"
+    },
+    "10.64898/2026.11.06.764769": {
+      "doi": "10.64898/2026.11.06.764769",
+      "title": "SAMP1/TMEM201 protects alveolar type 2 cells from DNA damage-associated senescence and restrains pulmonary fibrosis",
+      "authors": "Serebryannyy, L. A.; Ball, D. A.",
+      "abstract": "Idiopathic pulmonary fibrosis (IPF) is a progressive interstitial lung disease in which repetitive injury to the alveolar epithelium and senescence of alveolar type 2 (AT2) cells drive persistent myofibroblast activation and extracellular matrix deposition. Inner nuclear membrane (INM) proteins organise nuclear architecture and participate in the DNA damage response, but whether they influence epithelial senescence and fibrogenesis is unknown. Here we identify SAMP1/TMEM201, an INM protein that binds lamin A/C, emerin and LINC-complex components, as a compartment-selective protector of AT2 cells. In the bleomycin model of pulmonary fibrosis, SAMP1 was reduced in AT2 cells but unchanged in lung fibroblasts. AT2 cell-specific deletion of Samp1 (Sftpc-Cre^ERT2^; Samp1^flox/flox^) aggravated fibrosis at day 21, with higher Ashcroft scores and increased pulmonary Tnfa and Acta2 expression, whereas intratracheal delivery of AAV6-CAG-Samp1 before bleomycin attenuated both histological fibrosis and these transcriptional responses. In primary AT2 cells analysed immediately after isolation without in vitro stimulation, SAMP1 loss was accompanied by reduced 53BP1 protein, comparable gammaH2AX",
+      "posted_date": "2026-11-09",
+      "server": "biorxiv",
+      "category": "molecular biology",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.06.764769v1",
+      "ingested_at": "2026-11-17T17:22:59.771224"
+    },
+    "10.64898/2026.11.06.764921": {
+      "doi": "10.64898/2026.11.06.764921",
+      "title": "Dual-reporter assay for selective small molecule inhibition of expanded toxic huntingtin",
+      "authors": "Kraichely, E. A.; Kim, S.; Wang, J.-C.; Jung, K. W.; Chung, P.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by an expansion of CAG repeats in exon 1 of the human huntingtin gene (HTT). The resultant pathogenic allele (mHTT) produces a mutant huntingtin protein (mHtt) containing an expanded polyglutamine tract. Because mHtt drives neurodegeneration while wildtype huntingtin (Htt) remains critical for regulation of gene transcription and cell survival, an ideal therapeutic would specifically downregulate mHtt expression while preserving Htt. Small molecules are attractive candidates for HD given their ability to penetrate the blood-brain barrier and amenability to oral dosing, but there remains no high-throughput platform that reports both efficacy and allele selectivity. Here, we present a bacterial assay in which exon 1 of HTT and mHTT, each fused to spectrally distinct fluorescent proteins, are co-expressed in the same cell, allowing simultaneous quantification of their expression in the presence of small molecules. This high-throughput assay isolates the effect of small molecules on huntingtin expression without confounding factors present in mammalian cells, such as endogenous Htt or human RNA-binding proteins. To valida",
+      "posted_date": "2026-11-09",
+      "server": "biorxiv",
+      "category": "biophysics",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.06.764921v1",
+      "ingested_at": "2026-11-17T17:23:08.502497"
+    },
+    "10.64898/2026.11.09.765359": {
+      "doi": "10.64898/2026.11.09.765359",
+      "title": "Reprogramming transcription factor networks with a HOX inhibitor to address Huntington's disease biology beyond mutant huntingtin",
+      "authors": "Klukinov, M.; Orr, R.; Martin, W. K.; Kori, S.; Yeomans, D. C.; Mamet, J.",
+      "abstract": "Huntington's disease (HD) is an inherited neurodegenerative disorder caused by CAG-repeat expansion in the huntingtin (HTT) gene. Although inherited CAG-repeat length and the underlying somatic instability are key determinants of age at onset, they explain only part of onset variability, suggesting additional disease mechanisms. We applied the Core Coefficient (CC), a transcription-factor (TF) network-decoding technology that quantifies TF functional dominance, to >100 post-mortem neuronal transcriptomes from HD and control brain datasets. Among human TF families, the HOX family is the only family that uniformly exhibits quiescence in controls versus large and significant functional dominance in vulnerable neurons of each HD donor brain we investigated. HOX TFs are already dominant at Vonsattel grade 0 and at inherited CAG-repeat length. The magnitude of HOX CC values correlates with age at onset and increases with disease grade and CAG-Age Product. HOX TFs form a self-sustained pathological unit targeting >4,000 genes implicated in neuronal patterning, identity, stress, signaling, structure, and senescence. In zQ175 mice, abrogation of mutant huntingtin (mHTT) protein production o",
+      "posted_date": "2026-11-11",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.09.765359v1",
+      "ingested_at": "2026-11-17T17:23:35.357872"
+    },
+    "10.64898/2026.11.12.766120": {
+      "doi": "10.64898/2026.11.12.766120",
+      "title": "Excitatory neurons downregulate synaptic proteins before motor onset and glia reduce neuronal support in Huntington disease mice",
+      "authors": "Alvarez Pardo, R.; Luo, S.; Rodriguez, P.; Lazaro Sanchez, J.; Albert-Gasco, H.; Olmedo Salinas, C.; Desch, K.; Gubert-Olive, M.; Muncunill, J.; Diaz-Hernandez, M.; Fornasiero, E. F.; Jovanovic, M.; Doron-Mandel, E.; Alvarez-Castelao, B.",
+      "abstract": "Background: Huntington's disease burdens protein homeostasis and affects neurons and glia differently across brain regions, but how these two main cell populations respond as the disease progresses remains unresolved. Whole-tissue proteomes mix these cell types and hide how the proteome of each changes. We therefore measured the proteome of each cell type separately at different disease stages. Methods: We metabolically labelled cell-type-specific proteomes in living R6/1 mice and wild-type littermates for 15 days at different disease stages. We examined cortical and hippocampal excitatory neurons at 1.5, 3 and 7 months, cerebellar inhibitory neurons at 3 and 7 months, and cortical, striatal and cerebellar glia at 7 months. We combined mass spectrometry with functional enrichment and competitive protein-set tests to understand the differential proteostatic response to mutant huntingtin across disease progression, brain regions and cell types. Differential abundance was tested with a peptide-centric linear mixed model (msqRob, Benjamini-Hochberg q < 0.1), and proteins whose levels varied together in cortical and hippocampal neurons were grouped into modules by weighted correlation n",
+      "posted_date": "2026-11-13",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.12.766120v1",
+      "ingested_at": "2026-11-17T17:24:13.738796"
+    },
+    "10.64898/2026.11.12.766291": {
+      "doi": "10.64898/2026.11.12.766291",
+      "title": "Zdhhc17/Hip14 functions in neurons to control behavior via DHHC-dependent and independent mechanisms",
+      "authors": "Cheng, Y.; Santistevan, N. J.; Fink, K.; Jacobson, S.; Mosimann, C.; Burger, A.; Nelson, J. C.",
+      "abstract": "To navigate a complex sensory environment, animals filter out inconsequential sensory inputs and habituate to familiar stimuli. By establishing innate response thresholds and modifying them through habituation, animals can focus on key sensory stimuli while ignoring irrelevant ones. Huntingtin-interacting protein 14 (Hip14), also known as zDHHC17, is a palmitoyl acyltransferase (PAT) that regulates both of these sensory filtering processes. Larval zebrafish lacking Hip14 are hypersensitive to acoustic stimuli and cannot regulate their responses to repeated acoustic stimuli via habituation. Yet how Hip14 regulates these behaviors, and whether it does so through different mechanisms, is unknown. Prior work demonstrates that Hip14 is expressed throughout the nervous system, but where it functions to control these overlapping sensory functions remains unaddressed. We found that the catalytic (DHHC) domain, despite being a defining feature for PATs including Hip14, is not required for regulating acoustic startle sensitivity, but is sufficient to regulate habituation. We find, furthermore, that Hip14 function in either mechanosensory hair cells or neurons can restore normal startle sensi",
+      "posted_date": "2026-11-13",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.12.766291v1",
+      "ingested_at": "2026-11-17T17:24:17.755988"
+    },
+    "10.64898/2026.11.13.766462": {
+      "doi": "10.64898/2026.11.13.766462",
+      "title": "Age-dependent changes in the putamen transcriptome and proteome of a transgenic minipig model of Huntington's disease",
+      "authors": "Kamenna, E.; Nemesh, K.; Cervenka, J.; Sekac, D.; Landles, C.; Kolesnikova, A.; Valekova, I.; Juhas, S.; Juhasova, J.; Osborne, G.; Kupcova Skalnikova, H.; Vodicka, P.; Motlik, J.; Klempir, J.; Ellederova, Z.; Klima, J.",
+      "abstract": "Huntington's disease is an inherited neurodegenerative disorder with no disease-modifying treatment available. Preclinical trials of gene therapies rely on large animal models and the transgenic Huntington's disease (TgHD) minipig is one of them. Minipigs live more than a decade, so the effect of a single dose of gene therapy can be followed for years. The TgHD transgene carries a mixed CAG/CAA repeat that is not expected to expand somatically. However, its putamen, part of the striatum that degenerates first in patients, had not been examined by genome-wide methods, nor beyond 4 years of age. We compared the putamen of transgenic and wild-type minipigs at 4 and 8 years by RNA sequencing and label-free mass spectrometry proteomics, and measured mutant huntingtin by immunoassay. Seven genes were differentially expressed at 4 years and 3,324 at 8 years, and the pathway changes of the transcriptome and the proteome were concordant at that age. The D2 medium spiny neuron marker gene set was reduced at 8 years in both the transcriptome and the proteome. Mitochondrial and oxidative phosphorylation pathways were positively enriched at 4 years and negatively enriched at 8 years. Immune and",
+      "posted_date": "2026-11-16",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.13.766462v1",
+      "ingested_at": "2026-11-17T17:24:45.134159"
+    },
+    "10.64898/2026.11.13.26368039": {
+      "doi": "10.64898/2026.11.13.26368039",
+      "title": "Inter-articulatory Timing of Vocalic Tongue Body and Jaw Movements across Talkers with Dysarthria due to Various Neurological Conditions",
+      "authors": "Thies, T.; Dietrich, M. S.; Mefferd, A.",
+      "abstract": "Purpose: This study compared inter-articulatory timing patterns of the tongue and jaw across talkers with Parkinson's disease (PD), amyotrophic lateral sclerosis (ALS), Huntington's disease (HD), multiple sclerosis (MS), and neurotypical controls (CON) to identify disease-related differences. The study also explored if a talker's tongue body cycle duration, which serve as a proxy for a talker's habitual speech rate, or a talker's reliance on their jaw, as indicated by their jaw movement amplitude, could predict their inter-articulatory timing patterns. Method: Using three-dimensional electromagnetic articulography, the movements of the posterior tongue and jaw were examined in 24 talkers with PD, 19 talkers with ALS, 18 talkers with HD, 18 talkers with MS, and 34 CON during a sentence repetition task ('Buy Kaia a kite'). The tongue movement during the segment [kai] served as the reference signal (tongue body cycle) for which the phase angle of the jaw reaching the maximum opening position during [kai] was calculated. Tongue body cycle durations were measured as the time between the tongue body movement onset to the tongue body movement offset. The jaw opening amplitude was measured",
+      "posted_date": "2026-11-16",
+      "server": "medrxiv",
+      "category": "neurology",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.11.13.26368039v1",
+      "ingested_at": "2026-11-17T17:26:07.561977"
     }
   },
-  "last_run": "2026-11-08T15:06:23.797429",
-  "total_preprints": 107
+  "last_run": "2026-11-17T17:26:10.514218",
+  "total_preprints": 114
 }
