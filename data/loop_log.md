@@ -3295,3 +3295,20 @@ The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-
 - PMID 43033059 (protein-homeostasis repair rescues REM sleep dysfunction in HD mice, Sleep) — would be the first sleep-mechanism entry; h068 and h099 are glymphatic/CSF, not sleep architecture.
 - PMID 42998188 (hepatic secretome-microglia axis), 43032329 (oxidative-stress strategies review), 42979923 (Rhes/PINK1-Parkin mitophagy review), 42988005 and 42478714 (machine-learning prognosis), 42644714 (D1R/D2R MSN vulnerability).
 - Carried over: 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-17 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** New hypothesis h112 added (proteostasis repair with REM sleep as the endpoint)
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR. Branch already contains origin/main; `git rebase` stalls on old merge commits, so it was aborted with no changes lost.
+- Added **h112** from PMID 43033059 (Sleep, Nov 2026) [score: 46, status: exploring]. Tracker now holds 103 entries. Complements h068 (glymphatic): that covers sleep affecting clearance, this covers clearance affecting sleep.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- Mouse data only. Abstract truncated at 500 characters and PubMed still refused by the egress proxy (CONNECT 403), so the specific intervention and effect sizes were not verified; the entry names the mechanism class, not a drug.
+- data_fetcher.py not run; data/data.json on this branch stays at 2026-11-08.
+
+### Still unassessed (for the next run)
+- PMID 42998188, 43032329, 42979923, 42988005, 42478714, 42644714, 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.

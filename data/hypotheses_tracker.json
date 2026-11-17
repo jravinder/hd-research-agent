@@ -2782,8 +2782,37 @@
       "dates": [
         "2026-11-16T18:30:00"
       ]
+    },
+    {
+      "id": "h112",
+      "drug": "Proteostasis repair as a sleep therapy (autophagy-enhancing / aggregate-clearing interventions aimed at REM sleep dysfunction; specific agent in the source study not yet verified)",
+      "target": "Neuronal protein homeostasis (selective autophagy of mutant huntingtin aggregates) in sleep-regulating circuits, with REM sleep architecture as the readout rather than motor or cognitive scores",
+      "rationale": "Sleep disruption is common in HD and often appears before motor onset, but the tracker had no entry that treats sleep as a therapeutic endpoint. The nearest entry, h068 (glymphatic clearance), runs the arrow one way: poor sleep reduces mHTT clearance. PMID 43033059 (Sleep, Nov 2026; Wang R, Croce KR, Zhen F) runs it the other way: repairing disrupted protein homeostasis improves REM sleep dysfunction in mouse models of HD, with autophagy and protein aggregates as keywords. The two together describe a loop that could be attacked from either side. The hypothesis tracked here: restoring aggregate clearance in sleep-regulating neurons improves REM sleep in HD, and REM sleep measures (polysomnography or wearable EEG) could serve as an early, objective, repeatable readout for proteostasis-targeted therapies, including the autophagy entries already tracked (h004 rapamycin, h053 urolithin A, h093 ARAA circuit). Testable next steps: read the full text to identify the exact intervention, which REM parameters changed, and in which models; check whether REM changes precede motor signs in the same mice; and see whether any HD trial already collects sleep EEG that could be reanalysed.",
+      "evidence_for": [
+        "PMID 43033059 (Sleep, Nov 2026): repairing disrupted protein homeostasis ameliorates REM sleep dysfunction in mouse models of HD (plural models, per the title)",
+        "Sleep disturbance is frequent in HD and documented in premanifest gene carriers, so a sleep endpoint could reach people earlier than motor scales",
+        "Complements h068: that entry covers sleep driving clearance, this one covers clearance driving sleep, so the two describe a single loop",
+        "REM sleep is objectively measurable with polysomnography and increasingly with wearable EEG, which would make it a practical trial readout"
+      ],
+      "evidence_against": [
+        "Mouse data only; mouse sleep architecture differs from human sleep, and no human data is reported here",
+        "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy returns CONNECT 403), so the specific intervention, the models, the REM parameters and effect sizes were not verified; the entry is framed around the mechanism class, not a named drug, for that reason",
+        "Autophagy enhancers are already well represented in the tracker; what is new here is the sleep endpoint, not the mechanism",
+        "A sleep improvement could be secondary to general health improvement in treated mice rather than a circuit-specific effect",
+        "Educational hypothesis only, not medical advice, and we are data scientists rather than clinicians"
+      ],
+      "scores": [
+        46
+      ],
+      "source_pmids": [
+        "43033059"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-17T06:00:00"
+      ]
     }
   ],
-  "last_run": "2026-11-16T18:30:00",
-  "total_refinements": 56
+  "last_run": "2026-11-17T06:00:00",
+  "total_refinements": 57
 }
