@@ -3331,3 +3331,12 @@ The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-
 ### Still unassessed (for the next run)
 - PMID 42644714 (D1R vs D2R MSN vulnerability), 43032329 (oxidative-stress strategies review), 42979923 (Rhes/PINK1-Parkin mitophagy review; may refine h098 rather than add), 42988005 and 42478714 (machine-learning prognosis).
 - Carried over: 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-17 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, rebased onto origin/main at ad50ccf)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed, ClinicalTrials.gov, Open Targets and HDBuzz all unreachable from the cloud egress proxy (CONNECT 403 / no connection), so data_fetcher.py could not refresh data.json.
+- Scanned the newest available corpus instead: the 2026-11-16 data.json on open refresh PR #398 (20 papers). Every PMID is either already tracked (h096-h113) or was reviewed and set aside in earlier runs (e.g. 43032329 oxidative-stress review, 42550884 myelin lipids, 43033885 computer-vision locomotor analysis).
+- Rebase conflicts in index.html/data.json resolved by taking main's versions; all hypotheses h084, h091-h113 retained (104 total). index.html regenerated with build_site.py --no-deploy; check_site_links.py --local passed.
