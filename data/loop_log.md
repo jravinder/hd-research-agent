@@ -3351,3 +3351,26 @@ The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-
 - Scanned the newest available corpus read-only: data.json on refresh PR #399 (last_updated 2026-11-17T17:26 UTC). It holds the same 20 papers as #398. Every PMID is either tracked (h096-h113) or was assessed and set aside in earlier runs. The paper_scout_corpus has no PMID that is not already in the tracker or this log.
 - 11 trial NCT IDs are not referenced in the tracker, but all are observational, biobank, imaging or rehabilitation studies (e.g. NCT07010705 digital endpoints, NCT05360082 SynVest-1 PET), so none is a drug candidate.
 - No code or index.html changes this run.
+
+## 2026-11-18 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main at ad50ccf)
+**Status:** Two existing hypotheses corrected (h040 RG6496, h024 votoplam). No new drug added.
+
+### Source signal
+PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease clinical trials update: August 2026"; Farag, Kinyomi, Tabrizi). Earlier runs had not assessed it. It states:
+- RG6496 (Roche) is an **allele-selective antisense oligonucleotide** that lowers mutant HTT while largely sparing wild-type HTT, and its first-in-human Phase I (POINT-HD) was launched and then **discontinued**.
+- **INVEST-HD**, a Phase III efficacy trial of votoplam (Novartis), has launched.
+
+### What was done
+- **h040 RG6496:** the entry called the mechanism "undisclosed" and guessed from the compound number that it was not an ASO. That guess was wrong. Updated the drug name, target, rationale and evidence, linked it to h111 (allele-selective ASOs), and lowered the score from 62 to 55 (status stays terminated).
+- **h024 votoplam:** the target field said "HTT protein aggregation / PDE10A pathway", which was wrong. Corrected it to HTT pre-mRNA splicing modifier (formerly PTC518), added the INVEST-HD Phase III evidence, and left the score unchanged at 76.
+- Regenerated index.html with `python3 src/build_site.py --no-deploy` (needed `pip install requests` first). `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- PubMed, ClinicalTrials.gov and HDBuzz are still refused by the egress proxy (CONNECT 403), so data_fetcher.py was not run and data/data.json on this branch stays at 2026-11-08. The corpus came from data.json on refresh PR #399 (2026-11-17), read without changing it.
+- Our copy of the abstract cuts off after 500 characters. It gives no reason for the POINT-HD discontinuation, so none is claimed.
+- The votoplam = PTC518 splicing-modifier identity comes from public pipeline information, not from this abstract.
+
+### Still unassessed
+- Nothing new in the #399 corpus. The PMIDs carried over in earlier entries were already set aside.

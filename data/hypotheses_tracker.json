@@ -440,27 +440,33 @@
     {
       "id": "h024",
       "drug": "Votoplam (Novartis)",
-      "target": "HTT protein aggregation / PDE10A pathway / striatal neuroprotection",
-      "rationale": "Votoplam is Novartis's HD candidate with the largest active clinical program: Phase 3 trial NCT07326709 (770 patients, started March 2026), plus Phase 2 extension NCT06254482 (144 patients). HDBuzz May 2026: 2-year votoplam data suggests disease progression may slow. With 770 patients enrolled, this is the biggest HD drug trial currently running. If positive, it would be the first disease-modifying treatment approved for HD.",
+      "target": "HTT pre-mRNA splicing (oral small-molecule splicing modifier that lowers huntingtin; formerly PTC518). Corrected 2026-11-18: previously listed as 'HTT protein aggregation / PDE10A pathway', which was wrong",
+      "rationale": "Votoplam is Novartis's HD candidate with the largest active clinical program: Phase 3 trial NCT07326709 (770 patients, started March 2026), plus Phase 2 extension NCT06254482 (144 patients). HDBuzz May 2026: 2-year votoplam data suggests disease progression may slow. With 770 patients enrolled, this is the biggest HD drug trial currently running. If positive, it would be the first disease-modifying treatment approved for HD. Refinement 2026-11-18: PMID 42895253 (Journal of Huntington's Disease, Nov 2026 trials update; Farag M, Kinyomi O, Tabrizi SJ) reports the launch of INVEST-HD, a Phase III efficacy trial of votoplam, one of two Phase III efficacy trials launched in this period. The target field was corrected: votoplam (PTC518, licensed to Novartis) is an oral HTT splicing modifier that lowers total huntingtin, mechanistically closer to SKY-0515 (h023) than to PDE10A inhibitors (h045). The abstract in our corpus is truncated, so the INVEST-HD design details are taken from the trial registry entry already cited here rather than from this paper.",
       "scores": [
+        76,
         76
       ],
       "dates": [
-        "2026-06-29T18:03:52.000000"
+        "2026-06-29T18:03:52.000000",
+        "2026-11-18T00:22:35.253655"
       ],
       "status": "in_trials",
       "evidence_for": [
         "NCT07326709: Phase 3 RCT, 770 patients (the largest active HD drug trial), started March 2026",
         "NCT06254482: Phase 2 extension, 144 patients (ACTIVE_NOT_RECRUITING)",
         "HDBuzz May 2026: 2-year data suggests disease progression may slow",
-        "Novartis backing: substantial resources for trial execution and regulatory navigation"
+        "Novartis backing: substantial resources for trial execution and regulatory navigation",
+        "PMID 42895253 (JHD, Nov 2026): independent peer-reviewed trials update confirms the Phase III INVEST-HD efficacy trial of votoplam has launched"
       ],
       "evidence_against": [
         "Phase 2 data showed slowing rather than reversal \u2014 modest effect size",
-        "Mechanism of action not publicly detailed \u2014 reduces interpretability for combination strategies",
+        "Corrected 2026-11-18: an earlier version said the mechanism was not publicly detailed. Votoplam is an HTT splicing modifier (total, not allele-selective, HTT lowering), so it shares the wild-type-HTT question raised in h111/h040",
         "770-patient Phase 3 is still recruiting \u2014 final readout is years away"
       ],
-      "source": "NCT07326709-NCT06254482-HDBUZZ-MAY2026"
+      "source": "NCT07326709-NCT06254482-HDBUZZ-MAY2026",
+      "source_pmids": [
+        "42895253"
+      ]
     },
     {
       "id": "h025",
@@ -902,32 +908,41 @@
     },
     {
       "id": "h040",
-      "drug": "RG6496 (Roche/Hoffmann-La Roche HD candidate)",
-      "target": "Undisclosed target \u2014 second independent HD molecular program from Roche (distinct from tominersen RG6042 and SPK-10001 Spark AAV)",
-      "rationale": "RG6496 is Roche's second active Phase 1 HD drug in simultaneous clinical development alongside SPK-10001 (Spark Therapeutics AAV gene therapy, h034). NCT07246941 (Phase 1, RECRUITING, 2026) places RG6496 as a completely distinct compound from both tominersen (RG6042, total-HTT-lowering intrathecal ASO, h032) and SPK-10001 (intraparenchymal AAV gene therapy, h034) \u2014 Roche is running THREE parallel HD programs simultaneously. The RG6496 compound number places it in Roche's 'RG6000-series' biologics or RNA therapeutics pipeline, suggesting a small molecule, antibody, or novel RNA modality that addresses an undisclosed HD-relevant target. Roche's willingness to invest in a third independent HD program simultaneously signals strong institutional conviction in the HD market and likely represents a mechanistically distinct approach to complement their ASO (tominersen) and gene therapy (SPK-10001) programs \u2014 possibly a small-molecule brain-penetrant approach, a next-generation RNA therapy with improved CNS delivery, or an antibody targeting a novel HD-relevant protein. The compound-number gap between RG6042 (tominersen) and RG6496 (>400 numbers apart) suggests this is not an analogue of tominersen but a distinct chemistry class. Having three simultaneous Roche HD programs (two Phase 1 + one Phase 2 GENERATION HD2) is unprecedented in the HD pipeline and represents a major industry bet on the disease area.",
+      "drug": "RG6496 (Roche allele-selective HTT antisense oligonucleotide; POINT-HD Phase I discontinued)",
+      "target": "Mutant HTT mRNA, lowered allele-selectively (aims to spare wild-type huntingtin). Corrected 2026-11-18: previously listed as an undisclosed target",
+      "rationale": "RG6496 is Roche's second active Phase 1 HD drug in simultaneous clinical development alongside SPK-10001 (Spark Therapeutics AAV gene therapy, h034). NCT07246941 (Phase 1, RECRUITING, 2026) places RG6496 as a completely distinct compound from both tominersen (RG6042, total-HTT-lowering intrathecal ASO, h032) and SPK-10001 (intraparenchymal AAV gene therapy, h034) \u2014 Roche is running THREE parallel HD programs simultaneously. The RG6496 compound number places it in Roche's 'RG6000-series' biologics or RNA therapeutics pipeline, suggesting a small molecule, antibody, or novel RNA modality that addresses an undisclosed HD-relevant target. Roche's willingness to invest in a third independent HD program simultaneously signals strong institutional conviction in the HD market and likely represents a mechanistically distinct approach to complement their ASO (tominersen) and gene therapy (SPK-10001) programs \u2014 possibly a small-molecule brain-penetrant approach, a next-generation RNA therapy with improved CNS delivery, or an antibody targeting a novel HD-relevant protein. The compound-number gap between RG6042 (tominersen) and RG6496 (>400 numbers apart) suggests this is not an analogue of tominersen but a distinct chemistry class. Having three simultaneous Roche HD programs (two Phase 1 + one Phase 2 GENERATION HD2) is unprecedented in the HD pipeline and represents a major industry bet on the disease area. Refinement 2026-11-18: PMID 42895253 (Journal of Huntington's Disease, Nov 2026, 'Huntington's disease clinical trials update: August 2026'; Farag M, Kinyomi O, Tabrizi SJ) states that RG6496 is an allele-selective antisense oligonucleotide designed to lower mutant huntingtin while largely preserving wild-type huntingtin, and reports the launch and subsequent discontinuation of POINT-HD, its first-in-human Phase I study. That corrects two things in this entry. First, the speculation above that RG6496 might be a small molecule, antibody or non-ASO modality, and the compound-number reasoning behind it, was wrong: it is an ASO. Second, it is mechanistically the clinical-stage example of the SNP/allele-selective strategy tracked in h111, not a black box. Why it still matters: the open question for allele-selective lowering (does sparing wild-type HTT widen the therapeutic window over pan-allelic tominersen, h032?) now has no Roche program testing it in people. The truncated abstract does not give the reason for discontinuation, so this run does not attribute it to safety, efficacy or portfolio decisions. Status stays 'terminated'; score lowered from 62 to 55 because the program is stopped, while the mechanism itself remains live under h111.",
       "scores": [
-        62
+        62,
+        55
       ],
       "dates": [
-        "2026-07-04T18:00:00"
+        "2026-07-04T18:00:00",
+        "2026-11-18T00:22:35.253655"
       ],
       "status": "terminated",
       "evidence_for": [
         "NCT07246941: Phase 1 RCT of RG6496 vs. Placebo in Huntington's Disease, RECRUITING 2026 \u2014 Hoffmann-La Roche",
         "Third simultaneous Roche HD program: GENERATION HD2 (tominersen/h032, Phase 2), NCT06826612 (SPK-10001/h034, Phase 1), and NCT07246941 (RG6496) \u2014 unprecedented industry investment depth in HD",
-        "Roche compound-series distinct from RG6042 (tominersen): RG6496 number gap implies different chemistry class, not an ASO analogue",
+        "Corrected 2026-11-18: an earlier version argued from the compound number that RG6496 was not an ASO. PMID 42895253 states it is an allele-selective ASO, so it is the first clinical test of allele-selective HTT lowering from a large sponsor (see h111)",
         "Roche's HD track record: tominersen Phase 2 restart demonstrates institutional commitment to finding the right dose/patient combination even after Phase 3 halt",
         "Placebo-controlled Phase 1 design: inclusion of placebo arm in a safety/PK study suggests early signals were encouraging enough to warrant rigorous blinding from the outset"
       ],
       "evidence_against": [
-        "Mechanism and target are not publicly disclosed \u2014 cannot assess mechanistic novelty or overlap with existing programs",
+        "Corrected 2026-11-18: mechanism is now disclosed (allele-selective HTT ASO, PMID 42895253). It overlaps with h111 (SNP-targeted allele-selective ASOs) rather than being a new mechanistic class",
         "Score held low (62) due to complete absence of published preclinical or clinical data \u2014 the compound is a black box",
         "Phase 1 safety/PK only \u2014 no efficacy data for HD-relevant outcomes expected for 18-24 months",
         "If mechanism overlaps with h032 (tominersen) or h023 (SKY-0515), differentiation is delivery-chemistry only and not a new mechanistic class",
         "Roche's GENERATION HD1 Phase 3 halt creates precedent risk \u2014 even well-resourced programs can be derailed by unexpected adverse effect profiles in HD",
-        "HDBuzz July 2026: Roche ended RG6496 programme alongside tominersen \u2014 both programmes stopped after disappointing results; non-allele-selective ASO strategy abandoned by Roche"
+        "HDBuzz July 2026: Roche ended the RG6496 programme alongside tominersen. Note 2026-11-18: an earlier summary here called this the end of a non-allele-selective ASO strategy; RG6496 was in fact allele-selective (PMID 42895253)",
+        "PMID 42895253 (JHD, Nov 2026): POINT-HD, the first-in-human Phase I of RG6496, was launched and then discontinued. Reason not stated in the abstract available to us"
       ],
-      "source": "NCT07246941-ROCHE-RG6496-PHASE1-2026"
+      "source": "NCT07246941-ROCHE-RG6496-PHASE1-2026",
+      "source_pmids": [
+        "42895253"
+      ],
+      "related_trials": [
+        "NCT07246941"
+      ]
     },
     {
       "id": "h041",
@@ -2842,6 +2857,6 @@
       ]
     }
   ],
-  "last_run": "2026-11-17T12:00:00",
-  "total_refinements": 57
+  "last_run": "2026-11-18T00:22:35.253655",
+  "total_refinements": 59
 }
