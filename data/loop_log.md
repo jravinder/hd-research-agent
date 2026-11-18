@@ -3393,3 +3393,14 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - PR hygiene: #381 is the active rolling `auto/improve-*` PR (the older #192 is stale); no new PR opened.
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets all still unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
 - No refresh PR newer than #399 (2026-11-17), whose corpus was fully assessed in the two earlier runs today. No code or index.html changes this run.
+
+## 2026-11-18 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is the active rolling `auto/improve-*` PR (older #192 is stale); no new PR opened.
+- PubMed still unreachable from the cloud egress proxy, so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
+- Read the new refresh PR #400 corpus (last_updated 2026-11-18T17:00 UTC) without changing it. One paper not yet assessed: PMID 42627394 (J Huntingtons Dis, Nov 2026), a Swedish medical chart review of indications and timing of PEG feeding-tube placement for dysphagia and weight loss. It is about clinical care, with no drug or mechanism to test, so it is not a candidate. It could feed a future care or nutrition resource section.
+- 13 trial NCT IDs are not referenced in the tracker. All are observational, biobank, imaging, cognitive-assessment or behavioural studies (e.g. NCT06626412 SV2A PET, NCT06082713 extracellular vesicles, NCT07213648 threat-interpretation bias training). None tests a drug.
+- No code or index.html changes this run.
