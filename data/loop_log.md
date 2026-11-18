@@ -3374,3 +3374,13 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 
 ### Still unassessed
 - Nothing new in the #399 corpus. The PMIDs carried over in earlier entries were already set aside.
+
+## 2026-11-18 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only open `auto/improve-*` PR; no second PR opened.
+- PubMed, ClinicalTrials.gov, Open Targets and HDBuzz all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
+- No refresh PR newer than #399 (2026-11-17T17:26 UTC). Re-checked its papers, trials, HDBuzz items and paper_scout_corpus against the tracker and this log: the only IDs not yet referenced are 9 observational, biobank, diagnostic or rehabilitation trials (e.g. NCT00051324 PREDICT-HD, NCT06941662 biobank, NCT06807892 exergames). None tests a drug, so none is a candidate.
+- No code or index.html changes this run.
