@@ -117,7 +117,10 @@
       "evidence_against": [
         "Mechanism is counterintuitive \u2014 inhibiting a DUB to restore clearance needs more validation"
       ],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "source_pmids": [
+        "41578740"
+      ]
     },
     {
       "id": "h011",
@@ -182,7 +185,10 @@
         "CRISPR delivery to neurons at scale remains technically challenging",
         "Msh3 has roles in normal DNA repair \u2014 long-term KO effects unclear"
       ],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "source_pmids": [
+        "42327018"
+      ]
     },
     {
       "id": "h014",
@@ -205,7 +211,11 @@
         "HTT1a biology still being characterized \u2014 off-isoform effects possible",
         "Clinical ASOs targeting HTT1a not yet in trials"
       ],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "source_pmids": [
+        "42265016",
+        "41622913"
+      ]
     },
     {
       "id": "h015",
@@ -457,7 +467,10 @@
         "Splicing modulators may have off-target effects on other pre-mRNAs with similar splice sites",
         "HTT lowering degree may be insufficient \u2014 only partial reduction needed for benefit but degree of SKY-0515 effect vs intrathecal ASOs unclear"
       ],
-      "source": "NCT06873334-NCT07378644-HDBUZZ-JUN2026"
+      "source": "NCT06873334-NCT07378644-HDBUZZ-JUN2026",
+      "source_pmids": [
+        "41295902"
+      ]
     },
     {
       "id": "h024",
@@ -633,7 +646,10 @@
         "VMAT2 inhibition can worsen depression and cause parkinsonism \u2014 adverse effect monitoring burden is significant given HD's psychiatric comorbidity profile",
         "Score held at 70 rather than higher because the mechanistic class (VMAT2 inhibition) is not disease-modifying and largely supersedes rather than supplements the existing evidence base"
       ],
-      "source": "NCT06312189-FDA-NDA209241-KINECT-HD-VALBENAZINE-NEUROCRINE-2023"
+      "source": "NCT06312189-FDA-NDA209241-KINECT-HD-VALBENAZINE-NEUROCRINE-2023",
+      "source_pmids": [
+        "41651710"
+      ]
     },
     {
       "id": "h030",
@@ -719,7 +735,11 @@
         "Phase 2 efficacy data not yet published; GENERATION HD2 enrollment closed but results pending",
         "HDBuzz July 2026: Roche officially ended tominersen (RG6042) and RG6496 programmes after disappointing GENERATION HD2 results \u2014 confirms non-allele-selective HTT lowering approach insufficient at safe doses"
       ],
-      "source": "NCT05686551-GENERATION-HD2-ROCHE-IONIS-TOMINERSEN-2023"
+      "source": "NCT05686551-GENERATION-HD2-ROCHE-IONIS-TOMINERSEN-2023",
+      "source_pmids": [
+        "41287980",
+        "41295902"
+      ]
     },
     {
       "id": "h033",
@@ -749,7 +769,11 @@
         "Small Phase 1/2 cohort (14 patients in European trial) \u2014 efficacy signal is preliminary; FDA BLA acceptance does not guarantee approval without confirmatory Phase 3 data",
         "AAV immunogenicity: pre-existing AAV5 antibodies in some patients may reduce transduction efficiency; seroprevalence varies by population and limits eligibility"
       ],
-      "source": "NCT05243017-UNIQURE-AMT130-AVV5-MIHTT-BLA-2026"
+      "source": "NCT05243017-UNIQURE-AMT130-AVV5-MIHTT-BLA-2026",
+      "source_pmids": [
+        "41497150",
+        "41295902"
+      ]
     },
     {
       "id": "h034",
@@ -779,7 +803,10 @@
         "Wild-type HTT lowering risk: if non-allele-selective (like other total-HTT-lowering approaches), suppresses essential wild-type HTT functions in BDNF signaling and vesicle transport",
         "Competitive positioning challenge: AMT-130 is already at BLA stage with FDA \u2014 SPK-10001 will need to demonstrate differentiation (safety profile, efficacy, breadth of CNS coverage) to gain market share"
       ],
-      "source": "NCT06826612-SPARK-ROCHE-SPK10001-PHASE12-2025"
+      "source": "NCT06826612-SPARK-ROCHE-SPK10001-PHASE12-2025",
+      "source_pmids": [
+        "41295902"
+      ]
     },
     {
       "id": "h035",
@@ -1312,7 +1339,10 @@
         "Chronic caspase-1/IL-1\u03b2 inhibition could impair host defense (infection susceptibility) \u2014 especially relevant for a lifetime HD preventive therapy",
         "Some NLRP3 activation may be neuroprotective (clearance of dead cells, alerting adaptive immunity) \u2014 blanket inhibition could theoretically impede tissue repair in striatum"
       ],
-      "source": "NLRP3-INFLAMMASOME-HD-NEUROINFLAMMATION-JULY2026"
+      "source": "NLRP3-INFLAMMASOME-HD-NEUROINFLAMMATION-JULY2026",
+      "source_pmids": [
+        "41906693"
+      ]
     },
     {
       "id": "h052",
@@ -1863,7 +1893,10 @@
         "MB is a monoamine oxidase inhibitor (MAO-A/B) at higher doses \u2014 serotonin syndrome risk if combined with SSRIs (commonly used in HD for psychiatric symptoms)",
         "Dose optimization is non-trivial: neuroprotective MB doses may differ substantially from the approved methemoglobinemia dose (1-2 mg/kg IV); oral bioavailability at neuroprotective doses needs HD-specific PK study"
       ],
-      "source": "PMC12610986-METHYLENE-BLUE-HD-2026"
+      "source": "PMC12610986-METHYLENE-BLUE-HD-2026",
+      "source_pmids": [
+        "42939402"
+      ]
     },
     {
       "id": "h070",
