@@ -3428,3 +3428,27 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 ### Honest limits / follow-up
 - 42 early hypotheses cite no PMID anywhere, including 5 of the 6 highest-scored cards on the homepage (h009 anle138b, h012 CYP46A1/efavirenz, h013 Msh3 CRISPR, h014 HTT1a ASO, h022 PROTACs). Those cards show no Sources row. Finding their primary papers needs PubMed, which is still blocked here.
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08. No refresh PR newer than #400, which was assessed earlier.
+
+## 2026-11-19 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** Data improvement: 10 early hypotheses now cite PubMed sources. No new drug added.
+
+### What was done
+- Follow-up to the second run. PubMed is still blocked here, so this run searched the papers already in the repo instead: `papers_full.json`, `corpus.json`, `data.json` and `knowledge_base.json`, 242 unique PMIDs in total. For each hypothesis with no PMID, it looked for papers whose title or abstract names that exact drug or target.
+- A PMID was added to `source_pmids` only if the paper is about HD and directly about that drug or target:
+  - h010 UCHL3: 41578740 (UCHL3 targeting in HD neuronal models)
+  - h013 Msh3 CRISPR: 42327018 (somatic CRISPR editing of Msh3 in HD mice)
+  - h014 HTT1a ASO: 42265016 ("Which HTT transcript to lower?"), 41622913 (HTT1a starts aggregation)
+  - h023 SKY-0515, h034 SPK-10001: 41295902 (HD clinical trials update, Oct 2025)
+  - h029 valbenazine: 41651710 (systematic review of VMAT2 inhibitors in HD)
+  - h032 tominersen: 41287980 (CSF tominersen vs biomarkers), 41295902
+  - h033 AMT-130: 41497150 (AMT-130 review), 41295902
+  - h051 NLRP3: 41906693 (MCC950 in HD mice)
+  - h069 methylene blue: 42939402 (methylene blue in 3-NP rat HD model)
+- The homepage cards for h013 and h014, two of the highest-scored cards, now show a Sources row. Regenerated index.html with `python3 src/build_site.py --no-deploy`. `scripts/check_site_links.py --local .` passed.
+
+### What was rejected (honest limits)
+- Papers that matched on keywords but were not specific enough were skipped: general metformin, GLP-1 and cGAS-STING reviews with no HD focus, a caloric-restriction review that mentions HD only in passing (h003/h004/h061), and a cholesterol/BDNF paper that is not the lipid-dimerization paper h011 refers to.
+- Some added PMIDs came out after the hypothesis was created (e.g. 42265016, 42939402). They are supporting sources, not the original trigger. The h069 methylene blue paper is a different study from the PMC12610986 paper cited in its evidence text.
+- 32 hypotheses still have no PMID, including h009 anle138b, h012 CYP46A1/efavirenz and h022 PROTACs. Filling those needs PubMed, which is still unreachable from the cloud egress proxy (along with ClinicalTrials.gov, HDBuzz and Open Targets). data/data.json stays at 2026-11-08.
