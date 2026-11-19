@@ -3452,3 +3452,18 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - Papers that matched on keywords but were not specific enough were skipped: general metformin, GLP-1 and cGAS-STING reviews with no HD focus, a caloric-restriction review that mentions HD only in passing (h003/h004/h061), and a cholesterol/BDNF paper that is not the lipid-dimerization paper h011 refers to.
 - Some added PMIDs came out after the hypothesis was created (e.g. 42265016, 42939402). They are supporting sources, not the original trigger. The h069 methylene blue paper is a different study from the PMC12610986 paper cited in its evidence text.
 - 31 hypotheses still have no PMID, including h009 anle138b, h012 CYP46A1/efavirenz and h022 PROTACs. Filling those needs PubMed, which is still unreachable from the cloud egress proxy (along with ClinicalTrials.gov, HDBuzz and Open Targets). data/data.json stays at 2026-11-08.
+
+## 2026-11-19 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov and Open Targets were still unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run here.
+- Read today's refresh PR #401 (data.json 2026-11-19T17:17 UTC) and compared it with #400:
+  - One paper new to the feed: PMID 42644714 (D1R vs D2R MSN vulnerability, Brain Pathology). It was already assessed in earlier runs. It is a vulnerability-mapping study with no candidate agent, and the striatal cAMP/indirect-pathway angle is covered by h045-class PDE10A and h050 A2A hypotheses.
+  - Every other PMID in the feed that is missing from the local corpora (43032329, 42550884, 42910642, 42599294, 42856241, 42446188, 43036698, 42500999, 42978039, 42610977, 43033885, 42478714) is already logged as assessed or already tracked (h099, h109, h110, h111, h057).
+  - Trials: the list only rotated. Drug trials are already tracked (RG6496 h040, SKY-0515 h023, AMT-130 h033, valbenazine h029, thiamine/biotin h054, NAC h027). The rest are observational, biobank, imaging or rehabilitation studies. Home tDCS (NCT06843252) stays deferred as before. MUSIC-HD (NCT06414967, music therapy for irritability) is noted for later, but a trial registration alone is too thin for a hypothesis.
+  - HDBuzz: one new item, "A Brief History of HD Clinical Trials". It is a history piece with no new candidate.
+- Searched the new corpus for primary sources for h009 anle138b, h012 CYP46A1/efavirenz and h022 PROTACs, which still have no PMID. Found none.
+- No code or index.html changes this run.
