@@ -3414,3 +3414,17 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
 - No refresh PR newer than #400 (2026-11-18T17:00 UTC), whose corpus was fully assessed in the previous run.
 - `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-19 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** Site improvement: homepage hypothesis cards now link to their PubMed sources. No new drug added.
+
+### What was done
+- The "Research Ideas" cards on the homepage showed a score and evidence counts, but did not link to any paper. That broke the "every data point links back to its source" rule. `build_hypotheses_html` in `src/build_site.py` now adds a "Sources:" row with up to 3 PubMed links per card. It uses `source_pmids` first, then any PMID cited in the rationale or evidence text.
+- 76 older hypotheses had no `source_pmids` field at all. 34 of them (h015-h080) already cited a PMID in their evidence text, so those PMIDs were copied into `source_pmids`. No PMID was invented.
+- Regenerated index.html with `python3 src/build_site.py --no-deploy` (needed `pip install requests` first). `scripts/check_site_links.py --local .` passed.
+
+### Honest limits / follow-up
+- 42 early hypotheses cite no PMID anywhere, including 5 of the 6 highest-scored cards on the homepage (h009 anle138b, h012 CYP46A1/efavirenz, h013 Msh3 CRISPR, h014 HTT1a ASO, h022 PROTACs). Those cards show no Sources row. Finding their primary papers needs PubMed, which is still blocked here.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08. No refresh PR newer than #400, which was assessed earlier.
