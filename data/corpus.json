@@ -3526,10 +3526,108 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "42446188": {
+      "pmid": "42446188",
+      "title": "Practical recommendations for the treatment of chorea associated with Huntington's disease: An expert consensus.",
+      "abstract": "Huntington's disease (HD) is a rare, autosomal dominant neurodegenerative disorder caused by a pathogenic CAG expansion in the huntingtin gene, classically characterized by a triad of cognitive, psychiatric, and motor symptoms. Involuntary movements known as chorea are the most notable feature of HD. Despite the negative impact chorea can have on many aspects of day-to-day life, pharmacologic treatment remains underutilized in clinical practice. Barriers include anosognosia, a complex treatment ",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Nov",
+      "authors": "Furr Stimming E, Bang J, Brown A, Bulica B, Frank S et al. (11 authors)",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-19T17:17:01.663476",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42873357": {
+      "pmid": "42873357",
+      "title": "The small giant actor in the pathogenesis of neurodegenerative diseases: Microtubules.",
+      "abstract": "Neurodegenerative diseases are a clinically and pathologically diverse group of disorders characterized by progressive neuronal dysfunction, synaptic impairment, and neuronal loss. Although research has traditionally focused on disease-associated protein misfolding and aggregation, increasing evidence implicates abnormalities of cytoskeletal organization and intracellular transport in several neurodegenerative conditions. Microtubules contribute to neuronal polarity, axonal and dendritic transpo",
+      "journal": "Metabolic brain disease",
+      "date": "2026 Oct",
+      "authors": "G\u00fcndo\u011fdu AA, \u00d6zkan NG, Adap\u0131nar D\u00d6",
+      "query": "huntington disease treatment",
+      "discovered": "2026-11-19T17:17:01.663510",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "42261003": {
+      "pmid": "42261003",
+      "title": "Cerebellar Ataxia and Chorea: Genetic Etiologies and Key Considerations for Diagnosis and Management.",
+      "abstract": "The differential diagnosis of progressive ataxia is broad. Multiple degenerative, inherited, and acquired causes of ataxia must be considered. The presence of chorea as part of the clinical phenotype provides invaluable clinical information which may help to narrow the differential. There are a limited number of conditions with both prominent chorea and cerebellar ataxia, and it is essential for clinicians to recognize these disorders to direct early disease-specific treatment. We aim to identif",
+      "journal": "Movement disorders clinical practice",
+      "date": "2026 Nov",
+      "authors": "Ramirez-Zamora A, Eisel M, Wang A, Vasquez M, Burns M et al. (13 authors)",
+      "query": "huntington disease gene therapy",
+      "discovered": "2026-11-19T17:17:04.145299",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43032329": {
+      "pmid": "43032329",
+      "title": "Pharmacological strategies to manage oxidative stress in Huntington's disease: from preclinical models to clinical trials.",
+      "abstract": "Huntington disease (HD) is a progressive neurodegenerative disorder for which effective disease-modifying treatments remain limited. Growing evidence indicates that oxidative stress, mitochondrial dysfunction, and impaired cellular antioxidant responses are important contributors to HD pathogenesis and may interact with mechanisms that drive disease progression, including somatic CAG repeat expansion. This narrative review examines therapeutic strategies aimed at restoring redox balance in HD, w",
+      "journal": "Frontiers in pharmacology",
+      "date": "2026",
+      "authors": "Duma\u0142a S, Jedrzejewska A, Kwa\u015bniak-Butowska M, De Sousa PA, Tomczyk M",
+      "query": "huntington somatic expansion CAG",
+      "discovered": "2026-11-19T17:17:06.585407",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43004989": {
+      "pmid": "43004989",
+      "title": "Genome Editing of Mitochondrial Dysfunction in Neurological Disease: Progress and Translational Barriers.",
+      "abstract": "Mitochondrial dysfunction is increasingly recognized as a shared mechanism across neurological disease. Specifically, impaired oxidative phosphorylation, oxidative stress, and mitochondrial DNA damage are factors in primary mitochondrial disorders and major neurodegenerative diseases such as Parkinson, Alzheimer, and Huntington diseases, and amyotrophic lateral sclerosis. This review surveys the mechanisms driving mitochondrial dysfunction and evaluates the current landscape of gene-editing tech",
+      "journal": "The Yale journal of biology and medicine",
+      "date": "2026 Sep",
+      "authors": "Sharma R, Niranjan N, Long A, Sharma R, Safieh F et al. (8 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-11-19T17:17:11.490868",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43035261": {
+      "pmid": "43035261",
+      "title": "Toll-Like Receptor-Driven Neuroinflammation in Neurological Disorders: Signaling Crosstalk and Therapeutic Opportunities.",
+      "abstract": "Toll-like receptors (TLRs) serve as pivotal mediators bridging innate immunity and neuroinflammation, orchestrating pathological cascades that drive neurological disorders. Beyond their sentinel role in pathogen recognition, aberrant TLR activation triggers intricate and destructive signaling networks, including activation of NF-\u03baB, MAPK, JAK/STAT, and PI3K/AKT, alongside IRFs and type I interferon responses that converge on chronic neuroinflammation and subsequent neuronal damage. This review d",
+      "journal": "Journal of neuroscience research",
+      "date": "2026 Nov",
+      "authors": "Sharma A, Singh G, Mannan A, Subramaniyan V, Dua K et al. (6 authors)",
+      "query": "huntington CRISPR",
+      "discovered": "2026-11-19T17:17:11.490899",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43036698": {
+      "pmid": "43036698",
+      "title": "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis and BDNF transport.",
+      "abstract": "Huntington's disease (HD) is a devastating genetic neurodegenerative disorder caused by the abnormal expansion of CAG-repeats, which encode a poly-glutamine stretch in the huntingtin (HTT) protein. HD patients typically carry one wild-type and one mutant allele. We compared pan-allelic (PAN) and allele-selective antisense oligonucleotides (ASOs) targeting a single-nucleotide polymorphism (SNP) in the sequence encoding the mutant isoform in human iPSC-derived cortical neurons carrying 69Q or 109Q",
+      "journal": "Molecular therapy. Nucleic acids",
+      "date": "2026 Dec",
+      "authors": "Lahaye RA, Lemesle A, Cotter L, El Akrouti D, Redeker V et al. (15 authors)",
+      "query": "huntington antisense oligonucleotide",
+      "discovered": "2026-11-19T17:17:13.920429",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-11-08T15:06:36.790090",
-  "total_runs": 21,
+  "last_run": "2026-11-19T17:17:17.957053",
+  "total_runs": 22,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }
