@@ -228,7 +228,10 @@
         "Kinesin/dynein are pleiotropic \u2014 systemic modulation risks wide off-target effects",
         "No HD-specific axonal transport drug in clinical pipeline yet"
       ],
-      "source": "PMID-42181265-JUNE2026"
+      "source": "PMID-42181265-JUNE2026",
+      "source_pmids": [
+        "42181265"
+      ]
     },
     {
       "id": "h016",
@@ -252,7 +255,10 @@
         "Propagation hypothesis for HD is still early-stage \u2014 not yet consensus",
         "Risk of disrupting normal ECM function"
       ],
-      "source": "PMID-42361862-JUNE2026"
+      "source": "PMID-42361862-JUNE2026",
+      "source_pmids": [
+        "42361862"
+      ]
     },
     {
       "id": "h017",
@@ -280,7 +286,10 @@
         "DNMT inhibitors are broadly pleiotropic \u2014 genome-wide demethylation risks",
         "Finding not replicated in mouse models \u2014 pig-specific or species difference unclear"
       ],
-      "source": "PMID-42322611-JUNE2026"
+      "source": "PMID-42322611-JUNE2026",
+      "source_pmids": [
+        "42322611"
+      ]
     },
     {
       "id": "h018",
@@ -304,7 +313,10 @@
         "Phosphoproteomics captures a snapshot \u2014 dynamic changes over disease progression unknown",
         "Kinase inhibitors with CNS penetrance are limited"
       ],
-      "source": "PMID-42231151-JUNE2026"
+      "source": "PMID-42231151-JUNE2026",
+      "source_pmids": [
+        "42231151"
+      ]
     },
     {
       "id": "h019",
@@ -329,7 +341,10 @@
         "Rifaximin minimal systemic absorption \u2014 may not affect CNS mHTT directly",
         "Gut microbiome interventions are variable across individuals"
       ],
-      "source": "PMID-42031349-JUNE2026"
+      "source": "PMID-42031349-JUNE2026",
+      "source_pmids": [
+        "42031349"
+      ]
     },
     {
       "id": "h020",
@@ -354,7 +369,10 @@
         "AMPA PAM approach risks excitotoxicity if neurons are already stressed",
         "Wild-type HTT haploinsufficiency effect may be model-specific (heterozygous KO vs CAG knockin differ)"
       ],
-      "source": "PMID-42209021-JUNE2026"
+      "source": "PMID-42209021-JUNE2026",
+      "source_pmids": [
+        "42209021"
+      ]
     },
     {
       "id": "h021",
@@ -381,7 +399,11 @@
         "NAD+ restoration alone may be insufficient if structural DNA damage is primary driver",
         "PARP1 hyperactivation may be a consequence rather than driver of HD neurodegeneration"
       ],
-      "source": "NCT06853743-PMID-42109206-PMID-41850723"
+      "source": "NCT06853743-PMID-42109206-PMID-41850723",
+      "source_pmids": [
+        "42109206",
+        "41850723"
+      ]
     },
     {
       "id": "h022",
@@ -492,7 +514,10 @@
         "Surgical CNS delivery (stereotactic injection) is more invasive than systemic drug administration",
         "Unknown whether transplanted NPCs are themselves vulnerable to mHTT-induced toxicity from the host environment over time"
       ],
-      "source": "NCT07339514-PMID-41889142-HDBUZZ-JUN2026"
+      "source": "NCT07339514-PMID-41889142-HDBUZZ-JUN2026",
+      "source_pmids": [
+        "41889142"
+      ]
     },
     {
       "id": "h026",
@@ -519,7 +544,10 @@
         "Trial started Feb 2023 but no readout published yet \u2014 progress unclear",
         "Cross-disease trial design reduces HD-specific statistical power; HD sub-cohort size may be small"
       ],
-      "source": "NCT05822908-VICO-THERAPEUTICS-PMID42223016"
+      "source": "NCT05822908-VICO-THERAPEUTICS-PMID42223016",
+      "source_pmids": [
+        "42223016"
+      ]
     },
     {
       "id": "h027",
@@ -818,7 +846,10 @@
         "CAG-repeat RNA binders developed for myotonic dystrophy (CUG repeat) may not have sufficient selectivity for CAG repeats in HD context",
         "Phase-separation modulators are broadly pleiotropic \u2014 condensate dissolution could disrupt normal nuclear RNA processing"
       ],
-      "source": "PMID-42373817-RNA-CONDENSATES-HD-2026"
+      "source": "PMID-42373817-RNA-CONDENSATES-HD-2026",
+      "source_pmids": [
+        "42373817"
+      ]
     },
     {
       "id": "h037",
@@ -846,7 +877,10 @@
         "7,8-DHF: TrkB binding affinity is lower than native BDNF; dose-response and CNS exposure at therapeutic doses needs validation in HD models",
         "PMID 42380167 is a computational model \u2014 causal role of Smarca4 in HD BDNF loss still needs experimental confirmation"
       ],
-      "source": "PMID-42380167-SMARCA4-BDNF-HD-2026"
+      "source": "PMID-42380167-SMARCA4-BDNF-HD-2026",
+      "source_pmids": [
+        "42380167"
+      ]
     },
     {
       "id": "h038",
@@ -875,7 +909,10 @@
         "Kynurenic acid (KYNA) elevation by KMO inhibition also blocks alpha7 nicotinic acetylcholine receptors \u2014 potential cognitive side effects from excess KYNA",
         "IDO1 inhibitors in oncology failed to show synergy with PD-1 blockade in most trials \u2014 cross-indication repurposing requires HD-specific efficacy validation"
       ],
-      "source": "PMID-42162688-CHDI-KMO-INHIBITOR-KYNURENINE-HD"
+      "source": "PMID-42162688-CHDI-KMO-INHIBITOR-KYNURENINE-HD",
+      "source_pmids": [
+        "42162688"
+      ]
     },
     {
       "id": "h039",
@@ -904,7 +941,11 @@
         "Blood-brain barrier penetration: systemically administered anti-C1q mAbs must reach CNS at sufficient concentrations to suppress complement at HD synapses",
         "C1q also has homeostatic roles in synaptic refinement during development \u2014 chronic inhibition in gene-expanded adults starting in childhood (per ChANGE-HD PMID 42348656) could impair synaptic plasticity"
       ],
-      "source": "CHDI-COMPLEMENT-C1Q-HD-SYNAPTIC-PRUNING; ANX005-IND; PMID-42393093-SNRNASEQ-ATLAS"
+      "source": "CHDI-COMPLEMENT-C1Q-HD-SYNAPTIC-PRUNING; ANX005-IND; PMID-42393093-SNRNASEQ-ATLAS",
+      "source_pmids": [
+        "42393093",
+        "42348656"
+      ]
     },
     {
       "id": "h040",
@@ -970,7 +1011,10 @@
         "Novel finding (PMID 42395553) \u2014 not yet replicated or validated in independent HD models or human tissue",
         "CNS-penetrant WWOX modulators do not exist as a clinical drug class \u2014 novel chemistry development required"
       ],
-      "source": "PMID-42395553-WWOX-ATM-DDR-HD-2026"
+      "source": "PMID-42395553-WWOX-ATM-DDR-HD-2026",
+      "source_pmids": [
+        "42395553"
+      ]
     },
     {
       "id": "h042",
@@ -999,7 +1043,10 @@
         "AChE inhibitors produce well-known GI side effects (nausea, diarrhea, vomiting) at therapeutic doses \u2014 tolerability in HD patients already experiencing weight loss and dysphagia is a concern",
         "HD cognitive decline has a subcortical (striatal) rather than cortical (Alzheimer's) pattern \u2014 the striatal cholinergic circuitry differs from the basal forebrain-cortical cholinergic pathway that AChE inhibitors target in Alzheimer's; mechanism transfer is not guaranteed"
       ],
-      "source": "PMID42162688-systematic-review-2026-HD-pharmacotherapy-beyond-motor"
+      "source": "PMID42162688-systematic-review-2026-HD-pharmacotherapy-beyond-motor",
+      "source_pmids": [
+        "42162688"
+      ]
     },
     {
       "id": "h043",
@@ -1027,7 +1074,10 @@
         "Antibody therapy requires IV infusion; cost and access barriers for a rare disease population",
         "Cognitive and imaging signals in Phase 2 were in early-HD subgroup only; unclear if benefit extends to symptomatic HD"
       ],
-      "source": "SIGNAL-HD-NCT02481674-PMID-42393093"
+      "source": "SIGNAL-HD-NCT02481674-PMID-42393093",
+      "source_pmids": [
+        "42393093"
+      ]
     },
     {
       "id": "h044",
@@ -1054,7 +1104,10 @@
         "Cardiolipin stabilization improves function of all ETC complexes \u2014 selectivity for Complex II unclear",
         "HD mitochondrial dysfunction may be downstream of proteostasis/mHTT toxicity, not causally upstream"
       ],
-      "source": "PMID-42268521-July2026"
+      "source": "PMID-42268521-July2026",
+      "source_pmids": [
+        "42268521"
+      ]
     },
     {
       "id": "h045",
@@ -1225,7 +1278,10 @@
         "Mechanistic overlap with PDE10A inhibitors (h045) \u2014 additive benefit vs. single agent unclear",
         "Caffeine epidemiological data is associative and confounded by lifestyle factors"
       ],
-      "source": "PMID-42380167-JULY2026"
+      "source": "PMID-42380167-JULY2026",
+      "source_pmids": [
+        "42380167"
+      ]
     },
     {
       "id": "h051",
@@ -1286,7 +1342,11 @@
         "p21 has paradoxical roles: in some cancer contexts it promotes survival via CDK-independent mechanisms that could theoretically promote senescence in neurons at high doses",
         "Haematological toxicity (neutropenia, grade 3-4) is the class-limiting toxicity \u2014 manageable in cancer with treatment breaks, but a lifetime HD preventive dosing schedule would require careful risk-benefit analysis"
       ],
-      "source": "PMID42409247-CDKN1A-MSN-PROTECTION-JULY2026"
+      "source": "PMID42409247-CDKN1A-MSN-PROTECTION-JULY2026",
+      "source_pmids": [
+        "42409247",
+        "42393093"
+      ]
     },
     {
       "id": "h053",
@@ -1316,7 +1376,11 @@
         "Autophagy/mitophagy hyperactivation could be harmful in neurons: excessive autophagy has been linked to neuronal autophagic cell death in some models; the therapeutic window requires careful dose optimisation",
         "Competing mechanism: the NR/NAD+ hypothesis (h021) already partly activates mitophagy via SIRT1 (which deacetylates and activates LC3 and mitophagy effectors) \u2014 UA's additive benefit on top of NR is unquantified"
       ],
-      "source": "PMID42268521-MITOPHAGY-PINK1-PARKIN-HD-JULY2026"
+      "source": "PMID42268521-MITOPHAGY-PINK1-PARKIN-HD-JULY2026",
+      "source_pmids": [
+        "42268521",
+        "31710411"
+      ]
     },
     {
       "id": "h054",
@@ -1373,7 +1437,10 @@
         "Cortistatin has broad hormonal effects via GHSR (growth hormone secretagogue receptor) \u2014 endocrine off-targets possible",
         "HD-specific preclinical models not yet shown \u2014 paper is a review/mechanistic analysis"
       ],
-      "source": "PMID-42415093-JULY2026"
+      "source": "PMID-42415093-JULY2026",
+      "source_pmids": [
+        "42415093"
+      ]
     },
     {
       "id": "h056",
@@ -1490,6 +1557,9 @@
         "p53 activation can trigger neuronal apoptosis \u2014 requires dose-calibration",
         "CNS penetration of MDM2 inhibitors variable; nutlin-3a BBB data limited",
         "Oncology-optimized compounds may have off-target effects in neurons"
+      ],
+      "source_pmids": [
+        "42409247"
       ]
     },
     {
@@ -1518,7 +1588,10 @@
         "Manufacturing at clinical scale is expensive and not standardized",
         "The specific trial and its design/cargo are unknown \u2014 may be biomarker/diagnostic rather than therapeutic"
       ],
-      "source": "ClinicalTrials-EVs-for-HD-RECRUITING-2026"
+      "source": "ClinicalTrials-EVs-for-HD-RECRUITING-2026",
+      "source_pmids": [
+        "42361862"
+      ]
     },
     {
       "id": "h061",
@@ -1576,7 +1649,10 @@
         "Somatic instability suppression is a novel clinical endpoint \u2014 no validated regulatory path for a drug that slows CAG expansion rather than directly treating symptoms",
         "FAN1 protein levels/activity in post-mitotic HD striatal neurons vs. dividing fibroblasts may differ \u2014 preclinical models may not predict CNS pharmacodynamics"
       ],
-      "source": "PMID-42413168-somatic-instability-era-HD-targeted-therapies-2026-GeM-HD-FAN1-GWAS"
+      "source": "PMID-42413168-somatic-instability-era-HD-targeted-therapies-2026-GeM-HD-FAN1-GWAS",
+      "source_pmids": [
+        "42413168"
+      ]
     },
     {
       "id": "h063",
@@ -1603,7 +1679,10 @@
         "PCNA inhibitors in cancer target replication, not BER \u2014 selectivity for BER gap-fill vs. replication fork is unproven for CNS",
         "Somatic CAG expansion in neurons is post-mitotic (transcription-coupled BER, not replication) \u2014 mechanism validation needed"
       ],
-      "source": "HDBUZZ-JULY2026-GAP-SEAL"
+      "source": "HDBUZZ-JULY2026-GAP-SEAL",
+      "source_pmids": [
+        "42413168"
+      ]
     },
     {
       "id": "h064",
@@ -1630,7 +1709,10 @@
         "p21 upregulation must be tuned carefully \u2014 excessive p21 can induce senescence, which is counterproductive in post-mitotic neurons",
         "Blood-brain barrier penetration varies significantly across HDAC inhibitor classes; vorinostat achieves modest CNS levels"
       ],
-      "source": "PMID-42409247-CDKN1A-MSN-2026"
+      "source": "PMID-42409247-CDKN1A-MSN-2026",
+      "source_pmids": [
+        "42409247"
+      ]
     },
     {
       "id": "h065",
@@ -1660,7 +1742,10 @@
         "Amantadine's dopamine-facilitating mechanism is less relevant post-striatal neurodegeneration when dopamine neurons are compromised",
         "Better-characterized neuroprotective NMDA blockers (riluzole, ceftriaxone) already exist in or adjacent to the tracker"
       ],
-      "source": "PMID-42162688-glutamatergic-HD-pharmacotherapy-review-2026"
+      "source": "PMID-42162688-glutamatergic-HD-pharmacotherapy-review-2026",
+      "source_pmids": [
+        "42162688"
+      ]
     },
     {
       "id": "h066",
@@ -1746,7 +1831,10 @@
         "AQP4 is expressed on astrocyte endfeet near vessels \u2014 modulating it pharmacologically without disrupting other astrocyte functions is non-trivial",
         "mHTT aggregates may be too large for glymphatic clearance (glymphatic clears soluble proteins preferentially)"
       ],
-      "source": "PMID-42430835-JUNE2026"
+      "source": "PMID-42430835-JUNE2026",
+      "source_pmids": [
+        "42430835"
+      ]
     },
     {
       "id": "h069",
@@ -1891,6 +1979,9 @@
         "NTRC compounds are chemical probes, not drug candidates; significant optimization required for drug-like properties (bioavailability, selectivity, CNS penetration)",
         "No HD clinical trial; earliest feasible FIH timeline is 2028-2030 pending probe-to-lead development",
         "Selectivity challenge: inhibiting MLH3 nick-endonuclease without affecting MLH1-PMS2 (MutL\u03b1) canonical MMR function requires careful structure-guided design"
+      ],
+      "source_pmids": [
+        "42436050"
       ]
     },
     {
@@ -1949,7 +2040,10 @@
         "No CDK5 inhibitor currently in HD clinical trial; roscovitine phase 2 data are in oncology and CF, not neurology",
         "CDK5/p25 contribution is one node among many in the HD MSN death cascade \u2014 unlikely to be sufficient as a monotherapy"
       ],
-      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
+      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026",
+      "source_pmids": [
+        "42409247"
+      ]
     },
     {
       "id": "h076",
@@ -2036,7 +2130,10 @@
         "No HD-specific LSD1 clinical trial currently exists \u2014 translational gap between oncology phase 1/2 data and neurodegenerative disease application",
         "BDNF restoration via LSD1 inhibition may partially overlap with h037 (BDNF transcriptional de-repression) and h064 (HDAC1/2 inhibition partially disrupts CoREST) \u2014 additive but not fully orthogonal"
       ],
-      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
+      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION",
+      "source_pmids": [
+        "14563922"
+      ]
     },
     {
       "id": "h079",
@@ -2063,7 +2160,10 @@
         "Risk: p21 induction in mHTT-stressed neurons could trigger apoptotic signaling rather than survival",
         "Flavonoid mechanisms are pleiotropic \u2014 specific CDKN1A contribution vs. other effects would need dissection"
       ],
-      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
+      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026",
+      "source_pmids": [
+        "42409247"
+      ]
     },
     {
       "id": "h080",
@@ -2091,7 +2191,10 @@
         "Selectivity challenge: blocking mHTT multimerization without disrupting wild-type HTT function is not yet achieved by any clinical-stage compound",
         "mHTT oligomers may be protective scaffolds in some contexts; complete multimerization blockade requires careful dose-titration"
       ],
-      "source": "PMID-42436982-HTT-multimerization-model-JULY2026"
+      "source": "PMID-42436982-HTT-multimerization-model-JULY2026",
+      "source_pmids": [
+        "42436982"
+      ]
     },
     {
       "id": "h081",
@@ -2147,7 +2250,10 @@
         "mHTT reduction via this pathway would be partial (nuclear export + YTHDF2 decay, not targeted degradation like PROTACs)",
         "ALKBH5 inhibitors are early-stage compounds without established CNS PK data"
       ],
-      "source": "PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026"
+      "source": "PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026",
+      "source_pmids": [
+        "42373817"
+      ]
     },
     {
       "id": "h083",

@@ -7,6 +7,7 @@ Vercel auto-deploy.
 
 import json
 import os
+import re
 import subprocess
 import sys
 from html import escape
@@ -278,6 +279,12 @@ def build_hypotheses_html(hypotheses):
         updated = ""
         if h.get("dates"):
             updated = text(str(h["dates"][-1])[:10])
+        source_links = " ".join(
+            f'<a href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/" target="_blank" rel="noopener noreferrer" '
+            f'class="text-amber-700 underline inline-flex items-center gap-0.5">PMID {pmid}'
+            f'<span class="material-symbols-outlined text-xs">open_in_new</span></a>'
+            for pmid in _hypothesis_pmids(h)[:3]
+        )
 
         cards.append(f'''
       <div class="border border-{color}-200 bg-{color}-50/30 rounded-xl p-5 hover:shadow-md transition-shadow">
@@ -293,8 +300,24 @@ def build_hypotheses_html(hypotheses):
           <span>Concerns: {evidence_against}</span>
           {f"<span>Updated: {updated}</span>" if updated else ""}
         </div>
+        {f'<div class="mt-2 text-xs text-stone-600">Sources: {source_links}</div>' if source_links else ""}
       </div>''')
     return "\n".join(cards)
+
+
+def _hypothesis_pmids(h):
+    """PubMed IDs behind a hypothesis: source_pmids first, then any PMID cited in its evidence text."""
+    pmids = []
+    for value in h.get("source_pmids") or []:
+        value = str(value).strip()
+        if value.isdigit() and value not in pmids:
+            pmids.append(value)
+    if not pmids:
+        cited = json.dumps([h.get("rationale", ""), h.get("evidence_for", []), h.get("evidence_against", [])])
+        for value in re.findall(r"PMID[:\s#]*(\d{7,8})", cited):
+            if value not in pmids:
+                pmids.append(value)
+    return pmids
 
 
 def _activity_datetime(value):
