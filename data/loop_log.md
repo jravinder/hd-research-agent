@@ -3497,3 +3497,16 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #401 (2026-11-19), which was already assessed.
 - Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (needs PubMed access to fix).
 - `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-20 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed and ClinicalTrials.gov were unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run.
+- Read today's refresh PR #402 (data.json 2026-11-20T16:48 UTC) and compared it with #401:
+  - Papers new to the feed: 42983621 (psychiatric symptom treatment review), 42627394 (PEG feeding-tube timing) and 43033059 (proteostasis repair rescues REM sleep, already tracked as h112). All three were assessed in earlier runs.
+  - Trials only rotated. The drug trials are already tracked (SKY-0515 h023, NAD-HD nicotinamide riboside). The rest are observational, registry, imaging, cognition or caregiver-support studies.
+- Tracker unchanged: 104 hypotheses, 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
