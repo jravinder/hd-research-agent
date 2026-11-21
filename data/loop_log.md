@@ -3510,3 +3510,13 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
   - Trials only rotated. The drug trials are already tracked (SKY-0515 h023, NAD-HD nicotinamide riboside). The rest are observational, registry, imaging, cognition or caregiver-support studies.
 - Tracker unchanged: 104 hypotheses, 31 still without a PMID (fixing that needs PubMed access).
 - `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which the previous run fully assessed.
+- Tracker unchanged: 104 hypotheses (h001-h113), no duplicate IDs, 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
