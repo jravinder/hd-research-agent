@@ -3540,3 +3540,16 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which was already assessed.
 - Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (fixing that needs PubMed access).
 - `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed was refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run.
+- Read today's refresh PR #403 (data.json 2026-11-21T16:16 UTC) and compared it with #402:
+  - Papers new to the feed: 42950817 (Cell, somatic expansion drives analogous cortical and striatal changes; already cited in the tracker), 42988005 (machine-learning fractional-order progression model; no candidate agent) and 42922411 (HD-DRUM rhythmic training pilot; already in the tracker). All three were assessed in earlier runs.
+  - Trials and HDBuzz: no new entries.
+- Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
