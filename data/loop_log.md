@@ -3530,3 +3530,13 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which was already assessed.
 - Tracker unchanged: 104 hypotheses (h001-h113). Rescanned the 31 hypotheses without `source_pmids` for PMIDs inside their own text; none found, so a further backfill still needs PubMed access.
 - `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which was already assessed.
+- Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
