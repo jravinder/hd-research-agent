@@ -3553,3 +3553,17 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
   - Trials and HDBuzz: no new entries.
 - Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (fixing that needs PubMed access).
 - `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-22 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** Tooling and data improvement (no new hypothesis)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #403 (2026-11-21), which was already assessed.
+- Gap found: `data/clinical_validation.json` (behind the chatbot's `check_drug_trials` tool) only covered h001-h021 from 2026-06-30. Asking about SKY-0515, votoplam or AMT-130 returned no match.
+- Fix: added `python3 src/clinical_validator.py --from-cache`. It matches tracker drugs against the ClinicalTrials.gov trials already cached in data/data.json (whole-word match, terms of 3+ characters). It only adds positive `in_hd_trials` results and never overwrites live API results. A cache miss is not written as "no trials", because the cache holds only 30 trials.
+- Result: 9 hypotheses newly linked to registered HD trials: h023 SKY-0515 (NCT07537075), h024 votoplam (NCT07326709), h032 tominersen (NCT05686551), h033 AMT-130 (NCT05243017), h034 SPK-10001 (NCT06826612), h035 pridopidine (NCT07609108), h040 RG6496 (NCT07246941), h056 ALN-HTT02 (NCT06585449), h109 deutetrabenazine (NCT04713982). Coverage went from 18 to 27 hypotheses.
+- What it can't do yet: h027 NAC, h026 VO659 and valbenazine got no match in main's cache. Refresh PR #403 lists NCT05509153 (NAC) and NCT06312189 (valbenazine), so rerun `--from-cache` once that refresh merges. A full live run is still needed for the other 77 hypotheses.
+- Added tests/test_clinical_validator_cache.py. `requests` is now imported lazily, so cache mode runs without it.
+- index.html regenerated (relative timestamps only). `scripts/check_site_links.py --local .` passed.
