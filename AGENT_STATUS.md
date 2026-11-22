@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-11-22
+
+## Nightly CI fix (PR #405, open)
+- Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
+- Fix: runs-on ubuntu-24.04 in all three workflows. Tests run 45044318655 green. PR: https://github.com/jravinder/hd-research-agent/pull/405
+- guardrail-check.sh now scans tracked files only. 16 experiment reports still have no Limitations section (pre-existing).
+- Routine "Research Scout and Distill" (trig_01TLB5vDDNm7dfLTtbNoce66) now runs daily 17:30 UTC: one new auto/improve-YYYYMMDD PR per day, with screenshot, max 3 open, no auto-merge.
+- Open: data-refresh PRs #385 to #404 pile up unmerged; PR #381 is the old rolling improve PR. AlphaGenome worktree has an uncommitted local draft (drafts-only instruction from 11 Nov); not pushed.
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
