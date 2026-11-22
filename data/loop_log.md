@@ -3580,3 +3580,16 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - Ran it against #403's snapshot (2026-11-21T16:16 UTC). 2 hypotheses newly linked: h027 N-acetyl cysteine (NCT05509153) and h029 valbenazine (NCT06312189). It also refreshed h023 SKY-0515 (now NCT06873334, NCT07378644, NCT07537075) and h033 AMT-130 (now NCT05243017, NCT04120493). Coverage went from 27 to 29 hypotheses.
 - What it still can't do: h026 VO659 had no match in #403's 30 cached trials. A full live run is still needed for the other 75 hypotheses.
 - Added a test for the alternate-snapshot path (3 tests pass). index.html regenerated with no changes. `scripts/check_site_links.py --local .` passed.
+
+## 2026-11-22 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** Tooling and data improvement (no new hypothesis)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #403 (2026-11-21).
+- Gap found: each refresh caches only 30 trials and the set rotates, so matching one snapshot at a time misses trials. The 14 open refresh PRs (#385 to #403) plus main hold 61 unique trials between them.
+- Fix: `--cache-file` is now repeatable. `merge_snapshots()` unions trials by NCT ID, and the newest snapshot's copy wins so trial status stays current. Matching rules are unchanged: only positive matches are added, and live API results are never overwritten.
+- Result: 7 hypotheses newly linked to registered HD trials, each checked by hand against the trial title: h025 ER2001 (NCT07339514), h026 VO659 (NCT05822908), h028 AB-1001 (NCT05541627), h030 LIFU pallidal modulation (NCT07513844), h031 SRP-1005 (NCT07536061), h054 thiamine + biotin (NCT04478734), h071 hNSC-01 (NCT07451613). h024 votoplam also gained its extension study NCT06254482. Coverage went from 29 to 36 hypotheses.
+- Limitation: `cache_snapshot` records the newest snapshot in the union, not the specific snapshot a trial came from. A full live run is still needed for the other 68 hypotheses.
+- Added a merge test (4 tests pass; pytest isn't installed here, so they were run directly). index.html regenerated with no changes. `scripts/check_site_links.py --local .` passed.
