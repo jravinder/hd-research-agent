@@ -35,7 +35,7 @@ def build():
     ax.add_patch(plt.Rectangle((0, 0.93), 1, 0.07, color=AMBER_D, transform=ax.transAxes))
     T(0.06, 0.975, "HD Research Hub", 15, "#fff", "bold")
     T(0.06, 0.952, "Collaboration invitation — Experiment #11", 10.5, "#fde68a")
-    T(0.94, 0.972, "hd-research-agent.vercel.app/experiment-11.html", 8, "#fde68a", ha="right")
+    T(0.94, 0.972, "hdresearch.xyz/experiment-11.html", 8, "#fde68a", ha="right")
 
     # Title
     T(0.06, 0.905, "A footwear concept for chorea-related instability in", 16, INK, "bold")

@@ -4,4 +4,4 @@ Disallow: /dashboard.html
 Disallow: /studio.html
 Disallow: /workspace.html
 
-Sitemap: https://hd-research-agent.vercel.app/sitemap.xml
+Sitemap: https://hdresearch.xyz/sitemap.xml
