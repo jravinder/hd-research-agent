@@ -393,6 +393,184 @@
       "other_trials": [],
       "hd_trial_count": 1,
       "verdict": "in_hd_trials"
+    },
+    "h023": {
+      "drug": "SKY-0515 (oral RNA splicing modifier)",
+      "search_terms": [
+        "SKY-0515"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07537075",
+          "title": "An Extension of SKY-0515 in Participants With Huntington's Disease",
+          "phase": "PHASE2, PHASE3",
+          "status": "ENROLLING_BY_INVITATION"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h024": {
+      "drug": "Votoplam (Novartis)",
+      "search_terms": [
+        "Votoplam",
+        "Novartis"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07326709",
+          "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
+          "phase": "PHASE3",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h032": {
+      "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
+      "search_terms": [
+        "Tominersen",
+        "RG6042 / IONIS-HTTRx"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT05686551",
+          "title": "GENERATION HD2. A Study to Evaluate the Safety, Biomarkers, and Efficacy of Tominersen Compared With Placebo in Particip",
+          "phase": "PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h033": {
+      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
+      "search_terms": [
+        "AMT-130"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT05243017",
+          "title": "Safety and Efficacy of AMT-130 in European Adults With Early Manifest Huntington's Disease",
+          "phase": "PHASE1, PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h034": {
+      "drug": "SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
+      "search_terms": [
+        "SPK-10001"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT06826612",
+          "title": "A Randomized Study of SPK-10001 Gene Therapy in Participants With Huntington's Disease",
+          "phase": "PHASE1, PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h035": {
+      "drug": "Pridopidine (ACR16, Huntexil)",
+      "search_terms": [
+        "Pridopidine",
+        "ACR16",
+        "Huntexil"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07609108",
+          "title": "Pridopidine Phase 3 Study in Huntington's Disease",
+          "phase": "PHASE3",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h040": {
+      "drug": "RG6496 (Roche allele-selective HTT antisense oligonucleotide; POINT-HD Phase I discontinued)",
+      "search_terms": [
+        "RG6496"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07246941",
+          "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RG6496 in Huntington's Disease",
+          "phase": "PHASE1",
+          "status": "ACTIVE_NOT_RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h056": {
+      "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
+      "search_terms": [
+        "ALN-HTT02"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT06585449",
+          "title": "A Study to Evaluate ALN-HTT02 in Adult Patients With Huntington's Disease",
+          "phase": "PHASE1",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
+    },
+    "h109": {
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "search_terms": [
+        "Deutetrabenazine",
+        "SD-809",
+        "deuterated VMAT2 inhibitor"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT04713982",
+          "title": "Impact of Deutetrabenazine on Functional Speech and Gait Dynamics in Huntington Disease",
+          "phase": "PHASE2, PHASE3",
+          "status": "ACTIVE_NOT_RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-08T15:06:47.225528"
     }
-  }
+  },
+  "cache_matched_at": "2026-11-22T00:23:12.177355"
 }
