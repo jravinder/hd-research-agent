@@ -2671,3 +2671,8 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - data.json last updated 2026-07-15T10:01 UTC (fresh, within 6h window).
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
+
+## 2026-11-22 daily improver
+- Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
+- Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
+- Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.
