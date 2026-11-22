@@ -200,9 +200,9 @@ def match_cached_trials(hypotheses, trials):
     return matches
 
 
-def validate_from_cache():
+def validate_from_cache(cache_path=DATA):
     tracker = json.load(open(TRACKER))
-    data = json.load(open(DATA))
+    data = json.load(open(cache_path))
     existing = json.load(open(OUT)) if OUT.exists() else {"results": {}}
     results = existing.get("results") or {}
     cached_at = data.get("last_updated", "")
@@ -237,5 +237,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--from-cache", action="store_true",
                     help="match against trials cached in data/data.json instead of calling the API")
+    ap.add_argument("--cache-file", type=Path, default=DATA,
+                    help="data.json snapshot to match against with --from-cache "
+                         "(e.g. one exported from an unmerged refresh PR: "
+                         "git show origin/<branch>:data/data.json > /tmp/data.json)")
     args = ap.parse_args()
-    validate_from_cache() if args.from_cache else validate()
+    validate_from_cache(args.cache_file) if args.from_cache else validate()

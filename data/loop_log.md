@@ -3567,3 +3567,16 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - What it can't do yet: h027 NAC, h026 VO659 and valbenazine got no match in main's cache. Refresh PR #403 lists NCT05509153 (NAC) and NCT06312189 (valbenazine), so rerun `--from-cache` once that refresh merges. A full live run is still needed for the other 77 hypotheses.
 - Added tests/test_clinical_validator_cache.py. `requests` is now imported lazily, so cache mode runs without it.
 - index.html regenerated (relative timestamps only). `scripts/check_site_links.py --local .` passed.
+
+## 2026-11-22 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** Tooling and data improvement (no new hypothesis)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #403 (2026-11-21).
+- Follow-up from the last run: refresh PRs keep piling up unmerged (main's data.json is from 2026-11-08), so waiting for #403 to merge would leave the gap open.
+- Fix: `clinical_validator.py --from-cache` now takes `--cache-file PATH`, so it can match against any data.json snapshot, such as one exported from an open refresh PR (`git show origin/<branch>:data/data.json`). Same rules as before: only positive matches are added, and live API results are never overwritten.
+- Ran it against #403's snapshot (2026-11-21T16:16 UTC). 2 hypotheses newly linked: h027 N-acetyl cysteine (NCT05509153) and h029 valbenazine (NCT06312189). It also refreshed h023 SKY-0515 (now NCT06873334, NCT07378644, NCT07537075) and h033 AMT-130 (now NCT05243017, NCT04120493). Coverage went from 27 to 29 hypotheses.
+- What it still can't do: h026 VO659 had no match in #403's 30 cached trials. A full live run is still needed for the other 75 hypotheses.
+- Added a test for the alternate-snapshot path (3 tests pass). index.html regenerated with no changes. `scripts/check_site_links.py --local .` passed.

@@ -22,3 +22,22 @@ def test_matches_named_agent_in_intervention():
 def test_short_terms_and_partial_words_do_not_match():
     hyps = [{"id": "h021", "drug": "NR / NMN"}]
     assert match_cached_trials(hyps, TRIALS) == {}
+
+
+def test_validate_from_cache_reads_alternate_snapshot(tmp_path, monkeypatch):
+    import json
+    import clinical_validator as cv
+
+    tracker = tmp_path / "tracker.json"
+    tracker.write_text(json.dumps({"hypotheses": [{"id": "h029", "drug": "Valbenazine (INGREZZA)"}]}))
+    snap = tmp_path / "snapshot.json"
+    snap.write_text(json.dumps({"last_updated": "2026-11-21T16:16:00", "trials": [
+        {"nct_id": "NCT06312189", "title": "Valbenazine for chorea", "intervention": "Valbenazine", "status": "COMPLETED"}]}))
+    out = tmp_path / "out.json"
+    monkeypatch.setattr(cv, "TRACKER", tracker)
+    monkeypatch.setattr(cv, "OUT", out)
+
+    cv.validate_from_cache(snap)
+    res = json.loads(out.read_text())["results"]["h029"]
+    assert res["trials"][0]["nct_id"] == "NCT06312189"
+    assert res["cache_snapshot"] == "2026-11-21T16:16:00"
