@@ -200,15 +200,36 @@ def match_cached_trials(hypotheses, trials):
     return matches
 
 
-def validate_from_cache(cache_path=DATA):
+def merge_snapshots(snapshots):
+    """Union the cached trials of several data.json snapshots.
+
+    Each refresh caches only ~30 trials and the set rotates day to day, so
+    one snapshot misses trials another still holds. Trials are de-duplicated
+    by NCT ID; when two snapshots hold the same trial, the newest snapshot's
+    copy wins (its status is the most current). Returns (trials, newest
+    last_updated).
+    """
+    ordered = sorted(snapshots, key=lambda d: d.get("last_updated", ""))
+    by_id = {}
+    for snap in ordered:  # oldest first, so newer copies overwrite older ones
+        for t in snap.get("trials") or []:
+            if t.get("nct_id"):
+                by_id[t["nct_id"]] = t
+    newest = ordered[-1].get("last_updated", "") if ordered else ""
+    return list(by_id.values()), newest
+
+
+def validate_from_cache(cache_paths=DATA):
+    if isinstance(cache_paths, (str, Path)):
+        cache_paths = [cache_paths]
     tracker = json.load(open(TRACKER))
-    data = json.load(open(cache_path))
+    trials, cached_at = merge_snapshots([json.load(open(p)) for p in cache_paths])
+    print(f"Matching against {len(trials)} unique cached trials from {len(cache_paths)} snapshot(s)")
     existing = json.load(open(OUT)) if OUT.exists() else {"results": {}}
     results = existing.get("results") or {}
-    cached_at = data.get("last_updated", "")
 
     added = 0
-    for hid, (terms, hits) in match_cached_trials(tracker.get("hypotheses", []), data.get("trials") or []).items():
+    for hid, (terms, hits) in match_cached_trials(tracker.get("hypotheses", []), trials).items():
         prior = results.get(hid)
         if prior and prior.get("evidence") != "data.json cache":
             continue  # never overwrite a live ClinicalTrials.gov result
@@ -237,9 +258,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--from-cache", action="store_true",
                     help="match against trials cached in data/data.json instead of calling the API")
-    ap.add_argument("--cache-file", type=Path, default=DATA,
-                    help="data.json snapshot to match against with --from-cache "
-                         "(e.g. one exported from an unmerged refresh PR: "
-                         "git show origin/<branch>:data/data.json > /tmp/data.json)")
+    ap.add_argument("--cache-file", type=Path, action="append",
+                    help="data.json snapshot to match against with --from-cache; "
+                         "repeat to union several snapshots (e.g. ones exported from "
+                         "unmerged refresh PRs: git show origin/<branch>:data/data.json "
+                         "> /tmp/data.json). Defaults to data/data.json")
     args = ap.parse_args()
-    validate_from_cache(args.cache_file) if args.from_cache else validate()
+    validate_from_cache(args.cache_file or [DATA]) if args.from_cache else validate()

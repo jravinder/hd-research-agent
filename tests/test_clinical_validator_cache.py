@@ -41,3 +41,19 @@ def test_validate_from_cache_reads_alternate_snapshot(tmp_path, monkeypatch):
     res = json.loads(out.read_text())["results"]["h029"]
     assert res["trials"][0]["nct_id"] == "NCT06312189"
     assert res["cache_snapshot"] == "2026-11-21T16:16:00"
+
+
+def test_merge_snapshots_unions_trials_and_newest_wins():
+    from clinical_validator import merge_snapshots
+
+    old = {"last_updated": "2026-11-10T10:00:00", "trials": [
+        {"nct_id": "NCT1", "title": "A", "status": "RECRUITING"},
+        {"nct_id": "NCT2", "title": "B", "status": "RECRUITING"}]}
+    new = {"last_updated": "2026-11-21T10:00:00", "trials": [
+        {"nct_id": "NCT2", "title": "B", "status": "COMPLETED"},
+        {"nct_id": "NCT3", "title": "C", "status": "RECRUITING"}]}
+    trials, newest = merge_snapshots([new, old])  # input order must not matter
+    by_id = {t["nct_id"]: t for t in trials}
+    assert sorted(by_id) == ["NCT1", "NCT2", "NCT3"]
+    assert by_id["NCT2"]["status"] == "COMPLETED"
+    assert newest == "2026-11-21T10:00:00"

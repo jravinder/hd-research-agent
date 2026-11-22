@@ -401,12 +401,6 @@
       ],
       "trials": [
         {
-          "nct_id": "NCT06873334",
-          "title": "Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington's Disease",
-          "phase": "PHASE2, PHASE3",
-          "status": "ACTIVE_NOT_RECRUITING"
-        },
-        {
           "nct_id": "NCT07378644",
           "title": "Study to Evaluate the Pharmacodynamics, Safety and Efficacy of SKY-0515 in Participants With Huntington's Disease",
           "phase": "PHASE2, PHASE3",
@@ -417,6 +411,12 @@
           "title": "An Extension of SKY-0515 in Participants With Huntington's Disease",
           "phase": "PHASE2, PHASE3",
           "status": "ENROLLING_BY_INVITATION"
+        },
+        {
+          "nct_id": "NCT06873334",
+          "title": "Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington's Disease",
+          "phase": "PHASE2, PHASE3",
+          "status": "ACTIVE_NOT_RECRUITING"
         }
       ],
       "other_trials": [],
@@ -433,6 +433,12 @@
       ],
       "trials": [
         {
+          "nct_id": "NCT06254482",
+          "title": "An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington's Disease (",
+          "phase": "PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
+        },
+        {
           "nct_id": "NCT07326709",
           "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
           "phase": "PHASE3",
@@ -440,10 +446,50 @@
         }
       ],
       "other_trials": [],
+      "hd_trial_count": 2,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
+    "h025": {
+      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "search_terms": [
+        "ER2001"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07339514",
+          "title": "A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington's Disease.",
+          "phase": "PHASE1, PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
+        }
+      ],
+      "other_trials": [],
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
+    "h026": {
+      "drug": "VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)",
+      "search_terms": [
+        "VO659",
+        "CAG-repeat-targeting ASO",
+        "Vico Therapeutics"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT05822908",
+          "title": "A Safety and Pharmacokinetics Trial of VO659 in SCA1, SCA3 and HD",
+          "phase": "PHASE1, PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
     "h027": {
       "drug": "N-Acetyl Cysteine (NAC)",
@@ -457,6 +503,26 @@
           "title": "A Randomised Controlled Trial, Of N-Acetyl Cysteine (NAC), for Premanifest Huntingtin Gene Expansion Carriers",
           "phase": "PHASE2",
           "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
+    "h028": {
+      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "search_terms": [
+        "AB-1001",
+        "AskBio/Bayer"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT05541627",
+          "title": "A Study to Evaluate AB-1001 Striatal Administration in Adults With Early Manifest Huntington's Disease",
+          "phase": "PHASE1, PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
         }
       ],
       "other_trials": [],
@@ -486,6 +552,45 @@
       "evidence": "data.json cache",
       "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
+    "h030": {
+      "drug": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
+      "search_terms": [
+        "Low-Intensity Focused Ultrasound",
+        "LIFU"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07513844",
+          "title": "Optimizing Parameters of Low-Intensity Focused Ultrasound for Pallidal Modulation in Huntington's Disease",
+          "phase": "NA",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
+    "h031": {
+      "drug": "SRP-1005 (Sarepta Therapeutics HD candidate)",
+      "search_terms": [
+        "SRP-1005"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07536061",
+          "title": "A First-in-human Study of the Effects of SRP-1005 in Participants With Huntington's Disease",
+          "phase": "PHASE1",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
     "h032": {
       "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
       "search_terms": [
@@ -504,7 +609,7 @@
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
     "h033": {
       "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
@@ -548,7 +653,7 @@
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
     "h035": {
       "drug": "Pridopidine (ACR16, Huntexil)",
@@ -569,7 +674,7 @@
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
     "h040": {
       "drug": "RG6496 (Roche allele-selective HTT antisense oligonucleotide; POINT-HD Phase I discontinued)",
@@ -588,7 +693,28 @@
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
+    "h054": {
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
+      "search_terms": [
+        "Thiamine",
+        "Vitamin B1",
+        "Vitamin B7"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT04478734",
+          "title": "Trial of the Combined Use of Thiamine and Biotin in Patients With Huntington's Disease",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
     "h056": {
       "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
@@ -607,7 +733,26 @@
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
+    },
+    "h071": {
+      "drug": "hNSC-01 (human neural stem cells)",
+      "search_terms": [
+        "hNSC-01"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07451613",
+          "title": "Safety and Tolerability Study of Human Neural Stem Cells for Huntington's Disease",
+          "phase": "PHASE1, PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     },
     "h109": {
       "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
@@ -628,8 +773,8 @@
       "hd_trial_count": 1,
       "verdict": "in_hd_trials",
       "evidence": "data.json cache",
-      "cache_snapshot": "2026-11-08T15:06:47.225528"
+      "cache_snapshot": "2026-11-21T16:16:16.142283"
     }
   },
-  "cache_matched_at": "2026-11-22T06:21:56.400826"
+  "cache_matched_at": "2026-11-22T12:22:39.079207"
 }
