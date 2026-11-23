@@ -26,6 +26,7 @@ import logging
 import os
 import re
 import sys
+import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -50,6 +51,7 @@ from translate import detect_language, translate as sarvam_translate, SUPPORTED_
 USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
 from src.llm import IncompleteResponseError, ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
+import requests  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -667,8 +669,58 @@ def _decode_uploaded_image(value: str) -> bytes:
     return image
 
 
+# -------- Rate limit ------------------------------------------------------ #
+# Every accepted request can call the paid AI Studio API, so count requests per
+# client IP before any model call. With an Upstash Redis (or Vercel KV) REST URL
+# and token set, the count is shared by all function instances. Without them it
+# is per warm instance only, which slows a single client but is not a hard cap.
+
+RATE_LIMITS = ((60, 8), (86400, 60))  # (window in seconds, max requests)
+RATE_LIMIT_ERROR = "Too many questions in a short time. Please wait a minute and try again."
+_REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL", "")
+_REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN") or os.environ.get("KV_REST_API_TOKEN", "")
+_local_hits: dict[str, list[float]] = {}
+ALLOWED_ORIGINS = {"https://hdresearch.xyz", "https://www.hdresearch.xyz"}
+
+
+def _client_ip(headers, client_address=None) -> str:
+    # Vercel sets x-vercel-forwarded-for and overwrites x-forwarded-for.
+    for name in ("x-vercel-forwarded-for", "x-forwarded-for", "x-real-ip"):
+        value = headers.get(name)
+        if value:
+            return value.split(",")[0].strip()[:64]
+    return (client_address or ("unknown",))[0]
+
+
+def _over_limit(ip: str, now: float | None = None) -> bool:
+    now = time.time() if now is None else now
+    if _REDIS_URL and _REDIS_TOKEN:
+        try:
+            cmds = []
+            for window, _ in RATE_LIMITS:
+                key = f"hd:chat:{window}:{ip}:{int(now // window)}"
+                cmds += [["INCR", key], ["EXPIRE", key, str(window)]]
+            r = requests.post(f"{_REDIS_URL}/pipeline", json=cmds, timeout=2,
+                              headers={"Authorization": f"Bearer {_REDIS_TOKEN}"})
+            r.raise_for_status()
+            counts = [int(r.json()[2 * i]["result"]) for i in range(len(RATE_LIMITS))]
+            return any(c > limit for c, (_, limit) in zip(counts, RATE_LIMITS))
+        except Exception:
+            logger.warning("Shared rate limit unavailable; using per-instance count")
+    if len(_local_hits) > 10000:
+        _local_hits.clear()
+    longest = max(w for w, _ in RATE_LIMITS)
+    hits = [t for t in _local_hits.get(ip, []) if now - t < longest]
+    hits.append(now)
+    _local_hits[ip] = hits[-(max(n for _, n in RATE_LIMITS) + 1):]
+    return any(sum(1 for t in hits if now - t < w) > n for w, n in RATE_LIMITS)
+
+
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
+        if _over_limit(_client_ip(self.headers, getattr(self, "client_address", None))):
+            self._respond(429, {"error": RATE_LIMIT_ERROR}, retry_after=60)
+            return
         try:
             try:
                 content_length = int(self.headers.get("Content-Length", 0))
@@ -795,16 +847,25 @@ class handler(BaseHTTPRequestHandler):
             logger.error("Chat request failed during processing")
             self._respond(500, {"error": "The chatbot is temporarily unavailable. Please try again later."})
 
+    def _cors(self):
+        # The site calls /api/chat same-origin. Other sites get no CORS grant.
+        origin = self.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+
     def do_OPTIONS(self):
         self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self._cors()
         self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
-    def _respond(self, status, data):
+    def _respond(self, status, data, retry_after=None):
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self._cors()
+        if retry_after:
+            self.send_header("Retry-After", str(retry_after))
         self.end_headers()
         self.wfile.write(json.dumps(data).encode("utf-8"))
