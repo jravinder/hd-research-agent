@@ -643,16 +643,16 @@ def dispatch(name: str, args: dict | None) -> dict:
         return {"error": f"unknown tool: {name}"}
     try:
         return fn(**(args or {}))
-    except TypeError as e:
+    except TypeError:
         # Tolerate extra/wrong kwargs — the model sometimes invents them.
         try:
             kwargs = {k: v for k, v in (args or {}).items()
                       if k in fn.__code__.co_varnames}
             return fn(**kwargs)
-        except Exception as e2:
-            return {"error": f"{name} failed: {e2}"}
-    except Exception as e:
-        return {"error": f"{name} failed: {e}"}
+        except Exception:
+            return {"error": f"{name} failed"}
+    except Exception:
+        return {"error": f"{name} failed"}
 
 
 # -------- Vision guardrail (used by api/chat.py for image uploads) -------- #
