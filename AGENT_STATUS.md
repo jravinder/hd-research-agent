@@ -1,5 +1,10 @@
 # Agent Status
 
+## Round 3 review, 2026-11-23
+- Branch `codex/r3-fixes` in `/Users/red/.personalos/critiques/wt/hd-r3` fixes five independently reviewed chat and translation defects.
+- Verification: 242 Python tests and 249 subtests passed; four JavaScript suites, local links, and workspace check passed.
+- Review report: `/Users/red/.personalos/critiques/hd-codex-r3.md`. Do not assume deployment until the PR is merged and verified.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal

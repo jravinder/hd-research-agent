@@ -13,6 +13,8 @@ import urllib.request
 
 SARVAM_API_KEY = os.environ.get("SARVAM_API_KEY", "")
 SARVAM_URL = "https://api.sarvam.ai/translate"
+MAX_TRANSLATE_BYTES = 16 * 1024
+MAX_TRANSLATE_CHARS = 4000
 
 # Language detection patterns (simple keyword-based)
 LANG_PATTERNS = {
@@ -79,8 +81,8 @@ def translate(text, source_lang, target_lang):
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             return data.get("translated_text", text)
-    except Exception as e:
-        print(f"Sarvam translate error: {e}")
+    except Exception:
+        print("Sarvam translation failed")
         return text
 
 
@@ -90,11 +92,20 @@ class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             content_length = int(self.headers.get("Content-Length", 0))
+            if not 0 < content_length <= MAX_TRANSLATE_BYTES:
+                raise ValueError("Invalid request size")
             body = json.loads(self.rfile.read(content_length))
+            if not isinstance(body, dict):
+                raise ValueError("Expected a JSON object")
 
-            text = body.get("text", "").strip()
+            text = body.get("text", "")
             target = body.get("target", "hi-IN")
             source = body.get("source", "en-IN")
+            if (not isinstance(text, str) or not isinstance(target, str)
+                    or not isinstance(source, str) or len(text) > MAX_TRANSLATE_CHARS
+                    or target not in SUPPORTED_LANGS or source not in SUPPORTED_LANGS):
+                raise ValueError("Invalid translation request")
+            text = text.strip()
 
             if not text:
                 self._respond(400, {"error": "No text provided"})
@@ -111,8 +122,10 @@ class handler(BaseHTTPRequestHandler):
                 "target_language": target,
             })
 
-        except Exception as e:
-            self._respond(500, {"error": str(e)})
+        except (ValueError, UnicodeError):
+            self._respond(400, {"error": "Invalid translation request"})
+        except Exception:
+            self._respond(500, {"error": "Translation is temporarily unavailable"})
 
     def do_OPTIONS(self):
         self.send_response(200)
