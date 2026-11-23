@@ -1,5 +1,11 @@
 # Agent Status
 
+## Round 4 review, 2026-11-23
+- Branch `codex/r4-fixes` in `/Users/red/.personalos/critiques/wt/hd-r4`; PR #413: https://github.com/jravinder/hd-research-agent/pull/413.
+- Five new findings fixed: Cloud Run path containment, pre-staged publication leakage, forced branch deletion and automatic merge, publication after pipeline failures, and tool error detail leakage.
+- Verification: 241 Python tests and 249 subtests, four JavaScript suites, site links, workspace check, and diff check passed. Exact commands: `docs/evidence/r4-critique-2026-11-23.md`.
+- Full outside review: `/Users/red/.personalos/critiques/hd-codex-r4.md`. PR is open; no merge or deploy was performed.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal
