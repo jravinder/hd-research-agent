@@ -95,6 +95,15 @@ class RoundFiveRegressions(unittest.TestCase):
         self.assertEqual(result["matches"], [])
         self.assertEqual(len(exact["matches"]), 1)
 
+    def test_alias_inside_label_still_matches(self):
+        validation = {"results": {"h021": {
+            "drug": "Nicotinamide Riboside (NR) / NMN", "search_terms": ["Nicotinamide Riboside", "NR"],
+            "verdict": "in_hd_trials"}}}
+        with patch.object(chat_tools, "_load", return_value=validation):
+            for q in ("NMN", "nr", "nicotinamide riboside"):
+                self.assertEqual(len(chat_tools.check_drug_trials(q)["matches"]), 1, q)
+            self.assertEqual(chat_tools.check_drug_trials("NMN plus metformin")["matches"], [])
+
     def test_general_cure_question_reaches_research_model(self):
         bundle = {"response": "Research is ongoing. *Not medical advice.*",
                   "answer_status": "complete", "sources": [], "tools_used": []}

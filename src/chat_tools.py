@@ -200,8 +200,11 @@ def check_drug_trials(drug: str) -> dict:
     matches = []
     for hid, r in results.items():
         label = " ".join((r.get("drug", "") or "").split()).casefold()
-        terms = [" ".join(t.split()).casefold() for t in (r.get("search_terms") or [])]
-        if q == label or q in terms:
+        terms = {" ".join(t.split()).casefold() for t in (r.get("search_terms") or [])}
+        # "Nicotinamide Riboside (NR) / NMN" also names "nmn" and "nr". Each part
+        # must match whole, so "metformin plus aspirin" does not match "metformin".
+        parts = {" ".join(x.split()) for x in re.split(r"[/(),]", label)} - {""}
+        if q == label or q in terms or q in parts:
             matches.append({
                 "hypothesis_id": hid,
                 "drug": r.get("drug", ""),
