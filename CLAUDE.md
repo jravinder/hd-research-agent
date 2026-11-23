@@ -109,7 +109,7 @@ Our core differentiator: **chat with the actual research, not summaries.**
 Most HD resources show titles, abstracts, or journalist summaries. We pull full-text papers from PubMed Central, chunk them by section, and let people ask questions against the actual Methods, Results, and Discussion sections. The chatbot cites specific paper sections, not just titles.
 
 This compounds over time:
-- Every paper scout run adds full-text chunks to the knowledge base
+- The daily refresh adds PubMed Central full text for up to 10 new HD papers per run (`knowledge_base.py --max-new 10`). Papers without open-access full text are searchable as abstracts only, and chat results label them `section: abstract`.
 - Every experiment we run adds hypotheses and findings
 - The chatbot gets smarter as the corpus grows
 - Nobody else is doing this for HD

@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from publications import canonical_publications, load_publications, superseded_publications, write_workspace
 from data_fetcher import enrollment_blurb, trial_enrollment_summary
+from hd_relevance import is_hd_paper
 
 ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
@@ -307,22 +308,17 @@ def _activity_datetime(value):
     return stamp.astimezone(timezone.utc)
 
 
-def _relative_time(iso_or_ts):
-    """Return a short relative string like 'today at 09:41 UTC' or '12 days ago'."""
+def _activity_stamp(iso_or_ts):
+    """Absolute UTC label, e.g. 'Nov 8, 15:06 UTC'.
+
+    The page is static, so a build-time 'today' or 'yesterday' turns false
+    the next day. An absolute date stays true.
+    """
     try:
         dt = _activity_datetime(iso_or_ts)
     except Exception:
         return text(str(iso_or_ts))
-    now = datetime.now(timezone.utc)
-    delta = now - dt
-    days = delta.days
-    if days <= 0 and dt.date() == now.date():
-        return f"today at {dt.strftime('%H:%M')} UTC"
-    if days == 1:
-        return "yesterday"
-    if days < 14:
-        return f"{days} days ago"
-    return dt.strftime("%b %-d")
+    return dt.strftime("%b %-d, %H:%M UTC")
 
 
 def _load_json_safe(path):
@@ -445,7 +441,12 @@ def published_experiments():
 
 
 def experiment_count():
-    return len({row["number"] for row in published_experiments()})
+    """Experiments that ran (or are finished design studies). Blocked write-ups are counted apart."""
+    return len({row["number"] for row in published_experiments() if row.get("run_state") != "blocked"})
+
+
+def blocked_experiment_count():
+    return len({row["number"] for row in published_experiments() if row.get("run_state") == "blocked"})
 
 
 def lineage_origin(exp, by_id):
@@ -583,7 +584,9 @@ def build_live_activity(data):
     # 2a) Preprint scout (biorxiv + medrxiv)
     preprints_data = _load_json_safe(data_dir / "preprints.json") or {}
     pp_last_run = preprints_data.get("last_run")
-    pp_total = preprints_data.get("total_preprints", 0)
+    pp_items = [p for p in (preprints_data.get("preprints") or {}).values()
+                if is_hd_paper(p.get("title"), p.get("abstract"))]
+    pp_total = len(pp_items)
     if pp_last_run and pp_total:
         try:
             pp_dt = _activity_datetime(pp_last_run)
@@ -591,7 +594,7 @@ def build_live_activity(data):
             pp_dt = _activity_datetime((data_dir / "preprints.json").stat().st_mtime)
         # Count per server for the chip text
         by_server = {}
-        for p in (preprints_data.get("preprints") or {}).values():
+        for p in pp_items:
             srv = p.get("server", "?")
             by_server[srv] = by_server.get(srv, 0) + 1
         servers_str = " + ".join(by_server.keys()) if by_server else "biorxiv + medrxiv"
@@ -699,7 +702,7 @@ def build_live_activity(data):
     # Build chip HTML — agent name up top in mono, action below
     chip_html = []
     for dt, icon, title, agent in deduped:
-        rel = _relative_time(dt)
+        rel = _activity_stamp(dt)
         chip_html.append(f'''
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -721,6 +724,7 @@ def build_live_activity(data):
             citems = list(cpapers.values())
         else:
             citems = list(cpapers)
+        citems = [p for p in citems if is_hd_paper(p.get("title"), p.get("abstract"))]
         citems.sort(key=lambda p: (p.get("discovered") or p.get("date") or ""), reverse=True)
         if citems:
             top = citems[0]
@@ -740,6 +744,7 @@ def build_live_activity(data):
             ppitems = list(ppd.values())
         else:
             ppitems = list(ppd)
+        ppitems = [p for p in ppitems if is_hd_paper(p.get("title"), p.get("abstract"))]
         ppitems.sort(key=lambda p: (p.get("ingested_at") or p.get("posted_date") or ""), reverse=True)
         if ppitems:
             top = ppitems[0]
@@ -826,14 +831,14 @@ def build_live_activity(data):
     else:
         edge_color, edge_label = "amber", "paused"
 
-    exp_count = len(all_exp_numbers)
+    exp_count = len({row["number"] for row in publications if row.get("run_state") != "blocked"})
     # Active hypotheses: non-deprioritized
     active_hyp = sum(1 for h in hyp_list if h.get("status") not in {"deprioritized"})
 
     pills = [
         ("Daily refresh", daily_color, daily_label),
         ("Edge pipeline", edge_color, edge_label),
-        ("Experiments shipped", "green", str(exp_count)),
+        ("Experiments run", "green", str(exp_count)),
         ("Active hypotheses", "green" if active_hyp else "amber", str(active_hyp)),
     ]
     pill_palette = {
@@ -881,6 +886,30 @@ def build_live_activity(data):
     return section
 
 
+def build_data_asof(last_updated):
+    """Snapshot date for the hero, plus a stale notice computed in the browser.
+
+    The page is static. Only the reader's clock can tell how old the data is
+    when they read it, so the age check runs client-side.
+    """
+    try:
+        dt = _activity_datetime(last_updated)
+    except Exception:
+        return ""
+    iso = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    label = dt.strftime("%b %-d, %Y")
+    return (
+        f'<p id="data-asof" data-updated="{iso}" class="text-xs font-semibold text-white/90">'
+        f'Trial and paper data as of <time datetime="{iso}">{label}</time>.'
+        '<span id="data-stale" style="display:none" class="mt-1.5 max-w-md mx-auto rounded-xl bg-amber-300 px-3 py-1 text-stone-900"></span></p>'
+        '<script>(function(){var p=document.getElementById("data-asof");if(!p)return;'
+        'var d=Math.floor((Date.now()-Date.parse(p.dataset.updated))/864e5);'
+        'if(d>2){var s=document.getElementById("data-stale");'
+        's.textContent="This data is "+d+" days old. Check ClinicalTrials.gov for current status.";'
+        's.style.display="block";}})();</script>'
+    )
+
+
 def build_page(data):
     """Generate the full index.html from data."""
     stats = data.get("stats", {})
@@ -892,6 +921,7 @@ def build_page(data):
     enrollment_line = enrollment_blurb(enrollment_summary)
     hypotheses = load_hypotheses()
     live_activity_html = build_live_activity(data)
+    data_asof_html = build_data_asof(data.get("last_updated"))
     # Persona-picker + per-group value blocks. Kept OUT of the html f-string
     # below so its inline JS object literals do not collide with f-string
     # placeholder braces.
@@ -1224,6 +1254,7 @@ def build_page(data):
         AMT-130, votoplam, SKY-0515
       </a>
     </div>
+    {data_asof_html}
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
@@ -1265,7 +1296,8 @@ def build_page(data):
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments. Methods, findings and limitations.</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments run. Methods, findings and limitations.</h2>
+      <p class="text-sm text-stone-600 mt-2">{blocked_experiment_count()} more scripts are written but have not run yet. Their pages say so.</p>
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every tracked effort is an experiment: a hypothesis, a method, a result, and a published log. The cards below are the latest complete version of each one. Older runs stay in the audit trail and are marked superseded.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">

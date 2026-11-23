@@ -58,6 +58,10 @@ jobs:
       - name: Build site
         run: python src/build_site.py --no-deploy --refresh-data
 
+      - name: Add full text for up to 10 new HD papers (PubMed Central)
+        run: python src/knowledge_base.py --max-new 10
+        continue-on-error: true
+
       - name: Run tests before committing generated changes
         run: |
           shopt -s nullglob
@@ -79,7 +83,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/corpus.json data/preprints.json data/research_workspace.json index.html
+          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/research_workspace.json index.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi

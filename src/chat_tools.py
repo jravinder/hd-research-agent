@@ -26,6 +26,11 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
 
+try:
+    from .hd_relevance import is_hd_paper
+except ImportError:
+    from hd_relevance import is_hd_paper
+
 
 # Repo root is the parent of src/ — work whether imported from src/, api/, notebooks/.
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -106,7 +111,8 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
 
 def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     """Search saved passages plus corpus abstracts; scores count keyword overlap."""
-    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
+    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()
+              if is_hd_paper(v.get("title"), v.get("abstract"))}
     kb = _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
@@ -484,7 +490,7 @@ def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
     by corpus order."""
     corpus = _load("corpus.json")
     papers = corpus.get("papers") or {}
-    items = list(papers.items())
+    items = [(k, p) for k, p in papers.items() if is_hd_paper(p.get("title"), p.get("abstract"))]
     cutoff = datetime.now(timezone.utc) - timedelta(days=max(1, int(days)))
     dated = []
     undated = []
