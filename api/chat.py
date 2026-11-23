@@ -153,7 +153,6 @@ MEDICAL_ADVICE_PATTERNS = [
     "am i at risk", "will i get", "will my child",
     "what treatment should", "what drug should", "what medicine",
     "how long do i have", "life expectancy",
-    "cure for huntington", "is there a cure",
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
 ]

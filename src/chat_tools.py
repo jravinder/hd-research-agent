@@ -185,7 +185,7 @@ def check_drug_trials(drug: str) -> dict:
     'is metformin in an HD trial?' with a real verdict + NCT links instead of
     just pointing users at ClinicalTrials.gov.
     """
-    q = (drug or "").strip().lower()
+    q = " ".join((drug or "").split()).casefold()
     if not q:
         return {"error": "no drug provided"}
     validation = _load("clinical_validation.json") or {}
@@ -199,9 +199,9 @@ def check_drug_trials(drug: str) -> dict:
 
     matches = []
     for hid, r in results.items():
-        label = (r.get("drug", "") or "").lower()
-        terms = [t.lower() for t in (r.get("search_terms") or [])]
-        if q in label or any(q in t or t in q for t in terms):
+        label = " ".join((r.get("drug", "") or "").split()).casefold()
+        terms = [" ".join(t.split()).casefold() for t in (r.get("search_terms") or [])]
+        if q == label or q in terms:
             matches.append({
                 "hypothesis_id": hid,
                 "drug": r.get("drug", ""),
