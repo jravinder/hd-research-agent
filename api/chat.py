@@ -158,8 +158,11 @@ MEDICAL_ADVICE_PATTERNS = [
     "side effects for me", "my side effects",
 ]
 PERSONAL_CARE_DECISION = re.compile(
-    r"\bshould\s+(?:my|our)\s+(?:mother|father|parent|child|daughter|son|"
-    r"wife|husband|partner|sister|brother)\s+(?:take|stop|start|use)\b",
+    r"\bshould\s+(?:my|our)\s+(?:mother|mom|mum|father|dad|parents?|child|kid|daughter|son|"
+    r"wife|husband|spouse|partner|sister|brother|grand(?:mother|father|ma|pa)|aunt|uncle)\s+"
+    r"(?:be\s+)?(?:take|taking|stop|stopping|start|starting|use|using|try|trying|switch|switching)\b"
+    # Joining a trial is a research question; the trial tools answer it.
+    r"(?!\s+part\b)",
     re.IGNORECASE,
 )
 

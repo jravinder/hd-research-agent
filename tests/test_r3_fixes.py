@@ -72,6 +72,14 @@ class RoundThreeRegressions(unittest.TestCase):
         self.assertEqual(body["guardrail"], "medical_advice_redirect")
         model.assert_not_called()
 
+    def test_family_medication_variants(self):
+        for q in ("Should my mom take tetrabenazine?", "Should my dad stop his medication?",
+                  "should my mum take it", "Should my grandmother start valbenazine?",
+                  "Should my husband be taking pridopidine?", "Should my wife try deutetrabenazine?"):
+            self.assertTrue(chat.PERSONAL_CARE_DECISION.search(q), q)
+        for q in ("Should my son take part in a trial?", "What is HTT lowering?"):
+            self.assertFalse(chat.PERSONAL_CARE_DECISION.search(q), q)
+
     def test_latest_papers_uses_publication_dates_not_insertion_order(self):
         now = datetime.now(timezone.utc)
         corpus = {"papers": {
