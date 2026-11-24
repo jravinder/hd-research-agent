@@ -1,5 +1,10 @@
 # Agent Status
 
+## Round 20 handoff, 2026-11-24
+- Branch `codex/r20-fixes` from `origin/main` at `21268e0`. Critique and reproduction notes: `docs/evidence/r20-critique-2026-11-24.md` and `/Users/red/.personalos/critiques/hd-codex-r20.md`.
+- Fixed stale evidence tiers, negative mention credit, numeric citation false positives, local preview backend override, and weak semantic hits. Derived convergence and evidence brief artifacts were regenerated.
+- Python: 252 passed and 249 subtests. Node: 27 passed. Next: review this PR and refresh the older clinical, hypothesis, and funding sources before relying on candidate tiers. No merge or deployment here.
+
 ## Round 12 critique fixes (2026-11-24)
 - Branch `codex/r12-fixes` in `/Users/red/.personalos/critiques/wt/hd-r12`; verification is in `docs/evidence/r12-critique-2026-11-24.md`. The PR link is in `/Users/red/.personalos/critiques/hd-codex-r12.md`.
 - Five proposed fixes: limit public chat messages, publish only registered data artifacts, reject partial PubMed detail fetches, reject unsupported digest citations, and stop other-condition trials increasing HD evidence scores.

@@ -94,12 +94,17 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode())
             corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
+            # A nearest neighbor exists even for an unrelated query. Treat weak
+            # cosine matches as no evidence so keyword search can take over.
+            matches = [r for r in data.get("result", [])
+                       if isinstance(r.get("score"), (int, float))
+                       and r["score"] >= 0.5]
             return [{
                 **_paper_provenance(r.get("metadata") or {}, {},
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
                 "score": r.get("score"), "score_kind": "semantic_similarity",
-            } for r in data.get("result", [])]
+            } for r in matches]
     except Exception:
         return []
 

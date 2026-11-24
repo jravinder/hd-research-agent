@@ -30,6 +30,17 @@ def test_excludes_nct_ids():
     check("does not treat NCT digits as a PMID", "06853743" not in got and "6853743" not in got)
 
 
+def test_excludes_unlabelled_numeric_ids():
+    text = "Grant 12345678 supported sample 87654321; PMID 41850723 is cited."
+    check("numeric IDs are not citations", cv._extract_pmids(text) == {"41850723"})
+
+
+def test_extracts_explicit_pubmed_url_and_pmid_list():
+    text = "PMIDs attempted: 40522761, 40650880. https://pubmed.ncbi.nlm.nih.gov/41850723/"
+    check("explicit PMID formats are extracted",
+          cv._extract_pmids(text) == {"40522761", "40650880", "41850723"})
+
+
 def test_excludes_short_and_long_numbers():
     text = "In 2026 we analyzed 34 papers; grant 123 funded it. 999999999999 is too long."
     got = cv._extract_pmids(text)

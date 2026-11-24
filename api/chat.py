@@ -37,7 +37,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 # Force aistudio backend on the deployed serverless function. Use direct
 # assignment, NOT setdefault — a stale HD_LLM_BACKEND=ollama in the Vercel
 # env would otherwise make the serverless function try to reach a LAN host.
-os.environ["HD_LLM_BACKEND"] = "aistudio"
+if os.environ.get("HD_LOCAL_PREVIEW") != "1":
+    os.environ["HD_LLM_BACKEND"] = "aistudio"
 
 from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
 

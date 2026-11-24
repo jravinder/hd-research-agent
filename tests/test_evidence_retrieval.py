@@ -116,11 +116,17 @@ class EvidenceRetrievalTests(unittest.TestCase):
         payload = {"result": [{"metadata": {"pmid": 123, "text": "Saved assay"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
+            self.assertEqual(ct._upstash_search("assay"), [])
+
+    def test_weak_semantic_hit_falls_back_to_keyword_evidence(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": 123, "section": "Results", "text": "Assay signal"}]})
+        payload = {"result": [{"score": .01, "metadata": {"pmid": 999, "text": "Unrelated"}}]}
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
+             patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]
-        self.assertEqual(row["source_kind"], "unknown")
-        self.assertEqual(row["pmcid"], "")
-        self.assertEqual(row["source_url"], "https://pubmed.ncbi.nlm.nih.gov/123/")
-        self.assertIsNone(row["score"])
+        self.assertEqual(row["pmid"], "123")
+        self.assertEqual(row["score_kind"], "keyword_overlap")
 
     def publications(self, *records):
         rows = []

@@ -6,6 +6,7 @@ Run: python3 tests/test_evidence_synthesizer.py
 import json
 import sys
 import tempfile
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -42,10 +43,10 @@ def test_every_candidate_has_axes_and_tier():
 def test_clinical_trial_drug_outranks_speculative():
     brief = es.synthesize()
     tiers = {c["drug"].lower(): c["tier"][0] for c in brief["candidates"]}
-    # A drug in a real HD trial should be tier C or better (not D).
+    # Only current trial evidence can create a clinical tier.
     for drug, tier in tiers.items():
         if "metformin" in drug or "nicotinamide riboside" in drug:
-            check(f"{drug[:24]} is C-or-better", tier <= "C")
+            check(f"{drug[:24]} does not use stale trial evidence", tier == "D")
 
 
 def test_graceful_when_axis_missing():
@@ -53,7 +54,7 @@ def test_graceful_when_axis_missing():
     # must report which axes were available.
     brief = es.synthesize()
     aa = brief["axes_available"]
-    check("hypothesis axis always available", aa["hypothesis_score"] is True)
+    check("stale hypothesis axis unavailable", aa["hypothesis_score"] is False)
     check("axis flags are bools", all(isinstance(v, bool) for v in aa.values()))
 
 
@@ -61,18 +62,39 @@ def test_other_condition_trial_does_not_create_third_hd_evidence_axis():
     with tempfile.TemporaryDirectory() as directory:
         data = Path(directory)
         fixtures = {
-            "hypotheses_tracker.json": {"hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
-            "clinical_validation.json": {"results": {"h1": {"drug": "Exampledrug", "verdict": "drug_in_other_trials"}}},
-            "convergence.json": {"ranked": [{"id": "h1", "experiment_count": 1}]},
-            "funding.json": {"top_projects": [{"title": "Unrelated biology"}]},
+            "hypotheses_tracker.json": {"last_run": datetime.now(timezone.utc).isoformat(), "hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
+            "clinical_validation.json": {"validated_at": datetime.now(timezone.utc).isoformat(), "results": {"h1": {"drug": "Exampledrug", "verdict": "drug_in_other_trials"}}},
+            "convergence.json": {"generated_at": datetime.now(timezone.utc).isoformat(), "ranked": [{"id": "h1", "experiment_count": 1}]},
+            "funding.json": {"generated_at": datetime.now(timezone.utc).isoformat(), "top_projects": [{"title": "Unrelated biology"}]},
         }
         for name, payload in fixtures.items():
             (data / name).write_text(json.dumps(payload))
         with patch.object(es, "DATA", data):
             candidate = es.synthesize()["candidates"][0]
         check("other-condition trial has zero HD clinical strength", candidate["axes"]["clinical"] == 0)
-        check("only two HD axes corroborate", candidate["independent_axes"] == 2)
+        check("unsupported experiment mentions do not corroborate", candidate["independent_axes"] == 1)
         check("candidate stays early tier", candidate["tier"].startswith("D"))
+
+
+def test_stale_clinical_source_cannot_promote_tier():
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        now = datetime.now(timezone.utc)
+        fixtures = {
+            "hypotheses_tracker.json": {"last_run": now.isoformat(), "hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
+            "clinical_validation.json": {"validated_at": (now - timedelta(days=90)).isoformat(), "results": {"h1": {"drug": "Exampledrug", "verdict": "in_hd_trials"}}},
+            "convergence.json": {"generated_at": now.isoformat(), "ranked": [{"id": "h1", "experiment_count": 2}]},
+            "funding.json": {"generated_at": now.isoformat(), "top_projects": [{"title": "Exampledrug biology"}]},
+        }
+        for name, payload in fixtures.items():
+            (data / name).write_text(json.dumps(payload))
+        with patch.object(es, "DATA", data):
+            brief = es.synthesize()
+        candidate = brief["candidates"][0]
+        check("stale trial axis is excluded", candidate["axes"]["clinical"] == 0)
+        check("undirected experiment mentions give no corroboration", candidate["axes"]["convergence"] == 0)
+        check("stale clinical source disclosed", brief["source_status"]["clinical_trials"]["fresh"] is False)
+        check("stale clinical source cannot create tier A", not candidate["tier"].startswith("A"))
 
 
 if __name__ == "__main__":
