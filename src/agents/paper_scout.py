@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import requests
 from literature_agent import search_pubmed, fetch_papers
+from hd_relevance import is_hd_paper
 from llm import ask_json
 
 ROOT = Path(__file__).parent.parent.parent
@@ -193,6 +194,9 @@ def run(discover_only=False, lookback_days=None):
 
             for paper in papers:
                 if paper.pmid in seen_pmids:
+                    continue
+                if not is_hd_paper(paper.title, paper.abstract):
+                    print(f"    Skipped off-topic [{paper.pmid}] {paper.title[:50]}")
                     continue
 
                 print(f"    Recording [{paper.pmid}] {paper.title[:50]}...")
