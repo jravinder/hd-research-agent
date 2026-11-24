@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #420 review: 4 fixes right, 1 corrected, 1 conflict removed</h1><p class="sub">Codex round 10 fixes, reviewed 23 Nov 2026. 244 tests and 249 subtests pass. No overlap with #415, #417, #418 or #419.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>build_site.py only builds. It does not commit or push</td><td class="ok">Right and tested. The daily workflow still passes --no-deploy, which is still accepted. No other code calls deploy().</td></tr>
+<tr><td>2</td><td>A trial counts only when its intervention name matches the drug</td><td class="fix">Too strict. The exact-name check drops the real HD trial NCT06853743, "Nicotinamide Riboside (NR)", so h021 loses its HD-trial verdict on the next run. It now matches whole words and also checks other names. Live check: NR found again, "Tcid" still rejected, tocilizumab 13 trials, rapamycin (sirolimus) 10. Tested.</td></tr>
+<tr><td>3</td><td>Chat uses an Upstash vector only when it matches the current knowledge base</td><td class="ok">Right and tested. The vectors stored now have no stamp, so chat uses keyword search until someone rebuilds the vector index.</td></tr>
+<tr><td>4</td><td>A request for completed trials says "unavailable", not 0</td><td class="fix">Right and tested, but it conflicted with #412 in chat_tools.py. I kept the old status line and sorted one import. The two now merge cleanly.</td></tr>
+<tr><td>5</td><td>A revised preprint replaces version 1</td><td class="ok">Right and tested. The first ingestion date is kept.</td></tr></table>
+<p>Merge note: only AGENT_STATUS.md conflicts with #351 and #412 to #419. Keep all entries.</p>
+</body></html>
