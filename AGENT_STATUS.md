@@ -1,8 +1,8 @@
 # Agent Status
 
 ## Round 17 critique fixes (2026-11-24)
-- Branch `codex/r17-fixes` in `/Users/red/.personalos/critiques/wt/hd-r17`. Five new findings and the PR link are in `/Users/red/.personalos/critiques/hd-codex-r17.md`.
-- Verified 249 Python tests, 249 subtests, 27 Node tests, and `git diff --check`. The main checkout was not edited. Local screenshot capture was blocked by browser access.
+- Branch `codex/r17-fixes` in `/Users/red/.personalos/critiques/wt/hd-r17`; PR #431: https://github.com/jravinder/hd-research-agent/pull/431. Five new findings are in `/Users/red/.personalos/critiques/hd-codex-r17.md`.
+- Verified 249 Python tests, 249 subtests, 27 Node tests, and `git diff --check`; commands and visual-capture limitation are in `docs/evidence/r17-critique-2026-11-24.md`. The main checkout was not edited.
 - Next: review this PR with the older open correction PRs before merging or deploying. Rebuild the site after the data freshness fixes land.
 
 ## Round 12 critique fixes (2026-11-24)
