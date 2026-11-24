@@ -115,6 +115,15 @@ class FetchResilienceTests(OfflineTest):
             self.assertEqual(result["source_status"][key]["status"], "error")
             self.assertEqual(result["source_status"][key]["last_updated"], OLD)
 
+    def test_cli_reports_partial_refresh_as_failure(self):
+        with patch.object(df, "run", return_value={"source_status": {
+            "papers": {"status": "ok"},
+            "trials": {"status": "error"},
+            "hdbuzz": {"status": "ok"},
+            "targets": {"status": "ok"},
+        }}):
+            self.assertEqual(df.main(), 1)
+
     def test_partial_failure_retains_source_age_across_repeated_runs(self):
         self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
             "identificationModule": {"nctId": "NCT2"},

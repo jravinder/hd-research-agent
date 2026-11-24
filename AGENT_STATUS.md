@@ -1,5 +1,10 @@
 # Agent Status
 
+## Round 19 critique fixes (2026-11-24)
+- Branch `codex/r19-fixes`; PR is linked from `/Users/red/.personalos/critiques/hd-codex-r19.md`.
+- Five corrections cover partial refresh signaling, published experiment compatibility, unverified drug approval, live-site redirects, and sitemap dates.
+- Reproductions and verification: `docs/evidence/r19-critique-2026-11-24.md`. Next: review with older open correction PRs before any deployment.
+
 ## Round 12 critique fixes (2026-11-24)
 - Branch `codex/r12-fixes` in `/Users/red/.personalos/critiques/wt/hd-r12`; verification is in `docs/evidence/r12-critique-2026-11-24.md`. The PR link is in `/Users/red/.personalos/critiques/hd-codex-r12.md`.
 - Five proposed fixes: limit public chat messages, publish only registered data artifacts, reject partial PubMed detail fetches, reject unsupported digest citations, and stop other-condition trials increasing HD evidence scores.

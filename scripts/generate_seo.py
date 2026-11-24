@@ -8,7 +8,6 @@ instead of a hand-maintained list that silently rots.
 Usage: python3 scripts/generate_seo.py
 """
 
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -30,7 +29,6 @@ def priority_for(name: str) -> str:
 
 
 def main():
-    today = date.today().isoformat()
     pages = sorted(p.name for p in ROOT.glob("*.html") if p.name not in EXCLUDE)
 
     # sitemap.xml
@@ -40,7 +38,6 @@ def main():
         urls.append(
             "  <url>\n"
             f"    <loc>{loc}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n"
             f"    <priority>{priority_for(name)}</priority>\n"
             "  </url>"
         )

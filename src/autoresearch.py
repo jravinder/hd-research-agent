@@ -81,16 +81,24 @@ Rationale: {hypothesis.get('rationale', '?')}
 Supporting evidence from {len(supporting_papers)} papers:
 {json.dumps([p.get('analysis', {}).get('key_finding', '') for p in supporting_papers[:5]], indent=2)}
 
+Approval status: {hypothesis.get('approval_status', 'unverified')} (model-generated claims are unverified).
+
 Score based on:
 - Strength of mechanistic rationale (0-25)
 - Quality of supporting evidence (0-25)
-- Feasibility (FDA-approved drug, brain penetrant?) (0-25)
+- Feasibility (verified approval and brain penetration only) (0-25)
 - Novelty (not already well-studied for HD) (0-25)
 
 Return JSON: {{"score": N, "breakdown": {{"mechanism": N, "evidence": N, "feasibility": N, "novelty": N}}, "reasoning": "brief explanation"}}"""
 
     try:
         result = ask_json(prompt, system="You are a drug development expert.")
+        if hypothesis.get("approval_status") != "verified":
+            breakdown = result.get("breakdown", {})
+            axes = ("mechanism", "evidence", "novelty")
+            if not all(isinstance(breakdown.get(axis), (int, float)) for axis in axes):
+                raise ValueError("Unverified candidate needs a scored breakdown")
+            return sum(max(0, min(25, breakdown[axis])) for axis in axes)
         return result.get("score", 0)
     except Exception:
         return 0
