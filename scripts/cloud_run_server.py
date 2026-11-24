@@ -31,9 +31,6 @@ os.environ.setdefault("HD_LLM_BACKEND", "aistudio")
 chat_module = importlib.import_module("api.chat")
 ChatHandler = chat_module.handler
 
-# Import translate so its module surfaces are loaded the same way the Vercel
-# function does at cold-start (avoids first-request latency).
-importlib.import_module("translate")
 
 
 class CombinedHandler(BaseHTTPRequestHandler):
