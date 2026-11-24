@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "api"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # public_assets, when imported by tests
 from public_assets import is_public_path
 
 # Force the AI Studio backend on Cloud Run.
