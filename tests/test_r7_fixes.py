@@ -73,9 +73,10 @@ class RoundSevenRegressions(unittest.TestCase):
     def test_digest_mentions_new_paper_without_model_analysis(self):
         for analysis in (None, {"status": "not_analyzed"}):
             with self.subTest(analysis=analysis):
-                paper = {"pmid": "123", "title": "New HD discovery", "journal": "Journal",
+                paper = {"pmid": "12345678", "title": "New HD discovery", "journal": "Journal",
                          "abstract": "A new finding", "analysis": analysis}
-                with patch.object(digest_writer, "ask", return_value="digest") as ask:
+                # A realistic digest cites the paper it was given (#438 requires one).
+                with patch.object(digest_writer, "ask", return_value="digest [12345678]") as ask:
                     digest_writer.write_digest([paper], {"hypotheses": []}, {"stats": {}})
                 prompt = ask.call_args.args[0]
                 self.assertIn("New HD discovery", prompt)
