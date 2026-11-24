@@ -187,9 +187,9 @@ def run(discover_only=False, lookback_days=None):
                 query, days=window, max_results=MAX_SCOUT_RESULTS_PER_QUERY,
                 include_count=True)
             if hit_count > len(pmids):
+                # Record what came back, but keep the checkpoint (see below).
                 truncated = True
                 print(f"    Incomplete PubMed results: {len(pmids)} of {hit_count}; checkpoint retained")
-                continue
             new_pmids = [p for p in pmids if p not in seen_pmids]
 
             if not new_pmids:
@@ -242,9 +242,16 @@ def run(discover_only=False, lookback_days=None):
             continue
 
         time.sleep(1)
+    if truncated:
+        # Keep the papers found, but not the checkpoint, so the next run
+        # searches the same window again.
+        if new_count:
+            save_corpus(corpus)
+        print("PubMed results incomplete; corpus last_run unchanged")
+        return 1
 
-    if truncated or (attempts and failures == attempts and new_count == 0):
-        print("PubMed scan incomplete; corpus last_run unchanged")
+    if attempts and failures == attempts and new_count == 0:
+        print("All PubMed queries failed; corpus last_run unchanged")
         return 1
 
     corpus["last_run"] = datetime.now().isoformat()

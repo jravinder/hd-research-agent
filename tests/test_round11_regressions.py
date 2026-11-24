@@ -91,18 +91,24 @@ class Round11Regressions(unittest.TestCase):
             scout.run(discover_only=True)
         self.assertEqual(len(state["papers"]), 11)
 
-    def test_paper_scout_does_not_checkpoint_truncated_query(self):
+    def test_paper_scout_keeps_papers_but_not_checkpoint_when_truncated(self):
         state = {"papers": {}, "last_run": "2026-11-01T00:00:00", "total_runs": 1}
-        with patch.object(scout, "QUERIES", ["Huntington"]), \
+        found = [SimpleNamespace(pmid=p, title="HD", abstract="", journal="", pub_date="",
+                                 authors=[]) for p in ("1", "2")]
+        # The truncated query still records its papers; the other query's papers
+        # must not be lost either.
+        with patch.object(scout, "QUERIES", ["Huntington", "HD other"]), \
              patch.object(scout, "load_corpus", return_value=state), \
-             patch.object(scout, "search_pubmed", return_value=(["1"], 1001)), \
+             patch.object(scout, "search_pubmed", side_effect=[(["1"], 1001), (["2"], 1)]), \
+             patch.object(scout, "fetch_papers", side_effect=[[found[0]], [found[1]]]), \
              patch.object(scout, "save_corpus") as save, \
-             patch.object(scout, "append_pipeline_log"), \
+             patch.object(scout, "append_pipeline_log") as log, \
              patch.object(scout.time, "sleep"):
             status = scout.run(discover_only=True)
         self.assertEqual(status, 1)
         self.assertEqual(state["last_run"], "2026-11-01T00:00:00")
-        save.assert_not_called()
+        self.assertEqual(sorted(save.call_args.args[0]["papers"]), ["1", "2"])
+        log.assert_not_called()
 
 
 if __name__ == "__main__":
