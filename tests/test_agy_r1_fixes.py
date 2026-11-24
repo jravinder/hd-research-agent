@@ -2,6 +2,7 @@
 Run: python3 tests/test_agy_r1_fixes.py."""
 import json
 import re
+import sys
 import shutil
 import subprocess
 import tempfile
@@ -82,9 +83,15 @@ class GuardrailHypothesisCheck(unittest.TestCase):
 class DockerfileAssets(unittest.TestCase):
     def test_image_copies_every_published_asset(self):
         docker = (ROOT / "Dockerfile").read_text()
-        prepare = (ROOT / "scripts" / "prepare_vercel_static.py").read_text()
-        block = re.search(r"for asset_name in \((.*?)\):", prepare, re.S).group(1)
-        for asset in re.findall(r'"([^"]+)"', block):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:  # #427 moves the list to scripts/public_assets.py.
+            from public_assets import PUBLIC_ROOT_ASSETS
+            assets = PUBLIC_ROOT_ASSETS - {"version.json"}  # Written at build time.
+        except ImportError:
+            prepare = (ROOT / "scripts" / "prepare_vercel_static.py").read_text()
+            block = re.search(r"for asset_name in \((.*?)\):", prepare, re.S).group(1)
+            assets = re.findall(r'"([^"]+)"', block)
+        for asset in assets:
             self.assertIn(asset, docker)
         self.assertIn("COPY media ./media", docker)
 
