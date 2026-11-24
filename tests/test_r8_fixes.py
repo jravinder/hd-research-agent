@@ -67,6 +67,19 @@ def test_missing_trial_check_is_unknown_not_negative(monkeypatch, tmp_path):
     assert row["trial_verdict"] == "not_checked"
 
 
+def test_convergence_missing_trial_check_is_not_checked(monkeypatch, tmp_path):
+    (tmp_path / "hypotheses_tracker.json").write_text(json.dumps({
+        "hypotheses": [{"id": "h1", "drug": "Drug A", "scores": [80]}]
+    }))
+    (tmp_path / "clinical_validation.json").write_text(json.dumps({
+        "results": {"other": {"drug": "Drug B", "verdict": "no_trials_found"}}
+    }))
+    monkeypatch.setattr(convergence_analyzer, "DATA", tmp_path)
+    convergence_analyzer.analyze()
+    row = json.loads((tmp_path / "convergence.json").read_text())["ranked"][0]
+    assert row["clinical_verdict"] == "not_checked"
+
+
 def test_funding_scout_paginates_and_uses_current_year(monkeypatch):
     calls = []
 

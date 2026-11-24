@@ -86,11 +86,11 @@ def analyze():
                 mentioned_in.append(rep["num"])
         mentioned_in = sorted(set(n for n in mentioned_in if n))
 
-        # Clinical verdict for this drug.
-        verdict = "no_trials_found"
+        # Clinical verdict for this drug. No validation row means no search ran.
+        verdict = "not_checked"
         for r in validation.values():
             if (r.get("drug", "") or "").lower() == label.lower():
-                verdict = r.get("verdict", "no_trials_found")
+                verdict = r.get("verdict") or "not_checked"
                 break
 
         convergence = round(
