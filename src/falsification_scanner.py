@@ -12,7 +12,7 @@ A hypothesis that survives a genuine attempt to break it is stronger than one
 that was only ever asked to confirm itself.
 
 Writes data/falsification_report.json + .md:
-  per hypothesis -> {disconfirming_hits, verdict (challenged/weakened/survives),
+  per hypothesis -> {disconfirming_hits, verdict (challenged/weakened/survives/sample_limited),
                      summary, counter_pmids}
 
 Uses Gemma via Ollama for the assessment; degrades to retrieval-only if the LLM
@@ -124,6 +124,35 @@ Return JSON only:
                 "counter_pmids": [c["pmid"] for c in counter]}
 
 
+def _safe_assessment(value: dict, counter: list[dict]) -> dict:
+    """Keep model prose separate from measured identifiers and search counts."""
+    if not isinstance(value, dict):
+        value = {}
+    verdict = value.get("verdict")
+    allowed = {"challenged", "weakened", "survives", "not_relevant",
+               "no_counter_evidence_found", "assessment_unavailable", "retrieval_only"}
+    if verdict not in allowed:
+        verdict = "assessment_unavailable"
+    summary = value.get("summary")
+    if not isinstance(summary, str):
+        summary = "Model assessment was unavailable."
+    available = {str(c.get("pmid")) for c in counter}
+    pmids = value.get("counter_pmids")
+    if not isinstance(pmids, list):
+        pmids = []
+    return {"verdict": verdict, "summary": summary[:1200],
+            "counter_pmids": [str(p) for p in pmids if str(p) in available]}
+
+
+def _coverage_verdict(verdict: str, total_hits: int, papers_examined: int) -> str:
+    """A small relevance-ranked sample cannot clear every matching paper."""
+    if total_hits > papers_examined and verdict in {
+        "survives", "not_relevant", "no_counter_evidence_found"
+    }:
+        return "sample_limited"
+    return verdict
+
+
 def run():
     tracker = json.load(open(DATA / "hypotheses_tracker.json"))
     hyps = sorted(tracker.get("hypotheses", []),
@@ -143,19 +172,23 @@ def run():
             "verdict": "retrieval_only",
             "summary": f"{total} disconfirming-query hits; {len(counter)} fetched. Enable Ollama for assessment.",
             "counter_pmids": [c["pmid"] for c in counter]}
-        print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment.get('verdict')}")
+        assessment = _safe_assessment(assessment, counter)
+        assessment["verdict"] = _coverage_verdict(assessment["verdict"], total, len(counter))
+        print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment['verdict']}")
         results.append({
             "id": h["id"], "drug": drug, "search_term": term,
             "disconfirming_hits": total, "counter_papers_examined": len(counter),
-            **assessment,
+            "verdict": assessment["verdict"], "summary": assessment["summary"],
+            "counter_pmids": assessment["counter_pmids"],
         })
 
     payload = {
         "generated_at": datetime.now().isoformat(),
         "model": MODEL if have_llm else None,
         "method": ("Adversarial: for each top hypothesis, search PubMed with "
-                   "disconfirming terms, then ask a skeptical reviewer if the "
-                   "evidence challenges the claim. Corrects the confirm-only bias."),
+                   "disconfirming terms, examine up to five relevance-ranked abstracts, "
+                   "then ask a skeptical reviewer if the sampled evidence challenges "
+                   "the claim. Unexamined hits cannot clear a hypothesis."),
         "results": results,
     }
     json.dump(payload, open(OUT_JSON, "w"), indent=2)
@@ -169,7 +202,8 @@ def run():
         lines.append(f"| {r['drug'][:38]} | {r['disconfirming_hits']} | "
                      f"{r.get('verdict','')} | {str(r.get('summary',''))[:90]} |")
     lines += ["", "*Verdict: challenged = strong counter-evidence; weakened = partial; "
-              "survives = counter-evidence didn't undermine it; not_relevant = off-target hits.*",
+              "survives = examined counter-evidence didn't undermine it; "
+              "sample_limited = too many hits remained unexamined to clear the hypothesis.*",
               "*AI-assisted, educational. Not medical advice.*"]
     OUT_MD.write_text("\n".join(lines))
 

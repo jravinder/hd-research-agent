@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-10-08
+## Round 11 review, 2026-11-24
+- Branch `codex/r11-fixes` in `/Users/red/.personalos/critiques/wt/hd-r11`; five independent critique fixes and regressions are recorded in `docs/evidence/r11-critique-2026-11-24.md`.
+- Python suite: 242 tests, 249 subtests passed. Node non-browser suite: 27 passed. Browser launch was denied by the local macOS sandbox.
+- Main checkout was not edited. Review the Round 11 PR before merge; the existing falsification report should be regenerated only after its new sampling labels are reviewed.
+
+Earlier handoff: 2026-10-08
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
