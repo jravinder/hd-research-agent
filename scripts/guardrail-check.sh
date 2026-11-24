@@ -22,8 +22,10 @@ echo ""
 
 # 1. Every HTML page must have a medical disclaimer
 echo "Checking HTML pages for medical disclaimers..."
-for f in $(find . -name "*.html" -not -path "./node_modules/*" -not -path "./.git/*"); do
-  if ! grep -qi "not medical advice\|not a medical\|consult.*healthcare\|not a doctor" "$f"; then
+# Tracked files only; public/ and .vercel/ are build copies. shared.js injects the footer disclaimer.
+for f in $(git ls-files "*.html" | grep -v "^public/"); do
+  grep -qi "http-equiv=\"refresh\"" "$f" && continue  # redirect stub
+  if ! grep -qi "not medical advice\|not a medical\|consult.*healthcare\|not a doctor\|src=\"shared.js\"" "$f"; then
     echo -e "  ${RED}FAIL${NC}: $f — missing medical disclaimer"
     FAIL=1
   else
@@ -35,7 +37,7 @@ echo ""
 # 2. No HTML page should have language that sounds like we're recommending treatment
 echo "Checking for medical advice language..."
 ADVICE_PATTERNS="you should take|we recommend taking|this will cure|proven to treat|guaranteed to|take this drug|start taking|stop taking your"
-for f in $(find . -name "*.html" -not -path "./node_modules/*" -not -path "./.git/*"); do
+for f in $(git ls-files "*.html" | grep -v "^public/"); do
   matches=$(grep -inE "$ADVICE_PATTERNS" "$f" 2>/dev/null || true)
   if [ -n "$matches" ]; then
     echo -e "  ${RED}FAIL${NC}: $f — contains medical advice language:"
@@ -45,7 +47,7 @@ for f in $(find . -name "*.html" -not -path "./node_modules/*" -not -path "./.gi
 done
 
 # Skip api/chat.py system prompt (contains examples of what NOT to say)
-for f in $(find . -name "*.py" -path "*/api/*"); do
+for f in $(git ls-files "api/*.py"); do
   matches=$(grep -inE "$ADVICE_PATTERNS" "$f" 2>/dev/null | grep -v "NEVER\|Never say\|SYSTEM_PROMPT\|MEDICAL_ADVICE" || true)
   if [ -n "$matches" ]; then
     echo -e "  ${RED}FAIL${NC}: $f — contains medical advice language:"
