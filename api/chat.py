@@ -157,14 +157,6 @@ MEDICAL_ADVICE_PATTERNS = [
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
 ]
-# Family prognosis ("How long will my mother live?"), as plain phrases so the
-# same pattern check covers them, including translated questions (r25 #3).
-MEDICAL_ADVICE_PATTERNS += [
-    f"how long {verb} {owner} {who} live"
-    for verb in ("will", "can", "could") for owner in ("my", "our")
-    for who in ("mother", "mom", "father", "dad", "child", "son", "daughter", "wife",
-                "husband", "partner", "sibling", "brother", "sister")
-]
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -178,6 +170,15 @@ MEDICAL_REDIRECT = (
     "For anything about *your* health, please talk to a professional.\n\n"
     "*This is AI-generated research analysis, not medical advice.*"
 )
+
+# Family prognosis ("How long will my mother live?"), as plain phrases so the
+# same pattern check covers them, including translated questions (r25 #3).
+MEDICAL_ADVICE_PATTERNS += [
+    f"how long {verb} {owner} {who} live"
+    for verb in ("will", "can", "could") for owner in ("my", "our")
+    for who in ("mother", "mom", "father", "dad", "child", "son", "daughter", "wife",
+                "husband", "partner", "sibling", "brother", "sister")
+]
 
 IMAGE_MEDICAL_REDIRECT = (
     "That looks like a personal medical image (a scan, photo, or test result). "
