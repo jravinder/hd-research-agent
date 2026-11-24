@@ -37,11 +37,12 @@ def publication_ids_by_results():
 def compile_targets():
     """Compile all targets from all experiments into wiki/targets.md."""
     all_targets = {}
+    ids_by_results = publication_ids_by_results()
 
     # Scan all experiment results
     for f in sorted(DATA_DIR.glob("experiment_*_results.json")):
         exp = load_json(f)
-        exp_id = f.stem.replace("_results", "").replace("experiment_", "EXP-")
+        exp_id = ids_by_results.get(f"data/{f.name}", f"Unregistered: {f.name}")
 
         for analysis in exp.get("analyses", []):
             an = analysis.get("analysis", {})
