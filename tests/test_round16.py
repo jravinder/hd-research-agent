@@ -12,24 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "api"))
-import chat
 from src import autoresearch, build_site, chat_tools
 from src.agents import hypothesis_refiner, run_all
-from test_chat_security import request
 
 
 class Round16Tests(unittest.TestCase):
-    def test_pmid_prefixed_citation_is_extracted_prioritized_and_reported(self):
-        self.assertEqual(chat.extract_pmids("Evidence [PMID 12345678] and [87654321]."),
-                         ["12345678", "87654321"])
-        sources = [{"pmid": "87654321"}, {"pmid": "12345678"}]
-        self.assertEqual(chat._prioritize_cited("See [PMID 12345678]", sources)[0]["pmid"], "12345678")
-        bundle = {"response": "Evidence [PMID 12345678]", "answer_status": "complete",
-                  "sources": [{"pmid": "12345678"}], "tools_used": []}
-        with patch.object(chat, "run_agentic", return_value=bundle):
-            status, body = request(b'{"message":"Explain this paper"}')
-        self.assertEqual(status, 200)
-        self.assertTrue(body["has_inline_citations"])
+    # Round 16 #4 ([PMID n] citations in API metadata) is fixed and tested in #351.
 
     def test_malformed_question_list_cannot_start_pubmed_searches(self):
         with patch.object(autoresearch, "ask_json", return_value={"questions": "HD trial?"}), \
