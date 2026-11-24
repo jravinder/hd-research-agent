@@ -152,7 +152,7 @@ def build_kb():
     # An empty source can be a failed refresh, so retain the last usable KB.
     # A nonempty corpus is authoritative about which PMIDs still belong here.
     # Compare as text: saved chunks hold most PMIDs as numbers (1,526 of 1,571).
-    active_pmids = ({str(p) for p in pmids} if papers else
+    active_pmids = ({str(p) for p in papers} if papers else
                     {str(p) for p in previous.get("papers", {})} |
                     {str(chunk["pmid"]) for chunk in previous.get("chunks", [])})
     kb["papers"] = {pmid: info for pmid, info in previous.get("papers", {}).items()
