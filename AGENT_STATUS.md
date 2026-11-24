@@ -56,7 +56,3 @@ Last updated: 2026-11-22
 - Original report, six figures, PDF and renderer are unchanged. New neutral poster was visually reviewed and explicitly hash-registered.
 - Primary checkout and unrelated user artifacts remain untouched.
 - Credential rotation #273 remains separate; no credentials changed. Broader roadmap #222 remains open.
-# Round 18 critique fixes (2026-11-24)
-- Branch `codex/r18-fixes`; one PR is linked from `/Users/red/.personalos/critiques/hd-codex-r18.md`.
-- Five corrections cover HDinHD OAuth log redaction, unused public translation, EXP-023 LLM failure, experiment query attribution, and distinct target-paper counts.
-- Reproductions and checks: `docs/evidence/r18-critique-2026-11-24.md`. Next: review this PR with the older open correction PRs; do not merge or deploy from this handoff.
