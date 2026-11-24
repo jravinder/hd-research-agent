@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #430 review: 3 fixes right, 1 corrected, 1 duplicate removed</h1><p class="sub">Codex round 16 fixes, reviewed 24 Nov 2026. 248 tests pass. Merged with #351: 276 Python and 14 JS tests pass.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>Hypothesis support counts only items with a PMID the refiner fetched</td><td class="ok">Right and tested. The 388 old text items show as "Unverified notes", not as support. Moved an import so it merges cleanly with #415.</td></tr>
+<tr><td>2</td><td>A malformed question list cannot start one-letter PubMed searches</td><td class="ok">Right and tested. The run loop catches the error, so one bad reply skips one cycle.</td></tr>
+<tr><td>3</td><td>Live activity shows new analyses, not the lifetime total</td><td class="ok">Right and tested.</td></tr>
+<tr><td>4</td><td>[PMID n] citations in API metadata</td><td class="fix">Duplicate of #351, which also parses "PMID: n" and grouped citations, with tests. Removed here.</td></tr>
+<tr><td>5</td><td>Chat bubbles all said "Grounded response"</td><td class="fix">Corrected. Codex still said "Grounded" for some answers, which #351's tests forbid. Now: Research response, Source summary, Answer unavailable, Safety redirect, Service unavailable. Merge with #351: keep the ${responseLabel(meta)} line.</td></tr></table>
+<p>Screenshot of the four labels: docs/evidence/r16-review/labels.png. Only AGENT_STATUS.md conflicts with the other open PRs.</p>
+</body></html>
