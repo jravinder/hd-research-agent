@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "api"))
+from public_assets import is_public_path
 
 # Force the AI Studio backend on Cloud Run.
 os.environ.setdefault("HD_LLM_BACKEND", "aistudio")
@@ -72,6 +73,13 @@ class CombinedHandler(BaseHTTPRequestHandler):
         # Block traversal outside the repo
         if not str(local).startswith(str(REPO)):
             self.send_response(403); self.end_headers(); return
+        # Serve only what the Vercel build publishes (scripts/public_assets.py).
+        try:
+            public = is_public_path(REPO, local.relative_to(REPO))
+        except ValueError:
+            public = False
+        if not public:
+            self.send_response(404); self.end_headers(); return
         if not local.is_file():
             self.send_response(404); self.end_headers()
             self.wfile.write(b"not found"); return

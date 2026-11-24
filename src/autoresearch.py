@@ -13,7 +13,9 @@ scores candidates, refines — in a loop. Each cycle:
 """
 
 import json
+import math
 import os
+import re
 import sys
 import time
 from datetime import datetime
@@ -38,6 +40,20 @@ def log_cycle(run_dir: Path, cycle: int, data: dict):
     with open(cycle_file, "w") as f:
         json.dump(data, f, indent=2, default=str)
     console.print(f"  [dim]Logged to {cycle_file}[/dim]")
+
+
+def save_state(run_dir: Path, state: dict):
+    """Checkpoint the complete state after each completed cycle."""
+    temporary = run_dir / "knowledge_state.json.tmp"
+    temporary.write_text(json.dumps(state, indent=2, default=str))
+    os.replace(temporary, run_dir / "knowledge_state.json")
+
+
+def load_state(run_dir: Path) -> dict:
+    state = json.loads((run_dir / "knowledge_state.json").read_text())
+    if not isinstance(state, dict) or not isinstance(state.get("cycles_completed"), int):
+        raise ValueError("Invalid autoresearch checkpoint")
+    return state
 
 
 def generate_research_questions(knowledge_state: dict) -> list[str]:
@@ -70,7 +86,7 @@ Return JSON: {{"questions": ["query1", "query2", "query3"]}}"""
     return result.get("questions", [])
 
 
-def score_hypothesis(hypothesis: dict, supporting_papers: list[dict]) -> float:
+def score_hypothesis(hypothesis: dict, supporting_papers: list[dict]) -> float | None:
     """Score a drug repurposing hypothesis based on evidence."""
     prompt = f"""Score this drug repurposing hypothesis for Huntington's disease on a 0-100 scale.
 
@@ -78,7 +94,7 @@ Hypothesis: {hypothesis.get('drug', '?')} targeting {hypothesis.get('hd_target',
 Mechanism: {hypothesis.get('mechanism', '?')}
 Rationale: {hypothesis.get('rationale', '?')}
 
-Supporting evidence from {len(supporting_papers)} papers:
+Directly matched evidence from {len(supporting_papers)} papers (if zero, evidence score must be 0):
 {json.dumps([p.get('analysis', {}).get('key_finding', '') for p in supporting_papers[:5]], indent=2)}
 
 Approval status: {hypothesis.get('approval_status', 'unverified')} (model-generated claims are unverified).
@@ -94,14 +110,31 @@ Return JSON: {{"score": N, "breakdown": {{"mechanism": N, "evidence": N, "feasib
     try:
         result = ask_json(prompt, system="You are a drug development expert.")
         if hypothesis.get("approval_status") != "verified":
+            # No regulatory source: score without the feasibility axis (#433).
             breakdown = result.get("breakdown", {})
             axes = ("mechanism", "evidence", "novelty")
             if not all(isinstance(breakdown.get(axis), (int, float)) for axis in axes):
-                raise ValueError("Unverified candidate needs a scored breakdown")
-            return sum(max(0, min(25, breakdown[axis])) for axis in axes)
-        return result.get("score", 0)
+                return None
+            score = float(sum(max(0, min(25, breakdown[axis])) for axis in axes))
+        else:
+            score = float(result["score"])
+        if not math.isfinite(score) or not 0 <= score <= 100:
+            return None
+        return min(score, 75) if not supporting_papers else score
     except Exception:
-        return 0
+        return None
+
+
+def matching_papers(hypothesis: dict, analyses: list[dict]) -> list[dict]:
+    """Use only papers that explicitly name the proposed drug."""
+    drug = str(hypothesis.get("drug") or "").strip()
+    if not drug:
+        return []
+    pattern = re.compile(r"(?<!\w)" + re.escape(drug) + r"(?!\w)", re.I)
+    return [item for item in analyses if pattern.search(
+        str(item.get("paper", {}).get("title", "")) + " " +
+        str(item.get("analysis", {}).get("key_finding", ""))
+    )]
 
 
 def run_cycle(cycle: int, knowledge_state: dict, run_dir: Path) -> dict:
@@ -151,26 +184,31 @@ def run_cycle(cycle: int, knowledge_state: dict, run_dir: Path) -> dict:
 
     try:
         hypotheses = generate_hypotheses(findings_summary)
-        cycle_data["hypotheses"] = hypotheses
-        knowledge_state["hypotheses_count"] = knowledge_state.get("hypotheses_count", 0) + len(hypotheses)
-
-        # Score each hypothesis
-        for h in hypotheses:
-            score = score_hypothesis(h, all_analyses)
-            h["score"] = score
-            console.print(f"    {h.get('drug', '?')} → {h.get('hd_target', '?')}: [bold]{score}/100[/bold]")
-
-        # Track best hypotheses across cycles
-        best = knowledge_state.setdefault("best_hypotheses", [])
-        for h in hypotheses:
-            if h.get("score", 0) >= 60:
-                best.append(h)
-        # Keep top 20
-        knowledge_state["best_hypotheses"] = sorted(best, key=lambda x: x.get("score", 0), reverse=True)[:20]
-
     except Exception as e:
         console.print(f"  [red]Hypothesis generation failed: {e}[/red]")
-        cycle_data["hypotheses"] = []
+        hypotheses = []
+    cycle_data["hypotheses"] = hypotheses
+    knowledge_state["hypotheses_count"] = knowledge_state.get("hypotheses_count", 0) + len(hypotheses)
+
+    work = list(knowledge_state.get("pending_scores", []))
+    work.extend({"hypothesis": h, "supporting_papers": matching_papers(h, all_analyses)} for h in hypotheses)
+    pending = []
+    best = knowledge_state.setdefault("best_hypotheses", [])
+    for item in work:
+        h = item["hypothesis"]
+        score = score_hypothesis(h, item["supporting_papers"])
+        if score is None:
+            h["score_status"] = "unavailable"
+            pending.append(item)
+            console.print(f"    {h.get('drug', '?')}: scoring unavailable; queued for retry")
+            continue
+        h.pop("score_status", None)
+        h["score"] = score
+        console.print(f"    {h.get('drug', '?')} → {h.get('hd_target', '?')}: [bold]{score}/100[/bold]")
+        if score >= 60:
+            best.append(h)
+    knowledge_state["pending_scores"] = pending
+    knowledge_state["best_hypotheses"] = sorted(best, key=lambda x: x.get("score", 0), reverse=True)[:20]
 
     # Log
     knowledge_state["cycles_completed"] = cycle
@@ -180,11 +218,12 @@ def run_cycle(cycle: int, knowledge_state: dict, run_dir: Path) -> dict:
         "best_hypothesis_count": len(knowledge_state.get("best_hypotheses", [])),
     }
     log_cycle(run_dir, cycle, cycle_data)
+    save_state(run_dir, knowledge_state)
 
     return knowledge_state
 
 
-def run(hours: float = 8, cycle_delay_minutes: int = 5):
+def run(hours: float = 8, cycle_delay_minutes: int = 5, resume: Path | None = None):
     """Run the autoresearch loop."""
     console.print(Panel(
         f"[bold blue]HD Autoresearch Agent[/bold blue]\n"
@@ -195,12 +234,12 @@ def run(hours: float = 8, cycle_delay_minutes: int = 5):
 
     # Setup logging
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
-    run_dir = LOG_DIR / run_id
+    run_dir = Path(resume) if resume else LOG_DIR / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     console.print(f"Logging to: {run_dir}\n")
 
     # Initialize knowledge state
-    knowledge_state = {
+    knowledge_state = load_state(run_dir) if resume else {
         "cycles_completed": 0,
         "papers_analyzed": 0,
         "hypotheses_count": 0,
@@ -210,7 +249,7 @@ def run(hours: float = 8, cycle_delay_minutes: int = 5):
 
     start_time = time.time()
     end_time = start_time + (hours * 3600)
-    cycle = 0
+    cycle = knowledge_state["cycles_completed"]
 
     while time.time() < end_time:
         cycle += 1
@@ -253,6 +292,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="HD Autoresearch Agent")
     parser.add_argument("--hours", type=float, default=8, help="Hours to run")
     parser.add_argument("--delay", type=int, default=5, help="Minutes between cycles")
+    parser.add_argument("--resume", type=Path, help="Resume a run directory with a checkpoint")
     args = parser.parse_args()
 
-    run(hours=args.hours, cycle_delay_minutes=args.delay)
+    run(hours=args.hours, cycle_delay_minutes=args.delay, resume=args.resume)
