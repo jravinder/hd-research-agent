@@ -139,9 +139,9 @@ class Round15Tests(unittest.TestCase):
             source = root / "analysis_log.json"
             output = root / "rankings.json"
             source.write_text(json.dumps({"analyzed": {
-                "low": {"analysis": {"targets": ["LOW"], "compounds": [],
+                "low": {"analysis": {"targets": ["FAN1"], "compounds": [],
                                       "clinical_readiness": "clinical", "relevance_score": 3}},
-                "high": {"analysis": {"targets": ["HIGH"], "compounds": [],
+                "high": {"analysis": {"targets": ["MSH3"], "compounds": [],
                                        "clinical_readiness": "concept", "relevance_score": 9}},
             }}))
             with patch.object(tracker, "ANALYSIS_LOG", source), \
@@ -149,7 +149,7 @@ class Round15Tests(unittest.TestCase):
                     contextlib.redirect_stdout(io.StringIO()):
                 tracker.run()
             symbols = [row["symbol"] for row in json.loads(output.read_text())["targets"]]
-            self.assertEqual(symbols, ["HIGH"])
+            self.assertEqual(symbols, ["MSH3"])
 
 
 if __name__ == "__main__":
