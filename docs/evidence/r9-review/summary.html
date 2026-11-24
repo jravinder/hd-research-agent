@@ -5,7 +5,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;ove
 td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
 .ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
 </style></head><body>
-<h1>PR #419 review: 4 fixes right, 1 corrected, 1 conflict removed</h1><p class="sub">Codex round 9 fixes, reviewed 23 Nov 2026. 243 tests and 249 subtests pass. No overlap with #415, #417 or #418.</p>
+<h1>PR #419 review: 4 fixes right, 1 corrected, 1 conflict removed</h1><p class="sub">Codex round 9 fixes, reviewed 23 Nov 2026. 242 tests and 249 subtests pass. No overlap with #415, #417 or #418.</p>
 <table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
 <tr><td>1</td><td>Citation integrity is "unknown" when PubMed could not check any PMID</td><td class="ok">Right and tested. No page reads this value, so null breaks nothing.</td></tr>
 <tr><td>2</td><td>Any failed PubMed query keeps the old checkpoint and exits 1</td><td class="fix">Too much was dropped. The run also threw away papers that the other queries had found and analyzed. If one query keeps failing, the corpus never grows again. Now it saves the papers but keeps the old checkpoint. Tested.</td></tr>
