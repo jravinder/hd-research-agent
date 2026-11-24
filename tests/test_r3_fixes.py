@@ -63,10 +63,10 @@ class RoundThreeRegressions(unittest.TestCase):
     def test_latest_papers_uses_publication_dates_not_insertion_order(self):
         now = datetime.now(timezone.utc)
         corpus = {"papers": {
-            "1": {"title": "Old", "date": (now - timedelta(days=100)).date().isoformat()},
-            "2": {"title": "Unknown", "date": "unparseable"},
-            "3": {"title": "Recent", "date": now.date().isoformat()},
-            "4": {"title": "Month precision", "date": now.strftime("%Y %b")},
+            "1": {"title": "Old Huntington study", "date": (now - timedelta(days=100)).date().isoformat()},
+            "2": {"title": "Unknown Huntington study", "date": "unparseable"},
+            "3": {"title": "Recent Huntington study", "date": now.date().isoformat()},
+            "4": {"title": "Month precision Huntington study", "date": now.strftime("%Y %b")},
         }}
         with patch.object(chat_tools, "_load", return_value=corpus):
             result = chat_tools.get_latest_papers(days=30)
