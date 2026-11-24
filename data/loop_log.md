@@ -2677,3 +2677,6 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Fix: added a static "not medical advice" line to experiment-12.html to experiment-26.html. guardrail-check.sh now passes for these 15 pages. PR #409.
 - Still open: other disclaimer and Limitations failures are in open PRs #299, #306, #313 and #406.
 - Note: PubMed was unreachable from the sandbox. test_live_validation_smoke fails for that reason, on main too.
+
+## 2026-11-24 daily improver
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#409, #406, #381). No new PR opened.
