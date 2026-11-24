@@ -5,7 +5,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;ove
 td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
 .ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
 </style></head><body>
-<h1>PR #423 review: captures are live now; 2 fixes right, 2 duplicates removed, 3 corrected</h1><p class="sub">Codex round 12 fixes, reviewed 24 Nov 2026. 245 tests and 249 subtests pass. Only AGENT_STATUS.md conflicts with #405 to #422.</p>
+<h1>PR #423 review: captures are live now; 1 fix right, 3 corrected, 2 duplicates removed</h1><p class="sub">Codex round 12 fixes, reviewed 24 Nov 2026. 245 tests and 249 subtests pass. Only AGENT_STATUS.md conflicts with #405 to #422.</p>
 <table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
 <tr><td>1</td><td>Publish only named data files, not all of data/</td><td class="fix">Live now: https://hdresearch.xyz/data/social_raw/*.md (3 files), pipeline_log.json, analysis_log.json, loop_log.md and social_feed.json all return 200. The captures match the repo byte for byte and contain X handles and a family health post. Codex still published social_feed.json, which has the same handles and no page reads it. Removed it and added a test. The build link check passes with 73 data files.</td></tr>
 <tr><td>2</td><td>Chat rejects messages over 8,000 characters</td><td class="fix">Duplicate of #416 (same limit, clearer error, own test). Removed here.</td></tr>
