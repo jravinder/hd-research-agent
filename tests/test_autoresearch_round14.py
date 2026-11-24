@@ -22,7 +22,9 @@ class AutoresearchRound14Tests(unittest.TestCase):
         ]
         matched = ar.matching_papers(hypothesis, analyses)
         self.assertEqual(matched, [analyses[1]])
-        with patch.object(ar, "ask_json", return_value={"score": 96}) as ask:
+        # A realistic reply carries the breakdown the prompt asks for (#433 uses it).
+        reply = {"score": 96, "breakdown": {"mechanism": 25, "evidence": 25, "feasibility": 21, "novelty": 25}}
+        with patch.object(ar, "ask_json", return_value=reply) as ask:
             self.assertEqual(ar.score_hypothesis(hypothesis, []), 75)
         self.assertNotIn("Drug B", ask.call_args.args[0])
 
