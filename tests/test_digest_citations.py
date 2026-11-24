@@ -5,22 +5,6 @@ from unittest.mock import patch
 from src.agents import digest_writer
 
 
-def test_digest_rerun_preserves_previous_output(tmp_path, monkeypatch):
-    monkeypatch.setattr(digest_writer, "DIGESTS_DIR", tmp_path)
-    monkeypatch.setattr(digest_writer, "load_json", lambda path: {"hypotheses": [{}]})
-    monkeypatch.setattr(digest_writer, "get_recent_papers", lambda corpus, days=7: [])
-    outputs = iter(("First research digest", "Revised research digest"))
-    monkeypatch.setattr(digest_writer, "write_digest", lambda *args: next(outputs))
-
-    digest_writer.run()
-    digest_writer.run()
-
-    files = list(tmp_path.glob("digest-*.md"))
-    assert len(files) == 2
-    assert any("First research digest" in path.read_text() for path in files)
-    assert any("Revised research digest" in path.read_text() for path in files)
-
-
 PAPERS = [{"pmid": "12345678", "title": "HD paper", "analysis": {"finding": "Finding"}}]
 
 

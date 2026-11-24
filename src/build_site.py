@@ -510,6 +510,11 @@ def build_superseded_html(publications=None):
     )
 
 
+# Ended or already-tested ideas are not active work. A denylist, so statuses
+# the refiner adds ("promising", "unlikely") still count.
+INACTIVE_HYPOTHESIS_STATUSES = {"deprioritized", "terminated", "known_tested"}
+
+
 def build_live_activity(data):
     """Build the 'Live activity' section: top-line, event cards, status pills.
 
@@ -832,8 +837,8 @@ def build_live_activity(data):
         edge_color, edge_label = "amber", "paused"
 
     exp_count = len(all_exp_numbers)
-    active_statuses = {"exploring", "preclinical", "in_trials", "clinical_stage", "regulatory_submission"}
-    active_hyp = sum(1 for h in hyp_list if h.get("status") in active_statuses)
+    # Active hypotheses: non-deprioritized
+    active_hyp = sum(1 for h in hyp_list if h.get("status") not in INACTIVE_HYPOTHESIS_STATUSES)
 
     pills = [
         ("Daily refresh", daily_color, daily_label),

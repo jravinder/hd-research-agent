@@ -1,62 +1,80 @@
+"""Round 17 regressions. Run: python3 tests/test_round17.py (CI has no pytest)."""
 import json
 import sys
+import tempfile
+import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
-from src.agents import wiki_compiler
-from src import build_site
-
-
-def test_wiki_keeps_distinct_targets_for_same_drug(tmp_path, monkeypatch):
-    data = tmp_path / "data"
-    wiki = tmp_path / "wiki"
-    data.mkdir()
-    wiki.mkdir()
-    (data / "experiment_001_results.json").write_text(json.dumps({
-        "synthesis": {"new_hypotheses": [
-            {"drug": "Test compound", "target": "HTT", "score": 80,
-             "hypothesis": "HTT mechanism"},
-            {"drug": "Test compound", "target": "BDNF", "score": 70,
-             "hypothesis": "BDNF mechanism"},
-        ]}
-    }))
-    monkeypatch.setattr(wiki_compiler, "DATA_DIR", data)
-    monkeypatch.setattr(wiki_compiler, "WIKI_DIR", wiki)
-
-    rows = wiki_compiler.compile_hypotheses()
-
-    assert {(row["drug"], row["target"]) for row in rows} == {
-        ("Test compound", "HTT"), ("Test compound", "BDNF")}
-    page = (wiki / "hypotheses.md").read_text()
-    assert "HTT mechanism" in page and "BDNF mechanism" in page
+from src.agents import digest_writer, wiki_compiler  # noqa: E402
+from src import build_site  # noqa: E402
 
 
-def test_failed_pipeline_and_terminated_hypotheses_are_not_active(tmp_path, monkeypatch):
-    data = tmp_path / "data"
-    data.mkdir()
-    (data / "pipeline_log.json").write_text(json.dumps([{
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "mode": "full", "results": {"Paper Scout": "failed", "Paper Analyzer": "failed"},
-    }]))
-    (data / "hypotheses_tracker.json").write_text(json.dumps({"hypotheses": [
-        {"status": "exploring"}, {"status": "terminated"},
-        {"status": "known_tested"}, {"status": "deprioritized"},
-    ]}))
-    monkeypatch.setattr(build_site, "ROOT", tmp_path)
-    monkeypatch.setattr(build_site, "published_experiments", lambda: [])
-    monkeypatch.setattr(build_site.subprocess, "run",
-                        lambda *args, **kwargs: SimpleNamespace(stdout=""))
+class Round17Tests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
 
-    html = build_site.build_live_activity({})
+    def test_digest_rerun_preserves_previous_output(self):
+        outputs = iter(("First research digest", "Revised research digest"))
+        with patch.object(digest_writer, "DIGESTS_DIR", self.tmp), \
+                patch.object(digest_writer, "load_json", lambda path: {"hypotheses": [{}]}), \
+                patch.object(digest_writer, "get_recent_papers", lambda corpus, days=7: []), \
+                patch.object(digest_writer, "write_digest", lambda *args: next(outputs)):
+            digest_writer.run()
+            digest_writer.run()
+        texts = [p.read_text() for p in self.tmp.glob("digest-*.md")]
+        self.assertEqual(len(texts), 2)
+        self.assertTrue(any("First research digest" in t for t in texts))
+        self.assertTrue(any("Revised research digest" in t for t in texts))
 
-    assert "Edge pipeline · failed" in html
-    assert "Active hypotheses · 1" in html
+    def test_wiki_keeps_distinct_targets_for_same_drug(self):
+        data, wiki = self.tmp / "data", self.tmp / "wiki"
+        data.mkdir()
+        wiki.mkdir()
+        (data / "experiment_001_results.json").write_text(json.dumps({
+            "synthesis": {"new_hypotheses": [
+                {"drug": "Test compound", "target": "HTT", "score": 80, "hypothesis": "HTT mechanism"},
+                {"drug": "Test compound", "target": "BDNF", "score": 70, "hypothesis": "BDNF mechanism"},
+            ]}
+        }))
+        with patch.object(wiki_compiler, "DATA_DIR", data), patch.object(wiki_compiler, "WIKI_DIR", wiki):
+            rows = wiki_compiler.compile_hypotheses()
+        self.assertEqual({(r["drug"], r["target"]) for r in rows},
+                         {("Test compound", "HTT"), ("Test compound", "BDNF")})
+        page = (wiki / "hypotheses.md").read_text()
+        self.assertIn("HTT mechanism", page)
+        self.assertIn("BDNF mechanism", page)
 
-    (data / "pipeline_log.json").write_text(json.dumps([{
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "mode": "full", "results": {"Paper Scout": "ok", "Paper Analyzer": "failed"},
-    }]))
-    assert "Edge pipeline · partial" in build_site.build_live_activity({})
+    def activity(self, results, statuses):
+        data = self.tmp / "data"
+        data.mkdir(exist_ok=True)
+        (data / "pipeline_log.json").write_text(json.dumps([{
+            "timestamp": datetime.now(timezone.utc).isoformat(), "mode": "full", "results": results}]))
+        (data / "hypotheses_tracker.json").write_text(json.dumps(
+            {"hypotheses": [{"status": s} for s in statuses]}))
+        with patch.object(build_site, "ROOT", self.tmp), \
+                patch.object(build_site, "published_experiments", lambda: []), \
+                patch.object(build_site.subprocess, "run", lambda *a, **k: SimpleNamespace(stdout="")):
+            return build_site.build_live_activity({})
+
+    def test_failed_pipeline_and_ended_hypotheses_are_not_active(self):
+        html = self.activity({"Paper Scout": "failed", "Paper Analyzer": "failed"},
+                             ["exploring", "terminated", "known_tested", "deprioritized"])
+        self.assertIn("Edge pipeline · failed", html)
+        self.assertIn("Active hypotheses · 1", html)
+        html = self.activity({"Paper Scout": "ok", "Paper Analyzer": "failed"}, ["exploring"])
+        self.assertIn("Edge pipeline · partial", html)
+
+    def test_statuses_the_refiner_sets_still_count_as_active(self):
+        # hypothesis_refiner writes "promising" and "unlikely"; an allowlist dropped them.
+        html = self.activity({"Paper Scout": "ok"}, ["promising", "unlikely", "terminated"])
+        self.assertIn("Active hypotheses · 2", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
