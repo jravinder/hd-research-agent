@@ -20,7 +20,7 @@ PUBLIC = ROOT / "public"
 PUBLIC_DATA_FILES = {
     "data.json", "knowledge_base.json", "hypotheses_tracker.json",
     "clinical_validation.json", "research_workspace.json", "experiments.json",
-    "corpus.json", "papers_full.json", "preprints.json", "social_feed.json",
+    "corpus.json", "papers_full.json", "preprints.json",
     "target_rankings.json", "funding.json", "convergence.json",
     "evidence_brief.json", "evidence_brief.md", "falsification_report.json",
     "falsification_report.md", "citation_validation.json",

@@ -232,11 +232,8 @@ def run(discover_only=False, lookback_days=None):
 
         time.sleep(1)
 
-    if failures:
-        # Preserve successfully fetched papers without claiming the window was complete.
-        if new_count:
-            save_corpus(corpus)
-        print(f"{failures} PubMed queries failed; corpus last_run unchanged")
+    if attempts and failures == attempts and new_count == 0:
+        print("All PubMed queries failed; corpus last_run unchanged")
         return 1
 
     corpus["last_run"] = datetime.now().isoformat()

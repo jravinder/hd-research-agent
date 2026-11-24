@@ -595,7 +595,6 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
 MAX_IMAGE_BYTES = 2 * 1024 * 1024
 MAX_IMAGE_BASE64_CHARS = 4 * ((MAX_IMAGE_BYTES + 2) // 3)
 MAX_REQUEST_BYTES = MAX_IMAGE_BASE64_CHARS + 64 * 1024
-MAX_MESSAGE_CHARS = 8000
 MAX_HISTORY_INPUT_MESSAGES = 32
 MAX_HISTORY_MESSAGE_CHARS = 8000
 MAX_HISTORY_INPUT_CHARS = 64000
@@ -685,8 +684,6 @@ class handler(BaseHTTPRequestHandler):
                     if field in body and not isinstance(body[field], str):
                         raise ValueError("Expected string fields")
                 user_message = body.get("message", "").strip()
-                if len(user_message) > MAX_MESSAGE_CHARS:
-                    raise ValueError("Message too long")
                 history = _validate_history(body.get("history", []))
                 image_b64 = body.get("image_b64", "").strip()
                 image_data = _decode_uploaded_image(image_b64) if image_b64 else b""

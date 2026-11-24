@@ -292,9 +292,11 @@ class SiteChecksTest(unittest.TestCase):
     def test_build_excludes_raw_social_and_internal_logs(self):
         self.write("data/social_raw/family-post.md", "Sensitive community text")
         self.write("data/pipeline_log.json", '{"private": "run detail"}')
+        self.write("data/social_feed.json", '{"scans": [{"highlights": ["@someone"]}]}')
         self.build_public()
         self.assertFalse((self.root / "public/data/social_raw/family-post.md").exists())
         self.assertFalse((self.root / "public/data/pipeline_log.json").exists())
+        self.assertFalse((self.root / "public/data/social_feed.json").exists())
         self.assertTrue((self.root / "public/data/research_workspace.json").exists())
 
     def test_build_rejects_stale_workspace_before_overwriting_output(self):
