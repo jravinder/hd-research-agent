@@ -1,5 +1,10 @@
 # Agent Status
 
+## Round 6 review (2026-11-23)
+- Branch `codex/r6-fixes` at `/Users/red/.personalos/critiques/wt/hd-r6`; five independent clinical-evidence, retrieval, and data-integrity fixes. The main checkout was not edited.
+- Verification: 241 Python tests and 249 subtests; chat rendering, analytics, shoe lifecycle, local links, workspace freshness, and diff checks passed. See `docs/evidence/r6-critique-2026-11-23.md`.
+- Next: review the open critique PRs, especially the stale public data and citation-grounding work. No merge or deployment was performed.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal

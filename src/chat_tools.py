@@ -126,7 +126,8 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
         seen.add((pmid, text))
         provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
         blob = f"{provenance['title']} {provenance['section']} {text}".lower()
-        score = sum(1 for t in terms if t in blob)
+        tokens = set(re.findall(r"\w+", blob))
+        score = len(terms & tokens)
         if score:
             scored.append((score, {
                 **provenance,

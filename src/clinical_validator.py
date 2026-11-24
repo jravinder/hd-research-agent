@@ -73,7 +73,7 @@ def query_ctgov(term: str, hd_only: bool):
     try:
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
-            return []
+            raise RuntimeError("ClinicalTrials.gov lookup failed")
         studies = r.json().get("studies", [])
         out = []
         for s in studies:
@@ -88,8 +88,8 @@ def query_ctgov(term: str, hd_only: bool):
                 "status": stat.get("overallStatusValue", "") or stat.get("overallStatus", ""),
             })
         return out
-    except Exception:
-        return []
+    except Exception as exc:
+        raise RuntimeError("ClinicalTrials.gov lookup failed") from exc
 
 
 def validate():
