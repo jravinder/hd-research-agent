@@ -1,10 +1,5 @@
 # Agent Status
 
-## Round 15 critique fixes (2026-11-24)
-- Branch `codex/r15-fixes` in `/Users/red/.personalos/critiques/wt/hd-r15`; five scoped fixes and test evidence are in `docs/evidence/r15-critique-2026-11-24.md`.
-- Review the data.json shared-writer lock and the Paper Scout retry behavior before merging. The latest prior findings and PR link are in `/Users/red/.personalos/critiques/hd-codex-r15.md`.
-- Main checkout was not edited. No merge, deployment, or visual change occurred.
-
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
