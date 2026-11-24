@@ -11,7 +11,7 @@ mention it, folds in the hypothesis score and the ClinicalTrials.gov verdict
 
     convergence = experiments_mentioning * 12          (independent replication)
                 + hypothesis_score * 0.30              (mechanistic plausibility)
-                + trial_bonus                          (30 real HD trial / 12 other / 0)
+                + trial_bonus                          (30 real HD trial / 0 otherwise)
 
 Writes data/convergence.json — a ranked, source-cited view that lets readers
 distinguish "surfaced once, scored high by the model" from "converged across
@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 
-TRIAL_BONUS = {"in_hd_trials": 30, "drug_in_other_trials": 12, "no_trials_found": 0}
+TRIAL_BONUS = {"in_hd_trials": 30, "drug_in_other_trials": 0, "no_trials_found": 0}
 
 
 def _search_terms(drug_label: str) -> list[str]:
@@ -112,7 +112,7 @@ def analyze():
     payload = {
         "generated_at": datetime.now().isoformat(),
         "method": ("convergence = 12*experiments_mentioning + 0.30*hypothesis_score "
-                   "+ trial_bonus (HD trial 30 / other-disease 12 / none 0)"),
+                   "+ trial_bonus (HD trial 30 / other-disease 0 / none 0)"),
         "note": ("Convergence measures independent replication across the research "
                  "program, not model confidence. A high convergence score means "
                  "multiple experiments surfaced the candidate and/or a real trial "
