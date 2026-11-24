@@ -45,5 +45,14 @@ class TargetTrackerDedupeTests(unittest.TestCase):
             self.assertEqual(rows[0]["mentions"], 1)
 
 
+    def test_real_spellings_map_to_curated_targets(self):
+        # r21 review: the alias list missed spellings found in the real analysis log.
+        cases = {"huntingtin gene (htt)": "htt", "mutant huntingtin (mhtt) aggregation": "htt",
+                 "msh3 (muts homolog 3)": "msh3", "putamen (site of administration)": None,
+                 "cns (general target organ)": None, "fan1 and msh3": None}
+        for label, symbol in cases.items():
+            with self.subTest(label=label):
+                self.assertEqual(target_tracker.canonical_target(label), symbol)
+
 if __name__ == "__main__":
     unittest.main()

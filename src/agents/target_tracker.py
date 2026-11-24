@@ -10,6 +10,7 @@ Outputs updated target rankings to data/target_rankings.json
 """
 
 import json
+import re
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -44,6 +45,20 @@ TARGET_ALIASES = {
     "huntingtin protein (mhtt)": "htt",
     "lig1 (dna ligase i)": "lig1",
 }
+
+def canonical_target(label: str):
+    """Curated target named by a free-text label, or None. Whole-word symbols
+    count ("Huntingtin gene (HTT)", "mutant huntingtin (mHTT) aggregation");
+    organs, delivery sites and outcomes name no curated symbol."""
+    key = TARGET_ALIASES.get(label, label)
+    if key in KNOWN_TARGETS:
+        return key
+    words = set(re.findall(r"[a-z0-9]+", key))
+    if words & {"htt", "mhtt", "huntingtin"}:
+        return "htt"
+    hits = [symbol for symbol in KNOWN_TARGETS if symbol in words]
+    return hits[0] if len(hits) == 1 else None
+
 
 EVIDENCE_WEIGHTS = {
     "clinical": 5,
@@ -92,8 +107,8 @@ def run():
         seen_targets = set()
         for target in targets:
             raw_key = str(target).lower().strip()
-            key = TARGET_ALIASES.get(raw_key, raw_key)
-            if key not in KNOWN_TARGETS or key in seen_targets:
+            key = canonical_target(raw_key)
+            if key is None or key in seen_targets:
                 continue
             seen_targets.add(key)
             target_data[key]["mentions"] += 1
