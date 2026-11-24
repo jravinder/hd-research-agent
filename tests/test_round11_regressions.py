@@ -75,7 +75,7 @@ class Round11Regressions(unittest.TestCase):
 
     def test_paper_scout_reads_more_than_top_ten_results(self):
         state = {"papers": {}, "last_run": None, "total_runs": 0}
-        papers = [SimpleNamespace(pmid=str(i), title=f"Paper {i}", abstract="HD study",
+        papers = [SimpleNamespace(pmid=str(i), title=f"Paper {i}", abstract="Huntington disease study",
                                   journal="J", pub_date="2026-11-01", authors="A")
                   for i in range(11)]
         def search(_query, **kwargs):
@@ -93,7 +93,7 @@ class Round11Regressions(unittest.TestCase):
 
     def test_paper_scout_keeps_papers_but_not_checkpoint_when_truncated(self):
         state = {"papers": {}, "last_run": "2026-11-01T00:00:00", "total_runs": 1}
-        found = [SimpleNamespace(pmid=p, title="HD", abstract="", journal="", pub_date="",
+        found = [SimpleNamespace(pmid=p, title="Huntington disease", abstract="", journal="", pub_date="",
                                  authors=[]) for p in ("1", "2")]
         # The truncated query still records its papers; the other query's papers
         # must not be lost either.
