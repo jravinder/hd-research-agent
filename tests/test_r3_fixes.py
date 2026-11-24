@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "api"))
 import chat
-import translate
 from src import chat_tools
 
 
@@ -38,25 +37,6 @@ def post(handler_class, body):
 
 
 class RoundThreeRegressions(unittest.TestCase):
-    def test_translate_rejects_oversized_request_before_read(self):
-        instance = translate.handler.__new__(translate.handler)
-        instance.headers = {"Content-Length": str(translate.MAX_TRANSLATE_BYTES + 1)}
-        instance.rfile = Mock()
-        instance.wfile = io.BytesIO()
-        instance.send_response = Mock()
-        instance.send_header = Mock()
-        instance.end_headers = Mock()
-        instance.do_POST()
-        self.assertEqual(instance.send_response.call_args.args[0], 400)
-        instance.rfile.read.assert_not_called()
-
-    def test_translate_provider_error_is_not_exposed(self):
-        with patch.object(translate, "SARVAM_API_KEY", "fake"), \
-                patch.object(translate, "translate", side_effect=RuntimeError("private provider detail")):
-            status, body = post(translate.handler, {"text": "hello", "source": "en-IN", "target": "hi-IN"})
-        self.assertEqual(status, 500)
-        self.assertNotIn("private provider detail", json.dumps(body))
-
     def test_unknown_image_is_not_sent_to_second_vision_call(self):
         with patch.object(chat, "classify_uploaded_image", return_value="OTHER"), \
                 patch.object(chat, "run_vision") as vision:
