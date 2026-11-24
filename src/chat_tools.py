@@ -328,7 +328,9 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
         return token == str(pub.get("id", "")).upper() or token == str(pub.get("number"))
 
     publications = [p for p in load_publications(root=REPO_ROOT)
-                    if p.get("status") == "published" and selected(p)]
+                    if p.get("status") == "published" and selected(p)
+                    and (not p.get("superseded_by") or
+                         str(experiment).strip().upper() == str(p.get("id", "")).upper())]
     hypotheses, findings, errors, experiments = [], [], [], []
     for pub in publications:
         source = pub.get("results")
@@ -494,6 +496,8 @@ def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
         if d:
             try:
                 ts = datetime.fromisoformat(d.replace("Z", "+00:00"))
+                if ts.tzinfo is None:
+                    ts = ts.replace(tzinfo=timezone.utc)
             except Exception:
                 ts = None
         if ts and ts >= cutoff:

@@ -31,6 +31,12 @@ def test_rfc822_sorts_chronologically():
 def test_paper_and_iso_formats_parse():
     check("'2026 Jul' parses", bs._feed_dt({"pub_date": "2026 Jul"}) != datetime.min)
     check("ISO parses", bs._feed_dt({"pub_date": "2026-07-20T13:00:00"}) != datetime.min)
+    items = [
+        {"pub_date": "Mon, 20 Jul 2026 13:00:00 +0000", "title": "older"},
+        {"pub_date": "2026-07-21T08:00:00+00:00", "title": "newest"},
+    ]
+    check("offset ISO sorts with RFC", sorted(items, key=bs._feed_dt, reverse=True)[0]["title"] == "newest")
+    check("offset ISO displays", bs._fmt_feed_date(items[1]) == "21 Jul 2026")
 
 
 def test_undated_sinks_to_bottom():

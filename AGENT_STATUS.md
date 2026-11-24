@@ -1,5 +1,9 @@
 # Agent Status
 
+## Round 24 critique fixes (2026-11-24)
+- Branch `codex/r24-fixes` in `.worktrees/codex-r24`; evidence in `docs/evidence/r24-critique-2026-11-24.md`. Five fixes cover superseded experiment retrieval, wiki paper counts, daily job status, corpus date parsing and feed chronology.
+- Verification: 251 Python tests plus 249 subtests, 27 Node tests, research workspace check and diff check passed. The main checkout was not edited; nothing was merged or deployed. Review the Round 24 PR before taking up these changes.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)

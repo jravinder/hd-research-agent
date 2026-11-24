@@ -210,13 +210,18 @@ def _feed_dt(item):
     if not s:
         return datetime.min
     try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt.tzinfo else dt
+    except ValueError:
+        pass
+    try:
         dt = parsedate_to_datetime(s)
-        return dt.replace(tzinfo=None) if dt else datetime.min
+        return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt and dt.tzinfo else dt or datetime.min
     except Exception:
         pass
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%Y %b", "%Y %B", "%Y"):
         try:
-            return datetime.strptime(s[:len(datetime.now().strftime(fmt)) + 4], fmt)
+            return datetime.strptime(s, fmt)
         except Exception:
             continue
     return datetime.min
@@ -2080,11 +2085,12 @@ def deploy():
 
 
 def run_daily_catalog_jobs():
-    """Discover papers and record blocked LLM jobs. Returns the scout status."""
+    """Discover papers and record blocked LLM jobs. Return any failed status."""
     scout = subprocess.run(
         [sys.executable, str(ROOT / "src/agents/paper_scout.py"), "--discover-only"],
         cwd=str(ROOT),
     )
+    status = scout.returncode
     for args in (
         [sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"],
         [sys.executable, str(ROOT / "src/agents/experiment_runner.py")],
@@ -2092,8 +2098,10 @@ def run_daily_catalog_jobs():
         # sha256-pinned evidence for finished experiment EXP-024 and must not change.
         [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access(), 'data/hdinhd_access_live.json')"],
     ):
-        subprocess.run(args, cwd=str(ROOT))
-    return scout.returncode
+        result = subprocess.run(args, cwd=str(ROOT))
+        if not status and result.returncode:
+            status = result.returncode
+    return status
 
 
 if __name__ == "__main__":
