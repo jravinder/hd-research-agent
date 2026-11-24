@@ -134,6 +134,14 @@ def fetch_papers(pmids: list[str]) -> list[Paper]:
             keywords=keywords,
         ))
 
+    returned = {paper.pmid for paper in papers}
+    # Book records (for example the GeneReviews HD chapter, PMID 20301482)
+    # come back as PubmedBookArticle. They are not papers, but they are not
+    # missing either.
+    returned |= {b.findtext(".//PMID", "") for b in root.findall(".//PubmedBookArticle")}
+    missing = set(pmids) - returned
+    if missing:
+        raise ValueError(f"PubMed EFetch omitted requested PMIDs: {', '.join(sorted(missing))}")
     return papers
 
 
