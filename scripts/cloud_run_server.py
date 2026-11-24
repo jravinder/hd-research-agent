@@ -71,11 +71,14 @@ class CombinedHandler(BaseHTTPRequestHandler):
             path = "/index.html"
         local = (REPO / path.lstrip("/")).resolve()
         # Block traversal outside the repo
-        try:
-            relative = local.relative_to(REPO.resolve())
-        except ValueError:
+        if not str(local).startswith(str(REPO)):
             self.send_response(403); self.end_headers(); return
-        if not is_public_path(REPO, relative):
+        # Serve only what the Vercel build publishes (scripts/public_assets.py).
+        try:
+            public = is_public_path(REPO, local.relative_to(REPO))
+        except ValueError:
+            public = False
+        if not public:
             self.send_response(404); self.end_headers(); return
         if not local.is_file():
             self.send_response(404); self.end_headers()

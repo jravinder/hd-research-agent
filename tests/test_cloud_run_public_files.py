@@ -5,8 +5,7 @@ import threading
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError
-from urllib.request import urlopen
+from http.client import HTTPConnection
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -28,14 +27,15 @@ class CloudRunPublicFilesTests(unittest.TestCase):
         cls.thread.join(timeout=2)
 
     def status(self, path):
+        # http.client sends the path as written, with any ".." segments.
+        connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=3)
         try:
-            with urlopen(self.base + path, timeout=3) as response:
-                return response.status
-        except HTTPError as error:
-            try:
-                return error.code
-            finally:
-                error.close()
+            connection.request("GET", path)
+            response = connection.getresponse()
+            response.read()
+            return response.status
+        finally:
+            connection.close()
 
     def test_private_data_and_source_are_not_served(self):
         for path in (
@@ -44,6 +44,9 @@ class CloudRunPublicFilesTests(unittest.TestCase):
             "/src/llm.py",
             "/scripts/cloud_run_server.py",
             "/data/experiment_999_unpublished_report.md",
+            # Moved from #421: config, dotfiles, and ".." inside a public folder.
+            "/vercel.json", "/Dockerfile", "/.gitignore", "/media/VIDEO_SCRIPT.md",
+            "/data/../src/llm.py", "/media/../src/llm.py", "/media/../data/analysis_log.json",
         ):
             with self.subTest(path=path):
                 self.assertEqual(self.status(path), 404)
