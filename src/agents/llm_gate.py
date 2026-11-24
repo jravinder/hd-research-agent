@@ -23,7 +23,18 @@ def llm_blocker():
     try:
         response = requests.get(f"{base}/api/tags", timeout=3)
         if response.ok:
-            return None
+            models = response.json().get("models")
+            model = os.environ.get("HD_AGENT_MODEL", "gemma4:latest")
+            if isinstance(models, list) and any(
+                isinstance(item, dict) and model in (item.get("name"), item.get("model"))
+                for item in models
+            ):
+                return None
+            return (
+                f"Blocked: Ollama at {base} does not have {model} installed. "
+                f"Pull that model or set HD_AGENT_MODEL to an installed model. "
+                "No model output was generated."
+            )
         detail = f"HTTP {response.status_code}"
     except Exception as exc:
         detail = type(exc).__name__

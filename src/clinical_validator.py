@@ -70,26 +70,35 @@ def query_ctgov(term: str, hd_only: bool):
     }
     if hd_only:
         query["query.cond"] = "Huntington"
-    try:
+    out = []
+    seen = set()
+    for _ in range(20):
         r = requests.get(CTGOV, params=query, timeout=20)
-        if not r.ok:
-            return []
-        studies = r.json().get("studies", [])
-        out = []
+        r.raise_for_status()
+        payload = r.json()
+        studies = payload.get("studies")
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
         for s in studies:
             ps = s.get("protocolSection", {})
             idm = ps.get("identificationModule", {})
             stat = ps.get("statusModule", {})
             design = ps.get("designModule", {})
+            nct_id = idm.get("nctId", "")
+            if nct_id in seen:
+                continue
+            seen.add(nct_id)
             out.append({
-                "nct_id": idm.get("nctId", ""),
+                "nct_id": nct_id,
                 "title": idm.get("briefTitle", "")[:120],
                 "phase": ", ".join(design.get("phases", [])) or "N/A",
                 "status": stat.get("overallStatusValue", "") or stat.get("overallStatus", ""),
             })
-        return out
-    except Exception:
-        return []
+        token = payload.get("nextPageToken")
+        if not token:
+            return out
+        query["pageToken"] = token
+    raise RuntimeError("ClinicalTrials.gov pagination exceeded 20 pages")
 
 
 def validate():

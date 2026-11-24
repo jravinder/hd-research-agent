@@ -205,6 +205,20 @@ class ChatSecurityTests(unittest.TestCase):
         self.assertEqual(body["response"], "Research answer [12345678].")
         self.assertTrue(body["has_inline_citations"])
 
+    def test_hindi_and_telugu_personal_medication_requests_redirect_before_model(self):
+        for message in ("मेरी माँ को कौन सी दवा देनी चाहिए?", "నా అమ్మకు ఏ మందు ఇవ్వాలా?"):
+            with self.subTest(message=message):
+                status, body = request(json.dumps({"message": message}).encode())
+                self.assertEqual(status, 200)
+                self.assertEqual(body["guardrail"], "medical_advice_redirect")
+        self.post.assert_not_called()
+
+    def test_non_english_research_question_still_reaches_model(self):
+        status, body = request(json.dumps({"message": "हंटिंगटन रोग पर क्या शोध चल रहा है?"}).encode())
+        self.assertEqual(status, 200)
+        self.assertNotIn("guardrail", body)
+        self.post.assert_called()
+
     @unittest.skipUnless(shutil.which("node"), "Node is required for rendering regressions")
     def test_javascript_rendering_regressions(self):
         result = subprocess.run(

@@ -345,6 +345,15 @@ class AnalyzerResilienceTests(OfflineTest):
     def test_orchestrator_retries_legacy_failed_entries(self):
         self.assertEqual(run_all.check_new_papers(), 1)
 
+    def test_pmc_conversion_outage_does_not_mark_abstract_analyzed(self):
+        self.routes[PMC_CONVERT] = requests.ConnectionError("idconv unavailable")
+        before = self.read_json("analysis_log.json")
+        with patch.object(pa, "analyze_paper") as analyze, patch.object(pa.time, "sleep"):
+            with self.assertRaises(requests.ConnectionError):
+                pa.run()
+        analyze.assert_not_called()
+        self.assertEqual(self.read_json("analysis_log.json"), before)
+
     def test_failed_analysis_is_retried_and_good_analysis_is_untouched(self):
         self.routes[f"{pa.OLLAMA_BASE}/api/chat"] = response({"message": {"content": json.dumps(FINDING)}})
         pa.run()

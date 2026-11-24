@@ -53,6 +53,19 @@ def _primary_term(label: str) -> str:
     return re.split(r"[/(]", label)[0].strip()
 
 
+def _search_terms(label: str) -> list[str]:
+    """Search concrete agents separately when a hypothesis names several."""
+    generic = re.compile(r"\b(?:activators?|inhibitors?|modulators?|agents?|therapy|chimeras)\b", re.I)
+    primary = re.split(r"[/(]", label)[0].strip()
+    terms = [primary] if primary and not generic.search(primary) else []
+    for group in re.findall(r"\(([^)]*)\)", label):
+        for part in re.split(r"[,;]", group):
+            part = part.strip()
+            if part and len(part.split()) <= 2 and not generic.search(part):
+                terms.append(part)
+    return list(dict.fromkeys(terms)) or [_primary_term(label)]
+
+
 def esearch(term: str, max_results: int = 5) -> list[str]:
     q = f'{term} AND (huntington OR neurodegeneration) AND {DISCONFIRM}'
     url = f"{ESEARCH}?db=pubmed&term={urllib.parse.quote(q)}&retmax={max_results}&retmode=json&sort=relevance"
@@ -134,10 +147,14 @@ def run():
     results = []
     for h in hyps:
         drug = h["drug"]
-        term = _primary_term(drug)
-        pmids, total = esearch(term)
-        time.sleep(0.34)
-        counter = fetch_abstracts(pmids)
+        terms = _search_terms(drug)
+        pmids, total = [], 0
+        for term in terms:
+            found, count = esearch(term)
+            pmids.extend(found)
+            total += count
+            time.sleep(0.34)
+        counter = fetch_abstracts(list(dict.fromkeys(pmids)))
         time.sleep(0.34)
         assessment = assess(drug, h.get("rationale", ""), counter) if have_llm else {
             "verdict": "retrieval_only",
@@ -145,7 +162,8 @@ def run():
             "counter_pmids": [c["pmid"] for c in counter]}
         print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment.get('verdict')}")
         results.append({
-            "id": h["id"], "drug": drug, "search_term": term,
+            "id": h["id"], "drug": drug, "search_term": terms[0],
+            "search_terms": terms,
             "disconfirming_hits": total, "counter_papers_examined": len(counter),
             **assessment,
         })
