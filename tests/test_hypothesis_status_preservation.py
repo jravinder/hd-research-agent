@@ -23,20 +23,22 @@ class HypothesisStatusTests(unittest.TestCase):
                          SimpleNamespace(pmid="123", title="A paper", abstract="Relevant")]), \
                      patch.object(hypothesis_refiner, "ask_json", return_value={"new_score": 85}), \
                      patch.object(hypothesis_refiner.time, "sleep"):
-                    result = hypothesis_refiner.refine_hypothesis(hypothesis)
-                self.assertEqual(result["status"], status)
-                self.assertEqual(result["scores"], [75, 80, 85])
+                    hypothesis_refiner.refine_hypothesis(hypothesis)
+                # Check the hypothesis itself: #428 makes the function return a status string.
+                self.assertEqual(hypothesis["status"], status)
+                self.assertEqual(hypothesis["scores"], [75, 80, 85])
 
     def test_exploring_status_can_still_become_promising(self):
         hypothesis = {"drug": "Example", "target": "HTT", "rationale": "test",
                       "scores": [75, 80], "dates": [], "status": "exploring",
                       "evidence_for": [], "evidence_against": []}
         with patch.object(hypothesis_refiner, "search_pubmed", return_value=["123"]), \
-             patch.object(hypothesis_refiner, "fetch_papers", return_value=[]), \
+             patch.object(hypothesis_refiner, "fetch_papers", return_value=[
+                 SimpleNamespace(pmid="123", title="A paper", abstract="Relevant")]), \
              patch.object(hypothesis_refiner, "ask_json", return_value={"new_score": 85}), \
              patch.object(hypothesis_refiner.time, "sleep"):
-            result = hypothesis_refiner.refine_hypothesis(hypothesis)
-        self.assertEqual(result["status"], "promising")
+            hypothesis_refiner.refine_hypothesis(hypothesis)
+        self.assertEqual(hypothesis["status"], "promising")
 
 
 if __name__ == "__main__":
