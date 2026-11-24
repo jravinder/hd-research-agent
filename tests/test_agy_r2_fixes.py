@@ -24,19 +24,8 @@ class FeedLinkTests(unittest.TestCase):
         self.assertIn('href="#"', html)
 
 
-class GuardrailTests(unittest.TestCase):
-    def setUp(self):
-        patch.object(chat, "USE_SARVAM", False).start()
-        self.model = patch.object(chat, "run_agentic").start()
-        self.addCleanup(patch.stopall)
-
-    def test_one_non_latin_character_does_not_skip_medical_check(self):
-        message = "Should I stop taking my HD medication? ह"
-        self.assertNotEqual(chat.detect_language(message), "en-IN")
-        status, body = request(json.dumps({"message": message}).encode())
-        self.assertEqual(status, 200)
-        self.assertEqual(body.get("guardrail"), "medical_advice_redirect")
-        self.model.assert_not_called()
+# agy r2 #2 (one non-Latin character skipped the medical check) is fixed in
+# #425 with every script; its test moved there.
 
 
 class CloudRunStaticTests(unittest.TestCase):
