@@ -43,7 +43,8 @@ def compile_targets():
                     all_targets[key] = {"name": t, "experiments": [], "count": 0, "sources": set()}
                 if exp_id not in all_targets[key]["experiments"]:
                     all_targets[key]["experiments"].append(exp_id)
-                pmid = analysis.get("pmid")
+                paper = analysis.get("paper") if isinstance(analysis.get("paper"), dict) else {}
+                pmid = analysis.get("pmid") or paper.get("pmid")  # 22 rows keep it under "paper".
                 source = ("pmid", str(pmid)) if pmid else (exp_id, index)
                 if source not in all_targets[key]["sources"]:
                     all_targets[key]["sources"].add(source)

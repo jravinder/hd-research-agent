@@ -178,6 +178,21 @@ class EvidenceRetrievalTests(unittest.TestCase):
         r = ct.get_experiment_findings(query="lipid")
         self.assertIn("Lipid intervention window", r["experiment_findings"][0]["summary"])
 
+    def test_topic_query_ignores_common_and_question_words(self):
+        # r18 review: requiring every word returned nothing for a normal question.
+        self.publications(
+            (1, {"results": "data/lithium.json", "summary": "Lithium in Huntington disease"}),
+            (2, {"results": "data/other.json", "summary": "Other Huntington disease approach"}),
+            (3, {"results": "data/third.json", "summary": "Third Huntington disease approach"}),
+        )
+        self.save("lithium.json", {"synthesis": {"top_findings": ["Lithium mechanism"]}})
+        self.save("other.json", {"synthesis": {"top_findings": ["Unrelated mechanism"]}})
+        self.save("third.json", {"synthesis": {"top_findings": ["Another mechanism"]}})
+        for query in ("what did we find about lithium", "lithium huntington experiment findings"):
+            with self.subTest(query=query):
+                result = ct.get_experiment_findings(query=query)
+                self.assertEqual([row["id"] for row in result["experiments"]], ["EXP-001"])
+
     def test_topic_query_requires_all_terms_before_attributing_experiment(self):
         self.publications(
             (1, {"results": "data/lithium.json", "summary": "Lithium in Huntington disease"}),

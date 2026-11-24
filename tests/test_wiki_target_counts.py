@@ -22,7 +22,9 @@ class WikiTargetCountTests(unittest.TestCase):
             wiki.mkdir()
             for number in (1, 2):
                 (data / f"experiment_{number:03d}_results.json").write_text(json.dumps({
-                    "analyses": [{"pmid": 12345, "analysis": {"targets": ["HTT"]}}],
+                    # Experiment 1 keeps the PMID on the row, 2 under "paper" (22 real rows do).
+                    "analyses": [{"pmid": 12345, "analysis": {"targets": ["HTT"]}} if number == 1 else
+                                 {"paper": {"pmid": "12345"}, "analysis": {"targets": ["HTT"]}}],
                 }))
             with patch.object(wiki_compiler, "DATA_DIR", data), patch.object(wiki_compiler, "WIKI_DIR", wiki):
                 result = wiki_compiler.compile_targets()

@@ -5,6 +5,10 @@
     {
       "source": "/api/chat",
       "destination": "/api/chat.py"
+    },
+    {
+      "source": "/api/translate",
+      "destination": "/api/translate.py"
     }
   ],
   "functions": {
