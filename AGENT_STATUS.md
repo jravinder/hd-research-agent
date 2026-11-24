@@ -1,5 +1,12 @@
 # Agent Status
 
+## Round 8 handoff, 2026-11-23
+
+- Branch `codex/r8-fixes` in `/Users/red/.personalos/critiques/wt/hd-r8`. PR link is in the outside critique report `hd-codex-r8.md`.
+- Fixed five source integrity paths: missing clinical checks, failed PubMed falsification lookup, false convergence, failed preprint scans, and incomplete NIH funding coverage.
+- `tests/test_r8_fixes.py` contains five baseline-failing regressions. Full Python suite: 241 passed, 249 subtests passed. Evidence: `docs/evidence/r8-critique-2026-11-23.md`.
+- Main checkout and deployment untouched. Existing checked-in derived reports remain unchanged; regenerate after review and merge.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal
