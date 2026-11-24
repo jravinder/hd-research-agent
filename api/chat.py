@@ -719,7 +719,9 @@ class handler(BaseHTTPRequestHandler):
             # because query_for_model is English under USE_SARVAM. For the
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
-            check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
+            # Check the message as typed too: one non-Latin character must not
+            # turn off this check for an English question.
+            check_text = f"{query_for_model}\n{user_message}"
             if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
                 redirect = MEDICAL_REDIRECT
                 if USE_SARVAM and user_lang != "en-IN":

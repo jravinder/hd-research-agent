@@ -36,6 +36,22 @@ ChatHandler = chat_module.handler
 importlib.import_module("translate")
 
 
+# Serve the same files that the Vercel static output publishes
+# (scripts/prepare_vercel_static.py), never source code, config or dotfiles.
+PUBLIC_ASSETS = {"shared.css", "shared.js", "analytics.js", "research-workspace.css",
+                 "research-workspace.js", "favicon.svg", "og-image.svg",
+                 "sitemap.xml", "robots.txt"}
+
+
+def is_public_path(path: str) -> bool:
+    parts = [p for p in path.split("/") if p]
+    if not parts or any(p.startswith(".") for p in parts):
+        return False
+    if len(parts) == 1:
+        return parts[0].endswith(".html") or parts[0] in PUBLIC_ASSETS
+    return parts[0] in ("data", "media") and parts[-1] != "VIDEO_SCRIPT.md"
+
+
 class CombinedHandler(BaseHTTPRequestHandler):
     """Routes / to chat.html, /api/chat to the Vercel handler, other GETs to
     files under the repo root."""
@@ -68,6 +84,9 @@ class CombinedHandler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path in ("/", ""):
             path = "/index.html"
+        if not is_public_path(path):
+            self.send_response(404); self.end_headers()
+            self.wfile.write(b"not found"); return
         local = (REPO / path.lstrip("/")).resolve()
         # Block traversal outside the repo
         if not str(local).startswith(str(REPO)):

@@ -20,6 +20,10 @@ COPY data ./data
 COPY scripts ./scripts
 COPY *.html shared.css shared.js vercel.json ./
 
+# Run as a user without root rights.
+RUN useradd --system --no-create-home app
+USER app
+
 EXPOSE 8080
 
 CMD ["python3", "scripts/cloud_run_server.py"]
