@@ -7,7 +7,6 @@ Vercel auto-deploy.
 
 import json
 import os
-import re
 import subprocess
 import sys
 from html import escape
@@ -276,7 +275,8 @@ def build_hypotheses_html(hypotheses):
         rationale = text(h.get("rationale", "")[:220])
         def cited_count(entries):
             return sum(isinstance(e, dict)
-                       and bool(re.fullmatch(r"[0-9]{4,9}", str(e.get("pmid", ""))))
+                       and str(e.get("pmid", "")).isascii() and str(e.get("pmid", "")).isdigit()
+                       and 4 <= len(str(e.get("pmid", ""))) <= 9
                        and isinstance(e.get("finding"), str) and bool(e["finding"].strip())
                        for e in entries)
 
