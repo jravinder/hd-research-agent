@@ -778,7 +778,7 @@ def build_live_activity(data):
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">{text(label)}</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="{text(url)}" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">{text(title)}</a>
+            <a href="{sanitize_url(url)}" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">{text(title)}</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via {text(agent)}</span>
           </div>
         </li>''')
@@ -1418,13 +1418,13 @@ def build_page(data):
   </div>
 </section>
 
-<!-- Latest Papers -->
+<!-- Selected Papers -->
 <section id="papers" class="py-16 px-4 md:px-8">
   <div class="max-w-5xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
       <div>
-        <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-1">Fresh from PubMed</div>
-        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Latest Research Papers</h2>
+        <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-1">From PubMed</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Selected Research Papers</h2>
       </div>
       <a href="https://pubmed.ncbi.nlm.nih.gov/?term=huntington+disease+treatment" target="_blank" class="text-amber-700 text-sm font-medium flex items-center gap-1">All HD papers <span class="material-symbols-outlined text-sm">open_in_new</span></a>
     </div>

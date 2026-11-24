@@ -157,6 +157,11 @@ MEDICAL_ADVICE_PATTERNS = [
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
 ]
+FAMILY_PROGNOSIS = re.compile(
+    r"\bhow long (?:will|can|could) (?:my|our) "
+    r"(?:mother|mom|father|dad|child|son|daughter|wife|husband|partner|sibling|brother|sister) "
+    r"live\b", re.IGNORECASE,
+)
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -445,6 +450,7 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 # -------- Agentic loop ---------------------------------------------------- #
 
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
+MAX_TOOL_CALLS_PER_TURN = 3
 
 
 INCOMPLETE_FALLBACK = (
@@ -489,9 +495,9 @@ def run_agentic(user_question: str, persona: str = "learner",
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
         turns += 1
-        # Execute every requested call, collect results
+        # Bound the model's tool fanout before collecting results.
         round_results = []
-        for c in calls:
+        for c in calls[:MAX_TOOL_CALLS_PER_TURN]:
             name = c.get("name", "")
             args = c.get("args") or {}
             res = dispatch(name, args)
@@ -720,7 +726,8 @@ class handler(BaseHTTPRequestHandler):
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
             check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
-            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
+            if check_text and (any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
+                               or FAMILY_PROGNOSIS.search(check_text)):
                 redirect = MEDICAL_REDIRECT
                 if USE_SARVAM and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)

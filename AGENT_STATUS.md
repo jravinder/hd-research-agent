@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-24
+
+## Round 25 critique fixes (2026-11-24)
+- Branch `codex/r25-fixes` in `.worktrees/codex-r25`; five proposed fixes cover activity link schemes, image-screening disclosure, family prognosis guardrail, tool fanout, and the relevance-ranked paper heading.
+- Focused tests and visual captures: `docs/evidence/r25-critique-2026-11-24.md`, `docs/evidence/r25-chat-privacy.png`, `docs/evidence/r25-paper-heading.png`.
+- Review the Round 25 PR before any merge or deployment. Older correction PRs remain open; their changes are not on `origin/main`.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

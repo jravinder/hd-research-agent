@@ -21,6 +21,16 @@ class FixedDateTime(datetime):
 
 
 class PublicationActivityTests(unittest.TestCase):
+    def test_activity_synthesis_rejects_untrusted_link_schemes(self):
+        (self.root / "data/preprints.json").write_text(json.dumps({"preprints": [
+            {"title": "Preprint", "url": "javascript:alert(1)", "posted_date": "2026-09-12"}]}))
+        output = build_site.build_live_activity({"hdbuzz": [
+            {"title": "News", "link": "javascript:alert(2)",
+             "pub_date": "Sat, 12 Sep 2026 12:00:00 +0000"}]})
+        self.assertIn("Preprint", output)
+        self.assertIn("News", output)
+        self.assertNotIn('href="javascript:', output)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

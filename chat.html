@@ -73,7 +73,7 @@ tailwind.config = { theme: { extend: { colors: {
   <form id="chat-form" class="relative">
     <div class="bg-white rounded-2xl flex items-center p-2 hero-input border-2 border-amber-300 gap-1">
       <input id="chat-image" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"/>
-      <button type="button" id="image-btn" title="Upload a research figure" aria-label="Upload a research figure" class="text-amber-700 hover:text-amber-800 w-11 h-11 rounded-xl flex items-center justify-center hover:bg-amber-50 transition-all active:scale-90">
+      <button type="button" id="image-btn" title="Upload a research figure" aria-label="Upload a research figure" aria-describedby="image-privacy-note" class="text-amber-700 hover:text-amber-800 w-11 h-11 rounded-xl flex items-center justify-center hover:bg-amber-50 transition-all active:scale-90">
         <span class="material-symbols-outlined" aria-hidden="true">add_photo_alternate</span>
       </button>
       <input
@@ -88,6 +88,7 @@ tailwind.config = { theme: { extend: { colors: {
       </button>
     </div>
   </form>
+  <p id="image-privacy-note" class="mt-2 text-xs text-stone-600">Research figures only. Images go to Google's hosted model for screening before analysis. Do not upload personal or medical images.</p>
 
   <!-- Quick-start chip rail (re-rendered when persona changes) -->
   <div id="chip-rail" class="flex flex-wrap gap-2 mt-4 justify-center"></div>
