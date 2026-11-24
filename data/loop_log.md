@@ -2680,3 +2680,7 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 ## 2026-11-24 daily improver
 - Backlog full, waiting for review: 3 open auto/improve-* PRs (#409, #406, #381). No new PR opened.
+## 2026-11-22 daily improver
+- Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
+- Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
+- Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.

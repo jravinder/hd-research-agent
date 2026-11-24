@@ -19,6 +19,13 @@ Confirmed `src/run_experiment_19_mpc_isr_inhibition.py` is present and that no r
 
 No papers were fetched for this experiment. No model was called. No scores, rankings, or biological findings were computed. The finished outcome is that the run is blocked before data collection.
 
+## Limitations
+
+- No model ran for this experiment. No findings exist.
+- No papers were fetched. This report gives no evidence for or against the research questions.
+- The research questions above come from the script. They are not validated.
+- This report is not medical advice. No domain expert has reviewed it.
+
 ## Log
 
 - Script present: yes
