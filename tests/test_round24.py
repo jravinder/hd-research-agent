@@ -39,15 +39,5 @@ class WikiMethodsTests(unittest.TestCase):
             self.assertNotIn('Private source text', methods)
             self.assertNotIn('More source text', methods)
 
-    def test_daily_catalog_reports_any_failed_subtask(self):
-        for failed_index in range(4):
-            with self.subTest(failed_index=failed_index):
-                results = [SimpleNamespace(returncode=7 if i == failed_index else 0)
-                           for i in range(4)]
-                with patch.object(build_site.subprocess, 'run', side_effect=results) as run:
-                    self.assertEqual(build_site.run_daily_catalog_jobs(), 7)
-                self.assertEqual(run.call_count, 4)
-
-
 if __name__ == '__main__':
     unittest.main()

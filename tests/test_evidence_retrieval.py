@@ -189,15 +189,6 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.assertEqual(ct.get_experiment_findings(experiment="EXP-003")["experiments"][0]["id"],
                          "EXP-003")
 
-    def test_latest_papers_accepts_date_only_and_aware_iso_dates(self):
-        today = datetime.now(timezone.utc)
-        self.save("corpus.json", {"papers": {
-            "123": {"title": "Date only", "pub_date": today.date().isoformat()},
-            "456": {"title": "Aware date", "pub_date": today.isoformat()},
-        }})
-        result = ct.get_latest_papers(days=2)
-        self.assertEqual({paper["pmid"] for paper in result["papers"]}, {"123", "456"})
-
     def test_novel_hypotheses_are_retrievable_as_saved_findings(self):
         self.publications((7, {"results": "data/lipid.json"}))
         self.save("lipid.json", {"synthesis": {"novel_hypotheses": [

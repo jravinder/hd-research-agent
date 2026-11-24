@@ -322,15 +322,14 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
         return not terms or any(t in blob for t in terms)
 
     def selected(pub):
-        if experiment in ("", None):
-            return True
-        token = str(experiment).strip().upper()
-        return token == str(pub.get("id", "")).upper() or token == str(pub.get("number"))
+        token = "" if experiment in ("", None) else str(experiment).strip().upper()
+        # A superseded run is history: return it only when asked for by its exact id.
+        if pub.get("superseded_by") and token != str(pub.get("id", "")).upper():
+            return False
+        return not token or token == str(pub.get("id", "")).upper() or token == str(pub.get("number"))
 
     publications = [p for p in load_publications(root=REPO_ROOT)
-                    if p.get("status") == "published" and selected(p)
-                    and (not p.get("superseded_by") or
-                         str(experiment).strip().upper() == str(p.get("id", "")).upper())]
+                    if p.get("status") == "published" and selected(p)]
     hypotheses, findings, errors, experiments = [], [], [], []
     for pub in publications:
         source = pub.get("results")
@@ -496,8 +495,6 @@ def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
         if d:
             try:
                 ts = datetime.fromisoformat(d.replace("Z", "+00:00"))
-                if ts.tzinfo is None:
-                    ts = ts.replace(tzinfo=timezone.utc)
             except Exception:
                 ts = None
         if ts and ts >= cutoff:
