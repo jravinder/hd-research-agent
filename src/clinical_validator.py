@@ -76,7 +76,7 @@ def query_ctgov(term: str, hd_only: bool):
             return []
         studies = r.json().get("studies", [])
         out = []
-        for s in studies:
+        for s in _with_later_pages(studies, r.json(), query):
             ps = s.get("protocolSection", {})
             idm = ps.get("identificationModule", {})
             stat = ps.get("statusModule", {})
@@ -90,6 +90,35 @@ def query_ctgov(term: str, hd_only: bool):
         return out
     except Exception:
         return []
+
+
+MAX_CTGOV_PAGES = 20
+
+
+def _with_later_pages(studies, payload, query):
+    """Yield first-page studies, then follow nextPageToken. An HD trial on
+    page two must count. Fails rather than returning a partial list."""
+    seen = set()
+    pages = 1
+    while True:
+        for s in studies:
+            nct = s.get("protocolSection", {}).get("identificationModule", {}).get("nctId", "")
+            if nct and nct in seen:
+                continue
+            seen.add(nct)
+            yield s
+        token = payload.get("nextPageToken")
+        if not token:
+            return
+        if pages >= MAX_CTGOV_PAGES:
+            raise RuntimeError(f"ClinicalTrials.gov results exceed {MAX_CTGOV_PAGES} pages")
+        r = requests.get(CTGOV, params={**query, "pageToken": token}, timeout=20)
+        r.raise_for_status()
+        payload = r.json()
+        studies = payload.get("studies")
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
+        pages += 1
 
 
 def validate():

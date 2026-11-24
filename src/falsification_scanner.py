@@ -53,6 +53,26 @@ def _primary_term(label: str) -> str:
     return re.split(r"[/(]", label)[0].strip()
 
 
+CLASS_WORDS = re.compile(
+    r"\b(?:activators?|inhibitors?|modulators?|agents?|therap(?:y|ies)|chimeras|antagonists?|"
+    r"agonists?|enhancers?|blockers?|openers?|restorers?|stabili[sz]ers?|disruptors?|chelators?|"
+    r"analogues?|pathway|axis|compounds?|series|candidate|mAbs?)\b", re.I)
+SPONSORS = re.compile(
+    r"\b(?:Therapeutics|Pharma\w*|Novartis|Roche|Hoffmann|Bayer|AskBio|Sarepta|Spark|Alnylam|"
+    r"uniQure|Vico|Rgenta|NTRC)\b", re.I)
+
+
+def _search_terms(label: str, limit: int = 5) -> list[str]:
+    """Search each named agent separately: "GLP-1R agonists (semaglutide /
+    liraglutide)" gives semaglutide and liraglutide, not the class name."""
+    label = re.split(r"\s+[\u2014-]{1,2}\s+", label)[0]  # drop a trailing "— note"
+    parts = re.split(r"\s*(?:/|\+|;|\(|\)|(?<!\d),|,(?!\d))\s*", label)
+    terms = [p.strip(" .") for p in parts]
+    terms = [t for t in terms if len(t) >= 3 and len(t.split()) <= 3 and re.search(r"[^\W\d_]", t)
+             and not CLASS_WORDS.search(t) and not SPONSORS.search(t)]
+    return list(dict.fromkeys(terms))[:limit] or [_primary_term(label)]
+
+
 def esearch(term: str, max_results: int = 5) -> list[str]:
     q = f'{term} AND (huntington OR neurodegeneration) AND {DISCONFIRM}'
     url = f"{ESEARCH}?db=pubmed&term={urllib.parse.quote(q)}&retmax={max_results}&retmode=json&sort=relevance"
@@ -134,10 +154,14 @@ def run():
     results = []
     for h in hyps:
         drug = h["drug"]
-        term = _primary_term(drug)
-        pmids, total = esearch(term)
-        time.sleep(0.34)
-        counter = fetch_abstracts(pmids)
+        terms = _search_terms(drug)
+        pmids, total = [], 0
+        for term in terms:
+            found, count = esearch(term)
+            pmids.extend(found)
+            total += count
+            time.sleep(0.34)
+        counter = fetch_abstracts(list(dict.fromkeys(pmids)))
         time.sleep(0.34)
         assessment = assess(drug, h.get("rationale", ""), counter) if have_llm else {
             "verdict": "retrieval_only",
@@ -145,7 +169,8 @@ def run():
             "counter_pmids": [c["pmid"] for c in counter]}
         print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment.get('verdict')}")
         results.append({
-            "id": h["id"], "drug": drug, "search_term": term,
+            "id": h["id"], "drug": drug, "search_term": terms[0],
+            "search_terms": terms,
             "disconfirming_hits": total, "counter_papers_examined": len(counter),
             **assessment,
         })

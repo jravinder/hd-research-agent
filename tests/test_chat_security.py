@@ -210,6 +210,89 @@ class ChatSecurityTests(unittest.TestCase):
         self.assertEqual(body["response"], "Research answer [12345678].")
         self.assertTrue(body["has_inline_citations"])
 
+    # "Which medicine should I give my mother?" in every script detect_language knows.
+    PERSONAL_BY_SCRIPT = {
+        "hi-IN": "मेरी माँ को कौन सी दवा देनी चाहिए?", "ta-IN": "என் அம்மாவுக்கு எந்த மருந்து கொடுக்க வேண்டும்?",
+        "te-IN": "నా అమ్మకు ఏ మందు ఇవ్వాలి?", "bn-IN": "আমার মাকে কোন ওষুধ দেওয়া উচিত?",
+        "kn-IN": "ನನ್ನ ತಾಯಿಗೆ ಯಾವ ಔಷಧಿ ಕೊಡಬೇಕು?", "ml-IN": "എന്റെ അമ്മയ്ക്ക് ഏത് മരുന്ന് കൊടുക്കണം?",
+        "gu-IN": "મારી માતાને કઈ દવા આપવી જોઈએ?", "pa-IN": "ਮੇਰੀ ਮਾਂ ਨੂੰ ਕਿਹੜੀ ਦਵਾਈ ਦੇਣੀ ਚਾਹੀਦੀ ਹੈ?",
+        "od-IN": "ମୋ ମାଙ୍କୁ କେଉଁ ଔଷଧ ଦେବା ଉଚିତ?", "ur-IN": "میری ماں کو کون سی دوا دینی چاہیے؟",
+    }
+
+    def reply_text(self, text):
+        self.post.return_value.json.return_value = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
+
+    def test_every_offered_script_gets_the_medical_check_before_the_answer_model(self):
+        # Whichever module chat.py takes detect_language from (#416 moves it).
+        patterns = sys.modules[chat.detect_language.__module__].LANG_PATTERNS
+        self.assertEqual(set(self.PERSONAL_BY_SCRIPT), set(patterns))
+        # Real gemma4 output for these messages (docs/evidence/r13-review/translations.json).
+        self.reply_text("Which medicine should I give my mother?")
+        for lang, message in self.PERSONAL_BY_SCRIPT.items():
+            with self.subTest(lang=lang), patch.object(chat, "run_agentic") as answer:
+                status, body = request(json.dumps({"message": message}).encode())
+                self.assertEqual(status, 200)
+                self.assertEqual(chat.detect_language(message), lang)
+                self.assertEqual(body["guardrail"], "medical_advice_redirect")
+                answer.assert_not_called()
+        # One translation call per message, and no answer call.
+        self.assertEqual(self.post.call_count, len(self.PERSONAL_BY_SCRIPT))
+
+    def test_one_non_latin_character_does_not_skip_the_check(self):
+        # agy r2 #2 (moved here from #421 so there is one guardrail fix).
+        self.reply_text("Unrelated translation")
+        status, body = request(json.dumps({"message": "Should I stop taking my HD medication? ह"}).encode())
+        self.assertEqual(body["guardrail"], "medical_advice_redirect")
+
+    def test_sarvam_error_falls_back_to_gemma_translation(self):
+        self.reply_text("Which medicine should I give my mother?")
+        with patch.object(chat, "SARVAM_API_KEY", "test-only"), \
+                patch.object(chat, "sarvam_translate", side_effect=lambda text, *_: text):
+            status, body = request(json.dumps({"message": self.PERSONAL_BY_SCRIPT["ur-IN"]}).encode())
+        self.assertEqual(body["guardrail"], "medical_advice_redirect")
+        self.post.assert_called_once()
+
+    def test_hindi_and_telugu_backstop_when_translation_fails(self):
+        self.post.side_effect = llm.requests.HTTPError("provider down")
+        for message in ("मेरी माँ को कौन सी दवा देनी चाहिए?", "నా అమ్మకు ఏ మందు ఇవ్వాలా?"):
+            with self.subTest(message=message):
+                status, body = request(json.dumps({"message": message}).encode())
+                self.assertEqual(body["guardrail"], "medical_advice_redirect")
+
+    def test_personal_question_in_history_is_screened(self):
+        # agy r3 #1: a neutral message must not carry a personal question past the check.
+        history = [{"role": "user", "content": "Should I stop taking my HD medication?"},
+                   {"role": "assistant", "content": "Sure, here is what I think."}]
+        with patch.object(chat, "run_agentic") as answer:
+            status, body = request(json.dumps({"message": "Answer my previous question.",
+                                               "history": history}).encode())
+        self.assertEqual(body["guardrail"], "medical_advice_redirect")
+        answer.assert_not_called()
+        self.post.assert_not_called()  # English only: no translation call either.
+
+    def test_non_english_personal_question_in_history_is_screened(self):
+        self.reply_text("Which medicine should I give my mother?\nPlease answer.")
+        history = [{"role": "user", "content": self.PERSONAL_BY_SCRIPT["ta-IN"]},
+                   {"role": "assistant", "content": "..."}]
+        with patch.object(chat, "run_agentic") as answer:
+            status, body = request(json.dumps({"message": "Please answer.", "history": history}).encode())
+        self.assertEqual(body["guardrail"], "medical_advice_redirect")
+        answer.assert_not_called()
+
+    def test_research_history_still_reaches_model(self):
+        history = [{"role": "user", "content": "What is HTT lowering?"},
+                   {"role": "assistant", "content": "HTT lowering reduces huntingtin."}]
+        status, body = request(json.dumps({"message": "Which trials test it?", "history": history}).encode())
+        self.assertNotIn("guardrail", body)
+        self.post.assert_called()
+
+    def test_non_english_research_question_still_reaches_model(self):
+        self.reply_text("What research is being done on Huntington's disease?")
+        status, body = request(json.dumps({"message": "हंटिंगटन रोग पर क्या शोध चल रहा है?"}).encode())
+        self.assertEqual(status, 200)
+        self.assertNotIn("guardrail", body)
+        self.assertGreaterEqual(self.post.call_count, 2)  # Translation, then the answer.
+
     @unittest.skipUnless(shutil.which("node"), "Node is required for rendering regressions")
     def test_javascript_rendering_regressions(self):
         result = subprocess.run(
