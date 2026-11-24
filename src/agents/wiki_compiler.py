@@ -134,8 +134,9 @@ def compile_methods():
 
         # Count successful analyses
         ok = sum(1 for a in exp.get("analyses", [])
-                 if a.get("analysis", {}).get("main_finding")
-                 and "failed" not in str(a.get("analysis", {}).get("main_finding", "")).lower())
+                 if isinstance(a.get("analysis"), dict)
+                 and a["analysis"].get("main_finding")
+                 and not a["analysis"].get("error"))
 
         experiments.append({
             "id": exp_id, "model": model, "papers": papers,
