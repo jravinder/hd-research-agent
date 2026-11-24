@@ -151,14 +151,15 @@ def build_kb():
     kb = dict(previous)
     # An empty source can be a failed refresh, so retain the last usable KB.
     # A nonempty corpus is authoritative about which PMIDs still belong here.
-    active_pmids = (set(pmids) if papers else
-                    set(previous.get("papers", {})) |
-                    {chunk["pmid"] for chunk in previous.get("chunks", [])})
+    # Compare as text: saved chunks hold most PMIDs as numbers (1,526 of 1,571).
+    active_pmids = ({str(p) for p in pmids} if papers else
+                    {str(p) for p in previous.get("papers", {})} |
+                    {str(chunk["pmid"]) for chunk in previous.get("chunks", [])})
     kb["papers"] = {pmid: info for pmid, info in previous.get("papers", {}).items()
-                    if pmid in active_pmids}
+                    if str(pmid) in active_pmids}
     chunks_by_pmid = {}
     for chunk in previous.get("chunks", []):
-        if chunk["pmid"] in active_pmids:
+        if str(chunk["pmid"]) in active_pmids:
             chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
 
     # Find which have full text on PMC

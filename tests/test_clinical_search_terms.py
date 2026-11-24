@@ -25,5 +25,10 @@ class ClinicalSearchTermsTests(unittest.TestCase):
                          ["palbociclib", "abemaciclib"])
 
 
+    def test_comma_inside_a_drug_name_is_not_a_separator(self):
+        # r22 review: "7,8-DHF" was searched as "7" and "8-DHF".
+        self.assertEqual(search_terms_for("BDNF-TrkB pathway activators (7,8-DHF, LM22A-4)"),
+                         ["7,8-DHF", "LM22A-4"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -49,7 +49,7 @@ def search_terms_for(drug_label: str) -> list[str]:
         terms.append(piece.strip())
     # Pull concrete agent names out of parentheses (e.g. "efavirenz", "ascorbate, decitabine")
     for m in re.findall(r"\(([^)]*)\)", drug_label):
-        for piece in re.split(r"\s+/\s+|[,;]", m):
+        for piece in re.split(r"\s+/\s+|;|(?<!\d),|,(?!\d)", m):  # keep "7,8-DHF" whole
             piece = piece.strip()
             # keep short, drug-like tokens; drop descriptive phrases
             if piece and len(piece.split()) <= 3 and not piece.lower().startswith(("e.g", "etc")):

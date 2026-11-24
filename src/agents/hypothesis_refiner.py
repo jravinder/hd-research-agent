@@ -8,10 +8,10 @@ Runs daily. For each hypothesis in the corpus:
 """
 
 import json
-import os
 import sys
-import tempfile
 import time
+import os  # Kept off #415's import line so the two merge cleanly.
+import tempfile
 from datetime import datetime
 from pathlib import Path
 

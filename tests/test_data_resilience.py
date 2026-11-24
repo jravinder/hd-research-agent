@@ -315,6 +315,17 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual({chunk["pmid"] for chunk in result["chunks"]}, {"2"})
         self.assertEqual(result["stats"]["total_papers"], 1)
 
+    def test_numeric_chunk_pmid_of_a_current_paper_is_kept(self):
+        # r22 review: 1,526 of 1,571 saved chunks hold the PMID as a number,
+        # while corpus keys are text. Comparing them directly dropped them all.
+        cached = self.read_json("knowledge_base.json")
+        for chunk in cached["chunks"]:
+            chunk["pmid"] = int(chunk["pmid"])
+        self.write_json("knowledge_base.json", cached)
+        kb.build_kb()  # The full-text download fails, so the cached chunk is the only copy.
+        texts = [c["text"] for c in self.read_json("knowledge_base.json")["chunks"]]
+        self.assertIn("Cached results.", texts)
+
     def test_mixed_refresh_keeps_failed_paper_and_ingests_successful_paper(self):
         def fulltext(method, url, **kwargs):
             return response(PMC_XML) if kwargs["params"]["id"] == "PMC2" else response("outage", 503)
