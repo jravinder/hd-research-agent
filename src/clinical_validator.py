@@ -66,7 +66,6 @@ def query_ctgov(term: str, hd_only: bool):
     query = {
         "query.intr": term,
         "pageSize": 20,
-        "fields": "NCTId,BriefTitle,Phase,OverallStatus,Condition",
     }
     if hd_only:
         query["query.cond"] = "Huntington"
@@ -78,6 +77,13 @@ def query_ctgov(term: str, hd_only: bool):
         out = []
         for s in studies:
             ps = s.get("protocolSection", {})
+            interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
+            wanted = re.sub(r"[^a-z0-9]+", " ", term.casefold()).strip()
+            if not wanted or not any(
+                re.sub(r"[^a-z0-9]+", " ", str(i.get("name", "")).casefold()).strip() == wanted
+                for i in interventions
+            ):
+                continue
             idm = ps.get("identificationModule", {})
             stat = ps.get("statusModule", {})
             design = ps.get("designModule", {})

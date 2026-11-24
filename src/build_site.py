@@ -1,12 +1,10 @@
 """Build Site — regenerates index.html with fresh data from data.json.
 
 Pulls real numbers from data.json (written by data_fetcher.py) and
-injects them into the landing page. Then commits and pushes to trigger
-Vercel auto-deploy.
+injects them into the landing page. Publication happens through a reviewed PR.
 """
 
 import json
-import os
 import subprocess
 import sys
 from html import escape
@@ -2060,25 +2058,6 @@ setPersona(activePersona, {{ persist: false }});
     print(f"Generated {INDEX_FILE}")
 
 
-def deploy():
-    """Git commit and push to trigger Vercel auto-deploy."""
-    import subprocess
-    os.chdir(ROOT)
-    subprocess.run(["git", "add", "data/data.json", "index.html"], check=True)
-
-    # Check if there are changes
-    result = subprocess.run(["git", "diff", "--cached", "--quiet"])
-    if result.returncode == 0:
-        print("No changes to deploy.")
-        return
-
-    now = datetime.now().strftime("%Y-%m-%d %H:%M")
-    subprocess.run(["git", "commit", "-m", f"Auto-update: fresh data from all sources ({now})"], check=True)
-    subprocess.run(["git", "push"], check=True)
-    print("Deployed to Vercel via git push.")
-
-
-
 def run_daily_catalog_jobs():
     """Discover papers and record blocked LLM jobs. Returns the scout status."""
     scout = subprocess.run(
@@ -2096,12 +2075,12 @@ def run_daily_catalog_jobs():
     return scout.returncode
 
 
-if __name__ == "__main__":
+def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description="Build HD Research Hub site from live data")
-    parser.add_argument("--no-deploy", action="store_true", help="Skip git push")
+    parser.add_argument("--no-deploy", action="store_true", help="Deprecated: builds never deploy")
     parser.add_argument("--refresh-data", action="store_true", help="Fetch fresh data before building the site")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     follow_code = 0
     if args.refresh_data:
@@ -2119,5 +2098,8 @@ if __name__ == "__main__":
     if follow_code:
         raise SystemExit(follow_code)
 
-    if not args.no_deploy:
-        deploy()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -35,7 +35,7 @@ hd-research-agent/
 │   └── experiment_001_results.json # Raw experiment results
 ├── src/
 │   ├── data_fetcher.py       # Pulls from PubMed, ClinicalTrials.gov, HDBuzz, Open Targets
-│   ├── build_site.py         # Generates index.html from data.json, deploys via git push
+│   ├── build_site.py         # Generates index.html from data.json for PR review
 │   ├── literature_agent.py   # PubMed paper fetcher + LLM analyzer
 │   ├── repurposing_scanner.py # 16 HD targets, drug hypothesis generator
 │   ├── trial_tracker.py      # ClinicalTrials.gov monitor
@@ -50,10 +50,10 @@ hd-research-agent/
 ## Development Commands
 
 ```bash
-# Rebuild site from live data (fetches + generates + deploys)
+# Rebuild site from saved data (generates only)
 cd src && python3 build_site.py
 
-# Rebuild without deploying
+# Legacy workflow flag (builds never deploy)
 python3 build_site.py --no-deploy
 
 # Just fetch fresh data
@@ -94,7 +94,7 @@ Like refereai-cosmos cached Cosmos Reason 2 outputs for offline playback, experi
 Edge inference for the research pipeline (Jetson Ollama Gemma 4); hosted Gemma 4 via Google AI Studio for the interactive chatbot (Vercel serverless cannot reach the LAN Jetson). One `src/llm.py` abstracts both backends via the `HD_LLM_BACKEND` env switch. The overnight autoresearch loops still run free on the Jetson at zero cost per run; the live chatbot uses the hosted Gemma 4 endpoint so the deployed site is self-contained.
 
 ### Vercel + static HTML
-Same pattern as refereai-cosmos: static HTML on Vercel, no framework, instant deploys. build_site.py generates the HTML, git push triggers deploy.
+Same pattern as refereai-cosmos: static HTML on Vercel, no framework. build_site.py generates the HTML; a reviewed PR publishes it.
 
 ### Agentic pipeline pattern
 From cosmos_sports_agent.py: input → LLM (with domain prompt) → parse structured output → score → feed back in. The autoresearch loop follows the same pattern: papers → LLM analysis → hypotheses → score → refine → repeat.

@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-10-08
+Last updated: 2026-11-23
+
+## Round 10 review, 2026-11-23
+- Branch `codex/r10-fixes` in `/Users/red/.personalos/critiques/wt/hd-r10`; five independent critique fixes and regressions are recorded in `docs/evidence/r10-critique-2026-11-23.md`.
+- Python suite: 243 tests, 249 subtests passed. Node non-browser suite: 27 passed. Browser test launch was denied by the local macOS sandbox.
+- Main checkout was not edited. Review the Round 10 PR before any merge; old Upstash vector rows still need remote storage cleanup after a successful rebuild.
+
+## Earlier handoff, 2026-10-08
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
