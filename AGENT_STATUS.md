@@ -9,6 +9,11 @@ Last updated: 2026-11-22
 - Routine "Research Scout and Distill" (trig_01TLB5vDDNm7dfLTtbNoce66) now runs daily 17:30 UTC: one new auto/improve-YYYYMMDD PR per day, with screenshot, max 3 open, no auto-merge.
 - Open: data-refresh PRs #385 to #404 pile up unmerged; PR #381 is the old rolling improve PR. AlphaGenome worktree has an uncommitted local draft (drafts-only instruction from 11 Nov); not pushed.
 
+## Round 12 critique fixes (2026-11-24)
+- Branch `codex/r12-fixes` in `/Users/red/.personalos/critiques/wt/hd-r12`; verification is in `docs/evidence/r12-critique-2026-11-24.md`. The PR link is in `/Users/red/.personalos/critiques/hd-codex-r12.md`.
+- Five proposed fixes: limit public chat messages, publish only registered data artifacts, reject partial PubMed detail fetches, reject unsupported digest citations, and stop other-condition trials increasing HD evidence scores.
+- Main checkout was not edited. Do not merge or deploy from this handoff; review the PR and regenerate ranked research artifacts after the older correction PRs land.
+
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
 - Model/sources and component notes now start closed. Old-width preset and history/gallery removed from this page. Research workspace retains source corrections. One concise concept safety note remains alongside the site-wide footer.
