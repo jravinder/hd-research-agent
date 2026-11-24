@@ -193,7 +193,7 @@ def validate_publications(root=ROOT) -> list[str]:
         if not isinstance(reviewed, dict):
             fail("reviewed_sources must be a path-to-sha256 mapping")
             reviewed = {}
-        expected = {value for field, value in valid_paths.items() if field != "page"}
+        expected = set(valid_paths.values())
         for path, digest in reviewed.items():
             if path not in expected:
                 fail(f"unexpected reviewed source path: {path!r}")

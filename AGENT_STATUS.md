@@ -1,5 +1,12 @@
 # Agent Status
 
+## Round 23 critique fixes (2026-11-24)
+- Branch `codex/r23-fixes`; worktree `/Users/red/.personalos/critiques/wt/hd-r23`. The main checkout was not edited.
+- Five fixes: hash published experiment pages, remove unsupported landscape figures, regenerate the homepage from corrected template copy, preserve drugless experiment hypotheses in the wiki, and resolve wiki method IDs through the publication registry.
+- Verification: 249 Python tests and 250 subtests; 27 Node tests; workspace freshness check; local landscape screenshot `docs/evidence/r23-landscape.png`.
+- Review the Round 23 PR before merging. No deployment or merge in this session. Earlier correction PRs remain open, including #436 and #438.
+
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
