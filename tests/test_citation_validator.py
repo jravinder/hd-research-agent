@@ -35,6 +35,14 @@ def test_excludes_unlabelled_numeric_ids():
     check("numeric IDs are not citations", cv._extract_pmids(text) == {"41850723"})
 
 
+def test_extracts_grouped_and_saved_field_citations():
+    # r20 review: these forms are real citations in the checked-in reports.
+    text = ('Decline (41648569, 40730592) and integrity (40284169); '
+            '"based_on_papers": ["38267530", "40368883"]; KMO (CHDI-00340246) is a compound.')
+    check("grouped and field citations are extracted, compound IDs are not",
+          cv._extract_pmids(text) == {"41648569", "40730592", "40284169", "38267530", "40368883"})
+
+
 def test_extracts_explicit_pubmed_url_and_pmid_list():
     text = "PMIDs attempted: 40522761, 40650880. https://pubmed.ncbi.nlm.nih.gov/41850723/"
     check("explicit PMID formats are extracted",
@@ -65,5 +73,8 @@ if __name__ == "__main__":
     test_extracts_pmids()
     test_excludes_nct_ids()
     test_excludes_short_and_long_numbers()
+    test_excludes_unlabelled_numeric_ids()
+    test_extracts_explicit_pubmed_url_and_pmid_list()
+    test_extracts_grouped_and_saved_field_citations()
     test_live_validation_smoke()
     print("\nAll citation_validator tests passed.")

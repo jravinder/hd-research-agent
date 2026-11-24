@@ -37,12 +37,19 @@ CITATION_RE = re.compile(
     r"pubmed\.ncbi\.nlm\.nih\.gov/(\d{7,8})(?:/|\b)", re.IGNORECASE,
 )
 PMID_LIST_RE = re.compile(r"\bPMIDs?\s+(?:attempted|used|cited)\s*:\s*([\d,\s]+)", re.IGNORECASE)
+# Grouped citations "(41648569, 40730592)" / "[38267530; 40368883]" and saved
+# JSON fields such as "based_on_papers": ["38267530"] (r20 review: these are
+# real citations in the reports; compound IDs like CHDI-00340246 are not).
+GROUP_RE = re.compile(r"[(\[]\s*(\d{7,8}(?:\s*[,;]\s*\d{7,8})*)\s*[)\]]")
+FIELD_RE = re.compile(r'"(?:pmids?|based_on_papers|counter_pmids|cited_pmids)"\s*:\s*\[?([^\]\n]*)',
+                      re.IGNORECASE)
 
 
 def _extract_pmids(text: str) -> set[str]:
     found = {next(group for group in match.groups() if group) for match in CITATION_RE.finditer(text)}
-    for match in PMID_LIST_RE.finditer(text):
-        found.update(PMID_RE.findall(match.group(1)))
+    for pattern in (PMID_LIST_RE, GROUP_RE, FIELD_RE):
+        for match in pattern.finditer(text):
+            found.update(PMID_RE.findall(match.group(1)))
     return found
 
 

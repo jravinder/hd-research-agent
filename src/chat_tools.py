@@ -52,6 +52,8 @@ def _load(name: str) -> Any:
 
 UPSTASH_URL = os.environ.get("UPSTASH_VECTOR_URL", "")
 UPSTASH_TOKEN = os.environ.get("UPSTASH_VECTOR_TOKEN", "")
+# Calibrate against live queries; the hosted query embedding may differ.
+VECTOR_MIN_SCORE = float(os.environ.get("HD_VECTOR_MIN_SCORE", "0.79"))
 
 _STOP = {"the","a","an","is","are","was","were","in","on","at","to","for","of",
          "and","or","with","that","this","what","how","why","can","do","does"}
@@ -93,18 +95,19 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                      "Content-Type": "application/json"}, method="POST")
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode())
+            # Upstash scores run 0 to 1, so an unrelated text still scores about
+            # 0.62-0.73 (measured with nomic-embed-text, 24 Nov 2026). Drop weak or
+            # unscored hits so keyword search takes over (Codex r20 #3).
+            data["result"] = [r for r in data.get("result", [])
+                              if isinstance(r.get("score"), (int, float))
+                              and r["score"] >= VECTOR_MIN_SCORE]
             corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
-            # A nearest neighbor exists even for an unrelated query. Treat weak
-            # cosine matches as no evidence so keyword search can take over.
-            matches = [r for r in data.get("result", [])
-                       if isinstance(r.get("score"), (int, float))
-                       and r["score"] >= 0.5]
             return [{
                 **_paper_provenance(r.get("metadata") or {}, {},
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
                 "score": r.get("score"), "score_kind": "semantic_similarity",
-            } for r in matches]
+            } for r in data.get("result", [])]
     except Exception:
         return []
 

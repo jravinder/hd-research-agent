@@ -43,10 +43,11 @@ def test_every_candidate_has_axes_and_tier():
 def test_clinical_trial_drug_outranks_speculative():
     brief = es.synthesize()
     tiers = {c["drug"].lower(): c["tier"][0] for c in brief["candidates"]}
-    # Only current trial evidence can create a clinical tier.
+    # A drug in a real HD trial should be tier C or better (not D). Old trial
+    # data still counts; the brief dates it (r20 review).
     for drug, tier in tiers.items():
         if "metformin" in drug or "nicotinamide riboside" in drug:
-            check(f"{drug[:24]} does not use stale trial evidence", tier == "D")
+            check(f"{drug[:24]} is C-or-better", tier <= "C")
 
 
 def test_graceful_when_axis_missing():
@@ -54,7 +55,7 @@ def test_graceful_when_axis_missing():
     # must report which axes were available.
     brief = es.synthesize()
     aa = brief["axes_available"]
-    check("stale hypothesis axis unavailable", aa["hypothesis_score"] is False)
+    check("hypothesis axis always available", aa["hypothesis_score"] is True)
     check("axis flags are bools", all(isinstance(v, bool) for v in aa.values()))
 
 
@@ -76,7 +77,7 @@ def test_other_condition_trial_does_not_create_third_hd_evidence_axis():
         check("candidate stays early tier", candidate["tier"].startswith("D"))
 
 
-def test_stale_clinical_source_cannot_promote_tier():
+def test_stale_clinical_source_is_dated_not_dropped():
     with tempfile.TemporaryDirectory() as directory:
         data = Path(directory)
         now = datetime.now(timezone.utc)
@@ -90,11 +91,12 @@ def test_stale_clinical_source_cannot_promote_tier():
             (data / name).write_text(json.dumps(payload))
         with patch.object(es, "DATA", data):
             brief = es.synthesize()
+            markdown = (data / "evidence_brief.md").read_text()
         candidate = brief["candidates"][0]
-        check("stale trial axis is excluded", candidate["axes"]["clinical"] == 0)
+        check("a real HD trial still counts when its check is old", candidate["axes"]["clinical"] == 2)
         check("undirected experiment mentions give no corroboration", candidate["axes"]["convergence"] == 0)
         check("stale clinical source disclosed", brief["source_status"]["clinical_trials"]["fresh"] is False)
-        check("stale clinical source cannot create tier A", not candidate["tier"].startswith("A"))
+        check("brief names the old source", "clinical_trials" in markdown and "older than 45 days" in markdown)
 
 
 if __name__ == "__main__":
@@ -103,4 +105,6 @@ if __name__ == "__main__":
     test_every_candidate_has_axes_and_tier()
     test_clinical_trial_drug_outranks_speculative()
     test_graceful_when_axis_missing()
+    test_other_condition_trial_does_not_create_third_hd_evidence_axis()
+    test_stale_clinical_source_is_dated_not_dropped()
     print("\nAll evidence_synthesizer tests passed.")

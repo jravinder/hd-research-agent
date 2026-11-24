@@ -121,7 +121,8 @@ class EvidenceRetrievalTests(unittest.TestCase):
     def test_weak_semantic_hit_falls_back_to_keyword_evidence(self):
         self.save("knowledge_base.json", {"chunks": [
             {"pmid": 123, "section": "Results", "text": "Assay signal"}]})
-        payload = {"result": [{"score": .01, "metadata": {"pmid": 999, "text": "Unrelated"}}]}
+        # Upstash scores run 0 to 1; an off-topic question still scores ~0.72.
+        payload = {"result": [{"score": .72, "metadata": {"pmid": 999, "text": "Unrelated"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]

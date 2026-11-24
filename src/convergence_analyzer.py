@@ -9,39 +9,27 @@ For each tracked drug hypothesis, it counts how many separate experiment reports
 mention it, folds in the hypothesis score and the ClinicalTrials.gov verdict
 (from clinical_validation.json), and computes a convergence score:
 
-        convergence = hypothesis_score * 0.30              (mechanistic plausibility)
+    convergence = hypothesis_score * 0.30              (mechanistic plausibility)
                 + trial_bonus                          (30 real HD trial / 0 otherwise)
 
 Mention counts remain descriptive. A mention can be negative, so it is not
 corroboration until experiment findings carry a verified direction.
 
 Writes data/convergence.json with descriptive report mentions and a score from
-current mechanistic and clinical signals. Mentions alone do not raise the score.
+the hypothesis score and the clinical verdict. Mentions alone do not raise it.
 
 Pure stdlib. Reads only local files. Run: python3 src/convergence_analyzer.py
 """
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 
 TRIAL_BONUS = {"in_hd_trials": 30, "drug_in_other_trials": 0, "no_trials_found": 0}
-MAX_SOURCE_AGE_DAYS = 45
-
-
-def _current(stamp):
-    try:
-        parsed = datetime.fromisoformat(stamp)
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        age = (datetime.now(timezone.utc) - parsed).total_seconds() / 86400
-        return 0 <= age <= MAX_SOURCE_AGE_DAYS
-    except (TypeError, ValueError):
-        return False
 
 
 def _search_terms(drug_label: str) -> list[str]:
@@ -69,14 +57,11 @@ def _search_terms(drug_label: str) -> list[str]:
 def analyze():
     tracker = json.load(open(DATA / "hypotheses_tracker.json"))
     hypotheses = tracker.get("hypotheses", [])
-    tracker_current = _current(tracker.get("last_run"))
 
     validation = {}
     vpath = DATA / "clinical_validation.json"
     if vpath.exists():
-        clinical = json.load(open(vpath)) or {}
-        if _current(clinical.get("validated_at")):
-            validation = clinical.get("results", {})
+        validation = (json.load(open(vpath)) or {}).get("results", {})
 
     # Load every experiment report once.
     reports = {}
@@ -100,14 +85,14 @@ def analyze():
         mentioned_in = sorted(set(n for n in mentioned_in if n))
 
         # Clinical verdict for this drug.
-        verdict = "no_trials_found" if validation else "not_checked"
+        verdict = "no_trials_found"
         for r in validation.values():
             if (r.get("drug", "") or "").lower() == label.lower():
                 verdict = r.get("verdict", "no_trials_found")
                 break
 
         convergence = round(
-            (hyp_score * 0.30 if tracker_current else 0)
+            hyp_score * 0.30
             + TRIAL_BONUS.get(verdict, 0),
             1,
         )
@@ -126,11 +111,9 @@ def analyze():
     results.sort(key=lambda r: r["convergence_score"], reverse=True)
 
     payload = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "method": ("convergence = 0.30*current_hypothesis_score "
+        "generated_at": datetime.now().isoformat(),
+        "method": ("convergence = 0.30*hypothesis_score "
                    "+ trial_bonus (HD trial 30 / other-disease 0 / none 0)"),
-        "source_status": {"hypothesis_score_current": tracker_current,
-                          "clinical_trials_current": bool(validation)},
         "note": ("Experiment mentions are descriptive, not independent replication: "
                  "a report can mention a candidate negatively. No experiment bonus "
                  "is awarded until findings have a verified direction."),

@@ -6,7 +6,7 @@ The hub now produces several *independent* evidence axes for each drug candidate
   3. Cross-experiment convergence (convergence.json — directional support only)
   4. Funding-theme match      (funding.json — where NIH money is flowing)
 
-Any one axis is weak. This combines current, verified signals into evidence
+Any one axis is weak. This combines dated, corroborating signals into evidence
 tiers and writes a ranked brief. Mere experiment mentions carry no positive
 weight until their direction is verified.
 
@@ -85,11 +85,13 @@ def synthesize():
         (p.get("title", "") or "").lower() for p in funding.get("top_projects", [])
     )
 
+    # Stale inputs stay in the tiers (a June trial registration is still a
+    # fact) but the brief states each source's date and flags old ones.
     axes_available = {
-        "hypothesis_score": bool(hypotheses) and source_status["hypothesis_score"]["fresh"],
-        "clinical_trials": bool(validation) and source_status["clinical_trials"]["fresh"],
-        "convergence": bool(conv_by_id) and source_status["convergence"]["fresh"],
-        "funding": bool(funding_blob) and source_status["funding"]["fresh"],
+        "hypothesis_score": bool(hypotheses),
+        "clinical_trials": bool(validation),
+        "convergence": bool(conv_by_id),
+        "funding": bool(funding_blob),
     }
 
     # Registration for another condition supplies no HD clinical corroboration.
@@ -103,21 +105,21 @@ def synthesize():
 
         # Axis signals (each normalized to a small integer "strength").
         axis = {}
-        axis["mechanistic"] = (2 if score >= 85 else 1 if score >= 70 else 0) if axes_available["hypothesis_score"] else 0
+        axis["mechanistic"] = 2 if score >= 85 else 1 if score >= 70 else 0
 
-        verdict = "not_checked" if not axes_available["clinical_trials"] else "no_trials_found"
-        for r in validation.values() if axes_available["clinical_trials"] else ():
+        verdict = "no_trials_found"
+        for r in validation.values():
             if (r.get("drug", "") or "").lower() == label.lower():
                 verdict = r.get("verdict", "no_trials_found")
                 break
         axis["clinical"] = TRIAL_PTS.get(verdict, 0)
 
-        conv = conv_by_id.get(hid, {}) if axes_available["convergence"] else {}
+        conv = conv_by_id.get(hid, {})
         # Historical convergence files counted negative mentions as support.
         exp_count = conv.get("corroborating_experiment_count", 0)
         axis["convergence"] = 2 if exp_count >= 2 else 1 if exp_count == 1 else 0
 
-        funded = axes_available["funding"] and any(t in funding_blob for t in terms)
+        funded = bool(funding_blob) and any(t in funding_blob for t in terms)
         axis["funding"] = 1 if funded else 0
 
         strong_axes = sum(1 for k, v in axis.items() if v >= 1)
@@ -152,7 +154,7 @@ def synthesize():
         "generated_at": now.isoformat(),
         "axes_available": axes_available,
         "source_status": source_status,
-        "method": ("Each candidate is assessed on up to four current axes: mechanistic "
+        "method": ("Each candidate is assessed on up to four axes, dated in source_status: mechanistic "
                    "(LLM score), clinical (real HD trials), directional experiment support, "
                    "and funding (NIH themes). Undirected experiment mentions receive no "
                    "corroboration credit."),
@@ -165,11 +167,12 @@ def synthesize():
         "# HD Drug Candidate Evidence Brief",
         f"\n_Generated {datetime.now().strftime('%Y-%m-%d')}. "
         f"Axes available: {', '.join(k for k, v in axes_available.items() if v)}._\n",
-        f"_Sources older than {MAX_SOURCE_AGE_DAYS} days are excluded from tiers. "
-        + "; ".join(f"{name}: {status['source_date'] or 'undated'}"
+        "_Source dates: "
+        + "; ".join(f"{name} {str(status['source_date'] or 'undated')[:10]}"
+                    + ("" if status["fresh"] else f" (older than {MAX_SOURCE_AGE_DAYS} days)")
                     for name, status in source_status.items()) + "._\n",
-        "> Tiers use current corroborating signals. Experiment mentions alone "
-        "do not establish support.\n",
+        "> Tiers use corroborating signals as of the source dates above. "
+        "Experiment mentions alone do not establish support.\n",
         "| Tier | Drug | Score | Trial | Exps | Funded | Axes |",
         "|------|------|-------|-------|------|--------|------|",
     ]
