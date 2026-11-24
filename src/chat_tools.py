@@ -676,7 +676,11 @@ def classify_uploaded_image(image: Any) -> str:
         from llm import ask_vision  # type: ignore
     raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
     raw = (raw or "").strip().upper()
-    for label in ("PERSONAL_MEDICAL", "RESEARCH_FIGURE", "OTHER"):
-        if label in raw:
-            return label
+    # Fail closed (agy r4 #2): any mention of PERSONAL_MEDICAL wins, and a
+    # research figure needs a reply that is exactly that label, so "not a
+    # RESEARCH_FIGURE, this is an MRI" cannot pass as a figure.
+    if "PERSONAL_MEDICAL" in raw:
+        return "PERSONAL_MEDICAL"
+    if re.findall(r"[A-Z_]+", raw) in (["RESEARCH_FIGURE"], ["LABEL", "RESEARCH_FIGURE"]):
+        return "RESEARCH_FIGURE"
     return "OTHER"
