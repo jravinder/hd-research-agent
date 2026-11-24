@@ -759,11 +759,16 @@ class handler(BaseHTTPRequestHandler):
             # One check for every script: the message as typed (so one
             # non-Latin character cannot turn the check off), plus an English
             # translation of any non-English message.
-            check_text = f"{query_for_model}\n{user_message}"
+            # Earlier user turns are client-supplied, so screen them too: a
+            # personal question in history must not reach the model behind a
+            # neutral "answer my previous question" (agy r3 #1).
+            user_turns = "\n".join([t["content"] for t in history if t["role"] == "user"] + [user_message])
+            turns_lang = detect_language(user_turns)
+            check_text = f"{query_for_model}\n{user_turns}"
             if not USE_SARVAM:
-                check_text += "\n" + _english_for_check(user_message, user_lang)
+                check_text += "\n" + _english_for_check(user_turns, turns_lang)
             english_medical = any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
-            if english_medical or _native_medical_request(user_message, user_lang):
+            if english_medical or _native_medical_request(user_turns, turns_lang):
                 redirect = MEDICAL_REDIRECT
                 if SARVAM_API_KEY and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)

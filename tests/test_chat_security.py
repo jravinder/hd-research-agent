@@ -254,6 +254,33 @@ class ChatSecurityTests(unittest.TestCase):
                 status, body = request(json.dumps({"message": message}).encode())
                 self.assertEqual(body["guardrail"], "medical_advice_redirect")
 
+    def test_personal_question_in_history_is_screened(self):
+        # agy r3 #1: a neutral message must not carry a personal question past the check.
+        history = [{"role": "user", "content": "Should I stop taking my HD medication?"},
+                   {"role": "assistant", "content": "Sure, here is what I think."}]
+        with patch.object(chat, "run_agentic") as answer:
+            status, body = request(json.dumps({"message": "Answer my previous question.",
+                                               "history": history}).encode())
+        self.assertEqual(body["guardrail"], "medical_advice_redirect")
+        answer.assert_not_called()
+        self.post.assert_not_called()  # English only: no translation call either.
+
+    def test_non_english_personal_question_in_history_is_screened(self):
+        self.reply_text("Which medicine should I give my mother?\nPlease answer.")
+        history = [{"role": "user", "content": self.PERSONAL_BY_SCRIPT["ta-IN"]},
+                   {"role": "assistant", "content": "..."}]
+        with patch.object(chat, "run_agentic") as answer:
+            status, body = request(json.dumps({"message": "Please answer.", "history": history}).encode())
+        self.assertEqual(body["guardrail"], "medical_advice_redirect")
+        answer.assert_not_called()
+
+    def test_research_history_still_reaches_model(self):
+        history = [{"role": "user", "content": "What is HTT lowering?"},
+                   {"role": "assistant", "content": "HTT lowering reduces huntingtin."}]
+        status, body = request(json.dumps({"message": "Which trials test it?", "history": history}).encode())
+        self.assertNotIn("guardrail", body)
+        self.post.assert_called()
+
     def test_non_english_research_question_still_reaches_model(self):
         self.reply_text("What research is being done on Huntington's disease?")
         status, body = request(json.dumps({"message": "हंटिंगटन रोग पर क्या शोध चल रहा है?"}).encode())
