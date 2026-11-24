@@ -16,8 +16,8 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import os
 import re
 import unicodedata
