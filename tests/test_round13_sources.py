@@ -25,9 +25,13 @@ class SourceChecks(unittest.TestCase):
             self.assertIsNone(llm_gate.llm_blocker())
 
     def test_clinical_trial_on_second_page_is_found(self):
+        # Each study names the drug as an intervention, as #420's name check requires.
+        def study(nct):
+            return {"protocolSection": {"identificationModule": {"nctId": nct},
+                                        "armsInterventionsModule": {"interventions": [{"name": "drug"}]}}}
         pages = [
-            {"studies": [{"protocolSection": {"identificationModule": {"nctId": "NCT1"}}}], "nextPageToken": "page-2"},
-            {"studies": [{"protocolSection": {"identificationModule": {"nctId": "NCT2"}}}]},
+            {"studies": [study("NCT1")], "nextPageToken": "page-2"},
+            {"studies": [study("NCT2")]},
         ]
         replies = [Mock(json=lambda value=page: value, raise_for_status=lambda: None) for page in pages]
         with patch.object(cv.requests, "get", side_effect=replies) as get:
