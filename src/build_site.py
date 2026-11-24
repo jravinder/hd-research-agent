@@ -7,6 +7,7 @@ Vercel auto-deploy.
 
 import json
 import os
+import re
 import subprocess
 import sys
 from html import escape
@@ -273,8 +274,16 @@ def build_hypotheses_html(hypotheses):
         drug = text(h.get("drug", "Unknown"))
         target = text(h.get("target", ""))
         rationale = text(h.get("rationale", "")[:220])
-        evidence_for = len(h.get("evidence_for", []))
-        evidence_against = len(h.get("evidence_against", []))
+        def cited_count(entries):
+            return sum(isinstance(e, dict)
+                       and bool(re.fullmatch(r"[0-9]{4,9}", str(e.get("pmid", ""))))
+                       and isinstance(e.get("finding"), str) and bool(e["finding"].strip())
+                       for e in entries)
+
+        evidence_for = cited_count(h.get("evidence_for", []))
+        evidence_against = cited_count(h.get("evidence_against", []))
+        unverified = (len(h.get("evidence_for", [])) + len(h.get("evidence_against", []))
+                      - evidence_for - evidence_against)
         updated = ""
         if h.get("dates"):
             updated = text(str(h["dates"][-1])[:10])
@@ -289,8 +298,9 @@ def build_hypotheses_html(hypotheses):
         <p class="text-sm text-stone-700">{rationale}</p>
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600">
           <span>Latest score: {score}/100</span>
-          <span>Support: {evidence_for}</span>
-          <span>Concerns: {evidence_against}</span>
+          <span>Cited support: {evidence_for}</span>
+          <span>Cited concerns: {evidence_against}</span>
+          {f"<span>Unverified notes: {unverified}</span>" if unverified else ""}
           {f"<span>Updated: {updated}</span>" if updated else ""}
         </div>
       </div>''')
@@ -568,7 +578,7 @@ def build_live_activity(data):
                 events.append((
                     run_dt,
                     "experiment",
-                    f"Paper analyzer scored {papers_analyzed} abstracts",
+                    f"Paper analyzer analyzed {papers_analyzed} new papers",
                     "paper_analyzer",
                 ))
             targets_tracked = last_run.get("targets_tracked", 0)

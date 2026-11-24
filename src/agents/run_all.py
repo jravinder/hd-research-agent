@@ -80,6 +80,15 @@ def check_new_papers():
     return len(all_pmids - analyzed)
 
 
+def successful_analysis_count():
+    """Count successfully analyzed papers in the current analysis log."""
+    path = DATA_DIR / "analysis_log.json"
+    if not path.exists():
+        return 0
+    with open(path) as handle:
+        return len(successful_analysis_pmids(json.load(handle)))
+
+
 def refresh_data():
     """Pull fresh data from PubMed, ClinicalTrials.gov, etc."""
     print("\n  Refreshing live data...")
@@ -227,6 +236,7 @@ def main():
     print(f"{'#'*60}\n")
 
     results = {}
+    analyzed_before = successful_analysis_count()
 
     # === PHASE 1: DISCOVER ===
     if not single_agent or args.scout:
@@ -284,11 +294,7 @@ def main():
 
     # === SUMMARY ===
     new_papers = check_new_papers()
-    analysis_log = DATA_DIR / "analysis_log.json"
-    analyzed_count = 0
-    if analysis_log.exists():
-        with open(analysis_log) as f:
-            analyzed_count = len(successful_analysis_pmids(json.load(f)))
+    analyzed_count = successful_analysis_count()
 
     rankings_file = DATA_DIR / "target_rankings.json"
     targets_count = 0
@@ -309,7 +315,7 @@ def main():
     print(f"{'#'*60}\n")
 
     # Save run log
-    save_run_log(results, new_papers, analyzed_count, targets_count)
+    save_run_log(results, new_papers, max(0, analyzed_count - analyzed_before), targets_count)
 
     # === PHASE 9: PUBLISH ===
     if not single_agent and not args.no_publish:

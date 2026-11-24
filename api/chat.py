@@ -188,7 +188,7 @@ IMAGE_MEDICAL_REDIRECT = (
 # -------- Helpers --------------------------------------------------------- #
 
 def extract_pmids(text: str) -> list[str]:
-    return re.findall(r"\[(\d{4,9})\]", text or "")
+    return re.findall(r"\[(?:PMID\s+)?(\d{4,9})\]", text or "", flags=re.I)
 
 
 _REASONING_PATTERNS = [

@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../chat.html'), 'utf8');
 const formatter = html.slice(html.indexOf('function formatResponse('), html.indexOf('// Image upload wiring'));
 const sources = html.slice(html.indexOf('function renderSources('), html.indexOf('function renderTools('));
+const labels = html.slice(html.indexOf('function responseLabel('), html.indexOf('function addMessage('));
 const payload = '<img src="data:image/png;base64,broken" onerror="window.__chatSecurityFlag=true">';
 const context = vm.createContext({
   // Only the original escapeHtml helper needs a DOM for text serialization.
@@ -18,9 +19,17 @@ const context = vm.createContext({
     },
   }) },
 });
-vm.runInContext(formatter + sources, context);
+vm.runInContext(formatter + sources + labels, context);
 
 const tests = [
+  ['assistant label distinguishes evidence, fallback, and safety responses', () => {
+    assert.equal(context.responseLabel({answerStatus: 'complete', sources: [{pmid: '12345678'}]}), 'Grounded response');
+    assert.equal(context.responseLabel({answerStatus: 'complete', sources: []}), 'AI response');
+    assert.equal(context.responseLabel({answerStatus: 'source_fallback', sources: []}), 'Answer unavailable');
+    assert.equal(context.responseLabel({answerStatus: 'source_fallback', sources: [{pmid: '12345678'}]}), 'Source summary');
+    assert.equal(context.responseLabel({guardrail: 'medical_advice_redirect'}), 'Safety redirect');
+    assert.equal(context.responseLabel({answerStatus: 'unavailable'}), 'Service unavailable');
+  }],
   ['source footer carries safe experiment artifacts and paper details', () => {
     const output = context.renderSources([
       {source_kind: 'experiment', experiment_id: 'EXP-011', title: payload, run_state: 'design',
