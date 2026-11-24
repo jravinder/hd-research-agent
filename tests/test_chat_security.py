@@ -218,8 +218,9 @@ class ChatSecurityTests(unittest.TestCase):
         self.post.return_value.json.return_value = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
 
     def test_every_offered_script_gets_the_medical_check_before_the_answer_model(self):
-        from translate import LANG_PATTERNS
-        self.assertEqual(set(self.PERSONAL_BY_SCRIPT), set(LANG_PATTERNS))
+        # Whichever module chat.py takes detect_language from (#416 moves it).
+        patterns = sys.modules[chat.detect_language.__module__].LANG_PATTERNS
+        self.assertEqual(set(self.PERSONAL_BY_SCRIPT), set(patterns))
         # Real gemma4 output for these messages (docs/evidence/r13-review/translations.json).
         self.reply_text("Which medicine should I give my mother?")
         for lang, message in self.PERSONAL_BY_SCRIPT.items():
