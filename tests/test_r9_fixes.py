@@ -58,6 +58,29 @@ def test_partial_paper_scout_failure_preserves_checkpoint(monkeypatch):
     assert saved == []
 
 
+def test_partial_paper_scout_failure_keeps_found_papers(monkeypatch):
+    corpus = {"papers": {}, "last_run": "2026-01-01T00:00:00", "total_runs": 1}
+    saved = []
+    paper = type("Paper", (), {"pmid": "123", "title": "HTT study", "abstract": "Text",
+                               "journal": "J", "pub_date": "2026", "authors": []})()
+    monkeypatch.setattr(paper_scout, "load_corpus", lambda: corpus)
+    monkeypatch.setattr(paper_scout, "QUERIES", ["ok", "fails"])
+    monkeypatch.setattr(paper_scout, "save_corpus", lambda c: saved.append(dict(c["papers"])))
+    monkeypatch.setattr(paper_scout, "append_pipeline_log", lambda *args: None)
+    monkeypatch.setattr(paper_scout, "fetch_papers", lambda pmids: [paper])
+    monkeypatch.setattr(paper_scout.time, "sleep", lambda _: None)
+
+    def search(query, **kwargs):
+        if query == "fails":
+            raise OSError("PubMed unavailable")
+        return ["123"]
+
+    monkeypatch.setattr(paper_scout, "search_pubmed", search)
+    assert paper_scout.run(discover_only=True, lookback_days=1) == 1
+    assert corpus["last_run"] == "2026-01-01T00:00:00"
+    assert list(saved[-1]) == ["123"]
+
+
 def test_trial_tracker_separates_estimated_enrollment(monkeypatch):
     study = {"protocolSection": {
         "identificationModule": {"nctId": "NCT1", "briefTitle": "Test trial"},
