@@ -79,7 +79,7 @@ def get_pmc_ids(pmids):
             raise ValueError("PMC ID conversion returned no records list")
         for rec in records:
             if rec.get("pmcid"):
-                pmc_map[rec.get("pmid", "")] = rec["pmcid"]
+                pmc_map[str(rec.get("pmid", ""))] = rec["pmcid"]  # The API returns pmid as a number.
         time.sleep(1)
     return pmc_map
 

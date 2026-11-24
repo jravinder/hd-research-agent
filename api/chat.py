@@ -156,6 +156,9 @@ MEDICAL_ADVICE_PATTERNS = [
     "cure for huntington", "is there a cure",
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
+    # Common English translations of non-English family questions.
+    "which medicine", "which medication", "what medication",
+    "should i give", "should we give",
 ]
 
 
@@ -170,6 +173,26 @@ def _native_medical_request(message: str, language: str) -> bool:
                   ("తీసుకోవాలా", "ఇవ్వాలా", "ఆపాలా", "చేయించాలా")),
     }
     return language in words and all(any(word in message for word in group) for group in words[language])
+
+
+TRANSLATE_FOR_CHECK = ("Translate the user's message into English. Output only the translation. "
+                       "Do not answer it.")
+
+
+def _english_for_check(message: str, language: str) -> str:
+    """English text of a non-English message, for the medical-advice check.
+    Covers every script detect_language knows: Sarvam when it is configured,
+    otherwise Gemma. An empty string means no translation was available."""
+    if language == "en-IN":
+        return ""
+    if SARVAM_API_KEY:
+        english = sarvam_translate(message, language, "en-IN")
+        if english and english != message:  # Sarvam returns the input on error.
+            return english
+    try:
+        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0)
+    except Exception:
+        return ""
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -732,9 +755,12 @@ class handler(BaseHTTPRequestHandler):
             # because query_for_model is English under USE_SARVAM. For the
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
-            check_text = query_for_model
-            if user_lang != "en-IN" and not USE_SARVAM and SARVAM_API_KEY:
-                check_text = sarvam_translate(user_message, user_lang, "en-IN")
+            # One check for every script: the message as typed (so one
+            # non-Latin character cannot turn the check off), plus an English
+            # translation of any non-English message.
+            check_text = f"{query_for_model}\n{user_message}"
+            if not USE_SARVAM:
+                check_text += "\n" + _english_for_check(user_message, user_lang)
             english_medical = any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
             if english_medical or _native_medical_request(user_message, user_lang):
                 redirect = MEDICAL_REDIRECT

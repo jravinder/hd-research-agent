@@ -35,11 +35,42 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual([trial["nct_id"] for trial in trials], ["NCT1", "NCT2"])
         self.assertEqual(get.call_args_list[1].kwargs["params"]["pageToken"], "page-2")
 
-    def test_clinical_pagination_failure_cannot_become_no_trials(self):
+    def test_clinical_pagination_past_the_bound_is_an_error(self):
+        # query_ctgov turns errors into "no trials" on main; #415 makes them raise.
         reply = Mock(json=lambda: {"studies": [], "nextPageToken": "still-more"}, raise_for_status=lambda: None)
         with patch.object(cv.requests, "get", return_value=reply):
             with self.assertRaises(RuntimeError):
-                cv.query_ctgov("drug", True)
+                list(cv._with_later_pages([], {"nextPageToken": "page-2"}, {}))
+
+    def test_untagged_ollama_model_name_is_latest(self):
+        with patch.dict(llm_gate.os.environ, {"HD_LLM_BACKEND": "ollama", "HD_AGENT_MODEL": "gemma4"}), \
+                patch.object(llm_gate.requests, "get", return_value=Mock(ok=True, json=lambda: {"models": [{"name": "gemma4:latest"}]})):
+            self.assertIsNone(llm_gate.llm_blocker())
+
+    def test_pmc_ids_match_when_the_api_returns_numbers(self):
+        # Live idconv response shape (pmc.ncbi.nlm.nih.gov, 24 Nov 2026): pmid is a number.
+        from agents import paper_analyzer
+        import knowledge_base
+        body = {"records": [{"pmid": 33456789, "pmcid": "PMC7807845"},
+                            {"pmid": 20301482, "status": "error"}]}
+        reply = Mock(ok=True, json=lambda: body, raise_for_status=lambda: None)
+        for module in (paper_analyzer, knowledge_base):
+            with self.subTest(module=module.__name__), patch.object(module.requests, "get", return_value=reply), \
+                    patch.object(module.time, "sleep"):
+                self.assertEqual(module.get_pmc_ids(["33456789", "20301482"]), {"33456789": "PMC7807845"})
+
+    def test_falsification_terms_name_each_drug_not_the_class_or_sponsor(self):
+        cases = {
+            "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)": ["semaglutide", "liraglutide", "lixisenatide"],
+            "Memantine / amantadine (NMDA receptor antagonists)": ["Memantine", "amantadine"],
+            "BDNF-TrkB pathway activators (7,8-DHF, LM22A-4)": ["7,8-DHF", "LM22A-4"],
+            "Votoplam (Novartis)": ["Votoplam"],
+            "Tcid (UCHL3 inhibitor)": ["Tcid"],
+            "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody": ["Pepinemab", "VX15"],
+        }
+        for label, terms in cases.items():
+            with self.subTest(label=label):
+                self.assertEqual(fx._search_terms(label), terms)
 
     def test_falsification_searches_each_named_agent(self):
         hypothesis = {"id": "h1", "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)", "scores": [9]}

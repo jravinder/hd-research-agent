@@ -53,17 +53,24 @@ def _primary_term(label: str) -> str:
     return re.split(r"[/(]", label)[0].strip()
 
 
-def _search_terms(label: str) -> list[str]:
-    """Search concrete agents separately when a hypothesis names several."""
-    generic = re.compile(r"\b(?:activators?|inhibitors?|modulators?|agents?|therapy|chimeras)\b", re.I)
-    primary = re.split(r"[/(]", label)[0].strip()
-    terms = [primary] if primary and not generic.search(primary) else []
-    for group in re.findall(r"\(([^)]*)\)", label):
-        for part in re.split(r"[,;]", group):
-            part = part.strip()
-            if part and len(part.split()) <= 2 and not generic.search(part):
-                terms.append(part)
-    return list(dict.fromkeys(terms)) or [_primary_term(label)]
+CLASS_WORDS = re.compile(
+    r"\b(?:activators?|inhibitors?|modulators?|agents?|therap(?:y|ies)|chimeras|antagonists?|"
+    r"agonists?|enhancers?|blockers?|openers?|restorers?|stabili[sz]ers?|disruptors?|chelators?|"
+    r"analogues?|pathway|axis|compounds?|series|candidate|mAbs?)\b", re.I)
+SPONSORS = re.compile(
+    r"\b(?:Therapeutics|Pharma\w*|Novartis|Roche|Hoffmann|Bayer|AskBio|Sarepta|Spark|Alnylam|"
+    r"uniQure|Vico|Rgenta|NTRC)\b", re.I)
+
+
+def _search_terms(label: str, limit: int = 5) -> list[str]:
+    """Search each named agent separately: "GLP-1R agonists (semaglutide /
+    liraglutide)" gives semaglutide and liraglutide, not the class name."""
+    label = re.split(r"\s+[\u2014-]{1,2}\s+", label)[0]  # drop a trailing "— note"
+    parts = re.split(r"\s*(?:/|\+|;|\(|\)|(?<!\d),|,(?!\d))\s*", label)
+    terms = [p.strip(" .") for p in parts]
+    terms = [t for t in terms if len(t) >= 3 and len(t.split()) <= 3 and re.search(r"[^\W\d_]", t)
+             and not CLASS_WORDS.search(t) and not SPONSORS.search(t)]
+    return list(dict.fromkeys(terms))[:limit] or [_primary_term(label)]
 
 
 def esearch(term: str, max_results: int = 5) -> list[str]:

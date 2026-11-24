@@ -9,6 +9,11 @@ import os
 import requests
 
 
+def _tagged(name):
+    """Ollama reads "gemma4" as "gemma4:latest"."""
+    return name if not name or ":" in name else f"{name}:latest"
+
+
 def llm_blocker():
     """Return None when a backend is reachable, else a blocker naming the secret."""
     backend = os.environ.get("HD_LLM_BACKEND", "ollama").lower()
@@ -26,7 +31,7 @@ def llm_blocker():
             models = response.json().get("models")
             model = os.environ.get("HD_AGENT_MODEL", "gemma4:latest")
             if isinstance(models, list) and any(
-                isinstance(item, dict) and model in (item.get("name"), item.get("model"))
+                isinstance(item, dict) and _tagged(model) in (_tagged(item.get("name")), _tagged(item.get("model")))
                 for item in models
             ):
                 return None
