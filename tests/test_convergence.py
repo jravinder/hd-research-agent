@@ -43,7 +43,8 @@ def test_sorted_descending():
 
 def test_trial_bonus_monotonic():
     check("HD-trial bonus > other", ca.TRIAL_BONUS["in_hd_trials"] > ca.TRIAL_BONUS["drug_in_other_trials"])
-    check("other > none", ca.TRIAL_BONUS["drug_in_other_trials"] > ca.TRIAL_BONUS["no_trials_found"])
+    check("other-condition registration does not increase HD score",
+          ca.TRIAL_BONUS["drug_in_other_trials"] == ca.TRIAL_BONUS["no_trials_found"])
 
 
 if __name__ == "__main__":
