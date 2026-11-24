@@ -117,7 +117,8 @@ def run():
     # Save
     DIGESTS_DIR.mkdir(parents=True, exist_ok=True)
     week_str = datetime.now().strftime("%Y-W%U")
-    digest_file = DIGESTS_DIR / f"digest-{week_str}.md"
+    # A rerun must not silently replace an earlier digest from this week.
+    digest_file = DIGESTS_DIR / f"digest-{week_str}-{datetime.now():%Y%m%dT%H%M%S%f}.md"
 
     header = f"""# HD Research Hub — Weekly Digest
 *Week of {datetime.now().strftime('%B %d, %Y')}*

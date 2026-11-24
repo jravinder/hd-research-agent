@@ -807,17 +807,22 @@ def build_live_activity(data):
     else:
         daily_color, daily_label = "amber", "source freshness unknown"
 
-    # Edge pipeline: green if pipeline_log within 7 days, else amber 'paused'
+    # The last run's outcome takes precedence over its recency.
     edge_dt = None
+    edge_results = {}
     if isinstance(pipeline, list) and pipeline:
         try:
             edge_dt = _activity_datetime(pipeline[-1].get("timestamp", ""))
         except Exception:
             edge_dt = None
+        edge_results = pipeline[-1].get("results") or {}
     edge_mode = None
     if isinstance(pipeline, list) and pipeline:
         edge_mode = pipeline[-1].get("mode")
-    if edge_dt and (datetime.now(timezone.utc) - edge_dt).days <= 7 and edge_mode != "discover_only":
+    if isinstance(edge_results, dict) and "failed" in edge_results.values():
+        edge_color = "red" if all(v == "failed" for v in edge_results.values()) else "amber"
+        edge_label = "failed" if edge_color == "red" else "partial"
+    elif edge_dt and (datetime.now(timezone.utc) - edge_dt).days <= 7 and edge_mode != "discover_only" and edge_results:
         edge_color, edge_label = "green", "running"
     elif edge_dt and edge_mode == "discover_only":
         edge_color, edge_label = "amber", "catalog only"
@@ -827,8 +832,8 @@ def build_live_activity(data):
         edge_color, edge_label = "amber", "paused"
 
     exp_count = len(all_exp_numbers)
-    # Active hypotheses: non-deprioritized
-    active_hyp = sum(1 for h in hyp_list if h.get("status") not in {"deprioritized"})
+    active_statuses = {"exploring", "preclinical", "in_trials", "clinical_stage", "regulatory_submission"}
+    active_hyp = sum(1 for h in hyp_list if h.get("status") in active_statuses)
 
     pills = [
         ("Daily refresh", daily_color, daily_label),
@@ -839,6 +844,7 @@ def build_live_activity(data):
     pill_palette = {
         "green": ("#16a34a", "#dcfce7", "#166534"),
         "amber": ("#d97706", "#fef3c7", "#92400e"),
+        "red": ("#dc2626", "#fee2e2", "#991b1b"),
     }
     pill_html = []
     for label, color, value in pills:
