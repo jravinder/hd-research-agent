@@ -17,6 +17,14 @@ from check_site_links import LinkCollector, check_local
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
+PUBLIC_DATA_FILES = {
+    "data.json", "knowledge_base.json", "hypotheses_tracker.json",
+    "clinical_validation.json", "research_workspace.json", "experiments.json",
+    "corpus.json", "papers_full.json", "preprints.json", "social_feed.json",
+    "target_rankings.json", "funding.json", "convergence.json",
+    "evidence_brief.json", "evidence_brief.md", "falsification_report.json",
+    "falsification_report.md", "citation_validation.json",
+}
 sys.path.insert(0, str(ROOT / "src"))
 from publications import build_workspace, workspace_bytes
 from build_site import build_experiments_html
@@ -56,6 +64,25 @@ def copy_tree(source: Path, destination: Path, *, skip_names: set[str] | None = 
         copy_file(path, destination / path.relative_to(source))
 
 
+def copy_public_data() -> None:
+    """Publish runtime data and registered study artifacts only."""
+    data = ROOT / "data"
+    for name in PUBLIC_DATA_FILES:
+        source = data / name
+        if source.is_file():
+            copy_file(source, PUBLIC / "data" / name)
+    workspace = json.loads((data / "research_workspace.json").read_text())
+    for record in workspace["publications"]:
+        for field in ("report", "results"):
+            value = record.get(field)
+            if not value:
+                continue
+            path = Path(value)
+            if path.parts[:1] != ("data",) or len(path.parts) != 2 or path.name in {".", ".."}:
+                raise SystemExit(f"Invalid publication artifact: {value}")
+            copy_file(ROOT / path, PUBLIC / path)
+
+
 def _regenerate_seo() -> None:
     """Refresh sitemap.xml + robots.txt from the current page set."""
     try:
@@ -81,7 +108,7 @@ def main() -> None:
         if src.exists():
             copy_file(src, PUBLIC / asset_name)
 
-    copy_tree(ROOT / "data", PUBLIC / "data")
+    copy_public_data()
     copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
 
     revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(

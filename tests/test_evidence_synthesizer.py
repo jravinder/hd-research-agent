@@ -5,7 +5,9 @@ Run: python3 tests/test_evidence_synthesizer.py
 
 import json
 import sys
+import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -53,6 +55,24 @@ def test_graceful_when_axis_missing():
     aa = brief["axes_available"]
     check("hypothesis axis always available", aa["hypothesis_score"] is True)
     check("axis flags are bools", all(isinstance(v, bool) for v in aa.values()))
+
+
+def test_other_condition_trial_does_not_create_third_hd_evidence_axis():
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        fixtures = {
+            "hypotheses_tracker.json": {"hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
+            "clinical_validation.json": {"results": {"h1": {"drug": "Exampledrug", "verdict": "drug_in_other_trials"}}},
+            "convergence.json": {"ranked": [{"id": "h1", "experiment_count": 1}]},
+            "funding.json": {"top_projects": [{"title": "Unrelated biology"}]},
+        }
+        for name, payload in fixtures.items():
+            (data / name).write_text(json.dumps(payload))
+        with patch.object(es, "DATA", data):
+            candidate = es.synthesize()["candidates"][0]
+        check("other-condition trial has zero HD clinical strength", candidate["axes"]["clinical"] == 0)
+        check("only two HD axes corroborate", candidate["independent_axes"] == 2)
+        check("candidate stays early tier", candidate["tier"].startswith("D"))
 
 
 if __name__ == "__main__":

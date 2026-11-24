@@ -144,6 +144,12 @@ class ChatSecurityTests(unittest.TestCase):
             handler.rfile.read.assert_not_called()
         self.post.assert_not_called()
 
+    def test_message_limit_is_enforced_before_provider_or_translation(self):
+        self.assert_bad_request(json.dumps({"message": "x" * (chat.MAX_MESSAGE_CHARS + 1)}).encode())
+        status, _ = request(json.dumps({"message": "x" * chat.MAX_MESSAGE_CHARS}).encode())
+        self.assertEqual(status, 200)
+        self.post.assert_called()
+
     def test_filesystem_paths_never_reach_image_helper(self):
         for path in ("/tmp/synthetic-private.png", "api/chat.py", "../private.jpg", "C:\\private.webp"):
             with self.subTest(path=path):

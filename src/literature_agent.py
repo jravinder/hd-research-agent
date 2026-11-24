@@ -131,6 +131,10 @@ def fetch_papers(pmids: list[str]) -> list[Paper]:
             keywords=keywords,
         ))
 
+    returned = {paper.pmid for paper in papers}
+    missing = set(pmids) - returned
+    if missing:
+        raise ValueError(f"PubMed EFetch omitted requested PMIDs: {', '.join(sorted(missing))}")
     return papers
 
 
