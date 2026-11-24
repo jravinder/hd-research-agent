@@ -92,7 +92,10 @@ def synthesize():
         exp_count = conv.get("experiment_count", 0)
         axis["convergence"] = 2 if exp_count >= 2 else 1 if exp_count == 1 else 0
 
-        funded = bool(funding_blob) and any(t in funding_blob for t in terms)
+        funded = bool(funding_blob) and any(
+            re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", funding_blob)
+            for t in terms
+        )
         axis["funding"] = 1 if funded else 0
 
         strong_axes = sum(1 for k, v in axis.items() if v >= 1)

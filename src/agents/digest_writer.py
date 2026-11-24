@@ -45,10 +45,12 @@ def write_digest(recent_papers, hypotheses, trial_data):
     paper_summaries = []
     for p in recent_papers[:10]:
         analysis = p.get("analysis", {})
-        if analysis:
-            paper_summaries.append(
-                f"- [{p['pmid']}] {p['title']} ({p.get('journal','')}): {analysis.get('finding','?')}"
-            )
+        finding = analysis.get("finding") if isinstance(analysis, dict) else None
+        detail = (finding if finding else
+                  f"Not yet analyzed; abstract: {(p.get('abstract') or '')[:200] or 'unavailable'}")
+        paper_summaries.append(
+            f"- [{p['pmid']}] {p['title']} ({p.get('journal','')}): {detail}"
+        )
 
     hyp_summaries = []
     for h in hypotheses.get("hypotheses", []):

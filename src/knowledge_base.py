@@ -63,6 +63,16 @@ def fetch_full_text(pmcid):
 def parse_pmc_xml(xml_text):
     """Parse PMC XML into sections with text."""
     sections = []
+
+    def section_paragraphs(element):
+        for child in element:
+            if child.tag == "sec":
+                continue
+            if child.tag == "p":
+                yield child
+            else:
+                yield from section_paragraphs(child)
+
     try:
         root = ET.fromstring(xml_text)
         body = root.find(".//body")
@@ -74,7 +84,8 @@ def parse_pmc_xml(xml_text):
             title = title_el.text if title_el is not None and title_el.text else "Untitled"
 
             paragraphs = []
-            for p in sec.findall(".//p"):
+            # Keep wrapped paragraphs but attribute nested sections separately.
+            for p in section_paragraphs(sec):
                 text = ET.tostring(p, encoding="unicode", method="text").strip()
                 if text and len(text) > 50:
                     paragraphs.append(text)
@@ -92,35 +103,31 @@ def parse_pmc_xml(xml_text):
 
 def chunk_sections(sections, max_chunk=1500):
     """Split long sections into smaller chunks for RAG."""
+    if max_chunk <= 0:
+        raise ValueError("max_chunk must be positive")
     chunks = []
     for sec in sections:
         text = sec["text"]
         section_name = sec["section"]
-
-        if len(text) <= max_chunk:
-            chunks.append({
-                "section": section_name,
-                "text": text,
-            })
-        else:
-            # Split by paragraphs
-            paragraphs = text.split("\n\n")
-            current_chunk = ""
-            for para in paragraphs:
-                if len(current_chunk) + len(para) > max_chunk and current_chunk:
-                    chunks.append({
-                        "section": section_name,
-                        "text": current_chunk.strip(),
-                    })
-                    current_chunk = para
-                else:
-                    current_chunk += "\n\n" + para if current_chunk else para
-
-            if current_chunk.strip():
-                chunks.append({
-                    "section": section_name,
-                    "text": current_chunk.strip(),
-                })
+        current_chunk = ""
+        for original in text.split("\n\n"):
+            para = original.strip()
+            while para:
+                separator = "\n\n" if current_chunk else ""
+                if len(current_chunk) + len(separator) + len(para) <= max_chunk:
+                    current_chunk += separator + para
+                    break
+                if current_chunk:
+                    chunks.append({"section": section_name, "text": current_chunk})
+                    current_chunk = ""
+                    continue
+                cut = para.rfind(" ", 1, max_chunk + 1)
+                if cut <= 0:
+                    cut = max_chunk
+                chunks.append({"section": section_name, "text": para[:cut].strip()})
+                para = para[cut:].lstrip()
+        if current_chunk:
+            chunks.append({"section": section_name, "text": current_chunk})
     return chunks
 
 

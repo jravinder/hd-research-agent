@@ -1,5 +1,10 @@
 # Agent Status
 
+## Round 7 review (2026-11-23)
+- Branch `codex/r7-fixes` in `/Users/red/.personalos/critiques/wt/hd-r7`; five evidence, retrieval, and reporting fixes. Main checkout untouched.
+- Verification: 242 Python tests and 249 subtests; chat rendering, analytics, shoe lifecycle, local links, workspace freshness, and diff checks passed. See `docs/evidence/r7-critique-2026-11-23.md`.
+- Next: review the prior open critique PRs, then rebuild the full-text KB and verify a fresh production snapshot. No merge or deployment was performed.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal
