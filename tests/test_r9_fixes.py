@@ -61,7 +61,8 @@ def test_partial_paper_scout_failure_preserves_checkpoint(monkeypatch):
 def test_partial_paper_scout_failure_keeps_found_papers(monkeypatch):
     corpus = {"papers": {}, "last_run": "2026-01-01T00:00:00", "total_runs": 1}
     saved = []
-    paper = type("Paper", (), {"pmid": "123", "title": "HTT study", "abstract": "Text",
+    # Names Huntington so #408's relevance filter keeps it.
+    paper = type("Paper", (), {"pmid": "123", "title": "Huntington disease study", "abstract": "Text",
                                "journal": "J", "pub_date": "2026", "authors": []})()
     monkeypatch.setattr(paper_scout, "load_corpus", lambda: corpus)
     monkeypatch.setattr(paper_scout, "QUERIES", ["ok", "fails"])
@@ -73,7 +74,8 @@ def test_partial_paper_scout_failure_keeps_found_papers(monkeypatch):
     def search(query, **kwargs):
         if query == "fails":
             raise OSError("PubMed unavailable")
-        return ["123"]
+        # #422 asks for (ids, count) with include_count=True.
+        return (["123"], 1) if kwargs.get("include_count") else ["123"]
 
     monkeypatch.setattr(paper_scout, "search_pubmed", search)
     assert paper_scout.run(discover_only=True, lookback_days=1) == 1
