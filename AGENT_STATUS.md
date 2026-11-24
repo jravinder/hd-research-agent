@@ -1,11 +1,5 @@
 # Agent Status
 
-## Round 22 critique fixes (2026-11-24)
-- Branch `codex/r22-fixes` in `/Users/red/.personalos/critiques/wt/hd-r22`. The main checkout was read only.
-- Five fixes: atomically save the hypothesis tracker; remove departed corpus papers from the knowledge base; search each concrete slash-separated drug in clinical validation; require a supplied PMID citation in paper digests; match target symbols and vetted aliases exactly.
-- Verification and limitations: `docs/evidence/r22-critique-2026-11-24.md`. The report and PR link are in `/Users/red/.personalos/critiques/hd-codex-r22.md`.
-- Next: review the PR alongside earlier open clinical and knowledge-base correction PRs. No merge or deployment was performed.
-
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
