@@ -103,7 +103,7 @@ def refine_hypothesis(hypothesis):
     pmids = search_pubmed(query, days=90, max_results=5)
     if not pmids:
         print(f"    No new papers found")
-        return "no_new_evidence"
+        return hypothesis
 
     papers = fetch_papers(pmids[:3])
     time.sleep(1)

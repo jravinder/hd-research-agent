@@ -160,11 +160,16 @@ def _lookback_days(corpus, override):
     return max(60, min(gap, 400))
 
 
+MAX_RETRIES_PER_RUN = 10
+
+
 def retry_missing_analyses(corpus):
-    """Revisit discovered papers whose Scout analysis never completed."""
+    """Revisit discovered papers whose Scout analysis never completed.
+    At most MAX_RETRIES_PER_RUN per run, oldest first, so a paper that never
+    gets a finding cannot cost a model call on every run without limit."""
     pending = [pmid for pmid, entry in corpus["papers"].items()
                if not isinstance(entry.get("analysis"), dict)
-               or not entry["analysis"].get("finding")]
+               or not entry["analysis"].get("finding")][:MAX_RETRIES_PER_RUN]
     if not pending:
         return 0
     try:
@@ -179,6 +184,8 @@ def retry_missing_analyses(corpus):
             corpus["papers"][paper.pmid]["analysis"] = analysis
             completed += 1
         time.sleep(2)
+    if completed:
+        save_corpus(corpus)  # Keep the recovered analyses even if every query then fails.
     return completed
 
 
@@ -254,8 +261,6 @@ def run(discover_only=False, lookback_days=None):
         time.sleep(1)
 
     if attempts and failures == attempts and new_count == 0:
-        if analyzed_count:
-            save_corpus(corpus)
         print("All PubMed queries failed; corpus last_run unchanged")
         return 1
 

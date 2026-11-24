@@ -78,6 +78,27 @@ class Round15Tests(unittest.TestCase):
         self.assertEqual(corpus["papers"]["123"]["analysis"]["finding"], "validated")
         save.assert_called_once_with(corpus)
 
+    def test_scout_retries_at_most_ten_unanalyzed_papers_per_run(self):
+        corpus = {"papers": {str(i): {"pmid": str(i), "analysis": None} for i in range(25)}}
+        with patch.object(scout, "fetch_papers", return_value=[]) as fetch, \
+                patch.object(scout, "save_corpus") as save, contextlib.redirect_stdout(io.StringIO()):
+            scout.retry_missing_analyses(corpus)
+        self.assertEqual(fetch.call_args.args[0], [str(i) for i in range(10)])
+        save.assert_not_called()  # Nothing recovered, nothing to write.
+
+    def test_refiner_no_new_papers_is_no_change(self):
+        # #422's early exits return the hypothesis itself; that is not a success.
+        data = {"hypotheses": [{"id": "h1", "drug": "d", "target": "t", "scores": [50], "status": "x"}]}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(refiner, "HYPOTHESES_FILE", Path(directory) / "h.json"), \
+                patch.object(refiner, "load_hypotheses", return_value=data), \
+                patch.object(refiner, "refine_hypothesis", side_effect=lambda h: h), \
+                patch.object(refiner.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(refiner.run(), (0, 0))
+            self.assertFalse((Path(directory) / "h.json").exists())
+        self.assertEqual(refiner.refinement_state(0, 0), "no_change")
+        self.assertNotIn("last_run", data)
+
     def test_refiner_outage_does_not_advance_successful_timestamp(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "hypotheses.json"
