@@ -1,17 +1,12 @@
 """agy critique round 2 regressions. Run: python3 tests/test_agy_r2_fixes.py."""
-import io
-import json
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
 
-from test_chat_security import ROOT, chat, request
+from test_chat_security import ROOT
 
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
-import cloud_run_server as server  # noqa: E402
 
 
 class FeedLinkTests(unittest.TestCase):
@@ -28,29 +23,9 @@ class FeedLinkTests(unittest.TestCase):
 # #425 with every script; its test moved there.
 
 
-class CloudRunStaticTests(unittest.TestCase):
-    def get(self, path):
-        handler = server.CombinedHandler.__new__(server.CombinedHandler)
-        handler.path = path
-        handler.wfile = io.BytesIO()
-        handler.send_response = Mock()
-        handler.send_header = Mock()
-        handler.end_headers = Mock()
-        handler.do_GET()
-        return handler.send_response.call_args.args[0]
+# agy r2 #3 (Cloud Run served source and private files) is fixed in #427,
+# which shares one allowlist with the Vercel build; its test moved there.
 
-    def test_serves_only_what_the_static_site_publishes(self):
-        for path in ("/", "/chat.html", "/shared.js", "/data/data.json"):
-            self.assertEqual(self.get(path), 200, path)
-        for path in ("/src/llm.py", "/api/translate.py", "/scripts/cloud_run_server.py",
-                     "/vercel.json", "/requirements.txt", "/Dockerfile",
-                     "/.gitignore", "/data/../src/llm.py", "/media/VIDEO_SCRIPT.md"):
-            self.assertEqual(self.get(path), 404, path)
-
-    def test_container_does_not_run_as_root(self):
-        dockerfile = (ROOT / "Dockerfile").read_text()
-        self.assertIn("USER app", dockerfile)
-        self.assertLess(dockerfile.index("USER app"), dockerfile.index("CMD"))
 
 
 class PageScriptTests(unittest.TestCase):
