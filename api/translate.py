@@ -85,34 +85,10 @@ def translate(text, source_lang, target_lang):
 
 
 class handler(BaseHTTPRequestHandler):
-    """Standalone translate endpoint for client-side use."""
+    """Retired endpoint. Translation is only called within the chatbot."""
 
     def do_POST(self):
-        try:
-            content_length = int(self.headers.get("Content-Length", 0))
-            body = json.loads(self.rfile.read(content_length))
-
-            text = body.get("text", "").strip()
-            target = body.get("target", "hi-IN")
-            source = body.get("source", "en-IN")
-
-            if not text:
-                self._respond(400, {"error": "No text provided"})
-                return
-
-            if not SARVAM_API_KEY:
-                self._respond(200, {"translated_text": text, "note": "Sarvam API key not configured"})
-                return
-
-            translated = translate(text, source, target)
-            self._respond(200, {
-                "translated_text": translated,
-                "source_language": source,
-                "target_language": target,
-            })
-
-        except Exception as e:
-            self._respond(500, {"error": str(e)})
+        self._respond(404, {"error": "Not found"})
 
     def do_OPTIONS(self):
         self.send_response(200)

@@ -319,7 +319,7 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 
     def matches(value):
         blob = json.dumps(value, ensure_ascii=False).lower()
-        return not terms or any(t in blob for t in terms)
+        return not terms or all(t in blob for t in terms)
 
     def selected(pub):
         if experiment in ("", None):
