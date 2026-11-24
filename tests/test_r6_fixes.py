@@ -80,6 +80,14 @@ class RoundSixRegressions(unittest.TestCase):
             result = chat_tools.search_papers("HD")
         self.assertEqual(result["results"], [])
 
+    def test_keyword_still_matches_plural_and_longer_word_forms(self):
+        kb = {"papers": {}, "chunks": [{"pmid": "123", "title": "HTT study", "section": "results",
+                                        "text": "Mutant huntingtin aggregates were reduced."}]}
+        with patch.object(chat_tools, "_upstash_search", return_value=[]), \
+                patch.object(chat_tools, "_load", side_effect=lambda name: kb if name == "knowledge_base.json" else {"papers": {}}):
+            result = chat_tools.search_papers("huntingtin aggregate")
+        self.assertEqual([r["score"] for r in result["results"]], [2])
+
 
 if __name__ == "__main__":
     unittest.main()

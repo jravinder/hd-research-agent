@@ -110,6 +110,9 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     kb = _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
+    # A term must start a word: "HD" does not match "ADHD", but
+    # "aggregate" still matches "aggregates".
+    patterns = [re.compile(r"\b" + re.escape(t)) for t in terms]
     scored: list[tuple[int, dict]] = []
     seen = set()
     chunks = list(kb.get("chunks") or [])
@@ -126,8 +129,7 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
         seen.add((pmid, text))
         provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
         blob = f"{provenance['title']} {provenance['section']} {text}".lower()
-        tokens = set(re.findall(r"\w+", blob))
-        score = len(terms & tokens)
+        score = sum(1 for pattern in patterns if pattern.search(blob))
         if score:
             scored.append((score, {
                 **provenance,
