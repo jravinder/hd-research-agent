@@ -71,13 +71,16 @@ class RoundSevenRegressions(unittest.TestCase):
                 self.assertIsNone(social_watcher.run_last30days("HD"))
 
     def test_digest_mentions_new_paper_without_model_analysis(self):
-        paper = {"pmid": "123", "title": "New HD discovery", "journal": "Journal",
-                 "abstract": "A new finding", "analysis": None}
-        with patch.object(digest_writer, "ask", return_value="digest") as ask:
-            digest_writer.write_digest([paper], {"hypotheses": []}, {"stats": {}})
-        prompt = ask.call_args.args[0]
-        self.assertIn("New HD discovery", prompt)
-        self.assertNotIn("No new papers this week", prompt)
+        for analysis in (None, {"status": "not_analyzed"}):
+            with self.subTest(analysis=analysis):
+                paper = {"pmid": "123", "title": "New HD discovery", "journal": "Journal",
+                         "abstract": "A new finding", "analysis": analysis}
+                with patch.object(digest_writer, "ask", return_value="digest") as ask:
+                    digest_writer.write_digest([paper], {"hypotheses": []}, {"stats": {}})
+                prompt = ask.call_args.args[0]
+                self.assertIn("New HD discovery", prompt)
+                self.assertIn("Not yet analyzed", prompt)
+                self.assertNotIn("No new papers this week", prompt)
 
 
 if __name__ == "__main__":
