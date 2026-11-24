@@ -2092,7 +2092,17 @@ def run_daily_catalog_jobs():
         # sha256-pinned evidence for finished experiment EXP-024 and must not change.
         [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access(), 'data/hdinhd_access_live.json')"],
     ):
-        subprocess.run(args, cwd=str(ROOT))
+        result = subprocess.run(args, cwd=str(ROOT))
+        if result.returncode:
+            # An Actions annotation, so a failed job shows on the run page
+            # without failing the data refresh (agy r3 #4).
+            job = Path(args[1]).name if str(args[1]).endswith(".py") else "HDinHD access probe"
+            print(f"::warning::Daily catalog job exited {result.returncode}: {job}")
+    # The workflow does not commit these files; keep their content in the run log.
+    for name in ("pipeline_component_status.json", "hdinhd_access_live.json"):
+        status_file = ROOT / "data" / name
+        if status_file.exists():
+            print(f"{name}: {status_file.read_text()[:4000]}")
     return scout.returncode
 
 
