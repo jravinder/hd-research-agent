@@ -69,6 +69,8 @@ class RoundSixRegressions(unittest.TestCase):
             rows = json.loads(output.read_text())["targets"]
             self.assertTrue(rows)
             self.assertTrue(all(not row["top_compounds"] for row in rows))
+        published = json.loads((ROOT / "data" / "target_rankings.json").read_text())["targets"]
+        self.assertTrue(all(not row["top_compounds"] for row in published))
 
     def test_hd_keyword_does_not_match_adhd(self):
         kb = {"papers": {}, "chunks": [{"pmid": "123", "title": "ADHD study",
