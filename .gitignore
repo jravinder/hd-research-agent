@@ -14,3 +14,4 @@ build/
 .venv-txgnn/
 txgnn_lib/
 public/
+data/*.lock

@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import requests
+from data_store import data_file_lock, replace_json
 from literature_agent import search_pubmed, fetch_papers
 from llm import ask_json
 
@@ -87,15 +88,13 @@ def save_corpus(corpus):
     path = _data_file()
     if not path.exists():
         return
-    with open(path) as handle:
-        data = json.load(handle)
-    if not isinstance(data, dict):
-        return
-    data["paper_scout_corpus"] = corpus
-    temporary = path.with_suffix(".json.tmp")
-    with open(temporary, "w") as handle:
-        json.dump(data, handle, indent=2, default=str)
-    temporary.replace(path)
+    with data_file_lock(path):
+        with open(path) as handle:
+            data = json.load(handle)
+        if not isinstance(data, dict):
+            return
+        data["paper_scout_corpus"] = corpus
+        replace_json(path, data)
 
 
 def append_pipeline_log(corpus, new_count, analyzed_count, discover_only):
@@ -161,11 +160,33 @@ def _lookback_days(corpus, override):
     return max(60, min(gap, 400))
 
 
+def retry_missing_analyses(corpus):
+    """Revisit discovered papers whose Scout analysis never completed."""
+    pending = [pmid for pmid, entry in corpus["papers"].items()
+               if not isinstance(entry.get("analysis"), dict)
+               or not entry["analysis"].get("finding")]
+    if not pending:
+        return 0
+    try:
+        papers = fetch_papers(pending)
+    except Exception as exc:
+        print(f"  Could not refetch {len(pending)} unanalyzed papers: {exc}")
+        return 0
+    completed = 0
+    for paper in papers:
+        analysis = analyze_paper_safe(paper)
+        if isinstance(analysis, dict) and analysis.get("finding"):
+            corpus["papers"][paper.pmid]["analysis"] = analysis
+            completed += 1
+        time.sleep(2)
+    return completed
+
+
 def run(discover_only=False, lookback_days=None):
     corpus = load_corpus()
     seen_pmids = set(corpus["papers"].keys())
     new_count = 0
-    analyzed_count = 0
+    analyzed_count = 0 if discover_only else retry_missing_analyses(corpus)
     attempts = 0
     failures = 0
     window = _lookback_days(corpus, lookback_days)
@@ -233,6 +254,8 @@ def run(discover_only=False, lookback_days=None):
         time.sleep(1)
 
     if attempts and failures == attempts and new_count == 0:
+        if analyzed_count:
+            save_corpus(corpus)
         print("All PubMed queries failed; corpus last_run unchanged")
         return 1
 
