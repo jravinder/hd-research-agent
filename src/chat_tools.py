@@ -17,6 +17,7 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 from __future__ import annotations
 
 import json
+import calendar
 import os
 import re
 import unicodedata
@@ -25,6 +26,11 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
+
+try:
+    from .hd_relevance import is_hd_paper
+except ImportError:
+    from hd_relevance import is_hd_paper
 
 
 # Repo root is the parent of src/ — work whether imported from src/, api/, notebooks/.
@@ -106,7 +112,8 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
 
 def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     """Search saved passages plus corpus abstracts; scores count keyword overlap."""
-    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
+    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()
+              if is_hd_paper(v.get("title"), v.get("abstract"))}
     kb = _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
@@ -153,7 +160,7 @@ def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
     # Map fuzzy user inputs to ClinicalTrials.gov status tokens.
     STATUS_GROUPS = {
         "recruiting":  {"recruiting"},
-        "active":      {"active_not_recruiting", "enrolling_by_invitation"},
+        "active":      {"recruiting", "active_not_recruiting", "enrolling_by_invitation"},
         "completed":   {"completed"},
         "open":        {"recruiting", "enrolling_by_invitation"},
     }
@@ -479,37 +486,41 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 # -------- Tool: get_latest_papers ----------------------------------------- #
 
 def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
-    """Return the most recent papers in data/corpus.json. `days` is a soft hint;
-    if publication dates are missing, the call falls back to the most recent N
-    by corpus order."""
+    """Return papers whose recorded publication date overlaps the lookback."""
     corpus = _load("corpus.json")
     papers = corpus.get("papers") or {}
-    items = list(papers.items())
-    cutoff = datetime.now(timezone.utc) - timedelta(days=max(1, int(days)))
+    items = [(k, p) for k, p in papers.items() if is_hd_paper(p.get("title"), p.get("abstract"))]
+    days = max(1, min(365, int(days)))
+    limit = max(1, min(20, int(limit)))
+    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     dated = []
-    undated = []
     for pmid, p in items:
         d = p.get("pub_date") or p.get("date") or ""
         ts = None
         if d:
             try:
                 ts = datetime.fromisoformat(d.replace("Z", "+00:00"))
-            except Exception:
-                ts = None
+                if ts.tzinfo is None:
+                    ts = ts.replace(tzinfo=timezone.utc)
+            except ValueError:
+                # PubMed often provides only a publication month, such as "2026 Oct".
+                for fmt in ("%Y %b", "%Y %B"):
+                    try:
+                        month = datetime.strptime(d, fmt)
+                        ts = month.replace(day=calendar.monthrange(month.year, month.month)[1],
+                                           tzinfo=timezone.utc)
+                        break
+                    except ValueError:
+                        continue
         if ts and ts >= cutoff:
             dated.append((ts, pmid, p))
-        elif not ts:
-            undated.append((pmid, p))
     dated.sort(key=lambda x: x[0], reverse=True)
     selected = dated[:limit]
-    if len(selected) < limit:
-        # backfill from undated (corpus is roughly chronological)
-        for pmid, p in undated[: (limit - len(selected))]:
-            selected.append((None, pmid, p))
     out = [{
         "pmid": pmid,
         "title": p.get("title", "")[:200],
         "abstract_snippet": (p.get("abstract", "") or "")[:300],
+        "publication_date": p.get("pub_date") or p.get("date") or "",
     } for _, pmid, p in selected]
     return {"days": days, "count": len(out), "papers": out}
 

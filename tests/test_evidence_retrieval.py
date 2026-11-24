@@ -35,7 +35,7 @@ class EvidenceRetrievalTests(unittest.TestCase):
         (self.root / "data" / name).write_text(json.dumps(value))
 
     def test_section_only_match_recovers_title_and_fulltext_provenance(self):
-        self.save("corpus.json", {"papers": {"123": {"title": "Recovered title", "abstract": "Other topic"}}})
+        self.save("corpus.json", {"papers": {"123": {"title": "Recovered title", "abstract": "Other topic in Huntington disease"}}})
         self.save("knowledge_base.json", {"papers": {}, "chunks": [
             {"pmid": 123, "pmcid": "PMC456", "section": "Methods", "text": "Unique assay signal"}]})
         r = ct.search_papers("assay")["results"]
@@ -60,7 +60,7 @@ class EvidenceRetrievalTests(unittest.TestCase):
                          [("123", "assay signal"), ("123", "assay limitation"), ("124", "assay signal")])
 
     def test_missing_kb_uses_corpus_abstract_without_fulltext_claim(self):
-        self.save("corpus.json", {"papers": {"12": {"title": "Assay", "abstract": "Assay abstract", "pmcid": "PMC12"}}})
+        self.save("corpus.json", {"papers": {"12": {"title": "Assay", "abstract": "Assay abstract, Huntington disease", "pmcid": "PMC12"}}})
         row = ct.search_papers("assay")["results"][0]
         self.assertEqual(row["source_kind"], "abstract")
         self.assertEqual(row["source_url"], "https://pubmed.ncbi.nlm.nih.gov/12/")
@@ -68,11 +68,11 @@ class EvidenceRetrievalTests(unittest.TestCase):
 
     def test_corpus_papers_not_in_kb_remain_searchable(self):
         self.save("knowledge_base.json", {"chunks": [{"pmid": 1, "text": "Other", "section": "Results"}]})
-        self.save("corpus.json", {"papers": {"2": {"title": "Assay", "abstract": "Assay abstract"}}})
+        self.save("corpus.json", {"papers": {"2": {"title": "Assay", "abstract": "Assay abstract, Huntington disease"}}})
         self.assertEqual(ct.search_papers("assay")["results"][0]["pmid"], "2")
 
     def test_zero_padded_pmid_deduplicates_and_recovers_corpus_title(self):
-        self.save("corpus.json", {"papers": {"123": {"title": "Recovered", "abstract": "Other"}}})
+        self.save("corpus.json", {"papers": {"123": {"title": "Recovered", "abstract": "Other, Huntington disease"}}})
         self.save("knowledge_base.json", {"chunks": [
             {"pmid": "00123", "section": "Results", "text": "Assay signal"},
             {"pmid": 123, "section": "Results", "text": "Assay signal"}]})

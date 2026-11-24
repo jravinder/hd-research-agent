@@ -487,7 +487,8 @@ async function sendMessage(message) {
       model: data.model || '',
     });
     if (data.corpus_size) corpusCountEl.textContent = data.corpus_size;
-    history = boundedHistory(history.concat([
+    // A guardrail exchange stays out of history, so the next question is screened on its own.
+    if (!data.guardrail) history = boundedHistory(history.concat([
       { role: 'user', content: sentImage ? userTurn + '\n[Image not retained in conversation history.]' : userTurn },
       { role: 'assistant', content: data.response },
     ]));

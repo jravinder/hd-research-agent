@@ -18,6 +18,9 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).parent))
+from hd_relevance import is_hd_paper  # noqa: E402
+
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
 KB_FILE = DATA_DIR / "knowledge_base.json"
@@ -40,7 +43,7 @@ def get_pmc_ids(pmids):
             if resp.ok:
                 for rec in resp.json().get("records", []):
                     if rec.get("pmcid"):
-                        pmc_map[rec.get("pmid", "")] = rec["pmcid"]
+                        pmc_map[str(rec.get("pmid", ""))] = rec["pmcid"]  # The API returns pmid as a number.
         except Exception as e:
             print(f"  ID conversion error: {e}")
         time.sleep(0.5)
@@ -124,8 +127,12 @@ def chunk_sections(sections, max_chunk=1500):
     return chunks
 
 
-def build_kb():
-    """Build the full knowledge base from corpus + PMC full texts."""
+def build_kb(max_new=None):
+    """Build the knowledge base from corpus + PMC full texts.
+
+    max_new: when set, only HD papers not yet in the KB are fetched, at most
+    max_new per run. This keeps the daily job bounded; cached papers stay.
+    """
     print(f"\n{'='*50}")
     print(f"  Knowledge Base Builder")
     print(f"  {datetime.now().strftime('%Y-%m-%d %H:%M')}")
@@ -140,8 +147,8 @@ def build_kb():
         corpus = json.load(f)
 
     papers = corpus.get("papers", {})
-    pmids = list(papers.keys())
-    print(f"Corpus: {len(pmids)} papers")
+    papers = {k: v for k, v in papers.items() if is_hd_paper(v.get("title"), v.get("abstract"))}
+    print(f"Corpus: {len(papers)} papers")
 
     # Read the cache before network work. An unreadable cache must not be erased.
     previous = {}
@@ -153,6 +160,11 @@ def build_kb():
     chunks_by_pmid = {}
     for chunk in previous.get("chunks", []):
         chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+
+    if max_new is not None:
+        papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
+    pmids = list(papers.keys())
+    print(f"Papers to process this run: {len(pmids)}")
 
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
@@ -253,4 +265,8 @@ def build_kb():
 
 
 if __name__ == "__main__":
-    build_kb()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-new", type=int, default=None,
+                        help="only fetch up to N HD papers not yet in the KB")
+    build_kb(parser.parse_args().max_new)

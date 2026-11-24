@@ -21,6 +21,8 @@ def test_primary_term():
     check("parenthetical drug wins", fx._primary_term("CYP46A1 activators (efavirenz)") == "efavirenz")
     check("plain label falls back", fx._primary_term("Metformin") == "Metformin")
     check("slash split", fx._primary_term("Rifaximin / gut modulators") == "Rifaximin")
+    check("all named agents searched", fx._search_terms("TET1 activators / DNMT inhibitors (ascorbate, decitabine)") == ["ascorbate", "decitabine"])
+    check("primary drug retained", fx._search_terms("Tcid (UCHL3 inhibitor)") == ["Tcid"])
 
 
 def test_disconfirm_query_has_negative_terms():
