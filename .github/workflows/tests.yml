@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +30,14 @@ jobs:
 
       - name: Install dependencies
         run: pip install requests rich
+
+      - name: Block raw social captures
+        run: |
+          if [ -n "$(git ls-files -- data/social_raw)" ]; then
+            echo "::error::Raw social captures are tracked under data/social_raw/. Remove them with git rm --cached."
+            git ls-files -- data/social_raw
+            exit 1
+          fi
 
       - name: Syntax check (compile all Python)
         run: |
