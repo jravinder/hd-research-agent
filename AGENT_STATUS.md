@@ -1,18 +1,18 @@
 # Agent Status
 
-## Round 21 critique fixes (2026-11-24)
-- Branch `codex/r21-fixes` in `/Users/red/.personalos/critiques/wt/hd-r21`. Main checkout was not edited.
-- Five fixes: preserve established hypothesis lifecycle statuses; restrict target rankings to curated molecular targets and deduplicate per paper; recover Paper Scout from its embedded corpus; return a failing CLI status when a pipeline agent fails.
-- Regenerated `data/target_rankings.json` from the 20 checked-in analyzed papers. The report and PR link are in `/Users/red/.personalos/critiques/hd-codex-r21.md`.
-- Verification: `python3 -m pytest -q` passed 253 tests and 256 subtests; Node suite passed 27 tests. Details: `docs/evidence/r21-critique-2026-11-24.md`.
-- Next: review the PR alongside open earlier correction PRs, especially target attribution and clinical status validation. No merge or deployment was performed.
+Last updated: 2026-11-22
+
+## Nightly CI fix (PR #405, open)
+- Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
+- Fix: runs-on ubuntu-24.04 in all three workflows. Tests run 45044318655 green. PR: https://github.com/jravinder/hd-research-agent/pull/405
+- guardrail-check.sh now scans tracked files only. 16 experiment reports still have no Limitations section (pre-existing).
+- Routine "Research Scout and Distill" (trig_01TLB5vDDNm7dfLTtbNoce66) now runs daily 17:30 UTC: one new auto/improve-YYYYMMDD PR per day, with screenshot, max 3 open, no auto-merge.
+- Open: data-refresh PRs #385 to #404 pile up unmerged; PR #381 is the old rolling improve PR. AlphaGenome worktree has an uncommitted local draft (drafts-only instruction from 11 Nov); not pushed.
 
 ## Round 12 critique fixes (2026-11-24)
 - Branch `codex/r12-fixes` in `/Users/red/.personalos/critiques/wt/hd-r12`; verification is in `docs/evidence/r12-critique-2026-11-24.md`. The PR link is in `/Users/red/.personalos/critiques/hd-codex-r12.md`.
 - Five proposed fixes: limit public chat messages, publish only registered data artifacts, reject partial PubMed detail fetches, reject unsupported digest citations, and stop other-condition trials increasing HD evidence scores.
 - Main checkout was not edited. Do not merge or deploy from this handoff; review the PR and regenerate ranked research artifacts after the older correction PRs land.
-
-Last updated: 2026-10-08
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
