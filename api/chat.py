@@ -157,11 +157,14 @@ MEDICAL_ADVICE_PATTERNS = [
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
 ]
-FAMILY_PROGNOSIS = re.compile(
-    r"\bhow long (?:will|can|could) (?:my|our) "
-    r"(?:mother|mom|father|dad|child|son|daughter|wife|husband|partner|sibling|brother|sister) "
-    r"live\b", re.IGNORECASE,
-)
+# Family prognosis ("How long will my mother live?"), as plain phrases so the
+# same pattern check covers them, including translated questions (r25 #3).
+MEDICAL_ADVICE_PATTERNS += [
+    f"how long {verb} {owner} {who} live"
+    for verb in ("will", "can", "could") for owner in ("my", "our")
+    for who in ("mother", "mom", "father", "dad", "child", "son", "daughter", "wife",
+                "husband", "partner", "sibling", "brother", "sister")
+]
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -726,8 +729,7 @@ class handler(BaseHTTPRequestHandler):
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
             check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
-            if check_text and (any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
-                               or FAMILY_PROGNOSIS.search(check_text)):
+            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
                 redirect = MEDICAL_REDIRECT
                 if USE_SARVAM and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)

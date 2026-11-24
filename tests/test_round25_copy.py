@@ -11,8 +11,8 @@ def test_image_screening_disclosed_by_upload_and_policy():
     privacy = (ROOT / "privacy.html").read_text()
     assert 'aria-describedby="image-privacy-note"' in chat
     assert "Images go to Google's hosted model for screening before analysis" in chat
-    assert "uploaded images are sent to that provider" in privacy
-    assert "Images are sent for screening" in privacy
+    # Own list item, clear of the line #416 rewrites.
+    assert "Every uploaded image is sent to Google's Gemini API for screening" in privacy
 
 
 def test_paper_heading_does_not_claim_relevance_order_is_latest():
