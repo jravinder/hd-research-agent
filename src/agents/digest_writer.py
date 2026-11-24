@@ -20,6 +20,10 @@ CORPUS_FILE = ROOT / "data" / "corpus.json"
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
 DATA_FILE = ROOT / "data" / "data.json"
 DIGESTS_DIR = ROOT / "data" / "digests"
+# "[12345678]", "[PMID: 12345678, 23456789]", "PMID 12345678", "PMIDs 1234567 and 2345678"
+PMID_CITATION = re.compile(
+    r"\[(?:PMIDs?[:\s]*)?(\d{5,9}(?:\s*[,;]\s*(?:PMID[:\s]*)?\d{5,9})*)\]"
+    r"|\bPMIDs?[:\s#]+(\d{5,9}(?:\s*(?:,|;|and)\s*\d{5,9})*)", re.I)
 
 
 def load_json(path):
@@ -82,7 +86,14 @@ Write the digest with these sections:
 
 Keep it under 800 words. No hype. No clinical claims. Cite PubMed IDs when referencing papers."""
 
-    return ask(prompt, system="You are writing a research digest for the HD Research Hub. Style: Andrew Ng's The Batch — accessible, educational, data-driven. You are a data scientist, not a doctor.", temperature=0.4)
+    digest = ask(prompt, system="You are writing a research digest for the HD Research Hub. Style: Andrew Ng's The Batch — accessible, educational, data-driven. You are a data scientist, not a doctor.", temperature=0.4)
+    # Allow only the PMIDs listed in the prompt, whichever papers it lists.
+    supplied_pmids = set(re.findall(r"^- \[(\d+)\]", "\n".join(paper_summaries), re.M))
+    cited_pmids = {n for m in PMID_CITATION.finditer(digest) for n in re.findall(r"\d+", m.group(0))}
+    unsupported = cited_pmids - supplied_pmids
+    if unsupported:
+        raise ValueError(f"Digest cites PMIDs absent from supplied papers: {', '.join(sorted(unsupported))}")
+    return digest
 
 
 def run():
