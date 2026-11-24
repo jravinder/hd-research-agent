@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 # env would otherwise make the serverless function try to reach a LAN host.
 os.environ["HD_LLM_BACKEND"] = "aistudio"
 
-from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS, SARVAM_API_KEY  # type: ignore
+from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
 
 # Translation routing. Default: Gemma 4 handles language end-to-end (one call,
 # no separate detect/translate-in/translate-out roundtrip — Gemma reads the
@@ -48,6 +48,7 @@ from translate import detect_language, translate as sarvam_translate, SUPPORTED_
 # tail-of-distribution Indian languages where dedicated translation is
 # stronger than Gemma 4's multilingual capability.
 USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
+SARVAM_API_KEY = os.environ.get("SARVAM_API_KEY", "")  # Same key the translate module reads.
 from src.llm import IncompleteResponseError, ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
 
