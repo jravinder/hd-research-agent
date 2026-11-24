@@ -307,6 +307,14 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual(result["chunks"], self.cached["chunks"])
         self.assertEqual(result["papers"], self.cached["papers"])
 
+    def test_removed_corpus_paper_is_removed_from_cached_kb(self):
+        self.write_json("corpus.json", {"papers": {"2": self.papers["2"]}})
+        kb.build_kb()
+        result = self.read_json("knowledge_base.json")
+        self.assertNotIn("1", result["papers"])
+        self.assertEqual({chunk["pmid"] for chunk in result["chunks"]}, {"2"})
+        self.assertEqual(result["stats"]["total_papers"], 1)
+
     def test_mixed_refresh_keeps_failed_paper_and_ingests_successful_paper(self):
         def fulltext(method, url, **kwargs):
             return response(PMC_XML) if kwargs["params"]["id"] == "PMC2" else response("outage", 503)

@@ -149,10 +149,17 @@ def build_kb():
         with open(KB_FILE) as f:
             previous = json.load(f)
     kb = dict(previous)
-    kb["papers"] = dict(previous.get("papers", {}))
+    # An empty source can be a failed refresh, so retain the last usable KB.
+    # A nonempty corpus is authoritative about which PMIDs still belong here.
+    active_pmids = (set(pmids) if papers else
+                    set(previous.get("papers", {})) |
+                    {chunk["pmid"] for chunk in previous.get("chunks", [])})
+    kb["papers"] = {pmid: info for pmid, info in previous.get("papers", {}).items()
+                    if pmid in active_pmids}
     chunks_by_pmid = {}
     for chunk in previous.get("chunks", []):
-        chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+        if chunk["pmid"] in active_pmids:
+            chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
 
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
