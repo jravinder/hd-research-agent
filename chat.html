@@ -278,13 +278,6 @@ function renderCitationWarning(warning) {
   return `<div class="mt-3 p-3 rounded-xl bg-secondary/5 border border-secondary/20 text-secondary text-xs font-medium">${escapeHtml(warning)}</div>`;
 }
 
-function responseLabel(meta = {}) {
-  if (meta.guardrail) return 'Safety redirect';
-  if (meta.answerStatus === 'source_fallback') return meta.sources?.length ? 'Source summary' : 'Answer unavailable';
-  if (meta.answerStatus === 'unavailable') return 'Service unavailable';
-  return meta.answerStatus === 'complete' && meta.sources?.length ? 'Grounded response' : 'AI response';
-}
-
 function addMessage(role, content, meta = {}) {
   const div = document.createElement('div');
   div.className = 'chat-bubble';
@@ -316,6 +309,14 @@ function addMessage(role, content, meta = {}) {
   }
   messagesEl.appendChild(div);
   messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+// Say what kind of answer this is; never claim "grounded" (agy/Codex r16 #5).
+function responseLabel(meta = {}) {
+  if (meta.guardrail) return 'Safety redirect';
+  if (meta.answerStatus === 'source_fallback') return meta.sources?.length ? 'Source summary' : 'Answer unavailable';
+  if (meta.answerStatus === 'unavailable') return 'Service unavailable';
+  return 'Research response';
 }
 
 // Progressive status messages — the backend doesn't stream, so we cycle
