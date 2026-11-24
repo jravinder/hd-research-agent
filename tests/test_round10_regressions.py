@@ -40,6 +40,25 @@ class Round10Regressions(unittest.TestCase):
         self.assertEqual([r["nct_id"] for r in rows], ["NCT2"])
         self.assertNotIn("fields", get.call_args.kwargs["params"])
 
+    def test_clinical_search_keeps_real_trial_with_longer_intervention_name(self):
+        # NCT06853743 is a real HD trial; ClinicalTrials.gov names its arm
+        # "Nicotinamide Riboside (NR)". Other names count too.
+        studies = [{"protocolSection": {
+            "identificationModule": {"nctId": "NCT06853743", "briefTitle": "NR in HD"},
+            "armsInterventionsModule": {"interventions": [
+                {"name": "Nicotinamide Riboside (NR)"}, {"name": "Placebo"}]},
+        }}, {"protocolSection": {
+            "identificationModule": {"nctId": "NCT3", "briefTitle": "Sirolimus trial"},
+            "armsInterventionsModule": {"interventions": [
+                {"name": "Sirolimus 0.2%", "otherNames": ["Rapamycin"]}]},
+        }}]
+        response = SimpleNamespace(ok=True, json=lambda: {"studies": studies})
+        with patch.object(clinical_validator.requests, "get", return_value=response):
+            self.assertEqual([r["nct_id"] for r in clinical_validator.query_ctgov(
+                "Nicotinamide Riboside", hd_only=True)], ["NCT06853743"])
+            self.assertEqual([r["nct_id"] for r in clinical_validator.query_ctgov(
+                "Rapamycin", hd_only=False)], ["NCT3"])
+
     def test_known_unrelated_trials_are_not_presented_as_drug_evidence(self):
         validation = json.loads((Path(__file__).resolve().parents[1] / "data" /
                                  "clinical_validation.json").read_text())

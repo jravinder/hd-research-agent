@@ -61,6 +61,18 @@ def search_terms_for(drug_label: str) -> list[str]:
     return cleaned[:4]
 
 
+def _words(text) -> str:
+    return " " + re.sub(r"[^a-z0-9]+", " ", str(text).casefold()).strip() + " "
+
+
+def _names_agent(name, term) -> bool:
+    """True when the intervention name holds the search term as whole words.
+    "Nicotinamide Riboside (NR)" names "Nicotinamide Riboside";
+    "TCID50 Vaccine" does not name "Tcid"."""
+    wanted = _words(term)
+    return wanted.strip() != "" and wanted in _words(name)
+
+
 def query_ctgov(term: str, hd_only: bool):
     """Query ClinicalTrials.gov v2. Returns list of trial dicts."""
     query = {
@@ -78,11 +90,9 @@ def query_ctgov(term: str, hd_only: bool):
         for s in studies:
             ps = s.get("protocolSection", {})
             interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
-            wanted = re.sub(r"[^a-z0-9]+", " ", term.casefold()).strip()
-            if not wanted or not any(
-                re.sub(r"[^a-z0-9]+", " ", str(i.get("name", "")).casefold()).strip() == wanted
-                for i in interventions
-            ):
+            names = [n for i in interventions
+                     for n in [i.get("name", "")] + list(i.get("otherNames") or [])]
+            if not any(_names_agent(n, term) for n in names):
                 continue
             idm = ps.get("identificationModule", {})
             stat = ps.get("statusModule", {})

@@ -164,6 +164,7 @@ def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
     STATUS_GROUPS = {
         "recruiting":  {"recruiting"},
         "active":      {"active_not_recruiting", "enrolling_by_invitation"},
+        "completed":   {"completed"},
         "open":        {"recruiting", "enrolling_by_invitation"},
     }
     if s:
