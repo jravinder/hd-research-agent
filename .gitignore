@@ -15,3 +15,5 @@ build/
 txgnn_lib/
 public/
 data/*.lock
+# Raw social captures from the patient community. Never commit or publish them.
+data/social_raw/

@@ -1,5 +1,11 @@
 """Offline regression for citations in generated weekly digests."""
 
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]  # CI runs "python tests/<file>.py".
 from unittest.mock import patch
 
 from src.agents import digest_writer
@@ -56,3 +62,9 @@ def test_allowed_pmids_are_the_ones_listed_in_the_prompt():
         except ValueError:
             accepted = False
     assert accepted == ("[23456789]" in prompts[0])
+
+
+if __name__ == "__main__":  # CI has no pytest; run the test functions with unittest.
+    suite = unittest.TestSuite(unittest.FunctionTestCase(f) for n, f in sorted(globals().items())
+                               if n.startswith("test_") and callable(f))
+    raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
