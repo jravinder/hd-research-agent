@@ -74,6 +74,11 @@ def run():
         compounds = analysis.get("compounds", [])
         readiness = analysis.get("clinical_readiness", "concept")
         relevance = analysis.get("relevance_score", 5)
+        try:
+            if float(relevance) < 5:
+                continue
+        except (TypeError, ValueError):
+            continue
 
         for target in targets:
             key = str(target).lower().strip()
