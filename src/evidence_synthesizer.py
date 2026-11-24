@@ -69,7 +69,8 @@ def synthesize():
         "funding": bool(funding_blob),
     }
 
-    TRIAL_PTS = {"in_hd_trials": 2, "drug_in_other_trials": 1, "no_trials_found": 0}
+    # Registration for another condition supplies no HD clinical corroboration.
+    TRIAL_PTS = {"in_hd_trials": 2, "drug_in_other_trials": 0, "no_trials_found": 0}
 
     rows = []
     for h in hypotheses:

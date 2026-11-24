@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>Raw social captures leave the repo, and CI blocks them from coming back</h1><p class="sub">Follow-up to #423, 24 Nov 2026. 247 tests and 249 subtests pass.</p>
+<table><tr><th>Check</th><th>On main (21268e0)</th><th>On this branch</th></tr>
+<tr><td>Files tracked under data/social_raw/</td><td class="fix">3</td><td class="ok">0 (git rm --cached)</td></tr>
+<tr><td>New capture written by social_watcher</td><td class="fix">Can be committed</td><td class="ok">Ignored by .gitignore</td></tr>
+<tr><td>CI step "Block raw social captures"</td><td class="fix">Fails (exit 1)</td><td class="ok">Passes</td></tr>
+<tr><td>tests/test_no_raw_captures.py</td><td class="fix">2 of 2 fail</td><td class="ok">2 of 2 pass</td></tr>
+<tr><td>Live paths on https://hdresearch.xyz after #423 deploy</td><td colspan="2" class="ok">3 captures, pipeline_log.json, analysis_log.json, loop_log.md, social_feed.json: 404. Home, chat.html, data.json: 200.</td></tr></table>
+<p>Not done: the files are still in git history and old commits on GitHub. Removing them needs a history rewrite and a force push, so Ravi decides. A repo pre-commit hook would not run here because core.hooksPath is global, so the guard is in CI.</p>
+</body></html>
