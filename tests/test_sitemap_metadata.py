@@ -23,5 +23,15 @@ class SitemapMetadataTests(unittest.TestCase):
             self.assertNotIn("<lastmod>", sitemap)
 
 
+    def test_error_page_is_not_listed(self):
+        # r19 review: the regenerated sitemap listed 404.html as content.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("index.html", "404.html"):
+                (root / name).write_text("<title>x</title>")
+            with patch.object(generate_seo, "ROOT", root):
+                generate_seo.main()
+            self.assertNotIn("404.html</loc>", (root / "sitemap.xml").read_text())
+
 if __name__ == "__main__":
     unittest.main()
