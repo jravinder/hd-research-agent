@@ -152,7 +152,7 @@ def build_papers_html(papers):
 
         cards.append(f'''
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">{date} — {journal}</div>
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">{date} · {journal}</div>
         {tags_html}
         <h3 class="text-base font-bold text-stone-900 mb-2">{title}</h3>
         <p class="text-stone-600 text-sm line-clamp-3">{abstract}</p>
@@ -499,7 +499,7 @@ def build_superseded_html(publications=None):
         items.append(
             f'<li><a href="research.html?experiment={escape(row["id"], quote=True)}" '
             f'class="text-amber-800 underline">{escape(row["id"])}</a> '
-            f'{escape(row["title"])} — superseded by {successor}.</li>'
+            f'{escape(row["title"])}. Superseded by {successor}.</li>'
         )
     return (
         '<div class="mt-8 text-sm text-stone-600"><p class="font-semibold text-stone-800 mb-2">'
@@ -547,7 +547,7 @@ def build_live_activity(data):
         mode = last_run.get("mode")
         new_papers = last_run.get("new_papers_found", 0)
         if new_papers:
-            title = f"Paper scout cataloged {new_papers} new papers"
+            title = f"Paper scout cataloged {new_papers} new paper{'' if new_papers == 1 else 's'}"
             if mode == "discover_only":
                 title += " (not analyzed; no LLM)"
             else:
@@ -1095,19 +1095,19 @@ def build_page(data):
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>HD Research Hub — AI-Powered Huntington's Disease Research</title>
+<title>HD Research Hub: AI-Powered Huntington's Disease Research</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta name="description" content="Open-source AI research dashboard exploring how data science and machine learning can accelerate Huntington's Disease drug discovery."/>
 <link rel="canonical" href="https://hd-research-agent.vercel.app/"/>
 <!-- Open Graph / social sharing -->
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="HD Research Hub"/>
-<meta property="og:title" content="HD Research Hub — AI-Powered Huntington's Disease Research"/>
+<meta property="og:title" content="HD Research Hub: AI-Powered Huntington's Disease Research"/>
 <meta property="og:description" content="Chat with the actual research papers, explore scored drug hypotheses grounded in real clinical trials, and read open reproducible experiments. Educational, not medical advice."/>
 <meta property="og:url" content="https://hd-research-agent.vercel.app/"/>
 <meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="HD Research Hub — AI for Huntington's Disease research"/>
+<meta name="twitter:title" content="HD Research Hub: AI for Huntington's Disease research"/>
 <meta name="twitter:description" content="Chat with real HD papers, scored drug hypotheses grounded in clinical trials, open experiments. Educational, not medical advice."/>
 <meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <!-- Google Analytics -->
@@ -1314,7 +1314,7 @@ def build_page(data):
         </button>
         <button type="button" class="topic-node block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="biomarkers">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-3">Readout</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers (NfL and friends)</h3>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers: tests that show nerve damage (such as NfL)</h3>
           <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
         </button>
       </div>
@@ -1506,7 +1506,7 @@ def build_page(data):
             </div>
             <div class="bg-white rounded-xl p-4 border border-stone-200">
               <div class="font-bold text-stone-900 text-sm mb-1">Students + Curious Builders</div>
-              <p class="text-xs text-stone-700 mb-2">Want to learn how AI applies to drug discovery? Read our <a href="experiment-1.html" class="text-amber-700 underline">experiment reports</a> — we show every step, what worked, and what didn't. No PhD required to follow along.</p>
+              <p class="text-xs text-stone-700 mb-2">Want to learn how AI applies to drug discovery? Read our <a href="experiment-1.html" class="text-amber-700 underline">experiment reports</a>. We show every step, what worked, and what didn't. No PhD required to follow along.</p>
             </div>
           </div>
           <div class="bg-orange-50 border border-orange-200 rounded-lg p-3 mt-2">
@@ -1540,7 +1540,7 @@ def build_page(data):
       <a href="https://www.hdyo.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">HDYO</div>
         <div class="text-xs text-green-600 font-medium mb-2">Young People</div>
-        <p class="text-sm text-stone-700">Huntington's Disease Youth Organization. Resources specifically for young people affected by HD — teens, young adults, and young families.</p>
+        <p class="text-sm text-stone-700">Huntington's Disease Youth Organization. Resources specifically for young people affected by HD: teens, young adults, and young families.</p>
       </a>
       <a href="https://www.enroll-hd.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Enroll-HD</div>
@@ -1577,7 +1577,7 @@ def build_page(data):
           </div>
           <h3 class="text-lg font-bold text-stone-900">Join a Clinical Trial</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">{enrollment_summary['recruiting']} HD trials are actively recruiting right now. Your participation directly accelerates the path to treatment.</p>
+        <p class="text-sm text-stone-700 mb-3">{enrollment_summary['recruiting']} HD studies are recruiting now. Some test treatments; others only collect samples or data. Ask your neurologist or HDSA which ones fit your situation.</p>
         <a href="https://clinicaltrials.gov/search?cond=Huntington+Disease&aggFilters=status:rec" target="_blank" class="text-green-600 text-sm font-medium inline-flex items-center gap-1">Find recruiting trials <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
       <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-6">
@@ -1607,7 +1607,7 @@ def build_page(data):
           </div>
           <h3 class="text-lg font-bold text-stone-900">Donate</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">Research funding saves lives. HDSA and CHDI Foundation fund the science that makes breakthroughs like AMT-130 possible.</p>
+        <p class="text-sm text-stone-700 mb-3">Research funding moves studies forward. HDSA and CHDI Foundation fund much of the science behind programs like AMT-130.</p>
         <a href="https://hdsa.org/donate/" target="_blank" class="text-purple-600 text-sm font-medium inline-flex items-center gap-1">Donate to HDSA <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
       <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-6">
@@ -1617,7 +1617,7 @@ def build_page(data):
           </div>
           <h3 class="text-lg font-bold text-stone-900">Share Feedback or Ideas</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">Are you an HD researcher? See something interesting in our hypotheses? Spot an error? We want to hear from you — every correction makes this better.</p>
+        <p class="text-sm text-stone-700 mb-3">Are you an HD researcher? See something interesting in our hypotheses? Spot an error? We want to hear from you. Every correction makes this better.</p>
         <a href="https://github.com/jravinder/hd-research-agent/discussions" target="_blank" class="text-amber-700 text-sm font-medium inline-flex items-center gap-1">Join the Discussion <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
     </div>
@@ -1824,7 +1824,7 @@ const HD_TOPIC_EXPLORER = {{
   }},
   biomarkers: {{
     kicker: 'Readout',
-    title: 'Biomarkers (NfL and friends)',
+    title: 'Biomarkers: tests that show nerve damage (such as NfL)',
     stage: 'How researchers measure progress',
     learner: {{
       funfact: 'The dashboard, not the engine',

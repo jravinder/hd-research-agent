@@ -1,13 +1,18 @@
 # Agent Status
 
-Last updated: 2026-11-23
+Last updated: 2026-11-22
 
-## Round 10 review, 2026-11-23
-- Branch `codex/r10-fixes` in `/Users/red/.personalos/critiques/wt/hd-r10`; five independent critique fixes and regressions are recorded in `docs/evidence/r10-critique-2026-11-23.md`.
-- Python suite: 243 tests, 249 subtests passed. Node non-browser suite: 27 passed. Browser test launch was denied by the local macOS sandbox.
-- Main checkout was not edited. Review the Round 10 PR before any merge; old Upstash vector rows still need remote storage cleanup after a successful rebuild.
+## Nightly CI fix (PR #405, open)
+- Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
+- Fix: runs-on ubuntu-24.04 in all three workflows. Tests run 45044318655 green. PR: https://github.com/jravinder/hd-research-agent/pull/405
+- guardrail-check.sh now scans tracked files only. 16 experiment reports still have no Limitations section (pre-existing).
+- Routine "Research Scout and Distill" (trig_01TLB5vDDNm7dfLTtbNoce66) now runs daily 17:30 UTC: one new auto/improve-YYYYMMDD PR per day, with screenshot, max 3 open, no auto-merge.
+- Open: data-refresh PRs #385 to #404 pile up unmerged; PR #381 is the old rolling improve PR. AlphaGenome worktree has an uncommitted local draft (drafts-only instruction from 11 Nov); not pushed.
 
-## Earlier handoff, 2026-10-08
+## Round 12 critique fixes (2026-11-24)
+- Branch `codex/r12-fixes` in `/Users/red/.personalos/critiques/wt/hd-r12`; verification is in `docs/evidence/r12-critique-2026-11-24.md`. The PR link is in `/Users/red/.personalos/critiques/hd-codex-r12.md`.
+- Five proposed fixes: limit public chat messages, publish only registered data artifacts, reject partial PubMed detail fetches, reject unsupported digest citations, and stop other-condition trials increasing HD evidence scores.
+- Main checkout was not edited. Do not merge or deploy from this handoff; review the PR and regenerate ranked research artifacts after the older correction PRs land.
 
 ## Active Shoe Goal
 - User approved concept-first presentation: object first, exploded view on selection, short STE copy, no shoe history. Implemented with existing interactive geometry; no change to scientific model or original artifacts.
