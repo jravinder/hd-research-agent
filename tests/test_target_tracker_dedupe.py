@@ -1,0 +1,49 @@
+"""A single paper cannot vote twice for the same normalized target."""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from agents import target_tracker
+
+
+class TargetTrackerDedupeTests(unittest.TestCase):
+    def test_case_variants_count_once_per_pmid(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "analysis_log.json").write_text(json.dumps({"analyzed": {
+                "123": {"analysis": {"targets": ["HTT", " htt ", "HTT"],
+                                     "compounds": [], "clinical_readiness": "preclinical"}}
+            }}))
+            with patch.object(target_tracker, "ANALYSIS_LOG", data / "analysis_log.json"), \
+                 patch.object(target_tracker, "RANKINGS_FILE", data / "target_rankings.json"):
+                target_tracker.run()
+            row = json.loads((data / "target_rankings.json").read_text())["targets"][0]
+            self.assertEqual(row["symbol"], "HTT")
+            self.assertEqual(row["mentions"], 1)
+            self.assertEqual(row["paper_count"], 1)
+            self.assertEqual(row["score"], 5)
+
+    def test_only_curated_molecular_targets_are_ranked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "analysis_log.json").write_text(json.dumps({"analyzed": {
+                "123": {"analysis": {"targets": ["Putamen (site of administration)",
+                                               "CNS (general target organ)",
+                                               "Huntingtin protein (HTT)", "HTT"],
+                                     "compounds": [], "clinical_readiness": "clinical"}}
+            }}))
+            with patch.object(target_tracker, "ANALYSIS_LOG", data / "analysis_log.json"), \
+                 patch.object(target_tracker, "RANKINGS_FILE", data / "target_rankings.json"):
+                target_tracker.run()
+            rows = json.loads((data / "target_rankings.json").read_text())["targets"]
+            self.assertEqual([row["symbol"] for row in rows], ["HTT"])
+            self.assertEqual(rows[0]["mentions"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

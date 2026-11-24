@@ -33,6 +33,18 @@ KNOWN_TARGETS = {
     "nlrp3": {"full_name": "NLRP3 Inflammasome", "role": "neuroinflammation"},
 }
 
+# Model output is free text. Only curated molecular targets belong in this
+# ranking; organs, delivery sites and disease outcomes are not targets.
+TARGET_ALIASES = {
+    "huntingtin protein (htt)": "htt",
+    "htt (huntingtin protein)": "htt",
+    "huntington gene (htt)": "htt",
+    "htt gene": "htt",
+    "htt pre-mrna": "htt",
+    "huntingtin protein (mhtt)": "htt",
+    "lig1 (dna ligase i)": "lig1",
+}
+
 EVIDENCE_WEIGHTS = {
     "clinical": 5,
     "preclinical": 3,
@@ -75,10 +87,15 @@ def run():
         readiness = analysis.get("clinical_readiness", "concept")
         relevance = analysis.get("relevance_score", 5)
 
+        # One paper is one source of evidence for a target, even if the model
+        # repeats the name with different casing or whitespace.
+        seen_targets = set()
         for target in targets:
-            key = str(target).lower().strip()
-            if not key or len(key) < 2:
+            raw_key = str(target).lower().strip()
+            key = TARGET_ALIASES.get(raw_key, raw_key)
+            if key not in KNOWN_TARGETS or key in seen_targets:
                 continue
+            seen_targets.add(key)
             target_data[key]["mentions"] += 1
             target_data[key]["papers"].append(pmid)
             target_data[key]["evidence_levels"].append(readiness)

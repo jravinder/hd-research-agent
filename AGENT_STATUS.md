@@ -1,5 +1,12 @@
 # Agent Status
 
+## Round 21 critique fixes (2026-11-24)
+- Branch `codex/r21-fixes` in `/Users/red/.personalos/critiques/wt/hd-r21`. Main checkout was not edited.
+- Five fixes: preserve established hypothesis lifecycle statuses; restrict target rankings to curated molecular targets and deduplicate per paper; recover Paper Scout from its embedded corpus; return a failing CLI status when a pipeline agent fails.
+- Regenerated `data/target_rankings.json` from the 20 checked-in analyzed papers. The report and PR link are in `/Users/red/.personalos/critiques/hd-codex-r21.md`.
+- Verification: `python3 -m pytest -q` passed 253 tests and 256 subtests; Node suite passed 27 tests. Details: `docs/evidence/r21-critique-2026-11-24.md`.
+- Next: review the PR alongside open earlier correction PRs, especially target attribution and clinical status validation. No merge or deployment was performed.
+
 ## Round 12 critique fixes (2026-11-24)
 - Branch `codex/r12-fixes` in `/Users/red/.personalos/critiques/wt/hd-r12`; verification is in `docs/evidence/r12-critique-2026-11-24.md`. The PR link is in `/Users/red/.personalos/critiques/hd-codex-r12.md`.
 - Five proposed fixes: limit public chat messages, publish only registered data artifacts, reject partial PubMed detail fetches, reject unsupported digest citations, and stop other-condition trials increasing HD evidence scores.

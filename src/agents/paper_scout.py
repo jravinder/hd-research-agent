@@ -65,10 +65,19 @@ def load_corpus():
     Keeping the scout corpus on data.json is what lets the next run continue.
     """
     file_corpus = None
+    file_error = None
     if CORPUS_FILE.exists():
-        with open(CORPUS_FILE) as handle:
-            file_corpus = json.load(handle)
+        try:
+            with open(CORPUS_FILE) as handle:
+                file_corpus = json.load(handle)
+            if not isinstance(file_corpus, dict) or not isinstance(file_corpus.get("papers"), dict):
+                raise ValueError("corpus.json has no papers object")
+        except (OSError, ValueError) as exc:
+            file_error = exc
+            file_corpus = None
     embedded = _embedded_corpus()
+    if file_error and embedded is None:
+        raise file_error
 
     def stamp(corpus):
         if not isinstance(corpus, dict):

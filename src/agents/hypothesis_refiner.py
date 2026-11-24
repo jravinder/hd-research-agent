@@ -144,12 +144,14 @@ Return JSON:
             if e not in hypothesis["evidence_against"]:
                 hypothesis["evidence_against"].append(e)
 
-        # Update status based on trajectory
+        # Score buckets only apply to hypotheses still being explored. A model
+        # score must not reverse a clinical or manually closed status.
         scores = hypothesis["scores"]
-        if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
-            hypothesis["status"] = "promising"
-        elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
-            hypothesis["status"] = "unlikely"
+        if hypothesis.get("status") in {"exploring", "promising", "unlikely"}:
+            if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
+                hypothesis["status"] = "promising"
+            elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
+                hypothesis["status"] = "unlikely"
 
         assessment = result.get("assessment", "")
         print(f"    Score: {scores[-2]} -> {scores[-1]}")

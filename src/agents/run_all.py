@@ -314,7 +314,8 @@ def main():
     # === PHASE 9: PUBLISH ===
     if not single_agent and not args.no_publish:
         publish()
+    return 1 if any(not ok for ok in results.values()) else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
