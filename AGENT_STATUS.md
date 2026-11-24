@@ -1,5 +1,12 @@
 # Agent Status
 
+## Round 9 handoff, 2026-11-23
+
+- Branch `codex/r9-fixes` in `/Users/red/.personalos/critiques/wt/hd-r9`. PR link is in the outside critique report `hd-codex-r9.md`.
+- Fixed five research integrity paths: citation outage status, malformed paper analyses, partial PubMed scout checkpoints, enrollment labels, and abstract fallback.
+- `tests/test_r9_fixes.py` has five baseline-failing regressions. Full Python suite: 241 passed, 249 subtests passed. Evidence: `docs/evidence/r9-critique-2026-11-23.md`.
+- Main checkout and deployment untouched. Existing checked-in derived reports remain unchanged; regenerate after review.
+
 Last updated: 2026-10-08
 
 ## Active Shoe Goal
