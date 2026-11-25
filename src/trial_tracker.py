@@ -24,6 +24,7 @@ class Trial:
     start_date: str
     completion_date: str
     enrollment: int
+    enrollment_type: str = ""
 
 
 def search_trials(condition: str = "Huntington Disease", status: str = "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION", max_results: int = 50) -> list[Trial]:
@@ -56,6 +57,7 @@ def search_trials(condition: str = "Huntington Disease", status: str = "RECRUITI
 
         enrollment_info = design.get("enrollmentInfo", {})
         enrollment = enrollment_info.get("count", 0) if isinstance(enrollment_info, dict) else 0
+        enrollment_type = enrollment_info.get("type", "") if isinstance(enrollment_info, dict) else ""
 
         trials.append(Trial(
             nct_id=ident.get("nctId", ""),
@@ -67,6 +69,7 @@ def search_trials(condition: str = "Huntington Disease", status: str = "RECRUITI
             start_date=status_mod.get("startDateStruct", {}).get("date", ""),
             completion_date=status_mod.get("completionDateStruct", {}).get("date", ""),
             enrollment=enrollment,
+            enrollment_type=enrollment_type,
         ))
 
     return trials
@@ -119,7 +122,11 @@ def run():
     console.print(f"  Gene therapies: {len(gene_therapy)}")
     console.print(f"  Small molecules: {len(small_mol)}")
     console.print(f"  Antisense oligos: {len(aso)}")
-    console.print(f"  Total patients enrolled: {sum(t.enrollment for t in trials)}")
+    actual = sum(t.enrollment for t in trials if t.enrollment_type.upper() == "ACTUAL")
+    estimated = sum(t.enrollment for t in trials
+                    if t.enrollment_type.upper() in ("ESTIMATED", "ANTICIPATED"))
+    console.print(f"  Recorded actual enrollment: {actual}")
+    console.print(f"  Recorded estimated enrollment: {estimated}")
 
     return trials
 

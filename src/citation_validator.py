@@ -85,7 +85,7 @@ def main():
     unknown = [p for p in pmid_list if resolved.get(p) is None]
 
     checked = len(real) + len(fake)
-    integrity = round(100 * len(real) / checked, 1) if checked else 100.0
+    integrity = round(100 * len(real) / checked, 1) if checked else None
 
     payload = {
         "checked_at": datetime.now().isoformat(),
@@ -98,7 +98,8 @@ def main():
         "unresolved_pmids": fake,
         "note": ("Each cited PMID is checked against the live PubMed API. "
                  "integrity_pct = resolved / (resolved + unresolved). Unresolved "
-                 "PMIDs are potential hallucinations or typos and should be fixed."),
+                 "PMIDs are potential hallucinations or typos and should be fixed. "
+                 "When no PMIDs were checked, integrity is unknown."),
     }
     json.dump(payload, open(OUT, "w"), indent=2)
 
@@ -109,7 +110,8 @@ def main():
     print(f"  Unresolved:   {len(fake)}  {fake if fake else ''}")
     if unknown:
         print(f"  Network-unknown (not counted): {len(unknown)}")
-    print(f"  Integrity:    {integrity}%")
+    print(f"  Integrity:    {integrity}%" if integrity is not None
+          else "  Integrity:    unknown (no PMIDs checked)")
     print(f"\nWrote {OUT}")
     print("=" * 68)
 

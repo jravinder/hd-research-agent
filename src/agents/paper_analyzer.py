@@ -155,7 +155,11 @@ def is_successful_analysis(analysis):
     """A failed, missing, or malformed LLM result is not completed work."""
     return (isinstance(analysis, dict) and "error" not in analysis
             and isinstance(analysis.get("main_finding"), str)
-            and bool(analysis["main_finding"].strip()))
+            and bool(analysis["main_finding"].strip())
+            and all(field not in analysis or
+                    (isinstance(analysis[field], list) and
+                     all(isinstance(value, str) for value in analysis[field]))
+                    for field in ("targets", "compounds")))
 
 
 def successful_analysis_pmids(log):
@@ -254,7 +258,7 @@ def run():
             else:
                 print("    No full text returned")
 
-        if analysis is None:
+        if not is_successful_analysis(analysis):
             abstract = paper.get("abstract", "")
             if abstract:
                 print(f"    Using abstract: {len(abstract)} chars")
