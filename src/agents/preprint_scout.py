@@ -15,6 +15,10 @@ Usage:
 import argparse
 import json
 import re
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from hd_relevance import is_hd_paper  # noqa: E402
 import sys
 import time
 from datetime import datetime, timedelta
@@ -88,13 +92,9 @@ def load_corpus_titles():
 
 
 def is_hd_relevant(title, abstract):
-    blob = f"{title or ''} {abstract or ''}"
-    blob_lower = blob.lower()
-    if any(kw in blob_lower for kw in HD_SUBSTRINGS):
-        return True
-    # Case-sensitive word-boundary checks against the original-cased text
-    # to keep "HTT" and "CAG" from matching common words.
-    return any(p.search(blob) for p in HD_WORD_PATTERNS)
+    # Shared rule (src/hd_relevance.py). HD_SUBSTRINGS / HD_WORD_PATTERNS are
+    # kept for reference only: bare HTT/CAG/polyQ admitted off-topic papers.
+    return is_hd_paper(title, abstract)
 
 
 def fetch_server_window(server, start_date, end_date):

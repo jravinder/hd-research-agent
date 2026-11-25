@@ -74,7 +74,7 @@ class PublicationActivityTests(unittest.TestCase):
         self.report(99, "No publication date recorded.", status="draft")
         output = build_site.build_live_activity({})
         self.assertNotIn("Experiment #099 published", output)
-        self.assertIn("Experiments shipped", output)
+        self.assertIn("Experiments run", output)
         self.assertIn("0</span>", output)
 
     def test_unregistered_report_cannot_invent_a_publication(self):
