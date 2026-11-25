@@ -279,6 +279,30 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual(result["stats"]["total_chunks"], 2)
         self.assertEqual(result["stats"]["total_characters"], 28)
 
+    def test_daily_refresh_upgrades_cached_abstract_when_full_text_arrives(self):
+        self.write_json("corpus.json", {"papers": {"1": self.papers["1"]}})
+        self.cached["papers"]["1"].update(pmcid=None, sections=["Abstract"])
+        self.cached["chunks"][0].update(pmcid=None, section="Abstract", text="Abstract one.")
+        self.write_json("knowledge_base.json", self.cached)
+        self.routes[kb.PMC_FETCH] = response(PMC_XML)
+
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual([c["text"] for c in result["chunks"]], [FULL_TEXT])
+        self.assertEqual(result["papers"]["1"]["pmcid"], "PMC1")
+
+    def test_unavailable_cached_abstract_does_not_block_new_paper(self):
+        self.cached["papers"]["1"].update(pmcid=None, sections=["Abstract"])
+        self.cached["chunks"][0].update(pmcid=None, section="Abstract", text="Abstract one.")
+        self.write_json("knowledge_base.json", self.cached)
+        self.routes[PMC_CONVERT] = response({"records": [{"pmid": "2", "pmcid": "PMC2"}]})
+
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual([c["text"] for c in result["chunks"] if c["pmid"] == "1"],
+                         ["Abstract one."])
+        self.assertIn("2", result["papers"])
+
     def test_unparseable_or_empty_fulltext_is_not_ingested(self):
         for payload in ("not xml", "<article><body /></article>"):
             with self.subTest(payload=payload):
