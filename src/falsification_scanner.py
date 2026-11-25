@@ -60,8 +60,8 @@ def esearch(term: str, max_results: int = 5) -> list[str]:
         with urllib.request.urlopen(url, timeout=20) as r:
             d = json.loads(r.read())
         return d.get("esearchresult", {}).get("idlist", []), int(d.get("esearchresult", {}).get("count", 0))
-    except Exception:
-        return [], 0
+    except Exception as exc:
+        raise RuntimeError("PubMed counter-evidence search failed") from exc
 
 
 def fetch_abstracts(pmids: list[str]) -> list[dict]:
@@ -71,8 +71,8 @@ def fetch_abstracts(pmids: list[str]) -> list[dict]:
     try:
         with urllib.request.urlopen(url, timeout=25) as r:
             root = ET.fromstring(r.read())
-    except Exception:
-        return []
+    except Exception as exc:
+        raise RuntimeError("PubMed counter-evidence fetch failed") from exc
     out = []
     for art in root.findall(".//PubmedArticle"):
         pid = art.findtext(".//PMID") or ""

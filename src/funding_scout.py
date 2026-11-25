@@ -24,7 +24,9 @@ ROOT = Path(__file__).parent.parent
 OUT = ROOT / "data" / "funding.json"
 API = "https://api.reporter.nih.gov/v2/projects/search"
 
-FISCAL_YEARS = [2025, 2024]
+_today = datetime.now()
+_current_fy = _today.year + (_today.month >= 10)
+FISCAL_YEARS = [_current_fy, _current_fy - 1]
 # Require HD-specific terms in the title to drop tangential "mentions Huntington
 # in the abstract" grants (e.g. general dementia projects).
 HD_TITLE_RE = re.compile(r"huntington|\bHTT\b|CAG repeat|polyglutamine|striatal", re.IGNORECASE)
@@ -53,8 +55,13 @@ def _query(offset: int = 0, limit: int = 100) -> dict:
 
 
 def scout() -> dict:
-    raw = _query()
-    projects = raw.get("results", []) or []
+    projects = []
+    page_size = 100
+    while True:
+        page = _query(offset=len(projects), limit=page_size).get("results", []) or []
+        projects.extend(page)
+        if len(page) < page_size:
+            break
 
     org_totals = defaultdict(lambda: {"count": 0, "amount": 0})
     top = []
