@@ -34,6 +34,11 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+try:  # optional: --from-cache works without it
+    import requests
+except ImportError:  # pragma: no cover
+    requests = None
+
 ROOT = Path(__file__).parent.parent
 TRACKER = ROOT / "data" / "hypotheses_tracker.json"
 OUT = ROOT / "data" / "clinical_validation.json"
@@ -79,7 +84,8 @@ def query_ctgov(term: str, hd_only: bool):
     if hd_only:
         query["query.cond"] = "Huntington"
     try:
-        import requests  # lazy: --from-cache works without it
+        if requests is None:
+            raise RuntimeError("requests is not installed; use --from-cache")
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
