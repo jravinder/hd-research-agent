@@ -2684,3 +2684,7 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
 - Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
 - Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.
+## 2026-11-25 daily improver
+- Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
+- Fix: added a Limitations section to EXP-006 to EXP-009 reports, copied from data/experiments.json, and updated the sha256 hashes. guardrail-check.sh limitations failures went from 4 to 0. PR #444.
+- Still open: 30 docs/evidence/*.html files and tests/test_agy_r1_fixes.py fail guardrail-check.sh. test_live_validation_smoke fails because this sandbox cannot reach PubMed.

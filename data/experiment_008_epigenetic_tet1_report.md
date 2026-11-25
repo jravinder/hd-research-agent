@@ -48,6 +48,12 @@ The phosphoproteomic findings (MXRA8) suggest that post-translational modificati
 
 Investigate the synergistic effect of restoring lipid raft integrity (Exp 7) and providing TET1 cofactor support (Ascorbate). Specifically, treat HD models with a combination therapy targeting both membrane stability and DNA demethylation to assess rescue of proteostasis markers (e.g., reduced ubiquitinated aggregates, improved mitochondrial respiration).
 
+## Limitations
+
+- The synthesis does not establish pre-symptomatic causality or an effective intervention window.
+- Model-generated candidate scores do not demonstrate clinical safety or efficacy.
+- Cross-pathway connections require source review and experimental validation; not medical advice.
+
 ---
 
 *Disclaimer: AI-generated educational content. Not clinical advice.*
