@@ -1,6 +1,58 @@
 
 ---
 
+## 2026-11-25 — Fix for PR #292 per review comment
+
+**Branch:** claude/vibrant-rubin-rd5gjm
+
+Human reviewer (jravinder) commented on PR #292: branch was 262 commits behind `main` (conflict in `index.html` only; `data/hypotheses_tracker.json` and `data/loop_log.md` merge cleanly), and the PR's `h084` collided with a newer open PR, #381 (h084 berbamine).
+
+**What was done:**
+- Rebased onto `origin/main` (ea623a8). `index.html` conflict resolved by regenerating via `python3 src/build_site.py --no-deploy`, not hand-merged, per the reviewer's instruction.
+- Checked both currently-open PRs that hold new hypothesis IDs: #381 (`auto/improve-20261028`) now holds h084 and h091-h113; #380 holds h090. h085-h089 — exactly five slots — are free.
+- Renumbered this run's five hypotheses (previously h084-h088 below) to **h085-h089**: Klotho→h085, IL17A/GSK3B/TFE3→h086, CASA/arimoclomol→h087, divalent siRNA MSH3+HTT→h088, SIDT2→h089. Only the `"id"` field changed on each (5-line diff); drug/target/rationale/scores/evidence are untouched. h084 is left as an intentional gap for #381's berbamine to claim.
+- Regenerated `index.html` again after the renumber; `python3 scripts/check_site_links.py --local .` passed; `python3 -m pytest tests/ -q` passed (426 passed, 327 subtests, matching the reviewer's own count).
+- Force-pushed the rebased branch (own branch, no other collaborators on it) and replied to the review comment.
+
+85 total hypotheses tracked (h001-h083, h085-h089; gaps at h006-h008 and h084).
+
+---
+
+## 2026-09-17 — Run #57 (consolidation)
+
+**Branch:** claude/vibrant-rubin-rd5gjm (session-assigned branch)
+**Status:** Consolidated 5 stale open hypothesis PRs (h084-h088) into one clean PR; no new hypothesis added this run
+
+### Why a consolidation instead of a new hypothesis
+
+Per Step 0 (PR hygiene), checked all open PRs first. Found five separate open PRs — #255 (h084, Klotho), #256 (h085, IL17A-GSK3B-TFE3), #258 (h086, CASA/arimoclomol), #263 (h087, divalent siRNA MSH3+HTT), #265 (h088, SIDT2) — each branched independently from `main` at h083 by a prior run under this same session-branch constraint (documented in each PR's own loop_log entry, Runs #54-#56 in this file). None had merged, so all five compute their new hypothesis as the same `h084` diff position against `main`, guaranteeing an ID collision and merge conflict the moment any two of them land. Each PR's own notes flagged this ("Reconciliation is still needed... hypothesis IDs will need renumbering") but none could fix it, because none of those sessions could check out or push to another branch.
+
+Opening a sixth independent PR (`h089`) would have made the pile-up worse and directly violated this task's standing rule to never create conflicting or duplicate PRs. The genuinely new, highest-value improvement this cycle was to fix that pile-up instead of adding to it.
+
+### What was done
+
+- Verified the five hypotheses (h084 Klotho, h085 IL17A/GSK3B/TFE3, h086 CASA/arimoclomol, h087 divalent siRNA MSH3+HTT, h088 SIDT2) do not overlap in drug, target, or mechanism — each PR's own dedup notes already established this, re-verified against the merged h001-h083 tracker.
+- Added all five to `data/hypotheses_tracker.json` on this branch in sequence (h084-h088), so IDs are unique and no renumbering is needed. Content is verbatim from each source PR's diff; only `last_run`/`total_refinements` bookkeeping was updated (56 = 51 + 5).
+- Regenerated `index.html` via `python3 src/build_site.py --no-deploy` — hypothesis count badge now correctly reads "Active hypotheses · 85".
+- Verified with `python3 scripts/check_site_links.py --local .` — passed.
+- Will close PRs #255, #256, #258, #263, #265 with a comment pointing to this run's PR, since their content is now fully incorporated and merging any of them afterward would reintroduce the collision.
+
+### Left untouched
+
+- PR #192 (`auto/improve-20260716-wve003-allele-selective`, 200+ commits, opened 2026-07-16) is also still open and its title references hypotheses/experiments far beyond current main (h123, Experiment #164) — inconsistent with the actual current state of `main` (h001-h083, 11 experiment reports). This looks severely diverged/stale and reconciling it is a larger, riskier job than fits in one 6-hour cycle; flagged here and in the issue #29 comment for a human or a future dedicated run to triage, not touched by this run.
+- Non-hypothesis open PRs (#259 guardrail fix, #262/#268/#270/#271/#288 experiment write-ups, #276 data freshness, #285/#289/#290/#291 daily data refreshes) don't touch `data/hypotheses_tracker.json`'s hypothesis list in a conflicting way and were left alone.
+
+### Sandbox note
+
+External network (PubMed, ClinicalTrials.gov, and general internet egress) is blocked by this environment's outbound policy (403 at the agent proxy for every external host tested, including eutils.ncbi.nlm.nih.gov and clinicaltrials.gov) — consistent with the same constraint every prior run since 2026-09-07 has logged. `data/data.json` (last_updated 2026-09-12) could not be refreshed this run; no new external signal was mined as a result. This run's improvement is a repo-hygiene fix rather than a new-paper-driven addition.
+
+### Notes
+
+- 85 total hypotheses tracked (h001-h088, gaps at h006-h008)
+- No new PR opened for the daily-refresh/experiment side of the backlog; scope was intentionally limited to the hypothesis-PR collision, the single most valuable fix available given no new data was reachable this run.
+
+---
+
 ## 2026-07-15 — Run #54
 
 **Branch:** auto/improve-20260629-180352 (rolling PR #153)
