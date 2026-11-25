@@ -3593,3 +3593,15 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - Result: 7 hypotheses newly linked to registered HD trials, each checked by hand against the trial title: h025 ER2001 (NCT07339514), h026 VO659 (NCT05822908), h028 AB-1001 (NCT05541627), h030 LIFU pallidal modulation (NCT07513844), h031 SRP-1005 (NCT07536061), h054 thiamine + biotin (NCT04478734), h071 hNSC-01 (NCT07451613). h024 votoplam also gained its extension study NCT06254482. Coverage went from 29 to 36 hypotheses.
 - Limitation: `cache_snapshot` records the newest snapshot in the union, not the specific snapshot a trial came from. A full live run is still needed for the other 68 hypotheses.
 - Added a merge test (4 tests pass; pytest isn't installed here, so they were run directly). index.html regenerated with no changes. `scripts/check_site_links.py --local .` passed.
+## 2026-11-23 daily improver
+- Backlog: 2 open auto/improve-* PRs (#406, #381). Under the limit.
+- Fix: added a static "not medical advice" line to experiment-12.html to experiment-26.html. guardrail-check.sh now passes for these 15 pages. PR #409.
+- Still open: other disclaimer and Limitations failures are in open PRs #299, #306, #313 and #406.
+- Note: PubMed was unreachable from the sandbox. test_live_validation_smoke fails for that reason, on main too.
+
+## 2026-11-24 daily improver
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#409, #406, #381). No new PR opened.
+## 2026-11-22 daily improver
+- Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
+- Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
+- Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.

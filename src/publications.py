@@ -138,8 +138,8 @@ def validate_publications(root=ROOT) -> list[str]:
         status = record.get("status")
         if status not in ("published", "draft"):
             fail("status must be published or draft")
-        if record.get("run_state") not in ("completed", "partial", "design"):
-            fail("run_state must be completed, partial or design")
+        if record.get("run_state") not in ("completed", "partial", "design", "blocked"):
+            fail("run_state must be completed, partial, design or blocked")
         version = record.get("version", 1)
         if type(version) is not int or version < 1:
             fail("version must be a positive integer")

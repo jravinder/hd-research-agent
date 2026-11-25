@@ -135,3 +135,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/* Long file names and paths wrap on phones instead of widening the page. */
+code { overflow-wrap: anywhere; }
+pre { max-width: 100%; overflow-x: auto; }
+pre code { overflow-wrap: normal; }
+p a { overflow-wrap: anywhere; }

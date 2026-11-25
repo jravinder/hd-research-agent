@@ -14,3 +14,6 @@ build/
 .venv-txgnn/
 txgnn_lib/
 public/
+
+# Raw social captures from the patient community. Never commit or publish them.
+data/social_raw/

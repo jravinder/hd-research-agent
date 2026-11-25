@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -146,8 +147,8 @@ Return JSON:
         if not is_successful_analysis(analysis):
             return {"error": "Analysis did not contain a nonempty finding"}
         return analysis
-    except Exception as e:
-        return {"error": str(e), "main_finding": f"Analysis failed: {e}"}
+    except Exception:
+        return {"error": "Analysis failed", "main_finding": ""}
 
 
 def is_successful_analysis(analysis):
@@ -171,8 +172,15 @@ def load_analysis_log():
 
 
 def save_analysis_log(log):
-    with open(ANALYSIS_LOG, "w") as f:
-        json.dump(log, f, indent=2, default=str)
+    with tempfile.NamedTemporaryFile("w", dir=ANALYSIS_LOG.parent,
+                                     prefix=f".{ANALYSIS_LOG.name}.", delete=False) as f:
+        temporary = Path(f.name)
+        try:
+            json.dump(log, f, indent=2, default=str)
+        except BaseException:
+            temporary.unlink()
+            raise
+    os.replace(temporary, ANALYSIS_LOG)
 
 
 def run():

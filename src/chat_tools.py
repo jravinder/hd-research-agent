@@ -26,6 +26,11 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
 
+try:
+    from .hd_relevance import is_hd_paper
+except ImportError:
+    from hd_relevance import is_hd_paper
+
 
 # Repo root is the parent of src/ — work whether imported from src/, api/, notebooks/.
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -106,10 +111,14 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
 
 def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     """Search saved passages plus corpus abstracts; scores count keyword overlap."""
-    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
+    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()
+              if is_hd_paper(v.get("title"), v.get("abstract"))}
     kb = _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
+    # A term must start a word: "HD" does not match "ADHD", but
+    # "aggregate" still matches "aggregates".
+    patterns = [re.compile(r"\b" + re.escape(t)) for t in terms]
     scored: list[tuple[int, dict]] = []
     seen = set()
     chunks = list(kb.get("chunks") or [])
@@ -126,7 +135,7 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
         seen.add((pmid, text))
         provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
         blob = f"{provenance['title']} {provenance['section']} {text}".lower()
-        score = sum(1 for t in terms if t in blob)
+        score = sum(1 for pattern in patterns if pattern.search(blob))
         if score:
             scored.append((score, {
                 **provenance,
@@ -185,7 +194,7 @@ def check_drug_trials(drug: str) -> dict:
     'is metformin in an HD trial?' with a real verdict + NCT links instead of
     just pointing users at ClinicalTrials.gov.
     """
-    q = (drug or "").strip().lower()
+    q = " ".join((drug or "").split()).casefold()
     if not q:
         return {"error": "no drug provided"}
     validation = _load("clinical_validation.json") or {}
@@ -199,9 +208,12 @@ def check_drug_trials(drug: str) -> dict:
 
     matches = []
     for hid, r in results.items():
-        label = (r.get("drug", "") or "").lower()
-        terms = [t.lower() for t in (r.get("search_terms") or [])]
-        if q in label or any(q in t or t in q for t in terms):
+        label = " ".join((r.get("drug", "") or "").split()).casefold()
+        terms = {" ".join(t.split()).casefold() for t in (r.get("search_terms") or [])}
+        # "Nicotinamide Riboside (NR) / NMN" also names "nmn" and "nr". Each part
+        # must match whole, so "metformin plus aspirin" does not match "metformin".
+        parts = {" ".join(x.split()) for x in re.split(r"[/(),]", label)} - {""}
+        if q == label or q in terms or q in parts:
             matches.append({
                 "hypothesis_id": hid,
                 "drug": r.get("drug", ""),
@@ -484,7 +496,7 @@ def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
     by corpus order."""
     corpus = _load("corpus.json")
     papers = corpus.get("papers") or {}
-    items = list(papers.items())
+    items = [(k, p) for k, p in papers.items() if is_hd_paper(p.get("title"), p.get("abstract"))]
     cutoff = datetime.now(timezone.utc) - timedelta(days=max(1, int(days)))
     dated = []
     undated = []
@@ -643,16 +655,16 @@ def dispatch(name: str, args: dict | None) -> dict:
         return {"error": f"unknown tool: {name}"}
     try:
         return fn(**(args or {}))
-    except TypeError as e:
+    except TypeError:
         # Tolerate extra/wrong kwargs — the model sometimes invents them.
         try:
             kwargs = {k: v for k, v in (args or {}).items()
                       if k in fn.__code__.co_varnames}
             return fn(**kwargs)
-        except Exception as e2:
-            return {"error": f"{name} failed: {e2}"}
-    except Exception as e:
-        return {"error": f"{name} failed: {e}"}
+        except Exception:
+            return {"error": f"{name} failed"}
+    except Exception:
+        return {"error": f"{name} failed"}
 
 
 # -------- Vision guardrail (used by api/chat.py for image uploads) -------- #

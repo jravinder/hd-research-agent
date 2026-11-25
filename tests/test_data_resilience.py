@@ -225,8 +225,8 @@ class KnowledgeBaseResilienceTests(OfflineTest):
     def setUp(self):
         super().setUp()
         self.papers = {
-            "1": {"title": "Paper one", "abstract": "Abstract one."},
-            "2": {"title": "Paper two", "abstract": "Abstract two."},
+            "1": {"title": "Huntington paper one", "abstract": "Abstract one."},
+            "2": {"title": "Huntington paper two", "abstract": "Abstract two."},
         }
         self.write_json("corpus.json", {"papers": self.papers})
         self.cached = {
@@ -248,6 +248,18 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         result = self.read_json("knowledge_base.json")
         self.assertEqual(result["papers"].get("1"), self.cached["papers"]["1"])
         self.assertEqual([c for c in result["chunks"] if c["pmid"] == "1"], self.cached["chunks"])
+
+    def test_max_new_only_adds_new_hd_papers_and_keeps_cache(self):
+        # Critique #3: the daily job adds new papers only, bounded, and skips off-topic ones.
+        self.papers["3"] = {"title": "Cancer grade transformer (HTT)", "abstract": "Pathology reports."}
+        self.papers["4"] = {"title": "Huntington paper four", "abstract": "Abstract four."}
+        self.write_json("corpus.json", {"papers": self.papers})
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual(result["papers"].get("1"), self.cached["papers"]["1"])
+        self.assertIn("2", result["papers"])
+        self.assertNotIn("3", result["papers"])
+        self.assertNotIn("4", result["papers"])
 
     def test_failed_download_without_cache_falls_back_to_abstract(self):
         kb.build_kb()
