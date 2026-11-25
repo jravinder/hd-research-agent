@@ -18,6 +18,9 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).parent))
+from hd_relevance import is_hd_paper  # noqa: E402
+
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
 KB_FILE = DATA_DIR / "knowledge_base.json"
@@ -40,7 +43,7 @@ def get_pmc_ids(pmids):
             if resp.ok:
                 for rec in resp.json().get("records", []):
                     if rec.get("pmcid"):
-                        pmc_map[rec.get("pmid", "")] = rec["pmcid"]
+                        pmc_map[str(rec.get("pmid", ""))] = rec["pmcid"]  # The API returns pmid as a number.
         except Exception as e:
             print(f"  ID conversion error: {e}")
         time.sleep(0.5)
@@ -63,6 +66,16 @@ def fetch_full_text(pmcid):
 def parse_pmc_xml(xml_text):
     """Parse PMC XML into sections with text."""
     sections = []
+
+    def section_paragraphs(element):
+        for child in element:
+            if child.tag == "sec":
+                continue
+            if child.tag == "p":
+                yield child
+            else:
+                yield from section_paragraphs(child)
+
     try:
         root = ET.fromstring(xml_text)
         body = root.find(".//body")
@@ -74,7 +87,8 @@ def parse_pmc_xml(xml_text):
             title = title_el.text if title_el is not None and title_el.text else "Untitled"
 
             paragraphs = []
-            for p in sec.findall(".//p"):
+            # Keep wrapped paragraphs but attribute nested sections separately.
+            for p in section_paragraphs(sec):
                 text = ET.tostring(p, encoding="unicode", method="text").strip()
                 if text and len(text) > 50:
                     paragraphs.append(text)
@@ -92,40 +106,40 @@ def parse_pmc_xml(xml_text):
 
 def chunk_sections(sections, max_chunk=1500):
     """Split long sections into smaller chunks for RAG."""
+    if max_chunk <= 0:
+        raise ValueError("max_chunk must be positive")
     chunks = []
     for sec in sections:
         text = sec["text"]
         section_name = sec["section"]
-
-        if len(text) <= max_chunk:
-            chunks.append({
-                "section": section_name,
-                "text": text,
-            })
-        else:
-            # Split by paragraphs
-            paragraphs = text.split("\n\n")
-            current_chunk = ""
-            for para in paragraphs:
-                if len(current_chunk) + len(para) > max_chunk and current_chunk:
-                    chunks.append({
-                        "section": section_name,
-                        "text": current_chunk.strip(),
-                    })
-                    current_chunk = para
-                else:
-                    current_chunk += "\n\n" + para if current_chunk else para
-
-            if current_chunk.strip():
-                chunks.append({
-                    "section": section_name,
-                    "text": current_chunk.strip(),
-                })
+        current_chunk = ""
+        for original in text.split("\n\n"):
+            para = original.strip()
+            while para:
+                separator = "\n\n" if current_chunk else ""
+                if len(current_chunk) + len(separator) + len(para) <= max_chunk:
+                    current_chunk += separator + para
+                    break
+                if current_chunk:
+                    chunks.append({"section": section_name, "text": current_chunk})
+                    current_chunk = ""
+                    continue
+                cut = para.rfind(" ", 1, max_chunk + 1)
+                if cut <= 0:
+                    cut = max_chunk
+                chunks.append({"section": section_name, "text": para[:cut].strip()})
+                para = para[cut:].lstrip()
+        if current_chunk:
+            chunks.append({"section": section_name, "text": current_chunk})
     return chunks
 
 
-def build_kb():
-    """Build the full knowledge base from corpus + PMC full texts."""
+def build_kb(max_new=None):
+    """Build the knowledge base from corpus + PMC full texts.
+
+    max_new: when set, only HD papers not yet in the KB are fetched, at most
+    max_new per run. This keeps the daily job bounded; cached papers stay.
+    """
     print(f"\n{'='*50}")
     print(f"  Knowledge Base Builder")
     print(f"  {datetime.now().strftime('%Y-%m-%d %H:%M')}")
@@ -140,8 +154,8 @@ def build_kb():
         corpus = json.load(f)
 
     papers = corpus.get("papers", {})
-    pmids = list(papers.keys())
-    print(f"Corpus: {len(pmids)} papers")
+    papers = {k: v for k, v in papers.items() if is_hd_paper(v.get("title"), v.get("abstract"))}
+    print(f"Corpus: {len(papers)} papers")
 
     # Read the cache before network work. An unreadable cache must not be erased.
     previous = {}
@@ -161,6 +175,11 @@ def build_kb():
     for chunk in previous.get("chunks", []):
         if str(chunk["pmid"]) in active_pmids:
             chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+
+    if max_new is not None:
+        papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
+    pmids = list(papers.keys())
+    print(f"Papers to process this run: {len(pmids)}")
 
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
@@ -261,4 +280,8 @@ def build_kb():
 
 
 if __name__ == "__main__":
-    build_kb()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-new", type=int, default=None,
+                        help="only fetch up to N HD papers not yet in the KB")
+    build_kb(parser.parse_args().max_new)

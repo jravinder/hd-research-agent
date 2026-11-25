@@ -405,8 +405,9 @@ Promise.all([
   }
 
   const chunkCount = kbStats.total_chunks || 0;
-  if (chunkCount) {
-    document.getElementById('hero-kb-stats').textContent = 'Grounded in ' + chunkCount + ' retrieval chunks across the current corpus';
+  const heroKb = document.getElementById('hero-kb-stats');
+  if (chunkCount && heroKb) {
+    heroKb.textContent = 'Grounded in ' + chunkCount + ' retrieval chunks across the current corpus';
   }
 
   if ((data.papers || []).length) {

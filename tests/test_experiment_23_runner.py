@@ -1,0 +1,39 @@
+"""Regression checks for the thiamine/biotin experiment runner."""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import llm
+import run_experiment_23_thiamine_biotin_tca_rescue as exp23
+
+
+class Experiment23RunnerTests(unittest.TestCase):
+    def test_analysis_uses_current_llm_interface(self):
+        with patch.object(llm, "ask", return_value="KEY_FINDING: supported") as ask:
+            result = exp23.analyze_papers([], "thiamine")
+        self.assertIn("KEY_FINDING: supported", result["analysis"])
+        ask.assert_called_once()
+
+    def test_llm_failure_does_not_publish_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report.md"
+            results = Path(directory) / "results.json"
+            with patch.object(exp23, "PUBMED_QUERIES", ["thiamine"]), \
+                 patch.object(exp23, "REPORT_FILE", str(report)), \
+                 patch.object(exp23, "RESULTS_FILE", str(results)), \
+                 patch.object(exp23, "fetch_pubmed_papers", return_value=[]), \
+                 patch.object(llm, "ask", side_effect=RuntimeError("model unavailable")):
+                with self.assertRaisesRegex(RuntimeError, "model unavailable"):
+                    exp23.run()
+            self.assertFalse(report.exists())
+            self.assertFalse(results.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

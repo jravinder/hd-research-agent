@@ -10,8 +10,8 @@ and can still normalize a caller-supplied catalog (tests use a synthetic fixture
 
 from datetime import datetime, timezone
 import json
-import re
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
@@ -31,10 +31,16 @@ def _stamp():
 
 
 def _public_url(url):
-    """Drop OAuth client ids, including ones nested inside redirect_to."""
+    """Keep only the public origin and path of an OAuth redirect."""
     if not url:
         return url
-    return re.sub(r"(client_id(?:=|%3[Dd]|%253[Dd]))[^&\s]+", r"\1redacted", str(url))
+    parts = urlsplit(str(url))
+    host = parts.hostname or ""
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    if parts.port:
+        host = f"{host}:{parts.port}"
+    return urlunsplit((parts.scheme, host, parts.path, "", ""))
 
 
 def probe_access(session=None, timeout=20):

@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #434 review: 2 fixes right, 3 corrected, 2 conflicts removed</h1><p class="sub">Codex round 20 fixes, reviewed 24 Nov 2026. 252 tests pass. Merged with #416, #418, #419, #420, #425 and #426: 297 pass.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>Evidence brief and stale inputs</td><td class="fix">Corrected. A 45-day cutoff dropped every axis: all 80 candidates fell to tier D, and drugs in real HD trials showed "not checked". Now each source's date is in the brief, and old ones are flagged (tracker 2026-07-15, trials 2026-06-30, funding 2026-07-03). Result: 4 at C (real HD trials), 76 at D; main had 1 A, 7 B, 6 C. Regenerated data dropped (regenerate after #418).</td></tr>
+<tr><td>2</td><td>Experiment mentions no longer raise convergence</td><td class="ok">Right and tested. Verdict lines left to #418, so the two merge.</td></tr>
+<tr><td>3</td><td>Weak vector hits fall back to keyword search</td><td class="fix">Corrected. Upstash scores run 0 to 1: measured with nomic-embed-text, an off-topic question scores 0.62-0.73 and an HD question 0.80-0.87, so 0.5 filtered nothing. Floor 0.79 (HD_VECTOR_MIN_SCORE; calibrate on live queries). Moved off #420's lines.</td></tr>
+<tr><td>4</td><td>Local preview stays on Ollama</td><td class="ok">Right and tested. The startup line prints the real backend; if Ollama is down the chat errors, with no silent cloud call.</td></tr>
+<tr><td>5</td><td>Citation check counts only citation-shaped numbers</td><td class="fix">Corrected. It also dropped real citations: "(41648569, 40730592)" and "based_on_papers" lists. Now 89 of 94 old matches stay; the 5 dropped are compound IDs and a DOI.</td></tr></table>
+<p>Also: #425's page-two test fixture now names an intervention, so it passes with #420.</p>
+</body></html>

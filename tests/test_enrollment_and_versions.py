@@ -125,6 +125,22 @@ class VersionTests(unittest.TestCase):
 
 
 class HDinHDTests(unittest.TestCase):
+    def test_access_log_does_not_store_oauth_redirect_secrets(self):
+        class Session:
+            def get(self, url, **_kwargs):
+                return SimpleNamespace(
+                    url="https://user:password@auth.example/wp-login.php?code=secret-code&access_token=secret-token&state=secret-state#fragment-secret",
+                    status_code=200,
+                )
+
+        result = hdinhd.probe_access(session=Session())
+        with tempfile.TemporaryDirectory() as directory:
+            saved = hdinhd.write_access_log(result, Path(directory) / "access.json").read_text()
+        for secret in ("password", "secret-code", "secret-token", "secret-state", "fragment-secret"):
+            self.assertNotIn(secret, saved)
+        self.assertIn("https://auth.example/wp-login.php", saved)
+        self.assertTrue(result["checks"][-1]["blocked"])
+
     def test_blocker_does_not_invent_rows(self):
         result = hdinhd.ingest_catalog({"blocker": "account required", "source": "live-probe"})
         self.assertEqual(result["rows"], [])

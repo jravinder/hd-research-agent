@@ -8,14 +8,13 @@ instead of a hand-maintained list that silently rots.
 Usage: python3 scripts/generate_seo.py
 """
 
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 BASE_URL = "https://hd-research-agent.vercel.app"
 
 # Pages that shouldn't be indexed (utility / legal-only shells).
-EXCLUDE = {"workspace.html", "studio.html", "dashboard.html"}
+EXCLUDE = {"workspace.html", "studio.html", "dashboard.html", "404.html"}  # 404 is an error page, not content.
 
 # Rough priority: homepage highest, experiments + hypotheses high (shareable
 # content), legal/utility low.
@@ -30,7 +29,6 @@ def priority_for(name: str) -> str:
 
 
 def main():
-    today = date.today().isoformat()
     pages = sorted(p.name for p in ROOT.glob("*.html") if p.name not in EXCLUDE)
 
     # sitemap.xml
@@ -40,7 +38,6 @@ def main():
         urls.append(
             "  <url>\n"
             f"    <loc>{loc}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n"
             f"    <priority>{priority_for(name)}</priority>\n"
             "  </url>"
         )

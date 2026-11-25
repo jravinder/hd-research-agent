@@ -8,6 +8,7 @@ Runs daily. For each hypothesis in the corpus:
 """
 
 import json
+import math
 import sys
 import time
 import os  # Kept off #415's import line so the two merge cleanly.
@@ -121,11 +122,16 @@ def refine_hypothesis(hypothesis):
     print(f"    Searching PubMed: {query}")
 
     pmids = search_pubmed(query, days=90, max_results=5)
-    if not pmids:
-        print(f"    No new papers found")
+    evaluated = {str(p) for p in hypothesis.get("evaluated_pmids", [])}
+    new_pmids = [p for p in (pmids or []) if str(p) not in evaluated][:3]
+    if not new_pmids:
+        print("    No new papers to evaluate")
         return hypothesis
 
-    papers = fetch_papers(pmids[:3])
+    papers = fetch_papers(new_pmids)
+    if not papers:
+        print("    No new abstracts retrieved")
+        return hypothesis
     time.sleep(1)
 
     evidence_texts = []
@@ -154,8 +160,13 @@ Return JSON:
     try:
         result = ask_json(prompt, system="You are a pharmacology expert evaluating drug repurposing hypotheses for HD.")
 
-        hypothesis["scores"].append(result.get("new_score", hypothesis["scores"][-1]))
+        score = result.get("new_score")
+        if (isinstance(score, bool) or not isinstance(score, (int, float))
+                or not math.isfinite(score) or not 0 <= score <= 100):
+            raise ValueError("Invalid model score")
+        hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
+        hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
 
         supplied_pmids = {str(p.pmid) for p in papers}
         for key in ("evidence_for", "evidence_against"):
@@ -174,12 +185,14 @@ Return JSON:
                 if evidence not in hypothesis[key]:
                     hypothesis[key].append(evidence)
 
-        # Update status based on trajectory
+        # Score buckets only apply to hypotheses still being explored. A model
+        # score must not reverse a clinical or manually closed status.
         scores = hypothesis["scores"]
-        if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
-            hypothesis["status"] = "promising"
-        elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
-            hypothesis["status"] = "unlikely"
+        if hypothesis.get("status") in {"exploring", "promising", "unlikely"}:
+            if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
+                hypothesis["status"] = "promising"
+            elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
+                hypothesis["status"] = "unlikely"
 
         assessment = result.get("assessment", "")
         print(f"    Score: {scores[-2]} -> {scores[-1]}")

@@ -1,6 +1,7 @@
 """Offline evidence contracts: real local files, with only vector I/O stubbed."""
 
 import json
+import hashlib
 import io
 import sys
 import tempfile
@@ -35,7 +36,7 @@ class EvidenceRetrievalTests(unittest.TestCase):
         (self.root / "data" / name).write_text(json.dumps(value))
 
     def test_section_only_match_recovers_title_and_fulltext_provenance(self):
-        self.save("corpus.json", {"papers": {"123": {"title": "Recovered title", "abstract": "Other topic"}}})
+        self.save("corpus.json", {"papers": {"123": {"title": "Recovered title", "abstract": "Other topic in Huntington disease"}}})
         self.save("knowledge_base.json", {"papers": {}, "chunks": [
             {"pmid": 123, "pmcid": "PMC456", "section": "Methods", "text": "Unique assay signal"}]})
         r = ct.search_papers("assay")["results"]
@@ -60,7 +61,7 @@ class EvidenceRetrievalTests(unittest.TestCase):
                          [("123", "assay signal"), ("123", "assay limitation"), ("124", "assay signal")])
 
     def test_missing_kb_uses_corpus_abstract_without_fulltext_claim(self):
-        self.save("corpus.json", {"papers": {"12": {"title": "Assay", "abstract": "Assay abstract", "pmcid": "PMC12"}}})
+        self.save("corpus.json", {"papers": {"12": {"title": "Assay", "abstract": "Assay abstract, Huntington disease", "pmcid": "PMC12"}}})
         row = ct.search_papers("assay")["results"][0]
         self.assertEqual(row["source_kind"], "abstract")
         self.assertEqual(row["source_url"], "https://pubmed.ncbi.nlm.nih.gov/12/")
@@ -68,11 +69,11 @@ class EvidenceRetrievalTests(unittest.TestCase):
 
     def test_corpus_papers_not_in_kb_remain_searchable(self):
         self.save("knowledge_base.json", {"chunks": [{"pmid": 1, "text": "Other", "section": "Results"}]})
-        self.save("corpus.json", {"papers": {"2": {"title": "Assay", "abstract": "Assay abstract"}}})
+        self.save("corpus.json", {"papers": {"2": {"title": "Assay", "abstract": "Assay abstract, Huntington disease"}}})
         self.assertEqual(ct.search_papers("assay")["results"][0]["pmid"], "2")
 
     def test_zero_padded_pmid_deduplicates_and_recovers_corpus_title(self):
-        self.save("corpus.json", {"papers": {"123": {"title": "Recovered", "abstract": "Other"}}})
+        self.save("corpus.json", {"papers": {"123": {"title": "Recovered", "abstract": "Other, Huntington disease"}}})
         self.save("knowledge_base.json", {"chunks": [
             {"pmid": "00123", "section": "Results", "text": "Assay signal"},
             {"pmid": 123, "section": "Results", "text": "Assay signal"}]})
@@ -98,8 +99,10 @@ class EvidenceRetrievalTests(unittest.TestCase):
 
     def test_semantic_http_metadata_retains_provenance_and_recovers_title(self):
         self.save("corpus.json", {"papers": {"123": {"title": "Recovered vector title"}}})
+        self.save("knowledge_base.json", {"chunks": []})
+        build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
         payload = {"result": [{"score": .81, "metadata": {
-            "pmid": "00123", "pmcid": "PMC456", "title": "", "section": " Results ", "text": "Saved assay"}}]}
+            "kb_build_id": build_id, "pmid": "00123", "pmcid": "PMC456", "title": "", "section": " Results ", "text": "Saved assay"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]
@@ -113,14 +116,23 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.assertNotIn("confidence", row)
 
     def test_semantic_unknown_section_does_not_invent_fulltext_or_score(self):
-        payload = {"result": [{"metadata": {"pmid": 123, "text": "Saved assay"}}]}
+        self.save("knowledge_base.json", {"chunks": []})
+        build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
+        payload = {"result": [{"metadata": {"kb_build_id": build_id, "pmid": 123, "text": "Saved assay"}}]}
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
+             patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
+            self.assertEqual(ct._upstash_search("assay"), [])
+
+    def test_weak_semantic_hit_falls_back_to_keyword_evidence(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": 123, "section": "Results", "text": "Assay signal"}]})
+        # Upstash scores run 0 to 1; an off-topic question still scores ~0.72.
+        payload = {"result": [{"score": .72, "metadata": {"pmid": 999, "text": "Unrelated"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]
-        self.assertEqual(row["source_kind"], "unknown")
-        self.assertEqual(row["pmcid"], "")
-        self.assertEqual(row["source_url"], "https://pubmed.ncbi.nlm.nih.gov/123/")
-        self.assertIsNone(row["score"])
+        self.assertEqual(row["pmid"], "123")
+        self.assertEqual(row["score_kind"], "keyword_overlap")
 
     def publications(self, *records):
         rows = []
@@ -177,6 +189,34 @@ class EvidenceRetrievalTests(unittest.TestCase):
             {"hypothesis": "Lipid intervention window", "rationale": "Saved rationale"}]}})
         r = ct.get_experiment_findings(query="lipid")
         self.assertIn("Lipid intervention window", r["experiment_findings"][0]["summary"])
+
+    def test_topic_query_ignores_common_and_question_words(self):
+        # r18 review: requiring every word returned nothing for a normal question.
+        self.publications(
+            (1, {"results": "data/lithium.json", "summary": "Lithium in Huntington disease"}),
+            (2, {"results": "data/other.json", "summary": "Other Huntington disease approach"}),
+            (3, {"results": "data/third.json", "summary": "Third Huntington disease approach"}),
+        )
+        self.save("lithium.json", {"synthesis": {"top_findings": ["Lithium mechanism"]}})
+        self.save("other.json", {"synthesis": {"top_findings": ["Unrelated mechanism"]}})
+        self.save("third.json", {"synthesis": {"top_findings": ["Another mechanism"]}})
+        for query in ("what did we find about lithium", "lithium huntington experiment findings"):
+            with self.subTest(query=query):
+                result = ct.get_experiment_findings(query=query)
+                self.assertEqual([row["id"] for row in result["experiments"]], ["EXP-001"])
+
+    def test_topic_query_requires_all_terms_before_attributing_experiment(self):
+        self.publications(
+            (1, {"results": "data/lithium.json", "summary": "Lithium in Huntington disease"}),
+            (2, {"results": "data/other.json", "summary": "Other Huntington disease approach"}),
+        )
+        self.save("lithium.json", {"synthesis": {"top_findings": ["Lithium mechanism"]}})
+        self.save("other.json", {"synthesis": {"top_findings": ["Unrelated mechanism"]}})
+
+        result = ct.get_experiment_findings(query="lithium huntington")
+
+        self.assertEqual([row["id"] for row in result["experiments"]], ["EXP-001"])
+        self.assertNotIn("Unrelated mechanism", str(result))
 
     def test_malformed_results_return_errors_not_crash(self):
         self.publications((8, {"results": "data/broken.json"}))
