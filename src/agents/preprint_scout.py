@@ -60,11 +60,11 @@ MAX_PAGES_PER_SERVER = 1000
 
 def load_preprints():
     if PREPRINTS_FILE.exists():
-        try:
-            with open(PREPRINTS_FILE) as f:
-                return json.load(f)
-        except Exception:
-            pass
+        with open(PREPRINTS_FILE) as f:
+            state = json.load(f)
+        if not isinstance(state, dict) or not isinstance(state.get("preprints"), dict):
+            raise ValueError("Invalid preprint cache")
+        return state
     return {"preprints": {}, "last_run": None, "total_preprints": 0}
 
 
