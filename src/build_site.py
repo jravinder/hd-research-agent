@@ -1,12 +1,10 @@
 """Build Site — regenerates index.html with fresh data from data.json.
 
 Pulls real numbers from data.json (written by data_fetcher.py) and
-injects them into the landing page. Then commits and pushes to trigger
-Vercel auto-deploy.
+injects them into the landing page. Publication happens through a reviewed PR.
 """
 
 import json
-import os
 import subprocess
 import sys
 from html import escape
@@ -15,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from publications import canonical_publications, load_publications, superseded_publications, write_workspace
 from data_fetcher import enrollment_blurb, trial_enrollment_summary
+from hd_relevance import is_hd_paper
 
 ROOT = Path(__file__).parent.parent
 DATA_FILE = ROOT / "data" / "data.json"
@@ -278,8 +277,17 @@ def build_hypotheses_html(hypotheses):
         drug = text(h.get("drug", "Unknown"))
         target = text(h.get("target", ""))
         rationale = text(h.get("rationale", "")[:220])
-        evidence_for = len(h.get("evidence_for", []))
-        evidence_against = len(h.get("evidence_against", []))
+        def cited_count(entries):
+            return sum(isinstance(e, dict)
+                       and str(e.get("pmid", "")).isascii() and str(e.get("pmid", "")).isdigit()
+                       and 4 <= len(str(e.get("pmid", ""))) <= 9
+                       and isinstance(e.get("finding"), str) and bool(e["finding"].strip())
+                       for e in entries)
+
+        evidence_for = cited_count(h.get("evidence_for", []))
+        evidence_against = cited_count(h.get("evidence_against", []))
+        unverified = (len(h.get("evidence_for", [])) + len(h.get("evidence_against", []))
+                      - evidence_for - evidence_against)
         updated = ""
         if h.get("dates"):
             updated = text(str(h["dates"][-1])[:10])
@@ -294,8 +302,9 @@ def build_hypotheses_html(hypotheses):
         <p class="text-sm text-stone-700">{rationale}</p>
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600">
           <span>Latest score: {score}/100</span>
-          <span>Support: {evidence_for}</span>
-          <span>Concerns: {evidence_against}</span>
+          <span>Cited support: {evidence_for}</span>
+          <span>Cited concerns: {evidence_against}</span>
+          {f"<span>Unverified notes: {unverified}</span>" if unverified else ""}
           {f"<span>Updated: {updated}</span>" if updated else ""}
         </div>
       </div>''')
@@ -312,22 +321,17 @@ def _activity_datetime(value):
     return stamp.astimezone(timezone.utc)
 
 
-def _relative_time(iso_or_ts):
-    """Return a short relative string like 'today at 09:41 UTC' or '12 days ago'."""
+def _activity_stamp(iso_or_ts):
+    """Absolute UTC label, e.g. 'Nov 8, 15:06 UTC'.
+
+    The page is static, so a build-time 'today' or 'yesterday' turns false
+    the next day. An absolute date stays true.
+    """
     try:
         dt = _activity_datetime(iso_or_ts)
     except Exception:
         return text(str(iso_or_ts))
-    now = datetime.now(timezone.utc)
-    delta = now - dt
-    days = delta.days
-    if days <= 0 and dt.date() == now.date():
-        return f"today at {dt.strftime('%H:%M')} UTC"
-    if days == 1:
-        return "yesterday"
-    if days < 14:
-        return f"{days} days ago"
-    return dt.strftime("%b %-d")
+    return dt.strftime("%b %-d, %H:%M UTC")
 
 
 def _load_json_safe(path):
@@ -450,7 +454,12 @@ def published_experiments():
 
 
 def experiment_count():
-    return len({row["number"] for row in published_experiments()})
+    """Experiments that ran (or are finished design studies). Blocked write-ups are counted apart."""
+    return len({row["number"] for row in published_experiments() if row.get("run_state") != "blocked"})
+
+
+def blocked_experiment_count():
+    return len({row["number"] for row in published_experiments() if row.get("run_state") == "blocked"})
 
 
 def lineage_origin(exp, by_id):
@@ -515,6 +524,11 @@ def build_superseded_html(publications=None):
     )
 
 
+# Ended or already-tested ideas are not active work. A denylist, so statuses
+# the refiner adds ("promising", "unlikely") still count.
+INACTIVE_HYPOTHESIS_STATUSES = {"deprioritized", "terminated", "known_tested"}
+
+
 def build_live_activity(data):
     """Build the 'Live activity' section: top-line, event cards, status pills.
 
@@ -573,7 +587,7 @@ def build_live_activity(data):
                 events.append((
                     run_dt,
                     "experiment",
-                    f"Paper analyzer scored {papers_analyzed} abstracts",
+                    f"Paper analyzer analyzed {papers_analyzed} new papers",
                     "paper_analyzer",
                 ))
             targets_tracked = last_run.get("targets_tracked", 0)
@@ -588,7 +602,9 @@ def build_live_activity(data):
     # 2a) Preprint scout (biorxiv + medrxiv)
     preprints_data = _load_json_safe(data_dir / "preprints.json") or {}
     pp_last_run = preprints_data.get("last_run")
-    pp_total = preprints_data.get("total_preprints", 0)
+    pp_items = [p for p in (preprints_data.get("preprints") or {}).values()
+                if is_hd_paper(p.get("title"), p.get("abstract"))]
+    pp_total = len(pp_items)
     if pp_last_run and pp_total:
         try:
             pp_dt = _activity_datetime(pp_last_run)
@@ -596,7 +612,7 @@ def build_live_activity(data):
             pp_dt = _activity_datetime((data_dir / "preprints.json").stat().st_mtime)
         # Count per server for the chip text
         by_server = {}
-        for p in (preprints_data.get("preprints") or {}).values():
+        for p in pp_items:
             srv = p.get("server", "?")
             by_server[srv] = by_server.get(srv, 0) + 1
         servers_str = " + ".join(by_server.keys()) if by_server else "biorxiv + medrxiv"
@@ -704,7 +720,7 @@ def build_live_activity(data):
     # Build chip HTML — agent name up top in mono, action below
     chip_html = []
     for dt, icon, title, agent in deduped:
-        rel = _relative_time(dt)
+        rel = _activity_stamp(dt)
         chip_html.append(f'''
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -726,6 +742,7 @@ def build_live_activity(data):
             citems = list(cpapers.values())
         else:
             citems = list(cpapers)
+        citems = [p for p in citems if is_hd_paper(p.get("title"), p.get("abstract"))]
         citems.sort(key=lambda p: (p.get("discovered") or p.get("date") or ""), reverse=True)
         if citems:
             top = citems[0]
@@ -745,6 +762,7 @@ def build_live_activity(data):
             ppitems = list(ppd.values())
         else:
             ppitems = list(ppd)
+        ppitems = [p for p in ppitems if is_hd_paper(p.get("title"), p.get("abstract"))]
         ppitems.sort(key=lambda p: (p.get("ingested_at") or p.get("posted_date") or ""), reverse=True)
         if ppitems:
             top = ppitems[0]
@@ -783,7 +801,7 @@ def build_live_activity(data):
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">{text(label)}</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="{text(url)}" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">{text(title)}</a>
+            <a href="{sanitize_url(url)}" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">{text(title)}</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via {text(agent)}</span>
           </div>
         </li>''')
@@ -812,17 +830,22 @@ def build_live_activity(data):
     else:
         daily_color, daily_label = "amber", "source freshness unknown"
 
-    # Edge pipeline: green if pipeline_log within 7 days, else amber 'paused'
+    # The last run's outcome takes precedence over its recency.
     edge_dt = None
+    edge_results = {}
     if isinstance(pipeline, list) and pipeline:
         try:
             edge_dt = _activity_datetime(pipeline[-1].get("timestamp", ""))
         except Exception:
             edge_dt = None
+        edge_results = pipeline[-1].get("results") or {}
     edge_mode = None
     if isinstance(pipeline, list) and pipeline:
         edge_mode = pipeline[-1].get("mode")
-    if edge_dt and (datetime.now(timezone.utc) - edge_dt).days <= 7 and edge_mode != "discover_only":
+    if isinstance(edge_results, dict) and "failed" in edge_results.values():
+        edge_color = "red" if all(v == "failed" for v in edge_results.values()) else "amber"
+        edge_label = "failed" if edge_color == "red" else "partial"
+    elif edge_dt and (datetime.now(timezone.utc) - edge_dt).days <= 7 and edge_mode != "discover_only" and edge_results:
         edge_color, edge_label = "green", "running"
     elif edge_dt and edge_mode == "discover_only":
         edge_color, edge_label = "amber", "catalog only"
@@ -831,19 +854,20 @@ def build_live_activity(data):
     else:
         edge_color, edge_label = "amber", "paused"
 
-    exp_count = len(all_exp_numbers)
+    exp_count = len({row["number"] for row in publications if row.get("run_state") != "blocked"})
     # Active hypotheses: non-deprioritized
-    active_hyp = sum(1 for h in hyp_list if h.get("status") not in {"deprioritized"})
+    active_hyp = sum(1 for h in hyp_list if h.get("status") not in INACTIVE_HYPOTHESIS_STATUSES)
 
     pills = [
         ("Daily refresh", daily_color, daily_label),
         ("Edge pipeline", edge_color, edge_label),
-        ("Experiments shipped", "green", str(exp_count)),
+        ("Experiments run", "green", str(exp_count)),
         ("Active hypotheses", "green" if active_hyp else "amber", str(active_hyp)),
     ]
     pill_palette = {
         "green": ("#16a34a", "#dcfce7", "#166534"),
         "amber": ("#d97706", "#fef3c7", "#92400e"),
+        "red": ("#dc2626", "#fee2e2", "#991b1b"),
     }
     pill_html = []
     for label, color, value in pills:
@@ -886,6 +910,30 @@ def build_live_activity(data):
     return section
 
 
+def build_data_asof(last_updated):
+    """Snapshot date for the hero, plus a stale notice computed in the browser.
+
+    The page is static. Only the reader's clock can tell how old the data is
+    when they read it, so the age check runs client-side.
+    """
+    try:
+        dt = _activity_datetime(last_updated)
+    except Exception:
+        return ""
+    iso = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    label = dt.strftime("%b %-d, %Y")
+    return (
+        f'<p id="data-asof" data-updated="{iso}" class="text-xs font-semibold text-white/90">'
+        f'Trial and paper data as of <time datetime="{iso}">{label}</time>.'
+        '<span id="data-stale" style="display:none" class="mt-1.5 max-w-md mx-auto rounded-xl bg-amber-300 px-3 py-1 text-stone-900"></span></p>'
+        '<script>(function(){var p=document.getElementById("data-asof");if(!p)return;'
+        'var d=Math.floor((Date.now()-Date.parse(p.dataset.updated))/864e5);'
+        'if(d>2){var s=document.getElementById("data-stale");'
+        's.textContent="This data is "+d+" days old. Check ClinicalTrials.gov for current status.";'
+        's.style.display="block";}})();</script>'
+    )
+
+
 def build_page(data):
     """Generate the full index.html from data."""
     stats = data.get("stats", {})
@@ -897,6 +945,7 @@ def build_page(data):
     enrollment_line = enrollment_blurb(enrollment_summary)
     hypotheses = load_hypotheses()
     live_activity_html = build_live_activity(data)
+    data_asof_html = build_data_asof(data.get("last_updated"))
     # Persona-picker + per-group value blocks. Kept OUT of the html f-string
     # below so its inline JS object literals do not collide with f-string
     # placeholder braces.
@@ -1229,6 +1278,7 @@ def build_page(data):
         AMT-130, votoplam, SKY-0515
       </a>
     </div>
+    {data_asof_html}
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
@@ -1270,7 +1320,8 @@ def build_page(data):
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments. Methods, findings and limitations.</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments run. Methods, findings and limitations.</h2>
+      <p class="text-sm text-stone-600 mt-2">{blocked_experiment_count()} more scripts are written but have not run yet. Their pages say so.</p>
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every tracked effort is an experiment: a hypothesis, a method, a result, and a published log. The cards below are the latest complete version of each one. Older runs stay in the audit trail and are marked superseded.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -2065,25 +2116,6 @@ setPersona(activePersona, {{ persist: false }});
     print(f"Generated {INDEX_FILE}")
 
 
-def deploy():
-    """Git commit and push to trigger Vercel auto-deploy."""
-    import subprocess
-    os.chdir(ROOT)
-    subprocess.run(["git", "add", "data/data.json", "index.html"], check=True)
-
-    # Check if there are changes
-    result = subprocess.run(["git", "diff", "--cached", "--quiet"])
-    if result.returncode == 0:
-        print("No changes to deploy.")
-        return
-
-    now = datetime.now().strftime("%Y-%m-%d %H:%M")
-    subprocess.run(["git", "commit", "-m", f"Auto-update: fresh data from all sources ({now})"], check=True)
-    subprocess.run(["git", "push"], check=True)
-    print("Deployed to Vercel via git push.")
-
-
-
 def run_daily_catalog_jobs():
     """Discover papers and record blocked LLM jobs. Returns the scout status."""
     scout = subprocess.run(
@@ -2097,16 +2129,26 @@ def run_daily_catalog_jobs():
         # sha256-pinned evidence for finished experiment EXP-024 and must not change.
         [sys.executable, "-c", "import sys; sys.path.insert(0,'src'); import hdinhd; hdinhd.write_access_log(hdinhd.probe_access(), 'data/hdinhd_access_live.json')"],
     ):
-        subprocess.run(args, cwd=str(ROOT))
+        result = subprocess.run(args, cwd=str(ROOT))
+        if result.returncode:
+            # An Actions annotation, so a failed job shows on the run page
+            # without failing the data refresh (agy r3 #4).
+            job = Path(args[1]).name if str(args[1]).endswith(".py") else "HDinHD access probe"
+            print(f"::warning::Daily catalog job exited {result.returncode}: {job}")
+    # The workflow does not commit these files; keep their content in the run log.
+    for name in ("pipeline_component_status.json", "hdinhd_access_live.json"):
+        status_file = ROOT / "data" / name
+        if status_file.exists():
+            print(f"{name}: {status_file.read_text()[:4000]}")
     return scout.returncode
 
 
-if __name__ == "__main__":
+def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description="Build HD Research Hub site from live data")
-    parser.add_argument("--no-deploy", action="store_true", help="Skip git push")
+    parser.add_argument("--no-deploy", action="store_true", help="Deprecated: builds never deploy")
     parser.add_argument("--refresh-data", action="store_true", help="Fetch fresh data before building the site")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     follow_code = 0
     if args.refresh_data:
@@ -2124,5 +2166,8 @@ if __name__ == "__main__":
     if follow_code:
         raise SystemExit(follow_code)
 
-    if not args.no_deploy:
-        deploy()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

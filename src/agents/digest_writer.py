@@ -49,10 +49,12 @@ def write_digest(recent_papers, hypotheses, trial_data):
     paper_summaries = []
     for p in recent_papers[:10]:
         analysis = p.get("analysis", {})
-        if analysis:
-            paper_summaries.append(
-                f"- [{p['pmid']}] {p['title']} ({p.get('journal','')}): {analysis.get('finding','?')}"
-            )
+        finding = analysis.get("finding") if isinstance(analysis, dict) else None
+        detail = (finding if finding else
+                  f"Not yet analyzed; abstract: {(p.get('abstract') or '')[:200] or 'unavailable'}")
+        paper_summaries.append(
+            f"- [{p['pmid']}] {p['title']} ({p.get('journal','')}): {detail}"
+        )
 
     hyp_summaries = []
     for h in hypotheses.get("hypotheses", []):
@@ -91,6 +93,8 @@ Keep it under 800 words. No hype. No clinical claims. Cite PubMed IDs when refer
     unsupported = cited_pmids - supplied_pmids
     if unsupported:
         raise ValueError(f"Digest cites PMIDs absent from supplied papers: {', '.join(sorted(unsupported))}")
+    if supplied_pmids and not cited_pmids:
+        raise ValueError("Digest omits citations for supplied paper highlights")
     return digest
 
 
@@ -117,7 +121,8 @@ def run():
     # Save
     DIGESTS_DIR.mkdir(parents=True, exist_ok=True)
     week_str = datetime.now().strftime("%Y-W%U")
-    digest_file = DIGESTS_DIR / f"digest-{week_str}.md"
+    # A rerun must not silently replace an earlier digest from this week.
+    digest_file = DIGESTS_DIR / f"digest-{week_str}-{datetime.now():%Y%m%dT%H%M%S%f}.md"
 
     header = f"""# HD Research Hub — Weekly Digest
 *Week of {datetime.now().strftime('%B %d, %Y')}*

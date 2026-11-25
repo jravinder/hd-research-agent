@@ -194,10 +194,16 @@ def _aistudio_generate(contents: list[dict], system: str = "",
     }
     if system:
         # Gemma models on AI Studio do not all support systemInstruction;
-        # prepend system text to the first user message instead.
+        # Place policy ahead of all history, including assistant-first history.
+        contents = list(contents)
+        policy = {"text": f"[System]\n{system}\n\n[User]\n"}
         if contents and contents[0].get("role") == "user":
-            first_parts = contents[0]["parts"]
-            first_parts.insert(0, {"text": f"[System]\n{system}\n\n[User]\n"})
+            first = dict(contents[0])
+            first["parts"] = [policy, *first["parts"]]
+            contents[0] = first
+        else:
+            contents.insert(0, {"role": "user", "parts": [policy]})
+        payload["contents"] = contents
     if tools:
         payload["tools"] = [{"functionDeclarations": tools}]
     resp = requests.post(url, json=payload, timeout=180,
@@ -306,6 +312,29 @@ def ask(prompt: str, system: str = "", model: str | None = None,
     if BACKEND == "aistudio":
         return _aistudio_ask(prompt, system=system, temperature=temperature, model=model, history=history)
     return _ollama_ask(prompt, system=system, temperature=temperature, model=model, history=history)
+
+
+# Compatibility entry points used by the published EXP-013 through EXP-022
+# runners. Keep them as thin delegates so all experiments use the same backend.
+def chat(prompt: str, system: str = "", temperature: float = 0.3) -> str:
+    return ask(prompt, system=system, temperature=temperature)
+
+
+def ask_llm(prompt: str, system: str = "", temperature: float = 0.3) -> str:
+    return ask(prompt, system=system, temperature=temperature)
+
+
+def get_llm_response(prompt: str) -> str:
+    return ask(prompt)
+
+
+class _ExperimentClient:
+    def chat(self, prompt: str, system: str = "") -> str:
+        return ask(prompt, system=system)
+
+
+def get_llm_client() -> _ExperimentClient:
+    return _ExperimentClient()
 
 
 def ask_json(prompt: str, system: str = "", model: str | None = None) -> dict:

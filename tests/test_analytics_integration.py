@@ -1,5 +1,6 @@
 """Keep every published page on the same privacy-bounded analytics loader."""
 import unittest
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,9 @@ class AnalyticsIntegrationTests(unittest.TestCase):
                 self.assertFalse("gtag('config'" in page.read_text(), page.name)
 
     def test_packager_includes_analytics_loader(self):
-        self.assertIn('"analytics.js"', (ROOT / 'scripts/prepare_vercel_static.py').read_text())
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from public_assets import PUBLIC_ROOT_ASSETS
+        self.assertIn("analytics.js", PUBLIC_ROOT_ASSETS)
 
 
 if __name__ == '__main__':

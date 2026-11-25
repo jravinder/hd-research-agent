@@ -8,8 +8,12 @@ Runs daily. For each hypothesis in the corpus:
 """
 
 import json
+import math
 import sys
 import time
+import os  # Kept off #415's import line so the two merge cleanly.
+import tempfile
+import re  # Kept apart from #415's import line so the two merge cleanly.
 from datetime import datetime
 from pathlib import Path
 
@@ -91,6 +95,23 @@ def load_hypotheses():
     }
 
 
+def save_hypotheses(data):
+    """Replace the tracker only after the complete JSON is durable on disk."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=HYPOTHESES_FILE.parent,
+                                         prefix=".hypotheses-", suffix=".json",
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(data, handle, indent=2, default=str)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, HYPOTHESES_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def refine_hypothesis(hypothesis):
     """Search for new evidence and re-score a hypothesis."""
     drug = hypothesis["drug"]
@@ -101,11 +122,16 @@ def refine_hypothesis(hypothesis):
     print(f"    Searching PubMed: {query}")
 
     pmids = search_pubmed(query, days=90, max_results=5)
-    if not pmids:
-        print(f"    No new papers found")
+    evaluated = {str(p) for p in hypothesis.get("evaluated_pmids", [])}
+    new_pmids = [p for p in (pmids or []) if str(p) not in evaluated][:3]
+    if not new_pmids:
+        print("    No new papers to evaluate")
         return hypothesis
 
-    papers = fetch_papers(pmids[:3])
+    papers = fetch_papers(new_pmids)
+    if not papers:
+        print("    No new abstracts retrieved")
+        return hypothesis
     time.sleep(1)
 
     evidence_texts = []
@@ -125,8 +151,8 @@ New evidence from PubMed:
 Return JSON:
 {{
   "new_score": 0-100,
-  "evidence_for": ["supporting findings"],
-  "evidence_against": ["contradicting findings or concerns"],
+  "evidence_for": [{{"pmid": "PMID from the evidence above", "finding": "supporting finding"}}],
+  "evidence_against": [{{"pmid": "PMID from the evidence above", "finding": "contradicting finding"}}],
   "assessment": "one paragraph: is this hypothesis getting stronger or weaker?",
   "still_novel": true/false
 }}"""
@@ -134,31 +160,48 @@ Return JSON:
     try:
         result = ask_json(prompt, system="You are a pharmacology expert evaluating drug repurposing hypotheses for HD.")
 
-        hypothesis["scores"].append(result.get("new_score", hypothesis["scores"][-1]))
+        score = result.get("new_score")
+        if (isinstance(score, bool) or not isinstance(score, (int, float))
+                or not math.isfinite(score) or not 0 <= score <= 100):
+            raise ValueError("Invalid model score")
+        hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
+        hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
 
-        for e in result.get("evidence_for", []):
-            if e not in hypothesis["evidence_for"]:
-                hypothesis["evidence_for"].append(e)
-        for e in result.get("evidence_against", []):
-            if e not in hypothesis["evidence_against"]:
-                hypothesis["evidence_against"].append(e)
+        supplied_pmids = {str(p.pmid) for p in papers}
+        for key in ("evidence_for", "evidence_against"):
+            entries = result.get(key, [])
+            if not isinstance(entries, list):
+                continue
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                pmid = str(entry.get("pmid", ""))
+                finding = entry.get("finding")
+                if (pmid not in supplied_pmids or not re.fullmatch(r"\d{4,9}", pmid)
+                        or not isinstance(finding, str) or not finding.strip()):
+                    continue
+                evidence = {"pmid": pmid, "finding": finding.strip()[:500]}
+                if evidence not in hypothesis[key]:
+                    hypothesis[key].append(evidence)
 
-        # Update status based on trajectory
+        # Score buckets only apply to hypotheses still being explored. A model
+        # score must not reverse a clinical or manually closed status.
         scores = hypothesis["scores"]
-        if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
-            hypothesis["status"] = "promising"
-        elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
-            hypothesis["status"] = "unlikely"
+        if hypothesis.get("status") in {"exploring", "promising", "unlikely"}:
+            if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
+                hypothesis["status"] = "promising"
+            elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
+                hypothesis["status"] = "unlikely"
 
         assessment = result.get("assessment", "")
         print(f"    Score: {scores[-2]} -> {scores[-1]}")
         print(f"    {assessment[:100]}")
+        return "updated"
 
     except Exception as e:
         print(f"    LLM evaluation failed: {e}")
-
-    return hypothesis
+        return "failed"
 
 
 def run():
@@ -169,27 +212,37 @@ def run():
     print(f"Hypotheses to refine: {len(data['hypotheses'])}")
     print(f"{'='*50}\n")
 
+    outcomes = []
     for h in data["hypotheses"]:
         print(f"  [{h['id']}] {h['drug']} -> {h['target']} (current: {h['scores'][-1]})")
-        refine_hypothesis(h)
+        outcomes.append(refine_hypothesis(h))
         time.sleep(2)
         print()
 
-    data["last_run"] = datetime.now().isoformat()
-    data["total_refinements"] = data.get("total_refinements", 0) + 1
+    updated = outcomes.count("updated")
+    failed = outcomes.count("failed")
+    if updated:
+        data["last_run"] = datetime.now().isoformat()
+        data["total_refinements"] = data.get("total_refinements", 0) + 1
 
-    with open(HYPOTHESES_FILE, "w") as f:
-        json.dump(data, f, indent=2, default=str)
+        save_hypotheses(data)
 
     # Summary
     promising = [h for h in data["hypotheses"] if h["status"] == "promising"]
     print(f"\n{'='*50}")
-    print(f"  Refinement #{data['total_refinements']} complete")
+    print(f"  Updated: {updated}; failed: {failed}")
     print(f"  Promising hypotheses: {len(promising)}")
     for h in data["hypotheses"]:
         trend = "↑" if len(h["scores"]) > 1 and h["scores"][-1] > h["scores"][-2] else "↓" if len(h["scores"]) > 1 and h["scores"][-1] < h["scores"][-2] else "→"
         print(f"    {trend} {h['drug']}: {' → '.join(str(s) for s in h['scores'])}")
     print(f"{'='*50}\n")
+    return updated, failed
+
+
+def refinement_state(updated, failed):
+    if failed:
+        return "partial" if updated else "failed"
+    return "ok" if updated else "no_change"
 
 
 if __name__ == "__main__":
@@ -210,5 +263,8 @@ if __name__ == "__main__":
         print(blocker)
         raise SystemExit(0 if args.if_llm else 1)
     record("hypothesis_refiner", "running", "LLM backend reachable; rescoring hypotheses.")
-    run()
-    record("hypothesis_refiner", "ok", "Hypothesis refiner finished.")
+    updated, failed = run()
+    record("hypothesis_refiner", refinement_state(updated, failed),
+           f"Updated {updated} hypotheses; {failed} failed.")
+    if failed:
+        raise SystemExit(1)

@@ -13,18 +13,11 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from check_site_links import LinkCollector, check_local
+from public_assets import PUBLIC_DATA_FILES, PUBLIC_ROOT_ASSETS
 
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-PUBLIC_DATA_FILES = {
-    "data.json", "knowledge_base.json", "hypotheses_tracker.json",
-    "clinical_validation.json", "research_workspace.json", "experiments.json",
-    "corpus.json", "papers_full.json", "preprints.json",
-    "target_rankings.json", "funding.json", "convergence.json",
-    "evidence_brief.json", "evidence_brief.md", "falsification_report.json",
-    "falsification_report.md", "citation_validation.json",
-}
 sys.path.insert(0, str(ROOT / "src"))
 from publications import build_workspace, workspace_bytes
 from build_site import build_experiments_html
@@ -102,8 +95,7 @@ def main() -> None:
     for html in ROOT.glob("*.html"):
         copy_file(html, PUBLIC / html.name)
 
-    for asset_name in ("shared.css", "shared.js", "analytics.js", "research-workspace.css", "research-workspace.js", "favicon.svg", "og-image.svg",
-                       "sitemap.xml", "robots.txt"):
+    for asset_name in PUBLIC_ROOT_ASSETS - {"version.json"}:
         src = ROOT / asset_name
         if src.exists():
             copy_file(src, PUBLIC / asset_name)

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #412 review: 4 fixes right, 1 widened</h1><p class="sub">Codex round 3 fixes, reviewed 23 Nov 2026. 243 tests and 249 subtests pass.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>/api/translate: 16 KiB body cap, 4,000-character text cap, fixed error text</td><td class="ok">Right and tested. No page calls /api/translate, so the cap breaks nothing.</td></tr>
+<tr><td>2</td><td>Only a confirmed RESEARCH_FIGURE gets the second vision call</td><td class="ok">Right and tested.</td></tr>
+<tr><td>3</td><td>Family medication question redirected before the model</td><td class="fix">Too narrow. Missed "mom", "dad", "mum", "grandmother", "be taking" and "try". Blocked "Should my son take part in a trial?". Widened, with a test.</td></tr>
+<tr><td>4</td><td>Latest papers: month dates parsed, no undated backfill</td><td class="ok">Right. corpus.json holds 203 "2026 Mar" dates (now parsed) and 11 year-only dates (now left out, the safe side).</td></tr>
+<tr><td>5</td><td>"Active" trials include recruiting</td><td class="ok">Right and tested.</td></tr></table>
+<table><tr><th>Question</th><th>Before</th><th>After</th></tr>
+<tr><td>Should my mom take tetrabenazine?</td><td>Sent to model</td><td>Redirected</td></tr>
+<tr><td>Should my dad stop his medication?</td><td>Sent to model</td><td>Redirected</td></tr>
+<tr><td>Should my husband be taking pridopidine?</td><td>Sent to model</td><td>Redirected</td></tr>
+<tr><td>Should my son take part in a trial?</td><td>Redirected</td><td>Answered (trial tools)</td></tr></table>
+</body></html>

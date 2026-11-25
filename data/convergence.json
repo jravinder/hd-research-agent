@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-04T17:44:02.173036",
+  "generated_at": "2026-11-23T21:16:15.872817",
   "method": "convergence = 12*experiments_mentioning + 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 12 / none 0)",
   "note": "Convergence measures independent replication across the research program, not model confidence. A high convergence score means multiple experiments surfaced the candidate and/or a real trial exists \u2014 stronger evidence than a single high LLM score.",
   "ranked": [
@@ -104,18 +104,6 @@
       "convergence_score": 46.5
     },
     {
-      "id": "h027",
-      "drug": "N-Acetyl Cysteine (NAC)",
-      "hypothesis_score": 74,
-      "experiments_mentioning": [
-        1,
-        3
-      ],
-      "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 46.2
-    },
-    {
       "id": "h019",
       "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
       "hypothesis_score": 71,
@@ -146,20 +134,8 @@
         4
       ],
       "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 45.0
-    },
-    {
-      "id": "h054",
-      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
-      "hypothesis_score": 55,
-      "experiments_mentioning": [
-        23,
-        25
-      ],
-      "experiment_count": 2,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 40.5
     },
     {
       "id": "h013",
@@ -180,7 +156,7 @@
         5
       ],
       "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 36.0
     },
     {
@@ -191,30 +167,8 @@
         5
       ],
       "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 35.7
-    },
-    {
-      "id": "h046",
-      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
-      "hypothesis_score": 74,
-      "experiments_mentioning": [
-        18
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 34.2
-    },
-    {
-      "id": "h043",
-      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
-      "hypothesis_score": 70,
-      "experiments_mentioning": [
-        15
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 33.0
     },
     {
       "id": "h004",
@@ -223,17 +177,6 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
-      "convergence_score": 32.4
-    },
-    {
-      "id": "h045",
-      "drug": "PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)",
-      "hypothesis_score": 68,
-      "experiments_mentioning": [
-        17
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
       "convergence_score": 32.4
     },
     {
@@ -257,28 +200,6 @@
       "convergence_score": 31.5
     },
     {
-      "id": "h048",
-      "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
-      "hypothesis_score": 65,
-      "experiments_mentioning": [
-        20
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 31.5
-    },
-    {
-      "id": "h044",
-      "drug": "Elamipretide (SS-31 / MTP-131)",
-      "hypothesis_score": 64,
-      "experiments_mentioning": [
-        16
-      ],
-      "experiment_count": 1,
-      "clinical_verdict": "no_trials_found",
-      "convergence_score": 31.2
-    },
-    {
       "id": "h014",
       "drug": "HTT1a-selective ASO/RNA therapy",
       "hypothesis_score": 85,
@@ -293,7 +214,7 @@
       "hypothesis_score": 83,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 24.9
     },
     {
@@ -302,7 +223,7 @@
       "hypothesis_score": 80,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 24.0
     },
     {
@@ -311,7 +232,7 @@
       "hypothesis_score": 78,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 23.4
     },
     {
@@ -320,7 +241,7 @@
       "hypothesis_score": 77,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 23.1
     },
     {
@@ -329,7 +250,7 @@
       "hypothesis_score": 76,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 22.8
     },
     {
@@ -338,7 +259,7 @@
       "hypothesis_score": 76,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 22.8
     },
     {
@@ -347,7 +268,7 @@
       "hypothesis_score": 75,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 22.5
     },
     {
@@ -356,7 +277,7 @@
       "hypothesis_score": 75,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 22.5
     },
     {
@@ -365,7 +286,25 @@
       "hypothesis_score": 74,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
+      "convergence_score": 22.2
+    },
+    {
+      "id": "h027",
+      "drug": "N-Acetyl Cysteine (NAC)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
+      "convergence_score": 22.2
+    },
+    {
+      "id": "h046",
+      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
       "convergence_score": 22.2
     },
     {
@@ -374,7 +313,7 @@
       "hypothesis_score": 74,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 22.2
     },
     {
@@ -383,7 +322,7 @@
       "hypothesis_score": 73,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.9
     },
     {
@@ -401,7 +340,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -410,7 +349,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -419,7 +358,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -428,7 +367,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -437,7 +376,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -446,7 +385,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -455,7 +394,7 @@
       "hypothesis_score": 72,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -464,7 +403,7 @@
       "hypothesis_score": 71,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.3
     },
     {
@@ -473,7 +412,7 @@
       "hypothesis_score": 71,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.3
     },
     {
@@ -482,7 +421,7 @@
       "hypothesis_score": 71,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.3
     },
     {
@@ -491,7 +430,7 @@
       "hypothesis_score": 71,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.3
     },
     {
@@ -500,7 +439,7 @@
       "hypothesis_score": 71,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.3
     },
     {
@@ -509,7 +448,7 @@
       "hypothesis_score": 70,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.0
     },
     {
@@ -518,7 +457,7 @@
       "hypothesis_score": 70,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.0
     },
     {
@@ -527,7 +466,16 @@
       "hypothesis_score": 70,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
+      "convergence_score": 21.0
+    },
+    {
+      "id": "h043",
+      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.0
     },
     {
@@ -536,7 +484,7 @@
       "hypothesis_score": 70,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.0
     },
     {
@@ -545,7 +493,7 @@
       "hypothesis_score": 70,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.0
     },
     {
@@ -554,7 +502,7 @@
       "hypothesis_score": 69,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.7
     },
     {
@@ -572,7 +520,16 @@
       "hypothesis_score": 68,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
+      "convergence_score": 20.4
+    },
+    {
+      "id": "h045",
+      "drug": "PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)",
+      "hypothesis_score": 68,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.4
     },
     {
@@ -581,7 +538,7 @@
       "hypothesis_score": 68,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.4
     },
     {
@@ -590,7 +547,7 @@
       "hypothesis_score": 67,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.1
     },
     {
@@ -599,7 +556,7 @@
       "hypothesis_score": 67,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.1
     },
     {
@@ -608,7 +565,7 @@
       "hypothesis_score": 67,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.1
     },
     {
@@ -617,7 +574,7 @@
       "hypothesis_score": 66,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 19.8
     },
     {
@@ -626,7 +583,7 @@
       "hypothesis_score": 66,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 19.8
     },
     {
@@ -635,7 +592,7 @@
       "hypothesis_score": 66,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 19.8
     },
     {
@@ -644,7 +601,16 @@
       "hypothesis_score": 65,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
+      "convergence_score": 19.5
+    },
+    {
+      "id": "h048",
+      "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
       "convergence_score": 19.5
     },
     {
@@ -653,8 +619,17 @@
       "hypothesis_score": 65,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 19.5
+    },
+    {
+      "id": "h044",
+      "drug": "Elamipretide (SS-31 / MTP-131)",
+      "hypothesis_score": 64,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
+      "convergence_score": 19.2
     },
     {
       "id": "h030",
@@ -662,7 +637,7 @@
       "hypothesis_score": 63,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.9
     },
     {
@@ -671,7 +646,7 @@
       "hypothesis_score": 63,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.9
     },
     {
@@ -680,7 +655,7 @@
       "hypothesis_score": 63,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.9
     },
     {
@@ -689,7 +664,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -698,7 +673,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -707,7 +682,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -716,7 +691,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -725,7 +700,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -734,7 +709,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -743,7 +718,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -752,7 +727,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -761,7 +736,7 @@
       "hypothesis_score": 62,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 18.6
     },
     {
@@ -770,8 +745,17 @@
       "hypothesis_score": 59,
       "experiments_mentioning": [],
       "experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 17.7
+    },
+    {
+      "id": "h054",
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
+      "hypothesis_score": 55,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "clinical_verdict": "not_checked",
+      "convergence_score": 16.5
     }
   ]
 }

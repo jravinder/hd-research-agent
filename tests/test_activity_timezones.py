@@ -21,6 +21,10 @@ class FixedDateTime(datetime):
 
 
 class ActivityTimezoneTests(unittest.TestCase):
+    def test_label_does_not_depend_on_build_day(self):
+        # Critique #5: a page built on Nov 8 must not say 'today' on Nov 23.
+        self.assertEqual(build_site._activity_stamp('2026-09-29T15:06:47'), 'Sep 29, 15:06 UTC')
+
     def setUp(self):
         clock = patch.object(build_site, 'datetime', FixedDateTime)
         clock.start()
@@ -33,20 +37,20 @@ class ActivityTimezoneTests(unittest.TestCase):
                       datetime(2026, 10, 13, 9, 41, tzinfo=timezone.utc),
                       datetime(2026, 10, 13, 9, 41, tzinfo=timezone.utc).timestamp()):
             with self.subTest(value=value):
-                self.assertEqual(build_site._relative_time(value), 'today at 09:41 UTC')
+                self.assertEqual(build_site._activity_stamp(value), 'Oct 13, 09:41 UTC')
 
     def test_offset_crosses_utc_date_boundary(self):
-        self.assertEqual(build_site._relative_time('2026-10-14T01:00:00+14:00'), 'today at 11:00 UTC')
-        self.assertEqual(build_site._relative_time('2026-10-12T01:00:00+14:00'), '2 days ago')
+        self.assertEqual(build_site._activity_stamp('2026-10-14T01:00:00+14:00'), 'Oct 13, 11:00 UTC')
+        self.assertEqual(build_site._activity_stamp('2026-10-12T01:00:00+14:00'), 'Oct 11, 11:00 UTC')
 
     def test_legacy_labels_and_invalid_input(self):
-        for value, expected in [('2026-10-13', 'today at 00:00 UTC'),
-                                ('2026-10-12T10:00:00', 'yesterday'),
-                                ('2026-10-01', '12 days ago'),
-                                ('2026-09-01', 'Sep 1'),
+        for value, expected in [('2026-10-13', 'Oct 13, 00:00 UTC'),
+                                ('2026-10-12T10:00:00', 'Oct 12, 10:00 UTC'),
+                                ('2026-10-01', 'Oct 1, 00:00 UTC'),
+                                ('2026-09-01', 'Sep 1, 00:00 UTC'),
                                 ('<bad>', '&lt;bad&gt;'), (None, 'None')]:
             with self.subTest(value=value):
-                self.assertEqual(build_site._relative_time(value), expected)
+                self.assertEqual(build_site._activity_stamp(value), expected)
 
     @unittest.skipUnless(hasattr(time, 'tzset'), 'requires process timezone support')
     def test_epoch_is_independent_of_host_timezone(self):
@@ -55,7 +59,7 @@ class ActivityTimezoneTests(unittest.TestCase):
             os.environ['TZ'] = 'America/Los_Angeles'
             time.tzset()
             stamp = datetime(2026, 10, 13, 9, 41, tzinfo=timezone.utc).timestamp()
-            self.assertEqual(build_site._relative_time(stamp), 'today at 09:41 UTC')
+            self.assertEqual(build_site._activity_stamp(stamp), 'Oct 13, 09:41 UTC')
         finally:
             if previous is None:
                 os.environ.pop('TZ', None)
@@ -69,7 +73,8 @@ class ActivityTimezoneTests(unittest.TestCase):
             (root / 'data').mkdir()
             fixtures = {
                 'pipeline_log.json': [{'timestamp': '2026-10-13T09:00:00+00:00', 'results': {'scout': 'ok'}}],
-                'preprints.json': {'last_run': '2026-10-13T13:00:00+05:30', 'total_preprints': 1},
+                'preprints.json': {'last_run': '2026-10-13T13:00:00+05:30', 'total_preprints': 1,
+                                   'preprints': {'d1': {'title': 'Huntingtin lowering', 'server': 'biorxiv'}}},
                 'hypotheses_tracker.json': {'last_run': '2026-10-13T08:00:00', 'hypotheses': []},
             }
             for name, data in fixtures.items():
@@ -85,7 +90,9 @@ class ActivityTimezoneTests(unittest.TestCase):
             positions = [page.index(title) for title in titles]
             self.assertEqual(positions, sorted(positions))
             for label in ['10:30', '09:00', '08:00', '07:30']:
-                self.assertIn(f'today at {label} UTC', page)
+                self.assertIn(f'Oct 13, {label} UTC', page)
+            self.assertNotIn('today at', page)
+            self.assertNotIn('yesterday', page)
 
 
 if __name__ == '__main__':

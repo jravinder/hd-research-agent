@@ -16,7 +16,9 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import calendar
 import os
 import re
 import unicodedata
@@ -25,6 +27,11 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
+
+try:
+    from .hd_relevance import is_hd_paper
+except ImportError:
+    from hd_relevance import is_hd_paper
 
 
 # Repo root is the parent of src/ — work whether imported from src/, api/, notebooks/.
@@ -52,6 +59,8 @@ def _load(name: str) -> Any:
 
 UPSTASH_URL = os.environ.get("UPSTASH_VECTOR_URL", "")
 UPSTASH_TOKEN = os.environ.get("UPSTASH_VECTOR_TOKEN", "")
+# Calibrate against live queries; the hosted query embedding may differ.
+VECTOR_MIN_SCORE = float(os.environ.get("HD_VECTOR_MIN_SCORE", "0.79"))
 
 _STOP = {"the","a","an","is","are","was","were","in","on","at","to","for","of",
          "and","or","with","that","this","what","how","why","can","do","does"}
@@ -86,6 +95,10 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
     if not (UPSTASH_URL and UPSTASH_TOKEN):
         return []
     try:
+        kb_path = DATA_DIR / "knowledge_base.json"
+        if not kb_path.exists():
+            return []
+        kb_build_id = hashlib.sha256(kb_path.read_bytes()).hexdigest()
         payload = json.dumps({"data": query, "topK": top_k, "includeMetadata": True}).encode()
         req = urllib.request.Request(
             f"{UPSTASH_URL}/query-data", data=payload,
@@ -93,23 +106,34 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                      "Content-Type": "application/json"}, method="POST")
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode())
+            # Upstash scores run 0 to 1, so an unrelated text still scores about
+            # 0.62-0.73 (measured with nomic-embed-text, 24 Nov 2026). Drop weak or
+            # unscored hits so keyword search takes over (Codex r20 #3).
+            data["result"] = [r for r in data.get("result", [])
+                              if isinstance(r.get("score"), (int, float))
+                              and r["score"] >= VECTOR_MIN_SCORE]
             corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
             return [{
                 **_paper_provenance(r.get("metadata") or {}, {},
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
                 "score": r.get("score"), "score_kind": "semantic_similarity",
-            } for r in data.get("result", [])]
+            } for r in data.get("result", [])
+               if (r.get("metadata") or {}).get("kb_build_id") == kb_build_id]
     except Exception:
         return []
 
 
 def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     """Search saved passages plus corpus abstracts; scores count keyword overlap."""
-    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
+    corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()
+              if is_hd_paper(v.get("title"), v.get("abstract"))}
     kb = _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
+    # A term must start a word: "HD" does not match "ADHD", but
+    # "aggregate" still matches "aggregates".
+    patterns = [re.compile(r"\b" + re.escape(t)) for t in terms]
     scored: list[tuple[int, dict]] = []
     seen = set()
     chunks = list(kb.get("chunks") or [])
@@ -126,7 +150,7 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
         seen.add((pmid, text))
         provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
         blob = f"{provenance['title']} {provenance['section']} {text}".lower()
-        score = sum(1 for t in terms if t in blob)
+        score = sum(1 for pattern in patterns if pattern.search(blob))
         if score:
             scored.append((score, {
                 **provenance,
@@ -146,14 +170,18 @@ def search_papers(query: str, top_k: int = 8) -> dict:
 
 def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
     """Return HD trials from data/data.json. Filter by status if provided
-    (one of: recruiting, active, completed). Case-insensitive."""
+    (one of: recruiting, active). Case-insensitive. Completed trials are not cached."""
     data = _load("data.json")
     trials = data.get("trials") or []
     s = (status or "").strip().lower()
+    if s == "completed":
+        return {"status_filter": status, "count": None, "trials": [],
+                "unavailable": True,
+                "reason": "Completed studies are not in the active-trial cache."}
     # Map fuzzy user inputs to ClinicalTrials.gov status tokens.
     STATUS_GROUPS = {
         "recruiting":  {"recruiting"},
-        "active":      {"active_not_recruiting", "enrolling_by_invitation"},
+        "active":      {"recruiting", "active_not_recruiting", "enrolling_by_invitation"},
         "completed":   {"completed"},
         "open":        {"recruiting", "enrolling_by_invitation"},
     }
@@ -185,7 +213,7 @@ def check_drug_trials(drug: str) -> dict:
     'is metformin in an HD trial?' with a real verdict + NCT links instead of
     just pointing users at ClinicalTrials.gov.
     """
-    q = (drug or "").strip().lower()
+    q = " ".join((drug or "").split()).casefold()
     if not q:
         return {"error": "no drug provided"}
     validation = _load("clinical_validation.json") or {}
@@ -193,15 +221,19 @@ def check_drug_trials(drug: str) -> dict:
 
     VERDICT_TEXT = {
         "in_hd_trials": "Yes — studied in one or more real Huntington's Disease trials.",
-        "drug_in_other_trials": "Not in an HD trial in our data, but it does appear in trials for other conditions (so human safety data exists).",
+        "drug_in_other_trials": "Registered in trials for other conditions in our data. Results and safety are not established here.",
         "no_trials_found": "No clinical trials found for this drug in our cross-reference.",
+        "not_verified": "No matching intervention has been verified in ClinicalTrials.gov for this hypothesis.",
     }
 
     matches = []
     for hid, r in results.items():
-        label = (r.get("drug", "") or "").lower()
-        terms = [t.lower() for t in (r.get("search_terms") or [])]
-        if q in label or any(q in t or t in q for t in terms):
+        label = " ".join((r.get("drug", "") or "").split()).casefold()
+        terms = {" ".join(t.split()).casefold() for t in (r.get("search_terms") or [])}
+        # "Nicotinamide Riboside (NR) / NMN" also names "nmn" and "nr". Each part
+        # must match whole, so "metformin plus aspirin" does not match "metformin".
+        parts = {" ".join(x.split()) for x in re.split(r"[/(),]", label)} - {""}
+        if q == label or q in terms or q in parts:
             matches.append({
                 "hypothesis_id": hid,
                 "drug": r.get("drug", ""),
@@ -228,13 +260,14 @@ def get_target_info(gene: str) -> dict:
     """Look up an HD target (gene/protein symbol) in the ranked targets table."""
     rankings = _load("target_rankings.json")
     targets = rankings.get("targets") or []
-    g = (gene or "").strip().lower()
-    hits = [t for t in targets if g and g in (t.get("symbol", "") or "").lower()]
-    if not hits:
-        # Broader match against full_name and role
-        hits = [t for t in targets
-                if g and (g in (t.get("full_name", "") or "").lower()
-                          or g in (t.get("role", "") or "").lower())]
+    g = (gene or "").strip().casefold()
+    # These older labels name the same curated target. Avoid partial matches:
+    # a short query such as "H" is not evidence of a target match.
+    aliases = {"htt": {"htt gene", "huntingtin protein (htt)", "huntington gene (htt)"}}
+    names = {g} | aliases.get(g, set()) if g else set()
+    hits = [t for t in targets if
+            (t.get("symbol", "") or "").strip().casefold() in names or
+            (t.get("full_name", "") or "").strip().casefold() in names]
     return {"query": gene, "matches": hits[:5],
             "total_targets_ranked": len(targets)}
 
@@ -307,8 +340,10 @@ def _compact_saved_row(row: dict) -> dict:
         out["score"] = score if isinstance(score, (int, float)) and abs(score) < 1e9 else _saved_text(score, 32)
     for key in ("evidence_for", "evidence_against", "dates", "scores"):
         if isinstance(row.get(key), list):
-            out[key] = [_saved_text(v, 100) if isinstance(v, str) else v
-                        for v in row[key][:2] if isinstance(v, (str, int, float))]
+            out[key] = [({"pmid": _saved_text(v.get("pmid"), 12),
+                          "finding": _saved_text(v.get("finding"), 100)}
+                         if isinstance(v, dict) else _saved_text(v, 100) if isinstance(v, str) else v)
+                        for v in row[key][:2] if isinstance(v, (str, int, float, dict))]
     return out
 
 
@@ -319,7 +354,9 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 
     def matches(value):
         blob = json.dumps(value, ensure_ascii=False).lower()
-        return not terms or any(t in blob for t in terms)
+        if not terms:
+            return True
+        return all(t in blob for t in specific) if specific else any(t in blob for t in terms)
 
     def selected(pub):
         token = "" if experiment in ("", None) else str(experiment).strip().upper()
@@ -330,6 +367,24 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 
     publications = [p for p in load_publications(root=REPO_ROOT)
                     if p.get("status") == "published" and selected(p)]
+
+    # Topic words: in at least one experiment but no more than half of them.
+    # "huntington", "find" or "results" occur almost everywhere and say nothing
+    # about the topic, so only the rarer words must all match (r18 #4).
+    def document(pub):
+        text = json.dumps(pub, ensure_ascii=False)
+        try:
+            text += _publication_file(pub["results"]).read_text() if pub.get("results") else ""
+        except Exception:
+            pass
+        return text.lower()
+
+    documents = [document(p) for p in load_publications(root=REPO_ROOT)
+                 if p.get("status") == "published"] if terms else []
+    filler = {"about", "did", "we", "our", "find", "found", "findings", "results", "show", "tell",
+              "me", "any", "there", "experiment", "experiments", "study", "studies", "paper",
+              "papers", "research", "data", "say", "said"}
+    specific = {t for t in terms - filler if 0 < sum(t in d for d in documents) <= len(documents) // 2}
     hypotheses, findings, errors, experiments = [], [], [], []
     for pub in publications:
         source = pub.get("results")
@@ -480,37 +535,41 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 # -------- Tool: get_latest_papers ----------------------------------------- #
 
 def get_latest_papers(days: int = 30, limit: int = 8) -> dict:
-    """Return the most recent papers in data/corpus.json. `days` is a soft hint;
-    if publication dates are missing, the call falls back to the most recent N
-    by corpus order."""
+    """Return papers whose recorded publication date overlaps the lookback."""
     corpus = _load("corpus.json")
     papers = corpus.get("papers") or {}
-    items = list(papers.items())
-    cutoff = datetime.now(timezone.utc) - timedelta(days=max(1, int(days)))
+    items = [(k, p) for k, p in papers.items() if is_hd_paper(p.get("title"), p.get("abstract"))]
+    days = max(1, min(365, int(days)))
+    limit = max(1, min(20, int(limit)))
+    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     dated = []
-    undated = []
     for pmid, p in items:
         d = p.get("pub_date") or p.get("date") or ""
         ts = None
         if d:
             try:
                 ts = datetime.fromisoformat(d.replace("Z", "+00:00"))
-            except Exception:
-                ts = None
+                if ts.tzinfo is None:
+                    ts = ts.replace(tzinfo=timezone.utc)
+            except ValueError:
+                # PubMed often provides only a publication month, such as "2026 Oct".
+                for fmt in ("%Y %b", "%Y %B"):
+                    try:
+                        month = datetime.strptime(d, fmt)
+                        ts = month.replace(day=calendar.monthrange(month.year, month.month)[1],
+                                           tzinfo=timezone.utc)
+                        break
+                    except ValueError:
+                        continue
         if ts and ts >= cutoff:
             dated.append((ts, pmid, p))
-        elif not ts:
-            undated.append((pmid, p))
     dated.sort(key=lambda x: x[0], reverse=True)
     selected = dated[:limit]
-    if len(selected) < limit:
-        # backfill from undated (corpus is roughly chronological)
-        for pmid, p in undated[: (limit - len(selected))]:
-            selected.append((None, pmid, p))
     out = [{
         "pmid": pmid,
         "title": p.get("title", "")[:200],
         "abstract_snippet": (p.get("abstract", "") or "")[:300],
+        "publication_date": p.get("pub_date") or p.get("date") or "",
     } for _, pmid, p in selected]
     return {"days": days, "count": len(out), "papers": out}
 
@@ -548,7 +607,7 @@ TOOLS: list[dict] = [
                 "status": {
                     "type": "string",
                     "description": ("Optional status filter: 'recruiting', "
-                                    "'active', 'completed'. Empty = all."),
+                                    "'active'. Completed is unavailable from this cache. Empty = all."),
                 },
                 "limit": {"type": "integer",
                           "description": "Max trials to return (default 8)."},
@@ -644,16 +703,16 @@ def dispatch(name: str, args: dict | None) -> dict:
         return {"error": f"unknown tool: {name}"}
     try:
         return fn(**(args or {}))
-    except TypeError as e:
+    except TypeError:
         # Tolerate extra/wrong kwargs — the model sometimes invents them.
         try:
             kwargs = {k: v for k, v in (args or {}).items()
                       if k in fn.__code__.co_varnames}
             return fn(**kwargs)
-        except Exception as e2:
-            return {"error": f"{name} failed: {e2}"}
-    except Exception as e:
-        return {"error": f"{name} failed: {e}"}
+        except Exception:
+            return {"error": f"{name} failed"}
+    except Exception:
+        return {"error": f"{name} failed"}
 
 
 # -------- Vision guardrail (used by api/chat.py for image uploads) -------- #
@@ -677,7 +736,11 @@ def classify_uploaded_image(image: Any) -> str:
         from llm import ask_vision  # type: ignore
     raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
     raw = (raw or "").strip().upper()
-    for label in ("PERSONAL_MEDICAL", "RESEARCH_FIGURE", "OTHER"):
-        if label in raw:
-            return label
+    # Fail closed (agy r4 #2): any mention of PERSONAL_MEDICAL wins, and a
+    # research figure needs a reply that is exactly that label, so "not a
+    # RESEARCH_FIGURE, this is an MRI" cannot pass as a figure.
+    if "PERSONAL_MEDICAL" in raw:
+        return "PERSONAL_MEDICAL"
+    if re.findall(r"[A-Z_]+", raw) in (["RESEARCH_FIGURE"], ["LABEL", "RESEARCH_FIGURE"]):
+        return "RESEARCH_FIGURE"
     return "OTHER"

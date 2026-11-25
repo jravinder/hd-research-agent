@@ -20,7 +20,8 @@
     "page": "experiment-1.html",
     "reviewed_sources": {
       "data/experiment_001_report.md": "f799200098a43225c7f279917d44f9b966ec4b3c479ded1ec0d34129cdfa8690",
-      "data/experiment_001_results.json": "2b59a5655628acf150f774e6f85cc92f75177a873baf344613ed856ae669f993"
+      "data/experiment_001_results.json": "2b59a5655628acf150f774e6f85cc92f75177a873baf344613ed856ae669f993",
+      "experiment-1.html": "4c73f7da772b0978061b8122861c2cb023e605901f56ad7939e020cb463814b7"
     },
     "version": 1,
     "supersedes": null,
@@ -47,7 +48,8 @@
     "page": "experiment-2.html",
     "reviewed_sources": {
       "data/experiment_002_report.md": "c396b176e5202b45e5406934d7a740031e07d8dce745677d6929d1c1b59869a2",
-      "data/experiment_002_results.json": "02e19f6b36d855b57a7e5918acb3b3bcad1e58740dea1b51a6b8370497302dd8"
+      "data/experiment_002_results.json": "02e19f6b36d855b57a7e5918acb3b3bcad1e58740dea1b51a6b8370497302dd8",
+      "experiment-2.html": "c9f77a9673a0a3d28a83ce6c0f52644cbbc97b7e0377d43ff611a0b7dc228618"
     },
     "version": 1,
     "supersedes": null,
@@ -101,7 +103,8 @@
     "page": "experiment-3.html",
     "reviewed_sources": {
       "data/experiment_003_gemma4_report.md": "1cdbe22fc175d44e06569e97bf30c58048b6e07b761604031f62999d75f0352c",
-      "data/experiment_003_gemma4_results.json": "028f7f88a26e8681074eba6989e39a7439cea59822f80dff9d36066586a17880"
+      "data/experiment_003_gemma4_results.json": "028f7f88a26e8681074eba6989e39a7439cea59822f80dff9d36066586a17880",
+      "experiment-3.html": "b3dcd28e63ec56b8455cd7413aa69dff43ee720e2e81b51afd24ed48b0997487"
     },
     "version": 1,
     "supersedes": null,
@@ -209,7 +212,8 @@
     "page": "experiment-7.html",
     "reviewed_sources": {
       "data/experiment_007_lipid_proteostasis_report.md": "89e5ad1318cf562e9fd83bd1b2e2249f5a3fa40ff81a810ff5c9d9101d0df399",
-      "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26"
+      "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26",
+      "experiment-7.html": "a1cde30ca62ba2d6125fe079168593955512af4dbd859c6b46cad7161fba3cf7"
     },
     "version": 1,
     "supersedes": null,
@@ -236,7 +240,8 @@
     "page": "experiment-8.html",
     "reviewed_sources": {
       "data/experiment_008_epigenetic_tet1_report.md": "c2eb686f2951fb574ed27830e0c7e0abfad70b349c8094d07737d4e93d46b3aa",
-      "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c"
+      "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c",
+      "experiment-8.html": "44c605e24439ea01d0c4c5292b20ba27ec117fb4c01e8b16269f57280a117df3"
     },
     "version": 1,
     "supersedes": null,
@@ -263,7 +268,8 @@
     "page": "experiment-9.html",
     "reviewed_sources": {
       "data/experiment_009_gut_brain_axis_report.md": "e77361ec130c0380df490fa06f4d40e0354142262a83053dcd4ad0d7bf1dafa6",
-      "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e"
+      "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e",
+      "experiment-9.html": "a02505d88e2d95bdfa9a8ac2d4e4021bfc146c5ffc664f45eb78e8fc2c37a24c"
     },
     "version": 1,
     "supersedes": null,
@@ -290,7 +296,8 @@
     "page": "experiment-10.html",
     "reviewed_sources": {
       "data/experiment_010_nad_metabolic_report.md": "6be4e2fbd1e98c782c79b85944893bd428976ee817f473158a0f7b9f3b4b6f86",
-      "data/experiment_010_results.json": "cbf12be3e24e9a2b3dec4fcc70ab2a041aa1e04bd8513fc3a56a1064cf7d9511"
+      "data/experiment_010_results.json": "cbf12be3e24e9a2b3dec4fcc70ab2a041aa1e04bd8513fc3a56a1064cf7d9511",
+      "experiment-10.html": "ed62ba220076093ffaf767c5a5bdc2f50d2aeaf08c21e8ddf2f840e9c9d87644"
     },
     "version": 1,
     "supersedes": null,
@@ -322,7 +329,8 @@
     "image_alt": "Revised 115 mm illustrative footwear concept with broad straps and pull loops. Dimensions are not a fit recommendation. Unbuilt, unvalidated, not for wear.",
     "reviewed_sources": {
       "media/experiment-11/lab/concept-poster-v3.png": "49168eb2a6f02614bdd615dcccdba49477633a8fc153025d636ce85c9f6eb86b",
-      "data/experiment_011_chorea_footwear_report.md": "268165816f44a7ba051c801fedd28f628e30c7ea923065e68d1b8ddfee8431b2"
+      "data/experiment_011_chorea_footwear_report.md": "268165816f44a7ba051c801fedd28f628e30c7ea923065e68d1b8ddfee8431b2",
+      "experiment-11.html": "472fad52cdf30aca42919fd43bc9bd652b9b94641622dcd543db5f2f975c67ab"
     },
     "version": 1,
     "supersedes": null,
@@ -379,7 +387,8 @@
     "superseded_by": null,
     "reviewed_sources": {
       "data/experiment_004_v2_report.md": "9005e9ebe11ffb6b7f3ede57824517ae4c39d906513685135e2dbaf2072feffa",
-      "data/experiment_004_somatic_cag_results.json": "c88ece0eb34944397c4fc4cc7f520785a7caebc2e881b58f1c66328684a55245"
+      "data/experiment_004_somatic_cag_results.json": "c88ece0eb34944397c4fc4cc7f520785a7caebc2e881b58f1c66328684a55245",
+      "experiment-4.html": "f0fa33de584ee45b629aa6e82dda8c049a4d21f6c45d6ca7e9a425faf654e701"
     }
   },
   {
@@ -406,7 +415,8 @@
     "superseded_by": null,
     "reviewed_sources": {
       "data/experiment_024_hdinhd_report.md": "cda9b6e6a4b64fb49436ac8bd46a6e2db603a49c5a85b43410bccfcf468b5928",
-      "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a"
+      "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a",
+      "experiment-24.html": "df26441bdc93bfbc7bc0f4d21c1bafec84eb7f786f357a1f7eeb2d585a768a4c"
     }
   },
   {
@@ -434,14 +444,15 @@
     "superseded_by": null,
     "reviewed_sources": {
       "data/experiment_025_paper_refresh_report.md": "e3fb7c6dd8118dd8de71cc860ac4f4078083058e0dcdcd20658e0e34e76e9b86",
-      "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814"
+      "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814",
+      "experiment-25.html": "9b78863e76dfb04a982b330acf3097c5ff8aeff5e6fd06b367b50b49ee9eb45a"
     }
   },
   {
     "id": "EXP-012",
     "number": 12,
     "status": "published",
-    "title": "Kynurenine Pathway Dysregulation in HD \u2014 KMO, IDO1, and QUIN/KYNA Imbalance",
+    "title": "Kynurenine Pathway Dysregulation in HD — KMO, IDO1, and QUIN/KYNA Imbalance",
     "question": "1. How well does QUIN/KYNA imbalance explain MSN/SPN vulnerability in HD striatum? 2. Can KMO inhibition (CHDI-00340246, Ro61-8048) reduce HD pathology independently of mHTT lowering? 3. Is IDO1 inhibition (epacadostat repurposing) tractable for HD neuropsychiatric symptoms? 4. Does kynurenine pathway dysregulation interact with other HD mechanisms (NAD+/h021, neuroinflam/h001)?",
     "method": "Checked run_experiment_12_kynurenine_pathway.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
@@ -450,7 +461,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_012_blocked_report.md",
@@ -460,8 +471,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_012_blocked_report.md": "47b136d942b5847dd8b21be0b372f9b694e2352768a47af97d7ad84786b537db",
-      "data/experiment_012_blocked_results.json": "f0bc61a751e566458694d5af3797bfbc0505bf8184c3c927db7ca5b4d8ac52c0"
+      "data/experiment_012_blocked_report.md": "2d415d59fe850740943ab1e51c0a49021d3251043c002bb8e5199cd244a6cb4e",
+      "data/experiment_012_blocked_results.json": "f0bc61a751e566458694d5af3797bfbc0505bf8184c3c927db7ca5b4d8ac52c0",
+      "experiment-12.html": "eec908d4f226277fe3cc720b478d8b1a9660593f61a9ad19464aed895888f9a7"
     }
   },
   {
@@ -477,7 +489,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_013_blocked_report.md",
@@ -487,8 +499,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_013_blocked_report.md": "3559231821c791031575dd8c7b5010c0c6993daa940539aa050d546ba8822593",
-      "data/experiment_013_blocked_results.json": "856a970a4db16102e864456450c316ae657e207244292dc8a81a0720414c952a"
+      "data/experiment_013_blocked_report.md": "d2025eb271103b81679e3257bc33a23e7f31da89cd9e3cc5da5999834529633b",
+      "data/experiment_013_blocked_results.json": "856a970a4db16102e864456450c316ae657e207244292dc8a81a0720414c952a",
+      "experiment-13.html": "384b1c8c773617643c9653ea6af087b6448b629985202abe8ec06e74775a64ef"
     }
   },
   {
@@ -504,7 +517,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_014_blocked_report.md",
@@ -514,8 +527,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_014_blocked_report.md": "d41903dce1e12f51dd1732ca72cde19f7b6a9354dc6c4341817e38bdbbc1d716",
-      "data/experiment_014_blocked_results.json": "f2619e8e24d7de26b92359935c971ad26f45716cd65b54395d25cdb627842c5d"
+      "data/experiment_014_blocked_report.md": "9057ce67bc3279544c98852ecf187d7749bb4c1a405d7520a265ed979081885c",
+      "data/experiment_014_blocked_results.json": "f2619e8e24d7de26b92359935c971ad26f45716cd65b54395d25cdb627842c5d",
+      "experiment-14.html": "bde8ca042d82cc7b60ae141f5afe9e66675315322aabc8f2f0368e712bb75a77"
     }
   },
   {
@@ -531,7 +545,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_015_blocked_report.md",
@@ -541,8 +555,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_015_blocked_report.md": "583a9807740234b17a8749a11413a2e8125f3a23f225ac4023fbc9d50cab3e17",
-      "data/experiment_015_blocked_results.json": "56dc743e955279e1d26462180b71eddf5b3241d05a90c6a607a4af0866b87839"
+      "data/experiment_015_blocked_report.md": "c8e4bf13c765ac4f58b7bed35bcaf61e695f16af517e36d63588a69485621a45",
+      "data/experiment_015_blocked_results.json": "56dc743e955279e1d26462180b71eddf5b3241d05a90c6a607a4af0866b87839",
+      "experiment-15.html": "c0ec779eda8b9e544c51f52c6f5d8f62417281791f9e5048c40a29de5be40be9"
     }
   },
   {
@@ -558,7 +573,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_016_blocked_report.md",
@@ -568,16 +583,17 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_016_blocked_report.md": "1bb92120553ea300fb7b50f3e46ece738d1780f529a5c62ea9c635d39937363e",
-      "data/experiment_016_blocked_results.json": "3a0e8aab56284b08180bd3c82382fdafd14ab42831fdc88cccc61aba6b0d6b01"
+      "data/experiment_016_blocked_report.md": "f8486fa5fa1d31b9415f0b94afb91fd47ff08daf2b7b76ebfe594e5ea7bd7122",
+      "data/experiment_016_blocked_results.json": "3a0e8aab56284b08180bd3c82382fdafd14ab42831fdc88cccc61aba6b0d6b01",
+      "experiment-16.html": "3662b1210c6bb97c80de9b782edb679fd8ff3d1799e14dfc2cac271e8228efc1"
     }
   },
   {
     "id": "EXP-017",
     "number": 17,
     "status": "published",
-    "title": "PDE10A Inhibitors \u2014 Striatal cAMP/cGMP Rescue in HD",
-    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
+    "title": "PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD",
+    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1α signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
     "method": "Checked run_experiment_17_pde10a_striatal_rescue.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -585,7 +601,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_017_blocked_report.md",
@@ -595,16 +611,17 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_017_blocked_report.md": "748bf58c47b758ef166182e83666c6b65a55a7011a0e4be372e30dd47f9bc0c4",
-      "data/experiment_017_blocked_results.json": "e9f6bdc35169d540c0a01f493eedb82c46369797784acd6986cf5251d4222e30"
+      "data/experiment_017_blocked_report.md": "18e2afe16e4f343ee1173e03528534942e20a753d1bcda0a4d26c94646188d92",
+      "data/experiment_017_blocked_results.json": "e9f6bdc35169d540c0a01f493eedb82c46369797784acd6986cf5251d4222e30",
+      "experiment-17.html": "4673a3063d52be6a7811449d5c46730fe14e65176aa3261ef37d19b4dacb9699"
     }
   },
   {
     "id": "EXP-018",
     "number": 18,
     "status": "published",
-    "title": "GLP-1R Agonists \u2014 Neuroprotection Repurposing for HD",
-    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models \u2014 and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
+    "title": "GLP-1R Agonists — Neuroprotection Repurposing for HD",
+    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models — and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
     "method": "Checked run_experiment_18_glp1r_neurodegeneration.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -612,7 +629,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_018_blocked_report.md",
@@ -622,8 +639,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_018_blocked_report.md": "bfd71b9f064cc977ff9494d155cd90c399ab263e8e2c81dc80c502e2a87a11d3",
-      "data/experiment_018_blocked_results.json": "ee5c0f870bb787fb307722d3caf95aa44655ec4a4683ce6a2db11cb95fb980a4"
+      "data/experiment_018_blocked_report.md": "4d6b63304e4f97c02759ba888511dd205d8b6dcfae859eff4002fcfe96a25620",
+      "data/experiment_018_blocked_results.json": "ee5c0f870bb787fb307722d3caf95aa44655ec4a4683ce6a2db11cb95fb980a4",
+      "experiment-18.html": "8fdef1c870009807539ae9a623a201f78b7bd29e6347399f842e834bc1f006d7"
     }
   },
   {
@@ -639,7 +657,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_019_blocked_report.md",
@@ -649,8 +667,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_019_blocked_report.md": "df951e058ee691499e4b8c830402472ed0aa595e49b789f49727006fb3ccd2cc",
-      "data/experiment_019_blocked_results.json": "46ab63e275b7000c00f0de938440e2102dbfe15c3aeb1ea3f50865566049deff"
+      "data/experiment_019_blocked_report.md": "2ab765bb7424ea6c332ea4c0fe089d5652b3bb4c218e47a129332e80ca4df830",
+      "data/experiment_019_blocked_results.json": "46ab63e275b7000c00f0de938440e2102dbfe15c3aeb1ea3f50865566049deff",
+      "experiment-19.html": "967636e33bdc0640d2dbfd67c9e852b5dd7470c5f59fa9838a7b1b1072e1e419"
     }
   },
   {
@@ -658,7 +677,7 @@
     "number": 20,
     "status": "published",
     "title": "Ferroptosis & Iron Chelation in HD",
-    "question": "Is ferroptosis \u2014 iron-dependent, GPX4-regulated lipid peroxidation cell death \u2014 a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
+    "question": "Is ferroptosis — iron-dependent, GPX4-regulated lipid peroxidation cell death — a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
     "method": "Checked run_experiment_20_ferroptosis_iron_chelation.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -666,7 +685,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_020_blocked_report.md",
@@ -676,8 +695,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_020_blocked_report.md": "a49da5ea33abc0fe231383420841f6355e5050ef16ec9a8f6b8e2e6c1da0af5a",
-      "data/experiment_020_blocked_results.json": "0648d1d6e6f5e54cc3441cc20223d8d3306866bc4c53b7bc0a3ba4f89cd1ffd1"
+      "data/experiment_020_blocked_report.md": "b3ce741eced8f45d4801bc75b224d4622ee2d69f357a63dd1d9877e6eb985b23",
+      "data/experiment_020_blocked_results.json": "0648d1d6e6f5e54cc3441cc20223d8d3306866bc4c53b7bc0a3ba4f89cd1ffd1",
+      "experiment-20.html": "78ef528277d00b4c0e1ae6345b496d608c346f888f76a39a24fb353672773b15"
     }
   },
   {
@@ -693,7 +713,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_021_blocked_report.md",
@@ -703,8 +723,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_021_blocked_report.md": "e0ca2e6da357bf5d9a64a0c69bc85a502a583e0dc27b91e5f2d61e4deceda69d",
-      "data/experiment_021_blocked_results.json": "143f2ffcc94b66899a2eb21bb50c9a541bc7ad14641d3bfdd2bc14dfb4a7118a"
+      "data/experiment_021_blocked_report.md": "258ef1071cd12d1534984e922f15ec8c95d44153f4ddb86a43a3b1cbca1bfbd6",
+      "data/experiment_021_blocked_results.json": "143f2ffcc94b66899a2eb21bb50c9a541bc7ad14641d3bfdd2bc14dfb4a7118a",
+      "experiment-21.html": "26e60eecbda9575ab363b1561eaf6489a847dd8e798f849954ba14a1e75424f8"
     }
   },
   {
@@ -720,7 +741,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_022_blocked_report.md",
@@ -730,8 +751,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_022_blocked_report.md": "886fd850e27a70423e6ff3b0885ce2f15242afafbeece5defb1a5912333feb05",
-      "data/experiment_022_blocked_results.json": "4ed87ec95fcea8110525453942bcc3a7d092625ed341570ed788ccef939116e8"
+      "data/experiment_022_blocked_report.md": "1f3bc5f2628a56b5998a926168eb284d614f52a69dd18aa3555bf2153008a6ea",
+      "data/experiment_022_blocked_results.json": "4ed87ec95fcea8110525453942bcc3a7d092625ed341570ed788ccef939116e8",
+      "experiment-22.html": "43583afb9e56e14582e3ff386c012dbb5a1bb9de35985db8a6b07146d825d117"
     }
   },
   {
@@ -747,7 +769,7 @@
       "No model output.",
       "Not medical advice."
     ],
-    "run_state": "completed",
+    "run_state": "blocked",
     "published_date": "2026-10-04",
     "model": "not run",
     "report": "data/experiment_023_blocked_report.md",
@@ -757,8 +779,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_023_blocked_report.md": "b7392f756f40bcf8c4065ab354627c703e0c9f1ef0bdca71b0e6754d46d5f1b2",
-      "data/experiment_023_blocked_results.json": "04e4048c7e9f5039e4c65c88dc000ed33b20f9f531497d403da08dcb86282ace"
+      "data/experiment_023_blocked_report.md": "13e21e250f1f4c57023d23c7ab712c4294e8338637a40e4b1934e77320fa203f",
+      "data/experiment_023_blocked_results.json": "04e4048c7e9f5039e4c65c88dc000ed33b20f9f531497d403da08dcb86282ace",
+      "experiment-23.html": "031830d62d31d27f0313ea3042aaac7e67f6b9b02949188ced0fda923d108f81"
     }
   },
   {
@@ -785,7 +808,8 @@
     "superseded_by": null,
     "reviewed_sources": {
       "data/experiment_026_shoe_tiein_report.md": "00dd247f3b7366680cf7af8611a188e10b6f3f239e1dad2753c393d6002561dd",
-      "data/experiment_026_shoe_tiein_results.json": "4ba95f082593b1f63faacafe95b437ce6f88538a2e05cb3bdf6ab5dd94b01e5c"
+      "data/experiment_026_shoe_tiein_results.json": "4ba95f082593b1f63faacafe95b437ce6f88538a2e05cb3bdf6ab5dd94b01e5c",
+      "experiment-26.html": "0507e7b16f86a5247c674ed1cc7804d8403825c39c5c018881270361f234c86f"
     }
   }
 ]

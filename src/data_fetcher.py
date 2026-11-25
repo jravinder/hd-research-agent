@@ -11,15 +11,14 @@ Runs on schedule. Output: data/data.json consumed by the landing page.
 """
 
 import json
-import os
 import sys
-import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
+from data_store import data_file_lock, replace_json
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 DATA_FILE = DATA_DIR / "data.json"
@@ -224,7 +223,7 @@ def fetch_pubmed(
             pmid = medline.findtext(".//PMID", "")
             title = _xml_text(art.find(".//ArticleTitle"))
             abstract_parts = art.findall(".//Abstract/AbstractText")
-            abstract = " ".join(_xml_text(t) for t in abstract_parts).strip()[:500]
+            abstract = " ".join(_xml_text(t) for t in abstract_parts).strip()
             journal = art.findtext(".//Journal/Title", "")
             kw_list = medline.findall(".//KeywordList/Keyword")
             keywords = [_xml_text(kw) for kw in kw_list if _xml_text(kw)]
@@ -250,7 +249,7 @@ def fetch_pubmed(
             papers.append({
                 "pmid": pmid,
                 "title": title,
-                "abstract": abstract,
+                "abstract": abstract[:500],
                 "journal": journal,
                 "pub_date": pub_date,
                 "authors": authors,
@@ -270,22 +269,35 @@ def fetch_pubmed(
         return None
 
 
-def fetch_trials(condition="Huntington Disease", max_results=30):
-    """Fetch active HD trials; return None on failure, [] on valid no matches."""
+def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
+    """Fetch all active HD trials, following pagination.
+
+    Return None on failure or if the result does not fit in max_pages (a
+    partial list must not be shown as the total), [] on valid no matches.
+    """
     print(f"  ClinicalTrials.gov: searching '{condition}'...")
     params = {
         "query.cond": condition,
         "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION",
-        "pageSize": max_results,
+        "pageSize": page_size,
         "format": "json",
     }
     try:
-        resp = requests.get(CT_API, params=params, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        studies = data["studies"]
-        if not isinstance(studies, list):
-            raise ValueError("ClinicalTrials.gov did not return a studies list")
+        studies = []
+        for _ in range(max_pages):
+            resp = requests.get(CT_API, params=params, timeout=30)
+            resp.raise_for_status()
+            data = resp.json()
+            page = data["studies"]
+            if not isinstance(page, list):
+                raise ValueError("ClinicalTrials.gov did not return a studies list")
+            studies.extend(page)
+            token = data.get("nextPageToken")
+            if not token:
+                break
+            params["pageToken"] = token
+        else:
+            raise ValueError(f"More than {max_pages} pages of trials; refusing a partial count")
 
         trials = []
         for study in studies:
@@ -454,16 +466,13 @@ def run():
         "recruiting_count": enrollment["recruiting"],
     }
 
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", dir=DATA_FILE.parent,
-                                         prefix=".data-", suffix=".json", delete=False) as f:
-            temporary = Path(f.name)
-            json.dump(data, f, indent=2, default=str)
-        os.replace(temporary, DATA_FILE)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    with data_file_lock(DATA_FILE):
+        # Scout can update the embedded corpus while network requests are running.
+        # Preserve its newer checkpoint when committing fetched source fields.
+        current = _load_existing()
+        if "paper_scout_corpus" in current:
+            data["paper_scout_corpus"] = current["paper_scout_corpus"]
+        replace_json(DATA_FILE, data)
 
     print(f"\n{'='*50}")
     print(f"Results saved to {DATA_FILE}")
@@ -477,5 +486,12 @@ def run():
     return data
 
 
+def main():
+    data = run()
+    sources = data.get("source_status", {})
+    return 0 if all(sources.get(key, {}).get("status") == "ok"
+                    for key in ("papers", "trials", "hdbuzz", "targets")) else 1
+
+
 if __name__ == "__main__":
-    run()
+    raise SystemExit(main())

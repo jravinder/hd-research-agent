@@ -30,6 +30,16 @@ def test_accepts_supplied_pmid():
         assert digest_writer.write_digest(PAPERS, {}, {}) == "Reported result [12345678]."
 
 
+def test_rejects_uncited_paper_claim():
+    with patch.object(digest_writer, "ask", return_value="A new paper proves the drug works."):
+        try:
+            digest_writer.write_digest(PAPERS, {}, {})
+        except ValueError as exc:
+            assert "omits citations" in str(exc)
+        else:
+            raise AssertionError("Uncited paper claim was accepted")
+
+
 def test_rejects_fabricated_pmid_in_a_group():
     for reply in ("Two results [12345678, 99999999].", "See PMIDs 12345678 and 99999999."):
         with patch.object(digest_writer, "ask", return_value=reply):
