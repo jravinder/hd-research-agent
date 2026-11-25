@@ -6,6 +6,7 @@ Run: python3 tests/test_evidence_synthesizer.py
 import json
 import sys
 import tempfile
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -42,7 +43,8 @@ def test_every_candidate_has_axes_and_tier():
 def test_clinical_trial_drug_outranks_speculative():
     brief = es.synthesize()
     tiers = {c["drug"].lower(): c["tier"][0] for c in brief["candidates"]}
-    # A drug in a real HD trial should be tier C or better (not D).
+    # A drug in a real HD trial should be tier C or better (not D). Old trial
+    # data still counts; the brief dates it (r20 review).
     for drug, tier in tiers.items():
         if "metformin" in drug or "nicotinamide riboside" in drug:
             check(f"{drug[:24]} is C-or-better", tier <= "C")
@@ -61,18 +63,40 @@ def test_other_condition_trial_does_not_create_third_hd_evidence_axis():
     with tempfile.TemporaryDirectory() as directory:
         data = Path(directory)
         fixtures = {
-            "hypotheses_tracker.json": {"hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
-            "clinical_validation.json": {"results": {"h1": {"drug": "Exampledrug", "verdict": "drug_in_other_trials"}}},
-            "convergence.json": {"ranked": [{"id": "h1", "experiment_count": 1}]},
-            "funding.json": {"top_projects": [{"title": "Unrelated biology"}]},
+            "hypotheses_tracker.json": {"last_run": datetime.now(timezone.utc).isoformat(), "hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
+            "clinical_validation.json": {"validated_at": datetime.now(timezone.utc).isoformat(), "results": {"h1": {"drug": "Exampledrug", "verdict": "drug_in_other_trials"}}},
+            "convergence.json": {"generated_at": datetime.now(timezone.utc).isoformat(), "ranked": [{"id": "h1", "experiment_count": 1}]},
+            "funding.json": {"generated_at": datetime.now(timezone.utc).isoformat(), "top_projects": [{"title": "Unrelated biology"}]},
         }
         for name, payload in fixtures.items():
             (data / name).write_text(json.dumps(payload))
         with patch.object(es, "DATA", data):
             candidate = es.synthesize()["candidates"][0]
         check("other-condition trial has zero HD clinical strength", candidate["axes"]["clinical"] == 0)
-        check("only two HD axes corroborate", candidate["independent_axes"] == 2)
+        check("unsupported experiment mentions do not corroborate", candidate["independent_axes"] == 1)
         check("candidate stays early tier", candidate["tier"].startswith("D"))
+
+
+def test_stale_clinical_source_is_dated_not_dropped():
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        now = datetime.now(timezone.utc)
+        fixtures = {
+            "hypotheses_tracker.json": {"last_run": now.isoformat(), "hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [90]}]},
+            "clinical_validation.json": {"validated_at": (now - timedelta(days=90)).isoformat(), "results": {"h1": {"drug": "Exampledrug", "verdict": "in_hd_trials"}}},
+            "convergence.json": {"generated_at": now.isoformat(), "ranked": [{"id": "h1", "experiment_count": 2}]},
+            "funding.json": {"generated_at": now.isoformat(), "top_projects": [{"title": "Exampledrug biology"}]},
+        }
+        for name, payload in fixtures.items():
+            (data / name).write_text(json.dumps(payload))
+        with patch.object(es, "DATA", data):
+            brief = es.synthesize()
+            markdown = (data / "evidence_brief.md").read_text()
+        candidate = brief["candidates"][0]
+        check("a real HD trial still counts when its check is old", candidate["axes"]["clinical"] == 2)
+        check("undirected experiment mentions give no corroboration", candidate["axes"]["convergence"] == 0)
+        check("stale clinical source disclosed", brief["source_status"]["clinical_trials"]["fresh"] is False)
+        check("brief names the old source", "clinical_trials" in markdown and "older than 45 days" in markdown)
 
 
 if __name__ == "__main__":
@@ -81,4 +105,6 @@ if __name__ == "__main__":
     test_every_candidate_has_axes_and_tier()
     test_clinical_trial_drug_outranks_speculative()
     test_graceful_when_axis_missing()
+    test_other_condition_trial_does_not_create_third_hd_evidence_axis()
+    test_stale_clinical_source_is_dated_not_dropped()
     print("\nAll evidence_synthesizer tests passed.")

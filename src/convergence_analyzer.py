@@ -9,13 +9,14 @@ For each tracked drug hypothesis, it counts how many separate experiment reports
 mention it, folds in the hypothesis score and the ClinicalTrials.gov verdict
 (from clinical_validation.json), and computes a convergence score:
 
-    convergence = experiments_mentioning * 12          (independent replication)
-                + hypothesis_score * 0.30              (mechanistic plausibility)
+    convergence = hypothesis_score * 0.30              (mechanistic plausibility)
                 + trial_bonus                          (30 real HD trial / 0 otherwise)
 
-Writes data/convergence.json — a ranked, source-cited view that lets readers
-distinguish "surfaced once, scored high by the model" from "converged across
-the whole research program and is already being tested in patients."
+Mention counts remain descriptive. A mention can be negative, so it is not
+corroboration until experiment findings carry a verified direction.
+
+Writes data/convergence.json with descriptive report mentions and a score from
+the hypothesis score and the clinical verdict. Mentions alone do not raise it.
 
 Pure stdlib. Reads only local files. Run: python3 src/convergence_analyzer.py
 """
@@ -94,8 +95,7 @@ def analyze():
                 break
 
         convergence = round(
-            len(mentioned_in) * 12
-            + hyp_score * 0.30
+            hyp_score * 0.30
             + TRIAL_BONUS.get(verdict, 0),
             1,
         )
@@ -106,6 +106,7 @@ def analyze():
             "hypothesis_score": hyp_score,
             "experiments_mentioning": mentioned_in,
             "experiment_count": len(mentioned_in),
+            "corroborating_experiment_count": 0,
             "clinical_verdict": verdict,
             "convergence_score": convergence,
         })
@@ -114,12 +115,11 @@ def analyze():
 
     payload = {
         "generated_at": datetime.now().isoformat(),
-        "method": ("convergence = 12*experiments_mentioning + 0.30*hypothesis_score "
+        "method": ("convergence = 0.30*hypothesis_score "
                    "+ trial_bonus (HD trial 30 / other-disease 0 / none 0)"),
-        "note": ("Convergence measures independent replication across the research "
-                 "program, not model confidence. A high convergence score means "
-                 "multiple experiments surfaced the candidate and/or a real trial "
-                 "exists — stronger evidence than a single high LLM score."),
+        "note": ("Experiment mentions are descriptive, not independent replication: "
+                 "a report can mention a candidate negatively. No experiment bonus "
+                 "is awarded until findings have a verified direction."),
         "ranked": results,
     }
     out = DATA / "convergence.json"
@@ -134,6 +134,7 @@ def analyze():
               f"{r['clinical_verdict']}")
     print(f"\nWrote {out}")
     print(f"{'='*70}")
+    return payload
 
 
 if __name__ == "__main__":
