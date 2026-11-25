@@ -80,6 +80,11 @@ def run():
         if not isinstance(readiness, str) or readiness not in EVIDENCE_WEIGHTS:
             readiness = "concept"
         relevance = analysis.get("relevance_score", 5)
+        try:
+            if float(relevance) < 5:
+                continue
+        except (TypeError, ValueError):
+            continue
 
         for target in targets:
             key = str(target).lower().strip()
