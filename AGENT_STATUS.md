@@ -3,7 +3,7 @@
 ## Current Codex review — 2026-11-25
 - Branch `codex/chief-preserve-fulltext` from `origin/main` (`ea623a8`); fixes legacy numeric PubMed IDs causing cached full text to be duplicated with abstracts when PMC is unavailable.
 - Regression failed before the fix and passes after it. Data resilience: 38 passed. Applicable Python suite: 384 passed, 1 deselected, 268 subtests passed. Site links, workspace freshness, and diff checks passed.
-- Evidence: `docs/evidence/chief-preserve-fulltext.md`. Next: review the PR; no merge or deployment was performed.
+- PR #448: https://github.com/jravinder/hd-research-agent/pull/448. Evidence: `docs/evidence/chief-preserve-fulltext.md`. Next: review the PR; no merge or deployment was performed.
 
 Last updated: 2026-11-25
 
