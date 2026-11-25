@@ -147,28 +147,9 @@
         "UCHL3 inhibitor"
       ],
       "trials": [],
-      "other_trials": [
-        {
-          "nct_id": "NCT01569919",
-          "title": "A Phase II Trial to Assess TroVax\u00ae Plus Chemotherapy in Patients With Malignant Pleural Mesothelioma",
-          "phase": "PHASE2",
-          "status": "UNKNOWN"
-        },
-        {
-          "nct_id": "NCT01254175",
-          "title": "Evaluating the Safety and Immunogenicity of a Human Parainfluenza Type 3 (HPIV3) Virus Vaccine in Infants and Children",
-          "phase": "PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT00316524",
-          "title": "A Randomized, Double-blind, Placebo-controlled Study on Immunogenicity and Safety of MVA-BN (IMVAMUNE\u2122) Smallpox Vaccine",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
-        }
-      ],
+      "other_trials": [],
       "hd_trial_count": 0,
-      "verdict": "drug_in_other_trials"
+      "verdict": "not_verified"
     },
     "h011": {
       "drug": "Lipid modulators / cholesterol regulators",
@@ -176,28 +157,9 @@
         "Lipid modulators"
       ],
       "trials": [],
-      "other_trials": [
-        {
-          "nct_id": "NCT02642146",
-          "title": "Treatment of Digital Ulcers in Korean Patients With Systemic Sclerosis: a Prospective Cohort Study",
-          "phase": "N/A",
-          "status": "TERMINATED"
-        },
-        {
-          "nct_id": "NCT05508529",
-          "title": "Natural Modulators of Immune Function and Mood",
-          "phase": "NA",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT02381145",
-          "title": "Dietary Polyphenols and Insulin Sensitivity in Overweight and Obese Humans",
-          "phase": "NA",
-          "status": "COMPLETED"
-        }
-      ],
+      "other_trials": [],
       "hd_trial_count": 0,
-      "verdict": "drug_in_other_trials"
+      "verdict": "not_verified"
     },
     "h012": {
       "drug": "CYP46A1 activators (efavirenz)",

@@ -29,15 +29,28 @@ OUT = DATA / "citation_validation.json"
 
 ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 
-# PMIDs are 7-8 digit numbers. Exclude NCT trial ids (NCTxxxxxxxx) and years.
-PMID_RE = re.compile(r"(?<![A-Za-z0-9])(\d{7,8})(?![0-9])")
-NCT_RE = re.compile(r"NCT\d+", re.IGNORECASE)
+# Only citation-shaped numbers are PMIDs. Grants and sample IDs can also have
+# seven or eight digits and must not count as broken citations.
+PMID_RE = re.compile(r"(?<!\d)\d{7,8}(?!\d)")
+CITATION_RE = re.compile(
+    r"\[(\d{7,8})\]|\bPMID\s*[:#]?\s*(\d{7,8})\b|"
+    r"pubmed\.ncbi\.nlm\.nih\.gov/(\d{7,8})(?:/|\b)", re.IGNORECASE,
+)
+PMID_LIST_RE = re.compile(r"\bPMIDs?\s+(?:attempted|used|cited)\s*:\s*([\d,\s]+)", re.IGNORECASE)
+# Grouped citations "(41648569, 40730592)" / "[38267530; 40368883]" and saved
+# JSON fields such as "based_on_papers": ["38267530"] (r20 review: these are
+# real citations in the reports; compound IDs like CHDI-00340246 are not).
+GROUP_RE = re.compile(r"[(\[]\s*(\d{7,8}(?:\s*[,;]\s*\d{7,8})*)\s*[)\]]")
+FIELD_RE = re.compile(r'"(?:pmids?|based_on_papers|counter_pmids|cited_pmids)"\s*:\s*\[?([^\]\n]*)',
+                      re.IGNORECASE)
 
 
 def _extract_pmids(text: str) -> set[str]:
-    # Blank out NCT ids first so their digits aren't mistaken for PMIDs.
-    cleaned = NCT_RE.sub(" ", text)
-    return set(PMID_RE.findall(cleaned))
+    found = {next(group for group in match.groups() if group) for match in CITATION_RE.finditer(text)}
+    for pattern in (PMID_LIST_RE, GROUP_RE, FIELD_RE):
+        for match in pattern.finditer(text):
+            found.update(PMID_RE.findall(match.group(1)))
+    return found
 
 
 def collect_cited() -> tuple[set[str], list[str]]:
@@ -85,7 +98,7 @@ def main():
     unknown = [p for p in pmid_list if resolved.get(p) is None]
 
     checked = len(real) + len(fake)
-    integrity = round(100 * len(real) / checked, 1) if checked else 100.0
+    integrity = round(100 * len(real) / checked, 1) if checked else None
 
     payload = {
         "checked_at": datetime.now().isoformat(),
@@ -98,7 +111,8 @@ def main():
         "unresolved_pmids": fake,
         "note": ("Each cited PMID is checked against the live PubMed API. "
                  "integrity_pct = resolved / (resolved + unresolved). Unresolved "
-                 "PMIDs are potential hallucinations or typos and should be fixed."),
+                 "PMIDs are potential hallucinations or typos and should be fixed. "
+                 "When no PMIDs were checked, integrity is unknown."),
     }
     json.dump(payload, open(OUT, "w"), indent=2)
 
@@ -109,7 +123,8 @@ def main():
     print(f"  Unresolved:   {len(fake)}  {fake if fake else ''}")
     if unknown:
         print(f"  Network-unknown (not counted): {len(unknown)}")
-    print(f"  Integrity:    {integrity}%")
+    print(f"  Integrity:    {integrity}%" if integrity is not None
+          else "  Integrity:    unknown (no PMIDs checked)")
     print(f"\nWrote {OUT}")
     print("=" * 68)
 

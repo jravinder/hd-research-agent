@@ -35,7 +35,7 @@ hd-research-agent/
 │   └── experiment_001_results.json # Raw experiment results
 ├── src/
 │   ├── data_fetcher.py       # Pulls from PubMed, ClinicalTrials.gov, HDBuzz, Open Targets
-│   ├── build_site.py         # Generates index.html from data.json, deploys via git push
+│   ├── build_site.py         # Generates index.html from data.json for PR review
 │   ├── literature_agent.py   # PubMed paper fetcher + LLM analyzer
 │   ├── repurposing_scanner.py # 16 HD targets, drug hypothesis generator
 │   ├── trial_tracker.py      # ClinicalTrials.gov monitor
@@ -50,10 +50,10 @@ hd-research-agent/
 ## Development Commands
 
 ```bash
-# Rebuild site from live data (fetches + generates + deploys)
+# Rebuild site from saved data (generates only)
 cd src && python3 build_site.py
 
-# Rebuild without deploying
+# Legacy workflow flag (builds never deploy)
 python3 build_site.py --no-deploy
 
 # Just fetch fresh data
@@ -94,7 +94,7 @@ Like refereai-cosmos cached Cosmos Reason 2 outputs for offline playback, experi
 Edge inference for the research pipeline (Jetson Ollama Gemma 4); hosted Gemma 4 via Google AI Studio for the interactive chatbot (Vercel serverless cannot reach the LAN Jetson). One `src/llm.py` abstracts both backends via the `HD_LLM_BACKEND` env switch. The overnight autoresearch loops still run free on the Jetson at zero cost per run; the live chatbot uses the hosted Gemma 4 endpoint so the deployed site is self-contained.
 
 ### Vercel + static HTML
-Same pattern as refereai-cosmos: static HTML on Vercel, no framework, instant deploys. build_site.py generates the HTML, git push triggers deploy.
+Same pattern as refereai-cosmos: static HTML on Vercel, no framework. build_site.py generates the HTML; a reviewed PR publishes it.
 
 ### Agentic pipeline pattern
 From cosmos_sports_agent.py: input → LLM (with domain prompt) → parse structured output → score → feed back in. The autoresearch loop follows the same pattern: papers → LLM analysis → hypotheses → score → refine → repeat.
@@ -109,7 +109,7 @@ Our core differentiator: **chat with the actual research, not summaries.**
 Most HD resources show titles, abstracts, or journalist summaries. We pull full-text papers from PubMed Central, chunk them by section, and let people ask questions against the actual Methods, Results, and Discussion sections. The chatbot cites specific paper sections, not just titles.
 
 This compounds over time:
-- Every paper scout run adds full-text chunks to the knowledge base
+- The daily refresh adds PubMed Central full text for up to 10 new HD papers per run (`knowledge_base.py --max-new 10`). Papers without open-access full text are searchable as abstracts only, and chat results label them `section: abstract`.
 - Every experiment we run adds hypotheses and findings
 - The chatbot gets smarter as the corpus grows
 - Nobody else is doing this for HD

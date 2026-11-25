@@ -1,27 +1,27 @@
 {
   "buildCommand": "python3 scripts/prepare_vercel_static.py",
   "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "Content-Security-Policy", "value": "frame-ancestors 'self'"},
+        {"key": "X-Frame-Options", "value": "SAMEORIGIN"}
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/chat",
       "destination": "/api/chat.py"
-    },
-    {
-      "source": "/api/translate",
-      "destination": "/api/translate.py"
     }
   ],
   "functions": {
     "api/chat.py": {
       "runtime": "@vercel/python@4.5.0",
       "maxDuration": 60,
-      "includeFiles": "{src/**,data/**,api/translate.py}",
+      "includeFiles": "{src/**,data/**}",
       "excludeFiles": "{.git/**,.venv*/**,public/**,docs/**,notebooks/**,txgnn_lib/**,wiki/**,media/**,scripts/**,tmp-*.png,*.html,*.md,Dockerfile,SUBMISSION.md,README.md,CLAUDE.md,AGENTS.md}"
-    },
-    "api/translate.py": {
-      "runtime": "@vercel/python@4.5.0",
-      "maxDuration": 15,
-      "excludeFiles": "{.git/**,.venv*/**,public/**,data/**,docs/**,notebooks/**,src/**,txgnn_lib/**,wiki/**,media/**,scripts/**,tmp-*.png,*.html,*.md,Dockerfile,SUBMISSION.md,README.md,CLAUDE.md,AGENTS.md}"
     }
   }
 }

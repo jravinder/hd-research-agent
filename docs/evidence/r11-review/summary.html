@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #422 review: 4 fixes right, 1 corrected, 1 conflict removed</h1><p class="sub">Codex round 11 fixes, reviewed 24 Nov 2026. 242 tests and 249 subtests pass. No overlap with #415 to #421.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>Model output cannot replace the measured falsification counts</td><td class="ok">Right and tested. Only verdict, summary and fetched PMIDs come from the model.</td></tr>
+<tr><td>2</td><td>Trial registration no longer says "human safety data exists"</td><td class="ok">Right and tested. No other chat text makes this claim.</td></tr>
+<tr><td>3</td><td>The refiner scores a hypothesis only on papers it has not read</td><td class="ok">Right and tested. Old hypotheses have no read list yet, so the next run reads their papers once more.</td></tr>
+<tr><td>4</td><td>Five sampled abstracts cannot clear a larger search ("sample_limited")</td><td class="ok">Right and tested. No page reads these verdicts, so the new label breaks nothing.</td></tr>
+<tr><td>5</td><td>Paper Scout reads up to 1,000 results and keeps the checkpoint when PubMed has more</td><td class="fix">Data loss. A truncated query was skipped, and the run stopped before saving, so it also threw away the papers that every other query had found. Now it records and saves them, and keeps the checkpoint. It also conflicted with #419; it now merges cleanly. Tested. Live counts: the largest query has 885 hits in 400 days, so truncation is rare today.</td></tr></table>
+<p>Merge note: only AGENT_STATUS.md conflicts with #351 and #412 to #420. Keep all entries. Next: regenerate data/falsification_report.json.</p>
+</body></html>

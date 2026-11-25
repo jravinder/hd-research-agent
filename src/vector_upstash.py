@@ -10,6 +10,7 @@ Setup:
 """
 
 import json
+import hashlib
 import os
 import sys
 import time
@@ -60,8 +61,9 @@ def build():
         print("No knowledge_base.json. Run knowledge_base.py first.")
         return
 
-    with open(KB_FILE) as f:
-        kb = json.load(f)
+    kb_bytes = KB_FILE.read_bytes()
+    kb = json.loads(kb_bytes)
+    kb_build_id = hashlib.sha256(kb_bytes).hexdigest()
 
     chunks = kb.get("chunks", [])
     print(f"  Chunks: {len(chunks)}")
@@ -88,6 +90,7 @@ def build():
                         "id": str(idx),
                         "vector": embedding,
                         "metadata": {
+                            "kb_build_id": kb_build_id,
                             "pmid": chunk.get("pmid", ""),
                             "title": title[:200],
                             "section": chunk.get("section", ""),

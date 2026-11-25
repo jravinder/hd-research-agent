@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #432 review: 2 fixes right, 2 corrected, 1 duplicate removed; no secrets in logs</h1><p class="sub">Codex round 18 fixes, reviewed 24 Nov 2026. 251 tests pass. Merged with #415, #416, #420, #426, #427, #430 and #431: 287 pass, and every test file passes alone.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>HDinHD log keeps only scheme, host and path</td><td class="ok">Right and tested. Existing logs checked: data/hdinhd_access.json has only "response_type=code" (the OAuth flow name, not a code) and an already-redacted client_id. The live log was never committed.</td></tr>
+<tr><td>2</td><td>Remove the public /api/translate route</td><td class="fix">Duplicate of #416, which removes the route and moves the module, with a test. This copy conflicted with #412 and #416. Removed here.</td></tr>
+<tr><td>3</td><td>Experiment 23 stops instead of writing a report when the LLM fails</td><td class="ok">Right and tested.</td></tr>
+<tr><td>4</td><td>Topic search needs the query's topic words</td><td class="fix">Corrected. Requiring every word returned nothing for "what did we find about lithium" and "thiamine biotin experiment findings". Now only topic words must all match: in 1 or more experiments, at most half, not question filler. Real data: lithium gives EXP-001, thiamine gives EXP-023, NAD gives EXP-010.</td></tr>
+<tr><td>5</td><td>The wiki counts each paper once per target</td><td class="fix">Corrected. 22 rows keep the PMID under "paper", which Codex missed; they still counted once per row. Tested with both shapes.</td></tr></table>
+<p>Also fixed: #420 and #430 conflicted on build_site.py imports; #430 no longer imports re.</p>
+</body></html>

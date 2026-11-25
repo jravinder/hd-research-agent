@@ -35,7 +35,6 @@ CRITICAL_PAGE_PATHS = [
 
 CRITICAL_API_PATHS = [
     "/api/chat",
-    "/api/translate",
 ]
 
 # Runtime fetches in dashboard.html and hypotheses.html are not HTML links.
@@ -191,6 +190,8 @@ def request_status(url: str, method: str, timeout: float) -> tuple[int | None, s
     request = Request(url, data=data, method=method, headers=headers)
     try:
         with urlopen(request, timeout=timeout) as response:
+            if method == "GET" and response.geturl() != url:
+                return None, f"redirected to {response.geturl()}"
             return response.status, response.reason
     except HTTPError as exc:
         with exc:

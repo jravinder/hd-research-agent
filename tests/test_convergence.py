@@ -6,6 +6,9 @@ Run: python3 tests/test_convergence.py
 import json
 import subprocess
 import sys
+import tempfile
+from datetime import datetime, timezone
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -45,6 +48,21 @@ def test_trial_bonus_monotonic():
     check("HD-trial bonus > other", ca.TRIAL_BONUS["in_hd_trials"] > ca.TRIAL_BONUS["drug_in_other_trials"])
     check("other-condition registration does not increase HD score",
           ca.TRIAL_BONUS["drug_in_other_trials"] == ca.TRIAL_BONUS["no_trials_found"])
+
+
+def test_negative_mention_does_not_raise_evidence_score():
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        (data / "hypotheses_tracker.json").write_text(json.dumps({
+            "last_run": datetime.now(timezone.utc).isoformat(),
+            "hypotheses": [{"id": "h1", "drug": "Exampledrug", "scores": [80]}]}))
+        (data / "experiment_001_report.md").write_text(
+            "Exampledrug failed to improve HD outcomes in this experiment.")
+        with patch.object(ca, "DATA", data):
+            row = ca.analyze()["ranked"][0]
+        check("negative report is only a mention", row["experiment_count"] == 1)
+        check("negative report gives no corroboration", row["corroborating_experiment_count"] == 0)
+        check("negative report gives no score bonus", row["convergence_score"] == 24)
 
 
 if __name__ == "__main__":

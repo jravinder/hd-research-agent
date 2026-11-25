@@ -23,7 +23,6 @@ The only Huntington's Disease entry in the competition. The only research-accele
 |---|---|
 | **Live demo** | https://hdresearch.xyz |
 | **Live chatbot** (Gemma 4 agentic + image upload) | https://hdresearch.xyz/chat.html |
-| Latency-optimized host (Google Cloud Run, direct URL) | https://hd-research-hub-29376102730.us-central1.run.app |
 | Backup mirror (Vercel direct URL) | https://hd-research-agent.vercel.app/chat.html |
 | GitHub repo | https://github.com/jravinder/hd-research-agent |
 | Kaggle notebook (reproducible) | `notebooks/gemma4_hd_research.ipynb` — to be uploaded to Kaggle |

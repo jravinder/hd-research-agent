@@ -138,8 +138,8 @@ def validate_publications(root=ROOT) -> list[str]:
         status = record.get("status")
         if status not in ("published", "draft"):
             fail("status must be published or draft")
-        if record.get("run_state") not in ("completed", "partial", "design"):
-            fail("run_state must be completed, partial or design")
+        if record.get("run_state") not in ("completed", "partial", "design", "blocked"):
+            fail("run_state must be completed, partial, design or blocked")
         version = record.get("version", 1)
         if type(version) is not int or version < 1:
             fail("version must be a positive integer")
@@ -193,7 +193,7 @@ def validate_publications(root=ROOT) -> list[str]:
         if not isinstance(reviewed, dict):
             fail("reviewed_sources must be a path-to-sha256 mapping")
             reviewed = {}
-        expected = {value for field, value in valid_paths.items() if field != "page"}
+        expected = set(valid_paths.values())
         for path, digest in reviewed.items():
             if path not in expected:
                 fail(f"unexpected reviewed source path: {path!r}")
@@ -238,6 +238,10 @@ def validate_publications(root=ROOT) -> list[str]:
                 errors.append(f"{label}: {field} must stay on the same experiment number")
             if other.get(back) != record.get("id"):
                 errors.append(f"{label}: {field} is not reciprocated by {link}")
+            if (field == "superseded_by" and type(record.get("version", 1)) is int
+                    and type(other.get("version", 1)) is int
+                    and other.get("version", 1) <= record.get("version", 1)):
+                errors.append(f"{label}: successor {link} must have a higher version")
     for report in sorted((root / "data").glob("experiment_*_report.md")):
         relative = report.relative_to(root).as_posix()
         if relative not in registered:

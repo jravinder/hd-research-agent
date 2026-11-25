@@ -242,10 +242,22 @@ document.addEventListener('DOMContentLoaded', function() {
     var el = document.getElementById(t.id);
     if (!el) return;
 
+    // AlphaFold DB retires old model versions (v4 now returns 404), so ask its
+    // API for the current file. If the API fails, try the v6 file.
+    var accession = t.alphafold.split('-')[1];
+    var fallback = 'https://alphafold.ebi.ac.uk/files/' + t.alphafold + '-model_v6.cif';
+    fetch('https://alphafold.ebi.ac.uk/api/prediction/' + accession)
+      .then(function(r) { return r.ok ? r.json() : []; })
+      .then(function(rows) { return (rows[0] && rows[0].cifUrl) || fallback; })
+      .catch(function() { return fallback; })
+      .then(function(url) { render(el, url); });
+  });
+
+  function render(el, url) {
     var viewer = new PDBeMolstarPlugin();
     viewer.render(el, {
       customData: {
-        url: 'https://alphafold.ebi.ac.uk/files/' + t.alphafold + '-model_v4.cif',
+        url: url,
         format: 'cif',
       },
       alphafoldView: true,
@@ -255,7 +267,7 @@ document.addEventListener('DOMContentLoaded', function() {
       landscape: true,
       reactive: true,
     });
-  });
+  }
 });
 </script>
 

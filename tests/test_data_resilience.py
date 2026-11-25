@@ -115,6 +115,15 @@ class FetchResilienceTests(OfflineTest):
             self.assertEqual(result["source_status"][key]["status"], "error")
             self.assertEqual(result["source_status"][key]["last_updated"], OLD)
 
+    def test_cli_reports_partial_refresh_as_failure(self):
+        with patch.object(df, "run", return_value={"source_status": {
+            "papers": {"status": "ok"},
+            "trials": {"status": "error"},
+            "hdbuzz": {"status": "ok"},
+            "targets": {"status": "ok"},
+        }}):
+            self.assertEqual(df.main(), 1)
+
     def test_partial_failure_retains_source_age_across_repeated_runs(self):
         self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
             "identificationModule": {"nctId": "NCT2"},
@@ -225,8 +234,8 @@ class KnowledgeBaseResilienceTests(OfflineTest):
     def setUp(self):
         super().setUp()
         self.papers = {
-            "1": {"title": "Paper one", "abstract": "Abstract one."},
-            "2": {"title": "Paper two", "abstract": "Abstract two."},
+            "1": {"title": "Huntington paper one", "abstract": "Abstract one."},
+            "2": {"title": "Huntington paper two", "abstract": "Abstract two."},
         }
         self.write_json("corpus.json", {"papers": self.papers})
         self.cached = {
@@ -248,6 +257,18 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         result = self.read_json("knowledge_base.json")
         self.assertEqual(result["papers"].get("1"), self.cached["papers"]["1"])
         self.assertEqual([c for c in result["chunks"] if c["pmid"] == "1"], self.cached["chunks"])
+
+    def test_max_new_only_adds_new_hd_papers_and_keeps_cache(self):
+        # Critique #3: the daily job adds new papers only, bounded, and skips off-topic ones.
+        self.papers["3"] = {"title": "Cancer grade transformer (HTT)", "abstract": "Pathology reports."}
+        self.papers["4"] = {"title": "Huntington paper four", "abstract": "Abstract four."}
+        self.write_json("corpus.json", {"papers": self.papers})
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual(result["papers"].get("1"), self.cached["papers"]["1"])
+        self.assertIn("2", result["papers"])
+        self.assertNotIn("3", result["papers"])
+        self.assertNotIn("4", result["papers"])
 
     def test_failed_download_without_cache_falls_back_to_abstract(self):
         kb.build_kb()
@@ -307,6 +328,25 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual(result["chunks"], self.cached["chunks"])
         self.assertEqual(result["papers"], self.cached["papers"])
 
+    def test_removed_corpus_paper_is_removed_from_cached_kb(self):
+        self.write_json("corpus.json", {"papers": {"2": self.papers["2"]}})
+        kb.build_kb()
+        result = self.read_json("knowledge_base.json")
+        self.assertNotIn("1", result["papers"])
+        self.assertEqual({chunk["pmid"] for chunk in result["chunks"]}, {"2"})
+        self.assertEqual(result["stats"]["total_papers"], 1)
+
+    def test_numeric_chunk_pmid_of_a_current_paper_is_kept(self):
+        # r22 review: 1,526 of 1,571 saved chunks hold the PMID as a number,
+        # while corpus keys are text. Comparing them directly dropped them all.
+        cached = self.read_json("knowledge_base.json")
+        for chunk in cached["chunks"]:
+            chunk["pmid"] = int(chunk["pmid"])
+        self.write_json("knowledge_base.json", cached)
+        kb.build_kb()  # The full-text download fails, so the cached chunk is the only copy.
+        texts = [c["text"] for c in self.read_json("knowledge_base.json")["chunks"]]
+        self.assertIn("Cached results.", texts)
+
     def test_mixed_refresh_keeps_failed_paper_and_ingests_successful_paper(self):
         def fulltext(method, url, **kwargs):
             return response(PMC_XML) if kwargs["params"]["id"] == "PMC2" else response("outage", 503)
@@ -344,6 +384,15 @@ class AnalyzerResilienceTests(OfflineTest):
 
     def test_orchestrator_retries_legacy_failed_entries(self):
         self.assertEqual(run_all.check_new_papers(), 1)
+
+    def test_pmc_conversion_outage_does_not_mark_abstract_analyzed(self):
+        self.routes[PMC_CONVERT] = requests.ConnectionError("idconv unavailable")
+        before = self.read_json("analysis_log.json")
+        with patch.object(pa, "analyze_paper") as analyze, patch.object(pa.time, "sleep"):
+            with self.assertRaises(requests.ConnectionError):
+                pa.run()
+        analyze.assert_not_called()
+        self.assertEqual(self.read_json("analysis_log.json"), before)
 
     def test_failed_analysis_is_retried_and_good_analysis_is_untouched(self):
         self.routes[f"{pa.OLLAMA_BASE}/api/chat"] = response({"message": {"content": json.dumps(FINDING)}})

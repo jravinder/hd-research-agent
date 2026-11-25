@@ -43,7 +43,7 @@ tailwind.config = { theme: { extend: { colors: {
       <div id="google_translate_element" class="hidden sm:block"></div>
       <div class="flex items-center gap-1">
         <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-        <span class="text-xs text-on-surface-variant opacity-60" id="status">Grounded</span>
+        <span class="text-xs text-on-surface-variant opacity-60" id="status">Ready</span>
       </div>
     </div>
   </div>
@@ -299,7 +299,7 @@ function addMessage(role, content, meta = {}) {
         <div class="bg-white text-on-surface px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10">
           ${renderTools(meta.toolsUsed)}
           <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 mb-2 flex items-center gap-2">
-            <span>Grounded response</span>
+            <span>${responseLabel(meta)}</span>
             ${meta.model ? `<span class="font-mono normal-case tracking-normal text-stone-400">${escapeHtml(meta.model)}</span>` : ''}
           </div>
           <div class="leading-relaxed">${formatResponse(content)}</div>
@@ -310,6 +310,14 @@ function addMessage(role, content, meta = {}) {
   }
   messagesEl.appendChild(div);
   messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+// Say what kind of answer this is; never claim "grounded" (agy/Codex r16 #5).
+function responseLabel(meta = {}) {
+  if (meta.guardrail) return 'Safety redirect';
+  if (meta.answerStatus === 'source_fallback') return meta.sources?.length ? 'Source summary' : 'Answer unavailable';
+  if (meta.answerStatus === 'unavailable') return 'Service unavailable';
+  return 'Research response';
 }
 
 // Progressive status messages — the backend doesn't stream, so we cycle
@@ -477,7 +485,7 @@ async function sendMessage(message) {
     if (!resp.ok) {
       outcome = 'http_error';
       const err = await resp.json();
-      addMessage('assistant', 'Something went wrong: ' + (err.error || 'Unknown error'));
+      addMessage('assistant', 'Something went wrong: ' + (err.error || 'Unknown error'), {answerStatus: 'unavailable'});
       return;
     }
     const data = await resp.json();
@@ -486,9 +494,12 @@ async function sendMessage(message) {
       toolsUsed: data.tools_used || [],
       citationWarning: data.citation_warning || '',
       model: data.model || '',
+      answerStatus: data.answer_status || '',
+      guardrail: data.guardrail || '',
     });
     if (data.corpus_size) corpusCountEl.textContent = data.corpus_size;
-    history = boundedHistory(history.concat([
+    // A guardrail exchange stays out of history, so the next question is screened on its own.
+    if (!data.guardrail) history = boundedHistory(history.concat([
       { role: 'user', content: sentImage ? userTurn + '\n[Image not retained in conversation history.]' : userTurn },
       { role: 'assistant', content: data.response },
     ]));
@@ -497,11 +508,11 @@ async function sendMessage(message) {
       : 'empty_response';
   } catch (e) {
     removeTyping();
-    addMessage('assistant', 'The chatbot is temporarily unavailable. You can browse the experiment reports or check back in a moment.');
+    addMessage('assistant', 'The chatbot is temporarily unavailable. You can browse the experiment reports or check back in a moment.', {answerStatus: 'unavailable'});
   } finally {
     globalThis.HDAnalytics?.track('chat_complete', {outcome});
     sendBtn.disabled = false;
-    statusEl.textContent = 'Grounded';
+    statusEl.textContent = outcome === 'complete' ? 'Ready' : 'Check response';
     chatInput.focus();
   }
 }
@@ -514,7 +525,12 @@ chatForm.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(cha
 chatInput.focus();
 
 // Home-page persona cards link in here as chat.html?q=<question>.
-// Prefill the input and auto-submit so the user lands mid-conversation.
+// Prefill the input. Send it only when the link came from this site, so a link
+// or hidden frame on another site cannot spend model calls without a click.
+function cameFromThisSite() {
+  try { return new URL(document.referrer).origin === window.location.origin; }
+  catch (_) { return false; }
+}
 (function() {
   try {
     var params = new URLSearchParams(window.location.search);
@@ -522,7 +538,7 @@ chatInput.focus();
     if (q && q.trim()) {
       chatInput.value = q;
       // Tiny delay so the welcome bubble paints first, then the question fires.
-      setTimeout(function() { sendMessage(q); }, 150);
+      if (cameFromThisSite()) setTimeout(function() { sendMessage(q); }, 150);
       // Clean the URL so refreshing doesn't re-fire.
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, '', window.location.pathname);

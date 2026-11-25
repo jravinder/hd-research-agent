@@ -18,7 +18,14 @@ COPY src ./src
 COPY api ./api
 COPY data ./data
 COPY scripts ./scripts
-COPY *.html shared.css shared.js vercel.json ./
+COPY media ./media
+# Keep this list the same as the assets in scripts/prepare_vercel_static.py.
+COPY *.html shared.css shared.js analytics.js research-workspace.css research-workspace.js \
+     favicon.svg og-image.svg sitemap.xml robots.txt vercel.json ./
+
+# Run as a user without root rights.
+RUN useradd --system --no-create-home app
+USER app
 
 EXPOSE 8080
 

@@ -12,7 +12,7 @@ A hypothesis that survives a genuine attempt to break it is stronger than one
 that was only ever asked to confirm itself.
 
 Writes data/falsification_report.json + .md:
-  per hypothesis -> {disconfirming_hits, verdict (challenged/weakened/survives),
+  per hypothesis -> {disconfirming_hits, verdict (challenged/weakened/survives/sample_limited),
                      summary, counter_pmids}
 
 Uses Gemma via Ollama for the assessment; degrades to retrieval-only if the LLM
@@ -53,6 +53,26 @@ def _primary_term(label: str) -> str:
     return re.split(r"[/(]", label)[0].strip()
 
 
+CLASS_WORDS = re.compile(
+    r"\b(?:activators?|inhibitors?|modulators?|agents?|therap(?:y|ies)|chimeras|antagonists?|"
+    r"agonists?|enhancers?|blockers?|openers?|restorers?|stabili[sz]ers?|disruptors?|chelators?|"
+    r"analogues?|pathway|axis|compounds?|series|candidate|mAbs?)\b", re.I)
+SPONSORS = re.compile(
+    r"\b(?:Therapeutics|Pharma\w*|Novartis|Roche|Hoffmann|Bayer|AskBio|Sarepta|Spark|Alnylam|"
+    r"uniQure|Vico|Rgenta|NTRC)\b", re.I)
+
+
+def _search_terms(label: str, limit: int = 5) -> list[str]:
+    """Search each named agent separately: "GLP-1R agonists (semaglutide /
+    liraglutide)" gives semaglutide and liraglutide, not the class name."""
+    label = re.split(r"\s+[\u2014-]{1,2}\s+", label)[0]  # drop a trailing "— note"
+    parts = re.split(r"\s*(?:/|\+|;|\(|\)|(?<!\d),|,(?!\d))\s*", label)
+    terms = [p.strip(" .") for p in parts]
+    terms = [t for t in terms if len(t) >= 3 and len(t.split()) <= 3 and re.search(r"[^\W\d_]", t)
+             and not CLASS_WORDS.search(t) and not SPONSORS.search(t)]
+    return list(dict.fromkeys(terms))[:limit] or [_primary_term(label)]
+
+
 def esearch(term: str, max_results: int = 5) -> list[str]:
     q = f'{term} AND (huntington OR neurodegeneration) AND {DISCONFIRM}'
     url = f"{ESEARCH}?db=pubmed&term={urllib.parse.quote(q)}&retmax={max_results}&retmode=json&sort=relevance"
@@ -60,8 +80,8 @@ def esearch(term: str, max_results: int = 5) -> list[str]:
         with urllib.request.urlopen(url, timeout=20) as r:
             d = json.loads(r.read())
         return d.get("esearchresult", {}).get("idlist", []), int(d.get("esearchresult", {}).get("count", 0))
-    except Exception:
-        return [], 0
+    except Exception as exc:
+        raise RuntimeError("PubMed counter-evidence search failed") from exc
 
 
 def fetch_abstracts(pmids: list[str]) -> list[dict]:
@@ -71,8 +91,8 @@ def fetch_abstracts(pmids: list[str]) -> list[dict]:
     try:
         with urllib.request.urlopen(url, timeout=25) as r:
             root = ET.fromstring(r.read())
-    except Exception:
-        return []
+    except Exception as exc:
+        raise RuntimeError("PubMed counter-evidence fetch failed") from exc
     out = []
     for art in root.findall(".//PubmedArticle"):
         pid = art.findtext(".//PMID") or ""
@@ -124,6 +144,35 @@ Return JSON only:
                 "counter_pmids": [c["pmid"] for c in counter]}
 
 
+def _safe_assessment(value: dict, counter: list[dict]) -> dict:
+    """Keep model prose separate from measured identifiers and search counts."""
+    if not isinstance(value, dict):
+        value = {}
+    verdict = value.get("verdict")
+    allowed = {"challenged", "weakened", "survives", "not_relevant",
+               "no_counter_evidence_found", "assessment_unavailable", "retrieval_only"}
+    if verdict not in allowed:
+        verdict = "assessment_unavailable"
+    summary = value.get("summary")
+    if not isinstance(summary, str):
+        summary = "Model assessment was unavailable."
+    available = {str(c.get("pmid")) for c in counter}
+    pmids = value.get("counter_pmids")
+    if not isinstance(pmids, list):
+        pmids = []
+    return {"verdict": verdict, "summary": summary[:1200],
+            "counter_pmids": [str(p) for p in pmids if str(p) in available]}
+
+
+def _coverage_verdict(verdict: str, total_hits: int, papers_examined: int) -> str:
+    """A small relevance-ranked sample cannot clear every matching paper."""
+    if total_hits > papers_examined and verdict in {
+        "survives", "not_relevant", "no_counter_evidence_found"
+    }:
+        return "sample_limited"
+    return verdict
+
+
 def run():
     tracker = json.load(open(DATA / "hypotheses_tracker.json"))
     hyps = sorted(tracker.get("hypotheses", []),
@@ -134,28 +183,37 @@ def run():
     results = []
     for h in hyps:
         drug = h["drug"]
-        term = _primary_term(drug)
-        pmids, total = esearch(term)
-        time.sleep(0.34)
-        counter = fetch_abstracts(pmids)
+        terms = _search_terms(drug)
+        pmids, total = [], 0
+        for term in terms:
+            found, count = esearch(term)
+            pmids.extend(found)
+            total += count
+            time.sleep(0.34)
+        counter = fetch_abstracts(list(dict.fromkeys(pmids)))
         time.sleep(0.34)
         assessment = assess(drug, h.get("rationale", ""), counter) if have_llm else {
             "verdict": "retrieval_only",
             "summary": f"{total} disconfirming-query hits; {len(counter)} fetched. Enable Ollama for assessment.",
             "counter_pmids": [c["pmid"] for c in counter]}
-        print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment.get('verdict')}")
+        assessment = _safe_assessment(assessment, counter)
+        assessment["verdict"] = _coverage_verdict(assessment["verdict"], total, len(counter))
+        print(f"  {drug[:44]:44s} hits={total:3d} -> {assessment['verdict']}")
         results.append({
-            "id": h["id"], "drug": drug, "search_term": term,
+            "id": h["id"], "drug": drug, "search_term": terms[0],
+            "search_terms": terms,
             "disconfirming_hits": total, "counter_papers_examined": len(counter),
-            **assessment,
+            "verdict": assessment["verdict"], "summary": assessment["summary"],
+            "counter_pmids": assessment["counter_pmids"],
         })
 
     payload = {
         "generated_at": datetime.now().isoformat(),
         "model": MODEL if have_llm else None,
         "method": ("Adversarial: for each top hypothesis, search PubMed with "
-                   "disconfirming terms, then ask a skeptical reviewer if the "
-                   "evidence challenges the claim. Corrects the confirm-only bias."),
+                   "disconfirming terms, examine up to five relevance-ranked abstracts, "
+                   "then ask a skeptical reviewer if the sampled evidence challenges "
+                   "the claim. Unexamined hits cannot clear a hypothesis."),
         "results": results,
     }
     json.dump(payload, open(OUT_JSON, "w"), indent=2)
@@ -169,7 +227,8 @@ def run():
         lines.append(f"| {r['drug'][:38]} | {r['disconfirming_hits']} | "
                      f"{r.get('verdict','')} | {str(r.get('summary',''))[:90]} |")
     lines += ["", "*Verdict: challenged = strong counter-evidence; weakened = partial; "
-              "survives = counter-evidence didn't undermine it; not_relevant = off-target hits.*",
+              "survives = examined counter-evidence didn't undermine it; "
+              "sample_limited = too many hits remained unexamined to clear the hypothesis.*",
               "*AI-assisted, educational. Not medical advice.*"]
     OUT_MD.write_text("\n".join(lines))
 
