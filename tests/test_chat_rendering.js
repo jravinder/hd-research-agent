@@ -89,20 +89,33 @@ const tests = [
     assert.equal(Array.from(unicode[0].content).length, 8000);
     assert.equal(unicode.length, 2);
   }],
-  ['experiment query handoff submits the exact EXP identifier', () => {
-    const submitted = [];
+  ['experiment query handoff submits the exact EXP identifier from this site only', () => {
     const question = 'What evidence supports EXP-2026-017?';
-    let cleared;
-    const handoff = vm.createContext({
-      URLSearchParams, chatInput: {},
-      window: {location: {search: '?q=' + encodeURIComponent(question), pathname: '/chat.html'},
-        history: {replaceState(a, b, url) { cleared = url; }}},
-      setTimeout(fn) { fn(); }, sendMessage(q) { submitted.push(q); },
-    });
     const start = html.indexOf('// Home-page persona cards');
-    vm.runInContext(html.slice(start, html.indexOf('</script>', start)), handoff);
-    assert.deepEqual(submitted, [question]);
-    assert.equal(cleared, '/chat.html');
+    const run = (referrer) => {
+      const submitted = [];
+      let cleared;
+      const chatInput = {};
+      const handoff = vm.createContext({
+        URLSearchParams, URL, chatInput, document: {referrer},
+        window: {location: {search: '?q=' + encodeURIComponent(question), pathname: '/chat.html',
+          origin: 'https://hdresearch.xyz'},
+          history: {replaceState(a, b, url) { cleared = url; }}},
+        setTimeout(fn) { fn(); }, sendMessage(q) { submitted.push(q); },
+      });
+      vm.runInContext(html.slice(start, html.indexOf('</script>', start)), handoff);
+      return {submitted, cleared, value: chatInput.value};
+    };
+    const own = run('https://hdresearch.xyz/index.html');
+    assert.deepEqual(own.submitted, [question]);
+    assert.equal(own.cleared, '/chat.html');
+    // A link or hidden frame on another site, or no referrer, only prefills.
+    for (const referrer of ['https://evil.example/', '']) {
+      const other = run(referrer);
+      assert.deepEqual(other.submitted, []);
+      assert.equal(other.value, question);
+      assert.equal(other.cleared, '/chat.html');
+    }
   }],
   ['raw model HTML is text', () => {
     const output = context.formatResponse(payload);
