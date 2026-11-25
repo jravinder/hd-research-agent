@@ -270,22 +270,35 @@ def fetch_pubmed(
         return None
 
 
-def fetch_trials(condition="Huntington Disease", max_results=30):
-    """Fetch active HD trials; return None on failure, [] on valid no matches."""
+def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
+    """Fetch all active HD trials, following pagination.
+
+    Return None on failure or if the result does not fit in max_pages (a
+    partial list must not be shown as the total), [] on valid no matches.
+    """
     print(f"  ClinicalTrials.gov: searching '{condition}'...")
     params = {
         "query.cond": condition,
         "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION",
-        "pageSize": max_results,
+        "pageSize": page_size,
         "format": "json",
     }
     try:
-        resp = requests.get(CT_API, params=params, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        studies = data["studies"]
-        if not isinstance(studies, list):
-            raise ValueError("ClinicalTrials.gov did not return a studies list")
+        studies = []
+        for _ in range(max_pages):
+            resp = requests.get(CT_API, params=params, timeout=30)
+            resp.raise_for_status()
+            data = resp.json()
+            page = data["studies"]
+            if not isinstance(page, list):
+                raise ValueError("ClinicalTrials.gov did not return a studies list")
+            studies.extend(page)
+            token = data.get("nextPageToken")
+            if not token:
+                break
+            params["pageToken"] = token
+        else:
+            raise ValueError(f"More than {max_pages} pages of trials; refusing a partial count")
 
         trials = []
         for study in studies:
