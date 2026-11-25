@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #414 review: 4 fixes right, 1 corrected</h1><p class="sub">Codex round 5 fixes, reviewed 23 Nov 2026. 243 tests and 249 subtests pass. No overlap with #413.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>The safety prompt goes first, even when history starts with an assistant turn</td><td class="ok">Right and tested. The fix also stops the old code from changing the caller's history in place.</td></tr>
+<tr><td>2</td><td>The analyzer saves "Analysis failed", not the exception text</td><td class="ok">Right and tested.</td></tr>
+<tr><td>3</td><td>corpus.json and analysis_log.json are saved through a temp file and an atomic replace</td><td class="ok">Right and tested. The data.json write was already atomic. Nit: the temp file is mode 0600. Git does not record that mode, so nothing breaks.</td></tr>
+<tr><td>4</td><td>Drug lookup: exact match, so "metformin plus aspirin" no longer matches</td><td class="fix">Too strict. It lost aliases found only inside a label: "NMN", "probiotics", "gut microbiome modulators". The fix splits each label on / , ( ) and matches each part exactly. Tested.</td></tr>
+<tr><td>5</td><td>"Is there a cure for HD?" reaches the research model</td><td class="ok">Right and tested. Personal questions are still redirected (see #412).</td></tr></table>
+<p>Merge note: only AGENT_STATUS.md conflicts with #351, #412 and #413. Keep all entries. The code merges cleanly.</p>
+</body></html>

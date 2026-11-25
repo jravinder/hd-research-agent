@@ -5,7 +5,9 @@ Only analyzes papers it hasn't seen before. Builds up knowledge over time.
 """
 
 import json
+import os
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -83,8 +85,15 @@ def load_corpus():
 
 def save_corpus(corpus):
     CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CORPUS_FILE, "w") as handle:
-        json.dump(corpus, handle, indent=2, default=str)
+    with tempfile.NamedTemporaryFile("w", dir=CORPUS_FILE.parent,
+                                     prefix=f".{CORPUS_FILE.name}.", delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            json.dump(corpus, handle, indent=2, default=str)
+        except BaseException:
+            temporary.unlink()
+            raise
+    os.replace(temporary, CORPUS_FILE)
     path = _data_file()
     if not path.exists():
         return
