@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 # env would otherwise make the serverless function try to reach a LAN host.
 os.environ["HD_LLM_BACKEND"] = "aistudio"
 
-from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
+from src.sarvam_translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
 
 # Translation routing. Default: Gemma 4 handles language end-to-end (one call,
 # no separate detect/translate-in/translate-out roundtrip — Gemma reads the
@@ -598,6 +598,8 @@ MAX_IMAGE_BASE64_CHARS = 4 * ((MAX_IMAGE_BYTES + 2) // 3)
 MAX_REQUEST_BYTES = MAX_IMAGE_BASE64_CHARS + 64 * 1024
 MAX_HISTORY_INPUT_MESSAGES = 32
 MAX_HISTORY_MESSAGE_CHARS = 8000
+# A question can come back later as history, so it has the same limit.
+MAX_MESSAGE_CHARS = MAX_HISTORY_MESSAGE_CHARS
 MAX_HISTORY_INPUT_CHARS = 64000
 MAX_HISTORY_MESSAGES = 6
 MAX_HISTORY_CHARS = 12000
@@ -735,6 +737,9 @@ class handler(BaseHTTPRequestHandler):
                     if field in body and not isinstance(body[field], str):
                         raise ValueError("Expected string fields")
                 user_message = body.get("message", "").strip()
+                if len(user_message) > MAX_MESSAGE_CHARS:
+                    self._respond(400, {"error": f"Message is too long. Use up to {MAX_MESSAGE_CHARS} characters."})
+                    return
                 history = _validate_history(body.get("history", []))
                 image_b64 = body.get("image_b64", "").strip()
                 image_data = _decode_uploaded_image(image_b64) if image_b64 else b""

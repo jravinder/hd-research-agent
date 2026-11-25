@@ -35,7 +35,6 @@ CRITICAL_PAGE_PATHS = [
 
 CRITICAL_API_PATHS = [
     "/api/chat",
-    "/api/translate",
 ]
 
 # Runtime fetches in dashboard.html and hypotheses.html are not HTML links.
