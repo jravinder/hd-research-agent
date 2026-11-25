@@ -212,7 +212,7 @@ def check_drug_trials(drug: str) -> dict:
 
     VERDICT_TEXT = {
         "in_hd_trials": "Yes — studied in one or more real Huntington's Disease trials.",
-        "drug_in_other_trials": "Not in an HD trial in our data, but it does appear in trials for other conditions (so human safety data exists).",
+        "drug_in_other_trials": "Registered in trials for other conditions in our data. Results and safety are not established here.",
         "no_trials_found": "No clinical trials found for this drug in our cross-reference.",
         "not_verified": "No matching intervention has been verified in ClinicalTrials.gov for this hypothesis.",
     }
