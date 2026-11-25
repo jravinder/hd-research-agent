@@ -69,18 +69,18 @@ def get_pmc_ids(pmids):
     pmc_map = {}
     for i in range(0, len(pmids), 50):
         batch = pmids[i:i+50]
-        try:
-            resp = requests.get(
-                "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/",
-                params={"ids": ",".join(batch), "format": "json"},
-                timeout=15
-            )
-            if resp.ok:
-                for rec in resp.json().get("records", []):
-                    if rec.get("pmcid"):
-                        pmc_map[rec.get("pmid", "")] = rec["pmcid"]
-        except Exception:
-            pass
+        resp = requests.get(
+            "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/",
+            params={"ids": ",".join(batch), "format": "json"},
+            timeout=15
+        )
+        resp.raise_for_status()
+        records = resp.json().get("records")
+        if not isinstance(records, list):
+            raise ValueError("PMC ID conversion returned no records list")
+        for rec in records:
+            if rec.get("pmcid"):
+                pmc_map[str(rec.get("pmid", ""))] = rec["pmcid"]  # The API returns pmid as a number.
         time.sleep(1)
     return pmc_map
 

@@ -43,7 +43,7 @@ def get_pmc_ids(pmids):
             if resp.ok:
                 for rec in resp.json().get("records", []):
                     if rec.get("pmcid"):
-                        pmc_map[rec.get("pmid", "")] = rec["pmcid"]
+                        pmc_map[str(rec.get("pmid", ""))] = rec["pmcid"]  # The API returns pmid as a number.
         except Exception as e:
             print(f"  ID conversion error: {e}")
         time.sleep(0.5)

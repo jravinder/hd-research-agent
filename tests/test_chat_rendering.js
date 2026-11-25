@@ -44,6 +44,7 @@ const tests = [
   ['conversation requests retain bounded successful text turns', async () => {
     const requests = [];
     let ok = true;
+    let guardrail = false;
     const sendContext = vm.createContext({
       history: [], pendingImageB64: null, pendingImageName: '',
       chatInput: {value: '', focus() {}}, sendBtn: {}, statusEl: {}, corpusCountEl: {},
@@ -52,7 +53,11 @@ const tests = [
       clearPendingImage() { sendContext.pendingImageB64 = null; },
       async fetch(url, options) {
         requests.push(JSON.parse(options.body));
-        return {ok, async json() { return ok ? {response: 'x'.repeat(16000)} : {error: 'Unavailable'}; }};
+        return {ok, async json() {
+          if (!ok) return {error: 'Unavailable'};
+          return guardrail ? {response: 'Please talk to your care team.', guardrail: 'medical_advice_redirect'}
+                           : {response: 'x'.repeat(16000)};
+        }};
       },
     });
     const start = html.indexOf("imageClear.addEventListener('click', clearPendingImage);")
@@ -74,6 +79,11 @@ const tests = [
     await sendContext.sendMessage('Failed request');
     assert.equal(JSON.stringify(sendContext.history), beforeFailure);
     ok = true;
+    // agy r3 #1: a guardrail exchange is not kept, so later questions are screened alone.
+    guardrail = true;
+    await sendContext.sendMessage('Should I stop taking my medication?');
+    assert.equal(JSON.stringify(sendContext.history), beforeFailure);
+    guardrail = false;
     sendContext.pendingImageB64 = 'CURRENT_IMAGE_BYTES';
     sendContext.pendingImageName = 'figure.png';
     await sendContext.sendMessage('');

@@ -49,6 +49,7 @@ from src.sarvam_translate import detect_language, translate as sarvam_translate,
 # tail-of-distribution Indian languages where dedicated translation is
 # stronger than Gemma 4's multilingual capability.
 USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
+SARVAM_API_KEY = os.environ.get("SARVAM_API_KEY", "")  # Same key the translate module reads.
 from src.llm import IncompleteResponseError, ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
 import requests  # noqa: E402
@@ -157,7 +158,43 @@ MEDICAL_ADVICE_PATTERNS = [
     "how long do i have", "life expectancy",
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
+    # Common English translations of non-English family questions.
+    "which medicine", "which medication", "what medication",
+    "should i give", "should we give",
 ]
+
+
+def _native_medical_request(message: str, language: str) -> bool:
+    """Catch common personal treatment decisions before the multilingual model."""
+    words = {
+        "hi-IN": (("मेरी", "मुझे", "मेरे", "माँ", "पिता"),
+                  ("दवा", "इलाज", "जाँच", "टेस्ट"),
+                  ("चाहिए", "देनी", "लेनी", "बंद", "शुरू", "करवाऊँ")),
+        "te-IN": (("నా", "మా", "అమ్మ", "నాన్న"),
+                  ("మందు", "చికిత్స", "పరీక్ష"),
+                  ("తీసుకోవాలా", "ఇవ్వాలా", "ఆపాలా", "చేయించాలా")),
+    }
+    return language in words and all(any(word in message for word in group) for group in words[language])
+
+
+TRANSLATE_FOR_CHECK = ("Translate the user's message into English. Output only the translation. "
+                       "Do not answer it.")
+
+
+def _english_for_check(message: str, language: str) -> str:
+    """English text of a non-English message, for the medical-advice check.
+    Covers every script detect_language knows: Sarvam when it is configured,
+    otherwise Gemma. An empty string means no translation was available."""
+    if language == "en-IN":
+        return ""
+    if SARVAM_API_KEY:
+        english = sarvam_translate(message, language, "en-IN")
+        if english and english != message:  # Sarvam returns the input on error.
+            return english
+    try:
+        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0)
+    except Exception:
+        return ""
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -775,10 +812,21 @@ class handler(BaseHTTPRequestHandler):
             # because query_for_model is English under USE_SARVAM. For the
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
-            check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
-            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
+            # One check for every script: the message as typed (so one
+            # non-Latin character cannot turn the check off), plus an English
+            # translation of any non-English message.
+            # Earlier user turns are client-supplied, so screen them too: a
+            # personal question in history must not reach the model behind a
+            # neutral "answer my previous question" (agy r3 #1).
+            user_turns = "\n".join([t["content"] for t in history if t["role"] == "user"] + [user_message])
+            turns_lang = detect_language(user_turns)
+            check_text = f"{query_for_model}\n{user_turns}"
+            if not USE_SARVAM:
+                check_text += "\n" + _english_for_check(user_turns, turns_lang)
+            english_medical = any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
+            if english_medical or _native_medical_request(user_turns, turns_lang):
                 redirect = MEDICAL_REDIRECT
-                if USE_SARVAM and user_lang != "en-IN":
+                if SARVAM_API_KEY and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)
                 self._respond(200, {
                     "response": redirect,
