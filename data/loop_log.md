@@ -2672,6 +2672,14 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
 
+## 2026-11-23 daily improver
+- Backlog: 2 open auto/improve-* PRs (#406, #381). Under the limit.
+- Fix: added a static "not medical advice" line to experiment-12.html to experiment-26.html. guardrail-check.sh now passes for these 15 pages. PR #409.
+- Still open: other disclaimer and Limitations failures are in open PRs #299, #306, #313 and #406.
+- Note: PubMed was unreachable from the sandbox. test_live_validation_smoke fails for that reason, on main too.
+
+## 2026-11-24 daily improver
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#409, #406, #381). No new PR opened.
 ## 2026-11-22 daily improver
 - Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
 - Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
