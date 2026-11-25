@@ -32,7 +32,7 @@ def compile_targets():
         exp = load_json(f)
         exp_id = f.stem.replace("_results", "").replace("experiment_", "EXP-")
 
-        for analysis in exp.get("analyses", []):
+        for index, analysis in enumerate(exp.get("analyses", [])):
             an = analysis.get("analysis", {})
             for target in an.get("targets", []):
                 t = target.strip()
@@ -40,10 +40,18 @@ def compile_targets():
                     continue
                 key = t.lower()
                 if key not in all_targets:
-                    all_targets[key] = {"name": t, "experiments": [], "count": 0}
+                    all_targets[key] = {"name": t, "experiments": [], "count": 0, "sources": set()}
                 if exp_id not in all_targets[key]["experiments"]:
                     all_targets[key]["experiments"].append(exp_id)
-                all_targets[key]["count"] += 1
+                paper = analysis.get("paper") if isinstance(analysis.get("paper"), dict) else {}
+                pmid = analysis.get("pmid") or paper.get("pmid")  # 22 rows keep it under "paper".
+                source = ("pmid", str(pmid)) if pmid else (exp_id, index)
+                if source not in all_targets[key]["sources"]:
+                    all_targets[key]["sources"].add(source)
+                    all_targets[key]["count"] += 1
+
+    for entry in all_targets.values():
+        del entry["sources"]
 
     # Sort by frequency
     sorted_targets = sorted(all_targets.values(), key=lambda x: x["count"], reverse=True)
@@ -51,7 +59,7 @@ def compile_targets():
     # Write wiki page
     md = "# Molecular Targets\n\n"
     md += f"*Auto-compiled from {len(list(DATA_DIR.glob('experiment_*_results.json')))} experiments on {datetime.now().strftime('%Y-%m-%d')}*\n\n"
-    md += "| Target | Mentions | Found In |\n"
+    md += "| Target | Distinct papers | Found In |\n"
     md += "|--------|----------|----------|\n"
     for t in sorted_targets[:30]:
         exps = ", ".join(t["experiments"])
