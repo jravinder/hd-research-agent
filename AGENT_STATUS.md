@@ -3,7 +3,7 @@
 ## Current Codex review — 2026-11-25
 - Branch `codex/chief-fulltext-upgrade` from `origin/main` (`ea623a8`); daily bounded KB refresh now retries abstract-only papers when PMC full text becomes available.
 - Regression failed before the fix and passes after it. Data resilience: 39 passed. Applicable Python suite: 385 passed, 1 deselected, 268 subtests passed. Site links and workspace freshness passed. Evidence: `docs/evidence/chief-fulltext-upgrade.md`.
-- Open PRs #448–#450 cover other cache and preprint failures; this fix is separate from those changes. Next: review this PR; no merge or deployment was performed.
+- PR #451: https://github.com/jravinder/hd-research-agent/pull/451. Open PRs #448–#450 cover other cache and preprint failures; this fix is separate from those changes. Next: review PR #451; no merge or deployment was performed.
 
 Last updated: 2026-11-22
 
