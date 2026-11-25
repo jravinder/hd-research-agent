@@ -23,14 +23,26 @@ def load_json(path):
     return {}
 
 
+def publication_ids_by_results():
+    """Resolve result artifacts to their registered publication identifiers."""
+    records = load_json(DATA_DIR / "experiments.json")
+    mapping = {}
+    if isinstance(records, list):
+        for record in records:
+            if isinstance(record, dict) and record.get("results") and record.get("id"):
+                mapping.setdefault(record["results"], record["id"])
+    return mapping
+
+
 def compile_targets():
     """Compile all targets from all experiments into wiki/targets.md."""
     all_targets = {}
+    ids_by_results = publication_ids_by_results()
 
     # Scan all experiment results
     for f in sorted(DATA_DIR.glob("experiment_*_results.json")):
         exp = load_json(f)
-        exp_id = f.stem.replace("_results", "").replace("experiment_", "EXP-")
+        exp_id = ids_by_results.get(f"data/{f.name}", f"Unregistered: {f.name}")
 
         for index, analysis in enumerate(exp.get("analyses", [])):
             an = analysis.get("analysis", {})
@@ -73,21 +85,25 @@ def compile_targets():
 def compile_hypotheses():
     """Compile all hypotheses from experiments + tracker into wiki/hypotheses.md."""
     all_hypotheses = []
+    mechanisms = []
+    ids_by_results = publication_ids_by_results()
 
     # From experiment results
     for f in sorted(DATA_DIR.glob("experiment_*_results.json")):
         exp = load_json(f)
-        exp_id = f.stem.replace("_results", "").replace("experiment_", "EXP-")
+        exp_id = ids_by_results.get(f"data/{f.name}", f"Unregistered: {f.name}")
 
         for h in exp.get("synthesis", {}).get("new_hypotheses", []):
             if isinstance(h, dict) and h.get("hypothesis"):
-                all_hypotheses.append({
+                hypothesis = {
                     "hypothesis": h.get("hypothesis", ""),
                     "score": h.get("score", 0),
                     "source": exp_id,
                     "drug": h.get("drug", ""),
                     "target": h.get("hd_target", h.get("target", "")),
-                })
+                    "papers": h.get("based_on_papers", []),
+                }
+                (all_hypotheses if hypothesis["drug"] else mechanisms).append(hypothesis)
 
     # From tracker
     tracker = load_json(DATA_DIR / "hypotheses_tracker.json")
@@ -125,6 +141,14 @@ def compile_hypotheses():
         md += f"- **Source:** {h.get('source','')}\n"
         md += f"- **Rationale:** {h.get('hypothesis','')}\n\n"
 
+    if mechanisms:
+        md += "\n## Mechanistic Hypotheses (No Drug Proposed)\n\n"
+        for h in sorted(mechanisms, key=lambda row: row["score"], reverse=True):
+            md += f"- **{h['score']}/100, {h['source']}:** {h['hypothesis']}"
+            if h["papers"]:
+                md += f" (Papers: {', '.join(map(str, h['papers']))})"
+            md += "\n"
+
     (WIKI_DIR / "hypotheses.md").write_text(md)
     print(f"  hypotheses.md: {len(unique)} unique hypotheses compiled")
     return unique
@@ -133,9 +157,10 @@ def compile_hypotheses():
 def compile_methods():
     """Update methods with latest experiment stats."""
     experiments = []
+    ids_by_results = publication_ids_by_results()
     for f in sorted(DATA_DIR.glob("experiment_*_results.json")):
         exp = load_json(f)
-        exp_id = f.stem.replace("_results", "").replace("experiment_", "EXP-").upper()
+        exp_id = ids_by_results.get(f"data/{f.name}", f"Unregistered: {f.name}")
         model = exp.get("model", "unknown")
         papers = exp.get("papers_analyzed", len(exp.get("analyses", [])))
         chars = exp.get("total_characters_read", 0)

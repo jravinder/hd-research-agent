@@ -38,8 +38,7 @@ class PublicationTests(unittest.TestCase):
                               (self.record["results"], '{"hypotheses": []}\n'),
                               (self.record["page"], "<!doctype html><title>Report</title>")]:
             (self.root / path).write_text(content, encoding="utf-8")
-            if path != self.record["page"]:
-                self.record["reviewed_sources"][path] = hashlib.sha256(content.encode()).hexdigest()
+            self.record["reviewed_sources"][path] = hashlib.sha256(content.encode()).hexdigest()
         self.save([self.record])
         self.json_file("knowledge_base.json", {"papers": {"999": {}}, "stats": {"total_papers": 999},
             "chunks": [{"pmid": 12, "text": "One", "section": "Abstract"},
@@ -116,7 +115,7 @@ class PublicationTests(unittest.TestCase):
                             for e in self.api.validate_publications(self.root)))
 
     def test_changed_reviewed_artifacts_block_build(self):
-        for field in ("report", "results"):
+        for field in ("report", "results", "page"):
             with self.subTest(field=field):
                 path = self.root / self.record[field]
                 original = path.read_bytes()
