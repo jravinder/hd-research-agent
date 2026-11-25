@@ -64,6 +64,15 @@ def request(raw, content_length=None):
 
 
 class ChatSecurityTests(unittest.TestCase):
+    def test_family_prognosis_is_redirected_before_model_call(self):
+        question = {"message": "How long will my mother live with Huntington's?"}
+        with patch.object(chat, "detect_language", return_value="en-IN"), \
+                patch.object(chat, "run_agentic") as agent:
+            status, body = request(json.dumps(question).encode())
+        self.assertEqual(status, 200)
+        self.assertEqual(body.get("guardrail"), "medical_advice_redirect")
+        agent.assert_not_called()
+
     def setUp(self):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
