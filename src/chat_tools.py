@@ -331,8 +331,10 @@ def _compact_saved_row(row: dict) -> dict:
         out["score"] = score if isinstance(score, (int, float)) and abs(score) < 1e9 else _saved_text(score, 32)
     for key in ("evidence_for", "evidence_against", "dates", "scores"):
         if isinstance(row.get(key), list):
-            out[key] = [_saved_text(v, 100) if isinstance(v, str) else v
-                        for v in row[key][:2] if isinstance(v, (str, int, float))]
+            out[key] = [({"pmid": _saved_text(v.get("pmid"), 12),
+                          "finding": _saved_text(v.get("finding"), 100)}
+                         if isinstance(v, dict) else _saved_text(v, 100) if isinstance(v, str) else v)
+                        for v in row[key][:2] if isinstance(v, (str, int, float, dict))]
     return out
 
 

@@ -83,7 +83,12 @@ Focus on:
 Return JSON: {{"questions": ["query1", "query2", "query3"]}}"""
 
     result = ask_json(prompt, system="You are an autonomous HD research agent.")
-    return result.get("questions", [])
+    questions = result.get("questions") if isinstance(result, dict) else None
+    if (not isinstance(questions, list) or not 1 <= len(questions) <= 3
+            or any(not isinstance(q, str) or not q.strip() or len(q) > 300
+                   for q in questions)):
+        raise ValueError("Research question response must contain 1 to 3 bounded queries")
+    return [q.strip() for q in questions]
 
 
 def score_hypothesis(hypothesis: dict, supporting_papers: list[dict]) -> float | None:

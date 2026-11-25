@@ -11,6 +11,7 @@ import json
 import math
 import sys
 import time
+import re  # Kept apart from #415's import line so the two merge cleanly.
 from datetime import datetime
 from pathlib import Path
 
@@ -131,8 +132,8 @@ New evidence from PubMed:
 Return JSON:
 {{
   "new_score": 0-100,
-  "evidence_for": ["supporting findings"],
-  "evidence_against": ["contradicting findings or concerns"],
+  "evidence_for": [{{"pmid": "PMID from the evidence above", "finding": "supporting finding"}}],
+  "evidence_against": [{{"pmid": "PMID from the evidence above", "finding": "contradicting finding"}}],
   "assessment": "one paragraph: is this hypothesis getting stronger or weaker?",
   "still_novel": true/false
 }}"""
@@ -148,12 +149,22 @@ Return JSON:
         hypothesis["dates"].append(datetime.now().isoformat())
         hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
 
-        for e in result.get("evidence_for", []):
-            if e not in hypothesis["evidence_for"]:
-                hypothesis["evidence_for"].append(e)
-        for e in result.get("evidence_against", []):
-            if e not in hypothesis["evidence_against"]:
-                hypothesis["evidence_against"].append(e)
+        supplied_pmids = {str(p.pmid) for p in papers}
+        for key in ("evidence_for", "evidence_against"):
+            entries = result.get(key, [])
+            if not isinstance(entries, list):
+                continue
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                pmid = str(entry.get("pmid", ""))
+                finding = entry.get("finding")
+                if (pmid not in supplied_pmids or not re.fullmatch(r"\d{4,9}", pmid)
+                        or not isinstance(finding, str) or not finding.strip()):
+                    continue
+                evidence = {"pmid": pmid, "finding": finding.strip()[:500]}
+                if evidence not in hypothesis[key]:
+                    hypothesis[key].append(evidence)
 
         # Update status based on trajectory
         scores = hypothesis["scores"]
