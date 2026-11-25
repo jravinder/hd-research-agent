@@ -130,4 +130,4 @@ jobs:
           # GITHUB_TOKEN merges may not start push workflows; verify here as well.
           python scripts/check_site_links.py --base-url https://hdresearch.xyz \
             --source-root "$SOURCE" --expected-revision "$MERGED_SHA" \
-            --retries 30 --retry-delay 10 --timeout 10
+            --retries 60 --retry-delay 10 --timeout 10
