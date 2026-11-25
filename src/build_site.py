@@ -1615,6 +1615,21 @@ def build_page(data):
         <div class="text-xs text-red-600 font-medium mb-2">Rehab + Exercise</div>
         <p class="text-sm text-stone-700">Evidence-based rehabilitation exercises designed for people with HD. Physical therapy, speech therapy, and occupational therapy resources.</p>
       </a>
+      <a href="https://chdifoundation.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
+        <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">CHDI Foundation</div>
+        <div class="text-xs text-indigo-600 font-medium mb-2">Research Funding + Coordination</div>
+        <p class="text-sm text-stone-700">A nonprofit biomedical research organization solely dedicated to funding and coordinating HD drug discovery. HDSA and CHDI fund much of the HD drug discovery pipeline.</p>
+      </a>
+      <a href="https://www.hdfoundation.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
+        <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Hereditary Disease Foundation</div>
+        <div class="text-xs text-pink-600 font-medium mb-2">Research Funding</div>
+        <p class="text-sm text-stone-700">Funded the collaborative work that found the HD gene in 1993. Continues to fund early-stage HD research grants and fellowships worldwide.</p>
+      </a>
+      <a href="https://huntingtonstudygroup.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
+        <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Huntington Study Group</div>
+        <div class="text-xs text-violet-600 font-medium mb-2">Clinical Trial Network</div>
+        <p class="text-sm text-stone-700">A network of clinician-scientists across North America who design and run HD clinical trials. Many trials tracked on this site run through HSG sites.</p>
+      </a>
     </div>
   </div>
 </section>
