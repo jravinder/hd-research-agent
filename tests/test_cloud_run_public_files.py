@@ -1,15 +1,17 @@
 """Cloud Run must serve only files deliberately published by the site."""
 
+import io
 import sys
 import threading
 import unittest
+from email.message import Message
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from http.client import HTTPConnection
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from cloud_run_server import CombinedHandler  # noqa: E402
+from cloud_run_server import CombinedHandler, _DelegatingChatHandler  # noqa: E402
 
 
 class CloudRunPublicFilesTests(unittest.TestCase):
@@ -58,6 +60,35 @@ class CloudRunPublicFilesTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertEqual(self.status(path), 200)
+
+class CloudRunChatRateLimitTests(unittest.TestCase):
+    def test_chat_rate_limit_ignores_spoofed_forwarded_prefix(self):
+        from unittest.mock import patch
+        from api import chat
+
+        for spoofed in ("spoofed-client", "another-client"):
+            with self.subTest(spoofed=spoofed):
+                headers = Message()
+                headers["X-Forwarded-For"] = f"{spoofed}, 203.0.113.7, 198.51.100.9"
+                handler = _DelegatingChatHandler(
+                    io.BytesIO(), io.BytesIO(), headers,
+                    "/api/chat", "POST", ("127.0.0.1", 12345),
+                )
+                with patch.object(chat, "_over_limit", return_value=True) as limited, \
+                        patch.object(handler, "_respond") as respond:
+                    handler.do_POST()
+                respond.assert_called_once()
+                self.assertEqual(respond.call_args.args[0], 429)
+                self.assertEqual(limited.call_args.args[0], "203.0.113.7")
+
+    def test_chat_rate_limit_uses_peer_without_verified_proxy_chain(self):
+        headers = Message()
+        headers["X-Forwarded-For"] = "spoofed-client"
+        handler = _DelegatingChatHandler(
+            io.BytesIO(), io.BytesIO(), headers,
+            "/api/chat", "POST", ("127.0.0.1", 12345),
+        )
+        self.assertEqual(handler._rate_limit_ip(), "127.0.0.1")
 
 
 if __name__ == "__main__":
