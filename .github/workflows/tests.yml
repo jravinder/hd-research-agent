@@ -1,10 +1,15 @@
 name: Tests
 run-name: Tests ${{ inputs.validation_id || github.run_id }}
 
+# Runs on pull requests only. A merge to main does not re-run the suite,
+# because the PR already ran it and Site Smoke Check runs on every push to main.
+# Changes that only touch docs, root markdown or the loop log do not start a run.
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - 'data/loop_log.md'
   workflow_dispatch:
     inputs:
       validation_id:
@@ -14,6 +19,12 @@ on:
 
 permissions:
   contents: read
+
+# A new push to the same PR cancels the older run. Release-validation
+# dispatches carry a unique validation_id and are never cancelled.
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}-${{ inputs.validation_id || 'none' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -68,6 +79,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.60.0-chromium-${{ runner.os }}
 
       - name: Check browser behavior
         run: |
