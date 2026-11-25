@@ -13,7 +13,10 @@ Output: data/experiment_013_complement_report.md
 
 import os, json, datetime, time
 import sys
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 from literature_agent import fetch_pubmed_papers, analyze_paper_with_llm
 from llm import chat
@@ -124,8 +127,9 @@ This is a computational research tool. Not medical advice. All data from public 
 All hypotheses require experimental validation. Discuss with qualified researchers.
 """
 
-    report_path = "/home/user/hd-research-agent/data/experiment_013_complement_report.md"
-    results_path = "/home/user/hd-research-agent/data/experiment_013_complement_results.json"
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = DATA_DIR / "experiment_013_complement_report.md"
+    results_path = DATA_DIR / "experiment_013_complement_results.json"
 
     with open(report_path, "w") as f:
         f.write(report)

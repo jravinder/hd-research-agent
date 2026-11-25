@@ -486,5 +486,12 @@ def run():
     return data
 
 
+def main():
+    data = run()
+    sources = data.get("source_status", {})
+    return 0 if all(sources.get(key, {}).get("status") == "ok"
+                    for key in ("papers", "trials", "hdbuzz", "targets")) else 1
+
+
 if __name__ == "__main__":
-    run()
+    raise SystemExit(main())

@@ -102,17 +102,27 @@ Rationale: {hypothesis.get('rationale', '?')}
 Directly matched evidence from {len(supporting_papers)} papers (if zero, evidence score must be 0):
 {json.dumps([p.get('analysis', {}).get('key_finding', '') for p in supporting_papers[:5]], indent=2)}
 
+Approval status: {hypothesis.get('approval_status', 'unverified')} (model-generated claims are unverified).
+
 Score based on:
 - Strength of mechanistic rationale (0-25)
 - Quality of supporting evidence (0-25)
-- Feasibility (FDA-approved drug, brain penetrant?) (0-25)
+- Feasibility (verified approval and brain penetration only) (0-25)
 - Novelty (not already well-studied for HD) (0-25)
 
 Return JSON: {{"score": N, "breakdown": {{"mechanism": N, "evidence": N, "feasibility": N, "novelty": N}}, "reasoning": "brief explanation"}}"""
 
     try:
         result = ask_json(prompt, system="You are a drug development expert.")
-        score = float(result["score"])
+        if hypothesis.get("approval_status") != "verified":
+            # No regulatory source: score without the feasibility axis (#433).
+            breakdown = result.get("breakdown", {})
+            axes = ("mechanism", "evidence", "novelty")
+            if not all(isinstance(breakdown.get(axis), (int, float)) for axis in axes):
+                return None
+            score = float(sum(max(0, min(25, breakdown[axis])) for axis in axes))
+        else:
+            score = float(result["score"])
         if not math.isfinite(score) or not 0 <= score <= 100:
             return None
         return min(score, 75) if not supporting_papers else score
