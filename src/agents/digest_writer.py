@@ -93,6 +93,8 @@ Keep it under 800 words. No hype. No clinical claims. Cite PubMed IDs when refer
     unsupported = cited_pmids - supplied_pmids
     if unsupported:
         raise ValueError(f"Digest cites PMIDs absent from supplied papers: {', '.join(sorted(unsupported))}")
+    if supplied_pmids and not cited_pmids:
+        raise ValueError("Digest omits citations for supplied paper highlights")
     return digest
 
 

@@ -260,13 +260,14 @@ def get_target_info(gene: str) -> dict:
     """Look up an HD target (gene/protein symbol) in the ranked targets table."""
     rankings = _load("target_rankings.json")
     targets = rankings.get("targets") or []
-    g = (gene or "").strip().lower()
-    hits = [t for t in targets if g and g in (t.get("symbol", "") or "").lower()]
-    if not hits:
-        # Broader match against full_name and role
-        hits = [t for t in targets
-                if g and (g in (t.get("full_name", "") or "").lower()
-                          or g in (t.get("role", "") or "").lower())]
+    g = (gene or "").strip().casefold()
+    # These older labels name the same curated target. Avoid partial matches:
+    # a short query such as "H" is not evidence of a target match.
+    aliases = {"htt": {"htt gene", "huntingtin protein (htt)", "huntington gene (htt)"}}
+    names = {g} | aliases.get(g, set()) if g else set()
+    hits = [t for t in targets if
+            (t.get("symbol", "") or "").strip().casefold() in names or
+            (t.get("full_name", "") or "").strip().casefold() in names]
     return {"query": gene, "matches": hits[:5],
             "total_targets_ranked": len(targets)}
 

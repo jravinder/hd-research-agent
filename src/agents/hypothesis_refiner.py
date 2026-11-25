@@ -11,6 +11,8 @@ import json
 import math
 import sys
 import time
+import os  # Kept off #415's import line so the two merge cleanly.
+import tempfile
 import re  # Kept apart from #415's import line so the two merge cleanly.
 from datetime import datetime
 from pathlib import Path
@@ -91,6 +93,23 @@ def load_hypotheses():
         "last_run": None,
         "total_refinements": 0,
     }
+
+
+def save_hypotheses(data):
+    """Replace the tracker only after the complete JSON is durable on disk."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=HYPOTHESES_FILE.parent,
+                                         prefix=".hypotheses-", suffix=".json",
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(data, handle, indent=2, default=str)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, HYPOTHESES_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def refine_hypothesis(hypothesis):
@@ -206,8 +225,7 @@ def run():
         data["last_run"] = datetime.now().isoformat()
         data["total_refinements"] = data.get("total_refinements", 0) + 1
 
-        with open(HYPOTHESES_FILE, "w") as f:
-            json.dump(data, f, indent=2, default=str)
+        save_hypotheses(data)
 
     # Summary
     promising = [h for h in data["hypotheses"] if h["status"] == "promising"]
