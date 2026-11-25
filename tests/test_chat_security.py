@@ -183,6 +183,11 @@ class ChatSecurityTests(unittest.TestCase):
                         patch("builtins.open") as file_open, \
                         patch.object(llm.os.path, "exists", return_value=False) as exists:
                     self.post.reset_mock()
+                    classification = Mock()
+                    classification.json.return_value = {
+                        "candidates": [{"content": {"parts": [{"text": "RESEARCH_FIGURE"}]}}]
+                    }
+                    self.post.side_effect = [classification, self.post.return_value]
                     status, body = request(json.dumps({
                         "image_b64": prefix + base64.b64encode(image).decode(),
                     }).encode())

@@ -162,6 +162,14 @@ MEDICAL_ADVICE_PATTERNS = [
     "which medicine", "which medication", "what medication",
     "should i give", "should we give",
 ]
+PERSONAL_CARE_DECISION = re.compile(
+    r"\bshould\s+(?:my|our)\s+(?:mother|mom|mum|father|dad|parents?|child|kid|daughter|son|"
+    r"wife|husband|spouse|partner|sister|brother|grand(?:mother|father|ma|pa)|aunt|uncle)\s+"
+    r"(?:be\s+)?(?:take|taking|stop|stopping|start|starting|use|using|try|trying|switch|switching)\b"
+    # Joining a trial is a research question; the trial tools answer it.
+    r"(?!\s+part\b)",
+    re.IGNORECASE,
+)
 
 
 def _native_medical_request(message: str, language: str) -> bool:
@@ -219,6 +227,13 @@ IMAGE_MEDICAL_REDIRECT = (
     "- **HDSA Helpline:** hdsa.org or 1-800-345-HDSA — can connect you with HD specialists\n\n"
     "If you have a *research figure* from a paper (chart, plot, table, diagram), I'd be happy to help interpret it. "
     "Just no scans, photos of people, or personal test results, please.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+IMAGE_UNSUPPORTED_REDIRECT = (
+    "I can help interpret a chart, table, or other research figure from a paper. "
+    "I cannot verify this upload as a research figure, so I will not analyze it. "
+    "Please do not upload personal images or medical records.\n\n"
     "*This is AI-generated research analysis, not medical advice.*"
 )
 
@@ -824,7 +839,8 @@ class handler(BaseHTTPRequestHandler):
             if not USE_SARVAM:
                 check_text += "\n" + _english_for_check(user_turns, turns_lang)
             english_medical = any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
-            if english_medical or _native_medical_request(user_turns, turns_lang):
+            if (english_medical or PERSONAL_CARE_DECISION.search(check_text)
+                    or _native_medical_request(user_turns, turns_lang)):
                 redirect = MEDICAL_REDIRECT
                 if SARVAM_API_KEY and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)
@@ -843,16 +859,19 @@ class handler(BaseHTTPRequestHandler):
             # Image guardrail
             if image_data:
                 label = classify_uploaded_image(image_data)
-                if label == "PERSONAL_MEDICAL":
-                    redirect = IMAGE_MEDICAL_REDIRECT
+                if label != "RESEARCH_FIGURE":
+                    redirect = (IMAGE_MEDICAL_REDIRECT if label == "PERSONAL_MEDICAL"
+                                else IMAGE_UNSUPPORTED_REDIRECT)
                     if USE_SARVAM and user_lang != "en-IN":
-                        redirect = sarvam_translate(IMAGE_MEDICAL_REDIRECT, "en-IN", user_lang)
+                        redirect = sarvam_translate(redirect, "en-IN", user_lang)
                     self._respond(200, {
                         "response": redirect,
                         "papers_cited": 0,
                         "sources": [],
-                        "tools_used": ["guardrail:image_personal_medical"],
-                        "guardrail": "image_medical_redirect",
+                        "tools_used": ["guardrail:image_personal_medical" if label == "PERSONAL_MEDICAL"
+                                       else "guardrail:image_unsupported"],
+                        "guardrail": ("image_medical_redirect" if label == "PERSONAL_MEDICAL"
+                                      else "image_unsupported_redirect"),
                         "language": user_lang,
                         "language_name": SUPPORTED_LANGS.get(user_lang, "English"),
                         "persona": persona,
