@@ -60,7 +60,6 @@ def run():
     target_data = defaultdict(lambda: {
         "mentions": 0,
         "papers": [],
-        "compounds": [],
         "evidence_levels": [],
         "score": 0,
     })
@@ -71,7 +70,6 @@ def run():
             continue
 
         targets = analysis.get("targets", [])
-        compounds = analysis.get("compounds", [])
         readiness = analysis.get("clinical_readiness", "concept")
         relevance = analysis.get("relevance_score", 5)
 
@@ -83,18 +81,12 @@ def run():
             target_data[key]["papers"].append(pmid)
             target_data[key]["evidence_levels"].append(readiness)
 
-            # Add compounds associated with this target
-            for c in compounds:
-                if str(c) not in target_data[key]["compounds"]:
-                    target_data[key]["compounds"].append(str(c))
-
     # Calculate scores
     for key, data in target_data.items():
         mention_score = min(data["mentions"] * 2, 20)  # Cap at 20
         evidence_score = sum(EVIDENCE_WEIGHTS.get(e, 1) for e in data["evidence_levels"])
-        compound_score = min(len(data["compounds"]) * 3, 15)  # Cap at 15
-
-        data["score"] = mention_score + evidence_score + compound_score
+        # The analyzer lists paper-level compounds, not target-compound pairs.
+        data["score"] = mention_score + evidence_score
 
     # Sort by score
     ranked = sorted(target_data.items(), key=lambda x: x[1]["score"], reverse=True)
@@ -115,12 +107,12 @@ def run():
             "role": info.get("role", ""),
             "mentions": data["mentions"],
             "score": data["score"],
-            "top_compounds": data["compounds"][:5],
+            "top_compounds": [],
             "evidence_levels": list(set(data["evidence_levels"])),
             "paper_count": len(set(data["papers"])),
         }
         rankings["targets"].append(entry)
-        print(f"    {key.upper():8s}  score:{data['score']:3d}  mentions:{data['mentions']:2d}  compounds:{len(data['compounds'])}")
+        print(f"    {key.upper():8s}  score:{data['score']:3d}  mentions:{data['mentions']:2d}")
 
     with open(RANKINGS_FILE, "w") as f:
         json.dump(rankings, f, indent=2, default=str)

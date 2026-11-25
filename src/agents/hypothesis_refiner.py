@@ -8,6 +8,7 @@ Runs daily. For each hypothesis in the corpus:
 """
 
 import json
+import math
 import sys
 import time
 from datetime import datetime
@@ -134,7 +135,11 @@ Return JSON:
     try:
         result = ask_json(prompt, system="You are a pharmacology expert evaluating drug repurposing hypotheses for HD.")
 
-        hypothesis["scores"].append(result.get("new_score", hypothesis["scores"][-1]))
+        score = result.get("new_score")
+        if (isinstance(score, bool) or not isinstance(score, (int, float))
+                or not math.isfinite(score) or not 0 <= score <= 100):
+            raise ValueError("Invalid model score")
+        hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
 
         for e in result.get("evidence_for", []):

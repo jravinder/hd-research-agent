@@ -5,7 +5,9 @@ Only analyzes papers it hasn't seen before. Builds up knowledge over time.
 """
 
 import json
+import os
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -14,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import requests
 from literature_agent import search_pubmed, fetch_papers
+from hd_relevance import is_hd_paper
 from llm import ask_json
 
 ROOT = Path(__file__).parent.parent.parent
@@ -82,8 +85,15 @@ def load_corpus():
 
 def save_corpus(corpus):
     CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CORPUS_FILE, "w") as handle:
-        json.dump(corpus, handle, indent=2, default=str)
+    with tempfile.NamedTemporaryFile("w", dir=CORPUS_FILE.parent,
+                                     prefix=f".{CORPUS_FILE.name}.", delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            json.dump(corpus, handle, indent=2, default=str)
+        except BaseException:
+            temporary.unlink()
+            raise
+    os.replace(temporary, CORPUS_FILE)
     path = _data_file()
     if not path.exists():
         return
@@ -193,6 +203,9 @@ def run(discover_only=False, lookback_days=None):
 
             for paper in papers:
                 if paper.pmid in seen_pmids:
+                    continue
+                if not is_hd_paper(paper.title, paper.abstract):
+                    print(f"    Skipped off-topic [{paper.pmid}] {paper.title[:50]}")
                     continue
 
                 print(f"    Recording [{paper.pmid}] {paper.title[:50]}...")

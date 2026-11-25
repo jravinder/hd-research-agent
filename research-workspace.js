@@ -1,6 +1,6 @@
 (function(root) {
   'use strict';
-  const stateLabels = {completed: 'Completed analysis', partial: 'Partial analysis', design: 'Design study'};
+  const stateLabels = {completed: 'Completed analysis', partial: 'Partial analysis', design: 'Design study', blocked: 'Not run yet (blocked)'};
 
   function filterPublications(records, query, state, order) {
     const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);

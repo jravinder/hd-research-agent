@@ -2688,3 +2688,15 @@ PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, place
 - No open auto/improve-* PR existed; many older claude/* and codex/* PRs remain open (backlog of ~30). Not adding to them.
 - PubMed E-utilities returned 403 from the cloud proxy this run, so data.json papers were not refreshed and the abstract was truncated. Score is provisional; outcome numbers need the full text.
 - Already tracked check: SOM3355/bevantolol/berbamine absent from tracker before this run. Berbamine (PMID 42407179, Src/AKT1/NFkB) is a candidate for a future run.
+## 2026-11-23 daily improver
+- Backlog: 2 open auto/improve-* PRs (#406, #381). Under the limit.
+- Fix: added a static "not medical advice" line to experiment-12.html to experiment-26.html. guardrail-check.sh now passes for these 15 pages. PR #409.
+- Still open: other disclaimer and Limitations failures are in open PRs #299, #306, #313 and #406.
+- Note: PubMed was unreachable from the sandbox. test_live_validation_smoke fails for that reason, on main too.
+
+## 2026-11-24 daily improver
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#409, #406, #381). No new PR opened.
+## 2026-11-22 daily improver
+- Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
+- Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
+- Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.

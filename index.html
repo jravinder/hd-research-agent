@@ -2,19 +2,19 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>HD Research Hub — AI-Powered Huntington's Disease Research</title>
+<title>HD Research Hub: AI-Powered Huntington's Disease Research</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta name="description" content="Open-source AI research dashboard exploring how data science and machine learning can accelerate Huntington's Disease drug discovery."/>
 <link rel="canonical" href="https://hd-research-agent.vercel.app/"/>
 <!-- Open Graph / social sharing -->
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="HD Research Hub"/>
-<meta property="og:title" content="HD Research Hub — AI-Powered Huntington's Disease Research"/>
+<meta property="og:title" content="HD Research Hub: AI-Powered Huntington's Disease Research"/>
 <meta property="og:description" content="Chat with the actual research papers, explore scored drug hypotheses grounded in real clinical trials, and read open reproducible experiments. Educational, not medical advice."/>
 <meta property="og:url" content="https://hd-research-agent.vercel.app/"/>
 <meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="HD Research Hub — AI for Huntington's Disease research"/>
+<meta name="twitter:title" content="HD Research Hub: AI for Huntington's Disease research"/>
 <meta name="twitter:description" content="Chat with real HD papers, scored drug hypotheses grounded in clinical trials, open experiments. Educational, not medical advice."/>
 <meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
 <!-- Google Analytics -->
@@ -122,13 +122,14 @@
       </a>
       <a href="#trials" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
         <span class="text-green-300">Trials</span>
-        30 active, 20 recruiting
+        30 active, 18 recruiting
       </a>
       <a href="chat.html?q=What%20is%20new%20with%20AMT-130%2C%20votoplam%2C%20and%20other%20HD%20programs%20right%20now%3F" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
         <span class="text-blue-300">Programs</span>
         AMT-130, votoplam, SKY-0515
       </a>
     </div>
+    <p id="data-asof" data-updated="2026-11-24T19:26:27Z" class="text-xs font-semibold text-white/90">Trial and paper data as of <time datetime="2026-11-24T19:26:27Z">Nov 24, 2026</time>.<span id="data-stale" style="display:none" class="mt-1.5 max-w-md mx-auto rounded-xl bg-amber-300 px-3 py-1 text-stone-900"></span></p><script>(function(){var p=document.getElementById("data-asof");if(!p)return;var d=Math.floor((Date.now()-Date.parse(p.dataset.updated))/864e5);if(d>2){var s=document.getElementById("data-stale");s.textContent="This data is "+d+" days old. Check ClinicalTrials.gov for current status.";s.style.display="block";}})();</script>
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
@@ -370,15 +371,15 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">data_fetcher</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Daily data refreshed</div>
-          <div class="text-xs text-stone-500">10 days ago</div>
+          <div class="text-xs text-stone-500">Nov 24, 19:26 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
             <span class="material-symbols-outlined text-[20px]">draft</span>
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">preprint_scout</span>
           </div>
-          <div class="text-[15px] font-semibold text-stone-900 leading-snug">Preprint scout indexed 107 HD preprints from biorxiv + medrxiv</div>
-          <div class="text-xs text-stone-500">10 days ago</div>
+          <div class="text-[15px] font-semibold text-stone-900 leading-snug">Preprint scout indexed 80 HD preprints from biorxiv + medrxiv</div>
+          <div class="text-xs text-stone-500">Nov 24, 19:25 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -386,7 +387,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">paper_scout</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Paper scout cataloged 70 new papers (not analyzed; no LLM)</div>
-          <div class="text-xs text-stone-500">Oct 4</div>
+          <div class="text-xs text-stone-500">Oct 4, 17:36 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -394,7 +395,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">experiment_runner</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Experiment #026 published</div>
-          <div class="text-xs text-stone-500">Oct 4</div>
+          <div class="text-xs text-stone-500">Oct 4, 00:00 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -402,7 +403,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">experiment_runner</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Experiment #025 published</div>
-          <div class="text-xs text-stone-500">Oct 4</div>
+          <div class="text-xs text-stone-500">Oct 4, 00:00 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -410,7 +411,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">experiment_runner</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Experiment #024 published</div>
-          <div class="text-xs text-stone-500">Oct 4</div>
+          <div class="text-xs text-stone-500">Oct 4, 00:00 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -418,7 +419,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">hypothesis_refiner</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Hypothesis refiner reviewed 81 drug ideas</div>
-          <div class="text-xs text-stone-500">Jul 15</div>
+          <div class="text-xs text-stone-500">Jul 15, 12:06 UTC</div>
         </article>
       </div>
     </div>
@@ -432,7 +433,7 @@
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">Papers (PubMed)</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="https://pubmed.ncbi.nlm.nih.gov/39005430/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">CPIExtract: A software package to collect and harmonize small molecule and protein interactions.</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42331250/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">Resveratrol alleviates neurological disorders and motor dysfunction in 3-NP induced- Huntington&#x27;s Disease in rats: Role of activating AMPK/SIRT1/ULK1 autophagy pathway.</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via paper_scout</span>
           </div>
         </li>
@@ -442,7 +443,7 @@
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">Preprints (biorxiv + medrxiv)</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="https://www.biorxiv.org/content/10.64898/2026.11.05.764680v1" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">Hierarchical Temporal Transformer for Cancer Grade Prediction and Cross-Cancer Transfer Learning from Pathology Reports</a>
+            <a href="https://www.medrxiv.org/content/10.64898/2026.11.13.26368039v1" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">Inter-articulatory Timing of Vocalic Tongue Body and Jaw Movements across Talkers with Dysarthria due to Various Neurological Conditions</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via preprint_scout</span>
           </div>
         </li>
@@ -452,14 +453,14 @@
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">HD news (HDBuzz)</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="https://en.hdbuzz.net/692-skyhawks-drug-trial-takes-flight-in-the-us/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">Skyhawk’s drug trial takes flight in the US</a>
+            <a href="https://en.hdbuzz.net/741-what-thinking-measures-matter-insights-from-people-with-hd/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">What Thinking Measures Matter? Insights from People with HD</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via data_fetcher</span>
           </div>
         </li>
       </ul>
     </div>
     <div class="mt-4 pt-3 border-t border-amber-200/60 flex flex-wrap gap-2 items-center">
-      <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#dcfce7;color:#166534;"><span style="width:7px;height:7px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Daily refresh · last attempts succeeded</span><span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#fef3c7;color:#92400e;"><span style="width:7px;height:7px;border-radius:9999px;background:#d97706;display:inline-block;"></span>Edge pipeline · catalog only</span><span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#dcfce7;color:#166534;"><span style="width:7px;height:7px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Experiments shipped · 26</span><span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#dcfce7;color:#166534;"><span style="width:7px;height:7px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Active hypotheses · 81</span>
+      <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#dcfce7;color:#166534;"><span style="width:7px;height:7px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Daily refresh · last attempts succeeded</span><span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#fef3c7;color:#92400e;"><span style="width:7px;height:7px;border-radius:9999px;background:#d97706;display:inline-block;"></span>Edge pipeline · catalog only</span><span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#dcfce7;color:#166534;"><span style="width:7px;height:7px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Experiments run · 14</span><span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background:#dcfce7;color:#166534;"><span style="width:7px;height:7px;border-radius:9999px;background:#16a34a;display:inline-block;"></span>Active hypotheses · 81</span>
     </div>
   </div>
 </section>
@@ -470,7 +471,8 @@
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
-      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">26 experiments. Methods, findings and limitations.</h2>
+      <h2 class="text-3xl md:text-4xl font-bold text-stone-900">14 experiments run. Methods, findings and limitations.</h2>
+      <p class="text-sm text-stone-600 mt-2">12 more scripts are written but have not run yet. Their pages say so.</p>
       <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every tracked effort is an experiment: a hypothesis, a method, a result, and a published log. The cards below are the latest complete version of each one. Older runs stay in the audit trail and are marked superseded.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -798,7 +800,7 @@
         </div>
       </a>
     </div>
-<div class="mt-8 text-sm text-stone-600"><p class="font-semibold text-stone-800 mb-2">Superseded runs (kept for the audit trail, not featured)</p><ul class="space-y-1"><li><a href="research.html?experiment=EXP-003" class="text-amber-800 underline">EXP-003</a> Qwen model comparison: an incomplete run — superseded by EXP-003-V2.</li><li><a href="research.html?experiment=EXP-004" class="text-amber-800 underline">EXP-004</a> Somatic CAG expansion literature screen — superseded by EXP-004-V2.</li></ul></div>
+<div class="mt-8 text-sm text-stone-600"><p class="font-semibold text-stone-800 mb-2">Superseded runs (kept for the audit trail, not featured)</p><ul class="space-y-1"><li><a href="research.html?experiment=EXP-003" class="text-amber-800 underline">EXP-003</a> Qwen model comparison: an incomplete run. Superseded by EXP-003-V2.</li><li><a href="research.html?experiment=EXP-004" class="text-amber-800 underline">EXP-004</a> Somatic CAG expansion literature screen. Superseded by EXP-004-V2.</li></ul></div>
     <div class="text-center mt-8">
       <a href="research.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-700 text-white rounded-lg text-sm font-semibold hover:bg-amber-800 transition-colors">
         Browse experiments <span class="material-symbols-outlined text-sm">arrow_forward</span>
@@ -843,7 +845,7 @@
         </button>
         <button type="button" class="topic-node block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="biomarkers">
           <div class="text-xs font-bold uppercase tracking-[0.2em] text-green-700 mb-3">Readout</div>
-          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers (NfL and friends)</h3>
+          <h3 class="text-xl font-bold text-stone-900 mb-2">Biomarkers: tests that show nerve damage (such as NfL)</h3>
           <p class="text-sm text-stone-700">The measurements researchers use to tell whether a therapy is doing something real, well before symptoms change.</p>
         </button>
       </div>
@@ -917,7 +919,7 @@
         <div class="text-xs text-stone-700 font-medium mt-1">Active Trials</div>
       </div>
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-orange-100">
-        <div class="text-2xl md:text-3xl font-extrabold text-orange-500">20</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-orange-500">18</div>
         <div class="text-xs text-stone-700 font-medium mt-1">Recruiting Now</div>
       </div>
       <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-purple-100">
@@ -925,7 +927,7 @@
         <div class="text-xs text-stone-700 font-medium mt-1">Open Targets associations (cached)</div>
       </div>
     </div>
-    <div class="text-xs text-stone-600 mt-4 space-y-2"><p>Snapshot recorded: November 08, 2026 at 03:06 PM (timezone not recorded). Refreshes scheduled daily; source results below.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">PubMed</a>: Refresh succeeded. Last successful refresh: November 08, 2026 at 03:06 PM (timezone not recorded). Last attempt: November 08, 2026 at 03:06 PM (timezone not recorded).</p><p><a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>: Refresh succeeded. Last successful refresh: November 08, 2026 at 03:06 PM (timezone not recorded). Last attempt: November 08, 2026 at 03:06 PM (timezone not recorded).</p><p><a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HDBuzz</a>: Refresh succeeded. Last successful refresh: November 08, 2026 at 03:06 PM (timezone not recorded). Last attempt: November 08, 2026 at 03:06 PM (timezone not recorded).</p><p><a href="https://platform.opentargets.org" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Open Targets</a>: Refresh succeeded. Last successful refresh: November 08, 2026 at 03:06 PM (timezone not recorded). Last attempt: November 08, 2026 at 03:06 PM (timezone not recorded).</p></div>
+    <div class="text-xs text-stone-600 mt-4 space-y-2"><p>Snapshot recorded: November 24, 2026 at 07:26 PM (timezone not recorded). Refreshes scheduled daily; source results below.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">PubMed</a>: Refresh succeeded. Last successful refresh: November 24, 2026 at 07:26 PM (timezone not recorded). Last attempt: November 24, 2026 at 07:26 PM (timezone not recorded).</p><p><a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>: Refresh succeeded. Last successful refresh: November 24, 2026 at 07:26 PM (timezone not recorded). Last attempt: November 24, 2026 at 07:26 PM (timezone not recorded).</p><p><a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HDBuzz</a>: Refresh succeeded. Last successful refresh: November 24, 2026 at 07:26 PM (timezone not recorded). Last attempt: November 24, 2026 at 07:26 PM (timezone not recorded).</p><p><a href="https://platform.opentargets.org" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Open Targets</a>: Refresh succeeded. Last successful refresh: November 24, 2026 at 07:26 PM (timezone not recorded). Last attempt: November 24, 2026 at 07:26 PM (timezone not recorded).</p></div>
   </div>
 </section>
 
@@ -941,29 +943,29 @@
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-      <a href="https://en.hdbuzz.net/692-skyhawks-drug-trial-takes-flight-in-the-us/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
-        <div class="text-xs text-green-600 font-medium mb-1">5 Nov 2026</div>
-        <h3 class="text-base font-bold text-stone-900">Skyhawk’s drug trial takes flight in the US</h3>
+      <a href="https://en.hdbuzz.net/741-what-thinking-measures-matter-insights-from-people-with-hd/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
+        <div class="text-xs text-green-600 font-medium mb-1">23 Nov 2026</div>
+        <h3 class="text-base font-bold text-stone-900">What Thinking Measures Matter? Insights from People with HD</h3>
       </a>
 
-      <a href="https://en.hdbuzz.net/669-fda-sets-may-2027-decision-date-on-amt-130-gene-therapy-for-hd/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
-        <div class="text-xs text-green-600 font-medium mb-1">2 Nov 2026</div>
-        <h3 class="text-base font-bold text-stone-900">FDA sets May 2027 decision date on AMT-130 gene therapy for HD</h3>
+      <a href="https://en.hdbuzz.net/740-a-brief-history-of-hd-clinical-trials/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
+        <div class="text-xs text-green-600 font-medium mb-1">19 Nov 2026</div>
+        <h3 class="text-base font-bold text-stone-900">A Brief History of HD Clinical Trials</h3>
       </a>
 
-      <a href="https://en.hdbuzz.net/668-october-2026-this-month-in-huntingtons-disease-research/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
-        <div class="text-xs text-green-600 font-medium mb-1">2 Nov 2026</div>
-        <h3 class="text-base font-bold text-stone-900">October 2026: This Month in Huntington’s Disease Research</h3>
+      <a href="https://en.hdbuzz.net/728-a-whole-world-of-unknown-how-couples-live-between-today-and-tomorrow-with-hd/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
+        <div class="text-xs text-green-600 font-medium mb-1">16 Nov 2026</div>
+        <h3 class="text-base font-bold text-stone-900">“A Whole World of Unknown”: How Couples Live Between Today and Tomorrow with HD</h3>
       </a>
 
-      <a href="https://en.hdbuzz.net/656-turning-down-huntingtin-alnylams-brezosiran-shows-promising-early-result/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
-        <div class="text-xs text-green-600 font-medium mb-1">29 Oct 2026</div>
-        <h3 class="text-base font-bold text-stone-900">Turning down huntingtin: Alnylam’s brezosiran shows promising early result</h3>
+      <a href="https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
+        <div class="text-xs text-green-600 font-medium mb-1">12 Nov 2026</div>
+        <h3 class="text-base font-bold text-stone-900">EHDN 2026 Part 2: What’s the latest news for Huntington’s disease clinical trials?</h3>
       </a>
 
-      <a href="https://en.hdbuzz.net/644-blurred-lines-when-similar-symptoms-can-mean-different-things/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
-        <div class="text-xs text-green-600 font-medium mb-1">26 Oct 2026</div>
-        <h3 class="text-base font-bold text-stone-900">Blurred Lines: When Similar Symptoms Can Mean Different Things</h3>
+      <a href="https://en.hdbuzz.net/693-ehdn-2026-part-1-whats-next-in-the-huntingtons-disease-treatment-pipeline/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
+        <div class="text-xs text-green-600 font-medium mb-1">9 Nov 2026</div>
+        <h3 class="text-base font-bold text-stone-900">EHDN 2026 Part 1: What’s next in the Huntington’s disease treatment pipeline?</h3>
       </a>
     </div>
   </div>
@@ -982,15 +984,15 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct — Journal of Huntington&#x27;s disease</div>
-        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
-        <h3 class="text-base font-bold text-stone-900 mb-2">Directing mutant huntingtin towards degradation: Strategies and therapeutic opportunities.</h3>
-        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s Disease (HD) is a progressive neurodegenerative disease that is caused by a CAG-repeat expansion in the exon 1 of the huntingtin (HTT) gene, which results in the formation of toxic mutant</p>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42852943/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 · Frontiers in pharmacology</div>
+        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-red-100 text-red-700 rounded text-xs font-medium">somatic expansion</span><span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded text-xs font-medium">clinical trial</span></div>
+        <h3 class="text-base font-bold text-stone-900 mb-2">Pharmacological strategies to manage oxidative stress in Huntington&#x27;s disease: from preclinical mode</h3>
+        <p class="text-stone-600 text-sm line-clamp-3">Huntington disease (HD) is a progressive neurodegenerative disorder for which effective disease-modifying treatments remain limited. Growing evidence indicates that oxidative stress, mitochondrial dys</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43032329/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct — Journal of integrative neuroscience</div>
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct · Journal of integrative neuroscience</div>
         <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
         <h3 class="text-base font-bold text-stone-900 mb-2">Rhes as a Potential Modulator of PINK1/Parkin-Dependent Mitophagy in Huntington&#x27;s Disease.</h3>
         <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) is an inherited neurodegenerative disorder caused by cytosine-adenine-guanine (CAG) repeat expansion in the huntingtin (HTT) gene, resulting in progressive motor, cognitive, </p>
@@ -998,35 +1000,35 @@
       </div>
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct — Movement disorders : official journal of</div>
-        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-xs font-medium">biomarker</span><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
-        <h3 class="text-base font-bold text-stone-900 mb-2">Neurofilament Light Chain and Mutant Huntingtin Across Huntington&#x27;s Disease Integrated Staging Syste</h3>
-        <p class="text-stone-600 text-sm line-clamp-3">The Huntington&#x27;s Disease Integrated Staging System (HD-ISS) provides a framework for staging HD but does not incorporate fluid biomarkers. The aim of this study was to examine neurofilament light chai</p>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42876089/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Nov · Journal of Huntington&#x27;s disease</div>
+        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-red-100 text-red-700 rounded text-xs font-medium">somatic expansion</span><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
+        <h3 class="text-base font-bold text-stone-900 mb-2">Altered myelin sphingolipid and glycerophospholipid profiles in Huntington disease.</h3>
+        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) is a fatal neurodegenerative disease caused by a CAG repeat expansion in the Huntingtin gene (HTT). While classically considered a disease of grey matter, recent imaging data</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42550884/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct — Movement disorders : official journal of</div>
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Nov · Regenerative medicine</div>
+        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-medium">gene therapy</span><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
+        <h3 class="text-base font-bold text-stone-900 mb-2">AAV-mediated neurogenetic therapy for Huntington&#x27;s disease: from experimental hope to responsible cl</h3>
+        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) is a progressive neurodegenerative disorder for which no disease-modifying therapy currently exists. Gene therapy using adeno-associated virus (AAV) has become a potential ex</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43070088/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct · Cell</div>
         <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
-        <h3 class="text-base font-bold text-stone-900 mb-2">Plasma Lipid Remodeling across Preclinical Burden, Disease Onset, and Early Motor Severity in Huntin</h3>
-        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) evolves silently for years before motor onset, yet the systemic metabolic alterations accompanying cumulative exposure to mutant huntingtin and disease progression remain poo</p>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42860925/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+        <h3 class="text-base font-bold text-stone-900 mb-2">Somatic DNA-repeat expansions initiate distinct yet analogous changes in Huntington&#x27;s disease cortic</h3>
+        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) affects the neocortex and striatum with different timing, severity, and gene-expression changes. These pathologies have long been proposed to involve different pathogenic mec</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42950817/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct — bioRxiv : the preprint server for biolog</div>
-        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">autophagy</span><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
-        <h3 class="text-base font-bold text-stone-900 mb-2">Depletion of border-associated macrophages impairs CSF flow and exacerbates extranuclear mutant Hunt</h3>
-        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) is a neurodegenerative disorder driven by a CAG trinucleotide repeat expansion in the huntingtin (HTT) gene, resulting in neuronal degeneration. While cell-autonomous mechani</p>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42856241/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
-      </div>
-
-      <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Oct — Molecular neurobiology</div>
-        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-xs font-medium">biomarker</span><span class="px-2 py-0.5 bg-red-100 text-red-700 rounded text-xs font-medium">somatic expansion</span><span class="px-2 py-0.5 bg-pink-100 text-pink-700 rounded text-xs font-medium">neuroinflammation</span></div>
-        <h3 class="text-base font-bold text-stone-900 mb-2">Neuroprotective Role of Withaferin A in Huntington&#x27;s Disease: Current Evidence and Future Perspectiv</h3>
-        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) is an inherited neurodegenerative disorder caused by an expanded CAG repeat in the huntingtin (HTT) gene. Its pathogenesis involves mutant huntingtin aggregation, impaired pr</p>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/42891785/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Nov · Journal of Huntington&#x27;s disease</div>
+        
+        <h3 class="text-base font-bold text-stone-900 mb-2">Real-world treatment patterns and outcomes of deutetrabenazine in patients with chorea associated wi</h3>
+        <p class="text-stone-600 text-sm line-clamp-3">IntroductionReal-world evidence of deutetrabenazine (DTBZ) treatment for Huntington disease (HD)-associated chorea is limited.MethodsThis is a non-interventional, retrospective chart review study from</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42599294/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
     </div>
   </div>
@@ -1039,7 +1041,7 @@
       <div>
         <div class="text-sm font-bold text-green-600 uppercase tracking-wider mb-1">Reasons for Optimism</div>
         <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Active Clinical Trials</h2>
-        <p class="text-stone-700 text-sm mt-1">30 tracked studies, 445 recorded as actual enrollment, 102,041 recorded as estimated enrollment, 20 recruiting now. These figures are the sum of the ClinicalTrials.gov enrollment fields in this table, not a count of unique patients.</p>
+        <p class="text-stone-700 text-sm mt-1">30 tracked studies, 2,379 recorded as actual enrollment, 90,890 recorded as estimated enrollment, 18 recruiting now. These figures are the sum of the ClinicalTrials.gov enrollment fields in this table, not a count of unique patients.</p>
       </div>
       <a href="https://clinicaltrials.gov/search?cond=Huntington+Disease&aggFilters=status:rec act" target="_blank" class="text-amber-700 text-sm font-medium flex items-center gap-1">ClinicalTrials.gov <span class="material-symbols-outlined text-sm">open_in_new</span></a>
     </div>
@@ -1060,14 +1062,14 @@
         <tbody class="divide-y divide-gray-100">
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06826612</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">A Randomized Study of SPK-10001 Gene Therapy in Pa</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Hoffmann-La Roche</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1, PHASE2</span></td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT02855476" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT02855476</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">HDClarity: a Multi-site Cerebrospinal Fluid Collec</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University College, Londo</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">53</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">2,500</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">SPK-10001; Placebo Surgery Control</td>
+            <td class="py-3 px-6 text-stone-700 text-sm"></td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
@@ -1082,24 +1084,24 @@
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT02855476" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT02855476</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">HDClarity: a Multi-site Cerebrospinal Fluid Collec</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University College, Londo</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06082713" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06082713</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Extracellular Vesicles for HD</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University of Central Flo</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">2,500</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">100</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
             <td class="py-3 px-6 text-stone-700 text-sm"></td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT01574053" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT01574053</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Enroll -HD: A Prospective Registry Study in a Glob</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">CHDI Foundation, Inc.</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07503743" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07503743</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Biology-Driven Cognitive Profiling in Huntington&#x27;s</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Fundació Institut de Rece</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">35,000</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">90</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
             <td class="py-3 px-6 text-stone-700 text-sm"></td>
           </tr>
 
@@ -1115,36 +1117,47 @@
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06585449" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06585449</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">A Study to Evaluate ALN-HTT02 in Adult Patients Wi</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Alnylam Pharmaceuticals</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05707663" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05707663</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Longitudinal Assessment of Brain Structure and Fun</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University of Iowa</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">37</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
+            <td class="py-3 px-6 text-stone-700 text-sm"></td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06873334" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06873334</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Study of SKY-0515 for Safety, Efficacy, and Pharma</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Skyhawk Therapeutics, Inc</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE2, PHASE3</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">120</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">SKY-0515; SKY-0515 Placebo</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07536061" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07536061</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">A First-in-human Study of the Effects of SRP-1005 </td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Sarepta Therapeutics, Inc</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">66</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">32</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">ALN-HTT02; Placebo</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">SRP-1005; Placebo</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06774443" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06774443</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Hinting Task for Huntington&#x27;s Disease</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University Medical Center</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">52</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Neuropsychological assessment</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06626308" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06626308</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Early Biomarkers in Premanifest Huntington&#x27;s Disea</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University Hospital, Gren</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05596760" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05596760</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Promoting Goals-of-Care Discussions for Patients W</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University of Washington</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">20</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">brain functional MRI</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">1,802</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Jumpstart Guide</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
@@ -1159,190 +1172,69 @@
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05808153" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05808153</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Innovative Imaging and Cognitive BIOmarkers to Pre</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Assistance Publique - Hôp</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">80</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">radiotracer injection</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06254482</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">An Extension Study to Evaluate the Long-Term Safet</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Novartis Pharmaceuticals</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE2</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">144</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Votoplam</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT04012411" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT04012411</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Study of BDNF Pathway Biomarkers in the Cerebrospi</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University Hospital, Mont</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06475898" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06475898</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Longitudinal Endpoint Assessment of Disease Burden</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Huntington Study Group</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">135</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">600</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Brain MRI; Lumbar Punction; Blood sample</td>
+            <td class="py-3 px-6 text-stone-700 text-sm"></td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06807892" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06807892</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Comparison of Two Cognitive-Motor Rehabilitation A</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University Hospital, Ange</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">40</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Synergistic management; Sequential manag</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05243017" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05243017</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Safety and Efficacy of AMT-130 in European Adults </td>
-            <td class="py-3 px-6 text-stone-800 text-sm">UniQure Biopharma B.V.</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07451613</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Safety and Tolerability Study of Human Neural Stem</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Leslie Thompson</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1, PHASE2</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">14</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">intra-striatal rAAV5-miHTT</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06414967" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06414967</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Study to Evaluate Music Therapy on Irritability an</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Poitiers University Hospi</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">15</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">21</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Music Intervention</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">hNSC-01</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06448546" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06448546</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Gut Microbiomes in HD</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University of Central Flo</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">36</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm"></td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT04713982" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT04713982</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Impact of Deutetrabenazine on Functional Speech an</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Vanderbilt University Med</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE2, PHASE3</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">30</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Deutetrabenazine</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06876857" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06876857</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University of Central Florida CereBank</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University of Central Flo</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">50,000</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm"></td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07246941" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07246941</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">A Study to Evaluate the Safety, Tolerability, Phar</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Hoffmann-La Roche</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">3</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">RG6496; Placebo</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07136844" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07136844</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Gait Analysis Parameter and Upper Limb Evaluation </td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Centre Hospitalier Univer</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">300</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Syde; Dynamometric measurements of muscl</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07537075</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">An Extension of SKY-0515 in Participants With Hunt</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07378644</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Study to Evaluate the Pharmacodynamics, Safety and</td>
             <td class="py-3 px-6 text-stone-800 text-sm">Skyhawk Therapeutics, Inc</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE2, PHASE3</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-md text-xs font-medium">Enrolling By Invitation</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">500</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">SKY-0515</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05326451" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05326451</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Home-based Transcranial Direct Current Stimulation</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">The University of Texas H</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">10</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">active tDCS</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05707663" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05707663</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Longitudinal Assessment of Brain Structure and Fun</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">University of Iowa</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">37</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
-            <td class="py-3 px-6 text-stone-700 text-sm"></td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT00051324" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT00051324</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Neurobiological Predictors of Huntington&#x27;s Disease</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Jordan Schultz</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">1,700</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm"></td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06843252" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06843252</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Home-based TDCS (Transcranial Direct Current Stimu</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">The University of Texas H</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">16</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Transcranial direct current stimulation </td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07609108</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Pridopidine Phase 3 Study in Huntington&#x27;s Disease</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Prilenia</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE3</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
             <td class="py-3 px-6 text-stone-700 text-sm">400</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Pridopidine; Placebo</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">SKY-0515; SKY-0515 Placebo</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07503743" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07503743</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Biology-Driven Cognitive Profiling in Huntington&#x27;s</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Fundació Institut de Rece</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06626308" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06626308</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Early Biomarkers in Premanifest Huntington&#x27;s Disea</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University Hospital, Gren</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">20</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">brain functional MRI</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06147414" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06147414</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Development of Non-Invasive Prenatal Diagnosis for</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Assistance Publique - Hôp</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">90</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
-            <td class="py-3 px-6 text-stone-700 text-sm"></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">550</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Blood sample</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
@@ -1357,36 +1249,146 @@
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07326709</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">A Study to Investigate the Efficacy, Safety and To</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Novartis Pharmaceuticals</td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE3</span></td>
-            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">770</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Votoplam (blinded); Placebo</td>
-          </tr>
-
-          <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06203106" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06203106</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">NYSCF Scientific Discovery Biobank</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">New York Stem Cell Founda</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT03434548" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT03434548</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">IMarkHD: in Vivo Longitudinal Imaging of HD Pathol</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">King&#x27;s College London</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">10,000</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">113</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">Biological Sample Collection</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">PET imaging; Multi-modal MRI imaging</td>
           </tr>
 
           <tr class="hover:bg-amber-50/50 transition-colors">
-            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05360082" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05360082</a></td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Comparison Between [11C]UCB-J and [18F]SynVest-1 P</td>
-            <td class="py-3 px-6 text-stone-800 text-sm">Universitaire Ziekenhuize</td>
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05822908</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">A Safety and Pharmacokinetics Trial of VO659 in SC</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Vico Therapeutics B. V.</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1, PHASE2</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">68</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">VO659</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05808153" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05808153</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Innovative Imaging and Cognitive BIOmarkers to Pre</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Assistance Publique - Hôp</td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
             <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
-            <td class="py-3 px-6 text-stone-700 text-sm">35</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">80</td>
             <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
-            <td class="py-3 px-6 text-stone-700 text-sm">[11C]UCB-J PET; [18F]SynVest-1 PET</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">radiotracer injection</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07280650" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07280650</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Feasibility and Acceptability of an LLM-based Chat</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University of Michigan</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">60</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">LLM-based Chatbot</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT04713982" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT04713982</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Impact of Deutetrabenazine on Functional Speech an</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Vanderbilt University Med</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE2, PHASE3</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">30</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Deutetrabenazine</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06585449" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06585449</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">A Study to Evaluate ALN-HTT02 in Adult Patients Wi</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Alnylam Pharmaceuticals</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">66</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">ALN-HTT02; Placebo</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06312189" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06312189</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Long-term Study to Evaluate Safety and Tolerabilit</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Neurocrine Biosciences</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE3</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-md text-xs font-medium">Enrolling By Invitation</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">7</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Valbenazine</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07537075</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">An Extension of SKY-0515 in Participants With Hunt</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Skyhawk Therapeutics, Inc</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE2, PHASE3</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-md text-xs font-medium">Enrolling By Invitation</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">500</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">SKY-0515</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06876857" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06876857</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University of Central Florida CereBank</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University of Central Flo</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">50,000</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm"></td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT05541627</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">A Study to Evaluate AB-1001 Striatal Administratio</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">AskBio France, SAS, a sub</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">PHASE1, PHASE2</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-md text-xs font-medium">Active Not Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">5</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Actual</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">AB-1001 Gene Therapy</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT07136844" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT07136844</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Gait Analysis Parameter and Upper Limb Evaluation </td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Centre Hospitalier Univer</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">300</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Syde; Dynamometric measurements of muscl</td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT01574053" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT01574053</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Enroll -HD: A Prospective Registry Study in a Glob</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">CHDI Foundation, Inc.</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">N/A</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">35,000</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm"></td>
+          </tr>
+
+          <tr class="hover:bg-amber-50/50 transition-colors">
+            <td class="py-3 px-6 font-bold text-stone-900"><a href="https://clinicaltrials.gov/study/NCT06807892" target="_blank" rel="noopener noreferrer" class="hover:text-amber-700">NCT06807892</a></td>
+            <td class="py-3 px-6 text-stone-800 text-sm">Comparison of Two Cognitive-Motor Rehabilitation A</td>
+            <td class="py-3 px-6 text-stone-800 text-sm">University Hospital, Ange</td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded-md text-xs font-medium">NA</span></td>
+            <td class="py-3 px-6"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-medium">Recruiting</span></td>
+            <td class="py-3 px-6 text-stone-700 text-sm">40</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Estimated</td>
+            <td class="py-3 px-6 text-stone-700 text-sm">Synergistic management; Sequential manag</td>
           </tr>
         </tbody>
       </table>
@@ -1524,7 +1526,7 @@
             </div>
             <div class="bg-white rounded-xl p-4 border border-stone-200">
               <div class="font-bold text-stone-900 text-sm mb-1">Students + Curious Builders</div>
-              <p class="text-xs text-stone-700 mb-2">Want to learn how AI applies to drug discovery? Read our <a href="experiment-1.html" class="text-amber-700 underline">experiment reports</a> — we show every step, what worked, and what didn't. No PhD required to follow along.</p>
+              <p class="text-xs text-stone-700 mb-2">Want to learn how AI applies to drug discovery? Read our <a href="experiment-1.html" class="text-amber-700 underline">experiment reports</a>. We show every step, what worked, and what didn't. No PhD required to follow along.</p>
             </div>
           </div>
           <div class="bg-orange-50 border border-orange-200 rounded-lg p-3 mt-2">
@@ -1558,7 +1560,7 @@
       <a href="https://www.hdyo.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">HDYO</div>
         <div class="text-xs text-green-600 font-medium mb-2">Young People</div>
-        <p class="text-sm text-stone-700">Huntington's Disease Youth Organization. Resources specifically for young people affected by HD — teens, young adults, and young families.</p>
+        <p class="text-sm text-stone-700">Huntington's Disease Youth Organization. Resources specifically for young people affected by HD: teens, young adults, and young families.</p>
       </a>
       <a href="https://www.enroll-hd.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Enroll-HD</div>
@@ -1595,7 +1597,7 @@
           </div>
           <h3 class="text-lg font-bold text-stone-900">Join a Clinical Trial</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">20 HD trials are actively recruiting right now. Your participation directly accelerates the path to treatment.</p>
+        <p class="text-sm text-stone-700 mb-3">18 HD studies are recruiting now. Some test treatments; others only collect samples or data. Ask your neurologist or HDSA which ones fit your situation.</p>
         <a href="https://clinicaltrials.gov/search?cond=Huntington+Disease&aggFilters=status:rec" target="_blank" class="text-green-600 text-sm font-medium inline-flex items-center gap-1">Find recruiting trials <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
       <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-6">
@@ -1625,7 +1627,7 @@
           </div>
           <h3 class="text-lg font-bold text-stone-900">Donate</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">Research funding saves lives. HDSA and CHDI Foundation fund the science that makes breakthroughs like AMT-130 possible.</p>
+        <p class="text-sm text-stone-700 mb-3">Research funding moves studies forward. HDSA and CHDI Foundation fund much of the science behind programs like AMT-130.</p>
         <a href="https://hdsa.org/donate/" target="_blank" class="text-purple-600 text-sm font-medium inline-flex items-center gap-1">Donate to HDSA <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
       <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-6">
@@ -1635,7 +1637,7 @@
           </div>
           <h3 class="text-lg font-bold text-stone-900">Share Feedback or Ideas</h3>
         </div>
-        <p class="text-sm text-stone-700 mb-3">Are you an HD researcher? See something interesting in our hypotheses? Spot an error? We want to hear from you — every correction makes this better.</p>
+        <p class="text-sm text-stone-700 mb-3">Are you an HD researcher? See something interesting in our hypotheses? Spot an error? We want to hear from you. Every correction makes this better.</p>
         <a href="https://github.com/jravinder/hd-research-agent/discussions" target="_blank" class="text-amber-700 text-sm font-medium inline-flex items-center gap-1">Join the Discussion <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
     </div>
@@ -1842,7 +1844,7 @@ const HD_TOPIC_EXPLORER = {
   },
   biomarkers: {
     kicker: 'Readout',
-    title: 'Biomarkers (NfL and friends)',
+    title: 'Biomarkers: tests that show nerve damage (such as NfL)',
     stage: 'How researchers measure progress',
     learner: {
       funfact: 'The dashboard, not the engine',
