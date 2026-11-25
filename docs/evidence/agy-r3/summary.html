@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>agy r3: 4 confirmed, 1 false; 2 fixed here, 1 in #425, 1 already in #351</h1><p class="sub">Checked against main (21268e0), the live site and open PRs #351 to #428, 24 Nov 2026. 247 tests pass.</p>
+<table><tr><th>#</th><th>Finding</th><th>Verdict</th></tr>
+<tr><td>1</td><td>Chat history skips the medical-advice check</td><td class="fix">Confirmed. Fixed in #425, which holds the one guardrail fix: every user turn the model sees is checked (translated when not English), and chat.html does not keep a guardrail exchange in history. Tested in Python and in the browser script.</td></tr>
+<tr><td>2</td><td>dashboard.html writes to a missing #hero-kb-stats</td><td class="fix">Confirmed live: the error is caught, so the page shows "Static View" and "Unavailable" and the digest stays stale. Fixed here with a null check. A new test checks every element the script writes.</td></tr>
+<tr><td>3</td><td>chat.html links any [1] to [999999999] to PubMed</td><td class="ok">Confirmed on main. Already fixed in open #351, which links only PMIDs in the answer's sources. Not duplicated.</td></tr>
+<tr><td>4</td><td>Daily refresh ignores 3 job exit codes and drops 2 status files</td><td class="fix">Confirmed. Fixed here: a failed job prints a GitHub warning (the refresh still runs), and both status files are printed to the run log. The workflow file is not changed (its comment says the token cannot edit it).</td></tr>
+<tr><td>5</td><td>chat.html names gemma-4-26b-a4b-it, not 31b</td><td class="ok">False for the live site: a live /api/chat reply reports model gemma-4-26b-a4b-it (set in Vercel). The code default and docs say 31b. The 75 em dashes and 29 cyan classes are real; that is a separate copy pass.</td></tr></table>
+<p>Follow-up: the dashboard's "Active" and "Optimal" status labels are fixed text, not measured values.</p>
+</body></html>

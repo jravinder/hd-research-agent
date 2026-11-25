@@ -331,8 +331,10 @@ def _compact_saved_row(row: dict) -> dict:
         out["score"] = score if isinstance(score, (int, float)) and abs(score) < 1e9 else _saved_text(score, 32)
     for key in ("evidence_for", "evidence_against", "dates", "scores"):
         if isinstance(row.get(key), list):
-            out[key] = [_saved_text(v, 100) if isinstance(v, str) else v
-                        for v in row[key][:2] if isinstance(v, (str, int, float))]
+            out[key] = [({"pmid": _saved_text(v.get("pmid"), 12),
+                          "finding": _saved_text(v.get("finding"), 100)}
+                         if isinstance(v, dict) else _saved_text(v, 100) if isinstance(v, str) else v)
+                        for v in row[key][:2] if isinstance(v, (str, int, float, dict))]
     return out
 
 
@@ -343,7 +345,9 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 
     def matches(value):
         blob = json.dumps(value, ensure_ascii=False).lower()
-        return not terms or any(t in blob for t in terms)
+        if not terms:
+            return True
+        return all(t in blob for t in specific) if specific else any(t in blob for t in terms)
 
     def selected(pub):
         if experiment in ("", None):
@@ -353,6 +357,24 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
 
     publications = [p for p in load_publications(root=REPO_ROOT)
                     if p.get("status") == "published" and selected(p)]
+
+    # Topic words: in at least one experiment but no more than half of them.
+    # "huntington", "find" or "results" occur almost everywhere and say nothing
+    # about the topic, so only the rarer words must all match (r18 #4).
+    def document(pub):
+        text = json.dumps(pub, ensure_ascii=False)
+        try:
+            text += _publication_file(pub["results"]).read_text() if pub.get("results") else ""
+        except Exception:
+            pass
+        return text.lower()
+
+    documents = [document(p) for p in load_publications(root=REPO_ROOT)
+                 if p.get("status") == "published"] if terms else []
+    filler = {"about", "did", "we", "our", "find", "found", "findings", "results", "show", "tell",
+              "me", "any", "there", "experiment", "experiments", "study", "studies", "paper",
+              "papers", "research", "data", "say", "said"}
+    specific = {t for t in terms - filler if 0 < sum(t in d for d in documents) <= len(documents) // 2}
     hypotheses, findings, errors, experiments = [], [], [], []
     for pub in publications:
         source = pub.get("results")
