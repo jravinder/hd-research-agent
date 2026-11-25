@@ -92,12 +92,13 @@ def compile_hypotheses():
             "target": h.get("target", ""),
         })
 
-    # Dedupe by drug name
+    # A drug can have independent hypotheses for different targets.
     seen = set()
     unique = []
     for h in sorted(all_hypotheses, key=lambda x: x.get("score", 0), reverse=True):
-        key = h.get("drug", "").lower()
-        if key and key not in seen:
+        key = (h.get("drug", "").strip().lower(),
+               h.get("target", "").strip().lower())
+        if key[0] and key not in seen:
             seen.add(key)
             unique.append(h)
 
