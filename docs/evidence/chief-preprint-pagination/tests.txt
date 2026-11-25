@@ -1,0 +1,27 @@
+Review base: origin/main ea623a8
+Bug: fetch_server_window accepted an empty collection while total exceeded cursor,
+so run() could advance last_run and skip remaining preprints.
+
+Before fix:
+$ python3 tests/test_preprint_pagination.py
+Ran 2 tests in 0.001s
+FAILED (failures=2)
+
+After fix:
+$ python3 tests/test_preprint_pagination.py
+Ran 3 tests in 0.001s
+OK
+
+$ python3 -m pytest tests -q --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py -k 'not test_live_validation_smoke'
+385 passed, 1 deselected, 268 subtests passed in 55.99s
+
+$ python3 -m pytest tests -q
+30 failed, 396 passed, 2 errors, 279 subtests passed in 57.27s
+Failures: outbound network unavailable for citation smoke test; local socket
+binding denied for site checks and Cloud Run public file checks.
+
+$ git diff --check
+Passed.
+
+Commit hook: guardrail-check.sh failed on pre-existing missing disclaimers in
+unrelated HTML and limitations sections in unrelated experiment reports.
