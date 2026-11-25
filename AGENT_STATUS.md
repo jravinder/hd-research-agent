@@ -1,5 +1,11 @@
 # Agent Status
 
+## 2026-11-25: Preprint pagination review
+- Branch `codex/chief-preprint-pagination`; PR pending. Starting point: `origin/main` at `ea623a8`.
+- Confirmed that an empty biorxiv/medrxiv page before the reported total made the scout mark a scan complete, potentially skipping later records. The scout now fails incomplete pagination so `last_run` is retained.
+- Verification: 3 new regression tests pass; scoped Python suite passed 385 tests (1 live-network test deselected). Full suite reached 396 passes; remaining failures require outbound network or local socket binding, unavailable in this sandbox.
+- Next: review and merge the PR after CI; PR #449 addresses separate atomic cache writes in the same file.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
