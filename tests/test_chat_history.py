@@ -18,6 +18,8 @@ class ChatHistoryTests(unittest.TestCase):
     def setUp(self):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
+        # Rate limiting has its own tests (test_chat_rate_limit.py).
+        self.stack.enter_context(patch.object(chat, "_over_limit", return_value=False))
         self.stack.enter_context(patch.object(chat, "USE_SARVAM", False))
         self.stack.enter_context(patch.object(llm, "BACKEND", "aistudio"))
         self.stack.enter_context(patch.object(llm, "AISTUDIO_KEY", "test-only"))

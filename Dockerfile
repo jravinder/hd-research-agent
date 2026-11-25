@@ -23,6 +23,10 @@ COPY media ./media
 COPY *.html shared.css shared.js analytics.js research-workspace.css research-workspace.js \
      favicon.svg og-image.svg sitemap.xml robots.txt vercel.json ./
 
+# Run as a user without root rights.
+RUN useradd --system --no-create-home app
+USER app
+
 EXPOSE 8080
 
 CMD ["python3", "scripts/cloud_run_server.py"]

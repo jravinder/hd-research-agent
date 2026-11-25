@@ -194,10 +194,16 @@ def _aistudio_generate(contents: list[dict], system: str = "",
     }
     if system:
         # Gemma models on AI Studio do not all support systemInstruction;
-        # prepend system text to the first user message instead.
+        # Place policy ahead of all history, including assistant-first history.
+        contents = list(contents)
+        policy = {"text": f"[System]\n{system}\n\n[User]\n"}
         if contents and contents[0].get("role") == "user":
-            first_parts = contents[0]["parts"]
-            first_parts.insert(0, {"text": f"[System]\n{system}\n\n[User]\n"})
+            first = dict(contents[0])
+            first["parts"] = [policy, *first["parts"]]
+            contents[0] = first
+        else:
+            contents.insert(0, {"role": "user", "parts": [policy]})
+        payload["contents"] = contents
     if tools:
         payload["tools"] = [{"functionDeclarations": tools}]
     resp = requests.post(url, json=payload, timeout=180,

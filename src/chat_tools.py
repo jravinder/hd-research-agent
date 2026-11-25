@@ -16,6 +16,7 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import calendar
 import os
@@ -92,6 +93,10 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
     if not (UPSTASH_URL and UPSTASH_TOKEN):
         return []
     try:
+        kb_path = DATA_DIR / "knowledge_base.json"
+        if not kb_path.exists():
+            return []
+        kb_build_id = hashlib.sha256(kb_path.read_bytes()).hexdigest()
         payload = json.dumps({"data": query, "topK": top_k, "includeMetadata": True}).encode()
         req = urllib.request.Request(
             f"{UPSTASH_URL}/query-data", data=payload,
@@ -105,7 +110,8 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
                 "score": r.get("score"), "score_kind": "semantic_similarity",
-            } for r in data.get("result", [])]
+            } for r in data.get("result", [])
+               if (r.get("metadata") or {}).get("kb_build_id") == kb_build_id]
     except Exception:
         return []
 
@@ -117,6 +123,9 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
     kb = _load("knowledge_base.json")
     papers = {_normalized_pmid(k): v for k, v in (kb.get("papers") or {}).items()}
     terms = set(re.findall(r"\w+", query.lower())) - _STOP
+    # A term must start a word: "HD" does not match "ADHD", but
+    # "aggregate" still matches "aggregates".
+    patterns = [re.compile(r"\b" + re.escape(t)) for t in terms]
     scored: list[tuple[int, dict]] = []
     seen = set()
     chunks = list(kb.get("chunks") or [])
@@ -133,7 +142,7 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
         seen.add((pmid, text))
         provenance = _paper_provenance(chunk, papers.get(pmid) or {}, corpus.get(pmid) or {})
         blob = f"{provenance['title']} {provenance['section']} {text}".lower()
-        score = sum(1 for t in terms if t in blob)
+        score = sum(1 for pattern in patterns if pattern.search(blob))
         if score:
             scored.append((score, {
                 **provenance,
@@ -153,10 +162,14 @@ def search_papers(query: str, top_k: int = 8) -> dict:
 
 def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
     """Return HD trials from data/data.json. Filter by status if provided
-    (one of: recruiting, active, completed). Case-insensitive."""
+    (one of: recruiting, active). Case-insensitive. Completed trials are not cached."""
     data = _load("data.json")
     trials = data.get("trials") or []
     s = (status or "").strip().lower()
+    if s == "completed":
+        return {"status_filter": status, "count": None, "trials": [],
+                "unavailable": True,
+                "reason": "Completed studies are not in the active-trial cache."}
     # Map fuzzy user inputs to ClinicalTrials.gov status tokens.
     STATUS_GROUPS = {
         "recruiting":  {"recruiting"},
@@ -192,7 +205,7 @@ def check_drug_trials(drug: str) -> dict:
     'is metformin in an HD trial?' with a real verdict + NCT links instead of
     just pointing users at ClinicalTrials.gov.
     """
-    q = (drug or "").strip().lower()
+    q = " ".join((drug or "").split()).casefold()
     if not q:
         return {"error": "no drug provided"}
     validation = _load("clinical_validation.json") or {}
@@ -200,15 +213,19 @@ def check_drug_trials(drug: str) -> dict:
 
     VERDICT_TEXT = {
         "in_hd_trials": "Yes — studied in one or more real Huntington's Disease trials.",
-        "drug_in_other_trials": "Not in an HD trial in our data, but it does appear in trials for other conditions (so human safety data exists).",
+        "drug_in_other_trials": "Registered in trials for other conditions in our data. Results and safety are not established here.",
         "no_trials_found": "No clinical trials found for this drug in our cross-reference.",
+        "not_verified": "No matching intervention has been verified in ClinicalTrials.gov for this hypothesis.",
     }
 
     matches = []
     for hid, r in results.items():
-        label = (r.get("drug", "") or "").lower()
-        terms = [t.lower() for t in (r.get("search_terms") or [])]
-        if q in label or any(q in t or t in q for t in terms):
+        label = " ".join((r.get("drug", "") or "").split()).casefold()
+        terms = {" ".join(t.split()).casefold() for t in (r.get("search_terms") or [])}
+        # "Nicotinamide Riboside (NR) / NMN" also names "nmn" and "nr". Each part
+        # must match whole, so "metformin plus aspirin" does not match "metformin".
+        parts = {" ".join(x.split()) for x in re.split(r"[/(),]", label)} - {""}
+        if q == label or q in terms or q in parts:
             matches.append({
                 "hypothesis_id": hid,
                 "drug": r.get("drug", ""),
@@ -558,7 +575,7 @@ TOOLS: list[dict] = [
                 "status": {
                     "type": "string",
                     "description": ("Optional status filter: 'recruiting', "
-                                    "'active', 'completed'. Empty = all."),
+                                    "'active'. Completed is unavailable from this cache. Empty = all."),
                 },
                 "limit": {"type": "integer",
                           "description": "Max trials to return (default 8)."},
@@ -654,16 +671,16 @@ def dispatch(name: str, args: dict | None) -> dict:
         return {"error": f"unknown tool: {name}"}
     try:
         return fn(**(args or {}))
-    except TypeError as e:
+    except TypeError:
         # Tolerate extra/wrong kwargs — the model sometimes invents them.
         try:
             kwargs = {k: v for k, v in (args or {}).items()
                       if k in fn.__code__.co_varnames}
             return fn(**kwargs)
-        except Exception as e2:
-            return {"error": f"{name} failed: {e2}"}
-    except Exception as e:
-        return {"error": f"{name} failed: {e}"}
+        except Exception:
+            return {"error": f"{name} failed"}
+    except Exception:
+        return {"error": f"{name} failed"}
 
 
 # -------- Vision guardrail (used by api/chat.py for image uploads) -------- #

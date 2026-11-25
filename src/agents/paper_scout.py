@@ -5,7 +5,9 @@ Only analyzes papers it hasn't seen before. Builds up knowledge over time.
 """
 
 import json
+import os
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -36,6 +38,8 @@ QUERIES = [
     "huntingtin protein structure drug target",
     "MSH3 FAN1 PMS1 repeat expansion",
 ]
+
+MAX_SCOUT_RESULTS_PER_QUERY = 1000
 
 
 def _empty_corpus():
@@ -83,8 +87,15 @@ def load_corpus():
 
 def save_corpus(corpus):
     CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(CORPUS_FILE, "w") as handle:
-        json.dump(corpus, handle, indent=2, default=str)
+    with tempfile.NamedTemporaryFile("w", dir=CORPUS_FILE.parent,
+                                     prefix=f".{CORPUS_FILE.name}.", delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            json.dump(corpus, handle, indent=2, default=str)
+        except BaseException:
+            temporary.unlink()
+            raise
+    os.replace(temporary, CORPUS_FILE)
     path = _data_file()
     if not path.exists():
         return
@@ -169,6 +180,7 @@ def run(discover_only=False, lookback_days=None):
     analyzed_count = 0
     attempts = 0
     failures = 0
+    truncated = False
     window = _lookback_days(corpus, lookback_days)
 
     print(f"\n{'='*50}")
@@ -181,7 +193,13 @@ def run(discover_only=False, lookback_days=None):
         print(f"  Searching: {query}")
         attempts += 1
         try:
-            pmids = search_pubmed(query, days=window, max_results=10)
+            pmids, hit_count = search_pubmed(
+                query, days=window, max_results=MAX_SCOUT_RESULTS_PER_QUERY,
+                include_count=True)
+            if hit_count > len(pmids):
+                # Record what came back, but keep the checkpoint (see below).
+                truncated = True
+                print(f"    Incomplete PubMed results: {len(pmids)} of {hit_count}; checkpoint retained")
             new_pmids = [p for p in pmids if p not in seen_pmids]
 
             if not new_pmids:
@@ -189,8 +207,10 @@ def run(discover_only=False, lookback_days=None):
                 continue
 
             print(f"    {len(new_pmids)} new papers found")
-            papers = fetch_papers(new_pmids)
-            time.sleep(1)  # Rate limit PubMed
+            papers = []
+            for offset in range(0, len(new_pmids), 100):
+                papers.extend(fetch_papers(new_pmids[offset:offset + 100]))
+                time.sleep(1)  # Rate limit PubMed
 
             for paper in papers:
                 if paper.pmid in seen_pmids:
@@ -235,9 +255,20 @@ def run(discover_only=False, lookback_days=None):
             continue
 
         time.sleep(1)
+    if truncated:
+        # Keep the papers found, but not the checkpoint, so the next run
+        # searches the same window again.
+        if new_count:
+            save_corpus(corpus)
+        print("PubMed results incomplete; corpus last_run unchanged")
+        return 1
 
-    if attempts and failures == attempts and new_count == 0:
-        print("All PubMed queries failed; corpus last_run unchanged")
+    if failures:
+        # Keep the papers found so far, but not the checkpoint, so the next
+        # run searches the same window again for the failed queries.
+        if new_count:
+            save_corpus(corpus)
+        print(f"{failures} PubMed queries failed; corpus last_run unchanged")
         return 1
 
     corpus["last_run"] = datetime.now().isoformat()
