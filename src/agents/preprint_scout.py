@@ -161,7 +161,11 @@ def normalize_record(rec, server):
     authors = (rec.get("authors") or "").strip()
     posted_date = (rec.get("date") or "").strip()
     category = (rec.get("category") or "").strip()
-    url = f"https://www.{server}.org/content/{doi}v1" if doi else ""
+    try:
+        version = max(1, int(rec.get("version") or 1))
+    except (TypeError, ValueError):
+        version = 1
+    url = f"https://www.{server}.org/content/{doi}v{version}" if doi else ""
     return {
         "doi": doi,
         "title": title,
@@ -170,6 +174,7 @@ def normalize_record(rec, server):
         "posted_date": posted_date,
         "server": server,
         "category": category,
+        "version": version,
         "url": url,
         "ingested_at": datetime.now().isoformat(),
     }
@@ -213,6 +218,10 @@ def run(days=30):
                     continue
                 key = pre["doi"] or title_key
                 if key in seen_keys:
+                    old = state["preprints"][key]
+                    if pre["version"] > int(old.get("version") or 1):
+                        pre["ingested_at"] = old.get("ingested_at", pre["ingested_at"])
+                        state["preprints"][key] = pre
                     continue
                 if title_key and title_key in seen_titles_run:
                     continue

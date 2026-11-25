@@ -70,7 +70,7 @@ python3 src/autoresearch.py --hours=8
 ```
 src/
 ├── data_fetcher.py             # PubMed, ClinicalTrials.gov, HDBuzz, Open Targets ingestion
-├── build_site.py               # Generates index.html from live data, auto-deploys
+├── build_site.py               # Generates index.html from live data for PR review
 ├── literature_agent.py         # PubMed paper fetcher + LLM analyzer
 ├── repurposing_scanner.py      # Drug-target cross-reference + AI hypothesis generator
 ├── trial_tracker.py            # ClinicalTrials.gov HD pipeline monitor
