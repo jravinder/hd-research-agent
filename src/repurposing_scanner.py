@@ -112,7 +112,14 @@ Return JSON array:
   }}
 ]"""
 
-    return ask_json(prompt, system="You are a drug repurposing AI for neurodegenerative diseases. Be scientifically rigorous.")
+    candidates = ask_json(prompt, system="You are a drug repurposing AI for neurodegenerative diseases. Be scientifically rigorous.")
+    if not isinstance(candidates, list):
+        return candidates
+    for candidate in candidates:
+        if isinstance(candidate, dict):
+            # A model assertion is not a regulatory source.
+            candidate["approval_status"] = "unverified"
+    return candidates
 
 
 def run(papers_summary: str = ""):

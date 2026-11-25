@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>PR #428 review: 3 fixes right, 2 corrected, 2 conflicts removed</h1><p class="sub">Codex round 15 fixes, reviewed 24 Nov 2026. 253 tests pass. Merged with #408, #414, #415, #419 and #422: 282 pass, 0 fail.</p>
+<table><tr><th>#</th><th>Fix</th><th>Verdict</th></tr>
+<tr><td>1</td><td>A data refresh keeps a newer Paper Scout checkpoint</td><td class="ok">Right and tested. Both writers hold one file lock and the fetcher rereads the corpus before it replaces data.json.</td></tr>
+<tr><td>2</td><td>Paper Scout retries papers with no analysis (16 today)</td><td class="fix">Corrected. It retried every such paper on every run without limit, and saved them only in the "all queries failed" block, which conflicted with #419. Now at most 10 per run, saved as soon as one is recovered. Tested.</td></tr>
+<tr><td>3</td><td>The refiner records success only when a score changed</td><td class="fix">Corrected. The "no new papers" return conflicted with #422; it is unchanged now, and run() counts only "updated" and "failed". Tested with #422's early return.</td></tr>
+<tr><td>4</td><td>PubMed relevance uses the full abstract</td><td class="ok">Right and tested. Only the stored excerpt is cut to 500 characters.</td></tr>
+<tr><td>5</td><td>Analyses below 5/10 relevance do not lift target rankings</td><td class="ok">Right and tested. Next: regenerate target_rankings.json.</td></tr></table>
+<p>Also fixed: test fixtures in #419 and #422 broke when merged with #408 (Huntington filter) or each other ((ids, count) return). Only AGENT_STATUS.md still conflicts.</p>
+</body></html>

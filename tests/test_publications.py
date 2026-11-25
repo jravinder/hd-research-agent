@@ -96,6 +96,24 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(any("duplicate id" in e for e in errors))
         self.assertTrue(any("duplicate report" in e for e in errors))
 
+    def test_supersession_cycle_cannot_hide_all_canonical_publications(self):
+        first = copy.deepcopy(self.record)
+        second = copy.deepcopy(self.record)
+        first.update(version=1, supersedes="EXP-001-V2", superseded_by="EXP-001-V2")
+        second.update(id="EXP-001-V2", version=2, supersedes="EXP-001",
+                      superseded_by="EXP-001", report="data/experiment_001_v2_report.md",
+                      page=None)
+        report = self.root / second["report"]
+        report.write_text("# Revision\n**Date:** March 27, 2026\n", encoding="utf-8")
+        second["reviewed_sources"] = {
+            second["report"]: hashlib.sha256(report.read_bytes()).hexdigest(),
+            second["results"]: first["reviewed_sources"][first["results"]],
+        }
+        self.save([first, second])
+        self.assertEqual(self.api.canonical_publications([first, second]), [])
+        self.assertTrue(any("version" in e or "cycle" in e
+                            for e in self.api.validate_publications(self.root)))
+
     def test_changed_reviewed_artifacts_block_build(self):
         for field in ("report", "results", "page"):
             with self.subTest(field=field):

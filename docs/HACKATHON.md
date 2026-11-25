@@ -154,7 +154,6 @@ Google-on-Google: Gemma 4 (model) → Google AI Studio (API) → Google Cloud Ru
 
 - Live demo: [hdresearch.xyz](https://hdresearch.xyz)
 - Chatbot: [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html)
-- Cloud Run direct (latency-optimized): [hd-research-hub-29376102730.us-central1.run.app](https://hd-research-hub-29376102730.us-central1.run.app)
 - GitHub: [github.com/jravinder/hd-research-agent](https://github.com/jravinder/hd-research-agent)
 - Notebook: `notebooks/gemma4_hd_research.ipynb`
 - Video: to be recorded via `scripts/record_demo.py` (Playwright walkthrough)

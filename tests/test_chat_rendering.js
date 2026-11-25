@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../chat.html'), 'utf8');
 const formatter = html.slice(html.indexOf('function formatResponse('), html.indexOf('// Image upload wiring'));
 const sources = html.slice(html.indexOf('function renderSources('), html.indexOf('function renderTools('));
+const labels = html.slice(html.indexOf('function responseLabel('), html.indexOf('// Progressive status messages'));
 const payload = '<img src="data:image/png;base64,broken" onerror="window.__chatSecurityFlag=true">';
 const context = vm.createContext({
   // Only the original escapeHtml helper needs a DOM for text serialization.
@@ -18,9 +19,17 @@ const context = vm.createContext({
     },
   }) },
 });
-vm.runInContext(formatter + sources, context);
+vm.runInContext(formatter + sources + labels, context);
 
 const tests = [
+  ['assistant label distinguishes research, fallback, and safety responses', () => {
+    assert.equal(context.responseLabel({answerStatus: 'complete', sources: [{pmid: '12345678'}]}), 'Research response');
+    assert.equal(context.responseLabel({answerStatus: 'complete', sources: []}), 'Research response');
+    assert.equal(context.responseLabel({answerStatus: 'source_fallback', sources: []}), 'Answer unavailable');
+    assert.equal(context.responseLabel({answerStatus: 'source_fallback', sources: [{pmid: '12345678'}]}), 'Source summary');
+    assert.equal(context.responseLabel({guardrail: 'medical_advice_redirect'}), 'Safety redirect');
+    assert.equal(context.responseLabel({answerStatus: 'unavailable'}), 'Service unavailable');
+  }],
   ['source footer carries safe experiment artifacts and paper details', () => {
     const output = context.renderSources([
       {source_kind: 'experiment', experiment_id: 'EXP-011', title: payload, run_state: 'design',
@@ -44,6 +53,7 @@ const tests = [
   ['conversation requests retain bounded successful text turns', async () => {
     const requests = [];
     let ok = true;
+    let guardrail = false;
     const sendContext = vm.createContext({
       history: [], pendingImageB64: null, pendingImageName: '',
       chatInput: {value: '', focus() {}}, sendBtn: {}, statusEl: {}, corpusCountEl: {},
@@ -52,7 +62,11 @@ const tests = [
       clearPendingImage() { sendContext.pendingImageB64 = null; },
       async fetch(url, options) {
         requests.push(JSON.parse(options.body));
-        return {ok, async json() { return ok ? {response: 'x'.repeat(16000)} : {error: 'Unavailable'}; }};
+        return {ok, async json() {
+          if (!ok) return {error: 'Unavailable'};
+          return guardrail ? {response: 'Please talk to your care team.', guardrail: 'medical_advice_redirect'}
+                           : {response: 'x'.repeat(16000)};
+        }};
       },
     });
     const start = html.indexOf("imageClear.addEventListener('click', clearPendingImage);")
@@ -74,6 +88,11 @@ const tests = [
     await sendContext.sendMessage('Failed request');
     assert.equal(JSON.stringify(sendContext.history), beforeFailure);
     ok = true;
+    // agy r3 #1: a guardrail exchange is not kept, so later questions are screened alone.
+    guardrail = true;
+    await sendContext.sendMessage('Should I stop taking my medication?');
+    assert.equal(JSON.stringify(sendContext.history), beforeFailure);
+    guardrail = false;
     sendContext.pendingImageB64 = 'CURRENT_IMAGE_BYTES';
     sendContext.pendingImageName = 'figure.png';
     await sendContext.sendMessage('');
@@ -89,20 +108,33 @@ const tests = [
     assert.equal(Array.from(unicode[0].content).length, 8000);
     assert.equal(unicode.length, 2);
   }],
-  ['experiment query handoff submits the exact EXP identifier', () => {
-    const submitted = [];
+  ['experiment query handoff submits the exact EXP identifier from this site only', () => {
     const question = 'What evidence supports EXP-2026-017?';
-    let cleared;
-    const handoff = vm.createContext({
-      URLSearchParams, chatInput: {},
-      window: {location: {search: '?q=' + encodeURIComponent(question), pathname: '/chat.html'},
-        history: {replaceState(a, b, url) { cleared = url; }}},
-      setTimeout(fn) { fn(); }, sendMessage(q) { submitted.push(q); },
-    });
     const start = html.indexOf('// Home-page persona cards');
-    vm.runInContext(html.slice(start, html.indexOf('</script>', start)), handoff);
-    assert.deepEqual(submitted, [question]);
-    assert.equal(cleared, '/chat.html');
+    const run = (referrer) => {
+      const submitted = [];
+      let cleared;
+      const chatInput = {};
+      const handoff = vm.createContext({
+        URLSearchParams, URL, chatInput, document: {referrer},
+        window: {location: {search: '?q=' + encodeURIComponent(question), pathname: '/chat.html',
+          origin: 'https://hdresearch.xyz'},
+          history: {replaceState(a, b, url) { cleared = url; }}},
+        setTimeout(fn) { fn(); }, sendMessage(q) { submitted.push(q); },
+      });
+      vm.runInContext(html.slice(start, html.indexOf('</script>', start)), handoff);
+      return {submitted, cleared, value: chatInput.value};
+    };
+    const own = run('https://hdresearch.xyz/index.html');
+    assert.deepEqual(own.submitted, [question]);
+    assert.equal(own.cleared, '/chat.html');
+    // A link or hidden frame on another site, or no referrer, only prefills.
+    for (const referrer of ['https://evil.example/', '']) {
+      const other = run(referrer);
+      assert.deepEqual(other.submitted, []);
+      assert.equal(other.value, question);
+      assert.equal(other.cleared, '/chat.html');
+    }
   }],
   ['raw model HTML is text', () => {
     const output = context.formatResponse(payload);

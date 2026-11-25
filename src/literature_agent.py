@@ -60,7 +60,8 @@ def _pubmed_get(url, params, timeout):
     return response
 
 
-def search_pubmed(query: str = "huntington disease", days: int = 30, max_results: int = 20) -> list[str]:
+def search_pubmed(query: str = "huntington disease", days: int = 30,
+                  max_results: int = 20, include_count: bool = False) -> list[str] | tuple[list[str], int]:
     """Search PubMed and return PMIDs."""
     min_date = (datetime.now() - timedelta(days=days)).strftime("%Y/%m/%d")
     max_date = datetime.now().strftime("%Y/%m/%d")
@@ -77,7 +78,9 @@ def search_pubmed(query: str = "huntington disease", days: int = 30, max_results
     }
     resp = _pubmed_get(PUBMED_SEARCH, params, timeout=30)
     data = resp.json()
-    return data.get("esearchresult", {}).get("idlist", [])
+    result = data.get("esearchresult", {})
+    ids = result.get("idlist", [])
+    return (ids, int(result.get("count", len(ids)))) if include_count else ids
 
 
 def fetch_papers(pmids: list[str]) -> list[Paper]:
@@ -165,6 +168,40 @@ Return JSON with:
         return ask_json(prompt, system="You are a neuroscience research analyst specializing in Huntington's disease.")
     except Exception as e:
         return {"error": str(e), "key_finding": "Analysis failed"}
+
+
+# Published experiment scripts use these older shapes. Adapt them to the
+# current PMID search, Paper fetcher, and LLM instead of maintaining a second
+# network path.
+def fetch_pubmed_papers(query: str, days_back: int = 30, max_results: int = 20) -> list[dict]:
+    pmids = search_pubmed(query, days=days_back, max_results=max_results)
+    return [asdict(paper) for paper in fetch_papers(pmids)]
+
+
+def fetch_paper_details(pmids: str | list[str]) -> dict | list[dict] | None:
+    single = isinstance(pmids, str)
+    rows = [asdict(paper) for paper in fetch_papers([pmids] if single else pmids)]
+    return (rows[0] if rows else None) if single else rows
+
+
+def analyze_paper_with_llm(paper: dict) -> dict:
+    record = Paper(**{field: paper.get(field, [] if field == "keywords" else "")
+                      for field in Paper.__dataclass_fields__})
+    return analyze_paper(record)
+
+
+class PubMedFetcher:
+    def fetch_papers(self, query: str, max_results: int = 20, days: int = 30) -> list[dict]:
+        return fetch_pubmed_papers(query, days_back=days, max_results=max_results)
+
+
+class PaperAnalyzer:
+    def __init__(self, system_prompt: str = ""):
+        self.system_prompt = system_prompt
+
+    def analyze_paper(self, paper: dict) -> str:
+        prompt = f"Paper: {paper.get('title', '')}\nAbstract: {paper.get('abstract', '')}"
+        return ask(prompt, system=self.system_prompt)
 
 
 def run(query: str = "huntington disease treatment", days: int = 30, max_results: int = 15, analyze: bool = True):

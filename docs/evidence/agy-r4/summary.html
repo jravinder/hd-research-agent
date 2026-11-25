@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:17px Inter,system-ui,sans-serif;background:#fdf9e9;color:#292524;margin:0;padding:28px;width:1040px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}p.sub{color:#78716c;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px}
+td,th{padding:9px 12px;border-bottom:1px solid #e7e5e4;text-align:left;vertical-align:top;font-size:15px}th{background:#fef3c7;color:#92400E}
+.ok{color:#166534;font-weight:600}.fix{color:#92400E;font-weight:600}
+</style></head><body>
+<h1>agy r4: both findings confirmed and fixed</h1><p class="sub">Checked against main (21268e0), the live site and open PRs, 24 Nov 2026. Headless Playwright only. 251 tests pass; the 6 new tests fail on main.</p>
+<table><tr><th>#</th><th>Finding</th><th>Verdict</th></tr>
+<tr><td>1</td><td>Framed pages lose the disclaimers; no frame header; stale studio.html</td><td class="fix">Confirmed: live chat.html sends no X-Frame-Options or frame-ancestors header. A page on another origin framing chat.html hid the footer and "not medical advice" (before: hidden, after: visible). Fixed: shared.js never hides footers or disclaimers and hides navigation only inside a same-origin frame; vercel.json sends frame-ancestors 'self' and SAMEORIGIN; studio.html (no links to it, false "Auto-refresh active", "65 papers") now redirects to the dashboard like workspace.html.</td></tr>
+<tr><td>2</td><td>Image guardrail uses loose matching</td><td class="fix">Confirmed: the first label found anywhere wins, so "Not a RESEARCH_FIGURE; this is a patient's MRI" passed as a figure, even with #412's stricter gate. Fixed: any PERSONAL_MEDICAL mention wins, and RESEARCH_FIGURE needs a reply that is exactly that label. With #412, anything else is redirected.</td></tr></table>
+<p>Not done: the direct Cloud Run host sends no frame header (scripts/cloud_run_server.py; #413 and #427 touch it).</p>
+</body></html>

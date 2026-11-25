@@ -7,7 +7,6 @@ Used by the chatbot to detect language and respond in the user's language.
 import json
 import os
 import re
-from http.server import BaseHTTPRequestHandler
 
 import urllib.request
 
@@ -79,51 +78,6 @@ def translate(text, source_lang, target_lang):
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             return data.get("translated_text", text)
-    except Exception as e:
-        print(f"Sarvam translate error: {e}")
+    except Exception:
+        print("Sarvam translation failed")
         return text
-
-
-class handler(BaseHTTPRequestHandler):
-    """Standalone translate endpoint for client-side use."""
-
-    def do_POST(self):
-        try:
-            content_length = int(self.headers.get("Content-Length", 0))
-            body = json.loads(self.rfile.read(content_length))
-
-            text = body.get("text", "").strip()
-            target = body.get("target", "hi-IN")
-            source = body.get("source", "en-IN")
-
-            if not text:
-                self._respond(400, {"error": "No text provided"})
-                return
-
-            if not SARVAM_API_KEY:
-                self._respond(200, {"translated_text": text, "note": "Sarvam API key not configured"})
-                return
-
-            translated = translate(text, source, target)
-            self._respond(200, {
-                "translated_text": translated,
-                "source_language": source,
-                "target_language": target,
-            })
-
-        except Exception as e:
-            self._respond(500, {"error": str(e)})
-
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
-
-    def _respond(self, status, data):
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.end_headers()
-        self.wfile.write(json.dumps(data).encode("utf-8"))

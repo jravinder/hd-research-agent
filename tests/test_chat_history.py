@@ -18,6 +18,8 @@ class ChatHistoryTests(unittest.TestCase):
     def setUp(self):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
+        # Rate limiting has its own tests (test_chat_rate_limit.py).
+        self.stack.enter_context(patch.object(chat, "_over_limit", return_value=False))
         self.stack.enter_context(patch.object(chat, "USE_SARVAM", False))
         self.stack.enter_context(patch.object(llm, "BACKEND", "aistudio"))
         self.stack.enter_context(patch.object(llm, "AISTUDIO_KEY", "test-only"))
@@ -69,6 +71,7 @@ class ChatHistoryTests(unittest.TestCase):
                 self.assertEqual([s["pmid"] for s in body["sources"]], ["12345678"])
 
     def test_vision_retains_text_but_classifier_gets_no_history(self):
+        self.replies = [{"candidates": [{"content": {"parts": [{"text": "RESEARCH_FIGURE"}]}}]}]
         status, _ = self.send(history=HISTORY, image_b64=base64.b64encode(PNG).decode())
         self.assertEqual(status, 200)
         self.assertEqual(len(self.payloads), 2)

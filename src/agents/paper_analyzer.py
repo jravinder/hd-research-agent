@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -68,18 +69,18 @@ def get_pmc_ids(pmids):
     pmc_map = {}
     for i in range(0, len(pmids), 50):
         batch = pmids[i:i+50]
-        try:
-            resp = requests.get(
-                "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/",
-                params={"ids": ",".join(batch), "format": "json"},
-                timeout=15
-            )
-            if resp.ok:
-                for rec in resp.json().get("records", []):
-                    if rec.get("pmcid"):
-                        pmc_map[rec.get("pmid", "")] = rec["pmcid"]
-        except Exception:
-            pass
+        resp = requests.get(
+            "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/",
+            params={"ids": ",".join(batch), "format": "json"},
+            timeout=15
+        )
+        resp.raise_for_status()
+        records = resp.json().get("records")
+        if not isinstance(records, list):
+            raise ValueError("PMC ID conversion returned no records list")
+        for rec in records:
+            if rec.get("pmcid"):
+                pmc_map[str(rec.get("pmid", ""))] = rec["pmcid"]  # The API returns pmid as a number.
         time.sleep(1)
     return pmc_map
 
@@ -146,15 +147,19 @@ Return JSON:
         if not is_successful_analysis(analysis):
             return {"error": "Analysis did not contain a nonempty finding"}
         return analysis
-    except Exception as e:
-        return {"error": str(e), "main_finding": f"Analysis failed: {e}"}
+    except Exception:
+        return {"error": "Analysis failed", "main_finding": ""}
 
 
 def is_successful_analysis(analysis):
     """A failed, missing, or malformed LLM result is not completed work."""
     return (isinstance(analysis, dict) and "error" not in analysis
             and isinstance(analysis.get("main_finding"), str)
-            and bool(analysis["main_finding"].strip()))
+            and bool(analysis["main_finding"].strip())
+            and all(field not in analysis or
+                    (isinstance(analysis[field], list) and
+                     all(isinstance(value, str) for value in analysis[field]))
+                    for field in ("targets", "compounds")))
 
 
 def successful_analysis_pmids(log):
@@ -171,8 +176,15 @@ def load_analysis_log():
 
 
 def save_analysis_log(log):
-    with open(ANALYSIS_LOG, "w") as f:
-        json.dump(log, f, indent=2, default=str)
+    with tempfile.NamedTemporaryFile("w", dir=ANALYSIS_LOG.parent,
+                                     prefix=f".{ANALYSIS_LOG.name}.", delete=False) as f:
+        temporary = Path(f.name)
+        try:
+            json.dump(log, f, indent=2, default=str)
+        except BaseException:
+            temporary.unlink()
+            raise
+    os.replace(temporary, ANALYSIS_LOG)
 
 
 def run():
@@ -246,7 +258,7 @@ def run():
             else:
                 print("    No full text returned")
 
-        if analysis is None:
+        if not is_successful_analysis(analysis):
             abstract = paper.get("abstract", "")
             if abstract:
                 print(f"    Using abstract: {len(abstract)} chars")

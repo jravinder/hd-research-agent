@@ -91,6 +91,9 @@ def run_last30days(query, days=7):
             timeout=120,
             cwd=str(SKILL_ROOT),
         )
+        if result.returncode != 0:
+            print(f"  Search failed for: {query}")
+            return None
         return result.stdout
     except subprocess.TimeoutExpired:
         print(f"  Timed out searching: {query}")
@@ -103,7 +106,8 @@ def run_last30days(query, days=7):
 def parse_results(output):
     """Extract key stats from last30days output."""
     if not output:
-        return {"x_posts": 0, "reddit_threads": 0, "youtube_videos": 0, "hn_stories": 0}
+        return {"x_posts": 0, "reddit_threads": 0, "youtube_videos": 0,
+                "hn_stories": 0, "highlights": []}
 
     stats = {
         "x_posts": 0,
@@ -185,12 +189,17 @@ def run():
     print(f"{'='*50}\n")
 
     scan_results = []
+    failed = False
 
     for topic in WATCHLIST:
         print(f"  Scanning: {topic['query']}")
         print(f"    Why: {topic['why']}")
 
         output = run_last30days(topic["query"], days=7)
+        if not output:
+            failed = True
+            print("    Scan failed; retaining the previous feed")
+            continue
         stats = parse_results(output)
 
         result = {
@@ -209,6 +218,10 @@ def run():
         print()
 
         time.sleep(5)  # Don't spam APIs
+
+    if failed:
+        print("  Incomplete social scan; previous feed retained")
+        return False
 
     # Check for alerts
     alerts = check_alerts(scan_results)
@@ -237,7 +250,8 @@ def run():
     print(f"  Scan complete. {len(scan_results)} topics, {len(alerts)} alerts")
     print(f"  Feed saved to {FEED_FILE}")
     print(f"{'='*50}\n")
+    return True
 
 
 if __name__ == "__main__":
-    run()
+    raise SystemExit(0 if run() else 1)
