@@ -70,7 +70,7 @@ class CombinedHandler(BaseHTTPRequestHandler):
             path = "/index.html"
         local = (REPO / path.lstrip("/")).resolve()
         # Block traversal outside the repo
-        if not str(local).startswith(str(REPO)):
+        if not local.is_relative_to(REPO.resolve()):
             self.send_response(403); self.end_headers(); return
         if not local.is_file():
             self.send_response(404); self.end_headers()
