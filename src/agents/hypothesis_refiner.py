@@ -102,11 +102,16 @@ def refine_hypothesis(hypothesis):
     print(f"    Searching PubMed: {query}")
 
     pmids = search_pubmed(query, days=90, max_results=5)
-    if not pmids:
-        print(f"    No new papers found")
+    evaluated = {str(p) for p in hypothesis.get("evaluated_pmids", [])}
+    new_pmids = [p for p in (pmids or []) if str(p) not in evaluated][:3]
+    if not new_pmids:
+        print("    No new papers to evaluate")
         return hypothesis
 
-    papers = fetch_papers(pmids[:3])
+    papers = fetch_papers(new_pmids)
+    if not papers:
+        print("    No new abstracts retrieved")
+        return hypothesis
     time.sleep(1)
 
     evidence_texts = []
@@ -141,6 +146,7 @@ Return JSON:
             raise ValueError("Invalid model score")
         hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
+        hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
 
         for e in result.get("evidence_for", []):
             if e not in hypothesis["evidence_for"]:

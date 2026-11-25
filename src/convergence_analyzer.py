@@ -65,6 +65,8 @@ def analyze():
     # Load every experiment report once.
     reports = {}
     for md in sorted(DATA.glob("experiment_*_report.md")):
+        if md.name.endswith("_blocked_report.md"):
+            continue
         # Pull the experiment number for citation.
         m = re.search(r"experiment_0*(\d+)", md.stem)
         num = int(m.group(1)) if m else None
@@ -79,15 +81,16 @@ def analyze():
         # Which experiments independently mention this candidate?
         mentioned_in = []
         for name, rep in reports.items():
-            if any(t in rep["text"] for t in terms):
+            if any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", rep["text"])
+                   for t in terms):
                 mentioned_in.append(rep["num"])
         mentioned_in = sorted(set(n for n in mentioned_in if n))
 
-        # Clinical verdict for this drug.
-        verdict = "no_trials_found"
+        # Clinical verdict for this drug. No validation row means no search ran.
+        verdict = "not_checked"
         for r in validation.values():
             if (r.get("drug", "") or "").lower() == label.lower():
-                verdict = r.get("verdict", "no_trials_found")
+                verdict = r.get("verdict") or "not_checked"
                 break
 
         convergence = round(

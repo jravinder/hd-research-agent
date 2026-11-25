@@ -82,10 +82,10 @@ def synthesize():
         axis = {}
         axis["mechanistic"] = 2 if score >= 85 else 1 if score >= 70 else 0
 
-        verdict = "no_trials_found"
+        verdict = "not_checked"
         for r in validation.values():
             if (r.get("drug", "") or "").lower() == label.lower():
-                verdict = r.get("verdict", "no_trials_found")
+                verdict = r.get("verdict") or "not_checked"
                 break
         axis["clinical"] = TRIAL_PTS.get(verdict, 0)
 
@@ -93,7 +93,10 @@ def synthesize():
         exp_count = conv.get("experiment_count", 0)
         axis["convergence"] = 2 if exp_count >= 2 else 1 if exp_count == 1 else 0
 
-        funded = bool(funding_blob) and any(t in funding_blob for t in terms)
+        funded = bool(funding_blob) and any(
+            re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", funding_blob)
+            for t in terms
+        )
         axis["funding"] = 1 if funded else 0
 
         strong_axes = sum(1 for k, v in axis.items() if v >= 1)

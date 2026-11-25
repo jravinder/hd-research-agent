@@ -65,12 +65,20 @@ def run():
     })
 
     for pmid, entry in analyzed.items():
+        if not isinstance(entry, dict):
+            continue
         analysis = entry.get("analysis", {})
-        if "error" in analysis:
+        if not isinstance(analysis, dict) or "error" in analysis:
+            continue
+        if any(not isinstance(analysis.get(field, []), list)
+               or any(not isinstance(v, str) for v in analysis.get(field, []))
+               for field in ("targets", "compounds")):
             continue
 
         targets = analysis.get("targets", [])
         readiness = analysis.get("clinical_readiness", "concept")
+        if not isinstance(readiness, str) or readiness not in EVIDENCE_WEIGHTS:
+            readiness = "concept"
         relevance = analysis.get("relevance_score", 5)
 
         for target in targets:

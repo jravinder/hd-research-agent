@@ -60,7 +60,8 @@ def _pubmed_get(url, params, timeout):
     return response
 
 
-def search_pubmed(query: str = "huntington disease", days: int = 30, max_results: int = 20) -> list[str]:
+def search_pubmed(query: str = "huntington disease", days: int = 30,
+                  max_results: int = 20, include_count: bool = False) -> list[str] | tuple[list[str], int]:
     """Search PubMed and return PMIDs."""
     min_date = (datetime.now() - timedelta(days=days)).strftime("%Y/%m/%d")
     max_date = datetime.now().strftime("%Y/%m/%d")
@@ -77,7 +78,9 @@ def search_pubmed(query: str = "huntington disease", days: int = 30, max_results
     }
     resp = _pubmed_get(PUBMED_SEARCH, params, timeout=30)
     data = resp.json()
-    return data.get("esearchresult", {}).get("idlist", [])
+    result = data.get("esearchresult", {})
+    ids = result.get("idlist", [])
+    return (ids, int(result.get("count", len(ids)))) if include_count else ids
 
 
 def fetch_papers(pmids: list[str]) -> list[Paper]:

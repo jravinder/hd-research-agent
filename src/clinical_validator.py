@@ -74,12 +74,23 @@ def search_terms_for(drug_label: str) -> list[str]:
     return cleaned[:4]
 
 
+def _words(text) -> str:
+    return " " + re.sub(r"[^a-z0-9]+", " ", str(text).casefold()).strip() + " "
+
+
+def _names_agent(name, term) -> bool:
+    """True when the intervention name holds the search term as whole words.
+    "Nicotinamide Riboside (NR)" names "Nicotinamide Riboside";
+    "TCID50 Vaccine" does not name "Tcid"."""
+    wanted = _words(term)
+    return wanted.strip() != "" and wanted in _words(name)
+
+
 def query_ctgov(term: str, hd_only: bool):
     """Query ClinicalTrials.gov v2. Returns list of trial dicts."""
     query = {
         "query.intr": term,
         "pageSize": 20,
-        "fields": "NCTId,BriefTitle,Phase,OverallStatus,Condition",
     }
     if hd_only:
         query["query.cond"] = "Huntington"
@@ -91,8 +102,13 @@ def query_ctgov(term: str, hd_only: bool):
             raise RuntimeError("ClinicalTrials.gov lookup failed")
         studies = r.json().get("studies", [])
         out = []
-        for s in studies:
+        for s in _with_later_pages(studies, r.json(), query):
             ps = s.get("protocolSection", {})
+            interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
+            names = [n for i in interventions
+                     for n in [i.get("name", "")] + list(i.get("otherNames") or [])]
+            if not any(_names_agent(n, term) for n in names):
+                continue
             idm = ps.get("identificationModule", {})
             stat = ps.get("statusModule", {})
             design = ps.get("designModule", {})
@@ -105,6 +121,35 @@ def query_ctgov(term: str, hd_only: bool):
         return out
     except Exception as exc:
         raise RuntimeError("ClinicalTrials.gov lookup failed") from exc
+
+
+MAX_CTGOV_PAGES = 20
+
+
+def _with_later_pages(studies, payload, query):
+    """Yield first-page studies, then follow nextPageToken. An HD trial on
+    page two must count. Fails rather than returning a partial list."""
+    seen = set()
+    pages = 1
+    while True:
+        for s in studies:
+            nct = s.get("protocolSection", {}).get("identificationModule", {}).get("nctId", "")
+            if nct and nct in seen:
+                continue
+            seen.add(nct)
+            yield s
+        token = payload.get("nextPageToken")
+        if not token:
+            return
+        if pages >= MAX_CTGOV_PAGES:
+            raise RuntimeError(f"ClinicalTrials.gov results exceed {MAX_CTGOV_PAGES} pages")
+        r = requests.get(CTGOV, params={**query, "pageToken": token}, timeout=20)
+        r.raise_for_status()
+        payload = r.json()
+        studies = payload.get("studies")
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
+        pages += 1
 
 
 def validate():

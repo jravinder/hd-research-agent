@@ -113,15 +113,15 @@ def fetch_server_window(server, start_date, end_date):
             resp = requests.get(url, timeout=REQUEST_TIMEOUT)
         except requests.exceptions.RequestException as e:
             print(f"    {server} network error: {e}")
-            return
+            raise RuntimeError(f"{server} preprint request failed") from e
         if resp.status_code >= 400:
             print(f"    {server} HTTP {resp.status_code} — stopping")
-            return
+            raise RuntimeError(f"{server} preprint HTTP {resp.status_code}")
         try:
             payload = resp.json()
         except ValueError:
             print(f"    {server} returned non-JSON — stopping")
-            return
+            raise RuntimeError(f"{server} preprint response was not JSON")
 
         collection = payload.get("collection") or []
         if not collection:
@@ -161,7 +161,11 @@ def normalize_record(rec, server):
     authors = (rec.get("authors") or "").strip()
     posted_date = (rec.get("date") or "").strip()
     category = (rec.get("category") or "").strip()
-    url = f"https://www.{server}.org/content/{doi}v1" if doi else ""
+    try:
+        version = max(1, int(rec.get("version") or 1))
+    except (TypeError, ValueError):
+        version = 1
+    url = f"https://www.{server}.org/content/{doi}v{version}" if doi else ""
     return {
         "doi": doi,
         "title": title,
@@ -170,6 +174,7 @@ def normalize_record(rec, server):
         "posted_date": posted_date,
         "server": server,
         "category": category,
+        "version": version,
         "url": url,
         "ingested_at": datetime.now().isoformat(),
     }
@@ -198,14 +203,13 @@ def run(days=30):
     )
 
     network_ok = False
+    failed_servers = []
 
     for server in SERVERS:
         print(f"  Querying {server} ...")
         server_new = 0
-        seen_any = False
         try:
             for rec in fetch_server_window(server, start_s, end_s):
-                seen_any = True
                 pre = normalize_record(rec, server)
                 title_key = pre["title"].lower()
                 if not pre["doi"] and not title_key:
@@ -214,6 +218,10 @@ def run(days=30):
                     continue
                 key = pre["doi"] or title_key
                 if key in seen_keys:
+                    old = state["preprints"][key]
+                    if pre["version"] > int(old.get("version") or 1):
+                        pre["ingested_at"] = old.get("ingested_at", pre["ingested_at"])
+                        state["preprints"][key] = pre
                     continue
                 if title_key and title_key in seen_titles_run:
                     continue
@@ -225,12 +233,15 @@ def run(days=30):
                 counts[server] += 1
                 server_new += 1
                 print(f"    + [{server}] {pre['title'][:80]}")
+            network_ok = True
         except Exception as e:
             print(f"    {server} unexpected error: {e}")
-        if seen_any:
-            network_ok = True
+            failed_servers.append(server)
         print(f"    {server}: {server_new} new HD preprints")
         time.sleep(RATE_LIMIT_SLEEP)
+
+    if failed_servers:
+        raise RuntimeError(f"Preprint scan incomplete: {', '.join(failed_servers)}")
 
     state["last_run"] = datetime.now().isoformat()
     state["total_preprints"] = len(state["preprints"])
@@ -244,8 +255,7 @@ def run(days=30):
     )
     if not network_ok:
         print(
-            "  Note: no records returned from either server — likely a network "
-            "or API issue. Empty/unchanged preprints.json written."
+            "  Note: no server completed successfully."
         )
     return new_total, counts, network_ok
 

@@ -487,7 +487,8 @@ async function sendMessage(message) {
       model: data.model || '',
     });
     if (data.corpus_size) corpusCountEl.textContent = data.corpus_size;
-    history = boundedHistory(history.concat([
+    // A guardrail exchange stays out of history, so the next question is screened on its own.
+    if (!data.guardrail) history = boundedHistory(history.concat([
       { role: 'user', content: sentImage ? userTurn + '\n[Image not retained in conversation history.]' : userTurn },
       { role: 'assistant', content: data.response },
     ]));
@@ -513,7 +514,12 @@ chatForm.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(cha
 chatInput.focus();
 
 // Home-page persona cards link in here as chat.html?q=<question>.
-// Prefill the input and auto-submit so the user lands mid-conversation.
+// Prefill the input. Send it only when the link came from this site, so a link
+// or hidden frame on another site cannot spend model calls without a click.
+function cameFromThisSite() {
+  try { return new URL(document.referrer).origin === window.location.origin; }
+  catch (_) { return false; }
+}
 (function() {
   try {
     var params = new URLSearchParams(window.location.search);
@@ -521,7 +527,7 @@ chatInput.focus();
     if (q && q.trim()) {
       chatInput.value = q;
       // Tiny delay so the welcome bubble paints first, then the question fires.
-      setTimeout(function() { sendMessage(q); }, 150);
+      if (cameFromThisSite()) setTimeout(function() { sendMessage(q); }, 150);
       // Clean the URL so refreshing doesn't re-fire.
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, '', window.location.pathname);

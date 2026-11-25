@@ -16,6 +16,7 @@ JSON files in data/. That's what makes it portable to Kaggle and serverless.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -91,6 +92,10 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
     if not (UPSTASH_URL and UPSTASH_TOKEN):
         return []
     try:
+        kb_path = DATA_DIR / "knowledge_base.json"
+        if not kb_path.exists():
+            return []
+        kb_build_id = hashlib.sha256(kb_path.read_bytes()).hexdigest()
         payload = json.dumps({"data": query, "topK": top_k, "includeMetadata": True}).encode()
         req = urllib.request.Request(
             f"{UPSTASH_URL}/query-data", data=payload,
@@ -104,7 +109,8 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                     corpus.get(_normalized_pmid((r.get("metadata") or {}).get("pmid")), {})),
                 "text": (r.get("metadata", {}).get("text", "") or "")[:600],
                 "score": r.get("score"), "score_kind": "semantic_similarity",
-            } for r in data.get("result", [])]
+            } for r in data.get("result", [])
+               if (r.get("metadata") or {}).get("kb_build_id") == kb_build_id]
     except Exception:
         return []
 
@@ -155,10 +161,14 @@ def search_papers(query: str, top_k: int = 8) -> dict:
 
 def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
     """Return HD trials from data/data.json. Filter by status if provided
-    (one of: recruiting, active, completed). Case-insensitive."""
+    (one of: recruiting, active). Case-insensitive. Completed trials are not cached."""
     data = _load("data.json")
     trials = data.get("trials") or []
     s = (status or "").strip().lower()
+    if s == "completed":
+        return {"status_filter": status, "count": None, "trials": [],
+                "unavailable": True,
+                "reason": "Completed studies are not in the active-trial cache."}
     # Map fuzzy user inputs to ClinicalTrials.gov status tokens.
     STATUS_GROUPS = {
         "recruiting":  {"recruiting"},
@@ -202,8 +212,9 @@ def check_drug_trials(drug: str) -> dict:
 
     VERDICT_TEXT = {
         "in_hd_trials": "Yes — studied in one or more real Huntington's Disease trials.",
-        "drug_in_other_trials": "Not in an HD trial in our data, but it does appear in trials for other conditions (so human safety data exists).",
+        "drug_in_other_trials": "Registered in trials for other conditions in our data. Results and safety are not established here.",
         "no_trials_found": "No clinical trials found for this drug in our cross-reference.",
+        "not_verified": "No matching intervention has been verified in ClinicalTrials.gov for this hypothesis.",
     }
 
     matches = []
@@ -559,7 +570,7 @@ TOOLS: list[dict] = [
                 "status": {
                     "type": "string",
                     "description": ("Optional status filter: 'recruiting', "
-                                    "'active', 'completed'. Empty = all."),
+                                    "'active'. Completed is unavailable from this cache. Empty = all."),
                 },
                 "limit": {"type": "integer",
                           "description": "Max trials to return (default 8)."},

@@ -1,6 +1,7 @@
 """Offline evidence contracts: real local files, with only vector I/O stubbed."""
 
 import json
+import hashlib
 import io
 import sys
 import tempfile
@@ -98,8 +99,10 @@ class EvidenceRetrievalTests(unittest.TestCase):
 
     def test_semantic_http_metadata_retains_provenance_and_recovers_title(self):
         self.save("corpus.json", {"papers": {"123": {"title": "Recovered vector title"}}})
+        self.save("knowledge_base.json", {"chunks": []})
+        build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
         payload = {"result": [{"score": .81, "metadata": {
-            "pmid": "00123", "pmcid": "PMC456", "title": "", "section": " Results ", "text": "Saved assay"}}]}
+            "kb_build_id": build_id, "pmid": "00123", "pmcid": "PMC456", "title": "", "section": " Results ", "text": "Saved assay"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]
@@ -113,7 +116,9 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.assertNotIn("confidence", row)
 
     def test_semantic_unknown_section_does_not_invent_fulltext_or_score(self):
-        payload = {"result": [{"metadata": {"pmid": 123, "text": "Saved assay"}}]}
+        self.save("knowledge_base.json", {"chunks": []})
+        build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
+        payload = {"result": [{"metadata": {"kb_build_id": build_id, "pmid": 123, "text": "Saved assay"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]
