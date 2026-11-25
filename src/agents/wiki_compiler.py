@@ -163,6 +163,8 @@ def compile_methods():
         exp_id = ids_by_results.get(f"data/{f.name}", f"Unregistered: {f.name}")
         model = exp.get("model", "unknown")
         papers = exp.get("papers_analyzed", len(exp.get("analyses", [])))
+        if isinstance(papers, list):
+            papers = len(papers)
         chars = exp.get("total_characters_read", 0)
         timestamp = exp.get("timestamp", "")[:10]
 

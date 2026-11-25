@@ -6,6 +6,7 @@ import io
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -182,6 +183,23 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.assertEqual(r["top_experiment_hypotheses"], [])
         self.assertTrue(any("timed out" in x["error"] for x in r["errors"]))
         self.assertEqual(r["experiments"][0]["run_state"], "partial")
+
+    def test_default_omits_superseded_run_but_explicit_id_retains_history(self):
+        self.publications(
+            (3, {"run_state": "partial", "superseded_by": "EXP-003-V2",
+                 "results": "data/partial.json", "summary": "Old assay"}),
+            (3, {"id": "EXP-003-V2", "run_state": "completed",
+                 "supersedes": "EXP-003", "results": "data/complete.json",
+                 "summary": "New assay"}),
+        )
+        self.save("partial.json", {"synthesis": {"top_findings": ["Old assay finding"]}})
+        self.save("complete.json", {"synthesis": {"top_findings": ["New assay finding"]}})
+        default = ct.get_experiment_findings(query="assay")
+        self.assertEqual([row["id"] for row in default["experiments"]], ["EXP-003-V2"])
+        self.assertEqual([row["id"] for row in ct.get_experiment_findings(experiment=3)["experiments"]],
+                         ["EXP-003-V2"])
+        self.assertEqual(ct.get_experiment_findings(experiment="EXP-003")["experiments"][0]["id"],
+                         "EXP-003")
 
     def test_novel_hypotheses_are_retrievable_as_saved_findings(self):
         self.publications((7, {"results": "data/lipid.json"}))

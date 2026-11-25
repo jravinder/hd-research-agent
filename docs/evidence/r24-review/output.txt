@@ -1,0 +1,13 @@
+$ python3 -c "import chat_tools as c; print([e['id'] for e in c.get_experiment_findings(n=20, experiment=3)['experiments']])"
+# origin/main (superseded partial run EXP-003 is returned as evidence):
+['EXP-003', 'EXP-003-GEMMA', 'EXP-003-V2']
+# codex/r24-fixes:
+['EXP-003-GEMMA', 'EXP-003-V2']
+# asking for the exact id still returns the history:
+['EXP-003']
+
+$ python3 src/agents/wiki_compiler.py && grep EXP-010 wiki/methods.md
+# origin/main (81 paper records printed into one table cell):
+| EXP-010 |  | gemma4:latest | [{'pmid': '40685704', 'title': "NAD+-Boosters Improve Mitochondria Quality Control In Parkinson's Disease Mod...
+# codex/r24-fixes:
+| EXP-010 |  | gemma4:latest | 81 | 0 | 0 |

@@ -209,13 +209,18 @@ def _feed_dt(item):
     if not s:
         return datetime.min
     try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt.tzinfo else dt
+    except ValueError:
+        pass
+    try:
         dt = parsedate_to_datetime(s)
-        return dt.replace(tzinfo=None) if dt else datetime.min
+        return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt and dt.tzinfo else dt or datetime.min
     except Exception:
         pass
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%Y %b", "%Y %B", "%Y"):
         try:
-            return datetime.strptime(s[:len(datetime.now().strftime(fmt)) + 4], fmt)
+            return datetime.strptime(s, fmt)
         except Exception:
             continue
     return datetime.min
