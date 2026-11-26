@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-11-26 — EXP-006 artifact safety
+- Branch `codex/chief-exp006-atomic-20261126` stages the published EXP-006 JSON and report before replacing either. An injected serialization failure truncated the prior JSON on `origin/main`; the regression passes with this fix.
+- Focused tests: 45 passed, 23 subtests passed. Python compile, local site link check, and diff check passed. See `tests/test_experiment_006_artifact_safety.py`.
+- Next: review the PR. No merge or deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
