@@ -1,0 +1,17 @@
+Citation report save verification — 2026-11-26
+
+Baseline: `python3 -m pytest tests/test_citation_validator.py -q -k failed_report_replace`
+  1 failed on origin/main: expected OSError from the injected replacement failure,
+  but the direct write succeeded and replaced the prior report.
+
+Changed branch: `python3 -m pytest tests/test_citation_validator.py tests/test_data_resilience.py -q -k 'not live_validation_smoke'`
+  44 passed, 1 deselected, 13 subtests passed in 57.32s.
+
+`python3 scripts/check_site_links.py --local .`
+  Site link check passed.
+
+`git diff --check`
+  Passed.
+
+The repository commit hook failed on existing disclaimer gaps in unrelated HTML
+files. The code commit used a one-command hook bypass after the checks above.

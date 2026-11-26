@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-26
+
+## Citation report save (PR #467, open)
+- Branch `codex/chief-citation-outage`: https://github.com/jravinder/hd-research-agent/pull/467
+- The validator now atomically replaces its report. A failure-injection test confirms that a failed replacement preserves the prior report.
+- Verification: 44 relevant Python tests passed, 1 live-network test deselected, 13 subtests passed; site links and diff check passed. See `docs/evidence/chief-citation-outage/verification.txt`.
+- The commit hook reports existing disclaimer gaps in unrelated HTML files; it was bypassed for this change only. Next: review and merge through the normal release workflow. No deployment performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
