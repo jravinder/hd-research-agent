@@ -5,8 +5,10 @@ injects them into the landing page. Publication happens through a reviewed PR.
 """
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from html import escape
 from datetime import datetime, timezone
 from pathlib import Path
@@ -2111,8 +2113,16 @@ setPersona(activePersona, {{ persist: false }});
 </style>
 </body></html>'''
 
-    with open(INDEX_FILE, "w") as f:
-        f.write(html)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=INDEX_FILE.parent,
+                                         prefix=".index-", suffix=".html", delete=False) as f:
+            temporary = Path(f.name)
+            f.write(html)
+        os.replace(temporary, INDEX_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     print(f"Generated {INDEX_FILE}")
 
 
