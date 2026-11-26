@@ -1,11 +1,11 @@
 # Agent Status
 
 ## Current handoff — 2026-11-26
-- Branch `codex/chief-20261126-research-integrity`; PR #464: https://github.com/jravinder/hd-research-agent/pull/464.
+- Branch `codex/chief-20261126-research-integrity`; PR #464: https://github.com/jravinder/hd-research-agent/pull/464; issue #465: https://github.com/jravinder/hd-research-agent/issues/465 (verification receipt posted).
 - Fixed the convergence analyzer truncating the published ranking on failed serialization. Regression failed on `origin/main` and passes with the atomic save.
 - Verification: `python3 -m pytest tests/test_convergence.py tests/test_evidence_synthesizer.py -q` (13 passed); `python3 scripts/check_site_links.py --local .` (passed). Output: `docs/evidence/chief-convergence-464/test-output.txt`.
 - Broader suite stopped after 167 passes: sandbox denied localhost socket binding; an unrelated live paper analysis was slow. Commit hook fails on existing HTML disclaimer gaps; bypassed for the code commit only.
-- Next: review PR #464. No merge or deployment occurred.
+- Telegram notification was blocked by this session's `never` approval policy. Next: review PR #464. No merge or deployment occurred.
 
 Last updated: 2026-11-26
 
