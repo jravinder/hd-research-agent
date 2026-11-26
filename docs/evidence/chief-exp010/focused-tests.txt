@@ -1,0 +1,6 @@
+Command: python3 -m pytest -q tests/test_experiment_10_atomic_save.py tests/test_round24.py tests/test_evidence_retrieval.py
+........................................                               [100%]
+40 passed, 2 subtests passed in 0.19s
+
+Also passed: python3 -m py_compile src/run_experiment_10_nad_metabolic.py
+Also passed: git diff --check

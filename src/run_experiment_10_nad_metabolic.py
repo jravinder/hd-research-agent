@@ -35,6 +35,7 @@ Model: Gemma 4 (local Ollama on Jetson AGX Orin)
 import json
 import os
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -52,6 +53,27 @@ PUBMED_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 PMC_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 EXP_ID = "EXP-010-NAD-METABOLIC"
+
+
+def save_artifacts(results, report):
+    """Stage complete outputs before replacing either published artifact."""
+    results_path = DATA_DIR / "experiment_010_results.json"
+    report_path = DATA_DIR / "experiment_010_nad_metabolic_report.md"
+    staged = []
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=DATA_DIR, prefix=".experiment_010_",
+                                         suffix=".json", delete=False) as handle:
+            staged.append(Path(handle.name))
+            json.dump(results, handle, indent=2)
+        with tempfile.NamedTemporaryFile("w", dir=DATA_DIR, prefix=".experiment_010_",
+                                         suffix=".md", delete=False) as handle:
+            staged.append(Path(handle.name))
+            handle.write(report)
+        os.replace(staged[0], results_path)
+        os.replace(staged[1], report_path)
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
 
 SEARCH_QUERIES = [
     '("Huntington Disease"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (NAD[Title/Abstract] OR "nicotinamide"[Title/Abstract] OR PARP[Title/Abstract] OR SIRT1[Title/Abstract] OR "mitochondrial dysfunction"[Title/Abstract])',
@@ -267,19 +289,13 @@ def run_experiment():
         "synthesis": synthesis,
     }
 
-    results_path = DATA_DIR / "experiment_010_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nResults saved to {results_path}")
-
-    # Step 7: Write report
+    # Step 7: Prepare report before replacing either published artifact
     top_papers = [p for p in analyzed if p.get("relevance", 0) >= 60]
     hypotheses = synthesis.get("hypotheses", [])
     report = _write_report(results, top_papers, hypotheses)
-    report_path = DATA_DIR / "experiment_010_nad_metabolic_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
-    print(f"Report saved to {report_path}")
+    save_artifacts(results, report)
+    print(f"\nResults saved to {DATA_DIR / 'experiment_010_results.json'}")
+    print(f"Report saved to {DATA_DIR / 'experiment_010_nad_metabolic_report.md'}")
 
     print(f"\nDone. {len(top_papers)} high-relevance papers, {len(hypotheses)} hypotheses.")
     return results
