@@ -10,7 +10,9 @@ Outputs updated target rankings to data/target_rankings.json
 """
 
 import json
+import os
 import re
+import tempfile
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -159,8 +161,17 @@ def run():
         rankings["targets"].append(entry)
         print(f"    {key.upper():8s}  score:{data['score']:3d}  mentions:{data['mentions']:2d}")
 
-    with open(RANKINGS_FILE, "w") as f:
-        json.dump(rankings, f, indent=2, default=str)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=RANKINGS_FILE.parent,
+                                         prefix=".target-rankings-", suffix=".json",
+                                         delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(rankings, f, indent=2, default=str)
+        os.replace(temporary, RANKINGS_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
     print(f"\n  Rankings saved to {RANKINGS_FILE}")
     print(f"  Total targets tracked: {len(rankings['targets'])}")

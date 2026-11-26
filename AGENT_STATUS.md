@@ -1,5 +1,11 @@
 # Agent Status
 
+## Chief Codex target rankings save (2026-11-25)
+- Branch `codex/chief-target-rankings` in `.worktrees/chief-target-rankings`; base `origin/main` at `ea623a8`.
+- Confirmed failed serialization truncated `data/target_rankings.json`, which the chat target lookup reads. The save now replaces the file only after complete serialization.
+- Regression and target lookup tests: 11 passed. Site links and diff check passed. Broader suite reached 159 passed before a live call was interrupted; PubMed and socket tests failed under environment restrictions. See `docs/evidence/chief-target-rankings/test-output.txt`.
+- Next: open the PR if network access was unavailable, then review and merge through the normal process. No deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
