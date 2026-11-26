@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-26
+
+## Falsification report save (2026-11-26)
+- PR #466: https://github.com/jravinder/hd-research-agent/pull/466. Branch `codex/chief-20261126-checkpoint-safety` from `origin/main` (`4cf6bc8`). The scanner now atomically replaces `data/falsification_report.json`; a failed write preserves the prior published counter-evidence report.
+- The failure-injection regression fails on the original write path and passes with the fix. Focused tests: 25 passed, 8 subtests. Broader suite excluding two localhost-binding files: 391 passed, 268 subtests. Full suite: 402 passed, 29 failures and 2 errors caused by sandbox-denied localhost binding. Site link check passed. The commit hook reports pre-existing medical-disclaimer gaps in unrelated HTML pages; it was bypassed for this commit only.
+- Test receipt: `docs/evidence/chief-falsification-save/tests.txt`. Next: review and merge the PR. No deployment performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

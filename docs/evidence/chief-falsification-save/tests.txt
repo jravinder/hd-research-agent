@@ -1,0 +1,8 @@
+.........................                                        [100%]
+25 passed, 8 subtests passed in 0.15s
+Site link check passed.
+
+Full Python suite: 402 passed, 29 failed, 2 errors, 279 subtests passed.
+All 29 failures and 2 errors require localhost socket binding, denied by the sandbox.
+Excluding tests/test_site_checks.py and tests/test_cloud_run_public_files.py:
+391 passed, 268 subtests passed.

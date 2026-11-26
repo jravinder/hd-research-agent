@@ -29,6 +29,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 OUT_JSON = DATA / "falsification_report.json"
@@ -216,7 +218,7 @@ def run():
                    "the claim. Unexamined hits cannot clear a hypothesis."),
         "results": results,
     }
-    json.dump(payload, open(OUT_JSON, "w"), indent=2)
+    replace_json(OUT_JSON, payload)
 
     lines = ["# Falsification Report", "",
              f"_Generated {datetime.now().strftime('%Y-%m-%d')}. An adversarial pass that "
