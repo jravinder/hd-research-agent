@@ -3,8 +3,8 @@
 Last updated: 2026-11-26
 
 ## EXP-010 save safety
-- Branch `codex/chief-review-20261126`: stage the EXP-010 JSON and report before replacing published artifacts. A failure-injection test preserves both prior files.
-- Verified: 40 focused tests and 2 subtests passed; Python compile and diff check passed. Broad suite reached 251 passes before socket-restricted tests errored; a filtered rerun reached 166 passes before an LLM-backed test stalled.
+- Branch `codex/chief-review-20261126`, PR #475, issue #476: stage the EXP-010 JSON and report before replacing published artifacts. A failure-injection test preserves both prior files.
+- Verified: 40 focused tests and 2 subtests passed (`docs/evidence/chief-exp010/focused-tests.txt`); Python compile and diff check passed. Broad suite reached 251 passes before socket-restricted tests errored; a filtered rerun reached 166 passes before an LLM-backed test stalled.
 - Next: review the PR. No experiment was rerun, merged, or deployed.
 
 ## Nightly CI fix (PR #405, open)
