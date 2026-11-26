@@ -26,6 +26,9 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from data_store import append_json_log
+
 if __package__:
     from .paper_analyzer import successful_analysis_pmids
 else:
@@ -193,25 +196,8 @@ def save_run_log(results, new_papers, analyzed, targets_tracked):
         "targets_tracked": targets_tracked,
     }
 
-    # Append to history
-    history = []
-    if RUN_LOG.exists():
-        try:
-            with open(RUN_LOG) as f:
-                existing = json.load(f)
-            if isinstance(existing, list):
-                history = existing
-            else:
-                history = [existing]
-        except Exception:
-            pass
-
-    history.append(log)
-    # Keep last 30 runs
-    history = history[-30:]
-
-    with open(RUN_LOG, "w") as f:
-        json.dump(history, f, indent=2, default=str)
+    # Keep last 30 runs without replacing unreadable history with a new log.
+    append_json_log(RUN_LOG, log, limit=30)
 
 
 def main():
