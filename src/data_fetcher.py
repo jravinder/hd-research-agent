@@ -376,10 +376,15 @@ def fetch_open_targets():
             json={"query": OPEN_TARGETS_QUERY},
             timeout=15,
         )
-        resp.raise_for_status()
+        try:
+            resp.raise_for_status()
+        except requests.HTTPError as e:
+            # Surface the response body (e.g. schema validation messages)
+            # instead of a bare "400 Bad Request" that hides the real cause.
+            raise ValueError(f"Open Targets HTTP {resp.status_code}: {resp.text[:500]}") from e
         payload = resp.json()
         if payload.get("errors"):
-            raise ValueError("Open Targets returned GraphQL errors")
+            raise ValueError(f"Open Targets returned GraphQL errors: {payload['errors']}")
         rows = payload["data"]["disease"]["associatedTargets"]["rows"]
         if not isinstance(rows, list):
             raise ValueError("Open Targets did not return target rows")
