@@ -3,7 +3,7 @@
 Last updated: 2026-11-26
 
 ## Paper analyzer checkpoint fix
-- Branch `codex/chief-paper-analysis-checkpoint` in `.worktrees/chief-paper-analysis-checkpoint` (PR pending creation).
+- Branch `codex/chief-paper-analysis-checkpoint` in `.worktrees/chief-paper-analysis-checkpoint`; PR #457: https://github.com/jravinder/hd-research-agent/pull/457.
 - Each completed paper analysis is saved before the next model call. Regression: `tests/test_paper_analyzer_checkpoint.py`.
 - Verification: 40 focused tests and 13 subtests; 382 applicable Python tests and 268 subtests. Output: `docs/evidence/chief-paper-analysis-checkpoint/tests.txt`.
 - Broader suite: 393 passed; 29 site checks could not bind local sockets in this sandbox. Existing disclaimer/report guardrail failures required a one-time commit hook bypass.
