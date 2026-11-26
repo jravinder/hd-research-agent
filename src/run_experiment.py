@@ -10,11 +10,15 @@ a human skimming abstracts might miss?
 """
 
 import json
+import os
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 
 import requests
+
+from data_store import replace_json
 
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
@@ -266,28 +270,37 @@ This is an open-source research experiment by a curious data scientist, not a me
 MIT — use freely, build on it, improve it.
 """
 
-    with open(report_file, "w") as f:
-        f.write(report)
-    print(f"Report saved to {report_file}")
-
-    # Save raw results
+    # Keep the previous published artifacts if serialization or a write fails.
     results_file = DATA_DIR / "experiment_001_results.json"
-    with open(results_file, "w") as f:
-        json.dump({
-            "timestamp": datetime.now().isoformat(),
-            "model": MODEL,
-            "papers_count": len(papers),
-            "analyses": analyses,
-            "hypotheses": hypotheses,
-            "top_targets": top_targets,
-            "top_compounds": top_compounds,
-            "stats": {
-                "high_relevance": len(high_relevance),
-                "repurposing_signals": len(repurposing),
-                "novel_targets": len(novel),
-            }
-        }, f, indent=2, default=str)
+    results = {
+        "timestamp": datetime.now().isoformat(),
+        "model": MODEL,
+        "papers_count": len(papers),
+        "analyses": analyses,
+        "hypotheses": hypotheses,
+        "top_targets": top_targets,
+        "top_compounds": top_compounds,
+        "stats": {
+            "high_relevance": len(high_relevance),
+            "repurposing_signals": len(repurposing),
+            "novel_targets": len(novel),
+        },
+    }
+    replace_json(results_file, results)
     print(f"Raw results saved to {results_file}")
+
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=report_file.parent,
+                                         prefix=".experiment_001_report-", suffix=".md",
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(report)
+        os.replace(temporary, report_file)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    print(f"Report saved to {report_file}")
 
     print(f"\n{'='*60}")
     print(f"  Experiment #1 complete!")
