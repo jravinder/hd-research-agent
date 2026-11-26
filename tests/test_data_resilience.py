@@ -258,6 +258,20 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual(result["papers"].get("1"), self.cached["papers"]["1"])
         self.assertEqual([c for c in result["chunks"] if c["pmid"] == "1"], self.cached["chunks"])
 
+    def test_legacy_numeric_full_text_survives_failed_refresh(self):
+        # Real saved KBs contain numeric chunk PMIDs, sometimes without a
+        # matching papers entry. The daily bounded refresh must not replace
+        # those full-text passages with an abstract or create a duplicate.
+        self.cached["papers"] = {}
+        self.cached["chunks"][0]["pmid"] = 1
+        self.write_json("knowledge_base.json", self.cached)
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual([c["text"] for c in result["chunks"] if str(c["pmid"]) == "1"],
+                         ["Cached results."])
+        self.assertEqual(result["papers"]["1"]["pmcid"], "PMC1")
+        self.assertEqual(result["stats"]["full_text_papers"], 1)
+
     def test_max_new_only_adds_new_hd_papers_and_keeps_cache(self):
         # Critique #3: the daily job adds new papers only, bounded, and skips off-topic ones.
         self.papers["3"] = {"title": "Cancer grade transformer (HTT)", "abstract": "Pathology reports."}
