@@ -1,5 +1,10 @@
 # Agent Status
 
+## Clinical validation save review (2026-11-25)
+- Branch `codex/chief-clinical-atomic` in `.worktrees/chief-clinical-atomic` fixes truncation of `data/clinical_validation.json` when a save fails. The shared atomic JSON helper now replaces it only after serialization succeeds.
+- New regressions cover interrupted serialization and failed replacement. Focused tests: 8 passed; offline suite: 384 passed, 1 deselected, 268 subtests passed. Full suite: 395 passed; remaining failures need blocked network or local socket binding.
+- Site links and `git diff --check` passed. The commit hook fails on pre-existing disclaimer and report files outside this branch. Next: review and merge the PR after CI; no deployment here.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
