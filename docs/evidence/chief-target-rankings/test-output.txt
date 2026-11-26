@@ -1,0 +1,24 @@
+Chief Codex target rankings save — 2026-11-25
+
+Baseline regression on origin/main:
+python3 -m unittest tests.test_target_tracker_dedupe.TargetTrackerDedupeTests.test_failed_serialization_preserves_previous_rankings
+FAIL: actual file was '{"targets": [' instead of previous valid rankings.
+
+After fix:
+python3 -m unittest tests.test_target_tracker_dedupe tests.test_target_lookup_exact tests.test_agy_r4_fixes
+Ran 11 tests in 0.006s — OK.
+
+python3 scripts/check_site_links.py --local .
+Site link check passed.
+
+git diff --check
+Passed.
+
+Broader suite attempt:
+python3 -m pytest tests -q --deselect=tests/test_citation_validator.py::CitationValidatorTests::test_live_validation_smoke
+Interrupted while waiting on a live paper-analysis call: 159 passed, 185 subtests passed,
+1 failed (live PubMed validation), 2 errors (local socket bind PermissionError).
+The deselection did not match the module-level live test name.
+
+Commit hook attempted and failed on pre-existing disclaimer/report files outside this fix.
+No screenshot: this is a file-write fix with no visual change.
