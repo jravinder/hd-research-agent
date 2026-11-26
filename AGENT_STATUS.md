@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-25
+
+## Preprint cache save (PR #449, open)
+- Branch `codex/chief-preprint-cache`; first commit `279d459`.
+- `save_preprints` now replaces the cache only after complete serialization. A regression test confirms a partial write preserves the previous cache and removes the temporary file.
+- Verification: `python3 -m pytest -q tests/test_preprint_cache_atomic.py tests/test_hd_relevance.py tests/test_round10_regressions.py tests/test_r6_fixes.py tests/test_r8_fixes.py tests/test_refresh_staging.py tests/test_activity_timezones.py` (30 passed, 17 subtests). Output: `docs/evidence/chief-preprint-cache/relevant-tests.txt`.
+- Full suite was attempted; live network validation and local socket tests cannot pass in this sandbox, and a paper analysis hung. Existing guardrail hook reports unrelated baseline disclaimer and report gaps.
+- Next: review PR https://github.com/jravinder/hd-research-agent/pull/449. No deploy or merge performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
