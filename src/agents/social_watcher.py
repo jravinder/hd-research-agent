@@ -13,8 +13,10 @@ Watches for:
 """
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -62,8 +64,19 @@ def load_feed():
 
 def save_feed(feed):
     FEED_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(FEED_FILE, "w") as f:
-        json.dump(feed, f, indent=2, default=str)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=FEED_FILE.parent,
+                                         prefix=".social-feed-", suffix=".json",
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(feed, handle, indent=2, default=str)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, FEED_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def run_last30days(query, days=7):
