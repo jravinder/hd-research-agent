@@ -1,2 +1,0 @@
-{"onerrorExecuted":false,"imageElements":0,"citations":["https://pubmed.ncbi.nlm.nih.gov/12345678/","https://pubmed.ncbi.nlm.nih.gov/87654321/"],"bold":"Evidence"}
-PASS Chromium: no model HTML execution; citations and formatting preserved

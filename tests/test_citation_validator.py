@@ -63,6 +63,9 @@ def test_live_validation_smoke():
     except Exception as e:
         print(f"SKIP live validation (network unavailable: {e})")
         return
+    if res.get("41850723") is None:
+        print("SKIP live validation (PubMed unreachable or offline)")
+        return
     # Real PMID should resolve True; the fake should be False or None (never a
     # false 'True').
     check("real PMID resolves", res.get("41850723") is True)

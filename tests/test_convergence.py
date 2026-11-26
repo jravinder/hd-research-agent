@@ -4,6 +4,7 @@ Run: python3 tests/test_convergence.py
 """
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,6 +15,16 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import convergence_analyzer as ca  # noqa: E402
+
+
+def _copy_data_to(target: Path):
+    src = ROOT / "data"
+    for name in ("hypotheses_tracker.json", "clinical_validation.json"):
+        p = src / name
+        if p.exists():
+            shutil.copy2(p, target / name)
+    for report in src.glob("experiment_*_report.md"):
+        shutil.copy2(report, target / report.name)
 
 
 def check(name, cond):
@@ -29,8 +40,12 @@ def test_search_terms_extraction():
 
 
 def test_analyze_writes_ranked_output():
-    ca.analyze()
-    out = json.load(open(ROOT / "data" / "convergence.json"))
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        _copy_data_to(data)
+        with patch.object(ca, "DATA", data):
+            ca.analyze()
+        out = json.load(open(data / "convergence.json"))
     check("has ranked list", isinstance(out.get("ranked"), list) and out["ranked"])
     check("method documented", "convergence" in out.get("method", "").lower())
     top = out["ranked"][0]
@@ -39,7 +54,12 @@ def test_analyze_writes_ranked_output():
 
 
 def test_sorted_descending():
-    out = json.load(open(ROOT / "data" / "convergence.json"))
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        _copy_data_to(data)
+        with patch.object(ca, "DATA", data):
+            ca.analyze()
+        out = json.load(open(data / "convergence.json"))
     scores = [r["convergence_score"] for r in out["ranked"]]
     check("sorted descending", scores == sorted(scores, reverse=True))
 
@@ -70,4 +90,5 @@ if __name__ == "__main__":
     test_analyze_writes_ranked_output()
     test_sorted_descending()
     test_trial_bonus_monotonic()
+    test_negative_mention_does_not_raise_evidence_score()
     print("\nAll convergence tests passed.")

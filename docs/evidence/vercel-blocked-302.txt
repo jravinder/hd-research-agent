@@ -1,9 +1,0 @@
-{
-  "readyState": "BLOCKED",
-  "buildSkipped": true,
-  "errorLink": "https://vercel.com/docs/deployments/troubleshoot-project-collaboration#account-configuration",
-  "author": "bot@hdresearchhub.dev",
-  "ref": "auto/data-refresh-35614207690",
-  "sha": "c25735bf00ccc7c15bb3a208f130021c4a800e28",
-  "pr": "300"
-}

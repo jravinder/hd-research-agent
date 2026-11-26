@@ -11,6 +11,7 @@ PUBLIC_DATA_FILES = {
     "target_rankings.json", "funding.json", "convergence.json",
     "evidence_brief.json", "evidence_brief.md", "falsification_report.json",
     "falsification_report.md", "citation_validation.json",
+    "pipeline_component_status.json",
 }
 PUBLIC_ROOT_ASSETS = {
     "shared.css", "shared.js", "analytics.js", "research-workspace.css",

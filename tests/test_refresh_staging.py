@@ -40,6 +40,7 @@ class RefreshStagingTests(unittest.TestCase):
             save('convergence.json', {'generated_at': '2026-01-01T00:00:00+00:00', 'ranked': []})
             save('evidence_brief.json', {'generated_at': '2026-01-01T00:00:00+00:00', 'tiers': {}})
             (root / 'data' / 'evidence_brief.md').write_text('# Evidence brief\n', encoding='utf-8')
+            save('pipeline_log.json', [])
             (root / 'index.html').write_text('<!doctype html>')
             write_workspace(root)
             git('init', '-q')

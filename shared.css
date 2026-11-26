@@ -88,9 +88,9 @@ iframe.skiptranslate { display: none !important; }
   main { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
 }
 
-/* Touch targets */
+/* Touch targets (keep inline prose links inline so paragraphs wrap normally) */
 @media (max-width: 768px) {
-  a, button { min-height: 44px; display: inline-flex; align-items: center; }
+  button, nav a, header a, .btn { min-height: 44px; display: inline-flex; align-items: center; }
   input { min-height: 48px; font-size: 16px !important; }
   /* Prevent horizontal scroll */
   body { overflow-x: hidden; }

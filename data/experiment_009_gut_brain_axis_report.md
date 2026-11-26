@@ -60,3 +60,9 @@ Focus on quantifying the direct metabolic link between gut dysbiosis and mitocho
 
 *Disclaimer: AI-generated educational content. Not clinical advice.*
 *Model: Gemma 4 local inference. Data: PubMed (last 24 months).*
+
+## Limitations
+
+- AI-assisted literature triage; hypotheses and scores are computational and unvalidated.
+- Findings rely on available PubMed abstracts/papers at run time and have not been reviewed by HD clinicians or tested in wet-lab or clinical studies.
+- Educational research record only, not medical advice.
