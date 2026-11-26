@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-25
+
+## Cloud Run chat rate limit (PR #446, open)
+- Issue #447; branch `codex/chief-rate-limit-ip`; worktree `.worktrees/chief-rate-limit-ip`.
+- Fixed Cloud Run's spoofable `X-Forwarded-For` rate-limit key; regression test and exact checks are in `docs/evidence/chief-rate-limit-ip.md`.
+- Next: review PR #446. No merge or deployment was performed. Socket-based checks require an environment that permits local port binding.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

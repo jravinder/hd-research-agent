@@ -12,6 +12,7 @@ Binds on 0.0.0.0:$PORT (Cloud Run sets PORT). Defaults to 8080.
 from __future__ import annotations
 
 import importlib
+import ipaddress
 import mimetypes
 import os
 import sys
@@ -125,6 +126,18 @@ class _DelegatingChatHandler(ChatHandler):
         self.request_version = "HTTP/1.1"
         self.requestline = f"{command} {path} HTTP/1.1"
         self.client_address = client_address
+
+    def _rate_limit_ip(self):
+        # Google Cloud's external load balancer appends CLIENT_IP, LB_IP to
+        # X-Forwarded-For. Earlier entries are supplied by the caller.
+        chain = self.headers.get("X-Forwarded-For", "").split(",")
+        if len(chain) >= 2:
+            try:
+                return str(ipaddress.ip_address(chain[-2].strip()))
+            except ValueError:
+                pass
+        # Do not use a caller-controlled header when the proxy chain is absent.
+        return self.client_address[0]
 
     def log_request(self, code="-", size="-"): pass
     def log_message(self, fmt, *args): pass

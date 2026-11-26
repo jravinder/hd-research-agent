@@ -781,8 +781,11 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
 
 
 class handler(BaseHTTPRequestHandler):
+    def _rate_limit_ip(self):
+        return _client_ip(self.headers, getattr(self, "client_address", None))
+
     def do_POST(self):
-        if _over_limit(_client_ip(self.headers, getattr(self, "client_address", None))):
+        if _over_limit(self._rate_limit_ip()):
             self._respond(429, {"error": RATE_LIMIT_ERROR}, retry_after=60)
             return
         try:
