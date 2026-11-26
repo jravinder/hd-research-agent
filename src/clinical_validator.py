@@ -92,9 +92,12 @@ def query_ctgov(term: str, hd_only: bool):
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
-        studies = r.json().get("studies", [])
+        payload = r.json()
+        studies = payload.get("studies") if isinstance(payload, dict) else None
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
         out = []
-        for s in _with_later_pages(studies, r.json(), query):
+        for s in _with_later_pages(studies, payload, query):
             ps = s.get("protocolSection", {})
             interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
             names = [n for i in interventions
