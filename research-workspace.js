@@ -139,8 +139,9 @@
         const stats = data.stats;
         $('workspace-summary').textContent = `${stats.experiments} experiments / ${stats.publications} published records`;
         $('corpus-summary').textContent = `${stats.papers} papers in the knowledge base: ${stats.full_text_papers} with full text, ${stats.abstract_only_papers} abstract-only. ${stats.passages.toLocaleString()} distinct passages. ${stats.corpus_papers} papers in the broader corpus.`;
+        const hasDeepLink = new URLSearchParams(location.search).has('experiment');
         render(); $('workspace-content').hidden = false;
-        if (selected && new URLSearchParams(location.search).has('experiment') && matchMedia('(max-width: 680px)').matches) $('experiment-browser').open = false;
+        if (selected && hasDeepLink && matchMedia('(max-width: 680px)').matches) $('experiment-browser').open = false;
       } catch (error) {
         $('load-error').hidden = false;
       } finally { $('loading-state').hidden = true; }

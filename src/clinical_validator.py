@@ -80,8 +80,10 @@ def _names_agent(name, term) -> bool:
     return wanted.strip() != "" and wanted in _words(name)
 
 
-def query_ctgov(term: str, hd_only: bool):
+def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
     """Query ClinicalTrials.gov v2. Returns list of trial dicts."""
+    if max_pages is None:
+        max_pages = MAX_CTGOV_PAGES if hd_only else 1
     query = {
         "query.intr": term,
         "pageSize": 20,
@@ -92,9 +94,10 @@ def query_ctgov(term: str, hd_only: bool):
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
-        studies = r.json().get("studies", [])
+        payload = r.json()
+        studies = payload.get("studies", [])
         out = []
-        for s in _with_later_pages(studies, r.json(), query):
+        for s in _with_later_pages(studies, payload, query, max_pages=max_pages):
             ps = s.get("protocolSection", {})
             interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
             names = [n for i in interventions
@@ -118,9 +121,10 @@ def query_ctgov(term: str, hd_only: bool):
 MAX_CTGOV_PAGES = 20
 
 
-def _with_later_pages(studies, payload, query):
+def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES):
     """Yield first-page studies, then follow nextPageToken. An HD trial on
-    page two must count. Fails rather than returning a partial list."""
+    page two must count. For non-HD fallback (max_pages=1), stop after the
+    first page so common drugs with >400 non-HD trials do not abort."""
     seen = set()
     pages = 1
     while True:
@@ -133,8 +137,10 @@ def _with_later_pages(studies, payload, query):
         token = payload.get("nextPageToken")
         if not token:
             return
-        if pages >= MAX_CTGOV_PAGES:
-            raise RuntimeError(f"ClinicalTrials.gov results exceed {MAX_CTGOV_PAGES} pages")
+        if max_pages == 1:
+            return
+        if pages >= max_pages:
+            raise RuntimeError(f"ClinicalTrials.gov results exceed {max_pages} pages")
         r = requests.get(CTGOV, params={**query, "pageToken": token}, timeout=20)
         r.raise_for_status()
         payload = r.json()

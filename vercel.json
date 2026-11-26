@@ -20,8 +20,8 @@
     "api/chat.py": {
       "runtime": "@vercel/python@4.5.0",
       "maxDuration": 60,
-      "includeFiles": "{src/**,data/**}",
-      "excludeFiles": "{.git/**,.venv*/**,public/**,docs/**,notebooks/**,txgnn_lib/**,wiki/**,media/**,scripts/**,tmp-*.png,*.html,*.md,Dockerfile,SUBMISSION.md,README.md,CLAUDE.md,AGENTS.md}"
+      "includeFiles": "{src/__init__.py,src/chat_tools.py,src/llm.py,src/sarvam_*.py,src/publications.py,data/*.json,data/experiment_*_report.md}",
+      "excludeFiles": "{.git/**,.venv*/**,public/**,docs/**,notebooks/**,txgnn_lib/**,wiki/**,media/**,scripts/**,src/agents/**,src/design/**,src/run_experiment*.py,data/digests/**,data/loop_log.md,tmp-*.png,*.html,*.md,Dockerfile,SUBMISSION.md,README.md,CLAUDE.md,AGENTS.md}"
     }
   }
 }

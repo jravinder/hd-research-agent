@@ -98,8 +98,9 @@ echo ""
 # 5. Check that hypotheses are never framed as validated
 echo "Checking hypothesis language..."
 BAD_HYPO="clinically proven|validated treatment|confirmed to work|should be prescribed|we discovered a cure"
-# Tracked files only. Lines that tell the model what NEVER to say are allowed.
-for f in $(git ls-files "*.html" "*.md" "*.py" | grep -v "^public/"); do
+# Tracked files only (skip build copies and regression test fixtures).
+# Lines that tell the model what NEVER to say are allowed.
+for f in $(git ls-files "*.html" "*.md" "*.py" | grep -v "^public/" | grep -v "^tests/"); do
   matches=$(grep -inE "$BAD_HYPO" "$f" 2>/dev/null | grep -v "NEVER" || true)
   if [ -n "$matches" ]; then
     echo -e "  ${RED}FAIL${NC}: $f — frames hypotheses as validated:"

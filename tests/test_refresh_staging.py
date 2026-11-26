@@ -36,6 +36,7 @@ class RefreshStagingTests(unittest.TestCase):
             save('corpus.json', {'papers': {'1': {'pmid': '1'}}})
             save('data.json', {})
             save('preprints.json', {})
+            save('pipeline_log.json', [])
             (root / 'index.html').write_text('<!doctype html>')
             write_workspace(root)
             git('init', '-q')
