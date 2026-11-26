@@ -40,6 +40,8 @@ class CombinedHandler(BaseHTTPRequestHandler):
     files under the repo root."""
 
     server_version = "HDResearchHub/1.0"
+    # Prevent Slowloris-style stalled requests from holding worker threads indefinitely.
+    timeout = 30
 
     def do_OPTIONS(self):
         if self.path.startswith("/api/chat"):
@@ -87,6 +89,8 @@ class CombinedHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Content-Security-Policy", "frame-ancestors 'self'")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
         # Static assets get short cache; HTML stays no-store for fast iteration.
         if local.suffix in {".css", ".js", ".png", ".jpg", ".webp", ".svg"}:
             self.send_header("Cache-Control", "public, max-age=300")
