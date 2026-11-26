@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-26
+
+## NIH funding snapshot fix (PR #462, open)
+- Branch `codex/chief-funding-atomic`, commit `e62f216`. Atomic replacement preserves `data/funding.json` if serialization fails; regression failed on `origin/main` and passes with the fix.
+- Focused tests: 16 passed. Python suite excluding socket tests: 391 passed, 268 subtests. Full suite: 402 passed, 29 failures and 2 errors because localhost binding is denied here. Site link and diff checks passed.
+- Evidence: `docs/evidence/chief-funding-atomic/test-output.txt`. No visual change. Next: review PR #462; no merge, deployment, or Telegram message was sent.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
