@@ -1,5 +1,11 @@
 # Agent Status
 
+## 2026-11-26 — Evidence brief write safety
+- Branch `codex/chief-evidence-brief-atomic-20261126` from `origin/main` (`4cf6bc8`); commit `05138fa`.
+- Fixed loss of `data/evidence_brief.json` when serialization fails. Regression first failed on main, then passed.
+- Verification: focused evidence tests 14 passed; non-socket Python suite 391 passed, 268 subtests. Full suite's 29 failures and 2 errors were localhost socket binding denied by sandbox.
+- PR #463: https://github.com/jravinder/hd-research-agent/pull/463. Evidence: `docs/evidence/chief-evidence-brief-atomic/test-results.txt`. No merge or deployment.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
