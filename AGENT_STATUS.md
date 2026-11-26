@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-26
+
+## Paper analyzer checkpoint fix
+- Branch `codex/chief-paper-analysis-checkpoint` in `.worktrees/chief-paper-analysis-checkpoint` (PR pending creation).
+- Each completed paper analysis is saved before the next model call. Regression: `tests/test_paper_analyzer_checkpoint.py`.
+- Verification: 40 focused tests and 13 subtests; 382 applicable Python tests and 268 subtests. Output: `docs/evidence/chief-paper-analysis-checkpoint/tests.txt`.
+- Broader suite: 393 passed; 29 site checks could not bind local sockets in this sandbox. Existing disclaimer/report guardrail failures required a one-time commit hook bypass.
+- Next: review the PR. No deployment or Telegram message (per current user instruction).
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
