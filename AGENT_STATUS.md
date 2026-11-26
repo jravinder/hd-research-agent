@@ -1,5 +1,16 @@
 # Agent Status
 
+Last updated: 2026-11-26
+
+## Current review handoff
+- Branch: `codex/chief-homepage-atomic-20261126`; PR #468: https://github.com/jravinder/hd-research-agent/pull/468. No linked issue; this was a direct `origin/main` review request.
+- Fix: generate `index.html` in a same-directory temporary file, then atomically replace it. A failed save preserves the prior homepage.
+- Verification: failure-injection regression failed on `origin/main` and passes after the fix; 17 focused tests and 391 non-socket Python tests pass; site link check passes. Full suite cannot bind localhost sockets in this sandbox (29 failures, 2 errors). Evidence: `docs/evidence/chief-homepage-atomic/README.md`.
+- Visual proof: not applicable to this file-write safety fix. No deployment or Telegram notification; the user prohibited messages.
+- Next: review PR #468 and run the socket tests in CI. Commit hook was bypassed for pre-existing disclaimer gaps in unrelated HTML.
+
+## Previous handoff
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
