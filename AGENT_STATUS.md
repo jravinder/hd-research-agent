@@ -1,6 +1,15 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-26
+
+## Current State
+- PR #460: https://github.com/jravinder/hd-research-agent/pull/460 on `codex/chief-hypothesis-save` (commit `d64808d`). Open for review; no merge or deployment.
+- The hypothesis refiner now checkpoints each completed score through its existing atomic writer. An interrupted later hypothesis no longer loses prior results.
+- Verification: 87 Python tests and 28 subtests passed; site links, research workspace freshness, Python compile, and diff checks passed. See `docs/evidence/chief-hypothesis-checkpoint.md`.
+- The guardrail script reports existing unrelated disclaimer/report failures. No visual artifact applies to this backend change. No Telegram message was sent, per Ravi's instruction.
+- Next: review PR #460. No linked issue exists for this direct request.
+
+## Prior Handoff
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
