@@ -3,10 +3,11 @@
 Last updated: 2026-11-26
 
 ## Chief Codex social feed save
-- Branch `codex/chief-social-feed-atomic` from `origin/main` (`ea623a8`); fixes an in-place overwrite that could erase prior scans and alerts on a failed save.
+- Branch `codex/chief-social-feed-atomic` from `origin/main` (`ea623a8`); PR #459: https://github.com/jravinder/hd-research-agent/pull/459. Fixes an in-place overwrite that could erase prior scans and alerts on a failed save.
 - Regression failed on base and passes with the fix. Focused suite: 7 passed, 2 subtests. Site links passed.
+- Test output: `docs/evidence/chief-social-feed-atomic/test-output.txt`. No visual surface changed; no screenshot applies.
 - Full suite: 395 passed, 279 subtests; local socket restrictions caused 30 failures and 2 errors, and the live PubMed smoke failed offline. Generated test data was restored.
-- Next: review the PR. No deployment performed.
+- Next: review the PR. No deployment or Telegram message performed (user prohibited sending messages).
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
