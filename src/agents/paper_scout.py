@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import requests
-from data_store import data_file_lock, replace_json
+from data_store import append_json_log, data_file_lock, replace_json
 from literature_agent import search_pubmed, fetch_papers
 from hd_relevance import is_hd_paper
 from llm import ask_json
@@ -127,16 +127,7 @@ def append_pipeline_log(corpus, new_count, analyzed_count, discover_only):
         "new_papers_found": new_count,
         "papers_analyzed": analyzed_count,
     }
-    log = []
-    if PIPELINE_LOG.exists():
-        with open(PIPELINE_LOG) as handle:
-            loaded = json.load(handle)
-            if isinstance(loaded, list):
-                log = loaded
-    log.append(entry)
-    with open(PIPELINE_LOG, "w") as handle:
-        json.dump(log, handle, indent=2)
-        handle.write("\n")
+    append_json_log(PIPELINE_LOG, entry)
 
 
 def analyze_paper_safe(paper):

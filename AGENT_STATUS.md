@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-11-25: Pipeline history safety
+- Branch `codex/chief-pipeline-history`, worktree `.worktrees/chief-pipeline-history` from `origin/main` at `ea623a8`.
+- Paper Scout and the full runner wrote `data/pipeline_log.json` in place; an interrupted write could erase run history. Both now use a locked, atomic append and reject unreadable prior history.
+- PR #456: https://github.com/jravinder/hd-research-agent/pull/456 (commit `850e28e`). Regression failed on base and now passes. Focused pipeline suite: 50 passed, 17 subtests; site link check passed. Test output: `docs/evidence/chief-pipeline-history-tests.txt`. Next: review the PR. No merge or deployment performed; no Telegram ping per Ravi's instruction for this task.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
