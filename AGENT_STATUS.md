@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-11-26 — EXP-002 artifact save
+- PR #472 (https://github.com/jravinder/hd-research-agent/pull/472), branch `codex/chief-exp002-atomic-20261126`, fixes direct overwrites of the published EXP-002 results and report. Fix commit `e712c3a`.
+- New failure test and broader suite passed: 392 tests, 268 subtests. Site link check passed. Evidence: `docs/evidence/chief-exp002-atomic/test-output.txt`.
+- Next: review and merge the PR after CI. No deployment or merge in this session.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
