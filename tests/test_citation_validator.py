@@ -6,7 +6,12 @@ Run: python3 tests/test_citation_validator.py
 """
 
 import sys
+import json
+import tempfile
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import citation_validator as cv  # noqa: E402
@@ -55,6 +60,21 @@ def test_excludes_short_and_long_numbers():
     check("ignores year 2026", "2026" not in got)
     check("ignores small numbers", "34" not in got and "123" not in got)
     check("ignores 12-digit number", "999999999999" not in got)
+
+
+def test_failed_report_replace_preserves_last_valid_report():
+    with tempfile.TemporaryDirectory() as directory:
+        report = Path(directory) / "citation_validation.json"
+        previous = {"integrity_pct": 75.0, "checked_at": "previous successful check"}
+        report.write_text(json.dumps(previous))
+        with patch.object(cv, "OUT", report), \
+             patch.object(cv, "collect_cited", return_value=({"41850723"}, ["report.md"])), \
+             patch.object(cv, "validate_pmids", return_value={"41850723": True}), \
+             patch("os.replace", side_effect=OSError("simulated storage failure")):
+            with pytest.raises(OSError, match="simulated storage failure"):
+                cv.main()
+        assert json.loads(report.read_text()) == previous
+        assert list(Path(directory).glob(".data-*.json")) == []
 
 
 def test_live_validation_smoke():
