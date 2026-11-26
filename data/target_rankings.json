@@ -1,245 +1,30 @@
 {
-  "generated": "2026-11-23T18:33:12.911689",
+  "generated": "2026-11-26T01:02:38.339077",
   "papers_analyzed": 20,
   "targets": [
     {
-      "symbol": "CAG REPEAT EXPANSION",
-      "full_name": "",
-      "role": "",
-      "mentions": 3,
-      "score": 13,
+      "symbol": "HTT",
+      "full_name": "Huntingtin",
+      "role": "primary disease gene",
+      "mentions": 7,
+      "score": 31,
       "top_compounds": [],
       "evidence_levels": [
         "concept",
+        "preclinical",
         "clinical"
       ],
-      "paper_count": 3
+      "paper_count": 7
     },
     {
-      "symbol": "HUNTINGTIN PROTEIN (HTT)",
-      "full_name": "",
-      "role": "",
+      "symbol": "LIG1",
+      "full_name": "DNA Ligase 1",
+      "role": "locks in expansion",
       "mentions": 1,
-      "score": 7,
-      "top_compounds": [],
-      "evidence_levels": [
-        "clinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "NEUROTRANSMITTER SYSTEMS (E.G., SEROTONIN, NOREPINEPHRINE, IMPLIED BY 'ANTIDEPRESSANTS')",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 7,
-      "top_compounds": [],
-      "evidence_levels": [
-        "clinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "BEHAVIORAL AND COGNITIVE DEFICITS (SPECIFICALLY EXECUTIVE FUNCTION)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 7,
-      "top_compounds": [],
-      "evidence_levels": [
-        "clinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "HTT GENE",
-      "full_name": "",
-      "role": "",
-      "mentions": 2,
-      "score": 6,
+      "score": 3,
       "top_compounds": [],
       "evidence_levels": [
         "concept"
-      ],
-      "paper_count": 2
-    },
-    {
-      "symbol": "IGLON5 AUTOANTIGEN",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "ANTI-IGLON5 AUTOANTIBODIES",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "TAU PROTEIN (BRAINSTEM-DOMINANT PATHOLOGY)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "GUT-BRAIN AXIS SIGNALING PATHWAYS",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "NEURODEGENERATIVE PATHOLOGY (E.G., INFLAMMATION, OXIDATIVE STRESS - IMPLIED)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "GUT MICROBIOTA COMPOSITION",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "HTT PRE-MRNA",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "HUNTINGTON GENE (HTT)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "TAU PROTEIN (ABNORMAL FORMS)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "HUNTINGTIN PROTEIN (MHTT)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "HD GENETIC LOCUS (IMPLIED)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "EXPANDED CAG REPEATS (HUNTINGTIN GENE)",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "MUTANT HUNTINGTIN (MHTT) AGGREGATION",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "MITOCHONDRIAL DYSFUNCTION",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
-      ],
-      "paper_count": 1
-    },
-    {
-      "symbol": "NEUROINFLAMMATION",
-      "full_name": "",
-      "role": "",
-      "mentions": 1,
-      "score": 5,
-      "top_compounds": [],
-      "evidence_levels": [
-        "preclinical"
       ],
       "paper_count": 1
     }

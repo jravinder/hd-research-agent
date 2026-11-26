@@ -4,6 +4,7 @@ Run: python3 tests/test_evidence_synthesizer.py
 """
 
 import json
+import shutil
 import sys
 import tempfile
 from datetime import datetime, timezone, timedelta
@@ -15,17 +16,29 @@ sys.path.insert(0, str(ROOT / "src"))
 import evidence_synthesizer as es  # noqa: E402
 
 
+def _copy_inputs(target: Path):
+    src = ROOT / "data"
+    for name in ("hypotheses_tracker.json", "clinical_validation.json", "convergence.json", "funding.json"):
+        p = src / name
+        if p.exists():
+            shutil.copy2(p, target / name)
+
+
 def check(name, cond):
     print(("PASS" if cond else "FAIL"), name)
     assert cond, name
 
 
 def test_runs_and_writes():
-    brief = es.synthesize()
-    check("has candidates", isinstance(brief.get("candidates"), list) and brief["candidates"])
-    check("axes_available reported", "axes_available" in brief)
-    check("json written", (ROOT / "data" / "evidence_brief.json").exists())
-    check("md written", (ROOT / "data" / "evidence_brief.md").exists())
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        _copy_inputs(data)
+        with patch.object(es, "DATA", data):
+            brief = es.synthesize()
+        check("has candidates", isinstance(brief.get("candidates"), list) and brief["candidates"])
+        check("axes_available reported", "axes_available" in brief)
+        check("json written", (data / "evidence_brief.json").exists())
+        check("md written", (data / "evidence_brief.md").exists())
 
 
 def test_terms_extraction():
@@ -34,14 +47,22 @@ def test_terms_extraction():
 
 
 def test_every_candidate_has_axes_and_tier():
-    brief = es.synthesize()
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        _copy_inputs(data)
+        with patch.object(es, "DATA", data):
+            brief = es.synthesize()
     for c in brief["candidates"]:
         check(f"{c['id']} has 4 axes", set(c["axes"]) == {"mechanistic", "clinical", "convergence", "funding"})
         check(f"{c['id']} has tier letter", c["tier"][0] in {"A", "B", "C", "D"})
 
 
 def test_clinical_trial_drug_outranks_speculative():
-    brief = es.synthesize()
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        _copy_inputs(data)
+        with patch.object(es, "DATA", data):
+            brief = es.synthesize()
     tiers = {c["drug"].lower(): c["tier"][0] for c in brief["candidates"]}
     # A drug in a real HD trial should be tier C or better (not D). Old trial
     # data still counts; the brief dates it (r20 review).
@@ -53,7 +74,11 @@ def test_clinical_trial_drug_outranks_speculative():
 def test_graceful_when_axis_missing():
     # On main, convergence/funding files may be absent; synth must not crash and
     # must report which axes were available.
-    brief = es.synthesize()
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        _copy_inputs(data)
+        with patch.object(es, "DATA", data):
+            brief = es.synthesize()
     aa = brief["axes_available"]
     check("hypothesis axis always available", aa["hypothesis_score"] is True)
     check("axis flags are bools", all(isinstance(v, bool) for v in aa.values()))

@@ -23,3 +23,9 @@ def test_paper_heading_does_not_claim_relevance_order_is_latest():
         assert "From PubMed" in page
         assert "Latest Research Papers" not in page
         assert "Fresh from PubMed" not in page
+
+
+if __name__ == "__main__":
+    test_image_screening_disclosed_by_upload_and_policy()
+    test_paper_heading_does_not_claim_relevance_order_is_latest()
+    print("All round25 copy tests passed.")

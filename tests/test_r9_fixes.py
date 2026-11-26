@@ -127,3 +127,45 @@ def test_failed_full_text_retries_abstract(monkeypatch, tmp_path):
     log = json.loads((tmp_path / "analysis.json").read_text())
     assert calls == [False, True]
     assert log["total_analyzed"] == 1
+
+
+class _SimpleMonkeyPatch:
+    def __init__(self):
+        self._undo = []
+
+    def setattr(self, target, name, value):
+        sentinel = object()
+        old = getattr(target, name, sentinel)
+        setattr(target, name, value)
+        self._undo.append((target, name, old, sentinel))
+
+    def undo(self):
+        for target, name, old, sentinel in reversed(self._undo):
+            if old is sentinel:
+                delattr(target, name)
+            else:
+                setattr(target, name, old)
+        self._undo.clear()
+
+
+if __name__ == "__main__":
+    import tempfile
+
+    for fn in (
+        test_citation_outage_is_not_perfect_integrity,
+        test_malformed_analysis_is_not_completed_or_ranked,
+        test_partial_paper_scout_failure_preserves_checkpoint,
+        test_partial_paper_scout_failure_keeps_found_papers,
+        test_trial_tracker_separates_estimated_enrollment,
+        test_failed_full_text_retries_abstract,
+    ):
+        mp = _SimpleMonkeyPatch()
+        try:
+            if "tmp_path" in fn.__code__.co_varnames[:fn.__code__.co_argcount]:
+                with tempfile.TemporaryDirectory() as d:
+                    fn(mp, Path(d))
+            else:
+                fn(mp)
+        finally:
+            mp.undo()
+    print("All r9 tests passed.")
