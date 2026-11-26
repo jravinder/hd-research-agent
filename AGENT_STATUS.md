@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-11-26 — EXP-006 artifact safety
+- Branch `codex/chief-exp006-atomic-20261126`; PR [#474](https://github.com/jravinder/hd-research-agent/pull/474). Commit `ef26282` stages the published EXP-006 JSON and report before replacing either. An injected serialization failure truncated the prior JSON on `origin/main`; the regression passes with this fix.
+- Verification: `python3 -m pytest -q tests/test_experiment_006_artifact_safety.py tests/test_data_resilience.py tests/test_legacy_experiment_api.py` (45 passed, 23 subtests); `python3 -m pytest -q tests --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py` (393 passed, 268 subtests); `python3 -m py_compile src/run_experiment_6_june2026.py`; `python3 scripts/check_site_links.py --local .`; `git diff --check` (all pass). Test output: `docs/evidence/chief-exp006-atomic/test-output.txt`.
+- Next: review PR #474. No merge, deployment, or Telegram notification (user prohibited messages). No linked issue exists.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
