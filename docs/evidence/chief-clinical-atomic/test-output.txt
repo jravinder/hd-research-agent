@@ -1,0 +1,8 @@
+test_failed_replace_preserves_prior_validation (tests.test_clinical_validation_atomic_save.ClinicalValidationAtomicSaveTests.test_failed_replace_preserves_prior_validation) ... ok
+test_interrupted_serialization_preserves_prior_validation (tests.test_clinical_validation_atomic_save.ClinicalValidationAtomicSaveTests.test_interrupted_serialization_preserves_prior_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+Site link check passed.
