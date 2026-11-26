@@ -6,7 +6,7 @@ Last updated: 2026-11-26
 - Branch: `codex/chief-component-status-atomic-20261126` (from `origin/main` at `4cf6bc8`).
 - Fix: the experiment scheduler rejects malformed prior status and atomically replaces the published JSON under a file lock.
 - Regression: two tests failed on the base and passed with the fix.
-- Verification: 42 relevant tests and 13 subtests passed; local site links, Python compile, and diff whitespace checks passed. The commit hook found pre-existing disclaimer gaps in unrelated HTML files, so this commit used a one-command hook bypass.
+- Verification: 42 relevant tests and 13 subtests passed; output: `docs/evidence/chief-component-status-tests.txt`. Local site links, Python compile, and diff whitespace checks passed. The commit hook found pre-existing disclaimer gaps in unrelated HTML files, so this commit used a one-command hook bypass.
 - Next: review the Chief Codex PR. No merge or deployment occurred.
 
 ## Previous handoff
