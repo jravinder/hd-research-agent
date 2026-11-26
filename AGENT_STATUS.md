@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-26
+
+## EXP-001 artifact save (PR #471, open)
+- Issue #470; branch `codex/chief-exp001-atomic-20261126`.
+- A rerun could truncate published EXP-001 raw results or report on a failed write. Both now use same-directory temporary files and atomic replacement.
+- Regression failed on `origin/main` with an empty raw result; it passes on this branch. Focused tests: 6 passed. Python suite excluding localhost socket tests: 372 passed, 264 subtests passed.
+- Evidence: `docs/evidence/chief-exp001-atomic/test-output.txt`. Review PR #471 next; no merge or deployment performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
