@@ -1,8 +1,8 @@
 # Agent Status
 
 ## Chief Codex review (2026-11-26)
-- Branch `codex/chief-exp011-atomic-20261126` fixes EXP-011 reruns truncating published results before report generation. Regression tests reproduced both failures on `origin/main` and pass with the fix.
-- Verified: 60 focused Python tests, 58 subtests, Python compile, and `git diff --check`. The commit hook reports existing medical disclaimer failures in unrelated HTML pages.
+- PR #477 (`codex/chief-exp011-atomic-20261126`) fixes EXP-011 reruns truncating published results before report generation. Regression tests reproduced both failures on `origin/main` and pass with the fix.
+- Verified: 60 focused Python tests, 58 subtests, Python compile, and `git diff --check`; focused output is in `docs/evidence/chief-exp011/test-output.txt`. The commit hook reports existing medical disclaimer failures in unrelated HTML pages.
 - Next: review the PR. No experiment rerun or deployment was performed.
 
 Last updated: 2026-11-22
