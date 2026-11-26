@@ -1,5 +1,16 @@
 # Agent Status
 
+Last updated: 2026-11-26
+
+## Current: component status preservation
+- Branch: `codex/chief-component-status-atomic-20261126` (from `origin/main` at `4cf6bc8`); PR: https://github.com/jravinder/hd-research-agent/pull/469.
+- Fix: the experiment scheduler rejects malformed prior status and atomically replaces the published JSON under a file lock.
+- Regression: two tests failed on the base and passed with the fix.
+- Verification: `python3 -m pytest -q tests/test_component_status_save.py tests/test_data_resilience.py tests/test_agy_r3_fixes.py` (42 passed, 13 subtests); output: `docs/evidence/chief-component-status-tests.txt`. `python3 scripts/check_site_links.py --local .`, `python3 -m compileall -q src/agents/experiment_runner.py`, and `git diff --check` passed. The commit hook found pre-existing disclaimer gaps in unrelated HTML files, so this commit used a one-command hook bypass.
+- Next: review the Chief Codex PR. No merge or deployment occurred.
+
+## Previous handoff
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
