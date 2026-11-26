@@ -23,6 +23,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "citation_validation.json"
@@ -114,7 +116,7 @@ def main():
                  "PMIDs are potential hallucinations or typos and should be fixed. "
                  "When no PMIDs were checked, integrity is unknown."),
     }
-    json.dump(payload, open(OUT, "w"), indent=2)
+    replace_json(OUT, payload)
 
     print("=" * 68)
     print(f"Citation integrity — {len(scanned)} sources scanned")
