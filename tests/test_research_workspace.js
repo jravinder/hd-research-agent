@@ -24,7 +24,7 @@ console.log('PASS workspace search, filters, ordering and artifact safety');
 async function browserTests() {
   const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   const http = require('node:http');
-  const root = path.resolve(__dirname, '..');
+  const root = path.resolve(__dirname, '..', process.env.RESEARCH_STATIC_ROOT || '.');
   const server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
     const local = path.join(root, name === '/' ? 'research.html' : name);
@@ -40,7 +40,25 @@ async function browserTests() {
     await page.route('https://**/*', route => route.abort());
     let fail = false;
     await page.route('**/data/research_workspace.json', route => route.fulfill({status: fail ? 503 : 200, contentType: 'application/json', body: JSON.stringify({schema_version: 1, stats: {experiments: 3, publications: 3, papers: 2, full_text_papers: 1, abstract_only_papers: 1, passages: 4, corpus_papers: 5}, publications: records})}));
+    await page.setViewportSize({width: 390, height: 900});
+    await page.goto(origin + '/research.html');
+    await page.locator('#study-title').waitFor();
+    assert.ok(await page.locator('#experiment-browser').evaluate(el => el.open), 'first mobile visit must expose experiments');
+    await page.locator('#experiment-list a[data-id="EXP-001"]').click();
+    assert.ok(!(await page.locator('#experiment-browser').evaluate(el => el.open)), 'mobile selection closes index');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'study-detail');
+    await page.locator('#research-search').fill('synthesis');
+    assert.ok(await page.locator('#experiment-browser').evaluate(el => el.open), 'search must reveal matching experiments');
+    assert.ok(await page.locator('#experiment-list a[data-id="EXP-003"]').isVisible());
+    await page.locator('#research-search').fill('');
+    await page.locator('#experiment-list a[data-id="EXP-001"]').click();
+    await page.locator('#research-state').selectOption('design');
+    assert.ok(await page.locator('#experiment-browser').evaluate(el => el.open), 'run filter must reveal matching experiments');
     await page.goto(origin + '/research.html?experiment=EXP-003');
+    await page.locator('#study-title').waitFor();
+    assert.ok(!(await page.locator('#experiment-browser').evaluate(el => el.open)), 'direct study links keep the study prominent');
+    await page.setViewportSize({width: 1440, height: 900});
+    await page.locator('#experiment-browser').evaluate(el => el.open = true);
     await page.locator('#study-title').waitFor();
     assert.equal(await page.locator('#study-title').innerText(), 'Model comparison');
     assert.ok((await page.locator('#study-detail').innerText()).includes('Incomplete synthesis'));
@@ -74,6 +92,16 @@ async function browserTests() {
       await page.setViewportSize({width, height: 900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);
     }
+    await page.setViewportSize({width: 720, height: 900});
+    await page.goto(origin + '/research.html?experiment=NOT-A-STUDY');
+    await page.locator('#study-title').waitFor();
+    assert.ok(await page.locator('#experiment-browser').evaluate(el => el.open), 'invalid deep link must leave the index available');
+    await page.locator('#experiment-list a[data-id="EXP-001"]').click();
+    assert.ok(!(await page.locator('#experiment-browser').evaluate(el => el.open)), 'tablet selection follows the single-column layout');
+    await page.locator('#research-search').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'research-state');
+    assert.equal(await page.locator('#research-state').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
     fail = true;
     await page.reload();
     await page.locator('#load-error').waitFor({state: 'visible'});
@@ -81,7 +109,7 @@ async function browserTests() {
     await page.locator('#retry-load').click();
     await page.locator('#study-title').waitFor();
     assert.ok(!(await page.locator('#load-error').isVisible()));
-    console.log('PASS Chromium: selection/history, filters, empty/retry, escaped content, 320/390/1440px');
+    console.log('PASS Chromium: selection/history, filters, empty/retry, escaped content, 320/390/720/1440px');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
