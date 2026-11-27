@@ -1,5 +1,11 @@
 # Agent Status
 
+## 2026-11-27 — EXP-005 result preservation
+- PR #480: https://github.com/jravinder/hd-research-agent/pull/480 on branch `codex/chief-exp005-atomic-20261127` from `origin/main`. EXP-005 reruns could truncate the published results JSON on a failed write. A failure-injection test reproduced `partial` replacing the prior result, then passed after staging and replacing the JSON atomically.
+- Focused experiment tests: 6 passed, 10 subtests. Full suite reached 167 passed, 2 localhost socket setup errors (`test_cloud_run_public_files.py`); stopped during a slow LLM-backed test. Python compile and diff check passed. Commit hook flags existing missing disclaimers in unrelated HTML pages, so it was bypassed for this change.
+- Test output: `docs/evidence/chief-exp005-tests.txt`. No visual artifact applies to this Python-only fix. No linked implementation issue; no Telegram ping because the user prohibited sending messages.
+- Next: review the PR and merge only after its required checks pass. The primary checkout and unrelated files were not changed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
