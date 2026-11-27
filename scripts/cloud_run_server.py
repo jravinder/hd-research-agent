@@ -17,6 +17,7 @@ import os
 import sys
 from http.server import HTTPServer, ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 REPO = Path(__file__).resolve().parent.parent
@@ -105,11 +106,16 @@ class CombinedHandler(BaseHTTPRequestHandler):
         else:
             handler.do_OPTIONS()
 
+    def log_request(self, code="-", size="-"):
+        # Query values can contain private research or medical details. The
+        # standard formatter also includes the unsanitized request line.
+        path = urlsplit(self.path).path
+        sys.stderr.write(f"{self.command} {path} -> {code} {size}\n")
+
     def log_message(self, fmt, *args):
-        # Single line per request, suitable for Cloud Run log aggregation.
-        sys.stderr.write(
-            f"{self.command} {self.path} -> {fmt % args}\n"
-        )
+        # BaseHTTPRequestHandler may pass a raw request line to this hook on
+        # protocol errors; never forward its arguments to shared logs.
+        sys.stderr.write("HTTP request error\n")
 
 
 class _DelegatingChatHandler(ChatHandler):
