@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-27
+
+## Chief Codex autoresearch artifact fix
+- Branch `codex/chief-autoresearch-artifacts-20261127` writes overnight cycle logs and final summaries through a temporary file and atomic replacement.
+- `tests/test_autoresearch_artifacts.py` covers failed replacement, partial serialization, and successful JSON output.
+- Targeted autoresearch tests: 8 passed. Full Python suite: 363 ran, 30 site-check errors because sandbox denies localhost socket bind; no autoresearch failures.
+- Next: review the PR and CI. No merge or deployment was performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

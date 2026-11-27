@@ -1,0 +1,39 @@
+..  Logged to 
+/var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmppt08p7fc/cycle_001.json
+.╭──────────────────────────────────────────────────────────────────────────────╮
+│ Cycle 1 | 12:37:47                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  Generating research questions...
+    ? first query
+
+  Searching: first query
+    No papers found
+
+  Generating hypotheses from findings...
+    Drug A → ?: 80/100
+  Logged to 
+/var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpgj4odo1o/cycle_001.json
+.╭──────────────────────────────────────────────────────────────────────────────╮
+│ Cycle 1 | 12:37:47                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  Generating research questions...
+
+  Generating hypotheses from findings...
+    Drug A: scoring unavailable; queued for retry
+  Logged to 
+/var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpe9_9sgyh/cycle_001.json
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Cycle 2 | 12:37:47                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  Generating research questions...
+
+  Generating hypotheses from findings...
+    Drug A → ?: 80/100
+  Logged to 
+/var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpe9_9sgyh/cycle_002.json
+....
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK
+  methods.md: 1 experiments logged
