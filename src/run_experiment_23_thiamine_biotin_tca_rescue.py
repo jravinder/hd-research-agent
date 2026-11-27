@@ -110,8 +110,7 @@ def fetch_pubmed_papers(query: str, max_results: int = 10) -> list:
         return papers
 
     except Exception as e:
-        print(f"  [PubMed fetch failed: {e}]")
-        return []
+        raise RuntimeError(f"PubMed fetch failed for {query}") from e
 
 
 def analyze_papers(papers: list, query: str) -> dict:
