@@ -19,6 +19,7 @@ import os
 import json
 import time
 import datetime
+import tempfile
 from pathlib import Path
 
 # Add parent dir for imports
@@ -30,6 +31,21 @@ from llm import ask_llm
 EXPERIMENT_ID = "EXP-016"
 EXPERIMENT_NAME = "Mitochondrial Membrane Stabilization in HD"
 OUTPUT_DIR = Path(__file__).parent.parent / "data"
+
+
+def _stage_text(destination, text):
+    """Write a complete replacement beside its destination."""
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=destination.parent,
+                                     prefix=f".{destination.name}.", delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
+    return temporary
 
 SEARCH_QUERIES = [
     ("Complex II succinate dehydrogenase Huntington disease striatum", 10),
@@ -113,6 +129,8 @@ def run_experiment():
                 time.sleep(0.4)
 
     print(f"\nTotal papers fetched: {len(all_papers)}")
+    if not all_papers:
+        raise ValueError("No papers retrieved; preserving previous EXP-016 artifacts")
 
     # Analyze each paper
     high_relevance = []
@@ -168,13 +186,8 @@ def run_experiment():
     results["n_papers_total"] = len(all_papers)
     results["n_papers_high_relevance"] = len(high_relevance)
 
-    # Save results
     results_path = OUTPUT_DIR / "experiment_016_mitochondrial_membrane_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nSaved results: {results_path}")
-
-    # Generate report
+    # Build both artifacts before publishing either one.
     score = synthesis.get("elamipretide_score", synthesis.get("overall_confidence", "N/A"))
     report = f"""# Experiment #16: Mitochondrial Membrane Stabilization in HD
 
@@ -266,8 +279,16 @@ SS-31 peptide → IMM cardiolipin stabilization
 """
 
     report_path = OUTPUT_DIR / "experiment_016_mitochondrial_membrane_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    staged = []
+    try:
+        staged.append(_stage_text(results_path, json.dumps(results, indent=2)))
+        staged.append(_stage_text(report_path, report))
+        os.replace(staged[0], results_path)
+        os.replace(staged[1], report_path)
+    finally:
+        for temporary in staged:
+            temporary.unlink(missing_ok=True)
+    print(f"\nSaved results: {results_path}")
     print(f"Saved report: {report_path}")
 
     return results
