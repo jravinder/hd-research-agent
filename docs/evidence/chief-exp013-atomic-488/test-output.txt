@@ -1,0 +1,24 @@
+test_failed_json_write_preserves_previous_report_and_results (tests.test_experiment_013_artifacts.Experiment013ArtifactsTests.test_failed_json_write_preserves_previous_report_and_results) ... ok
+test_successful_rerun_replaces_both_artifacts (tests.test_experiment_013_artifacts.Experiment013ArtifactsTests.test_successful_rerun_replaces_both_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+[EXP-013] Complement & Neuroinflammation in HD
+[EXP-013] Fetching papers from 8 queries...
+[EXP-013] Analyzed 0 papers. Running synthesis...
+[EXP-013] Complement & Neuroinflammation in HD
+[EXP-013] Fetching papers from 8 queries...
+[EXP-013] Analyzed 0 papers. Running synthesis...
+[EXP-013] Report → /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpc52w2n1h/experiment_013_complement_report.md
+[EXP-013] Results → /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpc52w2n1h/experiment_013_complement_results.json
+................................................................ [ 16%]
+.................................................... [ 29%]
+........................................................... [ 44%]
+................................................................... [ 61%]
+................................................................................ [ 82%]
+................................................................ [ 98%]
+......                                                             [100%]
+392 passed, 268 subtests passed in 56.89s
+Site link check passed.
