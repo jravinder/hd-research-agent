@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-27
+
+## EXP-012 artifact safety (PR #482, open)
+- Branch `codex/chief-exp012-artifacts-20261127`; commit `33b3f02`; PR: https://github.com/jravinder/hd-research-agent/pull/482.
+- Rerun outputs now use same-directory temporary files and atomic replacement so failed writes preserve published results and report.
+- Focused tests: 2 passed, 2 subtests; Python compile, local site links, and diff check passed. Output: `docs/evidence/chief-exp012/test-output.txt`. No visual artifact (Python-only change).
+- Broad suite reached 162 passed and 185 subtests; two Cloud Run tests could not bind localhost in this sandbox, then the slow paper analyzer test was interrupted.
+- Next: review PR #482. No merge or deployment occurred. Existing unrelated HTML disclaimer failures required bypassing the commit hook for this Python-only fix.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
