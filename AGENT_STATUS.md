@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-27
+
+## EXP-016 artifact safety (2026-11-27)
+- Branch `codex/chief-exp016-artifacts-20261127`; commit `569b345`. Pushed to origin. PR creation is pending because the GitHub connector rejected the action under its approval policy and the local `gh` token is invalid.
+- Confirmed on `origin/main` (`4cf6bc8`): a no-paper EXP-016 rerun replaced published artifacts; failed JSON serialization truncated the prior result. The fix rejects empty retrieval and stages complete JSON and Markdown before replacement.
+- Verification: 3 new regression tests, 5 legacy experiment tests, 385 applicable offline tests plus 268 subtests, local site links, Python compile, diff check. Output: `docs/evidence/chief-exp016-20261127/tests.txt`.
+- Next: open a PR titled `Chief Codex: preserve EXP-016 artifacts on failed rerun` from this branch into `main`. Do not merge or deploy as part of this task.
+- No Telegram ping or GitHub issue comment: the task expressly prohibits sending messages. No visual artifact is needed for this code-only fix.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

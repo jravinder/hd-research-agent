@@ -1,0 +1,105 @@
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK
+
+============================================================
+EXP-016: Mitochondrial Membrane Stabilization in HD
+============================================================
+Started: 2026-11-27T17:05:42.129137
+
+Searching: Complex II succinate dehydrogenase Huntington disease striatum
+
+Searching: cardiolipin inner mitochondrial membrane neurodegeneration huntingtin
+
+Searching: elamipretide SS-31 MTP-131 neuroprotection brain
+
+Searching: 3-nitropropionic acid striatum mitochondrial Complex II HD model
+
+Searching: mitochondrial cristae structure huntington disease
+
+Searching: electron transport chain HD neurons ATP depletion
+
+Searching: elamipretide cardiolipin Barth syndrome Phase 3 trial
+
+Searching: NAD+ nicotinamide riboside mitochondrial bioenergetics HD comparison
+
+Total papers fetched: 0
+
+============================================================
+EXP-016: Mitochondrial Membrane Stabilization in HD
+============================================================
+Started: 2026-11-27T17:05:42.131332
+
+Searching: Complex II succinate dehydrogenase Huntington disease striatum
+  + PMID 12345678: Test paper
+
+Searching: cardiolipin inner mitochondrial membrane neurodegeneration huntingtin
+
+Searching: elamipretide SS-31 MTP-131 neuroprotection brain
+
+Searching: 3-nitropropionic acid striatum mitochondrial Complex II HD model
+
+Searching: mitochondrial cristae structure huntington disease
+
+Searching: electron transport chain HD neurons ATP depletion
+
+Searching: elamipretide cardiolipin Barth syndrome Phase 3 trial
+
+Searching: NAD+ nicotinamide riboside mitochondrial bioenergetics HD comparison
+
+Total papers fetched: 1
+Analyzing 1/1: Test paper...
+  HIGH RELEVANCE [90]: 
+
+High-relevance papers: 1/1
+
+Running synthesis...
+
+============================================================
+EXP-016: Mitochondrial Membrane Stabilization in HD
+============================================================
+Started: 2026-11-27T17:05:42.133377
+
+Searching: Complex II succinate dehydrogenase Huntington disease striatum
+  + PMID 12345678: Test paper
+
+Searching: cardiolipin inner mitochondrial membrane neurodegeneration huntingtin
+
+Searching: elamipretide SS-31 MTP-131 neuroprotection brain
+
+Searching: 3-nitropropionic acid striatum mitochondrial Complex II HD model
+
+Searching: mitochondrial cristae structure huntington disease
+
+Searching: electron transport chain HD neurons ATP depletion
+
+Searching: elamipretide cardiolipin Barth syndrome Phase 3 trial
+
+Searching: NAD+ nicotinamide riboside mitochondrial bioenergetics HD comparison
+
+Total papers fetched: 1
+Analyzing 1/1: Test paper...
+  HIGH RELEVANCE [90]: 
+
+High-relevance papers: 1/1
+
+Running synthesis...
+
+Saved results: /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp8jii8xpi/experiment_016_mitochondrial_membrane_results.json
+Saved report: /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp8jii8xpi/experiment_016_mitochondrial_membrane_report.md
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK
+[EXP-013] Complement & Neuroinflammation in HD
+[EXP-013] Fetching papers from 1 queries...
+[EXP-013] Analyzed 0 papers. Running synthesis...
+[EXP-013] Report → /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp3es5tqag/experiment_013_complement_report.md
+[EXP-013] Results → /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp3es5tqag/experiment_013_complement_results.json
+Site link check passed.
+
+Applicable offline suite (run before this evidence file was written):
+python3 -m pytest -q tests --ignore=tests/test_chat_rate_limit.py --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py -k 'not live_validation_smoke'
+385 passed, 1 deselected, 268 subtests passed in 59.39s
