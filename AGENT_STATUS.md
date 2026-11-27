@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## Chief Codex wiki save fix (2026-11-27)
+- PR #481: https://github.com/jravinder/hd-research-agent/pull/481; branch `codex/chief-wiki-atomic-20261127` from `origin/main`.
+- `src/agents/wiki_compiler.py` now stages all three wiki pages before atomic replacement; failed replacement keeps the previous page.
+- Verification: `python3 -m pytest tests/test_wiki_atomic_save.py tests/test_wiki_target_counts.py -q` (2 passed, 3 subtests), `python3 scripts/check_site_links.py --local .`, `python3 -m py_compile src/agents/wiki_compiler.py tests/test_wiki_atomic_save.py`, and `git diff --check` passed. Output: `docs/evidence/chief-wiki-atomic/test-output.txt`.
+- Broad suite reached 167 passed, 185 subtests passed; two unrelated Cloud Run tests hit sandbox-denied localhost sockets. The run was stopped during an unrelated long paper-analyzer test.
+- Next: review and merge PR #481 when ready. No deployment or merge in this session.
+
+Last updated: 2026-11-27
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
