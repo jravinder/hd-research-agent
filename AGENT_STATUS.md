@@ -1,5 +1,11 @@
 # Agent Status
 
+## Chief Codex EXP-008 artifact safety — 2026-11-27
+- Branch: `codex/chief-exp008-atomic-20261127`; base: `origin/main` at `4cf6bc8`.
+- EXP-008 previously replaced published JSON before report generation and wrote both artifacts directly. Failure injection reproduced lost prior results.
+- Results and report now finish staging before either published path is replaced. Regression: `tests/test_experiment_008_artifact_safety.py`.
+- Next: review the PR and merge when ready. No experiment rerun or deployment was performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
