@@ -1,0 +1,14 @@
+......                                                         [100%]
+6 passed, 10 subtests passed in 0.28s
+
+Additional checks:
+  python3 -m py_compile src/run_experiment_5_expanded.py tests/test_experiment_005_atomic.py
+  git diff --check
+Both passed.
+
+Full-suite attempt:
+  python3 -m pytest tests/ -q
+Stopped after 53.99s during a slow LLM-backed test. At that point:
+167 passed, 2 errors, 185 subtests passed.
+Both setup errors were in tests/test_cloud_run_public_files.py because this
+sandbox denied binding 127.0.0.1 (PermissionError: Operation not permitted).
