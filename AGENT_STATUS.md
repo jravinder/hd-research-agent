@@ -1,5 +1,10 @@
 # Agent Status
 
+## Chief Codex access-log fix (2026-11-27)
+- Branch `codex/chief-hdinhd-access-atomic-20261127` makes `src/hdinhd.py` publish `data/hdinhd_access.json` through a same-directory temporary file and atomic replace. A failed write or replace preserves the prior access record.
+- Regression failed on `origin/main` and now passes. Focused HDinHD/enrollment tests: 11 passed; local site links, Python compile, and diff check passed.
+- Next: review the PR; no merge or deployment was performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
