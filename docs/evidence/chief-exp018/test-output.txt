@@ -1,0 +1,38 @@
+test_failed_literature_sweep_preserves_published_artifacts (tests.test_experiment_018_artifact_safety.Experiment018ArtifactSafetyTests.test_failed_literature_sweep_preserves_published_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+
+============================================================
+EXP-018: GLP-1R Agonists — Neuroprotection Repurposing for HD
+============================================================
+Started: 2026-11-27T15:24:45.122230
+
+Searching: 'GLP-1 receptor agonist neuroprotection Huntington disease'
+  Search error: offline
+
+Searching: 'liraglutide exendin-4 semaglutide neurodegeneration striatum'
+  Search error: offline
+
+Searching: 'GLP-1R glucagon-like peptide receptor brain striatum expression'
+  Search error: offline
+
+Searching: 'GLP-1 AMPK mitophagy neuroinflammation NF-kB CREB'
+  Search error: offline
+
+Searching: "GLP-1 receptor agonist Parkinson's disease neuroprotection clinical"
+  Search error: offline
+
+Searching: 'lixisenatide semaglutide liraglutide Alzheimer Parkinson neurodegeneration 2024 2025'
+  Search error: offline
+
+Searching: 'GLP-1 BDNF TrkB CREB synaptic plasticity neurodegeneration'
+  Search error: offline
+
+Searching: 'GLP-1 blood-brain barrier penetrance CNS exposure pharmacokinetics'
+  Search error: offline
+
+Unique papers after dedup: 0
+Site link check passed.
