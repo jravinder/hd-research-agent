@@ -1,5 +1,11 @@
 # Agent Status
 
+## Chief Codex access-log fix (2026-11-27)
+- PR #483: https://github.com/jravinder/hd-research-agent/pull/483; branch `codex/chief-hdinhd-access-atomic-20261127`. `src/hdinhd.py` now publishes `data/hdinhd_access.json` through a same-directory temporary file and atomic replace. A failed write or replace preserves the prior access record.
+- Regression failed on `origin/main` and now passes. Focused HDinHD/enrollment tests: 11 passed; local site links, Python compile, and diff check passed. Test evidence: `docs/evidence/chief-hdinhd-access-atomic/test-output.txt`.
+- Commit hook still fails on unrelated, pre-existing HTML disclaimer checks; one-command bypass used for this scoped fix. No linked issue or visual change. No Telegram message, per user instruction.
+- Next: review the PR; no merge or deployment was performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)

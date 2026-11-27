@@ -1,0 +1,5 @@
+Command: python3 -m pytest tests/test_hdinhd_access_atomic.py tests/test_enrollment_and_versions.py -q
+...........                                                              [100%]
+11 passed in 0.14s
+
+Additional checks: python3 scripts/check_site_links.py --local . (passed); python3 -m py_compile src/hdinhd.py tests/test_hdinhd_access_atomic.py (passed); git diff --check (passed).
