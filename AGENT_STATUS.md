@@ -9,6 +9,7 @@ Last updated: 2026-11-27
 - Evidence: `docs/evidence/chief-exp013-atomic-488/test-output.txt`. No visual artifact applies to this backend fix.
 - Verification: regression failed before the fix and passes after; offline suite 392 tests and 268 subtests passed; Python compile, site links, and diff checks passed. Full suite had 403 passes and 31 localhost socket binding failures in this sandbox.
 - The pre-commit guardrail flags medical disclaimer gaps in unchanged HTML pages; this scoped commit bypassed that hook.
+- Telegram milestone notification was rejected by automatic approval review; none was sent.
 
 ## Next Agent Should
 1. Review PR #488 and its CI results. Merge only with Ravi's authorization.
