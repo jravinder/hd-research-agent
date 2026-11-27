@@ -1,5 +1,11 @@
 # Agent Status
 
+## 2026-11-26 — EXP-003 Gemma 4 artifact save
+- Branch: `codex/chief-exp003-gemma4-atomic` from `origin/main` (`4cf6bc8`); PR #479: https://github.com/jravinder/hd-research-agent/pull/479.
+- Fix: stage the results JSON and report before replacing either on rerun; failed serialization preserves prior artifacts.
+- Verification: focused tests 43 passed, 23 subtests; applicable Python suite 384 passed, 268 subtests, 1 live-network check deselected. Local socket tests cannot bind in this sandbox. Python compile and diff check passed.
+- Next: review PR. No merge or deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
