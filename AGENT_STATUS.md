@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-27
+
+## EXP-007 artifact safety
+- Branch: `codex/chief-exp007-atomic-20261127` from `origin/main` (`4cf6bc8`).
+- A failure-injection regression showed that report generation failure replaced the prior JSON. The fix stages complete JSON and Markdown before replacement.
+- Focused tests: 3 passed. Python compile and local site link check passed. See `tests/test_experiment_007_artifact_safety.py`.
+- Next: review PR, merge when ready; no experiment rerun or deployment performed here.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
