@@ -29,6 +29,7 @@ Model: Gemma 4 (local Ollama)
 import json
 import os
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -475,14 +476,26 @@ def run():
         "synthesis": synthesis,
     }
 
-    results_path = DATA_DIR / "experiment_008_epigenetic_tet1_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2, default=str)
-
     report = generate_report(results)
+    results_path = DATA_DIR / "experiment_008_epigenetic_tet1_results.json"
     report_path = DATA_DIR / "experiment_008_epigenetic_tet1_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+
+    # Finish both writes before replacing either published artifact. A failed
+    # serialization or report build must leave the previous research record.
+    staged = []
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=DATA_DIR, prefix=".exp008-", suffix=".json", delete=False) as f:
+            staged.append(Path(f.name))
+            json.dump(results, f, indent=2, default=str)
+            f.write("\n")
+        with tempfile.NamedTemporaryFile("w", dir=DATA_DIR, prefix=".exp008-", suffix=".md", delete=False) as f:
+            staged.append(Path(f.name))
+            f.write(report)
+        os.replace(staged[0], results_path)
+        os.replace(staged[1], report_path)
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
 
     print(f"\n{'='*60}")
     print(f"  {EXP_ID} complete!")
