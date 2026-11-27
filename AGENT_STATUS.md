@@ -1,5 +1,12 @@
 # Agent Status
 
+## Current handoff — 2026-11-27
+- Branch `codex/chief-exp018-preserve`; PR #490: https://github.com/jravinder/hd-research-agent/pull/490
+- EXP-018 previously overwrote published research with an empty rerun after all PubMed searches failed. The regression failed on `origin/main` and passes with the guard and staged artifact writes.
+- Verification: `python3 -m unittest tests.test_experiment_018_artifact_safety -v`, `python3 -m py_compile src/run_experiment_18_glp1r_neurodegeneration.py`, `python3 scripts/check_site_links.py --local .`, and `git diff --check` passed. Output: `docs/evidence/chief-exp018/test-output.txt`.
+- Broad suite reached 160 passed and 185 subtests; two Cloud Run tests could not bind localhost in the sandbox, and a slow analyzer test was interrupted.
+- Next: review and merge PR #490 after CI. No visual change or screenshot. No Telegram message per user instruction.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
