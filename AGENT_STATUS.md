@@ -5,6 +5,7 @@
 - Fixed a partial-write data-loss path in `src/publications.py`: the research workspace is now replaced atomically after serialization.
 - Regression reproduced truncation before the fix; interrupted write and failed replacement now preserve the prior file and clean up temporary files.
 - Verification: 22 publication tests passed; broader offline Python suite 391 passed, 1 deselected, 268 subtests passed. Workspace freshness, local links, compile, and diff checks passed.
+- Test receipt: `docs/evidence/chief-workspace-atomic-20261127/tests.txt`.
 - Next: review and merge the PR after CI. Socket-binding tests could not run in this sandbox; the repository guardrail hook reports existing disclaimer gaps outside this diff.
 
 Last updated: 2026-11-22
