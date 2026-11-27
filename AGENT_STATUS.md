@@ -4,6 +4,7 @@
 - Branch: `codex/chief-exp008-atomic-20261127`; base: `origin/main` at `4cf6bc8`.
 - EXP-008 previously replaced published JSON before report generation and wrote both artifacts directly. Failure injection reproduced lost prior results.
 - Results and report now finish staging before either published path is replaced. Regression: `tests/test_experiment_008_artifact_safety.py`.
+- Verified: focused `python3 -m pytest tests/test_experiment_008_artifact_safety.py -q` (3 passed); offline `python3 -m pytest tests -q -k 'not live_validation_smoke and not cloud_run_public_files and not cloud_run_local_smoke and not site_checks'` (392 passed, 268 subtests); compile, local links, and diff checks passed. Focused output: `docs/evidence/chief-exp008-atomic/focused-tests.txt`.
 - Next: review the PR and merge when ready. No experiment rerun or deployment was performed.
 
 Last updated: 2026-11-22
