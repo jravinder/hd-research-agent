@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## 2026-11-26 — EXP-009 artifact preservation
+- Branch `codex/chief-exp009-atomic-20261126`; PR #478: https://github.com/jravinder/hd-research-agent/pull/478.
+- EXP-009 stages complete JSON and report output before replacing published files. Failure-injection tests cover partial JSON/report writes and report generation errors.
+- Verified: `python3 -m unittest discover -s tests -p 'test_exp009_atomic.py' -v` (4 passed), `python3 -m py_compile src/run_experiment_9_gut_brain_axis.py`, and `git diff --check`. Output: `docs/evidence/chief-exp009-atomic/test-output.txt`.
+- Broad `python3 -m pytest tests/ -q` reached 161 passed and 185 subtests; two localhost socket tests failed under sandbox binding restrictions, then the run was interrupted during unrelated analyzer work. Next: review PR #478. No merge or deployment.
+
+Last updated: 2026-11-26
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
