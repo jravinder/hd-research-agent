@@ -4,8 +4,10 @@ Last updated: 2026-11-27
 
 ## EXP-007 artifact safety
 - Branch: `codex/chief-exp007-atomic-20261127` from `origin/main` (`4cf6bc8`).
+- PR: https://github.com/jravinder/hd-research-agent/pull/484; fix commit `7e66ce9`.
 - A failure-injection regression showed that report generation failure replaced the prior JSON. The fix stages complete JSON and Markdown before replacement.
-- Focused tests: 3 passed. Python compile and local site link check passed. See `tests/test_experiment_007_artifact_safety.py`.
+- Focused tests: 3 passed. Applicable Python suite: 392 passed, 268 subtests passed. Python compile and local site link check passed. Evidence: `docs/evidence/chief-exp007-artifact-safety-tests.txt`.
+- Visual proof: not applicable; no UI was changed. Telegram: omitted per Ravi's instruction not to send messages. No linked issue for this PR.
 - Next: review PR, merge when ready; no experiment rerun or deployment performed here.
 
 ## Nightly CI fix (PR #405, open)

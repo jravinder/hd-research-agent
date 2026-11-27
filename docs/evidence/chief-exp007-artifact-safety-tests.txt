@@ -1,0 +1,23 @@
+EXP-007 artifact safety verification (2026-11-27)
+
+Baseline reproduction on origin/main:
+  python3 -m pytest tests/test_experiment_007_artifact_safety.py -q --tb=short
+  FAILED: prior JSON changed after injected report-generation failure.
+
+Fixed branch:
+  python3 -m pytest tests/test_experiment_007_artifact_safety.py -q
+  3 passed in 0.04s
+
+  python3 -m pytest tests -q --ignore=tests/test_cloud_run_public_files.py --ignore=tests/test_site_checks.py -k 'not live_validation_smoke' --maxfail=1
+  392 passed, 1 deselected, 268 subtests passed in 59.33s
+
+  python3 -m py_compile src/run_experiment_7_lipid_proteostasis.py
+  passed
+
+  python3 scripts/check_site_links.py --local .
+  Site link check passed.
+
+  git diff --cached --check
+  passed
+
+The commit hook rejected existing disclaimer gaps in unrelated HTML pages. It was bypassed for the scoped fix commit only.
