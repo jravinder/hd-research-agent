@@ -1,5 +1,12 @@
 # Agent Status
 
+## 2026-11-28 — ClinicalTrials.gov pagination review
+- Branch `codex/chief-trial-count-20261128`; PR #508: https://github.com/jravinder/hd-research-agent/pull/508.
+- `fetch_trials()` now requires the API's reported `totalCount` to match the collected pages; an incomplete HTTP 200 response preserves cached trials and their freshness timestamp.
+- Verified: `python3 -m pytest tests/test_trials_pagination.py tests/test_data_resilience.py -q` (43 passed, 13 subtests); `python3 -m py_compile src/data_fetcher.py tests/test_trials_pagination.py tests/test_data_resilience.py`; `git diff --check`.
+- Test output: `docs/evidence/chief-trial-count-20261128/test-output.txt`. The commit hook reports pre-existing missing disclaimers in unchanged HTML pages.
+- Next: review PR #508. No merge or deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
