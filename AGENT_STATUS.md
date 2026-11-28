@@ -5,8 +5,8 @@
 - Fix: `scripts/pin_reviewed_sources.py` stages and syncs the revised registry, then atomically replaces `data/experiments.json`. Failed replacement leaves the original intact.
 - Verification: 2 new regression tests and 20 publication tests passed; site link and workspace freshness checks passed. Output: `docs/evidence/chief-pin-reviewed-sources/test-output.txt`.
 - Broad pytest reached 167 passing tests before sandbox socket setup errors; stopped during a network dependent test. Existing unrelated HTML disclaimer gaps block the pre-commit hook.
-- PR: pending GitHub API recovery. No linked issue, merge, deployment, visual change, or Telegram ping (user prohibited messages).
-- Next: open the PR, then remove and prune this worktree after push.
+- PR: https://github.com/jravinder/hd-research-agent/pull/501. No linked issue, merge, deployment, visual change, or Telegram ping (user prohibited messages).
+- Next: review and merge PR #501 after its CI checks; remove and prune this worktree after push.
 
 Last updated: 2026-11-22
 
