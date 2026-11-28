@@ -1,0 +1,55 @@
+test_empty_pubmed_response_preserves_previous_artifacts (tests.test_experiment_17_runner.Experiment17RerunTests.test_empty_pubmed_response_preserves_previous_artifacts) ... ok
+test_failed_results_staging_preserves_previous_artifacts (tests.test_experiment_17_runner.Experiment17RerunTests.test_failed_results_staging_preserves_previous_artifacts) ... ok
+test_failed_synthesis_preserves_previous_artifacts (tests.test_experiment_17_runner.Experiment17RerunTests.test_failed_synthesis_preserves_previous_artifacts) ... ok
+test_successful_rerun_publishes_both_artifacts (tests.test_experiment_17_runner.Experiment17RerunTests.test_successful_rerun_publishes_both_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+OK
+
+============================================================
+EXP-017: PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD
+Started: 2026-11-28T01:14:25.137947
+============================================================
+
+Searching: PDE10A...
+  Found 0 papers
+
+Total unique papers: 0
+
+============================================================
+EXP-017: PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD
+Started: 2026-11-28T01:14:25.139109
+============================================================
+
+Searching: PDE10A...
+  Found 1 papers
+
+Total unique papers: 1
+Analyzing 1/1: PDE10A...
+
+============================================================
+EXP-017: PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD
+Started: 2026-11-28T01:14:25.140774
+============================================================
+
+Searching: PDE10A...
+  Found 1 papers
+
+Total unique papers: 1
+Analyzing 1/1: PDE10A...
+
+============================================================
+EXP-017: PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD
+Started: 2026-11-28T01:14:25.141739
+============================================================
+
+Searching: PDE10A...
+  Found 1 papers
+
+Total unique papers: 1
+Analyzing 1/1: PDE10A...
+
+Report saved: /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp_t_jh_bp/experiment_017_pde10a_striatal_rescue_report.md
+Results saved: /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp_t_jh_bp/experiment_017_pde10a_striatal_rescue_results.json
