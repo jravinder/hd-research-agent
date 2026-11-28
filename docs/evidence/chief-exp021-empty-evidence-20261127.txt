@@ -1,0 +1,21 @@
+EXP-021 empty-evidence regression receipt (origin/main 4cf6bc8)
+
+Before fix:
+  python3 -m unittest tests.test_experiment_21_runner -v
+  FAIL: RuntimeError not raised. Runner reported 0 papers analyzed, then saved
+  experiment_021_cgas_sting_innate_immunity_results.json and report.md.
+
+After fix:
+  python3 -m pytest tests/test_experiment_21_runner.py tests/test_pubmed_partial_fetch.py -q
+  3 passed, 1 warning in 0.12s
+
+  python3 -m py_compile src/run_experiment_21_cgas_sting_innate_immunity.py tests/test_experiment_21_runner.py
+  passed
+
+  python3 scripts/check_site_links.py --local .
+  Site link check passed.
+
+  git diff --check
+  passed
+
+No visual changes; a screenshot does not apply. No experiment rerun or deployment.
