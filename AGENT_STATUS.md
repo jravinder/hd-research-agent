@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## Static packaging symlink fix
+- Branch `codex/chief-static-symlink-20261128` from `origin/main` (`4cf6bc8`).
+- A symlinked asset could make static packaging copy a private file into public output. The copy boundary now rejects symlinks.
+- Regression failed before the fix; 22 packaging/publication tests, static packaging, compile, and diff checks pass after it.
+- Next: review the PR. No merge or deployment in this session.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
