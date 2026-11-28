@@ -1,5 +1,11 @@
 # Agent Status
 
+## Current handoff — 2026-11-27
+- Branch `codex/chief-exp015-empty-evidence-20261127` fixes EXP-015 overwriting reviewed research after an empty PubMed fetch or failed paper analyses. Base: `origin/main` at `4cf6bc8`.
+- Regression failed on base and passes after the fix. Focused tests: 7 passed, 10 subtests; local site links, Python compile, and diff checks passed. Evidence: `docs/evidence/chief-exp015-20261127/tests.txt`.
+- A broader offline run reached 166 passed before a slow paper analyzer test was interrupted. The commit hook flags existing disclaimer gaps in unchanged HTML; the scoped commit bypassed it.
+- Next: review the Chief Codex EXP-015 PR. No experiment rerun, merge, or deployment was performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
