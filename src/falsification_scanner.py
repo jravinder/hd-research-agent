@@ -99,6 +99,12 @@ def fetch_abstracts(pmids: list[str]) -> list[dict]:
         title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
         abst = " ".join("".join(a.itertext()) for a in art.findall(".//AbstractText"))
         out.append({"pmid": pid, "title": title, "abstract": abst[:1200]})
+    # A successful HTTP response is not proof that efetch returned every
+    # selected paper. Missing counter-evidence must not clear a hypothesis.
+    requested = {str(pmid) for pmid in pmids}
+    returned = {paper["pmid"] for paper in out}
+    if returned != requested or len(out) != len(requested):
+        raise RuntimeError("PubMed counter-evidence fetch incomplete")
     return out
 
 
