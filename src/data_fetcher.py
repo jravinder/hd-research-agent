@@ -386,8 +386,11 @@ def fetch_open_targets():
         targets = []
         for r in rows:
             t = r.get("target", {})
+            symbol = t.get("approvedSymbol", "")
+            if not isinstance(symbol, str) or not symbol.strip():
+                raise ValueError("Open Targets returned a row without a target symbol")
             targets.append({
-                "symbol": t.get("approvedSymbol", ""),
+                "symbol": symbol,
                 "name": t.get("approvedName", ""),
                 "score": round(r.get("score", 0), 3),
             })

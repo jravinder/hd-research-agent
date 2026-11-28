@@ -183,6 +183,17 @@ class FetchResilienceTests(OfflineTest):
         })
         self.assertEqual(df.run()["targets"], self.cached["targets"])
 
+    def test_open_targets_incomplete_row_preserves_cached_targets(self):
+        self.routes[OT_URL] = response({
+            "data": {"disease": {"associatedTargets": {"rows": [
+                {"target": {"approvedSymbol": ""}, "score": 0.9},
+            ]}}},
+        })
+        result = df.run()
+        self.assertEqual(result["targets"], self.cached["targets"])
+        self.assertEqual(result["source_status"]["targets"]["status"], "error")
+        self.assertEqual(result["source_status"]["targets"]["last_updated"], OLD)
+
     def test_first_run_outage_does_not_invent_freshness(self):
         df.DATA_FILE.unlink()
         result = df.run()
