@@ -4,8 +4,10 @@ Last updated: 2026-11-28
 
 ## Media publication guard
 - Branch `codex/chief-media-allowlist` from `origin/main` (`4cf6bc8`).
+- PR #514: https://github.com/jravinder/hd-research-agent/pull/514
 - Vercel packaging and Cloud Run serving now use one explicit media allowlist. Future public media paths must be registered in `scripts/public_assets.py`.
-- Regression failed on main and passes with the fix; 22 publication tests and static packaging passed. Cloud Run HTTP test could not bind a loopback socket in this sandbox.
+- Regression failed on main and passes with the fix; 22 publication tests and static packaging passed. Output: `docs/evidence/chief-media-allowlist/`. Cloud Run HTTP test could not bind a loopback socket in this sandbox.
+- Telegram receipt was rejected by automatic approval review; no message was sent.
 - Next: review the PR. No merge or deployment performed.
 
 Earlier handoff: 2026-11-22
