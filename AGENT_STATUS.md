@@ -1,5 +1,15 @@
 # Agent Status
 
+Last updated: 2026-11-28
+
+## Current State
+- PR #506: https://github.com/jravinder/hd-research-agent/pull/506 on `codex/chief-paper-fetch-completeness-20261128`. Paper Scout saves fetched papers and retains its checkpoint when PubMed omits requested papers.
+- Regression failed on `origin/main` (`4cf6bc8`) and passes on this branch. Focused scout/pipeline tests: 8 passed; Python compile and `git diff --check` passed. Evidence: `docs/evidence/chief-paper-scout-506/tests.txt`.
+- Broader suite reached 161 passing tests; Cloud Run socket tests cannot bind in this sandbox, and the paper analyzer network path was interrupted. No live scan, merge, or deployment.
+- Next: review PR #506. After merge, verify a real Scout run with a complete PubMed fetch. No linked issue or visual artifact for this code-only fix.
+
+## Earlier Handoff
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
