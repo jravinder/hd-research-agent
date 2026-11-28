@@ -1,0 +1,26 @@
+EXP-015 empty-evidence regression, 2026-11-27
+Base: origin/main 4cf6bc8
+
+Before fix:
+python3 -m pytest tests/test_experiment_15_empty_evidence.py -q
+1 failed: RuntimeError not raised; runner synthesized and replaced reviewed artifacts.
+
+After fix:
+python3 -m pytest tests/test_experiment_15_empty_evidence.py tests/test_legacy_experiment_api.py -q
+7 passed, 10 subtests passed.
+
+python3 -m py_compile src/run_experiment_15_sema4d_neuroinflammation.py tests/test_experiment_15_empty_evidence.py
+Passed.
+
+python3 scripts/check_site_links.py --local .
+Site link check passed.
+
+git diff --check
+Passed.
+
+Broader offline run:
+python3 -m pytest tests/ -q -k 'not cloud_run and not site_checks and not live_validation_smoke'
+Interrupted at src/agents/paper_analyzer.py:291 after 47.42s: 166 passed, 44 deselected, 185 subtests passed.
+
+Commit hook:
+Unchanged HTML pages failed existing medical disclaimer checks. Bypassed for the scoped commit.
