@@ -3,8 +3,8 @@
 Last updated: 2026-11-28
 
 ## EXP-017 review
-- Branch `codex/chief-exp017-preserve-20261128` from `origin/main` (`4cf6bc8`). Empty PubMed results, failed synthesis, and failed results writes could replace a reviewed EXP-017 report/results pair. No open PR covered EXP-017.
-- Fixed rerun gates and staged both outputs before publication. Verification: 4 focused tests and 394 offline Python tests passed, with 268 subtests. Next: review and merge the PR. No experiment rerun or deployment.
+- Branch `codex/chief-exp017-preserve-20261128` from `origin/main` (`4cf6bc8`); [PR #499](https://github.com/jravinder/hd-research-agent/pull/499). Empty PubMed results, failed synthesis, and failed results writes could replace a reviewed EXP-017 report/results pair. No earlier open PR covered EXP-017.
+- Fixed rerun gates and staged both outputs before publication. Verification: `python3 -m unittest tests.test_experiment_17_runner -v` (4 passed; output in `docs/evidence/chief-exp017-tests.txt`), `python3 -m pytest tests -q --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py` (394 passed, 268 subtests), `python3 -m py_compile src/run_experiment_17_pde10a_striatal_rescue.py tests/test_experiment_17_runner.py`, and `git diff --check`. Next: review and merge the PR. No experiment rerun or deployment.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
