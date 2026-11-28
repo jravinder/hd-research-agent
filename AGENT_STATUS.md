@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-27
+
+## EXP-020 empty-evidence fix
+- Branch: `codex/chief-exp020-empty-evidence-20261127` from `origin/main` (`4cf6bc8`).
+- A PubMed outage could overwrite prior EXP-020 results and report with a zero-paper synthesis. The runner now stops before publication when no papers were analyzed.
+- Regression reproduced the overwrite before the fix. Relevant publication tests: 48 passed, 10 deselected, 51 subtests passed. Evidence: `docs/evidence/chief-exp020-empty-evidence/test-output.txt`.
+- Python compile, local site links and diff check passed. Broad run reached 100 passing tests, then hit sandbox socket restrictions and a slow analyzer test.
+- Next: review the PR; no experiment rerun, merge or deployment was performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
