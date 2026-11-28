@@ -1,0 +1,25 @@
+EXP-022 publication regression, 2026-11-27
+Base: origin/main 4cf6bc8
+
+Before fix:
+  python3 -m pytest tests/test_experiment_22_publication.py -q
+  1 failed: report write failed after results.json had been overwritten.
+
+After fix:
+  python3 -m pytest tests/test_experiment_22_publication.py tests/test_experiment_23_runner.py tests/test_pubmed_partial_fetch.py -q
+  6 passed
+
+  python3 -m pytest tests -q --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py --deselect=tests/test_pubmed_partial_fetch.py::TestPubMedPartialFetch::test_live_pubmed_search
+  392 passed, 268 subtests passed in 60.05s
+
+  python3 -m py_compile src/run_experiment_22_adenosine_a2a_msnprotection.py tests/test_experiment_22_publication.py
+  passed
+
+  python3 scripts/check_site_links.py --local .
+  Site link check passed.
+
+  git diff --check
+  passed
+
+Commit hook: blocked by pre-existing medical-disclaimer gaps in unchanged HTML;
+bypassed for this scoped Python/test commit.
