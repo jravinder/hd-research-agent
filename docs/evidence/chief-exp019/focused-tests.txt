@@ -1,0 +1,10 @@
+............                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_experiment_19_evidence.py::Experiment19EvidenceTests::test_empty_or_unanalyzable_run_preserves_published_artifacts
+tests/test_experiment_19_evidence.py::Experiment19EvidenceTests::test_empty_or_unanalyzable_run_preserves_published_artifacts
+tests/test_experiment_19_evidence.py::Experiment19EvidenceTests::test_invalid_synthesis_preserves_published_artifacts
+  /Users/red/Documents/github/hd-research-agent/.worktrees/chief-review-20261127/src/run_experiment_19_mpc_isr_inhibition.py:194: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    print(f"Started: {datetime.datetime.utcnow().isoformat()}")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 3 warnings, 12 subtests passed in 0.12s
