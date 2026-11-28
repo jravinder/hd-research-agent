@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-27
+
+## EXP-014 empty-evidence preservation (PR #493)
+- Branch: `codex/chief-exp014-empty-evidence-20261127`; PR: https://github.com/jravinder/hd-research-agent/pull/493
+- A zero-paper rerun on `origin/main` overwrote prior report/results with unsupported synthesis. The regression failed before the fix and passes after the zero-result guard.
+- Verification: offline Python suite 388 passed, 3 deselected, 268 subtests; focused regression, Python compile, site links, and diff checks passed. Output: `docs/evidence/chief-exp014-empty-evidence/test-output.txt`.
+- Next: review PR #493. No experiment rerun, merge, or deployment performed. The commit hook reports existing medical-disclaimer gaps in unrelated HTML pages.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
