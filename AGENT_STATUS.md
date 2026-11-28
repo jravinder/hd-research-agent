@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## Chief Codex RSS cache fix (2026-11-28)
+- Branch: `codex/chief-hdbuzz-rss-20261128` from `origin/main` (`4cf6bc8`).
+- PR: https://github.com/jravinder/hd-research-agent/pull/510; commit `9ff4d89` plus receipt evidence.
+- Confirmed: an HTTP 200 HDBuzz feed with an item missing its link replaced valid cached news and claimed fresh success.
+- Fix: reject incomplete RSS items so the existing per-source fallback retains the feed and its last successful timestamp.
+- Verified: 51 affected tests and 13 subtests passed; Python compile and `git diff --check` passed. Output: `docs/evidence/chief-hdbuzz-rss/tests.txt`. Next: review and merge the PR; no deployment performed here.
+
+Last updated: 2026-11-28
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
