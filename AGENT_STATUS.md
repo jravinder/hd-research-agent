@@ -1,5 +1,17 @@
 # Agent Status
 
+Last updated: 2026-11-28
+
+## Current Pipeline Publication Fix
+- PR #509: https://github.com/jravinder/hd-research-agent/pull/509
+- Branch: `codex/chief-pipeline-base-20261128` from `origin/main` at `4cf6bc8`.
+- `src/agents/run_all.py` now refuses to publish generated research unless local `main` exactly matches `origin/main`, preventing feature branch commits from entering the generated PR.
+- Focused pipeline tests: 11 passed. Evidence: `docs/evidence/chief-pipeline-base/test-results.txt`.
+- Broader Python suite reached 161 passed and 185 subtests; Cloud Run socket tests could not bind in this sandbox. No deployment or merge was performed.
+- Next: review PR #509; rerun the full suite in an environment with loopback sockets.
+
+## Earlier Handoffs
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
