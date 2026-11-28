@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## EXP-019 evidence integrity (Chief Codex PR)
+- PR #498: https://github.com/jravinder/hd-research-agent/pull/498; branch `codex/chief-review-20261127` from `origin/main` (`4cf6bc8`). Fixes PubMed detail parsing and stops publication when fetch, paper analysis, or synthesis leaves insufficient evidence. No issue is linked.
+- `python3 -m pytest tests/test_experiment_19_evidence.py tests/test_legacy_experiment_api.py tests/test_pubmed_partial_fetch.py -q`: 12 passed. Output: `docs/evidence/chief-exp019/focused-tests.txt`.
+- `python3 -m pytest tests/ -q --ignore=tests/test_site_checks.py -k 'not live_validation_smoke and not cloud_run and not site_smoke'`: 393 passed, 4 deselected. The separate site checks hit 29 localhost bind failures in this sandbox; no EXP-019 failures. Python compile and `git diff --check` passed.
+- Next: review PR #498. No live PubMed or LLM experiment rerun, merge, or deployment occurred. No Telegram notification, per the user's instruction not to send messages.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
