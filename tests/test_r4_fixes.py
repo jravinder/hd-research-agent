@@ -70,6 +70,10 @@ class RoundFourRegressions(unittest.TestCase):
 
         def stub(args, **kwargs):
             calls.append(args)
+            if args == ["git", "branch", "--show-current"]:
+                return subprocess.CompletedProcess(args, 0, stdout="main\n")
+            if args[:2] == ["git", "rev-parse"]:
+                return subprocess.CompletedProcess(args, 0, stdout="same-head\n")
             if args[:3] == ["git", "status", "--porcelain"]:
                 return subprocess.CompletedProcess(args, 0, stdout=" M data/data.json\n")
             if args[:4] == ["git", "diff", "--cached", "--quiet"]:

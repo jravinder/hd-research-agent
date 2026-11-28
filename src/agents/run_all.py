@@ -135,6 +135,22 @@ def publish():
     if index.returncode != 0:
         raise RuntimeError("Refusing to publish with staged changes or an unreadable index")
 
+    # A PR opened from another branch also carries that branch's commits.
+    # Pipeline output must be reviewed on its own branch from the current base.
+    current_branch = subprocess.run(
+        ["git", "branch", "--show-current"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    if current_branch != "main":
+        raise RuntimeError("Refusing to publish unless checked out on main")
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    base = subprocess.run(
+        ["git", "rev-parse", "origin/main"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    if head != base:
+        raise RuntimeError("Refusing to publish unless main matches origin/main")
+
     now = datetime.now().strftime("%Y-%m-%d-%H%M")
     branch = f"auto/pipeline-{now}-{uuid.uuid4().hex[:8]}"
 

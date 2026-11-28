@@ -1,0 +1,18 @@
+PR #509 pipeline publication guard — 2026-11-28
+
+Regression test before fix:
+  python3 -m unittest tests.test_pipeline_publish_base
+  FAILED: publish() did not raise on a feature branch; it created an auto/pipeline branch.
+
+Verification after fix:
+  python3 -m unittest tests.test_pipeline_publish_base tests.test_r4_fixes tests.test_pipeline_exit_status tests.test_round16
+  Ran 11 tests — OK.
+
+  git diff HEAD^ HEAD --check
+  Passed (no output).
+
+Broad suite attempt:
+  python3 -m pytest -q tests --ignore=tests/test_site_checks.py
+  Reached 161 passed, 185 subtests passed. Two Cloud Run HTTP server tests errored at socket.bind with PermissionError: [Errno 1] Operation not permitted. Stopped the suite after those environment errors.
+
+No visual artifact applies: this change only guards the autonomous pipeline's Git publication path.
