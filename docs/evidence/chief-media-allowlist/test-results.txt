@@ -1,0 +1,27 @@
+test_packager_copies_only_registered_media (tests.test_media_publication.MediaPublicationTests.test_packager_copies_only_registered_media) ... ok
+test_private_media_file_is_not_public (tests.test_media_publication.MediaPublicationTests.test_private_media_file_is_not_public) ... ok
+test_bad_registry_shape_returns_validation_failures (tests.test_publications.PublicationTests.test_bad_registry_shape_returns_validation_failures) ... ok
+test_changed_reviewed_artifacts_block_build (tests.test_publications.PublicationTests.test_changed_reviewed_artifacts_block_build) ... ok
+test_cli_writes_deterministically_and_check_detects_stale_output (tests.test_publications.PublicationTests.test_cli_writes_deterministically_and_check_detects_stale_output) ... ok
+test_counts_deduplicate_normalized_ids_and_passages_not_cached_stats (tests.test_publications.PublicationTests.test_counts_deduplicate_normalized_ids_and_passages_not_cached_stats) ... ok
+test_distinct_reports_can_share_experiment_number_but_not_route (tests.test_publications.PublicationTests.test_distinct_reports_can_share_experiment_number_but_not_route) ... ok
+test_draft_may_have_no_report_yet (tests.test_publications.PublicationTests.test_draft_may_have_no_report_yet) ... ok
+test_drafts_without_artifacts_load_but_do_not_publish (tests.test_publications.PublicationTests.test_drafts_without_artifacts_load_but_do_not_publish) ... ok
+test_duplicate_ids_and_reports_are_rejected (tests.test_publications.PublicationTests.test_duplicate_ids_and_reports_are_rejected) ... ok
+test_duplicate_json_keys_cannot_hide_review_hashes (tests.test_publications.PublicationTests.test_duplicate_json_keys_cannot_hide_review_hashes) ... ok
+test_failed_build_leaves_existing_output_untouched (tests.test_publications.PublicationTests.test_failed_build_leaves_existing_output_untouched) ... ok
+test_invalid_and_unexpected_review_hashes_are_rejected (tests.test_publications.PublicationTests.test_invalid_and_unexpected_review_hashes_are_rejected) ... ok
+test_invalid_fields_are_reported_without_crashing (tests.test_publications.PublicationTests.test_invalid_fields_are_reported_without_crashing) ... ok
+test_missing_artifacts_and_unregistered_reports_block_build (tests.test_publications.PublicationTests.test_missing_artifacts_and_unregistered_reports_block_build) ... ok
+test_only_empty_or_invalid_chunks_produce_zero_readable_papers (tests.test_publications.PublicationTests.test_only_empty_or_invalid_chunks_produce_zero_readable_papers) ... ok
+test_paths_reject_traversal_external_urls_and_markup (tests.test_publications.PublicationTests.test_paths_reject_traversal_external_urls_and_markup) ... ok
+test_recorded_date_must_match_report (tests.test_publications.PublicationTests.test_recorded_date_must_match_report) ... ok
+test_registered_draft_report_is_accounted_for_without_being_published (tests.test_publications.PublicationTests.test_registered_draft_report_is_accounted_for_without_being_published) ... ok
+test_report_number_cannot_silently_point_to_another_experiment (tests.test_publications.PublicationTests.test_report_number_cannot_silently_point_to_another_experiment) ... ok
+test_supersession_cycle_cannot_hide_all_canonical_publications (tests.test_publications.PublicationTests.test_supersession_cycle_cannot_hide_all_canonical_publications) ... ok
+test_symlink_escape_is_rejected (tests.test_publications.PublicationTests.test_symlink_escape_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.277s
+
+OK
