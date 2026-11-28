@@ -3,8 +3,8 @@
 ## Current handoff — 2026-11-28
 - Branch: `codex/chief-vector-build-failures-20261128` from `origin/main` (`4cf6bc8`).
 - Confirmed: the Upstash vector builder exited successfully after an embedding or upload failure, leaving a partial research index. No open PR changes `src/vector_upstash.py`.
-- Fix: fail the build when uploaded vectors are fewer than knowledge-base chunks. Three new regression tests pass; 67 nearby retrieval/chat tests pass. Python compile and diff checks pass.
-- Next: review and merge the Chief Codex PR after CI. No index rebuild or deployment was run.
+- Fix: fail the build when uploaded vectors are fewer than knowledge-base chunks. Verification: `python3 -m unittest discover -s tests -p 'test_vector_upstash_build.py' -v` (3 pass); `python3 -m pytest tests/test_evidence_retrieval.py tests/test_chat_sources.py tests/test_chat_security.py -q` (67 pass, 64 subtests); `python3 -m py_compile src/vector_upstash.py tests/test_vector_upstash_build.py`; `git diff --check`. Output: `docs/evidence/chief-vector-build/tests.txt`.
+- PR #505: https://github.com/jravinder/hd-research-agent/pull/505. Next: review CI and merge when ready. No index rebuild or deployment was run.
 
 Last updated: 2026-11-22
 
