@@ -1,6 +1,14 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## Media publication guard
+- Branch `codex/chief-media-allowlist` from `origin/main` (`4cf6bc8`).
+- Vercel packaging and Cloud Run serving now use one explicit media allowlist. Future public media paths must be registered in `scripts/public_assets.py`.
+- Regression failed on main and passes with the fix; 22 publication tests and static packaging passed. Cloud Run HTTP test could not bind a loopback socket in this sandbox.
+- Next: review the PR. No merge or deployment performed.
+
+Earlier handoff: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

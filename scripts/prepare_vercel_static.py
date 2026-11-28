@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from check_site_links import LinkCollector, check_local
-from public_assets import PUBLIC_DATA_FILES, PUBLIC_ROOT_ASSETS
+from public_assets import PUBLIC_DATA_FILES, PUBLIC_MEDIA_FILES, PUBLIC_ROOT_ASSETS
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,6 +76,14 @@ def copy_public_data() -> None:
             copy_file(ROOT / path, PUBLIC / path)
 
 
+def copy_public_media() -> None:
+    """Copy only named media assets, never arbitrary local files."""
+    for name in sorted(PUBLIC_MEDIA_FILES):
+        source = ROOT / name
+        if source.is_file():
+            copy_file(source, PUBLIC / name)
+
+
 def _regenerate_seo() -> None:
     """Refresh sitemap.xml + robots.txt from the current page set."""
     try:
@@ -101,7 +109,7 @@ def main() -> None:
             copy_file(src, PUBLIC / asset_name)
 
     copy_public_data()
-    copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
+    copy_public_media()
 
     revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
