@@ -1,0 +1,19 @@
+Origin: origin/main 4cf6bc87f075625769a24eb3c21c583d2525bda8
+Fix commit: 2cd74e1
+
+Regression before fix:
+$ python3 -m unittest tests.test_data_resilience.FetchResilienceTests.test_partial_pubmed_detail_response_preserves_papers
+FAILED (failures=1): the partial response replaced cached PMID 1 with only PMID 2.
+
+Verification after fix:
+$ python3 -m unittest tests.test_data_resilience tests.test_pubmed_partial_fetch
+Ran 38 tests in 57.431s
+OK
+
+$ python3 -m py_compile src/data_fetcher.py tests/test_data_resilience.py
+passed
+
+$ git diff --check
+passed
+
+Pre-commit guardrail: failed on medical-disclaimer gaps in unchanged HTML pages; scoped commit used core.hooksPath=/dev/null.

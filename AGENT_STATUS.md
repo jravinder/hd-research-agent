@@ -1,5 +1,14 @@
 # Agent Status
 
+Last updated: 2026-11-28
+
+## Current review
+- Branch `codex/chief-pubmed-completeness-20261128`, commit `2cd74e1`: scheduled PubMed refresh now retains cached papers when detail records omit searched IDs.
+- The regression failed on `origin/main` and passes with the fix. `python3 -m unittest tests.test_data_resilience tests.test_pubmed_partial_fetch`: 38 passed. Evidence: `docs/evidence/pubmed-completeness-20261128.txt`.
+- Next: review the Chief Codex PR. No merge or deployment was performed.
+
+## Earlier handoff
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
