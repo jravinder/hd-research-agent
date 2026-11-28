@@ -1,5 +1,13 @@
 # Agent Status
 
+Last updated: 2026-11-28
+
+## Current citation validator fix
+- Branch: `codex/chief-citation-incomplete-20261128`; PR #507: https://github.com/jravinder/hd-research-agent/pull/507
+- PubMed HTTP 200 responses with absent or malformed PMID records now leave those citations unknown. Explicit PubMed record errors remain unresolved citations.
+- Verification: `python3 -m pytest tests/test_citation_validator.py -q` (9 passed); full suite 403 passed, 29 failed, 2 errors from sandbox localhost socket denial. Detail: `docs/evidence/chief-citation-incomplete/verification.txt`.
+- Next: review PR #507 alongside PR #467, which separately makes report saving atomic. No deployment or merge performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
