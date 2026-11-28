@@ -1,7 +1,7 @@
 # Agent Status
 
 ## EXP-016 preservation review — 2026-11-28
-- Branch `codex/chief-exp016-preserve-20261128`; fix commit `41d2e60`. PR pending.
+- Branch `codex/chief-exp016-preserve-20261128`; fix commit `41d2e60`; PR #500: https://github.com/jravinder/hd-research-agent/pull/500.
 - Confirmed on `origin/main` (`4cf6bc8`): an empty PubMed rerun synthesized without papers and opened the published JSON before report generation. The runner now rejects empty evidence or synthesis and stages both outputs before publication.
 - Verification: `python3 -m pytest tests/test_experiment_16_runner.py tests/test_pubmed_partial_fetch.py -q` (3 passed); `python3 -m pytest tests -q --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py -k 'not live_validation_smoke'` (390 passed, 268 subtests); `python3 -m py_compile src/run_experiment_16_mitochondrial_membrane.py tests/test_experiment_16_runner.py`; `git diff --check`.
 - Evidence: `docs/evidence/exp016-preservation/focused-tests.txt`. Socket-dependent Cloud Run tests could not bind localhost in this sandbox. No live rerun or deployment.
