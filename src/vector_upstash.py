@@ -110,6 +110,11 @@ def build():
             except Exception as e:
                 print(f"  Upsert error: {e}")
 
+    if total != len(chunks):
+        raise RuntimeError(
+            f"Vector build incomplete: uploaded {total} of {len(chunks)} chunks. "
+            "Retry before relying on semantic search."
+        )
     print(f"\n  Done. {total} vectors in Upstash.")
 
 

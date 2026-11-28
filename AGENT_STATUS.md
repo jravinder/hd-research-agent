@@ -1,5 +1,11 @@
 # Agent Status
 
+## Current handoff — 2026-11-28
+- Branch: `codex/chief-vector-build-failures-20261128` from `origin/main` (`4cf6bc8`).
+- Confirmed: the Upstash vector builder exited successfully after an embedding or upload failure, leaving a partial research index. No open PR changes `src/vector_upstash.py`.
+- Fix: fail the build when uploaded vectors are fewer than knowledge-base chunks. Three new regression tests pass; 67 nearby retrieval/chat tests pass. Python compile and diff checks pass.
+- Next: review and merge the Chief Codex PR after CI. No index rebuild or deployment was run.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
