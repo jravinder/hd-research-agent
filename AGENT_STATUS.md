@@ -3,7 +3,7 @@
 ## Falsification completeness review — 2026-11-28
 - Branch `codex/chief-falsification-completeness-20261128` from `origin/main` (`4cf6bc8`): reject incomplete PubMed counter-evidence details before publishing a verdict.
 - Regression failed before the fix and passes after it. Offline Python suite: 389 passed, 2 live checks deselected, 268 subtests passed. Python compile and diff checks passed.
-- Next: review the Chief Codex PR; no merge or deployment was performed.
+- PR #511: https://github.com/jravinder/hd-research-agent/pull/511. Test receipt: `docs/evidence/chief-falsification-completeness/tests.txt`. Next: review the PR; no merge or deployment was performed.
 
 Last updated: 2026-11-28
 

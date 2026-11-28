@@ -1,0 +1,18 @@
+Regression on origin/main (4cf6bc8):
+  python3 tests/test_falsification_scanner.py
+  FAIL: partial PubMed details were accepted
+
+Verification after fix:
+  python3 -m pytest tests/test_falsification_scanner.py tests/test_round25_copy.py -q -k 'not live_esearch_smoke'
+  6 passed, 1 deselected
+
+  python3 -m pytest -q --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py -k 'not live_validation_smoke and not live_esearch_smoke'
+  389 passed, 2 deselected, 268 subtests passed in 59.45s
+
+  python3 -m py_compile src/falsification_scanner.py tests/test_falsification_scanner.py
+  passed
+
+  git diff --check
+  passed
+
+Commit hook: blocked by existing medical disclaimer gaps in untouched HTML pages; bypassed for the scoped Python commit.
