@@ -3,10 +3,10 @@
 Last updated: 2026-11-28
 
 ## Hypothesis refiner review (2026-11-28)
-- Branch: `codex/chief-hypothesis-failed-mutation-20261128` from `origin/main` (`4cf6bc8`); PR pending.
+- Branch: `codex/chief-hypothesis-failed-mutation-20261128` from `origin/main` (`4cf6bc8`); PR #504: https://github.com/jravinder/hd-research-agent/pull/504.
 - A malformed model assessment reported failure after mutating score, evidence, status, and PMID checkpoint; a later success could save those changes. PR #460 covers a separate checkpoint-loss path.
 - The regression failed before the fix. After validation before mutation: 7 relevant tests and 7 subtests passed; Python compile and `git diff --check` passed. Output: `docs/evidence/chief-hypothesis-failed-mutation/tests.txt`.
-- Next: review the PR once opened. No visual artifact applies; no notification, merge, or deployment.
+- Next: review PR #504. No visual artifact applies; no notification, merge, or deployment.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
