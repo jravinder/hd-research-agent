@@ -45,6 +45,10 @@ def _validate_workspace() -> None:
 
 
 def copy_file(path: Path, destination: Path) -> None:
+    # copy2 follows symlinks. A repository symlink in media or data could
+    # otherwise publish a file outside the reviewed static asset tree.
+    if path.is_symlink():
+        raise ValueError(f"Refusing symlinked public asset: {path}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(path, destination)
 
