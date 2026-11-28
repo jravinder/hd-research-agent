@@ -11,9 +11,27 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import llm
 import run_experiment_23_thiamine_biotin_tca_rescue as exp23
+import requests
 
 
 class Experiment23RunnerTests(unittest.TestCase):
+    def test_pubmed_outage_preserves_existing_research(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report.md"
+            results = Path(directory) / "results.json"
+            report.write_text("previous report")
+            results.write_text('{"previous": true}')
+            with patch.object(exp23, "PUBMED_QUERIES", ["thiamine"]), \
+                 patch.object(exp23, "REPORT_FILE", str(report)), \
+                 patch.object(exp23, "RESULTS_FILE", str(results)), \
+                 patch.object(requests, "get", side_effect=requests.ConnectionError("offline")), \
+                 patch.object(llm, "ask", return_value="KEY_FINDING: no evidence") as ask:
+                with self.assertRaisesRegex(RuntimeError, "PubMed fetch failed"):
+                    exp23.run()
+            self.assertEqual(report.read_text(), "previous report")
+            self.assertEqual(results.read_text(), '{"previous": true}')
+            ask.assert_not_called()
+
     def test_analysis_uses_current_llm_interface(self):
         with patch.object(llm, "ask", return_value="KEY_FINDING: supported") as ask:
             result = exp23.analyze_papers([], "thiamine")
