@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## 2026-11-27: EXP-021 empty-evidence guard
+- Branch `codex/chief-exp021-empty-evidence-20261127` from `origin/main` (`4cf6bc8`); commit `5986627` fixes the zero-paper rerun that replaced prior EXP-021 research artifacts.
+- Regression failed before the fix and passes after it. Focused tests: 3 passed. Python compile, local site links, and diff checks passed. Evidence: `docs/evidence/chief-exp021-empty-evidence-20261127.txt`.
+- Next: review the Chief Codex PR; no merge or deploy performed. The existing commit hook flags unrelated HTML disclaimer gaps.
+
+Last updated: 2026-11-27
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
