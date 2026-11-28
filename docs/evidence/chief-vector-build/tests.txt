@@ -1,0 +1,37 @@
+test_complete_build_succeeds (test_vector_upstash_build.VectorBuildTests.test_complete_build_succeeds) ... ok
+test_embedding_failure_fails_build (test_vector_upstash_build.VectorBuildTests.test_embedding_failure_fails_build) ... ok
+test_upload_failure_fails_build (test_vector_upstash_build.VectorBuildTests.test_upload_failure_fails_build) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+
+==================================================
+  Upstash Vector Builder
+  Embedding: nomic-embed-text
+==================================================
+
+  Chunks: 1
+  Upserted 1/1
+
+  Done. 1 vectors in Upstash.
+
+==================================================
+  Upstash Vector Builder
+  Embedding: nomic-embed-text
+==================================================
+
+  Chunks: 2
+  Upserted 1/2
+
+==================================================
+  Upstash Vector Builder
+  Embedding: nomic-embed-text
+==================================================
+
+  Chunks: 1
+  Upsert error: service unavailable
+.................................................. [ 74%]
+.................              [100%]
+67 passed, 64 subtests passed in 0.27s
