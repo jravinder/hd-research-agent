@@ -1,5 +1,14 @@
 # Agent Status
 
+Last updated: 2026-11-27
+
+## Current handoff
+- EXP-022 failed-publication fix: PR #492, branch `codex/chief-exp022-preserve-20261127`.
+- Commit `005e6e5` reproduced and fixed replacement of prior results when the report could not be written. Test receipt: `docs/evidence/chief-exp022-preserve/test-results.txt`.
+- Verification: 392 offline Python tests and 268 subtests passed; focused regression, compile, site links, and diff checks passed.
+- Next: review PR #492. No experiment rerun, merge, or deployment occurred.
+- No linked issue or visual change. No notification sent under the user's instruction.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
