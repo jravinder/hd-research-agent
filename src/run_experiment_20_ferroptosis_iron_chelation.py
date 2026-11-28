@@ -207,6 +207,8 @@ def run_experiment():
 
     print(f"\n{'='*60}")
     print(f"Papers analyzed: {len(all_results)}")
+    if not all_results:
+        raise RuntimeError("EXP-020: no papers analyzed; preserving prior research artifacts")
     high_rel = [r for r in all_results if r.get("relevance_score", 0) >= 60]
     print(f"High-relevance (score >=60): {len(high_rel)}")
 
