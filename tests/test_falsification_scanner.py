@@ -6,7 +6,9 @@ search runs only as an optional smoke check. Run:
 """
 
 import sys
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import falsification_scanner as fx  # noqa: E402
@@ -35,6 +37,21 @@ def test_assess_handles_no_counter_evidence():
     check("empty counter -> no_counter_evidence_found", r["verdict"] == "no_counter_evidence_found")
 
 
+def test_partial_pubmed_details_fail_closed():
+    # A 200 response with valid XML can still omit a requested paper. Treating
+    # the subset as complete could publish a false "survives" verdict.
+    xml = b"<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID>"
+    xml += b"<Article><ArticleTitle>First paper</ArticleTitle></Article>"
+    xml += b"</MedlineCitation></PubmedArticle></PubmedArticleSet>"
+    with patch.object(fx.urllib.request, "urlopen", return_value=BytesIO(xml)):
+        try:
+            fx.fetch_abstracts(["1", "2"])
+        except RuntimeError as exc:
+            check("missing selected paper rejects report", "incomplete" in str(exc).lower())
+        else:
+            raise AssertionError("partial PubMed details were accepted")
+
+
 def test_live_esearch_smoke():
     try:
         ids, count = fx.esearch("riluzole", max_results=3)
@@ -49,5 +66,6 @@ if __name__ == "__main__":
     test_primary_term()
     test_disconfirm_query_has_negative_terms()
     test_assess_handles_no_counter_evidence()
+    test_partial_pubmed_details_fail_closed()
     test_live_esearch_smoke()
     print("\nAll falsification_scanner tests passed.")

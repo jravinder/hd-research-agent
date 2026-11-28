@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## Falsification completeness review — 2026-11-28
+- Branch `codex/chief-falsification-completeness-20261128` from `origin/main` (`4cf6bc8`): reject incomplete PubMed counter-evidence details before publishing a verdict.
+- Regression failed before the fix and passes after it. Offline Python suite: 389 passed, 2 live checks deselected, 268 subtests passed. Python compile and diff checks passed.
+- Next: review the Chief Codex PR; no merge or deployment was performed.
+
+Last updated: 2026-11-28
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
