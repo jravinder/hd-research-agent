@@ -1,0 +1,34 @@
+test_failed_replace_preserves_registry (test_pin_reviewed_sources_atomic.PinReviewedSourcesAtomicTests.test_failed_replace_preserves_registry) ... ok
+test_success_replaces_only_reviewed_hash (test_pin_reviewed_sources_atomic.PinReviewedSourcesAtomicTests.test_success_replaces_only_reviewed_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+test_bad_registry_shape_returns_validation_failures (test_publications.PublicationTests.test_bad_registry_shape_returns_validation_failures) ... ok
+test_changed_reviewed_artifacts_block_build (test_publications.PublicationTests.test_changed_reviewed_artifacts_block_build) ... ok
+test_cli_writes_deterministically_and_check_detects_stale_output (test_publications.PublicationTests.test_cli_writes_deterministically_and_check_detects_stale_output) ... ok
+test_counts_deduplicate_normalized_ids_and_passages_not_cached_stats (test_publications.PublicationTests.test_counts_deduplicate_normalized_ids_and_passages_not_cached_stats) ... ok
+test_distinct_reports_can_share_experiment_number_but_not_route (test_publications.PublicationTests.test_distinct_reports_can_share_experiment_number_but_not_route) ... ok
+test_draft_may_have_no_report_yet (test_publications.PublicationTests.test_draft_may_have_no_report_yet) ... ok
+test_drafts_without_artifacts_load_but_do_not_publish (test_publications.PublicationTests.test_drafts_without_artifacts_load_but_do_not_publish) ... ok
+test_duplicate_ids_and_reports_are_rejected (test_publications.PublicationTests.test_duplicate_ids_and_reports_are_rejected) ... ok
+test_duplicate_json_keys_cannot_hide_review_hashes (test_publications.PublicationTests.test_duplicate_json_keys_cannot_hide_review_hashes) ... ok
+test_failed_build_leaves_existing_output_untouched (test_publications.PublicationTests.test_failed_build_leaves_existing_output_untouched) ... ok
+test_invalid_and_unexpected_review_hashes_are_rejected (test_publications.PublicationTests.test_invalid_and_unexpected_review_hashes_are_rejected) ... ok
+test_invalid_fields_are_reported_without_crashing (test_publications.PublicationTests.test_invalid_fields_are_reported_without_crashing) ... ok
+test_missing_artifacts_and_unregistered_reports_block_build (test_publications.PublicationTests.test_missing_artifacts_and_unregistered_reports_block_build) ... ok
+test_only_empty_or_invalid_chunks_produce_zero_readable_papers (test_publications.PublicationTests.test_only_empty_or_invalid_chunks_produce_zero_readable_papers) ... ok
+test_paths_reject_traversal_external_urls_and_markup (test_publications.PublicationTests.test_paths_reject_traversal_external_urls_and_markup) ... ok
+test_recorded_date_must_match_report (test_publications.PublicationTests.test_recorded_date_must_match_report) ... ok
+test_registered_draft_report_is_accounted_for_without_being_published (test_publications.PublicationTests.test_registered_draft_report_is_accounted_for_without_being_published) ... ok
+test_report_number_cannot_silently_point_to_another_experiment (test_publications.PublicationTests.test_report_number_cannot_silently_point_to_another_experiment) ... ok
+test_supersession_cycle_cannot_hide_all_canonical_publications (test_publications.PublicationTests.test_supersession_cycle_cannot_hide_all_canonical_publications) ... ok
+test_symlink_escape_is_rejected (test_publications.PublicationTests.test_symlink_escape_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.580s
+
+OK
+Site link check passed.
+Research workspace is current.
