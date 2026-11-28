@@ -164,6 +164,9 @@ Return JSON:
         if (isinstance(score, bool) or not isinstance(score, (int, float))
                 or not math.isfinite(score) or not 0 <= score <= 100):
             raise ValueError("Invalid model score")
+        assessment = result.get("assessment", "")
+        if not isinstance(assessment, str):
+            raise ValueError("Invalid model assessment")
         hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
         hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
@@ -194,7 +197,6 @@ Return JSON:
             elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
                 hypothesis["status"] = "unlikely"
 
-        assessment = result.get("assessment", "")
         print(f"    Score: {scores[-2]} -> {scores[-1]}")
         print(f"    {assessment[:100]}")
         return "updated"
