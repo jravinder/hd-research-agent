@@ -19,6 +19,7 @@ import os
 import json
 import time
 import datetime
+import tempfile
 from pathlib import Path
 
 # Add parent dir for imports
@@ -113,9 +114,12 @@ def run_experiment():
                 time.sleep(0.4)
 
     print(f"\nTotal papers fetched: {len(all_papers)}")
+    if not all_papers:
+        raise ValueError("EXP-016 has no retrieved papers; preserving published results")
 
     # Analyze each paper
     high_relevance = []
+    valid_analyses = 0
     for i, paper in enumerate(all_papers):
         print(f"Analyzing {i+1}/{len(all_papers)}: {paper.get('title', '')[:50]}...")
         prompt = ANALYSIS_PROMPT.format(
@@ -127,8 +131,12 @@ def run_experiment():
             # Extract JSON from response
             import re
             match = re.search(r'\{.*\}', response, re.DOTALL)
-            analysis = json.loads(match.group()) if match else {"relevance": 0}
+            analysis = json.loads(match.group()) if match else None
         except Exception:
+            analysis = None
+        if isinstance(analysis, dict) and isinstance(analysis.get("relevance"), int):
+            valid_analyses += 1
+        else:
             analysis = {"relevance": 0, "mechanism": "parse error", "drug_insight": "", "supports_complex2_driver": False}
 
         paper_result = {
@@ -143,6 +151,8 @@ def run_experiment():
             print(f"  HIGH RELEVANCE [{analysis.get('relevance', 0)}]: {analysis.get('drug_insight', '')[:80]}")
 
     print(f"\nHigh-relevance papers: {len(high_relevance)}/{len(all_papers)}")
+    if not valid_analyses:
+        raise ValueError("EXP-016 has no valid paper analyses; preserving published results")
 
     # Synthesis
     findings_summary = "\n".join([
@@ -161,18 +171,18 @@ def run_experiment():
         match = re.search(r'\{.*\}', synthesis_response, re.DOTALL)
         synthesis = json.loads(match.group()) if match else {}
     except Exception:
-        synthesis = {"raw": synthesis_response}
+        raise ValueError("EXP-016 synthesis was not valid JSON; preserving published results")
+
+    if not isinstance(synthesis, dict) or not synthesis:
+        raise ValueError("EXP-016 synthesis was empty; preserving published results")
 
     results["synthesis"] = synthesis
     results["completed"] = datetime.datetime.now().isoformat()
     results["n_papers_total"] = len(all_papers)
     results["n_papers_high_relevance"] = len(high_relevance)
 
-    # Save results
     results_path = OUTPUT_DIR / "experiment_016_mitochondrial_membrane_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nSaved results: {results_path}")
+    results_text = json.dumps(results, indent=2)
 
     # Generate report
     score = synthesis.get("elamipretide_score", synthesis.get("overall_confidence", "N/A"))
@@ -266,8 +276,24 @@ SS-31 peptide → IMM cardiolipin stabilization
 """
 
     report_path = OUTPUT_DIR / "experiment_016_mitochondrial_membrane_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    staged = []
+    try:
+        for destination, content in ((results_path, results_text), (report_path, report)):
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT_DIR,
+                                             prefix=f".{destination.name}.", delete=False) as f:
+                staged.append(Path(f.name))
+                f.write(content)
+                f.flush()
+                os.fsync(f.fileno())
+        for destination in (results_path, report_path):
+            if destination.exists() and not destination.is_file():
+                raise OSError(f"Cannot publish over non-file: {destination}")
+        os.replace(staged[0], results_path)
+        os.replace(staged[1], report_path)
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
+    print(f"\nSaved results: {results_path}")
     print(f"Saved report: {report_path}")
 
     return results
