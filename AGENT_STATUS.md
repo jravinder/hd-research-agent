@@ -1,5 +1,11 @@
 # Agent Status
 
+## Target refresh review (2026-11-28)
+- Branch `codex/chief-target-row-validation-20261128` from `origin/main` (`4cf6bc8`); PR #513: https://github.com/jravinder/hd-research-agent/pull/513. No merge or deployment.
+- Open Targets HTTP 200 rows without target symbols previously replaced the valid cached targets and marked them fresh. The fetcher now rejects those rows, preserving the cache through its existing error fallback.
+- Regression failed before the fix. Refresh tests: 53 passed, 13 subtests passed; output in `docs/evidence/chief-target-row-tests-20261128.txt`. Python compile and `git diff --check` passed.
+- Next: review the PR and run normal release checks before merging. No visual artifact applies.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
