@@ -1,0 +1,15 @@
+Regression on origin/main before fix: FAILED — RuntimeError not raised; the runner published new report and results from zero papers after a mocked PubMed connection error.
+
+After fix:
+python3 -m pytest tests/test_experiment_23_runner.py tests/test_pubmed_partial_fetch.py -q
+.....                                                                    [100%]
+5 passed in 0.11s
+
+python3 -m py_compile src/run_experiment_23_thiamine_biotin_tca_rescue.py
+Exit 0.
+
+python3 scripts/check_site_links.py --local .
+Site link check passed.
+
+git diff --check
+Exit 0.

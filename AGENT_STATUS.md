@@ -1,5 +1,11 @@
 # Agent Status
 
+## 2026-11-27 — EXP-023 PubMed outage guard
+- Branch: `codex/chief-exp023-pubmed-outage-20261127` (base `origin/main` `4cf6bc8`); commit `b31ae02`; PR pending creation. No linked EXP-023 issue found.
+- A PubMed request failure previously became zero papers and overwrote the prior EXP-023 report and results. The runner now aborts before analysis or publication.
+- Regression failed on the base and passed after the fix. Five focused tests, Python compile, local site links, and diff check passed. Evidence: `docs/evidence/chief-exp023-pubmed-outage/test-output.txt`.
+- Next: open PR and review CI. No experiment rerun or deployment.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
