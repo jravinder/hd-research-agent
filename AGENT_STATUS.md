@@ -1,6 +1,10 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## EXP-017 review
+- Branch `codex/chief-exp017-preserve-20261128` from `origin/main` (`4cf6bc8`). Empty PubMed results, failed synthesis, and failed results writes could replace a reviewed EXP-017 report/results pair. No open PR covered EXP-017.
+- Fixed rerun gates and staged both outputs before publication. Verification: 4 focused tests and 394 offline Python tests passed, with 268 subtests. Next: review and merge the PR. No experiment rerun or deployment.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
