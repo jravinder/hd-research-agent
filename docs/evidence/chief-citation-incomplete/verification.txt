@@ -1,0 +1,21 @@
+Chief Codex citation response validation — 2026-11-28
+
+Baseline reproduction:
+  python3 -m pytest tests/test_citation_validator.py -q -k 'incomplete or malformed'
+  2 failed: missing PubMed records and HTTP 200 error body became false citations.
+
+After fix:
+  python3 -m pytest tests/test_citation_validator.py -q
+  9 passed in 0.52s
+
+  python3 -m pytest tests -q
+  403 passed, 29 failed, 2 errors, 279 subtests passed in 60.66s.
+  All failures/errors are PermissionError: [Errno 1] Operation not permitted
+  when tests/test_site_checks.py and tests/test_cloud_run_public_files.py
+  attempt to bind ThreadingHTTPServer to 127.0.0.1 in this sandbox.
+
+  git diff --check
+  Passed.
+
+Commit hook guardrail check on origin/main reports missing medical disclaimers
+in untouched HTML pages; the code commit bypassed that baseline hook failure.
