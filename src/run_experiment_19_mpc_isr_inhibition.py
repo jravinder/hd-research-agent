@@ -27,6 +27,7 @@ import sys
 import datetime
 import requests
 import time
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -97,32 +98,44 @@ Respond with JSON:
 
 
 def fetch_pubmed_papers(query, max_results=8):
-    """Fetch papers from PubMed E-utilities."""
+    """Fetch titled PubMed records with abstracts, or fail the run."""
     base = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-    try:
-        r = requests.get(
-            f"{base}/esearch.fcgi",
-            params={"db": "pubmed", "term": query, "retmax": max_results,
-                    "sort": "relevance", "retmode": "json"},
-            timeout=15
-        )
-        ids = r.json()["esearchresult"]["idlist"]
-        if not ids:
-            return []
-        time.sleep(0.4)
-        r2 = requests.get(
-            f"{base}/efetch.fcgi",
-            params={"db": "pubmed", "id": ",".join(ids), "rettype": "abstract",
-                    "retmode": "json"},
-            timeout=15
-        )
-        results = []
-        for pmid in ids:
-            results.append({"pmid": pmid, "raw": r2.text[:500]})
-        return results
-    except Exception as e:
-        print(f"  PubMed fetch failed: {e}")
+    r = requests.get(
+        f"{base}/esearch.fcgi",
+        params={"db": "pubmed", "term": query, "retmax": max_results,
+                "sort": "relevance", "retmode": "json"},
+        timeout=15
+    )
+    r.raise_for_status()
+    ids = r.json()["esearchresult"]["idlist"]
+    if not ids:
         return []
+    time.sleep(0.4)
+    r2 = requests.get(
+        f"{base}/efetch.fcgi",
+        params={"db": "pubmed", "id": ",".join(ids), "retmode": "xml"},
+        timeout=15
+    )
+    r2.raise_for_status()
+    root = ET.fromstring(r2.text)
+    records = {}
+    returned_ids = set()
+    for article in root.findall(".//PubmedArticle"):
+        pmid = article.findtext("./MedlineCitation/PMID", "")
+        returned_ids.add(pmid)
+        title = article.find("./MedlineCitation/Article/ArticleTitle")
+        abstract_nodes = article.findall("./MedlineCitation/Article/Abstract/AbstractText")
+        if pmid and title is not None:
+            records[pmid] = {
+                "pmid": pmid,
+                "title": "".join(title.itertext()).strip(),
+                "abstract": " ".join("".join(node.itertext()).strip() for node in abstract_nodes).strip(),
+            }
+    missing = set(ids) - returned_ids
+    if missing:
+        raise ValueError(f"PubMed omitted requested PMIDs: {', '.join(sorted(missing))}")
+    # PubMed can omit abstracts; those records cannot ground this analysis.
+    return [records[pmid] for pmid in ids if pmid in records and records[pmid]["abstract"]]
 
 
 def analyze_paper(paper, llm_fn):
@@ -136,15 +149,15 @@ def analyze_paper(paper, llm_fn):
         start = response.find("{")
         end = response.rfind("}") + 1
         if start >= 0 and end > start:
-            return json.loads(response[start:end])
+            result = json.loads(response[start:end])
+            if (isinstance(result, dict)
+                    and isinstance(result.get("relevance_score"), (int, float))
+                    and isinstance(result.get("key_finding"), str)
+                    and result["key_finding"].strip()):
+                return result
     except Exception:
         pass
-    return {
-        "relevance_score": 0,
-        "supports_hypothesis": False,
-        "key_finding": "Parse error",
-        "score_contribution": 0
-    }
+    return None
 
 
 def synthesize_results(all_results, llm_fn):
@@ -163,18 +176,15 @@ def synthesize_results(all_results, llm_fn):
         start = response.find("{")
         end = response.rfind("}") + 1
         if start >= 0 and end > start:
-            return json.loads(response[start:end])
+            result = json.loads(response[start:end])
+            if (isinstance(result, dict)
+                    and isinstance(result.get("updated_score"), (int, float))
+                    and isinstance(result.get("score_rationale"), str)
+                    and result["score_rationale"].strip()):
+                return result
     except Exception:
         pass
-    return {
-        "updated_score": 62,
-        "score_rationale": "LLM synthesis unavailable; score unchanged from prior estimate.",
-        "priority_next_steps": [
-            "Replicate MPC inhibition study in full-length Q175 knock-in HD mouse model",
-            "Test MSDC-0602K CNS pharmacokinetics and BBB penetrance in rodent brain",
-            "Examine combination of MPC inhibition + NR (h021) for synergistic ISR+NAD+ rescue"
-        ]
-    }
+    raise RuntimeError("No valid EXP-019 synthesis; preserving existing artifacts")
 
 
 def run_experiment():
@@ -198,7 +208,11 @@ def run_experiment():
         all_papers.extend(papers)
         for paper in papers:
             result = analyze_paper(paper, llm_fn)
-            all_results.append(result)
+            if result is not None:
+                all_results.append(result)
+
+    if not all_results:
+        raise RuntimeError("No PubMed abstracts were analyzed; preserving existing EXP-019 artifacts")
 
     print(f"\n{'='*60}")
     print(f"Papers analyzed: {len(all_results)}")

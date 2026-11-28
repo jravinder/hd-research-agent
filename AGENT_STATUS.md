@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## EXP-019 evidence integrity (Chief Codex PR)
+- Branch `codex/chief-review-20261127` from `origin/main` (`4cf6bc8`) fixes PubMed detail parsing and stops publication when fetch, paper analysis, or synthesis leaves insufficient evidence.
+- Focused tests: 12 passed. Applicable offline suite: 393 passed, 4 deselected. Site checks hit 29 localhost bind failures in this sandbox; no EXP-019 failures.
+- Next: review the PR. No live PubMed or LLM experiment rerun, merge, or deployment occurred.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
