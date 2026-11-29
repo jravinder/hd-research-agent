@@ -1,0 +1,11 @@
+Commands:
+  python3 -m unittest tests.test_local_preview_backend
+  python3 -B -c "import runpy; runpy.run_path('scripts/local_server.py', run_name='preview_import_test')"
+
+Results:
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.296s
+
+OK
+Script-mode import: passed (no output)

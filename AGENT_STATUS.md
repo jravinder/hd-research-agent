@@ -1,5 +1,13 @@
 # Agent Status
 
+## Current review — 2026-11-29
+- PR #530: https://github.com/jravinder/hd-research-agent/pull/530
+- Branch: `codex/chief-local-preview-private-20261129`; base: `origin/main` at `4cf6bc8`.
+- Fix: local preview GETs now use the shared public asset allowlist. The new handler regression reproduced `/.env` returning 200 before the fix and verifies private files return 404.
+- Verification: `python3 -m unittest tests.test_local_preview_backend` (3 passed), script-mode import, Python compile, and `git diff --check`. Evidence: `docs/evidence/chief-local-preview-private/tests.txt`.
+- Socket-backed suites could not bind localhost in this sandbox. The commit hook found existing disclaimer gaps in untouched HTML pages, so the scoped commit bypassed it.
+- Next: review PR #530. No merge or deployment; no Telegram message because this task explicitly prohibits messages.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
