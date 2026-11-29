@@ -52,7 +52,7 @@ class Round10Regressions(unittest.TestCase):
             "armsInterventionsModule": {"interventions": [
                 {"name": "Sirolimus 0.2%", "otherNames": ["Rapamycin"]}]},
         }}]
-        response = SimpleNamespace(ok=True, json=lambda: {"studies": studies})
+        response = SimpleNamespace(ok=True, json=lambda: {"studies": studies, "totalCount": len(studies)})
         with patch.object(clinical_validator.requests, "get", return_value=response):
             self.assertEqual([r["nct_id"] for r in clinical_validator.query_ctgov(
                 "Nicotinamide Riboside", hd_only=True)], ["NCT06853743"])
