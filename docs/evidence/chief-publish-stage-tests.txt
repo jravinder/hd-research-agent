@@ -1,0 +1,18 @@
+Branch: codex/chief-publish-stage-20261128
+Base: origin/main 4cf6bc8
+
+Before fix:
+  python3 -m unittest discover -s tests -p test_pipeline_publish_staging_failure.py -v
+  FAIL: CalledProcessError not raised
+  git add: fatal: pathspec 'data/analysis_log.json' did not match any files
+  Publisher printed: No staged changes to publish.
+
+After fix:
+  python3 -m unittest discover -s tests -p test_pipeline_publish_staging_failure.py -v
+  Ran 1 test in 0.126s — OK
+
+  python3 -m pytest -q tests/ -k 'not CloudRunPublicFilesTests and not SiteChecksTest and not live_validation_smoke'
+  401 passed, 32 deselected, 279 subtests passed in 59.45s
+
+  git diff --check
+  Exit 0
