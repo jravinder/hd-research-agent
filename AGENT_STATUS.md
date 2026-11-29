@@ -1,11 +1,11 @@
 # Agent Status
 
 ## Current Chief Codex review (2026-11-29)
-- Branch `codex/chief-clinical-count-20261129` on `origin/main` (`4cf6bc8`).
+- Branch `codex/chief-clinical-count-20261129` on `origin/main` (`4cf6bc8`); PR #519: https://github.com/jravinder/hd-research-agent/pull/519.
 - Clinical validator now requires a ClinicalTrials.gov total count for Huntington searches and rejects incomplete pagination before publishing negative trial verdicts. PR #508 covers the separate daily data fetcher; PR #455 covers malformed response shape.
 - Regression reproduced a false `no_trials_found` result on main and now preserves the prior verdict. Offline suite: 390 passed, 1 deselected, 268 subtests. Python compile and diff checks passed.
 - Evidence: `docs/evidence/chief-clinical-count/test-output.txt`.
-- PR creation is blocked in this environment: GitHub's connector required approval unavailable under the current policy, `gh` could not reach api.github.com, and the browser host was unavailable. The branch is pushed; open the PR from the branch link, then reconcile with #455 if it merges first. No production run or deployment was performed.
+- Next: review PR #519 and reconcile with #455 if it merges first. No production run or deployment was performed.
 
 Last updated: 2026-11-22
 
