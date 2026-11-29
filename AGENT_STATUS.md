@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## Chief Codex hypothesis score rendering (2026-11-29)
+- Branch: `codex/chief-score-escape-20261129` from `origin/main` (`4cf6bc8`); PR pending.
+- Fix: validate hypothesis scores before homepage sorting and HTML output. Malformed scores display as "Not scored" instead of breaking the build or injecting markup.
+- Verified: regression failed on main; focused tests passed; offline suite 391 passed with 268 subtests. Socket-binding suites cannot start in this sandbox. Site links and workspace freshness checks passed. The commit hook flags existing disclaimer gaps in unchanged HTML pages.
+- Next: review the PR; no merge or deployment was performed here.
+
+Last updated: 2026-11-29
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
