@@ -187,6 +187,13 @@ def run(days=30):
 
     end_date = datetime.now().date()
     start_date = end_date - timedelta(days=days)
+    # A failed run leaves last_run unchanged. Resume from that checkpoint so
+    # an outage longer than the routine lookback cannot permanently skip work.
+    # Overlap the checkpoint date because a preprint may have appeared later
+    # on the same day as the previous successful scan.
+    if state.get("last_run"):
+        checkpoint = datetime.fromisoformat(state["last_run"]).date()
+        start_date = min(start_date, checkpoint - timedelta(days=1))
     start_s = start_date.isoformat()
     end_s = end_date.isoformat()
 
