@@ -3,7 +3,7 @@
 ## 2026-11-29 — Target ranking preservation
 - Branch: `codex/chief-target-empty-20261129` from `origin/main` (`4cf6bc8`).
 - Empty analysis output now fails before replacing existing rankings. Next: PR review; no merge or deployment.
-- Regression failed on main, then passed after the fix. Focused target/integrity tests, syntax, site links, and workspace freshness pass. Broader pytest reached 167 passed before interruption at a live call; two Cloud Run socket tests cannot bind in this sandbox.
+- Regression failed on main, then passed after the fix. Focused target/integrity tests, syntax, site links, and workspace freshness pass; output: `docs/evidence/chief-target-empty/test-output.txt`. Broader pytest reached 167 passed before interruption at a live call; two Cloud Run socket tests cannot bind in this sandbox.
 
 Last updated: 2026-11-22
 

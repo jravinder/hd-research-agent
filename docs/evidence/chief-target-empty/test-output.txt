@@ -1,0 +1,151 @@
+$ python3 tests/test_target_tracker_dedupe.py
+exit=0
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+
+==================================================
+  Target Tracker Agent
+  2026-11-29 03:37
+==================================================
+
+  Papers in analysis log: 1
+
+  Target Rankings:
+    HTT       score:  5  mentions: 1
+
+  Rankings saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpglo7pfin/target_rankings.json
+  Total targets tracked: 1
+==================================================
+
+
+==================================================
+  Target Tracker Agent
+  2026-11-29 03:37
+==================================================
+
+  Papers in analysis log: 0
+
+==================================================
+  Target Tracker Agent
+  2026-11-29 03:37
+==================================================
+
+  Papers in analysis log: 1
+
+  Target Rankings:
+    HTT       score:  7  mentions: 1
+
+  Rankings saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmppropfbcf/target_rankings.json
+  Total targets tracked: 1
+==================================================
+
+
+$ python3 tests/test_r9_fixes.py
+exit=0
+====================================================================
+Citation integrity — 1 sources scanned
+  Cited PMIDs:  1
+  Resolved:     0
+  Unresolved:   0  
+  Network-unknown (not counted): 1
+  Integrity:    unknown (no PMIDs checked)
+
+Wrote /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpl8y60dk9/citations.json
+====================================================================
+
+==================================================
+  Target Tracker Agent
+  2026-11-29 03:37
+==================================================
+
+  Papers in analysis log: 2
+
+  Target Rankings:
+
+  Rankings saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpldkdwi3r/rankings.json
+  Total targets tracked: 0
+==================================================
+
+
+==================================================
+Paper Scout Agent — 2026-11-29 03:37
+Corpus size: 0 papers
+Lookback: 1 days; discover_only=True
+==================================================
+
+  Searching: ok
+    Error: not enough values to unpack (expected 2, got 0)
+  Searching: fails
+    Error: PubMed unavailable
+2 PubMed queries failed; corpus last_run unchanged
+
+==================================================
+Paper Scout Agent — 2026-11-29 03:37
+Corpus size: 0 papers
+Lookback: 1 days; discover_only=True
+==================================================
+
+  Searching: ok
+    1 new papers found
+    Recording [123] Huntington disease study...
+  Searching: fails
+    Error: PubMed unavailable
+1 PubMed queries failed; corpus last_run unchanged
+
+==================================================
+  Paper Analyzer Agent
+  Model: gemma4:latest
+  2026-11-29 03:37
+==================================================
+
+  Corpus: 1 papers
+  Already analyzed: 0
+  New to analyze: 1
+
+  Checking PMC for full text...
+  Full text available: 1
+
+  Analyzing up to 1 papers...
+
+  [1/1] A paper
+    Full text: 20 chars
+    Using abstract: 17 chars
+    Finding: Valid abstract result
+    Relevance: ?/10
+
+
+==================================================
+  Paper Analyzer complete
+  Analyzed: 1/1 successful
+  Total successfully analyzed: 1
+  Remaining: 0
+==================================================
+
+All r9 tests passed.
+
+$ python3 tests/test_target_lookup_exact.py
+exit=0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m py_compile src/agents/target_tracker.py tests/test_target_tracker_dedupe.py
+exit=0
+
+$ python3 scripts/check_site_links.py --local .
+exit=0
+Site link check passed.
+
+$ python3 scripts/build_research_workspace.py --check
+exit=0
+Research workspace is current.
+
+$ git diff --check
+exit=0
+
+Broader pytest: 167 passed, 185 subtests passed, 2 Cloud Run socket-bind errors; interrupted after 56.45s at a live paper-analysis call. See PR body.
