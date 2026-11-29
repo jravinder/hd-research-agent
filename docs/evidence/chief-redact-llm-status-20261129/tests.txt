@@ -1,0 +1,17 @@
+Base revision: origin/main 4cf6bc87f075625769a24eb3c21c583d2525bda8
+
+Before fix:
+  python3 -m pytest tests/test_llm_gate_privacy.py -q
+  2 failed: both blocker paths exposed a synthetic credential from OLLAMA_BASE_URL.
+
+After fix:
+  python3 -m pytest tests/test_llm_gate_privacy.py tests/test_round13_sources.py tests/test_agy_p0_bloat.py -q
+  16 passed, 8 subtests passed in 0.11s
+
+  python3 -m pytest tests -q --ignore=tests/test_cloud_run_public_files.py --ignore=tests/test_site_checks.py -k 'not live_validation_smoke'
+  391 passed, 1 deselected, 268 subtests passed in 59.57s
+
+  git diff --check
+  passed
+
+The two excluded suites bind local sockets, which this sandbox denies. The deselected test calls live PubMed.

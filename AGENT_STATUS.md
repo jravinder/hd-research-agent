@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-29
+
+## Active security fix
+- Branch `codex/chief-redact-llm-status-20261129` is pushed from `origin/main` `4cf6bc8`.
+- `src/agents/llm_gate.py` no longer puts `OLLAMA_BASE_URL` into blocker text published through `data/pipeline_component_status.json`.
+- `tests/test_llm_gate_privacy.py` failed on the base revision and passes with the fix. Offline suite: 391 passed, 268 subtests passed, 1 live test deselected; see `docs/evidence/chief-redact-llm-status-20261129/tests.txt`.
+- Next: open PR titled `Chief Codex: keep Ollama credentials out of public status` from the pushed branch to `main`. Connector approval policy and CLI API DNS blocked PR creation here.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
