@@ -1,0 +1,22 @@
+Switched to a new branch 'auto/pipeline-2026-11-28-2158-99c0d352'
+[auto/pipeline-2026-11-28-2158-99c0d352 055f811] Pipeline: +0 papers, 0 analyzed, 0 targets updated
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.179s
+
+OK
+
+  Review PR opened: Pipeline: +0 papers, 0 analyzed, 0 targets updated
+
+The test intercepts `git push` and `gh pr create`; the line above is from the isolated fixture, not a second remote PR.
+
+Offline suite: all Python test files except the two socket-based files passed. Command:
+`for t in tests/test_*.py; do case "$t" in tests/test_cloud_run_public_files.py|tests/test_site_checks.py) continue;; esac; python3 "$t" || exit 1; done`
+
+Socket-based exclusions in this sandbox:
+- `tests/test_cloud_run_public_files.py`: localhost bind raised `PermissionError: Operation not permitted`.
+- `tests/test_site_checks.py`: localhost bind raised `PermissionError: Operation not permitted`.
+
+Commit hook: baseline medical disclaimer checks flagged unchanged HTML pages. No HTML files changed in this PR.

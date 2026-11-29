@@ -2,9 +2,10 @@
 
 Last updated: 2026-11-28
 
-## Pipeline run history (PR pending)
-- Branch `codex/chief-pipeline-log-20261128` fixes autonomous pipeline PRs omitting `data/pipeline_log.json`.
+## Pipeline run history (PR #517, open)
+- Branch `codex/chief-pipeline-log-20261128` fixes autonomous pipeline PRs omitting `data/pipeline_log.json`. PR: https://github.com/jravinder/hd-research-agent/pull/517
 - `tests/test_pipeline_publish_log.py` reproduced the loss before the fix and passes after. All offline Python tests passed. Two socket-based suites could not bind localhost in this sandbox.
+- Test receipt: `docs/evidence/chief-pipeline-log-tests.txt`.
 - Next: review the PR and its CI checks before merging.
 
 ## Nightly CI fix (PR #405, open)
