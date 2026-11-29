@@ -4,8 +4,9 @@ Last updated: 2026-11-28
 
 ## Autonomous pipeline staging failure
 - Branch `codex/chief-publish-stage-20261128` from `origin/main` (`4cf6bc8`).
+- PR #518: https://github.com/jravinder/hd-research-agent/pull/518
 - `publish()` ignored a failed `git add`, reported no changes, and exited successfully without a review PR. The regression reproduces that path; staging now raises on failure.
-- Verification: focused regression passed; offline Python suite: 401 passed, 32 deselected, 279 subtests passed. Next: review the PR. No merge or deployment.
+- Verification: focused regression passed; offline Python suite: 401 passed, 32 deselected, 279 subtests passed. Output: `docs/evidence/chief-publish-stage-tests.txt`. Next: review the PR. No merge or deployment.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
