@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-11-29 Chief Codex funding audit
+- Branch `codex/chief-main-audit-20261129b`: validate NIH RePORTER pages before replacing the funding snapshot. Empty first pages and malformed later pages previously published empty or partial funding totals.
+- Regression failed on `origin/main` and passes with the fix. Focused pytest suite: 17 passed. Funding and evidence synthesis script checks passed; live NIH check skipped because network was unavailable.
+- Next: review and merge the funding response validation PR. No deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
