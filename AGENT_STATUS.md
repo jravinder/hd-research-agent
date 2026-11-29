@@ -1,5 +1,10 @@
 # Agent Status
 
+## Current handoff — 2026-11-29
+- Branch `codex/chief-trial-tracker-pages-20261129` fixes the standalone Trial Tracker's silent first-page count. `search_trials()` now follows ClinicalTrials.gov page tokens and raises at the 10-page cap instead of reporting a partial total.
+- Regression: `tests/test_trial_tracker_pagination.py` failed on `origin/main` and passes after the fix. `tests/test_r9_fixes.py` passed. Offline suite: 392 passed, 268 subtests passed. The full suite reached 126 passed before sandbox localhost binding blocked `test_cloud_run_public_files.py`.
+- Next: review the PR and run CI. No merge or deployment in this session.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
