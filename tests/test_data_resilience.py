@@ -176,6 +176,17 @@ class FetchResilienceTests(OfflineTest):
         self.routes[df.PUBMED_FETCH] = response("<ERROR>unavailable</ERROR>")
         self.assertEqual(df.run()["papers"], self.cached["papers"])
 
+    def test_trial_missing_status_preserves_cached_trials(self):
+        self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
+            "identificationModule": {"nctId": "NCT2", "briefTitle": "HD study"},
+            "designModule": {"enrollmentInfo": {"count": 40}},
+        }}]})
+        result = df.run()
+        self.assertEqual(result["trials"], self.cached["trials"])
+        self.assertEqual(result["stats"]["recruiting_count"], 1)
+        self.assertEqual(result["source_status"]["trials"]["status"], "error")
+        self.assertEqual(result["source_status"]["trials"]["last_updated"], OLD)
+
     def test_graphql_partial_error_does_not_claim_fresh_success(self):
         self.routes[OT_URL] = response({
             "data": {"disease": {"associatedTargets": {"rows": []}}},
@@ -216,6 +227,7 @@ class FetchResilienceTests(OfflineTest):
                 </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"""),
             df.CT_API: response({"studies": [{"protocolSection": {
                 "identificationModule": {"nctId": "NCT2"},
+                "statusModule": {"overallStatus": "RECRUITING"},
             }}]}),
             df.HDBUZZ_RSS: response("<rss><channel><item><title>Fresh news</title></item></channel></rss>"),
             OT_URL: response({"data": {"disease": {"associatedTargets": {"rows": [
