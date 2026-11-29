@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-29
+
+## Current handoff
+- PR #525: https://github.com/jravinder/hd-research-agent/pull/525
+- Branch `codex/chief-chat-origin-gate-20261129` fixes cross-origin browser POSTs invoking paid chat calls on `origin/main` (`4cf6bc8`).
+- Regression failed on main (200 instead of 403), then passed with the fix. Offline Python suite: 390 passed, 268 subtests passed. Socket-binding tests are unavailable in this sandbox.
+- Evidence: `docs/evidence/chief-chat-origin-525.txt`.
+- Next: review PR #525 and its interaction with open chat PR #461. No merge or deployment performed.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
