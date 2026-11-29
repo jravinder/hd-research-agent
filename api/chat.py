@@ -747,6 +747,21 @@ _local_hits: dict[str, list[float]] = {}
 ALLOWED_ORIGINS = {"https://hdresearch.xyz", "https://www.hdresearch.xyz"}
 
 
+def _allowed_request_origin(headers) -> bool:
+    """Reject browser requests from other sites before any paid model call.
+
+    Browsers set Origin on cross-site POSTs, including simple text/plain posts
+    that do not need a CORS preflight. Same-host preview deployments are valid.
+    """
+    origin = headers.get("Origin")
+    if origin is None:
+        return True  # Non-browser clients do not necessarily send Origin.
+    host = headers.get("Host", "")
+    return origin in ALLOWED_ORIGINS or (bool(host) and origin == f"https://{host}") or (
+        host.startswith(("localhost:", "127.0.0.1:")) and origin == f"http://{host}"
+    )
+
+
 def _client_ip(headers, client_address=None) -> str:
     # Vercel sets x-vercel-forwarded-for and overwrites x-forwarded-for.
     for name in ("x-vercel-forwarded-for", "x-forwarded-for", "x-real-ip"):
@@ -782,6 +797,9 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
+        if not _allowed_request_origin(self.headers):
+            self._respond(403, {"error": "Cross-origin requests are not allowed."})
+            return
         if _over_limit(_client_ip(self.headers, getattr(self, "client_address", None))):
             self._respond(429, {"error": RATE_LIMIT_ERROR}, retry_after=60)
             return
