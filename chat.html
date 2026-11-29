@@ -500,7 +500,7 @@ async function sendMessage(message) {
     if (data.corpus_size) corpusCountEl.textContent = data.corpus_size;
     // A guardrail exchange stays out of history, so the next question is screened on its own.
     if (!data.guardrail) history = boundedHistory(history.concat([
-      { role: 'user', content: sentImage ? userTurn + '\n[Image not retained in conversation history.]' : userTurn },
+      { role: 'user', content: sentImage ? (message || '[Uploaded image]') + '\n[Image not retained in conversation history.]' : userTurn },
       { role: 'assistant', content: data.response },
     ]));
     outcome = typeof data.response === 'string' && data.response.trim()
