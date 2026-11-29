@@ -8,12 +8,15 @@ from unittest.mock import Mock, patch
 from test_chat_security import chat
 
 
-def post(ip, origin=None):
+def post(ip, origin=None, host=None):
     handler = chat.handler.__new__(chat.handler)
     body = json.dumps({"message": "What is HTT lowering?"}).encode()
     handler.headers = {"Content-Length": str(len(body)), "x-forwarded-for": f"{ip}, 10.0.0.1"}
     if origin:
         handler.headers["Origin"] = origin
+        handler.headers["Content-Type"] = "text/plain"  # A browser can send this without preflight.
+    if host:
+        handler.headers["Host"] = host
     handler.rfile = io.BytesIO(body)
     handler.wfile = io.BytesIO()
     handler.send_response = Mock()
@@ -80,11 +83,20 @@ class RateLimitTests(unittest.TestCase):
             self.assertFalse(chat._over_limit("ip"))
         self.assertIn("ip", chat._local_hits)
 
-    def test_cors_only_for_own_origin(self):
+    def test_cross_origin_post_cannot_use_paid_model(self):
         _, _, own = post("192.0.2.1", origin="https://hdresearch.xyz")
-        _, _, other = post("192.0.2.2", origin="https://evil.example")
+        status, _, other = post("192.0.2.2", origin="https://evil.example")
         self.assertEqual(own["Access-Control-Allow-Origin"], "https://hdresearch.xyz")
+        self.assertEqual(status, 403)
         self.assertNotIn("Access-Control-Allow-Origin", other)
+        self.assertEqual(self.model.call_count, 1)
+
+    def test_same_origin_preview_post_is_allowed(self):
+        origin = "https://hd-research-agent-preview.vercel.app"
+        status, _, _ = post("192.0.2.3", origin=origin,
+                            host="hd-research-agent-preview.vercel.app")
+        self.assertEqual(status, 200)
+        self.assertEqual(self.model.call_count, 1)
 
 
 if __name__ == "__main__":
