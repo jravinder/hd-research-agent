@@ -148,7 +148,7 @@ def publish():
                      "data/data.json",
                      "wiki/",
                      "index.html",
-                     ], check=False)
+                     ], check=True)
 
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
     if result.returncode == 0:
