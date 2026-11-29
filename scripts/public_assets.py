@@ -4,6 +4,18 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+PUBLIC_HTML_FILES = {
+    "404.html", "about.html", "chat.html", "collaborate.html",
+    "dashboard.html", "guide.html", "how-it-works.html", "hypotheses.html",
+    "index.html", "journey.html", "landscape.html", "learn.html",
+    "outlook.html", "privacy.html", "research.html", "studio.html",
+    "targets.html", "terms.html", "workspace.html",
+    *(f"experiment-{number}.html" for number in (
+        1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+        18, 19, 20, 21, 22, 23, 24, 25, 26,
+    )),
+}
+
 PUBLIC_DATA_FILES = {
     "data.json", "knowledge_base.json", "hypotheses_tracker.json",
     "clinical_validation.json", "research_workspace.json", "experiments.json",
@@ -42,7 +54,7 @@ def is_public_path(root: Path, relative: Path) -> bool:
     if not parts or any(part.startswith(".") for part in parts):
         return False
     if len(parts) == 1:
-        return relative.suffix == ".html" or relative.name in PUBLIC_ROOT_ASSETS
+        return relative.name in PUBLIC_HTML_FILES or relative.name in PUBLIC_ROOT_ASSETS
     if len(parts) == 2 and parts[0] == "data":
         return parts[1] in PUBLIC_DATA_FILES or relative in published_artifacts(root)
     if parts[0] == "media":

@@ -1,14 +1,15 @@
 """Generate sitemap.xml and robots.txt for the HD Research Hub.
 
-Discovers all *.html pages at the repo root and emits a sitemap plus a
+Uses registered public HTML pages at the repo root and emits a sitemap plus a
 robots.txt that points to it. Run before deploy (wired into
-prepare_vercel_static.py). Keeps SEO metadata in sync with the real page set
-instead of a hand-maintained list that silently rots.
+prepare_vercel_static.py). New pages must be added to PUBLIC_HTML_FILES before
+they can be served or listed in the sitemap.
 
 Usage: python3 scripts/generate_seo.py
 """
 
 from pathlib import Path
+from public_assets import PUBLIC_HTML_FILES
 
 ROOT = Path(__file__).parent.parent
 BASE_URL = "https://hd-research-agent.vercel.app"
@@ -29,7 +30,8 @@ def priority_for(name: str) -> str:
 
 
 def main():
-    pages = sorted(p.name for p in ROOT.glob("*.html") if p.name not in EXCLUDE)
+    pages = sorted(name for name in PUBLIC_HTML_FILES
+                   if name not in EXCLUDE and (ROOT / name).is_file())
 
     # sitemap.xml
     urls = []

@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from check_site_links import LinkCollector, check_local
-from public_assets import PUBLIC_DATA_FILES, PUBLIC_ROOT_ASSETS
+from public_assets import PUBLIC_DATA_FILES, PUBLIC_HTML_FILES, PUBLIC_ROOT_ASSETS
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,8 +92,10 @@ def main() -> None:
         shutil.rmtree(PUBLIC)
     PUBLIC.mkdir()
 
-    for html in ROOT.glob("*.html"):
-        copy_file(html, PUBLIC / html.name)
+    for name in PUBLIC_HTML_FILES:
+        html = ROOT / name
+        if html.is_file():
+            copy_file(html, PUBLIC / name)
 
     for asset_name in PUBLIC_ROOT_ASSETS - {"version.json"}:
         src = ROOT / asset_name

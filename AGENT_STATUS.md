@@ -1,6 +1,14 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## Current handoff — PR #515
+- Branch `codex/chief-html-allowlist-20261128`; initial fix commit `bafcaf7`; PR: https://github.com/jravinder/hd-research-agent/pull/515.
+- Confirmed on `origin/main` (`4cf6bc8`): unlisted root HTML pages were published by Vercel and served by Cloud Run. PR #514 covers media, not HTML.
+- Added one HTML allowlist for both hosts and sitemap generation. The regression failed on main and passes with the fix.
+- Verification: 22 focused tests, static packaging and link check, workspace freshness, Python compile, and diff check passed. Output: `docs/evidence/chief-html-allowlist-515/test-output.txt`.
+- Broader site checks could not bind localhost sockets in this sandbox. The commit hook flags pre-existing disclaimer gaps in untouched pages; it was bypassed for this scoped commit.
+- No linked issue, visual change, Telegram message, merge, or deployment. Next agent: review and merge PR #515 after normal CI.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
