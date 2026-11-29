@@ -320,10 +320,13 @@ def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
                 enrollment_type = ""
 
             nct_id = ident.get("nctId", "")
+            status = status_mod.get("overallStatus")
+            if not isinstance(status, str) or not status.strip():
+                raise ValueError("ClinicalTrials.gov returned a study without an overall status")
             trials.append({
                 "nct_id": nct_id,
                 "title": ident.get("briefTitle", ""),
-                "status": status_mod.get("overallStatus", ""),
+                "status": status,
                 "phase": ", ".join(phases) if phases else "N/A",
                 "sponsor": sponsor_mod.get("leadSponsor", {}).get("name", ""),
                 "intervention": "; ".join(intervention_names),

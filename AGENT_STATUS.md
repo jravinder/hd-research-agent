@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-29
+
+## Chief Codex trial status review
+- Branch `codex/chief-trial-status-20261129` from `origin/main` (`4cf6bc8`); PR #520: https://github.com/jravinder/hd-research-agent/pull/520.
+- Confirmed an HTTP 200 ClinicalTrials.gov row without `overallStatus` replaced cached recruiting trials and made the recruiting count zero. The regression failed before the fix.
+- The fetcher now rejects that response and preserves cache and freshness. Focused refresh suite: 50 passed, 13 subtests passed; offline Python suite: 389 passed, 44 deselected, 268 subtests passed. Compile and diff checks passed. Test artifact: `docs/evidence/chief-trial-status/tests.txt`.
+- Next: review the PR after CI. No live refresh or deployment performed. No linked issue; Telegram skipped per the user's no-messages instruction.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
