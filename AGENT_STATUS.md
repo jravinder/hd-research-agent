@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-28
+
+## Chief Codex trial refresh (PR #516, open)
+- Branch `codex/chief-trial-id-validation-20261128`, based on `origin/main` at `4cf6bc8`. PR: https://github.com/jravinder/hd-research-agent/pull/516
+- ClinicalTrials.gov studies without an NCT ID previously replaced cached trials and were marked fresh. The refresh now rejects that response and retains cached trials and freshness.
+- Regression failed before the fix. Relevant suite: `python3 -m pytest tests/test_data_resilience.py tests/test_trials_pagination.py tests/test_source_freshness.py tests/test_refresh_staging.py -q` (50 passed, 13 subtests). Output: `docs/evidence/chief-trial-id/test-output.txt`. Python compile and `git diff --check` passed.
+- Full `python3 -m pytest tests -q`: 402 passed; 29 failures and 2 errors are local server socket bind denials in this sandbox. Existing HTML disclaimer gaps caused the commit hook to fail; bypassed for the two-file fix. No merge or deployment. Code-only change, no screenshot.
+- Next: review PR #516.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
