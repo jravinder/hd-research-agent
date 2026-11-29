@@ -4,7 +4,7 @@ Last updated: 2026-11-29
 
 ## Preprint gap fix
 - Branch `codex/chief-preprint-gap-20261129` resumes a scan from its last successful date after an outage longer than the routine 30-day window. Open preprint PRs #449 and #450 cover separate save and pagination failures.
-- Regression failed on `origin/main` (0 instead of 1 missed preprint) and passes with the fix. Focused preprint suites: 23 tests and 3 subtests passed; Python compile and `git diff --check` passed.
+- Regression failed on `origin/main` (0 instead of 1 missed preprint) and passes with the fix. Focused preprint suites: 23 tests and 3 subtests passed; Python compile and `git diff --check` passed. Receipt: `docs/evidence/chief-preprint-gap-20261129.md`.
 - Next: review the PR and merge after CI. No merge or deployment in this session.
 
 ## Nightly CI fix (PR #405, open)
