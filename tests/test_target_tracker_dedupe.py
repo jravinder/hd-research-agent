@@ -12,6 +12,20 @@ from agents import target_tracker
 
 
 class TargetTrackerDedupeTests(unittest.TestCase):
+    def test_empty_analysis_does_not_erase_existing_rankings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            log = data / "analysis_log.json"
+            output = data / "target_rankings.json"
+            log.write_text(json.dumps({"analyzed": {}}))
+            previous = json.dumps({"targets": [{"symbol": "HTT", "score": 5}]})
+            output.write_text(previous)
+            with patch.object(target_tracker, "ANALYSIS_LOG", log), \
+                 patch.object(target_tracker, "RANKINGS_FILE", output):
+                with self.assertRaisesRegex(ValueError, "no ranked targets"):
+                    target_tracker.run()
+            self.assertEqual(output.read_text(), previous)
+
     def test_case_variants_count_once_per_pmid(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
