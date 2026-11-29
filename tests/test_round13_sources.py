@@ -30,7 +30,7 @@ class SourceChecks(unittest.TestCase):
             return {"protocolSection": {"identificationModule": {"nctId": nct},
                                         "armsInterventionsModule": {"interventions": [{"name": "drug"}]}}}
         pages = [
-            {"studies": [study("NCT1")], "nextPageToken": "page-2"},
+            {"studies": [study("NCT1")], "totalCount": 2, "nextPageToken": "page-2"},
             {"studies": [study("NCT2")]},
         ]
         replies = [Mock(json=lambda value=page: value, raise_for_status=lambda: None) for page in pages]
