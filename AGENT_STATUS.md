@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-11-29 — static output preservation
+- Branch `codex/chief-static-output-20261129` from `origin/main` (`4cf6bc8`). Static packaging removed the previous `public/` before copy and validation; a build failure could leave it missing or partial.
+- Output now stages and validates before replacement. The 3 new regressions and 20 publication tests pass; the real static build, compile, and diff checks pass.
+- Next: review the PR and run normal CI. No merge or deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
