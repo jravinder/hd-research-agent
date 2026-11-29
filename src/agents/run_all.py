@@ -146,6 +146,7 @@ def publish():
                      "data/target_rankings.json",
                      "data/hypotheses_tracker.json",
                      "data/data.json",
+                     "data/pipeline_log.json",
                      "wiki/",
                      "index.html",
                      ], check=False)
