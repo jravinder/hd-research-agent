@@ -1,0 +1,16 @@
+Vector retrieval regression and related chat checks
+Command: PYTHONPATH=tests:. python3 -m unittest tests.test_evidence_retrieval tests.test_chat_sources tests.test_chat_security tests.test_chat_completion
+.................................................................................
+----------------------------------------------------------------------
+Ran 81 tests in 0.194s
+
+OK
+
+Additional checks:
+- python3 scripts/check_site_links.py --local .: passed
+- python3 scripts/build_research_workspace.py --check: current
+- python3 -m py_compile src/chat_tools.py tests/test_evidence_retrieval.py: passed
+- git diff --check: passed
+
+The new regression failed on origin/main before the fix: the current-build
+result was empty because old vectors filled Upstash's topK response.

@@ -1,5 +1,12 @@
 # Agent Status
 
+## 2026-11-29 vector retrieval handoff
+- Branch: `codex/chief-audit-20261129` from `origin/main` (`4cf6bc8`).
+- Fix: Upstash filters `kb_build_id` before `topK`, so stale vectors cannot hide current research evidence. Regression failed before the fix.
+- Verification: 81 related tests, site links, workspace freshness, Python compile, and diff check passed. Receipt: `docs/evidence/chief-vector-filter-20261129.txt`.
+- PR creation is pending: GitHub connector and browser tools were blocked by automatic approval review; `gh` could not reach `api.github.com` and reported an invalid local token. Open a PR to `main` titled `Chief Codex: filter stale vectors before ranking` from this pushed branch.
+- No merge or deployment. No Telegram message, per the user request.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
