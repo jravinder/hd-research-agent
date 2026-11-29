@@ -116,6 +116,29 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.assertEqual(row["score"], .81)
         self.assertNotIn("confidence", row)
 
+    def test_semantic_query_filters_current_build_before_top_k(self):
+        self.save("knowledge_base.json", {"chunks": [{"pmid": "123", "text": "Current assay"}]})
+        build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
+
+        def query(request, timeout):
+            payload = json.loads(request.data)
+            # The old build has the best eight scores. Upstash can return the
+            # current hit only when it filters before applying topK.
+            if payload.get("filter") == f"kb_build_id = '{build_id}'":
+                rows = [{"score": .81, "metadata": {
+                    "kb_build_id": build_id, "pmid": "123", "text": "Current assay"}}]
+            else:
+                rows = [{"score": .9, "metadata": {
+                    "kb_build_id": "old-build", "pmid": str(i), "text": "Stale"}}
+                    for i in range(payload["topK"])]
+            return io.BytesIO(json.dumps({"result": rows}).encode())
+
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), \
+             patch.object(ct, "UPSTASH_TOKEN", "test"), \
+             patch.object(ct.urllib.request, "urlopen", side_effect=query):
+            rows = ct._upstash_search("assay")
+        self.assertEqual([row["pmid"] for row in rows], ["123"])
+
     def test_semantic_unknown_section_does_not_invent_fulltext_or_score(self):
         self.save("knowledge_base.json", {"chunks": []})
         build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
