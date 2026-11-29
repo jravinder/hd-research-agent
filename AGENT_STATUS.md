@@ -1,5 +1,11 @@
 # Agent Status
 
+## 2026-11-29 Chief Codex digest handoff
+- Branch `codex/chief-digest-unscored-20261129`; PR https://github.com/jravinder/hd-research-agent/pull/531.
+- An empty hypothesis score list raised `IndexError`, failing the weekly digest and blocking pipeline publication. Pending hypotheses now appear as “not yet scored.”
+- `python3 -m unittest tests.test_digest_unscored_hypotheses tests.test_pipeline_exit_status -v`: 3 passed. `git diff --check HEAD~1 HEAD`: passed. Output: `docs/evidence/chief-digest-unscored-tests.txt`.
+- Next: review PR #531. No linked issue was specified. No message or deployment was sent.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)

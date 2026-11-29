@@ -1,0 +1,48 @@
+Command: python3 -m unittest tests.test_digest_unscored_hypotheses tests.test_pipeline_exit_status -v
+test_pending_hypothesis_is_included_without_a_score (tests.test_digest_unscored_hypotheses.DigestUnscoredHypothesisTests.test_pending_hypothesis_is_included_without_a_score) ... ok
+test_failed_single_agent_returns_failure (tests.test_pipeline_exit_status.PipelineExitStatusTests.test_failed_single_agent_returns_failure) ... ok
+test_successful_single_agent_returns_success (tests.test_pipeline_exit_status.PipelineExitStatusTests.test_successful_single_agent_returns_success) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+
+############################################################
+  HD Research Autonomous Pipeline
+  2026-11-29 15:30:35
+  Mode: single agent
+############################################################
+
+
+############################################################
+  Pipeline Summary — 2026-11-29 15:30
+############################################################
+    Paper Scout               FAILED
+
+    Papers in corpus:       0
+    Papers analyzed:        0
+    Awaiting analysis:      0
+    Targets tracked:        0
+############################################################
+
+
+############################################################
+  HD Research Autonomous Pipeline
+  2026-11-29 15:30:35
+  Mode: single agent
+############################################################
+
+
+############################################################
+  Pipeline Summary — 2026-11-29 15:30
+############################################################
+    Paper Scout               OK
+
+    Papers in corpus:       0
+    Papers analyzed:        0
+    Awaiting analysis:      0
+    Targets tracked:        0
+############################################################
+
+Command: git diff --check HEAD~1 HEAD
