@@ -1,5 +1,11 @@
 # Agent Status
 
+## Current handoff — 2026-11-29
+- PR #526: https://github.com/jravinder/hd-research-agent/pull/526 on `codex/chief-image-filename-privacy-20261129` (base `origin/main` at `4cf6bc8`).
+- Image-only uploads no longer send their local filename as conversation history on a later request. The filename stays in the local preview.
+- Verification: 10 chat rendering checks and 37 chat history/security checks passed; `git diff --check` passed. Output: `docs/evidence/chief-image-filename-526/tests.txt`.
+- Next: review PR #526. No merge or deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
