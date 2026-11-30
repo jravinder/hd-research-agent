@@ -73,12 +73,15 @@ class RateLimitTests(unittest.TestCase):
         self.assertEqual(call.call_args.args[0], "https://redis.example/pipeline")
         self.assertEqual(chat._local_hits, {})
 
-    def test_shared_counter_failure_falls_back_to_local_count(self):
+    def test_shared_counter_failure_skips_paid_model_call(self):
         with patch.object(chat, "_REDIS_URL", "https://redis.example"), \
              patch.object(chat, "_REDIS_TOKEN", "t"), \
              patch.object(chat.requests, "post", side_effect=OSError("down")):
-            self.assertFalse(chat._over_limit("ip"))
-        self.assertIn("ip", chat._local_hits)
+            status, body, _ = post("203.0.113.5")
+        self.assertEqual(status, 503)
+        self.assertEqual(body["error"], chat.RATE_LIMIT_UNAVAILABLE_ERROR)
+        self.assertEqual(chat._local_hits, {})
+        self.model.assert_not_called()
 
     def test_cors_only_for_own_origin(self):
         _, _, own = post("192.0.2.1", origin="https://hdresearch.xyz")

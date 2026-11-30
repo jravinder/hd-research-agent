@@ -741,10 +741,15 @@ def _decode_uploaded_image(value: str) -> bytes:
 
 RATE_LIMITS = ((60, 8), (86400, 60))  # (window in seconds, max requests)
 RATE_LIMIT_ERROR = "Too many questions in a short time. Please wait a minute and try again."
+RATE_LIMIT_UNAVAILABLE_ERROR = "The chatbot is temporarily unavailable. Please try again later."
 _REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL", "")
 _REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN") or os.environ.get("KV_REST_API_TOKEN", "")
 _local_hits: dict[str, list[float]] = {}
 ALLOWED_ORIGINS = {"https://hdresearch.xyz", "https://www.hdresearch.xyz"}
+
+
+class RateLimitUnavailable(Exception):
+    """The configured shared limit cannot confirm this request is allowed."""
 
 
 def _client_ip(headers, client_address=None) -> str:
@@ -770,7 +775,8 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
             counts = [int(r.json()[2 * i]["result"]) for i in range(len(RATE_LIMITS))]
             return any(c > limit for c, (_, limit) in zip(counts, RATE_LIMITS))
         except Exception:
-            logger.warning("Shared rate limit unavailable; using per-instance count")
+            logger.warning("Shared rate limit unavailable; refusing paid chat request")
+            raise RateLimitUnavailable
     if len(_local_hits) > 10000:
         _local_hits.clear()
     longest = max(w for w, _ in RATE_LIMITS)
@@ -782,7 +788,12 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        if _over_limit(_client_ip(self.headers, getattr(self, "client_address", None))):
+        try:
+            over_limit = _over_limit(_client_ip(self.headers, getattr(self, "client_address", None)))
+        except RateLimitUnavailable:
+            self._respond(503, {"error": RATE_LIMIT_UNAVAILABLE_ERROR}, retry_after=60)
+            return
+        if over_limit:
             self._respond(429, {"error": RATE_LIMIT_ERROR}, retry_after=60)
             return
         try:
