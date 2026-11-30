@@ -1,0 +1,22 @@
+----------------------------------------------------------------------
+Ran 62 tests in 0.190s
+
+OK
+
+==================================================
+  Vector Search Builder
+  Model: nomic-embed-text
+  Redis: redis://localhost:6379
+==================================================
+
+
+==================================================
+  Vector Search Builder
+  Model: nomic-embed-text
+  Redis: redis://localhost:6379
+==================================================
+
+  Chunks to index: 2
+  Redis connected
+
+  Embedding and indexing 2 chunks...
