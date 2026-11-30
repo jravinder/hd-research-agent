@@ -1,5 +1,11 @@
 # Agent Status
 
+## Current handoff — 2026-11-29
+- Branch: `codex/chief-local-vector-incomplete-20261129`, based on `origin/main` (`4cf6bc8`).
+- Local Redis vector builds now fail when the KB is missing, empty, or only partly indexed. This prevents automation from treating incomplete retrieval as a successful build. PR #505 addresses the separate Upstash builder.
+- Regression: `python3 -m unittest tests.test_vector_search_build tests.test_chat_security tests.test_evidence_retrieval -q` (62 passed); `python3 -m py_compile src/vector_search.py tests/test_vector_search_build.py` and `git diff --check` passed.
+- Next: review the PR. No live index was rebuilt or deployment performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
