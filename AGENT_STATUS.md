@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-11-29
+
+## Chat trial count fix
+- Branch: `codex/chief-chat-trial-count-20261129` from `origin/main` at `4cf6bc8`.
+- Chat reported its eight-row preview as the total; the saved snapshot has 30 active trials.
+- Regression: `tests/test_chat_trial_count.py`. Focused chat suites: 101 passed, 108 subtests passed. Output: `docs/evidence/chief-chat-trial-count/test-output.txt`.
+- Next: review the Chief Codex PR. No merge or deployment. Commit hook flags existing disclaimer gaps in untouched HTML pages.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
