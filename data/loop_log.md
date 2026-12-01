@@ -2689,3 +2689,6 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Link check and guardrail check passed. ClinicalTrials.gov and PubMed were blocked by the sandbox proxy, so steps 2 and 4 did not run.
 - Fix: landscape.html had an unsourced AMT-130 claim. Replaced it with the sourced FDA decision date (HDBuzz, 2 Nov 2026). PR #535.
 - Next: targets.html lists SKY-0515 "62% mHTT + 26% PMS1 reduction" with no source.
+
+## 2026-12-01 daily improver
+- backlog full, waiting for review. 3 open auto/improve-* PRs (#535, #444, #381). No new PR opened.
