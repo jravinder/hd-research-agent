@@ -3,7 +3,7 @@
 ## Chief Codex audit — 2026-12-02
 - Branch: `codex/chief-pending-hypotheses-20261202`, based on `origin/main` at `4cf6bc8`.
 - Confirmed: a pending hypothesis with `scores: []` raises `IndexError` before the refiner reaches later hypotheses. The refiner now leaves pending entries unchanged and continues scored entries.
-- Verification: new regression failed before the fix; focused suite 14 passed, 7 subtests; offline broad suite 392 passed, 268 subtests. Socket-binding suites cannot run in this sandbox.
+- Verification: new regression failed before the fix; focused suite 14 passed, 7 subtests; offline broad suite 392 passed, 268 subtests. Socket-binding suites cannot run in this sandbox. Receipt: `docs/evidence/chief-pending-hypotheses-20261202/tests.txt`.
 - Next: review the PR; no merge or deployment performed.
 
 Prior handoff updated: 2026-11-22
