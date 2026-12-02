@@ -20,6 +20,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 from hd_relevance import is_hd_paper  # noqa: E402
+from data_store import data_file_lock  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
@@ -158,10 +159,8 @@ def build_kb(max_new=None):
     print(f"Corpus: {len(papers)} papers")
 
     # Read the cache before network work. An unreadable cache must not be erased.
-    previous = {}
-    if KB_FILE.exists():
-        with open(KB_FILE) as f:
-            previous = json.load(f)
+    previous_bytes = KB_FILE.read_bytes() if KB_FILE.exists() else None
+    previous = json.loads(previous_bytes) if previous_bytes is not None else {}
     kb = dict(previous)
     # An empty source can be a failed refresh, so retain the last usable KB.
     # A nonempty corpus is authoritative about which PMIDs still belong here.
@@ -264,7 +263,11 @@ def build_kb(max_new=None):
                                          prefix=".kb-", suffix=".json", delete=False) as f:
             temporary = Path(f.name)
             json.dump(kb, f, indent=2, default=str)
-        os.replace(temporary, KB_FILE)
+        with data_file_lock(KB_FILE):
+            current_bytes = KB_FILE.read_bytes() if KB_FILE.exists() else None
+            if current_bytes != previous_bytes:
+                raise RuntimeError("Knowledge base changed during build; refusing to replace newer data")
+            os.replace(temporary, KB_FILE)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

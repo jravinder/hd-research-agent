@@ -361,6 +361,21 @@ class KnowledgeBaseResilienceTests(OfflineTest):
     def test_failed_replace_keeps_original_kb(self):
         self.assert_failed_replace_keeps_cache(kb.build_kb, "knowledge_base.json")
 
+    def test_concurrent_build_cannot_replace_newer_full_text(self):
+        newer = json.loads(json.dumps(self.cached))
+        newer["papers"]["2"] = {"pmid": "2", "pmcid": "PMC2", "title": "New full text"}
+        newer["chunks"].append({"pmid": "2", "pmcid": "PMC2", "title": "New full text",
+                                "section": "Results", "text": "Newer full text from another build."})
+
+        def concurrent_save(_pmids):
+            self.write_json("knowledge_base.json", newer)
+            return {}  # This build would otherwise replace it with an abstract.
+
+        with patch.object(kb, "get_pmc_ids", side_effect=concurrent_save):
+            with self.assertRaisesRegex(RuntimeError, "changed during build"):
+                kb.build_kb(max_new=1)
+        self.assertEqual(self.read_json("knowledge_base.json"), newer)
+
     def test_corrupt_kb_is_not_silently_overwritten(self):
         kb.KB_FILE.write_text("{broken", encoding="utf-8")
         with self.assertRaises(json.JSONDecodeError):
