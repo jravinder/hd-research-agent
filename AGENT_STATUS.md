@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-12-02
+
+## Chief Codex knowledge-base save race
+- Branch: `codex/chief-kb-concurrent-save-20261202`, based on `origin/main` at `4cf6bc8`.
+- A concurrent build could save full-text chunks while an older build was fetching; the older build then replaced those chunks with its stale snapshot. The new regression reproduced that loss on main.
+- The builder now checks the saved file under a lock before replacement and stops if it changed. The newer file remains intact; rerun the stale build if needed.
+- Verification: 38 data-resilience tests and 65 related retrieval/publication/source tests passed; Python compilation and diff check passed. The commit hook flags existing disclaimer gaps in untouched HTML pages. No deployment or merge.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
