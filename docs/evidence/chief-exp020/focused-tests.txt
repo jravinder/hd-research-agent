@@ -1,0 +1,16 @@
+.......................... [100%]
+=============================== warnings summary ===============================
+tests/test_experiment_020_save.py::Experiment20SaveTests::test_failed_results_serialization_preserves_both_prior_artifacts
+  /Users/red/github/hd-research-agent/.worktrees/chief-exp020-atomic-20261202/src/run_experiment_20_ferroptosis_iron_chelation.py:191: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    print(f"Started: {datetime.datetime.utcnow().isoformat()}")
+
+tests/test_experiment_020_save.py::Experiment20SaveTests::test_failed_results_serialization_preserves_both_prior_artifacts
+  /Users/red/github/hd-research-agent/.worktrees/chief-exp020-atomic-20261202/src/run_experiment_20_ferroptosis_iron_chelation.py:224: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.datetime.utcnow().isoformat(),
+
+tests/test_experiment_020_save.py::Experiment20SaveTests::test_failed_results_serialization_preserves_both_prior_artifacts
+  /Users/red/github/hd-research-agent/.worktrees/chief-exp020-atomic-20261202/src/run_experiment_20_ferroptosis_iron_chelation.py:235: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    **Date:** {datetime.datetime.utcnow().strftime('%Y-%m-%d')}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 3 warnings, 55 subtests passed in 0.38s

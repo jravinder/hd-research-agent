@@ -2,8 +2,9 @@
 
 ## Chief Codex EXP-020 save integrity (2026-12-02)
 - Branch `codex/chief-exp020-atomic-20261202` from `origin/main` (`4cf6bc8`).
+- PR #548: https://github.com/jravinder/hd-research-agent/pull/548
 - Confirmed failed results serialization truncates the prior EXP-020 JSON; the regression failed before the fix and passes after it.
-- Both artifacts are staged before either published file is replaced. Focused publication tests: 26 passed, 55 subtests passed.
+- Both artifacts are staged before either published file is replaced. Focused publication tests: 26 passed, 55 subtests passed. Output: `docs/evidence/chief-exp020/focused-tests.txt`.
 - Broader suite reached 166 passed before sandbox socket-binding errors and a slow analyzer test. Integrate this with empty-evidence PR #494.
 
 Last updated: 2026-12-02
