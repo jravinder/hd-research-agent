@@ -1,0 +1,75 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+test_every_offered_script_gets_the_medical_check_before_the_answer_model (__main__.ChatSecurityTests.test_every_offered_script_gets_the_medical_check_before_the_answer_model) ... ok
+test_family_prognosis_is_redirected_before_model_call (__main__.ChatSecurityTests.test_family_prognosis_is_redirected_before_model_call) ... ok
+test_filesystem_paths_never_reach_image_helper (__main__.ChatSecurityTests.test_filesystem_paths_never_reach_image_helper) ... ok
+test_hindi_and_telugu_backstop_when_translation_fails (__main__.ChatSecurityTests.test_hindi_and_telugu_backstop_when_translation_fails) ... ok
+test_image_size_cap_is_enforced (__main__.ChatSecurityTests.test_image_size_cap_is_enforced) ... ok
+test_invalid_content_lengths_are_400 (__main__.ChatSecurityTests.test_invalid_content_lengths_are_400) ... ok
+test_invalid_field_types_are_400 (__main__.ChatSecurityTests.test_invalid_field_types_are_400) ... ok
+test_invalid_json_and_top_level_types_are_400 (__main__.ChatSecurityTests.test_invalid_json_and_top_level_types_are_400) ... ok
+test_javascript_rendering_regressions (__main__.ChatSecurityTests.test_javascript_rendering_regressions) ... ok
+test_key_is_header_only_for_all_gemini_requests (__main__.ChatSecurityTests.test_key_is_header_only_for_all_gemini_requests) ... ok
+test_malformed_or_unsupported_image_data_is_400 (__main__.ChatSecurityTests.test_malformed_or_unsupported_image_data_is_400) ... ok
+test_non_english_personal_question_in_history_is_screened (__main__.ChatSecurityTests.test_non_english_personal_question_in_history_is_screened) ... ok
+test_non_english_research_question_still_reaches_model (__main__.ChatSecurityTests.test_non_english_research_question_still_reaches_model) ... ok
+test_one_non_latin_character_does_not_skip_the_check (__main__.ChatSecurityTests.test_one_non_latin_character_does_not_skip_the_check) ... ok
+test_oversized_request_is_rejected_before_body_read (__main__.ChatSecurityTests.test_oversized_request_is_rejected_before_body_read) ... ok
+test_personal_question_in_history_is_screened (__main__.ChatSecurityTests.test_personal_question_in_history_is_screened) ... ok
+test_provider_failure_logs_without_exception_text_or_traceback (__main__.ChatSecurityTests.test_provider_failure_logs_without_exception_text_or_traceback) ... ok
+test_provider_failure_returns_generic_error (__main__.ChatSecurityTests.test_provider_failure_returns_generic_error) ... ok
+test_research_history_still_reaches_model (__main__.ChatSecurityTests.test_research_history_still_reaches_model) ... ok
+test_sarvam_error_falls_back_to_gemma_translation (__main__.ChatSecurityTests.test_sarvam_error_falls_back_to_gemma_translation) ... ok
+test_text_chat_still_returns_answer_and_citations (__main__.ChatSecurityTests.test_text_chat_still_returns_answer_and_citations) ... ok
+test_trusted_local_image_helper_still_accepts_paths (__main__.ChatSecurityTests.test_trusted_local_image_helper_still_accepts_paths) ... ok
+test_valid_images_reach_provider_without_filesystem_access (__main__.ChatSecurityTests.test_valid_images_reach_provider_without_filesystem_access) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.090s
+
+OK
+test_default_output_budget_and_explicit_override (__main__.ChatCompletionTests.test_default_output_budget_and_explicit_override) ... ok
+test_draft_synthesis_uses_registry_evidence_not_model_prose (__main__.ChatCompletionTests.test_draft_synthesis_uses_registry_evidence_not_model_prose) ... ok
+test_drafting_instructions_are_rejected_even_with_answer_headings (__main__.ChatCompletionTests.test_drafting_instructions_are_rejected_even_with_answer_headings) ... ok
+test_incomplete_and_blocked_candidates_are_not_answers (__main__.ChatCompletionTests.test_incomplete_and_blocked_candidates_are_not_answers) ... ok
+test_incomplete_forced_composition_and_initial_turn_do_not_leak (__main__.ChatCompletionTests.test_incomplete_forced_composition_and_initial_turn_do_not_leak) ... ok
+test_incomplete_personal_image_classification_fails_closed_at_http_boundary (__main__.ChatCompletionTests.test_incomplete_personal_image_classification_fails_closed_at_http_boundary) ... ok
+test_incomplete_synthesis_uses_registry_evidence (__main__.ChatCompletionTests.test_incomplete_synthesis_uses_registry_evidence) ... ok
+test_incomplete_vision_does_not_publish_partial_interpretation (__main__.ChatCompletionTests.test_incomplete_vision_does_not_publish_partial_interpretation) ... ok
+test_literal_tag_mention_does_not_become_an_answer (__main__.ChatCompletionTests.test_literal_tag_mention_does_not_become_an_answer) ... ok
+test_model_tool_fanout_is_bounded (__main__.ChatCompletionTests.test_model_tool_fanout_is_bounded) ... ok
+test_real_answer_block_survives_literal_tag_mention (__main__.ChatCompletionTests.test_real_answer_block_survives_literal_tag_mention) ... ok
+test_same_line_thought_and_answer_blocks_are_safe_at_http_boundary (__main__.ChatCompletionTests.test_same_line_thought_and_answer_blocks_are_safe_at_http_boundary) ... ok
+test_thought_parts_are_not_answer_text (__main__.ChatCompletionTests.test_thought_parts_are_not_answer_text) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+OK
+PASS assistant label distinguishes research, fallback, and safety responses
+PASS source footer carries safe experiment artifacts and paper details
+PASS conversation requests retain bounded successful text turns
+PASS experiment query handoff submits the exact EXP identifier from this site only
+PASS raw model HTML is text
+PASS formatting cannot activate nested HTML
+PASS encoded HTML stays encoded
+PASS markdown and numeric citations survive
+PASS PMID-prefixed citations are linked
+PASS source titles cannot break out of attributes
+10 rendering tests, 0 failures
+Site link check passed.
+Research workspace is current.
+
+Broad Python suite (excluding socket-binding modules):
+$ python3 -m pytest -q tests --ignore=tests/test_cloud_run_public_files.py --ignore=tests/test_site_checks.py
+391 passed, 268 subtests passed in 56.51s
+
+Full Python suite:
+$ python3 -m pytest -q tests
+29 failed, 402 passed, 2 errors, 279 subtests passed in 57.90s
+All 31 failures/errors were in test_cloud_run_public_files.py or test_site_checks.py and raised PermissionError: [Errno 1] Operation not permitted while binding 127.0.0.1.
+
+Commit hook: blocked by pre-existing medical disclaimer gaps in untouched HTML pages; changed api/chat.py passed its checks.
