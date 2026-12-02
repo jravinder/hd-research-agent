@@ -1,5 +1,10 @@
 # Agent Status
 
+## Chief Codex chat grounding — 2026-12-02
+- Branch `codex/chief-ground-chat-20261202` from `origin/main` (`4cf6bc8`): a model reply with no tool call previously shipped unsupported research claims and fake citations as `complete`.
+- The chat now returns `source_fallback` when no research tool ran. Regression failed on main and passed after the fix; focused chat suite: 67 passed, 106 subtests.
+- Next: review the PR, then merge only after normal checks. No deployment in this session.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
