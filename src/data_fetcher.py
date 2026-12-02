@@ -421,8 +421,6 @@ def run():
     print(f"{'='*50}\n")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    previous = _load_existing()
-
     fetched = {
         "papers": fetch_pubmed(),
         "trials": fetch_trials(),
@@ -431,47 +429,43 @@ def run():
     }
 
     now = datetime.now().isoformat()
-    data = dict(previous)
-    data["source_status"] = {}
-    for key, value in fetched.items():
-        ok = value is not None
-        prior_status = previous.get("source_status", {}).get(key, {})
-        last_updated = prior_status.get(
-            "last_updated", previous.get("last_updated") if key in previous else None
-        )
-        data[key] = value if ok else previous.get(key, [])
-        data["source_status"][key] = {
-            "status": "ok" if ok else "error",
-            "last_attempt": now,
-            "last_updated": now if ok else last_updated,
-        }
-        if not ok:
-            print(f"  WARNING: {key} fetch failed; retaining cached data")
-    data["last_updated"] = (
-        now if all(value is not None for value in fetched.values())
-        else previous.get("last_updated")
-    )
-
-    # Summary stats
-    enrollment = trial_enrollment_summary(data["trials"])
-    data["stats"] = {
-        "papers_count": len(data["papers"]),
-        "trials_count": enrollment["studies"],
-        "hdbuzz_count": len(data["hdbuzz"]),
-        "targets_count": len(data["targets"]),
-        "total_enrollment": enrollment["total"],
-        "actual_enrollment": enrollment["actual"],
-        "anticipated_enrollment": enrollment["anticipated"],
-        "untyped_enrollment": enrollment["untyped"],
-        "recruiting_count": enrollment["recruiting"],
-    }
-
     with data_file_lock(DATA_FILE):
-        # Scout can update the embedded corpus while network requests are running.
-        # Preserve its newer checkpoint when committing fetched source fields.
-        current = _load_existing()
-        if "paper_scout_corpus" in current:
-            data["paper_scout_corpus"] = current["paper_scout_corpus"]
+        # Read after network requests: another refresh or Scout may have saved
+        # newer data while this run was waiting on an upstream source.
+        previous = _load_existing()
+        data = dict(previous)
+        data["source_status"] = {}
+        for key, value in fetched.items():
+            ok = value is not None
+            prior_status = previous.get("source_status", {}).get(key, {})
+            last_updated = prior_status.get(
+                "last_updated", previous.get("last_updated") if key in previous else None
+            )
+            data[key] = value if ok else previous.get(key, [])
+            data["source_status"][key] = {
+                "status": "ok" if ok else "error",
+                "last_attempt": now,
+                "last_updated": now if ok else last_updated,
+            }
+            if not ok:
+                print(f"  WARNING: {key} fetch failed; retaining cached data")
+        data["last_updated"] = (
+            now if all(value is not None for value in fetched.values())
+            else previous.get("last_updated")
+        )
+
+        enrollment = trial_enrollment_summary(data["trials"])
+        data["stats"] = {
+            "papers_count": len(data["papers"]),
+            "trials_count": enrollment["studies"],
+            "hdbuzz_count": len(data["hdbuzz"]),
+            "targets_count": len(data["targets"]),
+            "total_enrollment": enrollment["total"],
+            "actual_enrollment": enrollment["actual"],
+            "anticipated_enrollment": enrollment["anticipated"],
+            "untyped_enrollment": enrollment["untyped"],
+            "recruiting_count": enrollment["recruiting"],
+        }
         replace_json(DATA_FILE, data)
 
     print(f"\n{'='*50}")
