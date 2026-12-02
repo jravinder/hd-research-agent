@@ -27,6 +27,8 @@ import sys
 import datetime
 import requests
 import time
+import tempfile
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -40,6 +42,25 @@ PUBMED_QUERIES = [
     "ISR inhibitor ISRIB neurodegeneration cognitive recovery protein translation",
     "thiazolidinedione PPARgamma sparing neuroprotection HD Parkinson Alzheimer"
 ]
+
+
+def publish_artifacts(data_dir, results, report):
+    """Stage both outputs before replacing either published artifact."""
+    data_dir = Path(data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    staged = []
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=data_dir, prefix=".exp019-", delete=False) as handle:
+            staged.append(Path(handle.name))
+            json.dump(results, handle, indent=2)
+        with tempfile.NamedTemporaryFile("w", dir=data_dir, prefix=".exp019-", delete=False) as handle:
+            staged.append(Path(handle.name))
+            handle.write(report)
+        os.replace(staged[0], data_dir / "experiment_019_mpc_isr_results.json")
+        os.replace(staged[1], data_dir / "experiment_019_mpc_isr_report.md")
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
 
 ANALYSIS_PROMPT = """You are an expert HD drug discovery researcher analyzing papers
 for evidence on MPC (Mitochondrial Pyruvate Carrier) inhibition as an HD therapy.
@@ -223,11 +244,6 @@ def run_experiment():
         "synthesis": synthesis
     }
 
-    os.makedirs("data", exist_ok=True)
-    with open("data/experiment_019_mpc_isr_results.json", "w") as f:
-        json.dump(raw_results, f, indent=2)
-    print("\nSaved: data/experiment_019_mpc_isr_results.json")
-
     report = f"""# Experiment #19: MPC Inhibition & ISR Normalization in Huntington's Disease
 
 **Date:** {datetime.datetime.utcnow().strftime('%Y-%m-%d')}
@@ -344,8 +360,8 @@ Cloud environment: Ollama unavailable; LLM synthesis replaced by structured temp
 not doctors. Consult HDSA, HDBuzz, and your neurologist for clinical decisions.*
 """
 
-    with open("data/experiment_019_mpc_isr_report.md", "w") as f:
-        f.write(report)
+    publish_artifacts("data", raw_results, report)
+    print("\nSaved: data/experiment_019_mpc_isr_results.json")
     print("Saved: data/experiment_019_mpc_isr_report.md")
 
     print("\n" + "=" * 60)
