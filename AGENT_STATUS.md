@@ -1,9 +1,9 @@
 # Agent Status
 
 ## 2026-12-02 Chief Codex review
-- Branch `codex/chief-exp003-empty-rerun-20261202` guards the original EXP-003 runner when PMC returns no analyzable full text. The prior results and report remain intact; no experiment or deploy was run.
-- Regression failed on `origin/main` and passed after the fix. Related Python tests: 66 passed, 47 subtests. Broad suite: 373 passed; 29 failures and 2 errors came from sandbox socket binding, with 217 subtests passed.
-- Next: review the PR and merge through the normal release process.
+- PR #547, branch `codex/chief-exp003-empty-rerun-20261202`: the original EXP-003 runner now stops when PMC returns no analyzable full text. Prior results and report remain intact; no experiment or deploy was run.
+- Regression failed on `origin/main` and passed after the fix. Related Python tests: 66 passed, 47 subtests. Broad suite: 373 passed; 29 failures and 2 errors came from sandbox socket binding, with 217 subtests passed. Evidence: `docs/evidence/chief-exp003-empty-rerun-tests.txt`.
+- Next: review PR #547 and merge through the normal release process.
 
 Last updated: 2026-11-22
 
