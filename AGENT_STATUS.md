@@ -1,10 +1,10 @@
 # Agent Status
 
 ## Chief Codex refiner stale-save fix (2026-12-02)
-- Branch `codex/chief-refiner-stale-save-20261202`, commit `10abc7e`; PR creation blocked by GitHub API connectivity and connector approval policy.
+- Branch `codex/chief-refiner-stale-save-20261202`; PR #543: https://github.com/jravinder/hd-research-agent/pull/543.
 - A concurrent edit to `data/hypotheses_tracker.json` is now preserved: the refiner rejects its stale save and can be rerun on the newer tracker.
 - Evidence: `docs/evidence/chief-refiner-stale-save-20261202/test-output.txt`. Focused tests: 22 passed, 7 subtests passed; Python compilation and diff check passed.
-- Next: open a PR to `main` titled `Chief Codex: preserve newer hypotheses during refinement`. Coordinate with open PR #460, which also changes refiner saves.
+- Next: review PR #543 against open PR #460, which also changes refiner saves. No merge or deployment performed.
 
 Last updated: 2026-11-22
 
