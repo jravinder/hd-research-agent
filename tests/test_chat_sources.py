@@ -7,6 +7,39 @@ from test_chat_security import chat, request
 
 
 class ChatSourceTests(unittest.TestCase):
+    def test_agent_rejects_pmid_citation_missing_from_tool_evidence(self):
+        retrieved = {"results": [{"pmid": "12345678", "title": "Retrieved paper"}]}
+        with patch.object(chat, "ask_with_tools", side_effect=[
+            ("", [{"name": "search_papers", "args": {"query": "HD"}}]),
+            ("<answer>A treatment works [PMID 87654321].</answer>", []),
+        ]), patch.object(chat, "dispatch", return_value=retrieved):
+            result = chat.run_agentic("What does the research show?")
+        self.assertEqual(result["answer_status"], "source_fallback")
+        self.assertNotIn("87654321", result["response"])
+        self.assertEqual(result["sources"][0]["pmid"], "12345678")
+
+    def test_vision_rejects_pmid_citation_missing_from_context(self):
+        retrieved = {"results": [{"pmid": "12345678", "title": "Retrieved paper"}]}
+        with patch.object(chat, "dispatch", return_value=retrieved), \
+                patch.object(chat, "ask_vision", return_value="<answer>Evidence [87654321].</answer>"):
+            result = chat.run_vision("Explain this figure", b"image")
+        self.assertEqual(result["answer_status"], "source_fallback")
+        self.assertNotIn("87654321", result["response"])
+
+    def test_agent_accepts_citation_from_evidence_beyond_display_limit(self):
+        retrieved = {"results": [
+            {"pmid": str(10000000 + index), "title": "Retrieved paper"}
+            for index in range(10)
+        ]}
+        with patch.object(chat, "ask_with_tools", side_effect=[
+            ("", [{"name": "search_papers", "args": {"query": "HD"}}]),
+            ("<answer>Evidence [PMID 10000009].</answer>", []),
+        ]), patch.object(chat, "dispatch", return_value=retrieved):
+            result = chat.run_agentic("What does the research show?")
+        self.assertEqual(result["answer_status"], "complete")
+        self.assertLessEqual(len(result["sources"]), 8)
+        self.assertEqual(result["sources"][0]["pmid"], "10000009")
+
     def test_experiment_source_is_not_counted_as_a_paper_by_handler(self):
         with patch.object(chat, "ask_with_tools", side_effect=[
             ("", [{"name": "get_experiment_findings", "args": {"experiment": "EXP-011"}}]),

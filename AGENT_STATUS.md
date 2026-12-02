@@ -1,5 +1,11 @@
 # Agent Status
 
+## Chief Codex citation grounding — 2026-12-02
+- PR #549: https://github.com/jravinder/hd-research-agent/pull/549 on `codex/chief-ground-cited-pmids-20261202`.
+- Confirmed on `origin/main` that chat accepted an unsupported PMID citation as a complete answer. Text and figure paths now use the existing safe fallback; retrieved cited sources stay visible within the eight-source cap.
+- Verification: `python3 -m unittest discover -s tests -p 'test_chat_*.py' -q` (66 passed), Python compilation, and `git diff --check`. Test receipt: `docs/evidence/chief-ground-cited-pmids/tests.txt`.
+- Open PRs #546 and #461 address related tool-call and citation-syntax gaps; reconcile those branches during review. No merge or deployment.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)

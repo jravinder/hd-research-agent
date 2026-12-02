@@ -434,7 +434,7 @@ def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
-def _collect_sources(tool_results: list[dict]) -> list[dict]:
+def _collect_sources(tool_results: list[dict], limit: int | None = 8) -> list[dict]:
     """Keep bounded provenance; experiment links come only from the registry."""
     sources, seen = [], set()
     registry = None
@@ -494,11 +494,25 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                 sources.append({"pmid": pmid, "title": str(row.get("title") or f"PubMed {pmid}")[:160],
                                 "section": section, "source_kind": kind, "excerpt": excerpt,
                                 "source_url": url})
-    return sources[:8]
+    return sources[:limit] if limit is not None else sources
+
+
+def _paper_citations(text: str) -> list[str]:
+    """Recognize both inline paper citation forms used by the assistant."""
+    return [str(int(pmid)) for pmid in re.findall(
+        r"\[(?:PMID\s*:?\s*)?(\d{4,9})\]", text or "", re.I
+    )]
+
+
+def _unsupported_pmid_citations(text: str, sources: list[dict]) -> set[str]:
+    """Find paper citations the retrieved evidence cannot substantiate."""
+    cited = set(_paper_citations(text))
+    grounded = {source["pmid"] for source in sources if source.get("pmid")}
+    return cited - grounded
 
 
 def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
-    cited = extract_pmids(response_text)
+    cited = _paper_citations(response_text)
     if not cited or not sources:
         return sources
     order = {pmid: i for i, pmid in enumerate(cited)}
@@ -602,11 +616,15 @@ def run_agentic(user_question: str, persona: str = "learner",
     # Backstop: never show leaked rule-deliberation to a user. This is the
     # catastrophic case (a caregiver asking "is there hope?" seeing the model
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
-    sources = _collect_sources(tool_results)
-    fallback = not text or looks_like_leaked_reasoning(text)
+    all_sources = _collect_sources(tool_results, limit=None)
+    sources = all_sources[:8]
+    unsupported_citations = _unsupported_pmid_citations(text, all_sources)
+    fallback = not text or looks_like_leaked_reasoning(text) or bool(unsupported_citations)
     if fallback:
-        text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
-    sources = _prioritize_cited(text, sources)
+        text = _source_fallback(sources) or (
+            INCOMPLETE_FALLBACK if not text or unsupported_citations else LEAK_FALLBACK
+        )
+    sources = _prioritize_cited(text, all_sources)
     return {
         "response": text,
         "answer_status": "source_fallback" if fallback else "complete",
@@ -640,11 +658,12 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
     except IncompleteResponseError:
         text = ""
     text = strip_reasoning(text)
-    fallback = not text or looks_like_leaked_reasoning(text)
+    sources = _collect_sources([{"result": {"results": chunks[:5]}}])
+    fallback = (not text or looks_like_leaked_reasoning(text)
+                or bool(_unsupported_pmid_citations(text, sources)))
     if fallback:
         text = INCOMPLETE_FALLBACK
 
-    sources = _collect_sources([{"result": {"results": chunks[:5]}}])
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
