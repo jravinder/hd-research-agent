@@ -13,6 +13,7 @@ import sys
 import time
 import os  # Kept off #415's import line so the two merge cleanly.
 import tempfile
+import fcntl
 import re  # Kept apart from #415's import line so the two merge cleanly.
 from datetime import datetime
 from pathlib import Path
@@ -25,6 +26,7 @@ from llm import ask_json
 ROOT = Path(__file__).parent.parent.parent
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
 CORPUS_FILE = ROOT / "data" / "corpus.json"
+_NO_BASELINE = object()
 
 
 def load_hypotheses():
@@ -95,8 +97,8 @@ def load_hypotheses():
     }
 
 
-def save_hypotheses(data):
-    """Replace the tracker only after the complete JSON is durable on disk."""
+def save_hypotheses(data, *, expected_bytes=_NO_BASELINE):
+    """Atomically save, rejecting a stale snapshot from a long-running refiner."""
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", dir=HYPOTHESES_FILE.parent,
@@ -106,7 +108,14 @@ def save_hypotheses(data):
             json.dump(data, handle, indent=2, default=str)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temporary, HYPOTHESES_FILE)
+        # Other refiner runs use this lock. The byte comparison also catches
+        # newer writes from agents that do not share the lock.
+        with open(HYPOTHESES_FILE.with_suffix(".json.lock"), "a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            current = HYPOTHESES_FILE.read_bytes() if HYPOTHESES_FILE.exists() else None
+            if expected_bytes is not _NO_BASELINE and current != expected_bytes:
+                raise RuntimeError("Hypothesis tracker changed during refinement; rerun on the newer data")
+            os.replace(temporary, HYPOTHESES_FILE)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
@@ -205,6 +214,7 @@ Return JSON:
 
 
 def run():
+    baseline = HYPOTHESES_FILE.read_bytes() if HYPOTHESES_FILE.exists() else None
     data = load_hypotheses()
 
     print(f"\n{'='*50}")
@@ -225,7 +235,7 @@ def run():
         data["last_run"] = datetime.now().isoformat()
         data["total_refinements"] = data.get("total_refinements", 0) + 1
 
-        save_hypotheses(data)
+        save_hypotheses(data, expected_bytes=baseline)
 
     # Summary
     promising = [h for h in data["hypotheses"] if h["status"] == "promising"]
