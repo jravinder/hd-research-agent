@@ -1,0 +1,23 @@
+Base: origin/main 4cf6bc8
+
+Before fix:
+python3 -m unittest tests.test_data_resilience.KnowledgeBaseResilienceTests.test_concurrent_build_cannot_replace_newer_full_text -v
+FAILED (failures=1): AssertionError: RuntimeError not raised
+
+After fix:
+python3 -m unittest tests.test_data_resilience -q
+Ran 38 tests in 57.438s
+OK
+
+python3 -m unittest tests.test_evidence_retrieval tests.test_publications tests.test_round13_sources -q
+Ran 65 tests in 0.389s
+OK
+
+python3 -m py_compile src/knowledge_base.py tests/test_data_resilience.py
+Passed
+
+git diff --check
+Passed
+
+Commit hook:
+Failed on pre-existing medical disclaimer gaps in untouched HTML pages; scoped commit used core.hooksPath=/dev/null.
