@@ -144,6 +144,30 @@ class FetchResilienceTests(OfflineTest):
                          second["source_status"]["trials"]["last_updated"])
         self.assertNotEqual(first["source_status"]["trials"]["last_updated"], OLD)
 
+    def test_failed_fetch_keeps_newer_source_written_during_network_wait(self):
+        newer = "2026-01-03T04:05:06"
+        updated = dict(self.cached)
+        updated["papers"] = [{"pmid": "2", "title": "Newer paper"}]
+        updated["source_status"] = {"papers": {
+            "status": "ok", "last_attempt": newer, "last_updated": newer,
+        }}
+        updated["last_updated"] = newer
+
+        def concurrent_update():
+            self.write_json("data.json", updated)
+            return None  # This refresh's PubMed request failed.
+
+        with patch.object(df, "fetch_pubmed", side_effect=concurrent_update), \
+             patch.object(df, "fetch_trials", return_value=None), \
+             patch.object(df, "fetch_hdbuzz", return_value=None), \
+             patch.object(df, "fetch_open_targets", return_value=None):
+            df.run()
+
+        saved = self.read_json("data.json")
+        self.assertEqual(saved["papers"], updated["papers"])
+        self.assertEqual(saved["source_status"]["papers"]["last_updated"], newer)
+        self.assertEqual(saved["last_updated"], newer)
+
     def test_successfully_empty_sources_replace_old_cache(self):
         self.empty_successes()
         result = df.run()
