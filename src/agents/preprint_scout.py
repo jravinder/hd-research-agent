@@ -19,6 +19,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from hd_relevance import is_hd_paper  # noqa: E402
+from data_store import data_file_lock, replace_json  # noqa: E402
 import sys
 import time
 from datetime import datetime, timedelta
@@ -70,8 +71,21 @@ def load_preprints():
 
 def save_preprints(state):
     PREPRINTS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(PREPRINTS_FILE, "w") as f:
-        json.dump(state, f, indent=2, default=str)
+    # Scans can overlap. Merge with the latest saved state while holding the
+    # file lock so a later, stale scan cannot erase another scan's discoveries.
+    with data_file_lock(PREPRINTS_FILE):
+        current = load_preprints()
+        merged = dict(current["preprints"])
+        for key, preprint in state["preprints"].items():
+            saved = merged.get(key)
+            if saved is None or int(preprint.get("version") or 1) > int(saved.get("version") or 1):
+                merged[key] = preprint
+        result = dict(state)
+        result["preprints"] = merged
+        result["total_preprints"] = len(merged)
+        result["last_run"] = max(filter(None, (current.get("last_run"), state.get("last_run"))),
+                                 default=None)
+        replace_json(PREPRINTS_FILE, result)
 
 
 def load_corpus_titles():
