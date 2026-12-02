@@ -31,6 +31,8 @@ import sys
 import datetime
 import requests
 import time
+import tempfile
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -228,11 +230,6 @@ def run_experiment():
         "synthesis": synthesis
     }
 
-    os.makedirs("data", exist_ok=True)
-    with open("data/experiment_020_ferroptosis_iron_chelation_results.json", "w") as f:
-        json.dump(raw_results, f, indent=2)
-    print("\nSaved: data/experiment_020_ferroptosis_iron_chelation_results.json")
-
     report = f"""# Experiment #20: Ferroptosis & Iron Chelation in Huntington's Disease
 
 **Date:** {datetime.datetime.utcnow().strftime('%Y-%m-%d')}
@@ -354,8 +351,26 @@ Cloud environment: Ollama unavailable; LLM synthesis replaced by structured temp
 not doctors. Consult HDSA, HDBuzz, and your neurologist for clinical decisions.*
 """
 
-    with open("data/experiment_020_ferroptosis_iron_chelation_report.md", "w") as f:
-        f.write(report)
+    data_dir = Path("data")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    results_path = data_dir / "experiment_020_ferroptosis_iron_chelation_results.json"
+    report_path = data_dir / "experiment_020_ferroptosis_iron_chelation_report.md"
+    staged = []
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=data_dir, prefix=".experiment-020-",
+                                         suffix=".json", delete=False, encoding="utf-8") as handle:
+            staged.append(Path(handle.name))
+            json.dump(raw_results, handle, indent=2)
+        with tempfile.NamedTemporaryFile("w", dir=data_dir, prefix=".experiment-020-",
+                                         suffix=".md", delete=False, encoding="utf-8") as handle:
+            staged.append(Path(handle.name))
+            handle.write(report)
+        os.replace(staged[0], results_path)
+        os.replace(staged[1], report_path)
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
+    print("\nSaved: data/experiment_020_ferroptosis_iron_chelation_results.json")
     print("Saved: data/experiment_020_ferroptosis_iron_chelation_report.md")
 
     print("\n" + "=" * 60)
