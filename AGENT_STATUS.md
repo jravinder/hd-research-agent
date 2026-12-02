@@ -1,6 +1,12 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## Chief Codex EXP-023 artifact safety (2026-12-02)
+- Branch `codex/chief-exp023-atomic-20261202` starts at `origin/main` `4cf6bc8`.
+- Regression: a results serialization failure overwrote the prior reviewed report on main. Both outputs are now staged before replacement.
+- Verified: 25 focused tests and 45 subtests, Python compile, and `git diff --check`.
+- PR #545: https://github.com/jravinder/hd-research-agent/pull/545. Test output: `docs/evidence/chief-exp023-atomic-20261202/tests.txt`. No experiment was rerun or deployed.
+
+Last updated: 2026-12-02
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
