@@ -35,6 +35,20 @@ ROOT = Path(__file__).parent.parent.parent
 DATA_DIR = ROOT / "data"
 AGENTS_DIR = Path(__file__).parent
 RUN_LOG = DATA_DIR / "pipeline_log.json"
+PUBLISH_PATHS = (
+    "data/corpus.json", "data/analysis_log.json", "data/target_rankings.json",
+    "data/hypotheses_tracker.json", "data/data.json", "wiki/", "index.html",
+)
+
+
+def require_clean_publish_start():
+    """Keep edits from before this run out of its public pipeline PR."""
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all", "--", *PUBLISH_PATHS],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    if status.stdout.strip():
+        raise RuntimeError("Refusing to publish with existing research changes")
 
 
 def run_agent(name, script, timeout=600):
@@ -140,15 +154,7 @@ def publish():
 
     # A unique branch leaves existing work intact even on repeated runs.
     subprocess.run(["git", "checkout", "-b", branch], check=True)
-    subprocess.run(["git", "add",
-                     "data/corpus.json",
-                     "data/analysis_log.json",
-                     "data/target_rankings.json",
-                     "data/hypotheses_tracker.json",
-                     "data/data.json",
-                     "wiki/",
-                     "index.html",
-                     ], check=False)
+    subprocess.run(["git", "add", *PUBLISH_PATHS], check=False)
 
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
     if result.returncode == 0:
@@ -228,6 +234,9 @@ def main():
 
     single_agent = any([args.scout, args.analyze, args.refine, args.track,
                         args.social, args.digest, args.compile])
+
+    if not single_agent and not args.no_publish:
+        require_clean_publish_start()
 
     print(f"\n{'#'*60}")
     print(f"  HD Research Autonomous Pipeline")
