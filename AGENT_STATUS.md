@@ -1,7 +1,7 @@
 # Agent Status
 
 ## Chief Codex pipeline publication guard — 2026-12-02
-- Branch: `codex/chief-main-audit-20261202` from `origin/main` `4cf6bc8`.
+- Branch: `codex/chief-main-audit-20261202` from `origin/main` `4cf6bc8`; PR #544: https://github.com/jravinder/hd-research-agent/pull/544.
 - A full publishing run now rejects pre-existing edits in paths it would stage, before any agents run. This prevents a local research edit from entering an autonomous public PR.
 - Regression failed on main and passed after the fix. Relevant suite: 51 passed, 13 subtests; Python compile and diff checks passed. Focused test output: `docs/evidence/chief-pipeline-dirty-start/test-output.txt`.
 - Next: review the PR; no merge or deployment performed.
