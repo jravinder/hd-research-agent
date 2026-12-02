@@ -5,10 +5,9 @@ Only analyzes papers it hasn't seen before. Builds up knowledge over time.
 """
 
 import json
-import os
 import sys
-import tempfile
 import time
+from contextlib import ExitStack
 from datetime import datetime
 from pathlib import Path
 
@@ -96,26 +95,63 @@ def load_corpus():
 
 
 def save_corpus(corpus):
+    """Merge additive Scout results while holding the two file locks.
+
+    Two runs may start from the same snapshot. A later save must retain papers
+    and completed analyses written by the first run, including the committed
+    copy embedded in data.json.
+    """
     CORPUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", dir=CORPUS_FILE.parent,
-                                     prefix=f".{CORPUS_FILE.name}.", delete=False) as handle:
-        temporary = Path(handle.name)
-        try:
-            json.dump(corpus, handle, indent=2, default=str)
-        except BaseException:
-            temporary.unlink()
-            raise
-    os.replace(temporary, CORPUS_FILE)
     path = _data_file()
-    if not path.exists():
-        return
-    with data_file_lock(path):
-        with open(path) as handle:
-            data = json.load(handle)
-        if not isinstance(data, dict):
-            return
-        data["paper_scout_corpus"] = corpus
-        replace_json(path, data)
+    with ExitStack() as locks:
+        locks.enter_context(data_file_lock(CORPUS_FILE))
+        if path.exists():
+            locks.enter_context(data_file_lock(path))
+            with open(path) as handle:
+                data = json.load(handle)
+            if not isinstance(data, dict):
+                raise ValueError("data.json must be an object")
+        else:
+            data = None
+
+        saved = []
+        if CORPUS_FILE.exists():
+            try:
+                with open(CORPUS_FILE) as handle:
+                    saved.append(json.load(handle))
+            except json.JSONDecodeError:
+                # The embedded copy may still repair a damaged local file.
+                if not isinstance(data, dict) or not isinstance(data.get("paper_scout_corpus"), dict):
+                    raise
+        if isinstance(data, dict) and isinstance(data.get("paper_scout_corpus"), dict):
+            saved.append(data["paper_scout_corpus"])
+
+        merged = dict(corpus)
+        papers = {}
+        for snapshot in [*saved, corpus]:
+            if not isinstance(snapshot, dict) or not isinstance(snapshot.get("papers"), dict):
+                raise ValueError("Scout corpus must contain a papers object")
+            for pmid, row in snapshot["papers"].items():
+                old = papers.get(pmid)
+                if (isinstance(old, dict) and isinstance(row, dict)
+                        and isinstance(old.get("analysis"), dict)
+                        and old["analysis"].get("finding")
+                        and not (isinstance(row.get("analysis"), dict)
+                                 and row["analysis"].get("finding"))):
+                    row = {**row, "analysis": old["analysis"]}
+                papers[pmid] = row
+        merged["papers"] = papers
+        newest = max([*saved, corpus], key=lambda item: str(item.get("last_run") or ""))
+        for field in ("last_run", "last_lookback_days", "last_mode"):
+            if field in newest:
+                merged[field] = newest[field]
+        if any("total_runs" in s for s in [*saved, corpus]):
+            merged["total_runs"] = max(int(s.get("total_runs") or 0) for s in [*saved, corpus])
+
+        replace_json(CORPUS_FILE, merged)
+        if data is not None:
+            data["paper_scout_corpus"] = merged
+            replace_json(path, data)
 
 
 def append_pipeline_log(corpus, new_count, analyzed_count, discover_only):
