@@ -1,5 +1,7 @@
 # Agent Status
 
+2026-12-02 — `codex/chief-unchecked-trials-20261202`: Clinical validation now marks hypotheses with no searchable drug name `not_checked` instead of claiming no trials exist. Regression failed on `origin/main` and passes after the fix. Focused suite: 38 passed, 8 subtests. Full suite: 402 passed; 29 failures and 2 errors are localhost socket binding restrictions in `test_site_checks.py` and `test_cloud_run_public_files.py`. Next: review PR; no deployment or merge performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
