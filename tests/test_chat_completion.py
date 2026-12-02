@@ -28,6 +28,15 @@ STUDY_RESULT = {"experiments": [{"id": "EXP-011"}]}
 
 
 class ChatCompletionTests(unittest.TestCase):
+    def test_research_answer_without_tool_evidence_is_not_published(self):
+        invented = "<answer>AMT-130 cures HD [12345678].</answer>"
+        with patch.object(chat, "ask_with_tools", return_value=(invented, [])):
+            out = chat.run_agentic("What does research say about AMT-130?")
+        self.assertEqual(out["answer_status"], "source_fallback")
+        self.assertNotIn("cures HD", out["response"])
+        self.assertEqual(out["sources"], [])
+        self.assertEqual(out["tools_used"], [])
+
     def test_model_tool_fanout_is_bounded(self):
         calls = [{"name": "search_papers", "args": {"query": str(i)}} for i in range(20)]
         with patch.object(chat, "ask_with_tools", side_effect=[("", calls), ("Final answer.", [])]), \
@@ -130,7 +139,12 @@ class ChatCompletionTests(unittest.TestCase):
         }])
         with patch.object(llm, "BACKEND", "aistudio"), \
                 patch.object(llm, "AISTUDIO_KEY", "synthetic-test-key"), \
-                patch.object(llm.requests, "post", return_value=response):
+                patch.object(llm.requests, "post", return_value=response), \
+                patch.object(chat, "dispatch", return_value={"results": [{"pmid": "12345678", "text": "Evidence"}]}), \
+                patch.object(chat, "ask_with_tools", side_effect=[
+                    ("", [{"name": "search_papers", "args": {"query": "EXP-011"}}]),
+                    ("<answer>**Summary**\nAn unbuilt concept.</answer>", []),
+                ]):
             status, body = request(b'{"message":"Explain EXP-011"}')
         self.assertEqual(status, 200)
         self.assertEqual(body["answer_status"], "complete")

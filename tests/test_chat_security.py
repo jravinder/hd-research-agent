@@ -216,7 +216,13 @@ class ChatSecurityTests(unittest.TestCase):
             file_open.assert_called_once_with("/trusted/figure.png", "rb")
 
     def test_text_chat_still_returns_answer_and_citations(self):
-        status, body = request(b'{"message":"Explain this research","persona":"learner"}')
+        calls = [{"name": "search_papers", "args": {"query": "this research"}}]
+        with patch.object(chat, "ask_with_tools", side_effect=[
+            ("", calls), ("Research answer [12345678].", []),
+        ]), patch.object(chat, "dispatch", return_value={"results": [
+            {"pmid": "12345678", "title": "Research paper", "text": "Evidence"}
+        ]}):
+            status, body = request(b'{"message":"Explain this research","persona":"learner"}')
         self.assertEqual(status, 200)
         self.assertEqual(body["response"], "Research answer [12345678].")
         self.assertTrue(body["has_inline_citations"])

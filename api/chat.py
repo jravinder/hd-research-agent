@@ -603,9 +603,15 @@ def run_agentic(user_question: str, persona: str = "learner",
     # catastrophic case (a caregiver asking "is there hope?" seeing the model
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
     sources = _collect_sources(tool_results)
-    fallback = not text or looks_like_leaked_reasoning(text)
+    # A model can skip function calling and still write plausible citations.
+    # Without a tool result, none of its research claims was checked against
+    # this site's corpus, trials, targets, or reviewed experiments.
+    leaked_reasoning = looks_like_leaked_reasoning(text)
+    fallback = not tool_results or not text or leaked_reasoning
     if fallback:
-        text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
+        text = _source_fallback(sources) or (
+            LEAK_FALLBACK if leaked_reasoning else INCOMPLETE_FALLBACK
+        )
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
