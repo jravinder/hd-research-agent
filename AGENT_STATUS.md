@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## Chief Codex EXP-020 save integrity (2026-12-02)
+- Branch `codex/chief-exp020-atomic-20261202` from `origin/main` (`4cf6bc8`).
+- PR #548: https://github.com/jravinder/hd-research-agent/pull/548
+- Confirmed failed results serialization truncates the prior EXP-020 JSON; the regression failed before the fix and passes after it.
+- Both artifacts are staged before either published file is replaced. Focused publication tests: 26 passed, 55 subtests passed. Output: `docs/evidence/chief-exp020/focused-tests.txt`.
+- Broader suite reached 166 passed before sandbox socket-binding errors and a slow analyzer test. Integrate this with empty-evidence PR #494.
+
+Last updated: 2026-12-02
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
