@@ -3,6 +3,7 @@
 import sys
 import tempfile
 import unittest
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -33,6 +34,30 @@ class Experiment23RunnerTests(unittest.TestCase):
                     exp23.run()
             self.assertFalse(report.exists())
             self.assertFalse(results.exists())
+
+    def test_results_write_failure_preserves_prior_artifacts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report.md"
+            results = Path(directory) / "results.json"
+            report.write_text("reviewed report", encoding="utf-8")
+            results.write_text('{"reviewed": true}', encoding="utf-8")
+
+            def fail_after_partial_write(value, handle, **kwargs):
+                handle.write('{"incomplete":')
+                raise OSError("disk full")
+
+            with patch.object(exp23, "PUBMED_QUERIES", ["thiamine"]), \
+                 patch.object(exp23, "REPORT_FILE", str(report)), \
+                 patch.object(exp23, "RESULTS_FILE", str(results)), \
+                 patch.object(exp23, "fetch_pubmed_papers", return_value=[]), \
+                 patch.object(exp23, "analyze_papers", return_value={"query": "thiamine", "papers": 0, "analysis": "finding"}), \
+                 patch("time.sleep"), \
+                 patch.object(exp23.json, "dump", side_effect=fail_after_partial_write):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    exp23.run()
+
+            self.assertEqual(report.read_text(encoding="utf-8"), "reviewed report")
+            self.assertEqual(json.loads(results.read_text(encoding="utf-8")), {"reviewed": True})
 
 
 if __name__ == "__main__":
