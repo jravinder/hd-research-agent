@@ -1,0 +1,6 @@
+test_stale_scan_keeps_newer_discoveries_and_versions (tests.test_preprint_concurrent_save.PreprintConcurrentSaveTests.test_stale_scan_keeps_newer_discoveries_and_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

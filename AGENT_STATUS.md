@@ -1,5 +1,14 @@
 # Agent Status
 
+Last updated: 2026-12-02
+
+## Concurrent Preprint Scout Save
+- PR #542: https://github.com/jravinder/hd-research-agent/pull/542
+- Branch `codex/chief-preprint-concurrent-20261202`; commit `e2ee7ed` fixes a confirmed stale-save overwrite in `src/agents/preprint_scout.py`.
+- Regression `tests/test_preprint_concurrent_save.py` failed on origin/main and passes on the branch. Related offline suites: 46 tests passed. Focused output: `docs/evidence/chief-preprint-concurrent-20261202/test-output.txt`.
+- Commit hook still flags pre-existing disclaimer gaps in untouched HTML pages. No merge or deployment.
+- Next: review PR #542 alongside #449, which covers failed writes to the same file.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
