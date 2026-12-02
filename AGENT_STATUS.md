@@ -2,9 +2,10 @@
 
 ## 2026-12-02 Chief Codex: Paper Scout saves
 - Branch `codex/chief-preserve-scout-concurrent-save` from `origin/main` `4cf6bc8`.
+- PR #541: https://github.com/jravinder/hd-research-agent/pull/541
 - A stale Scout save erased another run's paper and completed analysis from both corpus copies. Saves now merge additive records under locks and retain the latest checkpoint.
-- Regression failed on main and passed after the fix; 62 related Python tests, compilation, and diff checks passed.
-- Next: review the PR. No merge or deployment performed.
+- Regression failed on main and passed after the fix; 62 related Python tests, compilation, and diff checks passed. Focused output: `docs/evidence/chief-scout-541/test-output.txt` (18 tests).
+- Next: review PR #541. No merge or deployment performed.
 
 Last updated: 2026-11-22
 
