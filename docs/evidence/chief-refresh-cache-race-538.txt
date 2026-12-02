@@ -1,0 +1,55 @@
+Chief Codex refresh cache race — PR #538
+Base: origin/main 4cf6bc8; fix commit 9f82ab2
+Before fix: test_failed_fetch_keeps_newer_source_written_during_network_wait failed because PMID 1 replaced newer PMID 2.
+
+$ python3 -m unittest discover -s tests -p test_data_resilience.py -k FetchResilienceTests -v
+test_cli_reports_partial_refresh_as_failure (test_data_resilience.FetchResilienceTests.test_cli_reports_partial_refresh_as_failure) ... ok
+test_corrupt_cache_is_not_silently_overwritten (test_data_resilience.FetchResilienceTests.test_corrupt_cache_is_not_silently_overwritten) ... ok
+test_failed_fetch_keeps_newer_source_written_during_network_wait (test_data_resilience.FetchResilienceTests.test_failed_fetch_keeps_newer_source_written_during_network_wait) ... ok
+test_failed_replace_keeps_original_cache (test_data_resilience.FetchResilienceTests.test_failed_replace_keeps_original_cache) ... ok
+test_first_run_outage_does_not_invent_freshness (test_data_resilience.FetchResilienceTests.test_first_run_outage_does_not_invent_freshness) ... ok
+test_graphql_partial_error_does_not_claim_fresh_success (test_data_resilience.FetchResilienceTests.test_graphql_partial_error_does_not_claim_fresh_success) ... ok
+test_http_errors_preserve_cache (test_data_resilience.FetchResilienceTests.test_http_errors_preserve_cache) ... ok
+test_malformed_success_payloads_do_not_clear_cache (test_data_resilience.FetchResilienceTests.test_malformed_success_payloads_do_not_clear_cache) ... ok
+test_partial_failure_retains_source_age_across_repeated_runs (test_data_resilience.FetchResilienceTests.test_partial_failure_retains_source_age_across_repeated_runs) ... ok
+test_pubmed_detail_failure_preserves_papers (test_data_resilience.FetchResilienceTests.test_pubmed_detail_failure_preserves_papers) ... ok
+test_source_missing_from_legacy_cache_has_unknown_freshness (test_data_resilience.FetchResilienceTests.test_source_missing_from_legacy_cache_has_unknown_freshness) ... ok
+test_successful_nonempty_refresh_updates_all_sources (test_data_resilience.FetchResilienceTests.test_successful_nonempty_refresh_updates_all_sources) ... ok
+test_successfully_empty_sources_replace_old_cache (test_data_resilience.FetchResilienceTests.test_successfully_empty_sources_replace_old_cache) ... ok
+test_total_outage_preserves_every_source_and_freshness (test_data_resilience.FetchResilienceTests.test_total_outage_preserves_every_source_and_freshness) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.036s
+
+OK
+
+$ python3 -m unittest discover -s tests -p test_refresh_staging.py -v
+test_clean_checkout_keeps_refreshed_corpus_and_workspace_consistent (test_refresh_staging.RefreshStagingTests.test_clean_checkout_keeps_refreshed_corpus_and_workspace_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK
+
+$ python3 -m unittest discover -s tests -p test_source_freshness.py -v
+test_analytics_uses_shared_idempotent_helper (test_source_freshness.SourceFreshnessTests.test_analytics_uses_shared_idempotent_helper) ... ok
+test_failed_attempt_keeps_last_success_visible (test_source_freshness.SourceFreshnessTests.test_failed_attempt_keeps_last_success_visible) ... ok
+test_homepage_has_skip_link_target (test_source_freshness.SourceFreshnessTests.test_homepage_has_skip_link_target) ... ok
+test_legacy_timestamp_is_not_per_source_success (test_source_freshness.SourceFreshnessTests.test_legacy_timestamp_is_not_per_source_success) ... ok
+test_menu_contract (test_source_freshness.SourceFreshnessTests.test_menu_contract) ... ok
+test_missing_or_invalid_metadata_is_honest_and_escaped (test_source_freshness.SourceFreshnessTests.test_missing_or_invalid_metadata_is_honest_and_escaped) ... ok
+test_target_count_comes_from_displayed_source_not_stale_stats (test_source_freshness.SourceFreshnessTests.test_target_count_comes_from_displayed_source_not_stale_stats) ... ok
+test_zero_targets_does_not_borrow_rankings_or_invent_sixteen (test_source_freshness.SourceFreshnessTests.test_zero_targets_does_not_borrow_rankings_or_invent_sixteen) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpvfcvultn/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpax7pf6y6/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpnqot4mr7/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmppf4lkgpl/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpjx2n47d6/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp5hi31ucu/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmptzfdz2xz/preview.html
+Generated /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp6ydd5_52/preview.html

@@ -3,10 +3,10 @@
 Last updated: 2026-12-02
 
 ## Chief Codex refresh cache race
-- Branch: `codex/chief-refresh-cache-race-20261202`; base `origin/main` `4cf6bc8`.
+- PR #538: https://github.com/jravinder/hd-research-agent/pull/538; branch `codex/chief-refresh-cache-race-20261202`; base `origin/main` `4cf6bc8`.
 - A failed fetch could restore its pre-network cache over a newer concurrent refresh. The new regression reproduced this loss on main.
 - Source cache merging and stats calculation now happen under the existing data file lock. Verification: 38 data resilience, 8 source freshness, 1 refresh staging tests; Python compilation and diff check passed.
-- Next: review the PR after CI, then verify the next daily refresh. No UI change or deployment in this branch.
+- Test output: `docs/evidence/chief-refresh-cache-race-538.txt`. Next: review the PR after CI, then verify the next daily refresh. No UI change or deployment in this branch.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
