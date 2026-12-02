@@ -114,6 +114,8 @@ def save_hypotheses(data):
 
 def refine_hypothesis(hypothesis):
     """Search for new evidence and re-score a hypothesis."""
+    if not hypothesis.get("scores"):
+        return "no_change"  # A pending hypothesis has no score to compare against.
     drug = hypothesis["drug"]
     target = hypothesis["target"]
 
@@ -214,6 +216,9 @@ def run():
 
     outcomes = []
     for h in data["hypotheses"]:
+        if not h.get("scores"):
+            print(f"  [{h['id']}] {h['drug']} -> {h['target']} (not yet scored)")
+            continue
         print(f"  [{h['id']}] {h['drug']} -> {h['target']} (current: {h['scores'][-1]})")
         outcomes.append(refine_hypothesis(h))
         time.sleep(2)
@@ -234,7 +239,8 @@ def run():
     print(f"  Promising hypotheses: {len(promising)}")
     for h in data["hypotheses"]:
         trend = "↑" if len(h["scores"]) > 1 and h["scores"][-1] > h["scores"][-2] else "↓" if len(h["scores"]) > 1 and h["scores"][-1] < h["scores"][-2] else "→"
-        print(f"    {trend} {h['drug']}: {' → '.join(str(s) for s in h['scores'])}")
+        history = " → ".join(str(s) for s in h["scores"]) or "not yet scored"
+        print(f"    {trend} {h['drug']}: {history}")
     print(f"{'='*50}\n")
     return updated, failed
 
