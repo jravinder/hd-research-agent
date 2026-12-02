@@ -738,6 +738,7 @@ def _decode_uploaded_image(value: str) -> bytes:
 # client IP before any model call. With an Upstash Redis (or Vercel KV) REST URL
 # and token set, the count is shared by all function instances. Without them it
 # is per warm instance only, which slows a single client but is not a hard cap.
+# A configured but unavailable shared counter must block paid model calls.
 
 RATE_LIMITS = ((60, 8), (86400, 60))  # (window in seconds, max requests)
 RATE_LIMIT_ERROR = "Too many questions in a short time. Please wait a minute and try again."
@@ -756,8 +757,11 @@ def _client_ip(headers, client_address=None) -> str:
     return (client_address or ("unknown",))[0]
 
 
-def _over_limit(ip: str, now: float | None = None) -> bool:
+def _over_limit(ip: str, now: float | None = None) -> bool | None:
     now = time.time() if now is None else now
+    if bool(_REDIS_URL) != bool(_REDIS_TOKEN):
+        logger.warning("Shared rate limit is incomplete; blocking paid chat request")
+        return None
     if _REDIS_URL and _REDIS_TOKEN:
         try:
             cmds = []
@@ -770,7 +774,8 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
             counts = [int(r.json()[2 * i]["result"]) for i in range(len(RATE_LIMITS))]
             return any(c > limit for c, (_, limit) in zip(counts, RATE_LIMITS))
         except Exception:
-            logger.warning("Shared rate limit unavailable; using per-instance count")
+            logger.warning("Shared rate limit unavailable; blocking paid chat request")
+            return None
     if len(_local_hits) > 10000:
         _local_hits.clear()
     longest = max(w for w, _ in RATE_LIMITS)
@@ -782,7 +787,11 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        if _over_limit(_client_ip(self.headers, getattr(self, "client_address", None))):
+        limit = _over_limit(_client_ip(self.headers, getattr(self, "client_address", None)))
+        if limit is None:
+            self._respond(503, {"error": "The chatbot is temporarily unavailable. Please try again later."}, retry_after=60)
+            return
+        if limit:
             self._respond(429, {"error": RATE_LIMIT_ERROR}, retry_after=60)
             return
         try:
