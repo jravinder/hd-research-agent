@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## 2026-12-03: Social scan integrity
+- Branch: `codex/chief-social-scan-integrity-20261203` (based on `origin/main` at `4cf6bc8`).
+- Confirmed: zero-exit output without a parseable platform count was saved as a completed zero-result scan. A mixed valid/invalid run advanced `last_run`.
+- Fixed: reject an unreadable summary and retain the last good feed; valid zero-result summaries still pass.
+- Verification: `PYTHONPATH=tests python3 -m unittest test_r7_fixes -v` (8 passed); Python compilation and `git diff --check` passed. `test_site_checks.py` cannot bind a local socket in this sandbox.
+- Next: review the PR. No live scan, merge, or deployment performed.
+
+Last updated: 2026-12-03
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
