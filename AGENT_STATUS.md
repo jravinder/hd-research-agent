@@ -4,6 +4,7 @@
 - Branch `codex/chief-exp009-failed-rerun-20261202` starts at `origin/main` (`4cf6bc8`).
 - EXP-009 aborts before publication when no paper analysis succeeds or synthesis fails, preserving reviewed artifacts. Tests use isolated output and no network or model calls.
 - Open PR #478 handles write failures in the same runner; integrate both fixes when reviewing.
+- PR #553: https://github.com/jravinder/hd-research-agent/pull/553. Verification: `python3 -m pytest tests/test_exp009_failed_rerun.py tests/test_publications.py tests/test_data_resilience.py -q`; output in `docs/evidence/chief-exp009-failed-rerun/tests.txt`.
 
 Last updated: 2026-11-22
 
