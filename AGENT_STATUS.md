@@ -1,5 +1,12 @@
 # Agent Status
 
+## Chief Codex EXP-012 review — 2026-12-03
+- Branch: `codex/chief-exp012-empty-20261203`; PR: https://github.com/jravinder/hd-research-agent/pull/556
+- Fix: abort a zero-paper PubMed rerun before replacing reviewed EXP-012 results and report.
+- Verification: 58 related Python tests passed; compilation and diff checks passed. Evidence: `docs/evidence/chief-exp012-empty-rerun.txt`.
+- Next: review PR #556 alongside open PR #482, which separately stages artifact writes. No merge or deployment was performed.
+- No screenshot applies because the change has no visible UI effect. No Telegram message was sent per the request.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
