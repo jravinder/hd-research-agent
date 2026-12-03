@@ -1,0 +1,24 @@
+Base: origin/main 4cf6bc8
+Branch: codex/chief-exp004-empty-20261202
+
+Before fix:
+$ python3 -m unittest discover -s tests -p test_exp004_publication.py -q
+Ran 2 tests in 0.005s
+FAILED (failures=2)
+- empty source: RuntimeError not raised; reviewed results and report overwritten
+- synthesis error: RuntimeError not raised; reviewed results and report overwritten
+
+After fix:
+$ python3 -m unittest discover -s tests -p test_exp004_publication.py -q
+Ran 3 tests in 0.005s
+OK
+
+$ python3 -m unittest tests.test_publications tests.test_data_resilience tests.test_round23 -q
+Ran 61 tests in 57.589s
+OK
+
+$ python3 -m py_compile src/run_experiment_4_somatic_cag.py tests/test_exp004_publication.py
+Passed
+
+$ git diff --check
+Passed
