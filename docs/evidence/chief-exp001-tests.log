@@ -1,0 +1,77 @@
+----------------------------------------------------------------------
+Ran 61 tests in 57.572s
+
+OK
+
+============================================================
+  HD Research Experiment #1
+  1 papers | Model: llama3.1:8b on Jetson
+  2026-12-03 17:27:37
+============================================================
+
+Phase 1: Analyzing papers with LLM...
+
+  [1/1] Prior paper...
+    -> Analysis failed
+
+
+============================================================
+  HD Research Experiment #1
+  1 papers | Model: llama3.1:8b on Jetson
+  2026-12-03 17:27:37
+============================================================
+
+Phase 1: Analyzing papers with LLM...
+
+  [1/1] Prior paper...
+    -> Supported finding
+
+
+Phase 2: Synthesizing findings...
+
+  Papers analyzed: 1
+  High relevance: 0
+  Repurposing signals: 0
+  Novel targets: 0
+  Top targets:
+  Top compounds:
+
+Phase 3: Generating drug repurposing hypotheses...
+
+
+============================================================
+  HD Research Experiment #1
+  1 papers | Model: llama3.1:8b on Jetson
+  2026-12-03 17:27:37
+============================================================
+
+Phase 1: Analyzing papers with LLM...
+
+  [1/1] New paper...
+    -> New finding
+
+
+Phase 2: Synthesizing findings...
+
+  Papers analyzed: 1
+  High relevance: 0
+  Repurposing signals: 0
+  Novel targets: 0
+  Top targets:
+  Top compounds:
+
+Phase 3: Generating drug repurposing hypotheses...
+
+  [0/100] Example -> ?
+
+
+
+Phase 4: Writing report...
+
+Report saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpqze2mhqg/data/experiment_001_report.md
+Raw results saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmpqze2mhqg/data/experiment_001_results.json
+
+============================================================
+  Experiment #1 complete!
+  Report: data/experiment_001_report.md
+============================================================
