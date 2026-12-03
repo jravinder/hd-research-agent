@@ -1,10 +1,10 @@
 # Agent Status
 
 ## Chief Codex EXP-022 empty evidence guard (2026-12-02)
-- Branch: `codex/chief-exp022-empty-20261202` from `origin/main` (`4cf6bc8`).
+- PR #552: https://github.com/jravinder/hd-research-agent/pull/552; branch `codex/chief-exp022-empty-20261202` from `origin/main` (`4cf6bc8`).
 - Confirmed: a PubMed outage produced zero analyses yet replaced EXP-022 artifacts; the regression failed before the fix.
 - Guard now aborts before synthesis and publication when there are no analyzed papers. Open PR #492 handles failed artifact writes, not empty evidence.
-- Verified: 58 focused offline Python tests passed; compile and diff checks passed. Broad discovery run reported 30 unrelated errors.
+- Verified: 58 focused offline Python tests passed; compile and diff checks passed. Output: `docs/evidence/chief-exp022-empty-20261202/test-output.txt`. Broad discovery run reported 30 unrelated errors.
 - Next: review and merge this PR alongside #492; no experiment rerun or deployment performed.
 
 Last updated: 2026-11-22

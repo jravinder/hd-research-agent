@@ -1,0 +1,32 @@
+----------------------------------------------------------------------
+Ran 58 tests in 57.352s
+
+OK
+[EXP-022] Starting: Adenosine A2A Receptor Antagonism for HD MSN Protection
+Started: 2026-12-02T22:12:11.327749
+
+[Query] A2A receptor HD striatum MSN
+  Error in query A2A receptor HD striatum MSN: PubMed unavailable
+
+[Query] istradefylline neuroprotection HD
+  Error in query istradefylline neuroprotection HD: PubMed unavailable
+
+[Query] adenosine A2A cAMP PKA MSN rescue
+  Error in query adenosine A2A cAMP PKA MSN rescue: PubMed unavailable
+
+[Query] A2A antagonist BDNF TrkB striatum
+  Error in query A2A antagonist BDNF TrkB striatum: PubMed unavailable
+
+[Query] caffeine HD onset epidemiology
+  Error in query caffeine HD onset epidemiology: PubMed unavailable
+
+[Query] A2A receptor expression post-mortem HD brain
+  Error in query A2A receptor expression post-mortem HD brain: PubMed unavailable
+
+[Query] PDE10A A2A combination striatal cAMP
+  Error in query PDE10A A2A combination striatal cAMP: PubMed unavailable
+
+[Query] istradefylline Parkinson CNS pharmacology repurposing
+  Error in query istradefylline Parkinson CNS pharmacology repurposing: PubMed unavailable
+
+[EXP-022] Analyzed 0 papers from 0 fetched
