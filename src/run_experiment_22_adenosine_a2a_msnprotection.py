@@ -110,6 +110,8 @@ def run_experiment():
             continue
 
     print(f"\n[{EXPERIMENT_ID}] Analyzed {len(all_results)} papers from {paper_count} fetched")
+    if not all_results:
+        raise RuntimeError("EXP-022 has no papers analyzed; preserving existing research artifacts")
 
     # Synthesize hypothesis
     llm = get_llm_client()
