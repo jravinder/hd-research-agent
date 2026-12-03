@@ -1,6 +1,11 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## EXP-001 review (2026-12-03)
+- Branch `codex/chief-exp001-empty-20261203` prevents empty or failed EXP-001 reruns from replacing the reviewed report and results.
+- `tests/test_experiment_001_empty.py` covers failed input, model failures, artifact preservation, and a successful run. Tests use temporary data; no published experiment was rerun.
+- Next: review the Chief Codex PR for this branch. No merge or deployment performed.
+
+Last updated: 2026-12-03
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
