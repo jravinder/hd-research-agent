@@ -3,7 +3,7 @@
 ## EXP-001 review (2026-12-03)
 - Branch `codex/chief-exp001-empty-20261203` prevents empty or failed EXP-001 reruns from replacing the reviewed report and results.
 - `tests/test_experiment_001_empty.py` covers failed input, model failures, artifact preservation, and a successful run. Tests use temporary data; no published experiment was rerun.
-- Next: review the Chief Codex PR for this branch. No merge or deployment performed.
+- Branch pushed; PR creation is pending because `gh` reports an invalid API token, the GitHub connector rejected branch/PR mutation under this session's approval policy, and the browser host is unavailable. Next: open the PR titled `Chief Codex: preserve EXP-001 research on failed rerun` from this branch. No merge or deployment performed.
 
 Last updated: 2026-12-03
 
