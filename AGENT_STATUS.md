@@ -1,6 +1,9 @@
 # Agent Status
 
-Last updated: 2026-11-22
+Last updated: 2026-12-03
+
+## Chief Codex EXP-001 failed-rerun fix
+- Branch `codex/chief-exp001-failed-rerun-20261203` preserves published EXP-001 artifacts when the corpus is empty, all paper analyses fail, or hypothesis generation fails. Four focused tests and 60 related offline tests passed. Review the PR before merging; no experiment rerun or deployment occurred.
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
