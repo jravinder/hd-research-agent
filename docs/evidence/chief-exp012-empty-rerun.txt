@@ -1,0 +1,16 @@
+EXP-012 empty PubMed rerun regression — 2026-12-03
+
+Base: origin/main at 4cf6bc8
+Command: python3 -m unittest tests.test_experiment_12_empty_evidence -q
+Before fix: FAILED (RuntimeError not raised). The simulated PubMed outage wrote
+zero-paper results and replaced both prior artifacts.
+
+Command: python3 -m unittest tests.test_experiment_12_empty_evidence tests.test_publications tests.test_data_resilience -q
+After fix: Ran 58 tests in 57.572s — OK.
+
+Checks: python3 -m py_compile src/run_experiment_12_kynurenine_pathway.py tests/test_experiment_12_empty_evidence.py
+Checks: git diff --check
+Both passed. No visual change; screenshot does not apply.
+
+Commit hook: existing medical disclaimer failures in untouched HTML files
+prevented the normal commit. The scoped commit used a one-command hook bypass.

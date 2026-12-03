@@ -196,6 +196,8 @@ def main():
             print(f"  ! Search error: {e}")
 
     print(f"\nTotal unique papers: {len(all_papers)}")
+    if not all_papers:
+        raise RuntimeError("EXP-012 has no papers to analyze; preserving previous artifacts")
     print("Scoring for HD kynurenine pathway relevance...\n")
 
     scored = []
