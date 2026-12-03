@@ -1,5 +1,10 @@
 # Agent Status
 
+## Chief Codex EXP-009 failed rerun (2026-12-02)
+- Branch `codex/chief-exp009-failed-rerun-20261202` starts at `origin/main` (`4cf6bc8`).
+- EXP-009 aborts before publication when no paper analysis succeeds or synthesis fails, preserving reviewed artifacts. Tests use isolated output and no network or model calls.
+- Open PR #478 handles write failures in the same runner; integrate both fixes when reviewing.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
