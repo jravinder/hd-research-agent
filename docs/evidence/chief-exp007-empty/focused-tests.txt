@@ -1,0 +1,64 @@
+.../Users/red/github/hd-research-agent/.worktrees/chief-exp007-empty-1203/src/evidence_synthesizer.py:166: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmprfpgukz_/evidence_brief.json' mode='w' encoding='UTF-8'>
+  json.dump(brief, open(DATA / "evidence_brief.json", "w"), indent=2)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.267s
+
+OK
+
+============================================================
+  EXP-007-LIPID-PROTEOSTASIS
+  Model: gemma4:latest
+  2026-12-03 09:19:16
+============================================================
+
+Phase 1: Searching PubMed for lipid + proteostasis HD papers...
+
+  Query 1: HD lipid...
+  → 0 results
+
+  Total unique PMIDs: 0
+
+Phase 2: Fetching paper metadata...
+
+  Fetched 0 papers
+
+Phase 3: Checking PMC for full text...
+
+  Full text: 0, abstract only: 0
+
+Phase 4: Analyzing with gemma4:latest...
+
+
+  Analyzed: 0/0 papers
+
+==================================================
+Social Watcher Agent — 2026-12-03 09:19
+Watching 5 topics across X, Reddit, YouTube, HN
+==================================================
+
+  Scanning: huntingtons disease treatment
+    Why: Core treatment news — trials, approvals, setbacks
+    Scan failed; retaining the previous feed
+  Scanning: AMT-130 uniQure huntingtons
+    Why: The most advanced HD therapy — track FDA progress
+    Scan failed; retaining the previous feed
+  Scanning: huntingtons disease AI drug discovery
+    Why: AI + HD intersection — our unique angle
+    Scan failed; retaining the previous feed
+  Scanning: huntingtons gene therapy CRISPR
+    Why: Gene therapy approaches beyond AMT-130
+    Scan failed; retaining the previous feed
+  Scanning: huntingtons disease family support
+    Why: Patient community — what people are feeling and needing
+    Scan failed; retaining the previous feed
+  Incomplete social scan; previous feed retained
+========================================================================
+Evidence brief — candidates by tier (triangulated):
+Axes available: hypothesis_score, funding
+  [D] Drug A                                 axes=1/4 trial=not_checked
+
+Wrote data/evidence_brief.json + .md
+========================================================================
+  Search failed for: HD
