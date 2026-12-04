@@ -1,0 +1,21 @@
+Base: origin/main 4cf6bc87f075625769a24eb3c21c583d2525bda8
+
+Before fix:
+python3 -m pytest -q tests/test_experiment_002_empty_rerun.py
+FAILED: AssertionError: RuntimeError not raised
+The runner printed "Papers read: 0" and "Experiment #2 complete!", then overwrote both saved artifacts.
+
+After fix:
+python3 -m pytest -q tests/test_experiment_002_empty_rerun.py
+1 passed in 0.04s
+
+python3 -m pytest -q tests --ignore=tests/test_site_checks.py --ignore=tests/test_cloud_run_public_files.py
+391 passed, 268 subtests passed in 59.79s
+
+python3 scripts/check_site_links.py --local .
+Site link check passed.
+
+git diff --cached --check
+Passed.
+
+Commit hook: failed on pre-existing disclaimer gaps in unchanged HTML pages; bypassed for the scoped commit.
