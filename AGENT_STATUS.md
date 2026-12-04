@@ -1,5 +1,11 @@
 # Agent Status
 
+## Current handoff — PR #558 (2026-12-03)
+- Branch `codex/chief-vector-build-filter-20261203` from `origin/main` (`4cf6bc8`); PR: https://github.com/jravinder/hd-research-agent/pull/558.
+- Confirmed stale Upstash vectors could occupy `topK` before the chat rejected old build IDs. Query now filters to the current knowledge-base build on the server and retains the local check.
+- Regression failed on main and passes here. `PYTHONPATH=tests python3 -m unittest tests.test_evidence_retrieval tests.test_chat_sources tests.test_chat_security -q`: 68 passed. Output: `docs/evidence/chief-vector-build-filter-558/test-output.txt`.
+- Next: review PR and normal CI. No live index mutation, merge, or deployment. No Telegram ping because this task prohibited messages.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
