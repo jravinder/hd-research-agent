@@ -1,0 +1,42 @@
+----------------------------------------------------------------------
+Ran 21 tests in 0.270s
+
+OK
+
+============================================================
+Experiment #10: NAD+ Metabolism in HD
+Started: 2026-12-03T22:45:49.756711
+============================================================
+
+Query 1/7: ("Huntington Disease"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (NAD[Ti...
+  Found 1 PMIDs
+Query 2/7: ("Huntington Disease"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (mitoch...
+  Found 1 PMIDs
+Query 3/7: ("nicotinamide riboside"[Title/Abstract] OR "nicotinamide mononucleotide"[Title/...
+  Found 1 PMIDs
+Query 4/7: (PARP[Title/Abstract] OR "PARP1"[Title/Abstract] OR "poly(ADP-ribose)"[Title/Abs...
+  Found 1 PMIDs
+Query 5/7: ("Huntington Disease"[Title/Abstract] OR huntingtin[Title/Abstract]) AND ("DNA r...
+  Found 1 PMIDs
+Query 6/7: (SIRT1[Title/Abstract] OR sirtuin[Title/Abstract]) AND (TET[Title/Abstract] OR "...
+  Found 1 PMIDs
+Query 7/7: ("Huntington Disease"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (iPSC[T...
+  Found 1 PMIDs
+
+Total unique PMIDs: 1
+
+Fetching abstracts for 1 papers...
+Fetched 1 papers with content
+
+Fetching full text for PMID 42109206 (PMC98765)...
+  Got 300 chars of full text
+
+Analyzing 1 papers with gemma4:latest...
+  [1/1] HD study...
+
+Synthesizing hypotheses...
+
+Results saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp9kmh18m3/experiment_010_results.json
+Report saved to /var/folders/dt/91l5tm_j6675bx6n1pkz_7840000gp/T/tmp9kmh18m3/experiment_010_nad_metabolic_report.md
+
+Done. 1 high-relevance papers, 0 hypotheses.
