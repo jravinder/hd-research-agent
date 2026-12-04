@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-12-03: EXP-010 PMC full text
+- Branch `codex/chief-exp010-pmc-id-20261203` fixes the PMID/PMCID mismatch in the EXP-010 full-text fetch using the existing knowledge-base ID converter.
+- Regression failed on origin/main and passes after the fix. `python3 -m unittest tests.test_experiment_10_pmc_ids tests.test_publications -q`: 21 passed. Direct script import, Python compile, and diff check passed.
+- Next: review PR. No experiment rerun, merge, or deployment was performed.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
