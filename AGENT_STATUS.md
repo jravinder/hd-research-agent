@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-22
+## 2026-12-03 Chief Codex digest guard
+- Branch: `codex/chief-digest-empty-response-20261203` from `origin/main` (`4cf6bc8`); PR #559: https://github.com/jravinder/hd-research-agent/pull/559.
+- Bug: the weekly digest accepted a blank model response when no new paper PMIDs were supplied, then wrote a wrapper-only digest. The regression failed before the fix and passes after it.
+- Fix: reject blank or non-text model output before any digest file is written.
+- Verified: `python3 tests/test_digest_citations.py` (7 passed), `python3 tests/test_round17.py` (4 passed), `python3 tests/test_r7_fixes.py` (6 passed), Python compilation, `git diff --check`. Focused output: `docs/evidence/chief-digest-empty-response-tests.txt`.
+- Next: review the PR; no digest run, merge, or deployment was performed.
+
+Last updated: 2026-12-03
 
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.

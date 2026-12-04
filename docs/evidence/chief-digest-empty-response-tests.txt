@@ -1,0 +1,12 @@
+unittest.case.FunctionTestCase (test_accepts_supplied_pmid) ... ok
+unittest.case.FunctionTestCase (test_allowed_pmids_are_the_ones_listed_in_the_prompt) ... ok
+unittest.case.FunctionTestCase (test_rejects_empty_digest_when_there_are_no_new_papers) ... ok
+unittest.case.FunctionTestCase (test_rejects_fabricated_pmid) ... ok
+unittest.case.FunctionTestCase (test_rejects_fabricated_pmid_in_a_group) ... ok
+unittest.case.FunctionTestCase (test_rejects_uncited_paper_claim) ... ok
+unittest.case.FunctionTestCase (test_year_in_brackets_is_not_a_citation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
