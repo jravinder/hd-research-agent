@@ -40,6 +40,16 @@ def test_rejects_uncited_paper_claim():
             raise AssertionError("Uncited paper claim was accepted")
 
 
+def test_rejects_empty_digest_when_there_are_no_new_papers():
+    with patch.object(digest_writer, "ask", return_value="  \n"):
+        try:
+            digest_writer.write_digest([], {"hypotheses": [{"drug": "Example", "target": "HTT", "scores": [50]}]}, {})
+        except ValueError as exc:
+            assert "empty" in str(exc).lower()
+        else:
+            raise AssertionError("Empty model output was accepted as a weekly digest")
+
+
 def test_rejects_fabricated_pmid_in_a_group():
     for reply in ("Two results [12345678, 99999999].", "See PMIDs 12345678 and 99999999."):
         with patch.object(digest_writer, "ask", return_value=reply):
