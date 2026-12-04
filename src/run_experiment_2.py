@@ -243,6 +243,9 @@ def run():
         print()
         time.sleep(2)
 
+    if not analyses:
+        raise RuntimeError("No full-text papers were analyzed; preserving published EXP-002 artifacts")
+
     # Phase 2: Cross-paper synthesis
     print(f"\nPhase 2: Synthesizing across {len(analyses)} papers...\n")
     synthesis = synthesize_across_papers(analyses)

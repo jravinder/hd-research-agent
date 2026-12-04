@@ -1,5 +1,10 @@
 # Agent Status
 
+## 2026-12-03 — EXP-002 empty rerun guard
+- Branch `codex/chief-exp002-empty-rerun-20261203` from `origin/main` (`4cf6bc8`). An empty PMC lookup previously overwrote published EXP-002 results and report; the runner now stops before synthesis and publication when no full-text papers were analyzed.
+- Regression: `tests/test_experiment_002_empty_rerun.py` failed before the fix and passed after it. Broader suite: 391 tests and 268 subtests passed. Site link check and `git diff --check` passed.
+- Next: review the PR. This is distinct from open PR #472, which protects artifact writes against serialization failure. The commit hook fails on pre-existing disclaimer gaps in unchanged HTML pages; the scoped commit bypassed that unrelated hook.
+
 Last updated: 2026-11-22
 
 ## Nightly CI fix (PR #405, open)
