@@ -5,9 +5,15 @@ Last updated: 2026-12-07
 ## Pair state (read first)
 - Rule: doer + reviewer, see "Pair work" in CLAUDE.md (AGENTS.md links to it).
 - Reviewer: Claude session "hd". Doer: Chief Codex (agy has no HD session yet).
-- Open doer work, not yet reviewed: Chief Codex PRs #503 to #561 (about 57, from 2026-11-28 to 2026-12-03), and daily PRs #535, #563, #564.
-- Next action: merge all open Chief Codex PRs together on main in a worktree, run the full CI steps, then review each PR and send fixes back on its branch.
-- GitHub Actions minutes reset 2026-12-01; check that CI runs again on new pushes.
+- Doer work under review: Chief Codex PRs #503 to #561 and daily PRs #563, #564 (60 PRs).
+- Batch check 2026-12-07 (all 60 merged on main ef... in a worktree, local CI steps): 52 merge together; main alone is green.
+- Fixes sent to the doer:
+  1. 15 new tests import `src.` without adding the repo root to `sys.path`, so `python tests/<file>.py` (how CI runs them) fails on each branch: #505, #509, #512, #521, #527, #529, #532, #534, #540, #543, #551, #553, #556, #557, #561. Use the same path setup as the existing tests.
+  2. #514 (media allowlist) breaks tests/test_site_checks.py on its own: fixture media/figure.png is not allowlisted (5 errors).
+  3. tests/test_local_preview_backend.py fails in the batch with `No module named scripts` (likely #530).
+  4. Code conflicts between PRs in the batch: scripts/prepare_vercel_static.py (#515, #528), tests/test_data_resilience.py (#516, #520), src/agents/run_all.py (#517, #544), api/chat.py (#537, #549).
+- GitHub Actions starts no jobs: "recent account payments have failed or your spending limit needs to be increased". Every red CI check is noise until Ravi fixes billing. Verify locally.
+- Next action: when the doer pushes fixes, rerun the batch merge and the local CI steps; then review each PR's diff.
 
 ## Fix PRs merged (2026-11-25)
 - Main is `ea623a8`. Chief merged 30 reviewed fix PRs in this order: #408, #406, #409, #411, #413 to #422, #425, #412, #427 to #436, #438 to #441. Earlier merges: #405 (ubuntu-24.04 runners, with #426), #423, #424, #437.
