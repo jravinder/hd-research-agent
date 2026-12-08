@@ -2691,3 +2691,6 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Link check and guardrails passed. No asset is very large.
 - Fix: targets.html MSH3 card. Removed the unsourced "single dose blocks expansion 4 months" figure. PR #564.
 - Follow-up: confirm PMID 38267530 with esummary, then cite it on the MSH3 di-valent siRNA bullet.
+
+## 2026-12-08
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
