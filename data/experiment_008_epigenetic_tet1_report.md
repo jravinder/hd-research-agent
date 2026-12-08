@@ -16,7 +16,10 @@ TET1 suppression appears to run in parallel with the initial lipid raft disrupti
 ## Top Findings
 
 1. Epigenetic dysregulation (TET1 suppression) is an early molecular event preceding clinical HD symptoms, establishing a viable pre-symptomatic intervention window.
-2. The lipid-proteostasis cascade and epigenetic failure are likely interconnected: Lipid stress $ightarrow$ Proteotoxic burden $ightarrow$ Impaired TET/DNA methylation $ightarrow$ Transcriptional dysregulation.
+2. The lipid-proteostasis cascade and epigenetic failure are likely interconnected: Lipid stress $
+ightarrow$ Proteotoxic burden $
+ightarrow$ Impaired TET/DNA methylation $
+ightarrow$ Transcriptional dysregulation.
 3. Ascorbate represents the most mechanistically sound, low-risk candidate to restore TET activity and complement the lipid-first therapeutic strategy.
 
 ## Top Drug Candidates
@@ -52,3 +55,9 @@ Investigate the synergistic effect of restoring lipid raft integrity (Exp 7) and
 
 *Disclaimer: AI-generated educational content. Not clinical advice.*
 *Model: Gemma 4 local inference. Data: PubMed (last 24 months).*
+
+## Limitations
+
+- AI-assisted literature triage; hypotheses and scores are computational and unvalidated.
+- Findings rely on available PubMed abstracts/papers at run time and have not been reviewed by HD clinicians or tested in wet-lab or clinical studies.
+- Educational research record only, not medical advice.

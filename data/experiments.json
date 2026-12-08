@@ -184,7 +184,7 @@
     "results": "data/experiment_006_june2026_results.json",
     "page": null,
     "reviewed_sources": {
-      "data/experiment_006_june2026_report.md": "afcb5a811c71a576a4ec1571d01b8c4e3b9a1393bccff6f4f9fb9a4fd37ce110",
+      "data/experiment_006_june2026_report.md": "949f9e6a3295500beaa5f7750f96b2a259f15e9aed7a206925eb0134651bc811",
       "data/experiment_006_june2026_results.json": "0eaaa63a94fc065b40eff962980fe85a1be2fdcb7248c71585d814da85b3dca7"
     },
     "version": 1,
@@ -211,7 +211,7 @@
     "results": "data/experiment_007_lipid_proteostasis_results.json",
     "page": "experiment-7.html",
     "reviewed_sources": {
-      "data/experiment_007_lipid_proteostasis_report.md": "89e5ad1318cf562e9fd83bd1b2e2249f5a3fa40ff81a810ff5c9d9101d0df399",
+      "data/experiment_007_lipid_proteostasis_report.md": "c5b16cead13c8e9222bf96a848dc99e4363e9796bba47f1c4fc4f85c99e90b07",
       "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26",
       "experiment-7.html": "a1cde30ca62ba2d6125fe079168593955512af4dbd859c6b46cad7161fba3cf7"
     },
@@ -239,7 +239,7 @@
     "results": "data/experiment_008_epigenetic_tet1_results.json",
     "page": "experiment-8.html",
     "reviewed_sources": {
-      "data/experiment_008_epigenetic_tet1_report.md": "c2eb686f2951fb574ed27830e0c7e0abfad70b349c8094d07737d4e93d46b3aa",
+      "data/experiment_008_epigenetic_tet1_report.md": "cb4691dfce92afc108aee5cca4cd7ba7e0e5d51be423ac5d4128858bef8bb5a8",
       "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c",
       "experiment-8.html": "44c605e24439ea01d0c4c5292b20ba27ec117fb4c01e8b16269f57280a117df3"
     },
@@ -267,7 +267,7 @@
     "results": "data/experiment_009_gut_brain_axis_results.json",
     "page": "experiment-9.html",
     "reviewed_sources": {
-      "data/experiment_009_gut_brain_axis_report.md": "e77361ec130c0380df490fa06f4d40e0354142262a83053dcd4ad0d7bf1dafa6",
+      "data/experiment_009_gut_brain_axis_report.md": "f41ffa9f75e2a1a841b9889b7b4ae94a49eeff0706aeb6ec3303e1cf0a58142e",
       "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e",
       "experiment-9.html": "a02505d88e2d95bdfa9a8ac2d4e4021bfc146c5ffc664f45eb78e8fc2c37a24c"
     },
@@ -416,7 +416,7 @@
     "reviewed_sources": {
       "data/experiment_024_hdinhd_report.md": "cda9b6e6a4b64fb49436ac8bd46a6e2db603a49c5a85b43410bccfcf468b5928",
       "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a",
-      "experiment-24.html": "df26441bdc93bfbc7bc0f4d21c1bafec84eb7f786f357a1f7eeb2d585a768a4c"
+      "experiment-24.html": "aa36fa1325536c6f769cff2c4b56d1dc64854f3b030cf2615d8b571ffa13632b"
     }
   },
   {
@@ -445,7 +445,7 @@
     "reviewed_sources": {
       "data/experiment_025_paper_refresh_report.md": "e3fb7c6dd8118dd8de71cc860ac4f4078083058e0dcdcd20658e0e34e76e9b86",
       "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814",
-      "experiment-25.html": "9b78863e76dfb04a982b330acf3097c5ff8aeff5e6fd06b367b50b49ee9eb45a"
+      "experiment-25.html": "cbdfef7f8a9d252a5d0ef00794be96c705e6f5552eff29edd780f45875f7e086"
     }
   },
   {
@@ -473,7 +473,7 @@
     "reviewed_sources": {
       "data/experiment_012_blocked_report.md": "2d415d59fe850740943ab1e51c0a49021d3251043c002bb8e5199cd244a6cb4e",
       "data/experiment_012_blocked_results.json": "f0bc61a751e566458694d5af3797bfbc0505bf8184c3c927db7ca5b4d8ac52c0",
-      "experiment-12.html": "eec908d4f226277fe3cc720b478d8b1a9660593f61a9ad19464aed895888f9a7"
+      "experiment-12.html": "79ca1d4aa0f136a99bc9674d6a423ede7206c778a484a8be2b909dee18a5a5d0"
     }
   },
   {
@@ -501,7 +501,7 @@
     "reviewed_sources": {
       "data/experiment_013_blocked_report.md": "d2025eb271103b81679e3257bc33a23e7f31da89cd9e3cc5da5999834529633b",
       "data/experiment_013_blocked_results.json": "856a970a4db16102e864456450c316ae657e207244292dc8a81a0720414c952a",
-      "experiment-13.html": "384b1c8c773617643c9653ea6af087b6448b629985202abe8ec06e74775a64ef"
+      "experiment-13.html": "bc419b805a81f18df9856c84e591120f98e619254d28565524c97e7e434f2e6b"
     }
   },
   {
@@ -529,7 +529,7 @@
     "reviewed_sources": {
       "data/experiment_014_blocked_report.md": "9057ce67bc3279544c98852ecf187d7749bb4c1a405d7520a265ed979081885c",
       "data/experiment_014_blocked_results.json": "f2619e8e24d7de26b92359935c971ad26f45716cd65b54395d25cdb627842c5d",
-      "experiment-14.html": "bde8ca042d82cc7b60ae141f5afe9e66675315322aabc8f2f0368e712bb75a77"
+      "experiment-14.html": "83dba1047e6432ce8c88db4540c470598eedce7832e9e5f1934d3358f30f19e2"
     }
   },
   {
@@ -557,7 +557,7 @@
     "reviewed_sources": {
       "data/experiment_015_blocked_report.md": "c8e4bf13c765ac4f58b7bed35bcaf61e695f16af517e36d63588a69485621a45",
       "data/experiment_015_blocked_results.json": "56dc743e955279e1d26462180b71eddf5b3241d05a90c6a607a4af0866b87839",
-      "experiment-15.html": "c0ec779eda8b9e544c51f52c6f5d8f62417281791f9e5048c40a29de5be40be9"
+      "experiment-15.html": "73882339c3514833abb35ce66e09a3a9368762b48ebf869d173120a01e10f74b"
     }
   },
   {
@@ -585,7 +585,7 @@
     "reviewed_sources": {
       "data/experiment_016_blocked_report.md": "f8486fa5fa1d31b9415f0b94afb91fd47ff08daf2b7b76ebfe594e5ea7bd7122",
       "data/experiment_016_blocked_results.json": "3a0e8aab56284b08180bd3c82382fdafd14ab42831fdc88cccc61aba6b0d6b01",
-      "experiment-16.html": "3662b1210c6bb97c80de9b782edb679fd8ff3d1799e14dfc2cac271e8228efc1"
+      "experiment-16.html": "5175573ba1ffaffb85eb470182050fd19a169bb659bcc2df237b2099e64a6f09"
     }
   },
   {
@@ -613,7 +613,7 @@
     "reviewed_sources": {
       "data/experiment_017_blocked_report.md": "18e2afe16e4f343ee1173e03528534942e20a753d1bcda0a4d26c94646188d92",
       "data/experiment_017_blocked_results.json": "e9f6bdc35169d540c0a01f493eedb82c46369797784acd6986cf5251d4222e30",
-      "experiment-17.html": "4673a3063d52be6a7811449d5c46730fe14e65176aa3261ef37d19b4dacb9699"
+      "experiment-17.html": "c83b0e3e8d83f7416caf8e2e16b4d2d1c7a3df5690a02f2707d7488d907a3bb3"
     }
   },
   {
@@ -641,7 +641,7 @@
     "reviewed_sources": {
       "data/experiment_018_blocked_report.md": "4d6b63304e4f97c02759ba888511dd205d8b6dcfae859eff4002fcfe96a25620",
       "data/experiment_018_blocked_results.json": "ee5c0f870bb787fb307722d3caf95aa44655ec4a4683ce6a2db11cb95fb980a4",
-      "experiment-18.html": "8fdef1c870009807539ae9a623a201f78b7bd29e6347399f842e834bc1f006d7"
+      "experiment-18.html": "f72f18e908e8e6a3fa0e3af26361d7f80a74668426bbc8ec8be623231d4fab68"
     }
   },
   {
@@ -669,7 +669,7 @@
     "reviewed_sources": {
       "data/experiment_019_blocked_report.md": "2ab765bb7424ea6c332ea4c0fe089d5652b3bb4c218e47a129332e80ca4df830",
       "data/experiment_019_blocked_results.json": "46ab63e275b7000c00f0de938440e2102dbfe15c3aeb1ea3f50865566049deff",
-      "experiment-19.html": "967636e33bdc0640d2dbfd67c9e852b5dd7470c5f59fa9838a7b1b1072e1e419"
+      "experiment-19.html": "36057fedbe4b4823d9dd060dad36b833ab392cf10a3728389220562f41a572e8"
     }
   },
   {
@@ -697,7 +697,7 @@
     "reviewed_sources": {
       "data/experiment_020_blocked_report.md": "b3ce741eced8f45d4801bc75b224d4622ee2d69f357a63dd1d9877e6eb985b23",
       "data/experiment_020_blocked_results.json": "0648d1d6e6f5e54cc3441cc20223d8d3306866bc4c53b7bc0a3ba4f89cd1ffd1",
-      "experiment-20.html": "78ef528277d00b4c0e1ae6345b496d608c346f888f76a39a24fb353672773b15"
+      "experiment-20.html": "6b45184ae5aec3b69662bb1bdd9b44a972e7b38c9cd100ad803c8a036409dc6d"
     }
   },
   {
@@ -725,7 +725,7 @@
     "reviewed_sources": {
       "data/experiment_021_blocked_report.md": "258ef1071cd12d1534984e922f15ec8c95d44153f4ddb86a43a3b1cbca1bfbd6",
       "data/experiment_021_blocked_results.json": "143f2ffcc94b66899a2eb21bb50c9a541bc7ad14641d3bfdd2bc14dfb4a7118a",
-      "experiment-21.html": "26e60eecbda9575ab363b1561eaf6489a847dd8e798f849954ba14a1e75424f8"
+      "experiment-21.html": "bd8e5b8a2e9fbb9d2fcde714428be8dd6d9b3ee2eabc58b9b84e8cd64de76b12"
     }
   },
   {
@@ -753,7 +753,7 @@
     "reviewed_sources": {
       "data/experiment_022_blocked_report.md": "1f3bc5f2628a56b5998a926168eb284d614f52a69dd18aa3555bf2153008a6ea",
       "data/experiment_022_blocked_results.json": "4ed87ec95fcea8110525453942bcc3a7d092625ed341570ed788ccef939116e8",
-      "experiment-22.html": "43583afb9e56e14582e3ff386c012dbb5a1bb9de35985db8a6b07146d825d117"
+      "experiment-22.html": "41ecc0c97acbdb08336f2b0f1c33d776487353194ac519eeb019105abcbcd13b"
     }
   },
   {
@@ -781,7 +781,7 @@
     "reviewed_sources": {
       "data/experiment_023_blocked_report.md": "13e21e250f1f4c57023d23c7ab712c4294e8338637a40e4b1934e77320fa203f",
       "data/experiment_023_blocked_results.json": "04e4048c7e9f5039e4c65c88dc000ed33b20f9f531497d403da08dcb86282ace",
-      "experiment-23.html": "031830d62d31d27f0313ea3042aaac7e67f6b9b02949188ced0fda923d108f81"
+      "experiment-23.html": "548d255614a4fd6f87a32b905b2973b8d29fcfac0f5d213fa8212c0bb5b7b3cf"
     }
   },
   {
@@ -809,7 +809,7 @@
     "reviewed_sources": {
       "data/experiment_026_shoe_tiein_report.md": "00dd247f3b7366680cf7af8611a188e10b6f3f239e1dad2753c393d6002561dd",
       "data/experiment_026_shoe_tiein_results.json": "4ba95f082593b1f63faacafe95b437ce6f88538a2e05cb3bdf6ab5dd94b01e5c",
-      "experiment-26.html": "0507e7b16f86a5247c674ed1cc7804d8403825c39c5c018881270361f234c86f"
+      "experiment-26.html": "951bf0a84c148dbca15a8db5cb21500f625c34c727d931b1aa0a7dc688519698"
     }
   }
 ]

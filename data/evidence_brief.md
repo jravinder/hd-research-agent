@@ -1,38 +1,36 @@
 # HD Drug Candidate Evidence Brief
 
-_Generated 2026-11-23. Axes available: hypothesis_score, clinical_trials, convergence, funding._
+_Generated 2026-11-26. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
-> Triangulation over confidence: tiers reward candidates corroborated by multiple *independent* evidence axes, not a single high model score.
+_Source dates: hypothesis_score 2026-07-15 (older than 45 days); clinical_trials 2026-06-30 (older than 45 days); convergence 2026-11-26; funding 2026-07-03 (older than 45 days)._
+
+> Tiers use corroborating signals as of the source dates above. Experiment mentions alone do not establish support.
 
 | Tier | Drug | Score | Trial | Exps | Funded | Axes |
 |------|------|-------|-------|------|--------|------|
-| A | Nicotinamide Riboside (NR) / NMN | 76 | in hd trials | 1 | — | 3/4 |
-| B | anle138b | 90 | drug in other trials | 2 | — | 3/4 |
-| B | TET1 activators / DNMT inhibitors (ascor | 90 | drug in other trials | 2 | — | 3/4 |
-| B | CYP46A1 activators (efavirenz) | 88 | drug in other trials | 1 | — | 3/4 |
-| B | Tocilizumab | 80 | drug in other trials | 1 | — | 3/4 |
-| B | Tcid (UCHL3 inhibitor) | 75 | drug in other trials | 1 | — | 3/4 |
-| B | Lipid modulators / cholesterol regulator | 70 | drug in other trials | 1 | — | 3/4 |
-| B | Rifaximin / gut microbiome modulators (s | 71 | drug in other trials | 1 | — | 3/4 |
-| C | Lithium | 55 | in hd trials | 2 | — | 2/4 |
 | C | Metformin | 72 | in hd trials | 0 | — | 2/4 |
-| C | Riluzole | 45 | in hd trials | 1 | — | 2/4 |
-| C | FAN1 (FANCD2/FANCI-Associated Nuclease 1 | 70 | not checked | 2 | — | 2/4 |
-| D | Somatic CRISPR editing of Msh3 | 82 | no trials found | 1 | — | 2/4 |
+| C | Nicotinamide Riboside (NR) / NMN | 76 | in hd trials | 0 | — | 2/4 |
+| C | Lithium | 55 | in hd trials | 0 | — | 1/4 |
+| C | Riluzole | 45 | in hd trials | 0 | — | 1/4 |
+| D | anle138b | 90 | drug in other trials | 0 | — | 1/4 |
+| D | CYP46A1 activators (efavirenz) | 88 | drug in other trials | 0 | — | 1/4 |
 | D | HTT1a-selective ASO/RNA therapy | 85 | no trials found | 0 | — | 1/4 |
-| D | SKY-0515 (oral RNA splicing modifier) | 79 | not checked | 1 | — | 2/4 |
-| D | AMT-130 (uniQure AAV5-miHTT gene therapy | 80 | not checked | 1 | — | 2/4 |
-| D | Rapamycin | 68 | drug in other trials | 0 | — | 1/4 |
-| D | ECM-targeting agents (hyaluronidase, mat | 65 | drug in other trials | 0 | — | 1/4 |
+| D | TET1 activators / DNMT inhibitors (ascor | 90 | drug in other trials | 0 | — | 1/4 |
+| D | Tocilizumab | 80 | drug in other trials | 0 | — | 1/4 |
+| D | Tcid (UCHL3 inhibitor) | 75 | not verified | 0 | — | 1/4 |
+| D | Lipid modulators / cholesterol regulator | 70 | not verified | 0 | — | 1/4 |
+| D | Somatic CRISPR editing of Msh3 | 82 | no trials found | 0 | — | 1/4 |
 | D | Axonal transport restorers (kinesin/dyne | 72 | no trials found | 0 | — | 1/4 |
-| D | SPN excitability modulators (KATP channe | 66 | no trials found | 1 | — | 1/4 |
+| D | Rifaximin / gut microbiome modulators (s | 71 | drug in other trials | 0 | — | 1/4 |
 | D | PROTACs (Proteolysis Targeting Chimeras) | 83 | not checked | 0 | — | 1/4 |
+| D | SKY-0515 (oral RNA splicing modifier) | 79 | not checked | 0 | — | 1/4 |
 | D | Votoplam (Novartis) | 76 | not checked | 0 | — | 1/4 |
 | D | VO659 (CAG-repeat-targeting ASO, Vico Th | 74 | not checked | 0 | — | 1/4 |
 | D | N-Acetyl Cysteine (NAC) | 74 | not checked | 0 | — | 1/4 |
 | D | AB-1001 (AAV-delivered DARPP-32 gene the | 70 | not checked | 0 | — | 1/4 |
 | D | Valbenazine (INGREZZA, NBI-98854) | 70 | not checked | 0 | — | 1/4 |
 | D | Tominersen (RG6042 / IONIS-HTTRx) — GENE | 75 | not checked | 0 | — | 1/4 |
+| D | AMT-130 (uniQure AAV5-miHTT gene therapy | 80 | not checked | 0 | — | 1/4 |
 | D | SPK-10001 (Spark Therapeutics / Roche AA | 77 | not checked | 0 | — | 1/4 |
 | D | Pridopidine (ACR16, Huntexil) | 73 | not checked | 0 | — | 1/4 |
 | D | BDNF-TrkB pathway activators (7,8-DHF, L | 72 | not checked | 0 | — | 1/4 |
@@ -46,6 +44,7 @@ _Generated 2026-11-23. Axes available: hypothesis_score, clinical_trials, conver
 | D | Genistein (soy isoflavone) | 74 | not checked | 0 | — | 1/4 |
 | D | Calcitriol / Vitamin D3 (CYP27A1-VDR axi | 70 | not checked | 0 | — | 1/4 |
 | D | Engineered extracellular vesicles (EVs)  | 72 | not checked | 0 | — | 1/4 |
+| D | FAN1 (FANCD2/FANCI-Associated Nuclease 1 | 70 | not checked | 0 | — | 1/4 |
 | D | Polβ / BER gap-fill inhibitors (pamoic a | 70 | not checked | 0 | — | 1/4 |
 | D | HDAC inhibitors (vorinostat/SAHA, panobi | 72 | not checked | 0 | — | 1/4 |
 | D | POLD1 inhibitors / PMS1 pathway modulato | 72 | not checked | 0 | — | 1/4 |
@@ -57,7 +56,10 @@ _Generated 2026-11-23. Axes available: hypothesis_score, clinical_trials, conver
 | D | CDK5/p25 axis inhibitors (roscovitine /  | 71 | not checked | 0 | — | 1/4 |
 | D | Neuroprotective flavonoids (quercetin /  | 71 | not checked | 0 | — | 1/4 |
 | D | MSH3 ATPase inhibitors / MutSβ (MSH2-MSH | 76 | not checked | 0 | — | 1/4 |
+| D | Rapamycin | 68 | drug in other trials | 0 | — | 0/4 |
+| D | ECM-targeting agents (hyaluronidase, mat | 65 | drug in other trials | 0 | — | 0/4 |
 | D | HD-specific kinase inhibitors (MXRA8 pat | 68 | no trials found | 0 | — | 0/4 |
+| D | SPN excitability modulators (KATP channe | 66 | no trials found | 0 | — | 0/4 |
 | D | ER2001 (neural stem cell / iPSC-derived  | 67 | not checked | 0 | — | 0/4 |
 | D | Low-Intensity Focused Ultrasound (LIFU)  | 63 | not checked | 0 | — | 0/4 |
 | D | SRP-1005 (Sarepta Therapeutics HD candid | 65 | not checked | 0 | — | 0/4 |
