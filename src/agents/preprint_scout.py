@@ -180,19 +180,35 @@ def normalize_record(rec, server):
     }
 
 
-def run(days=30):
+INCREMENTAL_OVERLAP_DAYS = 2
+
+
+def window_start(end_date, days, last_run=None, incremental=False):
+    """First day to fetch. Incremental runs start 2 days before the last run,
+    never earlier than `days` back, so a missed run is still covered."""
+    earliest = end_date - timedelta(days=days)
+    if not incremental or not last_run:
+        return earliest
+    try:
+        last = datetime.fromisoformat(str(last_run)).date()
+    except ValueError:
+        return earliest
+    return min(end_date, max(earliest, last - timedelta(days=INCREMENTAL_OVERLAP_DAYS)))
+
+
+def run(days=30, incremental=False):
     state = load_preprints()
     seen_keys = set(state["preprints"].keys())
     corpus_titles = load_corpus_titles()
 
     end_date = datetime.now().date()
-    start_date = end_date - timedelta(days=days)
+    start_date = window_start(end_date, days, state.get("last_run"), incremental)
     start_s = start_date.isoformat()
     end_s = end_date.isoformat()
 
     print(f"\n{'='*50}")
     print(f"Preprint Scout Agent — {datetime.now().strftime('%Y-%m-%d %H:%M')}")
-    print(f"Window: {start_s} -> {end_s} ({days} days)")
+    print(f"Window: {start_s} -> {end_s} ({(end_date - start_date).days} days)")
     print(f"Existing preprints: {len(seen_keys)}")
     print(f"{'='*50}\n")
 
@@ -251,7 +267,7 @@ def run(days=30):
     print(
         f"\nPreprint scout: {new_total} new HD preprints from biorxiv "
         f"({counts['biorxiv']}) and medrxiv ({counts['medrxiv']}). "
-        f"Posted in last {days} days."
+        f"Posted {start_s} to {end_s}."
     )
     if not network_ok:
         print(
@@ -263,8 +279,10 @@ def run(days=30):
 def main():
     parser = argparse.ArgumentParser(description="HD Preprint Scout (biorxiv + medrxiv)")
     parser.add_argument("--days", type=int, default=30, help="Lookback window in days (default 30)")
+    parser.add_argument("--incremental", action="store_true",
+                        help="Fetch only since the last run (2-day overlap), at most --days back")
     args = parser.parse_args()
-    run(days=args.days)
+    run(days=args.days, incremental=args.incremental)
 
 
 if __name__ == "__main__":
