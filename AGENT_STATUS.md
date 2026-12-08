@@ -14,6 +14,7 @@ Last updated: 2026-12-07
   3. tests/test_local_preview_backend.py fails in the batch with `No module named scripts` (likely #530).
   4. Code conflicts between PRs in the batch: scripts/prepare_vercel_static.py (#515, #528), tests/test_data_resilience.py (#516, #520), src/agents/run_all.py (#517, #544), api/chat.py (#537, #549).
 - GitHub Actions starts no jobs: "recent account payments have failed or your spending limit needs to be increased". Every red CI check is noise until Ravi fixes billing. Verify locally.
+- CI minutes: PR #565 cuts Actions minutes about 3x per PR (cancel superseded PR runs, docs-only PRs skip Tests, shoe WebGL test once and only when it changes, incremental preprint scan, daily smoke). Supersedes #344. Not measured on Actions yet (billing block).
 - Next action: when the doer pushes fixes, rerun the batch merge and the local CI steps; then review each PR's diff.
 
 ## Fix PRs merged (2026-11-25)
