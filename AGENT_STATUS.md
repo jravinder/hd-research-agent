@@ -5,6 +5,7 @@ Last updated: 2026-12-07
 ## Pair state (read first)
 - Rule: doer + reviewer, see "Pair work" in CLAUDE.md (AGENTS.md links to it).
 - Reviewer: Claude session "hd". Doer: Chief Codex (agy has no HD session yet).
+- Chief is the Claude session github-46 (in ~/github). The session named "chief" in ListAgents is personalos; do not message it for HD.
 - Doer work under review: Chief Codex PRs #503 to #561 and daily PRs #563, #564 (60 PRs).
 - Batch check 2026-12-07 (all 60 merged on main ef... in a worktree, local CI steps): 52 merge together; main alone is green.
 - Fixes sent to the doer:
