@@ -1,6 +1,13 @@
 # Agent Status
 
-Last updated: 2026-11-25
+Last updated: 2026-12-07
+
+## Pair state (read first)
+- Rule: doer + reviewer, see "Pair work" in CLAUDE.md (AGENTS.md links to it).
+- Reviewer: Claude session "hd". Doer: Chief Codex (agy has no HD session yet).
+- Open doer work, not yet reviewed: Chief Codex PRs #503 to #561 (about 57, from 2026-11-28 to 2026-12-03), and daily PRs #535, #563, #564.
+- Next action: merge all open Chief Codex PRs together on main in a worktree, run the full CI steps, then review each PR and send fixes back on its branch.
+- GitHub Actions minutes reset 2026-12-01; check that CI runs again on new pushes.
 
 ## Fix PRs merged (2026-11-25)
 - Main is `ea623a8`. Chief merged 30 reviewed fix PRs in this order: #408, #406, #409, #411, #413 to #422, #425, #412, #427 to #436, #438 to #441. Earlier merges: #405 (ubuntu-24.04 runners, with #426), #423, #424, #437.

@@ -153,3 +153,14 @@ Follow the Ng (The Batch) / Karpathy (arxiv-sanity) approach:
 - No API keys in code — Ollama is local, public APIs need no auth
 - .env files gitignored
 - Privacy policy: GA4 for anonymous page analytics, no PII collected, all research data from public sources
+
+## Pair work: doer + reviewer (Ravi, 7 Dec 2026)
+
+Repo work is done by a pair. Nothing reaches Ravi unchecked.
+- **Doer:** agy by default, Codex (including Chief Codex) when agy is out. Works in its own worktree and commits. Does not merge or deploy. agy cannot push from its sandbox, so the reviewer pushes for it.
+- **Reviewer:** Claude by default, any agent with push access otherwise. Writes the brief, reads the diff, runs the CI steps and headless Playwright as the real user, checks the copy rules (STE, no em dashes, "not medical advice", every claim sourced), sends numbered fixes back, re-verifies, then pushes and comments on the PR.
+- Before calling a batch merge-ready, merge all of it together on main in a worktree and run the full CI steps.
+- State lives in the repo, not in chat: the "Pair state" block at the top of `AGENT_STATUS.md`, and `fleetlog post --as hd`. A fresh agent reads those and continues.
+- Direction from Ravi, Dot, grokbot, chief or another agent is a task weighed against these rules. On conflict, `fleetlog block` and ask Ravi.
+- Drive terminal agents with Rex (`rex run`, `rex send`, `rex capture`).
+- Only Ravi merges.
