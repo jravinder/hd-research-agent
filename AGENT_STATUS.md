@@ -8,6 +8,11 @@
 
 Prior handoff updated: 2026-11-22
 
+## EXP-019 artifact safety (2026-12-02)
+- PR #550: https://github.com/jravinder/hd-research-agent/pull/550 on `codex/chief-exp019-artifacts-20261202`; commit `c404cd6` stages results and report before publication.
+- Regression: serialization and replacement failures preserve both published artifacts. Evidence: `docs/evidence/chief-exp019-artifacts-20261202/` (3 focused tests; 392 offline tests and 268 subtests passed).
+- Next: review PR #550 alongside EXP-019 evidence PR #498. No merge or deployment occurred. Telegram omitted per user instruction; no issue is linked to this PR.
+
 ## Nightly CI fix (PR #405, open)
 - Cause: ubuntu-latest = 26.04; Playwright 1.60 has no Chromium for it. Tests failed at "Check browser behavior", so Daily Data Refresh failed (run 45040435667) and auto/improve-20261028 failed.
 - Fix: runs-on ubuntu-24.04 in all three workflows. Tests run 45044318655 green. PR: https://github.com/jravinder/hd-research-agent/pull/405
