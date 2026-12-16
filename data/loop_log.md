@@ -2672,6 +2672,927 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
 
+## 2026-10-28 — scheduled improvement run
+
+**Branch:** auto/improve-20261028
+**Status:** New hypothesis h084 added (berbamine, Src/AKT1/NF-kB, mitophagy)
+
+- Source: PMID 42407179 (Oct 2026), berbamine improved motor/cognitive deficits in 3-NP and hHTT130-N mouse models.
+- Not previously tracked (verified by search of tracker; no open PR mentions it).
+- Honest limits: single preclinical report, network-pharmacology-derived mechanism, no human CNS data. Score 58.
+- Refreshed data.json, regenerated index.html, link check passed.
+- Note: many stale open PRs exist (#288-#380, several claude/vibrant-rubin-*); main tracker stops at h083 while PR #380 uses h090, so id renumbering may be needed when those merge. No auto/improve-* PR was open.
+
+## 2026-10-28 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h091 added (allopregnanolone / GPER1 / ERβ neuroendocrine modulators)
+
+- Source: PMID 42811636 (Sep 2026 review). Not previously tracked (h057 genistein is a separate phytoestrogen entry).
+- Honest limits: review-level hypothesis, no new HD experimental data, score 52.
+- Used id h091 to avoid colliding with h085/h090 in other open PRs.
+- Regenerated index.html, link check passed.
+
+## 2026-10-28 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h092 added (Rab11 recycling-endosome trafficking modulators)
+
+- Source: PMID 42786547 (Sep 2026 review). Not previously tracked (h015 covers axonal transport motors only).
+- Honest limits: review-level, no selective Rab11 drugs exist, score 44.
+- data.json not refreshed this run (still 2026-10-21); index.html regenerated, link check passed.
+
+## 2026-10-28 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h093 added (aggregate-responsive ARAA autophagy gene circuit)
+
+- Source: PMID 42801535 (Sep 2026, Adv Sci), R6/2 mice. Not previously tracked.
+- Honest limits: single preclinical report, abstract excerpt only reviewed, delivery/immunogenicity unknown, score 41.
+- Refreshed data.json (needed `pip install requests`), regenerated index.html, link check passed.
+
+## 2026-10-29 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities was unreachable from this environment (proxy 403), so only the cached data.json corpus (2026-10-21) could be scanned.
+- Candidates checked: PMID 42818184 (AQP4 restoration, zQ175 preprint) is already covered by the existing glymphatic/AQP4 hypothesis; remaining recent papers are reviews or already tracked (h084, h091-h093, SOM3355).
+- Many stale open PRs remain (#288-#380); id renumbering may be needed when they merge.
+
+## 2026-10-29 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the egress proxy; cached corpus (2026-10-21) was already scanned earlier today.
+- No code or site changes this run.
+
+## 2026-10-29 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still returns proxy 403 from this environment; cached corpus (2026-10-21) already scanned in earlier runs today.
+- No code or site changes this run.
+
+## 2026-10-29 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still returns proxy 403; cached corpus (2026-10-21) already scanned in earlier runs today.
+- No code or site changes this run.
+
+## 2026-10-30 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the egress proxy (connect_rejected); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-30 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the egress proxy (connect_rejected); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-30 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the egress proxy (connect_rejected); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-30 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still unreachable from the cloud egress proxy; cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-31 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still unreachable from the cloud egress proxy (CONNECT 403); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-31 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities unreachable from the cloud egress proxy (no connection); data fetcher also lacks `requests` in this sandbox. Cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-31 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the cloud egress proxy (CONNECT 403); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-10-31 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still blocked by the cloud egress proxy (CONNECT 403); `requests` missing in sandbox so data_fetcher.py cannot run. Cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-11-01 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still unreachable from the cloud egress proxy; cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-11-01 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the cloud egress proxy (connect_rejected); cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-11-01 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the cloud egress proxy (CONNECT 403); `requests` not installed in this sandbox. Cached corpus (2026-10-21) already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-11-02 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, rebased onto origin/main incl. 2026-11-01 data refresh)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities refused by the cloud egress proxy (connect_rejected); data.json (2026-11-01) is the latest available and was kept from main. Cached corpus already scanned in earlier runs.
+- Rebase conflicts in data.json/index.html resolved by taking main's versions; all hypotheses (h084, h091-h093) retained.
+- No code or site changes this run.
+
+## 2026-11-02 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities unreachable from the cloud egress proxy (no response); cached corpus already scanned in earlier runs.
+- No code or site changes this run.
+
+## 2026-11-02 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381)
+**Status:** New hypothesis h094 added (Withaferin A, Nrf2/ARE activator)
+
+- Source: PMID 42891785 (Molecular Neurobiology, Oct 2026), a review of Withaferin A in HD; found in the cached 2026-11-01 corpus. Not previously a tracked hypothesis (checked h001-h093).
+- Only the truncated abstract was available; score is low (38) and the entry flags that it is a review of mostly preclinical work.
+- PubMed live fetch not attempted beyond cached data.json (egress proxy blocks E-utilities in earlier runs).
+- index.html regenerated; link check passed.
+
+## 2026-11-03 (rolling PR #381)
+
+- Rebased auto/improve-20261028 onto origin/main (index.html conflict resolved by regenerating).
+- Refreshed data.json (was ~18h old).
+- Added **h095** Miro1 (RHOT1) modulators from PMID 42865193 (Oct 2026 review). Verified not tracked (no Miro1/Crym in tracker); distinct from h015 (transport motors) and h053 (mitophagy). Score 34, preclinical. Abstract truncated; review only.
+- Noted but not added: Striatal astrocyte Crym loss (PMID 42863471), candidate for a future run.
+
+## 2026-11-07 (rolling PR #381)
+
+- Rebased auto/improve-20261028 onto origin/main (conflicts in index.html/data.json resolved by regenerating / taking main's data.json).
+- Added **h096** Cas9 nickase CAG repeat contraction from PMID 42905851 (Sci Transl Med, Oct 2026). Verified no nickase/contraction entries in tracker; distinct from h013, h083. Score 44, preclinical. Abstract truncated.
+- Noted for later: Crym astrocyte loss (PMID 42863471), NfL/mHTT staging (PMID 42876089).
+
+## 2026-11-07 (second run, rolling PR #381)
+
+- data_fetcher not re-run (no `requests` in the cloud image at start; cached 2026-11-06 corpus used).
+- Added **h097** astrocytic Crym (mu-crystallin) restoration from PMID 42863471 (Neuron, Oct 2026). Verified no Crym entry in tracker. Score 40, preclinical, abstract-only.
+- Methylene blue (PMID 42939402) already tracked, skipped. Still pending: NfL/mHTT staging (PMID 42876089).
+
+## 2026-11-08 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, origin/main merged in; no history rewrite)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities refused by the cloud egress proxy (CONNECT 403); data.json (2026-11-07) kept. Cached corpus already scanned.
+- index.html conflict resolved by regenerating; hypotheses h084, h091-h097 retained.
+- No code or site changes this run.
+
+## 2026-11-08 (second run, rolling PR #381)
+
+- Branch already contains origin/main (merged, no history rewrite).
+- PubMed E-utilities still unreachable from the cloud sandbox; no fresh papers. Cached corpus already scanned; no new drug candidate. Pending non-drug item: NfL/mHTT staging (PMID 42876089).
+- Site link check passes. No hypothesis added.
+
+## 2026-11-08 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381, merged origin/main, index.html regenerated)
+**Status:** New hypothesis h098 added (Rhes-pathway inhibitors, lonafarnib repurposing)
+
+- Source: PMID 42979923 (Oct 2026), Rhes as a modulator of PINK1/Parkin mitophagy. Rhes/farnesyltransferase not previously tracked.
+- Hypothesis only, scored 58; evidence-against lists review-level evidence and off-target risk.
+- data.json fresh (2026-11-08T15:06). data_fetcher not run (`requests` missing in sandbox).
+
+## 2026-11-09 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main ad50ccf)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the cloud egress proxy (CONNECT 403); data.json (2026-11-08T15:06) kept, cached corpus already scanned.
+- Tracker unchanged (h098 latest). Pending non-drug item: NfL/mHTT staging (PMID 42876089).
+- A commit-by-commit rebase of this branch conflicts on generated files, so origin/main stays merged in rather than rebased; no history rewrite.
+
+## 2026-11-09 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities unreachable from the sandbox (HTTP 000); `requests` not installable, so data_fetcher not run. data.json (2026-11-08T15:06) kept.
+- Tracker unchanged (h098 latest). No code or site changes.
+
+## 2026-11-09 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the egress proxy (connect_rejected); data.json (2026-11-08T15:06) kept.
+- Tracker unchanged (h098 latest). No code or site changes, so index.html not regenerated.
+
+## 2026-11-10 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed E-utilities still refused by the egress proxy (connect_rejected); data.json (2026-11-08T15:06) kept.
+- Tracker unchanged (h098 latest). No code or site changes, so index.html not regenerated.
+- Skipped a commit-by-commit rebase (conflicts on generated files; would force-push); branch already contains origin/main.
+
+## 2026-11-10 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h099 added (border-associated macrophage preservation / CSF-flow support)
+
+### Source signal
+PMID 42856241 (bioRxiv preprint, Oct 2026): depleting border-associated macrophages (BAMs) in zQ175DN mice impairs CSF flow and worsens extranuclear mutant huntingtin aggregation.
+
+### What was done
+- Added **h099** to data/hypotheses_tracker.json [score: 48, status: exploring]. Framed as a two-sided hypothesis: support BAM function for border clearance, and flag CSF1R-inhibitor microglia depletion (PLX3397/PLX5622) as needing a CSF-flow safety readout in HD.
+- Regenerated index.html via build_site.py --no-deploy (90 drug ideas); site link check passed.
+
+### Differentiation
+- h068 = glymphatic enhancers (AQP4, melatonin, acetazolamide): fluid-pathway level, not an immune cell.
+- h001/h039/h043/h051 = suppress inflammation; h099 = preserve a protective immune cell population.
+
+### Honest limits
+- Single mouse-model preprint; loss-of-function only (depletion harms does not prove boosting helps).
+- PubMed E-utilities still refused by the egress proxy; only title, keywords and abstract opening from data.json (2026-11-08) were used.
+
+## 2026-11-11 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h100 added (isozyme-selective GSK-3α / GSK-3β inhibitors)
+
+### Source signal
+PMID 43001729 (J Neurochem, Nov 2026): isozyme-specific inhibition of GSK-3α vs GSK-3β gives distinct cellular responses in patient-derived HD fibroblasts (keywords: mTORC1, lysosome, mitochondria, cytoskeleton, proteomics). Found in the open 2026-11-10 data refresh (PR #391), which is not yet merged into main.
+
+### What was done
+- Added **h100** to data/hypotheses_tracker.json [score: 50, status: exploring].
+- Regenerated index.html via build_site.py --no-deploy (91 drug ideas); site link check passed.
+
+### Differentiation
+- h002 = lithium, a non-selective GSK-3 inhibitor framed around TDP-43. h100 = choosing one isozyme to keep benefit and avoid pan-GSK-3 liabilities (e.g. Wnt/beta-catenin activation).
+
+### Honest limits
+- Fibroblasts only; abstract truncated in our corpus, so the direction of effect for each isozyme is not confirmed here. BRD0705 / BRD3731 are named as example tool compounds, not as the compounds used in the paper.
+- PubMed and ClinicalTrials.gov still refused by the egress proxy (connect_rejected); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import.
+
+## 2026-11-11 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h101 added (miR-196a replacement / RAD23B-mediated aggregate clearance)
+
+### Source signal
+PMID 42786474 (J Biomed Sci, Sep 2026): miR-196a reduces mutant huntingtin aggregates through Rad23b-mediated degradation. Already sitting unanalyzed in data/corpus.json from the 2026-10-04 paper scout, never turned into a hypothesis. Supported by PMID 42716230 (Neurobiol Dis, Oct 2026), a review of miRNA dysregulation across polyglutamine diseases.
+
+### What was done
+- Added **h101** to data/hypotheses_tracker.json [score: 48, status: exploring].
+- Rewrote the tracker with ensure_ascii=False so Greek letters and en dashes stay readable instead of re-escaping the whole file on every run.
+- Regenerated index.html via build_site.py --no-deploy (92 drug ideas); site link check passed.
+
+### Differentiation
+- h033 (AMT-130) uses an artificial miRNA scaffold to silence HTT mRNA before translation. h101 acts downstream, on protein already made and aggregated, via a proteasome shuttle (RAD23B) rather than autophagy.
+- Distinct from the autophagy-centred clearance hypotheses already tracked (h006 and the TFEB/lysosome family).
+
+### Honest limits
+- Single group's line of work; no independent replication of the Rad23b mechanism in our corpus.
+- A microRNA has many targets; off-target transcript effects in neurons were not assessed.
+- Abstract truncated in our corpus and full text not retrieved: PubMed and ClinicalTrials.gov are still refused by the egress proxy (connect_rejected), `requests` is not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
+
+## 2026-11-11 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h102 added (Lycium barbarum glycopeptide, LbGP)
+
+### Source signal
+PMID 42821422 (Neural Regen Res, Sep 2026): Lycium barbarum glycopeptide alleviates neuropathology in HD mouse models. Sitting unanalyzed in data/corpus.json since the 2026-11-02 paper scout. No Lycium / goji / LbGP entry existed in the tracker.
+
+### What was done
+- Added **h102** to data/hypotheses_tracker.json [score: 44, status: exploring]. Framed as a cheap, fast independent-replication target with pre-registered endpoints.
+- Regenerated index.html via build_site.py --no-deploy (93 drug ideas); site link check passed.
+
+### Differentiation
+- h094 (Withaferin A) is a single steroidal lactone acting via Nrf2/ARE; LbGP is a glycopeptide fraction with separate chemistry and evidence.
+
+### Honest limits
+- Abstract truncated before the results; mechanism, models, dose and effect sizes are not confirmed here.
+- Natural-product fractions raise standardisation and brain-exposure questions; mouse data only.
+- PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. Newest refresh (PR #392, 2026-11-11) was scanned read-only; its 20 papers were already tracked or not drug signals.
+- Considered and deferred: PMID 42567782 (IL-6 trans-signalling review, sgp130Fc-style selective blockade). Overlaps h001 (tocilizumab) and is a non-HD-specific review; a candidate for a future run if HD data appears.
+
+## 2026-11-12 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h103 added (intranasal esketamine for treatment-resistant depression in HD)
+
+### Source signal
+PMID 42752279 (Journal of Huntington's Disease, Sep 2026; Saft et al.): case report of a person with HD and long-standing treatment-resistant depression who improved within three days of intranasal esketamine (BDI 29 to 5), sustained at three-month follow-up. Unanalyzed in the paper-scout corpus since 2026-11-01. No ketamine / esketamine entry existed in the tracker.
+
+### What was done
+- Added **h103** to data/hypotheses_tracker.json [score: 38, status: exploring]. Framed as a quality-of-life / symptomatic hypothesis, testable through observational records (for example Enroll-HD) or a small monitored case series at HD specialist centres.
+- Regenerated index.html via build_site.py --no-deploy (94 drug ideas); site link check passed.
+
+### Differentiation
+- h090 (SOM3355) targets chorea; the glutamate hypotheses already tracked aim at neuroprotection. h103 is the first tracked hypothesis aimed at HD mood symptoms.
+
+### Honest limits
+- n=1 case report: no control, cannot estimate a response rate; HD-specific tolerability (cognition, movement, blood pressure) unknown. Symptomatic only. Not medical advice.
+- PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept; newest refresh corpus (PR #392) scanned read-only.
+- Considered for a future run: PMID 42875680 (class II HDAC modulation review; HDAC4/HDAC6 are not covered by h064, which is class I), and PMID 42567782 (IL-6 trans-signalling).
+
+## 2026-11-12 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h104 added (class II HDAC modulation: HDAC6-selective inhibitors and HDAC4 reduction)
+
+### Source signal
+PMID 42875680 (Molecular Neurobiology, Oct 2026; Gupta et al.): review of class IIa (HDAC4/5/7/9) and class IIb (HDAC6/10) histone deacetylases as neural-homeostasis targets. Unanalyzed in the paper-scout corpus since 2026-10-15 and flagged by the two previous runs as uncovered. The tracker's only HDAC hypothesis (h064) is class I (HDAC1/2/3).
+
+### What was done
+- Added **h104** to data/hypotheses_tracker.json [score: 46, status: exploring]. Testable idea: head-to-head of a brain-penetrant HDAC6-selective inhibitor vs HDAC4 lowering in one HD model, with axonal-transport, aggregate and motor endpoints.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- h064 acts on nuclear chromatin (class I, p21); h070 activates the CBP writer. h104 targets cytoplasmic deacetylases: tubulin acetylation / BDNF transport (HDAC6) and cytoplasmic mHTT aggregation (HDAC4, scaffold function).
+
+### Honest limits
+- Source is a review, not new HD data; abstract truncated and full text not retrieved.
+- Supporting HD work cited by author/year (Dompierre 2007, Mielcarek 2013, Bobrowska 2011) from prior knowledge; PMIDs not re-verified this run because PubMed is unreachable.
+- HDAC6 knockout did not rescue R6/2 mice; HDAC4 benefit is scaffold-dependent, so catalytic inhibitors may not reproduce it.
+- PubMed E-utilities still refused by the egress proxy; `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
+- Still deferred: PMID 42567782 (IL-6 trans-signalling review; overlaps h001).
+
+## 2026-11-12 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** Refined existing hypothesis h057 (genistein). No new drug added, to avoid a duplicate.
+
+### Source signal
+PMID 42500999 (Journal of Huntington's Disease, Nov 2026; Gaffke, Rintz, Podlacha et al.): early, pre-symptomatic administration of genistein (4',5,7-trihydroxyisoflavone) in R6/1 mice, testing prevention of severe HD symptoms. It is in the newest daily refresh (PR #394, 2026-11-12). Genistein is already tracked as h057, so this is new evidence for that entry, not a new candidate.
+
+### What was done
+- h057: appended the refinement to the rationale, added PMID 42500999 to source_pmids (a new field on this entry, which records both PMIDs), added one evidence_for item and one evidence_against item, and logged a re-review score (held at 74). total_refinements 53 to 54.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Honest limits
+- Score held, not raised: both in vivo genistein studies come from the same group and the same exon-1 R6/1 model. Independent replication in a full-length model (e.g. zQ175) is still missing.
+- Abstract truncated in our corpus; effect sizes were not verified.
+- PubMed E-utilities still refused by the egress proxy (CONNECT 403); `requests` not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept; PR #394 corpus scanned read-only.
+- The rest of the PR #394 refresh was checked: those papers were either tracked already (BAMs h099, Cas9 nickase h096, esketamine h103, somatic expansion h013/h083) or are not drug signals (NfL staging, myelin lipidomics, fetal progenitors, rhythm training, chorea guidelines).
+- Still deferred: PMID 42567782 (IL-6 trans-signalling; overlaps h001).
+
+## 2026-11-13 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h105 added (LIG1 fidelity modulation)
+
+### Source signal
+PMID 41770933 (PNAS, Mar 2026; Lee, Kim, Beier, Kovalenko et al.): an HD onset-modifier variant in LIG1 increases ligase fidelity and suppresses somatic CAG repeat expansion. It has been sitting unanalyzed in data/corpus.json since the 2026-03-28 paper scout. LIG1 appears in the EXP-004 somatic-CAG report only as a pathway label; no tracker entry covered it.
+
+### What was done
+- Added **h105** to data/hypotheses_tracker.json [score: 52, status: exploring].
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- The tracker already held every other node of the somatic expansion pathway: MSH3 (h013 genetic KO, h083 ATPase inhibitors), PMS1 (h067, h072), MLH3 (h073), Pol-beta/BER gap-fill (h063), FAN1 (h062). LIG1, the final nick-sealing step, was the missing one.
+- Direction of effect is the opposite of the other entries: the human genetics point to a ligase that discriminates substrates better, so the goal is to bias LIG1 toward high-fidelity ligation, not to block an enzyme that is essential for replication.
+
+### Honest limits
+- No small molecule is known to modulate LIG1 fidelity. This is a target hypothesis, not a drug candidate.
+- Abstract truncated in our corpus and full text not retrieved: PubMed E-utilities are still refused by the egress proxy (CONNECT 403) and `requests` is not installable, so data_fetcher.py was not run and build_site.py ran with a local stub for the unused import. data.json (2026-11-08) kept.
+- Expansion suppression would be expected to slow progression at best, and its clinical benefit in people has not been shown.
+- Considered and deferred: PMID 41672134 (P2X7 receptor blockers, non-HD-specific review; overlaps the neuroinflammation entries) and PMID 41841355 (thienopyrazine RNA-splicing modulators, which overlap h023/h024/h072). PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-13 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** No new hypothesis added this run. Tracker unchanged at 96 entries (h001-h105).
+
+### What was done
+- PR hygiene: reused rolling PR #381; no new branch or PR opened. Branch was 0 commits behind origin/main.
+- Scanned data/corpus.json (214 papers) for PMIDs not yet referenced in the tracker or this log: 191 remain unreferenced, most of them reviews or non-HD papers.
+- A tracker edit for one candidate was started but did not complete, so nothing was written. index.html was not regenerated because no input changed.
+
+### Notes for the next run
+- `requests` now installs with `python3 -m pip install requests`, so build_site.py no longer needs the local import stub.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets are still refused by the egress proxy (CONNECT 403, policy denial), so data_fetcher.py was not run. data.json (2026-11-08) kept.
+- Unreferenced HD-specific corpus papers with original data that a future run could assess: PMID 42037491 (iloperidone, juvenile HD neurons), PMID 42474536 (alogliptin), PMID 41591821 (pazopanib, 3-NP model). None was evaluated in depth this run.
+
+## 2026-11-13 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h106 added (iloperidone, juvenile-onset HD)
+
+### Source signal
+PMID 42037491 (The FEBS Journal, Apr 2026; Fornetti, Galluzzi, Frezzini, Exertier, Brufani et al.): the FDA-approved antipsychotic iloperidone mitigated disease-related phenotypes in juvenile HD cortical neurons, possibly via sigma-1 receptor modulation. In data/corpus.json since 2026-04-30 and listed by the previous run as worth assessing. Iloperidone did not appear anywhere in the tracker.
+
+### What was done
+- Added **h106** to data/hypotheses_tracker.json [score: 44, status: exploring]. Tracker now holds 97 entries.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- h035 (pridopidine) is the only other sigma-1 entry: a selective S1R agonist with no approved indication. Iloperidone is a marketed drug whose main pharmacology is D2/5-HT2A antagonism, with S1R as a proposed extra mechanism.
+- First tracker entry aimed specifically at juvenile-onset HD.
+
+### Honest limits
+- One in vitro study in cultured neurons. No animal or human efficacy data for iloperidone in HD, hence the low score.
+- The authors call the sigma-1 mechanism possible, not shown. The suggested first experiment is an S1R antagonist or knockdown control.
+- Abstract truncated in our corpus and full text not retrieved, so effect sizes, cell model details and concentrations were not verified. The mechanism note in the corpus came from an automated summary of the truncated abstract.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets are still unreachable from this environment (egress policy), so data_fetcher.py was not run. data.json (2026-11-08) kept; the 2026-11-12 refresh (PR #394) was scanned read-only and held no untracked drug signal.
+- Note for future runs: this branch contains merge commits, so `git rebase origin/main` rewrites it even when it is already up to date. Check `git merge-base --is-ancestor origin/main HEAD` first and skip the rebase when it passes.
+- Still unassessed: PMID 42474536 (alogliptin, review) and PMID 41591821 (pazopanib, 3-NP toxin model). PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-15 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h107 added (pazopanib, necroptosis RIPK1/RIPK3/MLKL)
+
+### Source signal
+PMID 41591821 (Drug Development Research, Apr 2026; Eltarzy, Rabie, Sayed, Ahmed, Ahmedy): the anti-cancer kinase inhibitor pazopanib modulated RIPK1/RIPK3/MLKL necroptosis and PGAM5/DRP1 fission signalling in the 3-NP rat model of HD. In data/corpus.json since 2026-04-09 and listed by earlier runs as worth assessing. Pazopanib and necroptosis did not appear anywhere in the tracker.
+
+### What was done
+- Added **h107** to data/hypotheses_tracker.json [score: 40, status: exploring]. Tracker now holds 98 entries.
+- Regenerated index.html via build_site.py --no-deploy; site link check passed.
+
+### Differentiation
+- First tracker entry on necroptosis. Mitochondrial entries so far cover cristae (h044), NAD+ (h021), pyruvate import (h047) and mitophagy (h053), not the RIPK3-PGAM5-DRP1 link.
+
+### Honest limits
+- One toxin-model (3-NP) study; no genetic-model or human data, hence the low score.
+- Abstract truncated to 500 characters in our corpus; doses and effect sizes not verified.
+- Pazopanib has limited brain penetration (efflux substrate) and a hepatotoxicity boxed warning.
+- PubMed, ClinicalTrials.gov and Open Targets are still refused by the egress proxy, so data_fetcher.py was not run. data.json (2026-11-08) kept.
+- Still unassessed: PMID 42474536 (alogliptin, review article, no original data). PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-15 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; 0 commits behind origin/main)
+**Status:** New hypothesis h108 added (miMSH3, AAV-delivered artificial miRNA against MSH3)
+
+### Source signal
+PMID 42951910 (Nature Communications, Oct 2026; Simpson BP, Ranum PT, Leib DE et al.), "Computational modeling and preclinical evaluation support targeting somatic instability for Huntington's disease treatment." Two parts: a computational model built on HD patient data that infers the therapeutic effect of reducing somatic instability, and an artificial miRNA (miMSH3) lowering MSH3 mRNA delivered with AAV-DB-3, an MSN-targeting capsid variant. Neither miMSH3 nor AAV-DB-3 appeared anywhere in the tracker.
+
+### What was done
+- PR hygiene: reused rolling PR #381, no new branch or PR. Verified it is the only open `auto/improve-*` PR and already contains origin/main (`git merge-base --is-ancestor origin/main HEAD` passes), so no rebase was needed and none was run, per the note left by the 2026-11-13 run about merge commits.
+- Added **h108** to data/hypotheses_tracker.json [score: 62, status: preclinical]. Tracker now holds 99 entries.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Differentiation
+- h083 is the same protein by a different modality: reversible oral small molecule against the MSH3 ATPase domain. h013 is CRISPR knockout of Msh3. h033/h034/h056 lower HTT, not MSH3. h108 is specifically the one-time AAV-miRNA MSH3 knockdown with cell-type-selective delivery.
+- The computational dose-response piece is new to the whole somatic-instability family (h013, h062, h067, h073, h083, h096, h105), which until now has had no estimate of how much SI reduction is worth clinically.
+
+### Honest limits
+- Abstract truncated at 500 characters in our corpus and PubMed is unreachable from here, so the reported knockdown level, CAG-sizing effect, animal model and the model's assumptions are unverified. The tracker entry says so: the design is what we know, not the results.
+- MSH3 is a DNA-repair gene, and a one-time irreversible AAV knockdown is unforgiving if the right dose turns out to be partial.
+- Egress proxy still refuses PubMed, ClinicalTrials.gov and Open Targets (CONNECT 403), so data_fetcher.py was not run and data/data.json (2026-11-08) is unchanged on this branch. The open daily-refresh PR #397 (data.json 2026-11-15) was read read-only for signal; its data files were deliberately not merged here to keep the rolling PR a single-purpose diff.
+- `python3 -m pip install requests` is still needed in a fresh container before build_site.py will run.
+
+### Still unassessed (for the next run)
+- PMID 42550884 (myelin sphingolipid/glycerophospholipid profiles in HD white matter) — mechanism, no drug yet.
+- PMID 42910642 and 42978039 (fetal/developing striatum single-cell work, neurodevelopmental component) — target-discovery leads, no drug.
+- PMID 43033885 (computer-vision locomotor phenotyping in zQ175DN, Pharmacological Research) — candidate for a methods/tooling improvement rather than a hypothesis.
+- PMID 42474536 (alogliptin, review article, no original data) and PMID 42567782 (IL-6 trans-signalling) still deferred.
+
+## 2026-11-16 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** Refinement of h035 (pridopidine) with PROOF-HD context and PMID 42912861
+
+### Source signal
+PMID 42912861 (Neurology, Nov 2026; Anderson KE, Tan AM, Feigin A et al.), "Antidopaminergic Medications and Clinical Outcomes in Huntington Disease: Evidence From the PROOF-HD Placebo-Controlled Trial." Present in the 2026-11-15 refresh (open PR #397) and not assessed by any earlier run. It tests, inside a randomized trial, the observational link between antidopaminergic medication (VMAT2 inhibitors, antipsychotics) use and faster worsening on HD outcome measures.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR; `git merge-base --is-ancestor origin/main HEAD` passes, so no rebase needed.
+- Refined **h035** in data/hypotheses_tracker.json: added PROOF-HD (NCT04556656, 499 participants, 65 weeks, primary TFC endpoint not met; grounded in a trials review already in data/knowledge_base.json), added PMID 42912861 to evidence and `source_pmids`, and corrected the stale claim that no further HD Phase 3 had been planned. Score 73 -> 62. total_refinements 55 -> 56.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Why a refinement, not a new entry
+Pridopidine is already h035; adding a duplicate would violate the no-repeat rule. The ADM finding is a trial-design lesson (stratify ADM use) that touches h029 valbenazine and other symptomatic entries too, but it has no new drug of its own.
+
+### Honest limits
+- Abstract truncated at 500 characters in our corpus and PubMed is still refused by the egress proxy (CONNECT 403), so the direction and size of the ADM association were not verified. The entry says so.
+- data_fetcher.py not run (same proxy refusal); data/data.json on this branch remains 2026-11-08. PR #397 was read read-only.
+
+### Still unassessed (for the next run)
+- PMID 42599294 (real-world deutetrabenazine chorea outcomes, UAB chart review) could refine the existing deutetrabenazine context.
+- PMID 42446188 (expert consensus on HD chorea treatment) and 42983621 (systematic review of psychiatric treatment): reviews, no new drug.
+- PMID 42885744 (iNDI isogenic CAG iPSC series): candidate for a resources/tooling page, not a hypothesis.
+- Carried over: 42550884, 42910642, 42978039, 43033885, 42474536, 42567782.
+
+## 2026-11-16 — scheduled improvement run (second)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main)
+**Status:** New hypothesis h109 added (deutetrabenazine, AUSTEDO / AUSTEDO XR)
+
+### Source signal
+PMID 42599294 (J Huntingtons Dis, Nov 2026; Sung V, White A, Romdhani H et al.), a retrospective chart review of deutetrabenazine for HD chorea at the UAB HDSA clinic (initiations 4/2017-12/2021, at least 3 months of follow-up records). Flagged as unassessed by the previous run. Paired with PMID 42446188 (expert consensus on HD chorea treatment, underuse of pharmacologic treatment). Deutetrabenazine had appeared only as context text inside h029 (valbenazine), never as its own entry; checked the full drug-name list before adding.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR; `git log HEAD..origin/main` is empty, so no rebase was needed.
+- Added **h109** to data/hypotheses_tracker.json [score: 60, status: known_tested]. Tracker now holds 100 entries.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Why it earns an entry
+The VMAT2 class is not new (h029), but deutetrabenazine is a distinct approved drug and the new evidence is real-world use, not trial efficacy. Linked explicitly to the PROOF-HD antidopaminergic-medication question recorded in h035 yesterday.
+
+### Honest limits
+- Single-center retrospective chart review with no control arm and a follow-up-based inclusion filter, so benefit and persistence are likely biased upward.
+- Abstract truncated at 500 characters in our corpus; cohort size, doses, chorea change and adverse-event rates were not verified. PubMed, ClinicalTrials.gov still refused by the egress proxy (CONNECT 403), so data_fetcher.py was not run and data/data.json stays at 2026-11-08 on this branch. PR #397 data was read read-only.
+- Symptomatic only; boxed warning for depression and suicidality in HD.
+
+### Still unassessed (for the next run)
+- PMID 42983621 (systematic review of psychiatric treatment in HD) and 42885744 (iNDI isogenic CAG iPSC series, resources page candidate).
+- Carried over: 42550884, 42910642, 42978039, 43033885, 42474536, 42567782.
+
+## 2026-11-16 — scheduled improvement run (third)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** New hypothesis h110 added (rhythmic auditory cueing training, non-pharmacological)
+
+### Source signal
+Two pilot RCTs in the 2026-11-15 refresh (open PR #397), not assessed by any earlier run:
+- PMID 42922411 (Mov Disord Clin Pract, Oct 2026; Laguna, Ioakeimidis, Drew): HD-DRUM, a tablet rhythmic-cueing app, 8 weeks at home vs usual activity, two-arm pilot RCT with feasibility, motor and brain microstructural outcomes.
+- PMID 42610977 (J Huntingtons Dis, Nov 2026; Capato, Nonnekes, Ramjith): double-blind three-arm phase 1 pilot RCT of multimodal physiotherapy balance training supported by rhythmical auditory cueing (56 screened, 36 randomized).
+Checked the tracker: no rhythm, cueing or rehabilitation entry existed. "exercise" appears only as context inside h076.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR and already contains origin/main, so no rebase was needed.
+- Added **h110** to data/hypotheses_tracker.json [score: 52, status: exploring]. Tracker now holds 101 entries. It is the first rehabilitation entry; h030 (LIFU) was the only earlier non-drug one.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- Both are small feasibility pilots; motor and MRI signals are exploratory. Abstracts are truncated at 500 characters in our corpus and PubMed is still unreachable from here (curl returns no connection), so effect sizes, adherence and MRI measures were not verified.
+- Symptomatic/functional only. Durability after training stops is unknown.
+- data_fetcher.py not run (no PubMed egress); data/data.json on this branch stays at 2026-11-08. PR #397 data was read read-only.
+
+### Still unassessed (for the next run)
+- PMID 42567782 (IL-6 trans-signalling review, Trends Neurosci): would justify a selective sgp130Fc/olamkicept entry distinct from h001 tocilizumab, but the abstract names ALS and the HD-specific content is unverified.
+- PMID 42950817 (Cell, Oct 2026: somatic expansion drives analogous cortical and striatal neuron changes) could refine the somatic-instability family (h013, h083, h108).
+- PMID 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-16 — scheduled improvement run (fourth)
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** New hypothesis h111 added (SNP-targeted allele-selective HTT-lowering ASOs)
+
+### Source signal
+PMID 43036698 (Mol Ther Nucleic Acids, Dec 2026; Lahaye RA, Lemesle A, Cotter L), "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis and BDNF transport." Present in the 2026-11-16 refresh (open PR #398) and not assessed by any earlier run. Pan-allelic ASOs are compared head to head with ASOs targeting a SNP in the sequence encoding the mutant isoform, in human iPSC-derived cortical neurons carrying 69Q or 109Q.
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR; `git log HEAD..origin/main` is empty, so no rebase was needed and none was run.
+- Added **h111** to data/hypotheses_tracker.json [score: 58, status: exploring]. Tracker now holds 102 entries.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy` (needs `python3 -m pip install requests` first in a fresh container); `scripts/check_site_links.py --local .` passed.
+
+### Why it earns an entry
+The HTT-lowering family so far is either pan-allelic (h032 tominersen, h056 ALN-HTT02, h033 AMT-130) or selective by CAG repeat (h026 VO659). Discrimination by a heterozygous SNP in the transcript is a different selectivity mechanism and had no entry. The paper also puts a number on the question the whole family turns on: how much wild-type huntingtin, with its BDNF-transport role, a therapy can afford to remove.
+
+### Honest limits
+- In vitro only, iPSC-derived neurons, no in vivo or human data in this report.
+- Abstract truncated at 500 characters in our corpus and PubMed, ClinicalTrials.gov and Open Targets are still refused by the egress proxy (CONNECT 403), so the direction and size of the BDNF-transport difference, the sequences and the lowering depths were not verified. The entry says so.
+- A homeostasis difference between the two strategies could come from unequal total lowering rather than selectivity; that confound cannot be excluded from the abstract.
+- SNP targeting only covers people carrying the targeted SNP in phase with the expanded allele, and earlier SNP-targeted clinical attempts in HD did not show target engagement at the doses tested.
+- data_fetcher.py not run (proxy refusal); data/data.json on this branch stays at 2026-11-08. PR #398 (data.json 2026-11-16) was read read-only for signal and its data files deliberately not merged here.
+
+### Still unassessed (for the next run)
+- PMID 43033059 (protein-homeostasis repair rescues REM sleep dysfunction in HD mice, Sleep) — would be the first sleep-mechanism entry; h068 and h099 are glymphatic/CSF, not sleep architecture.
+- PMID 42998188 (hepatic secretome-microglia axis), 43032329 (oxidative-stress strategies review), 42979923 (Rhes/PINK1-Parkin mitophagy review), 42988005 and 42478714 (machine-learning prognosis), 42644714 (D1R/D2R MSN vulnerability).
+- Carried over: 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-17 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** New hypothesis h112 added (proteostasis repair with REM sleep as the endpoint)
+
+### What was done
+- PR hygiene: #381 is the only open `auto/improve-*` PR. Branch already contains origin/main; `git rebase` stalls on old merge commits, so it was aborted with no changes lost.
+- Added **h112** from PMID 43033059 (Sleep, Nov 2026) [score: 46, status: exploring]. Tracker now holds 103 entries. Complements h068 (glymphatic): that covers sleep affecting clearance, this covers clearance affecting sleep.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy`; `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- Mouse data only. Abstract truncated at 500 characters and PubMed still refused by the egress proxy (CONNECT 403), so the specific intervention and effect sizes were not verified; the entry names the mechanism class, not a drug.
+- data_fetcher.py not run; data/data.json on this branch stays at 2026-11-08.
+
+### Still unassessed (for the next run)
+- PMID 42998188, 43032329, 42979923, 42988005, 42478714, 42644714, 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-17 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git merge origin/main` reported already up to date)
+**Status:** New hypothesis h113 added (liver-brain axis: hepatic secretome and microglial inflammation)
+
+### What was done
+- PR hygiene: #381 is still the only open `auto/improve-*` PR; this run built on it.
+- Added **h113** from PMID 42998188 (Metabolic Brain Disease, Nov 2026 review) [score: 40, status: exploring]. Tracker now holds 104 entries. It is the first entry that treats the liver as the entry point; h019 covers the gut route, and h043/h051/h066 cover microglial inflammation inside the brain.
+- Regenerated index.html via `python3 src/build_site.py --no-deploy` (needed `python3 -m pip install requests` first); `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- The source is a narrative review, so the axis is proposed, not shown in an HD intervention study. Liver changes may be a consequence of HD rather than a driver.
+- Abstract truncated at 500 characters and PubMed still refused by the egress proxy (CONNECT 403), so the specific hepatokines named in the review were not verified; the entry names a mechanism class, not a drug.
+- data_fetcher.py not run (proxy refusal); data/data.json on this branch stays at 2026-11-08. PR #398's data.json was read read-only for signal.
+
+### Still unassessed (for the next run)
+- PMID 42644714 (D1R vs D2R MSN vulnerability), 43032329 (oxidative-stress strategies review), 42979923 (Rhes/PINK1-Parkin mitophagy review; may refine h098 rather than add), 42988005 and 42478714 (machine-learning prognosis).
+- Carried over: 42567782, 42950817, 42983621, 42885744, 42550884, 42910642, 42978039, 43033885, 42474536.
+
+## 2026-11-17 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381, rebased onto origin/main at ad50ccf)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PubMed, ClinicalTrials.gov, Open Targets and HDBuzz all unreachable from the cloud egress proxy (CONNECT 403 / no connection), so data_fetcher.py could not refresh data.json.
+- Scanned the newest available corpus instead: the 2026-11-16 data.json on open refresh PR #398 (20 papers). Every PMID is either already tracked (h096-h113) or was reviewed and set aside in earlier runs (e.g. 43032329 oxidative-stress review, 42550884 myelin lipids, 43033885 computer-vision locomotor analysis).
+- Rebase conflicts in index.html/data.json resolved by taking main's versions; all hypotheses h084, h091-h113 retained (104 total). index.html regenerated with build_site.py --no-deploy; check_site_links.py --local passed.
+
+## 2026-11-17 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only open `auto/improve-*` PR; no second PR opened.
+- PubMed E-utilities and ClinicalTrials.gov still refused by the egress proxy (CONNECT 403), so data_fetcher.py was not run.
+- Scanned the newest available corpus read-only: data.json on refresh PR #399 (last_updated 2026-11-17T17:26 UTC). It holds the same 20 papers as #398. Every PMID is either tracked (h096-h113) or was assessed and set aside in earlier runs. The paper_scout_corpus has no PMID that is not already in the tracker or this log.
+- 11 trial NCT IDs are not referenced in the tracker, but all are observational, biobank, imaging or rehabilitation studies (e.g. NCT07010705 digital endpoints, NCT05360082 SynVest-1 PET), so none is a drug candidate.
+- No code or index.html changes this run.
+
+## 2026-11-18 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main at ad50ccf)
+**Status:** Two existing hypotheses corrected (h040 RG6496, h024 votoplam). No new drug added.
+
+### Source signal
+PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease clinical trials update: August 2026"; Farag, Kinyomi, Tabrizi). Earlier runs had not assessed it. It states:
+- RG6496 (Roche) is an **allele-selective antisense oligonucleotide** that lowers mutant HTT while largely sparing wild-type HTT, and its first-in-human Phase I (POINT-HD) was launched and then **discontinued**.
+- **INVEST-HD**, a Phase III efficacy trial of votoplam (Novartis), has launched.
+
+### What was done
+- **h040 RG6496:** the entry called the mechanism "undisclosed" and guessed from the compound number that it was not an ASO. That guess was wrong. Updated the drug name, target, rationale and evidence, linked it to h111 (allele-selective ASOs), and lowered the score from 62 to 55 (status stays terminated).
+- **h024 votoplam:** the target field said "HTT protein aggregation / PDE10A pathway", which was wrong. Corrected it to HTT pre-mRNA splicing modifier (formerly PTC518), added the INVEST-HD Phase III evidence, and left the score unchanged at 76.
+- Regenerated index.html with `python3 src/build_site.py --no-deploy` (needed `pip install requests` first). `scripts/check_site_links.py --local .` passed.
+
+### Honest limits
+- PubMed, ClinicalTrials.gov and HDBuzz are still refused by the egress proxy (CONNECT 403), so data_fetcher.py was not run and data/data.json on this branch stays at 2026-11-08. The corpus came from data.json on refresh PR #399 (2026-11-17), read without changing it.
+- Our copy of the abstract cuts off after 500 characters. It gives no reason for the POINT-HD discontinuation, so none is claimed.
+- The votoplam = PTC518 splicing-modifier identity comes from public pipeline information, not from this abstract.
+
+### Still unassessed
+- Nothing new in the #399 corpus. The PMIDs carried over in earlier entries were already set aside.
+
+## 2026-11-18 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only open `auto/improve-*` PR; no second PR opened.
+- PubMed, ClinicalTrials.gov, Open Targets and HDBuzz all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
+- No refresh PR newer than #399 (2026-11-17T17:26 UTC). Re-checked its papers, trials, HDBuzz items and paper_scout_corpus against the tracker and this log: the only IDs not yet referenced are 9 observational, biobank, diagnostic or rehabilitation trials (e.g. NCT00051324 PREDICT-HD, NCT06941662 biobank, NCT06807892 exergames). None tests a drug, so none is a candidate.
+- No code or index.html changes this run.
+
+## 2026-11-18 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is the active rolling `auto/improve-*` PR (the older #192 is stale); no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets all still unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
+- No refresh PR newer than #399 (2026-11-17), whose corpus was fully assessed in the two earlier runs today. No code or index.html changes this run.
+
+## 2026-11-18 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is the active rolling `auto/improve-*` PR (older #192 is stale); no new PR opened.
+- PubMed still unreachable from the cloud egress proxy, so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
+- Read the new refresh PR #400 corpus (last_updated 2026-11-18T17:00 UTC) without changing it. One paper not yet assessed: PMID 42627394 (J Huntingtons Dis, Nov 2026), a Swedish medical chart review of indications and timing of PEG feeding-tube placement for dysphagia and weight loss. It is about clinical care, with no drug or mechanism to test, so it is not a candidate. It could feed a future care or nutrition resource section.
+- 13 trial NCT IDs are not referenced in the tracker. All are observational, biobank, imaging, cognitive-assessment or behavioural studies (e.g. NCT06626412 SV2A PET, NCT06082713 extracellular vesicles, NCT07213648 threat-interpretation bias training). None tests a drug.
+- No code or index.html changes this run.
+
+## 2026-11-19 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; already contains origin/main at ad50ccf, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only active rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08.
+- No refresh PR newer than #400 (2026-11-18T17:00 UTC), whose corpus was fully assessed in the previous run.
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-19 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** Site improvement: homepage hypothesis cards now link to their PubMed sources. No new drug added.
+
+### What was done
+- The "Research Ideas" cards on the homepage showed a score and evidence counts, but did not link to any paper. That broke the "every data point links back to its source" rule. `build_hypotheses_html` in `src/build_site.py` now adds a "Sources:" row with up to 3 PubMed links per card. It uses `source_pmids` first, then any PMID cited in the rationale or evidence text.
+- 76 older hypotheses had no `source_pmids` field at all. 34 of them (h015-h080) already cited a PMID in their evidence text, so those PMIDs were copied into `source_pmids`. No PMID was invented.
+- Regenerated index.html with `python3 src/build_site.py --no-deploy` (needed `pip install requests` first). `scripts/check_site_links.py --local .` passed.
+
+### Honest limits / follow-up
+- 42 early hypotheses cite no PMID anywhere, including 5 of the 6 highest-scored cards on the homepage (h009 anle138b, h012 CYP46A1/efavirenz, h013 Msh3 CRISPR, h014 HTT1a ASO, h022 PROTACs). Those cards show no Sources row. Finding their primary papers needs PubMed, which is still blocked here.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. data/data.json on this branch stays at 2026-11-08. No refresh PR newer than #400, which was assessed earlier.
+
+## 2026-11-19 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** Data improvement: 10 early hypotheses now cite PubMed sources. No new drug added.
+
+### What was done
+- Follow-up to the second run. PubMed is still blocked here, so this run searched the papers already in the repo instead: `papers_full.json`, `corpus.json`, `data.json` and `knowledge_base.json`, 242 unique PMIDs in total. For each hypothesis with no PMID, it looked for papers whose title or abstract names that exact drug or target.
+- A PMID was added to `source_pmids` only if the paper is about HD and directly about that drug or target:
+  - h010 UCHL3: 41578740 (UCHL3 targeting in HD neuronal models)
+  - h013 Msh3 CRISPR: 42327018 (somatic CRISPR editing of Msh3 in HD mice)
+  - h014 HTT1a ASO: 42265016 ("Which HTT transcript to lower?"), 41622913 (HTT1a starts aggregation)
+  - h023 SKY-0515, h034 SPK-10001: 41295902 (HD clinical trials update, Oct 2025)
+  - h029 valbenazine: 41651710 (systematic review of VMAT2 inhibitors in HD)
+  - h032 tominersen: 41287980 (CSF tominersen vs biomarkers), 41295902
+  - h033 AMT-130: 41497150 (AMT-130 review), 41295902
+  - h051 NLRP3: 41906693 (MCC950 in HD mice)
+  - h069 methylene blue: 42939402 (methylene blue in 3-NP rat HD model)
+- The homepage cards for h013 and h014, two of the highest-scored cards, now show a Sources row. Regenerated index.html with `python3 src/build_site.py --no-deploy`. `scripts/check_site_links.py --local .` passed.
+
+### What was rejected (honest limits)
+- Papers that matched on keywords but were not specific enough were skipped: general metformin, GLP-1 and cGAS-STING reviews with no HD focus, a caloric-restriction review that mentions HD only in passing (h003/h004/h061), and a cholesterol/BDNF paper that is not the lipid-dimerization paper h011 refers to.
+- Some added PMIDs came out after the hypothesis was created (e.g. 42265016, 42939402). They are supporting sources, not the original trigger. The h069 methylene blue paper is a different study from the PMC12610986 paper cited in its evidence text.
+- 31 hypotheses still have no PMID, including h009 anle138b, h012 CYP46A1/efavirenz and h022 PROTACs. Filling those needs PubMed, which is still unreachable from the cloud egress proxy (along with ClinicalTrials.gov, HDBuzz and Open Targets). data/data.json stays at 2026-11-08.
+
+## 2026-11-19 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov and Open Targets were still unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run here.
+- Read today's refresh PR #401 (data.json 2026-11-19T17:17 UTC) and compared it with #400:
+  - One paper new to the feed: PMID 42644714 (D1R vs D2R MSN vulnerability, Brain Pathology). It was already assessed in earlier runs. It is a vulnerability-mapping study with no candidate agent, and the striatal cAMP/indirect-pathway angle is covered by h045-class PDE10A and h050 A2A hypotheses.
+  - Every other PMID in the feed that is missing from the local corpora (43032329, 42550884, 42910642, 42599294, 42856241, 42446188, 43036698, 42500999, 42978039, 42610977, 43033885, 42478714) is already logged as assessed or already tracked (h099, h109, h110, h111, h057).
+  - Trials: the list only rotated. Drug trials are already tracked (RG6496 h040, SKY-0515 h023, AMT-130 h033, valbenazine h029, thiamine/biotin h054, NAC h027). The rest are observational, biobank, imaging or rehabilitation studies. Home tDCS (NCT06843252) stays deferred as before. MUSIC-HD (NCT06414967, music therapy for irritability) is noted for later, but a trial registration alone is too thin for a hypothesis.
+  - HDBuzz: one new item, "A Brief History of HD Clinical Trials". It is a history piece with no new candidate.
+- Searched the new corpus for primary sources for h009 anle138b, h012 CYP46A1/efavirenz and h022 PROTACs, which still have no PMID. Found none.
+- No code or index.html changes this run.
+
+## 2026-11-20 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #401 (2026-11-19), which the previous run fully assessed.
+- Integrity check of data/hypotheses_tracker.json: 104 hypotheses, no duplicate IDs, no duplicate drug names, all `source_pmids` well-formed. 31 hypotheses still have no PMID (unchanged; needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-20 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #401 (2026-11-19), which was already assessed.
+- Tracker unchanged: 104 hypotheses, 31 still without a PMID (needs PubMed access to fix).
+- No code or index.html changes this run.
+
+## 2026-11-20 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #401 (2026-11-19), which was already assessed.
+- Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (needs PubMed access to fix).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-20 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed and ClinicalTrials.gov were unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run.
+- Read today's refresh PR #402 (data.json 2026-11-20T16:48 UTC) and compared it with #401:
+  - Papers new to the feed: 42983621 (psychiatric symptom treatment review), 42627394 (PEG feeding-tube timing) and 43033059 (proteostasis repair rescues REM sleep, already tracked as h112). All three were assessed in earlier runs.
+  - Trials only rotated. The drug trials are already tracked (SKY-0515 h023, NAD-HD nicotinamide riboside). The rest are observational, registry, imaging, cognition or caregiver-support studies.
+- Tracker unchanged: 104 hypotheses, 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which the previous run fully assessed.
+- Tracker unchanged: 104 hypotheses (h001-h113), no duplicate IDs, 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which was already assessed.
+- Tracker unchanged: 104 hypotheses (h001-h113). Rescanned the 31 hypotheses without `source_pmids` for PMIDs inside their own text; none found, so a further backfill still needs PubMed access.
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #402 (2026-11-20), which was already assessed.
+- Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-21 (fourth run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git log HEAD..origin/main` empty, so no rebase needed)
+**Status:** No new hypothesis added (nothing genuinely new found)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed was refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run.
+- Read today's refresh PR #403 (data.json 2026-11-21T16:16 UTC) and compared it with #402:
+  - Papers new to the feed: 42950817 (Cell, somatic expansion drives analogous cortical and striatal changes; already cited in the tracker), 42988005 (machine-learning fractional-order progression model; no candidate agent) and 42922411 (HD-DRUM rhythmic training pilot; already in the tracker). All three were assessed in earlier runs.
+  - Trials and HDBuzz: no new entries.
+- Tracker unchanged: 104 hypotheses (h001-h113), 31 still without a PMID (fixing that needs PubMed access).
+- `scripts/check_site_links.py --local .` passed. No code or index.html changes this run.
+
+## 2026-11-22 — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** Tooling and data improvement (no new hypothesis)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all unreachable from the cloud egress proxy (no connection), so data_fetcher.py was not run. No refresh PR newer than #403 (2026-11-21), which was already assessed.
+- Gap found: `data/clinical_validation.json` (behind the chatbot's `check_drug_trials` tool) only covered h001-h021 from 2026-06-30. Asking about SKY-0515, votoplam or AMT-130 returned no match.
+- Fix: added `python3 src/clinical_validator.py --from-cache`. It matches tracker drugs against the ClinicalTrials.gov trials already cached in data/data.json (whole-word match, terms of 3+ characters). It only adds positive `in_hd_trials` results and never overwrites live API results. A cache miss is not written as "no trials", because the cache holds only 30 trials.
+- Result: 9 hypotheses newly linked to registered HD trials: h023 SKY-0515 (NCT07537075), h024 votoplam (NCT07326709), h032 tominersen (NCT05686551), h033 AMT-130 (NCT05243017), h034 SPK-10001 (NCT06826612), h035 pridopidine (NCT07609108), h040 RG6496 (NCT07246941), h056 ALN-HTT02 (NCT06585449), h109 deutetrabenazine (NCT04713982). Coverage went from 18 to 27 hypotheses.
+- What it can't do yet: h027 NAC, h026 VO659 and valbenazine got no match in main's cache. Refresh PR #403 lists NCT05509153 (NAC) and NCT06312189 (valbenazine), so rerun `--from-cache` once that refresh merges. A full live run is still needed for the other 77 hypotheses.
+- Added tests/test_clinical_validator_cache.py. `requests` is now imported lazily, so cache mode runs without it.
+- index.html regenerated (relative timestamps only). `scripts/check_site_links.py --local .` passed.
+
+## 2026-11-22 (second run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** Tooling and data improvement (no new hypothesis)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #403 (2026-11-21).
+- Follow-up from the last run: refresh PRs keep piling up unmerged (main's data.json is from 2026-11-08), so waiting for #403 to merge would leave the gap open.
+- Fix: `clinical_validator.py --from-cache` now takes `--cache-file PATH`, so it can match against any data.json snapshot, such as one exported from an open refresh PR (`git show origin/<branch>:data/data.json`). Same rules as before: only positive matches are added, and live API results are never overwritten.
+- Ran it against #403's snapshot (2026-11-21T16:16 UTC). 2 hypotheses newly linked: h027 N-acetyl cysteine (NCT05509153) and h029 valbenazine (NCT06312189). It also refreshed h023 SKY-0515 (now NCT06873334, NCT07378644, NCT07537075) and h033 AMT-130 (now NCT05243017, NCT04120493). Coverage went from 27 to 29 hypotheses.
+- What it still can't do: h026 VO659 had no match in #403's 30 cached trials. A full live run is still needed for the other 75 hypotheses.
+- Added a test for the alternate-snapshot path (3 tests pass). index.html regenerated with no changes. `scripts/check_site_links.py --local .` passed.
+
+## 2026-11-22 (third run) — scheduled improvement run
+
+**Branch:** auto/improve-20261028 (rolling PR #381; `git rebase origin/main` reported up to date)
+**Status:** Tooling and data improvement (no new hypothesis)
+
+- PR hygiene: #381 is still the only rolling `auto/improve-*` PR; no new PR opened.
+- PubMed, ClinicalTrials.gov, HDBuzz and Open Targets were all refused by the cloud egress proxy (HTTP 403), so data_fetcher.py was not run. No refresh PR newer than #403 (2026-11-21).
+- Gap found: each refresh caches only 30 trials and the set rotates, so matching one snapshot at a time misses trials. The 14 open refresh PRs (#385 to #403) plus main hold 61 unique trials between them.
+- Fix: `--cache-file` is now repeatable. `merge_snapshots()` unions trials by NCT ID, and the newest snapshot's copy wins so trial status stays current. Matching rules are unchanged: only positive matches are added, and live API results are never overwritten.
+- Result: 7 hypotheses newly linked to registered HD trials, each checked by hand against the trial title: h025 ER2001 (NCT07339514), h026 VO659 (NCT05822908), h028 AB-1001 (NCT05541627), h030 LIFU pallidal modulation (NCT07513844), h031 SRP-1005 (NCT07536061), h054 thiamine + biotin (NCT04478734), h071 hNSC-01 (NCT07451613). h024 votoplam also gained its extension study NCT06254482. Coverage went from 29 to 36 hypotheses.
+- Limitation: `cache_snapshot` records the newest snapshot in the union, not the specific snapshot a trial came from. A full live run is still needed for the other 68 hypotheses.
+- Added a merge test (4 tests pass; pytest isn't installed here, so they were run directly). index.html regenerated with no changes. `scripts/check_site_links.py --local .` passed.
 ## 2026-11-23 daily improver
 - Backlog: 2 open auto/improve-* PRs (#406, #381). Under the limit.
 - Fix: added a static "not medical advice" line to experiment-12.html to experiment-26.html. guardrail-check.sh now passes for these 15 pages. PR #409.

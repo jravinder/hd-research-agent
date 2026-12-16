@@ -18,19 +18,32 @@ Writes data/clinical_validation.json:
     }}}
 
 No API key needed. Pure stdlib + requests.
+
+Offline mode (--from-cache): when ClinicalTrials.gov is unreachable, match
+tracker drugs against the trials already cached in data/data.json (pulled
+from ClinicalTrials.gov by data_fetcher.py). Cache mode only ADDS positive
+"in_hd_trials" matches for hypotheses the live run has not covered; it never
+writes "no_trials_found", because the cache holds a few dozen trials and a
+missing match there is not evidence of absence. Live results are kept as-is.
 """
 
+import argparse
 import json
 import re
 import time
 from datetime import datetime
 from pathlib import Path
 
-import requests
+try:  # optional: --from-cache works without it
+    import requests
+except ImportError:  # pragma: no cover
+    requests = None
 
 ROOT = Path(__file__).parent.parent
 TRACKER = ROOT / "data" / "hypotheses_tracker.json"
 OUT = ROOT / "data" / "clinical_validation.json"
+
+DATA = ROOT / "data" / "data.json"
 
 CTGOV = "https://clinicaltrials.gov/api/v2/studies"
 
@@ -91,6 +104,8 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
     if hd_only:
         query["query.cond"] = "Huntington"
     try:
+        if requests is None:
+            raise RuntimeError("requests is not installed; use --from-cache")
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
@@ -221,5 +236,96 @@ def validate():
     print(f"{'='*50}")
 
 
+def _term_in(term: str, haystack: str) -> bool:
+    """Whole-word, case-insensitive match (hyphens count as part of a word)."""
+    return re.search(r"(?<![\w-])" + re.escape(term) + r"(?![\w-])", haystack, re.I) is not None
+
+
+def match_cached_trials(hypotheses, trials):
+    """Map hypothesis id -> cached HD trials whose intervention or title names the drug.
+
+    Terms under 3 characters (e.g. "NR") are skipped to avoid false hits.
+    """
+    matches = {}
+    for h in hypotheses:
+        terms = [t for t in search_terms_for(h.get("drug", "")) if len(t) >= 3]
+        hits = []
+        for t in trials:
+            haystack = f"{t.get('intervention', '')} || {t.get('title', '')}"
+            if t.get("nct_id") and any(_term_in(term, haystack) for term in terms):
+                hits.append({
+                    "nct_id": t["nct_id"],
+                    "title": (t.get("title") or "")[:120],
+                    "phase": t.get("phase") or "N/A",
+                    "status": t.get("status", ""),
+                })
+        if hits:
+            matches[h["id"]] = (terms, hits)
+    return matches
+
+
+def merge_snapshots(snapshots):
+    """Union the cached trials of several data.json snapshots.
+
+    Each refresh caches only ~30 trials and the set rotates day to day, so
+    one snapshot misses trials another still holds. Trials are de-duplicated
+    by NCT ID; when two snapshots hold the same trial, the newest snapshot's
+    copy wins (its status is the most current). Returns (trials, newest
+    last_updated).
+    """
+    ordered = sorted(snapshots, key=lambda d: d.get("last_updated", ""))
+    by_id = {}
+    for snap in ordered:  # oldest first, so newer copies overwrite older ones
+        for t in snap.get("trials") or []:
+            if t.get("nct_id"):
+                by_id[t["nct_id"]] = t
+    newest = ordered[-1].get("last_updated", "") if ordered else ""
+    return list(by_id.values()), newest
+
+
+def validate_from_cache(cache_paths=DATA):
+    if isinstance(cache_paths, (str, Path)):
+        cache_paths = [cache_paths]
+    tracker = json.load(open(TRACKER))
+    trials, cached_at = merge_snapshots([json.load(open(p)) for p in cache_paths])
+    print(f"Matching against {len(trials)} unique cached trials from {len(cache_paths)} snapshot(s)")
+    existing = json.load(open(OUT)) if OUT.exists() else {"results": {}}
+    results = existing.get("results") or {}
+
+    added = 0
+    for hid, (terms, hits) in match_cached_trials(tracker.get("hypotheses", []), trials).items():
+        prior = results.get(hid)
+        if prior and prior.get("evidence") != "data.json cache":
+            continue  # never overwrite a live ClinicalTrials.gov result
+        label = next(h["drug"] for h in tracker["hypotheses"] if h["id"] == hid)
+        results[hid] = {
+            "drug": label,
+            "search_terms": terms,
+            "trials": hits[:5],
+            "other_trials": [],
+            "hd_trial_count": len(hits),
+            "verdict": "in_hd_trials",
+            "evidence": "data.json cache",
+            "cache_snapshot": cached_at,
+        }
+        added += 1
+        print(f"{hid}: {label[:50]} -> {', '.join(t['nct_id'] for t in hits)}")
+
+    existing["results"] = dict(sorted(results.items()))
+    existing["cache_matched_at"] = datetime.now().isoformat()
+    existing.setdefault("source", "ClinicalTrials.gov API v2")
+    json.dump(existing, open(OUT, "w"), indent=2)
+    print(f"\nAdded/updated {added} cache-matched results; {len(results)} total in {OUT}")
+
+
 if __name__ == "__main__":
-    validate()
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--from-cache", action="store_true",
+                    help="match against trials cached in data/data.json instead of calling the API")
+    ap.add_argument("--cache-file", type=Path, action="append",
+                    help="data.json snapshot to match against with --from-cache; "
+                         "repeat to union several snapshots (e.g. ones exported from "
+                         "unmerged refresh PRs: git show origin/<branch>:data/data.json "
+                         "> /tmp/data.json). Defaults to data/data.json")
+    args = ap.parse_args()
+    validate_from_cache(args.cache_file or [DATA]) if args.from_cache else validate()
