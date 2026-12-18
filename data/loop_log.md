@@ -2721,3 +2721,4 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 
 ## 2026-12-17
 - Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+- 2026-12-18: backlog full (6 open auto/improve-* PRs: #564, #563, #535, #444, #381, #192), waiting for review. No new PR opened.
