@@ -2684,3 +2684,46 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
 - Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
 - Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.
+
+## 2026-12-07 daily improver
+- Backlog: 2 open auto/improve-* PRs (#563, #535). Under the limit.
+- Network: PubMed, ClinicalTrials.gov and hdresearch.xyz were blocked by the sandbox proxy. Steps 2 and 4 did not run. A local HTTP server was not allowed, so console checks did not run.
+- Link check and guardrails passed. No asset is very large.
+- Fix: targets.html MSH3 card. Removed the unsourced "single dose blocks expansion 4 months" figure. PR #564.
+- Follow-up: confirm PMID 38267530 with esummary, then cite it on the MSH3 di-valent siRNA bullet.
+
+## 2026-12-08
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-09
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-10
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-11
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-12
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-13
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-14
+- Backlog full, waiting for review: 6 open auto/improve-* PRs (#564, #563, #535, #444, #381, #192). No new branch or PR today.
+
+## 2026-12-15
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-16
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-17
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#564, #563, #535). No new branch or PR today.
+
+## 2026-12-18
+- Backlog full, waiting for review: 6 open auto/improve-* PRs (#564, #563, #535, #444, #381, #192). No new branch or PR today.
+
+## 2026-12-19
+- Backlog full, waiting for review: 6 open auto/improve-* PRs (#564, #563, #535, #444, #381, #192). No new branch or PR today.
