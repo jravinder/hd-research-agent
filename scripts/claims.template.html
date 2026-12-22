@@ -26,7 +26,9 @@ main section {{margin-top:52px;scroll-margin-top:104px}}
 main ul {{padding:0;list-style:none;display:grid;gap:12px;margin:0}}
 main li,.recent {{background:white;border:1px solid #e7decb;border-radius:16px;padding:20px}}
 main li a {{display:block;font-size:17px;font-weight:600;margin:8px 0 14px;line-height:1.45}}
-main a.citation {{display:inline;font-size:inherit}}
+.announcements li {{background:#eff6ff;border-color:#bfdbfe}}
+.announcements li small,.announcements li a {{color:#153e75}}
+.announcements li span {{background:#dbeafe;color:#1e40af}}
 main li span {{display:inline-block}}
 .recent {{padding:0 22px}}
 .recent li {{padding:18px 0;border:none;border-radius:0}}
@@ -54,8 +56,9 @@ main li span {{display:inline-block}}
 <h2>Actual developments, newest first</h2>
 <ul class="recent">{rows}</ul>
 <details><summary>How to read these sources</summary>
-<p>The origin is the first public trial posting we track for each drug. Earlier papers mention the drug or an alias. If none match, we show earlier HD papers cited by an early programme paper. This does not prove that they led to the trial.</p>
-<p>Europe PMC supplies PubMed dates and citation counts. For January 1 records, we show the index date when available because the publication year may be the only known date. A paper may discuss several drugs. A registry edit can be administrative. Neither shows that a treatment works.</p>
+<p>Blue cards link to major announcements and their sources. The first announcement sets the date for earlier research. If we have no announcement, we use the first tracked trial posting.</p>
+<p>Built on shows up to three earlier PubMed papers with the most citations in Europe PMC. Each names the drug in its title or abstract. For January 1 records, we use the index date when available because the publication year may be the only known date.</p>
+<p>New papers must name the drug in the title. We show a trial when it first appears or changes status. These updates alone cannot tell us if a treatment works.</p>
 <p>We count news as a repeat when the feed cites no new announcement, FDA action or first dose. The full story may contain more detail.</p></details>
 {trees}
 </main>

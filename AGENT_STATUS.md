@@ -3,7 +3,8 @@
 ## #567 · feat/hd-claim-tree · 22 Dec 2026
 - Local doer commit for Claude review. Reviewer handles push. No HN posts or GitHub issues created.
 - Edit only data/claim_programmes.json. Daily scripts/refresh_claims.py saves registry and Europe PMC records, then scripts/build_claims.py renders offline with data/data.json. A failed fetch retains the previous check date.
-- Origin means first tracked trial posting. News verdicts use RSS summaries. Index dates stand in for January 1 publication dates where available.
+- Review revision: earliest verified announcement sets the cutoff, with first registration as fallback. Prior matches rank by citations. Abstract matches identify the alias, including Clinical Trials Corner where eligible. Journal developments require title matches. All 13 trial statuses seeded, second refresh recorded zero transitions.
+- AMT-130 sources distinguish the Sep 2025 topline, Nov 2026 review and Dec 2026 publication. The local installed hook is stale, so the commit uses the tracked scripts/guardrail-check.sh as a one-time hook.
 - Verified 70 Python test files, JS/browser suite including shoe, workspace, static output and links. Playwright evidence in docs/evidence/claim-tree/ at 1440 and 390.
 
 ## Chief Codex audit — 2026-12-02

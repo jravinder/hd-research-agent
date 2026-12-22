@@ -20,16 +20,25 @@ def stamp(day):
 
 
 def matches(p, text):
-    for name in [*p["names"], p["origin"], *p["trials"]]:
+    return drug_named([*p["names"], p["origin"], *p["trials"]], text)
+
+
+def matched_alias(names, text):
+    for name in names:
         pattern = r"[\s-]*".join(map(re.escape, re.split("[ -]", name)))
         if re.search(r"\b" + pattern + r"\b", text, re.I):
-            return True
-    return False
+            return name
+    return None
+
+
+def drug_named(names, text):
+    return matched_alias(names, text) is not None
 
 
 def timeline(p, sources, news):
     key = p["origin"]
-    start = sources["trials"][key]["posted"]
+    start = min((a["date"] for a in p.get("announcements", [])),
+                default=sources["trials"][key]["posted"])
     before, after, repeats = [], [], []
     for nct in [key, *p["trials"], *sources.get("discovered", {}).get(key, [])]:
         t = sources["trials"][nct]
@@ -38,15 +47,10 @@ def timeline(p, sources, news):
             origin = entry
         else:
             after.append(entry)
-        status = t["status"].lower().replace("_", " ").replace("active not", "active, not")
-        label = "Registry updated" if t["updated"] > t["posted"] else "Trial registered"
-        update = (t["updated"], t["title"], REGISTRY + nct, f"{label}, {status}", nct)
-        if t["updated"] > t["posted"]:
-            after.append(update)
-        elif nct == key:
-            origin = update
-        else:
-            after[-1] = update
+        for change in t.get("changes", []):
+            old, new = (change[k].lower().replace("_", " ") for k in ("old", "new"))
+            after.append((change["date"], t["title"], REGISTRY + nct,
+                          f"Trial status changed from {old} to {new}", nct))
 
     for paper in sources["papers"][key]:
         day = paper["date"]
@@ -55,16 +59,21 @@ def timeline(p, sources, news):
         kind = paper["kind"].lower()
         if any(x in kind for x in ("editorial", "retraction", "retracted", "comment", "letter", "preprint")):
             continue
+        title_match = drug_named(p["names"], paper["title"])
+        if not title_match and not (day < start and paper.get("abstract_match")):
+            continue
         label = "Journal review" if "review" in kind else "Journal article"
         count = paper["citations"]
         meta = "PubMed" if count is None else f"PubMed · {count} citation{'s' if count != 1 else ''}"
+        if not title_match:
+            label = "Abstract mentions " + paper["abstract_match"]
         if paper.get("indexed"):
             label += ", date indexed"
-        if kind == "cited":
-            label = "Earlier HD research"
-            meta = "Cited by " + paper["cited_by"]
-        (before if day < start else after).append(
-            (day, paper["title"], PUBMED + paper["pmid"] + "/", label, meta))
+        event = (day, paper["title"], PUBMED + paper["pmid"] + "/", label, meta)
+        if day < start:
+            before.append((count or 0, event))
+        else:
+            after.append(event)
 
     seen = set()
     dated = []
@@ -95,14 +104,12 @@ def timeline(p, sources, news):
             after.append((day, item["title"], url, "First dosing via HDBuzz", "HDBuzz"))
         else:
             repeats.append((day, item["title"], url, "No new source in feed", "HDBuzz"))
-    return sorted(before, reverse=True), origin, sorted(after, reverse=True), sorted(repeats, reverse=True)
+    return [e for _, e in sorted(before, reverse=True)[:3]], origin, sorted(after, reverse=True), sorted(repeats, reverse=True)
 
 
 def card(event, programme=""):
     day, title, url, label, meta = event
     source = clean(programme or meta)
-    if meta.startswith("Cited by ") and meta[9:].isdigit():
-        source = f'<a class="citation" href="{PUBMED}{meta[9:]}/" target="_blank" rel="noopener noreferrer">{source} ↗</a>'
     return f"""<li><small>{stamp(day)} · {source}</small>
     <a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{clean(title)} ↗</a>
     <span>{clean(label)}</span></li>"""
@@ -122,13 +129,28 @@ def render(programmes, sources, data):
     for p in programmes:
         name, key = clean(p["programme"]), p["origin"]
         before, origin, after, repeats = timeline(p, sources, data["hdbuzz"])
-        for event in [origin, *after]:
+        releases = []
+        for a in p.get("announcements", []):
+            if not a["url"].startswith("https://"):
+                raise ValueError("Announcement requires an HTTPS source")
+            releases.append((a["date"], a["title"], a["url"], a["source"], p["programme"]))
+        releases.sort()
+        context = listing([origin])
+        for event in [origin, *after, *releases]:
+            # Reviews curated as claim context do not bypass journal title filtering.
+            if event in releases and event[3].lower().endswith(" review"):
+                continue
             latest.setdefault(event, []).append(p["programme"])
+        if releases:
+            earlier = [e for e in after if e[0] < releases[0][0]]
+            context = ('<div class="announcements">' + listing(releases, len(releases))
+                       + '</div><h3>Trial context</h3>' + listing([origin, *earlier]))
+            after = [e for e in after if e[0] >= releases[0][0]]
         jumps.append(f'<a href="#{key}">{name}</a>')
         news = "<h3>News repeats, nothing new</h3>" + listing(repeats) if repeats else "<details><summary>News repeats, nothing new</summary><p>No repeats in this feed.</p></details>"
         trees.append(f"""<section id="{key}"><h2>{name} <small>{clean(p['company'])}</small></h2>
-        <div class="tree"><div><h3>Built on</h3>{listing(before)}</div>
-        <div><h3>Origin of the claim</h3>{listing([origin])}</div>
+        <div class="tree"><div><h3>Built on</h3>{listing(before, 3)}</div>
+        <div><h3>Origin of the claim</h3>{context}</div>
         <div><h3>Added since</h3>{listing(after)}{news}</div></div></section>""")
     rows = "".join(card(e, ", ".join(latest[e])) for e in sorted(latest, reverse=True)[:5])
     return (ROOT / "scripts/claims.template.html").read_text().format(
