@@ -5,7 +5,9 @@ on:
     branches:
       - main
   schedule:
-    - cron: '17 */6 * * *'
+    # Once a day; every push to main also runs it, and the daily refresh checks
+    # the live site after its merge.
+    - cron: '17 20 * * *'
   workflow_dispatch:
 
 permissions:

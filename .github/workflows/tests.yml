@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Notes and evidence images do not change what the site serves.
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
   workflow_dispatch:
     inputs:
       validation_id:
@@ -14,6 +18,13 @@ on:
 
 permissions:
   contents: read
+
+# A new push to the same PR cancels the older run (PR bots often push twice in
+# a minute). Release-validation dispatches have a unique validation_id and are
+# never cancelled.
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}-${{ inputs.validation_id || 'none' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -69,17 +80,40 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Decide whether the shoe page changed
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || 'main' }}
+        run: |
+          # The shoe WebGL test takes ~85 s. Run it on every push to main, and on
+          # a PR or dispatch only when its files change. Unknown means run it.
+          shoe=true
+          if [ "${{ github.event_name }}" != "push" ]; then
+            if files=$(gh api "repos/${{ github.repository }}/compare/${BASE}...${{ github.sha }}" \
+                  --jq '.files | if length >= 300 then error("too many files") else .[].filename end'); then
+              echo "$files" | grep -qE '^(experiment-11\.html|media/experiment-11/|tests/test_shoe_|scripts/prepare_vercel_static\.py|vercel\.json|\.github/workflows/tests\.yml)' || shoe=false
+            fi
+          fi
+          echo "shoe=$shoe" >> "$GITHUB_OUTPUT"
+          echo "Shoe browser test: $shoe"
+
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.60.0-headless-shell-${{ runner.os }}
+
       - name: Check browser behavior
         run: |
           npm install --prefix "$RUNNER_TEMP/hd-browser" --no-save --package-lock=false playwright@1.60.0
-          "$RUNNER_TEMP/hd-browser/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/hd-browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright"
           node tests/test_chat_rendering.js
           node tests/test_chat_rendering.js --browser
           node tests/test_research_workspace.js --browser
           node tests/test_mobile_navigation.js --browser
           node tests/test_workflow_analytics.js
-          node tests/test_shoe_concept.mjs --browser
           node --experimental-vm-modules tests/test_shoe_scene_lifecycle.mjs
 
       - name: Validate Vercel static output
@@ -87,4 +121,9 @@ jobs:
           python scripts/prepare_vercel_static.py
           python scripts/check_site_links.py --local public --source-root . --skip-api
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" NAV_STATIC_ROOT=public node tests/test_mobile_navigation.js --browser
+
+      - name: Check the shoe page as published
+        if: steps.scope.outputs.shoe == 'true'
+        run: |
+          # One run against the published output covers the source page too.
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/hd-browser/node_modules/playwright" SHOE_STATIC_ROOT=public node tests/test_shoe_concept.mjs --browser
