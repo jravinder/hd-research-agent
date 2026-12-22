@@ -6,6 +6,7 @@ import io
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -121,11 +122,18 @@ class EvidenceRetrievalTests(unittest.TestCase):
         payload = {"result": [{"metadata": {"kb_build_id": build_id, "pmid": 123, "text": "Saved assay"}}]}
         with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
              patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
+            self.assertEqual(ct._upstash_search("assay"), [])
+
+    def test_weak_semantic_hit_falls_back_to_keyword_evidence(self):
+        self.save("knowledge_base.json", {"chunks": [
+            {"pmid": 123, "section": "Results", "text": "Assay signal"}]})
+        # Upstash scores run 0 to 1; an off-topic question still scores ~0.72.
+        payload = {"result": [{"score": .72, "metadata": {"pmid": 999, "text": "Unrelated"}}]}
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), patch.object(ct, "UPSTASH_TOKEN", "test"), \
+             patch.object(ct.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
             row = ct.search_papers("assay")["results"][0]
-        self.assertEqual(row["source_kind"], "unknown")
-        self.assertEqual(row["pmcid"], "")
-        self.assertEqual(row["source_url"], "https://pubmed.ncbi.nlm.nih.gov/123/")
-        self.assertIsNone(row["score"])
+        self.assertEqual(row["pmid"], "123")
+        self.assertEqual(row["score_kind"], "keyword_overlap")
 
     def publications(self, *records):
         rows = []
@@ -175,6 +183,23 @@ class EvidenceRetrievalTests(unittest.TestCase):
         self.assertEqual(r["top_experiment_hypotheses"], [])
         self.assertTrue(any("timed out" in x["error"] for x in r["errors"]))
         self.assertEqual(r["experiments"][0]["run_state"], "partial")
+
+    def test_default_omits_superseded_run_but_explicit_id_retains_history(self):
+        self.publications(
+            (3, {"run_state": "partial", "superseded_by": "EXP-003-V2",
+                 "results": "data/partial.json", "summary": "Old assay"}),
+            (3, {"id": "EXP-003-V2", "run_state": "completed",
+                 "supersedes": "EXP-003", "results": "data/complete.json",
+                 "summary": "New assay"}),
+        )
+        self.save("partial.json", {"synthesis": {"top_findings": ["Old assay finding"]}})
+        self.save("complete.json", {"synthesis": {"top_findings": ["New assay finding"]}})
+        default = ct.get_experiment_findings(query="assay")
+        self.assertEqual([row["id"] for row in default["experiments"]], ["EXP-003-V2"])
+        self.assertEqual([row["id"] for row in ct.get_experiment_findings(experiment=3)["experiments"]],
+                         ["EXP-003-V2"])
+        self.assertEqual(ct.get_experiment_findings(experiment="EXP-003")["experiments"][0]["id"],
+                         "EXP-003")
 
     def test_novel_hypotheses_are_retrievable_as_saved_findings(self):
         self.publications((7, {"results": "data/lipid.json"}))

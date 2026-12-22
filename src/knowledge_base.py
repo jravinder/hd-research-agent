@@ -163,10 +163,18 @@ def build_kb(max_new=None):
         with open(KB_FILE) as f:
             previous = json.load(f)
     kb = dict(previous)
-    kb["papers"] = dict(previous.get("papers", {}))
+    # An empty source can be a failed refresh, so retain the last usable KB.
+    # A nonempty corpus is authoritative about which PMIDs still belong here.
+    # Compare as text: saved chunks hold most PMIDs as numbers (1,526 of 1,571).
+    active_pmids = ({str(p) for p in papers} if papers else
+                    {str(p) for p in previous.get("papers", {})} |
+                    {str(chunk["pmid"]) for chunk in previous.get("chunks", [])})
+    kb["papers"] = {pmid: info for pmid, info in previous.get("papers", {}).items()
+                    if str(pmid) in active_pmids}
     chunks_by_pmid = {}
     for chunk in previous.get("chunks", []):
-        chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+        if str(chunk["pmid"]) in active_pmids:
+            chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
 
     if max_new is not None:
         papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])

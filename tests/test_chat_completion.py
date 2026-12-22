@@ -28,6 +28,13 @@ STUDY_RESULT = {"experiments": [{"id": "EXP-011"}]}
 
 
 class ChatCompletionTests(unittest.TestCase):
+    def test_model_tool_fanout_is_bounded(self):
+        calls = [{"name": "search_papers", "args": {"query": str(i)}} for i in range(20)]
+        with patch.object(chat, "ask_with_tools", side_effect=[("", calls), ("Final answer.", [])]), \
+                patch.object(chat, "dispatch", return_value={"results": []}) as dispatch:
+            chat.run_agentic("Find papers")
+        self.assertEqual(dispatch.call_count, 3)
+
     def test_thought_parts_are_not_answer_text(self):
         data = candidate([{"text": "private drafting", "thought": True}, {"text": "Final answer."}])
         self.assertEqual(llm._aistudio_text_from_response(data), "Final answer.")

@@ -1,166 +1,35 @@
 {
-  "generated_at": "2026-11-23T21:17:05.879396",
+  "generated_at": "2026-11-26T07:02:38.619547+00:00",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
     "convergence": true,
     "funding": true
   },
-  "method": "Each candidate scored on up to 4 INDEPENDENT axes \u2014 mechanistic (LLM score), clinical (real trials), convergence (multi-experiment), funding (NIH themes). Tiers reward agreement across axes, not any single high number.",
+  "source_status": {
+    "hypothesis_score": {
+      "source_date": "2026-07-15T12:06:45.505009",
+      "age_days": 133.8,
+      "fresh": false
+    },
+    "clinical_trials": {
+      "source_date": "2026-06-30T06:32:20.403485",
+      "age_days": 149.0,
+      "fresh": false
+    },
+    "convergence": {
+      "source_date": "2026-11-26T01:02:38.586988",
+      "age_days": 0.3,
+      "fresh": true
+    },
+    "funding": {
+      "source_date": "2026-07-03T18:31:35.252109",
+      "age_days": 145.5,
+      "fresh": false
+    }
+  },
+  "method": "Each candidate is assessed on up to four axes, dated in source_status: mechanistic (LLM score), clinical (real HD trials), directional experiment support, and funding (NIH themes). Undirected experiment mentions receive no corroboration credit.",
   "candidates": [
-    {
-      "id": "h021",
-      "drug": "Nicotinamide Riboside (NR) / NMN",
-      "hypothesis_score": 76,
-      "trial_verdict": "in_hd_trials",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 2,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 4,
-      "tier": "A \u2014 Multi-source strong (real HD trial + corroborating signals)"
-    },
-    {
-      "id": "h009",
-      "drug": "anle138b",
-      "hypothesis_score": 90,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 2,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 2,
-        "clinical": 1,
-        "convergence": 2,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 5,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h017",
-      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
-      "hypothesis_score": 90,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 2,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 2,
-        "clinical": 1,
-        "convergence": 2,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 5,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h012",
-      "drug": "CYP46A1 activators (efavirenz)",
-      "hypothesis_score": 88,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 2,
-        "clinical": 1,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 4,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h001",
-      "drug": "Tocilizumab",
-      "hypothesis_score": 80,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 1,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 3,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h010",
-      "drug": "Tcid (UCHL3 inhibitor)",
-      "hypothesis_score": 75,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 1,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 3,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h011",
-      "drug": "Lipid modulators / cholesterol regulators",
-      "hypothesis_score": 70,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 1,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 3,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h019",
-      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
-      "hypothesis_score": 71,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 1,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 3,
-      "evidence_total": 3,
-      "tier": "B \u2014 Triangulated (three independent axes agree)"
-    },
-    {
-      "id": "h002",
-      "drug": "Lithium",
-      "hypothesis_score": 55,
-      "trial_verdict": "in_hd_trials",
-      "experiments": 2,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 0,
-        "clinical": 2,
-        "convergence": 2,
-        "funding": 0
-      },
-      "independent_axes": 2,
-      "evidence_total": 4,
-      "tier": "C \u2014 Clinically active (in a real HD trial)"
-    },
     {
       "id": "h003",
       "drug": "Metformin",
@@ -179,16 +48,16 @@
       "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
-      "id": "h005",
-      "drug": "Riluzole",
-      "hypothesis_score": 45,
+      "id": "h021",
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "hypothesis_score": 76,
       "trial_verdict": "in_hd_trials",
-      "experiments": 1,
+      "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 0,
+        "mechanistic": 1,
         "clinical": 2,
-        "convergence": 1,
+        "convergence": 0,
         "funding": 0
       },
       "independent_axes": 2,
@@ -196,36 +65,70 @@
       "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
-      "id": "h062",
-      "drug": "FAN1 (FANCD2/FANCI-Associated Nuclease 1) pathway stabilizers",
-      "hypothesis_score": 70,
-      "trial_verdict": "not_checked",
-      "experiments": 2,
+      "id": "h002",
+      "drug": "Lithium",
+      "hypothesis_score": 55,
+      "trial_verdict": "in_hd_trials",
+      "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 1,
-        "clinical": 0,
-        "convergence": 2,
+        "mechanistic": 0,
+        "clinical": 2,
+        "convergence": 0,
         "funding": 0
       },
-      "independent_axes": 2,
-      "evidence_total": 3,
-      "tier": "C \u2014 AI-converged (multiple experiments)"
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
-      "id": "h013",
-      "drug": "Somatic CRISPR editing of Msh3",
-      "hypothesis_score": 82,
-      "trial_verdict": "no_trials_found",
-      "experiments": 1,
+      "id": "h005",
+      "drug": "Riluzole",
+      "hypothesis_score": 45,
+      "trial_verdict": "in_hd_trials",
+      "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 1,
-        "clinical": 0,
-        "convergence": 1,
+        "mechanistic": 0,
+        "clinical": 2,
+        "convergence": 0,
         "funding": 0
       },
-      "independent_axes": 2,
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 Clinically active (in a real HD trial)"
+    },
+    {
+      "id": "h009",
+      "drug": "anle138b",
+      "hypothesis_score": 90,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 2,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h012",
+      "drug": "CYP46A1 activators (efavirenz)",
+      "hypothesis_score": 88,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 2,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
       "evidence_total": 2,
       "tier": "D \u2014 Early / single-axis"
     },
@@ -247,49 +150,32 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
-      "id": "h023",
-      "drug": "SKY-0515 (oral RNA splicing modifier)",
-      "hypothesis_score": 79,
-      "trial_verdict": "not_checked",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 0,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 2,
-      "evidence_total": 2,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
-      "id": "h033",
-      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
-      "hypothesis_score": 80,
-      "trial_verdict": "not_checked",
-      "experiments": 1,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 0,
-        "convergence": 1,
-        "funding": 0
-      },
-      "independent_axes": 2,
-      "evidence_total": 2,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
-      "id": "h004",
-      "drug": "Rapamycin",
-      "hypothesis_score": 68,
+      "id": "h017",
+      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
+      "hypothesis_score": 90,
       "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 0,
-        "clinical": 1,
+        "mechanistic": 2,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h001",
+      "drug": "Tocilizumab",
+      "hypothesis_score": 80,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 1,
+        "clinical": 0,
         "convergence": 0,
         "funding": 0
       },
@@ -298,15 +184,49 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
-      "id": "h016",
-      "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
-      "hypothesis_score": 65,
-      "trial_verdict": "drug_in_other_trials",
+      "id": "h010",
+      "drug": "Tcid (UCHL3 inhibitor)",
+      "hypothesis_score": 75,
+      "trial_verdict": "not_verified",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 0,
-        "clinical": 1,
+        "mechanistic": 1,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 1,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h011",
+      "drug": "Lipid modulators / cholesterol regulators",
+      "hypothesis_score": 70,
+      "trial_verdict": "not_verified",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 1,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 1,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h013",
+      "drug": "Somatic CRISPR editing of Msh3",
+      "hypothesis_score": 82,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 1,
+        "clinical": 0,
         "convergence": 0,
         "funding": 0
       },
@@ -332,16 +252,16 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
-      "id": "h020",
-      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
-      "hypothesis_score": 66,
-      "trial_verdict": "no_trials_found",
-      "experiments": 1,
+      "id": "h019",
+      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
+      "hypothesis_score": 71,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 0,
+        "mechanistic": 1,
         "clinical": 0,
-        "convergence": 1,
+        "convergence": 0,
         "funding": 0
       },
       "independent_axes": 1,
@@ -352,6 +272,23 @@
       "id": "h022",
       "drug": "PROTACs (Proteolysis Targeting Chimeras) for selective mHTT degradation",
       "hypothesis_score": 83,
+      "trial_verdict": "not_checked",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 1,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 1,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h023",
+      "drug": "SKY-0515 (oral RNA splicing modifier)",
+      "hypothesis_score": 79,
       "trial_verdict": "not_checked",
       "experiments": 0,
       "funding_theme_match": false,
@@ -454,6 +391,23 @@
       "id": "h032",
       "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
       "hypothesis_score": 75,
+      "trial_verdict": "not_checked",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 1,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 1,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h033",
+      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
+      "hypothesis_score": 80,
       "trial_verdict": "not_checked",
       "experiments": 0,
       "funding_theme_match": false,
@@ -689,6 +643,23 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
+      "id": "h062",
+      "drug": "FAN1 (FANCD2/FANCI-Associated Nuclease 1) pathway stabilizers",
+      "hypothesis_score": 70,
+      "trial_verdict": "not_checked",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 1,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 1,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
       "id": "h063",
       "drug": "Pol\u03b2 / BER gap-fill inhibitors (pamoic acid, NSC-124854, PCNA inhibitors)",
       "hypothesis_score": 70,
@@ -876,9 +847,60 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
+      "id": "h004",
+      "drug": "Rapamycin",
+      "hypothesis_score": 68,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h016",
+      "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
+      "hypothesis_score": 65,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
       "id": "h018",
       "drug": "HD-specific kinase inhibitors (MXRA8 pathway modulators)",
       "hypothesis_score": 68,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h020",
+      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
+      "hypothesis_score": 66,
       "trial_verdict": "no_trials_found",
       "experiments": 0,
       "funding_theme_match": false,

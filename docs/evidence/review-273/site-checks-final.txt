@@ -1,8 +1,0 @@
-.......Tests and Vercel succeeded for aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (run 42).
-Tests and Vercel succeeded for aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (run 42).
-Waiting for aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: dispatched Tests run unavailable
-.............................
-----------------------------------------------------------------------
-Ran 36 tests in 13.783s
-
-OK

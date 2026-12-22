@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Research Operations Dashboard | HD Research Hub</title>
 <!-- Google Analytics -->
 <script src="analytics.js"></script>
+<link href="shared.css" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -313,11 +315,11 @@ h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
         <div class="mt-6 pt-6 border-t border-slate-100">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-500">Primary Local Pipeline</span>
-            <span class="text-xs font-bold text-indigo-950" id="pipeline-status">Active</span>
+            <span class="text-xs font-bold text-indigo-950" id="pipeline-status">Checking...</span>
           </div>
           <div class="flex items-center justify-between mt-2">
             <span class="text-xs font-medium text-slate-500">Retrieval Health</span>
-            <span class="text-xs font-bold text-green-600" id="retrieval-health">Optimal</span>
+            <span class="text-xs font-bold text-slate-600" id="retrieval-health">Checking...</span>
           </div>
           <div class="flex items-center justify-between mt-2">
             <span class="text-xs font-medium text-slate-500">Corpus Depth</span>
@@ -378,24 +380,42 @@ function formatLocalDate(isoString) {
 
 Promise.all([
   fetch('data/data.json').then((response) => response.json()),
-  fetch('data/knowledge_base.json').then((response) => response.json()),
-  fetch('data/hypotheses_tracker.json').then((response) => response.json())
-]).then(([data, knowledgeBase, hypotheses]) => {
+  fetch('data/research_workspace.json').then((response) => response.json()),
+  fetch('data/hypotheses_tracker.json').then((response) => response.json()),
+  fetch('data/pipeline_component_status.json').then((response) => response.ok ? response.json() : {}).catch(() => ({}))
+]).then(([data, workspace, hypotheses, componentStatus]) => {
   const stats = data.stats || {};
-  const kbStats = knowledgeBase.stats || {};
+  const wsStats = workspace.stats || {};
   const paperCount = stats.papers_count || 0;
   const trialCount = stats.trials_count || 0;
   const hdbuzzCount = stats.hdbuzz_count || 0;
   const trackedLeads = (hypotheses.hypotheses || []).length;
+  const kbPapers = wsStats.papers || paperCount;
+  const passages = wsStats.passages || 0;
 
   document.getElementById('hero-papers-count').textContent = String(paperCount);
   document.getElementById('hero-trials-count').textContent = String(trialCount);
-  document.getElementById('target-card-paper-count').textContent = String(kbStats.total_papers || paperCount);
+  document.getElementById('target-card-paper-count').textContent = String(kbPapers);
   document.getElementById('target-card-hypothesis-count').textContent = String(trackedLeads);
   document.getElementById('source-papers').textContent = paperCount + ' Recent Papers';
   document.getElementById('source-trials').textContent = trialCount + ' Active Trials';
   document.getElementById('source-hdbuzz').textContent = hdbuzzCount + ' Recent Posts';
-  document.getElementById('kb-depth').textContent = (kbStats.total_papers || paperCount) + ' papers';
+  document.getElementById('kb-depth').textContent = kbPapers + ' papers';
+
+  const blocked = Object.entries(componentStatus || {}).filter(([, info]) => info && info.state === 'blocked');
+  const pipeEl = document.getElementById('pipeline-status');
+  const healthEl = document.getElementById('retrieval-health');
+  if (blocked.length > 0) {
+    pipeEl.textContent = 'Blocked (' + blocked.length + ' agents)';
+    pipeEl.className = 'text-xs font-bold text-amber-700';
+    healthEl.textContent = passages > 0 ? 'Cached (' + kbPapers + ' papers)' : 'Unavailable';
+    healthEl.className = 'text-xs font-bold text-amber-700';
+  } else {
+    pipeEl.textContent = 'Ready';
+    pipeEl.className = 'text-xs font-bold text-indigo-950';
+    healthEl.textContent = passages > 0 ? 'Available (' + kbPapers + ' papers)' : 'Unavailable';
+    healthEl.className = 'text-xs font-bold text-green-700';
+  }
 
   const updatedAt = formatLocalDate(data.last_updated);
   if (updatedAt) {
@@ -404,10 +424,9 @@ Promise.all([
     document.getElementById('digest-stamp-1').textContent = 'Digest Update - ' + updatedAt;
   }
 
-  const chunkCount = kbStats.total_chunks || 0;
   const heroKb = document.getElementById('hero-kb-stats');
-  if (chunkCount && heroKb) {
-    heroKb.textContent = 'Grounded in ' + chunkCount + ' retrieval chunks across the current corpus';
+  if (passages && heroKb) {
+    heroKb.textContent = 'Grounded in ' + passages + ' distinct passages across ' + kbPapers + ' knowledge base papers';
   }
 
   if ((data.papers || []).length) {

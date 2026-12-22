@@ -11,6 +11,8 @@ import json
 import math
 import sys
 import time
+import os  # Kept off #415's import line so the two merge cleanly.
+import tempfile
 import re  # Kept apart from #415's import line so the two merge cleanly.
 from datetime import datetime
 from pathlib import Path
@@ -93,8 +95,27 @@ def load_hypotheses():
     }
 
 
+def save_hypotheses(data):
+    """Replace the tracker only after the complete JSON is durable on disk."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=HYPOTHESES_FILE.parent,
+                                         prefix=".hypotheses-", suffix=".json",
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(data, handle, indent=2, default=str)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, HYPOTHESES_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def refine_hypothesis(hypothesis):
     """Search for new evidence and re-score a hypothesis."""
+    if not hypothesis.get("scores"):
+        return "no_change"  # A pending hypothesis has no score to compare against.
     drug = hypothesis["drug"]
     target = hypothesis["target"]
 
@@ -166,12 +187,14 @@ Return JSON:
                 if evidence not in hypothesis[key]:
                     hypothesis[key].append(evidence)
 
-        # Update status based on trajectory
+        # Score buckets only apply to hypotheses still being explored. A model
+        # score must not reverse a clinical or manually closed status.
         scores = hypothesis["scores"]
-        if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
-            hypothesis["status"] = "promising"
-        elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
-            hypothesis["status"] = "unlikely"
+        if hypothesis.get("status") in {"exploring", "promising", "unlikely"}:
+            if len(scores) >= 3 and all(s >= 70 for s in scores[-3:]):
+                hypothesis["status"] = "promising"
+            elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
+                hypothesis["status"] = "unlikely"
 
         assessment = result.get("assessment", "")
         print(f"    Score: {scores[-2]} -> {scores[-1]}")
@@ -193,6 +216,9 @@ def run():
 
     outcomes = []
     for h in data["hypotheses"]:
+        if not h.get("scores"):
+            print(f"  [{h['id']}] {h['drug']} -> {h['target']} (not yet scored)")
+            continue
         print(f"  [{h['id']}] {h['drug']} -> {h['target']} (current: {h['scores'][-1]})")
         outcomes.append(refine_hypothesis(h))
         time.sleep(2)
@@ -204,8 +230,7 @@ def run():
         data["last_run"] = datetime.now().isoformat()
         data["total_refinements"] = data.get("total_refinements", 0) + 1
 
-        with open(HYPOTHESES_FILE, "w") as f:
-            json.dump(data, f, indent=2, default=str)
+        save_hypotheses(data)
 
     # Summary
     promising = [h for h in data["hypotheses"] if h["status"] == "promising"]
@@ -214,7 +239,8 @@ def run():
     print(f"  Promising hypotheses: {len(promising)}")
     for h in data["hypotheses"]:
         trend = "↑" if len(h["scores"]) > 1 and h["scores"][-1] > h["scores"][-2] else "↓" if len(h["scores"]) > 1 and h["scores"][-1] < h["scores"][-2] else "→"
-        print(f"    {trend} {h['drug']}: {' → '.join(str(s) for s in h['scores'])}")
+        history = " → ".join(str(s) for s in h["scores"]) or "not yet scored"
+        print(f"    {trend} {h['drug']}: {history}")
     print(f"{'='*50}\n")
     return updated, failed
 

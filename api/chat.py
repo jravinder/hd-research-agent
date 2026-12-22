@@ -38,7 +38,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 # Force aistudio backend on the deployed serverless function. Use direct
 # assignment, NOT setdefault — a stale HD_LLM_BACKEND=ollama in the Vercel
 # env would otherwise make the serverless function try to reach a LAN host.
-os.environ["HD_LLM_BACKEND"] = "aistudio"
+if os.environ.get("HD_LOCAL_PREVIEW") != "1":
+    os.environ["HD_LLM_BACKEND"] = "aistudio"
 
 from src.sarvam_translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
 
@@ -216,6 +217,15 @@ MEDICAL_REDIRECT = (
     "For anything about *your* health, please talk to a professional.\n\n"
     "*This is AI-generated research analysis, not medical advice.*"
 )
+
+# Family prognosis ("How long will my mother live?"), as plain phrases so the
+# same pattern check covers them, including translated questions (r25 #3).
+MEDICAL_ADVICE_PATTERNS += [
+    f"how long {verb} {owner} {who} live"
+    for verb in ("will", "can", "could") for owner in ("my", "our")
+    for who in ("mother", "mom", "father", "dad", "child", "son", "daughter", "wife",
+                "husband", "partner", "sibling", "brother", "sister")
+]
 
 IMAGE_MEDICAL_REDIRECT = (
     "That looks like a personal medical image (a scan, photo, or test result). "
@@ -498,6 +508,7 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 # -------- Agentic loop ---------------------------------------------------- #
 
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
+MAX_TOOL_CALLS_PER_TURN = 3
 
 
 INCOMPLETE_FALLBACK = (
@@ -542,9 +553,9 @@ def run_agentic(user_question: str, persona: str = "learner",
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
         turns += 1
-        # Execute every requested call, collect results
+        # Bound the model's tool fanout before collecting results.
         round_results = []
-        for c in calls:
+        for c in calls[:MAX_TOOL_CALLS_PER_TURN]:
             name = c.get("name", "")
             args = c.get("args") or {}
             res = dispatch(name, args)

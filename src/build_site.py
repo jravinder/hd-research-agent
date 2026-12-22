@@ -211,13 +211,18 @@ def _feed_dt(item):
     if not s:
         return datetime.min
     try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt.tzinfo else dt
+    except ValueError:
+        pass
+    try:
         dt = parsedate_to_datetime(s)
-        return dt.replace(tzinfo=None) if dt else datetime.min
+        return dt.astimezone(timezone.utc).replace(tzinfo=None) if dt and dt.tzinfo else dt or datetime.min
     except Exception:
         pass
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%Y %b", "%Y %B", "%Y"):
         try:
-            return datetime.strptime(s[:len(datetime.now().strftime(fmt)) + 4], fmt)
+            return datetime.strptime(s, fmt)
         except Exception:
             continue
     return datetime.min
@@ -1493,13 +1498,13 @@ def build_page(data):
   </div>
 </section>
 
-<!-- Latest Papers -->
+<!-- Selected Papers -->
 <section id="papers" class="py-16 px-4 md:px-8">
   <div class="max-w-5xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
       <div>
-        <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-1">Fresh from PubMed</div>
-        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Latest Research Papers</h2>
+        <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-1">From PubMed</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-stone-900">Selected Research Papers</h2>
       </div>
       <a href="https://pubmed.ncbi.nlm.nih.gov/?term=huntington+disease+treatment" target="_blank" class="text-amber-700 text-sm font-medium flex items-center gap-1">All HD papers <span class="material-symbols-outlined text-sm">open_in_new</span></a>
     </div>

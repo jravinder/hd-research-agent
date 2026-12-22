@@ -59,6 +59,8 @@ def _load(name: str) -> Any:
 
 UPSTASH_URL = os.environ.get("UPSTASH_VECTOR_URL", "")
 UPSTASH_TOKEN = os.environ.get("UPSTASH_VECTOR_TOKEN", "")
+# Calibrate against live queries; the hosted query embedding may differ.
+VECTOR_MIN_SCORE = float(os.environ.get("HD_VECTOR_MIN_SCORE", "0.79"))
 
 _STOP = {"the","a","an","is","are","was","were","in","on","at","to","for","of",
          "and","or","with","that","this","what","how","why","can","do","does"}
@@ -104,6 +106,12 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
                      "Content-Type": "application/json"}, method="POST")
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode())
+            # Upstash scores run 0 to 1, so an unrelated text still scores about
+            # 0.62-0.73 (measured with nomic-embed-text, 24 Nov 2026). Drop weak or
+            # unscored hits so keyword search takes over (Codex r20 #3).
+            data["result"] = [r for r in data.get("result", [])
+                              if isinstance(r.get("score"), (int, float))
+                              and r["score"] >= VECTOR_MIN_SCORE]
             corpus = {_normalized_pmid(k): v for k, v in (_load("corpus.json").get("papers") or {}).items()}
             return [{
                 **_paper_provenance(r.get("metadata") or {}, {},
@@ -252,13 +260,14 @@ def get_target_info(gene: str) -> dict:
     """Look up an HD target (gene/protein symbol) in the ranked targets table."""
     rankings = _load("target_rankings.json")
     targets = rankings.get("targets") or []
-    g = (gene or "").strip().lower()
-    hits = [t for t in targets if g and g in (t.get("symbol", "") or "").lower()]
-    if not hits:
-        # Broader match against full_name and role
-        hits = [t for t in targets
-                if g and (g in (t.get("full_name", "") or "").lower()
-                          or g in (t.get("role", "") or "").lower())]
+    g = (gene or "").strip().casefold()
+    # These older labels name the same curated target. Avoid partial matches:
+    # a short query such as "H" is not evidence of a target match.
+    aliases = {"htt": {"htt gene", "huntingtin protein (htt)", "huntington gene (htt)"}}
+    names = {g} | aliases.get(g, set()) if g else set()
+    hits = [t for t in targets if
+            (t.get("symbol", "") or "").strip().casefold() in names or
+            (t.get("full_name", "") or "").strip().casefold() in names]
     return {"query": gene, "matches": hits[:5],
             "total_targets_ranked": len(targets)}
 
@@ -350,10 +359,11 @@ def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str =
         return all(t in blob for t in specific) if specific else any(t in blob for t in terms)
 
     def selected(pub):
-        if experiment in ("", None):
-            return True
-        token = str(experiment).strip().upper()
-        return token == str(pub.get("id", "")).upper() or token == str(pub.get("number"))
+        token = "" if experiment in ("", None) else str(experiment).strip().upper()
+        # A superseded run is history: return it only when asked for by its exact id.
+        if pub.get("superseded_by") and token != str(pub.get("id", "")).upper():
+            return False
+        return not token or token == str(pub.get("id", "")).upper() or token == str(pub.get("number"))
 
     publications = [p for p in load_publications(root=REPO_ROOT)
                     if p.get("status") == "published" and selected(p)]
@@ -726,8 +736,11 @@ def classify_uploaded_image(image: Any) -> str:
         from llm import ask_vision  # type: ignore
     raw = ask_vision(GUARDRAIL_PROMPT, [image], temperature=0.0)
     raw = (raw or "").strip().upper()
-    for label in ("PERSONAL_MEDICAL", "RESEARCH_FIGURE", "OTHER"):
-        if label in raw:
-            return label
-    # An unrecognized classifier response cannot authorize a second vision call.
+    # Fail closed (agy r4 #2): any mention of PERSONAL_MEDICAL wins, and a
+    # research figure needs a reply that is exactly that label, so "not a
+    # RESEARCH_FIGURE, this is an MRI" cannot pass as a figure.
+    if "PERSONAL_MEDICAL" in raw:
+        return "PERSONAL_MEDICAL"
+    if re.findall(r"[A-Z_]+", raw) in (["RESEARCH_FIGURE"], ["LABEL", "RESEARCH_FIGURE"]):
+        return "RESEARCH_FIGURE"
     return "OTHER"
