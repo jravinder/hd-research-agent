@@ -91,6 +91,7 @@ iframe.skiptranslate { display: none !important; }
 /* Touch targets (keep inline prose links inline so paragraphs wrap normally) */
 @media (max-width: 768px) {
   button, nav a, header a, .btn { min-height: 44px; display: inline-flex; align-items: center; }
+  button.persona-pick-card { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
   input { min-height: 48px; font-size: 16px !important; }
   /* Prevent horizontal scroll */
   body { overflow-x: hidden; }

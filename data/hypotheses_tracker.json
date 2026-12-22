@@ -165,7 +165,7 @@
       "id": "h013",
       "drug": "Somatic CRISPR editing of Msh3",
       "target": "Msh3 / somatic CAG expansion / DNA mismatch repair",
-      "rationale": "New June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons \u2014 without it, the repeat stays stable. This is a one-time intervention that targets the root cause of progressive neurodegeneration.",
+      "rationale": "New June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons, and without it the repeat stays stable. This is a one-time intervention that targets the root cause of progressive neurodegeneration.",
       "scores": [
         82
       ],
@@ -175,7 +175,7 @@
       "status": "exploring",
       "evidence_for": [
         "June 2026 paper: somatic CRISPR Msh3 editing mitigates HD pathology in mice",
-        "Msh3 knockout prevents somatic CAG expansion \u2014 the driver of striatal vulnerability",
+        "Msh3 knockout prevents somatic CAG expansion, the driver of striatal vulnerability",
         "One-time intervention vs chronic dosing"
       ],
       "evidence_against": [
