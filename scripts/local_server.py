@@ -28,6 +28,7 @@ sys.path.insert(0, str(REPO / "api"))
 
 # Force a backend that doesn't need GEMINI_API_KEY for the local preview.
 os.environ.setdefault("HD_LLM_BACKEND", "ollama")
+os.environ["HD_LOCAL_PREVIEW"] = "1"
 
 # Import the Vercel handler. It's a BaseHTTPRequestHandler subclass.
 chat_module = importlib.import_module("api.chat")

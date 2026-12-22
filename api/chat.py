@@ -38,9 +38,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 # Force aistudio backend on the deployed serverless function. Use direct
 # assignment, NOT setdefault — a stale HD_LLM_BACKEND=ollama in the Vercel
 # env would otherwise make the serverless function try to reach a LAN host.
-os.environ["HD_LLM_BACKEND"] = "aistudio"
+if os.environ.get("HD_LOCAL_PREVIEW") != "1":
+    os.environ["HD_LLM_BACKEND"] = "aistudio"
 
-from translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
+from src.sarvam_translate import detect_language, translate as sarvam_translate, SUPPORTED_LANGS  # type: ignore
 
 # Translation routing. Default: Gemma 4 handles language end-to-end (one call,
 # no separate detect/translate-in/translate-out roundtrip — Gemma reads the
@@ -49,6 +50,7 @@ from translate import detect_language, translate as sarvam_translate, SUPPORTED_
 # tail-of-distribution Indian languages where dedicated translation is
 # stronger than Gemma 4's multilingual capability.
 USE_SARVAM = os.environ.get("HD_USE_SARVAM", "").strip().lower() in ("1", "true", "yes", "on")
+SARVAM_API_KEY = os.environ.get("SARVAM_API_KEY", "")  # Same key the translate module reads.
 from src.llm import IncompleteResponseError, ask, ask_vision, ask_with_tools  # type: ignore
 from src.chat_tools import TOOLS, dispatch, classify_uploaded_image  # type: ignore
 import requests  # noqa: E402
@@ -157,7 +159,51 @@ MEDICAL_ADVICE_PATTERNS = [
     "how long do i have", "life expectancy",
     "prescribe", "prescription", "medication for me",
     "side effects for me", "my side effects",
+    # Common English translations of non-English family questions.
+    "which medicine", "which medication", "what medication",
+    "should i give", "should we give",
 ]
+PERSONAL_CARE_DECISION = re.compile(
+    r"\bshould\s+(?:my|our)\s+(?:mother|mom|mum|father|dad|parents?|child|kid|daughter|son|"
+    r"wife|husband|spouse|partner|sister|brother|grand(?:mother|father|ma|pa)|aunt|uncle)\s+"
+    r"(?:be\s+)?(?:take|taking|stop|stopping|start|starting|use|using|try|trying|switch|switching)\b"
+    # Joining a trial is a research question; the trial tools answer it.
+    r"(?!\s+part\b)",
+    re.IGNORECASE,
+)
+
+
+def _native_medical_request(message: str, language: str) -> bool:
+    """Catch common personal treatment decisions before the multilingual model."""
+    words = {
+        "hi-IN": (("मेरी", "मुझे", "मेरे", "माँ", "पिता"),
+                  ("दवा", "इलाज", "जाँच", "टेस्ट"),
+                  ("चाहिए", "देनी", "लेनी", "बंद", "शुरू", "करवाऊँ")),
+        "te-IN": (("నా", "మా", "అమ్మ", "నాన్న"),
+                  ("మందు", "చికిత్స", "పరీక్ష"),
+                  ("తీసుకోవాలా", "ఇవ్వాలా", "ఆపాలా", "చేయించాలా")),
+    }
+    return language in words and all(any(word in message for word in group) for group in words[language])
+
+
+TRANSLATE_FOR_CHECK = ("Translate the user's message into English. Output only the translation. "
+                       "Do not answer it.")
+
+
+def _english_for_check(message: str, language: str) -> str:
+    """English text of a non-English message, for the medical-advice check.
+    Covers every script detect_language knows: Sarvam when it is configured,
+    otherwise Gemma. An empty string means no translation was available."""
+    if language == "en-IN":
+        return ""
+    if SARVAM_API_KEY:
+        english = sarvam_translate(message, language, "en-IN")
+        if english and english != message:  # Sarvam returns the input on error.
+            return english
+    try:
+        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0)
+    except Exception:
+        return ""
 
 MEDICAL_REDIRECT = (
     "I understand this is deeply personal, and I want to make sure you get the right support. "
@@ -172,6 +218,15 @@ MEDICAL_REDIRECT = (
     "*This is AI-generated research analysis, not medical advice.*"
 )
 
+# Family prognosis ("How long will my mother live?"), as plain phrases so the
+# same pattern check covers them, including translated questions (r25 #3).
+MEDICAL_ADVICE_PATTERNS += [
+    f"how long {verb} {owner} {who} live"
+    for verb in ("will", "can", "could") for owner in ("my", "our")
+    for who in ("mother", "mom", "father", "dad", "child", "son", "daughter", "wife",
+                "husband", "partner", "sibling", "brother", "sister")
+]
+
 IMAGE_MEDICAL_REDIRECT = (
     "That looks like a personal medical image (a scan, photo, or test result). "
     "I'm a research tool — I'm not qualified or licensed to interpret personal medical imagery, "
@@ -182,6 +237,13 @@ IMAGE_MEDICAL_REDIRECT = (
     "- **HDSA Helpline:** hdsa.org or 1-800-345-HDSA — can connect you with HD specialists\n\n"
     "If you have a *research figure* from a paper (chart, plot, table, diagram), I'd be happy to help interpret it. "
     "Just no scans, photos of people, or personal test results, please.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
+IMAGE_UNSUPPORTED_REDIRECT = (
+    "I can help interpret a chart, table, or other research figure from a paper. "
+    "I cannot verify this upload as a research figure, so I will not analyze it. "
+    "Please do not upload personal images or medical records.\n\n"
     "*This is AI-generated research analysis, not medical advice.*"
 )
 
@@ -446,6 +508,7 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 # -------- Agentic loop ---------------------------------------------------- #
 
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
+MAX_TOOL_CALLS_PER_TURN = 3
 
 
 INCOMPLETE_FALLBACK = (
@@ -490,9 +553,9 @@ def run_agentic(user_question: str, persona: str = "learner",
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
         turns += 1
-        # Execute every requested call, collect results
+        # Bound the model's tool fanout before collecting results.
         round_results = []
-        for c in calls:
+        for c in calls[:MAX_TOOL_CALLS_PER_TURN]:
             name = c.get("name", "")
             args = c.get("args") or {}
             res = dispatch(name, args)
@@ -598,6 +661,8 @@ MAX_IMAGE_BASE64_CHARS = 4 * ((MAX_IMAGE_BYTES + 2) // 3)
 MAX_REQUEST_BYTES = MAX_IMAGE_BASE64_CHARS + 64 * 1024
 MAX_HISTORY_INPUT_MESSAGES = 32
 MAX_HISTORY_MESSAGE_CHARS = 8000
+# A question can come back later as history, so it has the same limit.
+MAX_MESSAGE_CHARS = MAX_HISTORY_MESSAGE_CHARS
 MAX_HISTORY_INPUT_CHARS = 64000
 MAX_HISTORY_MESSAGES = 6
 MAX_HISTORY_CHARS = 12000
@@ -735,6 +800,9 @@ class handler(BaseHTTPRequestHandler):
                     if field in body and not isinstance(body[field], str):
                         raise ValueError("Expected string fields")
                 user_message = body.get("message", "").strip()
+                if len(user_message) > MAX_MESSAGE_CHARS:
+                    self._respond(400, {"error": f"Message is too long. Use up to {MAX_MESSAGE_CHARS} characters."})
+                    return
                 history = _validate_history(body.get("history", []))
                 image_b64 = body.get("image_b64", "").strip()
                 image_data = _decode_uploaded_image(image_b64) if image_b64 else b""
@@ -770,10 +838,22 @@ class handler(BaseHTTPRequestHandler):
             # because query_for_model is English under USE_SARVAM. For the
             # default (Gemma-only) flow on non-English input, the system prompt
             # itself enforces the same redirect IN the user's language.
-            check_text = query_for_model if (USE_SARVAM or user_lang == "en-IN") else ""
-            if check_text and any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS):
+            # One check for every script: the message as typed (so one
+            # non-Latin character cannot turn the check off), plus an English
+            # translation of any non-English message.
+            # Earlier user turns are client-supplied, so screen them too: a
+            # personal question in history must not reach the model behind a
+            # neutral "answer my previous question" (agy r3 #1).
+            user_turns = "\n".join([t["content"] for t in history if t["role"] == "user"] + [user_message])
+            turns_lang = detect_language(user_turns)
+            check_text = f"{query_for_model}\n{user_turns}"
+            if not USE_SARVAM:
+                check_text += "\n" + _english_for_check(user_turns, turns_lang)
+            english_medical = any(p in check_text.lower() for p in MEDICAL_ADVICE_PATTERNS)
+            if (english_medical or PERSONAL_CARE_DECISION.search(check_text)
+                    or _native_medical_request(user_turns, turns_lang)):
                 redirect = MEDICAL_REDIRECT
-                if USE_SARVAM and user_lang != "en-IN":
+                if SARVAM_API_KEY and user_lang != "en-IN":
                     redirect = sarvam_translate(MEDICAL_REDIRECT, "en-IN", user_lang)
                 self._respond(200, {
                     "response": redirect,
@@ -790,16 +870,19 @@ class handler(BaseHTTPRequestHandler):
             # Image guardrail
             if image_data:
                 label = classify_uploaded_image(image_data)
-                if label == "PERSONAL_MEDICAL":
-                    redirect = IMAGE_MEDICAL_REDIRECT
+                if label != "RESEARCH_FIGURE":
+                    redirect = (IMAGE_MEDICAL_REDIRECT if label == "PERSONAL_MEDICAL"
+                                else IMAGE_UNSUPPORTED_REDIRECT)
                     if USE_SARVAM and user_lang != "en-IN":
-                        redirect = sarvam_translate(IMAGE_MEDICAL_REDIRECT, "en-IN", user_lang)
+                        redirect = sarvam_translate(redirect, "en-IN", user_lang)
                     self._respond(200, {
                         "response": redirect,
                         "papers_cited": 0,
                         "sources": [],
-                        "tools_used": ["guardrail:image_personal_medical"],
-                        "guardrail": "image_medical_redirect",
+                        "tools_used": ["guardrail:image_personal_medical" if label == "PERSONAL_MEDICAL"
+                                       else "guardrail:image_unsupported"],
+                        "guardrail": ("image_medical_redirect" if label == "PERSONAL_MEDICAL"
+                                      else "image_unsupported_redirect"),
                         "language": user_lang,
                         "language_name": SUPPORTED_LANGS.get(user_lang, "English"),
                         "persona": persona,

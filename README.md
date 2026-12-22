@@ -6,7 +6,6 @@ An open research-and-education platform for Huntington's Disease. One URL serves
 
 **Live site:** [hdresearch.xyz](https://hdresearch.xyz) (Vercel-fronted)
 **Chatbot:** [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) — chat with the actual research, upload paper figures, ask Gemma 4 anything about HD.
-**Cloud Run direct (latency-optimized backing host):** [hd-research-hub-29376102730.us-central1.run.app](https://hd-research-hub-29376102730.us-central1.run.app)
 
 > This project is for research and education. AI-generated hypotheses here are triage artifacts, not medical advice or validated findings. For medical information about HD, please visit [HDSA](https://hdsa.org), [HDBuzz](https://en.hdbuzz.net), [HDYO](https://hdyo.org), or your healthcare provider.
 
@@ -70,7 +69,7 @@ python3 src/autoresearch.py --hours=8
 ```
 src/
 ├── data_fetcher.py             # PubMed, ClinicalTrials.gov, HDBuzz, Open Targets ingestion
-├── build_site.py               # Generates index.html from live data, auto-deploys
+├── build_site.py               # Generates index.html from live data for PR review
 ├── literature_agent.py         # PubMed paper fetcher + LLM analyzer
 ├── repurposing_scanner.py      # Drug-target cross-reference + AI hypothesis generator
 ├── trial_tracker.py            # ClinicalTrials.gov HD pipeline monitor

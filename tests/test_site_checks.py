@@ -52,6 +52,7 @@ class SiteChecksTest(unittest.TestCase):
         for route in checks.CRITICAL_API_PATHS:
             self.write(route.lstrip("/") + ".py", "# API fixture")
         self.missing = set()
+        self.redirects = {}
         self.posts = []
         self.post_status = 400
         self.post_body = b'{"error":"No input provided"}'
@@ -77,7 +78,11 @@ class SiteChecksTest(unittest.TestCase):
 
             def do_GET(self):
                 path = urlsplit(self.path).path
-                if path in owner.missing:
+                if path in owner.redirects:
+                    self.send_response(302)
+                    self.send_header("Location", owner.redirects[path])
+                    self.end_headers()
+                elif path in owner.missing:
                     self.respond(404)
                 elif path == "/version.json":
                     owner.version_requests += 1
@@ -128,6 +133,12 @@ class SiteChecksTest(unittest.TestCase):
     def test_current_fixture_passes(self):
         result, output = self.run_check()
         self.assertEqual(result, 0, output)
+
+    def test_login_redirect_does_not_count_as_a_live_page(self):
+        self.redirects["/index.html"] = "/login"
+        self.write("login", "<title>Sign in</title>")
+        failures = checks.check_remote(self.url, ["/index.html"], [], 1, 0, 2)
+        self.assertTrue(any("index.html" in failure and "redirect" in failure for failure in failures), failures)
 
     def test_discovers_unlinked_experiment_11(self):
         self.missing.add("/experiment-11.html")

@@ -46,21 +46,21 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install requests rich
+        run: pip install requests rich pytest
 
       - name: Scout HD preprints (biorxiv + medrxiv)
-        run: python src/agents/preprint_scout.py --days 30
+        run: python src/agents/preprint_scout.py --days 30 --incremental
         continue-on-error: true
-
-      - name: Build site
-        run: python src/build_site.py --no-deploy --refresh-data
 
       - name: Add full text for up to 10 new HD papers (PubMed Central)
         run: python src/knowledge_base.py --max-new 10
         continue-on-error: true
+
+      - name: Build site
+        run: python src/build_site.py --no-deploy --refresh-data
 
       - name: Run tests before committing generated changes
         run: |
@@ -83,7 +83,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/research_workspace.json index.html
+          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/research_workspace.json data/pipeline_log.json index.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi

@@ -38,35 +38,55 @@ CTGOV = "https://clinicaltrials.gov/api/v2/studies"
 # A hypothesis like "Rifaximin / gut microbiome modulators (sodium butyrate...)"
 # should search for the concrete drug names, not the whole descriptor.
 def search_terms_for(drug_label: str) -> list[str]:
-    # Take text before any "/" or "(" as the primary, plus parenthetical names.
+    # Take the first named agent plus alternatives separated by a spaced slash.
+    # Receptor names such as CDK4/6 have no spaces and remain intact.
     terms = []
-    primary = re.split(r"[/(]", drug_label)[0].strip()
+    primary = re.split(r"\s+/\s+|\(", drug_label)[0].strip()
     if primary:
         terms.append(primary)
+    main_label = drug_label.split("(", 1)[0]
+    for piece in re.split(r"\s+/\s+", main_label)[1:]:
+        terms.append(piece.strip())
     # Pull concrete agent names out of parentheses (e.g. "efavirenz", "ascorbate, decitabine")
     for m in re.findall(r"\(([^)]*)\)", drug_label):
-        for piece in re.split(r"[,;]", m):
+        for piece in re.split(r"\s+/\s+|;|(?<!\d),|,(?!\d)", m):  # keep "7,8-DHF" whole
             piece = piece.strip()
             # keep short, drug-like tokens; drop descriptive phrases
             if piece and len(piece.split()) <= 3 and not piece.lower().startswith(("e.g", "etc")):
                 terms.append(piece)
     # Dedupe, drop generic words
     generic = {"modulators", "inhibitors", "activators", "agents", "probiotics"}
+    generic_suffixes = (" modulators", " inhibitors", " activators", " agonists",
+                        " antagonists", " therapy", " restorers", " regulators",
+                        " enhancers", " stabilizers", " blockers")
     cleaned = []
     for t in terms:
-        if t.lower() in generic:
+        if t.lower() in generic or t.lower().endswith(generic_suffixes):
             continue
-        if t not in cleaned:
+        if t and t not in cleaned:
             cleaned.append(t)
     return cleaned[:4]
 
 
-def query_ctgov(term: str, hd_only: bool):
+def _words(text) -> str:
+    return " " + re.sub(r"[^a-z0-9]+", " ", str(text).casefold()).strip() + " "
+
+
+def _names_agent(name, term) -> bool:
+    """True when the intervention name holds the search term as whole words.
+    "Nicotinamide Riboside (NR)" names "Nicotinamide Riboside";
+    "TCID50 Vaccine" does not name "Tcid"."""
+    wanted = _words(term)
+    return wanted.strip() != "" and wanted in _words(name)
+
+
+def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
     """Query ClinicalTrials.gov v2. Returns list of trial dicts."""
+    if max_pages is None:
+        max_pages = MAX_CTGOV_PAGES if hd_only else 1
     query = {
         "query.intr": term,
         "pageSize": 20,
-        "fields": "NCTId,BriefTitle,Phase,OverallStatus,Condition",
     }
     if hd_only:
         query["query.cond"] = "Huntington"
@@ -74,10 +94,16 @@ def query_ctgov(term: str, hd_only: bool):
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
-        studies = r.json().get("studies", [])
+        payload = r.json()
+        studies = payload.get("studies", [])
         out = []
-        for s in studies:
+        for s in _with_later_pages(studies, payload, query, max_pages=max_pages):
             ps = s.get("protocolSection", {})
+            interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
+            names = [n for i in interventions
+                     for n in [i.get("name", "")] + list(i.get("otherNames") or [])]
+            if not any(_names_agent(n, term) for n in names):
+                continue
             idm = ps.get("identificationModule", {})
             stat = ps.get("statusModule", {})
             design = ps.get("designModule", {})
@@ -90,6 +116,38 @@ def query_ctgov(term: str, hd_only: bool):
         return out
     except Exception as exc:
         raise RuntimeError("ClinicalTrials.gov lookup failed") from exc
+
+
+MAX_CTGOV_PAGES = 20
+
+
+def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES):
+    """Yield first-page studies, then follow nextPageToken. An HD trial on
+    page two must count. For non-HD fallback (max_pages=1), stop after the
+    first page so common drugs with >400 non-HD trials do not abort."""
+    seen = set()
+    pages = 1
+    while True:
+        for s in studies:
+            nct = s.get("protocolSection", {}).get("identificationModule", {}).get("nctId", "")
+            if nct and nct in seen:
+                continue
+            seen.add(nct)
+            yield s
+        token = payload.get("nextPageToken")
+        if not token:
+            return
+        if max_pages == 1:
+            return
+        if pages >= max_pages:
+            raise RuntimeError(f"ClinicalTrials.gov results exceed {max_pages} pages")
+        r = requests.get(CTGOV, params={**query, "pageToken": token}, timeout=20)
+        r.raise_for_status()
+        payload = r.json()
+        studies = payload.get("studies")
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
+        pages += 1
 
 
 def validate():

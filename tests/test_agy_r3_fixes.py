@@ -1,0 +1,44 @@
+"""agy critique round 3 regressions. Run: python3 tests/test_agy_r3_fixes.py."""
+import contextlib
+import io
+import re
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+import build_site  # noqa: E402
+
+
+class DashboardScriptTests(unittest.TestCase):
+    def test_every_element_the_script_writes_exists_or_is_guarded(self):
+        # agy r3 #2: a missing #hero-kb-stats threw, and .catch showed "Unavailable".
+        html = (ROOT / "dashboard.html").read_text()
+        defined = set(re.findall(r'id="([^"]+)"', html))
+        unguarded = [i for i in re.findall(r"getElementById\('([^']+)'\)\.textContent", html)
+                     if i not in defined]
+        self.assertEqual(unguarded, [])
+
+
+class DailyCatalogJobTests(unittest.TestCase):
+    def test_failed_job_is_reported_and_status_files_are_logged(self):
+        # agy r3 #4: exit codes were ignored and the status files were dropped.
+        codes = iter([0, 0, 3, 0])  # scout, refiner, experiment runner, HDinHD probe
+        out = io.StringIO()
+        with patch.object(build_site.subprocess, "run",
+                          side_effect=lambda *a, **k: SimpleNamespace(returncode=next(codes))), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(build_site.run_daily_catalog_jobs(), 0)
+        log = out.getvalue()
+        self.assertIn("::warning::Daily catalog job exited 3:", log)
+        self.assertIn("experiment_runner.py", log)
+        self.assertEqual(log.count("::warning::"), 1)
+        if (ROOT / "data/pipeline_component_status.json").exists():
+            self.assertIn("pipeline_component_status.json:", log)
+
+
+if __name__ == "__main__":
+    unittest.main()

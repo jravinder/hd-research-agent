@@ -3,12 +3,12 @@
 The hub now produces several *independent* evidence axes for each drug candidate:
   1. Hypothesis score        (mechanistic plausibility — one LLM's judgment)
   2. Clinical trial status    (clinical_validation.json — real ClinicalTrials.gov)
-  3. Cross-experiment convergence (convergence.json — independent replication)
+  3. Cross-experiment convergence (convergence.json — directional support only)
   4. Funding-theme match      (funding.json — where NIH money is flowing)
 
-Any one axis is weak. A candidate strong on THREE or FOUR independent axes is a
-genuinely high-confidence bet — that's triangulation, not model confidence. This
-integrates them into evidence tiers and writes a ranked brief.
+Any one axis is weak. This combines dated, corroborating signals into evidence
+tiers and writes a ranked brief. Mere experiment mentions carry no positive
+weight until their direction is verified.
 
 Degrades gracefully: axes whose source file isn't present yet (e.g. convergence
 or funding, if those features haven't merged) are simply skipped, and the brief
@@ -20,11 +20,12 @@ Pure stdlib, reads local files only. Run: python3 src/evidence_synthesizer.py
 
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
+MAX_SOURCE_AGE_DAYS = 45
 
 
 def _load(name):
@@ -50,18 +51,42 @@ def _terms(label):
     return out
 
 
+def _source_status(payload, date_field, now):
+    stamp = payload.get(date_field)
+    try:
+        parsed = datetime.fromisoformat(stamp)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        age_days = (now - parsed).total_seconds() / 86400
+        fresh = 0 <= age_days <= MAX_SOURCE_AGE_DAYS
+    except (TypeError, ValueError):
+        age_days, fresh = None, False
+    return {"source_date": stamp, "age_days": round(age_days, 1) if age_days is not None else None,
+            "fresh": fresh}
+
+
 def synthesize():
+    now = datetime.now(timezone.utc)
     tracker = _load("hypotheses_tracker.json") or {}
     hypotheses = tracker.get("hypotheses", [])
 
-    validation = (_load("clinical_validation.json") or {}).get("results", {})
+    clinical = _load("clinical_validation.json") or {}
+    validation = clinical.get("results", {})
     convergence = _load("convergence.json") or {}
     conv_by_id = {r["id"]: r for r in convergence.get("ranked", [])}
     funding = _load("funding.json") or {}
+    source_status = {
+        "hypothesis_score": _source_status(tracker, "last_run", now),
+        "clinical_trials": _source_status(clinical, "validated_at", now),
+        "convergence": _source_status(convergence, "generated_at", now),
+        "funding": _source_status(funding, "generated_at", now),
+    }
     funding_blob = " ".join(
         (p.get("title", "") or "").lower() for p in funding.get("top_projects", [])
     )
 
+    # Stale inputs stay in the tiers (a June trial registration is still a
+    # fact) but the brief states each source's date and flags old ones.
     axes_available = {
         "hypothesis_score": bool(hypotheses),
         "clinical_trials": bool(validation),
@@ -82,18 +107,22 @@ def synthesize():
         axis = {}
         axis["mechanistic"] = 2 if score >= 85 else 1 if score >= 70 else 0
 
-        verdict = "no_trials_found"
+        verdict = "not_checked"
         for r in validation.values():
             if (r.get("drug", "") or "").lower() == label.lower():
-                verdict = r.get("verdict", "no_trials_found")
+                verdict = r.get("verdict") or "not_checked"
                 break
         axis["clinical"] = TRIAL_PTS.get(verdict, 0)
 
         conv = conv_by_id.get(hid, {})
-        exp_count = conv.get("experiment_count", 0)
+        # Historical convergence files counted negative mentions as support.
+        exp_count = conv.get("corroborating_experiment_count", 0)
         axis["convergence"] = 2 if exp_count >= 2 else 1 if exp_count == 1 else 0
 
-        funded = bool(funding_blob) and any(t in funding_blob for t in terms)
+        funded = bool(funding_blob) and any(
+            re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", funding_blob)
+            for t in terms
+        )
         axis["funding"] = 1 if funded else 0
 
         strong_axes = sum(1 for k, v in axis.items() if v >= 1)
@@ -125,12 +154,13 @@ def synthesize():
     rows.sort(key=sort_key)
 
     brief = {
-        "generated_at": datetime.now().isoformat(),
+        "generated_at": now.isoformat(),
         "axes_available": axes_available,
-        "method": ("Each candidate scored on up to 4 INDEPENDENT axes — mechanistic "
-                   "(LLM score), clinical (real trials), convergence (multi-experiment), "
-                   "funding (NIH themes). Tiers reward agreement across axes, not any "
-                   "single high number."),
+        "source_status": source_status,
+        "method": ("Each candidate is assessed on up to four axes, dated in source_status: mechanistic "
+                   "(LLM score), clinical (real HD trials), directional experiment support, "
+                   "and funding (NIH themes). Undirected experiment mentions receive no "
+                   "corroboration credit."),
         "candidates": rows,
     }
     json.dump(brief, open(DATA / "evidence_brief.json", "w"), indent=2)
@@ -140,8 +170,12 @@ def synthesize():
         "# HD Drug Candidate Evidence Brief",
         f"\n_Generated {datetime.now().strftime('%Y-%m-%d')}. "
         f"Axes available: {', '.join(k for k, v in axes_available.items() if v)}._\n",
-        "> Triangulation over confidence: tiers reward candidates corroborated by "
-        "multiple *independent* evidence axes, not a single high model score.\n",
+        "_Source dates: "
+        + "; ".join(f"{name} {str(status['source_date'] or 'undated')[:10]}"
+                    + ("" if status["fresh"] else f" (older than {MAX_SOURCE_AGE_DAYS} days)")
+                    for name, status in source_status.items()) + "._\n",
+        "> Tiers use corroborating signals as of the source dates above. "
+        "Experiment mentions alone do not establish support.\n",
         "| Tier | Drug | Score | Trial | Exps | Funded | Axes |",
         "|------|------|-------|-------|------|--------|------|",
     ]

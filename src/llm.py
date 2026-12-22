@@ -314,6 +314,29 @@ def ask(prompt: str, system: str = "", model: str | None = None,
     return _ollama_ask(prompt, system=system, temperature=temperature, model=model, history=history)
 
 
+# Compatibility entry points used by the published EXP-013 through EXP-022
+# runners. Keep them as thin delegates so all experiments use the same backend.
+def chat(prompt: str, system: str = "", temperature: float = 0.3) -> str:
+    return ask(prompt, system=system, temperature=temperature)
+
+
+def ask_llm(prompt: str, system: str = "", temperature: float = 0.3) -> str:
+    return ask(prompt, system=system, temperature=temperature)
+
+
+def get_llm_response(prompt: str) -> str:
+    return ask(prompt)
+
+
+class _ExperimentClient:
+    def chat(self, prompt: str, system: str = "") -> str:
+        return ask(prompt, system=system)
+
+
+def get_llm_client() -> _ExperimentClient:
+    return _ExperimentClient()
+
+
 def ask_json(prompt: str, system: str = "", model: str | None = None) -> dict:
     """Text → parsed JSON. Kept for backwards compatibility with the pipeline."""
     sys_with_json = (system or "") + "\nYou MUST respond with valid JSON only. No markdown, no explanation."

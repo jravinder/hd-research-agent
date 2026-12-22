@@ -116,19 +116,18 @@ def fetch_pubmed_papers(query: str, max_results: int = 10) -> list:
 
 def analyze_papers(papers: list, query: str) -> dict:
     """Analyze papers with LLM."""
-    try:
-        from llm import call_llm
+    from llm import ask
 
-        corpus = "\n\n".join(
-            f"PMID {p['pmid']} ({p['year']}): {p['title']}\n{p['abstract'][:400]}"
-            for p in papers[:8]
-        )
-        prompt = ANALYSIS_PROMPT.format(query=query)
-        full_prompt = f"Papers:\n{corpus}\n\n{prompt}"
-        response = call_llm(full_prompt)
-        return {"query": query, "papers": len(papers), "analysis": response}
-    except Exception as e:
-        return {"query": query, "papers": len(papers), "analysis": f"[LLM unavailable: {e}]"}
+    corpus = "\n\n".join(
+        f"PMID {p['pmid']} ({p['year']}): {p['title']}\n{p['abstract'][:400]}"
+        for p in papers[:8]
+    )
+    prompt = ANALYSIS_PROMPT.format(query=query)
+    full_prompt = f"Papers:\n{corpus}\n\n{prompt}"
+    response = ask(full_prompt)
+    if not response or not response.strip():
+        raise RuntimeError(f"LLM returned an empty analysis for {query}")
+    return {"query": query, "papers": len(papers), "analysis": response}
 
 
 def run():

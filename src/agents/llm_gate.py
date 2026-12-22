@@ -9,6 +9,11 @@ import os
 import requests
 
 
+def _tagged(name):
+    """Ollama reads "gemma4" as "gemma4:latest"."""
+    return name if not name or ":" in name else f"{name}:latest"
+
+
 def llm_blocker():
     """Return None when a backend is reachable, else a blocker naming the secret."""
     backend = os.environ.get("HD_LLM_BACKEND", "ollama").lower()
@@ -23,7 +28,18 @@ def llm_blocker():
     try:
         response = requests.get(f"{base}/api/tags", timeout=3)
         if response.ok:
-            return None
+            models = response.json().get("models")
+            model = os.environ.get("HD_AGENT_MODEL", "gemma4:latest")
+            if isinstance(models, list) and any(
+                isinstance(item, dict) and _tagged(model) in (_tagged(item.get("name")), _tagged(item.get("model")))
+                for item in models
+            ):
+                return None
+            return (
+                f"Blocked: Ollama at {base} does not have {model} installed. "
+                f"Pull that model or set HD_AGENT_MODEL to an installed model. "
+                "No model output was generated."
+            )
         detail = f"HTTP {response.status_code}"
     except Exception as exc:
         detail = type(exc).__name__

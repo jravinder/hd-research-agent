@@ -113,15 +113,15 @@ def fetch_server_window(server, start_date, end_date):
             resp = requests.get(url, timeout=REQUEST_TIMEOUT)
         except requests.exceptions.RequestException as e:
             print(f"    {server} network error: {e}")
-            return
+            raise RuntimeError(f"{server} preprint request failed") from e
         if resp.status_code >= 400:
             print(f"    {server} HTTP {resp.status_code} — stopping")
-            return
+            raise RuntimeError(f"{server} preprint HTTP {resp.status_code}")
         try:
             payload = resp.json()
         except ValueError:
             print(f"    {server} returned non-JSON — stopping")
-            return
+            raise RuntimeError(f"{server} preprint response was not JSON")
 
         collection = payload.get("collection") or []
         if not collection:
@@ -161,7 +161,11 @@ def normalize_record(rec, server):
     authors = (rec.get("authors") or "").strip()
     posted_date = (rec.get("date") or "").strip()
     category = (rec.get("category") or "").strip()
-    url = f"https://www.{server}.org/content/{doi}v1" if doi else ""
+    try:
+        version = max(1, int(rec.get("version") or 1))
+    except (TypeError, ValueError):
+        version = 1
+    url = f"https://www.{server}.org/content/{doi}v{version}" if doi else ""
     return {
         "doi": doi,
         "title": title,
@@ -170,24 +174,41 @@ def normalize_record(rec, server):
         "posted_date": posted_date,
         "server": server,
         "category": category,
+        "version": version,
         "url": url,
         "ingested_at": datetime.now().isoformat(),
     }
 
 
-def run(days=30):
+INCREMENTAL_OVERLAP_DAYS = 2
+
+
+def window_start(end_date, days, last_run=None, incremental=False):
+    """First day to fetch. Incremental runs start 2 days before the last run,
+    never earlier than `days` back, so a missed run is still covered."""
+    earliest = end_date - timedelta(days=days)
+    if not incremental or not last_run:
+        return earliest
+    try:
+        last = datetime.fromisoformat(str(last_run)).date()
+    except ValueError:
+        return earliest
+    return min(end_date, max(earliest, last - timedelta(days=INCREMENTAL_OVERLAP_DAYS)))
+
+
+def run(days=30, incremental=False):
     state = load_preprints()
     seen_keys = set(state["preprints"].keys())
     corpus_titles = load_corpus_titles()
 
     end_date = datetime.now().date()
-    start_date = end_date - timedelta(days=days)
+    start_date = window_start(end_date, days, state.get("last_run"), incremental)
     start_s = start_date.isoformat()
     end_s = end_date.isoformat()
 
     print(f"\n{'='*50}")
     print(f"Preprint Scout Agent — {datetime.now().strftime('%Y-%m-%d %H:%M')}")
-    print(f"Window: {start_s} -> {end_s} ({days} days)")
+    print(f"Window: {start_s} -> {end_s} ({(end_date - start_date).days} days)")
     print(f"Existing preprints: {len(seen_keys)}")
     print(f"{'='*50}\n")
 
@@ -198,14 +219,13 @@ def run(days=30):
     )
 
     network_ok = False
+    failed_servers = []
 
     for server in SERVERS:
         print(f"  Querying {server} ...")
         server_new = 0
-        seen_any = False
         try:
             for rec in fetch_server_window(server, start_s, end_s):
-                seen_any = True
                 pre = normalize_record(rec, server)
                 title_key = pre["title"].lower()
                 if not pre["doi"] and not title_key:
@@ -214,6 +234,10 @@ def run(days=30):
                     continue
                 key = pre["doi"] or title_key
                 if key in seen_keys:
+                    old = state["preprints"][key]
+                    if pre["version"] > int(old.get("version") or 1):
+                        pre["ingested_at"] = old.get("ingested_at", pre["ingested_at"])
+                        state["preprints"][key] = pre
                     continue
                 if title_key and title_key in seen_titles_run:
                     continue
@@ -225,12 +249,15 @@ def run(days=30):
                 counts[server] += 1
                 server_new += 1
                 print(f"    + [{server}] {pre['title'][:80]}")
+            network_ok = True
         except Exception as e:
             print(f"    {server} unexpected error: {e}")
-        if seen_any:
-            network_ok = True
+            failed_servers.append(server)
         print(f"    {server}: {server_new} new HD preprints")
         time.sleep(RATE_LIMIT_SLEEP)
+
+    if failed_servers:
+        raise RuntimeError(f"Preprint scan incomplete: {', '.join(failed_servers)}")
 
     state["last_run"] = datetime.now().isoformat()
     state["total_preprints"] = len(state["preprints"])
@@ -240,12 +267,11 @@ def run(days=30):
     print(
         f"\nPreprint scout: {new_total} new HD preprints from biorxiv "
         f"({counts['biorxiv']}) and medrxiv ({counts['medrxiv']}). "
-        f"Posted in last {days} days."
+        f"Posted {start_s} to {end_s}."
     )
     if not network_ok:
         print(
-            "  Note: no records returned from either server — likely a network "
-            "or API issue. Empty/unchanged preprints.json written."
+            "  Note: no server completed successfully."
         )
     return new_total, counts, network_ok
 
@@ -253,8 +279,10 @@ def run(days=30):
 def main():
     parser = argparse.ArgumentParser(description="HD Preprint Scout (biorxiv + medrxiv)")
     parser.add_argument("--days", type=int, default=30, help="Lookback window in days (default 30)")
+    parser.add_argument("--incremental", action="store_true",
+                        help="Fetch only since the last run (2-day overlap), at most --days back")
     args = parser.parse_args()
-    run(days=args.days)
+    run(days=args.days, incremental=args.incremental)
 
 
 if __name__ == "__main__":
