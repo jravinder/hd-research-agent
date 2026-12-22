@@ -1286,8 +1286,104 @@
       "category": "genetic and genomic medicine",
       "url": "https://www.medrxiv.org/content/10.64898/2026.06.07.26354811v1",
       "ingested_at": "2026-11-24T19:25:43.751314"
+    },
+    "10.64898/2026.11.25.769260": {
+      "doi": "10.64898/2026.11.25.769260",
+      "title": "Single-molecule motion profiling reveals direct and indirect effects of PolyQ expansion on huntingtin dynamics and molecular engagement",
+      "authors": "Shannon, M.; Li, S.; Ngo, T.; Laundos, T. L.; Kim, C.; Piccolo, F. M.; Brivanlou, A. H.",
+      "abstract": "Huntingtons disease (HD) is caused by CAG expansion in HTT, but how PolyQ expansion alters huntingtin behaviour in human neurons remains unclear. We combined live single-molecule imaging and tracking with transformer-based motion profiling to resolve full-length HTT dynamics in pluripotent hESCs and their derived cortical- and MSN-like neurons. HTT occupied three behavioural states: bound, confined, and exploratory. PolyQ expansion progressively shifted molecules from bound and confined states toward the exploratory state. These effects emerged at shorter PolyQ lengths in MSN-like neurons, and only at 150Q included faster exploratory diffusion and impaired return to stable bound or confined states. Tag-swap experiments showed that mt- HTT imposed similar defects on co-expressed wild-type HTT (wt-HTT), revealing a dominant effect of the HD mutation on wt-HTT dynamics. Loss of HTT (HTT-/-) or expression of mt-HTT also altered kinesin and myosin dynamics, consistent with changes in the intracellular environment of HD cells. Thus, PolyQ-expanded HTT does not merely acquire abnormal dynamics, it leads to a broader disruption of the cytoplasmic environment in which both wt-HTT and molecu",
+      "posted_date": "2026-11-29",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "version": 2,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.11.25.769260v2",
+      "ingested_at": "2026-12-22T22:24:21.519810"
+    },
+    "10.64898/2026.12.04.770214": {
+      "doi": "10.64898/2026.12.04.770214",
+      "title": "RodeOFlow: integrated behavioural tracking of face and body in head-fixed rodents using optical flow",
+      "authors": "Bui, L. Q.; Faust, J.; Sunil, A.; Blumenstock, S.; Paricio-Montesinos, R.; Remy, S.; Pakan, J. M. P.; Musall, S.; Mace, E.; Gruendemann, J.; Dudanova, I.; Ackels, T.; Barnstedt, O.",
+      "abstract": "Orofacial movements and locomotion are closely linked to neural population activity, making their precise measurement essential for interpreting neural signals. Yet integrated tools for resolving their rapid dynamics and coordination across behavioural states remain limited. We present RodeOFlow, an open-source Python toolbox combining pretrained deep learning models with region-specific dense optical flow for automated, high-resolution behavioural quantification in head-fixed rodents. RodeOFlow measures pupil size, eye movements and blinks, quantifies whisking, estimates respiration from associated facial movements, and extracts gait parameters across locomotor speeds. We demonstrate its utility by detecting locomotor deficits in a mouse model of Huntington's disease and by relating whisking phase to thalamic activity in independent datasets. Simultaneous measurements reveal locomotor state-dependent coupling between whisking, respiration and stride. By integrating sparse keypoints with distributed motion signals, RodeOFlow provides a scalable, reproducible framework for quantifying coordinated behaviour across face and body and for interpreting neural population activity.",
+      "posted_date": "2026-12-07",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "version": 1,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.770214v1",
+      "ingested_at": "2026-12-22T22:26:40.508120"
+    },
+    "10.64898/2026.12.04.771421": {
+      "doi": "10.64898/2026.12.04.771421",
+      "title": "A progeria mutation in BAF protects neurons against polyQ aggregation",
+      "authors": "Fragoso-Luna, A.; Carranza, A. d. V.; Fernandez, A. G.; Luque-Jimenez, M.; Fernandez-Abascal, J.; Ayuso, C.; Kennel, M.; Morris, C.; Wohlert, B.; de la Cruz Ruiz, P.; Miranda-Vizuete, A.; Ortega de la Torre, M. d. l. A.; Vazquez-Manrique, R. P.; Askjaer, P.",
+      "abstract": "Progerias are rare genetic syndromes that cause accelerated aging that starts in early childhood. Patients suffer from typical problems linked to aging, such as osteoporosis, atherosclerosis, lipodystrophy, and hair loss. However, they show no indication of neurodegeneration, a classical hallmark of aging. Here, we report resistance to the accumulation of Huntington's disease and Joseph-Machado ataxia-related protein aggregates in a Caenorhabditis elegans model of Nestor-Guillermo progeria syndrome. The frequency of protein aggregates was reduced in neurons, accompanied by an improvement in motility and mechanosensation. Genes involved in lysosome biogenesis and proteostasis were deregulated in neurons and endolysosomal trafficking and lysosome abundance were altered in nematodes and human patient fibroblasts. These data suggest that proteostasis could be altered in progeroid neurons, thus preventing accumulation of polyQ-containing aggregates.",
+      "posted_date": "2026-12-08",
+      "server": "biorxiv",
+      "category": "genetics",
+      "version": 1,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.04.771421v1",
+      "ingested_at": "2026-12-22T22:26:49.851430"
+    },
+    "10.64898/2026.12.09.772545": {
+      "doi": "10.64898/2026.12.09.772545",
+      "title": "CRISPR-Mediated Allele-Selective Excision of Mutant HTT in Huntington's Disease",
+      "authors": "Rahnama, L. M. A.; Haddad, R. F.; Killebrew, D. A.; George, C.; Gogna, S. K.; Brown, M.; Salinas-Rios, V.; Hahn, J. R.; Travis, M.; Saikaly, K.; Hu, S.; Mohl, G. A.; Wang, C.; Clelland, C. D.; Lonser, R. R.; Van Laar, V. S.; Wilson, R. C.",
+      "abstract": "Huntington's disease (HD) is caused by a polyglutamine (CAG) repeat expansion in the HTT gene, and affected individuals are nearly always heterozygous. Wild-type huntingtin is required for axonal transport, autophagy, transcriptional regulation, and BDNF production, so a therapy that lowers both alleles risks removing an essential protein. Mutant allele-selective editing strategies avoid that risk, and editing at the DNA level can accomplish it permanently. Here we describe a guide RNA pair that excises mutant HTT exon 1 selectively. We designed three novel intronic guides within the 128 bp window of HTT intron 1 retained in the R6/2 transgene, each also compatible with the human gene, and paired them with established PAM-creating SNP-dependent guides. PCR across the predicted deletion in wild-type human iPSCs identified SNP1 + iA as the most efficient pair, and next-generation sequencing of cells treated with each guide individually revealed modifications of 62.6% of reads for the intronic guide iA and 57.7% for SNP1. In HD patient iPSCs heterozygous for SNP1, with the PAM-creating variant carried by the mutant (expanded) allele, an inversion-detection PCR indicated single-allele ",
+      "posted_date": "2026-12-11",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "version": 1,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772545v1",
+      "ingested_at": "2026-12-22T22:27:50.695445"
+    },
+    "10.64898/2026.12.14.774080": {
+      "doi": "10.64898/2026.12.14.774080",
+      "title": "Baseline neuronal phenotypes are associated with donor-specific responses to cariprazine, a partial dopamine D3/D2 receptor agonist, in neurons derived from patients with Huntington's disease",
+      "authors": "Abbas, A. A.; Jimoh, I. J.; Fejes, I.; Klibi, S.; Zakar-Polyak, E.; Karolyi, D.; Kis, B.; Gazdik, M. E.; Goblos, A.; Kovats, T.; Gordevicius, J.; Horvath, T. L.; Barker, R. A.; Takats, S.; Kerepesi, C.; Benczur, A.; Molnar, M. J.; Pircs, K.",
+      "abstract": "Huntington's disease (HD) is a progressive neurodegenerative disorder with limited therapeutic options. Cariprazine (CAR), a dopamine D3/D2 receptor partial agonist, has shown promising symptomatic effects in small off-label studies in HD; however, its cellular effects in HD and the extent of interindividual variability in treatment response remain poorly understood. Here, we investigated the effects of CAR (1 uM, 48 h) in directly reprogrammed induced neurons (iNs) derived from 23 donors, including 10 controls (CTRL), three individuals with premanifest HD (preHD), and 10 patients with manifest HD. In parallel, a real-world registry analysis of an independent, unlinked cohort of 35 CAR-treated HD patients revealed heterogeneous clinical histories and hospitalization patterns. PreHD- and HD-iNs displayed pronounced donor-specific heterogeneity across neuronal morphology, mitochondrial, Kv1.2, and autophagy-lysosomal phenotypes. CAR increased several measures of neuritic morphology in manifest HD-iNs, reduced total HTT transcript levels, modulated Kv1.2 signal intensity, increased the number of neuritic p62-positive puncta, and shifted selected MitoTracker-associated phenotypes towar",
+      "posted_date": "2026-12-16",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "version": 1,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.774080v1",
+      "ingested_at": "2026-12-22T22:29:02.389725"
+    },
+    "10.64898/2026.12.17.774926": {
+      "doi": "10.64898/2026.12.17.774926",
+      "title": "White matter-like astrocytes in the dorsomedial striatum regulate neuropathology and motivated behaviors in a mouse model of Huntington\t's disease",
+      "authors": "Michel, A.; Brown, T. G.; Pelzel, R. J.; Knop, L.; Reid, E.; Herbst, M. R.; Lind, E.; Zhang, Y.; Gray, M.; Gomez-Pastor, R.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disease caused by a CAG repeat expansion in the HTT gene that predominantly affects cortico-striatal circuits. Motivational deficits are among the most prevalent neuropsychiatric symptom in HD and significantly compromise functional capacity, independence and quality of life. However, the cellular and molecular mechanisms underlying motivational dysfunction in HD remain poorly understood. Combining neuroimaging, spatial transcriptomics, selective ablation of astrocytes and behavioral studies we linked motivational deficits in HD mice with the alteration of a specific subpopulation of GFAP+ astrocytes associated with white matter (WM) fascicles connecting the secondary motor cortex (M2) and dorsomedial striatum (DMS). Consistent with the HD-related vulnerability of the cortico-striatal circuitry, M2 and DMS exhibited shared transcriptional alterations in biological processes related to activity-dependent transcription and axonal dysfunction. Importantly, selective ablation of GFAP+ astrocytes in the DMS exacerbated striatal neuropathology, increased the accumulation of axonal mutant HTT aggregation, altered WM fascicle organization, a",
+      "posted_date": "2026-12-18",
+      "server": "biorxiv",
+      "category": "neuroscience",
+      "version": 1,
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774926v1",
+      "ingested_at": "2026-12-22T22:29:52.960804"
+    },
+    "10.1101/2025.10.21.680574": {
+      "doi": "10.1101/2025.10.21.680574",
+      "title": "mRNA display design of protofibril-binding peptides that recognize and inhibit huntingtin amyloid formation",
+      "authors": "Noridomi, K.; Isas, J. M.; Ajayan, A. A.; McPhail, T.; Xu, H.; Rawat, A.; Hughes, C.; Chen, N.; Lugo, J.; Takahashi, T. T.; Chen, J.; Ralf, L.; Roberts, R. W.",
+      "abstract": "In Huntingtons disease, polyglutamine expansion in huntingtin exon 1 (Httex1) results in stepwise misfolding, amyloid formation, and neuronal death. Here we used mRNA display directed evolution to generate peptide ligands targeting Httex1 protofibrils, an early, toxic misfolding intermediate. Two distinct peptide families bind protofibrils, one tryptophan rich and the other glutamine rich, resulting in two predominant peptides HD1 (W-rich) and HD8 (Q-rich). Both peptides bind with high affinity and specificity to the misfolded polyQ structure present in protofibrils, a toxic component that is not recognized by existing huntingtin-directed antibodies. Homo- and heterodimers of HD1 and HD8 bind protofibrils with antibody-like affinity, and potently inhibit aggregation of recombinant and cellular Httex1. The HD8-1 heterodimer can be used like an antibody for immunocytochemistry to identify Httex1 aggregates in transfected cells and in the retina of a Huntingtons disease mouse model system (R6/1). Peptide binding to both in vitro and in vivo Httex1 validates in vitro generated Httex1 protofibrils share the same structural features as Httex1 amyloid from cellular and mammalian disease m",
+      "posted_date": "2026-12-20",
+      "server": "biorxiv",
+      "category": "biochemistry",
+      "version": 2,
+      "url": "https://www.biorxiv.org/content/10.1101/2025.10.21.680574v2",
+      "ingested_at": "2026-12-22T22:30:21.043980"
+    },
+    "10.64898/2026.12.03.26369365": {
+      "doi": "10.64898/2026.12.03.26369365",
+      "title": "Open-weight language models for patient-level identification of neurological diseases from clinical notes across a multi-hospital data warehouse: a development, validation and population-scale study",
+      "authors": "Corneloup, L.; Koczorowski, C.; Aguilhon, L.; Sarrau, C.; Guinebretiere, O.; Calonge, Q.; Nedelec, T.",
+      "abstract": "BackgroundCohorts derived from clinical data warehouses rely largely on diagnostic codes, whereas much diagnostic evidence exists only in free-text notes. We assessed whether open-weight large language models (LLMs), deployed within hospital infrastructure, could adjudicate patient-level neurological diagnoses from longitudinal notes and identify patients whose notes support a target diagnosis despite the absence of a corresponding diagnostic code.\n\nMethodsOur pipeline retrieves disease-specific passages, removes duplicated text and assembles a chronological dossier, from which an LLM assigns a diagnosis and a separate label of documentary certainty. In the Assistance Publique-Hopitaux de Paris data warehouse, we identified patients with amyotrophic lateral sclerosis (ALS) or other motor neuron diseases, multiple sclerosis, parkinsonian syndromes, and Huntington disease or other choreas, by ICD-10 code or by keyword alone. After development over three annotation rounds, the last on a sample of 800 patient-task observations, we evaluated seven local configurations on 800 independent validation observations annotated by a clinician. We then applied the configuration retained after de",
+      "posted_date": "2026-12-03",
+      "server": "medrxiv",
+      "category": "health informatics",
+      "version": 1,
+      "url": "https://www.medrxiv.org/content/10.64898/2026.12.03.26369365v1",
+      "ingested_at": "2026-12-22T22:31:15.867601"
     }
   },
-  "last_run": "2026-11-24T19:25:54.011647",
-  "total_preprints": 117
+  "last_run": "2026-12-22T22:32:04.432908",
+  "total_preprints": 125
 }

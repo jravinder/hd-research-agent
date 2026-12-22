@@ -3,11 +3,11 @@
   "stats": {
     "experiments": 26,
     "publications": 29,
-    "papers": 45,
-    "full_text_papers": 15,
-    "abstract_only_papers": 30,
-    "passages": 1001,
-    "corpus_papers": 225
+    "papers": 31,
+    "full_text_papers": 9,
+    "abstract_only_papers": 22,
+    "passages": 482,
+    "corpus_papers": 331
   },
   "publications": [
     {
