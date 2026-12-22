@@ -1,5 +1,11 @@
 # Agent Status
 
+## #567 · feat/hd-claim-tree · 22 Dec 2026
+- Local doer commit for Claude review. Reviewer handles push. No HN posts or GitHub issues created.
+- Edit only data/claim_programmes.json. Daily scripts/refresh_claims.py saves registry and Europe PMC records, then scripts/build_claims.py renders offline with data/data.json. A failed fetch retains the previous check date.
+- Origin means first tracked trial posting. News verdicts use RSS summaries. Index dates stand in for January 1 publication dates where available.
+- Verified 70 Python test files, JS/browser suite including shoe, workspace, static output and links. Playwright evidence in docs/evidence/claim-tree/ at 1440 and 390.
+
 ## Chief Codex audit — 2026-12-02
 - Branch: `codex/chief-pending-hypotheses-20261202`, based on `origin/main` at `4cf6bc8`.
 - Confirmed: a pending hypothesis with `scores: []` raises `IndexError` before the refiner reaches later hypotheses. The refiner now leaves pending entries unchanged and continues scored entries.

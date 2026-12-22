@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HD claim tree | HD Research Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+<link rel="stylesheet" href="shared.css">
+<style>
+body {{margin:0;background:#fdf9e9;color:#28231f}}
+main {{max-width:1072px;margin:auto;padding:42px 24px 80px;line-height:1.5;overflow-wrap:anywhere}}
+main h1,main h2,main h3 {{font-weight:750;line-height:1.2;letter-spacing:-.035em}}
+main h1 {{font-size:clamp(38px,6vw,60px);margin:8px 0 12px}}
+main h2 {{font-size:clamp(24px,3vw,32px);margin-bottom:20px}}
+main h3 {{font-size:20px;color:#92400e;margin:16px 0}}
+main p {{max-width:760px;margin-bottom:14px}}
+main small,main summary {{font-size:14px;color:#754018;font-weight:600;letter-spacing:0}}
+main summary {{cursor:pointer;padding:10px 0}}
+.jump {{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 40px}}
+.jump a,main li span {{border-radius:100px;background:#fef3c7;color:#85410b;font-weight:600;font-size:14px;padding:5px 12px}}
+.jump a {{background:white;border:1px solid #dfd6c4;padding:10px 15px}}
+main a:hover {{text-decoration:underline}}
+main section {{margin-top:52px;scroll-margin-top:104px}}
+main ul {{padding:0;list-style:none;display:grid;gap:12px;margin:0}}
+main li,.recent {{background:white;border:1px solid #e7decb;border-radius:16px;padding:20px}}
+main li a {{display:block;font-size:17px;font-weight:600;margin:8px 0 14px;line-height:1.45}}
+main a.citation {{display:inline;font-size:inherit}}
+main li span {{display:inline-block}}
+.recent {{padding:0 22px}}
+.recent li {{padding:18px 0;border:none;border-radius:0}}
+.recent li+li {{border-top:1px solid #eee7dc}}
+.tree>div {{min-width:0}}
+@media(min-width:840px){{
+.tree {{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}}
+.tree>div+div h3:first-child:before {{content:"→ ";color:#b45309}}
+.recent li {{display:grid;grid-template-columns:18% 1fr 26%;gap:18px;align-items:center}}
+.recent li a {{margin:0}}
+.recent span {{justify-self:start}}
+}}
+@media(max-width:600px){{main {{padding:26px 16px}} .jump a {{padding:9px 10px}}}}
+</style>
+</head>
+<body>
+<a class="sr-only focus:not-sr-only" href="#main-content">Skip to content</a>
+<header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
+<main id="main-content">
+<small>Last checked {checked} <span style="display:inline-block">· HDBuzz feed {feed}</span></small>
+<h1>HD claim tree</h1>
+<p>What changed in Huntington’s disease research? Follow each drug from its first tracked trial to the latest papers and registry updates.</p>
+<small>For education only, not medical advice.</small>
+<div class="jump">{jumps}</div>
+<h2>Actual developments, newest first</h2>
+<ul class="recent">{rows}</ul>
+<details><summary>How to read these sources</summary>
+<p>The origin is the first public trial posting we track for each drug. Earlier papers mention the drug or an alias. If none match, we show earlier HD papers cited by an early programme paper. This does not prove that they led to the trial.</p>
+<p>Europe PMC supplies PubMed dates and citation counts. For January 1 records, we show the index date when available because the publication year may be the only known date. A paper may discuss several drugs. A registry edit can be administrative. Neither shows that a treatment works.</p>
+<p>We count news as a repeat when the feed cites no new announcement, FDA action or first dose. The full story may contain more detail.</p></details>
+{trees}
+</main>
+<script src="shared.js"></script>
+</body>
+</html>
