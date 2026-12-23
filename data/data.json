@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22T22:32:36.959283",
+  "last_updated": "2026-12-23T15:34:09.245721",
   "papers": [
     {
       "pmid": "43113461",
@@ -75,23 +75,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43104831/"
     },
     {
-      "pmid": "43070518",
-      "title": "Present and emerging management strategies for chorea in Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is characterized by a triad of abnormal movements, cognitive dysfunction leading to dementia, and psychiatric disturbance. Chorea, the principal motor manifestation in HD, typically affects all parts of the body. The current treatment of HD remains symptomatic, although many ongoing trials are investigating disease\u2011modifying therapies. This narrative review critically evaluates the relevant literature of current management strategies for chorea and emerging therapies un",
-      "journal": "Expert opinion on pharmacotherapy",
-      "pub_date": "2026 Dec",
-      "authors": "Guiloff AE, Barker RA, Ionescu RB",
-      "keywords": [
-        "Chorea",
-        "Huntington\u2019s disease",
-        "VMAT2 inhibitors",
-        "disease-modifying therapy",
-        "huntingtin-lowering therapy"
-      ],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43070518/"
-    },
-    {
       "pmid": "41837536",
       "title": "Metabolic-based therapeutic strategies to treat Huntington's disease.",
       "abstract": "Huntington's disease is an autosomal dominant neurodegenerative disorder marked by progressive motor, cognitive, and psychiatric decline. Huntington's disease arises from the expansion of particular DNA sequences (cytosine/adenosine/guanine repeats that encode glutamine) within the huntingtin ( HTT ) gene. This expansion leads to the synthesis of a mutant huntingtin protein (mhtt) featuring an excessively long polyglutamine segment, which is harmful and prone to form aggregates or clusters withi",
@@ -109,6 +92,34 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/41837536/"
     },
     {
+      "pmid": "43070518",
+      "title": "Present and emerging management strategies for chorea in Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is characterized by a triad of abnormal movements, cognitive dysfunction leading to dementia, and psychiatric disturbance. Chorea, the principal motor manifestation in HD, typically affects all parts of the body. The current treatment of HD remains symptomatic, although many ongoing trials are investigating disease\u2011modifying therapies. This narrative review critically evaluates the relevant literature of current management strategies for chorea and emerging therapies un",
+      "journal": "Expert opinion on pharmacotherapy",
+      "pub_date": "2026 Dec",
+      "authors": "Guiloff AE, Barker RA, Ionescu RB",
+      "keywords": [
+        "Chorea",
+        "Huntington\u2019s disease",
+        "VMAT2 inhibitors",
+        "disease-modifying therapy",
+        "huntingtin-lowering therapy"
+      ],
+      "hd_relevance_score": 27,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43070518/"
+    },
+    {
+      "pmid": "43186682",
+      "title": "Safety and efficacy of ifezuntirgene inilparvovec for Huntington's disease: a 3-year pooled analysis of two phase 1/2 trials versus external controls.",
+      "abstract": "Huntington's disease is a progressive neurodegenerative disorder with no approved disease-modifying therapies. Ifezuntirgene inilparvovec (AMT-130) is a potential huntingtin-lowering gene therapy being investigated in clinical trials. We report 3-year safety and efficacy outcomes from two clinical trials versus matched natural history controls. Data collected were pooled from two multicentre phase 1/2 trials: a USA-based, randomised, double-blind, sham-controlled study and a European open-label ",
+      "journal": "The Lancet. Neurology",
+      "pub_date": "2026 Dec",
+      "authors": "Reilmann R, Elder JB, Sung VW",
+      "keywords": [],
+      "hd_relevance_score": 27,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43186682/"
+    },
+    {
       "pmid": "41922802",
       "title": "ATF3-dependent formation of inclusion bodies in polyQ-expressing human iPSC-derived neurons confers cellular protection.",
       "abstract": "Huntington's disease (HD) is an incurable, neurodegenerative disorder. While the causative mutation - CAG expansions within the coding region of the Huntingtin (HTT) gene - has been identified over 30 years ago, the pathological mechanisms underlying HD are still not clear. The abnormal CAG track encodes a polyglutamine (polyQ) expanded protein, which leads to HTT protein misfolding. These polyQ aggregates can form insoluble inclusion bodies (IBs); however, whether IBs are protective or detrimen",
@@ -118,25 +129,6 @@
       "keywords": [],
       "hd_relevance_score": 26,
       "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
-    },
-    {
-      "pmid": "43180412",
-      "title": "Derivation and characterization of dermal fibroblast cell line from Huntington's disease patient with reduced penetrance allele.",
-      "abstract": "Huntington's disease (HD) is an autosomal dominant neurodegenerative disorder caused by CAG-repeat expansion in the HTT gene. Alleles with 36-39 CAG repeats are classified as having reduced penetrance (RP) and are associated with a later onset, greater phenotypic heterogeneity, and atypical clinical presentation. Cellular models derived from patients carrying such alleles remain scarce, limiting our understanding of how mutations RP diapason affect cell physiology. In this study, we \u00a0established",
-      "journal": "Human cell",
-      "pub_date": "2026 Dec",
-      "authors": "Kraskovskaya N, Kashcheev R, Bulychev M",
-      "keywords": [
-        "Fibroblasts",
-        "Huntington\u2019s disease",
-        "Induced neuron",
-        "Neurodegeneration",
-        "Patient-derived cell line",
-        "Polyglutamine",
-        "Reduced penetrance allele"
-      ],
-      "hd_relevance_score": 26,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43180412/"
     },
     {
       "pmid": "42833925",
@@ -155,6 +147,17 @@
       ],
       "hd_relevance_score": 25,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
+    },
+    {
+      "pmid": "43199673",
+      "title": "WITHDRAWN ARTICLE: Striatal infusion of cholesterol promotes dose-dependent behavioral benefits and exerts disease-modifying effects in Huntington's disease mice.",
+      "abstract": "A variety of pathophysiological mechanisms are implicated in Huntington's disease (HD). Among them, reduced cholesterol biosynthesis has been detected in the HD mouse brain from pre-symptomatic stages, leading to diminished cholesterol synthesis, particularly in the striatum. In addition, systemic injection of cholesterol-loaded brain-permeable nanoparticles ameliorates synaptic and cognitive function in a transgenic mouse model of HD. To identify an appropriate treatment regimen and gain mechan",
+      "journal": "EMBO molecular medicine",
+      "pub_date": "2026 Dec",
+      "authors": "Birolini G, Valenza M, Di Paolo E",
+      "keywords": [],
+      "hd_relevance_score": 25,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43199673/"
     },
     {
       "pmid": "43226619",
@@ -213,23 +216,6 @@
       "keywords": [],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42912861/"
-    },
-    {
-      "pmid": "43125391",
-      "title": "Neuroproteomic Profiling Reveals Sinapic Acid-Associated Pathways Mitigating Polyglutamine Aggregate Pathology.",
-      "abstract": "Neurological decline in Huntington's disease (HD) is initiated by the mutant variant of huntingtin (mHTT) with expanded polyglutamine (polyQ) tracts that accumulate intracellular aggregates and disrupt neuronal protein functions. While phenolic antioxidants are promising neuroprotective agents, the specific pathways they influence remain largely undefined. Here, we applied neuroproteomics to characterize sinapic acid (SA)-responsive proteome states in polyQ-mediated aggregation models. In mouse ",
-      "journal": "Journal of proteome research",
-      "pub_date": "2026 Nov",
-      "authors": "Jung HJ, Yeo S, Choi SH",
-      "keywords": [
-        "disaggregation",
-        "extracellular vesicles",
-        "neuroproteomics",
-        "polyglutamine",
-        "sinapic acid"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43125391/"
     },
     {
       "pmid": "42802556",
@@ -1232,23 +1218,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-22T22:32:36.959283",
-      "last_updated": "2026-12-22T22:32:36.959283"
+      "last_attempt": "2026-12-23T15:34:09.245721",
+      "last_updated": "2026-12-23T15:34:09.245721"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-12-22T22:32:36.959283",
-      "last_updated": "2026-12-22T22:32:36.959283"
+      "last_attempt": "2026-12-23T15:34:09.245721",
+      "last_updated": "2026-12-23T15:34:09.245721"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-22T22:32:36.959283",
-      "last_updated": "2026-12-22T22:32:36.959283"
+      "last_attempt": "2026-12-23T15:34:09.245721",
+      "last_updated": "2026-12-23T15:34:09.245721"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-22T22:32:36.959283",
-      "last_updated": "2026-12-22T22:32:36.959283"
+      "last_attempt": "2026-12-23T15:34:09.245721",
+      "last_updated": "2026-12-23T15:34:09.245721"
     }
   },
   "paper_scout_corpus": {
@@ -6419,8 +6405,8 @@
         }
       }
     },
-    "last_run": "2026-12-22T22:32:28.755704",
-    "total_runs": 23,
+    "last_run": "2026-12-23T15:33:59.735268",
+    "total_runs": 24,
     "last_lookback_days": 60,
     "last_mode": "discover_only"
   }
