@@ -5164,10 +5164,38 @@
         "status": "not_analyzed",
         "reason": "discover-only scout; LLM analysis was not requested"
       }
+    },
+    "43230975": {
+      "pmid": "43230975",
+      "title": "Ruthenium Red Impedes Huntingtin Aggregation and Alters Its Interaction with Membranes.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by the expansion of a polyglutamine tract within the first exon of the huntingtin protein (HTT), resulting in protein aggregation, membrane dysfunction, and neuronal toxicity. N-terminal fragments of the mutant huntingtin (HTT) protein are the primary drivers of cellular toxicity in HD. As HTT fragments on the order of exon1 aggregate into fibrils and directly interact with lipid membranes, compounds that simultaneously modulate ag",
+      "journal": "ACS chemical neuroscience",
+      "date": "2026 Dec",
+      "authors": "Siriwardhana C, Biswas PK, Adewoye A, Turkson ME, Legleiter J",
+      "query": "huntington disease treatment",
+      "discovered": "2026-12-24T15:27:34.623359",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
+    },
+    "43236315": {
+      "pmid": "43236315",
+      "title": "Endolysosomal-autophagy dysfunction as a convergent mechanism across neurodegenerative diseases.",
+      "abstract": "Neurodegenerative diseases are clinically and genetically heterogeneous, yet many converge on failure of intracellular quality-control pathways that sort, transport, and degrade proteins and organelles. This review compares Huntington's disease (HD), Alzheimer's disease (AD), Parkinson's disease (PD), amyotrophic lateral sclerosis (ALS), frontotemporal degeneration (FTD), and retinal neurodegeneration from the perspective of endosomal trafficking, lysosomal function, and autophagy-dependent degr",
+      "journal": "Frontiers in molecular neuroscience",
+      "date": "2026",
+      "authors": "Abdalla SM, Moorthy A, Baer CB, Luna I, Edmiston CH et al. (9 authors)",
+      "query": "huntington neuroinflammation",
+      "discovered": "2026-12-24T15:27:44.920185",
+      "analysis": {
+        "status": "not_analyzed",
+        "reason": "discover-only scout; LLM analysis was not requested"
+      }
     }
   },
-  "last_run": "2026-12-23T15:33:59.735268",
-  "total_runs": 24,
+  "last_run": "2026-12-24T15:27:48.840186",
+  "total_runs": 25,
   "last_lookback_days": 60,
   "last_mode": "discover_only"
 }

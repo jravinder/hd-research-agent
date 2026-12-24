@@ -483,6 +483,121 @@
         "Abstract"
       ],
       "chunk_count": 1
+    },
+    "41784089": {
+      "pmid": "41784089",
+      "pmcid": null,
+      "title": "Novel monoclonal antibodies against the C-terminal HEAT domain of huntingtin.",
+      "journal": "Journal of Huntington's disease",
+      "date": "2026 Mar",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "41833626": {
+      "pmid": "41833626",
+      "pmcid": null,
+      "title": "Autophagy-exosome crosstalk in neurodegeneration: Mechanisms and therapeutic opportunities.",
+      "journal": "Pharmacology & therapeutics",
+      "date": "2026 Mar",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "41353868": {
+      "pmid": "41353868",
+      "pmcid": null,
+      "title": "S-acylation and neuroinflammation: the therapeutic potential of zDHHC and deacylase modulation.",
+      "journal": "European journal of medicinal chemistry",
+      "date": "2026 Feb",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "41636944": {
+      "pmid": "41636944",
+      "pmcid": null,
+      "title": "Phloretin as a Multitarget Neuroprotective Agent: Mechanistic Insights into the Modulation of Oxidative Stress, Inflammation, and Apoptosis.",
+      "journal": "Neuromolecular medicine",
+      "date": "2026 Feb",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "41933422": {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "title": "Sex-related differences in Huntington's disease: a scoping review.",
+      "journal": "Biology of sex differences",
+      "date": "2026 Apr",
+      "sections": [
+        "Introduction",
+        "Population",
+        "Search strategy and search yield management",
+        "Eligibility criteria and quality assessment",
+        "Data charting and extraction",
+        "Results",
+        "Quality assessment",
+        "Epidemiology",
+        "Genetics",
+        "Clinical presentation",
+        "Medication use",
+        "Fluid biomarkers",
+        "Neuroimaging biomarkers",
+        "Hormonal biomarkers",
+        "Discussion",
+        "Limitations",
+        "Conclusions"
+      ],
+      "chunk_count": 31
+    },
+    "40874597": {
+      "pmid": "40874597",
+      "pmcid": null,
+      "title": "Therapeutic strategies for Huntington's disease: current approaches and future direction.",
+      "journal": "Neurodegenerative disease management",
+      "date": "2026 Apr",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "40517187": {
+      "pmid": "40517187",
+      "pmcid": null,
+      "title": "Crossing the blood-brain barrier: nanoparticle-based strategies for neurodegenerative disease therapy.",
+      "journal": "Drug delivery and translational research",
+      "date": "2026 Mar",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "41926793": {
+      "pmid": "41926793",
+      "pmcid": null,
+      "title": "Extensive transcriptomic changes in cellular and animal models of Huntington's disease depending on the length of CAG repeats in the exon 1 of the HTT gene.",
+      "journal": "Biochemical and biophysical research communications",
+      "date": "2026 Apr",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
+    },
+    "41591821": {
+      "pmid": "41591821",
+      "pmcid": null,
+      "title": "From Cancer to Neuroprotection: Pazopanib Modulates the RIPK1/RIPK3/MLKL and PGAM5/DRP1 Pathways in 3- Nitropropionic Acid-Induced Huntington's Disease.",
+      "journal": "Drug development research",
+      "date": "2026 Apr",
+      "sections": [
+        "Abstract"
+      ],
+      "chunk_count": 1
     }
   },
   "chunks": [
@@ -6134,14 +6249,259 @@
       "section": "Abstract",
       "text": "Neurodegenerative diseases impose a substantial and growing global burden, affecting millions worldwide and leading to high medical, social, and economic costs. These are characterized by progressive neuronal dysfunction and loss, leading to cognitive, motor, and behavioral impairments. Neurodegenerative diseases such as Alzheimer's disease, Parkinson's disease, and Huntington's disease are driven by intertwined mechanisms of oxidative stress, neuroinflammation, protein aggregation, and neuronal",
       "title": "Phloretin as a Multitarget Neuroprotective Agent: Mechanistic Insights into the Modulation of Oxidative Stress, Inflammation, and Apoptosis."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Introduction",
+      "text": "Huntington\u2019s disease (HD) is an autosomal-dominant inherited neurodegenerative disorder. Cardinal symptoms include movement disorders with typical chorea, behavioral abnormalities such as depression or apathy, and cognitive decline, particularly executive dysfunction, impairment in processing speed and emotion recognition, which increases with disease progression [1]. The disease is caused by a repeat-expansion of the cytosine-adenine-guanine (CAG)-triplet coding for the Huntingtin-Protein, that is engaged in neuronal transport mechanisms and cell-to-cell interaction. The mutated Huntingtin-Protein (mHTT) is unable to perform its regular designated tasks which leads to further accumulation and ultimately neurodegeneration [2]. Age of onset and symptom severity are inversely correlated with CAG-repeat length, however CAG repeat length does not entirely explain their variability [3]. Distinct sex-specific differences in disease prevalence, such as the higher incidence of multiple sclerosis in women or Parkinson\u2019s disease in men, are not commonly observed in autosomal-dominant inherited disorders like HD [4, 5]. Some studies, however have shown that there are indeed sex-related differences other than prevalence, for example regarding clinical presentation [6, 7,\u00a08].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Introduction",
+      "text": "Sex- and gender-informed research is increasingly recognized as essential for understanding and managing HD. Emerging clinical data suggest that biological sex may influence disease manifestation, course and treatment needs in clinically meaningful ways [9, 10]. In this review, we summarize and critically appraise current evidence on sex-related differences in HD and highlight their implications for clinical practice and research.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Population",
+      "text": "This systematically conducted scoping review included studies evaluating sex or gender differences in individuals with genetically confirmed HD at various stages of the disease, or studies published prior the development of direct mutation testing according to established clinical criteria [11, 12, 13,\u00a014]. The review focused on sex- or gender-stratified analyzes in the domains of epidemiology, genetics, clinical presentation, medication use, and biomarkers. Studies were required to report results separately for male and female participants or to explicitly analyze sex or gender as an independent variable.\n\nIn this review, sex was defined as the biological classification of participants as female, or male as reported in the original studies. Gender was defined as socially constructed roles or identities, where explicitly assessed. However none of the included studies stated a clear definition of the words sex and gender, therefore we assumed that both words were used as synonyms for the biological sex. The terminology in this review reflects the terminology used in the original publications.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Search strategy and search yield management",
+      "text": "The review was conducted in accordance with PRISMA-ScR guidelines. An electronic search was performed in PubMed and Google Scholar on 16 February 2026 at 09:30 and 18:00 CET respectively using the Chrome web browser. PubMed Searches employed the advanced search interface and were restricted to English-language publications. Google Scholar results were sorted by relevance and limited to English-language publications as well.\n\nIn PubMed, the search term (\u201cHuntington Disease\u201c[MeSH]) AND (sex[tiab] OR gender[tiab]) yielded 519 records. Google Scholar returned approximately 9960 results using the search terms \u201cHuntington disease\u201d AND (\u201csex differences\u201d OR \u201cgender differences\u201d). Given the limited reproducibility and feasibility of screening the full Google Scholar yield, the first 500 records ranked by relevance were screened. Across both databases, 1019 records were identified in the search. After removal of 25 duplicates, 994 records underwent title and abstract screening, and 948 were excluded. 46 articles were assessed for full-text eligibility. In addition, 18 studies were uniquely identified through forward and backward citation tracking. Altogether 64 full-text articles were assessed for eligibility, of which 20 were excluded. In total, 44 studies met all eligibility criteria and were included in the present scoping review.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Search strategy and search yield management",
+      "text": "All records from both databases were imported into Rayyan (www.rayyan.ai) for deduplication and blinded screening (n\u2009=\u2009519\u2009+\u2009500=1019). Duplicates were identified using Rayyan\u2019s automated detection tool and manually verified where necessary (n\u2009=\u200925). Two reviewers (GH, CC) independently and blinded to each other\u2019s decisions screened titles and abstracts (n\u2009=\u2009994). Afterwards, a decision was made on which articles should be included in the full-text review. In cases of uncertainty, the record was included for full-text assessment to ensure completeness(n\u2009=\u200946\u2009+\u200918=64). Disagreements were resolved by discussion, with consultation of a third reviewer (BH) if required. Data extraction was performed by one reviewer (GH).",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Eligibility criteria and quality assessment",
+      "text": "Studies were included if they (1) enrolled participants with genetically confirmed HD or at risk for HD (asymptomatic HD mutation carriers), or if published prior the development of direct mutation testing according to established clinical criteria (2) reported original research data, (3) examined outcomes in relation to sex or gender, and (4) presented sex- or gender-stratified analyses or explicitly tested sex or gender as a variable. Studies were excluded if they (1) were animal trials, theses, books, abstracts only, meta-analyses or reviews, (2) were case reports with fewer than three participants, (3) reported sex distribution but did not analyze outcomes by sex, or (4) did not provide accessible full text. We did not include systematic reviews or meta-analyses to only analyse primary evidence in this scoping review. To assess the quality of each included study we applied the Joanna Briggs Institute Critical Appraisal Tools (JBI). Two investigators (GH, CC) independently evaluated all studies and any disagreement was resolved consulting a third investigator (BH). The highest available score was 11 points for cohort studies, 8 points for cross sectional studies, 10 points for case series and case-control studies. Overall quality of studies was examined as follows: high quality (\u2265\u200970% of overall score), medium quality (50\u201370% of overall score) and low quality (\u2264\u200950% of overall score).",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Data charting and extraction",
+      "text": "A standardized data-charting form was used. Extracted variables included first author, year of publication, sample size, sex distribution, disease stage, variables assessed, and sex-specific results.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Results",
+      "text": "After excluding duplicates, a total of 64 studies, published between 1 January 1988 and 31 January 2026 were screened in full length. Studies were then analyzed according to first author, year, region, study design, sample size, sex division, variables measured and results per sex. Finally, the review included 44 studies examining sex- or gender-related differences in HD (see Table\u00a01). These studies addressed various topics, including epidemiology, genetics, clinical presentation, medication use, and biomarkers.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Results",
+      "text": "Table 1Included studiesTopicAuthorYearSampleSex division (F/M)Variables measuredEpidemiologyBruzelius et al.201937072094/1611Epidemiology of HD in the USAGeneticsAziz et al.2011337 parent-offspring pairs191 maternal, 146 paternalFactors associated with CAG repeat instability during intergenerational transmissionCannella et al.200457 juvenile HDEffect of sex of transmitting parentDale et al.2016453250/203Disease stage and sex as predictors of anxiety and depression in HDFarrer et al.19921764 HD individualsEffects of parental age, birth order, parental age at onset, and sex of the affected (grand)parentForoud et al.199920681074/994Relationship between age at onset and illness durationGoldberg et al.199321Sequential events underlying HDHentosh et al.202121451097/1048Sex-related differences in clinical HDKehoe et al.199913377/56APOE genotype as a modifier of age-at-onset variation in HDKremer et al.1995254 affected parent-child pairs with HD440 parent-child pairs with CAG size in the normal range135 maternal, 119 paternalIntergenerational CAG repeat changes in the HD geneMyers et al.19914223/19Factors influencing slow progression, effects of treatments and substance use, and expected HD progression ratesN\u00f8rrem\u00f8lle et al.199565 parent-offspring pairsCorrelation between repeat instability and parental repeat lengthRanen et al.1995277 parent-offspring pairsIntergenerational behavior of the trinucleotide repeat and its relationship to anticipationRoos et al.199126171263/1354Effect of",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Results",
+      "text": "parent and patient sex on age of onsetSaft et al.2004145 HDRelationship between age at onset of HD and Apolipoprotein E genotypesTaylor200557 individuals at risk of HD38/19Gender differences in attitudes toward genetic risk and predictive testing in individuals at risk for HDTelenius et al.199342 juvenile HD23/19Relationship between trinucleotide expansion and juvenile onset in HDTrottier et al.199436 unrelated HD familiesInstability of CAG repeats in relation to parental transmission and age at onsetWeydt et al.20141706associations between PPARGC1A genotype and age at onset in HDWheeler et al.2007112 sperm DNAs from male HD gene-positive184 father-offspring*311 mother-offspring pairs***96/88**147/164Factors associated with repeat instabilityZielonka et al.200841 HD mutation carriers23/18Correlation between CAG repeat length, age at onset, symptom profile, disease progression, and genderZielonka et al.20131267636/631Role of gender in phenotypic expression and progression of HDZielonka et al.201821911080/1111Gender differences in motor, cognitive and behavioral symptoms, functional impact, and quality of lifeZ\u00fchlke et al.1993352193/159CAG repeat lengthChen et al.2024269155/114Temporal trends of symptoms in individuals with HD in ChinaClinical presentationEkkel et al.202317387/86Patient and disease characteristics, functioning, and gender differences in HD patients living in nursing homesEpping et al.2013803 HD mutation prodromal; 223 mutation negative512/291143/80Depression in",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Results",
+      "text": "prodromal HD: prevalence, severity, clinical correlates, and relation to time since genetic testingHemicker et al.202610258/44Sex differences in clinical presentation, functional outcomes, employment status, and use of supportive therapiesLevkova et al.20254324/19Clinical and genetic aspects of HD in a single-center cohortMarder et al.2000960499/461Rate of functional declinePhilpott et al.201615 premanifest; 11 symptomatic; 16 HC25/17Influence of gender on cortical inhibitory deficitsVan Duijn et al.2010152 HD mutation carriers56 non-carriers84/6831/25Prevalence and clinical correlates of apathy in HDMedication UseFeleus et al.202485464461/4085Medication use in HD patientsRowe et al.2012787 prodromal HD215 HC499/288139/76Patterns of antidepressant use in a prodromal HDBiomarker:Fluid/Body compositionCorey-Bloom et al.202069 Plasma94 Saliva40/2955/39Uric acid levels in peripheral fluids and postmortem brain tissue in HD and their clinical associationsCosta De Miranda et al.201921 early-stage HD29 healthy controls11/1014/15Body composition parameters, bone mineral density, and early biomarkers of weight loss in HDGoodman & Barker et al.201125 premanifest HD25 sex, age, ethnicity matched HC15/1015/10Change in body composition in premanifest HDNeuroimagingLee et al.201775 at risk136 healthy controls39/3669/67Effects of subthreshold CAG repeat length on brain structure and function in children at risk for HDLooi et al.2012176/11Differential putaminal morphology as a marker of",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Results",
+      "text": "clinical dysfunctionSampedro et al.20214121/20Influence of NfL on brain atrophy and clinical severityYao et al.202519,73810,763/8975Interplay of sex and CAG-age product score on clinical measures and neuroimaging biomarkersHormonalMarkianos et al.200542 HD patients44 HC42\u00a0MPlasma testosterone, LH, and FSH levels and their associations with disease symptomatology in genetically confirmed male HD patientsMarkianos et al.200741 HD patients18 females with expanded CAG repeats (at risk)66 HC41\u00a0FPlasma levels of total testosterone, DHEAS, and cortisol and their associations with disease symptomatology in genetically confirmed female HD patientsSaleh et al.2010109 HDSomatotropic axis abnormalities as predictors of cognitive dysfunctionHD Huntington\u2019s Disease; CAG Cytosine-Adenine-Guanine; Nfl Neurofilament light chain; LH Luteinizing Hormone; FSH Follicle-Stimulating Hormone; DHEAS Dehydroepiandrosterone Several studies addressed more than one area, so their placement within this table should not be interpreted as a strict or exclusive categorization",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Quality assessment",
+      "text": "The result of the quality assessment is displayed in Supplement Tables\u00a03, 4, 5 and 6. The majority of included studies resulted in high quality 7% had medium quality and none of the studies had low quality.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Epidemiology",
+      "text": "The incidence and prevalence of HD differ between regions and countries around the globe, resulting in a pooled incidence of 0.48 per 100,000 person years and a pooled prevalence of 4.88 per 100,000 [15]. One study further examined the incidence and prevalence rates of the disease specifically for the USA, with a focus on sex-related differences [16]. This resulted in an age-adjusted diagnostic frequency that was about 7.05/100,000 among women and 6.10/100,000 among men. No other study so far found a sex-related difference in prevalence or incidence rates among HD patients.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Genetics",
+      "text": "HD is an autosomal dominant disorder caused by a CAG repeat expansion in exon 1 of the HTT gene on chromosome 4. CAG repeat length can increase further in the next generation, a phenomenon known as anticipation, which is most often observed with paternal transmission [1].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Genetics",
+      "text": "Most studies report no significant sex difference in CAG repeat length [6, 7,\u00a08,\u00a017]. One report noted slightly higher mean CAG repeats in women, but this finding has not been replicated [18]. Associations between CAG repeat length, time since symptom onset, and UHDRS subscale scores have been described as stronger in women, while correlations between CAG length and age at onset appear in both sexes [19]. Multiple cohorts have examined sex-specific parent-of-origin effects and related genetic influences [20\u201324, 25,\u00a026]. Across these studies, paternal transmission is consistently associated with greater CAG repeat expansions and earlier onset in offspring. Earlier work also reported that juvenile-onset HD, which often presents with parkinsonian rather than choreatic features, is more frequently linked to paternal inheritance, whereas maternal inheritance is more often associated with later onset [12, 27]. Some studies further suggested that advanced paternal age contributes to new mutations, although other work did not find a clear relationship between parental age and CAG repeat instability in offspring [21, 28,\u00a029]. Additional analyses indicate that maternal transmission may show sex-specific repeat changes, with expansions more common from mother to son and contractions from mother to daughter [29].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Genetics",
+      "text": "Other studies reported differences in age at onset and disease duration depending on the sex of the affected parent, with paternal inheritance generally linked to earlier onset, and some parent-of-origin effects weakening after excluding juvenile cases [14, 30]. There is also evidence that maternal inheritance may be associated with a slower disease course in male offspring compared with paternal inheritance in male offspring [13]. Beyond repeat length, several candidate genetic modifiers have been reported with sex-dependent effects. Variants in PPARGC1A have been associated with earlier motor onset in men but not women, and ApoE-related associations with earlier onset have been reported in men in some work but not confirmed in others [17, 31, 32]. Finally, sex differences have also been described in how individuals engage with predictive testing and disclose genetic risk. Women have been reported to disclose risk more often and show greater coping tendencies, whereas men have reported greater concern about disadvantage and lower disclosure [33].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Clinical presentation",
+      "text": "Age at onset and clinical presentation in HD are influenced by genetic factors, including CAG repeat length, but these factors alone do not explain the sex-related differences observed in affected individuals. Across studies, findings on sex effects remain mixed, with some reporting associations with age at onset, disease progression, and symptom severity, and others finding no clear relationships [6\u20138, 18, 34]. Across neuropsychiatric and behavioral domains, several reports suggest that depressive symptoms and more severe motor impairment are more common in women, while men may perform better on cognitive assessments [8, 34\u201336].\n\nIn our cohort of a previous study, irritability was also reported more frequently in women [37]. Other work links apathy more strongly to men, and prodromal cohorts have reported associations between female sex and depressive symptoms before diagnosis [35, 38]. Reports also differ on the distribution of specific symptoms, with some describing depression and hallucinations as more frequent in women and substance misuse more common in men [6, 8, 18]. Even where overall psychological distress appears to be driven mainly by disease stage rather than sex, higher antidepressant use has been observed among women [18].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Clinical presentation",
+      "text": "Studies focusing on functional capacity are likewise heterogeneous. Some analyses indicate greater impairment in activities of daily living, lower total functional capacity, and more severe functional decline in women, whereas others report similar scores in functional and behavioral scales [6, 8, 34, 39]. Another line of work suggests that motor symptoms may contribute more strongly to functional impairment in women, while cognitive symptoms show tighter associations with functional abilities in men [7]. In our cohort of a previous study, women had lower rates of full-time employment, while use of neurorehabilitation services did not differ between sexes [37]. Finally, a national survey study reported sex-specific temporal symptom trends, with women mainly showing increasing physical manifestations over disease duration, including weight loss, stiffness or inflexibility, oral or throat difficulties, impaired speech, loss of balance, and changes in handwriting, whereas men showed more pronounced increases in reduced concentration, psychotic symptoms, and suicidal ideation [40].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Medication use",
+      "text": "Sex differences in symptom profiles are likely reflected in pharmacological management in HD. Analyses from large observational cohorts, including Enroll-HD, have reported clear sex differences in overall medication exposure, with higher total medication use among women than men [41]. Women also appear more likely to receive antidepressants, particularly serotonergic agents, across disease stages and in both prodromal and manifest HD [42]. By contrast, men are more often treated with tetrabenazine and antipsychotics, commonly in the context of managing irritability and aggression, while treatment rates for chorea are reported to be broadly similar across sexes [41].\n\nEmerging evidence further suggests that anxiolytics and analgesics may be prescribed more frequently to women.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Fluid biomarkers",
+      "text": "Recent reviews summarize several biofluid biomarkers associated with HD, including mutant huntingtin (mHTT and markers of neuronal injury such as total tau and neurofilament light chain (NfL) [43]. Beyond these molecular measures, some studies have explored physiological parameters linked to disease progression [44, 45]. Male HD patients generally exhibit lower body weight, body mass index (BMI), and lean body mass compared to female patients, whereas women show lower bone mineral density than both male patients and healthy controls [44, 45]. One study reported higher plasma and salivary uric acid (UA) levels in males across both premanifest and manifest HD [46]. Interestingly, UA levels decreased from premanifest to manifest stages only in female patients, suggesting a potential sex-specific biomarker of disease progression.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Neuroimaging biomarkers",
+      "text": "Structural and functional imaging studies suggest that neurodegeneration in HD may follow sex-dependent trajectories. Some work reports that higher CAG repeat length relates to more preserved cortical and subcortical structure and higher cognitive measures in women, whereas in men increasing repeat length is associated with smaller striatal volumes and comparatively larger cerebellar volumes, consistent with divergent neurodevelopmental or compensatory patterns [47]. Other analyses have not detected sex differences in putaminal morphology, indicating that such effects may vary with disease stage or methodological approach [48]. Further studies examining interactions between sex and cumulative disease burden metrics such as the CAG-Age-Product (CAP) score describe smaller putaminal volumes in women but slower CAP-related striatal atrophy compared with men, while men show more pronounced cortical thinning, consistent with faster structural progression [49, 50]. Whether sex influences cortical inhibitory deficits was analyzed by one study which did not show any sex specific effects within the HD patient cohort [51]. Another study investigated the impact of NfL levels on brain atrophy an clinical progression, which was found to be more pronounced in female HD patients [52]. Despite this apparent structural preservation, women have been reported to show steeper decline in cognition and daily functioning on UHDRS-related measures and higher depression with lower apathy [53].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Hormonal biomarkers",
+      "text": "Sex hormones may modulate both neurodegenerative processes and behavioral symptoms in HD. Experimental animal work supports a neuroprotective role of estrogen in preclinical HD models, although comparable effects have not been established in human HD trials [54, 55]. Clinical studies further suggest sex-specific associations between androgens and disease manifestations. In men with HD, plasma testosterone has been reported to be lower than in age-matched controls and to correlate negatively with disease severity and dementia measures, without clear associations with depression or psychosis [56]. In women with HD, testosterone and DHEAS levels have been reported to be similar to controls overall, but lower levels of both hormones were observed among women with depressive symptoms [57]. This pattern is consistent with a link between androgen status and mood symptoms in women, rather than cognitive impairment [57]. Beyond sex steroids, altered growth-related hormones have also been reported. Elevated growth hormone and insulin-like growth factor 1 levels have been associated with cognitive decline in men with HD, raising questions about a uniformly neuroprotective role of IGF-1 in this context [58, 59].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Discussion",
+      "text": "This scoping review highlights sex-related differences in HD across genetic, clinical, biomarker, and therapeutic domains (see Table\u00a02). During the review process, heterogeneity across included studies became apparent. While domains such as epidemiology and genetics are well-investigated through large registry studies and systematic meta-analyses other areas like sex-specific differences in symptomatology and biomarkers rely on fewer studies with smaller cohorts. Although HD is an autosomal-dominant disorder that confers equal genetic risk to men and women, the presented evidence indicates meaningful sex-dependent variation in disease manifestation, progression, and medication use patterns. A persistent lack of attention to sex-related differences may limit the quality of clinical care and constrain the validity and generalizability of clinical research. Consistent with broader work demonstrating that systematic consideration of sex and gender improves diagnostics and therapeutic decision-making, these findings underscore the importance of explicitly incorporating sex as a biological variable in HD research and care pathways [60, 61].",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Discussion",
+      "text": "Table 2Scoping summary of sex-related differences in HD across key domainsCategoryFeatureSummaryReferences\nEpidemiology\nIncidence and prevalenceNo consistent sex difference in incidence or prevalence across populations[15, 16]\nGenetics\nCAG repeat lengthCAG repeat length does not differ substantially between sexes[6\u20138, 17, 18]Parent-of-origin effectsPaternal transmission associated with greater repeat expansion, earlier onset, and juvenile HD; maternal transmission is more often associated with repeat stability/contraction and later onset, with some sex-specific maternal transmission patterns (e.g., expansions more often to sons).[1, 12\u201314, 20\u201330]Genetic modifiersPossible sex-specific effects of genetic modifiers: PPARGC1A variants may be associated with earlier onset in males; ApoE-related effects are inconsistent and not consistently replicated.[17, 31, 32]Genetic risk disclosure and copingFemales report greater disclosure and more adaptive coping tendencies, whereas males report lower disclosure and greater concern about disadvantage.[33]\nClinical presentation\nAge at onsetAge at onset primarily determined by CAG repeat length rather than sex[6\u20138, 18, 34]Motor impairmentMotor symptoms may contribute more strongly to functional impairment/decline in females, while association appear weaker in males[7, 8, 34]Cognitive functionMales may perform better on some cognitive assessments; females may show steeper cognitive decline in some analyses, but findings remain",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Discussion",
+      "text": "heterogeneous.[7, 8, 34]Psychiatric symptomssex-specific neuropsychiatric phenotypes are evident, with depressive symptoms, antidepressant use, irritability, and hallucinations more frequent in females, and apathy, aggression-related symptoms, substance misuse, psychotic symptoms, and increased suicidal ideation over time more frequent in males[6, 8, 18, 34\u201338, 41]Functional capacityheterogeneous results with greater impairment in activities of daily living, greater functional impairment, and lower employment rates in females[6\u20138, 34, 37, 39]Symptom progression patternsSex-specific disease progression trajectories, with greater progression of physical and motor-related symptoms in females and greater progression of cognitive and psychiatric symptoms in males[40]Body weight and compositionSex differences in metabolic and skeletal profiles, with greater metabolic and catabolic burden, lower body weight, BMI, lean body mass, and higher bone mineral density in males compared to females[44, 45]Overall medication exposureSex differences in medication use, with similar chorea treatment rates across sexes, but higher overall medication use in females, including more frequent antidepressants, anxiolytics, and analgesics, while males are more often treated with tetrabenazine and antipsychotics[41. 42]\nFluid biomarkers\nSex hormonesLower testosterone levels linked to depressive symptoms in females and greater disease severity and dementia in males, while potential neuroprotective effects",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Discussion",
+      "text": "of estrogen in preclinical models remain unconfirmed in humans[54\u201357]Growth hormone and IGF-1may contribute to disease progression in males[58, 59]Uric acidPotential sex-specific biomarker, with higher uric acid levels in males across premanifest and manifest stages and decreasing levels only in females over disease progression[46]NfLNo consistent sex differences in NfL levels, with one study showing greater impact on brain atrophy and clinical progression in females[52]\nNeuroimaging biomarkers\nStructural neurodegenerationInconsistent sex-dependent neurodegeneration trajectories across studies and disease stages, with one study showing CAG repeat length associated with greater structural preservation and cognitive measures in females but smaller striatal volumes and altered compensatory patterns in males, and another study showing slower CAP-related striatal atrophy but smaller putaminal volumes in females and more pronounced cortical thinning in males[47\u201349, 51]HD Huntington\u2019s Disease; CAG Cytosine-Adenine-Guanine; BMI body mass index; IGF-1 Insuline like growth factor 1; Nfl Neurofilament light chain;",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Discussion",
+      "text": "A central finding of this review is an overrepresentation of psychiatric symptoms in females with HD, particularly depression and irritability. Large observational studies and clinical cohorts indicate that depressive episodes, depressed mood, and irritability are more frequent and/or more severe in women, especially in prodromal and early-manifest stages [6, 8, 34, 35, 37]. Women in the general population have higher rates of depression than men, yet evidence in HD suggests a possible disease-related effect in females, with elevated prevalence and burden of depressive symptoms beyond background epidemiology [62]. To disentangle baseline sex differences from HD-specific vulnerability, larger longitudinal studies with appropriately matched healthy control groups are needed to contextualize these findings. Nevertheless, this pattern has direct therapeutic implications: because psychiatric symptoms often precede motor onset, women with HD may benefit from earlier and more proactive implementation of psychotherapy and/or psychiatric pharmacotherapy [63]. Crucially, the higher baseline risk of depression in women should not be used to normalize or downplay mood symptoms in female HD gene carriers; rather, the elevated prevalence in HD underscores the need for systematic screening and timely diagnosis in this group.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Discussion",
+      "text": "Consistent across genetic studies is the observation that CAG repeat length does not differ between male and female HD patients, when the transmitting parent is not accounted for. This has been shown repeatedly in medium and large cohorts [6, 7, 8,\u00a037] indicating that hormonal, behavioral, and psychosocial influences may underlie these differences or genetic modifiers that have not yet been analyzed.\n\nWhen considering intergenerational transmission, distinct sex-specific mechanisms become apparent. Paternal transmission is strongly associated with CAG repeat anticipation and earlier disease onset, whereas maternal transmission more often results in CAG repeat stability or contraction, a pattern replicated across multiple independent cohorts [20\u201323, 24,\u00a025]. These transmission dynamics do not currently translate into sex-tailored pharmacological treatment, but they are highly relevant for genetic counseling and patient education, particularly when discussing recurrence risks, age-at-onset expectations, and the likelihood of juvenile disease in offspring.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Limitations",
+      "text": "Our scoping review has some limitations. We only searched two electronic databases \u2013 PubMed and Google Scholar. Since Google Scholar returned over 9,000 results and the first 500 screened by relevance filter covered sufficient relevant studies, this should be adequate for the scope of this review. Nevertheless, we cannot rule out that some studies may have been missed by not including additional databases. Another limitation arises from methodological inconsistencies in the included studies, where confounders, such as medication, comorbidities or age have not been included in the study statistics and therefore could distort results especially in the phenomenology of the disease.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "41933422",
+      "pmcid": "PMC13173938",
+      "section": "Conclusions",
+      "text": "In this scoping review, we summarized the existing studies regarding sex-related differences in HD. Despite equal genetic risk, sex-related differences in HD are repeatedly reported across several domains. The most consistent evidence concerns intergenerational transmission and clinical phenotype, where women more often exhibit depression and/or irritability and greater functional impact, while men more frequently present with apathy and substance misuse. These differences are also reflected in treatment patterns, with higher antidepressant/anxiolytic use in women and more antipsychotic exposure in men.\n\nAt the same time, the literature is heterogeneous in design, outcomes, and adjustment for confounders, and biomarker findings remain preliminary, with signals suggesting sex-specific variation in body composition, uric acid, neuroimaging measures, and hormonal profiles but limited replication.\n\nFuture studies should routinely apply sex-stratified analyses, use harmonized longitudinal outcome frameworks, and account for key modifiers such as medication exposure, disease stage, and psychosocial factors.",
+      "title": "Sex-related differences in Huntington's disease: a scoping review."
+    },
+    {
+      "pmid": "40874597",
+      "pmcid": null,
+      "section": "Abstract",
+      "text": "Huntington's disease (HD) is an autosomal, progressive, dominant inherited neurological disorder characterized by motor dysfunction, cognitive decline, and psychiatric symptoms. HD is caused by abnormal expansion of trinucleotide CAG in exon1 of the ",
+      "title": "Therapeutic strategies for Huntington's disease: current approaches and future direction."
+    },
+    {
+      "pmid": "40517187",
+      "pmcid": null,
+      "section": "Abstract",
+      "text": "Neurodegenerative conditions, including Alzheimer's, Parkinson's, amyotrophic lateral sclerosis, and Huntington's disease, represent a critical medical challenge due to their increasing prevalence, severe consequences, and absence of curative treatments. Beyond the need for a deeper understanding of the fundamental mechanisms underlying neurodegeneration, the development of effective treatments is hindered by the blood-brain barrier, which poses a major obstacle to delivering therapeutic agents ",
+      "title": "Crossing the blood-brain barrier: nanoparticle-based strategies for neurodegenerative disease therapy."
+    },
+    {
+      "pmid": "41926793",
+      "pmcid": null,
+      "section": "Abstract",
+      "text": "Although Huntington's disease - a severe, inherited, neurodegenerative disorder - is primarily caused by a pathological variant of the HTT gene (encoding huntingtin protein) which is characterized by the extension of CAG repeats in the 1st exon exceeding 36 triplets, the biochemical mechanisms underlying the disease remain poorly understood. Mutant huntingtin forms toxic aggregates in cells; however, the clinical symptoms usually appear in adulthood. Recent reports suggested that somatic expansi",
+      "title": "Extensive transcriptomic changes in cellular and animal models of Huntington's disease depending on the length of CAG repeats in the exon 1 of the HTT gene."
+    },
+    {
+      "pmid": "41591821",
+      "pmcid": null,
+      "section": "Abstract",
+      "text": "Huntington's disease (HD) is a progressive neurodegenerative disorder with a poorly understood neurobiological basis. Among the various forms of programmed cell death implicated in neurodegeneration, necroptosis has recently garnered significant attention. Notably, dysregulated necroptosis provokes immune response that drives excessive pro-inflammatory cytokine production, promoting further necroptotic cell death through TNF-\u03b1/RIPK1 signaling. Consequently, necroptosis exacerbates neuroinflammat",
+      "title": "From Cancer to Neuroprotection: Pazopanib Modulates the RIPK1/RIPK3/MLKL and PGAM5/DRP1 Pathways in 3- Nitropropionic Acid-Induced Huntington's Disease."
     }
   ],
-  "built": "2026-12-23T15:33:43.336026",
+  "built": "2026-12-24T15:27:32.476679",
   "stats": {
-    "total_papers": 40,
-    "full_text_papers": 10,
-    "abstract_only_papers": 30,
-    "total_chunks": 807,
-    "total_characters": 939316
+    "total_papers": 45,
+    "full_text_papers": 11,
+    "abstract_only_papers": 34,
+    "total_chunks": 842,
+    "total_characters": 973231
   }
 }
