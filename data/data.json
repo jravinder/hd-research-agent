@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T15:27:57.701371",
+  "last_updated": "2026-12-25T15:31:54.395608",
   "papers": [
     {
       "pmid": "43113461",
@@ -167,6 +167,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
     },
     {
+      "pmid": "43240759",
+      "title": "Depletion of border-associated macrophages impairs CSF flow and exacerbates extranuclear mutant huntingtin aggregation in the zQ175DN mouse model of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder driven by a CAG trinucleotide repeat expansion in the huntingtin (HTT) gene, resulting in neuronal degeneration. While cell-autonomous mechanisms within neurons have been extensively characterized, how brain waste clearance pathways at the brain's borders change during disease progression remains poorly understood. In this study, we investigated the structural and functional alterations of border-associated macrophages (BAMs) in the zQ175",
+      "journal": "Neurobiology of disease",
+      "pub_date": "2026 Dec",
+      "authors": "Jiang Y, Sondawle R, Moniz H",
+      "keywords": [
+        "Border-associated macrophages",
+        "Cerebrospinal fluid dynamics",
+        "Huntington's disease",
+        "Mutant huntingtin",
+        "Waste clearance",
+        "zQ175DN mouse model"
+      ],
+      "hd_relevance_score": 25,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43240759/"
+    },
+    {
       "pmid": "43199673",
       "title": "Striatal infusion of cholesterol promotes dose-dependent behavioral benefits and exerts disease-modifying effects in Huntington's disease mice.",
       "abstract": "A variety of pathophysiological mechanisms are implicated in Huntington's disease (HD). Among them, reduced cholesterol biosynthesis has been detected in the HD mouse brain from pre-symptomatic stages, leading to diminished cholesterol synthesis, particularly in the striatum. In addition, systemic injection of cholesterol-loaded brain-permeable nanoparticles ameliorates synaptic and cognitive function in a transgenic mouse model of HD. To identify an appropriate treatment regimen and gain mechan",
@@ -207,15 +225,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43078913/"
     },
     {
-      "pmid": "42912861",
-      "title": "Antidopaminergic Medications and Clinical Outcomes in Huntington Disease: Evidence From the PROOF-HD Placebo-Controlled Trial.",
-      "abstract": "Antidopaminergic medications (ADMs), including vesicular monoamine transporter-2 (VMAT2) inhibitors and antipsychotics, are widely used to manage motor and psychiatric symptoms in Huntington disease (HD). Observational evidence suggests that ADM use may be associated with accelerated worsening of clinical outcome measures used in HD trials, but this relationship has not been examined in a controlled trial setting. We assessed the association between ADM exposure and longitudinal clinical outcome",
-      "journal": "Neurology",
-      "pub_date": "2026 Nov",
-      "authors": "Anderson KE, Tan AM, Feigin A",
-      "keywords": [],
+      "pmid": "43138045",
+      "title": "Mutant Huntingtin disrupts global DNA methylation in human iPSC-derived cerebral organoids.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion (>39) in the HTT gene. Although typically late-onset, HD exhibits early neurodevelopmental alterations, with DNA methylation serving as a key epigenetic mechanism. Here, we sought to explore neurodevelopmental changes in DNA methylation using cerebral organoids derived from juvenile (72Q and 180Q) isogenic HD pluripotent stem cells. HD organoids display extensive, CAG-length-dependent global DNA hypomethylat",
+      "journal": "Cell reports",
+      "pub_date": "2026 Dec",
+      "authors": "Pushett A, Maman M, Dvir E",
+      "keywords": [
+        "CP: molecular biology",
+        "CP: stem cell research",
+        "DNA methylation",
+        "DNMT3B",
+        "ESCs",
+        "Huntington\u2019s disease",
+        "cerebral organoids",
+        "iPSCs"
+      ],
       "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42912861/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43138045/"
     },
     {
       "pmid": "42802556",
@@ -243,26 +270,6 @@
       "keywords": [],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43149787/"
-    },
-    {
-      "pmid": "43138045",
-      "title": "Mutant Huntingtin disrupts global DNA methylation in human iPSC-derived cerebral organoids.",
-      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion (>39) in the HTT gene. Although typically late-onset, HD exhibits early neurodevelopmental alterations, with DNA methylation serving as a key epigenetic mechanism. Here, we sought to explore neurodevelopmental changes in DNA methylation using cerebral organoids derived from juvenile (72Q and 180Q) isogenic HD pluripotent stem cells. HD organoids display extensive, CAG-length-dependent global DNA hypomethylat",
-      "journal": "Cell reports",
-      "pub_date": "2026 Dec",
-      "authors": "Pushett A, Maman M, Dvir E",
-      "keywords": [
-        "CP: molecular biology",
-        "CP: stem cell research",
-        "DNA methylation",
-        "DNMT3B",
-        "ESCs",
-        "Huntington\u2019s disease",
-        "cerebral organoids",
-        "iPSCs"
-      ],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43138045/"
     },
     {
       "pmid": "42936110",
@@ -300,20 +307,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42860925/"
     },
     {
-      "pmid": "43221673",
-      "title": "Identification and Characterization of a Small Molecule Ligand for the Huntingtin-HAP40 Complex.",
-      "abstract": "Huntington's disease (HD) is caused by a CAG repeat expansion mutation, resulting in a polyglutamine expansion in the huntingtin (HTT) protein. However, the explicit molecular functions of HTT and opportunities for pharmacological modulation remain incompletely understood. Here, we report the discovery of a small molecule ligand for the full-length HTT protein in complex with its partner, HAP40, identified by affinity selection mass spectrometry and characterized by surface plasmon resonance, hy",
-      "journal": "Journal of medicinal chemistry",
+      "pmid": "43036698",
+      "title": "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis and BDNF transport.",
+      "abstract": "Huntington's disease (HD) is a devastating genetic neurodegenerative disorder caused by the abnormal expansion of CAG-repeats, which encode a poly-glutamine stretch in the huntingtin (HTT) protein. HD patients typically carry one wild-type and one mutant allele. We compared pan-allelic (PAN) and allele-selective antisense oligonucleotides (ASOs) targeting a single-nucleotide polymorphism (SNP) in the sequence encoding the mutant isoform in human iPSC-derived cortical neurons carrying 69Q or 109Q",
+      "journal": "Molecular therapy. Nucleic acids",
       "pub_date": "2026 Dec",
-      "authors": "Leung R, Wolf E, Fanti R",
+      "authors": "Lahaye RA, Lemesle A, Cotter L",
       "keywords": [
+        "BDNF transport",
+        "HTT lowering",
         "Huntington\u2019s disease",
-        "cryo-electron microscopy",
-        "hit discovery",
-        "polyglutamine"
+        "MT: Oligonucleotides: therapies and applications",
+        "antisense oligonucleotides",
+        "huntingtin",
+        "pluripotent stem cell",
+        "synapse"
       ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43221673/"
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43036698/"
     }
   ],
   "trials": [
@@ -1216,23 +1227,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-24T15:27:57.701371",
-      "last_updated": "2026-12-24T15:27:57.701371"
+      "last_attempt": "2026-12-25T15:31:54.395608",
+      "last_updated": "2026-12-25T15:31:54.395608"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-12-24T15:27:57.701371",
-      "last_updated": "2026-12-24T15:27:57.701371"
+      "last_attempt": "2026-12-25T15:31:54.395608",
+      "last_updated": "2026-12-25T15:31:54.395608"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-24T15:27:57.701371",
-      "last_updated": "2026-12-24T15:27:57.701371"
+      "last_attempt": "2026-12-25T15:31:54.395608",
+      "last_updated": "2026-12-25T15:31:54.395608"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-24T15:27:57.701371",
-      "last_updated": "2026-12-24T15:27:57.701371"
+      "last_attempt": "2026-12-25T15:31:54.395608",
+      "last_updated": "2026-12-25T15:31:54.395608"
     }
   },
   "paper_scout_corpus": {
@@ -6429,10 +6440,24 @@
           "status": "not_analyzed",
           "reason": "discover-only scout; LLM analysis was not requested"
         }
+      },
+      "43240759": {
+        "pmid": "43240759",
+        "title": "Depletion of border-associated macrophages impairs CSF flow and exacerbates extranuclear mutant huntingtin aggregation in the zQ175DN mouse model of Huntington's disease.",
+        "abstract": "Huntington's disease (HD) is a neurodegenerative disorder driven by a CAG trinucleotide repeat expansion in the huntingtin (HTT) gene, resulting in neuronal degeneration. While cell-autonomous mechanisms within neurons have been extensively characterized, how brain waste clearance pathways at the brain's borders change during disease progression remains poorly understood. In this study, we investigated the structural and functional alterations of border-associated macrophages (BAMs) in the zQ175",
+        "journal": "Neurobiology of disease",
+        "date": "2026 Dec",
+        "authors": "Jiang Y, Sondawle R, Moniz H, Mu E, Duan W",
+        "query": "huntington disease treatment",
+        "discovered": "2026-12-25T15:31:29.934921",
+        "analysis": {
+          "status": "not_analyzed",
+          "reason": "discover-only scout; LLM analysis was not requested"
+        }
       }
     },
-    "last_run": "2026-12-24T15:27:48.840186",
-    "total_runs": 25,
+    "last_run": "2026-12-25T15:31:44.474419",
+    "total_runs": 26,
     "last_lookback_days": 60,
     "last_mode": "discover_only"
   }
