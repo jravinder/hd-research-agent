@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:28:05.711937+00:00",
+  "generated_at": "2026-12-26T20:06:32.965777+00:00",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -8,23 +8,23 @@
   },
   "source_status": {
     "hypothesis_score": {
-      "source_date": "2026-07-15T12:06:45.505009",
-      "age_days": 164.0,
-      "fresh": false
+      "source_date": "2026-12-26T13:59:03.002004",
+      "age_days": 0.3,
+      "fresh": true
     },
     "clinical_trials": {
-      "source_date": "2026-12-26T11:28:05.354134",
-      "age_days": 0.0,
+      "source_date": "2026-12-26T14:06:31.610837",
+      "age_days": 0.3,
       "fresh": true
     },
     "convergence": {
-      "source_date": "2026-12-26T11:28:05.671223",
-      "age_days": 0.0,
+      "source_date": "2026-12-26T14:06:32.789618",
+      "age_days": 0.3,
       "fresh": true
     },
     "funding": {
       "source_date": "2026-07-03T18:31:35.252109",
-      "age_days": 175.7,
+      "age_days": 176.1,
       "fresh": false
     }
   },
@@ -33,18 +33,18 @@
     {
       "id": "h003",
       "drug": "Metformin",
-      "hypothesis_score": 72,
+      "hypothesis_score": 90,
       "trial_verdict": "in_hd_trials",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 1,
+        "mechanistic": 2,
         "clinical": 2,
         "convergence": 0,
         "funding": 0
       },
       "independent_axes": 2,
-      "evidence_total": 3,
+      "evidence_total": 4,
       "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
@@ -437,6 +437,23 @@
       "independent_axes": 1,
       "evidence_total": 2,
       "tier": "C \u2014 Clinically active (in a real HD trial)"
+    },
+    {
+      "id": "h004",
+      "drug": "Rapamycin",
+      "hypothesis_score": 88,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 2,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "D \u2014 Early / single-axis"
     },
     {
       "id": "h009",
@@ -963,23 +980,6 @@
       },
       "independent_axes": 1,
       "evidence_total": 1,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
-      "id": "h004",
-      "drug": "Rapamycin",
-      "hypothesis_score": 68,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 0,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 0,
-        "clinical": 0,
-        "convergence": 0,
-        "funding": 0
-      },
-      "independent_axes": 0,
-      "evidence_total": 0,
       "tier": "D \u2014 Early / single-axis"
     },
     {
