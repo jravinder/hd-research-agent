@@ -411,6 +411,8 @@ def run():
         time.sleep(1)
 
     print(f"\n  Analyzed: {success}/{len(analyses)} papers")
+    if success == 0:
+        raise RuntimeError("EXP-007: no papers were analyzed successfully; preserving prior artifacts")
 
     # Synthesis
     print(f"\nPhase 5: Synthesizing cascade model...\n")
