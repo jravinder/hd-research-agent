@@ -520,8 +520,12 @@ MAX_TOOL_CALLS_PER_TURN = 3
 # we already retrieved. So the loop works to its own, shorter budget: each
 # provider call is given only the time that is left, and when too little is
 # left for another call we answer from what we have.
-CHAT_BUDGET_SECONDS = float(os.environ.get("HD_CHAT_BUDGET_SECONDS", "50"))
-MIN_CALL_SECONDS = float(os.environ.get("HD_CHAT_MIN_CALL_SECONDS", "8"))
+CHAT_BUDGET_SECONDS = float(os.environ.get("HD_CHAT_BUDGET_SECONDS", "52"))
+MIN_CALL_SECONDS = float(os.environ.get("HD_CHAT_MIN_CALL_SECONDS", "6"))
+# Time held back for the turn that actually writes the answer. Without it the
+# planning call and the tools can spend the whole budget, and the reader gets
+# an honest "I ran out of time" instead of the answer the sources support.
+COMPOSE_RESERVE_SECONDS = float(os.environ.get("HD_CHAT_COMPOSE_RESERVE", "18"))
 
 
 TIMEOUT_FALLBACK = (
@@ -569,12 +573,16 @@ def run_agentic(user_question: str, persona: str = "learner",
     def remaining() -> float:
         return deadline - time.monotonic()
 
+    def planning_timeout() -> float:
+        """What a tool-asking call may take, leaving the answer its reserve."""
+        return max(remaining() - COMPOSE_RESERVE_SECONDS, MIN_CALL_SECONDS)
+
     prompt = user_question
     incomplete = False
     out_of_time = False
     try:
         text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3,
-                                     history=history, timeout=max(remaining(), MIN_CALL_SECONDS))
+                                     history=history, timeout=planning_timeout())
     except IncompleteResponseError:
         text, calls, incomplete = "", [], True
     except requests.Timeout:
@@ -618,8 +626,8 @@ def run_agentic(user_question: str, persona: str = "learner",
             break
         try:
             text, calls = ask_with_tools(follow_up, [] if final_turn else TOOLS,
-                                         system=system_prompt, temperature=0.3,
-                                         history=history, timeout=remaining())
+                                         system=system_prompt, temperature=0.3, history=history,
+                                         timeout=remaining() if final_turn else planning_timeout())
         except IncompleteResponseError:
             text, calls, incomplete = "", [], True
         except requests.Timeout:

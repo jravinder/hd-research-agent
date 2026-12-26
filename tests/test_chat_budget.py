@@ -45,6 +45,31 @@ class ToolTurnTests(unittest.TestCase):
         self.assertEqual(out["answer_status"], "complete")
         self.assertIn("MSH3", out["response"])
 
+    def test_the_answering_turn_keeps_its_reserve(self):
+        """A planning call may not spend the time the answer needs.
+
+        On the live site every question came back with the honest "I ran out
+        of time" message: the first call plus the tools ate the whole budget,
+        so the turn that writes the answer never ran.
+        """
+        budgets = []
+
+        def fake(prompt, tools, **kwargs):
+            budgets.append(kwargs.get("timeout"))
+            if len(budgets) == 1:
+                return "", [{"name": "get_clinical_trials", "args": {}}]
+            return "<answer>Done.</answer>", []
+
+        with patch.object(chat, "ask_with_tools", side_effect=fake), \
+             patch.object(chat, "dispatch", return_value=TRIALS):
+            chat.run_agentic("Which HD trials are recruiting?")
+
+        self.assertLessEqual(
+            budgets[0], chat.CHAT_BUDGET_SECONDS - chat.COMPOSE_RESERVE_SECONDS + 0.5,
+            "the planning call is capped so the answer keeps its reserve")
+        self.assertGreater(budgets[1], budgets[0],
+                           "the answering call may use everything that is left")
+
     def test_each_call_is_given_the_time_that_is_left(self):
         budgets = []
 
@@ -62,7 +87,7 @@ class ToolTurnTests(unittest.TestCase):
         for value in budgets:
             self.assertIsNotNone(value, "every provider call carries a deadline")
             self.assertLessEqual(value, chat.CHAT_BUDGET_SECONDS)
-        self.assertLess(budgets[1], budgets[0], "the budget shrinks as time is spent")
+        self.assertGreater(budgets[1], 0, "the answering call still has time")
 
 
 class OutOfTimeTests(unittest.TestCase):
