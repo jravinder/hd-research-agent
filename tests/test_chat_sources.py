@@ -83,6 +83,27 @@ class ChatSourceTests(unittest.TestCase):
         self.assertEqual(len(sources), 1)
         self.assertEqual(sources[0]["source_url"], "https://pubmed.ncbi.nlm.nih.gov/123/")
 
+    def test_trials_become_sources_that_link_to_clinicaltrials(self):
+        sources = chat._collect_sources([{"result": {"trials": [
+            {"nct_id": "nct05822908", "title": "VO659 in HD", "status": "RECRUITING",
+             "phase": "Phase 1/2", "sponsor": "Vico Therapeutics B.V."},
+            {"nct_id": "NCT05822908", "title": "duplicate"},
+        ]}}])
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["source_kind"], "trial")
+        self.assertEqual(sources[0]["nct_id"], "NCT05822908")
+        self.assertEqual(sources[0]["source_url"],
+                         "https://clinicaltrials.gov/study/NCT05822908")
+        self.assertEqual(sources[0]["section"], "RECRUITING / Phase 1/2")
+
+    def test_a_made_up_trial_id_is_not_turned_into_a_link(self):
+        sources = chat._collect_sources([{"result": {"trials": [
+            {"nct_id": "NCT123", "title": "too short"},
+            {"nct_id": "NCT05822908/../evil", "title": "path games"},
+            {"nct_id": "", "title": "missing"},
+        ]}}])
+        self.assertEqual(sources, [])
+
 
 if __name__ == "__main__":
     unittest.main()
