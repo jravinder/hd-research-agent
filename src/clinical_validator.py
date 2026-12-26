@@ -14,7 +14,7 @@ Writes data/clinical_validation.json:
         "drug": str, "search_terms": [...],
         "trials": [{nct_id, title, phase, status}],
         "hd_trial_count": int,
-        "verdict": "in_hd_trials" | "drug_in_other_trials" | "no_trials_found"
+        "verdict": "in_hd_trials" | "drug_in_other_trials" | "no_trials_found" | "not_checked"
     }}}
 
 No API key needed. Pure stdlib + requests.
@@ -38,6 +38,11 @@ try:  # optional: --from-cache works without it
     import requests
 except ImportError:  # pragma: no cover
     requests = None
+
+try:
+    from .data_store import replace_json
+except ImportError:  # Direct script execution from src/.
+    from data_store import replace_json
 
 ROOT = Path(__file__).parent.parent
 TRACKER = ROOT / "data" / "hypotheses_tracker.json"
@@ -103,6 +108,7 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
     }
     if hd_only:
         query["query.cond"] = "Huntington"
+        query["countTotal"] = "true"
     try:
         if requests is None:
             raise RuntimeError("requests is not installed; use --from-cache")
@@ -110,9 +116,16 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
         payload = r.json()
-        studies = payload.get("studies", [])
+        studies = payload.get("studies") if isinstance(payload, dict) else None
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
+        expected_total = payload.get("totalCount") if hd_only else None
+        if hd_only and (not isinstance(expected_total, int) or isinstance(expected_total, bool)
+                        or expected_total < 0):
+            raise ValueError("ClinicalTrials.gov returned no valid total count")
         out = []
-        for s in _with_later_pages(studies, payload, query, max_pages=max_pages):
+        for s in _with_later_pages(studies, payload, query, max_pages=max_pages,
+                                   expected_total=expected_total):
             ps = s.get("protocolSection", {})
             interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
             names = [n for i in interventions
@@ -136,13 +149,18 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
 MAX_CTGOV_PAGES = 20
 
 
-def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES):
+def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES,
+                      expected_total: int | None = None):
     """Yield first-page studies, then follow nextPageToken. An HD trial on
     page two must count. For non-HD fallback (max_pages=1), stop after the
     first page so common drugs with >400 non-HD trials do not abort."""
     seen = set()
     pages = 1
+    received = 0
     while True:
+        received += len(studies)
+        if expected_total is not None and received > expected_total:
+            raise RuntimeError("ClinicalTrials.gov returned more studies than its total count")
         for s in studies:
             nct = s.get("protocolSection", {}).get("identificationModule", {}).get("nctId", "")
             if nct and nct in seen:
@@ -151,6 +169,8 @@ def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES)
             yield s
         token = payload.get("nextPageToken")
         if not token:
+            if expected_total is not None and received != expected_total:
+                raise RuntimeError("ClinicalTrials.gov returned an incomplete study list")
             return
         if max_pages == 1:
             return
@@ -166,7 +186,8 @@ def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES)
 
 
 def validate():
-    tracker = json.load(open(TRACKER))
+    with open(TRACKER) as handle:
+        tracker = json.load(handle)
     results = {}
 
     for h in tracker.get("hypotheses", []):
@@ -200,7 +221,10 @@ def validate():
         hd_trials = dedupe(hd_trials)
         any_trials = dedupe(any_trials)
 
-        if hd_trials:
+        if not terms:
+            # No ClinicalTrials.gov request ran, so absence cannot be inferred.
+            verdict = "not_checked"
+        elif hd_trials:
             verdict = "in_hd_trials"
         elif any_trials:
             verdict = "drug_in_other_trials"
@@ -222,7 +246,7 @@ def validate():
         "source": "ClinicalTrials.gov API v2",
         "results": results,
     }
-    json.dump(payload, open(OUT, "w"), indent=2)
+    replace_json(OUT, payload)
 
     # Summary
     counts = {}

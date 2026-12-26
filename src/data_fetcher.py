@@ -215,6 +215,23 @@ def fetch_pubmed(
         root = ET.fromstring(resp2.text)
         if root.tag != "PubmedArticleSet" or not root.findall(".//PubmedArticle"):
             raise ValueError("PubMed returned no article details for matched IDs")
+        returned_pmids = {
+            pmid for pmid in (
+                record.findtext("./MedlineCitation/PMID", "")
+                for record in root.findall("./PubmedArticle")
+            ) if pmid
+        }
+        # PubMed may return a book record for a search hit; it is intentionally
+        # excluded from paper cards, but still proves that ID was fetched.
+        returned_pmids.update(
+            pmid for pmid in (
+                record.findtext("./BookDocument/PMID", "")
+                for record in root.findall("./PubmedBookArticle")
+            ) if pmid
+        )
+        missing_pmids = set(pmids) - returned_pmids
+        if missing_pmids:
+            raise ValueError(f"PubMed omitted details for {len(missing_pmids)} matched IDs")
         papers = []
         skipped = []
         for article in root.findall(".//PubmedArticle"):
@@ -280,24 +297,35 @@ def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
         "query.cond": condition,
         "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION",
         "pageSize": page_size,
+        "countTotal": True,
         "format": "json",
     }
     try:
         studies = []
-        for _ in range(max_pages):
+        expected_total = None
+        for page_index in range(max_pages):
             resp = requests.get(CT_API, params=params, timeout=30)
             resp.raise_for_status()
             data = resp.json()
             page = data["studies"]
             if not isinstance(page, list):
                 raise ValueError("ClinicalTrials.gov did not return a studies list")
+            if page_index == 0:
+                expected_total = data.get("totalCount")
+                if (not isinstance(expected_total, int) or isinstance(expected_total, bool)
+                        or expected_total < 0):
+                    raise ValueError("ClinicalTrials.gov did not return a valid total count")
             studies.extend(page)
+            if len(studies) > expected_total:
+                raise ValueError("ClinicalTrials.gov returned more studies than its total count")
             token = data.get("nextPageToken")
             if not token:
                 break
             params["pageToken"] = token
         else:
             raise ValueError(f"More than {max_pages} pages of trials; refusing a partial count")
+        if len(studies) != expected_total:
+            raise ValueError("ClinicalTrials.gov returned an incomplete trial list")
 
         trials = []
         for study in studies:
@@ -320,10 +348,15 @@ def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
                 enrollment_type = ""
 
             nct_id = ident.get("nctId", "")
+            if not isinstance(nct_id, str) or not nct_id.strip():
+                raise ValueError("ClinicalTrials.gov returned a study without an NCT ID")
+            status = status_mod.get("overallStatus")
+            if not isinstance(status, str) or not status.strip():
+                raise ValueError("ClinicalTrials.gov returned a study without an overall status")
             trials.append({
                 "nct_id": nct_id,
                 "title": ident.get("briefTitle", ""),
-                "status": status_mod.get("overallStatus", ""),
+                "status": status,
                 "phase": ", ".join(phases) if phases else "N/A",
                 "sponsor": sponsor_mod.get("leadSponsor", {}).get("name", ""),
                 "intervention": "; ".join(intervention_names),
@@ -352,9 +385,13 @@ def fetch_hdbuzz():
 
         articles = []
         for item in root.findall(".//item")[:10]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            if not title or not link:
+                raise ValueError("HDBuzz RSS item is missing a title or link")
             articles.append({
-                "title": item.findtext("title", ""),
-                "link": item.findtext("link", ""),
+                "title": title,
+                "link": link,
                 "pub_date": item.findtext("pubDate", ""),
                 "description": (item.findtext("description", "") or "")[:300],
             })
@@ -376,18 +413,26 @@ def fetch_open_targets():
             json={"query": OPEN_TARGETS_QUERY},
             timeout=15,
         )
-        resp.raise_for_status()
+        try:
+            resp.raise_for_status()
+        except requests.HTTPError as e:
+            # Surface the response body (e.g. schema validation messages)
+            # instead of a bare "400 Bad Request" that hides the real cause.
+            raise ValueError(f"Open Targets HTTP {resp.status_code}: {resp.text[:500]}") from e
         payload = resp.json()
         if payload.get("errors"):
-            raise ValueError("Open Targets returned GraphQL errors")
+            raise ValueError(f"Open Targets returned GraphQL errors: {payload['errors']}")
         rows = payload["data"]["disease"]["associatedTargets"]["rows"]
         if not isinstance(rows, list):
             raise ValueError("Open Targets did not return target rows")
         targets = []
         for r in rows:
             t = r.get("target", {})
+            symbol = t.get("approvedSymbol", "")
+            if not isinstance(symbol, str) or not symbol.strip():
+                raise ValueError("Open Targets returned a row without a target symbol")
             targets.append({
-                "symbol": t.get("approvedSymbol", ""),
+                "symbol": symbol,
                 "name": t.get("approvedName", ""),
                 "score": round(r.get("score", 0), 3),
             })
@@ -421,8 +466,6 @@ def run():
     print(f"{'='*50}\n")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    previous = _load_existing()
-
     fetched = {
         "papers": fetch_pubmed(),
         "trials": fetch_trials(),
@@ -431,47 +474,43 @@ def run():
     }
 
     now = datetime.now().isoformat()
-    data = dict(previous)
-    data["source_status"] = {}
-    for key, value in fetched.items():
-        ok = value is not None
-        prior_status = previous.get("source_status", {}).get(key, {})
-        last_updated = prior_status.get(
-            "last_updated", previous.get("last_updated") if key in previous else None
-        )
-        data[key] = value if ok else previous.get(key, [])
-        data["source_status"][key] = {
-            "status": "ok" if ok else "error",
-            "last_attempt": now,
-            "last_updated": now if ok else last_updated,
-        }
-        if not ok:
-            print(f"  WARNING: {key} fetch failed; retaining cached data")
-    data["last_updated"] = (
-        now if all(value is not None for value in fetched.values())
-        else previous.get("last_updated")
-    )
-
-    # Summary stats
-    enrollment = trial_enrollment_summary(data["trials"])
-    data["stats"] = {
-        "papers_count": len(data["papers"]),
-        "trials_count": enrollment["studies"],
-        "hdbuzz_count": len(data["hdbuzz"]),
-        "targets_count": len(data["targets"]),
-        "total_enrollment": enrollment["total"],
-        "actual_enrollment": enrollment["actual"],
-        "anticipated_enrollment": enrollment["anticipated"],
-        "untyped_enrollment": enrollment["untyped"],
-        "recruiting_count": enrollment["recruiting"],
-    }
-
     with data_file_lock(DATA_FILE):
-        # Scout can update the embedded corpus while network requests are running.
-        # Preserve its newer checkpoint when committing fetched source fields.
-        current = _load_existing()
-        if "paper_scout_corpus" in current:
-            data["paper_scout_corpus"] = current["paper_scout_corpus"]
+        # Read after network requests: another refresh or Scout may have saved
+        # newer data while this run was waiting on an upstream source.
+        previous = _load_existing()
+        data = dict(previous)
+        data["source_status"] = {}
+        for key, value in fetched.items():
+            ok = value is not None
+            prior_status = previous.get("source_status", {}).get(key, {})
+            last_updated = prior_status.get(
+                "last_updated", previous.get("last_updated") if key in previous else None
+            )
+            data[key] = value if ok else previous.get(key, [])
+            data["source_status"][key] = {
+                "status": "ok" if ok else "error",
+                "last_attempt": now,
+                "last_updated": now if ok else last_updated,
+            }
+            if not ok:
+                print(f"  WARNING: {key} fetch failed; retaining cached data")
+        data["last_updated"] = (
+            now if all(value is not None for value in fetched.values())
+            else previous.get("last_updated")
+        )
+
+        enrollment = trial_enrollment_summary(data["trials"])
+        data["stats"] = {
+            "papers_count": len(data["papers"]),
+            "trials_count": enrollment["studies"],
+            "hdbuzz_count": len(data["hdbuzz"]),
+            "targets_count": len(data["targets"]),
+            "total_enrollment": enrollment["total"],
+            "actual_enrollment": enrollment["actual"],
+            "anticipated_enrollment": enrollment["anticipated"],
+            "untyped_enrollment": enrollment["untyped"],
+            "recruiting_count": enrollment["recruiting"],
+        }
         replace_json(DATA_FILE, data)
 
     print(f"\n{'='*50}")

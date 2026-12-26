@@ -8,8 +8,10 @@ never regenerated here. Callers must escape prose when rendering HTML.
 from datetime import date, datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FIELDS = (
@@ -311,5 +313,13 @@ def write_workspace(root=ROOT):
     """Validate and write data/research_workspace.json; return its path."""
     root = Path(root)
     output = root / "data/research_workspace.json"
-    output.write_bytes(workspace_bytes(build_workspace(root)))
+    payload = workspace_bytes(build_workspace(root))
+    fd, name = tempfile.mkstemp(prefix=f".{output.name}.", dir=output.parent)
+    temporary = Path(name)
+    try:
+        os.close(fd)
+        temporary.write_bytes(payload)
+        os.replace(temporary, output)
+    finally:
+        temporary.unlink(missing_ok=True)
     return output

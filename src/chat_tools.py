@@ -268,8 +268,59 @@ def get_target_info(gene: str) -> dict:
     hits = [t for t in targets if
             (t.get("symbol", "") or "").strip().casefold() in names or
             (t.get("full_name", "") or "").strip().casefold() in names]
-    return {"query": gene, "matches": hits[:5],
-            "total_targets_ranked": len(targets)}
+    result = {"query": gene, "matches": hits[:5],
+              "total_targets_ranked": len(targets)}
+    if not hits:
+        # The ranked table only covers genes named in the latest analysed
+        # papers, so most real HD targets (MSH3, FAN1, PDE10A) are absent from
+        # it while the hypothesis tracker holds sourced entries for them.
+        # Returning those keeps a target question grounded instead of empty.
+        tracked = _tracked_target_hypotheses(g)
+        if tracked:
+            result["matches_from_hypotheses"] = tracked
+            result["note"] = ("Not in the ranked targets table, which covers only the "
+                              "genes named in the most recently analysed papers. These are "
+                              "the project's tracked, unvalidated hypotheses for this target.")
+    return result
+
+
+def _tracked_target_hypotheses(gene: str, limit: int = 5) -> list[dict]:
+    """Sourced hypotheses whose target or drug names this gene, highest score first."""
+    if not gene:
+        return []
+    pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(gene) + r"(?![A-Za-z0-9])",
+                         re.IGNORECASE)
+    tracker = _load("hypotheses_tracker.json") or {}
+    rows = []
+    for h in (tracker.get("hypotheses") or []):
+        if not isinstance(h, dict):
+            continue
+        haystack = " ".join(str(h.get(field) or "") for field in ("target", "drug"))
+        if not pattern.search(haystack):
+            continue
+        scores = [s for s in (h.get("scores") or [])
+                  if isinstance(s, (int, float)) and not isinstance(s, bool)]
+        rows.append({
+            "hypothesis_id": h.get("id", ""),
+            "drug": str(h.get("drug") or "")[:160],
+            "target": str(h.get("target") or "")[:200],
+            "status": h.get("status", ""),
+            "score": scores[-1] if scores else None,
+            "rationale": str(h.get("rationale") or "")[:600],
+            "evidence_for": [_evidence_line(e) for e in (h.get("evidence_for") or [])[:3]],
+            "evidence_against": [_evidence_line(e) for e in (h.get("evidence_against") or [])[:3]],
+            "source": str(h.get("source") or "")[:120],
+        })
+    rows.sort(key=lambda r: (r["score"] if isinstance(r["score"], (int, float)) else -1), reverse=True)
+    return rows[:limit]
+
+
+def _evidence_line(entry: Any) -> str:
+    if isinstance(entry, dict):
+        finding = str(entry.get("finding") or entry.get("text") or "")
+        pmid = str(entry.get("pmid") or "")
+        return f"{finding} [{pmid}]"[:400] if pmid else finding[:400]
+    return str(entry or "")[:400]
 
 
 # -------- Tool: get_experiment_findings ----------------------------------- #
@@ -638,7 +689,9 @@ TOOLS: list[dict] = [
         "description": (
             "Look up an HD target (gene/protein symbol such as HTT, IL-6, mHTT) "
             "in the project's ranked-target table. Returns score, mentions, "
-            "associated compounds."
+            "associated compounds. When the gene is not in that table, returns "
+            "matches_from_hypotheses: the project's tracked, unvalidated drug "
+            "hypotheses for that target, with their evidence for and against."
         ),
         "parameters": {
             "type": "object",

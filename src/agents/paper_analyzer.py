@@ -287,6 +287,11 @@ def run():
                 "analysis": analysis,
             })
 
+        # Each model call can take minutes. Preserve completed work before a
+        # later call times out or the process is interrupted.
+        log["total_analyzed"] = len(successful_analysis_pmids(log))
+        save_analysis_log(log)
+
         print()
         time.sleep(2)
 

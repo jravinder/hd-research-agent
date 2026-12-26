@@ -10,6 +10,7 @@ across all papers to find patterns, contradictions, and novel connections.
 import json
 import os
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -20,6 +21,33 @@ import requests
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
 KB_FILE = DATA_DIR / "knowledge_base.json"
+
+
+def save_artifacts(results, report):
+    """Prepare both outputs before replacing either published artifact."""
+    pending = []
+    try:
+        for name, content in (
+            ("experiment_002_results.json", results),
+            ("experiment_002_report.md", report),
+        ):
+            destination = DATA_DIR / name
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=DATA_DIR,
+                prefix=f".{name}.", delete=False,
+            ) as handle:
+                temporary = Path(handle.name)
+                pending.append((temporary, destination))
+                if name.endswith(".json"):
+                    json.dump(content, handle, indent=2, default=str)
+                else:
+                    handle.write(content)
+        for temporary, destination in pending:
+            os.replace(temporary, destination)
+    finally:
+        for temporary, _ in pending:
+            temporary.unlink(missing_ok=True)
+
 
 OLLAMA_BASE = os.environ.get("OLLAMA_BASE_URL", "http://192.168.4.124:11434")
 MODEL = os.environ.get("HD_AGENT_MODEL", "llama3.1:8b")
@@ -243,6 +271,9 @@ def run():
         print()
         time.sleep(2)
 
+    if not analyses:
+        raise RuntimeError("No full-text papers were analyzed; preserving published EXP-002 artifacts")
+
     # Phase 2: Cross-paper synthesis
     print(f"\nPhase 2: Synthesizing across {len(analyses)} papers...\n")
     synthesis = synthesize_across_papers(analyses)
@@ -269,9 +300,6 @@ def run():
         "analyses": analyses,
         "synthesis": synthesis,
     }
-
-    with open(DATA_DIR / "experiment_002_results.json", "w") as f:
-        json.dump(results, f, indent=2, default=str)
 
     # Write report
     report = f"""# Experiment #2: Deep Full-Text Analysis of HD Research Papers
@@ -328,8 +356,7 @@ Experiment #1 read **abstracts only** (200 words each). This experiment reads **
 This is AI-generated research analysis, not medical advice.
 """
 
-    with open(DATA_DIR / "experiment_002_report.md", "w") as f:
-        f.write(report)
+    save_artifacts(results, report)
 
     print(f"\n{'='*60}")
     print(f"  Experiment #2 complete!")

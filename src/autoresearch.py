@@ -17,6 +17,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -34,11 +35,28 @@ console = Console()
 LOG_DIR = Path.home() / "Documents" / "hd-research-agent" / "runs"
 
 
+def write_json_atomically(path: Path, data: dict):
+    """Keep the previous run artifact until the replacement is complete."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            json.dump(data, handle, indent=2, default=str)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def log_cycle(run_dir: Path, cycle: int, data: dict):
     """Write cycle results to disk."""
     cycle_file = run_dir / f"cycle_{cycle:03d}.json"
-    with open(cycle_file, "w") as f:
-        json.dump(data, f, indent=2, default=str)
+    write_json_atomically(cycle_file, data)
     console.print(f"  [dim]Logged to {cycle_file}[/dim]")
 
 
@@ -287,8 +305,7 @@ def run(hours: float = 8, cycle_delay_minutes: int = 5, resume: Path | None = No
             console.print(f"    {h.get('rationale', '')[:100]}")
 
     # Save final state
-    with open(run_dir / "final_state.json", "w") as f:
-        json.dump(knowledge_state, f, indent=2, default=str)
+    write_json_atomically(run_dir / "final_state.json", knowledge_state)
     console.print(f"\nFinal state saved to {run_dir / 'final_state.json'}")
 
 

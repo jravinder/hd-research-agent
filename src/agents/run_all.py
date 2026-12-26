@@ -26,6 +26,9 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from data_store import append_json_log
+
 if __package__:
     from .paper_analyzer import successful_analysis_pmids
 else:
@@ -35,6 +38,21 @@ ROOT = Path(__file__).parent.parent.parent
 DATA_DIR = ROOT / "data"
 AGENTS_DIR = Path(__file__).parent
 RUN_LOG = DATA_DIR / "pipeline_log.json"
+PUBLISH_PATHS = (
+    "data/corpus.json", "data/analysis_log.json", "data/target_rankings.json",
+    "data/hypotheses_tracker.json", "data/data.json", "data/pipeline_log.json",
+    "wiki/targets.md", "wiki/hypotheses.md", "wiki/methods.md", "index.html",
+)
+
+
+def require_clean_publish_start():
+    """Keep edits from before this run out of its public pipeline PR."""
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all", "--", *PUBLISH_PATHS],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    if status.stdout.strip():
+        raise RuntimeError("Refusing to publish with existing research changes")
 
 
 def run_agent(name, script, timeout=600):
@@ -135,20 +153,28 @@ def publish():
     if index.returncode != 0:
         raise RuntimeError("Refusing to publish with staged changes or an unreadable index")
 
+    # A PR opened from another branch also carries that branch's commits.
+    # Pipeline output must be reviewed on its own branch from the current base.
+    current_branch = subprocess.run(
+        ["git", "branch", "--show-current"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    if current_branch != "main":
+        raise RuntimeError("Refusing to publish unless checked out on main")
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    base = subprocess.run(
+        ["git", "rev-parse", "origin/main"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    if head != base:
+        raise RuntimeError("Refusing to publish unless main matches origin/main")
+
     now = datetime.now().strftime("%Y-%m-%d-%H%M")
     branch = f"auto/pipeline-{now}-{uuid.uuid4().hex[:8]}"
 
     # A unique branch leaves existing work intact even on repeated runs.
     subprocess.run(["git", "checkout", "-b", branch], check=True)
-    subprocess.run(["git", "add",
-                     "data/corpus.json",
-                     "data/analysis_log.json",
-                     "data/target_rankings.json",
-                     "data/hypotheses_tracker.json",
-                     "data/data.json",
-                     "wiki/",
-                     "index.html",
-                     ], check=False)
+    subprocess.run(["git", "add", *PUBLISH_PATHS], check=True)
 
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
     if result.returncode == 0:
@@ -193,25 +219,8 @@ def save_run_log(results, new_papers, analyzed, targets_tracked):
         "targets_tracked": targets_tracked,
     }
 
-    # Append to history
-    history = []
-    if RUN_LOG.exists():
-        try:
-            with open(RUN_LOG) as f:
-                existing = json.load(f)
-            if isinstance(existing, list):
-                history = existing
-            else:
-                history = [existing]
-        except Exception:
-            pass
-
-    history.append(log)
-    # Keep last 30 runs
-    history = history[-30:]
-
-    with open(RUN_LOG, "w") as f:
-        json.dump(history, f, indent=2, default=str)
+    # Keep last 30 runs without replacing unreadable history with a new log.
+    append_json_log(RUN_LOG, log, limit=30)
 
 
 def main():
@@ -228,6 +237,9 @@ def main():
 
     single_agent = any([args.scout, args.analyze, args.refine, args.track,
                         args.social, args.digest, args.compile])
+
+    if not single_agent and not args.no_publish:
+        require_clean_publish_start()
 
     print(f"\n{'#'*60}")
     print(f"  HD Research Autonomous Pipeline")
