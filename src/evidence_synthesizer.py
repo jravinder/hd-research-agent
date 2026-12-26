@@ -23,6 +23,11 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .data_store import replace_json
+else:
+    from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 MAX_SOURCE_AGE_DAYS = 45
@@ -163,7 +168,7 @@ def synthesize():
                    "corroboration credit."),
         "candidates": rows,
     }
-    json.dump(brief, open(DATA / "evidence_brief.json", "w"), indent=2)
+    replace_json(DATA / "evidence_brief.json", brief)
 
     # Markdown summary
     lines = [
