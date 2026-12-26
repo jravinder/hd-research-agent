@@ -8,6 +8,7 @@ search runs only as an optional smoke check. Run:
 import sys
 import json
 import tempfile
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -69,6 +70,19 @@ def test_failed_save_preserves_previous_falsification_report():
         check("published JSON remains readable and unchanged", report.read_text() == prior)
         check("published markdown remains unchanged", markdown.read_text() == "Prior report\n")
         check("temporary JSON removed", list(root.glob(".data-*.json")) == [])
+def test_partial_pubmed_details_fail_closed():
+    # A 200 response with valid XML can still omit a requested paper. Treating
+    # the subset as complete could publish a false "survives" verdict.
+    xml = b"<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID>"
+    xml += b"<Article><ArticleTitle>First paper</ArticleTitle></Article>"
+    xml += b"</MedlineCitation></PubmedArticle></PubmedArticleSet>"
+    with patch.object(fx.urllib.request, "urlopen", return_value=BytesIO(xml)):
+        try:
+            fx.fetch_abstracts(["1", "2"])
+        except RuntimeError as exc:
+            check("missing selected paper rejects report", "incomplete" in str(exc).lower())
+        else:
+            raise AssertionError("partial PubMed details were accepted")
 
 
 def test_live_esearch_smoke():
@@ -86,5 +100,6 @@ if __name__ == "__main__":
     test_disconfirm_query_has_negative_terms()
     test_assess_handles_no_counter_evidence()
     test_failed_save_preserves_previous_falsification_report()
+    test_partial_pubmed_details_fail_closed()
     test_live_esearch_smoke()
     print("\nAll falsification_scanner tests passed.")
