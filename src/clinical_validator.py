@@ -14,7 +14,7 @@ Writes data/clinical_validation.json:
         "drug": str, "search_terms": [...],
         "trials": [{nct_id, title, phase, status}],
         "hd_trial_count": int,
-        "verdict": "in_hd_trials" | "drug_in_other_trials" | "no_trials_found"
+        "verdict": "in_hd_trials" | "drug_in_other_trials" | "no_trials_found" | "not_checked"
     }}}
 
 No API key needed. Pure stdlib + requests.
@@ -204,7 +204,10 @@ def validate():
         hd_trials = dedupe(hd_trials)
         any_trials = dedupe(any_trials)
 
-        if hd_trials:
+        if not terms:
+            # No ClinicalTrials.gov request ran, so absence cannot be inferred.
+            verdict = "not_checked"
+        elif hd_trials:
             verdict = "in_hd_trials"
         elif any_trials:
             verdict = "drug_in_other_trials"
