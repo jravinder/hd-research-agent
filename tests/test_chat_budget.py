@@ -193,6 +193,34 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(out["response"], "Planned answer.")
 
 
+class FastPathCostTests(unittest.TestCase):
+    """Generation time rises with what the model reads and writes.
+
+    Live, one call on the routed path still spent most of the budget, so that
+    path sends a smaller payload and asks for a shorter answer.
+    """
+
+    def test_the_routed_payload_is_smaller_than_the_general_cap(self):
+        self.assertLess(chat.FAST_TOOL_RESULT_CHARS, chat.TOOL_RESULT_CHARS)
+        block = chat._format_tool_result_for_model(
+            "search_papers", {"query": "x"}, {"text": "y" * 50000},
+            chat.FAST_TOOL_RESULT_CHARS)
+        self.assertLessEqual(len(block), chat.FAST_TOOL_RESULT_CHARS + 200)
+
+    def test_the_routed_answer_is_capped(self):
+        seen = {}
+
+        def fake(prompt, tools, **kwargs):
+            seen.update(kwargs)
+            return "Two trials are recruiting [NCT05243017].", []
+
+        with patch.object(chat, "ask_with_tools", side_effect=fake), \
+             patch.object(chat, "dispatch", return_value=TRIALS):
+            chat.run_agentic("Which HD trials are recruiting right now?")
+
+        self.assertEqual(seen.get("max_output_tokens"), chat.FAST_ANSWER_TOKENS)
+
+
 class ToolPayloadTests(unittest.TestCase):
     def test_tool_result_sent_back_to_the_model_is_bounded(self):
         block = chat._format_tool_result_for_model(

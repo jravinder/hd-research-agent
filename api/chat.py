@@ -430,13 +430,21 @@ LEAK_FALLBACK = (
 # Size of each tool result the model reads back. Kept at 6000: the shoe-page
 # source corrections must survive whole (tests/test_evidence_retrieval.py).
 TOOL_RESULT_CHARS = int(os.environ.get("HD_TOOL_RESULT_CHARS", "6000"))
+# The routed path sends its results straight into the one call that writes the
+# answer. Generation time rises with both the prompt and the answer, and live
+# timings showed a single call taking most of the budget, so that path keeps
+# the payload and the answer short.
+FAST_TOOL_RESULT_CHARS = int(os.environ.get("HD_FAST_TOOL_RESULT_CHARS", "2500"))
+FAST_ANSWER_TOKENS = int(os.environ.get("HD_FAST_ANSWER_TOKENS", "700"))
 
 
-def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
+def _format_tool_result_for_model(name: str, args: dict, result: dict,
+                                  limit: int | None = None) -> str:
     """Compact, model-readable summary of a tool result, capped in size."""
+    limit = limit or TOOL_RESULT_CHARS
     snippet = json.dumps(result, separators=(",", ":"))
-    if len(snippet) > TOOL_RESULT_CHARS:
-        snippet = snippet[:TOOL_RESULT_CHARS] + " …(truncated)"
+    if len(snippet) > limit:
+        snippet = snippet[:limit] + " …(truncated)"
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
@@ -585,18 +593,18 @@ def plan_tools(question: str) -> list[tuple[str, dict]]:
 
     if TRIAL_WORDS.search(q) and not genes:
         status = "RECRUITING" if RECRUITING_WORDS.search(q) else ""
-        plan.append(("get_clinical_trials", {"status": status, "limit": 8}))
+        plan.append(("get_clinical_trials", {"status": status, "limit": 5}))
     if genes:
         plan.append(("get_target_info", {"gene": genes[0]}))
-        plan.append(("search_papers", {"query": q, "top_k": 6}))
+        plan.append(("search_papers", {"query": q, "top_k": 4}))
     elif LATEST_WORDS.search(q):
-        plan.append(("get_latest_papers", {"days": 30, "limit": 8}))
+        plan.append(("get_latest_papers", {"days": 30, "limit": 6}))
     elif EXPERIMENT_WORDS.search(q):
         plan.append(("get_experiment_findings",
                      {"experiment": named_experiment.group(1).upper()} if named_experiment
                      else {"query": q, "n": 3}))
     elif PAPER_WORDS.search(q) and not plan:
-        plan.append(("search_papers", {"query": q, "top_k": 8}))
+        plan.append(("search_papers", {"query": q, "top_k": 5}))
 
     return plan[:MAX_TOOL_CALLS_PER_TURN]
 
@@ -658,17 +666,19 @@ def run_agentic(user_question: str, persona: str = "learner",
         tools_used.extend(r["name"] for r in round_results)
         compose = (
             f"USER QUESTION: {user_question}\n\nTool results:\n"
-            + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"])
+            + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"],
+                                                        FAST_TOOL_RESULT_CHARS)
                           for r in round_results)
             + "\n\nWrite the final answer now using these results, citing "
               "[PMID] where applicable. Do not request additional tools, "
               "answer from the data above. Say plainly if the results do not "
-              "cover the question."
+              "cover the question. Keep it under 150 words."
         )
         try:
             # Offered no tools: this call's whole job is to write the answer.
             text, _ = ask_with_tools(compose, [], system=system_prompt, temperature=0.3,
-                                     history=history, timeout=remaining())
+                                     history=history, timeout=remaining(),
+                                     max_output_tokens=FAST_ANSWER_TOKENS)
         except IncompleteResponseError:
             text, incomplete = "", True
         except requests.Timeout:
