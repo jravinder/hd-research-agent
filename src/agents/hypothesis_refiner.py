@@ -21,10 +21,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from literature_agent import search_pubmed, fetch_papers
 from llm import ask_json
+from data_store import data_file_lock
 
 ROOT = Path(__file__).parent.parent.parent
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
 CORPUS_FILE = ROOT / "data" / "corpus.json"
+_NO_BASELINE = object()
 
 
 def load_hypotheses():
@@ -95,8 +97,14 @@ def load_hypotheses():
     }
 
 
-def save_hypotheses(data):
-    """Replace the tracker only after the complete JSON is durable on disk."""
+def _tracker_bytes():
+    return HYPOTHESES_FILE.read_bytes() if HYPOTHESES_FILE.exists() else None
+
+
+def save_hypotheses(data, *, expected_bytes=_NO_BASELINE):
+    """Atomically save, rejecting a stale snapshot from a long-running refiner.
+
+    Return the saved bytes, the baseline for this run's next save."""
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", dir=HYPOTHESES_FILE.parent,
@@ -106,7 +114,14 @@ def save_hypotheses(data):
             json.dump(data, handle, indent=2, default=str)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temporary, HYPOTHESES_FILE)
+        saved = temporary.read_bytes()
+        # Other refiner runs use this lock. The byte comparison also catches
+        # newer writes from agents that do not share the lock.
+        with data_file_lock(HYPOTHESES_FILE):
+            if expected_bytes is not _NO_BASELINE and _tracker_bytes() != expected_bytes:
+                raise RuntimeError("Hypothesis tracker changed during refinement; rerun on the newer data")
+            os.replace(temporary, HYPOTHESES_FILE)
+        return saved
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
@@ -209,6 +224,7 @@ Return JSON:
 
 
 def run():
+    baseline = _tracker_bytes()
     data = load_hypotheses()
 
     print(f"\n{'='*50}")
@@ -230,7 +246,7 @@ def run():
                 data["total_refinements"] = data.get("total_refinements", 0) + 1
                 refinement_counted = True
             data["last_run"] = datetime.now().isoformat()
-            save_hypotheses(data)
+            baseline = save_hypotheses(data, expected_bytes=baseline)
         time.sleep(2)
         print()
 
