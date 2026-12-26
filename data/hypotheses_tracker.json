@@ -2143,6 +2143,34 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h090",
+      "drug": "SOM3355 (bevantolol; beta-1 blocker + VMAT1/VMAT2 inhibitor, SOM Biotech)",
+      "target": "VMAT2 / VMAT1 (presynaptic monoamine packaging) + beta-1 adrenergic receptor",
+      "rationale": "SOM3355 is a repurposed beta-blocker (bevantolol) with VMAT1/VMAT2 inhibitory activity, developed for HD chorea and other HD symptoms. A randomised, placebo-controlled, dose-ranging phase 2b study (SOMCT03, 23 sites in 7 European countries, baseline Total Maximal Chorea score >=10) was published in EClinicalMedicine in Oct 2026 (PMID 42857615). Its polypharmacology is a possible alternative to the existing VMAT2 inhibitors (valbenazine, tetrabenazine, deutetrabenazine); the beta-blocker component may help with the autonomic and mood-related symptoms that VMAT2 inhibitors can worsen. This entry flags the paper for the symptomatic-chorea pipeline. The outcome numbers were not available in the truncated abstract this run used, so the score is provisional and should be updated after the full text is read.",
+      "scores": [
+        62
+      ],
+      "dates": [
+        "2026-10-26T06:25:17.933039"
+      ],
+      "status": "clinical",
+      "source_pmids": [
+        "42857615"
+      ],
+      "evidence_for": [
+        "Phase 2b randomised, placebo-controlled, dose-ranging design in genetically confirmed HD (PMID 42857615)",
+        "Dual mechanism: VMAT inhibition (chorea) plus beta-1 blockade",
+        "Bevantolol has a long prior human safety record as an antihypertensive/antianginal",
+        "Related VMAT2 class is already established for HD chorea (see valbenazine entry)"
+      ],
+      "evidence_against": [
+        "Symptomatic only: no evidence of slowing disease progression",
+        "Efficacy and safety figures not verified in this run (abstract truncated)",
+        "Beta-blockade can cause bradycardia and hypotension; HD patients may be more vulnerable to depression",
+        "Crowded symptomatic-chorea space with approved comparators"
+      ]
     }
   ],
   "last_run": "2026-07-15T12:06:45.505009",
