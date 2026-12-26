@@ -169,7 +169,7 @@ def publish():
                      "wiki/hypotheses.md",
                      "wiki/methods.md",
                      "index.html",
-                     ], check=False)
+                     ], check=True)
 
     result = subprocess.run(["git", "diff", "--cached", "--quiet"])
     if result.returncode == 0:
