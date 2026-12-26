@@ -68,20 +68,28 @@ def collect_cited() -> tuple[set[str], list[str]]:
     return pmids, scanned
 
 
-def validate_pmids(pmids: list[str]) -> dict[str, bool]:
-    """Return {pmid: exists} via PubMed esummary, batched."""
-    resolved: dict[str, bool] = {}
+def validate_pmids(pmids: list[str]) -> dict[str, bool | None]:
+    """Return True for a record, False for an explicit PubMed error, else unknown."""
+    resolved: dict[str, bool | None] = {}
     for i in range(0, len(pmids), 100):
         batch = pmids[i:i + 100]
         url = f"{ESUMMARY}?db=pubmed&id={','.join(batch)}&retmode=json"
         try:
             with urllib.request.urlopen(url, timeout=25) as r:
                 data = json.loads(r.read())
-            result = data.get("result", {})
+            result = data.get("result")
+            if not isinstance(result, dict):
+                raise ValueError("PubMed response has no result object")
             for pid in batch:
-                rec = result.get(pid) or {}
-                # A real record has a title and no top-level 'error'.
-                resolved[pid] = bool(rec.get("title")) and "error" not in rec
+                rec = result.get(pid)
+                # A missing or malformed record is an incomplete response, not
+                # evidence that the citation is invented.
+                if not isinstance(rec, dict):
+                    resolved[pid] = None
+                elif "error" in rec:
+                    resolved[pid] = False
+                else:
+                    resolved[pid] = True if rec.get("title") else None
         except Exception:
             # On network failure, mark unknown as None (don't falsely flag).
             for pid in batch:

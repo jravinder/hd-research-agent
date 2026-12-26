@@ -8,6 +8,7 @@ Run: python3 tests/test_citation_validator.py
 import sys
 import json
 import tempfile
+from unittest.mock import patch
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,6 +16,38 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import citation_validator as cv  # noqa: E402
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return json.dumps(self.payload).encode()
+
+
+def test_incomplete_pubmed_response_is_unknown():
+    pmids = ["41850723", "39331414", "99999999"]
+    payload = {"result": {
+        "41850723": {"title": "A real paper"},
+        "99999999": {"error": "cannot get document summary"},
+    }}
+    with patch.object(cv.urllib.request, "urlopen", return_value=FakeResponse(payload)), \
+            patch.object(cv.time, "sleep"):
+        resolved = cv.validate_pmids(pmids)
+    assert resolved == {"41850723": True, "39331414": None, "99999999": False}
+
+
+def test_malformed_pubmed_response_is_unknown():
+    with patch.object(cv.urllib.request, "urlopen", return_value=FakeResponse({"error": "temporary failure"})), \
+            patch.object(cv.time, "sleep"):
+        assert cv.validate_pmids(["41850723"]) == {"41850723": None}
 
 
 def check(name, cond):
