@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -61,13 +62,13 @@ def copy_tree(source: Path, destination: Path, *, skip_names: set[str] | None = 
         copy_file(path, destination / path.relative_to(source))
 
 
-def copy_public_data() -> None:
+def copy_public_data(destination: Path) -> None:
     """Publish runtime data and registered study artifacts only."""
     data = ROOT / "data"
     for name in PUBLIC_DATA_FILES:
         source = data / name
         if source.is_file():
-            copy_file(source, PUBLIC / "data" / name)
+            copy_file(source, destination / "data" / name)
     workspace = json.loads((data / "research_workspace.json").read_text())
     for record in workspace["publications"]:
         for field in ("report", "results"):
@@ -77,7 +78,7 @@ def copy_public_data() -> None:
             path = Path(value)
             if path.parts[:1] != ("data",) or len(path.parts) != 2 or path.name in {".", ".."}:
                 raise SystemExit(f"Invalid publication artifact: {value}")
-            copy_file(ROOT / path, PUBLIC / path)
+            copy_file(ROOT / path, destination / path)
 
 
 def _regenerate_seo() -> None:
@@ -92,31 +93,42 @@ def _regenerate_seo() -> None:
 def main() -> None:
     _validate_workspace()
     _regenerate_seo()
-    if PUBLIC.exists():
-        shutil.rmtree(PUBLIC)
-    PUBLIC.mkdir()
+    # Keep the last valid output intact until every copy and link check passes.
+    with tempfile.TemporaryDirectory(prefix=".public-build-", dir=ROOT) as temporary:
+        stage = Path(temporary) / "public"
+        stage.mkdir()
 
-    for html in ROOT.glob("*.html"):
-        copy_file(html, PUBLIC / html.name)
+        for html in ROOT.glob("*.html"):
+            copy_file(html, stage / html.name)
 
-    for asset_name in PUBLIC_ROOT_ASSETS - {"version.json"}:
-        src = ROOT / asset_name
-        if src.exists():
-            copy_file(src, PUBLIC / asset_name)
+        for asset_name in PUBLIC_ROOT_ASSETS - {"version.json"}:
+            src = ROOT / asset_name
+            if src.exists():
+                copy_file(src, stage / asset_name)
 
-    copy_public_data()
-    copy_tree(ROOT / "media", PUBLIC / "media", skip_names={"VIDEO_SCRIPT.md"})
+        copy_public_data(stage)
+        copy_tree(ROOT / "media", stage / "media", skip_names={"VIDEO_SCRIPT.md"})
 
-    revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
-    ).strip()
-    if not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
-        raise SystemExit("Cannot publish without a valid Git revision")
-    (PUBLIC / "version.json").write_text(json.dumps({"revision": revision}) + "\n")
+        revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+        ).strip()
+        if not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
+            raise SystemExit("Cannot publish without a valid Git revision")
+        (stage / "version.json").write_text(json.dumps({"revision": revision}) + "\n")
 
-    failures = check_local(PUBLIC, skip_api=True, source_root=ROOT)
-    if failures:
-        raise SystemExit("Static output validation failed:\n" + "\n".join(failures))
+        failures = check_local(stage, skip_api=True, source_root=ROOT)
+        if failures:
+            raise SystemExit("Static output validation failed:\n" + "\n".join(failures))
+
+        previous = Path(temporary) / "previous"
+        if PUBLIC.exists():
+            os.replace(PUBLIC, previous)
+        try:
+            os.replace(stage, PUBLIC)
+        except BaseException:
+            if previous.exists():
+                os.replace(previous, PUBLIC)
+            raise
 
 
 if __name__ == "__main__":
