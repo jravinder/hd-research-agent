@@ -36,14 +36,24 @@
       "target": "mTOR / AMPK / autophagy",
       "rationale": "Promotes autophagy which may help clear mutant HTT aggregates",
       "scores": [
-        72
+        72,
+        88
       ],
       "dates": [
-        "2026-03-29T00:31:43.411335"
+        "2026-03-29T00:31:43.411335",
+        "2026-12-26T13:41:06.009619"
       ],
       "status": "exploring",
-      "evidence_for": [],
-      "evidence_against": []
+      "evidence_for": [
+        {
+          "pmid": "42833312",
+          "finding": "The study confirms that caloric restriction mimetics target the AMPK-mTOR-ULK1 axis to restore autophagic proteostasis, a process failure linked to the accumulation of toxic protein aggregates characteristic of Huntington's disease."
+        }
+      ],
+      "evidence_against": [],
+      "evaluated_pmids": [
+        "42833312"
+      ]
     },
     {
       "id": "h004",
@@ -51,14 +61,29 @@
       "target": "mTOR",
       "rationale": "mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models",
       "scores": [
-        68
+        68,
+        90
       ],
       "dates": [
-        "2026-03-29T00:31:43.411336"
+        "2026-03-29T00:31:43.411336",
+        "2026-12-26T13:41:47.252280"
       ],
       "status": "exploring",
-      "evidence_for": [],
-      "evidence_against": []
+      "evidence_for": [
+        {
+          "pmid": "43145658",
+          "finding": "Rapamycin, an mTOR inhibitor, is identified as a promising therapeutic agent for various neurodegenerative and central nervous system disorders."
+        },
+        {
+          "pmid": "42833312",
+          "finding": "The failure of neuronal proteostasis, leading to toxic protein aggregates characteristic of Huntington's disease (HD), can be addressed by caloric restriction mimetics, which rewire the AMPK-mTOR-ULK1 signaling nexus to restore autophagic proteostasis."
+        }
+      ],
+      "evidence_against": [],
+      "evaluated_pmids": [
+        "42833312",
+        "43145658"
+      ]
     },
     {
       "id": "h005",
@@ -2145,6 +2170,6 @@
       ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-12-26T13:41:47.252533",
+  "total_refinements": 52
 }

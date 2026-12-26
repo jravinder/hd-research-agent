@@ -133,7 +133,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
   <h1>Drug ideas</h1>
   <p class="lead">80 drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
   <p class="caution">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
-  <p class="dates">Scores refreshed <b>2026-07-15</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-12-26</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-07-04</b></p>
+  <p class="dates">Scores refreshed <b>2026-12-26</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-12-26</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-12-26</b></p>
 
   <!-- Where a hypothesis on this page comes from, and where it stops. -->
   <section aria-labelledby="pipeline-heading">
@@ -185,6 +185,43 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
 
   <div id="hypotheses-list">
 
+    <article class="hyp-card row" data-group="exploring" data-score="90" id="h004">
+      <div class="num">
+        <span class="num-v">90</span>
+        <span class="num-u">/100</span>
+        <span class="num-rail strong"><i style="width:90%"></i></span>
+      </div>
+      <div class="rowbody">
+        <h3>Rapamycin</h3>
+        <p class="target">mTOR</p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="rat">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models</p>
+        <details>
+          <summary>Evidence and sources · 2 for</summary>
+          <div class="detail">
+          <div class="ev">
+            <div>
+              <h4 class="ev-h">What supports it</h4>
+              <ul class="ev-list">
+              <li>Rapamycin, an mTOR inhibitor, is identified as a promising therapeutic agent for various neurodegenerative and central nervous system disorders. [<a href="https://pubmed.ncbi.nlm.nih.gov/43145658/" target="_blank" rel="noopener noreferrer" class="src">43145658</a>]</li>
+              <li>The failure of neuronal proteostasis, leading to toxic protein aggregates characteristic of Huntington&#x27;s disease (HD), can be addressed by caloric restriction mimetics, which rewire the AMPK-mTOR-ULK1 signaling nexus to restore autophagic proteostasis. [<a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="src">42833312</a>]</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="ev-h against">What argues against it</h4>
+              <ul class="ev-list">
+              <li class="muted">Nothing recorded yet.</li>
+              </ul>
+            </div>
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence does not disprove the mechanism but introduces significant caveats regarding the complexity of neurodegeneration, highlighting risks like lysosomal damage and the role of microglial interference. These findings suggest that the clearance of mutant HTT is not a simple process and that mTOR inhibition may be insufficient or even detrimental without addressing these complex cellular checkpoints.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43145658/" target="_blank" rel="noopener noreferrer" class="chip">PMID 43145658</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42833312</a></div></div>
+          </div>
+        </details>
+        <p class="rowfoot">h004 · scored 2026-12-26</p>
+      </div>
+    </article>
+
     <article class="hyp-card row" data-group="exploring" data-score="90" id="h017">
       <div class="num">
         <span class="num-v">90</span>
@@ -194,7 +231,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>TET1 activators / DNMT inhibitors (ascorbate, decitabine)</h3>
         <p class="target">TET1 / DNA methylation / epigenetic gene silencing</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">New June 2026 knock-in pig study (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42322611/" target="_blank" rel="noopener noreferrer" class="src">42322611</a>): mHTT disrupts TBP binding to the TET1 promoter, silencing TET1 transcription before symptom onset. TET1 converts 5mC to 5hmC (DNA demethylation); its loss causes aberrant hypermethylation and silencing of neural genes.</p>
         <details>
           <summary>Evidence and sources · 5 for, 3 against</summary>
@@ -218,7 +255,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Finding not replicated in mouse models, pig-specific or species difference unclear</li>
               </ul>
             </div>
-          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence does not directly challenge the TET1/methylation mechanism but highlights that ascorbate&#x27;s role is broad, suggesting it acts as a powerful antioxidant and cofactor rather than solely relying on DNA demethylation. This weakens the specificity of the claim by implying multiple potential mechanisms for therapeutic benefit.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The retrieved evidence is largely focused on general neurodegenerative processes (e.g., Parkinson&#x27;s, iron metabolism) or unrelated topics (alcohol, Moringa, AML). While some papers discuss general epigenetic mechanisms or the use of DNMT inhibitors, they do not specifically address the core mechanism of mHTT disrupting TBP binding to the TET1 promoter in the context of Huntington&#x27;s Disease, thus failing to genuinely challenge the hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://pubmed.ncbi.nlm.nih.gov/42322611/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42322611</a></div></div>
           </div>
         </details>
@@ -254,11 +291,46 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li class="muted">Nothing recorded yet.</li>
               </ul>
             </div>
-          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence shifts the focus of anle138b from Huntington&#x27;s Disease (mHTT) to synucleinopathies like Parkinson&#x27;s disease ($\alpha$-syn). While [<a href="https://pubmed.ncbi.nlm.nih.gov/42362792/" target="_blank" rel="noopener noreferrer" class="src">42362792</a>] supports the HD claim, the other relevant studies suggest that the drug may be a general oligomer modulator for $\alpha$-syn, potentially undermining the specificity of its mechanism or efficacy in mHTT-related pathology.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="research.html?experiment=EXP-006" class="chip chip-exp">From EXP-006</a>
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The retrieved evidence primarily focuses on the use of anle138b and oligomer modulation in the context of Parkinson&#x27;s disease and alpha-synuclein, not Huntington&#x27;s Disease or mHTT. While the evidence supports the general concept of oligomer inhibition, the lack of direct data linking anle138b&#x27;s mechanism to mHTT or neuronal lipid rafts significantly weakens the current hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="research.html?experiment=EXP-006" class="chip chip-exp">From EXP-006</a>
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
         <p class="rowfoot">h009 · scored 2026-06-27</p>
+      </div>
+    </article>
+
+    <article class="hyp-card row" data-group="exploring" data-score="88" id="h003">
+      <div class="num">
+        <span class="num-v">88</span>
+        <span class="num-u">/100</span>
+        <span class="num-rail strong"><i style="width:88%"></i></span>
+      </div>
+      <div class="rowbody">
+        <h3>Metformin</h3>
+        <p class="target">mTOR / AMPK / autophagy</p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
+        <p class="rat">Promotes autophagy which may help clear mutant HTT aggregates</p>
+        <details>
+          <summary>Evidence and sources · 1 for, 1 trial</summary>
+          <div class="detail">
+          <div class="ev">
+            <div>
+              <h4 class="ev-h">What supports it</h4>
+              <ul class="ev-list">
+              <li>The study confirms that caloric restriction mimetics target the AMPK-mTOR-ULK1 axis to restore autophagic proteostasis, a process failure linked to the accumulation of toxic protein aggregates characteristic of Huntington&#x27;s disease. [<a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="src">42833312</a>]</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="ev-h against">What argues against it</h4>
+              <ul class="ev-list">
+              <li class="muted">Nothing recorded yet.</li>
+              </ul>
+            </div>
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04826692" target="_blank" rel="noopener noreferrer" class="src">NCT04826692</a> <span class="muted">PHASE3 · COMPLETED</span> TEsting METformin Against Cognitive Decline in HD</li></ul></div><p class="note"><span class="note-h">Counter-evidence search</span> The provided evidence discusses Metformin&#x27;s effects on inflammation (ARDS), Alzheimer&#x27;s disease, and general metabolic pathways, but none of the studies directly address the mechanism of mutant HTT aggregation or the specific role of Metformin in promoting autophagy for clearing these aggregates. Therefore, the evidence does not genuinely challenge the core hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42833312</a></div></div>
+          </div>
+        </details>
+        <p class="rowfoot">h003 · scored 2026-12-26</p>
       </div>
     </article>
 
@@ -291,7 +363,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Efavirenz has antiretroviral side effects at therapeutic doses</li>
               </ul>
             </div>
-          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence primarily highlights general risks associated with ARV use (hepatotoxicity, dysmetria) and drug repurposing for neurodegeneration, raising significant safety concerns regarding efavirenz&#x27;s systemic toxicity. However, none of the retrieved studies directly challenge the proposed mechanism, that CYP46A1 activation stabilizes lipid rafts in HD, making them only weakly disconfirming.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="experiment-7.html" class="chip chip-exp">From EXP-007</a>
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence primarily raises general safety concerns regarding ARV use, such as hepatotoxicity, potential neurocognitive side effects, and altered pharmacokinetics, which weakens the overall safety profile of using efavirenz. However, none of the provided abstracts directly challenge the specific mechanistic link between CYP46A1 activation, cholesterol catabolism, and lipid raft stabilization in Huntington&#x27;s Disease.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="experiment-7.html" class="chip chip-exp">From EXP-007</a>
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
@@ -308,7 +380,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>HTT1a-selective ASO/RNA therapy</h3>
         <p class="target">HTT1a transcript isoform / selective mHTT lowering</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span></p>
         <p class="rat">New June 2026 paper: selectively targeting HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species.</p>
         <details>
           <summary>Evidence and sources · 3 for, 2 against</summary>
@@ -329,7 +401,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Clinical ASOs targeting HTT1a not yet in trials</li>
               </ul>
             </div>
-          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence primarily discusses general principles of HD pathogenesis (full-length toxicity) and ASO use in other neurodegenerative diseases, failing to address the core claim of isoform selectivity or functional preservation. While these papers confirm HTT toxicity is a major issue, they do not provide data supporting the superior therapeutic window offered by selective HTT1a targeting.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="research.html?experiment=EXP-006" class="chip chip-exp">From EXP-006</a>
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The retrieved evidence discusses general principles of neurodegenerative disorders (ALS, FTD, general ASO use) and the toxicity of full-length huntingtin, but none of the papers address the specific molecular mechanism of HTT1a isoform selectivity or the functional preservation of full-length HTT, which is the core claim of the hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="research.html?experiment=EXP-006" class="chip chip-exp">From EXP-006</a>
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
@@ -346,7 +418,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>PROTACs (Proteolysis Targeting Chimeras) for selective mHTT degradation</h3>
         <p class="target">Mutant HTT protein / proteasome-ubiquitin system / selective protein degradation</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span><span class="badge caution">Counter-evidence weakens this</span></p>
         <p class="rat">HDBuzz Jun 25 2026: PROTACs act as molecular glue, recruiting E3 ubiquitin ligases to tag mutant huntingtin (mHTT) for proteasomal destruction while leaving wild-type HTT intact.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -371,7 +443,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>No clinical PROTAC for any neurodegenerative disease yet, HD would be a first-in-class CNS PROTAC</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence is highly general, focusing on broad mechanisms like kinase involvement, general neurodegeneration, and overall protein degradation, rather than specific failures of PROTACs for mHTT. While these papers confirm the complexity of NDs and the need for novel degradation strategies, they do not provide direct mechanistic counter-evidence that undermines the core claim of PROTAC selectivity or efficacy.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
@@ -514,12 +586,12 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Tocilizumab</h3>
         <p class="target">IL-6 / neuroinflammation</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">IL-6 receptor blockade may reduce inflammation from mutant huntingtin aggregation</p>
         <details>
           <summary>Evidence and sources</summary>
           <div class="detail">
-          <p class="note"><span class="note-h">Counter-evidence search</span> The evidence primarily shows IL-6 blockade is relevant to other inflammatory/neurodegenerative conditions (PD, nerve injury) or general systemic inflammation, but none directly address its efficacy or safety profile specifically in Huntington&#x27;s Disease. The lack of direct HD data and the focus on non-HD models weaken the translational confidence in this hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+          <div><h4 class="ev-h">Sources</h4><div class="chips">
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
@@ -750,7 +822,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Nicotinamide Riboside (NR) / NMN</h3>
         <p class="target">NAD+ metabolism / PARP1-SIRT1 axis / mitochondrial bioenergetics</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">HD neurons show early metabolic dysfunction before symptom onset (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42109206/" target="_blank" rel="noopener noreferrer" class="src">42109206</a>: minipig iPSC model reveals mitochondrial bioenergetic changes). HTT interactome analysis (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/41850723/" target="_blank" rel="noopener noreferrer" class="src">41850723</a>) shows that HD neurons have impaired DSB repair, leading to PARP1 hyperactivation that depletes cellular NAD+.</p>
         <details>
           <summary>Evidence and sources · 6 for, 3 against, 1 trial</summary>
@@ -775,7 +847,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>PARP1 hyperactivation may be a consequence rather than driver of HD neurodegeneration</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT06853743" target="_blank" rel="noopener noreferrer" class="src">NCT06853743</a> <span class="muted">PHASE2 · RECRUITING</span> The NAD-HD Study: A Study to Investigate Efficacy and Safety of Nicotinamide Riboside Compared With Placebo in Huntingto</li></ul></div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence primarily focuses on alternative mechanisms of neurodegeneration (AD, immune dysfunction) or general metabolic interventions (exercise/myokines). Most critically, the only direct clinical trial involving NR [<a href="https://pubmed.ncbi.nlm.nih.gov/37994989/" target="_blank" rel="noopener noreferrer" class="src">37994989</a>] is a pilot study in MCI, which does not provide definitive proof of efficacy for HD and suggests that NAD+ restoration alone may be insufficient to halt neurodegeneration.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT06853743" target="_blank" rel="noopener noreferrer" class="src">NCT06853743</a> <span class="muted">PHASE2 · RECRUITING</span> The NAD-HD Study: A Study to Investigate Efficacy and Safety of Nicotinamide Riboside Compared With Placebo in Huntingto</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT06853743" target="_blank" rel="noopener noreferrer" class="chip">NCT06853743</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/42109206/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42109206</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/41850723/" target="_blank" rel="noopener noreferrer" class="chip">PMID 41850723</a></div></div>
@@ -880,7 +952,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Tcid (UCHL3 inhibitor)</h3>
         <p class="target">UCHL3 / deubiquitinase / proteostasis</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span><span class="badge clinical">Survived a counter-evidence search</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">UCHL3 loss-of-function precedes major neuronal decline in HD. Inhibiting UCHL3 may paradoxically restore proteostasis balance by redirecting ubiquitin flux toward mHTT clearance. Concept stage, 75/100 confidence.</p>
         <details>
           <summary>Evidence and sources · 1 for, 1 against</summary>
@@ -898,7 +970,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Mechanism is counterintuitive, inhibiting a DUB to restore clearance needs more validation</li>
               </ul>
             </div>
-          </div><p class="note"><span class="note-h">Counter-evidence search</span> This evidence directly supports the core premise of the hypothesis by showing that targeting UCHL3 attenuates pathological markers in HD neuronal models. While this finding is encouraging, it only confirms the mechanism&#x27;s potential benefit and does not challenge the proposed role of ubiquitin flux redirection.</p><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="research.html?experiment=EXP-006" class="chip chip-exp">From EXP-006</a>
+          </div><div><h4 class="ev-h">Sources</h4><div class="chips"><a href="research.html?experiment=EXP-006" class="chip chip-exp">From EXP-006</a>
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
@@ -1465,28 +1537,6 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
           </div>
         </details>
         <p class="rowfoot">h015 · scored 2026-06-28</p>
-      </div>
-    </article>
-
-    <article class="hyp-card row" data-group="exploring" data-score="72" id="h003">
-      <div class="num">
-        <span class="num-v">72</span>
-        <span class="num-u">/100</span>
-        <span class="num-rail mid"><i style="width:72%"></i></span>
-      </div>
-      <div class="rowbody">
-        <h3>Metformin</h3>
-        <p class="target">mTOR / AMPK / autophagy</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
-        <p class="rat">Promotes autophagy which may help clear mutant HTT aggregates</p>
-        <details>
-          <summary>Evidence and sources · 1 trial</summary>
-          <div class="detail">
-          <div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04826692" target="_blank" rel="noopener noreferrer" class="src">NCT04826692</a> <span class="muted">PHASE3 · COMPLETED</span> TEsting METformin Against Cognitive Decline in HD</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
-            <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
-          </div>
-        </details>
-        <p class="rowfoot">h003 · scored 2026-03-29</p>
       </div>
     </article>
 
@@ -2301,28 +2351,6 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
           </div>
         </details>
         <p class="rowfoot">h018 · scored 2026-06-29</p>
-      </div>
-    </article>
-
-    <article class="hyp-card row" data-group="exploring" data-score="68" id="h004">
-      <div class="num">
-        <span class="num-v">68</span>
-        <span class="num-u">/100</span>
-        <span class="num-rail low"><i style="width:68%"></i></span>
-      </div>
-      <div class="rowbody">
-        <h3>Rapamycin</h3>
-        <p class="target">mTOR</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
-        <p class="rat">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models</p>
-        <details>
-          <summary>Evidence and sources</summary>
-          <div class="detail">
-          <div><h4 class="ev-h">Sources</h4><div class="chips">
-            <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
-          </div>
-        </details>
-        <p class="rowfoot">h004 · scored 2026-03-29</p>
       </div>
     </article>
 
