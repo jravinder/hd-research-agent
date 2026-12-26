@@ -60,7 +60,12 @@ def scout() -> dict:
     projects = []
     page_size = 100
     while True:
-        page = _query(offset=len(projects), limit=page_size).get("results", []) or []
+        response = _query(offset=len(projects), limit=page_size)
+        if not isinstance(response, dict) or not isinstance(response.get("results"), list):
+            raise ValueError("NIH RePORTER returned an incomplete funding page")
+        page = response["results"]
+        if not projects and not page:
+            raise ValueError("NIH RePORTER returned no funding projects")
         projects.extend(page)
         if len(page) < page_size:
             break
