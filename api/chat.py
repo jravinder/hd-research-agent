@@ -202,7 +202,7 @@ def _english_for_check(message: str, language: str) -> str:
         if english and english != message:  # Sarvam returns the input on error.
             return english
     try:
-        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0)
+        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0, model=CHAT_MODEL)
     except Exception:
         return ""
 
@@ -529,6 +529,12 @@ MAX_TOOL_CALLS_PER_TURN = 3
 # we already retrieved. So the loop works to its own, shorter budget: each
 # provider call is given only the time that is left, and when too little is
 # left for another call we answer from what we have.
+# The hosted model the chatbot answers with. Gemma 4 on AI Studio needs 35 to 50
+# seconds for one call, which does not fit a 60 second function; Flash-Lite is on
+# the same free tier and answers in a few seconds. Kept separate from
+# HD_AISTUDIO_MODEL, which the research pipeline also reads.
+CHAT_MODEL = os.environ.get("HD_CHAT_MODEL", "gemini-3.5-flash-lite")
+
 CHAT_BUDGET_SECONDS = float(os.environ.get("HD_CHAT_BUDGET_SECONDS", "52"))
 MIN_CALL_SECONDS = float(os.environ.get("HD_CHAT_MIN_CALL_SECONDS", "6"))
 # Time held back for the turn that actually writes the answer. Without it the
@@ -678,6 +684,7 @@ def run_agentic(user_question: str, persona: str = "learner",
             # Offered no tools: this call's whole job is to write the answer.
             text, _ = ask_with_tools(compose, [], system=system_prompt, temperature=0.3,
                                      history=history, timeout=remaining(),
+                                     model=CHAT_MODEL,
                                      max_output_tokens=FAST_ANSWER_TOKENS)
         except IncompleteResponseError:
             text, incomplete = "", True
@@ -700,7 +707,8 @@ def run_agentic(user_question: str, persona: str = "learner",
 
     try:
         text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3,
-                                     history=history, timeout=planning_timeout())
+                                     history=history, timeout=planning_timeout(),
+                                     model=CHAT_MODEL)
     except IncompleteResponseError:
         text, calls, incomplete = "", [], True
     except requests.Timeout:
@@ -745,7 +753,8 @@ def run_agentic(user_question: str, persona: str = "learner",
         try:
             text, calls = ask_with_tools(follow_up, [] if final_turn else TOOLS,
                                          system=system_prompt, temperature=0.3, history=history,
-                                         timeout=remaining() if final_turn else planning_timeout())
+                                         timeout=remaining() if final_turn else planning_timeout(),
+                                         model=CHAT_MODEL)
         except IncompleteResponseError:
             text, calls, incomplete = "", [], True
         except requests.Timeout:
@@ -767,7 +776,7 @@ def run_agentic(user_question: str, persona: str = "learner",
         )
         try:
             text = ask(compose, system=system_prompt, temperature=0.3, history=history,
-                       timeout=remaining())
+                       timeout=remaining(), model=CHAT_MODEL)
         except IncompleteResponseError:
             text, incomplete = "", True
         except requests.Timeout:
@@ -814,7 +823,8 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
         f"Be honest if you cannot read a value cleanly."
     )
     try:
-        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3, history=history)
+        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3,
+                          history=history, model=CHAT_MODEL)
     except IncompleteResponseError:
         text = ""
     text = strip_reasoning(text)
@@ -1097,7 +1107,7 @@ class handler(BaseHTTPRequestHandler):
                 "has_inline_citations": bool(extract_pmids(bundle["response"])),
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
-                "model": os.environ.get("HD_AISTUDIO_MODEL", "gemini-3.5-flash-lite"),
+                "model": CHAT_MODEL,
                 "persona": persona,
                 "_strip_version": _STRIP_VERSION,
             })
