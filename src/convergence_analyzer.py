@@ -26,6 +26,8 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 
@@ -123,7 +125,7 @@ def analyze():
         "ranked": results,
     }
     out = DATA / "convergence.json"
-    json.dump(payload, open(out, "w"), indent=2)
+    replace_json(out, payload)
 
     print(f"{'='*70}")
     print("Cross-experiment convergence (top 8):")
