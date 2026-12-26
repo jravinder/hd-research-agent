@@ -10,6 +10,7 @@ across all papers to find patterns, contradictions, and novel connections.
 import json
 import os
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -23,6 +24,27 @@ KB_FILE = DATA_DIR / "knowledge_base.json"
 
 OLLAMA_BASE = os.environ.get("OLLAMA_BASE_URL", "http://192.168.4.124:11434")
 MODEL = os.environ.get("HD_AGENT_MODEL", "llama3.1:8b")
+
+
+def save_artifacts(results, report):
+    """Stage a completed rerun before replacing either published artifact."""
+    results_path = DATA_DIR / "experiment_003_gemma4_results.json"
+    report_path = DATA_DIR / "experiment_003_gemma4_report.md"
+    staged = []
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=DATA_DIR,
+                                         prefix=f".{results_path.name}.", delete=False) as handle:
+            staged.append(Path(handle.name))
+            json.dump(results, handle, indent=2, default=str)
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=DATA_DIR,
+                                         prefix=f".{report_path.name}.", delete=False) as handle:
+            staged.append(Path(handle.name))
+            handle.write(report)
+        os.replace(staged[0], results_path)
+        os.replace(staged[1], report_path)
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
 
 PMC_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
@@ -270,10 +292,7 @@ def run():
         "synthesis": synthesis,
     }
 
-    with open(DATA_DIR / "experiment_003_gemma4_results.json", "w") as f:
-        json.dump(results, f, indent=2, default=str)
-
-    # Write report
+    # Assemble the report before replacing the prior published results.
     report = f"""# Experiment #3: Deep Full-Text Analysis of HD Research Papers
 
 **Date:** {datetime.now().strftime('%B %d, %Y')}
@@ -328,8 +347,7 @@ Experiment #1 read **abstracts only** (200 words each). This experiment reads **
 This is AI-generated research analysis, not medical advice.
 """
 
-    with open(DATA_DIR / "experiment_003_gemma4_report.md", "w") as f:
-        f.write(report)
+    save_artifacts(results, report)
 
     print(f"\n{'='*60}")
     print(f"  Experiment #3 complete!")
