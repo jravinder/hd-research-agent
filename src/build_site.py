@@ -2162,8 +2162,18 @@ def run_daily_catalog_jobs():
         [sys.executable, str(ROOT / "src/agents/paper_scout.py"), "--discover-only"],
         cwd=str(ROOT),
     )
+    # Rescoring published drug ideas is a reviewed step, not an unattended one.
+    # On GitHub there is no local model, so the refiner never ran; on a machine
+    # with Ollama it does, and on 2026-12-26 an unattended pass moved two
+    # published scores by around 20 points. HD_SKIP_RESCORE=1 keeps a scheduled
+    # refresh to data only; a person asking for a scoring pass runs the refiner
+    # directly and reviews what moved.
+    jobs = [[sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"]]
+    if os.environ.get("HD_SKIP_RESCORE") == "1":
+        print("HD_SKIP_RESCORE=1: leaving the hypothesis scores alone")
+        jobs = []
     for args in (
-        [sys.executable, str(ROOT / "src/agents/hypothesis_refiner.py"), "--if-llm"],
+        *jobs,
         [sys.executable, str(ROOT / "src/agents/experiment_runner.py")],
         # Live probe goes to its own file: data/hdinhd_access.json is the reviewed,
         # sha256-pinned evidence for finished experiment EXP-024 and must not change.
