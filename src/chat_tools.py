@@ -91,6 +91,21 @@ def _paper_provenance(chunk: dict, paper: dict, corpus_paper: dict) -> dict:
             "section": section, "pmcid": pmcid, "source_kind": kind, "source_url": url}
 
 
+_KB_HASH_CACHE: tuple[str, int, int, str] | None = None
+
+
+def _kb_build_id(kb_path: Path) -> str:
+    """Cache the knowledge_base.json SHA-256 by (path, mtime_ns, size)."""
+    global _KB_HASH_CACHE
+    st = kb_path.stat()
+    key = (str(kb_path), st.st_mtime_ns, st.st_size)
+    if _KB_HASH_CACHE and _KB_HASH_CACHE[:3] == key:
+        return _KB_HASH_CACHE[3]
+    digest = hashlib.sha256(kb_path.read_bytes()).hexdigest()
+    _KB_HASH_CACHE = (*key, digest)
+    return digest
+
+
 def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
     if not (UPSTASH_URL and UPSTASH_TOKEN):
         return []
@@ -98,7 +113,7 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
         kb_path = DATA_DIR / "knowledge_base.json"
         if not kb_path.exists():
             return []
-        kb_build_id = hashlib.sha256(kb_path.read_bytes()).hexdigest()
+        kb_build_id = _kb_build_id(kb_path)
         payload = json.dumps({"data": query, "topK": top_k, "includeMetadata": True}).encode()
         req = urllib.request.Request(
             f"{UPSTASH_URL}/query-data", data=payload,
@@ -162,7 +177,11 @@ def _keyword_search(query: str, top_k: int = 8) -> list[dict]:
 
 def search_papers(query: str, top_k: int = 8) -> dict:
     """Semantic-first, keyword-fallback search over the HD research corpus."""
-    results = _upstash_search(query, top_k=top_k) or _keyword_search(query, top_k=top_k)
+    try:
+        k = max(1, min(20, int(top_k)))
+    except (TypeError, ValueError):
+        k = 8
+    results = _upstash_search(query, top_k=k) or _keyword_search(query, top_k=k)
     return {"query": query, "results": results, "count": len(results)}
 
 
@@ -171,6 +190,10 @@ def search_papers(query: str, top_k: int = 8) -> dict:
 def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
     """Return HD trials from data/data.json. Filter by status if provided
     (one of: recruiting, active). Case-insensitive. Completed trials are not cached."""
+    try:
+        cap = max(1, min(50, int(limit)))
+    except (TypeError, ValueError):
+        cap = 8
     data = _load("data.json")
     trials = data.get("trials") or []
     s = (status or "").strip().lower()
@@ -197,7 +220,7 @@ def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
         "sponsor": t.get("sponsor", ""),
         "intervention": t.get("intervention", ""),
         "enrollment": t.get("enrollment", ""),
-    } for t in trials[:limit]]
+    } for t in trials[:cap]]
     stats = data.get("stats", {}) or {}
     return {"status_filter": status, "count": len(out), "trials": out,
             "summary_stats": stats}
@@ -706,8 +729,9 @@ def dispatch(name: str, args: dict | None) -> dict:
     except TypeError:
         # Tolerate extra/wrong kwargs — the model sometimes invents them.
         try:
+            params = fn.__code__.co_varnames[:fn.__code__.co_argcount]
             kwargs = {k: v for k, v in (args or {}).items()
-                      if k in fn.__code__.co_varnames}
+                      if k in params}
             return fn(**kwargs)
         except Exception:
             return {"error": f"{name} failed"}

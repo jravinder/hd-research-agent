@@ -117,15 +117,24 @@ Return JSON: {{"score": N, "breakdown": {{"mechanism": N, "evidence": N, "feasib
         if hypothesis.get("approval_status") != "verified":
             # No regulatory source: score without the feasibility axis (#433).
             breakdown = result.get("breakdown", {})
-            axes = ("mechanism", "evidence", "novelty")
-            if not all(isinstance(breakdown.get(axis), (int, float)) for axis in axes):
+            if not isinstance(breakdown, dict):
                 return None
-            score = float(sum(max(0, min(25, breakdown[axis])) for axis in axes))
+            axes = ("mechanism", "evidence", "novelty")
+            values = {}
+            for axis in axes:
+                raw = breakdown.get(axis)
+                if isinstance(raw, bool) or not isinstance(raw, (int, float)) or not math.isfinite(raw):
+                    return None
+                values[axis] = max(0.0, min(25.0, float(raw)))
+            score = float(sum(values.values()))
         else:
-            score = float(result["score"])
+            raw_score = result.get("score")
+            if isinstance(raw_score, bool) or not isinstance(raw_score, (int, float)):
+                return None
+            score = float(raw_score)
         if not math.isfinite(score) or not 0 <= score <= 100:
             return None
-        return min(score, 75) if not supporting_papers else score
+        return min(score, 75.0) if not supporting_papers else score
     except Exception:
         return None
 

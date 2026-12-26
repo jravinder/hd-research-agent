@@ -11,6 +11,7 @@ Runs on schedule. Output: data/data.json consumed by the landing page.
 """
 
 import json
+import re
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -104,8 +105,7 @@ HDBUZZ_RSS = "https://en.hdbuzz.net/feed"
 HD_INCLUDE_TERMS = {
     "huntington disease": 6,
     "huntington's disease": 6,
-    "hd ": 1,
-    " hd": 1,
+    "hd": 1,
     "huntingtin": 5,
     "htt": 3,
     "polyglutamine": 3,
@@ -140,6 +140,16 @@ HD_EXCLUDE_TERMS = {
 }
 
 
+def _term_in_text(term: str, haystack: str) -> bool:
+    """Whole-word match for short tokens so 'htt' does not match 'http'/'5-HTT',
+    'cag' does not match 'cage', and 'hd' does not match 'phd'."""
+    t = term.strip()
+    if t in {"htt", "cag", "hd", "polyq"}:
+        # Exclude hyphenated non-HD tokens like '5-htt'.
+        return bool(re.search(r"(?<![a-z0-9-])" + re.escape(t) + r"(?![a-z0-9-])", haystack))
+    return bool(re.search(r"\b" + re.escape(t), haystack))
+
+
 def _xml_text(element) -> str:
     """Flatten XML element text, preserving nested tag content."""
     if element is None:
@@ -149,21 +159,28 @@ def _xml_text(element) -> str:
 
 def _score_hd_relevance(title: str, abstract: str, journal: str, keywords: list[str]) -> tuple[int, list[str]]:
     """Score whether a paper is meaningfully related to Huntington's disease."""
+    try:
+        from src.hd_relevance import is_hd_paper
+    except ImportError:
+        from hd_relevance import is_hd_paper
+    if not is_hd_paper(title, abstract):
+        return 0, ["-not_hd_paper"]
+
     haystack = " ".join([title, abstract, journal, " ".join(keywords)]).lower()
     score = 0
     reasons = []
 
     for term, weight in HD_INCLUDE_TERMS.items():
-        if term in haystack:
+        if _term_in_text(term, haystack):
             score += weight
             reasons.append(f"+{term}")
 
     for term, weight in HD_PRIORITY_TERMS.items():
-        if term in haystack:
+        if _term_in_text(term, haystack):
             score += weight
 
     for term, weight in HD_EXCLUDE_TERMS.items():
-        if term in haystack:
+        if _term_in_text(term, haystack):
             score -= weight
             reasons.append(f"-{term}")
 
