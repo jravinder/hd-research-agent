@@ -90,6 +90,8 @@ Write the digest with these sections:
 Keep it under 800 words. No hype. No clinical claims. Cite PubMed IDs when referencing papers."""
 
     digest = ask(prompt, system="You are writing a research digest for the HD Research Hub. Style: Andrew Ng's The Batch — accessible, educational, data-driven. You are a data scientist, not a doctor.", temperature=0.4)
+    if not isinstance(digest, str) or not digest.strip():
+        raise ValueError("Empty digest response from model")
     # Allow only the PMIDs listed in the prompt, whichever papers it lists.
     supplied_pmids = set(re.findall(r"^- \[(\d+)\]", "\n".join(paper_summaries), re.M))
     cited_pmids = {n for m in PMID_CITATION.finditer(digest) for n in re.findall(r"\d+", m.group(0))}
