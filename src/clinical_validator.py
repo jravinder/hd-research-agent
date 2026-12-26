@@ -101,7 +101,9 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
         payload = r.json()
-        studies = payload.get("studies", [])
+        studies = payload.get("studies") if isinstance(payload, dict) else None
+        if not isinstance(studies, list):
+            raise ValueError("ClinicalTrials.gov returned no studies list")
         expected_total = payload.get("totalCount") if hd_only else None
         if hd_only and (not isinstance(expected_total, int) or isinstance(expected_total, bool)
                         or expected_total < 0):
