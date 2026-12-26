@@ -165,7 +165,9 @@ def publish():
                      "data/target_rankings.json",
                      "data/hypotheses_tracker.json",
                      "data/data.json",
-                     "wiki/",
+                     "wiki/targets.md",
+                     "wiki/hypotheses.md",
+                     "wiki/methods.md",
                      "index.html",
                      ], check=False)
 
