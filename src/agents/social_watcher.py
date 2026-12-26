@@ -13,8 +13,10 @@ Watches for:
 """
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -62,8 +64,19 @@ def load_feed():
 
 def save_feed(feed):
     FEED_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(FEED_FILE, "w") as f:
-        json.dump(feed, f, indent=2, default=str)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=FEED_FILE.parent,
+                                         prefix=".social-feed-", suffix=".json",
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(feed, handle, indent=2, default=str)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, FEED_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def run_last30days(query, days=7):
@@ -106,8 +119,7 @@ def run_last30days(query, days=7):
 def parse_results(output):
     """Extract key stats from last30days output."""
     if not output:
-        return {"x_posts": 0, "reddit_threads": 0, "youtube_videos": 0,
-                "hn_stories": 0, "highlights": []}
+        return None
 
     stats = {
         "x_posts": 0,
@@ -116,26 +128,31 @@ def parse_results(output):
         "hn_stories": 0,
         "highlights": [],
     }
+    parsed_counts = 0
 
     for line in output.split("\n"):
         if "X:" in line and "posts" in line:
             try:
                 stats["x_posts"] = int(line.split("X:")[1].split("posts")[0].strip())
+                parsed_counts += 1
             except (ValueError, IndexError):
                 pass
         if "Reddit:" in line and "threads" in line:
             try:
                 stats["reddit_threads"] = int(line.split("Reddit:")[1].split("threads")[0].strip())
+                parsed_counts += 1
             except (ValueError, IndexError):
                 pass
         if "YouTube:" in line and "videos" in line:
             try:
                 stats["youtube_videos"] = int(line.split("YouTube:")[1].split("videos")[0].strip())
+                parsed_counts += 1
             except (ValueError, IndexError):
                 pass
         if "HN:" in line and "stories" in line:
             try:
                 stats["hn_stories"] = int(line.split("HN:")[1].split("stories")[0].strip())
+                parsed_counts += 1
             except (ValueError, IndexError):
                 pass
 
@@ -143,7 +160,9 @@ def parse_results(output):
         if "likes" in line.lower() and ("score:" in line.lower() or "**X" in line):
             stats["highlights"].append(line.strip()[:200])
 
-    return stats
+    # A successful process exit alone is not evidence of a completed scan.
+    # The upstream tool can print a warning or error and still exit zero.
+    return stats if parsed_counts else None
 
 
 def check_alerts(scan_results):
@@ -201,6 +220,10 @@ def run():
             print("    Scan failed; retaining the previous feed")
             continue
         stats = parse_results(output)
+        if stats is None:
+            failed = True
+            print("    Scan summary was unreadable; retaining the previous feed")
+            continue
 
         result = {
             "id": topic["id"],
