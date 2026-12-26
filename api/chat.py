@@ -1,6 +1,6 @@
 """HD Research Hub Chatbot API — Vercel Serverless Function (Gemma 4 agentic).
 
-Powered by Google Gemma 4 via Google AI Studio (`gemma-4-31b-it`) using
+Powered by Google AI Studio (`gemini-3.5-flash-lite` by default) using
 native function calling and multimodal vision. Replaces the previous
 NVIDIA NIM (Nemotron) backend.
 
@@ -95,6 +95,7 @@ YOU HAVE TOOLS. Use them. Prefer calling a tool over guessing.
 - get_clinical_trials(status?, limit?) — current HD trials from ClinicalTrials.gov
 - get_target_info(gene) — ranked HD targets table (HTT, IL-6, etc.)
 - get_experiment_findings(n?, experiment?, query?) — saved experiment findings and unvalidated hypotheses. Pass the EXP identifier as experiment when the conversation names a specific experiment.
+- get_drug_hypotheses(query?, n?, min_score?, status?) — this project's scored drug repurposing ideas, with the scoring scale
 - get_latest_papers(days?, limit?) — most recent papers in the corpus
 
 Call one or more tools when the question is research-facing. Compose the answer from tool results.
@@ -202,7 +203,7 @@ def _english_for_check(message: str, language: str) -> str:
         if english and english != message:  # Sarvam returns the input on error.
             return english
     try:
-        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0)
+        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0, model=CHAT_MODEL)
     except Exception:
         return ""
 
@@ -372,6 +373,7 @@ _LEAK_MARKERS = (
 _TOOL_NAMES = (
     'search_papers', 'get_clinical_trials', 'get_target_info',
     'get_experiment_findings', 'get_latest_papers', 'check_drug_trials',
+    'get_drug_hypotheses',
 )
 
 
@@ -481,6 +483,20 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
             source["source_path"] = source.get("report") or source.get("results", "")
             sources.append(source)
             seen.add(("experiment", identifier))
+        for row in result.get("trials") or []:
+            if not isinstance(row, dict):
+                continue
+            nct = str(row.get("nct_id") or "").strip().upper()
+            if not re.fullmatch(r"NCT[0-9]{8}", nct) or ("trial", nct) in seen:
+                continue
+            seen.add(("trial", nct))
+            detail = " / ".join(str(row.get(k) or "").strip()
+                                for k in ("status", "phase") if str(row.get(k) or "").strip())
+            sources.append({"source_kind": "trial", "nct_id": nct,
+                            "title": str(row.get("title") or nct)[:160],
+                            "section": detail[:160],
+                            "sponsor": str(row.get("sponsor") or "")[:120],
+                            "source_url": f"https://clinicaltrials.gov/study/{nct}"})
         for field in ("results", "papers", "experiment_findings"):
             for row in result.get(field) or []:
                 if not isinstance(row, dict):
@@ -529,6 +545,12 @@ MAX_TOOL_CALLS_PER_TURN = 3
 # we already retrieved. So the loop works to its own, shorter budget: each
 # provider call is given only the time that is left, and when too little is
 # left for another call we answer from what we have.
+# The hosted model the chatbot answers with. Gemma 4 on AI Studio needs 35 to 50
+# seconds for one call, which does not fit a 60 second function; Flash-Lite is on
+# the same free tier and answers in a few seconds. Kept separate from
+# HD_AISTUDIO_MODEL, which the research pipeline also reads.
+CHAT_MODEL = os.environ.get("HD_CHAT_MODEL", "gemini-3.5-flash-lite")
+
 CHAT_BUDGET_SECONDS = float(os.environ.get("HD_CHAT_BUDGET_SECONDS", "52"))
 MIN_CALL_SECONDS = float(os.environ.get("HD_CHAT_MIN_CALL_SECONDS", "6"))
 # Time held back for the turn that actually writes the answer. Without it the
@@ -568,6 +590,8 @@ TRIAL_WORDS = re.compile(r"\b(trial|trials|recruiting|enrolling|enrollment|study
 RECRUITING_WORDS = re.compile(r"\b(recruiting|enrolling|open|right now|currently)\b", re.I)
 LATEST_WORDS = re.compile(r"\b(latest|newest|recent news|this week|this month|just published)\b", re.I)
 PAPER_WORDS = re.compile(r"\b(paper|papers|study|studies|literature|evidence|research say|published)\b", re.I)
+SCORING_ONLY = re.compile(r"\b(how|what|explain|work|works|method|highest|top|best)\b", re.I)
+HYPOTHESIS_WORDS = re.compile(r"\b(repurpos\w*|hypothes\w*|drug idea\w*|candidate\w*|scored|scoring|score|ranked|ranking|shortlist)\b", re.I)
 EXPERIMENT_WORDS = re.compile(r"\b(experiment|exp-\d+|your run|you ran)\b", re.I)
 EXPERIMENT_ID = re.compile(r"\b(EXP-\d+)\b", re.I)
 GENE_TOKEN = re.compile(r"\b([A-Z][A-Z0-9]{2,7})\b")
@@ -588,7 +612,8 @@ def plan_tools(question: str) -> list[tuple[str, dict]]:
     genes = [g for g in dict.fromkeys(GENE_TOKEN.findall(without_ids)) if g not in NOT_GENES]
 
     named_experiment = EXPERIMENT_ID.search(q)
-    if BACKREF.search(q) and not genes and not named_experiment and not TRIAL_WORDS.search(q):
+    if (BACKREF.search(q) and not genes and not named_experiment
+            and not TRIAL_WORDS.search(q) and not HYPOTHESIS_WORDS.search(q)):
         return []
 
     if TRIAL_WORDS.search(q) and not genes:
@@ -599,6 +624,8 @@ def plan_tools(question: str) -> list[tuple[str, dict]]:
         plan.append(("search_papers", {"query": q, "top_k": 4}))
     elif LATEST_WORDS.search(q):
         plan.append(("get_latest_papers", {"days": 30, "limit": 6}))
+    elif HYPOTHESIS_WORDS.search(q):
+        plan.append(("get_drug_hypotheses", {"query": "" if SCORING_ONLY.search(q) else q, "n": 5}))
     elif EXPERIMENT_WORDS.search(q):
         plan.append(("get_experiment_findings",
                      {"experiment": named_experiment.group(1).upper()} if named_experiment
@@ -678,6 +705,7 @@ def run_agentic(user_question: str, persona: str = "learner",
             # Offered no tools: this call's whole job is to write the answer.
             text, _ = ask_with_tools(compose, [], system=system_prompt, temperature=0.3,
                                      history=history, timeout=remaining(),
+                                     model=CHAT_MODEL,
                                      max_output_tokens=FAST_ANSWER_TOKENS)
         except IncompleteResponseError:
             text, incomplete = "", True
@@ -700,7 +728,8 @@ def run_agentic(user_question: str, persona: str = "learner",
 
     try:
         text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3,
-                                     history=history, timeout=planning_timeout())
+                                     history=history, timeout=planning_timeout(),
+                                     model=CHAT_MODEL)
     except IncompleteResponseError:
         text, calls, incomplete = "", [], True
     except requests.Timeout:
@@ -745,7 +774,8 @@ def run_agentic(user_question: str, persona: str = "learner",
         try:
             text, calls = ask_with_tools(follow_up, [] if final_turn else TOOLS,
                                          system=system_prompt, temperature=0.3, history=history,
-                                         timeout=remaining() if final_turn else planning_timeout())
+                                         timeout=remaining() if final_turn else planning_timeout(),
+                                         model=CHAT_MODEL)
         except IncompleteResponseError:
             text, calls, incomplete = "", [], True
         except requests.Timeout:
@@ -767,7 +797,7 @@ def run_agentic(user_question: str, persona: str = "learner",
         )
         try:
             text = ask(compose, system=system_prompt, temperature=0.3, history=history,
-                       timeout=remaining())
+                       timeout=remaining(), model=CHAT_MODEL)
         except IncompleteResponseError:
             text, incomplete = "", True
         except requests.Timeout:
@@ -814,7 +844,8 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
         f"Be honest if you cannot read a value cleanly."
     )
     try:
-        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3, history=history)
+        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3,
+                          history=history, model=CHAT_MODEL)
     except IncompleteResponseError:
         text = ""
     text = strip_reasoning(text)
@@ -1097,7 +1128,7 @@ class handler(BaseHTTPRequestHandler):
                 "has_inline_citations": bool(extract_pmids(bundle["response"])),
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
-                "model": os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it"),
+                "model": CHAT_MODEL,
                 "persona": persona,
                 "_strip_version": _STRIP_VERSION,
             })

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-26",
   "trials": {
     "NCT04120493": {
       "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
@@ -50,6 +50,13 @@
       "status": "ACTIVE_NOT_RECRUITING",
       "changes": []
     },
+    "NCT07326709": {
+      "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
+      "posted": "2026-01-08",
+      "updated": "2026-12-03",
+      "status": "RECRUITING",
+      "changes": []
+    },
     "NCT00665223": {
       "title": "A Study of Treatment With Pridopidine (ACR16) in Participants With Huntington's Disease",
       "posted": "2008-04-23",
@@ -69,6 +76,13 @@
       "posted": "2020-09-21",
       "updated": "2025-03-12",
       "status": "COMPLETED",
+      "changes": []
+    },
+    "NCT07609108": {
+      "title": "Pridopidine Phase 3 Study in Huntington's Disease",
+      "posted": "2026-05-27",
+      "updated": "2026-12-21",
+      "status": "RECRUITING",
       "changes": []
     },
     "NCT06873334": {
@@ -130,7 +144,7 @@
         "pmid": "39155061",
         "title": "Exon 1-targeting miRNA reduces the pathogenic exon 1 HTT protein in Huntington's disease models.",
         "date": "2024-12-01",
-        "citations": 33,
+        "citations": 34,
         "kind": "",
         "abstract_match": "AAV5-miHTT"
       },
@@ -169,7 +183,7 @@
         "pmid": "33498212",
         "title": "Intrastriatal Administration of AAV5-miHTT in Non-Human Primates and Rats Is Well Tolerated and Results in miHTT Transgene Expression in Key Areas of Huntington Disease Pathology.",
         "date": "2021-01-20",
-        "citations": 38,
+        "citations": 39,
         "kind": ""
       },
       {
@@ -221,7 +235,7 @@
         "pmid": "38489195",
         "title": "Huntington's Disease Clinical Trials Corner: March 2024.",
         "date": "2024-03-16",
-        "citations": 40,
+        "citations": 44,
         "kind": "",
         "indexed": true,
         "abstract_match": "AMT-130"
@@ -320,7 +334,7 @@
         "pmid": "40215265",
         "title": "A digital motor score for sensitive detection of progression in Huntington's disease.",
         "date": "2025-09-01",
-        "citations": 4,
+        "citations": 5,
         "kind": "",
         "abstract_match": "tominersen"
       },
@@ -419,7 +433,7 @@
         "pmid": "35716694",
         "title": "Potential disease-modifying therapies for Huntington's disease: lessons learned and future opportunities.",
         "date": "2022-07-01",
-        "citations": 284,
+        "citations": 301,
         "kind": "",
         "abstract_match": "tominersen"
       },
@@ -435,7 +449,7 @@
         "pmid": "31381522",
         "title": "Addressing the Value of Multidisciplinary Clinical Care in Huntington's Disease: A Snapshot of a New Huntington's Disease Center.",
         "date": "2019-08-06",
-        "citations": 7,
+        "citations": 9,
         "kind": "",
         "indexed": true,
         "abstract_match": "IONIS-HTTRx"
@@ -468,7 +482,7 @@
         "pmid": "35763342",
         "title": "A Remote Digital Monitoring Platform to Assess Cognitive and Motor Symptoms in Huntington Disease: Cross-sectional Validation Study.",
         "date": "2022-06-28",
-        "citations": 26,
+        "citations": 32,
         "kind": "",
         "abstract_match": "tominersen"
       }
@@ -523,7 +537,7 @@
         "pmid": "38489195",
         "title": "Huntington's Disease Clinical Trials Corner: March 2024.",
         "date": "2024-03-16",
-        "citations": 40,
+        "citations": 44,
         "kind": "",
         "indexed": true,
         "abstract_match": "PTC518"
@@ -674,14 +688,14 @@
         "pmid": "32083454",
         "title": "Pridopidine in the treatment of Huntington's disease.",
         "date": "2020-05-01",
-        "citations": 11,
+        "citations": 12,
         "kind": ""
       },
       {
         "pmid": "35507432",
         "title": "Nucleoporin POM121 signals TFEB-mediated autophagy via activation of SIGMAR1/sigma-1 receptor chaperone by pridopidine.",
         "date": "2022-05-04",
-        "citations": 67,
+        "citations": 68,
         "kind": ""
       },
       {
@@ -693,19 +707,19 @@
         "indexed": true
       },
       {
+        "pmid": "26604684",
+        "title": "Profile of pridopidine and its potential in the treatment of Huntington disease: the evidence to date.",
+        "date": "2015-10-28",
+        "citations": 14,
+        "kind": ""
+      },
+      {
         "pmid": "38004378",
         "title": "Huntington's Disease Drug Development: A Phase 3 Pipeline Analysis.",
         "date": "2023-10-24",
         "citations": 19,
         "kind": "",
         "abstract_match": "pridopidine"
-      },
-      {
-        "pmid": "26604684",
-        "title": "Profile of pridopidine and its potential in the treatment of Huntington disease: the evidence to date.",
-        "date": "2015-10-28",
-        "citations": 14,
-        "kind": ""
       },
       {
         "pmid": "31108174",
@@ -766,13 +780,6 @@
         "kind": ""
       },
       {
-        "pmid": "28449367",
-        "title": "Metoprolol-pridopidine drug-drug interaction and food effect assessments of pridopidine, a new drug for treatment of Huntington's disease.",
-        "date": "2017-06-21",
-        "citations": 5,
-        "kind": ""
-      },
-      {
         "pmid": "29692729",
         "title": "Pridopidine Reverses Phencyclidine-Induced Memory Impairment.",
         "date": "2018-04-10",
@@ -780,10 +787,17 @@
         "kind": ""
       },
       {
+        "pmid": "28449367",
+        "title": "Metoprolol-pridopidine drug-drug interaction and food effect assessments of pridopidine, a new drug for treatment of Huntington's disease.",
+        "date": "2017-06-21",
+        "citations": 5,
+        "kind": ""
+      },
+      {
         "pmid": "29783994",
         "title": "Large-scale transcriptomic analysis reveals that pridopidine reverses aberrant gene expression and activates neuroprotective pathways in the YAC128 HD mouse.",
         "date": "2018-05-21",
-        "citations": 31,
+        "citations": 32,
         "kind": ""
       },
       {
@@ -821,7 +835,7 @@
         "pmid": "20616707",
         "title": "Efficacy and safety of the dopaminergic stabilizer Pridopidine (ACR16) in patients with Huntington's disease.",
         "date": "2010-09-01",
-        "citations": 59,
+        "citations": 60,
         "kind": ""
       },
       {
@@ -860,19 +874,19 @@
         "kind": ""
       },
       {
+        "pmid": "26407011",
+        "title": "The effect of mild and moderate renal impairment on the pharmacokinetics of pridopidine, a new drug for Huntington's disease.",
+        "date": "2015-11-25",
+        "citations": 5,
+        "kind": ""
+      },
+      {
         "pmid": "28826192",
         "title": "Safety and Exploratory Efficacy at 36 Months in Open-HART, an Open-Label Extension Study of Pridopidine in Huntington's Disease.",
         "date": "2017-08-22",
         "citations": 16,
         "kind": "",
         "indexed": true
-      },
-      {
-        "pmid": "26407011",
-        "title": "The effect of mild and moderate renal impairment on the pharmacokinetics of pridopidine, a new drug for Huntington's disease.",
-        "date": "2015-11-25",
-        "citations": 5,
-        "kind": ""
       },
       {
         "pmid": "26881734",
@@ -1035,8 +1049,12 @@
   "discovered": {
     "NCT04120493": [],
     "NCT02519036": [],
-    "NCT05358717": [],
-    "NCT00665223": [],
+    "NCT05358717": [
+      "NCT07326709"
+    ],
+    "NCT00665223": [
+      "NCT07609108"
+    ],
     "NCT06873334": []
   }
 }

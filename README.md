@@ -1,11 +1,11 @@
 # HD Research Hub
 
-> **Gemma 4 Good Hackathon submission · Health & Sciences track ($10,000).** Agentic Huntington's Disease research assistant powered by **Google Gemma 4** (native function calling + multimodal vision + persona-aware). The only HD entry in the field. [Live demo](https://hdresearch.xyz/chat.html) · [Technical write-up](docs/HACKATHON.md) · [Notebook](notebooks/gemma4_hd_research.ipynb) · [Submission index](SUBMISSION.md)
+> **Gemma 4 Good Hackathon submission · Health & Sciences track ($10,000).** Agentic Huntington's Disease research assistant. The research pipeline runs **Google Gemma 4** on a Jetson; the live chatbot runs Gemini 3.5 Flash-Lite, which answers inside the serverless time limit (native function calling + multimodal vision + persona-aware). The only HD entry in the field. [Live demo](https://hdresearch.xyz/chat.html) · [Technical write-up](docs/HACKATHON.md) · [Notebook](notebooks/gemma4_hd_research.ipynb) · [Submission index](SUBMISSION.md)
 
 An open research-and-education platform for Huntington's Disease. One URL serves four kinds of person — patient, caregiver, researcher, curious learner — against the same knowledge base. Every answer cites real papers. Personal medical questions get refused and redirected to HDSA / HDBuzz / HDYO / a neurologist.
 
 **Live site:** [hdresearch.xyz](https://hdresearch.xyz) (Vercel-fronted)
-**Chatbot:** [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) — chat with the actual research, upload paper figures, ask Gemma 4 anything about HD.
+**Chatbot:** [hdresearch.xyz/chat.html](https://hdresearch.xyz/chat.html) — chat with the actual research, upload paper figures, ask anything about HD.
 
 > This project is for research and education. AI-generated hypotheses here are triage artifacts, not medical advice or validated findings. For medical information about HD, please visit [HDSA](https://hdsa.org), [HDBuzz](https://en.hdbuzz.net), [HDYO](https://hdyo.org), or your healthcare provider.
 
@@ -36,11 +36,11 @@ Activity is surfaced on the homepage as a live "Autonomous research agents" stri
 
 ## Chat features
 
-- **Native function calling.** Gemma 4 picks from 5 tools — `search_papers`, `get_clinical_trials`, `get_target_info`, `get_experiment_findings`, `get_latest_papers` — and composes a cited answer. Tool calls are surfaced in the UI.
-- **Multimodal vision.** Upload a paper figure and Gemma 4 reads it. A vision guardrail classifies the image first; personal medical images (MRI, brain scans, photos, genetic test reports) are refused and redirected.
-- **Persona aware.** A global `Learner · Patient · Researcher` switcher in the nav (stored in `localStorage`) changes the chat greeting, the suggestion chips, and a style note appended to the Gemma 4 system prompt. The homepage topic explorer reads the same persona.
-- **22 Indian languages.** Sarvam AI translates the user's question to English, Gemma 4 answers, the answer is translated back.
-- **Progressive status.** While Gemma 4 is composing, the typing indicator shows the model name, an elapsed timer, and a rotating phase label (`Picking the right tool from the 5 available…` → `Searching the corpus and live data feeds…` → `Composing the answer with citations…`).
+- **Native function calling.** The model picks from 7 tools — `search_papers`, `get_clinical_trials`, `check_drug_trials`, `get_target_info`, `get_experiment_findings`, `get_drug_hypotheses`, `get_latest_papers` — and composes a cited answer. Tool calls are surfaced in the UI.
+- **Multimodal vision.** Upload a paper figure and the model reads it. A vision guardrail classifies the image first; personal medical images (MRI, brain scans, photos, genetic test reports) are refused and redirected.
+- **Persona aware.** A global `Learner · Patient · Researcher` switcher in the nav (stored in `localStorage`) changes the chat greeting, the suggestion chips, and a style note appended to the chatbot's system prompt. The homepage topic explorer reads the same persona.
+- **22 Indian languages.** Sarvam AI translates the user's question to English, the model answers, the answer is translated back.
+- **Progressive status.** While the model is composing, the typing indicator shows the model name, an elapsed timer, and a rotating phase label (`Picking the right tool from the 7 available…` → `Searching the corpus and live data feeds…` → `Composing the answer with citations…`).
 - **Hard medical-redirect guardrail.** Personal questions about medications, symptoms, test results, or uploaded scans get politely refused and pointed at HDSA / HDBuzz / HDYO / your neurologist.
 
 ## Quick start
@@ -74,8 +74,8 @@ src/
 ├── repurposing_scanner.py      # Drug-target cross-reference + AI hypothesis generator
 ├── trial_tracker.py            # ClinicalTrials.gov HD pipeline monitor
 ├── autoresearch.py             # Autonomous overnight research loop
-├── llm.py                      # Gemma 4 across two backends (Ollama edge + AI Studio hosted)
-├── chat_tools.py               # 5 tools + schemas for the agentic chatbot
+├── llm.py                      # Two backends, one interface (Ollama edge + AI Studio hosted)
+├── chat_tools.py               # 7 tools + schemas for the agentic chatbot
 └── agents/
     ├── paper_scout.py          # New HD papers from PubMed
     ├── paper_analyzer.py       # Per-paper extraction
@@ -87,7 +87,7 @@ src/
     └── wiki_compiler.py        # Research wiki refresh
 
 api/
-├── chat.py                     # Vercel + Cloud Run serverless chatbot — Gemma 4 agentic loop
+├── chat.py                     # Vercel + Cloud Run serverless chatbot — agentic loop
 └── translate.py                # Sarvam AI 22-language wrapper
 
 notebooks/
@@ -97,9 +97,9 @@ notebooks/
 ## Stack
 
 - **Python 3.10+**
-- **Google Gemma 4** across two backends, one codebase
+- **Two model backends, one codebase**
   - **Edge:** Ollama on Jetson AGX Orin (`gemma4:latest`, 8B Q4_K_M) for the daily research pipeline
-  - **Hosted:** Google AI Studio / Gemini API (`gemma-4-26b-a4b-it`, MoE high-throughput) for the live serverless chatbot
+  - **Hosted:** Google AI Studio / Gemini API (`gemini-3.5-flash-lite`, set by `HD_CHAT_MODEL`) for the live serverless chatbot. Gemma 4 needed 35 to 50 seconds for one call there, past the 60 second function limit, so most questions timed out
   - Selected at runtime via `HD_LLM_BACKEND=ollama|aistudio`. One module, two homes.
 - **Google Cloud Run** — production container host for the live chatbot (faster path to AI Studio than Vercel, ~28s on agentic tool questions vs ~43s on Vercel)
 - **Vercel** — fronts the `hdresearch.xyz` domain, serves the static site + serverless chatbot mirror

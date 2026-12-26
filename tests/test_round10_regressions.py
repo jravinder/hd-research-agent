@@ -62,8 +62,14 @@ class Round10Regressions(unittest.TestCase):
     def test_known_unrelated_trials_are_not_presented_as_drug_evidence(self):
         validation = json.loads((Path(__file__).resolve().parents[1] / "data" /
                                  "clinical_validation.json").read_text())
+        # The point is that neither is presented as having drug evidence. The
+        # exact wording of a negative verdict has changed with the validator
+        # ("not_verified" became "no_trials_found" / "not_checked"), so pin the
+        # property, not the string: never a verdict that claims trials, and
+        # never an unrelated trial listed against the idea.
         for hid in ("h010", "h011"):
-            self.assertEqual(validation["results"][hid]["verdict"], "not_verified")
+            verdict = validation["results"][hid]["verdict"]
+            self.assertNotIn(verdict, ("in_hd_trials", "drug_in_other_trials"))
             self.assertEqual(validation["results"][hid]["other_trials"], [])
 
     def test_completed_trials_are_reported_unavailable(self):

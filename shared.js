@@ -464,6 +464,6 @@ function _hdBuildPersonaSwitcher() {
   footer.setAttribute('data-universal-footer', 'true');
   footer.style.textAlign = 'center';
   footer.style.padding = '16px';
-  footer.innerHTML = '<p style="font-size:12px;color:#a8a29e;">This is a research and educational tool, not medical advice. For HD support, visit <a href="https://hdsa.org" style="color:#78716c;text-decoration:underline;">hdsa.org</a>.</p>';
+  footer.innerHTML = '<p style="font-size:12px;color:#78716c;">For education only, not medical advice. For HD support, visit <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" style="color:#57534e;text-decoration:underline;">hdsa.org</a>.</p>';
   document.body.appendChild(footer);
 })();

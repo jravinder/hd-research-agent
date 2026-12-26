@@ -515,12 +515,24 @@ def lineage_origin(exp, by_id):
     return current
 
 
+def _clean_card_title(title):
+    """Keep card titles free of em dashes."""
+    return str(title or "").replace(" — ", ": ").replace("—", ": ")
+
+
 def build_experiments_html(publications=None):
-    """Feature the latest complete version of each experiment lineage."""
+    """Feature the latest complete version of each experiment lineage.
+
+    Unrun / blocked write-ups stay in the research workspace audit trail and
+    are hidden from home cards by rule.
+    """
     cards = []
     source = published_experiments() if publications is None else publications
     by_id = {row.get("id"): row for row in source if isinstance(row, dict)}
-    records = canonical_publications(source)
+    records = [
+        row for row in canonical_publications(source)
+        if row.get("run_state") != "blocked" and (row.get("model") or "").strip().lower() != "not run"
+    ]
     for exp in records:
         date_display = datetime.fromisoformat(exp["published_date"]).strftime("%b %d, %Y")
         origin = lineage_origin(exp, by_id)
@@ -528,12 +540,13 @@ def build_experiments_html(publications=None):
         first = f"First run {origin_date} · {origin.get('model') or 'model not recorded'}"
         if origin.get("id") != exp.get("id"):
             first += f" · this version {date_display} · {exp.get('model') or 'model not recorded'}"
+        title_clean = _clean_card_title(exp["title"])
         cards.append(
             f'''      <a href="research.html?experiment={escape(exp["id"], quote=True)}" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
         <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
           <span>{escape(exp["id"])}</span><span>{escape(date_display)}</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">{escape(exp["title"])}</h3>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">{escape(title_clean)}</h3>
         <p class="text-sm text-stone-700 leading-relaxed mb-4">{escape(exp["summary"])}</p>
         <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
           <span class="text-stone-600">{escape(first)}</span>
@@ -1000,19 +1013,19 @@ def build_page(data):
       <p class="text-stone-700 max-w-2xl mx-auto mb-10">Pick the lens that matches you. We will steer the chat, explainers, and suggested next steps to fit what you need.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-        <button type="button" data-pick-persona="learner" class="persona-pick-card group bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
+        <button type="button" data-pick-persona="learner" class="persona-pick-card group flex flex-col items-start w-full bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
           <div class="text-3xl mb-3" translate="no" aria-hidden="true">🌱</div>
           <div class="text-lg font-bold text-stone-900 mb-1">Just learning</div>
           <p class="text-sm text-stone-600 leading-relaxed">Curious about HD. Want the basics in plain language.</p>
         </button>
 
-        <button type="button" data-pick-persona="patient" class="persona-pick-card group bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
+        <button type="button" data-pick-persona="patient" class="persona-pick-card group flex flex-col items-start w-full bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
           <div class="text-3xl mb-3" translate="no" aria-hidden="true">💙</div>
           <div class="text-lg font-bold text-stone-900 mb-1">Patient or caregiver</div>
           <p class="text-sm text-stone-600 leading-relaxed">Navigating HD up close. Looking for trials, support, what is actually progressing.</p>
         </button>
 
-        <button type="button" data-pick-persona="researcher" class="persona-pick-card group bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
+        <button type="button" data-pick-persona="researcher" class="persona-pick-card group flex flex-col items-start w-full bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
           <div class="text-3xl mb-3" translate="no" aria-hidden="true">🔬</div>
           <div class="text-lg font-bold text-stone-900 mb-1">Researcher</div>
           <p class="text-sm text-stone-600 leading-relaxed">Working in the field. Want mechanism detail, programs by name, PubMed citations.</p>
@@ -1325,27 +1338,27 @@ def build_page(data):
   </div>
 </section>
 <!-- Quick start -->
-<section class="px-4 md:px-8 -mt-2 md:-mt-4 mb-8">
+<section class="px-4 md:px-8 mt-8 md:mt-10 mb-8">
   <div class="max-w-6xl mx-auto">
     <div class="rounded-3xl border border-amber-200 bg-white/95 shadow-sm p-4 md:p-5">
       <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
         <div class="lg:w-64 shrink-0">
-          <div class="text-xs font-bold uppercase tracking-[0.22em] text-amber-700 mb-1">Start in 30 seconds</div>
+          <div class="text-sm font-semibold text-amber-800 mb-1">Start in 30 seconds</div>
           <p class="text-sm text-stone-600">Pick the fastest path into the site, depending on what you need right now.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1">
           <a href="#news" class="rounded-2xl border border-stone-200 bg-[#fdf9e9] p-4 transition-all hover:border-amber-300 hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700 mb-2">Need the latest</div>
+            <div class="text-sm font-semibold text-orange-700 mb-1">Need the latest</div>
             <div class="text-base font-bold text-stone-900 mb-1">See what changed this week</div>
             <p class="text-sm text-stone-600">Jump straight to the newest HD news, trial updates, and papers.</p>
           </a>
           <a href="#trials" class="rounded-2xl border border-stone-200 bg-[#fdf9e9] p-4 transition-all hover:border-amber-300 hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-[0.18em] text-green-700 mb-2">Need options</div>
+            <div class="text-sm font-semibold text-green-700 mb-1">Need options</div>
             <div class="text-base font-bold text-stone-900 mb-1">Browse active clinical trials</div>
             <p class="text-sm text-stone-600">See what is recruiting now and which programs are moving.</p>
           </a>
           <a href="chat.html?q=What%20are%20the%20three%20biggest%20things%20happening%20in%20Huntington%27s%20disease%20research%20right%20now%3F" class="rounded-2xl border border-stone-200 bg-[#fdf9e9] p-4 transition-all hover:border-amber-300 hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-[0.18em] text-blue-700 mb-2">Need clarity</div>
+            <div class="text-sm font-semibold text-blue-700 mb-1">Need clarity</div>
             <div class="text-base font-bold text-stone-900 mb-1">Ask one good question</div>
             <p class="text-sm text-stone-600">Start with a guided prompt instead of guessing what to search.</p>
           </a>

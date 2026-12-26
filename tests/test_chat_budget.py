@@ -229,5 +229,32 @@ class ToolPayloadTests(unittest.TestCase):
         self.assertIn("truncated", block)
 
 
+class HypothesisRouteTests(unittest.TestCase):
+    """The scored drug ideas have their own tool; questions about them used to
+    reach for experiment findings and come back empty."""
+
+    def test_a_scoring_question_is_routed_to_the_hypotheses_tool(self):
+        plan = chat.plan_tools("Which drug ideas scored highest?")
+        self.assertEqual([name for name, _ in plan], ["get_drug_hypotheses"])
+
+    def test_a_question_about_the_method_does_not_filter_the_list_by_its_words(self):
+        plan = chat.plan_tools("How does your drug repurposing scoring work?")
+        self.assertEqual(plan[0][1]["query"], "")
+
+    def test_a_named_drug_keeps_its_words_as_the_filter(self):
+        plan = chat.plan_tools("Is metformin one of your repurposing candidates?")
+        self.assertIn("metformin", plan[0][1]["query"])
+
+    def test_the_tool_returns_scored_ideas_newest_score_first(self):
+        from src.chat_tools import get_drug_hypotheses
+        result = get_drug_hypotheses(n=3)
+        self.assertEqual(result["count"], 3)
+        scores = [h["score"] for h in result["hypotheses"]]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+        self.assertIn("scale", result["scoring"])
+        for h in result["hypotheses"]:
+            self.assertTrue(h["source_url"].startswith("hypotheses.html#"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
