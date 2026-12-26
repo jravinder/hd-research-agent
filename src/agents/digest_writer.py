@@ -59,6 +59,9 @@ def write_digest(recent_papers, hypotheses, trial_data):
     hyp_summaries = []
     for h in hypotheses.get("hypotheses", []):
         scores = h.get("scores", [])
+        if not scores:
+            hyp_summaries.append(f"- {h['drug']} → {h['target']}: not yet scored")
+            continue
         trend = "improving" if len(scores) > 1 and scores[-1] > scores[-2] else "declining" if len(scores) > 1 and scores[-1] < scores[-2] else "stable"
         hyp_summaries.append(f"- {h['drug']} → {h['target']}: score {scores[-1]}/100 ({trend})")
 
