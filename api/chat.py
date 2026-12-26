@@ -1,6 +1,6 @@
 """HD Research Hub Chatbot API — Vercel Serverless Function (Gemma 4 agentic).
 
-Powered by Google Gemma 4 via Google AI Studio (`gemma-4-31b-it`) using
+Powered by Google AI Studio (`gemini-3.5-flash-lite` by default) using
 native function calling and multimodal vision. Replaces the previous
 NVIDIA NIM (Nemotron) backend.
 
@@ -1097,7 +1097,7 @@ class handler(BaseHTTPRequestHandler):
                 "has_inline_citations": bool(extract_pmids(bundle["response"])),
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
-                "model": os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it"),
+                "model": os.environ.get("HD_AISTUDIO_MODEL", "gemini-3.5-flash-lite"),
                 "persona": persona,
                 "_strip_version": _STRIP_VERSION,
             })

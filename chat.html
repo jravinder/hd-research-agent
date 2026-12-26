@@ -97,8 +97,8 @@ tailwind.config = { theme: { extend: { colors: {
   <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-stone-500">
     <span class="inline-flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-      <span class="font-semibold text-amber-800">Gemma 4</span>
-      <span class="text-stone-400 font-mono hidden sm:inline">gemma-4-26b-a4b-it</span>
+      <span class="font-semibold text-amber-800">Gemini Flash-Lite</span>
+      <span class="text-stone-400 font-mono hidden sm:inline" id="model-badge">gemini-3.5-flash-lite</span>
     </span>
     <span>
       Not medical advice ·
@@ -271,7 +271,7 @@ function renderTools(tools) {
   const chips = unique.map((t) =>
     `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary-container/15 text-on-primary-container text-[11px] font-semibold tracking-tight"><span class="material-symbols-outlined text-[13px]">bolt</span>${escapeHtml(t)}</span>`
   ).join('');
-  return `<div class="mb-2 flex flex-wrap gap-1.5"><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 self-center mr-1">Gemma 4 called</span>${chips}</div>`;
+  return `<div class="mb-2 flex flex-wrap gap-1.5"><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 self-center mr-1">The model called</span>${chips}</div>`;
 }
 
 function renderCitationWarning(warning) {
@@ -322,12 +322,12 @@ function responseLabel(meta = {}) {
 
 // Progressive status messages — the backend doesn't stream, so we cycle
 // through honest phase guesses so the wait feels like motion, not a void.
-// Each message is a real thing Gemma 4 + the agentic loop is doing.
+// Each message is a real thing the model + the agentic loop is doing.
 const TYPING_PHASES = [
-  { at: 0,  text: 'Calling Gemma 4 (26B-A4B on Google AI Studio)…' },
+  { at: 0,  text: 'Calling Gemini Flash-Lite on Google AI Studio…' },
   { at: 4,  text: 'Picking the right tool from the 5 available…' },
   { at: 9,  text: 'Searching the corpus and live data feeds…' },
-  { at: 16, text: 'Reading what Gemma 4 returned…' },
+  { at: 16, text: 'Reading what the model returned…' },
   { at: 22, text: 'Composing the answer with citations…' },
   { at: 32, text: 'Wrapping up the cited summary…' },
 ];
@@ -345,8 +345,8 @@ function addTyping() {
       </div>
       <div class="bg-white px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10 min-w-[320px]">
         <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5 flex items-center gap-2 flex-wrap">
-          <span>Gemma 4 thinking</span>
-          <span class="text-stone-400 font-mono normal-case tracking-normal">gemma-4-26b-a4b-it</span>
+          <span>Model thinking</span>
+          <span class="text-stone-400 font-mono normal-case tracking-normal" id="typing-model">gemini-3.5-flash-lite</span>
           <span id="typing-elapsed" class="text-stone-500 font-mono normal-case tracking-normal ml-auto">0.0s</span>
         </div>
         <div class="flex items-center gap-3">
@@ -422,7 +422,7 @@ imageInput.addEventListener('change', () => {
     imagePreviewName.textContent = file.name;
     imagePreview.classList.remove('hidden');
     imagePreview.classList.add('flex');
-    chatInput.placeholder = 'Ask Gemma 4 about this figure...';
+    chatInput.placeholder = 'Ask about this figure...';
   };
   reader.readAsDataURL(file);
 });
@@ -489,6 +489,13 @@ async function sendMessage(message) {
       return;
     }
     const data = await resp.json();
+    // Keep the footer and the waiting badge honest about which model answered.
+    if (data.model) {
+      ['model-badge', 'typing-model'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = data.model;
+      });
+    }
     addMessage('assistant', data.response, {
       sources: data.sources || [],
       toolsUsed: data.tools_used || [],
