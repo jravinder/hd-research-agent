@@ -173,8 +173,30 @@ def build_kb(max_new=None):
                     if str(pmid) in active_pmids}
     chunks_by_pmid = {}
     for chunk in previous.get("chunks", []):
-        if str(chunk["pmid"]) in active_pmids:
-            chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+        pmid = str(chunk["pmid"])
+        if pmid in active_pmids:
+            # Older KB exports used integer PMIDs. Corpus and paper metadata
+            # use strings; mixing the two creates a second abstract bucket
+            # when a full-text refresh fails.
+            chunks_by_pmid.setdefault(pmid, []).append({**chunk, "pmid": pmid})
+
+    # Some older exports contain full-text chunks without paper metadata.
+    # Preserve these as indexed papers so the bounded daily refresh does not
+    # mistake them for new papers and append an abstract alongside full text.
+    for pmid, cached_chunks in chunks_by_pmid.items():
+        if pmid in kb["papers"] or not any(c.get("pmcid") for c in cached_chunks):
+            continue
+        source = papers.get(pmid, {})
+        first = cached_chunks[0]
+        kb["papers"][pmid] = {
+            "pmid": pmid,
+            "pmcid": next(c["pmcid"] for c in cached_chunks if c.get("pmcid")),
+            "title": source.get("title") or first.get("title", ""),
+            "journal": source.get("journal", ""),
+            "date": source.get("date", ""),
+            "sections": list(dict.fromkeys(c.get("section", "") for c in cached_chunks)),
+            "chunk_count": len(cached_chunks),
+        }
 
     if max_new is not None:
         papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
