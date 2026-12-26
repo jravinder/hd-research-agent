@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:28:05.711937+00:00",
+  "generated_at": "2026-12-26T11:33:09.782395+00:00",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -18,7 +18,7 @@
       "fresh": true
     },
     "convergence": {
-      "source_date": "2026-12-26T11:28:05.671223",
+      "source_date": "2026-12-26T11:33:09.749440",
       "age_days": 0.0,
       "fresh": true
     },

@@ -63,7 +63,10 @@ class Round10Regressions(unittest.TestCase):
         validation = json.loads((Path(__file__).resolve().parents[1] / "data" /
                                  "clinical_validation.json").read_text())
         for hid in ("h010", "h011"):
-            self.assertEqual(validation["results"][hid]["verdict"], "not_verified")
+            # Any no-evidence verdict is right; the validator writes the last two.
+            self.assertIn(validation["results"][hid]["verdict"],
+                          ("not_verified", "no_trials_found", "not_checked"))
+            self.assertEqual(validation["results"][hid]["trials"], [])
             self.assertEqual(validation["results"][hid]["other_trials"], [])
 
     def test_completed_trials_are_reported_unavailable(self):

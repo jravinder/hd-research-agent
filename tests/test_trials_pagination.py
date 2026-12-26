@@ -30,7 +30,7 @@ class TrialPaginationTests(unittest.TestCase):
         with patch.object(data_fetcher.requests, "get", side_effect=pages(first, second)) as get:
             trials = data_fetcher.fetch_trials()
         self.assertEqual(len(trials), 161)
-        self.assertTrue(get.call_args_list[0].kwargs["params"]["countTotal"])
+        self.assertEqual(get.call_args_list[0].kwargs["params"]["countTotal"], "true")
         self.assertEqual(get.call_args_list[1].kwargs["params"]["pageToken"], "abc")
 
     def test_missing_next_page_token_cannot_publish_partial_trials(self):
