@@ -209,6 +209,9 @@ def run_experiment():
     high_rel = [r for r in all_results if r.get("relevance_score", 0) >= 60]
     print(f"High-relevance (score >=60): {len(high_rel)}")
 
+    if not all_results:
+        raise RuntimeError("No papers analyzed; preserving previous EXP-021 results and report")
+
     synthesis = synthesize_results(all_results, llm_fn)
     updated_score = synthesis.get("updated_score", 62)
     print(f"\nUpdated hypothesis score: {updated_score}/100")

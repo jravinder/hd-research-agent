@@ -20,11 +20,11 @@ import sys
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
-
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "api"))
+from scripts.public_assets import is_public_path
 
 # Force a backend that doesn't need GEMINI_API_KEY for the local preview.
 os.environ.setdefault("HD_LLM_BACKEND", "ollama")
@@ -60,8 +60,14 @@ class CombinedHandler(BaseHTTPRequestHandler):
         if path in ("/", ""):
             path = "/chat.html"
         local = (REPO / path.lstrip("/")).resolve()
-        if not str(local).startswith(str(REPO)):
+        if not local.is_relative_to(REPO.resolve()):
             self.send_response(403); self.end_headers(); return
+        try:
+            public = is_public_path(REPO, local.relative_to(REPO.resolve()))
+        except (ValueError, KeyError, OSError):
+            public = False
+        if not public:
+            self.send_response(404); self.end_headers(); return
         if not local.is_file():
             self.send_response(404); self.end_headers()
             self.wfile.write(b"not found")

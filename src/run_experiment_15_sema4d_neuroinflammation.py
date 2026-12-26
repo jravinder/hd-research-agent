@@ -111,11 +111,13 @@ def run():
             except Exception as e:
                 print(f"  [WARN] LLM analysis failed for {pmid}: {e}")
 
+    if not results:
+        raise RuntimeError("EXP-015: no papers were analyzed; keeping the previous publication")
+
     print(f"\n[EXP-015] Analyzed {len(results)} papers. Synthesizing...")
 
     synthesis_input = SYNTHESIS_PROMPT.format(
-        paper_summaries="\n".join(paper_summaries) if paper_summaries
-        else "No papers retrieved (API unavailable); synthesize from context."
+        paper_summaries="\n".join(paper_summaries)
     )
 
     synthesis = chat(synthesis_input, system="You are an expert HD neuroimmunologist.")

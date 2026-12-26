@@ -36,6 +36,10 @@ class RefreshStagingTests(unittest.TestCase):
             save('corpus.json', {'papers': {'1': {'pmid': '1'}}})
             save('data.json', {})
             save('preprints.json', {})
+            save('clinical_validation.json', {'validated_at': '2026-01-01T00:00:00+00:00', 'results': {}})
+            save('convergence.json', {'generated_at': '2026-01-01T00:00:00+00:00', 'ranked': []})
+            save('evidence_brief.json', {'generated_at': '2026-01-01T00:00:00+00:00', 'tiers': {}})
+            (root / 'data' / 'evidence_brief.md').write_text('# Evidence brief\n', encoding='utf-8')
             save('pipeline_log.json', [])
             (root / 'index.html').write_text('<!doctype html>')
             write_workspace(root)
@@ -47,6 +51,8 @@ class RefreshStagingTests(unittest.TestCase):
             save('corpus.json', refreshed)
             save('data.json', {'paper_scout_corpus': refreshed})
             write_workspace(root)
+            save('claim_sources.json', {'checked': '2026-12-22'})
+            (root / 'claims.html').write_text('Refreshed claim tree')
             save('unreviewed.json', {'must_not_publish': True})
             subprocess.run(commands[0], cwd=root, check=True, capture_output=True)
             git('checkout-index', '--all', f'--prefix={clean}/')
@@ -57,6 +63,9 @@ class RefreshStagingTests(unittest.TestCase):
             self.assertEqual(json.loads((clean / 'data/corpus.json').read_text()), refreshed)
             self.assertEqual(json.loads((clean / 'data/data.json').read_text())['paper_scout_corpus'],
                              refreshed)
+            self.assertEqual((clean / 'claims.html').read_text(), 'Refreshed claim tree')
+            self.assertEqual(json.loads((clean / 'data/claim_sources.json').read_text()),
+                             {'checked': '2026-12-22'})
             self.assertFalse((clean / 'data/unreviewed.json').exists(),
                              'Do not fix omitted inputs by staging all research outputs')
 

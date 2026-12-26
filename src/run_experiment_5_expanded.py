@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -379,8 +380,17 @@ def run():
     }
 
     results_path = DATA_DIR / "experiment_005_expanded_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2, default=str)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=results_path.parent,
+                                         prefix=f".{results_path.name}.",
+                                         suffix=".tmp", delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(results, f, indent=2, default=str)
+        os.replace(temporary, results_path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
     print(f"\n{'='*60}")
     print(f"  Experiment #5 complete!")

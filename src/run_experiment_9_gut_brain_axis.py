@@ -30,6 +30,7 @@ Model: Gemma 4 (local Ollama on Jetson AGX Orin)
 import json
 import os
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -473,10 +474,14 @@ def run():
         time.sleep(1)
 
     print(f"\n  Analyzed: {success}/{len(analyses)} papers")
+    if success == 0:
+        raise RuntimeError("EXP-009 has no successful paper analyses; preserving published artifacts")
 
     # Synthesis
     print(f"\nPhase 5: Synthesizing gut-brain cascade model...\n")
     synthesis = synthesize_gut_brain(analyses, papers)
+    if not isinstance(synthesis, dict) or synthesis.get("error"):
+        raise RuntimeError("EXP-009 synthesis failed; preserving published artifacts")
 
     gut_verdict = synthesis.get("gut_brain_verdict", "insufficient_data")
     gut_conf = synthesis.get("gut_brain_confidence", 0)
@@ -504,14 +509,27 @@ def run():
         "synthesis": synthesis,
     }
 
-    results_path = DATA_DIR / "experiment_009_gut_brain_axis_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2, default=str)
-
     report = generate_report(results)
+    results_path = DATA_DIR / "experiment_009_gut_brain_axis_results.json"
     report_path = DATA_DIR / "experiment_009_gut_brain_axis_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    staged = []
+    try:
+        # Complete both outputs before replacing either published artifact.
+        for destination, writer in (
+            (results_path, lambda handle: json.dump(results, handle, indent=2, default=str)),
+            (report_path, lambda handle: handle.write(report)),
+        ):
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=destination.parent,
+                prefix=f".{destination.name}.", delete=False,
+            ) as handle:
+                staged.append(Path(handle.name))
+                writer(handle)
+        for temporary, destination in zip(staged, (results_path, report_path)):
+            os.replace(temporary, destination)
+    finally:
+        for temporary in staged:
+            temporary.unlink(missing_ok=True)
 
     print(f"\n{'='*60}")
     print(f"  {EXP_ID} complete!")

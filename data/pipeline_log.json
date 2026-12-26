@@ -33,5 +33,41 @@
     },
     "new_papers_found": 70,
     "papers_analyzed": 0
+  },
+  {
+    "timestamp": "2026-12-22T22:32:28.755704",
+    "mode": "discover_only",
+    "results": {
+      "Paper Scout": "ok"
+    },
+    "new_papers_found": 106,
+    "papers_analyzed": 0
+  },
+  {
+    "timestamp": "2026-12-23T15:33:59.735268",
+    "mode": "discover_only",
+    "results": {
+      "Paper Scout": "ok"
+    },
+    "new_papers_found": 0,
+    "papers_analyzed": 0
+  },
+  {
+    "timestamp": "2026-12-24T15:27:48.840186",
+    "mode": "discover_only",
+    "results": {
+      "Paper Scout": "ok"
+    },
+    "new_papers_found": 2,
+    "papers_analyzed": 0
+  },
+  {
+    "timestamp": "2026-12-25T15:31:44.474419",
+    "mode": "discover_only",
+    "results": {
+      "Paper Scout": "ok"
+    },
+    "new_papers_found": 1,
+    "papers_analyzed": 0
   }
 ]
