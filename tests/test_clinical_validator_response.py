@@ -21,7 +21,7 @@ class ClinicalValidatorResponseTests(unittest.TestCase):
 
     def test_explicit_empty_studies_is_a_valid_negative_result(self):
         response = Mock(ok=True)
-        response.json.return_value = {"studies": []}
+        response.json.return_value = {"studies": [], "totalCount": 0}
         with patch.object(clinical_validator.requests, "get", return_value=response):
             self.assertEqual(clinical_validator.query_ctgov("metformin", hd_only=True), [])
 

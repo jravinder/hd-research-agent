@@ -29,7 +29,8 @@ class PreprintCacheAtomicTests(unittest.TestCase):
                     preprint_scout.save_preprints({"preprints": {}})
 
             self.assertEqual(json.loads(cache.read_text(encoding="utf-8")), previous)
-            self.assertEqual(list(cache.parent.iterdir()), [cache])
+            # The save holds a lock file beside the cache; it is gitignored.
+            self.assertEqual([p for p in cache.parent.iterdir() if p.suffix != ".lock"], [cache])
 
 
 if __name__ == "__main__":
