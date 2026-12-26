@@ -474,10 +474,14 @@ def run():
         time.sleep(1)
 
     print(f"\n  Analyzed: {success}/{len(analyses)} papers")
+    if success == 0:
+        raise RuntimeError("EXP-009 has no successful paper analyses; preserving published artifacts")
 
     # Synthesis
     print(f"\nPhase 5: Synthesizing gut-brain cascade model...\n")
     synthesis = synthesize_gut_brain(analyses, papers)
+    if not isinstance(synthesis, dict) or synthesis.get("error"):
+        raise RuntimeError("EXP-009 synthesis failed; preserving published artifacts")
 
     gut_verdict = synthesis.get("gut_brain_verdict", "insufficient_data")
     gut_conf = synthesis.get("gut_brain_confidence", 0)
