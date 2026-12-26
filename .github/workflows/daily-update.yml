@@ -52,7 +52,7 @@ jobs:
         run: pip install requests rich pytest
 
       - name: Scout HD preprints (biorxiv + medrxiv)
-        run: python src/agents/preprint_scout.py --days 30
+        run: python src/agents/preprint_scout.py --days 30 --incremental
         continue-on-error: true
 
       - name: Add full text for up to 10 new HD papers (PubMed Central)
@@ -73,6 +73,9 @@ jobs:
       - name: Synthesize evidence brief (triangulate score/trial/convergence)
         run: python src/evidence_synthesizer.py
         continue-on-error: true
+
+      - name: Rebuild the hypotheses page from the tracker
+        run: python scripts/build_hypotheses.py
 
       - name: Run tests before committing generated changes
         run: |

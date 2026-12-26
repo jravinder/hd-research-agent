@@ -1,0 +1,8 @@
+test_failed_replace_preserves_both_published_artifacts (test_experiment_19_artifact_safety.ArtifactSafetyTests.test_failed_replace_preserves_both_published_artifacts) ... ok
+test_failed_serialization_preserves_both_published_artifacts (test_experiment_19_artifact_safety.ArtifactSafetyTests.test_failed_serialization_preserves_both_published_artifacts) ... ok
+test_successful_publish_updates_both_artifacts (test_experiment_19_artifact_safety.ArtifactSafetyTests.test_successful_publish_updates_both_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
