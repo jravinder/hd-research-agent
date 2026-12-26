@@ -14,8 +14,10 @@ Usage:
 
 import argparse
 import json
+import os
 import re
 import sys as _sys
+import tempfile
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from hd_relevance import is_hd_paper  # noqa: E402
@@ -70,8 +72,17 @@ def load_preprints():
 
 def save_preprints(state):
     PREPRINTS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(PREPRINTS_FILE, "w") as f:
-        json.dump(state, f, indent=2, default=str)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=PREPRINTS_FILE.parent,
+                                         prefix=f".{PREPRINTS_FILE.name}.",
+                                         delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(state, f, indent=2, default=str)
+        os.replace(temporary, PREPRINTS_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def load_corpus_titles():
