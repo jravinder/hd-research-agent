@@ -183,7 +183,7 @@ def build():
     print(f"\n{'='*50}")
     print(f"  Vector Search Builder")
     print(f"  Model: {EMBED_MODEL}")
-    print(f"  Redis: {REDIS_URL}")
+    print("  Redis: configured")
     print(f"{'='*50}\n")
 
     # Load KB
