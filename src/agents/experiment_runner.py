@@ -10,6 +10,8 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from data_store import data_file_lock, replace_json
 from llm_gate import llm_blocker
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,22 +21,22 @@ STATUS_FILE = ROOT / "data" / "pipeline_component_status.json"
 def _load_status():
     if not STATUS_FILE.exists():
         return {}
-    try:
-        payload = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return payload if isinstance(payload, dict) else {}
+    payload = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Component status must be a JSON object")
+    return payload
 
 
 def record(component, state, detail):
-    status = _load_status()
-    status[component] = {
-        "state": state,
-        "detail": detail,
-        "checked_at": datetime.now().isoformat(timespec="seconds"),
-    }
     STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    STATUS_FILE.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    with data_file_lock(STATUS_FILE):
+        status = _load_status()
+        status[component] = {
+            "state": state,
+            "detail": detail,
+            "checked_at": datetime.now().isoformat(timespec="seconds"),
+        }
+        replace_json(STATUS_FILE, status)
 
 
 def main(argv=None):
