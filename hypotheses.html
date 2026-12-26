@@ -133,7 +133,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
   <h1>Drug ideas</h1>
   <p class="lead">80 drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
   <p class="caution">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
-  <p class="dates">Scores refreshed <b>2026-07-15</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-12-26</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-12-26</b></p>
+  <p class="dates">Scores refreshed <b>2026-12-26</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-12-26</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-12-26</b></p>
 
   <!-- Where a hypothesis on this page comes from, and where it stops. -->
   <section aria-labelledby="pipeline-heading">
@@ -184,6 +184,41 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
   <p class="count" id="hyp-count" role="status" aria-live="polite"></p>
 
   <div id="hypotheses-list">
+
+    <article class="hyp-card row" data-group="exploring" data-score="90" id="h003">
+      <div class="num">
+        <span class="num-v">90</span>
+        <span class="num-u">/100</span>
+        <span class="num-rail strong"><i style="width:90%"></i></span>
+      </div>
+      <div class="rowbody">
+        <h3>Metformin</h3>
+        <p class="target">mTOR / AMPK / autophagy</p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
+        <p class="rat">Promotes autophagy which may help clear mutant HTT aggregates</p>
+        <details>
+          <summary>Evidence and sources · 1 for, 1 trial</summary>
+          <div class="detail">
+          <div class="ev">
+            <div>
+              <h4 class="ev-h">What supports it</h4>
+              <ul class="ev-list">
+              <li>Caloric restriction mimetics (like Metformin) rewire the AMPK-mTOR-ULK1 signaling nexus to restore autophagic proteostasis, a process failure linked to the accumulation of toxic protein aggregates characteristic of Huntington&#x27;s disease. [<a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="src">42833312</a>]</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="ev-h against">What argues against it</h4>
+              <ul class="ev-list">
+              <li class="muted">Nothing recorded yet.</li>
+              </ul>
+            </div>
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04826692" target="_blank" rel="noopener noreferrer" class="src">NCT04826692</a> <span class="muted">PHASE3 · COMPLETED</span> TEsting METformin Against Cognitive Decline in HD</li></ul></div><p class="note"><span class="note-h">Counter-evidence search</span> The provided evidence discusses Metformin&#x27;s effects on inflammation (ARDS), Alzheimer&#x27;s disease, and general metabolic pathways, but none of the studies directly address the mechanism of mutant HTT aggregation or the specific role of Metformin in promoting autophagy for clearing these aggregates. Therefore, the evidence does not genuinely challenge the core hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42833312</a></div></div>
+          </div>
+        </details>
+        <p class="rowfoot">h003 · scored 2026-12-26</p>
+      </div>
+    </article>
 
     <article class="hyp-card row" data-group="exploring" data-score="90" id="h017">
       <div class="num">
@@ -259,6 +294,43 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
           </div>
         </details>
         <p class="rowfoot">h009 · scored 2026-06-27</p>
+      </div>
+    </article>
+
+    <article class="hyp-card row" data-group="exploring" data-score="88" id="h004">
+      <div class="num">
+        <span class="num-v">88</span>
+        <span class="num-u">/100</span>
+        <span class="num-rail strong"><i style="width:88%"></i></span>
+      </div>
+      <div class="rowbody">
+        <h3>Rapamycin</h3>
+        <p class="target">mTOR</p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="rat">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models</p>
+        <details>
+          <summary>Evidence and sources · 2 for</summary>
+          <div class="detail">
+          <div class="ev">
+            <div>
+              <h4 class="ev-h">What supports it</h4>
+              <ul class="ev-list">
+              <li>Rapamycin, an mTOR inhibitor, is recognized as a promising therapeutic agent for various neurodegenerative and central nervous system disorders, supporting its general utility in HD. [<a href="https://pubmed.ncbi.nlm.nih.gov/43145658/" target="_blank" rel="noopener noreferrer" class="src">43145658</a>]</li>
+              <li>The failure of neuronal proteostasis is linked to aging and neurodegenerative diseases, specifically naming Huntington&#x27;s disease (HD) as a condition where restoring autophagic proteostasis via the AMPK-mTOR-ULK1 axis is critical. [<a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="src">42833312</a>]</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="ev-h against">What argues against it</h4>
+              <ul class="ev-list">
+              <li class="muted">Nothing recorded yet.</li>
+              </ul>
+            </div>
+          </div><p class="note"><span class="note-h">Counter-evidence search</span> The evidence does not disprove the mechanism but introduces significant caveats regarding the complexity of neurodegeneration, highlighting risks like lysosomal damage and the role of microglial interference. These findings suggest that the clearance of mutant HTT is not a simple process and that mTOR inhibition may be insufficient or even detrimental without addressing these complex cellular checkpoints.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43145658/" target="_blank" rel="noopener noreferrer" class="chip">PMID 43145658</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42833312/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42833312</a></div></div>
+          </div>
+        </details>
+        <p class="rowfoot">h004 · scored 2026-12-26</p>
       </div>
     </article>
 
@@ -1468,28 +1540,6 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       </div>
     </article>
 
-    <article class="hyp-card row" data-group="exploring" data-score="72" id="h003">
-      <div class="num">
-        <span class="num-v">72</span>
-        <span class="num-u">/100</span>
-        <span class="num-rail mid"><i style="width:72%"></i></span>
-      </div>
-      <div class="rowbody">
-        <h3>Metformin</h3>
-        <p class="target">mTOR / AMPK / autophagy</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
-        <p class="rat">Promotes autophagy which may help clear mutant HTT aggregates</p>
-        <details>
-          <summary>Evidence and sources · 1 trial</summary>
-          <div class="detail">
-          <div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04826692" target="_blank" rel="noopener noreferrer" class="src">NCT04826692</a> <span class="muted">PHASE3 · COMPLETED</span> TEsting METformin Against Cognitive Decline in HD</li></ul></div><p class="note"><span class="note-h">Counter-evidence search</span> The provided evidence discusses Metformin&#x27;s effects on inflammation (ARDS), Alzheimer&#x27;s disease, and general metabolic pathways, but none of the studies directly address the mechanism of mutant HTT aggregation or the specific role of Metformin in promoting autophagy for clearing these aggregates. Therefore, the evidence does not genuinely challenge the core hypothesis.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
-            <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
-          </div>
-        </details>
-        <p class="rowfoot">h003 · scored 2026-03-29</p>
-      </div>
-    </article>
-
     <article class="hyp-card row" data-group="exploring" data-score="71" id="h079">
       <div class="num">
         <span class="num-v">71</span>
@@ -2301,28 +2351,6 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
           </div>
         </details>
         <p class="rowfoot">h018 · scored 2026-06-29</p>
-      </div>
-    </article>
-
-    <article class="hyp-card row" data-group="exploring" data-score="68" id="h004">
-      <div class="num">
-        <span class="num-v">68</span>
-        <span class="num-u">/100</span>
-        <span class="num-rail low"><i style="width:68%"></i></span>
-      </div>
-      <div class="rowbody">
-        <h3>Rapamycin</h3>
-        <p class="target">mTOR</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span><span class="badge caution">Counter-evidence weakens this</span></p>
-        <p class="rat">mTOR inhibitor demonstrated clearance of mutant HTT in preclinical models</p>
-        <details>
-          <summary>Evidence and sources</summary>
-          <div class="detail">
-          <p class="note"><span class="note-h">Counter-evidence search</span> The evidence does not disprove the mechanism but introduces significant caveats regarding the complexity of neurodegeneration, highlighting risks like lysosomal damage and the role of microglial interference. These findings suggest that the clearance of mutant HTT is not a simple process and that mTOR inhibition may be insufficient or even detrimental without addressing these complex cellular checkpoints.</p><div><h4 class="ev-h">Sources</h4><div class="chips">
-            <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
-          </div>
-        </details>
-        <p class="rowfoot">h004 · scored 2026-03-29</p>
       </div>
     </article>
 

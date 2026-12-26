@@ -206,7 +206,7 @@
         "pmid": "39973379",
         "title": "Huntington's Disease Clinical Trials Update: September 2024.",
         "date": "2024-10-26",
-        "citations": 18,
+        "citations": 20,
         "kind": "",
         "abstract_match": "AMT-130"
       },
@@ -529,7 +529,7 @@
         "pmid": "39973379",
         "title": "Huntington's Disease Clinical Trials Update: September 2024.",
         "date": "2024-10-26",
-        "citations": 18,
+        "citations": 20,
         "kind": "",
         "abstract_match": "PTC518"
       },
@@ -780,17 +780,17 @@
         "kind": ""
       },
       {
-        "pmid": "29692729",
-        "title": "Pridopidine Reverses Phencyclidine-Induced Memory Impairment.",
-        "date": "2018-04-10",
-        "citations": 11,
-        "kind": ""
-      },
-      {
         "pmid": "28449367",
         "title": "Metoprolol-pridopidine drug-drug interaction and food effect assessments of pridopidine, a new drug for treatment of Huntington's disease.",
         "date": "2017-06-21",
         "citations": 5,
+        "kind": ""
+      },
+      {
+        "pmid": "29692729",
+        "title": "Pridopidine Reverses Phencyclidine-Induced Memory Impairment.",
+        "date": "2018-04-10",
+        "citations": 11,
         "kind": ""
       },
       {
@@ -863,7 +863,7 @@
         "pmid": "20667452",
         "title": "In vivo pharmacology of the dopaminergic stabilizer pridopidine.",
         "date": "2010-07-24",
-        "citations": 47,
+        "citations": 50,
         "kind": ""
       },
       {

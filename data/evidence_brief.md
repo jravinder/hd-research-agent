@@ -2,13 +2,13 @@
 
 _Generated 2026-12-26. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
-_Source dates: hypothesis_score 2026-07-15 (older than 45 days); clinical_trials 2026-12-26; convergence 2026-12-26; funding 2026-07-03 (older than 45 days)._
+_Source dates: hypothesis_score 2026-12-26; clinical_trials 2026-12-26; convergence 2026-12-26; funding 2026-07-03 (older than 45 days)._
 
 > Tiers use corroborating signals as of the source dates above. Experiment mentions alone do not establish support.
 
 | Tier | Drug | Score | Trial | Exps | Funded | Axes |
 |------|------|-------|-------|------|--------|------|
-| C | Metformin | 72 | in hd trials | 0 | — | 2/4 |
+| C | Metformin | 90 | in hd trials | 0 | — | 2/4 |
 | C | Nicotinamide Riboside (NR) / NMN | 76 | in hd trials | 0 | — | 2/4 |
 | C | SKY-0515 (oral RNA splicing modifier) | 79 | in hd trials | 0 | — | 2/4 |
 | C | Votoplam (Novartis) | 76 | in hd trials | 0 | — | 2/4 |
@@ -32,6 +32,7 @@ _Source dates: hypothesis_score 2026-07-15 (older than 45 days); clinical_trials
 | C | Thiamine (Vitamin B1) + Biotin (Vitamin  | 55 | in hd trials | 0 | — | 1/4 |
 | C | Memantine / amantadine (NMDA receptor an | 62 | in hd trials | 0 | — | 1/4 |
 | C | Glymphatic clearance enhancers (melatoni | 62 | in hd trials | 0 | — | 1/4 |
+| D | Rapamycin | 88 | drug in other trials | 0 | — | 1/4 |
 | D | anle138b | 90 | drug in other trials | 0 | — | 1/4 |
 | D | CYP46A1 activators (efavirenz) | 88 | drug in other trials | 0 | — | 1/4 |
 | D | HTT1a-selective ASO/RNA therapy | 85 | not checked | 0 | — | 1/4 |
@@ -63,7 +64,6 @@ _Source dates: hypothesis_score 2026-07-15 (older than 45 days); clinical_trials
 | D | CDK5/p25 axis inhibitors (roscovitine /  | 71 | drug in other trials | 0 | — | 1/4 |
 | D | Neuroprotective flavonoids (quercetin /  | 71 | drug in other trials | 0 | — | 1/4 |
 | D | MSH3 ATPase inhibitors / MutSβ (MSH2-MSH | 76 | no trials found | 0 | — | 1/4 |
-| D | Rapamycin | 68 | drug in other trials | 0 | — | 0/4 |
 | D | ECM-targeting agents (hyaluronidase, mat | 65 | drug in other trials | 0 | — | 0/4 |
 | D | HD-specific kinase inhibitors (MXRA8 pat | 68 | not checked | 0 | — | 0/4 |
 | D | SPN excitability modulators (KATP channe | 66 | no trials found | 0 | — | 0/4 |
