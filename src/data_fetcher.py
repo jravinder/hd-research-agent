@@ -348,6 +348,8 @@ def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
                 enrollment_type = ""
 
             nct_id = ident.get("nctId", "")
+            if not isinstance(nct_id, str) or not nct_id.strip():
+                raise ValueError("ClinicalTrials.gov returned a study without an NCT ID")
             trials.append({
                 "nct_id": nct_id,
                 "title": ident.get("briefTitle", ""),

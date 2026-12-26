@@ -182,6 +182,15 @@ class FetchResilienceTests(OfflineTest):
         self.assertEqual(result["hdbuzz"], self.cached["hdbuzz"])
         self.assertEqual(result["source_status"]["hdbuzz"]["status"], "error")
         self.assertEqual(result["source_status"]["hdbuzz"]["last_updated"], OLD)
+    def test_trial_without_nct_id_preserves_cached_trials_and_freshness(self):
+        self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
+            "identificationModule": {"briefTitle": "Incomplete trial"},
+            "statusModule": {"overallStatus": "RECRUITING"},
+        }}]})
+        result = df.run()
+        self.assertEqual(result["trials"], self.cached["trials"])
+        self.assertEqual(result["source_status"]["trials"]["status"], "error")
+        self.assertEqual(result["source_status"]["trials"]["last_updated"], OLD)
 
     def test_pubmed_detail_failure_preserves_papers(self):
         self.routes[df.PUBMED_SEARCH] = response({"esearchresult": {"idlist": ["1"]}})
