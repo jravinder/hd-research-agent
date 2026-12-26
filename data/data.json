@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-26T11:31:54.855858",
+  "last_updated": "2026-12-26T14:02:21.877303",
   "papers": [
     {
       "pmid": "43113461",
@@ -37,6 +37,26 @@
       ],
       "hd_relevance_score": 33,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43182900/"
+    },
+    {
+      "pmid": "43176283",
+      "title": "CYP46A1 and Cholesterol Metabolism Dysregulation in Neurodegenerative Diseases: Mechanisms and Therapeutic Perspectives, with a Focus on Huntington's Disease.",
+      "abstract": "CYP46A1, the neuronal cholesterol 24-hydroxylase, plays a central role in maintaining brain cholesterol homeostasis by converting cholesterol into 24S-hydroxycholesterol (24-OHC), facilitating its turnover and excretion. Brain cholesterol metabolism is tightly coordinated between neurons and astrocytes, the latter supplying cholesterol necessary for neuronal function. Dysregulation of CYP46A1 and 24-OHC metabolism has been implicated in multiple neurodegenerative diseases, including Alzheimer's ",
+      "journal": "International journal of molecular sciences",
+      "pub_date": "2026 Nov",
+      "authors": "Parsai LH, Betuing S, Cartier N",
+      "keywords": [
+        "24S-hydroxycholesterol",
+        "Alzheimer\u2019s disease",
+        "CYP46A1",
+        "Huntington\u2019s disease",
+        "Parkinson\u2019s disease",
+        "astrocyte\u2013neuron crosstalk",
+        "brain cholesterol metabolism",
+        "clinical trials"
+      ],
+      "hd_relevance_score": 28,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43176283/"
     },
     {
       "pmid": "42801535",
@@ -120,17 +140,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43186682/"
     },
     {
-      "pmid": "41922802",
-      "title": "ATF3-dependent formation of inclusion bodies in polyQ-expressing human iPSC-derived neurons confers cellular protection.",
-      "abstract": "Huntington's disease (HD) is an incurable, neurodegenerative disorder. While the causative mutation - CAG expansions within the coding region of the Huntingtin (HTT) gene - has been identified over 30 years ago, the pathological mechanisms underlying HD are still not clear. The abnormal CAG track encodes a polyglutamine (polyQ) expanded protein, which leads to HTT protein misfolding. These polyQ aggregates can form insoluble inclusion bodies (IBs); however, whether IBs are protective or detrimen",
-      "journal": "Cell death and differentiation",
-      "pub_date": "2026 Dec",
-      "authors": "Oweis W, Nissim-Rafinia M, Dvir E",
-      "keywords": [],
-      "hd_relevance_score": 26,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
-    },
-    {
       "pmid": "43180412",
       "title": "Derivation and characterization of dermal fibroblast cell line from Huntington's disease patient with reduced penetrance allele.",
       "abstract": "Huntington's disease (HD) is an autosomal dominant neurodegenerative disorder caused by CAG-repeat expansion in the HTT gene. Alleles with 36-39 CAG repeats are classified as having reduced penetrance (RP) and are associated with a later onset, greater phenotypic heterogeneity, and atypical clinical presentation. Cellular models derived from patients carrying such alleles remain scarce, limiting our understanding of how mutations RP diapason affect cell physiology. In this study, we \u00a0established",
@@ -148,6 +157,17 @@
       ],
       "hd_relevance_score": 26,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43180412/"
+    },
+    {
+      "pmid": "41922802",
+      "title": "ATF3-dependent formation of inclusion bodies in polyQ-expressing human iPSC-derived neurons confers cellular protection.",
+      "abstract": "Huntington's disease (HD) is an incurable, neurodegenerative disorder. While the causative mutation - CAG expansions within the coding region of the Huntingtin (HTT) gene - has been identified over 30 years ago, the pathological mechanisms underlying HD are still not clear. The abnormal CAG track encodes a polyglutamine (polyQ) expanded protein, which leads to HTT protein misfolding. These polyQ aggregates can form insoluble inclusion bodies (IBs); however, whether IBs are protective or detrimen",
+      "journal": "Cell death and differentiation",
+      "pub_date": "2026 Dec",
+      "authors": "Oweis W, Nissim-Rafinia M, Dvir E",
+      "keywords": [],
+      "hd_relevance_score": 26,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
     },
     {
       "pmid": "43230975",
@@ -226,6 +246,24 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/"
     },
     {
+      "pmid": "43154995",
+      "title": "Power-cut in Huntington disease: mitophagy and mitochondrial quality-control failure in human induced neurons.",
+      "abstract": "Mitochondria sustain the energetic and stress-adaptive demands of neurons, and defects in their maintenance have wide-ranging consequences in neurodegenerative diseases. Huntington disease (HD) is associated with profound mitochondrial dysfunction driven by both toxic effects of mutant huntingtin (mHTT) and disruption of physiological HTT (huntingtin) functions. Increasing evidence indicates that impaired mitochondrial quality control (MQC), including mitophagy-related processes, contributes to ",
+      "journal": "Autophagy",
+      "pub_date": "2026 Dec",
+      "authors": "Kis B, Abbas Anoir A, M\u00e1rta Mez\u0151 Z",
+      "keywords": [
+        "Autophagy",
+        "direct reprogramming",
+        "mitochondria",
+        "mutant huntingtin",
+        "neurodegeneration",
+        "neuronal aging"
+      ],
+      "hd_relevance_score": 24,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43154995/"
+    },
+    {
       "pmid": "43138045",
       "title": "Mutant Huntingtin disrupts global DNA methylation in human iPSC-derived cerebral organoids.",
       "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion (>39) in the HTT gene. Although typically late-onset, HD exhibits early neurodevelopmental alterations, with DNA methylation serving as a key epigenetic mechanism. Here, we sought to explore neurodevelopmental changes in DNA methylation using cerebral organoids derived from juvenile (72Q and 180Q) isogenic HD pluripotent stem cells. HD organoids display extensive, CAG-length-dependent global DNA hypomethylat",
@@ -288,41 +326,6 @@
       ],
       "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42936110/"
-    },
-    {
-      "pmid": "42860925",
-      "title": "Plasma Lipid Remodeling across Preclinical Burden, Disease Onset, and Early Motor Severity in Huntington's Disease.",
-      "abstract": "Huntington's disease (HD) evolves silently for years before motor onset, yet the systemic metabolic alterations accompanying cumulative exposure to mutant huntingtin and disease progression remain poorly understood. We aimed to identify plasma metabolic signatures associated with disease burden, disease onset and motor severity in HD. Mutation carriers with 36 or more cytosine-adenine-guanine (CAG) repeats in the HTT gene were prospectively recruited and classified as premanifest or early manife",
-      "journal": "Movement disorders : official journal of the Movement Disorder Society",
-      "pub_date": "2026 Dec",
-      "authors": "Bendimerad M, Bonneau D, Scherer-Gagou C",
-      "keywords": [
-        "Huntington's disease",
-        "docosahexaenoic acid",
-        "enrichment analysis",
-        "lipidomics",
-        "metabolomics",
-        "palmitoleic acid"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42860925/"
-    },
-    {
-      "pmid": "43138918",
-      "title": "N6-methyladenosine RNA modification in neurodegenerative diseases: From molecular mechanisms to therapeutic opportunities.",
-      "abstract": "N6-methyladenosine (m6A) is the most abundant internal modification on eukaryotic mRNA and plays a critical role in post-transcriptional regulation. Accumulating evidence has linked aberrant m6A to Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis. This review summarizes how m6A contributes to these disorders through shared and disease-specific mechanisms. In AD, m6A is associated with amyloid-beta and tau pathology, neuroinflammation, and synaptic",
-      "journal": "Experimental and molecular pathology",
-      "pub_date": "2026 Dec",
-      "authors": "Wang Z, Li K",
-      "keywords": [
-        "Alzheimer's disease",
-        "Amyotrophic lateral sclerosis",
-        "Huntington's disease",
-        "Parkinson's disease",
-        "m6A modification"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43138918/"
     }
   ],
   "trials": [
@@ -1225,23 +1228,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:31:54.855858",
-      "last_updated": "2026-12-26T11:31:54.855858"
+      "last_attempt": "2026-12-26T14:02:21.877303",
+      "last_updated": "2026-12-26T14:02:21.877303"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:31:54.855858",
-      "last_updated": "2026-12-26T11:31:54.855858"
+      "last_attempt": "2026-12-26T14:02:21.877303",
+      "last_updated": "2026-12-26T14:02:21.877303"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:31:54.855858",
-      "last_updated": "2026-12-26T11:31:54.855858"
+      "last_attempt": "2026-12-26T14:02:21.877303",
+      "last_updated": "2026-12-26T14:02:21.877303"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:31:54.855858",
-      "last_updated": "2026-12-26T11:31:54.855858"
+      "last_attempt": "2026-12-26T14:02:21.877303",
+      "last_updated": "2026-12-26T14:02:21.877303"
     }
   },
   "paper_scout_corpus": {
@@ -6454,8 +6457,8 @@
         }
       }
     },
-    "last_run": "2026-12-26T11:24:48.186829",
-    "total_runs": 27,
+    "last_run": "2026-12-26T13:57:42.706454",
+    "total_runs": 28,
     "last_lookback_days": 60,
     "last_mode": "discover_only"
   }

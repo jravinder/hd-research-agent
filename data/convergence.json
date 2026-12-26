@@ -1,8 +1,18 @@
 {
-  "generated_at": "2026-12-26T11:28:05.671223",
+  "generated_at": "2026-12-26T14:06:32.789618",
   "method": "convergence = 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 0 / none 0)",
   "note": "Experiment mentions are descriptive, not independent replication: a report can mention a candidate negatively. No experiment bonus is awarded until findings have a verified direction.",
   "ranked": [
+    {
+      "id": "h003",
+      "drug": "Metformin",
+      "hypothesis_score": 90,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 57.0
+    },
     {
       "id": "h033",
       "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
@@ -118,16 +128,6 @@
       "corroborating_experiment_count": 0,
       "clinical_verdict": "in_hd_trials",
       "convergence_score": 51.9
-    },
-    {
-      "id": "h003",
-      "drug": "Metformin",
-      "hypothesis_score": 72,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "in_hd_trials",
-      "convergence_score": 51.6
     },
     {
       "id": "h028",
@@ -279,6 +279,16 @@
       "corroborating_experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 27.0
+    },
+    {
+      "id": "h004",
+      "drug": "Rapamycin",
+      "hypothesis_score": 88,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 26.4
     },
     {
       "id": "h012",
@@ -594,16 +604,6 @@
       "corroborating_experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 20.7
-    },
-    {
-      "id": "h004",
-      "drug": "Rapamycin",
-      "hypothesis_score": 68,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "drug_in_other_trials",
-      "convergence_score": 20.4
     },
     {
       "id": "h018",
