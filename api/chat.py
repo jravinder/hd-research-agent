@@ -1,6 +1,6 @@
 """HD Research Hub Chatbot API — Vercel Serverless Function (Gemma 4 agentic).
 
-Powered by Google Gemma 4 via Google AI Studio (`gemma-4-31b-it`) using
+Powered by Google AI Studio (`gemini-3.5-flash-lite` by default) using
 native function calling and multimodal vision. Replaces the previous
 NVIDIA NIM (Nemotron) backend.
 
@@ -22,6 +22,7 @@ JSON loads; everything else is stateless. No streaming.
 
 import base64
 import json
+from concurrent.futures import ThreadPoolExecutor
 import logging
 import os
 import re
@@ -94,6 +95,7 @@ YOU HAVE TOOLS. Use them. Prefer calling a tool over guessing.
 - get_clinical_trials(status?, limit?) — current HD trials from ClinicalTrials.gov
 - get_target_info(gene) — ranked HD targets table (HTT, IL-6, etc.)
 - get_experiment_findings(n?, experiment?, query?) — saved experiment findings and unvalidated hypotheses. Pass the EXP identifier as experiment when the conversation names a specific experiment.
+- get_drug_hypotheses(query?, n?, min_score?, status?) — this project's scored drug repurposing ideas, with the scoring scale
 - get_latest_papers(days?, limit?) — most recent papers in the corpus
 
 Call one or more tools when the question is research-facing. Compose the answer from tool results.
@@ -201,7 +203,7 @@ def _english_for_check(message: str, language: str) -> str:
         if english and english != message:  # Sarvam returns the input on error.
             return english
     try:
-        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0)
+        return ask(message, system=TRANSLATE_FOR_CHECK, temperature=0, model=CHAT_MODEL)
     except Exception:
         return ""
 
@@ -371,6 +373,7 @@ _LEAK_MARKERS = (
 _TOOL_NAMES = (
     'search_papers', 'get_clinical_trials', 'get_target_info',
     'get_experiment_findings', 'get_latest_papers', 'check_drug_trials',
+    'get_drug_hypotheses',
 )
 
 
@@ -426,11 +429,24 @@ LEAK_FALLBACK = (
 )
 
 
-def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
+# Size of each tool result the model reads back. Kept at 6000: the shoe-page
+# source corrections must survive whole (tests/test_evidence_retrieval.py).
+TOOL_RESULT_CHARS = int(os.environ.get("HD_TOOL_RESULT_CHARS", "6000"))
+# The routed path sends its results straight into the one call that writes the
+# answer. Generation time rises with both the prompt and the answer, and live
+# timings showed a single call taking most of the budget, so that path keeps
+# the payload and the answer short.
+FAST_TOOL_RESULT_CHARS = int(os.environ.get("HD_FAST_TOOL_RESULT_CHARS", "2500"))
+FAST_ANSWER_TOKENS = int(os.environ.get("HD_FAST_ANSWER_TOKENS", "700"))
+
+
+def _format_tool_result_for_model(name: str, args: dict, result: dict,
+                                  limit: int | None = None) -> str:
     """Compact, model-readable summary of a tool result, capped in size."""
+    limit = limit or TOOL_RESULT_CHARS
     snippet = json.dumps(result, separators=(",", ":"))
-    if len(snippet) > 6000:
-        snippet = snippet[:6000] + " …(truncated)"
+    if len(snippet) > limit:
+        snippet = snippet[:limit] + " …(truncated)"
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
@@ -467,6 +483,20 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
             source["source_path"] = source.get("report") or source.get("results", "")
             sources.append(source)
             seen.add(("experiment", identifier))
+        for row in result.get("trials") or []:
+            if not isinstance(row, dict):
+                continue
+            nct = str(row.get("nct_id") or "").strip().upper()
+            if not re.fullmatch(r"NCT[0-9]{8}", nct) or ("trial", nct) in seen:
+                continue
+            seen.add(("trial", nct))
+            detail = " / ".join(str(row.get(k) or "").strip()
+                                for k in ("status", "phase") if str(row.get(k) or "").strip())
+            sources.append({"source_kind": "trial", "nct_id": nct,
+                            "title": str(row.get("title") or nct)[:160],
+                            "section": detail[:160],
+                            "sponsor": str(row.get("sponsor") or "")[:120],
+                            "source_url": f"https://clinicaltrials.gov/study/{nct}"})
         for field in ("results", "papers", "experiment_findings"):
             for row in result.get(field) or []:
                 if not isinstance(row, dict):
@@ -510,6 +540,32 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
 MAX_TOOL_CALLS_PER_TURN = 3
 
+# The serverless function is killed at 60 seconds (vercel.json maxDuration), and
+# a kill shows the reader a bare "service unavailable" with none of the sources
+# we already retrieved. So the loop works to its own, shorter budget: each
+# provider call is given only the time that is left, and when too little is
+# left for another call we answer from what we have.
+# The hosted model the chatbot answers with. Gemma 4 on AI Studio needs 35 to 50
+# seconds for one call, which does not fit a 60 second function; Flash-Lite is on
+# the same free tier and answers in a few seconds. Kept separate from
+# HD_AISTUDIO_MODEL, which the research pipeline also reads.
+CHAT_MODEL = os.environ.get("HD_CHAT_MODEL", "gemini-3.5-flash-lite")
+
+CHAT_BUDGET_SECONDS = float(os.environ.get("HD_CHAT_BUDGET_SECONDS", "52"))
+MIN_CALL_SECONDS = float(os.environ.get("HD_CHAT_MIN_CALL_SECONDS", "6"))
+# Time held back for the turn that actually writes the answer. Without it the
+# planning call and the tools can spend the whole budget, and the reader gets
+# an honest "I ran out of time" instead of the answer the sources support.
+COMPOSE_RESERVE_SECONDS = float(os.environ.get("HD_CHAT_COMPOSE_RESERVE", "18"))
+
+
+TIMEOUT_FALLBACK = (
+    "This question took longer than the time I have for one answer. "
+    "Anything I retrieved before running out is listed below. A narrower "
+    "question (one drug, one gene, one trial) answers faster.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
 
 INCOMPLETE_FALLBACK = (
     "I could not complete a reliable answer to this question. "
@@ -517,6 +573,78 @@ INCOMPLETE_FALLBACK = (
     "*This is AI-generated research analysis, not medical advice.*"
 )
 
+
+# -------- Fast path: route the obvious questions ------------------------- #
+#
+# Every answer used to cost two provider calls: one where the model asks for a
+# tool, one where it writes the answer. Each costs around twenty seconds, so
+# anything needing two tool rounds ran out of time before it said anything.
+#
+# Most questions people actually ask name what they want: trials, papers, a
+# gene, an experiment. Those are routed straight to the tools, and the model is
+# called once, to write the answer. The model still decides everything it says;
+# the router only decides what to look up, and anything it does not recognise
+# goes down the old path unchanged.
+
+TRIAL_WORDS = re.compile(r"\b(trial|trials|recruiting|enrolling|enrollment|study sites)\b", re.I)
+RECRUITING_WORDS = re.compile(r"\b(recruiting|enrolling|open|right now|currently)\b", re.I)
+LATEST_WORDS = re.compile(r"\b(latest|newest|recent news|this week|this month|just published)\b", re.I)
+PAPER_WORDS = re.compile(r"\b(paper|papers|study|studies|literature|evidence|research say|published)\b", re.I)
+SCORING_ONLY = re.compile(r"\b(how|what|explain|work|works|method|highest|top|best)\b", re.I)
+HYPOTHESIS_WORDS = re.compile(r"\b(repurpos\w*|hypothes\w*|drug idea\w*|candidate\w*|scored|scoring|score|ranked|ranking|shortlist)\b", re.I)
+EXPERIMENT_WORDS = re.compile(r"\b(experiment|exp-\d+|your run|you ran)\b", re.I)
+EXPERIMENT_ID = re.compile(r"\b(EXP-\d+)\b", re.I)
+GENE_TOKEN = re.compile(r"\b([A-Z][A-Z0-9]{2,7})\b")
+# Words that look like a gene symbol but are not one.
+NOT_GENES = {"HD", "AI", "DNA", "RNA", "CAG", "FDA", "NIH", "PMID", "NCT", "CRISPR",
+             "MRI", "PET", "USA", "EU", "LLM", "API", "HDSA", "HDBUZZ", "HDYO"}
+# "What evidence supports that?" points back at the conversation, so what to
+# look up depends on what was said. The model plans those for itself.
+BACKREF = re.compile(r"\b(that|this|it|those|them|these|they)\b", re.I)
+
+
+def plan_tools(question: str) -> list[tuple[str, dict]]:
+    """What to look up before the model is asked anything, or []."""
+    q = question or ""
+    plan: list[tuple[str, dict]] = []
+
+    without_ids = EXPERIMENT_ID.sub(" ", q)
+    genes = [g for g in dict.fromkeys(GENE_TOKEN.findall(without_ids)) if g not in NOT_GENES]
+
+    named_experiment = EXPERIMENT_ID.search(q)
+    if (BACKREF.search(q) and not genes and not named_experiment
+            and not TRIAL_WORDS.search(q) and not HYPOTHESIS_WORDS.search(q)):
+        return []
+
+    if TRIAL_WORDS.search(q) and not genes:
+        status = "RECRUITING" if RECRUITING_WORDS.search(q) else ""
+        plan.append(("get_clinical_trials", {"status": status, "limit": 5}))
+    if genes:
+        plan.append(("get_target_info", {"gene": genes[0]}))
+        plan.append(("search_papers", {"query": q, "top_k": 4}))
+    elif LATEST_WORDS.search(q):
+        plan.append(("get_latest_papers", {"days": 30, "limit": 6}))
+    elif HYPOTHESIS_WORDS.search(q):
+        plan.append(("get_drug_hypotheses", {"query": "" if SCORING_ONLY.search(q) else q, "n": 5}))
+    elif EXPERIMENT_WORDS.search(q):
+        plan.append(("get_experiment_findings",
+                     {"experiment": named_experiment.group(1).upper()} if named_experiment
+                     else {"query": q, "n": 3}))
+    elif PAPER_WORDS.search(q) and not plan:
+        plan.append(("search_papers", {"query": q, "top_k": 5}))
+
+    return plan[:MAX_TOOL_CALLS_PER_TURN]
+
+
+def _dispatch_all(plan: list[tuple[str, dict]]) -> list[dict]:
+    """Run the planned lookups together: they do not depend on each other."""
+    if len(plan) == 1:
+        name, args = plan[0]
+        return [{"name": name, "args": args, "result": dispatch(name, args)}]
+    with ThreadPoolExecutor(max_workers=len(plan)) as pool:
+        futures = [(name, args, pool.submit(dispatch, name, args)) for name, args in plan]
+        return [{"name": name, "args": args, "result": future.result()}
+                for name, args, future in futures]
 
 def _source_fallback(sources: list[dict]) -> str:
     """Use reviewed publication prose, never a partially generated answer."""
@@ -543,12 +671,69 @@ def run_agentic(user_question: str, persona: str = "learner",
     tool_results: list[dict] = []
     system_prompt = _persona_prompt(persona)
 
+    deadline = time.monotonic() + CHAT_BUDGET_SECONDS
+
+    def remaining() -> float:
+        return deadline - time.monotonic()
+
+    def planning_timeout() -> float:
+        """What a tool-asking call may take, leaving the answer its reserve."""
+        return max(remaining() - COMPOSE_RESERVE_SECONDS, MIN_CALL_SECONDS)
+
     prompt = user_question
     incomplete = False
+    out_of_time = False
+
+    # Fast path: when the question names what it wants, look it up first and
+    # spend the single provider call on writing the answer.
+    plan = plan_tools(user_question)
+    if plan:
+        round_results = _dispatch_all(plan)
+        tool_results.extend(round_results)
+        tools_used.extend(r["name"] for r in round_results)
+        compose = (
+            f"USER QUESTION: {user_question}\n\nTool results:\n"
+            + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"],
+                                                        FAST_TOOL_RESULT_CHARS)
+                          for r in round_results)
+            + "\n\nWrite the final answer now using these results, citing "
+              "[PMID] where applicable. Do not request additional tools, "
+              "answer from the data above. Say plainly if the results do not "
+              "cover the question. Keep it under 150 words."
+        )
+        try:
+            # Offered no tools: this call's whole job is to write the answer.
+            text, _ = ask_with_tools(compose, [], system=system_prompt, temperature=0.3,
+                                     history=history, timeout=remaining(),
+                                     model=CHAT_MODEL,
+                                     max_output_tokens=FAST_ANSWER_TOKENS)
+        except IncompleteResponseError:
+            text, incomplete = "", True
+        except requests.Timeout:
+            text, incomplete, out_of_time = "", True, True
+        if text:
+            text = strip_reasoning(text)
+        if text and not looks_like_leaked_reasoning(text):
+            sources = _prioritize_cited(text, _collect_sources(tool_results))
+            return {"response": text, "answer_status": "complete",
+                    "tools_used": tools_used, "sources": sources}
+        # Nothing usable came back. If there is still room, let the model plan
+        # for itself; otherwise fall through to the fallback below.
+        if remaining() < MIN_CALL_SECONDS:
+            sources = _prioritize_cited("", _collect_sources(tool_results))
+            return {"response": _source_fallback(sources) or TIMEOUT_FALLBACK,
+                    "answer_status": "source_fallback",
+                    "tools_used": tools_used, "sources": sources}
+        incomplete, out_of_time = False, False
+
     try:
-        text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3, history=history)
+        text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3,
+                                     history=history, timeout=planning_timeout(),
+                                     model=CHAT_MODEL)
     except IncompleteResponseError:
         text, calls, incomplete = "", [], True
+    except requests.Timeout:
+        text, calls, incomplete, out_of_time = "", [], True, True
 
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
@@ -568,23 +753,40 @@ def run_agentic(user_question: str, persona: str = "learner",
             _format_tool_result_for_model(r["name"], r["args"], r["result"])
             for r in round_results
         )
+        # This is the last round of tools we will run, so the model is not
+        # offered any. Offering them invited a third provider call that only
+        # asked for more tools, which is what pushed target questions past the
+        # 60 second limit and into a bare service error.
+        final_turn = turns >= MAX_TOOL_TURNS
         follow_up = (
             f"You previously asked to call tools to answer the user's question:\n"
             f"  USER QUESTION: {user_question}\n\n"
             f"Here are the tool results:\n\n{tool_block}\n\n"
-            f"If you need to call more tools, do so. Otherwise, write the final "
-            f"answer for the user, citing [PMID] when you use a paper."
+            + ("Write the final answer now using these results, citing [PMID] when "
+               "you use a paper. Do not request more tools."
+               if final_turn else
+               "If you need to call more tools, do so. Otherwise, write the final "
+               "answer for the user, citing [PMID] when you use a paper.")
         )
+        if remaining() < MIN_CALL_SECONDS:
+            text, calls, out_of_time = "", [], True
+            break
         try:
-            text, calls = ask_with_tools(follow_up, TOOLS, system=system_prompt, temperature=0.3, history=history)
+            text, calls = ask_with_tools(follow_up, [] if final_turn else TOOLS,
+                                         system=system_prompt, temperature=0.3, history=history,
+                                         timeout=remaining() if final_turn else planning_timeout(),
+                                         model=CHAT_MODEL)
         except IncompleteResponseError:
             text, calls, incomplete = "", [], True
+        except requests.Timeout:
+            text, calls, incomplete, out_of_time = "", [], True, True
 
     # After the loop ends, force a final composition turn in two cases:
     #   a) the model returned no text (only tool calls) — we need *something*
     #   b) the model still wants more tool calls but we've hit MAX_TOOL_TURNS,
     #      so its 'text' is likely an unfinished tool-request fragment.
-    if tool_results and not incomplete and (not text or calls):
+    if (tool_results and not incomplete and (not text or calls)
+            and remaining() >= MIN_CALL_SECONDS):
         compose = (
             f"USER QUESTION: {user_question}\n\nTool results:\n"
             + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"])
@@ -594,9 +796,12 @@ def run_agentic(user_question: str, persona: str = "learner",
               "answer from the data above."
         )
         try:
-            text = ask(compose, system=system_prompt, temperature=0.3, history=history)
+            text = ask(compose, system=system_prompt, temperature=0.3, history=history,
+                       timeout=remaining(), model=CHAT_MODEL)
         except IncompleteResponseError:
             text, incomplete = "", True
+        except requests.Timeout:
+            text, incomplete, out_of_time = "", True, True
 
     text = strip_reasoning(text)
     # Backstop: never show leaked rule-deliberation to a user. This is the
@@ -605,7 +810,10 @@ def run_agentic(user_question: str, persona: str = "learner",
     sources = _collect_sources(tool_results)
     fallback = not text or looks_like_leaked_reasoning(text)
     if fallback:
-        text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
+        if not text and out_of_time:
+            text = _source_fallback(sources) or TIMEOUT_FALLBACK
+        else:
+            text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
@@ -636,7 +844,8 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
         f"Be honest if you cannot read a value cleanly."
     )
     try:
-        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3, history=history)
+        text = ask_vision(prompt, [image_b64], system=_persona_prompt(persona), temperature=0.3,
+                          history=history, model=CHAT_MODEL)
     except IncompleteResponseError:
         text = ""
     text = strip_reasoning(text)
@@ -919,7 +1128,7 @@ class handler(BaseHTTPRequestHandler):
                 "has_inline_citations": bool(extract_pmids(bundle["response"])),
                 "language": response_lang,
                 "language_name": SUPPORTED_LANGS.get(response_lang, "English"),
-                "model": os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it"),
+                "model": CHAT_MODEL,
                 "persona": persona,
                 "_strip_version": _STRIP_VERSION,
             })

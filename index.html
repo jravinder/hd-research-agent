@@ -67,15 +67,17 @@
 <!-- Nav -->
 <nav class="bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm">
   <div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-2">
-    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+    <div class="flex items-center gap-2 md:gap-5 lg:gap-7 min-w-0">
       <span class="text-xl md:text-2xl font-bold tracking-tighter text-amber-700 truncate">HD Research Hub</span>
       <button type="button" data-mobile-nav-toggle class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
         <span class="material-symbols-outlined">menu</span>
       </button>
-      <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
+      <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-3 lg:gap-5 text-sm font-medium whitespace-nowrap">
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
+        <a href="hypotheses.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Drug ideas</a>
+        <a href="claims.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Claim tree</a>
         <a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Outlook</a>
         <a href="collaborate.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Collaborate</a>
       </div>
@@ -129,32 +131,32 @@
         AMT-130, votoplam, SKY-0515
       </a>
     </div>
-    <p id="data-asof" data-updated="2026-12-22T22:32:36Z" class="text-xs font-semibold text-white/90">Trial and paper data as of <time datetime="2026-12-22T22:32:36Z">Dec 22, 2026</time>.<span id="data-stale" style="display:none" class="mt-1.5 max-w-md mx-auto rounded-xl bg-amber-300 px-3 py-1 text-stone-900"></span></p><script>(function(){var p=document.getElementById("data-asof");if(!p)return;var d=Math.floor((Date.now()-Date.parse(p.dataset.updated))/864e5);if(d>2){var s=document.getElementById("data-stale");s.textContent="This data is "+d+" days old. Check ClinicalTrials.gov for current status.";s.style.display="block";}})();</script>
+    <p id="data-asof" data-updated="2026-12-26T14:02:21Z" class="text-xs font-semibold text-white/90">Trial and paper data as of <time datetime="2026-12-26T14:02:21Z">Dec 26, 2026</time>.<span id="data-stale" style="display:none" class="mt-1.5 max-w-md mx-auto rounded-xl bg-amber-300 px-3 py-1 text-stone-900"></span></p><script>(function(){var p=document.getElementById("data-asof");if(!p)return;var d=Math.floor((Date.now()-Date.parse(p.dataset.updated))/864e5);if(d>2){var s=document.getElementById("data-stale");s.textContent="This data is "+d+" days old. Check ClinicalTrials.gov for current status.";s.style.display="block";}})();</script>
     <p class="text-xs text-white/85 max-w-xl mx-auto">We are data scientists, not doctors. This is a research and education tool. For care decisions, please reach out to <a href="https://hdsa.org" target="_blank" rel="noopener noreferrer" class="underline">HDSA</a>, <a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="underline">HDBuzz</a>, <a href="https://www.hdyo.org" target="_blank" rel="noopener noreferrer" class="underline">HDYO</a>, or your own neurologist.</p>
   </div>
 </section>
 <!-- Quick start -->
-<section class="px-4 md:px-8 -mt-2 md:-mt-4 mb-8">
+<section class="px-4 md:px-8 mt-8 md:mt-10 mb-8">
   <div class="max-w-6xl mx-auto">
     <div class="rounded-3xl border border-amber-200 bg-white/95 shadow-sm p-4 md:p-5">
       <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
         <div class="lg:w-64 shrink-0">
-          <div class="text-xs font-bold uppercase tracking-[0.22em] text-amber-700 mb-1">Start in 30 seconds</div>
+          <div class="text-sm font-semibold text-amber-800 mb-1">Start in 30 seconds</div>
           <p class="text-sm text-stone-600">Pick the fastest path into the site, depending on what you need right now.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1">
           <a href="#news" class="rounded-2xl border border-stone-200 bg-[#fdf9e9] p-4 transition-all hover:border-amber-300 hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700 mb-2">Need the latest</div>
+            <div class="text-sm font-semibold text-orange-700 mb-1">Need the latest</div>
             <div class="text-base font-bold text-stone-900 mb-1">See what changed this week</div>
             <p class="text-sm text-stone-600">Jump straight to the newest HD news, trial updates, and papers.</p>
           </a>
           <a href="#trials" class="rounded-2xl border border-stone-200 bg-[#fdf9e9] p-4 transition-all hover:border-amber-300 hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-[0.18em] text-green-700 mb-2">Need options</div>
+            <div class="text-sm font-semibold text-green-700 mb-1">Need options</div>
             <div class="text-base font-bold text-stone-900 mb-1">Browse active clinical trials</div>
             <p class="text-sm text-stone-600">See what is recruiting now and which programs are moving.</p>
           </a>
           <a href="chat.html?q=What%20are%20the%20three%20biggest%20things%20happening%20in%20Huntington%27s%20disease%20research%20right%20now%3F" class="rounded-2xl border border-stone-200 bg-[#fdf9e9] p-4 transition-all hover:border-amber-300 hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-[0.18em] text-blue-700 mb-2">Need clarity</div>
+            <div class="text-sm font-semibold text-blue-700 mb-1">Need clarity</div>
             <div class="text-base font-bold text-stone-900 mb-1">Ask one good question</div>
             <p class="text-sm text-stone-600">Start with a guided prompt instead of guessing what to search.</p>
           </a>
@@ -174,19 +176,19 @@
       <p class="text-stone-700 max-w-2xl mx-auto mb-10">Pick the lens that matches you. We will steer the chat, explainers, and suggested next steps to fit what you need.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-        <button type="button" data-pick-persona="learner" class="persona-pick-card group bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
+        <button type="button" data-pick-persona="learner" class="persona-pick-card group flex flex-col items-start w-full bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
           <div class="text-3xl mb-3" translate="no" aria-hidden="true">🌱</div>
           <div class="text-lg font-bold text-stone-900 mb-1">Just learning</div>
           <p class="text-sm text-stone-600 leading-relaxed">Curious about HD. Want the basics in plain language.</p>
         </button>
 
-        <button type="button" data-pick-persona="patient" class="persona-pick-card group bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
+        <button type="button" data-pick-persona="patient" class="persona-pick-card group flex flex-col items-start w-full bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
           <div class="text-3xl mb-3" translate="no" aria-hidden="true">💙</div>
           <div class="text-lg font-bold text-stone-900 mb-1">Patient or caregiver</div>
           <p class="text-sm text-stone-600 leading-relaxed">Navigating HD up close. Looking for trials, support, what is actually progressing.</p>
         </button>
 
-        <button type="button" data-pick-persona="researcher" class="persona-pick-card group bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
+        <button type="button" data-pick-persona="researcher" class="persona-pick-card group flex flex-col items-start w-full bg-white border border-amber-200 rounded-3xl p-6 text-left transition-all hover:bg-amber-50 hover:border-amber-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500">
           <div class="text-3xl mb-3" translate="no" aria-hidden="true">🔬</div>
           <div class="text-lg font-bold text-stone-900 mb-1">Researcher</div>
           <p class="text-sm text-stone-600 leading-relaxed">Working in the field. Want mechanism detail, programs by name, PubMed citations.</p>
@@ -370,16 +372,8 @@
             <span class="material-symbols-outlined text-[20px]">cloud_sync</span>
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">data_fetcher</span>
           </div>
-          <div class="text-[15px] font-semibold text-stone-900 leading-snug">Daily data refreshed</div>
-          <div class="text-xs text-stone-500">Dec 22, 22:32 UTC</div>
-        </article>
-        <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
-          <div class="flex items-center gap-2 text-amber-700">
-            <span class="material-symbols-outlined text-[20px]">menu_book</span>
-            <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">paper_scout</span>
-          </div>
-          <div class="text-[15px] font-semibold text-stone-900 leading-snug">Paper scout cataloged 106 new papers (not analyzed; no LLM)</div>
-          <div class="text-xs text-stone-500">Dec 22, 22:32 UTC</div>
+          <div class="text-[15px] font-semibold text-stone-900 leading-snug">Daily data refresh landed on main</div>
+          <div class="text-xs text-stone-500">Dec 26, 20:07 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -387,7 +381,7 @@
             <span class="text-[12px] font-bold tracking-tight text-amber-800" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">preprint_scout</span>
           </div>
           <div class="text-[15px] font-semibold text-stone-900 leading-snug">Preprint scout indexed 88 HD preprints from biorxiv + medrxiv</div>
-          <div class="text-xs text-stone-500">Dec 22, 22:32 UTC</div>
+          <div class="text-xs text-stone-500">Dec 26, 13:57 UTC</div>
         </article>
         <article class="snap-start shrink-0 w-[280px] md:w-[300px] rounded-xl border border-amber-200/80 bg-white/85 px-4 py-3.5 flex flex-col gap-2">
           <div class="flex items-center gap-2 text-amber-700">
@@ -433,7 +427,7 @@
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">Papers (PubMed)</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="https://pubmed.ncbi.nlm.nih.gov/43104831/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">No detectable choroid plexus enlargement in clinically premanifest Huntington&#x27;s disease.</a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240759/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">Depletion of border-associated macrophages impairs CSF flow and exacerbates extranuclear mutant huntingtin aggregation in the zQ175DN mouse model of Huntington&#x27;s disease.</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via paper_scout</span>
           </div>
         </li>
@@ -453,7 +447,7 @@
             <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800">HD news (HDBuzz)</span>
           </div>
           <div class="flex-1 min-w-0">
-            <a href="https://en.hdbuzz.net/847-when-the-brains-barometer-drops-a-new-protein-joins-the-hd-forecast/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">2026 HDBuzz Prize: When the brain’s barometer drops: a new protein joins the HD forecast</a>
+            <a href="https://en.hdbuzz.net/848-do-all-biomarker-roads-lead-to-rome/" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-stone-900 leading-snug hover:text-amber-700 transition-colors">2026 HDBuzz Prize: Do All Biomarker Roads Lead to Rome?</a>
             <span class="ml-2 text-[11px] text-stone-500 whitespace-nowrap" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">via data_fetcher</span>
           </div>
         </li>
@@ -644,156 +638,12 @@
         </div>
       </a>
 
-      <a href="research.html?experiment=EXP-012" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-012</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Kynurenine Pathway Dysregulation in HD — KMO, IDO1, and QUIN/KYNA Imbalance</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-013" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-013</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Complement Cascade &amp; Neuroinflammation in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-014" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-014</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Cognitive Pharmacotherapy in Huntington&#x27;s Disease</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-015" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-015</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">SEMA4D Neuroinflammation Axis in Huntington&#x27;s Disease</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-016" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-016</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Mitochondrial Membrane Stabilization in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-017" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-017</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-018" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-018</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">GLP-1R Agonists — Neuroprotection Repurposing for HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-019" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-019</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">MPC Inhibition &amp; ISR Normalization in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-020" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-020</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Ferroptosis &amp; Iron Chelation in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-021" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-021</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">cGAS-STING Innate Immune Pathway in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-022" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-022</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Adenosine A2A Receptor Antagonism for HD MSN Protection</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
-      <a href="research.html?experiment=EXP-023" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
-        <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
-          <span>EXP-023</span><span>Oct 04, 2026</span>
-        </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">Thiamine + Biotin TCA Cycle Rescue in HD</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.</p>
-        <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
-          <span class="text-stone-600">First run Oct 04, 2026 · not run</span>
-          <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
-        </div>
-      </a>
-
       <a href="research.html?experiment=EXP-026" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
         <div class="flex items-center justify-between mb-3 text-xs text-stone-600">
           <span>EXP-026</span><span>Oct 04, 2026</span>
         </div>
-        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">What the shoe-building note actually connects to</h3>
-        <p class="text-sm text-stone-700 leading-relaxed mb-4">The only HD shoe work found is Experiment #11, an unbuilt design study merged in PR 282. Named factories are capability examples, not partners. Other shoe hits in Ravi&#x27;s repos are unrelated.</p>
+        <h3 class="text-lg font-bold text-stone-900 mb-2 leading-snug">What the footwear design study covers</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mb-4">Experiment #11 is an unbuilt adaptive footwear design study for HD gait support, not a product or manufacturing program. Manufacturers named in the study are examples of 3D-printing capability, not partners.</p>
         <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-stone-200 text-xs">
           <span class="text-stone-600">First run Oct 04, 2026 · none (repository search)</span>
           <span class="text-amber-800 font-semibold inline-flex items-center gap-1">View study <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
@@ -927,7 +777,7 @@
         <div class="text-xs text-stone-700 font-medium mt-1">Open Targets associations (cached)</div>
       </div>
     </div>
-    <div class="text-xs text-stone-600 mt-4 space-y-2"><p>Snapshot recorded: December 22, 2026 at 10:32 PM (timezone not recorded). Refreshes scheduled daily; source results below.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">PubMed</a>: Refresh succeeded. Last successful refresh: December 22, 2026 at 10:32 PM (timezone not recorded). Last attempt: December 22, 2026 at 10:32 PM (timezone not recorded).</p><p><a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>: Refresh succeeded. Last successful refresh: December 22, 2026 at 10:32 PM (timezone not recorded). Last attempt: December 22, 2026 at 10:32 PM (timezone not recorded).</p><p><a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HDBuzz</a>: Refresh succeeded. Last successful refresh: December 22, 2026 at 10:32 PM (timezone not recorded). Last attempt: December 22, 2026 at 10:32 PM (timezone not recorded).</p><p><a href="https://platform.opentargets.org" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Open Targets</a>: Refresh succeeded. Last successful refresh: December 22, 2026 at 10:32 PM (timezone not recorded). Last attempt: December 22, 2026 at 10:32 PM (timezone not recorded).</p></div>
+    <div class="text-xs text-stone-600 mt-4 space-y-2"><p>Snapshot recorded: December 26, 2026 at 02:02 PM (timezone not recorded). Refreshes scheduled daily; source results below.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">PubMed</a>: Refresh succeeded. Last successful refresh: December 26, 2026 at 02:02 PM (timezone not recorded). Last attempt: December 26, 2026 at 02:02 PM (timezone not recorded).</p><p><a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>: Refresh succeeded. Last successful refresh: December 26, 2026 at 02:02 PM (timezone not recorded). Last attempt: December 26, 2026 at 02:02 PM (timezone not recorded).</p><p><a href="https://en.hdbuzz.net" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">HDBuzz</a>: Refresh succeeded. Last successful refresh: December 26, 2026 at 02:02 PM (timezone not recorded). Last attempt: December 26, 2026 at 02:02 PM (timezone not recorded).</p><p><a href="https://platform.opentargets.org" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">Open Targets</a>: Refresh succeeded. Last successful refresh: December 26, 2026 at 02:02 PM (timezone not recorded). Last attempt: December 26, 2026 at 02:02 PM (timezone not recorded).</p></div>
   </div>
 </section>
 
@@ -942,6 +792,11 @@
       <a href="https://en.hdbuzz.net" target="_blank" class="text-amber-700 text-sm font-medium flex items-center gap-1">More on HDBuzz <span class="material-symbols-outlined text-sm">open_in_new</span></a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <a href="https://en.hdbuzz.net/848-do-all-biomarker-roads-lead-to-rome/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
+        <div class="text-xs text-green-600 font-medium mb-1">24 Dec 2026</div>
+        <h3 class="text-base font-bold text-stone-900">2026 HDBuzz Prize: Do All Biomarker Roads Lead to Rome?</h3>
+      </a>
 
       <a href="https://en.hdbuzz.net/847-when-the-brains-barometer-drops-a-new-protein-joins-the-hd-forecast/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
         <div class="text-xs text-green-600 font-medium mb-1">21 Dec 2026</div>
@@ -961,11 +816,6 @@
       <a href="https://en.hdbuzz.net/812-more-than-a-mood-boost-antidepressants-and-huntingtons-disease-progression/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
         <div class="text-xs text-green-600 font-medium mb-1">10 Dec 2026</div>
         <h3 class="text-base font-bold text-stone-900">2026 HDBuzz Prize: More Than a Mood Boost? Antidepressants and Huntington’s Disease Progression</h3>
-      </a>
-
-      <a href="https://en.hdbuzz.net/800-hidden-in-the-crowd-what-a-rare-dna-change-reveals-about-cag-expansion/" target="_blank" rel="noopener noreferrer" class="block border border-stone-200 rounded-xl p-5 hover:shadow-md hover:border-amber-300 transition-all">
-        <div class="text-xs text-green-600 font-medium mb-1">7 Dec 2026</div>
-        <h3 class="text-base font-bold text-stone-900">Hidden in the crowd: what a rare DNA change reveals about CAG expansion</h3>
       </a>
     </div>
   </div>
@@ -1000,6 +850,14 @@
       </div>
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Nov · International journal of molecular scien</div>
+        <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-pink-100 text-pink-700 rounded text-xs font-medium">neuroinflammation</span></div>
+        <h3 class="text-base font-bold text-stone-900 mb-2">CYP46A1 and Cholesterol Metabolism Dysregulation in Neurodegenerative Diseases: Mechanisms and Thera</h3>
+        <p class="text-stone-600 text-sm line-clamp-3">CYP46A1, the neuronal cholesterol 24-hydroxylase, plays a central role in maintaining brain cholesterol homeostasis by converting cholesterol into 24S-hydroxycholesterol (24-OHC), facilitating its tur</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43176283/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
         <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Dec · Advanced science (Weinheim, Baden-Wurtte</div>
         <div class="flex flex-wrap gap-1 mb-2"><span class="px-2 py-0.5 bg-orange-100 text-orange-700 rounded text-xs font-medium">drug repurposing</span><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">autophagy</span><span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs font-medium">protein structure</span></div>
         <h3 class="text-base font-bold text-stone-900 mb-2">Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice.</h3>
@@ -1013,14 +871,6 @@
         <h3 class="text-base font-bold text-stone-900 mb-2">No detectable choroid plexus enlargement in clinically premanifest Huntington&#x27;s disease.</h3>
         <p class="text-stone-600 text-sm line-clamp-3">BackgroundHuntington&#x27;s disease (HD) is a progressive autosomal dominant neurodegenerative disorder caused by an expanded CAG repeat in the HTT gene, producing an elongated polyglutamine tract in the h</p>
         <a href="https://pubmed.ncbi.nlm.nih.gov/43104831/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
-      </div>
-
-      <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-        <div class="text-xs text-amber-700 font-bold uppercase mb-2">2026 Dec · Expert opinion on pharmacotherapy</div>
-        
-        <h3 class="text-base font-bold text-stone-900 mb-2">Present and emerging management strategies for chorea in Huntington&#x27;s disease.</h3>
-        <p class="text-stone-600 text-sm line-clamp-3">Huntington&#x27;s disease (HD) is characterized by a triad of abnormal movements, cognitive dysfunction leading to dementia, and psychiatric disturbance. Chorea, the principal motor manifestation in HD, ty</p>
-        <a href="https://pubmed.ncbi.nlm.nih.gov/43070518/" target="_blank" rel="noopener noreferrer" class="text-amber-700 text-sm font-medium mt-2 inline-flex items-center gap-1">PubMed <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
 
       <div class="bg-white border border-stone-200 rounded-xl p-5 hover:shadow-md transition-shadow">
@@ -1823,7 +1673,7 @@
           <span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">Exploring</span>
         </div>
         <div class="text-sm text-stone-800 font-medium mb-2">Target: Msh3 / somatic CAG expansion / DNA mismatch repair</div>
-        <p class="text-sm text-stone-700">New June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons — without it, the repeat stays stable. This is a one-time intervention that targets</p>
+        <p class="text-sm text-stone-700">New June 2026 paper: somatic CRISPR knockout of Msh3 mitigates HD pathology in mice. Msh3 drives somatic CAG repeat expansion in neurons, and without it the repeat stays stable. This is a one-time intervention that targe</p>
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600">
           <span>Latest score: 82/100</span>
           <span>Cited support: 0</span>

@@ -268,8 +268,59 @@ def get_target_info(gene: str) -> dict:
     hits = [t for t in targets if
             (t.get("symbol", "") or "").strip().casefold() in names or
             (t.get("full_name", "") or "").strip().casefold() in names]
-    return {"query": gene, "matches": hits[:5],
-            "total_targets_ranked": len(targets)}
+    result = {"query": gene, "matches": hits[:5],
+              "total_targets_ranked": len(targets)}
+    if not hits:
+        # The ranked table only covers genes named in the latest analysed
+        # papers, so most real HD targets (MSH3, FAN1, PDE10A) are absent from
+        # it while the hypothesis tracker holds sourced entries for them.
+        # Returning those keeps a target question grounded instead of empty.
+        tracked = _tracked_target_hypotheses(g)
+        if tracked:
+            result["matches_from_hypotheses"] = tracked
+            result["note"] = ("Not in the ranked targets table, which covers only the "
+                              "genes named in the most recently analysed papers. These are "
+                              "the project's tracked, unvalidated hypotheses for this target.")
+    return result
+
+
+def _tracked_target_hypotheses(gene: str, limit: int = 5) -> list[dict]:
+    """Sourced hypotheses whose target or drug names this gene, highest score first."""
+    if not gene:
+        return []
+    pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(gene) + r"(?![A-Za-z0-9])",
+                         re.IGNORECASE)
+    tracker = _load("hypotheses_tracker.json") or {}
+    rows = []
+    for h in (tracker.get("hypotheses") or []):
+        if not isinstance(h, dict):
+            continue
+        haystack = " ".join(str(h.get(field) or "") for field in ("target", "drug"))
+        if not pattern.search(haystack):
+            continue
+        scores = [s for s in (h.get("scores") or [])
+                  if isinstance(s, (int, float)) and not isinstance(s, bool)]
+        rows.append({
+            "hypothesis_id": h.get("id", ""),
+            "drug": str(h.get("drug") or "")[:160],
+            "target": str(h.get("target") or "")[:200],
+            "status": h.get("status", ""),
+            "score": scores[-1] if scores else None,
+            "rationale": str(h.get("rationale") or "")[:600],
+            "evidence_for": [_evidence_line(e) for e in (h.get("evidence_for") or [])[:3]],
+            "evidence_against": [_evidence_line(e) for e in (h.get("evidence_against") or [])[:3]],
+            "source": str(h.get("source") or "")[:120],
+        })
+    rows.sort(key=lambda r: (r["score"] if isinstance(r["score"], (int, float)) else -1), reverse=True)
+    return rows[:limit]
+
+
+def _evidence_line(entry: Any) -> str:
+    if isinstance(entry, dict):
+        finding = str(entry.get("finding") or entry.get("text") or "")
+        pmid = str(entry.get("pmid") or "")
+        return f"{finding} [{pmid}]"[:400] if pmid else finding[:400]
+    return str(entry or "")[:400]
 
 
 # -------- Tool: get_experiment_findings ----------------------------------- #
@@ -345,6 +396,78 @@ def _compact_saved_row(row: dict) -> dict:
                          if isinstance(v, dict) else _saved_text(v, 100) if isinstance(v, str) else v)
                         for v in row[key][:2] if isinstance(v, (str, int, float, dict))]
     return out
+
+
+# -------- Tool: get_drug_hypotheses --------------------------------------- #
+
+# How a score is read on the drug ideas page, so the model can explain the
+# scale rather than invent one. Scores come from the overnight scoring loop:
+# a model scores each repurposing idea against the HD literature it retrieved,
+# and the newest score in the list is the current one.
+HYPOTHESIS_SCALE = {
+    "scale": "0 to 100, scored by the research loop against retrieved HD literature",
+    "bands": {"85 and above": "strongest mechanistic case in this set",
+              "70 to 84": "plausible, needs more evidence",
+              "below 70": "weak or speculative"},
+    "caveat": ("Scores are AI-generated and unvalidated. A high score means the written "
+               "rationale held up against the literature the loop retrieved, not that the "
+               "drug works in Huntington's disease."),
+}
+
+
+def get_drug_hypotheses(query: str = "", n: int = 5, min_score: int = 0,
+                        status: str = "") -> dict:
+    """Return the project's scored drug repurposing ideas, highest score first.
+
+    Reads data/hypotheses_tracker.json, which the repurposing scanner and the
+    overnight loop write and hypotheses.html is built from.
+    """
+    n = max(1, min(20, int(n or 5)))
+    try:
+        min_score = max(0, min(100, int(min_score or 0)))
+    except (TypeError, ValueError):
+        min_score = 0
+    data = _load("hypotheses_tracker.json") or {}
+    rows = data.get("hypotheses") or []
+    terms = set(re.findall(r"\w+", (query or "").lower())) - _STOP
+    wanted_status = (status or "").strip().lower()
+
+    out = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        scores = [s for s in (row.get("scores") or []) if isinstance(s, (int, float))]
+        score = int(scores[-1]) if scores else 0
+        if score < min_score:
+            continue
+        if wanted_status and str(row.get("status", "")).lower() != wanted_status:
+            continue
+        blob = " ".join(str(row.get(k) or "") for k in ("drug", "target", "rationale")).lower()
+        if terms and not any(t in blob for t in terms):
+            continue
+        out.append({
+            "id": str(row.get("id") or ""),
+            "drug": str(row.get("drug") or "")[:120],
+            "target": str(row.get("target") or "")[:160],
+            "score": score,
+            "status": str(row.get("status") or ""),
+            "rationale": str(row.get("rationale") or "")[:400],
+            "evidence_for": len(row.get("evidence_for") or []),
+            "evidence_against": len(row.get("evidence_against") or []),
+            "source_url": f"hypotheses.html#{row.get('id') or ''}",
+        })
+
+    out.sort(key=lambda r: r["score"], reverse=True)
+    return {
+        "count": len(out[:n]),
+        "total_tracked": len([r for r in rows if isinstance(r, dict)]),
+        "matched": len(out),
+        "last_run": str(data.get("last_run") or ""),
+        "scoring": HYPOTHESIS_SCALE,
+        "hypotheses": out[:n],
+        "note": ("AI-generated, unvalidated repurposing ideas from this project's own "
+                 "research loop. Not medical advice."),
+    }
 
 
 def get_experiment_findings(n: int = 5, experiment: str | int = "", query: str = "") -> dict:
@@ -638,7 +761,9 @@ TOOLS: list[dict] = [
         "description": (
             "Look up an HD target (gene/protein symbol such as HTT, IL-6, mHTT) "
             "in the project's ranked-target table. Returns score, mentions, "
-            "associated compounds."
+            "associated compounds. When the gene is not in that table, returns "
+            "matches_from_hypotheses: the project's tracked, unvalidated drug "
+            "hypotheses for that target, with their evidence for and against."
         ),
         "parameters": {
             "type": "object",
@@ -662,6 +787,25 @@ TOOLS: list[dict] = [
                 "n": {"type": "integer", "description": "Number to return (default 5)."},
                 "experiment": {"type": "string", "description": "Optional registry experiment ID (e.g. EXP-010) or number."},
                 "query": {"type": "string", "description": "Optional research topic or compound to match before limiting results."},
+            },
+            "required": [],
+        },
+    },
+    {
+        "name": "get_drug_hypotheses",
+        "description": (
+            "Return this project's scored drug repurposing ideas, highest score first, "
+            "with the scoring scale and how many pieces of evidence for and against each "
+            "one has. Use for questions about which drugs or ideas scored highest, how the "
+            "scoring works, or the hypothesis tracker. AI-generated and UNVALIDATED."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Optional drug, target or topic to match."},
+                "n": {"type": "integer", "description": "Number to return (default 5, max 20)."},
+                "min_score": {"type": "integer", "description": "Optional lowest score to include."},
+                "status": {"type": "string", "description": "Optional tracker status, e.g. exploring."},
             },
             "required": [],
         },
@@ -692,6 +836,7 @@ _DISPATCH = {
     "check_drug_trials": check_drug_trials,
     "get_target_info": get_target_info,
     "get_experiment_findings": get_experiment_findings,
+    "get_drug_hypotheses": get_drug_hypotheses,
     "get_latest_papers": get_latest_papers,
 }
 

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -314,6 +315,27 @@ def generate_report(results):
     return "\n".join(lines)
 
 
+def save_artifacts(results, report, results_path, report_path):
+    """Stage both outputs before replacing published experiment artifacts."""
+    temporary_paths = []
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=results_path.parent,
+                                         prefix=".experiment-006-", suffix=".json",
+                                         delete=False) as handle:
+            temporary_paths.append(Path(handle.name))
+            json.dump(results, handle, indent=2, default=str)
+        with tempfile.NamedTemporaryFile(mode="w", dir=report_path.parent,
+                                         prefix=".experiment-006-", suffix=".md",
+                                         delete=False) as handle:
+            temporary_paths.append(Path(handle.name))
+            handle.write(report)
+        os.replace(temporary_paths[0], results_path)
+        os.replace(temporary_paths[1], report_path)
+    finally:
+        for path in temporary_paths:
+            path.unlink(missing_ok=True)
+
+
 def run():
     print(f"\n{'='*60}")
     print(f"  {EXP_ID}: June 2026 Fresh Papers Analysis")
@@ -465,14 +487,9 @@ def run():
     }
 
     results_path = DATA_DIR / "experiment_006_june2026_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2, default=str)
-
-    # Generate markdown report
     report = generate_report(results)
     report_path = DATA_DIR / "experiment_006_june2026_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    save_artifacts(results, report, results_path, report_path)
 
     print(f"\n{'='*60}")
     print(f"  {EXP_ID} complete!")

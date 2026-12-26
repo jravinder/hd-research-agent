@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 /* HD Research Hub — "Sunrise Hope" Design System
    Designed via Google Stitch. No teal. Warm, inspirational, readable.
    Primary Gold (#F59E0B), Secondary Amber (#92400E), Accent Coral (#FB7185)
@@ -91,6 +92,7 @@ iframe.skiptranslate { display: none !important; }
 /* Touch targets (keep inline prose links inline so paragraphs wrap normally) */
 @media (max-width: 768px) {
   button, nav a, header a, .btn { min-height: 44px; display: inline-flex; align-items: center; }
+  button.persona-pick-card { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
   input { min-height: 48px; font-size: 16px !important; }
   /* Prevent horizontal scroll */
   body { overflow-x: hidden; }
@@ -141,3 +143,110 @@ code { overflow-wrap: anywhere; }
 pre { max-width: 100%; overflow-x: auto; }
 pre code { overflow-wrap: normal; }
 p a { overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------------------
+   Paper theme (2026-12-26). The warm "Sunrise Hope" palette above read as a
+   generic AI-built page, so the whole hub moved to the look agreed on the
+   drug ideas page: white paper, hairline rules, IBM Plex Sans for text and
+   IBM Plex Mono for labels and numbers, one deep oxblood accent, green only
+   where something is clinically real.
+
+   This is a layer over the Tailwind utilities the pages already carry, so no
+   page markup has to change. `body ...` selectors outrank the utilities.
+   A page that wants its own treatment (hypotheses.html) can still override
+   it in a page-level <style>, which is loaded after this file.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --ink: #121214;
+  --ink-2: #2b2b30;
+  --ink-3: #4a4a51;
+  --muted: #6c6c73;
+  --rule: #e9e9e6;
+  --paper: #ffffff;
+  --panel: #f7f7f5;
+  --accent-ink: #8a1c1c;
+  --accent-soft: #ead6d6;
+  --clinical: #2f6b4c;
+  --disp: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+  --micro: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--disp);
+  background: var(--paper) !important;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+body h1, body h2, body h3, body h4 { letter-spacing: -0.02em; }
+body code, body pre, body .font-mono { font-family: var(--micro); }
+
+/* Warm surfaces become paper, or a whisper of grey where a panel needs to
+   separate from the page. */
+body .bg-\[\#fdf9e9\], body .bg-\[\#fdf9e9\]\/80, body .bg-amber-50\/50 { background-color: var(--paper); }
+body .bg-\[\#f8f4e4\], body .bg-\[\#fdf6e3\], body .bg-amber-50, body .bg-amber-100,
+body .bg-stone-50, body .bg-stone-100, body .bg-yellow-50 { background-color: var(--panel); }
+body .bg-amber-500, body .bg-amber-600, body .bg-amber-700, body .bg-amber-400 { background-color: var(--ink); color: #fff; }
+body .bg-amber-200, body .bg-amber-300 { background-color: var(--panel); }
+/* Warm gradients flatten to paper. */
+body [class*="bg-gradient"] { background-image: none; }
+body section[class*="bg-\\[\\#f"], body div[class*="bg-\\[\\#f"] { background-color: var(--paper); }
+body .bg-green-50, body .bg-green-100 { background-color: #f1f6f3; }
+body .bg-rose-50, body .bg-rose-100 { background-color: #faf1f1; }
+
+/* Text: one accent, and nothing lighter than --muted on paper. */
+body .text-amber-600, body .text-amber-700, body .text-amber-800, body .text-amber-900 { color: var(--accent-ink); }
+body .text-yellow-600, body .text-yellow-700 { color: var(--muted); }
+body .text-amber-300, body .text-amber-400, body .text-amber-500 { color: var(--accent-ink); }
+body .text-stone-400, body .text-stone-500 { color: var(--muted); }
+body .text-green-700, body .text-green-800, body .text-green-900 { color: var(--clinical); }
+body .text-rose-700, body .text-rose-800 { color: var(--accent-ink); }
+
+/* Borders become hairlines. */
+body .border-amber-100, body .border-amber-200, body .border-amber-300,
+body .border-stone-100, body .border-stone-200, body .border-yellow-200 { border-color: var(--rule); }
+body .border-green-100, body .border-green-200 { border-color: #d9e5de; }
+body .border-rose-200 { border-color: var(--accent-soft); }
+
+/* Flat, not puffy: hairline edges in place of shadows, small radii. */
+body .shadow-sm, body .shadow, body .shadow-md, body .shadow-lg, body .shadow-xl,
+body .shadow-2xl, body .editorial-shadow { box-shadow: none; }
+body .bg-white.rounded-xl, body .bg-white.rounded-2xl, body .bg-white.rounded-3xl,
+body .editorial-shadow { border: 1px solid var(--rule); }
+body .rounded-xl, body .rounded-2xl, body .rounded-3xl, body .rounded-lg { border-radius: 4px; }
+body .rounded-full { border-radius: 999px; }
+body .stat-card:hover { transform: none; box-shadow: none; }
+
+/* The nav reads as a masthead rule, not a floating bar. */
+body > header, body > nav, body header.sticky, body nav.sticky {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body header a.text-amber-700, body nav a.text-amber-700 { color: var(--ink); }
+
+/* Focus ring follows the accent. */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent-ink);
+}
+
+/* Some pages (how it works, research, the experiment write-ups) use semantic
+   Tailwind names from their own config rather than the amber scale. They map
+   onto the same paper palette. */
+body [class*="bg-surface"], body .bg-secondary-fixed, body .bg-tertiary { background-color: var(--panel); color: var(--ink); }
+body .bg-primary-container, body .bg-secondary-container { background-color: #fff; border: 1px solid var(--rule); color: var(--ink); }
+body .bg-primary, body .bg-secondary, body .bg-on-primary-container { background-color: var(--ink); color: #fff; }
+body .text-primary, body .text-secondary, body .text-on-primary-container { color: var(--accent-ink); }
+body .bg-on-primary-container .text-on-primary-container,
+body .bg-primary .text-on-primary-container { color: #fff; }
+body .text-on-surface { color: var(--ink); }
+body .text-on-surface-variant { color: var(--ink-3); }
+body .border-primary-container, body .border-secondary { border-color: var(--rule); }
+
+/* A few hard-coded warm values live in inline styles. */
+body [style*="#fef3c7"], body [style*="#FEF3C7"] { background-color: var(--panel) !important; color: var(--ink-3) !important; }
+body [style*="#92400e"], body [style*="#92400E"] { color: var(--accent-ink) !important; }
+body [style*="#d97706"], body [style*="#D97706"] { background-color: var(--accent-ink) !important; }

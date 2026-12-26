@@ -1,8 +1,62 @@
 {
-  "generated_at": "2026-11-26T01:02:38.586988",
+  "generated_at": "2026-12-26T14:06:32.789618",
   "method": "convergence = 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 0 / none 0)",
   "note": "Experiment mentions are descriptive, not independent replication: a report can mention a candidate negatively. No experiment bonus is awarded until findings have a verified direction.",
   "ranked": [
+    {
+      "id": "h003",
+      "drug": "Metformin",
+      "hypothesis_score": 90,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 57.0
+    },
+    {
+      "id": "h033",
+      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
+      "hypothesis_score": 80,
+      "experiments_mentioning": [
+        5
+      ],
+      "experiment_count": 1,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 54.0
+    },
+    {
+      "id": "h023",
+      "drug": "SKY-0515 (oral RNA splicing modifier)",
+      "hypothesis_score": 79,
+      "experiments_mentioning": [
+        5
+      ],
+      "experiment_count": 1,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 53.7
+    },
+    {
+      "id": "h056",
+      "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
+      "hypothesis_score": 78,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 53.4
+    },
+    {
+      "id": "h034",
+      "drug": "SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
+      "hypothesis_score": 77,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 53.1
+    },
     {
       "id": "h021",
       "drug": "Nicotinamide Riboside (NR) / NMN",
@@ -16,14 +70,154 @@
       "convergence_score": 52.8
     },
     {
-      "id": "h003",
-      "drug": "Metformin",
-      "hypothesis_score": 72,
+      "id": "h024",
+      "drug": "Votoplam (Novartis)",
+      "hypothesis_score": 76,
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
       "clinical_verdict": "in_hd_trials",
-      "convergence_score": 51.6
+      "convergence_score": 52.8
+    },
+    {
+      "id": "h032",
+      "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
+      "hypothesis_score": 75,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 52.5
+    },
+    {
+      "id": "h071",
+      "drug": "hNSC-01 (human neural stem cells)",
+      "hypothesis_score": 75,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 52.5
+    },
+    {
+      "id": "h026",
+      "drug": "VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 52.2
+    },
+    {
+      "id": "h027",
+      "drug": "N-Acetyl Cysteine (NAC)",
+      "hypothesis_score": 74,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 52.2
+    },
+    {
+      "id": "h035",
+      "drug": "Pridopidine (ACR16, Huntexil)",
+      "hypothesis_score": 73,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 51.9
+    },
+    {
+      "id": "h028",
+      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 51.0
+    },
+    {
+      "id": "h029",
+      "drug": "Valbenazine (INGREZZA, NBI-98854)",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 51.0
+    },
+    {
+      "id": "h043",
+      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
+      "hypothesis_score": 70,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 51.0
+    },
+    {
+      "id": "h025",
+      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "hypothesis_score": 67,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 50.1
+    },
+    {
+      "id": "h031",
+      "drug": "SRP-1005 (Sarepta Therapeutics HD candidate)",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 49.5
+    },
+    {
+      "id": "h030",
+      "drug": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
+      "hypothesis_score": 63,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.9
+    },
+    {
+      "id": "h040",
+      "drug": "RG6496 (Roche/Hoffmann-La Roche HD candidate)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.6
+    },
+    {
+      "id": "h065",
+      "drug": "Memantine / amantadine (NMDA receptor antagonists)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.6
+    },
+    {
+      "id": "h068",
+      "drug": "Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.6
     },
     {
       "id": "h002",
@@ -34,6 +228,16 @@
         10
       ],
       "experiment_count": 2,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 46.5
+    },
+    {
+      "id": "h054",
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
+      "hypothesis_score": 55,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
       "corroborating_experiment_count": 0,
       "clinical_verdict": "in_hd_trials",
       "convergence_score": 46.5
@@ -77,6 +281,16 @@
       "convergence_score": 27.0
     },
     {
+      "id": "h004",
+      "drug": "Rapamycin",
+      "hypothesis_score": 88,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 26.4
+    },
+    {
       "id": "h012",
       "drug": "CYP46A1 activators (efavirenz)",
       "hypothesis_score": 88,
@@ -95,7 +309,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 25.5
     },
     {
@@ -105,7 +319,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 24.9
     },
     {
@@ -133,68 +347,14 @@
       "convergence_score": 24.0
     },
     {
-      "id": "h033",
-      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
-      "hypothesis_score": 80,
-      "experiments_mentioning": [
-        5
-      ],
-      "experiment_count": 1,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 24.0
-    },
-    {
       "id": "h072",
       "drug": "RGT-0474060 (Rgenta Therapeutics oral PMS1 splicing modifier)",
       "hypothesis_score": 80,
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 24.0
-    },
-    {
-      "id": "h023",
-      "drug": "SKY-0515 (oral RNA splicing modifier)",
-      "hypothesis_score": 79,
-      "experiments_mentioning": [
-        5
-      ],
-      "experiment_count": 1,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 23.7
-    },
-    {
-      "id": "h056",
-      "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
-      "hypothesis_score": 78,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 23.4
-    },
-    {
-      "id": "h034",
-      "drug": "SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
-      "hypothesis_score": 77,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 23.1
-    },
-    {
-      "id": "h024",
-      "drug": "Votoplam (Novartis)",
-      "hypothesis_score": 76,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 22.8
     },
     {
       "id": "h083",
@@ -203,7 +363,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 22.8
     },
     {
@@ -215,48 +375,8 @@
       ],
       "experiment_count": 1,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_verified",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 22.5
-    },
-    {
-      "id": "h032",
-      "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
-      "hypothesis_score": 75,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 22.5
-    },
-    {
-      "id": "h071",
-      "drug": "hNSC-01 (human neural stem cells)",
-      "hypothesis_score": 75,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 22.5
-    },
-    {
-      "id": "h026",
-      "drug": "VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)",
-      "hypothesis_score": 74,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 22.2
-    },
-    {
-      "id": "h027",
-      "drug": "N-Acetyl Cysteine (NAC)",
-      "hypothesis_score": 74,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 22.2
     },
     {
       "id": "h046",
@@ -265,7 +385,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 22.2
     },
     {
@@ -275,18 +395,8 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 22.2
-    },
-    {
-      "id": "h035",
-      "drug": "Pridopidine (ACR16, Huntexil)",
-      "hypothesis_score": 73,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 21.9
     },
     {
       "id": "h015",
@@ -295,7 +405,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 21.6
     },
     {
@@ -305,7 +415,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 21.6
     },
     {
@@ -315,7 +425,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.6
     },
     {
@@ -325,7 +435,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.6
     },
     {
@@ -335,7 +445,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.6
     },
     {
@@ -345,7 +455,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 21.6
     },
     {
@@ -355,7 +465,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.6
     },
     {
@@ -365,7 +475,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.6
     },
     {
@@ -397,7 +507,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.3
     },
     {
@@ -407,7 +517,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 21.3
     },
     {
@@ -417,7 +527,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.3
     },
     {
@@ -427,7 +537,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.3
     },
     {
@@ -439,26 +549,6 @@
       ],
       "experiment_count": 1,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_verified",
-      "convergence_score": 21.0
-    },
-    {
-      "id": "h028",
-      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
-      "hypothesis_score": 70,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 21.0
-    },
-    {
-      "id": "h029",
-      "drug": "Valbenazine (INGREZZA, NBI-98854)",
-      "hypothesis_score": 70,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
       "clinical_verdict": "not_checked",
       "convergence_score": 21.0
     },
@@ -469,17 +559,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 21.0
-    },
-    {
-      "id": "h043",
-      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
-      "hypothesis_score": 70,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 21.0
     },
     {
@@ -489,7 +569,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.0
     },
     {
@@ -502,7 +582,7 @@
       ],
       "experiment_count": 2,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 21.0
     },
     {
@@ -512,7 +592,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 21.0
     },
     {
@@ -522,18 +602,8 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 20.7
-    },
-    {
-      "id": "h004",
-      "drug": "Rapamycin",
-      "hypothesis_score": 68,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
-      "convergence_score": 20.4
+      "convergence_score": 20.7
     },
     {
       "id": "h018",
@@ -542,7 +612,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "no_trials_found",
+      "clinical_verdict": "not_checked",
       "convergence_score": 20.4
     },
     {
@@ -552,7 +622,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 20.4
     },
     {
@@ -562,7 +632,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 20.4
     },
     {
@@ -572,18 +642,8 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 20.4
-    },
-    {
-      "id": "h025",
-      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
-      "hypothesis_score": 67,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 20.1
     },
     {
       "id": "h066",
@@ -592,7 +652,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 20.1
     },
     {
@@ -602,7 +662,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 20.1
     },
     {
@@ -624,7 +684,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 19.8
     },
     {
@@ -634,7 +694,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 19.8
     },
     {
@@ -644,7 +704,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 19.8
     },
     {
@@ -658,23 +718,13 @@
       "convergence_score": 19.5
     },
     {
-      "id": "h031",
-      "drug": "SRP-1005 (Sarepta Therapeutics HD candidate)",
-      "hypothesis_score": 65,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 19.5
-    },
-    {
       "id": "h048",
       "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
       "hypothesis_score": 65,
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 19.5
     },
     {
@@ -684,7 +734,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 19.5
     },
     {
@@ -694,18 +744,8 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 19.2
-    },
-    {
-      "id": "h030",
-      "drug": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
-      "hypothesis_score": 63,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 18.9
     },
     {
       "id": "h041",
@@ -724,18 +764,8 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 18.9
-    },
-    {
-      "id": "h040",
-      "drug": "RG6496 (Roche/Hoffmann-La Roche HD candidate)",
-      "hypothesis_score": 62,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 18.6
     },
     {
       "id": "h047",
@@ -744,7 +774,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 18.6
     },
     {
@@ -754,7 +784,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 18.6
     },
     {
@@ -764,27 +794,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 18.6
-    },
-    {
-      "id": "h065",
-      "drug": "Memantine / amantadine (NMDA receptor antagonists)",
-      "hypothesis_score": 62,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 18.6
-    },
-    {
-      "id": "h068",
-      "drug": "Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators)",
-      "hypothesis_score": 62,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 18.6
     },
     {
@@ -794,7 +804,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 18.6
     },
     {
@@ -804,7 +814,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 18.6
     },
     {
@@ -814,7 +824,7 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "no_trials_found",
       "convergence_score": 18.6
     },
     {
@@ -824,18 +834,8 @@
       "experiments_mentioning": [],
       "experiment_count": 0,
       "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
+      "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 17.7
-    },
-    {
-      "id": "h054",
-      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
-      "hypothesis_score": 55,
-      "experiments_mentioning": [],
-      "experiment_count": 0,
-      "corroborating_experiment_count": 0,
-      "clinical_verdict": "not_checked",
-      "convergence_score": 16.5
     }
   ]
 }

@@ -85,10 +85,34 @@ def test_negative_mention_does_not_raise_evidence_score():
         check("negative report gives no score bonus", row["convergence_score"] == 24)
 
 
+def test_failed_save_preserves_published_convergence():
+    with tempfile.TemporaryDirectory() as directory:
+        data = Path(directory)
+        (data / "hypotheses_tracker.json").write_text('{"hypotheses": []}')
+        previous = '{"ranked": [{"id": "published"}]}\n'
+        output = data / "convergence.json"
+        output.write_text(previous)
+
+        def fail_during_serialization(value, handle, **kwargs):
+            handle.write('{"ranked":')
+            raise OSError("simulated write failure")
+
+        with patch.object(ca, "DATA", data), patch.object(ca.json, "dump", side_effect=fail_during_serialization):
+            try:
+                ca.analyze()
+            except OSError:
+                pass
+            else:
+                raise AssertionError("write failure should propagate")
+
+        check("published convergence survives failed save", output.read_text() == previous)
+
+
 if __name__ == "__main__":
     test_search_terms_extraction()
     test_analyze_writes_ranked_output()
     test_sorted_descending()
     test_trial_bonus_monotonic()
     test_negative_mention_does_not_raise_evidence_score()
+    test_failed_save_preserves_published_convergence()
     print("\nAll convergence tests passed.")

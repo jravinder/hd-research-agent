@@ -269,7 +269,7 @@
     "reviewed_sources": {
       "data/experiment_009_gut_brain_axis_report.md": "f41ffa9f75e2a1a841b9889b7b4ae94a49eeff0706aeb6ec3303e1cf0a58142e",
       "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e",
-      "experiment-9.html": "a02505d88e2d95bdfa9a8ac2d4e4021bfc146c5ffc664f45eb78e8fc2c37a24c"
+      "experiment-9.html": "bdf161fdcaeb81e483fdbe04aaa1889f900a8db0b1f6cb05ec438ca043638b26"
     },
     "version": 1,
     "supersedes": null,
@@ -297,7 +297,7 @@
     "reviewed_sources": {
       "data/experiment_010_nad_metabolic_report.md": "6be4e2fbd1e98c782c79b85944893bd428976ee817f473158a0f7b9f3b4b6f86",
       "data/experiment_010_results.json": "cbf12be3e24e9a2b3dec4fcc70ab2a041aa1e04bd8513fc3a56a1064cf7d9511",
-      "experiment-10.html": "ed62ba220076093ffaf767c5a5bdc2f50d2aeaf08c21e8ddf2f840e9c9d87644"
+      "experiment-10.html": "6b80d227187ac43781d9154c3b29c41f06a131fd6c71a3feb1bc5c44b69991a9"
     },
     "version": 1,
     "supersedes": null,
@@ -330,7 +330,7 @@
     "reviewed_sources": {
       "media/experiment-11/lab/concept-poster-v3.png": "49168eb2a6f02614bdd615dcccdba49477633a8fc153025d636ce85c9f6eb86b",
       "data/experiment_011_chorea_footwear_report.md": "268165816f44a7ba051c801fedd28f628e30c7ea923065e68d1b8ddfee8431b2",
-      "experiment-11.html": "472fad52cdf30aca42919fd43bc9bd652b9b94641622dcd543db5f2f975c67ab"
+      "experiment-11.html": "34875785475413fbdbd6ad928895cf1d6588dd760ae069443dd2dd237c7e8374"
     },
     "version": 1,
     "supersedes": null,
@@ -452,7 +452,7 @@
     "id": "EXP-012",
     "number": 12,
     "status": "published",
-    "title": "Kynurenine Pathway Dysregulation in HD — KMO, IDO1, and QUIN/KYNA Imbalance",
+    "title": "Kynurenine Pathway Dysregulation in HD: KMO, IDO1, and QUIN/KYNA Imbalance",
     "question": "1. How well does QUIN/KYNA imbalance explain MSN/SPN vulnerability in HD striatum? 2. Can KMO inhibition (CHDI-00340246, Ro61-8048) reduce HD pathology independently of mHTT lowering? 3. Is IDO1 inhibition (epacadostat repurposing) tractable for HD neuropsychiatric symptoms? 4. Does kynurenine pathway dysregulation interact with other HD mechanisms (NAD+/h021, neuroinflam/h001)?",
     "method": "Checked run_experiment_12_kynurenine_pathway.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
@@ -592,7 +592,7 @@
     "id": "EXP-017",
     "number": 17,
     "status": "published",
-    "title": "PDE10A Inhibitors — Striatal cAMP/cGMP Rescue in HD",
+    "title": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD",
     "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1α signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
     "method": "Checked run_experiment_17_pde10a_striatal_rescue.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
@@ -620,8 +620,8 @@
     "id": "EXP-018",
     "number": 18,
     "status": "published",
-    "title": "GLP-1R Agonists — Neuroprotection Repurposing for HD",
-    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models — and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
+    "title": "GLP-1R Agonists: Neuroprotection Repurposing for HD",
+    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models, and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
     "method": "Checked run_experiment_18_glp1r_neurodegeneration.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -677,7 +677,7 @@
     "number": 20,
     "status": "published",
     "title": "Ferroptosis & Iron Chelation in HD",
-    "question": "Is ferroptosis — iron-dependent, GPX4-regulated lipid peroxidation cell death — a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
+    "question": "Is ferroptosis (iron-dependent, GPX4-regulated lipid peroxidation cell death) a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
     "method": "Checked run_experiment_20_ferroptosis_iron_chelation.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -788,12 +788,12 @@
     "id": "EXP-026",
     "number": 26,
     "status": "published",
-    "title": "What the shoe-building note actually connects to",
-    "question": "Is there a shoe manufacturing project, or only the unbuilt EXP-011 design study?",
-    "method": "Searched this repo and jravinder GitHub code, read the EXP-011 audit, and fetched the Formlabs page that audit cites.",
-    "summary": "The only HD shoe work found is Experiment #11, an unbuilt design study merged in PR 282. Named factories are capability examples, not partners. Other shoe hits in Ravi's repos are unrelated.",
+    "title": "What the footwear design study covers",
+    "question": "Is there an active shoe manufacturing project, or only the unbuilt Experiment #11 design study?",
+    "method": "Reviewed Experiment #11, its source audit, and the public Formlabs reference cited in that audit.",
+    "summary": "Experiment #11 is an unbuilt adaptive footwear design study for HD gait support, not a product or manufacturing program. Manufacturers named in the study are examples of 3D-printing capability, not partners.",
     "limitations": [
-      "GitHub code search can miss unindexed private text.",
+      "Only public project records and cited references were reviewed.",
       "New Balance, Formlabs, Adidas, and Materialise were not contacted.",
       "Not a product recommendation and not medical advice."
     ],

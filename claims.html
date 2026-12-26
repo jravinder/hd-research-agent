@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HD claim tree | HD Research Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Paper look, as on the drug ideas page: white, hairline rules, IBM Plex,
+   one oxblood accent, blue only on the announcement cards. Values match the
+   paper theme in shared.css. */
+body {margin:0;background:#fff;color:#121214;font-family:'IBM Plex Sans',system-ui,sans-serif}
+main {max-width:1040px;margin:auto;padding:42px 24px 80px;line-height:1.6;overflow-wrap:anywhere}
+main h1,main h2,main h3 {font-weight:600;line-height:1.15;letter-spacing:-.02em}
+main h1 {font-size:clamp(34px,5vw,52px);margin:8px 0 14px}
+main h2 {font-size:clamp(21px,2.4vw,27px);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #121214}
+main h3 {font-size:14px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;
+  text-transform:uppercase;letter-spacing:.08em;color:#6c6c73;margin:18px 0 10px}
+main p {max-width:70ch;margin-bottom:14px;color:#2b2b30}
+main small,main summary {font-size:13px;font-family:'IBM Plex Mono',ui-monospace,monospace;color:#6c6c73;letter-spacing:.02em}
+main summary {cursor:pointer;padding:12px 0;border-top:1px solid #e9e9e6}
+main a {color:#8a1c1c}
+main a:hover {text-decoration:underline}
+.jump {display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 44px}
+.jump a,main li span {font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;color:#6c6c73;border-radius:0}
+.jump a {color:#121214;border:1px solid #e9e9e6;padding:9px 13px;text-decoration:none}
+.jump a:hover {border-color:#121214;text-decoration:none}
+main section {margin-top:56px;scroll-margin-top:104px}
+main ul {padding:0;list-style:none;display:grid;gap:0;margin:0}
+main li,.recent {background:#fff;border:0;border-top:1px solid #e9e9e6;border-radius:0;padding:20px 0}
+main li a {display:block;font-size:17px;font-weight:500;margin:6px 0 12px;line-height:1.45;color:#121214}
+.announcements li {background:#fff;border-top:1px solid #e9e9e6;padding-left:16px;box-shadow:inset 2px 0 0 #8a1c1c}
+.announcements li small,.announcements li a {color:#121214}
+.announcements li span {color:#8a1c1c}
+main li span {display:inline-block}
+.recent {padding:0;border-top:0}
+.recent li {padding:18px 0}
+.tree>div {min-width:0}
+@media(min-width:840px){
+.tree {display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tree>div+div h3:first-child:before {content:"→ ";color:#8a1c1c}
+.recent li {display:grid;grid-template-columns:18% 1fr 26%;gap:18px;align-items:center}
+.recent li a {margin:0}
+.recent span {justify-self:start}
+}
+@media(max-width:600px){main {padding:26px 16px} .jump a {padding:9px 10px}}
+</style>
+</head>
+<body>
+<a class="sr-only focus:not-sr-only" href="#main-content">Skip to content</a>
+<header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
+<main id="main-content">
+<small>Last checked 26 Dec 2026 <span style="display:inline-block">· HDBuzz feed 26 Dec 2026</span></small>
+<h1>HD claim tree</h1>
+<p>What changed in Huntington’s disease research? Follow each drug from its first tracked trial to the latest papers and registry updates.</p>
+<small>For education only, not medical advice.</small>
+<div class="jump"><a href="#NCT04120493">AMT-130</a><a href="#NCT02519036">Tominersen</a><a href="#NCT05358717">Votoplam / PTC518</a><a href="#NCT00665223">Pridopidine</a><a href="#NCT06873334">SKY-0515</a></div>
+<h2>Actual developments, newest first</h2>
+<ul class="recent"><li><small>15 Dec 2026 · AMT-130</small>
+    <a href="https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html" target="_blank" rel="noopener noreferrer">uniQure announces publication of the three-year AMT-130 analysis in The Lancet Neurology ↗</a>
+    <span>uniQure press release</span></li><li><small>14 Dec 2026 · AMT-130</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43186682/" target="_blank" rel="noopener noreferrer">Safety and efficacy of ifezuntirgene inilparvovec for Huntington&#x27;s disease: a 3-year pooled analysis of two phase 1/2 trials versus external controls. ↗</a>
+    <span>Journal article</span></li><li><small>15 Sep 2026 · SKY-0515</small>
+    <a href="https://www.skyhawktx.com/article/skyhawk-therapeutics-announces-final-fifteen-month-results-from-phase-1-2-clinical-trial-of-sky-0515-in-huntingtons-disease-patients" target="_blank" rel="noopener noreferrer">Skyhawk reports final 15-month results from the phase 1/2 trial of SKY-0515 ↗</a>
+    <span>Skyhawk press release</span></li><li><small>29 Jul 2026 · Pridopidine</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42646366/" target="_blank" rel="noopener noreferrer">Pridopidine Mediated Sigma-1 Receptor Activation and Therapeutic Implications in Neurodegenerative Diseases. ↗</a>
+    <span>Journal article</span></li><li><small>27 May 2026 · Pridopidine</small>
+    <a href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer">Pridopidine Phase 3 Study in Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul>
+<details><summary>How to read these sources</summary>
+<p>Blue cards link to major announcements and their sources. The first announcement sets the date for earlier research. If we have no announcement, we use the first tracked trial posting.</p>
+<p>Built on shows up to three earlier PubMed papers with the most citations in Europe PMC. Each names the drug in its title or abstract. For January 1 records, we use the index date when available because the publication year may be the only known date.</p>
+<p>New papers must name the drug in the title. We show a trial when it first appears or changes status. These updates alone cannot tell us if a treatment works.</p>
+<p>We count news as a repeat when the feed cites no new announcement, FDA action or first dose. The full story may contain more detail.</p></details>
+<section id="NCT04120493"><h2>AMT-130 <small>uniQure</small></h2>
+        <div class="tree"><div><h3>Built on</h3><ul><li><small>25 Jun 2018 · PubMed · 135 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/30007561/" target="_blank" rel="noopener noreferrer">AAV5-miHTT Gene Therapy Demonstrates Broad Distribution and Strong Human Mutant Huntingtin Lowering in a Huntington&#x27;s Disease Minipig Model. ↗</a>
+    <span>Journal article</span></li><li><small>03 Aug 2017 · PubMed · 89 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28771234/" target="_blank" rel="noopener noreferrer">AAV5-miHTT gene therapy demonstrates suppression of mutant huntingtin aggregation and neuronal dysfunction in a rat model of Huntington&#x27;s disease. ↗</a>
+    <span>Journal article</span></li><li><small>21 Nov 2019 · PubMed · 75 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/31745548/" target="_blank" rel="noopener noreferrer">Potent and sustained huntingtin lowering via AAV5 encoding miRNA preserves striatal volume and cognitive function in a humanized mouse model of Huntington disease. ↗</a>
+    <span>Abstract mentions AAV5-miHTT, date indexed</span></li></ul></div>
+        <div><h3>Origin of the claim</h3><div class="announcements"><ul><li><small>24 Sep 2025 · AMT-130</small>
+    <a href="https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html" target="_blank" rel="noopener noreferrer">uniQure reports AMT-130 topline results at three years against external controls ↗</a>
+    <span>uniQure press release</span></li><li><small>17 Nov 2026 · AMT-130</small>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13802338/" target="_blank" rel="noopener noreferrer">Review examines the three-year AMT-130 data and limits of the external comparison ↗</a>
+    <span>International Journal of Molecular Sciences review</span></li><li><small>15 Dec 2026 · AMT-130</small>
+    <a href="https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html" target="_blank" rel="noopener noreferrer">uniQure announces publication of the three-year AMT-130 analysis in The Lancet Neurology ↗</a>
+    <span>uniQure press release</span></li></ul></div><h3>Trial context</h3><ul><li><small>09 Oct 2019 · NCT04120493</small>
+    <a href="https://clinicaltrials.gov/study/NCT04120493" target="_blank" rel="noopener noreferrer">Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li><li><small>16 Feb 2022 · NCT05243017</small>
+    <a href="https://clinicaltrials.gov/study/NCT05243017" target="_blank" rel="noopener noreferrer">Safety and Efficacy of AMT-130 in European Adults With Early Manifest Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul></div>
+        <div><h3>Added since</h3><ul><li><small>14 Dec 2026 · PubMed · 0 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43186682/" target="_blank" rel="noopener noreferrer">Safety and efficacy of ifezuntirgene inilparvovec for Huntington&#x27;s disease: a 3-year pooled analysis of two phase 1/2 trials versus external controls. ↗</a>
+    <span>Journal article</span></li></ul><details><summary>News repeats, nothing new</summary><p>No repeats in this feed.</p></details></div></div></section><section id="NCT02519036"><h2>Tominersen <small>Roche</small></h2>
+        <div class="tree"><div><h3>Built on</h3><ul><li><small>01 Jun 2020 · PubMed · 61 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32202594/" target="_blank" rel="noopener noreferrer">Huntingtin-Lowering Therapies for Huntington Disease: A Review of the Evidence of Potential Benefits and Risks. ↗</a>
+    <span>Abstract mentions RG6042</span></li><li><small>26 Feb 2018 · PubMed · 49 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/29480210/" target="_blank" rel="noopener noreferrer">Huntington’s Disease Clinical Trials Corner: February 2018 ↗</a>
+    <span>Abstract mentions IONIS-HTTRx, date indexed</span></li><li><small>03 Oct 2017 · PubMed · 34 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28968245/" target="_blank" rel="noopener noreferrer">Clinical Trials Corner: September 2017. ↗</a>
+    <span>Abstract mentions IONIS-HTTRx, date indexed</span></li></ul></div>
+        <div><h3>Origin of the claim</h3><div class="announcements"><ul><li><small>22 Mar 2021 · Tominersen</small>
+    <a href="https://www.roche.com/investors/updates/inv-update-2021-03-22c" target="_blank" rel="noopener noreferrer">Roche stops tominersen dosing in the GENERATION HD1 trial ↗</a>
+    <span>Roche press release</span></li></ul></div><h3>Trial context</h3><ul><li><small>10 Aug 2015 · NCT02519036</small>
+    <a href="https://clinicaltrials.gov/study/NCT02519036" target="_blank" rel="noopener noreferrer">Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of ISIS 443139 in Participants With Early Manifest Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li><li><small>03 Dec 2018 · NCT03761849</small>
+    <a href="https://clinicaltrials.gov/study/NCT03761849" target="_blank" rel="noopener noreferrer">A Study to Evaluate the Efficacy and Safety of Intrathecally Administered RO7234292 (RG6042) in Participants With Manifest Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul></div>
+        <div><h3>Added since</h3><ul><li><small>25 Nov 2025 · PubMed · 0 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41287980/" target="_blank" rel="noopener noreferrer">Quantitative relationship between tominersen concentrations in cerebrospinal fluid and biomarker changes in Huntington&#x27;s disease patients. ↗</a>
+    <span>Journal article</span></li><li><small>13 Jun 2023 · PubMed · 5 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/37221972/" target="_blank" rel="noopener noreferrer">Development of a population pharmacokinetic model to characterize the pharmacokinetics of intrathecally administered tominersen in cerebrospinal fluid and plasma. ↗</a>
+    <span>Journal article</span></li></ul><details><summary>Show 2 more</summary><ul><li><small>17 Jan 2023 · NCT05686551</small>
+    <a href="https://clinicaltrials.gov/study/NCT05686551" target="_blank" rel="noopener noreferrer">GENERATION HD2. A Study to Evaluate the Safety, Biomarkers, and Efficacy of Tominersen Compared With Placebo in Participants With Prodromal and Early Manifest Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li><li><small>09 Jun 2022 · PubMed · 15 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/35774187/" target="_blank" rel="noopener noreferrer">Changes in brain activity with tominersen in early-manifest Huntington&#x27;s disease. ↗</a>
+    <span>Journal article</span></li></ul></details><details><summary>News repeats, nothing new</summary><p>No repeats in this feed.</p></details></div></div></section><section id="NCT05358717"><h2>Votoplam / PTC518 <small>PTC</small></h2>
+        <div class="tree"><div><h3>Built on</h3><ul><li><small>16 Mar 2024 · PubMed · 44 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/38489195/" target="_blank" rel="noopener noreferrer">Huntington&#x27;s Disease Clinical Trials Corner: March 2024. ↗</a>
+    <span>Abstract mentions PTC518, date indexed</span></li><li><small>26 Oct 2024 · PubMed · 20 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/39973379/" target="_blank" rel="noopener noreferrer">Huntington&#x27;s Disease Clinical Trials Update: September 2024. ↗</a>
+    <span>Abstract mentions PTC518</span></li><li><small>04 Dec 2022 · PubMed · 20 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/36463457/" target="_blank" rel="noopener noreferrer">Huntington&#x27;s Disease Clinical Trials Corner: November 2022. ↗</a>
+    <span>Abstract mentions PTC518, date indexed</span></li></ul></div>
+        <div><h3>Origin of the claim</h3><div class="announcements"><ul><li><small>05 May 2025 · Votoplam / PTC518</small>
+    <a href="https://ir.ptcbio.com/news-releases/news-release-details/ptc518-pivot-hd-study-achieves-primary-endpoint?mobile=1" target="_blank" rel="noopener noreferrer">PTC reports lower huntingtin protein levels in blood after 12 weeks of PTC518 ↗</a>
+    <span>PTC press release</span></li></ul></div><h3>Trial context</h3><ul><li><small>03 May 2022 · NCT05358717</small>
+    <a href="https://clinicaltrials.gov/study/NCT05358717" target="_blank" rel="noopener noreferrer">A Study to Evaluate the Safety and Efficacy of PTC518 in Participants With Huntington&#x27;s Disease (HD) ↗</a>
+    <span>Trial registered</span></li><li><small>12 Feb 2024 · NCT06254482</small>
+    <a href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer">An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington&#x27;s Disease (HD) ↗</a>
+    <span>Trial registered</span></li></ul></div>
+        <div><h3>Added since</h3><ul><li><small>01 May 2026 · PubMed · 0 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42057687/" target="_blank" rel="noopener noreferrer">Ethnic Bridging of Votoplam, a HTT Gene Splicing Modifier, Using Pharmacokinetic Comparison Between Caucasian and Japanese Subjects. ↗</a>
+    <span>Journal article</span></li><li><small>08 Jan 2026 · NCT07326709</small>
+    <a href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer">A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul><details><summary>Show 1 more</summary><ul><li><small>30 Nov 2025 · PubMed · 1 citation</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41320912/" target="_blank" rel="noopener noreferrer">Effects of High- and Low-Fat Meals on the Bioavailability and Pharmacokinetics of Votoplam, a HTT Gene Splicing Modifier. ↗</a>
+    <span>Journal article</span></li></ul></details><details><summary>News repeats, nothing new</summary><p>No repeats in this feed.</p></details></div></div></section><section id="NCT00665223"><h2>Pridopidine <small>Prilenia</small></h2>
+        <div class="tree"><div><h3>Built on</h3><ul><li><small>07 Nov 2011 · PubMed · 130 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/22071279/" target="_blank" rel="noopener noreferrer">Pridopidine for the treatment of motor function in patients with Huntington&#x27;s disease (MermaiHD): a phase 3, randomised, double-blind, placebo-controlled trial. ↗</a>
+    <span>Journal article</span></li><li><small>03 Nov 2016 · PubMed · 121 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/27818324/" target="_blank" rel="noopener noreferrer">The sigma-1 receptor mediates the beneficial effects of pridopidine in a mouse model of Huntington disease. ↗</a>
+    <span>Journal article</span></li><li><small>28 Feb 2013 · PubMed · 108 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/23450660/" target="_blank" rel="noopener noreferrer">A randomized, double-blind, placebo-controlled trial of pridopidine in Huntington&#x27;s disease. ↗</a>
+    <span>Journal article</span></li></ul></div>
+        <div><h3>Origin of the claim</h3><div class="announcements"><ul><li><small>25 Apr 2023 · Pridopidine</small>
+    <a href="https://news.prilenia.com/press-releases/press-release-details/2023/Prilenia-Shares-Preliminary-Topline-Results-from-Phase-3-PROOF-HD-Clinical-Trial-in-Huntingtons-Disease-and-Data-from-Phase-2-HEALEY-ALS-Platform-Trial-of-Pridopidine-at-the-75th-American-Academy-of-Neurology-AAN-Annual-Meeting/default.aspx" target="_blank" rel="noopener noreferrer">Prilenia reports that pridopidine missed the main goal of the PROOF-HD trial ↗</a>
+    <span>Prilenia press release</span></li></ul></div><h3>Trial context</h3><ul><li><small>23 Apr 2008 · NCT00665223</small>
+    <a href="https://clinicaltrials.gov/study/NCT00665223" target="_blank" rel="noopener noreferrer">A Study of Treatment With Pridopidine (ACR16) in Participants With Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li><li><small>21 Sep 2020 · NCT04556656</small>
+    <a href="https://clinicaltrials.gov/study/NCT04556656" target="_blank" rel="noopener noreferrer">PRidopidine&#x27;s Outcome On Function in Huntington Disease, PROOF- HD ↗</a>
+    <span>Trial registered</span></li></ul><details><summary>Show 1 more</summary><ul><li><small>10 Dec 2013 · NCT02006472</small>
+    <a href="https://clinicaltrials.gov/study/NCT02006472" target="_blank" rel="noopener noreferrer">A Phase 2, to Evaluating the Safety and Efficacy of Pridopidine Vs Placebo for Symptomatic Treatment in Patients With Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul></details></div>
+        <div><h3>Added since</h3><ul><li><small>29 Jul 2026 · PubMed · 0 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42646366/" target="_blank" rel="noopener noreferrer">Pridopidine Mediated Sigma-1 Receptor Activation and Therapeutic Implications in Neurodegenerative Diseases. ↗</a>
+    <span>Journal article</span></li><li><small>27 May 2026 · NCT07609108</small>
+    <a href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer">Pridopidine Phase 3 Study in Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul><details><summary>Show 5 more</summary><ul><li><small>14 Apr 2026 · PubMed · 1 citation</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42074133/" target="_blank" rel="noopener noreferrer">Pridopidine Protects ALS Patient-Derived Neural Progenitor Cells via Sigma-1 Receptor Activation. ↗</a>
+    <span>Journal article</span></li><li><small>17 Dec 2025 · PubMed · 7 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41471389/" target="_blank" rel="noopener noreferrer">Pridopidine, a Potent and Selective Therapeutic Sigma-1 Receptor (S1R) Agonist for Treating Neurodegenerative Diseases. ↗</a>
+    <span>Journal article</span></li><li><small>21 Nov 2025 · PubMed · 1 citation</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41269403/" target="_blank" rel="noopener noreferrer">Sigma-2 Receptor Antagonism Enhances the Neuroprotective Effects of Pridopidine, a Sigma-1 Receptor Agonist, in Huntington&#x27;s Disease. ↗</a>
+    <span>Journal article</span></li><li><small>05 Sep 2025 · PubMed · 20 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/40913168/" target="_blank" rel="noopener noreferrer">Pridopidine in early-stage manifest Huntington&#x27;s disease: a phase 3 trial. ↗</a>
+    <span>Journal article</span></li><li><small>07 Mar 2025 · PubMed · 10 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/40055280/" target="_blank" rel="noopener noreferrer">The Safety Profile of Pridopidine, a Novel Sigma-1 Receptor Agonist for the Treatment of Huntington&#x27;s Disease. ↗</a>
+    <span>Journal article</span></li></ul></details><details><summary>News repeats, nothing new</summary><p>No repeats in this feed.</p></details></div></div></section><section id="NCT06873334"><h2>SKY-0515 <small>Skyhawk</small></h2>
+        <div class="tree"><div><h3>Built on</h3><ul><li><small>26 Nov 2025 · PubMed · 8 citations</small>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41295902/" target="_blank" rel="noopener noreferrer">Huntington&#x27;s disease clinical trials update: October 2025. ↗</a>
+    <span>Abstract mentions SKY-0515</span></li></ul></div>
+        <div><h3>Origin of the claim</h3><div class="announcements"><ul><li><small>15 Sep 2026 · SKY-0515</small>
+    <a href="https://www.skyhawktx.com/article/skyhawk-therapeutics-announces-final-fifteen-month-results-from-phase-1-2-clinical-trial-of-sky-0515-in-huntingtons-disease-patients" target="_blank" rel="noopener noreferrer">Skyhawk reports final 15-month results from the phase 1/2 trial of SKY-0515 ↗</a>
+    <span>Skyhawk press release</span></li></ul></div><h3>Trial context</h3><ul><li><small>12 Mar 2025 · NCT06873334</small>
+    <a href="https://clinicaltrials.gov/study/NCT06873334" target="_blank" rel="noopener noreferrer">Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li><li><small>17 Apr 2026 · NCT07537075</small>
+    <a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer">An Extension of SKY-0515 in Participants With Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul><details><summary>Show 1 more</summary><ul><li><small>30 Jan 2026 · NCT07378644</small>
+    <a href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer">Study to Evaluate the Pharmacodynamics, Safety and Efficacy of SKY-0515 in Participants With Huntington&#x27;s Disease ↗</a>
+    <span>Trial registered</span></li></ul></details></div>
+        <div><h3>Added since</h3><p>No matching sources in this collection.</p><details><summary>News repeats, nothing new</summary><p>No repeats in this feed.</p></details></div></div></section>
+</main>
+<script src="shared.js"></script>
+</body>
+</html>

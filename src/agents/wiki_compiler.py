@@ -7,13 +7,29 @@ Runs after every experiment or agent run.
 """
 
 import json
+import os
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent.parent
 DATA_DIR = ROOT / "data"
 WIKI_DIR = ROOT / "wiki"
+
+
+def _publish_page(path: Path, content: str) -> None:
+    """Replace a completed wiki page without truncating its previous version."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,
+                                         prefix=f".{path.name}.", delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def load_json(path):
@@ -77,7 +93,7 @@ def compile_targets():
         exps = ", ".join(t["experiments"])
         md += f"| {t['name']} | {t['count']} | {exps} |\n"
 
-    (WIKI_DIR / "targets.md").write_text(md)
+    _publish_page(WIKI_DIR / "targets.md", md)
     print(f"  targets.md: {len(sorted_targets)} targets compiled")
     return sorted_targets
 
@@ -149,7 +165,7 @@ def compile_hypotheses():
                 md += f" (Papers: {', '.join(map(str, h['papers']))})"
             md += "\n"
 
-    (WIKI_DIR / "hypotheses.md").write_text(md)
+    _publish_page(WIKI_DIR / "hypotheses.md", md)
     print(f"  hypotheses.md: {len(unique)} unique hypotheses compiled")
     return unique
 
@@ -196,7 +212,7 @@ def compile_methods():
     md += "python src/run_experiment_3.py  # EXP-003\n"
     md += "```\n"
 
-    (WIKI_DIR / "methods.md").write_text(md)
+    _publish_page(WIKI_DIR / "methods.md", md)
     print(f"  methods.md: {len(experiments)} experiments logged")
     return experiments
 

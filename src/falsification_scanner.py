@@ -29,6 +29,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 OUT_JSON = DATA / "falsification_report.json"
@@ -99,6 +101,12 @@ def fetch_abstracts(pmids: list[str]) -> list[dict]:
         title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
         abst = " ".join("".join(a.itertext()) for a in art.findall(".//AbstractText"))
         out.append({"pmid": pid, "title": title, "abstract": abst[:1200]})
+    # A successful HTTP response is not proof that efetch returned every
+    # selected paper. Missing counter-evidence must not clear a hypothesis.
+    requested = {str(pmid) for pmid in pmids}
+    returned = {paper["pmid"] for paper in out}
+    if returned != requested or len(out) != len(requested):
+        raise RuntimeError("PubMed counter-evidence fetch incomplete")
     return out
 
 
@@ -216,7 +224,7 @@ def run():
                    "the claim. Unexamined hits cannot clear a hypothesis."),
         "results": results,
     }
-    json.dump(payload, open(OUT_JSON, "w"), indent=2)
+    replace_json(OUT_JSON, payload)
 
     lines = ["# Falsification Report", "",
              f"_Generated {datetime.now().strftime('%Y-%m-%d')}. An adversarial pass that "

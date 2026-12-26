@@ -22,6 +22,7 @@ import os
 import json
 import time
 import datetime
+import tempfile
 from pathlib import Path
 
 import sys
@@ -115,6 +116,8 @@ def run_experiment():
             seen.add(pmid)
             unique_papers.append(p)
     print(f"\nUnique papers after dedup: {len(unique_papers)}")
+    if not unique_papers:
+        raise RuntimeError("EXP-018 literature sweep returned no papers; preserving published results")
 
     # Phase 2: per-paper analysis
     high_relevance = []
@@ -142,6 +145,8 @@ def run_experiment():
         time.sleep(1)
 
     results["high_relevance_findings"] = high_relevance[:15]
+    if not results["papers_analyzed"]:
+        raise RuntimeError("EXP-018 analyzed no papers; preserving published results")
     print(f"\nHigh-relevance papers: {len(high_relevance)}")
 
     # Phase 3: synthesis
@@ -156,17 +161,24 @@ def run_experiment():
     except Exception as e:
         results["synthesis"] = f"Synthesis failed: {e}"
 
-    # Save results JSON
+    # Prepare both outputs before replacing either published artifact.
     results_path = OUTPUT_DIR / "experiment_018_glp1r_neurodegeneration_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nResults saved: {results_path}")
-
-    # Generate markdown report
     report = _build_report(results)
     report_path = OUTPUT_DIR / "experiment_018_glp1r_neurodegeneration_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    staged = []
+    try:
+        for path, content in ((results_path, json.dumps(results, indent=2)),
+                              (report_path, report)):
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                             prefix=f".{path.name}.", delete=False) as handle:
+                staged.append(Path(handle.name))
+                handle.write(content)
+        for temporary, destination in zip(staged, (results_path, report_path)):
+            os.replace(temporary, destination)
+    finally:
+        for temporary in staged:
+            temporary.unlink(missing_ok=True)
+    print(f"\nResults saved: {results_path}")
     print(f"Report saved:  {report_path}")
     return results
 

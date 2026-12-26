@@ -21,10 +21,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from literature_agent import search_pubmed, fetch_papers
 from llm import ask_json
+from data_store import data_file_lock
 
 ROOT = Path(__file__).parent.parent.parent
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
 CORPUS_FILE = ROOT / "data" / "corpus.json"
+_NO_BASELINE = object()
 
 
 def load_hypotheses():
@@ -95,8 +97,14 @@ def load_hypotheses():
     }
 
 
-def save_hypotheses(data):
-    """Replace the tracker only after the complete JSON is durable on disk."""
+def _tracker_bytes():
+    return HYPOTHESES_FILE.read_bytes() if HYPOTHESES_FILE.exists() else None
+
+
+def save_hypotheses(data, *, expected_bytes=_NO_BASELINE):
+    """Atomically save, rejecting a stale snapshot from a long-running refiner.
+
+    Return the saved bytes, the baseline for this run's next save."""
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", dir=HYPOTHESES_FILE.parent,
@@ -106,10 +114,52 @@ def save_hypotheses(data):
             json.dump(data, handle, indent=2, default=str)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temporary, HYPOTHESES_FILE)
+        saved = temporary.read_bytes()
+        # Other refiner runs use this lock. The byte comparison also catches
+        # newer writes from agents that do not share the lock.
+        with data_file_lock(HYPOTHESES_FILE):
+            if expected_bytes is not _NO_BASELINE and _tracker_bytes() != expected_bytes:
+                raise RuntimeError("Hypothesis tracker changed during refinement; rerun on the newer data")
+            os.replace(temporary, HYPOTHESES_FILE)
+        return saved
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+# A score may only jump far when the new evidence is actually about Huntington's
+# disease. A pass on 2026-12-26 raised Rapamycin 68 to 90 on a paper that called
+# it promising for neurodegenerative disorders in general, and Metformin 72 to 88
+# on a caloric restriction paper that never named the drug. Both crossed into the
+# band the site presents as strongest. A fall is never capped: evidence against a
+# hypothesis should be able to move it down freely.
+HD_TERMS = re.compile(
+    r"huntington|huntingtin|\bmHTT\b|\bHTT\b|polyglutamine|poly-?Q|CAG repeat|"
+    r"\bR6/2\b|\bzQ175\b|\bYAC128\b|\bBACHD\b|striatal medium spiny",
+    re.I)
+MAX_RISE_WITHOUT_HD_EVIDENCE = 5
+
+
+def hd_specific(papers) -> bool:
+    """True when at least one new paper is about HD itself, not neurodegeneration
+    in general."""
+    for paper in papers:
+        text = f"{getattr(paper, 'title', '')} {getattr(paper, 'abstract', '')}"
+        if HD_TERMS.search(text):
+            return True
+    return False
+
+
+def capped_score(previous: float, proposed: float, papers) -> tuple[float, str]:
+    """The score to record, and why it was held back when it was."""
+    if proposed <= previous or hd_specific(papers):
+        return proposed, ""
+    ceiling = previous + MAX_RISE_WITHOUT_HD_EVIDENCE
+    if proposed <= ceiling:
+        return proposed, ""
+    pmids = ", ".join(str(getattr(p, "pmid", "")) for p in papers)
+    return ceiling, (f"model proposed {proposed:g}, held to {ceiling:g}: no new paper "
+                     f"mentions Huntington's disease ({pmids})")
 
 
 def refine_hypothesis(hypothesis):
@@ -166,6 +216,15 @@ Return JSON:
         if (isinstance(score, bool) or not isinstance(score, (int, float))
                 or not math.isfinite(score) or not 0 <= score <= 100):
             raise ValueError("Invalid model score")
+        assessment = result.get("assessment", "")
+        if not isinstance(assessment, str):
+            raise ValueError("Invalid model assessment")
+        score, cap_reason = capped_score(hypothesis["scores"][-1], score, papers)
+        if cap_reason:
+            print(f"    Held back: {cap_reason}")
+            hypothesis["score_cap_reason"] = cap_reason
+        else:
+            hypothesis.pop("score_cap_reason", None)
         hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
         hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
@@ -196,7 +255,6 @@ Return JSON:
             elif len(scores) >= 3 and all(s < 40 for s in scores[-3:]):
                 hypothesis["status"] = "unlikely"
 
-        assessment = result.get("assessment", "")
         print(f"    Score: {scores[-2]} -> {scores[-1]}")
         print(f"    {assessment[:100]}")
         return "updated"
@@ -207,6 +265,7 @@ Return JSON:
 
 
 def run():
+    baseline = _tracker_bytes()
     data = load_hypotheses()
 
     print(f"\n{'='*50}")
@@ -215,23 +274,25 @@ def run():
     print(f"{'='*50}\n")
 
     outcomes = []
+    refinement_counted = False
     for h in data["hypotheses"]:
         if not h.get("scores"):
             print(f"  [{h['id']}] {h['drug']} -> {h['target']} (not yet scored)")
             continue
         print(f"  [{h['id']}] {h['drug']} -> {h['target']} (current: {h['scores'][-1]})")
-        outcomes.append(refine_hypothesis(h))
+        outcome = refine_hypothesis(h)
+        outcomes.append(outcome)
+        if outcome == "updated":
+            if not refinement_counted:
+                data["total_refinements"] = data.get("total_refinements", 0) + 1
+                refinement_counted = True
+            data["last_run"] = datetime.now().isoformat()
+            baseline = save_hypotheses(data, expected_bytes=baseline)
         time.sleep(2)
         print()
 
     updated = outcomes.count("updated")
     failed = outcomes.count("failed")
-    if updated:
-        data["last_run"] = datetime.now().isoformat()
-        data["total_refinements"] = data.get("total_refinements", 0) + 1
-
-        save_hypotheses(data)
-
     # Summary
     promising = [h for h in data["hypotheses"] if h["status"] == "promising"]
     print(f"\n{'='*50}")

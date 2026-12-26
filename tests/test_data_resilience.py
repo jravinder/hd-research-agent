@@ -99,7 +99,7 @@ class FetchResilienceTests(OfflineTest):
     def empty_successes(self):
         self.routes.update({
             df.PUBMED_SEARCH: response({"esearchresult": {"idlist": []}}),
-            df.CT_API: response({"studies": []}),
+            df.CT_API: response({"studies": [], "totalCount": 0}),
             df.HDBUZZ_RSS: response("<rss><channel /></rss>"),
             OT_URL: response({"data": {"disease": {"associatedTargets": {"rows": []}}}}),
         })
@@ -125,7 +125,7 @@ class FetchResilienceTests(OfflineTest):
             self.assertEqual(df.main(), 1)
 
     def test_partial_failure_retains_source_age_across_repeated_runs(self):
-        self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
+        self.routes[df.CT_API] = response({"totalCount": 1, "studies": [{"protocolSection": {
             "identificationModule": {"nctId": "NCT2"},
             "statusModule": {"overallStatus": "RECRUITING"},
             "designModule": {"enrollmentInfo": {"count": 40}},
@@ -143,6 +143,30 @@ class FetchResilienceTests(OfflineTest):
         self.assertEqual(third["source_status"]["trials"]["last_updated"],
                          second["source_status"]["trials"]["last_updated"])
         self.assertNotEqual(first["source_status"]["trials"]["last_updated"], OLD)
+
+    def test_failed_fetch_keeps_newer_source_written_during_network_wait(self):
+        newer = "2026-01-03T04:05:06"
+        updated = dict(self.cached)
+        updated["papers"] = [{"pmid": "2", "title": "Newer paper"}]
+        updated["source_status"] = {"papers": {
+            "status": "ok", "last_attempt": newer, "last_updated": newer,
+        }}
+        updated["last_updated"] = newer
+
+        def concurrent_update():
+            self.write_json("data.json", updated)
+            return None  # This refresh's PubMed request failed.
+
+        with patch.object(df, "fetch_pubmed", side_effect=concurrent_update), \
+             patch.object(df, "fetch_trials", return_value=None), \
+             patch.object(df, "fetch_hdbuzz", return_value=None), \
+             patch.object(df, "fetch_open_targets", return_value=None):
+            df.run()
+
+        saved = self.read_json("data.json")
+        self.assertEqual(saved["papers"], updated["papers"])
+        self.assertEqual(saved["source_status"]["papers"]["last_updated"], newer)
+        self.assertEqual(saved["last_updated"], newer)
 
     def test_successfully_empty_sources_replace_old_cache(self):
         self.empty_successes()
@@ -171,10 +195,58 @@ class FetchResilienceTests(OfflineTest):
                 self.routes[url] = response(payload)
                 self.assertEqual(df.run()[key], self.cached[key])
 
+    def test_incomplete_hdbuzz_item_keeps_cached_feed(self):
+        self.routes[df.HDBUZZ_RSS] = response(
+            "<rss><channel>"
+            "<item><title>New article</title><link>https://en.hdbuzz.net/1</link></item>"
+            "<item><title>Incomplete article</title></item>"
+            "</channel></rss>"
+        )
+        result = df.run()
+        self.assertEqual(result["hdbuzz"], self.cached["hdbuzz"])
+        self.assertEqual(result["source_status"]["hdbuzz"]["status"], "error")
+        self.assertEqual(result["source_status"]["hdbuzz"]["last_updated"], OLD)
+    def test_trial_without_nct_id_preserves_cached_trials_and_freshness(self):
+        self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
+            "identificationModule": {"briefTitle": "Incomplete trial"},
+            "statusModule": {"overallStatus": "RECRUITING"},
+        }}]})
+        result = df.run()
+        self.assertEqual(result["trials"], self.cached["trials"])
+        self.assertEqual(result["source_status"]["trials"]["status"], "error")
+        self.assertEqual(result["source_status"]["trials"]["last_updated"], OLD)
+
     def test_pubmed_detail_failure_preserves_papers(self):
         self.routes[df.PUBMED_SEARCH] = response({"esearchresult": {"idlist": ["1"]}})
         self.routes[df.PUBMED_FETCH] = response("<ERROR>unavailable</ERROR>")
         self.assertEqual(df.run()["papers"], self.cached["papers"])
+
+    def test_partial_pubmed_detail_response_preserves_papers(self):
+        self.routes[df.PUBMED_SEARCH] = response({"esearchresult": {"idlist": ["2", "3"]}})
+        self.routes[df.PUBMED_FETCH] = response("""<PubmedArticleSet><PubmedArticle>
+            <MedlineCitation><PMID>2</PMID><Article>
+            <ArticleTitle>Huntington disease research</ArticleTitle>
+            <Abstract><AbstractText>Huntingtin mechanism</AbstractText></Abstract>
+            </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>""")
+        result = df.run()
+        self.assertEqual(result["papers"], self.cached["papers"])
+        self.assertEqual(result["source_status"]["papers"]["status"], "error")
+    def test_partial_trial_response_preserves_cached_trials_and_freshness(self):
+        self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
+            "identificationModule": {"nctId": "NCT2"},
+        }}], "totalCount": 2})
+        result = df.run()
+        self.assertEqual(result["trials"], self.cached["trials"])
+    def test_trial_missing_status_preserves_cached_trials(self):
+        self.routes[df.CT_API] = response({"studies": [{"protocolSection": {
+            "identificationModule": {"nctId": "NCT2", "briefTitle": "HD study"},
+            "designModule": {"enrollmentInfo": {"count": 40}},
+        }}]})
+        result = df.run()
+        self.assertEqual(result["trials"], self.cached["trials"])
+        self.assertEqual(result["stats"]["recruiting_count"], 1)
+        self.assertEqual(result["source_status"]["trials"]["status"], "error")
+        self.assertEqual(result["source_status"]["trials"]["last_updated"], OLD)
 
     def test_graphql_partial_error_does_not_claim_fresh_success(self):
         self.routes[OT_URL] = response({
@@ -182,6 +254,17 @@ class FetchResilienceTests(OfflineTest):
             "errors": [{"message": "partial result"}],
         })
         self.assertEqual(df.run()["targets"], self.cached["targets"])
+
+    def test_open_targets_incomplete_row_preserves_cached_targets(self):
+        self.routes[OT_URL] = response({
+            "data": {"disease": {"associatedTargets": {"rows": [
+                {"target": {"approvedSymbol": ""}, "score": 0.9},
+            ]}}},
+        })
+        result = df.run()
+        self.assertEqual(result["targets"], self.cached["targets"])
+        self.assertEqual(result["source_status"]["targets"]["status"], "error")
+        self.assertEqual(result["source_status"]["targets"]["last_updated"], OLD)
 
     def test_first_run_outage_does_not_invent_freshness(self):
         df.DATA_FILE.unlink()
@@ -214,10 +297,12 @@ class FetchResilienceTests(OfflineTest):
                 <ArticleTitle>Huntington disease research</ArticleTitle>
                 <Abstract><AbstractText>Huntingtin mechanism</AbstractText></Abstract>
                 </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"""),
-            df.CT_API: response({"studies": [{"protocolSection": {
+            df.CT_API: response({"totalCount": 1, "studies": [{"protocolSection": {
                 "identificationModule": {"nctId": "NCT2"},
+                "statusModule": {"overallStatus": "RECRUITING"},
             }}]}),
-            df.HDBUZZ_RSS: response("<rss><channel><item><title>Fresh news</title></item></channel></rss>"),
+            df.HDBUZZ_RSS: response("<rss><channel><item><title>Fresh news</title>"
+                                     "<link>https://en.hdbuzz.net/fresh</link></item></channel></rss>"),
             OT_URL: response({"data": {"disease": {"associatedTargets": {"rows": [
                 {"target": {"approvedSymbol": "MSH3", "approvedName": "MSH3"}, "score": 0.9},
             ]}}}}),
@@ -258,6 +343,20 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual(result["papers"].get("1"), self.cached["papers"]["1"])
         self.assertEqual([c for c in result["chunks"] if c["pmid"] == "1"], self.cached["chunks"])
 
+    def test_legacy_numeric_full_text_survives_failed_refresh(self):
+        # Real saved KBs contain numeric chunk PMIDs, sometimes without a
+        # matching papers entry. The daily bounded refresh must not replace
+        # those full-text passages with an abstract or create a duplicate.
+        self.cached["papers"] = {}
+        self.cached["chunks"][0]["pmid"] = 1
+        self.write_json("knowledge_base.json", self.cached)
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual([c["text"] for c in result["chunks"] if str(c["pmid"]) == "1"],
+                         ["Cached results."])
+        self.assertEqual(result["papers"]["1"]["pmcid"], "PMC1")
+        self.assertEqual(result["stats"]["full_text_papers"], 1)
+
     def test_max_new_only_adds_new_hd_papers_and_keeps_cache(self):
         # Critique #3: the daily job adds new papers only, bounded, and skips off-topic ones.
         self.papers["3"] = {"title": "Cancer grade transformer (HTT)", "abstract": "Pathology reports."}
@@ -278,6 +377,30 @@ class KnowledgeBaseResilienceTests(OfflineTest):
         self.assertEqual(result["stats"]["abstract_only_papers"], 1)
         self.assertEqual(result["stats"]["total_chunks"], 2)
         self.assertEqual(result["stats"]["total_characters"], 28)
+
+    def test_daily_refresh_upgrades_cached_abstract_when_full_text_arrives(self):
+        self.write_json("corpus.json", {"papers": {"1": self.papers["1"]}})
+        self.cached["papers"]["1"].update(pmcid=None, sections=["Abstract"])
+        self.cached["chunks"][0].update(pmcid=None, section="Abstract", text="Abstract one.")
+        self.write_json("knowledge_base.json", self.cached)
+        self.routes[kb.PMC_FETCH] = response(PMC_XML)
+
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual([c["text"] for c in result["chunks"]], [FULL_TEXT])
+        self.assertEqual(result["papers"]["1"]["pmcid"], "PMC1")
+
+    def test_unavailable_cached_abstract_does_not_block_new_paper(self):
+        self.cached["papers"]["1"].update(pmcid=None, sections=["Abstract"])
+        self.cached["chunks"][0].update(pmcid=None, section="Abstract", text="Abstract one.")
+        self.write_json("knowledge_base.json", self.cached)
+        self.routes[PMC_CONVERT] = response({"records": [{"pmid": "2", "pmcid": "PMC2"}]})
+
+        kb.build_kb(max_new=1)
+        result = self.read_json("knowledge_base.json")
+        self.assertEqual([c["text"] for c in result["chunks"] if c["pmid"] == "1"],
+                         ["Abstract one."])
+        self.assertIn("2", result["papers"])
 
     def test_unparseable_or_empty_fulltext_is_not_ingested(self):
         for payload in ("not xml", "<article><body /></article>"):
@@ -360,6 +483,21 @@ class KnowledgeBaseResilienceTests(OfflineTest):
 
     def test_failed_replace_keeps_original_kb(self):
         self.assert_failed_replace_keeps_cache(kb.build_kb, "knowledge_base.json")
+
+    def test_concurrent_build_cannot_replace_newer_full_text(self):
+        newer = json.loads(json.dumps(self.cached))
+        newer["papers"]["2"] = {"pmid": "2", "pmcid": "PMC2", "title": "New full text"}
+        newer["chunks"].append({"pmid": "2", "pmcid": "PMC2", "title": "New full text",
+                                "section": "Results", "text": "Newer full text from another build."})
+
+        def concurrent_save(_pmids):
+            self.write_json("knowledge_base.json", newer)
+            return {}  # This build would otherwise replace it with an abstract.
+
+        with patch.object(kb, "get_pmc_ids", side_effect=concurrent_save):
+            with self.assertRaisesRegex(RuntimeError, "changed during build"):
+                kb.build_kb(max_new=1)
+        self.assertEqual(self.read_json("knowledge_base.json"), newer)
 
     def test_corrupt_kb_is_not_silently_overwritten(self):
         kb.KB_FILE.write_text("{broken", encoding="utf-8")

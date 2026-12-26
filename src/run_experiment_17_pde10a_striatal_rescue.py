@@ -19,6 +19,7 @@ import os
 import json
 import time
 import datetime
+import tempfile
 from pathlib import Path
 
 import sys
@@ -91,6 +92,7 @@ def run_experiment():
     print(f"{'='*60}\n")
 
     all_papers = []
+    search_failures = 0
     for query, max_results in SEARCH_QUERIES:
         print(f"Searching: {query[:70]}...")
         try:
@@ -101,6 +103,7 @@ def run_experiment():
             time.sleep(0.5)
         except Exception as e:
             print(f"  Error: {e}")
+            search_failures += 1
 
     # Deduplicate by PMID
     seen = set()
@@ -111,10 +114,13 @@ def run_experiment():
             seen.add(pmid)
             unique_papers.append(p)
     print(f"\nTotal unique papers: {len(unique_papers)}")
+    if search_failures or not unique_papers:
+        raise RuntimeError("EXP-017 paper retrieval incomplete; previous results preserved")
 
     # Analyze each paper
     results = []
     high_relevance = []
+    analyzed_count = 0
     for i, paper in enumerate(unique_papers):
         print(f"Analyzing {i+1}/{len(unique_papers)}: {paper.get('title','?')[:60]}...")
         prompt = ANALYSIS_PROMPT.format(
@@ -128,6 +134,7 @@ def run_experiment():
             match = re.search(r'\{[^{}]+\}', response, re.DOTALL)
             if match:
                 analysis = json.loads(match.group())
+                analyzed_count += 1
             else:
                 analysis = {"relevance": 0, "mechanism": "", "drug_insight": "", "pde10a_supports_hd": False}
         except Exception as e:
@@ -145,6 +152,8 @@ def run_experiment():
         if analysis.get("relevance", 0) >= 60:
             high_relevance.append(result)
         time.sleep(1)
+    if not analyzed_count:
+        raise RuntimeError("EXP-017 produced no valid paper analyses; previous results preserved")
 
     # Synthesize
     findings_summary = "\n".join([
@@ -155,10 +164,9 @@ def run_experiment():
         n_papers=len(results),
         findings_summary=findings_summary,
     )
-    try:
-        synthesis = ask_llm(synth_prompt, temperature=0.1)
-    except Exception as e:
-        synthesis = f"Synthesis error: {e}"
+    synthesis = ask_llm(synth_prompt, temperature=0.1)
+    if not isinstance(synthesis, str) or not synthesis.strip():
+        raise RuntimeError("EXP-017 synthesis was empty; previous results preserved")
 
     # Build report
     timestamp = datetime.datetime.now().isoformat()
@@ -205,16 +213,34 @@ AI research tool. Not medical advice. All claims require expert validation.
     report_path = OUTPUT_DIR / "experiment_017_pde10a_striatal_rescue_report.md"
     results_path = OUTPUT_DIR / "experiment_017_pde10a_striatal_rescue_results.json"
 
-    report_path.write_text(report)
-    with open(results_path, "w") as f:
-        json.dump({
-            "experiment_id": EXPERIMENT_ID,
-            "timestamp": timestamp,
-            "n_papers": len(unique_papers),
-            "n_high_relevance": len(high_relevance),
-            "results": results,
-            "synthesis": synthesis,
-        }, f, indent=2)
+    payload = {
+        "experiment_id": EXPERIMENT_ID,
+        "timestamp": timestamp,
+        "n_papers": len(unique_papers),
+        "n_high_relevance": len(high_relevance),
+        "results": results,
+        "synthesis": synthesis,
+    }
+    staged = []
+    try:
+        for path, value in ((report_path, report), (results_path, payload)):
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT_DIR,
+                                             prefix=f".{path.name}.", delete=False) as handle:
+                staged.append(Path(handle.name))
+                if isinstance(value, str):
+                    handle.write(value)
+                else:
+                    json.dump(value, handle, indent=2)
+                handle.flush()
+                os.fsync(handle.fileno())
+        for path in (report_path, results_path):
+            if path.exists() and not path.is_file():
+                raise OSError(f"Cannot publish EXP-017 artifact: {path}")
+        os.replace(staged[0], report_path)
+        os.replace(staged[1], results_path)
+    finally:
+        for path in staged:
+            path.unlink(missing_ok=True)
 
     print(f"\nReport saved: {report_path}")
     print(f"Results saved: {results_path}")

@@ -42,7 +42,7 @@ tailwind.config={theme:{extend:{colors:{
     <p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl">Four pipelines power the HD Research Hub. All open source, all running on consumer hardware.</p>
     <div class="flex flex-wrap gap-3 mt-8">
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> PubMed API</span>
-      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Google Gemma 4</span>
+      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Gemma 4 + Gemini Flash-Lite</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Google AI Studio</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Sarvam AI</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Ollama on Jetson</span>
@@ -78,7 +78,7 @@ tailwind.config={theme:{extend:{colors:{
           <span class="material-symbols-outlined text-primary">chat</span>
           <h2 class="text-2xl font-bold tracking-tight">Ask HD Research (Chatbot)</h2>
         </div>
-        <p class="text-on-surface-variant max-w-xl">Questions in any language get translated, matched against full-text research, answered by Gemma 4 via Google AI Studio, and translated back.</p>
+        <p class="text-on-surface-variant max-w-xl">Questions in any language get translated, matched against full-text research, answered by Gemini 3.5 Flash-Lite via Google AI Studio, and translated back.</p>
       </div>
       <span class="flex items-center gap-2 bg-tertiary text-white px-3 py-1.5 rounded-lg text-xs font-bold"><span class="material-symbols-outlined text-sm">verified_user</span> Medical Guardrails</span>
     </div>
@@ -86,7 +86,7 @@ tailwind.config={theme:{extend:{colors:{
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Input</p><h5 class="font-bold text-sm">User Question</h5><p class="text-xs text-on-surface-variant">Any language</p></div>
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Detect</p><h5 class="font-bold text-sm">Sarvam AI</h5><p class="text-xs text-on-surface-variant">22 Indian languages</p></div>
       <div class="bg-amber-50 p-4 rounded-xl border-2 border-primary-container"><p class="text-[10px] uppercase tracking-widest text-primary mb-1">Search</p><h5 class="font-bold text-sm">Knowledge Base</h5><p class="text-xs text-on-surface-variant">1,571 full-text chunks</p></div>
-      <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Inference</p><h5 class="font-bold text-sm">Google AI Studio</h5><p class="text-xs text-on-surface-variant">Gemma 4 (agentic + multimodal)</p></div>
+      <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Inference</p><h5 class="font-bold text-sm">Google AI Studio</h5><p class="text-xs text-on-surface-variant">Gemini 3.5 Flash-Lite (agentic + multimodal)</p></div>
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Translate</p><h5 class="font-bold text-sm">Response Back</h5><p class="text-xs text-on-surface-variant">User's language</p></div>
       <div class="bg-secondary text-white p-4 rounded-xl shadow-md"><p class="text-[10px] uppercase tracking-widest text-white/60 mb-1">Output</p><h5 class="font-bold text-sm">Cited Answer</h5><p class="text-xs text-white/70">With PubMed IDs</p></div>
     </div>
@@ -223,6 +223,7 @@ tailwind.config={theme:{extend:{colors:{
     <h3 class="text-[10px] uppercase tracking-[0.3em] font-bold text-on-surface-variant mb-8">Built With</h3>
     <div class="flex flex-wrap justify-center gap-8 text-on-surface-variant/50">
       <span class="font-bold">Google Gemma 4</span>
+      <span class="font-bold">Gemini Flash-Lite</span>
       <span class="font-bold">Google AI Studio</span>
       <span class="font-bold">Google Cloud Run</span>
       <span class="font-bold">Ollama</span>
@@ -236,7 +237,7 @@ tailwind.config={theme:{extend:{colors:{
   </section>
 
   <div class="text-center bg-amber-50 border border-amber-200 rounded-2xl p-8">
-    <p class="text-sm text-gray-500 mb-4">Built by data scientists, not doctors. Nothing on this site is medical advice.</p>
+    <p class="text-sm text-gray-500 mb-4">Built by data scientists, not doctors. For education only, not medical advice.</p>
     <div class="flex flex-wrap justify-center gap-3">
       <a href="index.html" class="px-5 py-2.5 bg-amber-500 text-white rounded-lg font-medium hover:bg-amber-600 transition-colors">See the Dashboard</a>
       <a href="chat.html" class="px-5 py-2.5 border border-amber-500 text-amber-700 rounded-lg font-medium hover:bg-amber-50 transition-colors">Ask the AI</a>
