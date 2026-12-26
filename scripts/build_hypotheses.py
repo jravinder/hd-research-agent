@@ -98,7 +98,7 @@ def score_colour(score: int) -> str:
         return "text-amber-700", "bg-amber-500"
     if score >= 70:
         return "text-yellow-600", "bg-yellow-400"
-    return "text-stone-400", "bg-stone-300"
+    return "text-stone-600", "bg-stone-400"
 
 
 def evidence_text(entry) -> str:
@@ -119,12 +119,12 @@ def linkify(text_value: str) -> str:
     out = esc(str(text_value or "").replace(" — ", ", ").replace("—", ", "))
     out = NCT_RE.sub(
         lambda m: f'<a href="https://clinicaltrials.gov/study/{m.group(1)}" target="_blank" '
-                  f'rel="noopener noreferrer" class="text-amber-700 underline">{m.group(1)}</a>',
+                  f'rel="noopener noreferrer" class="text-amber-800 underline font-semibold">{m.group(1)}</a>',
         out,
     )
     out = PMID_RE.sub(
         lambda m: f'<a href="https://pubmed.ncbi.nlm.nih.gov/{m.group(1)}/" target="_blank" '
-                  f'rel="noopener noreferrer" class="text-amber-700 underline">{m.group(1)}</a>',
+                  f'rel="noopener noreferrer" class="text-amber-800 underline font-semibold">{m.group(1)}</a>',
         out,
     )
     return out
@@ -148,8 +148,8 @@ def experiment_chips(h: dict, pages: dict) -> str:
     for exp in dict.fromkeys(EXP_RE.findall(blob)):
         href = pages.get(exp) or f"research.html?experiment={exp}"
         chips.append(
-            f'<a href="{href}" class="text-xs font-semibold bg-amber-50 hover:bg-amber-100 '
-            f'text-amber-800 px-2 py-0.5 rounded">From {exp}</a>'
+            f'<a href="{href}" class="text-sm font-semibold bg-amber-50 hover:bg-amber-100 '
+            f'text-amber-800 px-2 py-1 rounded">From {exp}</a>'
         )
     return "\n            ".join(chips)
 
@@ -168,15 +168,15 @@ def source_chips(h: dict) -> str:
     for nct in dict.fromkeys(NCT_RE.findall(blob)):
         chips.append(
             f'<a href="https://clinicaltrials.gov/study/{nct}" target="_blank" rel="noopener noreferrer" '
-            f'class="text-xs font-mono bg-stone-100 hover:bg-amber-100 text-stone-700 px-2 py-0.5 rounded">{nct}</a>'
+            f'class="text-sm font-mono bg-stone-100 hover:bg-amber-100 text-stone-800 px-2 py-1 rounded">{nct}</a>'
         )
     for pmid in dict.fromkeys(PMID_RE.findall(blob)):
         chips.append(
             f'<a href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/" target="_blank" rel="noopener noreferrer" '
-            f'class="text-xs font-mono bg-stone-100 hover:bg-amber-100 text-stone-700 px-2 py-0.5 rounded">PMID {pmid}</a>'
+            f'class="text-sm font-mono bg-stone-100 hover:bg-amber-100 text-stone-800 px-2 py-1 rounded">PMID {pmid}</a>'
         )
     if not chips:
-        return ('<span class="text-xs text-stone-400">No PubMed or trial identifier recorded yet. '
+        return ('<span class="text-sm text-stone-600">No PubMed or trial identifier recorded yet. '
                 'Treat this one as an untested idea.</span>')
     return "\n            ".join(chips[:10])
 
@@ -190,7 +190,7 @@ def evidence_list(entries, tone: str) -> str:
         if not body:
             continue
         rows.append(
-            f'<li class="flex gap-2 text-sm text-stone-700 leading-relaxed">'
+            f'<li class="flex gap-2 text-base text-stone-800 leading-relaxed">'
             f'<span class="{colour} font-bold shrink-0" aria-hidden="true">{mark}</span>'
             f'<span>{linkify(body)}</span></li>'
         )
@@ -198,106 +198,135 @@ def evidence_list(entries, tone: str) -> str:
 
 
 def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
+    """One candidate: the headline and the verdicts first, the detail folded.
+
+    A reader scanning 80 of these needs the name, the score, how far it has
+    travelled and one paragraph of why. Everything else, the evidence lists,
+    the trials, the counter-evidence search and the sources, sits behind one
+    control on the card so nothing is lost and nothing shouts.
+    """
     hid = str(h.get("id") or "")
     score = score_of(h)
     score_text_colour, bar_colour = score_colour(score)
     status = str(h.get("status") or "exploring")
     status_label, status_class = STATUS_STYLES.get(
-        status, (status.replace("_", " ").title(), "bg-stone-100 text-stone-600"))
+        status, (status.replace("_", " ").title(), "bg-stone-100 text-stone-700"))
 
-    badges = [f'<span class="text-xs px-2 py-0.5 rounded-full font-semibold {status_class}">{esc(status_label)}</span>']
+    badge = 'class="text-sm px-3 py-1 rounded-full font-semibold'
+    badges = [f'<span {badge} {status_class}">{esc(status_label)}</span>']
 
     checked = validation.get(hid) or {}
     verdict = checked.get("verdict")
-    trial_links = ""
+    trial_rows = []
     if verdict in VERDICT_LABELS:
         label, cls = VERDICT_LABELS[verdict]
-        badges.append(f'<span class="text-xs px-2 py-0.5 rounded-full border {cls}">{esc(label)}</span>')
-        rows = []
+        badges.append(f'<span {badge[:-10]} border {cls}">{esc(label)}</span>')
         for trial in (checked.get("trials") or [])[:3]:
             nct = str(trial.get("nct_id") or "")
             if not NCT_RE.fullmatch(nct):
                 continue
-            detail = " · ".join(x for x in [str(trial.get("phase") or ""), str(trial.get("status") or "")] if x)
-            rows.append(
-                f'<li class="text-sm text-stone-700"><a href="https://clinicaltrials.gov/study/{nct}" '
-                f'target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">{nct}</a> '
-                f'<span class="text-stone-500">{esc(detail)}</span> {esc(str(trial.get("title") or "")[:120])}</li>'
+            detail = " · ".join(x for x in [str(trial.get("phase") or ""),
+                                            str(trial.get("status") or "")] if x)
+            trial_rows.append(
+                f'<li class="text-base text-stone-800 leading-relaxed">'
+                f'<a href="https://clinicaltrials.gov/study/{nct}" target="_blank" '
+                f'rel="noopener noreferrer" class="text-amber-800 underline font-semibold">{nct}</a> '
+                f'<span class="text-stone-600">{esc(detail)}</span> '
+                f'{esc(str(trial.get("title") or "")[:120])}</li>'
             )
-        if rows:
-            trial_links = ('<div class="mt-4"><div class="text-xs font-bold uppercase tracking-wider '
-                           'text-stone-400 mb-2">Huntington\'s trials of this drug</div><ul class="space-y-1">'
-                           + "".join(rows) + "</ul></div>")
 
     fals = falsification.get(hid)
     if fals and fals.get("verdict") in FALSIFICATION_LABELS:
         label, cls = FALSIFICATION_LABELS[fals["verdict"]]
-        badges.append(f'<span class="text-xs px-2 py-0.5 rounded-full border {cls}">{esc(label)}</span>')
+        badges.append(f'<span {badge[:-10]} border {cls}">{esc(label)}</span>')
 
+    # Lead paragraph: enough to judge the idea, the rest folded with the detail.
     rationale = str(h.get("rationale") or "")
-    short = rationale[:420]
-    rest = rationale[len(short):]
-    rationale_html = linkify(short)
-    if rest.strip():
-        rationale_html += (
-            f'<span class="hidden" data-more>{linkify(rest)}</span>'
-            f'<button type="button" class="ml-1 text-amber-700 underline text-sm" data-expand>Read the full reasoning</button>'
-        )
+    cut = rationale[:300]
+    if len(rationale) > 300:
+        stop = max(cut.rfind(". "), cut.rfind("; "))
+        if stop > 120:
+            cut = cut[:stop + 1]
+    rest = rationale[len(cut):].strip()
 
-    supports = evidence_list(h.get("evidence_for") or [], "for")
-    against = evidence_list(h.get("evidence_against") or [], "against")
-    evidence_block = ""
+    supports = h.get("evidence_for") or []
+    against = h.get("evidence_against") or []
+    source_html = source_chips(h)
+    experiment_html = experiment_chips(h, pages)
+
+    detail_parts = []
+    if rest:
+        detail_parts.append(
+            f'<p class="text-base leading-relaxed text-stone-800">{linkify(rest)}</p>')
     if supports or against:
-        evidence_block = f'''
-          <div class="mt-4 grid gap-4 md:grid-cols-2">
+        detail_parts.append(f"""<div class="grid gap-5 md:grid-cols-2">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">What supports it</div>
-              <ul class="space-y-1.5">
-              {supports or '<li class="text-sm text-stone-400">Nothing recorded yet.</li>'}
+              <h4 class="text-sm font-bold uppercase tracking-wider text-stone-600 mb-2">What supports it</h4>
+              <ul class="space-y-2">
+              {evidence_list(supports, "for") or '<li class="text-base text-stone-600">Nothing recorded yet.</li>'}
               </ul>
             </div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">What argues against it</div>
-              <ul class="space-y-1.5">
-              {against or '<li class="text-sm text-stone-400">Nothing recorded yet.</li>'}
+              <h4 class="text-sm font-bold uppercase tracking-wider text-stone-600 mb-2">What argues against it</h4>
+              <ul class="space-y-2">
+              {evidence_list(against, "against") or '<li class="text-base text-stone-600">Nothing recorded yet.</li>'}
               </ul>
             </div>
-          </div>'''
+          </div>""")
+    if trial_rows:
+        detail_parts.append(
+            '<div><h4 class="text-sm font-bold uppercase tracking-wider text-stone-600 mb-2">'
+            "Huntington's trials of this drug</h4><ul class=\"space-y-2\">"
+            + "".join(trial_rows) + "</ul></div>")
+    if fals and fals.get("summary"):
+        detail_parts.append(
+            '<div class="bg-[#f8f4e4] rounded-xl p-4 text-base leading-relaxed text-stone-800">'
+            '<span class="font-semibold">Counter-evidence search:</span> '
+            + linkify(str(fals["summary"])) + "</div>")
+    detail_parts.append(
+        '<div><h4 class="text-sm font-bold uppercase tracking-wider text-stone-600 mb-2">Sources</h4>'
+        f'<div class="flex flex-wrap items-center gap-2">{experiment_html}\n            {source_html}</div></div>')
+
+    # The one control that opens everything, labelled with what is inside.
+    counts = []
+    if supports:
+        counts.append(f"{len(supports)} for")
+    if against:
+        counts.append(f"{len(against)} against")
+    if trial_rows:
+        counts.append(f"{len(trial_rows)} trial" + ("s" if len(trial_rows) > 1 else ""))
+    summary_label = "Evidence and sources" + (" · " + ", ".join(counts) if counts else "")
 
     updated = str((h.get("dates") or [""])[-1])[:10]
-    counter = ""
-    if fals and fals.get("summary"):
-        counter = (f'<div class="mt-4 text-sm text-stone-700 bg-stone-50 border border-stone-200 rounded-lg p-3">'
-                   f'<span class="font-semibold">Counter-evidence search:</span> {linkify(str(fals["summary"]))}</div>')
 
     return f'''
-    <article class="hyp-card bg-white rounded-xl editorial-shadow overflow-hidden" data-group="{esc(group_of(status))}" data-score="{score}" id="{esc(hid)}">
-      <div class="flex items-start gap-4 p-6">
-        <div class="shrink-0 text-center w-12">
-          <div class="text-2xl font-extrabold {score_text_colour}">{score}</div>
-          <div class="text-xs text-stone-400 font-semibold">/100</div>
-          <div class="w-10 h-1.5 bg-stone-100 rounded-full mt-1 overflow-hidden mx-auto"><div class="h-full {bar_colour} rounded-full score-bar" style="width:{score}%"></div></div>
+    <article class="hyp-card bg-white rounded-2xl editorial-shadow p-6 md:p-7" data-group="{esc(group_of(status))}" data-score="{score}" id="{esc(hid)}">
+      <div class="flex items-start justify-between gap-5">
+        <div class="min-w-0">
+          <h3 class="text-xl md:text-2xl font-bold text-stone-900 leading-snug">{linkify(h.get("drug") or "Unnamed candidate")}</h3>
+          <p class="mt-2 text-base text-stone-700 leading-relaxed"><span class="font-semibold text-stone-800">Target:</span> {linkify(h.get("target") or "not recorded")}</p>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <h3 class="font-bold text-stone-900 text-lg">{linkify(h.get("drug") or "Unnamed candidate")}</h3>
-            <span class="text-xs font-mono text-stone-400">{esc(hid)}</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            {"".join(badges)}
-          </div>
-          <p class="text-stone-500 text-sm mb-3">Target: {linkify(h.get("target") or "not recorded")}</p>
-          <p class="text-stone-700 leading-relaxed text-sm" data-rationale>{rationale_html}</p>
-          {evidence_block}
-          {trial_links}
-          {counter}
-          <div class="mt-4 flex flex-wrap items-center gap-2">
-            {experiment_chips(h, pages)}
-            {source_chips(h)}
-          </div>
-          {f'<div class="mt-3 text-xs text-stone-400">Scored {esc(updated)}</div>' if updated else ""}
+        <div class="shrink-0 text-right">
+          <div class="text-3xl font-extrabold {score_text_colour} leading-none">{score}</div>
+          <div class="mt-1 text-xs font-semibold text-stone-600">score /100</div>
+          <div class="w-16 h-1.5 bg-stone-100 rounded-full mt-2 overflow-hidden ml-auto"><div class="h-full {bar_colour} rounded-full score-bar" style="width:{score}%"></div></div>
         </div>
       </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        {"".join(badges)}
+      </div>
+
+      <p class="mt-4 text-base md:text-[17px] leading-relaxed text-stone-800">{linkify(cut)}</p>
+
+      <details class="mt-4 border-t border-stone-200 pt-4">
+        <summary class="cursor-pointer text-base font-semibold text-amber-800 hover:text-amber-900">{esc(summary_label)}</summary>
+        <div class="mt-4 space-y-5">
+          {"".join(detail_parts)}
+        </div>
+      </details>
+
+      <div class="mt-4 text-sm text-stone-600">{esc(hid)}{f" · scored {esc(updated)}" if updated else ""}</div>
     </article>'''
 
 
@@ -327,7 +356,7 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Drug Hypotheses | HD Research Hub</title>
+<title>Drug ideas, scored and sourced | HD Research Hub</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta name="description" content="Every AI-generated Huntington's Disease drug repurposing hypothesis we track, scored, with the evidence for and against each one and its ClinicalTrials.gov cross-reference."/>
 <link rel="canonical" href="https://hdresearch.xyz/hypotheses.html"/>
@@ -347,6 +376,11 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
 <style>
 .editorial-shadow {{ box-shadow: 0 20px 40px rgba(30,41,59,0.04); }}
 .score-bar {{ transition: width 0.6s ease; }}
+details > summary {{ list-style: none; }}
+details > summary::-webkit-details-marker {{ display: none; }}
+details > summary::before {{ content: "+ "; font-weight: 700; }}
+details[open] > summary::before {{ content: "- "; }}
+details > summary:focus-visible {{ outline: 2px solid #b45309; outline-offset: 3px; border-radius: 4px; }}
 </style>
 </head>
 <body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
@@ -365,19 +399,22 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
 
 <main id="main-content" class="max-w-5xl mx-auto px-6 pb-20">
 
-  <section class="py-12 md:py-16">
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug Hypotheses</h1>
-    <p class="text-lg text-stone-500 max-w-2xl">Every drug repurposing candidate this project tracks for Huntington's disease: {counts.get("all", 0)} of them, each scored 0 to 100 on mechanistic plausibility and evidence strength, with the evidence for and against it and the sources behind both.</p>
-    <p class="mt-3 text-sm text-stone-500 max-w-2xl">These are computational ideas, not findings. They have not been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy.</p>
-    <p class="mt-3 text-sm text-stone-400 max-w-2xl">We are data scientists, not doctors. Nothing here is medical advice. Always talk to a neurologist or genetic counselor before making any health decisions.</p>
-    <p class="mt-3 text-xs text-stone-400 max-w-2xl">Scores last refreshed {last_run or "not recorded"}. Trial cross-reference run {validated_at or "not recorded"}. Counter-evidence search run {fals_at or "not recorded"}.</p>
+  <section class="py-12 md:py-16 max-w-3xl">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug ideas</h1>
+    <p class="text-xl text-stone-700 leading-relaxed">{counts.get("all", 0)} drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
+    <p class="mt-4 text-base text-stone-700 leading-relaxed">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
+    <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-stone-600">
+      <div><dt class="inline font-semibold text-stone-700">Scores refreshed</dt> <dd class="inline">{last_run or "not recorded"}</dd></div>
+      <div><dt class="inline font-semibold text-stone-700">Trial cross-reference</dt> <dd class="inline">{validated_at or "not recorded"}</dd></div>
+      <div><dt class="inline font-semibold text-stone-700">Counter-evidence search</dt> <dd class="inline">{fals_at or "not recorded"}</dd></div>
+    </dl>
   </section>
 
   <!-- Where a hypothesis on this page comes from, and where it stops. -->
   <section class="mb-12 bg-white rounded-2xl editorial-shadow p-6" aria-labelledby="pipeline-heading">
-    <h2 id="pipeline-heading" class="font-bold text-stone-900 mb-2">How an idea gets on this page</h2>
-    <p class="text-sm text-stone-600 mb-5 max-w-3xl">Each candidate travels the same five steps. Every step is open, and so is each step's date, so you can see what is fresh and what is not.</p>
-    <ol class="grid gap-3 md:grid-cols-5 text-sm">
+    <h2 id="pipeline-heading" class="text-2xl font-bold text-stone-900 mb-2">How an idea gets on this page</h2>
+    <p class="text-base text-stone-700 leading-relaxed mb-6 max-w-3xl">Each candidate travels the same five steps. Every step is open, and so is each step's date, so you can see what is fresh and what is not.</p>
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-base">
       <li class="bg-[#f8f4e4] rounded-xl p-4">
         <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">1. Papers</div>
         <p class="text-stone-700">Open-access HD papers are pulled from PubMed daily and chunked by section. <a href="chat.html" class="text-amber-700 underline">Ask them anything</a>.</p>
@@ -399,7 +436,7 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
         <p class="text-stone-700">A second pass searches for papers that would weaken the idea, and records the verdict on the card.</p>
       </li>
     </ol>
-    <p class="mt-5 text-sm text-stone-700 bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-3xl">Where it stops: none of these candidates has been tested in a cell or an animal by this project. The step after scoring is a real preclinical study, and that needs people who run them. If that is you, <a href="collaborate.html" class="text-amber-700 underline">here is what we would ask</a>.</p>
+    <p class="mt-6 text-base leading-relaxed text-stone-800 bg-amber-50 border border-amber-200 rounded-xl p-5 max-w-3xl">Where it stops: none of these candidates has been tested in a cell or an animal by this project. The step after scoring is a real preclinical study, and that needs people who run them. If that is you, <a href="collaborate.html" class="text-amber-700 underline">here is what we would ask</a>.</p>
   </section>
 
   <!-- Clinical reality check, populated from data/clinical_validation.json -->
@@ -411,11 +448,11 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
         <span class="text-xs text-green-700 ml-auto" id="crc-source"></span>
       </div>
       <div class="p-6">
-        <p class="text-stone-600 text-sm mb-5">We cross-reference tracked hypotheses against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation. Candidates added after the last cross-reference run carry no verdict yet.</p>
+        <p class="text-stone-700 text-base leading-relaxed mb-5">We cross-reference tracked hypotheses against <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">ClinicalTrials.gov</a>, real trials, not model output. This shows which ideas already have clinical momentum versus which are pure speculation. Candidates added after the last cross-reference run carry no verdict yet.</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-center">
-          <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-xs text-stone-600 mt-1">in real HD trials</div></div>
-          <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-xs text-stone-600 mt-1">in trials for other diseases<br/>(repurposing-ready)</div></div>
-          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-500" id="crc-none">–</div><div class="text-xs text-stone-600 mt-1">no trials yet<br/>(speculative)</div></div>
+          <div class="bg-green-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-green-700" id="crc-hd">–</div><div class="text-sm text-stone-700 mt-1">in real HD trials</div></div>
+          <div class="bg-amber-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-amber-700" id="crc-other">–</div><div class="text-sm text-stone-700 mt-1">in trials for other diseases<br/>(repurposing-ready)</div></div>
+          <div class="bg-stone-50 rounded-xl p-4"><div class="text-3xl font-extrabold text-stone-600" id="crc-none">–</div><div class="text-sm text-stone-700 mt-1">no trials yet<br/>(speculative)</div></div>
         </div>
         <div id="crc-hd-list" class="space-y-2"></div>
       </div>
@@ -423,7 +460,7 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
   </section>
 
   <!-- Score legend -->
-  <div class="flex flex-wrap gap-4 mb-6 text-sm">
+  <div class="flex flex-wrap gap-5 mb-6 text-base text-stone-700">
     <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-amber-500"></span><span class="text-stone-600">85–100 Strong signal</span></div>
     <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400"></span><span class="text-stone-600">70–84 Promising</span></div>
     <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-stone-300"></span><span class="text-stone-600">&lt;70 Early exploration</span></div>
@@ -436,19 +473,19 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
   <label class="block mb-8">
     <span class="sr-only">Search hypotheses by drug, target or mechanism</span>
     <input id="hyp-search" type="search" placeholder="Search by drug, target or mechanism (try MSH3, metabolic, GLP-1)"
-           class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-base text-stone-800 placeholder:text-stone-400 focus:border-amber-500 focus:outline-none"/>
+           class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-base text-stone-800 placeholder:text-stone-600 focus:border-amber-500 focus:outline-none"/>
   </label>
 
-  <p class="text-sm text-stone-500 mb-4" id="hyp-count" role="status" aria-live="polite"></p>
+  <p class="text-base text-stone-700 mb-5" id="hyp-count" role="status" aria-live="polite"></p>
 
-  <div class="space-y-4" id="hypotheses-list">
+  <div class="space-y-5" id="hypotheses-list">
 {cards}
   </div>
 
-  <p class="hidden text-stone-500 py-8" id="hyp-empty">Nothing matches that search. Try a drug name, a gene, or a mechanism.</p>
+  <p class="hidden text-base text-stone-700 py-8" id="hyp-empty">Nothing matches that search. Try a drug name, a gene, or a mechanism.</p>
 
   <section class="border-t border-stone-200 pt-8 mt-12">
-    <p class="text-sm text-stone-400 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature, not clinical trial evidence. Generated from <code>data/hypotheses_tracker.json</code>, cross-referenced against ClinicalTrials.gov and PubMed. <a href="chat.html" class="text-amber-600 hover:underline">Ask the chatbot</a> about any of these candidates, or <a href="collaborate.html" class="text-amber-600 hover:underline">tell us where one is wrong</a>.</p>
+    <p class="text-base text-stone-600 leading-relaxed">AI-generated hypotheses for educational purposes only. Not clinical advice. Scores reflect mechanistic plausibility based on published literature, not clinical trial evidence. Generated from <code>data/hypotheses_tracker.json</code>, cross-referenced against ClinicalTrials.gov and PubMed. <a href="chat.html" class="text-amber-800 underline font-semibold">Ask the chatbot</a> about any of these candidates, or <a href="collaborate.html" class="text-amber-800 underline font-semibold">tell us where one is wrong</a>.</p>
   </section>
 
 </main>
@@ -470,6 +507,14 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
       var visible = groupOk && textOk;
       card.style.display = visible ? '' : 'none';
       if (visible) shown++;
+      // A search term may sit in the folded detail; show it rather than hide it.
+      var details = card.querySelector('details');
+      if (details && needle) {{
+        var lead = card.querySelector('h3').textContent + ' ' + (card.querySelector('p') || {{}}).textContent;
+        details.open = visible && lead.toLowerCase().indexOf(needle) === -1;
+      }} else if (details && !needle) {{
+        details.open = false;
+      }}
     }});
     countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' hypotheses';
     emptyEl.classList.toggle('hidden', shown !== 0);
@@ -488,15 +533,6 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
   }});
 
   searchEl.addEventListener('input', apply);
-
-  document.querySelectorAll('[data-expand]').forEach(function (btn) {{
-    btn.addEventListener('click', function () {{
-      var more = btn.parentNode.querySelector('[data-more]');
-      if (!more) return;
-      more.classList.remove('hidden');
-      btn.remove();
-    }});
-  }});
 
   apply();
 }})();
