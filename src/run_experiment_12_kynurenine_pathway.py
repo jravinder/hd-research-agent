@@ -36,12 +36,14 @@ Model: Gemma 4 (local Ollama on Jetson AGX Orin or Mac)
 import json
 import os
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
 import requests
+from data_store import replace_json
 
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
@@ -52,6 +54,20 @@ PUBMED_SEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 EXP_ID = "EXP-012-KYNURENINE-PATHWAY"
+
+
+def _replace_text(path: Path, content: str) -> None:
+    """Publish a complete report without truncating the previous version."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,
+                                         prefix=f".{path.name}.", delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 SEARCH_QUERIES = [
     '("Huntington Disease"[Title/Abstract] OR huntingtin[Title/Abstract]) AND (kynurenine[Title/Abstract] OR "quinolinic acid"[Title/Abstract] OR "kynurenic acid"[Title/Abstract] OR KMO[Title/Abstract])',
@@ -225,7 +241,7 @@ def main():
     }
 
     out_json = DATA_DIR / "experiment_012_kynurenine_results.json"
-    out_json.write_text(json.dumps(results, indent=2))
+    replace_json(out_json, results)
     print(f"\nResults saved: {out_json}")
 
     report_lines = [
@@ -288,7 +304,7 @@ def main():
     ]
 
     out_md = DATA_DIR / "experiment_012_kynurenine_report.md"
-    out_md.write_text("\n".join(report_lines))
+    _replace_text(out_md, "\n".join(report_lines))
     print(f"Report template saved: {out_md}")
     print(f"\nExperiment complete. Run on Jetson to populate LLM analysis sections.")
 
