@@ -171,6 +171,18 @@ class FetchResilienceTests(OfflineTest):
                 self.routes[url] = response(payload)
                 self.assertEqual(df.run()[key], self.cached[key])
 
+    def test_incomplete_hdbuzz_item_keeps_cached_feed(self):
+        self.routes[df.HDBUZZ_RSS] = response(
+            "<rss><channel>"
+            "<item><title>New article</title><link>https://en.hdbuzz.net/1</link></item>"
+            "<item><title>Incomplete article</title></item>"
+            "</channel></rss>"
+        )
+        result = df.run()
+        self.assertEqual(result["hdbuzz"], self.cached["hdbuzz"])
+        self.assertEqual(result["source_status"]["hdbuzz"]["status"], "error")
+        self.assertEqual(result["source_status"]["hdbuzz"]["last_updated"], OLD)
+
     def test_pubmed_detail_failure_preserves_papers(self):
         self.routes[df.PUBMED_SEARCH] = response({"esearchresult": {"idlist": ["1"]}})
         self.routes[df.PUBMED_FETCH] = response("<ERROR>unavailable</ERROR>")
@@ -236,7 +248,8 @@ class FetchResilienceTests(OfflineTest):
             df.CT_API: response({"totalCount": 1, "studies": [{"protocolSection": {
                 "identificationModule": {"nctId": "NCT2"},
             }}]}),
-            df.HDBUZZ_RSS: response("<rss><channel><item><title>Fresh news</title></item></channel></rss>"),
+            df.HDBUZZ_RSS: response("<rss><channel><item><title>Fresh news</title>"
+                                     "<link>https://en.hdbuzz.net/fresh</link></item></channel></rss>"),
             OT_URL: response({"data": {"disease": {"associatedTargets": {"rows": [
                 {"target": {"approvedSymbol": "MSH3", "approvedName": "MSH3"}, "score": 0.9},
             ]}}}}),

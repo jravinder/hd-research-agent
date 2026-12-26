@@ -380,9 +380,13 @@ def fetch_hdbuzz():
 
         articles = []
         for item in root.findall(".//item")[:10]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            if not title or not link:
+                raise ValueError("HDBuzz RSS item is missing a title or link")
             articles.append({
-                "title": item.findtext("title", ""),
-                "link": item.findtext("link", ""),
+                "title": title,
+                "link": link,
                 "pub_date": item.findtext("pubDate", ""),
                 "description": (item.findtext("description", "") or "")[:300],
             })
