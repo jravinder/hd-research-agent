@@ -28,6 +28,11 @@ from pathlib import Path
 
 import requests
 
+try:
+    from .data_store import replace_json
+except ImportError:  # Direct script execution from src/.
+    from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 TRACKER = ROOT / "data" / "hypotheses_tracker.json"
 OUT = ROOT / "data" / "clinical_validation.json"
@@ -151,7 +156,8 @@ def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES)
 
 
 def validate():
-    tracker = json.load(open(TRACKER))
+    with open(TRACKER) as handle:
+        tracker = json.load(handle)
     results = {}
 
     for h in tracker.get("hypotheses", []):
@@ -207,7 +213,7 @@ def validate():
         "source": "ClinicalTrials.gov API v2",
         "results": results,
     }
-    json.dump(payload, open(OUT, "w"), indent=2)
+    replace_json(OUT, payload)
 
     # Summary
     counts = {}
