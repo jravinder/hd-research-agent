@@ -335,12 +335,12 @@ function _hdBuildPersonaSwitcher() {
   nav.className = 'bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm';
   nav.innerHTML =
     '<div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-3">' +
-      '<div class="flex items-center gap-3 md:gap-8 min-w-0">' +
+      '<div class="flex items-center gap-3 md:gap-5 lg:gap-7 min-w-0">' +
         '<a href="index.html" class="text-lg md:text-2xl font-bold tracking-tighter text-amber-700 shrink-0 whitespace-nowrap" style="text-decoration:none;"><span class="hidden md:inline">HD Research Hub</span><span class="md:hidden">HD Hub</span></a>' +
         '<button type="button" data-mobile-nav-toggle aria-controls="mobile-nav" aria-expanded="false" class="md:hidden p-2" aria-label="Open menu">' +
           '<span class="material-symbols-outlined" aria-hidden="true">menu</span>' +
         '</button>' +
-        '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium whitespace-nowrap">' +
+        '<div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-3 lg:gap-5 text-sm font-medium whitespace-nowrap">' +
           '<a href="index.html#pillars" class="text-stone-800 hover:text-amber-700 transition-colors">Start Here</a>' +
           '<a href="index.html#trials" class="text-stone-800 hover:text-amber-700 transition-colors">Trials</a>' +
           '<a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors">Experiments</a>' +

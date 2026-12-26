@@ -1216,12 +1216,12 @@ def build_page(data):
 <!-- Nav -->
 <nav class="bg-[#fdf9e9]/80 backdrop-blur-xl sticky top-0 z-50 shadow-sm">
   <div class="flex justify-between items-center max-w-7xl mx-auto px-4 md:px-6 h-20 gap-2">
-    <div class="flex items-center gap-2 md:gap-8 min-w-0">
+    <div class="flex items-center gap-2 md:gap-5 lg:gap-7 min-w-0">
       <span class="text-xl md:text-2xl font-bold tracking-tighter text-amber-700 truncate">HD Research Hub</span>
       <button type="button" data-mobile-nav-toggle class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-amber-100/60" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
         <span class="material-symbols-outlined">menu</span>
       </button>
-      <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-8 text-sm font-medium">
+      <div id="mobile-nav" class="mobile-menu hidden md:flex items-center gap-3 lg:gap-5 text-sm font-medium whitespace-nowrap">
         <a href="#pillars" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Start Here</a>
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
