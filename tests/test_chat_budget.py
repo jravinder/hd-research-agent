@@ -20,6 +20,10 @@ sys.path.insert(0, str(ROOT / "src"))
 import api.chat as chat
 
 
+# A question the router does not recognise, so the model plans for itself.
+UNROUTED = "Why does any of this matter for a family like mine?"
+
+
 TRIALS = {"count": 1, "trials": [{"nct_id": "NCT05243017", "title": "AMT-130"}]}
 
 
@@ -37,7 +41,7 @@ class ToolTurnTests(unittest.TestCase):
         with patch.object(chat, "ask_with_tools", side_effect=fake), \
              patch.object(chat, "dispatch", return_value={"matches": []}), \
              patch.object(chat, "ask", side_effect=AssertionError("third call")):
-            out = chat.run_agentic("Why is MSH3 a drug target?")
+            out = chat.run_agentic(UNROUTED)
 
         self.assertEqual(len(seen), 2, "the answer should take two provider calls")
         self.assertTrue(seen[0], "the first call offers the tools")
@@ -62,7 +66,7 @@ class ToolTurnTests(unittest.TestCase):
 
         with patch.object(chat, "ask_with_tools", side_effect=fake), \
              patch.object(chat, "dispatch", return_value=TRIALS):
-            chat.run_agentic("Which HD trials are recruiting?")
+            chat.run_agentic(UNROUTED)
 
         self.assertLessEqual(
             budgets[0], chat.CHAT_BUDGET_SECONDS - chat.COMPOSE_RESERVE_SECONDS + 0.5,
@@ -81,7 +85,7 @@ class ToolTurnTests(unittest.TestCase):
 
         with patch.object(chat, "ask_with_tools", side_effect=fake), \
              patch.object(chat, "dispatch", return_value=TRIALS):
-            chat.run_agentic("Which HD trials are recruiting?")
+            chat.run_agentic(UNROUTED)
 
         self.assertEqual(len(budgets), 2)
         for value in budgets:
@@ -102,7 +106,7 @@ class OutOfTimeTests(unittest.TestCase):
              patch.object(chat, "dispatch", return_value=TRIALS), \
              patch.object(chat, "CHAT_BUDGET_SECONDS", 0.0), \
              patch.object(chat, "ask", side_effect=AssertionError("must not compose")):
-            out = chat.run_agentic("Which HD trials are recruiting?")
+            out = chat.run_agentic(UNROUTED)
 
         self.assertEqual(len(calls), 1, "one call, then the budget is spent")
         self.assertEqual(out["answer_status"], "source_fallback")
@@ -111,7 +115,7 @@ class OutOfTimeTests(unittest.TestCase):
 
     def test_provider_timeout_returns_the_honest_message_not_an_error(self):
         with patch.object(chat, "ask_with_tools", side_effect=requests.Timeout("slow")):
-            out = chat.run_agentic("Why is MSH3 a drug target?")
+            out = chat.run_agentic(UNROUTED)
         self.assertEqual(out["answer_status"], "source_fallback")
         self.assertIn("longer than the time I have", out["response"])
 
@@ -133,6 +137,60 @@ class OutOfTimeTests(unittest.TestCase):
 
         self.assertEqual(out["answer_status"], "source_fallback")
         self.assertEqual([s["pmid"] for s in out["sources"]], ["42436050"])
+
+
+class RouterTests(unittest.TestCase):
+    """Questions that name what they want skip the call where the model plans.
+
+    Two provider calls at about twenty seconds each is what pushed the trials
+    and target questions past the limit with nothing to show.
+    """
+
+    def test_a_trials_question_goes_straight_to_the_trials_tool(self):
+        plan = chat.plan_tools("Which HD trials are recruiting right now?")
+        self.assertEqual([name for name, _ in plan], ["get_clinical_trials"])
+        self.assertEqual(plan[0][1]["status"], "RECRUITING")
+
+    def test_a_gene_question_looks_up_the_target_and_the_papers(self):
+        plan = chat.plan_tools("What is MSH3 and why does it matter in HD?")
+        self.assertEqual([name for name, _ in plan], ["get_target_info", "search_papers"])
+        self.assertEqual(plan[0][1]["gene"], "MSH3")
+
+    def test_common_capitals_are_not_mistaken_for_genes(self):
+        self.assertEqual(chat.plan_tools("What is HD and how is DNA involved?"), [])
+
+    def test_an_open_question_still_lets_the_model_plan(self):
+        self.assertEqual(chat.plan_tools("Is there any hope for my family?"), [])
+
+    def test_a_question_pointing_back_at_the_conversation_is_not_routed(self):
+        """What to look up depends on what was said, so the model plans it."""
+        self.assertEqual(chat.plan_tools("What evidence supports that?"), [])
+        self.assertEqual([n for n, _ in chat.plan_tools("Is MSH3 behind that?")],
+                         ["get_target_info", "search_papers"])
+
+    def test_a_routed_question_costs_one_provider_call(self):
+        calls = []
+
+        def fake_ask(prompt, tools, **kwargs):
+            calls.append((prompt, list(tools)))
+            return "Three trials are recruiting [NCT05243017].", []
+
+        with patch.object(chat, "ask_with_tools", side_effect=fake_ask), \
+             patch.object(chat, "dispatch", return_value=TRIALS) as disp:
+            out = chat.run_agentic("Which HD trials are recruiting right now?")
+
+        self.assertEqual(len(calls), 1, "one call, and it writes the answer")
+        self.assertEqual(calls[0][1], [], "no tools are offered on that call")
+        self.assertEqual(out["answer_status"], "complete")
+        self.assertEqual(out["tools_used"], ["get_clinical_trials"])
+        disp.assert_called_once()
+
+    def test_an_unusable_answer_falls_back_to_the_model_planning(self):
+        answers = [("", []), ("Planned answer.", [])]
+        with patch.object(chat, "ask_with_tools", side_effect=lambda *a, **k: answers.pop(0)), \
+             patch.object(chat, "dispatch", return_value=TRIALS):
+            out = chat.run_agentic("Which HD trials are recruiting right now?")
+        self.assertEqual(out["response"], "Planned answer.")
 
 
 class ToolPayloadTests(unittest.TestCase):
