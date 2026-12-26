@@ -45,7 +45,10 @@ OLLAMA_MODEL = os.environ.get("HD_AGENT_MODEL", "gemma4:latest")
 
 # AI Studio (Gemini API serving Gemma 4)
 AISTUDIO_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
-AISTUDIO_MODEL = os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it")
+# Gemma 4 31B answers well but one call takes 35 to 50 seconds on AI Studio,
+# past what a 60 second serverless function can hold. Flash-Lite is on the
+# same free tier and an order of magnitude quicker to first token.
+AISTUDIO_MODEL = os.environ.get("HD_AISTUDIO_MODEL", "gemini-3.5-flash-lite")
 AISTUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 # Seconds a single provider call may take when the caller names no deadline.
