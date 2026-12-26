@@ -199,14 +199,25 @@ def build_kb(max_new=None):
         }
 
     if max_new is not None:
-        papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
-    pmids = list(papers.keys())
-    print(f"Papers to process this run: {len(pmids)}")
+        new_papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
+        # Abstracts are a fallback for an unavailable PMC article. Recheck
+        # them on later daily runs without letting unavailable articles consume
+        # the budget for genuinely new papers.
+        abstract_only = {k: v for k, v in papers.items() if k in kb["papers"]
+                         and not kb["papers"][k].get("pmcid")
+                         and not any(c.get("pmcid") for c in chunks_by_pmid.get(k, []))}
+        lookup_pmids = list(new_papers) + list(abstract_only)
+    else:
+        lookup_pmids = list(papers)
 
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
-    pmc_map = get_pmc_ids(pmids)
-    print(f"Full text available: {len(pmc_map)}/{len(pmids)}")
+    pmc_map = get_pmc_ids(lookup_pmids)
+    if max_new is not None:
+        upgrades = {k: v for k, v in abstract_only.items() if k in pmc_map}
+        papers = {**new_papers, **dict(list(upgrades.items())[:max_new])}
+    print(f"Papers to process this run: {len(papers)}")
+    print(f"Full text available: {len(pmc_map)}/{len(lookup_pmids)}")
 
     for pmid, paper_info in papers.items():
         cached_info = kb["papers"].get(pmid, {})
