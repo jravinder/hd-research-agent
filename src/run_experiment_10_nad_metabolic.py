@@ -43,6 +43,11 @@ from pathlib import Path
 
 import requests
 
+if __package__:
+    from . import knowledge_base
+else:  # Support the documented `cd src && python3 run_experiment_10_nad_metabolic.py`.
+    import knowledge_base
+
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
 
@@ -160,9 +165,9 @@ def fetch_abstracts(pmids):
         return []
 
 
-def fetch_full_text_pmc(pmid):
-    """Try to fetch full text from PMC for a given PMID."""
-    params = {"db": "pmc", "id": pmid, "rettype": "full", "retmode": "xml"}
+def fetch_full_text_pmc(pmcid):
+    """Try to fetch full text from PMC for a converted PMCID."""
+    params = {"db": "pmc", "id": pmcid, "rettype": "full", "retmode": "xml"}
     try:
         r = requests.get(PMC_FETCH, params=params, timeout=60)
         r.raise_for_status()
@@ -254,11 +259,14 @@ def run_experiment():
 
     # Step 3: Try to get full text for top PMIDs
     key_pmids = ["42109206", "41850723", "42322611"]
+    eligible_pmids = [pmid for pmid in key_pmids if any(p["pmid"] == pmid for p in papers)]
+    pmc_ids = knowledge_base.get_pmc_ids(eligible_pmids) if eligible_pmids else {}
     for pmid in key_pmids:
         matching = [p for p in papers if p["pmid"] == pmid]
-        if matching:
-            print(f"\nFetching full text for PMID {pmid}...")
-            full_text = fetch_full_text_pmc(pmid)
+        pmcid = pmc_ids.get(pmid)
+        if matching and pmcid:
+            print(f"\nFetching full text for PMID {pmid} ({pmcid})...")
+            full_text = fetch_full_text_pmc(pmcid)
             if full_text:
                 matching[0]["abstract"] = (matching[0]["abstract"] + " FULL TEXT: " + full_text)[:6000]
                 print(f"  Got {len(full_text)} chars of full text")
