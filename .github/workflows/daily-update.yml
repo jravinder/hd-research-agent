@@ -62,6 +62,18 @@ jobs:
       - name: Build site
         run: python src/build_site.py --no-deploy --refresh-data
 
+      - name: Validate hypotheses against ClinicalTrials.gov
+        run: python src/clinical_validator.py
+        continue-on-error: true
+
+      - name: Analyze cross-experiment convergence
+        run: python src/convergence_analyzer.py
+        continue-on-error: true
+
+      - name: Synthesize evidence brief (triangulate score/trial/convergence)
+        run: python src/evidence_synthesizer.py
+        continue-on-error: true
+
       - name: Rebuild the hypotheses page from the tracker
         run: python scripts/build_hypotheses.py
 
@@ -93,7 +105,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/research_workspace.json data/pipeline_log.json index.html data/claim_sources.json claims.html
+          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/clinical_validation.json data/convergence.json data/evidence_brief.json data/evidence_brief.md data/research_workspace.json data/pipeline_log.json index.html data/claim_sources.json claims.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi

@@ -20,6 +20,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from data_store import replace_json
+
 ROOT = Path(__file__).parent.parent
 OUT = ROOT / "data" / "funding.json"
 API = "https://api.reporter.nih.gov/v2/projects/search"
@@ -58,7 +60,12 @@ def scout() -> dict:
     projects = []
     page_size = 100
     while True:
-        page = _query(offset=len(projects), limit=page_size).get("results", []) or []
+        response = _query(offset=len(projects), limit=page_size)
+        if not isinstance(response, dict) or not isinstance(response.get("results"), list):
+            raise ValueError("NIH RePORTER returned an incomplete funding page")
+        page = response["results"]
+        if not projects and not page:
+            raise ValueError("NIH RePORTER returned no funding projects")
         projects.extend(page)
         if len(page) < page_size:
             break
@@ -113,7 +120,7 @@ def scout() -> dict:
 
 def main():
     data = scout()
-    json.dump(data, open(OUT, "w"), indent=2)
+    replace_json(OUT, data)
     print(f"{'='*70}")
     print(f"HD funding scout — {data['total_projects']} HD-specific NIH projects "
           f"(FY{FISCAL_YEARS[-1]}-{FISCAL_YEARS[0]})")

@@ -11,7 +11,9 @@ registry keeps its formatting.
 
 import hashlib
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,7 +36,20 @@ def pin(paths, root=ROOT):
                 changed.append(path)
         if not any(path in (r.get("reviewed_sources") or {}) for r in records):
             raise SystemExit(f"{path} is not a reviewed source of any publication")
-    registry.write_text(text)
+    if changed:
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=registry.parent,
+                                             prefix=".experiments-", suffix=".json",
+                                             delete=False) as handle:
+                temporary = Path(handle.name)
+                handle.write(text)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary, registry)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
     return changed
 
 

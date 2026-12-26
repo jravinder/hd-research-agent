@@ -5,8 +5,11 @@ injects them into the landing page. Publication happens through a reviewed PR.
 """
 
 import json
+import math
+import os
 import subprocess
 import sys
+import tempfile
 from html import escape
 from datetime import datetime, timezone
 from pathlib import Path
@@ -263,15 +266,29 @@ def build_hypotheses_html(hypotheses):
         "deprioritized": ("red", "Deprioritized"),
     }
 
+    def latest_score(hypothesis):
+        scores = hypothesis.get("scores") or []
+        value = scores[-1] if isinstance(scores, list) and scores else None
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not 0 <= value <= 100):
+            return None
+        return value
+
+    def sort_key(hypothesis):
+        score = latest_score(hypothesis)
+        return (score if score is not None else -1,
+                hypothesis.get("dates", [""])[-1] if hypothesis.get("dates") else "")
+
     cards = []
     ranked = sorted(
         hypotheses,
-        key=lambda h: (h.get("scores", [0])[-1] if h.get("scores") else 0, h.get("dates", [""])[-1] if h.get("dates") else ""),
+        key=sort_key,
         reverse=True,
     )
 
     for h in ranked[:6]:
-        score = h.get("scores", [0])[-1] if h.get("scores") else 0
+        score = latest_score(h)
+        score_label = f"{score}/100" if score is not None else "Not scored"
         status_key = h.get("status", "exploring")
         color, status_label = status_styles.get(status_key, ("stone", text(status_key.replace("_", " ").title())))
         drug = text(h.get("drug", "Unknown"))
@@ -301,7 +318,7 @@ def build_hypotheses_html(hypotheses):
         <div class="text-sm text-stone-800 font-medium mb-2">Target: {target}</div>
         <p class="text-sm text-stone-700">{rationale}</p>
         <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-600">
-          <span>Latest score: {score}/100</span>
+          <span>Latest score: {score_label}</span>
           <span>Cited support: {evidence_for}</span>
           <span>Cited concerns: {evidence_against}</span>
           {f"<span>Unverified notes: {unverified}</span>" if unverified else ""}
@@ -2113,8 +2130,16 @@ setPersona(activePersona, {{ persist: false }});
 </style>
 </body></html>'''
 
-    with open(INDEX_FILE, "w") as f:
-        f.write(html)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=INDEX_FILE.parent,
+                                         prefix=".index-", suffix=".html", delete=False) as f:
+            temporary = Path(f.name)
+            f.write(html)
+        os.replace(temporary, INDEX_FILE)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     print(f"Generated {INDEX_FILE}")
 
 

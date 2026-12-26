@@ -13,6 +13,7 @@ Output: data/experiment_013_complement_report.md
 
 import os, json, datetime, time
 import sys
+import tempfile
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -131,18 +132,34 @@ All hypotheses require experimental validation. Discuss with qualified researche
     report_path = DATA_DIR / "experiment_013_complement_report.md"
     results_path = DATA_DIR / "experiment_013_complement_results.json"
 
-    with open(report_path, "w") as f:
-        f.write(report)
-
-    with open(results_path, "w") as f:
-        json.dump({
-            "experiment": 13,
-            "topic": "complement_cascade_neuroinflammation",
-            "papers_analyzed": len(results),
-            "hypotheses": ["h039"],
-            "generated": datetime.datetime.now().isoformat(),
-            "results": results,
-        }, f, indent=2)
+    payload = {
+        "experiment": 13,
+        "topic": "complement_cascade_neuroinflammation",
+        "papers_analyzed": len(results),
+        "hypotheses": ["h039"],
+        "generated": datetime.datetime.now().isoformat(),
+        "results": results,
+    }
+    staged = []
+    try:
+        # Complete both writes before touching either published artifact.
+        for destination, value in ((report_path, report), (results_path, payload)):
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=DATA_DIR,
+                prefix=f".{destination.name}.", delete=False,
+            ) as handle:
+                staged.append(Path(handle.name))
+                if isinstance(value, str):
+                    handle.write(value)
+                else:
+                    json.dump(value, handle, indent=2)
+                handle.flush()
+                os.fsync(handle.fileno())
+        for temporary, destination in zip(staged, (report_path, results_path)):
+            os.replace(temporary, destination)
+    finally:
+        for temporary in staged:
+            temporary.unlink(missing_ok=True)
 
     print(f"[EXP-013] Report → {report_path}")
     print(f"[EXP-013] Results → {results_path}")

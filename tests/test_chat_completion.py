@@ -32,7 +32,8 @@ class ChatCompletionTests(unittest.TestCase):
         calls = [{"name": "search_papers", "args": {"query": str(i)}} for i in range(20)]
         with patch.object(chat, "ask_with_tools", side_effect=[("", calls), ("Final answer.", [])]), \
                 patch.object(chat, "dispatch", return_value={"results": []}) as dispatch:
-            chat.run_agentic("Find papers")
+            # A question the router does not recognise, so the model plans.
+            chat.run_agentic("Help me understand all of this")
         self.assertEqual(dispatch.call_count, 3)
 
     def test_thought_parts_are_not_answer_text(self):
@@ -86,7 +87,7 @@ class ChatCompletionTests(unittest.TestCase):
         calls = [{"name": "get_experiment_findings", "args": {"experiment": "EXP-011"}}]
         with patch.object(chat, "ask_with_tools", side_effect=[("", calls), (DRAFT, [])]), \
                 patch.object(chat, "dispatch", return_value=STUDY_RESULT):
-            out = chat.run_agentic("Explain EXP-011")
+            out = chat.run_agentic("Explain that to me")
         self.assertEqual(out["answer_status"], "source_fallback")
         self.assertNotIn("specific format", out["response"])
         self.assertIn("EXP-011", out["response"])
@@ -96,10 +97,10 @@ class ChatCompletionTests(unittest.TestCase):
         with patch.object(chat, "ask_with_tools", side_effect=[("", calls), ("", calls)]), \
                 patch.object(chat, "ask", side_effect=llm.IncompleteResponseError()), \
                 patch.object(chat, "dispatch", return_value=STUDY_RESULT):
-            out = chat.run_agentic("Explain EXP-011")
+            out = chat.run_agentic("Explain that to me")
         self.assertEqual(out["answer_status"], "source_fallback")
         with patch.object(chat, "ask_with_tools", side_effect=llm.IncompleteResponseError()):
-            out = chat.run_agentic("Explain this research")
+            out = chat.run_agentic("Explain that to me")
         self.assertEqual(out["answer_status"], "source_fallback")
         self.assertIn("not medical advice", out["response"])
 

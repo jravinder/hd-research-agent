@@ -20,6 +20,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 from hd_relevance import is_hd_paper  # noqa: E402
+from data_store import data_file_lock  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 DATA_DIR = ROOT / "data"
@@ -158,10 +159,8 @@ def build_kb(max_new=None):
     print(f"Corpus: {len(papers)} papers")
 
     # Read the cache before network work. An unreadable cache must not be erased.
-    previous = {}
-    if KB_FILE.exists():
-        with open(KB_FILE) as f:
-            previous = json.load(f)
+    previous_bytes = KB_FILE.read_bytes() if KB_FILE.exists() else None
+    previous = json.loads(previous_bytes) if previous_bytes is not None else {}
     kb = dict(previous)
     # An empty source can be a failed refresh, so retain the last usable KB.
     # A nonempty corpus is authoritative about which PMIDs still belong here.
@@ -173,18 +172,51 @@ def build_kb(max_new=None):
                     if str(pmid) in active_pmids}
     chunks_by_pmid = {}
     for chunk in previous.get("chunks", []):
-        if str(chunk["pmid"]) in active_pmids:
-            chunks_by_pmid.setdefault(chunk["pmid"], []).append(chunk)
+        pmid = str(chunk["pmid"])
+        if pmid in active_pmids:
+            # Older KB exports used integer PMIDs. Corpus and paper metadata
+            # use strings; mixing the two creates a second abstract bucket
+            # when a full-text refresh fails.
+            chunks_by_pmid.setdefault(pmid, []).append({**chunk, "pmid": pmid})
+
+    # Some older exports contain full-text chunks without paper metadata.
+    # Preserve these as indexed papers so the bounded daily refresh does not
+    # mistake them for new papers and append an abstract alongside full text.
+    for pmid, cached_chunks in chunks_by_pmid.items():
+        if pmid in kb["papers"] or not any(c.get("pmcid") for c in cached_chunks):
+            continue
+        source = papers.get(pmid, {})
+        first = cached_chunks[0]
+        kb["papers"][pmid] = {
+            "pmid": pmid,
+            "pmcid": next(c["pmcid"] for c in cached_chunks if c.get("pmcid")),
+            "title": source.get("title") or first.get("title", ""),
+            "journal": source.get("journal", ""),
+            "date": source.get("date", ""),
+            "sections": list(dict.fromkeys(c.get("section", "") for c in cached_chunks)),
+            "chunk_count": len(cached_chunks),
+        }
 
     if max_new is not None:
-        papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
-    pmids = list(papers.keys())
-    print(f"Papers to process this run: {len(pmids)}")
+        new_papers = dict(list({k: v for k, v in papers.items() if k not in kb["papers"]}.items())[:max_new])
+        # Abstracts are a fallback for an unavailable PMC article. Recheck
+        # them on later daily runs without letting unavailable articles consume
+        # the budget for genuinely new papers.
+        abstract_only = {k: v for k, v in papers.items() if k in kb["papers"]
+                         and not kb["papers"][k].get("pmcid")
+                         and not any(c.get("pmcid") for c in chunks_by_pmid.get(k, []))}
+        lookup_pmids = list(new_papers) + list(abstract_only)
+    else:
+        lookup_pmids = list(papers)
 
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
-    pmc_map = get_pmc_ids(pmids)
-    print(f"Full text available: {len(pmc_map)}/{len(pmids)}")
+    pmc_map = get_pmc_ids(lookup_pmids)
+    if max_new is not None:
+        upgrades = {k: v for k, v in abstract_only.items() if k in pmc_map}
+        papers = {**new_papers, **dict(list(upgrades.items())[:max_new])}
+    print(f"Papers to process this run: {len(papers)}")
+    print(f"Full text available: {len(pmc_map)}/{len(lookup_pmids)}")
 
     for pmid, paper_info in papers.items():
         cached_info = kb["papers"].get(pmid, {})
@@ -264,7 +296,11 @@ def build_kb(max_new=None):
                                          prefix=".kb-", suffix=".json", delete=False) as f:
             temporary = Path(f.name)
             json.dump(kb, f, indent=2, default=str)
-        os.replace(temporary, KB_FILE)
+        with data_file_lock(KB_FILE):
+            current_bytes = KB_FILE.read_bytes() if KB_FILE.exists() else None
+            if current_bytes != previous_bytes:
+                raise RuntimeError("Knowledge base changed during build; refusing to replace newer data")
+            os.replace(temporary, KB_FILE)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

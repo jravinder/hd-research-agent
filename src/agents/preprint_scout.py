@@ -14,11 +14,14 @@ Usage:
 
 import argparse
 import json
+import os
 import re
 import sys as _sys
+import tempfile
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from hd_relevance import is_hd_paper  # noqa: E402
+from data_store import data_file_lock, replace_json  # noqa: E402
 import sys
 import time
 from datetime import datetime, timedelta
@@ -70,8 +73,21 @@ def load_preprints():
 
 def save_preprints(state):
     PREPRINTS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(PREPRINTS_FILE, "w") as f:
-        json.dump(state, f, indent=2, default=str)
+    # Scans can overlap. Merge with the latest saved state while holding the
+    # file lock so a later, stale scan cannot erase another scan's discoveries.
+    with data_file_lock(PREPRINTS_FILE):
+        current = load_preprints()
+        merged = dict(current["preprints"])
+        for key, preprint in state["preprints"].items():
+            saved = merged.get(key)
+            if saved is None or int(preprint.get("version") or 1) > int(saved.get("version") or 1):
+                merged[key] = preprint
+        result = dict(state)
+        result["preprints"] = merged
+        result["total_preprints"] = len(merged)
+        result["last_run"] = max(filter(None, (current.get("last_run"), state.get("last_run"))),
+                                 default=None)
+        replace_json(PREPRINTS_FILE, result)
 
 
 def load_corpus_titles():
@@ -123,21 +139,26 @@ def fetch_server_window(server, start_date, end_date):
             print(f"    {server} returned non-JSON — stopping")
             raise RuntimeError(f"{server} preprint response was not JSON")
 
-        collection = payload.get("collection") or []
+        collection = payload.get("collection")
+        if not isinstance(collection, list):
+            raise RuntimeError(f"{server} preprint response has no collection list")
+
+        messages = payload.get("messages") or []
+        msg = messages[0] if isinstance(messages, list) and messages else {}
+        try:
+            total = int(msg.get("total", 0))
+        except (AttributeError, TypeError, ValueError):
+            total = 0
         if not collection:
+            if total > cursor:
+                raise RuntimeError(f"{server} preprint scan incomplete: empty page at {cursor} of {total}")
             return
 
         for rec in collection:
             yield rec
 
         # Determine if we've reached the end
-        messages = payload.get("messages") or []
-        msg = messages[0] if messages else {}
         # API reports `count` for this page and `total` for the full window
-        try:
-            total = int(msg.get("total", 0))
-        except (TypeError, ValueError):
-            total = 0
         cursor += len(collection)
         pages += 1
         if total and cursor >= total:
@@ -149,8 +170,11 @@ def fetch_server_window(server, start_date, end_date):
         except (TypeError, ValueError):
             page_count = len(collection)
         if page_count == 0:
+            if total > cursor:
+                raise RuntimeError(f"{server} preprint scan incomplete: {cursor} of {total}")
             return
         time.sleep(RATE_LIMIT_SLEEP)
+    raise RuntimeError(f"{server} preprint scan incomplete: page limit reached")
 
 
 def normalize_record(rec, server):

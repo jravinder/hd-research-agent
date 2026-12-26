@@ -6,10 +6,48 @@ Run: python3 tests/test_citation_validator.py
 """
 
 import sys
+import json
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import citation_validator as cv  # noqa: E402
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return json.dumps(self.payload).encode()
+
+
+def test_incomplete_pubmed_response_is_unknown():
+    pmids = ["41850723", "39331414", "99999999"]
+    payload = {"result": {
+        "41850723": {"title": "A real paper"},
+        "99999999": {"error": "cannot get document summary"},
+    }}
+    with patch.object(cv.urllib.request, "urlopen", return_value=FakeResponse(payload)), \
+            patch.object(cv.time, "sleep"):
+        resolved = cv.validate_pmids(pmids)
+    assert resolved == {"41850723": True, "39331414": None, "99999999": False}
+
+
+def test_malformed_pubmed_response_is_unknown():
+    with patch.object(cv.urllib.request, "urlopen", return_value=FakeResponse({"error": "temporary failure"})), \
+            patch.object(cv.time, "sleep"):
+        assert cv.validate_pmids(["41850723"]) == {"41850723": None}
 
 
 def check(name, cond):
@@ -55,6 +93,21 @@ def test_excludes_short_and_long_numbers():
     check("ignores year 2026", "2026" not in got)
     check("ignores small numbers", "34" not in got and "123" not in got)
     check("ignores 12-digit number", "999999999999" not in got)
+
+
+def test_failed_report_replace_preserves_last_valid_report():
+    with tempfile.TemporaryDirectory() as directory:
+        report = Path(directory) / "citation_validation.json"
+        previous = {"integrity_pct": 75.0, "checked_at": "previous successful check"}
+        report.write_text(json.dumps(previous))
+        with patch.object(cv, "OUT", report), \
+             patch.object(cv, "collect_cited", return_value=({"41850723"}, ["report.md"])), \
+             patch.object(cv, "validate_pmids", return_value={"41850723": True}), \
+             patch("os.replace", side_effect=OSError("simulated storage failure")):
+            with pytest.raises(OSError, match="simulated storage failure"):
+                cv.main()
+        assert json.loads(report.read_text()) == previous
+        assert list(Path(directory).glob(".data-*.json")) == []
 
 
 def test_live_validation_smoke():
