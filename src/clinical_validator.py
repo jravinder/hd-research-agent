@@ -95,14 +95,20 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
     }
     if hd_only:
         query["query.cond"] = "Huntington"
+        query["countTotal"] = "true"
     try:
         r = requests.get(CTGOV, params=query, timeout=20)
         if not r.ok:
             raise RuntimeError("ClinicalTrials.gov lookup failed")
         payload = r.json()
         studies = payload.get("studies", [])
+        expected_total = payload.get("totalCount") if hd_only else None
+        if hd_only and (not isinstance(expected_total, int) or isinstance(expected_total, bool)
+                        or expected_total < 0):
+            raise ValueError("ClinicalTrials.gov returned no valid total count")
         out = []
-        for s in _with_later_pages(studies, payload, query, max_pages=max_pages):
+        for s in _with_later_pages(studies, payload, query, max_pages=max_pages,
+                                   expected_total=expected_total):
             ps = s.get("protocolSection", {})
             interventions = ps.get("armsInterventionsModule", {}).get("interventions", [])
             names = [n for i in interventions
@@ -126,13 +132,18 @@ def query_ctgov(term: str, hd_only: bool, max_pages: int | None = None):
 MAX_CTGOV_PAGES = 20
 
 
-def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES):
+def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES,
+                      expected_total: int | None = None):
     """Yield first-page studies, then follow nextPageToken. An HD trial on
     page two must count. For non-HD fallback (max_pages=1), stop after the
     first page so common drugs with >400 non-HD trials do not abort."""
     seen = set()
     pages = 1
+    received = 0
     while True:
+        received += len(studies)
+        if expected_total is not None and received > expected_total:
+            raise RuntimeError("ClinicalTrials.gov returned more studies than its total count")
         for s in studies:
             nct = s.get("protocolSection", {}).get("identificationModule", {}).get("nctId", "")
             if nct and nct in seen:
@@ -141,6 +152,8 @@ def _with_later_pages(studies, payload, query, max_pages: int = MAX_CTGOV_PAGES)
             yield s
         token = payload.get("nextPageToken")
         if not token:
+            if expected_total is not None and received != expected_total:
+                raise RuntimeError("ClinicalTrials.gov returned an incomplete study list")
             return
         if max_pages == 1:
             return
