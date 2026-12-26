@@ -1,0 +1,119 @@
+[
+  {
+    "programme": "AMT-130",
+    "company": "uniQure",
+    "names": [
+      "AMT-130",
+      "AAV5-miHTT",
+      "ifezuntirgene inilparvovec"
+    ],
+    "origin": "NCT04120493",
+    "trials": [
+      "NCT05243017"
+    ],
+    "announcements": [
+      {
+        "date": "2025-09-24",
+        "title": "uniQure reports AMT-130 topline results at three years against external controls",
+        "url": "https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html",
+        "source": "uniQure press release"
+      },
+      {
+        "date": "2026-11-17",
+        "title": "Review examines the three-year AMT-130 data and limits of the external comparison",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802338/",
+        "source": "International Journal of Molecular Sciences review"
+      },
+      {
+        "date": "2026-12-15",
+        "title": "uniQure announces publication of the three-year AMT-130 analysis in The Lancet Neurology",
+        "url": "https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html",
+        "source": "uniQure press release"
+      }
+    ]
+  },
+  {
+    "programme": "Tominersen",
+    "company": "Roche",
+    "names": [
+      "tominersen",
+      "ISIS 443139",
+      "IONIS-HTTRx",
+      "RG6042"
+    ],
+    "origin": "NCT02519036",
+    "trials": [
+      "NCT03761849",
+      "NCT05686551"
+    ],
+    "announcements": [
+      {
+        "date": "2021-03-22",
+        "title": "Roche stops tominersen dosing in the GENERATION HD1 trial",
+        "url": "https://www.roche.com/investors/updates/inv-update-2021-03-22c",
+        "source": "Roche press release"
+      }
+    ]
+  },
+  {
+    "programme": "Votoplam / PTC518",
+    "company": "PTC",
+    "names": [
+      "votoplam",
+      "PTC518"
+    ],
+    "origin": "NCT05358717",
+    "trials": [
+      "NCT06254482"
+    ],
+    "announcements": [
+      {
+        "date": "2025-05-05",
+        "title": "PTC reports lower huntingtin protein levels in blood after 12 weeks of PTC518",
+        "url": "https://ir.ptcbio.com/news-releases/news-release-details/ptc518-pivot-hd-study-achieves-primary-endpoint?mobile=1",
+        "source": "PTC press release"
+      }
+    ]
+  },
+  {
+    "programme": "Pridopidine",
+    "company": "Prilenia",
+    "names": [
+      "pridopidine",
+      "ACR16"
+    ],
+    "origin": "NCT00665223",
+    "trials": [
+      "NCT02006472",
+      "NCT04556656"
+    ],
+    "announcements": [
+      {
+        "date": "2023-04-25",
+        "title": "Prilenia reports that pridopidine missed the main goal of the PROOF-HD trial",
+        "url": "https://news.prilenia.com/press-releases/press-release-details/2023/Prilenia-Shares-Preliminary-Topline-Results-from-Phase-3-PROOF-HD-Clinical-Trial-in-Huntingtons-Disease-and-Data-from-Phase-2-HEALEY-ALS-Platform-Trial-of-Pridopidine-at-the-75th-American-Academy-of-Neurology-AAN-Annual-Meeting/default.aspx",
+        "source": "Prilenia press release"
+      }
+    ]
+  },
+  {
+    "programme": "SKY-0515",
+    "company": "Skyhawk",
+    "names": [
+      "SKY-0515"
+    ],
+    "origin": "NCT06873334",
+    "trials": [
+      "NCT07378644",
+      "NCT07537075"
+    ],
+    "announcements": [
+      {
+        "date": "2026-09-15",
+        "title": "Skyhawk reports final 15-month results from the phase 1/2 trial of SKY-0515",
+        "url": "https://www.skyhawktx.com/article/skyhawk-therapeutics-announces-final-fifteen-month-results-from-phase-1-2-clinical-trial-of-sky-0515-in-huntingtons-disease-patients",
+        "source": "Skyhawk press release"
+      }
+    ]
+  }
+]

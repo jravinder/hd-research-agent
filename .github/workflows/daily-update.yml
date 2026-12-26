@@ -65,6 +65,13 @@ jobs:
       - name: Rebuild the hypotheses page from the tracker
         run: python scripts/build_hypotheses.py
 
+      - name: Refresh claim sources
+        run: python scripts/refresh_claims.py
+        continue-on-error: true
+
+      - name: Build claim tree from latest saved sources
+        run: python scripts/build_claims.py
+
       - name: Run tests before committing generated changes
         run: |
           shopt -s nullglob
@@ -86,7 +93,7 @@ jobs:
         id: refresh
         run: |
           # Tests can write other research files. Never stage those outputs.
-          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/research_workspace.json data/pipeline_log.json index.html
+          git add data/data.json data/corpus.json data/preprints.json data/knowledge_base.json data/research_workspace.json data/pipeline_log.json index.html data/claim_sources.json claims.html
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update: $(date -u '+%Y-%m-%d') data refresh"
           fi

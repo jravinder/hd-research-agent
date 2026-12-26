@@ -1226,6 +1226,7 @@ def build_page(data):
         <a href="#trials" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Trials</a>
         <a href="research.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Experiments</a>
         <a href="hypotheses.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Drug ideas</a>
+        <a href="claims.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Claim tree</a>
         <a href="outlook.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Outlook</a>
         <a href="collaborate.html" class="text-stone-800 hover:text-amber-700 transition-colors py-2">Collaborate</a>
       </div>
