@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25T15:31:54.395608",
+  "last_updated": "2026-12-26T11:31:54.855858",
   "papers": [
     {
       "pmid": "43113461",
@@ -226,24 +226,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/"
     },
     {
-      "pmid": "43154995",
-      "title": "Power-cut in Huntington disease: mitophagy and mitochondrial quality-control failure in human induced neurons.",
-      "abstract": "Mitochondria sustain the energetic and stress-adaptive demands of neurons, and defects in their maintenance have wide-ranging consequences in neurodegenerative diseases. Huntington disease (HD) is associated with profound mitochondrial dysfunction driven by both toxic effects of mutant huntingtin (mHTT) and disruption of physiological HTT (huntingtin) functions. Increasing evidence indicates that impaired mitochondrial quality control (MQC), including mitophagy-related processes, contributes to ",
-      "journal": "Autophagy",
-      "pub_date": "2026 Dec",
-      "authors": "Kis B, Abbas Anoir A, M\u00e1rta Mez\u0151 Z",
-      "keywords": [
-        "Autophagy",
-        "direct reprogramming",
-        "mitochondria",
-        "mutant huntingtin",
-        "neurodegeneration",
-        "neuronal aging"
-      ],
-      "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43154995/"
-    },
-    {
       "pmid": "43138045",
       "title": "Mutant Huntingtin disrupts global DNA methylation in human iPSC-derived cerebral organoids.",
       "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion (>39) in the HTT gene. Although typically late-onset, HD exhibits early neurodevelopmental alterations, with DNA methylation serving as a key epigenetic mechanism. Here, we sought to explore neurodevelopmental changes in DNA methylation using cerebral organoids derived from juvenile (72Q and 180Q) isogenic HD pluripotent stem cells. HD organoids display extensive, CAG-length-dependent global DNA hypomethylat",
@@ -324,6 +306,23 @@
       ],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42860925/"
+    },
+    {
+      "pmid": "43138918",
+      "title": "N6-methyladenosine RNA modification in neurodegenerative diseases: From molecular mechanisms to therapeutic opportunities.",
+      "abstract": "N6-methyladenosine (m6A) is the most abundant internal modification on eukaryotic mRNA and plays a critical role in post-transcriptional regulation. Accumulating evidence has linked aberrant m6A to Alzheimer's disease, Parkinson's disease, Huntington's disease, and amyotrophic lateral sclerosis. This review summarizes how m6A contributes to these disorders through shared and disease-specific mechanisms. In AD, m6A is associated with amyloid-beta and tau pathology, neuroinflammation, and synaptic",
+      "journal": "Experimental and molecular pathology",
+      "pub_date": "2026 Dec",
+      "authors": "Wang Z, Li K",
+      "keywords": [
+        "Alzheimer's disease",
+        "Amyotrophic lateral sclerosis",
+        "Huntington's disease",
+        "Parkinson's disease",
+        "m6A modification"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43138918/"
     }
   ],
   "trials": [
@@ -1226,23 +1225,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:24:57.538661",
-      "last_updated": "2026-12-26T11:24:57.538661"
+      "last_attempt": "2026-12-26T11:31:54.855858",
+      "last_updated": "2026-12-26T11:31:54.855858"
     },
     "trials": {
-      "status": "error",
-      "last_attempt": "2026-12-26T11:24:57.538661",
-      "last_updated": "2026-12-25T15:31:54.395608"
+      "status": "ok",
+      "last_attempt": "2026-12-26T11:31:54.855858",
+      "last_updated": "2026-12-26T11:31:54.855858"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:24:57.538661",
-      "last_updated": "2026-12-26T11:24:57.538661"
+      "last_attempt": "2026-12-26T11:31:54.855858",
+      "last_updated": "2026-12-26T11:31:54.855858"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-26T11:24:57.538661",
-      "last_updated": "2026-12-26T11:24:57.538661"
+      "last_attempt": "2026-12-26T11:31:54.855858",
+      "last_updated": "2026-12-26T11:31:54.855858"
     }
   },
   "paper_scout_corpus": {

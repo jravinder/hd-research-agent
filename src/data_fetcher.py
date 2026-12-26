@@ -297,7 +297,7 @@ def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
         "query.cond": condition,
         "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION",
         "pageSize": page_size,
-        "countTotal": True,
+        "countTotal": "true",
         "format": "json",
     }
     try:
