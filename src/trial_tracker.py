@@ -11,6 +11,7 @@ from rich.table import Table
 console = Console()
 
 CT_API = "https://clinicaltrials.gov/api/v2/studies"
+MAX_PAGES = 10
 
 
 @dataclass
@@ -36,12 +37,24 @@ def search_trials(condition: str = "Huntington Disease", status: str = "RECRUITI
         "format": "json",
     }
 
-    resp = requests.get(CT_API, params=params, timeout=30)
-    resp.raise_for_status()
-    data = resp.json()
+    studies = []
+    for _ in range(MAX_PAGES):
+        resp = requests.get(CT_API, params=params, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        page = data["studies"]
+        if not isinstance(page, list):
+            raise ValueError("ClinicalTrials.gov did not return a studies list")
+        studies.extend(page)
+        token = data.get("nextPageToken")
+        if not token:
+            break
+        params["pageToken"] = token
+    else:
+        raise ValueError("ClinicalTrials.gov trial search exceeded page limit; refusing a partial count")
 
     trials = []
-    for study in data.get("studies", []):
+    for study in studies:
         proto = study.get("protocolSection", {})
         ident = proto.get("identificationModule", {})
         status_mod = proto.get("statusModule", {})
