@@ -29,7 +29,8 @@ class Experiment001AtomicTests(unittest.TestCase):
             with patch.object(experiment, "ROOT", root), \
                  patch.object(experiment, "DATA_DIR", data), \
                  patch.object(experiment, "analyze_paper", return_value={"finding": "Finding"}), \
-                 patch.object(experiment, "generate_hypotheses", return_value=[]), \
+                 patch.object(experiment, "generate_hypotheses",
+                              return_value=[{"drug": "Example", "rationale": "Example"}]), \
                  patch.object(experiment.time, "sleep"), \
                  patch.object(experiment.json, "dump", side_effect=OSError("disk full")):
                 with self.assertRaisesRegex(OSError, "disk full"):

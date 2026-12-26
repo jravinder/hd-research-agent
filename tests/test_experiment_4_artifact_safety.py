@@ -29,10 +29,17 @@ class Experiment4ArtifactSafetyTests(unittest.TestCase):
 
             with patch.object(exp4, "ROOT", Path(directory)), \
                  patch.object(exp4, "DATA_DIR", data_dir), \
-                 patch.object(exp4, "SEARCH_QUERIES", []), \
-                 patch.object(exp4, "fetch_paper_metadata", return_value={}), \
+                 patch.object(exp4, "SEARCH_QUERIES", ["somatic CAG expansion"]), \
+                 patch.object(exp4, "search_pubmed", return_value=["123"]), \
+                 patch.object(exp4, "fetch_paper_metadata",
+                              return_value={"123": {"pmid": "123", "title": "HD paper",
+                                                    "abstract": "Measured CAG expansion."}}), \
                  patch.object(exp4, "get_pmc_ids", return_value={}), \
-                 patch.object(exp4, "synthesize_drug_screen", return_value={}), \
+                 patch.object(exp4, "analyze_abstract_somatic",
+                              return_value={"relevance_score": 8, "main_finding": "Finding"}), \
+                 patch.object(exp4, "synthesize_drug_screen",
+                              return_value={"top_findings": ["Finding"]}), \
+                 patch.object(exp4.time, "sleep"), \
                  patch.object(exp4.json, "dump", side_effect=fail_dump), \
                  contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaises(OSError):

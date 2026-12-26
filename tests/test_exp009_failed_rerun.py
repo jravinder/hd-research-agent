@@ -5,6 +5,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+_sys.path.insert(1, str(_Path(__file__).resolve().parents[1] / 'src'))
+_sys.path.insert(2, str(_Path(__file__).resolve().parents[1] / 'scripts'))
 from src import run_experiment_9_gut_brain_axis as exp
 
 

@@ -4,6 +4,11 @@ import json
 
 import pytest
 
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+_sys.path.insert(1, str(_Path(__file__).resolve().parents[1] / 'src'))
+_sys.path.insert(2, str(_Path(__file__).resolve().parents[1] / 'scripts'))
 from src import run_experiment_8_epigenetic_tet1 as exp
 
 

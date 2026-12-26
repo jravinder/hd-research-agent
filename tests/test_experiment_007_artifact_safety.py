@@ -22,9 +22,17 @@ class ArtifactSafetyTest(unittest.TestCase):
             report.write_bytes(b"previous report\n")
 
             with patch.object(exp, "DATA_DIR", data_dir), \
-                 patch.object(exp, "SEARCH_QUERIES", []), \
+                 patch.object(exp, "SEARCH_QUERIES", ["lipid proteostasis"]), \
+                 patch.object(exp, "search_pubmed", return_value=["123"]), \
+                 patch.object(exp, "fetch_abstracts",
+                              return_value=[{"pmid": "123", "title": "HD paper",
+                                             "abstract": "Measured lipid clearance."}]), \
                  patch.object(exp, "get_pmc_ids", return_value={}), \
-                 patch.object(exp, "synthesize_cascade", return_value={}), \
+                 patch.object(exp, "analyze_paper_lipid_proteostasis",
+                              return_value={"relevance_score": 8, "main_finding": "Finding"}), \
+                 patch.object(exp, "synthesize_cascade",
+                              return_value={"cascade_verdict": "supported"}), \
+                 patch.object(exp.time, "sleep"), \
                  contextlib.redirect_stdout(io.StringIO()):
                 error = None
                 try:

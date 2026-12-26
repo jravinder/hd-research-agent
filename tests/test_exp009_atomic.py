@@ -7,6 +7,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+_sys.path.insert(1, str(_Path(__file__).resolve().parents[1] / 'src'))
+_sys.path.insert(2, str(_Path(__file__).resolve().parents[1] / 'scripts'))
 from src import run_experiment_9_gut_brain_axis as exp
 
 
@@ -21,12 +26,19 @@ class Exp009AtomicTests(unittest.TestCase):
         self.report.write_text('old report', encoding="utf-8")
         for name, value in (
             ("DATA_DIR", self.directory),
-            ("SEARCH_QUERIES", []),
+            ("SEARCH_QUERIES", ["gut brain axis"]),
         ):
             self.enterContext(patch.object(exp, name, value))
-        self.enterContext(patch.object(exp, "fetch_abstracts", return_value=[]))
+        self.enterContext(patch.object(exp, "search_pubmed", return_value=["123"]))
+        self.enterContext(patch.object(exp, "fetch_abstracts", return_value=[
+            {"pmid": "123", "title": "HD paper", "abstract": "Measured microbiome shift."}]))
         self.enterContext(patch.object(exp, "get_pmc_ids", return_value={}))
-        self.enterContext(patch.object(exp, "synthesize_gut_brain", return_value={}))
+        self.enterContext(patch.object(exp, "analyze_paper_gut_brain", return_value={
+            "relevance_score": 8, "main_finding": "Finding"}))
+        self.enterContext(patch.object(exp, "synthesize_gut_brain", return_value={
+            "gut_brain_verdict": "supported", "gut_brain_confidence": 60,
+            "spn_excitability_verdict": "supported", "spn_excitability_confidence": 60}))
+        self.enterContext(patch.object(exp.time, "sleep"))
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))
 
     def test_partial_json_write_preserves_previous_pair(self):

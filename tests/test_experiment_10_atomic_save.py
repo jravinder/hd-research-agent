@@ -8,7 +8,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 
+import sys
+
 SCRIPT = Path(__file__).resolve().parents[1] / "src" / "run_experiment_10_nad_metabolic.py"
+# The runner imports knowledge_base from src/.
+sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location("experiment_10", SCRIPT)
 experiment = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(experiment)

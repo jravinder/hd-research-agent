@@ -29,7 +29,13 @@ class ArtifactSafetyTests(unittest.TestCase):
                 return original_write(path, content, *args, **kwargs)
 
             with patch.object(experiment, "DATA_DIR", data), \
-                 patch.object(experiment, "search_pubmed", return_value=[]), \
+                 patch.object(experiment, "search_pubmed", return_value=["123"]), \
+                 patch.object(experiment, "fetch_abstracts", return_value=[
+                     {"pmid": "123", "title": "HD paper", "year": "2026",
+                      "abstract": "Measured kynurenine levels."}]), \
+                 patch.object(experiment, "score_paper", return_value={
+                     "score": 80, "relevance": "Relevant", "drug_signal": None}), \
+                 patch.object(experiment, "generate_hypotheses", return_value=[]), \
                  patch.object(experiment.time, "sleep"), \
                  patch.object(Path, "write_text", interrupted_write):
                 experiment.main()
@@ -54,7 +60,13 @@ class ArtifactSafetyTests(unittest.TestCase):
                     return original_replace(source, destination)
 
                 with patch.object(experiment, "DATA_DIR", data), \
-                     patch.object(experiment, "search_pubmed", return_value=[]), \
+                     patch.object(experiment, "search_pubmed", return_value=["123"]), \
+                 patch.object(experiment, "fetch_abstracts", return_value=[
+                     {"pmid": "123", "title": "HD paper", "year": "2026",
+                      "abstract": "Measured kynurenine levels."}]), \
+                 patch.object(experiment, "score_paper", return_value={
+                     "score": 80, "relevance": "Relevant", "drug_signal": None}), \
+                 patch.object(experiment, "generate_hypotheses", return_value=[]), \
                      patch.object(experiment.time, "sleep"), \
                      patch.object(os, "replace", side_effect=fail_selected):
                     with self.assertRaises(OSError):
