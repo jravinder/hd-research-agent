@@ -580,10 +580,14 @@ def run():
         time.sleep(2)
 
     print(f"\n  Analyzed: {success} successful, {errors} errors out of {len(analyses)} papers")
+    if not any(isinstance(row.get("analysis"), dict) and "error" not in row["analysis"] for row in analyses):
+        raise RuntimeError("EXP-004 has no successful paper analyses; preserving reviewed artifacts")
 
     # Phase 3: Drug screen synthesis
     print(f"\nPhase 3: Synthesizing drug screen across {len(analyses)} papers...\n")
     synthesis = synthesize_drug_screen(analyses)
+    if not isinstance(synthesis, dict) or "error" in synthesis:
+        raise RuntimeError("EXP-004 synthesis failed; preserving reviewed artifacts")
 
     if "top_findings" in synthesis:
         print("Top findings:")
