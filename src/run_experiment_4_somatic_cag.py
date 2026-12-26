@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -49,6 +50,28 @@ SEARCH_QUERIES = [
     "CAG repeat instability drug treatment",
     "huntington disease LIG1 ligase",
 ]
+
+
+def save_artifacts(results_path, results, report_path, report):
+    """Stage both EXP-004 outputs before replacing published artifacts."""
+    temporary_results = temporary_report = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=results_path.parent,
+                                         prefix=".exp004-results-", suffix=".json",
+                                         delete=False) as handle:
+            temporary_results = Path(handle.name)
+            json.dump(results, handle, indent=2, default=str)
+        with tempfile.NamedTemporaryFile("w", dir=report_path.parent,
+                                         prefix=".exp004-report-", suffix=".md",
+                                         delete=False) as handle:
+            temporary_report = Path(handle.name)
+            handle.write(report)
+        os.replace(temporary_results, results_path)
+        os.replace(temporary_report, report_path)
+    finally:
+        for path in (temporary_results, temporary_report):
+            if path is not None:
+                path.unlink(missing_ok=True)
 
 
 def ask_llm(prompt, system="", temperature=0.2):
@@ -557,10 +580,14 @@ def run():
         time.sleep(2)
 
     print(f"\n  Analyzed: {success} successful, {errors} errors out of {len(analyses)} papers")
+    if not any(isinstance(row.get("analysis"), dict) and "error" not in row["analysis"] for row in analyses):
+        raise RuntimeError("EXP-004 has no successful paper analyses; preserving reviewed artifacts")
 
     # Phase 3: Drug screen synthesis
     print(f"\nPhase 3: Synthesizing drug screen across {len(analyses)} papers...\n")
     synthesis = synthesize_drug_screen(analyses)
+    if not isinstance(synthesis, dict) or "error" in synthesis:
+        raise RuntimeError("EXP-004 synthesis failed; preserving reviewed artifacts")
 
     if "top_findings" in synthesis:
         print("Top findings:")
@@ -599,8 +626,6 @@ def run():
     }
 
     results_path = DATA_DIR / "experiment_004_somatic_cag_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2, default=str)
 
     # Write report
     report = f"""# Experiment #4: Somatic CAG Expansion Drug Screen
@@ -683,8 +708,7 @@ For HD support, visit hdsa.org.
 """
 
     report_path = DATA_DIR / "experiment_004_somatic_cag_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    save_artifacts(results_path, results, report_path, report)
 
     print(f"\n{'='*60}")
     print(f"  Experiment #4 complete!")
