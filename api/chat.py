@@ -426,11 +426,16 @@ LEAK_FALLBACK = (
 )
 
 
+# Size of each tool result the model reads back. Kept at 6000: the shoe-page
+# source corrections must survive whole (tests/test_evidence_retrieval.py).
+TOOL_RESULT_CHARS = int(os.environ.get("HD_TOOL_RESULT_CHARS", "6000"))
+
+
 def _format_tool_result_for_model(name: str, args: dict, result: dict) -> str:
     """Compact, model-readable summary of a tool result, capped in size."""
     snippet = json.dumps(result, separators=(",", ":"))
-    if len(snippet) > 6000:
-        snippet = snippet[:6000] + " …(truncated)"
+    if len(snippet) > TOOL_RESULT_CHARS:
+        snippet = snippet[:TOOL_RESULT_CHARS] + " …(truncated)"
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
@@ -510,6 +515,22 @@ def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
 MAX_TOOL_TURNS = 1  # one round of tools, then compose final answer (Vercel 60s budget)
 MAX_TOOL_CALLS_PER_TURN = 3
 
+# The serverless function is killed at 60 seconds (vercel.json maxDuration), and
+# a kill shows the reader a bare "service unavailable" with none of the sources
+# we already retrieved. So the loop works to its own, shorter budget: each
+# provider call is given only the time that is left, and when too little is
+# left for another call we answer from what we have.
+CHAT_BUDGET_SECONDS = float(os.environ.get("HD_CHAT_BUDGET_SECONDS", "50"))
+MIN_CALL_SECONDS = float(os.environ.get("HD_CHAT_MIN_CALL_SECONDS", "8"))
+
+
+TIMEOUT_FALLBACK = (
+    "This question took longer than the time I have for one answer. "
+    "Anything I retrieved before running out is listed below. A narrower "
+    "question (one drug, one gene, one trial) answers faster.\n\n"
+    "*This is AI-generated research analysis, not medical advice.*"
+)
+
 
 INCOMPLETE_FALLBACK = (
     "I could not complete a reliable answer to this question. "
@@ -543,12 +564,21 @@ def run_agentic(user_question: str, persona: str = "learner",
     tool_results: list[dict] = []
     system_prompt = _persona_prompt(persona)
 
+    deadline = time.monotonic() + CHAT_BUDGET_SECONDS
+
+    def remaining() -> float:
+        return deadline - time.monotonic()
+
     prompt = user_question
     incomplete = False
+    out_of_time = False
     try:
-        text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3, history=history)
+        text, calls = ask_with_tools(prompt, TOOLS, system=system_prompt, temperature=0.3,
+                                     history=history, timeout=max(remaining(), MIN_CALL_SECONDS))
     except IncompleteResponseError:
         text, calls, incomplete = "", [], True
+    except requests.Timeout:
+        text, calls, incomplete, out_of_time = "", [], True, True
 
     turns = 0
     while calls and turns < MAX_TOOL_TURNS:
@@ -568,23 +598,39 @@ def run_agentic(user_question: str, persona: str = "learner",
             _format_tool_result_for_model(r["name"], r["args"], r["result"])
             for r in round_results
         )
+        # This is the last round of tools we will run, so the model is not
+        # offered any. Offering them invited a third provider call that only
+        # asked for more tools, which is what pushed target questions past the
+        # 60 second limit and into a bare service error.
+        final_turn = turns >= MAX_TOOL_TURNS
         follow_up = (
             f"You previously asked to call tools to answer the user's question:\n"
             f"  USER QUESTION: {user_question}\n\n"
             f"Here are the tool results:\n\n{tool_block}\n\n"
-            f"If you need to call more tools, do so. Otherwise, write the final "
-            f"answer for the user, citing [PMID] when you use a paper."
+            + ("Write the final answer now using these results, citing [PMID] when "
+               "you use a paper. Do not request more tools."
+               if final_turn else
+               "If you need to call more tools, do so. Otherwise, write the final "
+               "answer for the user, citing [PMID] when you use a paper.")
         )
+        if remaining() < MIN_CALL_SECONDS:
+            text, calls, out_of_time = "", [], True
+            break
         try:
-            text, calls = ask_with_tools(follow_up, TOOLS, system=system_prompt, temperature=0.3, history=history)
+            text, calls = ask_with_tools(follow_up, [] if final_turn else TOOLS,
+                                         system=system_prompt, temperature=0.3,
+                                         history=history, timeout=remaining())
         except IncompleteResponseError:
             text, calls, incomplete = "", [], True
+        except requests.Timeout:
+            text, calls, incomplete, out_of_time = "", [], True, True
 
     # After the loop ends, force a final composition turn in two cases:
     #   a) the model returned no text (only tool calls) — we need *something*
     #   b) the model still wants more tool calls but we've hit MAX_TOOL_TURNS,
     #      so its 'text' is likely an unfinished tool-request fragment.
-    if tool_results and not incomplete and (not text or calls):
+    if (tool_results and not incomplete and (not text or calls)
+            and remaining() >= MIN_CALL_SECONDS):
         compose = (
             f"USER QUESTION: {user_question}\n\nTool results:\n"
             + "\n\n".join(_format_tool_result_for_model(r["name"], r["args"], r["result"])
@@ -594,9 +640,12 @@ def run_agentic(user_question: str, persona: str = "learner",
               "answer from the data above."
         )
         try:
-            text = ask(compose, system=system_prompt, temperature=0.3, history=history)
+            text = ask(compose, system=system_prompt, temperature=0.3, history=history,
+                       timeout=remaining())
         except IncompleteResponseError:
             text, incomplete = "", True
+        except requests.Timeout:
+            text, incomplete, out_of_time = "", True, True
 
     text = strip_reasoning(text)
     # Backstop: never show leaked rule-deliberation to a user. This is the
@@ -605,7 +654,10 @@ def run_agentic(user_question: str, persona: str = "learner",
     sources = _collect_sources(tool_results)
     fallback = not text or looks_like_leaked_reasoning(text)
     if fallback:
-        text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
+        if not text and out_of_time:
+            text = _source_fallback(sources) or TIMEOUT_FALLBACK
+        else:
+            text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,

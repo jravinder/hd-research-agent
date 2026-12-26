@@ -48,6 +48,9 @@ AISTUDIO_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KE
 AISTUDIO_MODEL = os.environ.get("HD_AISTUDIO_MODEL", "gemma-4-31b-it")
 AISTUDIO_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
+# Seconds a single provider call may take when the caller names no deadline.
+DEFAULT_TIMEOUT = float(os.environ.get("HD_LLM_TIMEOUT", "180"))
+
 # Back-compat alias for callers that imported the old constant
 DEFAULT_MODEL = OLLAMA_MODEL
 
@@ -102,7 +105,8 @@ def _strip_code_fence(text: str) -> str:
 # -------- Ollama backend --------------------------------------------------- #
 
 def _ollama_chat(messages: list[dict], temperature: float = 0.3,
-                 tools: list[dict] | None = None, model: str | None = None) -> dict:
+                 tools: list[dict] | None = None, model: str | None = None,
+                 timeout: float | None = None) -> dict:
     """POST to Ollama /api/chat. Non-streaming. Returns the response JSON."""
     payload: dict[str, Any] = {
         "model": model or OLLAMA_MODEL,
@@ -112,19 +116,21 @@ def _ollama_chat(messages: list[dict], temperature: float = 0.3,
     }
     if tools:
         payload["tools"] = tools
-    resp = requests.post(f"{OLLAMA_BASE}/api/chat", json=payload, timeout=180)
+    resp = requests.post(f"{OLLAMA_BASE}/api/chat", json=payload,
+                         timeout=timeout or DEFAULT_TIMEOUT)
     resp.raise_for_status()
     return resp.json()
 
 
 def _ollama_ask(prompt: str, system: str = "", temperature: float = 0.3,
-                model: str | None = None, history: list[dict] | None = None) -> str:
+                model: str | None = None, history: list[dict] | None = None,
+                timeout: float | None = None) -> str:
     messages = []
     if system:
         messages.append({"role": "system", "content": system})
     messages.extend(dict(turn) for turn in (history or []))
     messages.append({"role": "user", "content": prompt})
-    data = _ollama_chat(messages, temperature=temperature, model=model)
+    data = _ollama_chat(messages, temperature=temperature, model=model, timeout=timeout)
     return data["message"]["content"].strip()
 
 
@@ -144,7 +150,7 @@ def _ollama_vision(prompt: str, images: list[Any], system: str = "",
 
 def _ollama_tools(prompt: str, tools: list[dict], system: str = "",
                   temperature: float = 0.3, model: str | None = None,
-                  history: list[dict] | None = None
+                  history: list[dict] | None = None, timeout: float | None = None
                   ) -> tuple[str, list[dict]]:
     """Ollama native tool calling. Returns (text, tool_calls)."""
     # Ollama tool format: [{"type": "function", "function": {name, description, parameters}}]
@@ -155,7 +161,7 @@ def _ollama_tools(prompt: str, tools: list[dict], system: str = "",
     messages.extend(dict(turn) for turn in (history or []))
     messages.append({"role": "user", "content": prompt})
     data = _ollama_chat(messages, temperature=temperature,
-                        tools=ollama_tools, model=model)
+                        tools=ollama_tools, model=model, timeout=timeout)
     msg = data.get("message", {})
     text = (msg.get("content") or "").strip()
     raw_calls = msg.get("tool_calls", []) or []
@@ -180,7 +186,7 @@ class IncompleteResponseError(RuntimeError):
 
 def _aistudio_generate(contents: list[dict], system: str = "",
                        temperature: float = 0.3, tools: list[dict] | None = None,
-                       model: str | None = None) -> dict:
+                       model: str | None = None, timeout: float | None = None) -> dict:
     """POST to Gemini API generateContent. Returns the raw response JSON."""
     if not AISTUDIO_KEY:
         raise RuntimeError("GEMINI_API_KEY not set")
@@ -206,7 +212,7 @@ def _aistudio_generate(contents: list[dict], system: str = "",
         payload["contents"] = contents
     if tools:
         payload["tools"] = [{"functionDeclarations": tools}]
-    resp = requests.post(url, json=payload, timeout=180,
+    resp = requests.post(url, json=payload, timeout=timeout or DEFAULT_TIMEOUT,
                          headers={"Content-Type": "application/json",
                                   "x-goog-api-key": AISTUDIO_KEY})
     resp.raise_for_status()
@@ -270,9 +276,11 @@ def _aistudio_history(history: list[dict] | None) -> list[dict]:
 
 
 def _aistudio_ask(prompt: str, system: str = "", temperature: float = 0.3,
-                  model: str | None = None, history: list[dict] | None = None) -> str:
+                  model: str | None = None, history: list[dict] | None = None,
+                  timeout: float | None = None) -> str:
     contents = _aistudio_history(history) + [{"role": "user", "parts": [{"text": prompt}]}]
-    data = _aistudio_generate(contents, system=system, temperature=temperature, model=model)
+    data = _aistudio_generate(contents, system=system, temperature=temperature, model=model,
+                              timeout=timeout)
     return _aistudio_text_from_response(data)
 
 
@@ -294,11 +302,11 @@ def _aistudio_vision(prompt: str, images: list[Any], system: str = "",
 
 def _aistudio_tools(prompt: str, tools: list[dict], system: str = "",
                     temperature: float = 0.3, model: str | None = None,
-                    history: list[dict] | None = None
+                    history: list[dict] | None = None, timeout: float | None = None
                     ) -> tuple[str, list[dict]]:
     contents = _aistudio_history(history) + [{"role": "user", "parts": [{"text": prompt}]}]
     data = _aistudio_generate(contents, system=system, temperature=temperature,
-                              tools=tools, model=model)
+                              tools=tools, model=model, timeout=timeout)
     text = _aistudio_text_from_response(data)
     calls = _aistudio_calls_from_response(data)
     return text, calls
@@ -307,11 +315,19 @@ def _aistudio_tools(prompt: str, tools: list[dict], system: str = "",
 # -------- Public entry points (backend-agnostic) -------------------------- #
 
 def ask(prompt: str, system: str = "", model: str | None = None,
-        temperature: float = 0.3, history: list[dict] | None = None) -> str:
-    """Text → text. History is caller-validated user/assistant text context."""
+        temperature: float = 0.3, history: list[dict] | None = None,
+        timeout: float | None = None) -> str:
+    """Text → text. History is caller-validated user/assistant text context.
+
+    `timeout` bounds this one provider call, so a caller working to a deadline
+    (the serverless chat has 60 seconds) can fail soft with what it already
+    has instead of being cut off mid-request.
+    """
     if BACKEND == "aistudio":
-        return _aistudio_ask(prompt, system=system, temperature=temperature, model=model, history=history)
-    return _ollama_ask(prompt, system=system, temperature=temperature, model=model, history=history)
+        return _aistudio_ask(prompt, system=system, temperature=temperature, model=model,
+                             history=history, timeout=timeout)
+    return _ollama_ask(prompt, system=system, temperature=temperature, model=model,
+                       history=history, timeout=timeout)
 
 
 # Compatibility entry points used by the published EXP-013 through EXP-022
@@ -357,7 +373,7 @@ def ask_vision(prompt: str, images: list[Any], system: str = "",
 
 def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
                    model: str | None = None, temperature: float = 0.3,
-                   history: list[dict] | None = None
+                   history: list[dict] | None = None, timeout: float | None = None
                    ) -> tuple[str, list[dict]]:
     """(Text + tool schemas) → (text, tool_calls).
 
@@ -373,6 +389,8 @@ def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
     """
     if BACKEND == "aistudio":
         return _aistudio_tools(prompt, tools, system=system,
-                               temperature=temperature, model=model, history=history)
+                               temperature=temperature, model=model, history=history,
+                               timeout=timeout)
     return _ollama_tools(prompt, tools, system=system,
-                         temperature=temperature, model=model, history=history)
+                         temperature=temperature, model=model, history=history,
+                         timeout=timeout)
