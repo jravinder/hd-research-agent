@@ -3,10 +3,10 @@
   "stats": {
     "experiments": 26,
     "publications": 29,
-    "papers": 45,
-    "full_text_papers": 15,
-    "abstract_only_papers": 30,
-    "passages": 766,
+    "papers": 53,
+    "full_text_papers": 20,
+    "abstract_only_papers": 33,
+    "passages": 1055,
     "corpus_papers": 334
   },
   "publications": [

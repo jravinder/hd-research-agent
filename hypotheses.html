@@ -133,7 +133,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
   <h1>Drug ideas</h1>
   <p class="lead">80 drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
   <p class="caution">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
-  <p class="dates">Scores refreshed <b>2026-07-15</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-06-30</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-07-04</b></p>
+  <p class="dates">Scores refreshed <b>2026-07-15</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-12-26</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-07-04</b></p>
 
   <!-- Where a hypothesis on this page comes from, and where it stops. -->
   <section aria-labelledby="pipeline-heading">
@@ -308,7 +308,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>HTT1a-selective ASO/RNA therapy</h3>
         <p class="target">HTT1a transcript isoform / selective mHTT lowering</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span><span class="badge caution">Counter-evidence weakens this</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge caution">Counter-evidence weakens this</span></p>
         <p class="rat">New June 2026 paper: selectively targeting HTT1a isoform provides superior molecular rescue vs. lowering canonical HTT. HTT1a is enriched in disease-vulnerable neurons. Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species.</p>
         <details>
           <summary>Evidence and sources · 3 for, 2 against</summary>
@@ -346,7 +346,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>PROTACs (Proteolysis Targeting Chimeras) for selective mHTT degradation</h3>
         <p class="target">Mutant HTT protein / proteasome-ubiquitin system / selective protein degradation</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">HDBuzz Jun 25 2026: PROTACs act as molecular glue, recruiting E3 ubiquitin ligases to tag mutant huntingtin (mHTT) for proteasomal destruction while leaving wild-type HTT intact.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -426,7 +426,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>RGT-<a href="https://pubmed.ncbi.nlm.nih.gov/0474060/" target="_blank" rel="noopener noreferrer" class="src">0474060</a> (Rgenta Therapeutics oral PMS1 splicing modifier)</h3>
         <p class="target">PMS1 (PMS1 Homolog 1, MMR-driven somatic CAG expansion) / pre-mRNA splicing modulation to reduce PMS1 mRNA and protein in striatum</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">RGT-<a href="https://pubmed.ncbi.nlm.nih.gov/0474060/" target="_blank" rel="noopener noreferrer" class="src">0474060</a> is an oral bioavailable small molecule developed by Rgenta Therapeutics that reduces PMS1 expression by modulating its pre-mRNA splicing, a fundamentally different approach to blocking somatic CAG expansion than protein-complex disruptors (h067) or FAN1 stabilizers (h062).</p>
         <details>
           <summary>Evidence and sources · 7 for, 5 against</summary>
@@ -470,10 +470,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>AMT-130 (uniQure AAV5-miHTT gene therapy)</h3>
         <p class="target">HTT mRNA / AAV5-delivered microRNA / one-time viral gene silencing of total huntingtin</p>
-        <p class="badges"><span class="badge clinical">Regulatory submission</span></p>
+        <p class="badges"><span class="badge clinical">Regulatory submission</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">AMT-130 (uniQure) is an AAV5-based gene therapy that delivers an engineered microRNA (miHTT) directly to neurons, enabling durable, potentially lifelong suppression of total HTT mRNA from a single administration.</p>
         <details>
-          <summary>Evidence and sources · 7 for, 5 against</summary>
+          <summary>Evidence and sources · 7 for, 5 against, 2 trials</summary>
           <div class="detail">
           <p class="rat"><a href="https://clinicaltrials.gov/study/NCT05243017" target="_blank" rel="noopener noreferrer" class="src">NCT05243017</a> (European Phase 1/2, 14 patients, ACTIVE_NOT_RECRUITING) is the clinical anchor in data.json. Unlike h014 (HTT1a ASO requiring repeat intrathecal dosing), h023 (SKY-0515 oral splicing modifier), h026 (VO659 CAG-repeat ASO), and h032 (tominersen periodic intrathecal injection), AMT-130 is a one-time intervention: AAV5 transduces post-mitotic striatal and cortical neurons permanently, and the miHTT is expressed indefinitely via cellular transcription machinery. This durability advantage is clinically significant, patients with HD face decades of treatment, and adherence burden of repeat intrathecal ASO injections is substantial. miRNA silencing is also catalytic (one miHTT molecule silences multiple mRNA copies), achieving deeper and more sustained suppression than stoichiometric ASO approaches. AAV5 was selected for broad CNS tropism validated in Parkinson&#x27;s and Batten disease trials. The European Phase 1/2 generated 18-month safety and HTT-lowering data, and uniQure filed a Biologics License Application with the FDA, making AMT-130 the first potential gene therapy approval for HD.</p><div class="ev">
             <div>
@@ -497,7 +497,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>AAV immunogenicity: pre-existing AAV5 antibodies in some patients may reduce transduction efficiency; seroprevalence varies by population and limits eligibility</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04120493" target="_blank" rel="noopener noreferrer" class="src">NCT04120493</a> <span class="muted">PHASE1, PHASE2 · ACTIVE_NOT_RECRUITING</span> Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington&#x27;s Disease</li><li><a href="https://clinicaltrials.gov/study/NCT05243017" target="_blank" rel="noopener noreferrer" class="src">NCT05243017</a> <span class="muted">PHASE1, PHASE2 · ACTIVE_NOT_RECRUITING</span> Safety and Efficacy of AMT-130 in European Adults With Early Manifest Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT05243017" target="_blank" rel="noopener noreferrer" class="chip">NCT05243017</a></div></div>
           </div>
         </details>
@@ -536,10 +536,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>SKY-0515 (oral RNA splicing modifier)</h3>
         <p class="target">HTT pre-mRNA splicing / exon skipping / huntingtin protein lowering</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">SKY-0515 (Skyhawk Therapeutics) is an oral small molecule that modifies HTT pre-mRNA splicing to reduce mutant huntingtin production. Two active Phase 2/3 trials (<a href="https://clinicaltrials.gov/study/NCT06873334" target="_blank" rel="noopener noreferrer" class="src">NCT06873334</a>: 120 patients; <a href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer" class="src">NCT07378644</a>: 400 patients) plus an extension trial (<a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer" class="src">NCT07537075</a>: 500 patients).</p>
         <details>
-          <summary>Evidence and sources · 6 for, 3 against</summary>
+          <summary>Evidence and sources · 6 for, 3 against, 3 trials</summary>
           <div class="detail">
           <p class="rat">HDBuzz Jun 1 2026: encouraging 12-month results, SKY-0515 continues to lower huntingtin and shows encouraging trends on signs and symptoms of HD. As an oral drug (vs intrathecal ASOs), SKY-0515 represents a major quality-of-life improvement for patients if efficacious.</p><div class="ev">
             <div>
@@ -561,7 +561,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>HTT lowering degree may be insufficient, only partial reduction needed for benefit but degree of SKY-0515 effect vs intrathecal ASOs unclear</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer" class="src">NCT07537075</a> <span class="muted">PHASE2, PHASE3 · ENROLLING_BY_INVITATION</span> An Extension of SKY-0515 in Participants With Huntington&#x27;s Disease</li><li><a href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer" class="src">NCT07378644</a> <span class="muted">PHASE2, PHASE3 · RECRUITING</span> Study to Evaluate the Pharmacodynamics, Safety and Efficacy of SKY-0515 in Participants With Huntington&#x27;s Disease</li><li><a href="https://clinicaltrials.gov/study/NCT06873334" target="_blank" rel="noopener noreferrer" class="src">NCT06873334</a> <span class="muted">PHASE2, PHASE3 · ACTIVE_NOT_RECRUITING</span> Study of SKY-0515 for Safety, Efficacy, and Pharmacodynamics in Participants With Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT06873334" target="_blank" rel="noopener noreferrer" class="chip">NCT06873334</a>
             <a href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer" class="chip">NCT07378644</a>
             <a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer" class="chip">NCT07537075</a></div></div>
@@ -580,10 +580,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>ALN-HTT02 (Alnylam siRNA / RNAi therapy)</h3>
         <p class="target">HTT mRNA (RISC-mediated cleavage via RNA interference, distinct from ASO/RNase H mechanism)</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat"><a href="https://clinicaltrials.gov/study/NCT06585449" target="_blank" rel="noopener noreferrer" class="src">NCT06585449</a> (Phase 1, Alnylam Pharmaceuticals, recruiting since Oct 2024, 66 patients): ALN-HTT02 is Alnylam&#x27;s investigational RNA interference therapy for Huntington&#x27;s disease.</p>
         <details>
-          <summary>Evidence and sources · 5 for, 4 against</summary>
+          <summary>Evidence and sources · 5 for, 4 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Unlike all ASO-based approaches in the tracker (h014 HTT1a-ASO, h026 VO659, h032 Tominersen) which recruit RNase H to cleave RNA and use single-stranded oligonucleotides, ALN-HTT02 uses double-stranded siRNA to load the RISC complex, which guides Argonaute-mediated sequence-specific cleavage of HTT mRNA. This is the identical biochemical mechanism underlying Alnylam&#x27;s five FDA-approved RNAi drugs (Inclisiran, Onpattro, Givosiran, Oxlumo, Vutrisiran). ALN-HTT02&#x27;s CNS delivery is the key innovation, Alnylam has adapted its platform from liver-targeting GalNAc conjugates to CNS-penetrating formats for neurological disease, currently being evaluated in Phase 1 intrathecal or enhanced-delivery formulations. A positive Phase 1 readout would validate RNAi as a distinct modality for HTT lowering, complementing or potentially replacing ASO approaches.</p><div class="ev">
             <div>
@@ -605,7 +605,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Tominersen (h032) Phase 3 pause raised concerns about non-selective HTT lowering, ALN-HTT02 faces the same biology</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT06585449" target="_blank" rel="noopener noreferrer" class="src">NCT06585449</a> <span class="muted">PHASE1 · RECRUITING</span> A Study to Evaluate ALN-HTT02 in Adult Patients With Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT06585449" target="_blank" rel="noopener noreferrer" class="chip">NCT06585449</a></div></div>
           </div>
         </details>
@@ -622,10 +622,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)</h3>
         <p class="target">HTT mRNA silencing via AAV-delivered RNA interference; intraparenchymal one-time gene therapy (specific payload undisclosed by Roche/Spark)</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">SPK-10001 is Hoffmann-La Roche&#x27;s (via Spark Therapeutics) AAV-based gene therapy for HD currently in Phase 1/2 (<a href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer" class="src">NCT06826612</a>, 53 patients, recruiting, started Feb 2025).</p>
         <details>
-          <summary>Evidence and sources · 6 for, 6 against</summary>
+          <summary>Evidence and sources · 6 for, 6 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Spark Therapeutics brought the first AAV gene therapy to FDA approval (Luxturna / SPK-RPE65 for Leber congenital amaurosis), establishing deep manufacturing and regulatory expertise. While the specific vector serotype and payload are not yet published, the Phase 1/2 design includes &#x27;Placebo Surgery Control&#x27;, indicating intraparenchymal delivery (direct injection into striatum/brain), consistent with Roche/Spark&#x27;s gene therapy approach. SPK-10001 is mechanistically parallel to AMT-130 (h033, uniQure) in pursuing one-time AAV-mediated HTT lowering, but represents a distinct competing product: different company, different construct, different vector, and a separate Phase 1/2 clinical program. Having two competing AAV gene therapies in parallel clinical development is historically associated with accelerated field learning and eventual regulatory approval (cf. hemophilia B gene therapy: Hemgenix/etranacogene dezaparvovec and fidanacogene elaparvovec both reached approval within 12 months of each other). One-time administration addresses the lifelong treatment burden of repeat intrathecal ASO injections (tominersen h032, VO659 h026) that require quarterly dosing. The Roche parent company backing ensures sufficient capital for large-scale Phase 3 if Phase 1/2 data is positive.</p><div class="ev">
             <div>
@@ -650,7 +650,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Competitive positioning challenge: AMT-130 is already at BLA stage with FDA, SPK-10001 will need to demonstrate differentiation (safety profile, efficacy, breadth of CNS coverage) to gain market share</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer" class="src">NCT06826612</a> <span class="muted">PHASE1, PHASE2 · RECRUITING</span> A Randomized Study of SPK-10001 Gene Therapy in Participants With Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer" class="chip">NCT06826612</a></div></div>
           </div>
         </details>
@@ -667,7 +667,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>MSH3 ATPase inhibitors / MutSβ (MSH2-MSH3) complex disruptors</h3>
         <p class="target">MSH2-MSH3 (MutSβ) heterodimer ATPase, somatic CAG expansion driver</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">Somatic CAG repeat expansion in HD neurons drives disease progression independent of the inherited repeat length. The MSH2-MSH3 (MutSβ) heterodimer is the primary genetic modifier of HD age of onset and the key enzyme that converts oxidative DNA nicks into net CAG expansions via erroneous mismatch…</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -709,10 +709,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Votoplam (Novartis)</h3>
         <p class="target">HTT protein aggregation / PDE10A pathway / striatal neuroprotection</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">Votoplam is Novartis&#x27;s HD candidate with the largest active clinical program: Phase 3 trial <a href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer" class="src">NCT07326709</a> (770 patients, started March 2026), plus Phase 2 extension <a href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer" class="src">NCT06254482</a> (144 patients). HDBuzz May 2026: 2-year votoplam data suggests disease progression may slow.</p>
         <details>
-          <summary>Evidence and sources · 4 for, 3 against</summary>
+          <summary>Evidence and sources · 4 for, 3 against, 2 trials</summary>
           <div class="detail">
           <p class="rat">With 770 patients enrolled, this is the biggest HD drug trial currently running. If positive, it would be the first disease-modifying treatment approved for HD.</p><div class="ev">
             <div>
@@ -732,7 +732,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>770-patient Phase 3 is still recruiting, final readout is years away</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer" class="src">NCT07326709</a> <span class="muted">PHASE3 · RECRUITING</span> A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington&#x27;s Disease</li><li><a href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer" class="src">NCT06254482</a> <span class="muted">PHASE2 · ACTIVE_NOT_RECRUITING</span> An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington&#x27;s Disease (</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer" class="chip">NCT07326709</a>
             <a href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer" class="chip">NCT06254482</a></div></div>
           </div>
@@ -794,10 +794,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>hNSC-01 (human neural stem cells)</h3>
         <p class="target">Neuronal cell replacement / neuroprotection / BDNF secretion</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">World&#x27;s first in-human HD neural stem cell trial (REGEN4HD, Phase 1b/2a, UCI Health). hNSC-01 consists of fetal-derived human neural stem cells delivered intracranially.</p>
         <details>
-          <summary>Evidence and sources · 5 for, 4 against</summary>
+          <summary>Evidence and sources · 5 for, 4 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Mechanism: engrafted cells integrate into striatum, provide trophic support (BDNF, GDNF), and potentially replace lost medium spiny neurons. First patient dosed June 23, 2026. If successful, first cell replacement therapy for HD, an entirely new mechanism class absent from current HD drug pipeline.</p><div class="ev">
             <div>
@@ -819,7 +819,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>HD genetic environment (mHTT) may also damage transplanted cells over time</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer" class="src">NCT07451613</a> <span class="muted">PHASE1, PHASE2 · RECRUITING</span> Safety and Tolerability Study of Human Neural Stem Cells for Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <span class="muted">No PubMed or trial identifier recorded yet. Treat this one as an untested idea.</span></div></div>
           </div>
         </details>
@@ -836,10 +836,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Tominersen (RG6042 / IONIS-HTTRx), GENERATION HD2 optimized dosing</h3>
         <p class="target">HTT mRNA / non-allele-selective HTT lowering via antisense oligonucleotide / total huntingtin suppression</p>
-        <p class="badges"><span class="badge neutral">Programme stopped</span></p>
+        <p class="badges"><span class="badge neutral">Programme stopped</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">Tominersen is the most clinically advanced intrathecal ASO for HD, developed by Ionis Pharmaceuticals and licensed to Hoffmann-La Roche.</p>
         <details>
-          <summary>Evidence and sources · 5 for, 6 against</summary>
+          <summary>Evidence and sources · 5 for, 6 against, 3 trials</summary>
           <div class="detail">
           <p class="rat">GENERATION HD1 (Phase 3, 2021) was halted when an independent monitoring committee observed an imbalance of adverse events, patients at higher doses and those who were younger/more functional showed worse outcomes. Post-hoc analysis revealed the failure was likely a dosing-frequency problem, not a mechanism failure: lower, less-frequent intrathecal doses showed benefit signals in older manifest patients. GENERATION HD2 (<a href="https://clinicaltrials.gov/study/NCT05686551" target="_blank" rel="noopener noreferrer" class="src">NCT05686551</a>, Phase 2, 301 patients, started Feb 2023, ACTIVE_NOT_RECRUITING) tests an every-16-weeks dosing regimen in prodromal and early manifest HD, substantially less frequent than GENERATION HD1&#x27;s every-4-/8-weeks protocol. This precision recalibration of a proven HTT-lowering mechanism is the most important untracked clinical signal in the HD pipeline. Tominersen is mechanistically distinct from all other tracked hypotheses: it targets total HTT mRNA (non-allele-selective), while h014 (HTT1a isoform-selective ASO), h023 (SKY-0515 oral splicing modifier), h026 (VO659 CAG-repeat-targeting ASO), and h031 (SRP-1005 Sarepta ASO) all use different targeting strategies or delivery mechanisms.</p><div class="ev">
             <div>
@@ -863,7 +863,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>HDBuzz July 2026: Roche officially ended tominersen (RG6042) and RG6496 programmes after disappointing GENERATION HD2 results, confirms non-allele-selective HTT lowering approach insufficient at safe doses</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT05686551" target="_blank" rel="noopener noreferrer" class="src">NCT05686551</a> <span class="muted">PHASE2 · COMPLETED</span> GENERATION HD2. A Study to Evaluate the Safety, Biomarkers, and Efficacy of Tominersen Compared With Placebo in Particip</li><li><a href="https://clinicaltrials.gov/study/NCT03342053" target="_blank" rel="noopener noreferrer" class="src">NCT03342053</a> <span class="muted">PHASE2 · COMPLETED</span> A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RO7234292 (ISIS 443139) in Hunti</li><li><a href="https://clinicaltrials.gov/study/NCT03842969" target="_blank" rel="noopener noreferrer" class="src">NCT03842969</a> <span class="muted">PHASE3 · COMPLETED</span> An Open-Label Extension Study to Evaluate Long-Term Safety and Tolerability of RO7234292 (RG6042) in Huntington&#x27;s Diseas</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT05686551" target="_blank" rel="noopener noreferrer" class="chip">NCT05686551</a></div></div>
           </div>
         </details>
@@ -880,7 +880,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Tcid (UCHL3 inhibitor)</h3>
         <p class="target">UCHL3 / deubiquitinase / proteostasis</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">Not verified</span><span class="badge clinical">Survived a counter-evidence search</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span><span class="badge clinical">Survived a counter-evidence search</span></p>
         <p class="rat">UCHL3 loss-of-function precedes major neuronal decline in HD. Inhibiting UCHL3 may paradoxically restore proteostasis balance by redirecting ubiquitin flux toward mHTT clearance. Concept stage, 75/100 confidence.</p>
         <details>
           <summary>Evidence and sources · 1 for, 1 against</summary>
@@ -915,7 +915,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Genistein (soy isoflavone)</h3>
         <p class="target">mTOR/autophagy / HSP70 chaperone / ERβ / NF-κB / HDAC</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42411471/" target="_blank" rel="noopener noreferrer" class="src">42411471</a> (2026, Frontiers in Bioscience): genistein, a naturally occurring soy isoflavone, reduces HD symptoms in female R6/1 mice.</p>
         <details>
           <summary>Evidence and sources · 5 for, 5 against</summary>
@@ -958,7 +958,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>GLP-1R agonists (semaglutide / liraglutide / lixisenatide)</h3>
         <p class="target">GLP-1 receptor / neuroinflammation / AMPK-mitophagy / CREB neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">GLP-1 receptor agonists (FDA-approved for diabetes/obesity) are the most actively translated neuroprotection repurposing signal of 2024-2026. GLP-1R is expressed in striatum, cortex, and hippocampus, the HD-vulnerable regions.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -1000,10 +1000,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>N-Acetyl Cysteine (NAC)</h3>
         <p class="target">Oxidative stress / glutathione depletion / mitochondrial ROS / premanifest neurodegeneration</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">NAC is a direct precursor to glutathione, the cell&#x27;s primary antioxidant. In HD, mHTT impairs mitochondrial electron transport (complexes II and III), dramatically increasing reactive oxygen species (ROS) and depleting glutathione in striatal neurons, years before motor symptoms appear.</p>
         <details>
-          <summary>Evidence and sources · 6 for, 5 against</summary>
+          <summary>Evidence and sources · 6 for, 5 against, 1 trial</summary>
           <div class="detail">
           <p class="rat"><a href="https://clinicaltrials.gov/study/NCT05509153" target="_blank" rel="noopener noreferrer" class="src">NCT05509153</a> (Phase 2 RCT, 160 patients, RECRUITING, Western Sydney Local Health District, started June 2024) is the first HD trial designed specifically for *premanifest* Huntingtin gene expansion carriers. This prevention angle is unique across all tracked hypotheses: if NAC can reduce oxidative damage before neurodegeneration begins, it could delay symptom onset. NAC mechanism is dual: it directly scavenges free radicals AND replenishes cysteine for de novo glutathione synthesis. The drug is also uniquely accessible, cheap, widely available, oral, and with decades of safety data (used in acetaminophen overdose, cystic fibrosis, psychiatric conditions). The mechanism complements HTT-lowering approaches: reducing oxidative damage while mHTT is still present could buy time for gene silencing therapies to take effect.</p><div class="ev">
             <div>
@@ -1027,7 +1027,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>If HD progression is primarily driven by mHTT toxicity rather than oxidative stress, NAC may be neuroprotective but not disease-modifying</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT05509153" target="_blank" rel="noopener noreferrer" class="src">NCT05509153</a> <span class="muted">PHASE2 · RECRUITING</span> A Randomised Controlled Trial, Of N-Acetyl Cysteine (NAC), for Premanifest Huntingtin Gene Expansion Carriers</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT05509153" target="_blank" rel="noopener noreferrer" class="chip">NCT05509153</a></div></div>
           </div>
         </details>
@@ -1044,10 +1044,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)</h3>
         <p class="target">CAG repeat expansion / polyQ-length-selective allele silencing / polyglutamine disease cascade</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">VO659 (Vico Therapeutics) is an ASO that targets the CAG repeat sequence itself, not the HTT gene specifically, achieving inherent allele-selectivity through length-dependent binding: a mutant allele (&gt;36 CAG in HD) provides many more binding sites than the wild-type allele (~18 CAG), causing…</p>
         <details>
-          <summary>Evidence and sources · 5 for, 4 against</summary>
+          <summary>Evidence and sources · 5 for, 4 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">preferential silencing of the pathological protein while sparing wild-type huntingtin. Unlike h014 (HTT1a isoform-selective ASO, which targets a splice site in the HTT gene), VO659 is polyQ-disease-agnostic and is being tested across three CAG-expansion diseases simultaneously in a single Phase 1/2 trial (<a href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer" class="src">NCT05822908</a>: 68 patients, SCA1/SCA3/HD, recruiting since Feb 2023). Cross-disease validation is a unique advantage: a positive signal across HD, SCA1, and SCA3 in the same cohort would establish the CAG-repeat-targeting mechanism as a platform, not a one-disease bet. Systematic review of HD drug pipeline 2014-2025 (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42223016/" target="_blank" rel="noopener noreferrer" class="src">42223016</a>) identifies repeat-targeting strategies as a prioritized mechanistic class for the next wave of HD therapeutics.</p><div class="ev">
             <div>
@@ -1069,7 +1069,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Cross-disease trial design reduces HD-specific statistical power; HD sub-cohort size may be small</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer" class="src">NCT05822908</a> <span class="muted">PHASE1, PHASE2 · RECRUITING</span> A Safety and Pharmacokinetics Trial of VO659 in SCA1, SCA3 and HD</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer" class="chip">NCT05822908</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/42223016/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42223016</a></div></div>
           </div>
@@ -1087,10 +1087,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Pridopidine (ACR16, Huntexil)</h3>
         <p class="target">Sigma-1 receptor (S1R), BDNF secretion, ER-mitochondria calcium homeostasis, neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Already tested in HD</span></p>
+        <p class="badges"><span class="badge neutral">Already tested in HD</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">Pridopidine is an oral sigma-1 receptor (S1R) agonist that has completed a Phase 3 trial in HD (PRIDE-HD, <a href="https://clinicaltrials.gov/study/NCT02006472" target="_blank" rel="noopener noreferrer" class="src">NCT02006472</a>, ~437 patients, 52 weeks).</p>
         <details>
-          <summary>Evidence and sources · 6 for, 5 against</summary>
+          <summary>Evidence and sources · 6 for, 5 against, 3 trials</summary>
           <div class="detail">
           <p class="rat">While the pre-specified primary endpoint (UHDRS Total Motor Score) was not met, the 45mg dose showed a clinically significant, sustained improvement in Total Functional Capacity (TFC) at 52 weeks, a measure of independence in daily activities, in a pre-planned analysis. Mechanism: S1R agonism promotes BDNF secretion from neurons, restores ER-mitochondria calcium exchange dysregulated by mHTT, reduces calcium overload-driven mitochondrial stress, and upregulates neuroprotective signaling (mTOR, CREB). This mechanistic axis is completely absent from all h001-h034. S1R also modulates dopamine-glutamate receptor interactions stabilizing striatal circuits specifically impacted by HD. Pridopidine is oral, once-daily, and showed excellent tolerability across HART (Phase 2) and PRIDE-HD (Phase 3). The original Teva program was spun off to Prilenia Therapeutics, which is continuing pridopidine research in HD and ALS. The TFC secondary signal at 45mg suggests a possible patient-selection or dose-refinement strategy for a future trial. No other S1R agonist appears in h001-h034, making this a mechanistically novel addition.</p><div class="ev">
             <div>
@@ -1114,7 +1114,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Dopamine-stabilizing mechanism overlap: pridopidine has dopamine-stabilizing properties that could overlap functionally with valbenazine (h029) for symptomatic management, though mechanism is different</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT00665223" target="_blank" rel="noopener noreferrer" class="src">NCT00665223</a> <span class="muted">PHASE3 · COMPLETED</span> A Study of Treatment With Pridopidine (ACR16) in Participants With Huntington&#x27;s Disease</li><li><a href="https://clinicaltrials.gov/study/NCT03019289" target="_blank" rel="noopener noreferrer" class="src">NCT03019289</a> <span class="muted">PHASE1 · COMPLETED</span> A Study to Evaluate Sigma-1 and Dopamine-2 Receptor Occupancy by Pridopidine in the Human Brain of Healthy Volunteers an</li><li><a href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer" class="src">NCT07609108</a> <span class="muted">PHASE3 · RECRUITING</span> Pridopidine Phase 3 Study in Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT02006472" target="_blank" rel="noopener noreferrer" class="chip">NCT02006472</a>
             <a href="https://clinicaltrials.gov/study/NCT00724048" target="_blank" rel="noopener noreferrer" class="chip">NCT00724048</a></div></div>
           </div>
@@ -1132,7 +1132,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>PKC-α/β1 inhibitors (GO6976 / Enzastaurin)</h3>
         <p class="target">PKC-α / PKC-β1 protein kinase C / huntingtin-PKC interaction / striatal neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">A kinase inhibitor library screen in human HD iPSC-derived striatal precursor neurons, the most disease-relevant human cellular model, identified selective PKC-α/β1 inhibition as neuroprotective (Jiang et al., bioRxiv Sep 2025).</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -1176,7 +1176,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30)</h3>
         <p class="target">CREBBP (CBP) / KAT3A histone acetyltransferase / lost HTT-coactivator interactome, restoration of H3K27 acetylation at neuroprotective gene promoters</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">A July 2026 BayesInteractomics meta-analysis (preprint 10.64898/2026.07.06.736704) integrated four independent HTT affinity-proteomics datasets (4,338 proteins, 275 condition-dependent interactors) and identified a defining molecular consequence of polyQ expansion: wildtype HTT is normally a…</p>
         <details>
           <summary>Evidence and sources · 6 for, 6 against</summary>
@@ -1221,7 +1221,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>POLD1 inhibitors / PMS1 pathway modulators (aphidicolin analogues, MLH1-PMS1 complex disruptors)</h3>
         <p class="target">DNA polymerase delta (POLD1) / MLH1-PMS1 (MutLβ) mismatch repair complex, gap-fill synthesis step driving somatic CAG repeat expansion in HD neurons</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">Two independent large-scale studies provide human genetic proof that the MMR gap-fill step driven by POLD1 and PMS1 is a quantitative determinant of HD onset.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -1265,7 +1265,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat)</h3>
         <p class="target">HDAC1/2/3 → CDKN1A (p21/WAF1) pathway → MSN neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42409247/" target="_blank" rel="noopener noreferrer" class="src">42409247</a> (July 2026) demonstrates CDKN1A (p21/WAF1) directly protects medium spiny neurons (MSNs), the cell population selectively lost in HD, from mHTT pathology.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -1307,7 +1307,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Engineered extracellular vesicles (EVs) / exosomes for HD drug delivery</h3>
         <p class="target">BBB-crossing nanoparticle delivery platform, siRNA/mHTT, BDNF, neuroprotective cargo to striatal neurons</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">Active clinical trial &#x27;Extracellular Vesicles for HD&#x27; (RECRUITING, 2026 data.json) confirms the field is testing EVs as a therapeutic modality for HD. EVs are 50-150 nm lipid-bilayer particles naturally released by cells that cross the blood-brain barrier via endocytosis pathways.</p>
         <details>
           <summary>Evidence and sources · 6 for, 4 against</summary>
@@ -1350,7 +1350,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>CDK4/6 inhibitors (palbociclib / abemaciclib / ribociclib)</h3>
         <p class="target">CDKN1A/p21, cyclin-dependent kinase 4/6, MSN survival pathway</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42409247/" target="_blank" rel="noopener noreferrer" class="src">42409247</a> (Jul 2026) demonstrates that CDKN1A (p21/CIP1) is a cell-autonomous survival factor protecting striatal medium spiny neurons from HD pathology. CDK4/6 inhibitors stabilise p21 by preventing CDK-mediated p21 phosphorylation and degradation…</p>
         <details>
           <summary>Evidence and sources · 6 for, 6 against</summary>
@@ -1396,7 +1396,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators)</h3>
         <p class="target">Smarca4 (BAF chromatin remodeling complex) / BDNF transcription / TrkB receptor</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42380167/" target="_blank" rel="noopener noreferrer" class="src">42380167</a> (June 2026 whole-brain topological transcriptome model): BDNF is the most probable upstream regulator of MSN-related gene co-expression in HD, and Smarca4, the ATPase catalytic subunit of the SWI/SNF (BAF) chromatin remodeling complex, controls BDNF expression in striatal neurons.</p>
         <details>
           <summary>Evidence and sources · 6 for, 4 against</summary>
@@ -1439,7 +1439,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Axonal transport restorers (kinesin/dynein modulators)</h3>
         <p class="target">Kinesin-1 / dynein / BDNF vesicle axonal transport</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span></p>
         <p class="rat">June 2026 paper: mHTT misdirects BDNF vesicle transport toward distal neuronal tips under neuroinflammatory stress, depleting BDNF from cell bodies. Drugs that restore kinesin/dynein recruitment to BDNF endosomes could rescue striatal neuron survival.</p>
         <details>
           <summary>Evidence and sources · 3 for, 2 against</summary>
@@ -1499,7 +1499,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Neuroprotective flavonoids (quercetin / luteolin) as CDKN1A/p21 MSN protectors</h3>
         <p class="target">CDKN1A (p21) / non-canonical neuronal survival / striatal MSN neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42409247/" target="_blank" rel="noopener noreferrer" class="src">42409247</a> establishes that CDKN1A (p21) has a non-canonical, cell-cycle-independent neuroprotective function specifically in medium spiny neurons (MSNs), the striatal neurons most vulnerable to mHTT toxicity. CDKN1A loss accelerates MSN death under mHTT challenge…</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -1541,7 +1541,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone)</h3>
         <p class="target">CDK5 / p25 (calpain-cleaved p35) / neuronal kinase hyperactivation</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42409247/" target="_blank" rel="noopener noreferrer" class="src">42409247</a> (July 2026): CDKN1A/p21 protects medium spiny neurons (MSNs) from HD pathology. Critically, CDKN1A inhibits CDK1/2/4/6 but does NOT inhibit CDK5, the neuronal cyclin-independent kinase activated by p25.</p>
         <details>
           <summary>Evidence and sources · 7 for, 4 against</summary>
@@ -1584,7 +1584,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>MLH3 (MutLγ) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors)</h3>
         <p class="target">MLH3 / MutLγ (MLH1-MLH3 complex) nick-endonuclease activity, the enzyme that makes the first incision in CAG repeat loop structures during aberrant MMR, physically initiating somatic CAG repeat expansion in HD neurons</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">MLH3 forms MutLγ (the MLH1-MLH3 heterodimer), which provides the critical nick-endonuclease activity that initiates somatic CAG repeat expansion in HD. After the MSH2-MSH3 (MutSβ) complex recognizes a CAG repeat loop, MutLγ (MLH1-MLH3) is recruited and nicks the complementary strand.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -1629,7 +1629,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>NLRP3 inflammasome inhibitors (MCC950 / colchicine / VX-765)</h3>
         <p class="target">NLRP3 inflammasome / caspase-1 / IL-1β + IL-18 pyroptotic neuroinflammation axis in HD microglia</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">mHTT polyQ aggregates function as danger-associated molecular patterns (DAMPs) that directly prime and activate the NLRP3 inflammasome in microglia and reactive astrocytes. Mutant HTT causes potassium efflux through membrane disruption, a canonical NLRP3 activation signal.</p>
         <details>
           <summary>Evidence and sources · 7 for, 6 against</summary>
@@ -1759,7 +1759,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Polβ / BER gap-fill inhibitors (pamoic acid, NSC-124854, PCNA inhibitors)</h3>
         <p class="target">DNA Polymerase Beta (Polβ) / PCNA / base excision repair gap-fill step</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">HDBuzz July 2026 (&#x27;Sealing the gap&#x27;) highlights the BER gap-fill step as a new leverage point for slowing somatic CAG expansion. Polβ fills short single-stranded gaps created by BER (OGG1/APE1 acting on 8-oxoguanine near CAG tracts).</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -1801,7 +1801,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>FAN1 (FANCD2/FANCI-Associated Nuclease 1) pathway stabilizers</h3>
         <p class="target">FAN1 nuclease / somatic CAG repeat instability / protective MMR arm</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42413168/" target="_blank" rel="noopener noreferrer" class="src">42413168</a> (July 2026 narrative review, &#x27;Huntington&#x27;s disease in the era of somatic instability, biomarkers, and targeted therapies&#x27;) directly reviews the pharmacological opportunity in the somatic instability landscape.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -1845,7 +1845,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Calcitriol / Vitamin D3 (CYP27A1-VDR axis activators)</h3>
         <p class="target">CYP27A1 / Vitamin D Receptor (VDR) / mitochondrial protein homeostasis / hippocampal-striatal network</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">Preprint (biorxiv 10.64898/2026.06.11.731670): the CYP27A1-VDR feedback rheostat controls mitochondrial protein homeostasis and preserves hippocampal-striatal network integrity to rescue cognitive impairment in HD.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -1889,10 +1889,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Pepinemab (VX15/2503), anti-SEMA4D monoclonal antibody</h3>
         <p class="target">Semaphorin 4D (SEMA4D) / Plexin-B1 / microglial activation / oligodendrocyte damage</p>
-        <p class="badges"><span class="badge clinical">Clinical stage</span></p>
+        <p class="badges"><span class="badge clinical">Clinical stage</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">SEMA4D (Semaphorin 4D) is a guidance cue whose shed ectodomain activates Plexin-B1-expressing microglia and damages Plexin-B2-expressing oligodendrocyte precursor cells (OPCs) in HD.</p>
         <details>
-          <summary>Evidence and sources · 6 for, 4 against</summary>
+          <summary>Evidence and sources · 6 for, 4 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Vaccinex&#x27;s pepinemab (VX15/2503), a humanized anti-SEMA4D antibody, was tested in the SIGNAL-HD Phase 2 trial (179 patients, 17 months, <a href="https://clinicaltrials.gov/study/NCT02481674" target="_blank" rel="noopener noreferrer" class="src">NCT02481674</a>). The primary neuroimaging endpoint (striatal-cortical connectivity MRI) was met in the early HD subgroup; an exploratory cognitive substudy showed slowing of decline. A 2026 multi-regional snRNA-seq atlas (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42393093/" target="_blank" rel="noopener noreferrer" class="src">42393093</a>) maps microglial activation subtypes across HD brain regions at cell resolution, providing a cellular context for SEMA4D-positive inflammatory microglia. Mechanistically distinct from IL-6/tocilizumab (h001), complement pathway (h039), and kynurenine pathway (h038): SEMA4D acts upstream of classical complement to activate microglia AND independently damages oligodendrocytes, white matter loss being a documented early feature of HD neuropathology.</p><div class="ev">
             <div>
@@ -1915,7 +1915,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Cognitive and imaging signals in Phase 2 were in early-HD subgroup only; unclear if benefit extends to symptomatic HD</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT02481674" target="_blank" rel="noopener noreferrer" class="src">NCT02481674</a> <span class="muted">PHASE2 · COMPLETED</span> A Study in Subjects With Late Prodromal &amp; Early Manifest HD to Assess the Safety, Tolerability, pk, and Efficacy of Pepi</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT02481674" target="_blank" rel="noopener noreferrer" class="chip">NCT02481674</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/42393093/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42393093</a></div></div>
           </div>
@@ -1933,7 +1933,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Complement cascade inhibitors (anti-C1q mAbs, C3 inhibitors, C5aR antagonists)</h3>
         <p class="target">Classical complement pathway: C1q / C1s / C3 / C5 / C5aR1, complement-mediated synaptic elimination in HD striatum</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">The classical complement pathway is activated in HD striatum and drives accelerated microglial synaptic pruning, producing synapse loss before medium spiny neuron (MSN) death.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -1978,10 +1978,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Valbenazine (INGREZZA, NBI-98854)</h3>
         <p class="target">VMAT2 (SLC18A2, vesicular monoamine transporter 2) / presynaptic dopamine depletion / striatal hyperkinesia</p>
-        <p class="badges"><span class="badge neutral">Already tested in HD</span></p>
+        <p class="badges"><span class="badge neutral">Already tested in HD</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">In HD, excess striatal dopaminergic tone relative to depleted GABAergic and cholinergic signaling drives chorea, the hyperkinetic involuntary movements that define the motor phase.</p>
         <details>
-          <summary>Evidence and sources · 5 for, 5 against</summary>
+          <summary>Evidence and sources · 5 for, 5 against, 3 trials</summary>
           <div class="detail">
           <p class="rat">Valbenazine (INGREZZA, Neurocrine Biosciences) is a highly selective VMAT2 inhibitor that blocks vesicular packaging of monoamines, depleting presynaptic dopamine release without directly binding postsynaptic dopamine receptors. Compared to tetrabenazine (Xenazine, the original VMAT2 inhibitor approved in 2008), valbenazine is more selective for VMAT2 over VMAT1 and has a substantially longer half-life enabling once-daily dosing versus thrice-daily. Its active metabolite α-dihydrotetrabenazine has lower D2/D3 receptor affinity than tetrabenazine&#x27;s active metabolite, reducing the psychiatric adverse effects (depression, akathisia) that limit tetrabenazine use. Valbenazine was FDA approved for HD-associated chorea in August 2023 following the KINECT-HD randomized controlled trial, which demonstrated significant reduction in Unified Huntington&#x27;s Disease Rating Scale Total Motor Score. No other tracked hypothesis targets the VMAT2/monoamine vesicular regulation axis: h020 modulates SPN ion channels downstream of dopamine receptors; h019 targets the gut-brain axis; h028 restores DARPP-32 signaling, all operate orthogonally to presynaptic dopamine packaging.</p><div class="ev">
             <div>
@@ -2004,7 +2004,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Score held at 70 rather than higher because the mechanistic class (VMAT2 inhibition) is not disease-modifying and largely supersedes rather than supplements the existing evidence base</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04400331" target="_blank" rel="noopener noreferrer" class="src">NCT04400331</a> <span class="muted">PHASE3 · TERMINATED</span> Open-Label Rollover Study for Continuing Valbenazine Administration for the Treatment of Chorea Associated With Huntingt</li><li><a href="https://clinicaltrials.gov/study/NCT06312189" target="_blank" rel="noopener noreferrer" class="src">NCT06312189</a> <span class="muted">PHASE3 · ENROLLING_BY_INVITATION</span> Long-term Study to Evaluate Safety and Tolerability of Valbenazine in Participants With Chorea Associated With Huntingto</li><li><a href="https://clinicaltrials.gov/study/NCT04102579" target="_blank" rel="noopener noreferrer" class="src">NCT04102579</a> <span class="muted">PHASE3 · COMPLETED</span> Efficacy, Safety, and Tolerability of Valbenazine for the Treatment of Chorea Associated With Huntington Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT06312189" target="_blank" rel="noopener noreferrer" class="chip">NCT06312189</a></div></div>
           </div>
         </details>
@@ -2021,10 +2021,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)</h3>
         <p class="target">DARPP-32 / striatal projection neuron signaling / dopaminergic circuit restoration</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">AB-1001 (AskBio, now Bayer) is an AAV-based gene therapy that delivers DARPP-32 (dopamine and cAMP-regulated phosphoprotein, 32 kDa) directly to the striatum via stereotactic injection.</p>
         <details>
-          <summary>Evidence and sources · 6 for, 5 against</summary>
+          <summary>Evidence and sources · 6 for, 5 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">DARPP-32 is a master regulator of dopaminergic and glutamatergic signaling in striatal projection neurons (SPNs), the cells most devastated in HD. In HD, DARPP-32 protein expression collapses in tandem with SPN degeneration, disrupting the corticostriatal circuit that controls voluntary movement and cognition. No other tracked hypothesis addresses DARPP-32 restoration: HTT-lowering approaches (h014/h023/h026) reduce toxic protein but do not replenish lost signaling molecules; cell therapy (h025) replaces entire cells; AB-1001 rescues function in surviving SPNs by directly restoring the depleted signaling regulator. The AAV vector delivers a stable DARPP-32 transgene to remaining striatal neurons, potentially restoring circuit-level function even without eliminating mHTT. Phase I/II trial <a href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer" class="src">NCT05541627</a> (5 patients, early manifest HD, ACTIVE_NOT_RECRUITING) represents the first-in-human test of direct striatal DARPP-32 gene delivery.</p><div class="ev">
             <div>
@@ -2048,7 +2048,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>AAV immunogenicity may limit re-dosing if initial delivery is insufficient</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer" class="src">NCT05541627</a> <span class="muted">PHASE1, PHASE2 · ACTIVE_NOT_RECRUITING</span> A Study to Evaluate AB-1001 Striatal Administration in Adults With Early Manifest Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer" class="chip">NCT05541627</a></div></div>
           </div>
         </details>
@@ -2065,7 +2065,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Lipid modulators / cholesterol regulators</h3>
         <p class="target">Membrane lipid composition / mHTT-membrane association</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">Not verified</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span></p>
         <p class="rat">mHTT dimerization is driven by specific lipid composition. Drugs that alter membrane cholesterol or phospholipid ratios (e.g. statins, cyclodextrins) may prevent mHTT from achieving the membrane-associated conformation required for toxicity.</p>
         <details>
           <summary>Evidence and sources · 1 for, 1 against</summary>
@@ -2100,7 +2100,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)</h3>
         <p class="target">Adenosine A2A receptor (ADORA2A) / striatal MSN cAMP-PKA signaling / indirect pathway neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42380167/" target="_blank" rel="noopener noreferrer" class="src">42380167</a> (July 2026 topological gene expression study) establishes that MSN-related genes show the most widespread early disruption in HD brain, with BDNF as the primary upstream regulator.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -2142,7 +2142,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Urolithin A / mitophagy activators (PINK1-Parkin pathway)</h3>
         <p class="target">PINK1-Parkin mitophagy axis, impaired mitochondrial quality control in HD striatal neurons</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">HD neurons exhibit progressive mitochondrial dysfunction: mHTT impairs mitochondrial dynamics, transport, and ATP production (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42268521/" target="_blank" rel="noopener noreferrer" class="src">42268521</a>).</p>
         <details>
           <summary>Evidence and sources · 6 for, 6 against</summary>
@@ -2189,7 +2189,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)</h3>
         <p class="target">Phosphodiesterase 10A (PDE10A) / striatal cAMP-cGMP signaling / medium spiny neurons</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PDE10A is almost exclusively expressed in striatal medium spiny neurons (MSNs), the cells most selectively destroyed in HD. Loss of PDE10A expression is one of the earliest molecular events in HD, detectable by PET imaging years before symptom onset, before gross striatal atrophy.</p>
         <details>
           <summary>Evidence and sources · 6 for, 4 against</summary>
@@ -2232,7 +2232,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>CAG-repeat RNA condensate modulators (Cas13 RNA-targeting / small-molecule CAG binders)</h3>
         <p class="target">mHTT mRNA nuclear RNA condensates / CAG-repeat RNA secondary structure / RNA phase separation</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42373817/" target="_blank" rel="noopener noreferrer" class="src">42373817</a> (2026) establishes that nuclear RNA clusters are dynamic structural entities in HD, extending the mHTT toxicity model beyond protein aggregates to include RNA-level condensate pathology.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -2274,7 +2274,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>HD-specific kinase inhibitors (MXRA8 pathway modulators)</h3>
         <p class="target">Aberrant phosphorylation / MXRA8 / autophagy-kinase dysregulation</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span></p>
         <p class="rat">First phosphoproteomic analysis of HD patient-derived neurons (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42231151/" target="_blank" rel="noopener noreferrer" class="src">42231151</a>) identifies widespread post-translational phosphorylation dysregulation including MXRA8 as a novel node. Aberrant kinase activity upstream of autophagy failure may be druggable…</p>
         <details>
           <summary>Evidence and sources · 3 for, 3 against</summary>
@@ -2335,7 +2335,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>HTT polyQ multimerization inhibitors / TG2 crosslinking blockers (C2-8, cystamine, Z-DON / KCC009)</h3>
         <p class="target">HTT polyQ domain self-association / transglutaminase-2 (TGM2) crosslinking of mHTT aggregates</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42436982/" target="_blank" rel="noopener noreferrer" class="src">42436982</a> (July 2026) establishes a new in vivo, screenable split-luciferase model of HTT multimerization, confirming polyQ-driven HTT self-association as an active drug target and enabling systematic small-molecule screening.</p>
         <details>
           <summary>Evidence and sources · 5 for, 5 against</summary>
@@ -2378,7 +2378,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Phosphatidylserine (PS) masking agents / TAM receptor modulators (Annexin-A5, Gas6/Protein S axis inhibitors)</h3>
         <p class="target">Phosphatidylserine flip / premature microglial phagocytosis / TAM receptor (TYRO3, AXL, MERTK), &#x27;eat-me&#x27; signal suppression in viable neurons</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">Preprint 10.64898/2026.07.01.735827 (July 2026): masking phosphatidylserine (PS), the &#x27;eat-me&#x27; signal exposed on the outer leaflet of stressed but still viable neurons, prevents neuronal loss in two independent Drosophila neurodegeneration models, including an HD model.</p>
         <details>
           <summary>Evidence and sources · 6 for, 6 against</summary>
@@ -2424,10 +2424,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>ER2001 (neural stem cell / iPSC-derived neural precursor therapy)</h3>
         <p class="target">Striatal neurodegeneration / neural microenvironment restoration / proteostasis and neuroinflammation</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">First patient dosed in pioneering Phase I neural stem cell trial for HD (<a href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer" class="src">NCT07339514</a>, 27 patients, ACTIVE_NOT_RECRUITING).</p>
         <details>
-          <summary>Evidence and sources · 4 for, 4 against</summary>
+          <summary>Evidence and sources · 4 for, 4 against, 3 trials</summary>
           <div class="detail">
           <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/41889142/" target="_blank" rel="noopener noreferrer" class="src">41889142</a>: human iPSC-derived neural precursor cells (s513-NPCs) provide neuroprotective effects in HD models by addressing proteostatic disruption and chronic neuroinflammation, the degenerating neural microenvironment that HTT-lowering drugs alone cannot restore. Cell therapy fills a critical unmet gap: once striatal neurons are lost, reducing mHTT does not bring them back. Transplanted NPCs act through two complementary mechanisms: direct neuronal replacement and secretion of trophic factors that support surviving host neurons.</p><div class="ev">
             <div>
@@ -2448,7 +2448,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Unknown whether transplanted NPCs are themselves vulnerable to mHTT-induced toxicity from the host environment over time</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07344519" target="_blank" rel="noopener noreferrer" class="src">NCT07344519</a> <span class="muted">EARLY_PHASE1 · COMPLETED</span> The Safety and Tolerability Study With ER2001 Intravenous Injection Repetitive Treatment in Adults With Early Manifest H</li><li><a href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer" class="src">NCT07339514</a> <span class="muted">PHASE1, PHASE2 · ACTIVE_NOT_RECRUITING</span> A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington&#x27;s Disease.</li><li><a href="https://clinicaltrials.gov/study/NCT06024265" target="_blank" rel="noopener noreferrer" class="src">NCT06024265</a> <span class="muted">EARLY_PHASE1 · COMPLETED</span> The Safety and Tolerability Study With ER2001 Intravenous Injection in Adults With Early Manifest Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer" class="chip">NCT07339514</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/41889142/" target="_blank" rel="noopener noreferrer" class="chip">PMID 41889142</a></div></div>
           </div>
@@ -2466,7 +2466,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors</h3>
         <p class="target">Mitochondrial Complex I (NADH:ubiquinone oxidoreductase) / PGC-1α retrograde signaling / mitohormesis-driven biogenesis</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">Preprint DOI 10.64898/2026.05.19.726440 (May 2026): CP2 (a tricyclic pyrone small molecule) weakly and partially inhibits mitochondrial Complex I, not enough to cause bioenergetic collapse, but enough to trigger retrograde mitohormetic signaling.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -2510,7 +2510,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Direct AMPK β-subunit activators (A769662 / MK-8722 / PF-<a href="https://pubmed.ncbi.nlm.nih.gov/06409577/" target="_blank" rel="noopener noreferrer" class="src">06409577</a>)</h3>
         <p class="target">AMPK β-subunit allosteric site / mitochondrial functional-dysfunctional balance / mitochondrial quality control</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">Preprint DOI 10.64898/2026.06.08.730157 (June 2026): A high-content imaging screen of primary fibroblasts from Leigh syndrome (LS) and Huntington&#x27;s disease (HD) patients found a convergent mitochondrial phenotype, an imbalance between functional and dysfunctional mitochondria, and identified the…</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -2554,7 +2554,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Cortistatin (CST14/CST17)</h3>
         <p class="target">Cortistatin receptors (SSTR1-5, GHSR, MrgX2) / neuroinflammation + mitochondrial dysfunction</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42415093/" target="_blank" rel="noopener noreferrer" class="src">42415093</a> (Journal of Neuroinflammation, July 2026): Cortistatin, a neuropeptide closely related to somatostatin, directly modulates the two convergent drivers of striatal neurodegeneration in HD, neuroinflammation and mitochondrial dysfunction.</p>
         <details>
           <summary>Evidence and sources · 4 for, 4 against</summary>
@@ -2635,7 +2635,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine), REST/CoREST de-repression</h3>
         <p class="target">LSD1 (KDM1A) histone H3K4 demethylase / REST (RE1 Silencing Transcription Factor) / CoREST co-repressor complex / BDNF and striatal neuroprotective gene programs</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">mHTT sequesters the REST/NRSF (RE1 Silencing Transcription Factor) co-repressor complex away from neuronal gene promoters in HD striatal neurons (Zuccato et al., Science 2003, PMID <a href="https://pubmed.ncbi.nlm.nih.gov/14563922/" target="_blank" rel="noopener noreferrer" class="src">14563922</a>). Under normal conditions, REST/CoREST is excluded from mature neurons…</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -2681,7 +2681,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)</h3>
         <p class="target">GPX4 (glutathione peroxidase 4) / iron-driven lipid peroxidation / ferroptosis cell death pathway in HD striatal neurons</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">Ferroptosis, iron-dependent, non-apoptotic cell death driven by lipid peroxide accumulation when GPX4 is inactivated, is emerging as a primary cell death modality in HD striatal medium spiny neurons.</p>
         <details>
           <summary>Evidence and sources · 6 for, 6 against</summary>
@@ -2726,10 +2726,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>SRP-1005 (Sarepta Therapeutics HD candidate)</h3>
         <p class="target">HTT mRNA / RNA-targeting therapeutic (mechanism not yet publicly disclosed)</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">SRP-1005 is Sarepta Therapeutics&#x27; first-in-human HD drug, currently in Phase 1 (<a href="https://clinicaltrials.gov/study/NCT07536061" target="_blank" rel="noopener noreferrer" class="src">NCT07536061</a>, 32 patients, RECRUITING, started May 12 2026).</p>
         <details>
-          <summary>Evidence and sources · 5 for, 5 against</summary>
+          <summary>Evidence and sources · 5 for, 5 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Sarepta is the developer of approved RNA-based therapies for Duchenne muscular dystrophy (eteplirsen/EXONDYS 51, golodirsen/VYONDYS 53) using phosphorodiamidate morpholino oligomer (PMO) and peptide-conjugated PMO (PPMO) technology, the same delivery platform that solved the CNS penetrance problem for RNA therapies in DMD. Applied to HD, PPMO technology would offer improved CNS biodistribution vs. conventional ASOs, which require intrathecal delivery. The specific HTT target sequence has not been publicly disclosed, but Sarepta&#x27;s track record in RNA-targeting rare neurological diseases makes this a credible first-in-human entry. The trial is placebo-controlled and started less than 60 days ago, the newest HD Phase 1 in the tracker.</p><div class="ev">
             <div>
@@ -2752,7 +2752,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Small cohort (32 patients) limits statistical power even for safety signals</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07536061" target="_blank" rel="noopener noreferrer" class="src">NCT07536061</a> <span class="muted">PHASE1 · RECRUITING</span> A First-in-human Study of the Effects of SRP-1005 in Participants With Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT07536061" target="_blank" rel="noopener noreferrer" class="chip">NCT07536061</a></div></div>
           </div>
         </details>
@@ -2808,7 +2808,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Elamipretide (SS-31 / MTP-131)</h3>
         <p class="target">Cardiolipin / inner mitochondrial membrane / electron transport chain Complex II</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">HD striatum has a hallmark, selective reduction in Complex II (succinate dehydrogenase) activity, the basis for the 3-nitropropionic acid (3-NP) HD model. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42268521/" target="_blank" rel="noopener noreferrer" class="src">42268521</a> (2026 review) confirms mitochondrial dysfunction as a driver of HD neurodegeneration, with Complex II loss being HD-specific (vs.</p>
         <details>
           <summary>Evidence and sources · 5 for, 4 against</summary>
@@ -2852,7 +2852,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Methylene Blue (methylthioninium chloride)</h3>
         <p class="target">Mitochondrial electron transport chain / Complex I-III electron bypass / ROS reduction in striatal HD neurons</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">mHTT directly impairs mitochondrial Complex II (succinate dehydrogenase) activity in striatal neurons, causing ATP depletion and ROS accumulation, the same mechanism exploited by 3-nitropropionic acid (3-NPA) in the classic HD striatal cell model.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -2939,10 +2939,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation</h3>
         <p class="target">Globus pallidus / basal ganglia motor circuit / non-invasive transcranial pallidal inhibition</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat"><a href="https://clinicaltrials.gov/study/NCT07513844" target="_blank" rel="noopener noreferrer" class="src">NCT07513844</a> (RECRUITING, 2026) is the first clinical trial optimizing Low-Intensity Focused Ultrasound (LIFU) parameters for pallidal modulation in HD.</p>
         <details>
-          <summary>Evidence and sources · 6 for, 5 against</summary>
+          <summary>Evidence and sources · 6 for, 5 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">LIFU delivers focused acoustic energy transcranially to non-invasively modulate neural activity in deep brain targets, including the globus pallidus internus (GPi), without surgery. In HD, GPi hyperactivity relative to depleted striatal GABAergic output drives the excessive motor signaling that manifests as chorea. Deep Brain Stimulation (DBS) of the GPi reduces HD chorea in small case series (clinical analogy). LIFU achieves comparable regional inhibition without implants, surgical risk, or anesthesia, making it safe enough to study in the pre-surgical context. Crucially, LIFU is the FIRST non-pharmacological, non-surgical brain-targeting modality in the hypothesis tracker (h001-h029 are all drugs, gene therapies, or cell therapies). The neuromodulation angle is not limited to chorea: with patient-specific targeting, different LIFU sessions can address different circuits, pallidal for chorea, prefrontal for cognitive/psychiatric symptoms. This is a platform, not a single-symptom intervention.</p><div class="ev">
             <div>
@@ -2966,7 +2966,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Effects are transient, unlike DBS (continuous stimulation) or gene therapy (permanent), LIFU sessions must be repeated; durability of benefit unknown in HD</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07513844" target="_blank" rel="noopener noreferrer" class="src">NCT07513844</a> <span class="muted">NA · RECRUITING</span> Optimizing Parameters of Low-Intensity Focused Ultrasound for Pallidal Modulation in Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT07513844" target="_blank" rel="noopener noreferrer" class="chip">NCT07513844</a></div></div>
           </div>
         </details>
@@ -2983,7 +2983,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>m6A RNA modification enhancers (FTO/ALKBH5 inhibitors, FB23-2, IOX3)</h3>
         <p class="target">m6A (N6-methyladenosine) RNA modification / FTO demethylase / ALKBH5 / nuclear HTT mRNA retention</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42373817/" target="_blank" rel="noopener noreferrer" class="src">42373817</a> (July 2026) establishes that full-length HTT mRNA is abnormally retained in nuclear RNA clusters in HD brains, a distinct pathological mechanism beyond protein aggregation.</p>
         <details>
           <summary>Evidence and sources · 5 for, 5 against</summary>
@@ -3026,7 +3026,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>CDK8/CycC (Mediator kinase module) inhibitors (BI-1347 / cortistatin A / SEL120-34A)</h3>
         <p class="target">CDK8/19–CycC module of Mediator coactivator complex / super-enhancer-driven transcription at HD neuron identity genes</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">Preprint 10.64898/2026.07.06.736704 (Seefelder, July 2026) integrates four HTT affinity-proteomics datasets via Bayesian meta-analysis and establishes that polyQ expansion in mHTT strips it of the transcription-activation machinery: Mediator complex subunits, ASCOM H3K4-methyltransferase (KMT2D)…</p>
         <details>
           <summary>Evidence and sources · 5 for, 5 against</summary>
@@ -3069,7 +3069,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>ZDHHC17 (HIP14) activators / neuronal palmitoylation restorers</h3>
         <p class="target">ZDHHC17 / HIP14 protein S-acyltransferase / huntingtin palmitoylation / neuronal substrate palmitoylome (SNAP25, PSD-95, SYT1)</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">No trials found</span></p>
         <p class="rat">ZDHHC17 (Huntingtin Interacting Protein 14 / HIP14) is the palmitoyl acyltransferase (PAT) named for its physical interaction with huntingtin (HTT). It catalyzes S-acylation (palmitoylation) of HTT at Cys214 and of dozens of critical neuronal substrates including SNAP25, PSD-95, CDKL5, and SYT1.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -3113,10 +3113,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators)</h3>
         <p class="target">AQP4 water channels / perivascular glymphatic-CSF waste clearance / mHTT brain accumulation</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42430835/" target="_blank" rel="noopener noreferrer" class="src">42430835</a> (June 2026) explicitly identifies mHTT in Huntington&#x27;s disease as a neurotoxic protein cleared by the glymphatic system, a perivascular CSF-ISF exchange mechanism driven by AQP4 water channels on astrocytes.</p>
         <details>
-          <summary>Evidence and sources · 5 for, 4 against</summary>
+          <summary>Evidence and sources · 5 for, 4 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Glymphatic clearance peaks during slow-wave sleep and fails in neurodegeneration. HD patients commonly suffer severe sleep disruption (REM sleep behaviour disorder, circadian dysfunction), which directly impairs glymphatic flow and creates a vicious cycle: mHTT accumulation → neuroinflammation → sleep disruption → impaired glymphatic mHTT clearance → further mHTT accumulation. Three druggable interventions: (1) Melatonin, restores sleep architecture and circadian rhythm, indirectly enhancing nightly glymphatic flux; already used in HD patients for sleep, CNS-penetrant, safe, no drug interactions; (2) Acetazolamide (carbonic anhydrase inhibitor), reduces intracranial pressure and promotes CSF flow, direct glymphatic enhancement; (3) AQP4 modulating peptides, novel experimental enhancers of astrocytic water conductance, preclinical stage. Importantly, this mechanism is orthogonal to all existing hypotheses (h001–h067): it targets mHTT clearance from the extracellular space rather than synthesis, aggregation, or downstream toxicity.</p><div class="ev">
             <div>
@@ -3138,7 +3138,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>mHTT aggregates may be too large for glymphatic clearance (glymphatic clears soluble proteins preferentially)</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04421339" target="_blank" rel="noopener noreferrer" class="src">NCT04421339</a> <span class="muted">NA · COMPLETED</span> Melatonin for Huntington&#x27;s Disease (HD) Gene Carriers With HD Related Sleep Disturbance - a Pilot Study</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://pubmed.ncbi.nlm.nih.gov/42430835/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42430835</a></div></div>
           </div>
         </details>
@@ -3155,10 +3155,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Memantine / amantadine (NMDA receptor antagonists)</h3>
         <p class="target">NMDA glutamate receptors / postsynaptic excitotoxicity → striatal MSN survival</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="src">42162688</a> (2026 systematic review in HD pharmacotherapies corpus) confirms dopaminergic and glutamatergic drugs remain a primary HD pharmacotherapy class.</p>
         <details>
-          <summary>Evidence and sources · 7 for, 5 against</summary>
+          <summary>Evidence and sources · 7 for, 5 against, 3 trials</summary>
           <div class="detail">
           <p class="rat">Glutamate excitotoxicity via NMDA receptors is one of the most established mechanisms driving selective medium spiny neuron (MSN) death in HD striatum. The tracker covers riluzole (h005) which reduces presynaptic glutamate release, but lacks postsynaptic NMDA receptor blockade. Memantine (low-affinity uncompetitive NMDA antagonist) is FDA-approved for moderate-to-severe Alzheimer dementia with excellent CNS penetration and tolerability. It acts at an open-channel block site with voltage-dependent kinetics, allowing normal synaptic transmission while blocking pathological extrasynaptic NMDA overactivation, precisely the pattern implicated in mHTT-driven excitotoxicity. Amantadine has a dual mechanism: NMDA antagonism plus dopamine facilitation, making it potentially synergistic in HD where both glutamate excitotoxicity and dopamine depletion contribute. Mechanistically distinct from riluzole (h005) which is presynaptic; from SPN modulators (h020) which target KATP/AMPA/KV channels; and from adenosine A2A antagonists (h050) which modulate dopamine-glutamate cross-talk indirectly.</p><div class="ev">
             <div>
@@ -3182,7 +3182,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Better-characterized neuroprotective NMDA blockers (riluzole, ceftriaxone) already exist in or adjacent to the tracker</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT01458470" target="_blank" rel="noopener noreferrer" class="src">NCT01458470</a> <span class="muted">PHASE2 · COMPLETED</span> A Trial of Memantine as Symptomatic Treatment for Early Huntington Disease</li><li><a href="https://clinicaltrials.gov/study/NCT00652457" target="_blank" rel="noopener noreferrer" class="src">NCT00652457</a> <span class="muted">PHASE4 · COMPLETED</span> Study of Memantine to Treat Huntington&#x27;s Disease</li><li><a href="https://clinicaltrials.gov/study/NCT02994719" target="_blank" rel="noopener noreferrer" class="src">NCT02994719</a> <span class="muted">N/A · ACTIVE_NOT_RECRUITING</span> Gait Analysis in Neurological Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT00652457" target="_blank" rel="noopener noreferrer" class="chip">NCT00652457</a>
             <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42162688</a></div></div>
           </div>
@@ -3200,7 +3200,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>MDM2 inhibitors (Nutlin-3a / Idasanutlin / Navtemadlin)</h3>
         <p class="target">MDM2-p53 axis, transcriptional upregulation of CDKN1A/p21 for MSN neuroprotection</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">CDKN1A (p21/WAF1/CIP1) is a cell-autonomous survival factor protecting MSNs from HD pathology (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42409247/" target="_blank" rel="noopener noreferrer" class="src">42409247</a>). MDM2 inhibitors block MDM2-mediated ubiquitination of p53, stabilizing p53 which then transcriptionally upregulates CDKN1A, a mechanism UPSTREAM of and distinct from h052 (CDK4/6…</p>
         <details>
           <summary>Evidence and sources · 3 for, 3 against</summary>
@@ -3239,7 +3239,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)</h3>
         <p class="target">cGAS (cyclic GMP-AMP synthase) / STING (STimulator of INterferon Genes) / innate immune mtDNA-sensing axis in HD neurons</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">mHTT causes mitochondrial dysfunction and membrane permeabilization, releasing mitochondrial DNA (mtDNA) into the cytosol. Cytosolic mtDNA activates cGAS, which synthesizes cyclic GMP-AMP (cGAMP).</p>
         <details>
           <summary>Evidence and sources · 6 for, 6 against</summary>
@@ -3284,7 +3284,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>MPC inhibitors (mitoglitazone / UK-5099 / MSDC-0602K)</h3>
         <p class="target">Mitochondrial Pyruvate Carrier (MPC1/MPC2) / Integrated Stress Response (ISR) / eIF2α-eIF2B axis</p>
-        <p class="badges"><span class="badge neutral">Preclinical</span></p>
+        <p class="badges"><span class="badge neutral">Preclinical</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">mHTT causes chronic mitochondrial dysfunction, driving overactive pyruvate import via the mitochondrial pyruvate carrier (MPC).</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -3328,10 +3328,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>RG6496 (Roche/Hoffmann-La Roche HD candidate)</h3>
         <p class="target">Undisclosed target, second independent HD molecular program from Roche (distinct from tominersen RG6042 and SPK-10001 Spark AAV)</p>
-        <p class="badges"><span class="badge neutral">Programme stopped</span></p>
+        <p class="badges"><span class="badge neutral">Programme stopped</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">RG6496 is Roche&#x27;s second active Phase 1 HD drug in simultaneous clinical development alongside SPK-10001 (Spark Therapeutics AAV gene therapy, h034).</p>
         <details>
-          <summary>Evidence and sources · 5 for, 6 against</summary>
+          <summary>Evidence and sources · 5 for, 6 against, 1 trial</summary>
           <div class="detail">
           <p class="rat"><a href="https://clinicaltrials.gov/study/NCT07246941" target="_blank" rel="noopener noreferrer" class="src">NCT07246941</a> (Phase 1, RECRUITING, 2026) places RG6496 as a completely distinct compound from both tominersen (RG6042, total-HTT-lowering intrathecal ASO, h032) and SPK-10001 (intraparenchymal AAV gene therapy, h034), Roche is running THREE parallel HD programs simultaneously. The RG6496 compound number places it in Roche&#x27;s &#x27;RG6000-series&#x27; biologics or RNA therapeutics pipeline, suggesting a small molecule, antibody, or novel RNA modality that addresses an undisclosed HD-relevant target. Roche&#x27;s willingness to invest in a third independent HD program simultaneously signals strong institutional conviction in the HD market and likely represents a mechanistically distinct approach to complement their ASO (tominersen) and gene therapy (SPK-10001) programs, possibly a small-molecule brain-penetrant approach, a next-generation RNA therapy with improved CNS delivery, or an antibody targeting a novel HD-relevant protein. The compound-number gap between RG6042 (tominersen) and RG6496 (&gt;400 numbers apart) suggests this is not an analogue of tominersen but a distinct chemistry class. Having three simultaneous Roche HD programs (two Phase 1 + one Phase 2 GENERATION HD2) is unprecedented in the HD pipeline and represents a major industry bet on the disease area.</p><div class="ev">
             <div>
@@ -3355,7 +3355,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>HDBuzz July 2026: Roche ended RG6496 programme alongside tominersen, both programmes stopped after disappointing results; non-allele-selective ASO strategy abandoned by Roche</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT07246941" target="_blank" rel="noopener noreferrer" class="src">NCT07246941</a> <span class="muted">PHASE1 · ACTIVE_NOT_RECRUITING</span> A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RG6496 in Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT07246941" target="_blank" rel="noopener noreferrer" class="chip">NCT07246941</a>
             <a href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer" class="chip">NCT06826612</a></div></div>
           </div>
@@ -3373,7 +3373,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Cholinergic modulators for HD cognitive decline (Donepezil / Galantamine / Rivastigmine)</h3>
         <p class="target">Striatal cholinergic interneurons (ChAT+ TANs) / acetylcholinesterase / nicotinic and muscarinic acetylcholine receptors</p>
-        <p class="badges"><span class="badge neutral">Early exploration</span></p>
+        <p class="badges"><span class="badge neutral">Early exploration</span><span class="badge neutral">In trials for other conditions</span></p>
         <p class="rat">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="src">42162688</a> (2026 systematic review) is the first comprehensive review of pharmacotherapies beyond motor symptoms in HD, explicitly identifying cholinergic modulators as a pharmacotherapy class addressing cognitive decline.</p>
         <details>
           <summary>Evidence and sources · 6 for, 5 against</summary>
@@ -3417,10 +3417,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
       <div class="rowbody">
         <h3>Thiamine (Vitamin B1) + Biotin (Vitamin B7), high-dose metabolic cofactor rescue</h3>
         <p class="target">Pyruvate dehydrogenase complex (PDHc) / α-ketoglutarate dehydrogenase (α-KGDH) / TCA cycle cofactor deficiency in HD striatum</p>
-        <p class="badges"><span class="badge clinical">In HD trials</span></p>
+        <p class="badges"><span class="badge clinical">In HD trials</span><span class="badge clinical">In a real HD trial</span></p>
         <p class="rat">HD striatum has a well-documented deficiency in thiamine-dependent TCA cycle enzymes: α-ketoglutarate dehydrogenase (α-KGDH) activity is reduced in post-mortem HD brain, and PDH complex activity is impaired, limiting the conversion of pyruvate → acetyl-CoA and α-ketoglutarate → succinyl-CoA.</p>
         <details>
-          <summary>Evidence and sources · 7 for, 6 against</summary>
+          <summary>Evidence and sources · 7 for, 6 against, 1 trial</summary>
           <div class="detail">
           <p class="rat">Both PDHc and α-KGDH require thiamine pyrophosphate (TPP) as an essential cofactor, without adequate TPP, these enzymes stall and TCA cycle flux collapses. The mechanistic case is supported by disease analogy: Biotin-Thiamine-Responsive Basal Ganglia Disease (BTBGD/THMD2), caused by SLC19A3 (thiamine transporter) loss-of-function mutations, produces a striatal-selective neurodegeneration clinically indistinguishable from HD, and this catastrophic striatal failure is largely reversed by high-dose thiamine + biotin supplementation. Thiamine-deficiency animal models (pyrithiamine-treated rodents) produce selective striatal lesions that mirror HD, further validating the thiamine-striatum axis. Biotin adds a complementary anaplerotic mechanism: biotin is the cofactor for pyruvate carboxylase (PC), which converts pyruvate → oxaloacetate to replenish TCA cycle intermediates drained by the impaired α-KGDH step. <a href="https://clinicaltrials.gov/study/NCT04478734" target="_blank" rel="noopener noreferrer" class="src">NCT04478734</a> (RECRUITING, Phase 2, 24 patients, Fundación Pública Andaluza, Spain, April 2023): the only active clinical trial of this combination specifically in HD patients, testing both moderate and high-dose regimens. This is mechanistically distinct from all other mitochondrial hypotheses: h021 (NR/NMN) restores NAD+ substrate for SIRT1/PARP1; h044 (Elamipretide) stabilizes cardiolipin/IMM architecture; h047 (MPC inhibitors) block pyruvate transport to normalize ISR; h053 (Urolithin A) activates mitophagy clearance. None target the TCA cycle enzyme cofactor supply, the upstream step where pyruvate enters the cycle.</p><div class="ev">
             <div>
@@ -3445,7 +3445,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>No direct BTBGD-HD gene overlap: BTBGD is caused by transporter loss (SLC19A3), not mHTT toxicity, the mechanistic parallel is by analogy, not shared biology</li>
               </ul>
             </div>
-          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+          </div><div><h4 class="ev-h">Huntington's trials of this drug</h4><ul class="ev-list"><li><a href="https://clinicaltrials.gov/study/NCT04478734" target="_blank" rel="noopener noreferrer" class="src">NCT04478734</a> <span class="muted">PHASE2 · RECRUITING</span> Trial of the Combined Use of Thiamine and Biotin in Patients With Huntington&#x27;s Disease</li></ul></div><div><h4 class="ev-h">Sources</h4><div class="chips">
             <a href="https://clinicaltrials.gov/study/NCT04478734" target="_blank" rel="noopener noreferrer" class="chip">NCT04478734</a></div></div>
           </div>
         </details>
