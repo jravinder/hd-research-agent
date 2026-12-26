@@ -215,23 +215,25 @@ def run():
     print(f"{'='*50}\n")
 
     outcomes = []
+    refinement_counted = False
     for h in data["hypotheses"]:
         if not h.get("scores"):
             print(f"  [{h['id']}] {h['drug']} -> {h['target']} (not yet scored)")
             continue
         print(f"  [{h['id']}] {h['drug']} -> {h['target']} (current: {h['scores'][-1]})")
-        outcomes.append(refine_hypothesis(h))
+        outcome = refine_hypothesis(h)
+        outcomes.append(outcome)
+        if outcome == "updated":
+            if not refinement_counted:
+                data["total_refinements"] = data.get("total_refinements", 0) + 1
+                refinement_counted = True
+            data["last_run"] = datetime.now().isoformat()
+            save_hypotheses(data)
         time.sleep(2)
         print()
 
     updated = outcomes.count("updated")
     failed = outcomes.count("failed")
-    if updated:
-        data["last_run"] = datetime.now().isoformat()
-        data["total_refinements"] = data.get("total_refinements", 0) + 1
-
-        save_hypotheses(data)
-
     # Summary
     promising = [h for h in data["hypotheses"] if h["status"] == "promising"]
     print(f"\n{'='*50}")
