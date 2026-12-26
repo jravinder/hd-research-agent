@@ -36,7 +36,7 @@ def llm_blocker():
             ):
                 return None
             return (
-                f"Blocked: Ollama at {base} does not have {model} installed. "
+                f"Blocked: Ollama does not have {model} installed. "
                 f"Pull that model or set HD_AGENT_MODEL to an installed model. "
                 "No model output was generated."
             )
@@ -44,7 +44,7 @@ def llm_blocker():
     except Exception as exc:
         detail = type(exc).__name__
     return (
-        f"Blocked: Ollama is not reachable at {base} ({detail}). "
+        f"Blocked: Ollama is not reachable ({detail}). "
         "Set OLLAMA_BASE_URL to a running server, or set GEMINI_API_KEY "
         "(or GOOGLE_API_KEY) with HD_LLM_BACKEND=aistudio. No model output was generated."
     )

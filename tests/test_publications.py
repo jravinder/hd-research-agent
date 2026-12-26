@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -215,6 +216,32 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.api.write_workspace(self.root)
         self.assertEqual(path.read_bytes(), original)
+
+    def test_interrupted_write_preserves_existing_workspace(self):
+        self.api.write_workspace(self.root)
+        path = self.root / "data/research_workspace.json"
+        original = path.read_bytes()
+
+        def interrupted_write(target, data):
+            with target.open("wb") as handle:
+                handle.write(data[:10])
+            raise OSError("interrupted workspace write")
+
+        with patch.object(Path, "write_bytes", interrupted_write):
+            with self.assertRaisesRegex(OSError, "interrupted workspace write"):
+                self.api.write_workspace(self.root)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(list(path.parent.glob(f".{path.name}.*")), [])
+
+    def test_failed_replace_preserves_existing_workspace(self):
+        self.api.write_workspace(self.root)
+        path = self.root / "data/research_workspace.json"
+        original = path.read_bytes()
+        with patch.object(self.api.os, "replace", side_effect=OSError("replace failed")):
+            with self.assertRaisesRegex(OSError, "replace failed"):
+                self.api.write_workspace(self.root)
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(list(path.parent.glob(f".{path.name}.*")), [])
 
     def test_bad_registry_shape_returns_validation_failures(self):
         for value in ({"unexpected": []}, [None], ["record"]):

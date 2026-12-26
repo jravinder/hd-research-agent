@@ -10,7 +10,9 @@ and can still normalize a caller-supplied catalog (tests use a synthetic fixture
 
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
+import tempfile
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
@@ -145,5 +147,17 @@ def ingest_catalog(payload):
 def write_access_log(result, path=None):
     destination = Path(path) if path else ACCESS_LOG
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=destination.parent,
+            prefix=f".{destination.name}.", delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            json.dump(result, handle, indent=2)
+            handle.write("\n")
+        os.replace(temporary, destination)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     return destination

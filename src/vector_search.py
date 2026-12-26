@@ -183,19 +183,20 @@ def build():
     print(f"\n{'='*50}")
     print(f"  Vector Search Builder")
     print(f"  Model: {EMBED_MODEL}")
-    print(f"  Redis: {REDIS_URL}")
+    print("  Redis: configured")
     print(f"{'='*50}\n")
 
     # Load KB
     if not KB_FILE.exists():
-        print("No knowledge_base.json. Run knowledge_base.py first.")
-        return
+        raise RuntimeError("No knowledge_base.json. Run knowledge_base.py first.")
 
     with open(KB_FILE) as f:
         kb = json.load(f)
 
     chunks = kb.get("chunks", [])
     print(f"  Chunks to index: {len(chunks)}")
+    if not chunks:
+        raise RuntimeError("knowledge_base.json has no chunks to index")
 
     # Connect to Redis
     r = connect_redis()
@@ -209,6 +210,11 @@ def build():
     start = time.time()
     indexed, failed = index_chunks(r, chunks)
     elapsed = time.time() - start
+    if failed or indexed != len(chunks):
+        raise RuntimeError(
+            f"Vector index incomplete: indexed {indexed} of {len(chunks)} chunks "
+            f"({failed} failed)"
+        )
 
     print(f"\n{'='*50}")
     print(f"  Indexed: {indexed}")
