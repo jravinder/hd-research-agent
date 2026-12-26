@@ -176,6 +176,17 @@ class FetchResilienceTests(OfflineTest):
         self.routes[df.PUBMED_FETCH] = response("<ERROR>unavailable</ERROR>")
         self.assertEqual(df.run()["papers"], self.cached["papers"])
 
+    def test_partial_pubmed_detail_response_preserves_papers(self):
+        self.routes[df.PUBMED_SEARCH] = response({"esearchresult": {"idlist": ["2", "3"]}})
+        self.routes[df.PUBMED_FETCH] = response("""<PubmedArticleSet><PubmedArticle>
+            <MedlineCitation><PMID>2</PMID><Article>
+            <ArticleTitle>Huntington disease research</ArticleTitle>
+            <Abstract><AbstractText>Huntingtin mechanism</AbstractText></Abstract>
+            </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>""")
+        result = df.run()
+        self.assertEqual(result["papers"], self.cached["papers"])
+        self.assertEqual(result["source_status"]["papers"]["status"], "error")
+
     def test_graphql_partial_error_does_not_claim_fresh_success(self):
         self.routes[OT_URL] = response({
             "data": {"disease": {"associatedTargets": {"rows": []}}},

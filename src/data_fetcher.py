@@ -215,6 +215,23 @@ def fetch_pubmed(
         root = ET.fromstring(resp2.text)
         if root.tag != "PubmedArticleSet" or not root.findall(".//PubmedArticle"):
             raise ValueError("PubMed returned no article details for matched IDs")
+        returned_pmids = {
+            pmid for pmid in (
+                record.findtext("./MedlineCitation/PMID", "")
+                for record in root.findall("./PubmedArticle")
+            ) if pmid
+        }
+        # PubMed may return a book record for a search hit; it is intentionally
+        # excluded from paper cards, but still proves that ID was fetched.
+        returned_pmids.update(
+            pmid for pmid in (
+                record.findtext("./BookDocument/PMID", "")
+                for record in root.findall("./PubmedBookArticle")
+            ) if pmid
+        )
+        missing_pmids = set(pmids) - returned_pmids
+        if missing_pmids:
+            raise ValueError(f"PubMed omitted details for {len(missing_pmids)} matched IDs")
         papers = []
         skipped = []
         for article in root.findall(".//PubmedArticle"):
