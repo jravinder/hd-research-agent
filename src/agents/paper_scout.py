@@ -249,6 +249,13 @@ def run(discover_only=False, lookback_days=None):
                 papers.extend(fetch_papers(new_pmids[offset:offset + 100]))
                 time.sleep(1)  # Rate limit PubMed
 
+            missing_pmids = set(new_pmids) - {str(paper.pmid) for paper in papers}
+            if missing_pmids:
+                # A partial efetch response is not a completed scan. Keep the
+                # successful papers, then retry missing PMIDs next time.
+                truncated = True
+                print(f"    PubMed returned {len(papers)} of {len(new_pmids)} requested papers; checkpoint retained")
+
             for paper in papers:
                 if paper.pmid in seen_pmids:
                     continue
