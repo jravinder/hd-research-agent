@@ -93,12 +93,13 @@ def score_of(h: dict) -> int:
     return 0
 
 
-def score_colour(score: int) -> str:
+def score_colour(score: int):
+    """Text, bar and card-edge colours for a score band."""
     if score >= 85:
-        return "text-amber-700", "bg-amber-500"
+        return "text-amber-800", "bg-amber-500", "border-l-amber-400", "bg-amber-50"
     if score >= 70:
-        return "text-yellow-600", "bg-yellow-400"
-    return "text-stone-600", "bg-stone-400"
+        return "text-yellow-700", "bg-yellow-400", "border-l-yellow-300", "bg-yellow-50"
+    return "text-stone-600", "bg-stone-400", "border-l-stone-300", "bg-stone-50"
 
 
 def evidence_text(entry) -> str:
@@ -207,7 +208,7 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
     """
     hid = str(h.get("id") or "")
     score = score_of(h)
-    score_text_colour, bar_colour = score_colour(score)
+    score_text_colour, bar_colour, edge_colour, chip_colour = score_colour(score)
     status = str(h.get("status") or "exploring")
     status_label, status_class = STATUS_STYLES.get(
         status, (status.replace("_", " ").title(), "bg-stone-100 text-stone-700"))
@@ -247,7 +248,13 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
         stop = max(cut.rfind(". "), cut.rfind("; "))
         if stop > 120:
             cut = cut[:stop + 1]
-    rest = rationale[len(cut):].strip()
+        else:
+            # No sentence break to land on: end on a whole word, and mark it.
+            space = cut.rfind(" ")
+            cut = (cut[:space] if space > 120 else cut).rstrip(" ,;:") + "…"
+    rest = rationale[len(cut.rstrip("…")):].strip()
+    if rest and cut.rstrip().endswith(";"):
+        cut = cut.rstrip().rstrip(";") + "…"
 
     supports = h.get("evidence_for") or []
     against = h.get("evidence_against") or []
@@ -300,16 +307,17 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
     updated = str((h.get("dates") or [""])[-1])[:10]
 
     return f'''
-    <article class="hyp-card bg-white rounded-2xl editorial-shadow p-6 md:p-7" data-group="{esc(group_of(status))}" data-score="{score}" id="{esc(hid)}">
+    <article class="hyp-card bg-white rounded-2xl editorial-shadow border-l-4 {edge_colour} p-6 md:p-7 transition hover:-translate-y-0.5 hover:shadow-xl" data-group="{esc(group_of(status))}" data-score="{score}" id="{esc(hid)}">
       <div class="flex items-start justify-between gap-5">
         <div class="min-w-0">
           <h3 class="text-xl md:text-2xl font-bold text-stone-900 leading-snug">{linkify(h.get("drug") or "Unnamed candidate")}</h3>
           <p class="mt-2 text-base text-stone-700 leading-relaxed"><span class="font-semibold text-stone-800">Target:</span> {linkify(h.get("target") or "not recorded")}</p>
         </div>
-        <div class="shrink-0 text-right">
-          <div class="text-3xl font-extrabold {score_text_colour} leading-none">{score}</div>
-          <div class="mt-1 text-xs font-semibold text-stone-600">score /100</div>
-          <div class="w-16 h-1.5 bg-stone-100 rounded-full mt-2 overflow-hidden ml-auto"><div class="h-full {bar_colour} rounded-full score-bar" style="width:{score}%"></div></div>
+        <div class="shrink-0 text-center">
+          <div class="flex h-16 w-16 flex-col items-center justify-center rounded-full {chip_colour} border border-stone-200">
+            <span class="text-2xl font-extrabold {score_text_colour} leading-none">{score}</span>
+            <span class="text-[10px] font-semibold text-stone-600 mt-0.5">/100</span>
+          </div>
         </div>
       </div>
 
@@ -320,7 +328,7 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
       <p class="mt-4 text-base md:text-[17px] leading-relaxed text-stone-800">{linkify(cut)}</p>
 
       <details class="mt-4 border-t border-stone-200 pt-4">
-        <summary class="cursor-pointer text-base font-semibold text-amber-800 hover:text-amber-900">{esc(summary_label)}</summary>
+        <summary class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-base font-semibold text-amber-800 hover:bg-amber-100">{esc(summary_label)}</summary>
         <div class="mt-4 space-y-5">
           {"".join(detail_parts)}
         </div>
@@ -342,8 +350,8 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
         counts[group_of(str(h.get("status") or "exploring"))] += 1
 
     tabs = "\n    ".join(
-        f'<button type="button" data-group-filter="{key}" class="stage-btn px-4 py-1.5 rounded-full text-sm font-semibold '
-        f'{"bg-amber-700 text-white" if key == "all" else "bg-stone-100 text-stone-600 hover:bg-stone-200"}">'
+        f'<button type="button" data-group-filter="{key}" class="stage-btn px-5 py-2 rounded-full text-base font-semibold shadow-sm transition '
+        f'{"bg-amber-600 text-white" if key == "all" else "bg-white text-stone-700 hover:bg-amber-50"}">'
         f'{esc(label)} <span class="opacity-70">{counts.get(key, 0)}</span></button>'
         for key, label in STATUS_GROUPS
     )
@@ -380,7 +388,12 @@ details > summary {{ list-style: none; }}
 details > summary::-webkit-details-marker {{ display: none; }}
 details > summary::before {{ content: "+ "; font-weight: 700; }}
 details[open] > summary::before {{ content: "- "; }}
-details > summary:focus-visible {{ outline: 2px solid #b45309; outline-offset: 3px; border-radius: 4px; }}
+details > summary:focus-visible {{ outline: 2px solid #b45309; outline-offset: 3px; border-radius: 999px; }}
+.hyp-card {{ transition: transform .18s ease, box-shadow .18s ease; }}
+@media (prefers-reduced-motion: reduce) {{
+  .hyp-card, .score-bar {{ transition: none; }}
+  .hyp-card:hover {{ transform: none; }}
+}}
 </style>
 </head>
 <body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
@@ -399,44 +412,62 @@ details > summary:focus-visible {{ outline: 2px solid #b45309; outline-offset: 3
 
 <main id="main-content" class="max-w-5xl mx-auto px-6 pb-20">
 
-  <section class="py-12 md:py-16 max-w-3xl">
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">Drug ideas</h1>
-    <p class="text-xl text-stone-700 leading-relaxed">{counts.get("all", 0)} drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
-    <p class="mt-4 text-base text-stone-700 leading-relaxed">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
-    <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-stone-600">
-      <div><dt class="inline font-semibold text-stone-700">Scores refreshed</dt> <dd class="inline">{last_run or "not recorded"}</dd></div>
-      <div><dt class="inline font-semibold text-stone-700">Trial cross-reference</dt> <dd class="inline">{validated_at or "not recorded"}</dd></div>
-      <div><dt class="inline font-semibold text-stone-700">Counter-evidence search</dt> <dd class="inline">{fals_at or "not recorded"}</dd></div>
+  <section class="mt-8 mb-12 rounded-3xl border border-amber-200/70 bg-gradient-to-b from-[#fdefc9] via-[#fdf6e0] to-[#fdf9e9] px-6 py-12 md:px-12 md:py-16">
+    <p class="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-semibold text-amber-800 shadow-sm">
+      <span class="material-symbols-outlined text-[18px]" translate="no">lightbulb</span> Open, scored, and sourced
+    </p>
+    <h1 class="mt-5 text-4xl md:text-6xl font-extrabold tracking-tighter text-stone-900 leading-[1.05]">Drug ideas</h1>
+    <p class="mt-5 max-w-3xl text-xl md:text-2xl text-stone-700 leading-relaxed">{counts.get("all", 0)} drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
+    <p class="mt-5 max-w-3xl text-base text-stone-700 leading-relaxed">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
+    <dl class="mt-7 flex flex-wrap gap-2">
+      <div class="rounded-full bg-white/80 px-4 py-2 text-sm shadow-sm"><dt class="inline font-semibold text-stone-800">Scores refreshed</dt> <dd class="inline text-stone-600">{last_run or "not recorded"}</dd></div>
+      <div class="rounded-full bg-white/80 px-4 py-2 text-sm shadow-sm"><dt class="inline font-semibold text-stone-800">Trial cross-reference</dt> <dd class="inline text-stone-600">{validated_at or "not recorded"}</dd></div>
+      <div class="rounded-full bg-white/80 px-4 py-2 text-sm shadow-sm"><dt class="inline font-semibold text-stone-800">Counter-evidence search</dt> <dd class="inline text-stone-600">{fals_at or "not recorded"}</dd></div>
     </dl>
   </section>
 
   <!-- Where a hypothesis on this page comes from, and where it stops. -->
-  <section class="mb-12 bg-white rounded-2xl editorial-shadow p-6" aria-labelledby="pipeline-heading">
-    <h2 id="pipeline-heading" class="text-2xl font-bold text-stone-900 mb-2">How an idea gets on this page</h2>
+  <section class="mb-12 bg-white rounded-3xl editorial-shadow p-6 md:p-8" aria-labelledby="pipeline-heading">
+    <h2 id="pipeline-heading" class="flex items-center gap-3 text-2xl font-bold text-stone-900 mb-2"><span class="material-symbols-outlined text-amber-600" translate="no">route</span>How an idea gets on this page</h2>
     <p class="text-base text-stone-700 leading-relaxed mb-6 max-w-3xl">Each candidate travels the same five steps. Every step is open, and so is each step's date, so you can see what is fresh and what is not.</p>
     <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-base">
-      <li class="bg-[#f8f4e4] rounded-xl p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">1. Papers</div>
-        <p class="text-stone-700">Open-access HD papers are pulled from PubMed daily and chunked by section. <a href="chat.html" class="text-amber-700 underline">Ask them anything</a>.</p>
+      <li class="rounded-2xl bg-[#fdf6e3] p-5">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold">1</span>
+          <span class="font-bold text-stone-900">Papers</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">Open-access HD papers are pulled from PubMed daily and chunked by section. <a href="chat.html" class="text-amber-800 underline font-semibold">Ask them anything</a>.</p>
       </li>
-      <li class="bg-[#f8f4e4] rounded-xl p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">2. Experiments</div>
-        <p class="text-stone-700">A model reads a slice of that corpus and proposes mechanisms. <a href="research.html" class="text-amber-700 underline">Every run is written up</a>, including the ones that failed.</p>
+      <li class="rounded-2xl bg-[#fdf6e3] p-5">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold">2</span>
+          <span class="font-bold text-stone-900">Experiments</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">A model reads a slice of that corpus and proposes mechanisms. <a href="research.html" class="text-amber-800 underline font-semibold">Every run is written up</a>, including the ones that failed.</p>
       </li>
-      <li class="bg-[#f8f4e4] rounded-xl p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">3. Score</div>
-        <p class="text-stone-700">Each idea gets a 0 to 100 triage score for mechanism, evidence and novelty. It is a sorting number, not a measure of efficacy.</p>
+      <li class="rounded-2xl bg-[#fdf6e3] p-5">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold">3</span>
+          <span class="font-bold text-stone-900">Score</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">Each idea gets a 0 to 100 triage score for mechanism, evidence and novelty. It is a sorting number, not a measure of efficacy.</p>
       </li>
-      <li class="bg-[#f8f4e4] rounded-xl p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">4. Reality check</div>
-        <p class="text-stone-700">Candidates are cross-referenced against ClinicalTrials.gov, so clinical momentum is told apart from speculation.</p>
+      <li class="rounded-2xl bg-[#fdf6e3] p-5">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold">4</span>
+          <span class="font-bold text-stone-900">Reality check</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">Candidates are cross-referenced against ClinicalTrials.gov, so clinical momentum is told apart from speculation.</p>
       </li>
-      <li class="bg-[#f8f4e4] rounded-xl p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">5. Counter-evidence</div>
-        <p class="text-stone-700">A second pass searches for papers that would weaken the idea, and records the verdict on the card.</p>
+      <li class="rounded-2xl bg-[#fdf6e3] p-5">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white font-bold">5</span>
+          <span class="font-bold text-stone-900">Counter-evidence</span>
+        </div>
+        <p class="text-stone-700 leading-relaxed">A second pass searches for papers that would weaken the idea, and records the verdict on the card.</p>
       </li>
     </ol>
-    <p class="mt-6 text-base leading-relaxed text-stone-800 bg-amber-50 border border-amber-200 rounded-xl p-5 max-w-3xl">Where it stops: none of these candidates has been tested in a cell or an animal by this project. The step after scoring is a real preclinical study, and that needs people who run them. If that is you, <a href="collaborate.html" class="text-amber-700 underline">here is what we would ask</a>.</p>
+    <p class="mt-6 text-base leading-relaxed text-stone-800 bg-amber-50 border border-amber-200 rounded-xl p-5 max-w-3xl">Where it stops: none of these candidates has been tested in a cell or an animal by this project. The step after scoring is a real preclinical study, and that needs people who run them. If that is you, <a href="collaborate.html" class="text-amber-800 underline font-semibold">here is what we would ask</a>.</p>
   </section>
 
   <!-- Clinical reality check, populated from data/clinical_validation.json -->
@@ -470,10 +501,11 @@ details > summary:focus-visible {{ outline: 2px solid #b45309; outline-offset: 3
     {tabs}
   </div>
 
-  <label class="block mb-8">
+  <label class="relative block mb-8">
     <span class="sr-only">Search hypotheses by drug, target or mechanism</span>
+    <span class="material-symbols-outlined pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-amber-700" translate="no" aria-hidden="true">search</span>
     <input id="hyp-search" type="search" placeholder="Search by drug, target or mechanism (try MSH3, metabolic, GLP-1)"
-           class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-base text-stone-800 placeholder:text-stone-600 focus:border-amber-500 focus:outline-none"/>
+           class="w-full rounded-full border border-amber-200 bg-white py-3.5 pl-12 pr-5 text-base text-stone-800 shadow-sm placeholder:text-stone-600 focus:border-amber-500 focus:outline-none"/>
   </label>
 
   <p class="text-base text-stone-700 mb-5" id="hyp-count" role="status" aria-live="polite"></p>
@@ -525,8 +557,8 @@ details > summary:focus-visible {{ outline: 2px solid #b45309; outline-offset: 3
       activeGroup = btn.dataset.groupFilter;
       document.querySelectorAll('[data-group-filter]').forEach(function (other) {{
         var on = other === btn;
-        other.className = 'stage-btn px-4 py-1.5 rounded-full text-sm font-semibold ' +
-          (on ? 'bg-amber-700 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200');
+        other.className = 'stage-btn px-5 py-2 rounded-full text-base font-semibold shadow-sm transition ' +
+          (on ? 'bg-amber-600 text-white' : 'bg-white text-stone-700 hover:bg-amber-50');
       }});
       apply();
     }});
