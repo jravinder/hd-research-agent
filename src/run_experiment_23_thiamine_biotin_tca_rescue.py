@@ -15,7 +15,9 @@ Run on Jetson AGX Orin: HD_LLM_BACKEND=ollama python3 src/run_experiment_23_thia
 import json
 import os
 import sys
+import tempfile
 from datetime import datetime
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -190,11 +192,27 @@ def run():
     ]
 
     report = "\n".join(report_lines)
-    os.makedirs("data", exist_ok=True)
-    with open(REPORT_FILE, "w") as f:
-        f.write(report)
-    with open(RESULTS_FILE, "w") as f:
-        json.dump(results, f, indent=2)
+    report_path = Path(REPORT_FILE)
+    results_path = Path(RESULTS_FILE)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_report = temporary_results = None
+    try:
+        # Finish both writes before replacing either reviewed artifact.
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=report_path.parent,
+                                         prefix=f".{report_path.name}.", delete=False) as f:
+            temporary_report = Path(f.name)
+            f.write(report)
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=results_path.parent,
+                                         prefix=f".{results_path.name}.", delete=False) as f:
+            temporary_results = Path(f.name)
+            json.dump(results, f, indent=2)
+        os.replace(temporary_results, results_path)
+        os.replace(temporary_report, report_path)
+    finally:
+        for temporary in (temporary_report, temporary_results):
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     print(f"\n✓ Report written to {REPORT_FILE}")
     print(f"✓ Results written to {RESULTS_FILE}")
