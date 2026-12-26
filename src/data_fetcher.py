@@ -297,24 +297,35 @@ def fetch_trials(condition="Huntington Disease", page_size=100, max_pages=10):
         "query.cond": condition,
         "filter.overallStatus": "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION",
         "pageSize": page_size,
+        "countTotal": True,
         "format": "json",
     }
     try:
         studies = []
-        for _ in range(max_pages):
+        expected_total = None
+        for page_index in range(max_pages):
             resp = requests.get(CT_API, params=params, timeout=30)
             resp.raise_for_status()
             data = resp.json()
             page = data["studies"]
             if not isinstance(page, list):
                 raise ValueError("ClinicalTrials.gov did not return a studies list")
+            if page_index == 0:
+                expected_total = data.get("totalCount")
+                if (not isinstance(expected_total, int) or isinstance(expected_total, bool)
+                        or expected_total < 0):
+                    raise ValueError("ClinicalTrials.gov did not return a valid total count")
             studies.extend(page)
+            if len(studies) > expected_total:
+                raise ValueError("ClinicalTrials.gov returned more studies than its total count")
             token = data.get("nextPageToken")
             if not token:
                 break
             params["pageToken"] = token
         else:
             raise ValueError(f"More than {max_pages} pages of trials; refusing a partial count")
+        if len(studies) != expected_total:
+            raise ValueError("ClinicalTrials.gov returned an incomplete trial list")
 
         trials = []
         for study in studies:
