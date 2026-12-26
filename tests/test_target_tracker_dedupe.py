@@ -12,6 +12,32 @@ from agents import target_tracker
 
 
 class TargetTrackerDedupeTests(unittest.TestCase):
+    def test_failed_serialization_preserves_previous_rankings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            log_path = data / "analysis_log.json"
+            rankings_path = data / "target_rankings.json"
+            log_path.write_text(json.dumps({"analyzed": {
+                "123": {"analysis": {"targets": ["HTT"], "compounds": [],
+                                      "clinical_readiness": "clinical"}}
+            }}))
+            previous = '{"targets": [{"symbol": "MSH3"}]}\n'
+            rankings_path.write_text(previous)
+
+            def interrupted_dump(_value, handle, **_kwargs):
+                handle.write('{"targets": [')
+                raise OSError("interrupted write")
+
+            with patch.object(target_tracker, "ANALYSIS_LOG", log_path), \
+                 patch.object(target_tracker, "RANKINGS_FILE", rankings_path), \
+                 patch.object(target_tracker.json, "dump", side_effect=interrupted_dump):
+                with self.assertRaisesRegex(OSError, "interrupted write"):
+                    target_tracker.run()
+
+            self.assertEqual(rankings_path.read_text(), previous)
+            self.assertEqual(sorted(p.name for p in data.iterdir()),
+                             ["analysis_log.json", "target_rankings.json"])
+
     def test_case_variants_count_once_per_pmid(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
