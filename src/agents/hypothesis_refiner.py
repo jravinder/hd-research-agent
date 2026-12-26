@@ -127,6 +127,41 @@ def save_hypotheses(data, *, expected_bytes=_NO_BASELINE):
             temporary.unlink(missing_ok=True)
 
 
+# A score may only jump far when the new evidence is actually about Huntington's
+# disease. A pass on 2026-12-26 raised Rapamycin 68 to 90 on a paper that called
+# it promising for neurodegenerative disorders in general, and Metformin 72 to 88
+# on a caloric restriction paper that never named the drug. Both crossed into the
+# band the site presents as strongest. A fall is never capped: evidence against a
+# hypothesis should be able to move it down freely.
+HD_TERMS = re.compile(
+    r"huntington|huntingtin|\bmHTT\b|\bHTT\b|polyglutamine|poly-?Q|CAG repeat|"
+    r"\bR6/2\b|\bzQ175\b|\bYAC128\b|\bBACHD\b|striatal medium spiny",
+    re.I)
+MAX_RISE_WITHOUT_HD_EVIDENCE = 5
+
+
+def hd_specific(papers) -> bool:
+    """True when at least one new paper is about HD itself, not neurodegeneration
+    in general."""
+    for paper in papers:
+        text = f"{getattr(paper, 'title', '')} {getattr(paper, 'abstract', '')}"
+        if HD_TERMS.search(text):
+            return True
+    return False
+
+
+def capped_score(previous: float, proposed: float, papers) -> tuple[float, str]:
+    """The score to record, and why it was held back when it was."""
+    if proposed <= previous or hd_specific(papers):
+        return proposed, ""
+    ceiling = previous + MAX_RISE_WITHOUT_HD_EVIDENCE
+    if proposed <= ceiling:
+        return proposed, ""
+    pmids = ", ".join(str(getattr(p, "pmid", "")) for p in papers)
+    return ceiling, (f"model proposed {proposed:g}, held to {ceiling:g}: no new paper "
+                     f"mentions Huntington's disease ({pmids})")
+
+
 def refine_hypothesis(hypothesis):
     """Search for new evidence and re-score a hypothesis."""
     if not hypothesis.get("scores"):
@@ -184,6 +219,12 @@ Return JSON:
         assessment = result.get("assessment", "")
         if not isinstance(assessment, str):
             raise ValueError("Invalid model assessment")
+        score, cap_reason = capped_score(hypothesis["scores"][-1], score, papers)
+        if cap_reason:
+            print(f"    Held back: {cap_reason}")
+            hypothesis["score_cap_reason"] = cap_reason
+        else:
+            hypothesis.pop("score_cap_reason", None)
         hypothesis["scores"].append(score)
         hypothesis["dates"].append(datetime.now().isoformat())
         hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
