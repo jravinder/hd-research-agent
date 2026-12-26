@@ -95,6 +95,7 @@ YOU HAVE TOOLS. Use them. Prefer calling a tool over guessing.
 - get_clinical_trials(status?, limit?) — current HD trials from ClinicalTrials.gov
 - get_target_info(gene) — ranked HD targets table (HTT, IL-6, etc.)
 - get_experiment_findings(n?, experiment?, query?) — saved experiment findings and unvalidated hypotheses. Pass the EXP identifier as experiment when the conversation names a specific experiment.
+- get_drug_hypotheses(query?, n?, min_score?, status?) — this project's scored drug repurposing ideas, with the scoring scale
 - get_latest_papers(days?, limit?) — most recent papers in the corpus
 
 Call one or more tools when the question is research-facing. Compose the answer from tool results.
@@ -372,6 +373,7 @@ _LEAK_MARKERS = (
 _TOOL_NAMES = (
     'search_papers', 'get_clinical_trials', 'get_target_info',
     'get_experiment_findings', 'get_latest_papers', 'check_drug_trials',
+    'get_drug_hypotheses',
 )
 
 
@@ -481,6 +483,20 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
             source["source_path"] = source.get("report") or source.get("results", "")
             sources.append(source)
             seen.add(("experiment", identifier))
+        for row in result.get("trials") or []:
+            if not isinstance(row, dict):
+                continue
+            nct = str(row.get("nct_id") or "").strip().upper()
+            if not re.fullmatch(r"NCT[0-9]{8}", nct) or ("trial", nct) in seen:
+                continue
+            seen.add(("trial", nct))
+            detail = " / ".join(str(row.get(k) or "").strip()
+                                for k in ("status", "phase") if str(row.get(k) or "").strip())
+            sources.append({"source_kind": "trial", "nct_id": nct,
+                            "title": str(row.get("title") or nct)[:160],
+                            "section": detail[:160],
+                            "sponsor": str(row.get("sponsor") or "")[:120],
+                            "source_url": f"https://clinicaltrials.gov/study/{nct}"})
         for field in ("results", "papers", "experiment_findings"):
             for row in result.get(field) or []:
                 if not isinstance(row, dict):
@@ -574,6 +590,8 @@ TRIAL_WORDS = re.compile(r"\b(trial|trials|recruiting|enrolling|enrollment|study
 RECRUITING_WORDS = re.compile(r"\b(recruiting|enrolling|open|right now|currently)\b", re.I)
 LATEST_WORDS = re.compile(r"\b(latest|newest|recent news|this week|this month|just published)\b", re.I)
 PAPER_WORDS = re.compile(r"\b(paper|papers|study|studies|literature|evidence|research say|published)\b", re.I)
+SCORING_ONLY = re.compile(r"\b(how|what|explain|work|works|method|highest|top|best)\b", re.I)
+HYPOTHESIS_WORDS = re.compile(r"\b(repurpos\w*|hypothes\w*|drug idea\w*|candidate\w*|scored|scoring|score|ranked|ranking|shortlist)\b", re.I)
 EXPERIMENT_WORDS = re.compile(r"\b(experiment|exp-\d+|your run|you ran)\b", re.I)
 EXPERIMENT_ID = re.compile(r"\b(EXP-\d+)\b", re.I)
 GENE_TOKEN = re.compile(r"\b([A-Z][A-Z0-9]{2,7})\b")
@@ -594,7 +612,8 @@ def plan_tools(question: str) -> list[tuple[str, dict]]:
     genes = [g for g in dict.fromkeys(GENE_TOKEN.findall(without_ids)) if g not in NOT_GENES]
 
     named_experiment = EXPERIMENT_ID.search(q)
-    if BACKREF.search(q) and not genes and not named_experiment and not TRIAL_WORDS.search(q):
+    if (BACKREF.search(q) and not genes and not named_experiment
+            and not TRIAL_WORDS.search(q) and not HYPOTHESIS_WORDS.search(q)):
         return []
 
     if TRIAL_WORDS.search(q) and not genes:
@@ -605,6 +624,8 @@ def plan_tools(question: str) -> list[tuple[str, dict]]:
         plan.append(("search_papers", {"query": q, "top_k": 4}))
     elif LATEST_WORDS.search(q):
         plan.append(("get_latest_papers", {"days": 30, "limit": 6}))
+    elif HYPOTHESIS_WORDS.search(q):
+        plan.append(("get_drug_hypotheses", {"query": "" if SCORING_ONLY.search(q) else q, "n": 5}))
     elif EXPERIMENT_WORDS.search(q):
         plan.append(("get_experiment_findings",
                      {"experiment": named_experiment.group(1).upper()} if named_experiment

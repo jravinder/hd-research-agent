@@ -247,6 +247,13 @@ function renderSources(sources) {
       }
       const states = {completed: 'Completed analysis', partial: 'Partial analysis', design: 'Design study'};
       content = `<p>${escapeHtml(states[source.run_state] || 'Saved study')}. AI-generated, unvalidated.</p><div class="flex flex-wrap gap-3 mt-1">${links.join('')}</div>`;
+    } else if (source.source_kind === 'trial') {
+      const nct = String(source.nct_id || '');
+      if (!/^NCT[0-9]{8}$/.test(nct)) return '';
+      label = nct;
+      const detail = [source.section, source.sponsor].filter((v) => typeof v === 'string' && v).map((v) => escapeHtml(String(v).slice(0, 160)));
+      content = `<p>Clinical trial${detail.length ? '. ' + detail.join('. ') : ''}</p>`
+        + `<div class="flex flex-wrap gap-3 mt-1">${link('https://clinicaltrials.gov/study/' + nct, 'ClinicalTrials.gov', true)}</div>`;
     } else {
       const pmid = String(source.pmid || '');
       if (!/^[0-9]{1,9}$/.test(pmid) || Number(pmid) === 0) return '';
@@ -325,7 +332,7 @@ function responseLabel(meta = {}) {
 // Each message is a real thing the model + the agentic loop is doing.
 const TYPING_PHASES = [
   { at: 0,  text: 'Calling Gemini Flash-Lite on Google AI Studio…' },
-  { at: 4,  text: 'Picking the right tool from the 5 available…' },
+  { at: 4,  text: 'Picking the right tool from the 7 available…' },
   { at: 9,  text: 'Searching the corpus and live data feeds…' },
   { at: 16, text: 'Reading what the model returned…' },
   { at: 22, text: 'Composing the answer with citations…' },
