@@ -59,6 +59,9 @@ def write_digest(recent_papers, hypotheses, trial_data):
     hyp_summaries = []
     for h in hypotheses.get("hypotheses", []):
         scores = h.get("scores", [])
+        if not scores:
+            hyp_summaries.append(f"- {h['drug']} → {h['target']}: not yet scored")
+            continue
         trend = "improving" if len(scores) > 1 and scores[-1] > scores[-2] else "declining" if len(scores) > 1 and scores[-1] < scores[-2] else "stable"
         hyp_summaries.append(f"- {h['drug']} → {h['target']}: score {scores[-1]}/100 ({trend})")
 
@@ -87,6 +90,8 @@ Write the digest with these sections:
 Keep it under 800 words. No hype. No clinical claims. Cite PubMed IDs when referencing papers."""
 
     digest = ask(prompt, system="You are writing a research digest for the HD Research Hub. Style: Andrew Ng's The Batch — accessible, educational, data-driven. You are a data scientist, not a doctor.", temperature=0.4)
+    if not isinstance(digest, str) or not digest.strip():
+        raise ValueError("Empty digest response from model")
     # Allow only the PMIDs listed in the prompt, whichever papers it lists.
     supplied_pmids = set(re.findall(r"^- \[(\d+)\]", "\n".join(paper_summaries), re.M))
     cited_pmids = {n for m in PMID_CITATION.finditer(digest) for n in re.findall(r"\d+", m.group(0))}

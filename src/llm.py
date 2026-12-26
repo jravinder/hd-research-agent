@@ -186,7 +186,8 @@ class IncompleteResponseError(RuntimeError):
 
 def _aistudio_generate(contents: list[dict], system: str = "",
                        temperature: float = 0.3, tools: list[dict] | None = None,
-                       model: str | None = None, timeout: float | None = None) -> dict:
+                       model: str | None = None, timeout: float | None = None,
+                       max_output_tokens: int | None = None) -> dict:
     """POST to Gemini API generateContent. Returns the raw response JSON."""
     if not AISTUDIO_KEY:
         raise RuntimeError("GEMINI_API_KEY not set")
@@ -195,7 +196,8 @@ def _aistudio_generate(contents: list[dict], system: str = "",
         "contents": contents,
         "generationConfig": {
             "temperature": temperature,
-            "maxOutputTokens": int(os.environ.get("HD_MAX_OUTPUT_TOKENS", "2048")),
+            "maxOutputTokens": max_output_tokens
+                               or int(os.environ.get("HD_MAX_OUTPUT_TOKENS", "2048")),
         },
     }
     if system:
@@ -302,11 +304,12 @@ def _aistudio_vision(prompt: str, images: list[Any], system: str = "",
 
 def _aistudio_tools(prompt: str, tools: list[dict], system: str = "",
                     temperature: float = 0.3, model: str | None = None,
-                    history: list[dict] | None = None, timeout: float | None = None
-                    ) -> tuple[str, list[dict]]:
+                    history: list[dict] | None = None, timeout: float | None = None,
+                    max_output_tokens: int | None = None) -> tuple[str, list[dict]]:
     contents = _aistudio_history(history) + [{"role": "user", "parts": [{"text": prompt}]}]
     data = _aistudio_generate(contents, system=system, temperature=temperature,
-                              tools=tools, model=model, timeout=timeout)
+                              tools=tools, model=model, timeout=timeout,
+                              max_output_tokens=max_output_tokens)
     text = _aistudio_text_from_response(data)
     calls = _aistudio_calls_from_response(data)
     return text, calls
@@ -373,8 +376,8 @@ def ask_vision(prompt: str, images: list[Any], system: str = "",
 
 def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
                    model: str | None = None, temperature: float = 0.3,
-                   history: list[dict] | None = None, timeout: float | None = None
-                   ) -> tuple[str, list[dict]]:
+                   history: list[dict] | None = None, timeout: float | None = None,
+                   max_output_tokens: int | None = None) -> tuple[str, list[dict]]:
     """(Text + tool schemas) → (text, tool_calls).
 
     `tools` is a list of function declarations in the shared shape:
@@ -390,7 +393,7 @@ def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
     if BACKEND == "aistudio":
         return _aistudio_tools(prompt, tools, system=system,
                                temperature=temperature, model=model, history=history,
-                               timeout=timeout)
+                               timeout=timeout, max_output_tokens=max_output_tokens)
     return _ollama_tools(prompt, tools, system=system,
                          temperature=temperature, model=model, history=history,
                          timeout=timeout)

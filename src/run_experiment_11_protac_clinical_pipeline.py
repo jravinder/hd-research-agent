@@ -41,6 +41,7 @@ Model: Gemma 4 (local Ollama on Jetson AGX Orin or Mac)
 import json
 import os
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -429,7 +430,7 @@ def run_experiment():
     print("\nSynthesizing hypotheses and landscape assessment...")
     synthesis = synthesize_hypotheses(analyzed, pipeline_context)
 
-    # Step 5: Save results
+    # Step 5: Build both artifacts before changing either published file.
     results = {
         "experiment_id": EXP_ID,
         "run_date": datetime.now().isoformat(),
@@ -440,17 +441,27 @@ def run_experiment():
         "synthesis": synthesis,
     }
 
-    results_path = DATA_DIR / "experiment_011_protac_pipeline_results.json"
-    with open(results_path, "w") as f:
-        json.dump(results, f, indent=2)
-    print(f"\nResults saved to {results_path}")
-
-    # Step 6: Write report
+    # Step 6: Publish complete results and report.
     top_papers = [p for p in analyzed if p.get("relevance", 0) >= 60]
     report = _write_report(results, top_papers, synthesis)
+    results_path = DATA_DIR / "experiment_011_protac_pipeline_results.json"
     report_path = DATA_DIR / "experiment_011_protac_pipeline_report.md"
-    with open(report_path, "w") as f:
-        f.write(report)
+    staged = []
+    try:
+        for path, write in (
+            (results_path, lambda handle: json.dump(results, handle, indent=2)),
+            (report_path, lambda handle: handle.write(report)),
+        ):
+            with tempfile.NamedTemporaryFile("w", dir=path.parent,
+                                             prefix=f".{path.name}.", delete=False) as handle:
+                staged.append((Path(handle.name), path))
+                write(handle)
+        for temporary, path in staged:
+            os.replace(temporary, path)
+    finally:
+        for temporary, _ in staged:
+            temporary.unlink(missing_ok=True)
+    print(f"\nResults saved to {results_path}")
     print(f"Report saved to {report_path}")
 
     print(f"\nDone. {len(top_papers)} high-relevance papers found.")

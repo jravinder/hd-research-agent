@@ -70,6 +70,28 @@ class RoundSevenRegressions(unittest.TestCase):
                     patch.object(social_watcher.subprocess, "run", return_value=result):
                 self.assertIsNone(social_watcher.run_last30days("HD"))
 
+    def test_unparseable_successful_scan_preserves_previous_feed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            feed_path = Path(temp) / "social_feed.json"
+            original = {"scans": [{"timestamp": "old", "results": []}],
+                        "last_run": "old", "total_runs": 1, "alerts": []}
+            feed_path.write_text(json.dumps(original))
+            outputs = iter(["X: 0 posts\nReddit: 0 threads", "rate limit exceeded"])
+            with patch.object(social_watcher, "FEED_FILE", feed_path), \
+                    patch.object(social_watcher, "WATCHLIST", [
+                        {"id": "one", "query": "one", "why": "test"},
+                        {"id": "two", "query": "two", "why": "test"}]), \
+                    patch.object(social_watcher, "run_last30days",
+                                 side_effect=lambda *args, **kwargs: next(outputs)), \
+                    patch.object(social_watcher.time, "sleep"):
+                self.assertFalse(social_watcher.run())
+            self.assertEqual(json.loads(feed_path.read_text()), original)
+
+    def test_valid_zero_result_summary_is_not_a_failure(self):
+        stats = social_watcher.parse_results("X: 0 posts\nReddit: 0 threads")
+        self.assertEqual(stats["x_posts"], 0)
+        self.assertEqual(stats["reddit_threads"], 0)
+
     def test_digest_mentions_new_paper_without_model_analysis(self):
         for analysis in (None, {"status": "not_analyzed"}):
             with self.subTest(analysis=analysis):
