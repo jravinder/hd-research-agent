@@ -1835,6 +1835,29 @@
       "other_trials": [],
       "hd_trial_count": 0,
       "verdict": "no_trials_found"
+    },
+    "h109": {
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "search_terms": [
+        "Deutetrabenazine",
+        "AUSTEDO",
+        "AUSTEDO XR",
+        "SD-809"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT04713982",
+          "title": "Impact of Deutetrabenazine on Functional Speech and Gait Dynamics in Huntington Disease",
+          "phase": "PHASE2, PHASE3",
+          "status": "ACTIVE_NOT_RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials",
+      "evidence": "data.json cache",
+      "cache_snapshot": "2026-12-26T11:31:54.855858"
     }
-  }
+  },
+  "cache_matched_at": "2026-12-26T11:37:02.540404"
 }

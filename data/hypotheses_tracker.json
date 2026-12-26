@@ -117,7 +117,10 @@
       "evidence_against": [
         "Mechanism is counterintuitive \u2014 inhibiting a DUB to restore clearance needs more validation"
       ],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "source_pmids": [
+        "41578740"
+      ]
     },
     {
       "id": "h011",
@@ -182,7 +185,10 @@
         "CRISPR delivery to neurons at scale remains technically challenging",
         "Msh3 has roles in normal DNA repair \u2014 long-term KO effects unclear"
       ],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "source_pmids": [
+        "42327018"
+      ]
     },
     {
       "id": "h014",
@@ -205,7 +211,11 @@
         "HTT1a biology still being characterized \u2014 off-isoform effects possible",
         "Clinical ASOs targeting HTT1a not yet in trials"
       ],
-      "source": "EXP-006-JUNE2026"
+      "source": "EXP-006-JUNE2026",
+      "source_pmids": [
+        "42265016",
+        "41622913"
+      ]
     },
     {
       "id": "h015",
@@ -228,7 +238,10 @@
         "Kinesin/dynein are pleiotropic \u2014 systemic modulation risks wide off-target effects",
         "No HD-specific axonal transport drug in clinical pipeline yet"
       ],
-      "source": "PMID-42181265-JUNE2026"
+      "source": "PMID-42181265-JUNE2026",
+      "source_pmids": [
+        "42181265"
+      ]
     },
     {
       "id": "h016",
@@ -252,7 +265,10 @@
         "Propagation hypothesis for HD is still early-stage \u2014 not yet consensus",
         "Risk of disrupting normal ECM function"
       ],
-      "source": "PMID-42361862-JUNE2026"
+      "source": "PMID-42361862-JUNE2026",
+      "source_pmids": [
+        "42361862"
+      ]
     },
     {
       "id": "h017",
@@ -280,7 +296,10 @@
         "DNMT inhibitors are broadly pleiotropic \u2014 genome-wide demethylation risks",
         "Finding not replicated in mouse models \u2014 pig-specific or species difference unclear"
       ],
-      "source": "PMID-42322611-JUNE2026"
+      "source": "PMID-42322611-JUNE2026",
+      "source_pmids": [
+        "42322611"
+      ]
     },
     {
       "id": "h018",
@@ -304,7 +323,10 @@
         "Phosphoproteomics captures a snapshot \u2014 dynamic changes over disease progression unknown",
         "Kinase inhibitors with CNS penetrance are limited"
       ],
-      "source": "PMID-42231151-JUNE2026"
+      "source": "PMID-42231151-JUNE2026",
+      "source_pmids": [
+        "42231151"
+      ]
     },
     {
       "id": "h019",
@@ -329,7 +351,10 @@
         "Rifaximin minimal systemic absorption \u2014 may not affect CNS mHTT directly",
         "Gut microbiome interventions are variable across individuals"
       ],
-      "source": "PMID-42031349-JUNE2026"
+      "source": "PMID-42031349-JUNE2026",
+      "source_pmids": [
+        "42031349"
+      ]
     },
     {
       "id": "h020",
@@ -354,7 +379,10 @@
         "AMPA PAM approach risks excitotoxicity if neurons are already stressed",
         "Wild-type HTT haploinsufficiency effect may be model-specific (heterozygous KO vs CAG knockin differ)"
       ],
-      "source": "PMID-42209021-JUNE2026"
+      "source": "PMID-42209021-JUNE2026",
+      "source_pmids": [
+        "42209021"
+      ]
     },
     {
       "id": "h021",
@@ -381,7 +409,11 @@
         "NAD+ restoration alone may be insufficient if structural DNA damage is primary driver",
         "PARP1 hyperactivation may be a consequence rather than driver of HD neurodegeneration"
       ],
-      "source": "NCT06853743-PMID-42109206-PMID-41850723"
+      "source": "NCT06853743-PMID-42109206-PMID-41850723",
+      "source_pmids": [
+        "42109206",
+        "41850723"
+      ]
     },
     {
       "id": "h022",
@@ -435,32 +467,41 @@
         "Splicing modulators may have off-target effects on other pre-mRNAs with similar splice sites",
         "HTT lowering degree may be insufficient \u2014 only partial reduction needed for benefit but degree of SKY-0515 effect vs intrathecal ASOs unclear"
       ],
-      "source": "NCT06873334-NCT07378644-HDBUZZ-JUN2026"
+      "source": "NCT06873334-NCT07378644-HDBUZZ-JUN2026",
+      "source_pmids": [
+        "41295902"
+      ]
     },
     {
       "id": "h024",
       "drug": "Votoplam (Novartis)",
-      "target": "HTT protein aggregation / PDE10A pathway / striatal neuroprotection",
-      "rationale": "Votoplam is Novartis's HD candidate with the largest active clinical program: Phase 3 trial NCT07326709 (770 patients, started March 2026), plus Phase 2 extension NCT06254482 (144 patients). HDBuzz May 2026: 2-year votoplam data suggests disease progression may slow. With 770 patients enrolled, this is the biggest HD drug trial currently running. If positive, it would be the first disease-modifying treatment approved for HD.",
+      "target": "HTT pre-mRNA splicing (oral small-molecule splicing modifier that lowers huntingtin; formerly PTC518). Corrected 2026-11-18: previously listed as 'HTT protein aggregation / PDE10A pathway', which was wrong",
+      "rationale": "Votoplam is Novartis's HD candidate with the largest active clinical program: Phase 3 trial NCT07326709 (770 patients, started March 2026), plus Phase 2 extension NCT06254482 (144 patients). HDBuzz May 2026: 2-year votoplam data suggests disease progression may slow. With 770 patients enrolled, this is the biggest HD drug trial currently running. If positive, it would be the first disease-modifying treatment approved for HD. Refinement 2026-11-18: PMID 42895253 (Journal of Huntington's Disease, Nov 2026 trials update; Farag M, Kinyomi O, Tabrizi SJ) reports the launch of INVEST-HD, a Phase III efficacy trial of votoplam, one of two Phase III efficacy trials launched in this period. The target field was corrected: votoplam (PTC518, licensed to Novartis) is an oral HTT splicing modifier that lowers total huntingtin, mechanistically closer to SKY-0515 (h023) than to PDE10A inhibitors (h045). The abstract in our corpus is truncated, so the INVEST-HD design details are taken from the trial registry entry already cited here rather than from this paper.",
       "scores": [
+        76,
         76
       ],
       "dates": [
-        "2026-06-29T18:03:52.000000"
+        "2026-06-29T18:03:52.000000",
+        "2026-11-18T00:22:35.253655"
       ],
       "status": "in_trials",
       "evidence_for": [
         "NCT07326709: Phase 3 RCT, 770 patients (the largest active HD drug trial), started March 2026",
         "NCT06254482: Phase 2 extension, 144 patients (ACTIVE_NOT_RECRUITING)",
         "HDBuzz May 2026: 2-year data suggests disease progression may slow",
-        "Novartis backing: substantial resources for trial execution and regulatory navigation"
+        "Novartis backing: substantial resources for trial execution and regulatory navigation",
+        "PMID 42895253 (JHD, Nov 2026): independent peer-reviewed trials update confirms the Phase III INVEST-HD efficacy trial of votoplam has launched"
       ],
       "evidence_against": [
         "Phase 2 data showed slowing rather than reversal \u2014 modest effect size",
-        "Mechanism of action not publicly detailed \u2014 reduces interpretability for combination strategies",
+        "Corrected 2026-11-18: an earlier version said the mechanism was not publicly detailed. Votoplam is an HTT splicing modifier (total, not allele-selective, HTT lowering), so it shares the wild-type-HTT question raised in h111/h040",
         "770-patient Phase 3 is still recruiting \u2014 final readout is years away"
       ],
-      "source": "NCT07326709-NCT06254482-HDBUZZ-MAY2026"
+      "source": "NCT07326709-NCT06254482-HDBUZZ-MAY2026",
+      "source_pmids": [
+        "42895253"
+      ]
     },
     {
       "id": "h025",
@@ -486,7 +527,10 @@
         "Surgical CNS delivery (stereotactic injection) is more invasive than systemic drug administration",
         "Unknown whether transplanted NPCs are themselves vulnerable to mHTT-induced toxicity from the host environment over time"
       ],
-      "source": "NCT07339514-PMID-41889142-HDBUZZ-JUN2026"
+      "source": "NCT07339514-PMID-41889142-HDBUZZ-JUN2026",
+      "source_pmids": [
+        "41889142"
+      ]
     },
     {
       "id": "h026",
@@ -513,7 +557,10 @@
         "Trial started Feb 2023 but no readout published yet \u2014 progress unclear",
         "Cross-disease trial design reduces HD-specific statistical power; HD sub-cohort size may be small"
       ],
-      "source": "NCT05822908-VICO-THERAPEUTICS-PMID42223016"
+      "source": "NCT05822908-VICO-THERAPEUTICS-PMID42223016",
+      "source_pmids": [
+        "42223016"
+      ]
     },
     {
       "id": "h027",
@@ -599,7 +646,10 @@
         "VMAT2 inhibition can worsen depression and cause parkinsonism \u2014 adverse effect monitoring burden is significant given HD's psychiatric comorbidity profile",
         "Score held at 70 rather than higher because the mechanistic class (VMAT2 inhibition) is not disease-modifying and largely supersedes rather than supplements the existing evidence base"
       ],
-      "source": "NCT06312189-FDA-NDA209241-KINECT-HD-VALBENAZINE-NEUROCRINE-2023"
+      "source": "NCT06312189-FDA-NDA209241-KINECT-HD-VALBENAZINE-NEUROCRINE-2023",
+      "source_pmids": [
+        "41651710"
+      ]
     },
     {
       "id": "h030",
@@ -685,7 +735,11 @@
         "Phase 2 efficacy data not yet published; GENERATION HD2 enrollment closed but results pending",
         "HDBuzz July 2026: Roche officially ended tominersen (RG6042) and RG6496 programmes after disappointing GENERATION HD2 results \u2014 confirms non-allele-selective HTT lowering approach insufficient at safe doses"
       ],
-      "source": "NCT05686551-GENERATION-HD2-ROCHE-IONIS-TOMINERSEN-2023"
+      "source": "NCT05686551-GENERATION-HD2-ROCHE-IONIS-TOMINERSEN-2023",
+      "source_pmids": [
+        "41287980",
+        "41295902"
+      ]
     },
     {
       "id": "h033",
@@ -715,7 +769,11 @@
         "Small Phase 1/2 cohort (14 patients in European trial) \u2014 efficacy signal is preliminary; FDA BLA acceptance does not guarantee approval without confirmatory Phase 3 data",
         "AAV immunogenicity: pre-existing AAV5 antibodies in some patients may reduce transduction efficiency; seroprevalence varies by population and limits eligibility"
       ],
-      "source": "NCT05243017-UNIQURE-AMT130-AVV5-MIHTT-BLA-2026"
+      "source": "NCT05243017-UNIQURE-AMT130-AVV5-MIHTT-BLA-2026",
+      "source_pmids": [
+        "41497150",
+        "41295902"
+      ]
     },
     {
       "id": "h034",
@@ -745,18 +803,23 @@
         "Wild-type HTT lowering risk: if non-allele-selective (like other total-HTT-lowering approaches), suppresses essential wild-type HTT functions in BDNF signaling and vesicle transport",
         "Competitive positioning challenge: AMT-130 is already at BLA stage with FDA \u2014 SPK-10001 will need to demonstrate differentiation (safety profile, efficacy, breadth of CNS coverage) to gain market share"
       ],
-      "source": "NCT06826612-SPARK-ROCHE-SPK10001-PHASE12-2025"
+      "source": "NCT06826612-SPARK-ROCHE-SPK10001-PHASE12-2025",
+      "source_pmids": [
+        "41295902"
+      ]
     },
     {
       "id": "h035",
       "drug": "Pridopidine (ACR16, Huntexil)",
       "target": "Sigma-1 receptor (S1R) \u2014 BDNF secretion, ER-mitochondria calcium homeostasis, neuroprotection",
-      "rationale": "Pridopidine is an oral sigma-1 receptor (S1R) agonist that has completed a Phase 3 trial in HD (PRIDE-HD, NCT02006472, ~437 patients, 52 weeks). While the pre-specified primary endpoint (UHDRS Total Motor Score) was not met, the 45mg dose showed a clinically significant, sustained improvement in Total Functional Capacity (TFC) at 52 weeks \u2014 a measure of independence in daily activities \u2014 in a pre-planned analysis. Mechanism: S1R agonism promotes BDNF secretion from neurons, restores ER-mitochondria calcium exchange dysregulated by mHTT, reduces calcium overload-driven mitochondrial stress, and upregulates neuroprotective signaling (mTOR, CREB). This mechanistic axis is completely absent from all h001-h034. S1R also modulates dopamine-glutamate receptor interactions stabilizing striatal circuits specifically impacted by HD. Pridopidine is oral, once-daily, and showed excellent tolerability across HART (Phase 2) and PRIDE-HD (Phase 3). The original Teva program was spun off to Prilenia Therapeutics, which is continuing pridopidine research in HD and ALS. The TFC secondary signal at 45mg suggests a possible patient-selection or dose-refinement strategy for a future trial. No other S1R agonist appears in h001-h034, making this a mechanistically novel addition.",
+      "rationale": "Pridopidine is an oral sigma-1 receptor (S1R) agonist that has completed a Phase 3 trial in HD (PRIDE-HD, NCT02006472, ~437 patients, 52 weeks). While the pre-specified primary endpoint (UHDRS Total Motor Score) was not met, the 45mg dose showed a clinically significant, sustained improvement in Total Functional Capacity (TFC) at 52 weeks \u2014 a measure of independence in daily activities \u2014 in a pre-planned analysis. Mechanism: S1R agonism promotes BDNF secretion from neurons, restores ER-mitochondria calcium exchange dysregulated by mHTT, reduces calcium overload-driven mitochondrial stress, and upregulates neuroprotective signaling (mTOR, CREB). This mechanistic axis is completely absent from all h001-h034. S1R also modulates dopamine-glutamate receptor interactions stabilizing striatal circuits specifically impacted by HD. Pridopidine is oral, once-daily, and showed excellent tolerability across HART (Phase 2) and PRIDE-HD (Phase 3). The original Teva program was spun off to Prilenia Therapeutics, which is continuing pridopidine research in HD and ALS. The TFC secondary signal at 45mg suggests a possible patient-selection or dose-refinement strategy for a future trial. No other S1R agonist appears in h001-h034, making this a mechanistically novel addition. Refinement 2026-11-16: this entry previously described only PRIDE-HD. The follow-up Phase 3, PROOF-HD (NCT04556656; 499 participants, 45mg once daily vs placebo, 65 weeks), did not meet its primary endpoint (change in UHDRS Total Functional Capacity at week 65), as summarised in a clinical-trials review already in our knowledge base. New signal: PMID 42912861 (Neurology, Nov 2026; Anderson KE, Tan AM, Feigin A et al.) uses the PROOF-HD placebo-controlled data to ask whether exposure to antidopaminergic medications (ADMs: VMAT2 inhibitors and antipsychotics) is associated with faster worsening on standard HD outcome measures, a link previously seen only in observational cohorts. Why it matters here: the pridopidine sponsor has argued that ADM use masked a drug effect, and this paper tests the ADM-outcome association itself inside a randomized trial. Either way, the result is a trial-design lesson for every symptomatic and disease-modifying HD study: ADM use should be stratified or pre-specified as a covariate. The abstract is truncated in our corpus, so the direction and size of the association, and whether it differs by treatment arm, are not verified this run. Score lowered from 73 to 62 because two Phase 3 trials have now missed their primary endpoints, and the remaining signal depends on a subgroup defined by concomitant medication.",
       "scores": [
-        73
+        73,
+        62
       ],
       "dates": [
-        "2026-07-03T06:00:00.000000"
+        "2026-07-03T06:00:00.000000",
+        "2026-11-16T00:22:59.444985"
       ],
       "status": "known_tested",
       "evidence_for": [
@@ -765,16 +828,25 @@
         "Oral once-daily, excellent tolerability: no serious adverse events attributable to pridopidine in HART (Phase 2, 227 patients) or PRIDE-HD (Phase 3, 437 patients)",
         "Mechanistically distinct from all h001-h034: sigma-1 receptor is not targeted by any existing hypothesis in the tracker",
         "HART Phase 2 (NCT00724048): dose-finding study confirmed 45mg optimal dose for receptor occupancy; established human PK/PD for S1R engagement in CNS",
-        "Teva \u2192 Prilenia Therapeutics dedicated spin-off: company committed solely to pridopidine in HD and ALS, suggesting continued mechanistic investment and potential for refined trial design"
+        "Teva \u2192 Prilenia Therapeutics dedicated spin-off: company committed solely to pridopidine in HD and ALS, suggesting continued mechanistic investment and potential for refined trial design",
+        "PMID 42912861 (Neurology, Nov 2026): first look at antidopaminergic medication exposure and clinical outcomes inside a placebo-controlled HD trial (PROOF-HD), which gives a controlled basis for stratifying ADM use in future pridopidine or other HD trials"
       ],
       "evidence_against": [
         "Primary endpoint MISSED: PRIDE-HD did not meet UHDRS-TMS (Total Motor Score) improvement at any dose \u2014 the signal was in a secondary functional endpoint, limiting regulatory path",
         "TFC benefit was in a pre-planned but secondary subgroup analysis (45mg arm), not the pre-specified primary endpoint \u2014 subject to type I error inflation from multiple comparisons",
-        "No HD Phase 3 trials planned as of 2025: Prilenia Therapeutics has not announced a new Phase 3 HD registration trial; emphasis has shifted to ALS program",
+        "Corrected 2026-11-16: an earlier version of this entry said no further HD Phase 3 was planned. In fact a second Phase 3, PROOF-HD (NCT04556656, 499 participants, 65 weeks), was run and did not meet its primary TFC endpoint. Two Phase 3 misses on primary endpoints",
+        "Any benefit argued for participants not taking antidopaminergic medications is a post-hoc or subgroup finding; PMID 42912861 abstract is truncated in our corpus, so its actual results were not verified this run",
         "Indirect neuroprotective mechanism: unlike mHTT-lowering approaches (h014, h022, h023, h032, h033), pridopidine does not reduce the causative mHTT protein \u2014 addresses downstream consequences, not root cause",
         "Dopamine-stabilizing mechanism overlap: pridopidine has dopamine-stabilizing properties that could overlap functionally with valbenazine (h029) for symptomatic management, though mechanism is different"
       ],
-      "source": "NCT02006472-PRIDE-HD-PHASE3-PRIDOPIDINE-TEVA"
+      "source": "NCT02006472-PRIDE-HD-PHASE3-PRIDOPIDINE-TEVA",
+      "source_pmids": [
+        "42912861"
+      ],
+      "related_trials": [
+        "NCT02006472",
+        "NCT04556656"
+      ]
     },
     {
       "id": "h036",
@@ -801,7 +873,10 @@
         "CAG-repeat RNA binders developed for myotonic dystrophy (CUG repeat) may not have sufficient selectivity for CAG repeats in HD context",
         "Phase-separation modulators are broadly pleiotropic \u2014 condensate dissolution could disrupt normal nuclear RNA processing"
       ],
-      "source": "PMID-42373817-RNA-CONDENSATES-HD-2026"
+      "source": "PMID-42373817-RNA-CONDENSATES-HD-2026",
+      "source_pmids": [
+        "42373817"
+      ]
     },
     {
       "id": "h037",
@@ -829,7 +904,10 @@
         "7,8-DHF: TrkB binding affinity is lower than native BDNF; dose-response and CNS exposure at therapeutic doses needs validation in HD models",
         "PMID 42380167 is a computational model \u2014 causal role of Smarca4 in HD BDNF loss still needs experimental confirmation"
       ],
-      "source": "PMID-42380167-SMARCA4-BDNF-HD-2026"
+      "source": "PMID-42380167-SMARCA4-BDNF-HD-2026",
+      "source_pmids": [
+        "42380167"
+      ]
     },
     {
       "id": "h038",
@@ -858,7 +936,10 @@
         "Kynurenic acid (KYNA) elevation by KMO inhibition also blocks alpha7 nicotinic acetylcholine receptors \u2014 potential cognitive side effects from excess KYNA",
         "IDO1 inhibitors in oncology failed to show synergy with PD-1 blockade in most trials \u2014 cross-indication repurposing requires HD-specific efficacy validation"
       ],
-      "source": "PMID-42162688-CHDI-KMO-INHIBITOR-KYNURENINE-HD"
+      "source": "PMID-42162688-CHDI-KMO-INHIBITOR-KYNURENINE-HD",
+      "source_pmids": [
+        "42162688"
+      ]
     },
     {
       "id": "h039",
@@ -887,36 +968,49 @@
         "Blood-brain barrier penetration: systemically administered anti-C1q mAbs must reach CNS at sufficient concentrations to suppress complement at HD synapses",
         "C1q also has homeostatic roles in synaptic refinement during development \u2014 chronic inhibition in gene-expanded adults starting in childhood (per ChANGE-HD PMID 42348656) could impair synaptic plasticity"
       ],
-      "source": "CHDI-COMPLEMENT-C1Q-HD-SYNAPTIC-PRUNING; ANX005-IND; PMID-42393093-SNRNASEQ-ATLAS"
+      "source": "CHDI-COMPLEMENT-C1Q-HD-SYNAPTIC-PRUNING; ANX005-IND; PMID-42393093-SNRNASEQ-ATLAS",
+      "source_pmids": [
+        "42393093",
+        "42348656"
+      ]
     },
     {
       "id": "h040",
-      "drug": "RG6496 (Roche/Hoffmann-La Roche HD candidate)",
-      "target": "Undisclosed target \u2014 second independent HD molecular program from Roche (distinct from tominersen RG6042 and SPK-10001 Spark AAV)",
-      "rationale": "RG6496 is Roche's second active Phase 1 HD drug in simultaneous clinical development alongside SPK-10001 (Spark Therapeutics AAV gene therapy, h034). NCT07246941 (Phase 1, RECRUITING, 2026) places RG6496 as a completely distinct compound from both tominersen (RG6042, total-HTT-lowering intrathecal ASO, h032) and SPK-10001 (intraparenchymal AAV gene therapy, h034) \u2014 Roche is running THREE parallel HD programs simultaneously. The RG6496 compound number places it in Roche's 'RG6000-series' biologics or RNA therapeutics pipeline, suggesting a small molecule, antibody, or novel RNA modality that addresses an undisclosed HD-relevant target. Roche's willingness to invest in a third independent HD program simultaneously signals strong institutional conviction in the HD market and likely represents a mechanistically distinct approach to complement their ASO (tominersen) and gene therapy (SPK-10001) programs \u2014 possibly a small-molecule brain-penetrant approach, a next-generation RNA therapy with improved CNS delivery, or an antibody targeting a novel HD-relevant protein. The compound-number gap between RG6042 (tominersen) and RG6496 (>400 numbers apart) suggests this is not an analogue of tominersen but a distinct chemistry class. Having three simultaneous Roche HD programs (two Phase 1 + one Phase 2 GENERATION HD2) is unprecedented in the HD pipeline and represents a major industry bet on the disease area.",
+      "drug": "RG6496 (Roche allele-selective HTT antisense oligonucleotide; POINT-HD Phase I discontinued)",
+      "target": "Mutant HTT mRNA, lowered allele-selectively (aims to spare wild-type huntingtin). Corrected 2026-11-18: previously listed as an undisclosed target",
+      "rationale": "RG6496 is Roche's second active Phase 1 HD drug in simultaneous clinical development alongside SPK-10001 (Spark Therapeutics AAV gene therapy, h034). NCT07246941 (Phase 1, RECRUITING, 2026) places RG6496 as a completely distinct compound from both tominersen (RG6042, total-HTT-lowering intrathecal ASO, h032) and SPK-10001 (intraparenchymal AAV gene therapy, h034) \u2014 Roche is running THREE parallel HD programs simultaneously. The RG6496 compound number places it in Roche's 'RG6000-series' biologics or RNA therapeutics pipeline, suggesting a small molecule, antibody, or novel RNA modality that addresses an undisclosed HD-relevant target. Roche's willingness to invest in a third independent HD program simultaneously signals strong institutional conviction in the HD market and likely represents a mechanistically distinct approach to complement their ASO (tominersen) and gene therapy (SPK-10001) programs \u2014 possibly a small-molecule brain-penetrant approach, a next-generation RNA therapy with improved CNS delivery, or an antibody targeting a novel HD-relevant protein. The compound-number gap between RG6042 (tominersen) and RG6496 (>400 numbers apart) suggests this is not an analogue of tominersen but a distinct chemistry class. Having three simultaneous Roche HD programs (two Phase 1 + one Phase 2 GENERATION HD2) is unprecedented in the HD pipeline and represents a major industry bet on the disease area. Refinement 2026-11-18: PMID 42895253 (Journal of Huntington's Disease, Nov 2026, 'Huntington's disease clinical trials update: August 2026'; Farag M, Kinyomi O, Tabrizi SJ) states that RG6496 is an allele-selective antisense oligonucleotide designed to lower mutant huntingtin while largely preserving wild-type huntingtin, and reports the launch and subsequent discontinuation of POINT-HD, its first-in-human Phase I study. That corrects two things in this entry. First, the speculation above that RG6496 might be a small molecule, antibody or non-ASO modality, and the compound-number reasoning behind it, was wrong: it is an ASO. Second, it is mechanistically the clinical-stage example of the SNP/allele-selective strategy tracked in h111, not a black box. Why it still matters: the open question for allele-selective lowering (does sparing wild-type HTT widen the therapeutic window over pan-allelic tominersen, h032?) now has no Roche program testing it in people. The truncated abstract does not give the reason for discontinuation, so this run does not attribute it to safety, efficacy or portfolio decisions. Status stays 'terminated'; score lowered from 62 to 55 because the program is stopped, while the mechanism itself remains live under h111.",
       "scores": [
-        62
+        62,
+        55
       ],
       "dates": [
-        "2026-07-04T18:00:00"
+        "2026-07-04T18:00:00",
+        "2026-11-18T00:22:35.253655"
       ],
       "status": "terminated",
       "evidence_for": [
         "NCT07246941: Phase 1 RCT of RG6496 vs. Placebo in Huntington's Disease, RECRUITING 2026 \u2014 Hoffmann-La Roche",
         "Third simultaneous Roche HD program: GENERATION HD2 (tominersen/h032, Phase 2), NCT06826612 (SPK-10001/h034, Phase 1), and NCT07246941 (RG6496) \u2014 unprecedented industry investment depth in HD",
-        "Roche compound-series distinct from RG6042 (tominersen): RG6496 number gap implies different chemistry class, not an ASO analogue",
+        "Corrected 2026-11-18: an earlier version argued from the compound number that RG6496 was not an ASO. PMID 42895253 states it is an allele-selective ASO, so it is the first clinical test of allele-selective HTT lowering from a large sponsor (see h111)",
         "Roche's HD track record: tominersen Phase 2 restart demonstrates institutional commitment to finding the right dose/patient combination even after Phase 3 halt",
         "Placebo-controlled Phase 1 design: inclusion of placebo arm in a safety/PK study suggests early signals were encouraging enough to warrant rigorous blinding from the outset"
       ],
       "evidence_against": [
-        "Mechanism and target are not publicly disclosed \u2014 cannot assess mechanistic novelty or overlap with existing programs",
+        "Corrected 2026-11-18: mechanism is now disclosed (allele-selective HTT ASO, PMID 42895253). It overlaps with h111 (SNP-targeted allele-selective ASOs) rather than being a new mechanistic class",
         "Score held low (62) due to complete absence of published preclinical or clinical data \u2014 the compound is a black box",
         "Phase 1 safety/PK only \u2014 no efficacy data for HD-relevant outcomes expected for 18-24 months",
         "If mechanism overlaps with h032 (tominersen) or h023 (SKY-0515), differentiation is delivery-chemistry only and not a new mechanistic class",
         "Roche's GENERATION HD1 Phase 3 halt creates precedent risk \u2014 even well-resourced programs can be derailed by unexpected adverse effect profiles in HD",
-        "HDBuzz July 2026: Roche ended RG6496 programme alongside tominersen \u2014 both programmes stopped after disappointing results; non-allele-selective ASO strategy abandoned by Roche"
+        "HDBuzz July 2026: Roche ended the RG6496 programme alongside tominersen. Note 2026-11-18: an earlier summary here called this the end of a non-allele-selective ASO strategy; RG6496 was in fact allele-selective (PMID 42895253)",
+        "PMID 42895253 (JHD, Nov 2026): POINT-HD, the first-in-human Phase I of RG6496, was launched and then discontinued. Reason not stated in the abstract available to us"
       ],
-      "source": "NCT07246941-ROCHE-RG6496-PHASE1-2026"
+      "source": "NCT07246941-ROCHE-RG6496-PHASE1-2026",
+      "source_pmids": [
+        "42895253"
+      ],
+      "related_trials": [
+        "NCT07246941"
+      ]
     },
     {
       "id": "h041",
@@ -944,7 +1038,10 @@
         "Novel finding (PMID 42395553) \u2014 not yet replicated or validated in independent HD models or human tissue",
         "CNS-penetrant WWOX modulators do not exist as a clinical drug class \u2014 novel chemistry development required"
       ],
-      "source": "PMID-42395553-WWOX-ATM-DDR-HD-2026"
+      "source": "PMID-42395553-WWOX-ATM-DDR-HD-2026",
+      "source_pmids": [
+        "42395553"
+      ]
     },
     {
       "id": "h042",
@@ -973,7 +1070,10 @@
         "AChE inhibitors produce well-known GI side effects (nausea, diarrhea, vomiting) at therapeutic doses \u2014 tolerability in HD patients already experiencing weight loss and dysphagia is a concern",
         "HD cognitive decline has a subcortical (striatal) rather than cortical (Alzheimer's) pattern \u2014 the striatal cholinergic circuitry differs from the basal forebrain-cortical cholinergic pathway that AChE inhibitors target in Alzheimer's; mechanism transfer is not guaranteed"
       ],
-      "source": "PMID42162688-systematic-review-2026-HD-pharmacotherapy-beyond-motor"
+      "source": "PMID42162688-systematic-review-2026-HD-pharmacotherapy-beyond-motor",
+      "source_pmids": [
+        "42162688"
+      ]
     },
     {
       "id": "h043",
@@ -1001,7 +1101,10 @@
         "Antibody therapy requires IV infusion; cost and access barriers for a rare disease population",
         "Cognitive and imaging signals in Phase 2 were in early-HD subgroup only; unclear if benefit extends to symptomatic HD"
       ],
-      "source": "SIGNAL-HD-NCT02481674-PMID-42393093"
+      "source": "SIGNAL-HD-NCT02481674-PMID-42393093",
+      "source_pmids": [
+        "42393093"
+      ]
     },
     {
       "id": "h044",
@@ -1028,7 +1131,10 @@
         "Cardiolipin stabilization improves function of all ETC complexes \u2014 selectivity for Complex II unclear",
         "HD mitochondrial dysfunction may be downstream of proteostasis/mHTT toxicity, not causally upstream"
       ],
-      "source": "PMID-42268521-July2026"
+      "source": "PMID-42268521-July2026",
+      "source_pmids": [
+        "42268521"
+      ]
     },
     {
       "id": "h045",
@@ -1199,7 +1305,10 @@
         "Mechanistic overlap with PDE10A inhibitors (h045) \u2014 additive benefit vs. single agent unclear",
         "Caffeine epidemiological data is associative and confounded by lifestyle factors"
       ],
-      "source": "PMID-42380167-JULY2026"
+      "source": "PMID-42380167-JULY2026",
+      "source_pmids": [
+        "42380167"
+      ]
     },
     {
       "id": "h051",
@@ -1230,7 +1339,10 @@
         "Chronic caspase-1/IL-1\u03b2 inhibition could impair host defense (infection susceptibility) \u2014 especially relevant for a lifetime HD preventive therapy",
         "Some NLRP3 activation may be neuroprotective (clearance of dead cells, alerting adaptive immunity) \u2014 blanket inhibition could theoretically impede tissue repair in striatum"
       ],
-      "source": "NLRP3-INFLAMMASOME-HD-NEUROINFLAMMATION-JULY2026"
+      "source": "NLRP3-INFLAMMASOME-HD-NEUROINFLAMMATION-JULY2026",
+      "source_pmids": [
+        "41906693"
+      ]
     },
     {
       "id": "h052",
@@ -1260,7 +1372,11 @@
         "p21 has paradoxical roles: in some cancer contexts it promotes survival via CDK-independent mechanisms that could theoretically promote senescence in neurons at high doses",
         "Haematological toxicity (neutropenia, grade 3-4) is the class-limiting toxicity \u2014 manageable in cancer with treatment breaks, but a lifetime HD preventive dosing schedule would require careful risk-benefit analysis"
       ],
-      "source": "PMID42409247-CDKN1A-MSN-PROTECTION-JULY2026"
+      "source": "PMID42409247-CDKN1A-MSN-PROTECTION-JULY2026",
+      "source_pmids": [
+        "42409247",
+        "42393093"
+      ]
     },
     {
       "id": "h053",
@@ -1290,7 +1406,11 @@
         "Autophagy/mitophagy hyperactivation could be harmful in neurons: excessive autophagy has been linked to neuronal autophagic cell death in some models; the therapeutic window requires careful dose optimisation",
         "Competing mechanism: the NR/NAD+ hypothesis (h021) already partly activates mitophagy via SIRT1 (which deacetylates and activates LC3 and mitophagy effectors) \u2014 UA's additive benefit on top of NR is unquantified"
       ],
-      "source": "PMID42268521-MITOPHAGY-PINK1-PARKIN-HD-JULY2026"
+      "source": "PMID42268521-MITOPHAGY-PINK1-PARKIN-HD-JULY2026",
+      "source_pmids": [
+        "42268521",
+        "31710411"
+      ]
     },
     {
       "id": "h054",
@@ -1347,7 +1467,10 @@
         "Cortistatin has broad hormonal effects via GHSR (growth hormone secretagogue receptor) \u2014 endocrine off-targets possible",
         "HD-specific preclinical models not yet shown \u2014 paper is a review/mechanistic analysis"
       ],
-      "source": "PMID-42415093-JULY2026"
+      "source": "PMID-42415093-JULY2026",
+      "source_pmids": [
+        "42415093"
+      ]
     },
     {
       "id": "h056",
@@ -1380,12 +1503,14 @@
       "id": "h057",
       "drug": "Genistein (soy isoflavone)",
       "target": "mTOR/autophagy / HSP70 chaperone / ER\u03b2 / NF-\u03baB / HDAC",
-      "rationale": "PMID 42411471 (2026, Frontiers in Bioscience): genistein, a naturally occurring soy isoflavone, reduces HD symptoms in female R6/1 mice. Genistein activates autophagy via mTOR inhibition (parallel to rapamycin/metformin but safer), upregulates heat-shock protein chaperones (HSP70) that assist misfolded mHTT refolding/clearance, inhibits NF-\u03baB-driven neuroinflammation, and acts as an ER\u03b2 agonist \u2014 providing estrogen receptor-mediated neuroprotection that may explain the observed sex-specific efficacy. Genistein also has mild HDAC inhibitory activity, converging with the epigenetic angle (h017 TET1). Human safety is well-established: studied in Phase 2/3 trials for lysosomal storage diseases (MPS I, MPS III) and has blood-brain barrier penetrance. Repurposing path is clear: dietary supplement grade, low cost, and multiple HD-relevant mechanisms.",
+      "rationale": "PMID 42411471 (2026, Frontiers in Bioscience): genistein, a naturally occurring soy isoflavone, reduces HD symptoms in female R6/1 mice. Genistein activates autophagy via mTOR inhibition (parallel to rapamycin/metformin but safer), upregulates heat-shock protein chaperones (HSP70) that assist misfolded mHTT refolding/clearance, inhibits NF-\u03baB-driven neuroinflammation, and acts as an ER\u03b2 agonist \u2014 providing estrogen receptor-mediated neuroprotection that may explain the observed sex-specific efficacy. Genistein also has mild HDAC inhibitory activity, converging with the epigenetic angle (h017 TET1). Human safety is well-established: studied in Phase 2/3 trials for lysosomal storage diseases (MPS I, MPS III) and has blood-brain barrier penetrance. Repurposing path is clear: dietary supplement grade, low cost, and multiple HD-relevant mechanisms. Refinement 2026-11-12: PMID 42500999 (Journal of Huntington's Disease, Nov 2026; Gaffke, Rintz, Podlacha et al.) tested genistein given early, before symptom onset, in R6/1 mice, asking whether it can prevent the appearance of severe HD symptoms rather than only correct them after onset. This changes the testable question from treatment to timing: a premanifest-start design with behavioural, biochemical and haematological endpoints. Score held at 74 because the new study comes from the same group and the same exon-1 model, so it is not an independent replication.",
       "scores": [
+        74,
         74
       ],
       "dates": [
-        "2026-07-09T00:04:17.000000"
+        "2026-07-09T00:04:17.000000",
+        "2026-11-12T18:22:49.908618"
       ],
       "status": "exploring",
       "evidence_for": [
@@ -1393,16 +1518,22 @@
         "Multi-mechanism: autophagy (mTOR inhibition), chaperone induction (HSP70), anti-inflammatory (NF-\u03baB), epigenetic (HDAC mild), ER\u03b2 neuroprotection",
         "Human safety established: Phase 2/3 trials in lysosomal storage diseases; FDA GRAS status",
         "BBB penetrance confirmed in CNS pharmacology studies",
-        "Converges with h017 (epigenetic TET1), h003 (autophagy), h001 (neuroinflammation) \u2014 mechanistic overlap validates shared pathway"
+        "Converges with h017 (epigenetic TET1), h003 (autophagy), h001 (neuroinflammation) \u2014 mechanistic overlap validates shared pathway",
+        "PMID 42500999 (Nov 2026): early (pre-symptomatic) genistein administration in R6/1 mice assessed for prevention of severe HD symptoms, with behavioural, biochemical and haematological markers; extends the earlier post-onset studies"
       ],
       "evidence_against": [
         "Efficacy observed in female R6/1 mice only \u2014 sex-specific effect raises questions about male HD patients",
         "R6/1 model expresses truncated HTT (exon 1 only) \u2014 may not fully replicate full-length mHTT pathology",
         "Genistein bioavailability is variable \u2014 gut microbiome converts genistein glucoside to aglycone (active form) with high inter-individual variation",
         "Phytoestrogen effects may be contraindicated in hormone-sensitive contexts",
-        "Effect sizes in mice not yet reported in full \u2014 abstract truncated in corpus"
+        "Effect sizes in mice not yet reported in full \u2014 abstract truncated in corpus",
+        "Both in vivo HD studies (PMID 42411471, 42500999) come from the same research group in the same R6/1 model; independent replication in a full-length HTT model (e.g. zQ175) is still missing. Abstract of 42500999 truncated in our corpus, so effect sizes were not verified this run"
       ],
-      "source": "PMID-42411471-2026"
+      "source": "PMID-42411471-2026",
+      "source_pmids": [
+        "42411471",
+        "42500999"
+      ]
     },
     {
       "id": "h058",
@@ -1456,6 +1587,9 @@
         "p53 activation can trigger neuronal apoptosis \u2014 requires dose-calibration",
         "CNS penetration of MDM2 inhibitors variable; nutlin-3a BBB data limited",
         "Oncology-optimized compounds may have off-target effects in neurons"
+      ],
+      "source_pmids": [
+        "42409247"
       ]
     },
     {
@@ -1484,7 +1618,10 @@
         "Manufacturing at clinical scale is expensive and not standardized",
         "The specific trial and its design/cargo are unknown \u2014 may be biomarker/diagnostic rather than therapeutic"
       ],
-      "source": "ClinicalTrials-EVs-for-HD-RECRUITING-2026"
+      "source": "ClinicalTrials-EVs-for-HD-RECRUITING-2026",
+      "source_pmids": [
+        "42361862"
+      ]
     },
     {
       "id": "h061",
@@ -1542,7 +1679,10 @@
         "Somatic instability suppression is a novel clinical endpoint \u2014 no validated regulatory path for a drug that slows CAG expansion rather than directly treating symptoms",
         "FAN1 protein levels/activity in post-mitotic HD striatal neurons vs. dividing fibroblasts may differ \u2014 preclinical models may not predict CNS pharmacodynamics"
       ],
-      "source": "PMID-42413168-somatic-instability-era-HD-targeted-therapies-2026-GeM-HD-FAN1-GWAS"
+      "source": "PMID-42413168-somatic-instability-era-HD-targeted-therapies-2026-GeM-HD-FAN1-GWAS",
+      "source_pmids": [
+        "42413168"
+      ]
     },
     {
       "id": "h063",
@@ -1569,7 +1709,10 @@
         "PCNA inhibitors in cancer target replication, not BER \u2014 selectivity for BER gap-fill vs. replication fork is unproven for CNS",
         "Somatic CAG expansion in neurons is post-mitotic (transcription-coupled BER, not replication) \u2014 mechanism validation needed"
       ],
-      "source": "HDBUZZ-JULY2026-GAP-SEAL"
+      "source": "HDBUZZ-JULY2026-GAP-SEAL",
+      "source_pmids": [
+        "42413168"
+      ]
     },
     {
       "id": "h064",
@@ -1596,7 +1739,10 @@
         "p21 upregulation must be tuned carefully \u2014 excessive p21 can induce senescence, which is counterproductive in post-mitotic neurons",
         "Blood-brain barrier penetration varies significantly across HDAC inhibitor classes; vorinostat achieves modest CNS levels"
       ],
-      "source": "PMID-42409247-CDKN1A-MSN-2026"
+      "source": "PMID-42409247-CDKN1A-MSN-2026",
+      "source_pmids": [
+        "42409247"
+      ]
     },
     {
       "id": "h065",
@@ -1626,7 +1772,10 @@
         "Amantadine's dopamine-facilitating mechanism is less relevant post-striatal neurodegeneration when dopamine neurons are compromised",
         "Better-characterized neuroprotective NMDA blockers (riluzole, ceftriaxone) already exist in or adjacent to the tracker"
       ],
-      "source": "PMID-42162688-glutamatergic-HD-pharmacotherapy-review-2026"
+      "source": "PMID-42162688-glutamatergic-HD-pharmacotherapy-review-2026",
+      "source_pmids": [
+        "42162688"
+      ]
     },
     {
       "id": "h066",
@@ -1712,7 +1861,10 @@
         "AQP4 is expressed on astrocyte endfeet near vessels \u2014 modulating it pharmacologically without disrupting other astrocyte functions is non-trivial",
         "mHTT aggregates may be too large for glymphatic clearance (glymphatic clears soluble proteins preferentially)"
       ],
-      "source": "PMID-42430835-JUNE2026"
+      "source": "PMID-42430835-JUNE2026",
+      "source_pmids": [
+        "42430835"
+      ]
     },
     {
       "id": "h069",
@@ -1741,7 +1893,10 @@
         "MB is a monoamine oxidase inhibitor (MAO-A/B) at higher doses \u2014 serotonin syndrome risk if combined with SSRIs (commonly used in HD for psychiatric symptoms)",
         "Dose optimization is non-trivial: neuroprotective MB doses may differ substantially from the approved methemoglobinemia dose (1-2 mg/kg IV); oral bioavailability at neuroprotective doses needs HD-specific PK study"
       ],
-      "source": "PMC12610986-METHYLENE-BLUE-HD-2026"
+      "source": "PMC12610986-METHYLENE-BLUE-HD-2026",
+      "source_pmids": [
+        "42939402"
+      ]
     },
     {
       "id": "h070",
@@ -1857,6 +2012,9 @@
         "NTRC compounds are chemical probes, not drug candidates; significant optimization required for drug-like properties (bioavailability, selectivity, CNS penetration)",
         "No HD clinical trial; earliest feasible FIH timeline is 2028-2030 pending probe-to-lead development",
         "Selectivity challenge: inhibiting MLH3 nick-endonuclease without affecting MLH1-PMS2 (MutL\u03b1) canonical MMR function requires careful structure-guided design"
+      ],
+      "source_pmids": [
+        "42436050"
       ]
     },
     {
@@ -1915,7 +2073,10 @@
         "No CDK5 inhibitor currently in HD clinical trial; roscovitine phase 2 data are in oncology and CF, not neurology",
         "CDK5/p25 contribution is one node among many in the HD MSN death cascade \u2014 unlikely to be sufficient as a monotherapy"
       ],
-      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
+      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026",
+      "source_pmids": [
+        "42409247"
+      ]
     },
     {
       "id": "h076",
@@ -2002,7 +2163,10 @@
         "No HD-specific LSD1 clinical trial currently exists \u2014 translational gap between oncology phase 1/2 data and neurodegenerative disease application",
         "BDNF restoration via LSD1 inhibition may partially overlap with h037 (BDNF transcriptional de-repression) and h064 (HDAC1/2 inhibition partially disrupts CoREST) \u2014 additive but not fully orthogonal"
       ],
-      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
+      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION",
+      "source_pmids": [
+        "14563922"
+      ]
     },
     {
       "id": "h079",
@@ -2029,7 +2193,10 @@
         "Risk: p21 induction in mHTT-stressed neurons could trigger apoptotic signaling rather than survival",
         "Flavonoid mechanisms are pleiotropic \u2014 specific CDKN1A contribution vs. other effects would need dissection"
       ],
-      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026"
+      "source": "PMID-42409247-CDKN1A-MSN-HD-JULY2026",
+      "source_pmids": [
+        "42409247"
+      ]
     },
     {
       "id": "h080",
@@ -2057,7 +2224,10 @@
         "Selectivity challenge: blocking mHTT multimerization without disrupting wild-type HTT function is not yet achieved by any clinical-stage compound",
         "mHTT oligomers may be protective scaffolds in some contexts; complete multimerization blockade requires careful dose-titration"
       ],
-      "source": "PMID-42436982-HTT-multimerization-model-JULY2026"
+      "source": "PMID-42436982-HTT-multimerization-model-JULY2026",
+      "source_pmids": [
+        "42436982"
+      ]
     },
     {
       "id": "h081",
@@ -2113,7 +2283,10 @@
         "mHTT reduction via this pathway would be partial (nuclear export + YTHDF2 decay, not targeted degradation like PROTACs)",
         "ALKBH5 inhibitors are early-stage compounds without established CNS PK data"
       ],
-      "source": "PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026"
+      "source": "PMID-42373817-NUCLEAR-RNA-CLUSTERS-HD-JULY2026",
+      "source_pmids": [
+        "42373817"
+      ]
     },
     {
       "id": "h083",
@@ -2143,8 +2316,686 @@
         "Need CNS penetrance validation for any small-molecule hit",
         "Mechanism suppresses expansion but does not remove existing mHTT protein"
       ]
+    },
+    {
+      "id": "h084",
+      "drug": "Berbamine (BBM)",
+      "target": "Src/AKT1/NF-kB signaling; Src-mediated mitophagy suppression",
+      "rationale": "A bisbenzylisoquinoline alkaloid that improved motor and cognitive deficits in two HD mouse models (3-NP and B6-hHTT130-N transgenic) in PMID 42407179 (Oct 2026). Network pharmacology and molecular assays point to inhibition of Src/AKT1/NF-kB signaling and relief of Src-mediated mitophagy suppression, linking neuroinflammation and mitochondrial quality control. Preclinical only, from a single report; the mechanism comes from network pharmacology plus follow-up assays and needs independent replication. Distinct from tracked mitochondrial and anti-inflammatory entries because it targets the Src kinase node.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-10-28T00:22:26.658887"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42407179"
+      ],
+      "evidence_for": [
+        "PMID 42407179: improved motor and cognitive outcomes in 3-NP and hHTT130-N transgenic mice",
+        "Convergent network pharmacology and molecular readouts on Src/AKT1/NF-kB",
+        "Targets mitophagy, a pathway of interest in HD mitochondrial dysfunction"
+      ],
+      "evidence_against": [
+        "Single study, no independent replication",
+        "3-NP is a toxin model that only partly mirrors HD genetics",
+        "CNS exposure, dosing and safety of berbamine in humans for HD are not established",
+        "Network pharmacology predictions can overstate target specificity"
+      ]
+    },
+    {
+      "id": "h091",
+      "drug": "Allopregnanolone / GPER1 and ER\u03b2 neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
+      "target": "GABA-A neurosteroid site; GPER1; estrogen receptor beta",
+      "rationale": "A Sep 2026 review (PMID 42811636) frames ER\u03b2, GPER1 and progesterone-derived neurosteroids such as allopregnanolone as candidate modulators of excitotoxicity, mitochondrial stress and neuroinflammation in HD. Approved neurosteroid GABA-A modulators (brexanolone, zuranolone) offer a repurposing route for testing. Review-level translational hypothesis only; distinct from h057 genistein, which is a single phytoestrogen acting on several pathways.",
+      "scores": [
+        52
+      ],
+      "dates": [
+        "2026-10-28T06:22:34.114506"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42811636"
+      ],
+      "evidence_for": [
+        "PMID 42811636 review proposes receptor-specific neuroendocrine modulation in HD",
+        "Approved neurosteroid drugs already exist with known human safety profiles",
+        "Genistein (h057) shows benefit in female R6/1 mice, hinting at estrogen-pathway relevance"
+      ],
+      "evidence_against": [
+        "Review article, no new HD experimental data",
+        "Sex-specific effects and hormone-sensitive risks need careful study",
+        "Peripheral dosing of brexanolone/zuranolone has not been tested in HD models",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h092",
+      "drug": "Rab11 pathway modulators (Rab11 GEF/GAP activity restorers, recycling-endosome trafficking enhancers)",
+      "target": "Rab11 GTPase; recycling endosome vesicular trafficking",
+      "rationale": "A Sep 2026 review (PMID 42786547) summarizes how mutant HTT disrupts Rab11-dependent recycling endosome trafficking and membrane dynamics, and highlights the Rab11 GEF/GAP regulators as candidate handles for restoring vesicular trafficking. Not previously tracked: h015 covers axonal transport motors, not Rab11 recycling-endosome biology. Review-level hypothesis; no selective drug-like Rab11 modulators exist yet.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-10-28T12:40:35.835007"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42786547"
+      ],
+      "evidence_for": [
+        "PMID 42786547 reviews Rab11 dysfunction and defective membrane dynamics in HD",
+        "HTT is implicated in vesicular trafficking, giving a plausible mechanistic link",
+        "Rab11 GEF/GAP regulators offer more tractable nodes than the GTPase itself"
+      ],
+      "evidence_against": [
+        "Review article, no new experimental data",
+        "No selective, brain-penetrant Rab11 modulators are available",
+        "Rab11 is broadly essential, so on-target toxicity is a concern",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h093",
+      "drug": "Aggregate-responsive synthetic autophagy gene circuit (ARAA; conformation-sensitive intrabody driving TFEB-linked autophagy)",
+      "target": "Aggregated polyQ mHTT species; TFEB-linked autophagy activation",
+      "rationale": "A Sep 2026 Advanced Science report (PMID 42801535, Zhu et al.) engineered a synthetic gene circuit (ARAA) that couples recognition of aggregated polyQ species, via a conformation-sensitive intrabody on a repurposed bacterial NarX-NarL sensor, to on-demand autophagy activation, and reports reduced pathology in R6/2 mice. Keywords indicate TFEB and immunoliposome delivery. Not previously tracked: existing autophagy entries (e.g. h053 urolithin A mitophagy) are small-molecule or pathway modulators, not aggregate-gated gene circuits. The appeal is selectivity for toxic species over wild-type protein. Details beyond the abstract excerpt were not reviewed.",
+      "scores": [
+        41
+      ],
+      "dates": [
+        "2026-10-28T18:23:12.277967"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42801535"
+      ],
+      "evidence_for": [
+        "PMID 42801535 reports mitigated disease pathology in R6/2 mice",
+        "Aggregate-gated activation could spare wild-type huntingtin",
+        "Autophagy/TFEB is a well-studied clearance route"
+      ],
+      "evidence_against": [
+        "Single preclinical report in a fast, severe transgenic model",
+        "Synthetic circuit with bacterial components raises immunogenicity and delivery questions",
+        "Brain delivery via immunoliposomes is unproven in humans",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h094",
+      "drug": "Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE pathway activator)",
+      "target": "Nrf2/ARE antioxidant response; proteostasis and autophagy modulation; NF-kB neuroinflammation",
+      "rationale": "An Oct 2026 Molecular Neurobiology review (PMID 42891785, Kumari, Gupta, Devi) summarizes evidence that Withaferin A has antioxidant, anti-inflammatory and proteostasis-modulating activity relevant to HD biology (mHTT aggregation, impaired autophagy, mitochondrial dysfunction, oxidative stress). Keywords point to the Nrf2/ARE pathway. Not previously tracked as a hypothesis: h027 (NAC) and h057 (genistein) address oxidative stress or proteostasis but not through a withanolide Nrf2 activator. Only the truncated abstract was reviewed, and this is a review of mostly preclinical work, so specific effect sizes are unknown to us.",
+      "scores": [
+        38
+      ],
+      "dates": [
+        "2026-11-02T12:30:41.309154"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42891785"
+      ],
+      "evidence_for": [
+        "PMID 42891785 reviews antioxidant, anti-inflammatory and proteostasis effects in HD-relevant models",
+        "Nrf2/ARE activation is a mechanistically coherent route to reduce oxidative stress",
+        "Natural-product origin with existing human use of Withania extracts"
+      ],
+      "evidence_against": [
+        "Review article, not a new controlled experiment; underlying models are mostly toxin or cell based",
+        "Withaferin A is a reactive electrophile with a narrow therapeutic window and brain exposure is unclear",
+        "No HD clinical data for purified Withaferin A",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h095",
+      "drug": "Miro1 (RHOT1) modulators (mitochondrial trafficking and mitophagy restorers; Miro1 reducers/stabilizers)",
+      "target": "Miro1/RHOT1 (mitochondrial Rho GTPase 1); mitochondrial transport, Ca2+ homeostasis, PINK1-Parkin mitophagy",
+      "rationale": "An Oct 2026 review in Current Neurovascular Research (PMID 42865193, Ahamed and Aran) argues that Miro1 dysregulation may contribute to mitochondrial dysfunction in HD through impaired mitochondrial trafficking, calcium handling and mitophagy. Not previously tracked: h015 covers kinesin/dynein axonal transport motors and h053 covers urolithin A/PINK1-Parkin mitophagy, but neither targets the Miro1 adaptor that links mitochondria to those motors. Only the truncated abstract was reviewed, and this is a review rather than new experimental data, so effect sizes and the best direction of modulation are unknown to us. No selective Miro1 drug is known to us, so this is a target-level idea.",
+      "scores": [
+        34
+      ],
+      "dates": [
+        "2026-11-03T12:22:27.376599"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42865193"
+      ],
+      "evidence_for": [
+        "PMID 42865193 reviews Miro1 roles in mitochondrial trafficking, calcium homeostasis and mitophagy in HD",
+        "Mitochondrial dysfunction is a well-established HD feature, making trafficking adaptors a coherent target",
+        "Miro1 sits at the junction of two already-tracked themes (axonal transport h015, mitophagy h053)"
+      ],
+      "evidence_against": [
+        "Review article, not a new controlled experiment",
+        "No selective, brain-penetrant Miro1 modulator is known to us",
+        "Direction of benefit (more or less Miro1) is unresolved",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h096",
+      "drug": "CAG/CTG repeat contraction via targeted Cas9 nickase (repeat-targeted nickase editing)",
+      "target": "Expanded CAG repeat in HTT (somatic and germline length); repeat contraction rather than HTT knockdown",
+      "rationale": "A Science Translational Medicine report (PMID 42905851, Murillo et al., Oct 2026) shows a CRISPR-Cas9 nickase targeted to CAG/CTG repeats drives efficient repeat contractions in HD patient-derived neurons and astrocytes, and is associated with phenotypic improvement in an HD mouse model. Because repeat length explains most variation in disease severity, shortening the repeat is a distinct mechanism from MSH3 inhibition (h083), Msh3 knockout (h013) or HTT lowering. Not previously tracked. Only the truncated abstract was reviewed; delivery, off-target nicking and durability are open questions.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-07T00:24:39.507960"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42905851"
+      ],
+      "evidence_for": [
+        "PMID 42905851 reports repeat contraction in patient-derived neurons and astrocytes",
+        "Phenotypic improvement reported in an HD mouse model",
+        "Repeat length is the major determinant of disease severity"
+      ],
+      "evidence_against": [
+        "Abstract-only review; magnitude and durability of contraction not assessed",
+        "Brain-wide in vivo delivery of editors is unsolved in humans",
+        "Off-target nicking and genome-integrity risks need study",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h097",
+      "drug": "Astrocytic mu-crystallin (Crym) restoration (astrocyte-targeted gene or expression-restoring approach)",
+      "target": "Crym / mu-crystallin in striatal astrocytes; also a candidate CSF biomarker",
+      "rationale": "A Neuron paper (PMID 42863471, Ollivier et al., Oct 2026) reports reduced astrocytic Crym and mu-crystallin in human HD tissue, CSF and HD mouse models, and that selective astrocytic mu-crystallin restoration in an HD mouse model improved astrocyte and neuronal morphology, electrophysiology, gene expression and early compulsive/repetitive behaviours. This is an astrocyte-centred, non-HTT-lowering angle not previously tracked (no Crym entry in h001-h096). The CSF finding also suggests a biomarker use. Only the truncated abstract was reviewed; how to restore Crym pharmacologically is unknown.",
+      "scores": [
+        40
+      ],
+      "dates": [
+        "2026-11-07T06:22:12.929447"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42863471"
+      ],
+      "evidence_for": [
+        "PMID 42863471: Crym reduced in human HD tissue, CSF and mouse models",
+        "Astrocyte-selective restoration improved cellular and early behavioural phenotypes in a mouse model"
+      ],
+      "evidence_against": [
+        "Abstract-only review; effect sizes and durability not assessed",
+        "No drug-like way to raise Crym is established; would need gene delivery",
+        "Mouse-model findings may not translate to humans",
+        "Educational hypothesis only, not clinical advice"
+      ]
+    },
+    {
+      "id": "h098",
+      "drug": "Rhes-pathway inhibitors (farnesyltransferase inhibitor lonafarnib; Rhes SUMOylation blockers)",
+      "target": "Rhes (RASD2) striatal GTPase; PINK1/Parkin mitophagy axis",
+      "rationale": "PMID 42979923 (J Integr Neurosci, Oct 2026) reviews Rhes, a striatum-enriched GTPase, as a candidate modulator of PINK1/Parkin-dependent mitophagy in HD, a possible explanation for why mutant huntingtin harms striatal neurons selectively. Rhes requires farnesylation for membrane association, so the FDA-approved farnesyltransferase inhibitor lonafarnib (used in progeria) is a repurposing hypothesis to test in HD models. Hypothesis only; no HD efficacy data is cited here, and the review itself frames Rhes as a potential modulator. Distinct from tracked generic mitophagy and PINK1 entries because the target is the striatal-restricted Rhes node.",
+      "scores": [
+        58
+      ],
+      "dates": [
+        "2026-11-08T18:22:28.599229"
+      ],
+      "status": "preclinical",
+      "source_pmids": [
+        "42979923"
+      ],
+      "evidence_for": [
+        "PMID 42979923 (Oct 2026): Rhes proposed as a modulator of PINK1/Parkin mitophagy in HD",
+        "Rhes expression is enriched in striatum, matching selective vulnerability",
+        "Lonafarnib is already approved for another indication, giving human safety data"
+      ],
+      "evidence_against": [
+        "Source is a review; the Rhes-mitophagy link is proposed, not clinically validated",
+        "Farnesyltransferase inhibitors affect many farnesylated proteins (off-target risk)",
+        "CNS penetrance of lonafarnib is unconfirmed",
+        "No HD-specific lonafarnib data was found in this run"
+      ]
+    },
+    {
+      "id": "h099",
+      "drug": "Border-associated macrophage (BAM) preservation / CSF-flow support (CSF1R-sparing immunomodulation; caution flag on pan-macrophage CSF1R-inhibitor depletion such as PLX3397/PLX5622)",
+      "target": "Border-associated (perivascular, meningeal, choroid plexus) macrophages; CSF flow and brain-border waste clearance",
+      "rationale": "PMID 42856241 (bioRxiv preprint, Oct 2026) reports that depleting border-associated macrophages (BAMs) in the zQ175DN HD mouse impairs CSF flow and worsens extranuclear mutant huntingtin aggregation. That points to BAMs as a protective, clearance-supporting cell type at the brain's borders, separate from parenchymal microglia. Two testable ideas follow: (1) strategies that preserve or support BAM function could help clearance of extranuclear mHTT, and (2) CSF1R inhibitors, which deplete microglia and BAMs and have been explored in HD mouse models for microglial depletion, may carry a hidden clearance cost that should be measured. Hypothesis only: single mouse-model preprint, only the title, keywords and abstract opening were available in this run. Distinct from h068 (glymphatic enhancers acting on AQP4 / sleep / CSF production) because the target here is the macrophage population that regulates border CSF dynamics, and distinct from h001/h039/h043/h051 which aim to suppress inflammation rather than preserve a protective immune cell.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-11-10T18:23:16.332099"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42856241"
+      ],
+      "evidence_for": [
+        "PMID 42856241 (Oct 2026 preprint): BAM depletion in zQ175DN mice impairs CSF flow and exacerbates extranuclear mHTT aggregation",
+        "Links an immune cell population to brain-border waste clearance in an established HD knock-in model",
+        "Gives a concrete safety readout (CSF flow, extranuclear mHTT) for any CSF1R-inhibitor microglia-depletion approach in HD"
+      ],
+      "evidence_against": [
+        "Single preprint, not yet peer reviewed; mouse model only",
+        "Loss-of-function result: showing depletion harms does not show that boosting BAMs helps",
+        "No BAM-selective drug exists today; CSF1/IL-34 axis agonism would also act on microglia",
+        "Full text was not retrieved in this run (PubMed API blocked by proxy); claims limited to title, keywords and abstract opening"
+      ]
+    },
+    {
+      "id": "h100",
+      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3\u03b1-selective vs GSK-3\u03b2-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
+      "target": "GSK3A vs GSK3B isozymes; downstream mTORC1-lysosome, mitochondrial and cytoskeletal signaling",
+      "rationale": "PMID 43001729 (J Neurochem, Nov 2026) treated patient-derived HD fibroblasts with inhibitors selective for GSK-3\u03b1 or for GSK-3\u03b2 and reports that the two isozymes drive distinct cellular responses, with keywords pointing to mTORC1, lysosome, mitochondria and cytoskeleton readouts from proteomic analysis. The testable idea: picking the right isozyme could keep the HD-relevant benefit of GSK-3 inhibition while avoiding the on-target liabilities of blocking both (for example Wnt/beta-catenin activation, which pan-GSK-3 inhibition triggers and GSK-3\u03b1-selective inhibition was designed to avoid). Distinct from h002 (lithium), which inhibits both isozymes non-selectively and was framed around TDP-43. Hypothesis only: the abstract in our corpus is truncated, so which isozyme looked more favourable in HD cells, and which exact compounds were used, are not confirmed in this run; BRD0705 / BRD3731 are named as examples of published isozyme-selective tools, not as the compounds in this paper.",
+      "scores": [
+        50
+      ],
+      "dates": [
+        "2026-11-11T06:26:05.468442"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "43001729"
+      ],
+      "evidence_for": [
+        "PMID 43001729 (Nov 2026): GSK-3\u03b1- and GSK-3\u03b2-selective inhibition produce distinct cellular responses in patient-derived HD fibroblasts",
+        "Readouts span pathways already implicated in HD (mTORC1, lysosome, mitochondria, cytoskeleton), measured by proteomics in human patient cells",
+        "Lithium (h002), a non-selective GSK-3 inhibitor, is already tracked; isozyme selectivity is a concrete way to refine that idea"
+      ],
+      "evidence_against": [
+        "Fibroblasts are not neurons; striatal neuron and in vivo data are still needed",
+        "Abstract was truncated in our corpus and full text not retrieved (PubMed blocked by proxy); direction of effect per isozyme not confirmed here",
+        "No isozyme-selective GSK-3 inhibitor has been tested in HD patients; available compounds are research tools",
+        "Source paper came from the open 2026-11-10 data refresh (PR #391), not yet merged into main's data.json"
+      ]
+    },
+    {
+      "id": "h101",
+      "drug": "miR-196a replacement therapy (AAV-delivered miR-196a or synthetic miR-196a mimic)",
+      "target": "miR-196a / RAD23B-mediated proteasomal clearance of mutant huntingtin aggregates",
+      "rationale": "PMID 42786474 (J Biomed Sci, Sep 2026) reports that the microRNA miR-196a lowers mutant huntingtin aggregates, and identifies Rad23b-mediated degradation as the mechanism, building on the same group's earlier work showing miR-196a improves pathological phenotypes in HD models. RAD23B is a ubiquitin-receptor shuttle that hands poly-ubiquitinated substrates to the proteasome, so this points at a clearance route that is distinct from the autophagy-centred ideas already tracked. The testable idea: restore or raise miR-196a in striatum (AAV-delivered miR-196a cassette, or a synthetic mimic) and ask whether RAD23B-dependent proteasomal clearance of aggregates follows. Distinct from h033 (AMT-130), which uses an artificial miRNA scaffold to silence HTT mRNA before it is translated; h101 acts downstream on the protein that is already made and aggregated, which would also matter for carriers who are already symptomatic. PMID 42716230 (Neurobiol Dis, Oct 2026) is a review framing miRNA dysregulation across polyglutamine diseases as both a biomarker and a therapeutic axis, which supports the general direction.",
+      "scores": [
+        48
+      ],
+      "dates": [
+        "2026-11-11T12:24:56.608529"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42786474",
+        "42716230"
+      ],
+      "evidence_for": [
+        "PMID 42786474 (Sep 2026): miR-196a reduces mutant huntingtin aggregates via Rad23b-mediated degradation",
+        "Follows the same group's earlier reports that miR-196a improves pathological phenotypes in HD models",
+        "Targets protein already aggregated, so it is complementary to HTT-lowering approaches (ASOs, AMT-130) rather than competing with them",
+        "AAV delivery of a miRNA cassette to striatum is an established route in HD (AMT-130 uses the same delivery class)"
+      ],
+      "evidence_against": [
+        "Single group's line of work; independent replication of the Rad23b mechanism was not found in our corpus",
+        "A microRNA has many targets, so off-target transcript effects in neurons are a real risk and were not assessed here",
+        "Abstract in our corpus is truncated and full text was not retrieved (PubMed blocked by the egress proxy this run), so model system, dose and effect size are not confirmed",
+        "No human data; no miR-196a product exists for any indication"
+      ]
+    },
+    {
+      "id": "h102",
+      "drug": "Lycium barbarum glycopeptide (LbGP; goji berry-derived glycoconjugate)",
+      "target": "Mutant huntingtin aggregation and downstream striatal neuropathology (precise molecular target not confirmed in our corpus)",
+      "rationale": "PMID 42821422 (Neural Regeneration Research, Sep 2026; 24 authors) reports that Lycium barbarum glycopeptide (LbGP), a purified glycoconjugate from goji berry, alleviates neuropathology in Huntington's disease mouse models. This paper sat in data/corpus.json since the 2026-11-02 paper scout without being turned into a hypothesis. LbGP is interesting for a data-driven reason: it is a defined, orally deliverable natural-product fraction with a prior research record in other neurodegeneration and retinal models, which makes it a candidate for a fast, low-cost confirmatory study rather than a long discovery programme. The testable idea: replicate the reported neuropathology rescue in an independent HD mouse model (for example zQ175) with pre-registered endpoints (mHTT aggregate load, striatal volume, motor tests) and identify which mechanism carries the effect. Distinct from h094 (Withaferin A), which is a single small-molecule steroidal lactone acting through Nrf2/ARE; LbGP is a glycopeptide fraction with a different chemistry and a separate evidence trail.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-11T18:22:42.046223"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42821422"
+      ],
+      "evidence_for": [
+        "PMID 42821422 (Sep 2026): LbGP alleviates neuropathology in HD mouse models (plural models per the title)",
+        "Large multi-author study (24 authors), suggesting a substantial body of work rather than a single pilot",
+        "Orally deliverable natural-product fraction, so a confirmatory animal study is cheap and fast",
+        "Complements HTT-lowering approaches: if it acts on downstream pathology it could be combined rather than compete"
+      ],
+      "evidence_against": [
+        "Abstract in our corpus is truncated before the results; mechanism, dose, models and effect sizes are not confirmed here",
+        "Natural-product fractions vary batch to batch; standardisation and pharmacokinetics (including brain exposure of a glycopeptide) are open questions",
+        "Mouse data only; no human HD data and no independent replication found in our corpus",
+        "Natural-product neuroprotection claims in HD have a mixed translation record, so the prior should stay modest (score 44)"
+      ]
+    },
+    {
+      "id": "h103",
+      "drug": "Esketamine (intranasal; NMDA receptor modulator) for treatment-resistant depression in HD",
+      "target": "NMDA receptor / glutamatergic signalling; symptomatic target: depression and mood symptoms in HD (not disease modification)",
+      "rationale": "PMID 42752279 (Journal of Huntington's Disease, Sep 2026; Saft, Jessen, Kiefner, Juckel) reports a person with HD and long-standing treatment-resistant depression whose mood improved markedly within three days of intranasal esketamine (Beck Depression Inventory 29 to 5), with benefit described at three-month follow-up. This paper sat in the paper-scout corpus since 2026-11-01 without becoming a hypothesis, and no ketamine or esketamine entry existed in the tracker. Mood symptoms are among the most impactful parts of HD for families, and esketamine is already an approved medicine for treatment-resistant depression in several regions, so the open question is not 'does the drug exist' but 'does it behave the same way in the HD brain'. The testable idea: use existing observational infrastructure (for example Enroll-HD clinical records) or a small, carefully monitored open-label case series run by HD specialist centres to measure response rate, durability and tolerability, with particular attention to chorea, cognition and blood pressure. Distinct from h090 (SOM3355, chorea) and from the glutamate-excitotoxicity hypotheses already tracked, which aim at neuroprotection; h103 is explicitly a quality-of-life / symptomatic hypothesis.",
+      "scores": [
+        38
+      ],
+      "dates": [
+        "2026-11-12T06:23:54.687056"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42752279"
+      ],
+      "evidence_for": [
+        "PMID 42752279 (Sep 2026): single HD case with large, fast improvement in a validated depression scale (BDI 29 to 5) after intranasal esketamine, sustained at three-month follow-up",
+        "Reported by an established HD specialist clinic in a peer-reviewed HD-focused journal",
+        "Esketamine is an already-approved therapy for treatment-resistant depression, so safety monitoring frameworks and dosing protocols exist",
+        "Rapid-onset mechanism differs from monoaminergic antidepressants, which is relevant when several standard antidepressants have not helped"
+      ],
+      "evidence_against": [
+        "n=1 case report: no control group, possible regression to the mean and expectancy effects; cannot estimate a response rate",
+        "NMDA modulation in a disease with altered glutamatergic signalling could interact with cognition, psychiatric symptoms or movement; HD-specific tolerability is unknown",
+        "Requires supervised administration with blood pressure and dissociation monitoring, which limits access",
+        "Symptomatic only: no expectation of slowing HD progression. Not medical advice; any use is a clinician's decision"
+      ]
+    },
+    {
+      "id": "h104",
+      "drug": "Class II HDAC modulation: HDAC6-selective inhibitors (tubastatin A, ricolinostat/ACY-1215) and HDAC4 reduction",
+      "target": "Class IIb HDAC6 (alpha-tubulin deacetylase; axonal transport) and class IIa HDAC4 (cytoplasmic mHTT aggregation / MEF2 signalling)",
+      "rationale": "PMID 42875680 (Molecular Neurobiology, Oct 2026; Gupta et al.) reviews class II histone deacetylases as neural-homeostasis targets: class IIa enzymes (HDAC4/5/7/9) act mainly as signal-responsive scaffolds that shuttle between nucleus and cytoplasm, while class IIb HDAC6 is a cytoplasmic deacetylase of alpha-tubulin. This paper sat unanalyzed in the paper-scout corpus since 2026-10-15 and was flagged in the 2026-11-11 and 2026-11-12 loop logs as uncovered: the tracker's only HDAC hypothesis (h064) targets class I HDAC1/2/3 for p21 induction. Two HD-specific lines of earlier work make class II worth a separate entry. (1) HDAC6: tubulin acetylation is reduced in HD brain, and HDAC6 inhibition restored microtubule-dependent BDNF vesicle transport in HD cell models (Dompierre et al., J Neurosci 2007). (2) HDAC4: genetic reduction of HDAC4 in R6/2 mice reduced cytoplasmic mHTT aggregates, restored synaptic and transcriptional readouts and extended survival, through a mechanism independent of histone deacetylase activity (Mielcarek et al., PLoS Biology 2013). The testable idea: compare a brain-penetrant HDAC6-selective inhibitor against HDAC4-lowering (antisense) in the same HD model, with axonal-transport, aggregate and motor endpoints, to learn which class II arm carries the benefit. Distinct from h064 (class I, nuclear chromatin, p21) and h070 (CBP acetyltransferase writer).",
+      "scores": [
+        46
+      ],
+      "dates": [
+        "2026-11-12T12:22:53.141180"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42875680"
+      ],
+      "evidence_for": [
+        "PMID 42875680 (Oct 2026): review positions class IIa and IIb HDACs as mechanistically distinct, neural-specific targets rather than generic chromatin regulators",
+        "HDAC6 inhibition increased tubulin acetylation and rescued BDNF vesicle transport deficits in HD cell models (Dompierre et al., J Neurosci 2007)",
+        "HDAC4 reduction delayed cytoplasmic mHTT aggregation and improved phenotype and survival in R6/2 mice (Mielcarek et al., PLoS Biol 2013)",
+        "Selective HDAC6 inhibitors (ricolinostat/ACY-1215) have human safety data from oncology trials and avoid much of the haematologic toxicity of pan-HDAC inhibitors"
+      ],
+      "evidence_against": [
+        "Source is a broad review, not new HD data; abstract truncated in our corpus and full text not retrieved this run",
+        "HDAC6 genetic knockout did not improve the R6/2 phenotype despite raised tubulin acetylation (Bobrowska et al., PLoS One 2011), so HDAC6 alone may not be sufficient",
+        "HDAC4 benefit appears scaffold-dependent rather than catalytic, so small-molecule catalytic inhibitors may not reproduce it; lowering approaches (antisense) would be needed",
+        "Brain penetration of current HDAC6-selective inhibitors is limited; chronic CNS exposure data are sparse. Not medical advice"
+      ]
+    },
+    {
+      "id": "h105",
+      "drug": "LIG1 fidelity modulation (DNA ligase 1 high-fidelity mimetics, K845N-like substrate discrimination)",
+      "target": "DNA ligase 1 (LIG1), the nick-sealing step of the somatic CAG expansion pathway (MutSbeta -> MutLgamma -> Pol-delta -> LIG1, opposed by FAN1)",
+      "rationale": "PMID 41770933 (PNAS, Mar 2026; Lee, Kim, Beier, Kovalenko et al.) reports that an HD modifier variant in LIG1 increases ligase fidelity and suppresses somatic CAG repeat expansion. The paper has been sitting unanalyzed in the paper-scout corpus since 2026-03-28, and LIG1 appears only as a pathway label in the EXP-004 somatic-CAG experiment; no tracker entry covered it. The tracker already holds every other node of that pathway: MSH3 (h013 genetic KO, h083 ATPase inhibitors), PMS1 (h067, h072), MLH3 (h073), Pol-beta/BER gap-fill (h063) and FAN1 (h062). LIG1 was the missing final step. What makes it a distinct hypothesis rather than another inhibitor idea: the human-genetics signal points to a ligase that discriminates substrates better, i.e. a gain of selectivity, so the therapeutic goal is to bias LIG1 toward high-fidelity ligation (or to mimic the variant's altered active-site behaviour) rather than to block the enzyme, which is essential for replication. Testable first step with no new chemistry: use the published K845N knock-in mice and LIG1-variant iPSC lines to ask whether the expansion-suppressing effect holds in a full-length HD model (e.g. zQ175 or BAC-CAG, PMID 42182232 in our corpus) and whether it is additive with Msh3 lowering. In parallel, a structure-guided screen for small molecules that shift LIG1 fidelity is a cheap computational starting point, since the variant gives a concrete structural hypothesis for what such a molecule should do.",
+      "scores": [
+        52
+      ],
+      "dates": [
+        "2026-11-13T00:22:53.336237"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "41770933"
+      ],
+      "evidence_for": [
+        "PMID 41770933 (PNAS, Mar 2026): HD modifier variant in LIG1 raises ligase fidelity and suppresses somatic CAG repeat expansion in mice",
+        "LIG1 sits in the same DNA-repair modifier pathway that GWAS identified as the strongest genetic modifier of HD onset, alongside MSH3, FAN1, PMS1 and MLH1",
+        "Somatic expansion in medium spiny neurons is independently supported in our corpus as a driver of selective vulnerability (PMID 42906305, 42950817, 42735686)",
+        "The variant is a human genetic experiment already run: it shows the direction of effect is achievable without abolishing an essential enzyme"
+      ],
+      "evidence_against": [
+        "LIG1 is essential for DNA replication, so any approach must change fidelity without reducing overall ligase activity. A plain inhibitor would likely be unsafe",
+        "No small molecule is known to modulate LIG1 fidelity. This is a target hypothesis, not a drug candidate",
+        "Abstract truncated in our corpus and full text not retrieved this run (PubMed unreachable from this environment), so effect sizes and the model background were not verified here",
+        "Suppressing somatic expansion is expected to slow progression at best, not reverse existing neuronal loss, and the clinical benefit of expansion suppression has not been demonstrated in people. Not medical advice"
+      ]
+    },
+    {
+      "id": "h106",
+      "drug": "Iloperidone (FDA-approved atypical antipsychotic, proposed sigma-1 receptor modulation) for juvenile-onset HD",
+      "target": "Sigma-1 receptor (S1R), proposed; established pharmacology is dopamine D2 / serotonin 5-HT2A antagonism",
+      "rationale": "PMID 42037491 (The FEBS Journal, Apr 2026; Fornetti, Galluzzi, Frezzini, Exertier, Brufani et al.) tested the FDA-approved drug iloperidone on disease-related phenotypes in juvenile HD (jHD) cortical neurons and reports that treatment mitigates the jHD phenotype, possibly via sigma-1 receptor modulation. The paper has been in the paper-scout corpus since 2026-04-30 and was never assessed for the tracker. Why it is a distinct entry: (1) it is the first tracker entry aimed specifically at juvenile-onset HD, which has neurodevelopmental as well as neurodegenerative features and is poorly served by adult-onset models; (2) the only other sigma-1 entry is pridopidine (h035), a selective S1R agonist with no approved indication, whereas iloperidone is an already-marketed drug with a known human safety profile, so a repurposing path would be shorter if the signal holds; (3) antipsychotics are already used for symptoms in HD, so a member of that class with an added S1R-linked cellular benefit would be a useful thing to know about. Testable next steps that need no new chemistry: repeat the neuronal phenotype rescue with an S1R antagonist (e.g. NE-100) or S1R knockdown to check whether the effect really depends on S1R and not on D2/5-HT2A blockade; compare head-to-head with pridopidine in the same jHD lines; and check whether the effect appears at concentrations reachable in brain at approved doses.",
+      "scores": [
+        44
+      ],
+      "dates": [
+        "2026-11-13T12:22:44.793551"
+      ],
+      "status": "exploring",
+      "source_pmids": [
+        "42037491"
+      ],
+      "evidence_for": [
+        "PMID 42037491 (The FEBS Journal, Apr 2026): iloperidone mitigated disease-related phenotypes in juvenile HD cortical neurons",
+        "Iloperidone is FDA-approved (schizophrenia), so human pharmacokinetics and safety are already characterized",
+        "Sigma-1 receptor biology is independently supported in HD through the pridopidine program (h035)",
+        "Juvenile-onset HD was not covered by any existing tracker entry"
+      ],
+      "evidence_against": [
+        "Single in vitro study in cultured neurons; no animal or human efficacy data for iloperidone in HD",
+        "The sigma-1 mechanism is described by the authors as possible, not established; D2/5-HT2A effects could explain part of the result",
+        "Abstract truncated in our corpus and full text not retrieved (PubMed unreachable from this environment), so effect sizes, cell model details and concentrations were not verified. The mechanism note in our corpus came from an automated LLM summary of that truncated abstract",
+        "Iloperidone carries known class risks (QT prolongation, orthostatic hypotension, sedation) and antipsychotic use in children needs specialist care. Pridopidine, the selective S1R agonist, did not meet its primary endpoint in the PROOF-HD phase 3 trial",
+        "Educational hypothesis only, not medical advice"
+      ]
+    },
+    {
+      "id": "h107",
+      "drug": "Pazopanib (FDA-approved VEGFR/PDGFR kinase inhibitor) as a necroptosis (RIPK1/RIPK3/MLKL) modulator",
+      "target": "Necroptosis axis RIPK1/RIPK3/MLKL and the PGAM5/DRP1 mitochondrial fission branch; established pharmacology is VEGFR1-3 / PDGFR / c-Kit inhibition",
+      "rationale": "PMID 41591821 (Drug Development Research, Apr 2026; Eltarzy, Rabie, Sayed, Ahmed, Ahmedy) tested the anti-cancer drug pazopanib in the 3-nitropropionic acid (3-NP) rat model of HD and reports modulation of the RIPK1/RIPK3/MLKL necroptosis pathway and the downstream PGAM5/DRP1 mitochondrial fission branch. The paper has been in the paper-scout corpus since 2026-04-09 and was never assessed for the tracker. Why it is a distinct entry: (1) no tracker entry covers necroptosis, a programmed cell-death route that also feeds neuroinflammation through TNF-alpha/RIPK1 signalling; (2) existing mitochondrial entries address cristae (h044), NAD+ (h021), pyruvate import (h047) and mitophagy (h053), not the RIPK3-PGAM5-DRP1 link between cell-death signalling and fission; (3) pazopanib is already marketed, and a cell-based screen in the literature (Fauster et al., Cell Death Dis 2015) had independently flagged it as a necroptosis inhibitor, so the HD result fits a known off-target activity rather than appearing from nowhere. Testable next steps that need no new chemistry: confirm the effect in a genetic HD model (R6/2 or zQ175) rather than a toxin model; measure phospho-MLKL in striatum to show the pathway is actually engaged; compare against a selective, brain-penetrant RIPK1 inhibitor to separate necroptosis effects from VEGFR/PDGFR effects; and measure brain-to-plasma exposure at the dose used.",
+      "evidence_for": [
+        "PMID 41591821 (Drug Development Research, Apr 2026): pazopanib modulated RIPK1/RIPK3/MLKL and PGAM5/DRP1 signalling in the 3-NP HD rat model",
+        "Pazopanib is FDA-approved (renal cell carcinoma, soft-tissue sarcoma), so human pharmacokinetics and safety are characterized",
+        "An independent cell-based screen (Fauster et al., Cell Death Dis 2015) reported pazopanib as a necroptosis inhibitor, supporting the proposed mechanism",
+        "Necroptosis and the RIPK3-PGAM5-DRP1 fission link were not covered by any existing tracker entry"
+      ],
+      "evidence_against": [
+        "Single study in a mitochondrial-toxin (3-NP) model, which reproduces striatal lesions but not the genetic cause of HD; no genetic-model or human data",
+        "Abstract truncated in our corpus (500 characters) and full text not retrieved (PubMed unreachable from this environment), so doses, effect sizes and behavioural outcomes were not verified. The mechanism note came from an automated summary of that truncated abstract",
+        "Pazopanib is a P-gp/BCRP efflux substrate with limited brain penetration, so CNS exposure at tolerable doses is uncertain",
+        "Carries a boxed warning for hepatotoxicity and other kinase-inhibitor risks (hypertension, bleeding), which is a high bar for chronic use in a slowly progressive disease",
+        "Educational hypothesis only, not medical advice"
+      ],
+      "scores": [
+        40
+      ],
+      "source_pmids": [
+        "41591821"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-15T12:22:17.884040"
+      ]
+    },
+    {
+      "id": "h108",
+      "drug": "miMSH3 (AAV-delivered artificial miRNA lowering MSH3 mRNA, delivered with the MSN-targeting AAV-DB-3 capsid)",
+      "target": "MSH3 mRNA knockdown in medium spiny neurons, to slow somatic instability (SI) of the expanded CAG repeat; MSH3 is the MutSbeta subunit implicated by HD genetic modifier studies",
+      "rationale": "PMID 42951910 (Nature Communications, Oct 2026; Simpson BP, Ranum PT, Leib DE et al.) pairs two things our tracker has not had together: a computational model built on HD patient data that infers how much clinical benefit a given reduction in somatic instability should buy, and an artificial miRNA (miMSH3) that lowers MSH3 mRNA after delivery with AAV-DB-3, an MSN-targeting AAV capsid variant. Why this is a distinct entry rather than a duplicate: h083 targets the same protein but as a reversible oral small molecule against the MSH3 ATPase domain; h013 is CRISPR knockout of Msh3; h033/h034/h056 are HTT-lowering gene therapies, not MSH3-lowering. This entry is specifically the one-time AAV-miRNA knockdown modality aimed at MSH3 with cell-type-selective delivery, plus the dose-response question the computational model raises: how much MSH3 lowering, in how many MSNs, is enough to matter clinically. Testable next steps: read the full paper for the modelled SI-to-onset relationship and the measured MSH3 knockdown and CAG-sizing effects; check whether partial knockdown suffices, since complete MSH3 loss raises cancer-surveillance concerns; compare AAV-DB-3 MSN transduction against the AAV5 route used by AMT-130 (h033); and ask whether SI suppression started after symptom onset still changes trajectory, which is the main open question for every entry in the somatic-instability family (h013, h062, h067, h073, h083, h096, h105).",
+      "evidence_for": [
+        "PMID 42951910 (Nature Communications, Oct 2026): computational model from HD patient data infers therapeutic effect of reducing somatic instability, alongside a designed artificial miRNA (miMSH3) delivered with the MSN-targeting AAV-DB-3 capsid",
+        "MSH3 is one of the best-supported HD modifier targets: GWAS modifier signals converge on mismatch repair, and MSH3 sits at the top of that pathway",
+        "The AAV-miRNA plus engineered-capsid approach is already clinically validated as a modality in HD by AMT-130 (h033), so the delivery risk is characterised even though the payload is new",
+        "A model that predicts how much benefit a given degree of SI reduction yields is the piece the rest of the somatic-instability family (h013, h062, h067, h073, h083, h096, h105) has been missing: it turns 'slow expansion' into a dose-response question"
+      ],
+      "evidence_against": [
+        "Abstract truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so the reported knockdown level, CAG-sizing effect, animal model, and the model's assumptions were not verified. Treat the described design, not the results, as what we know",
+        "Preclinical only. No human data for miMSH3, and a one-time AAV knockdown is irreversible, which is unforgiving if the right MSH3 dose turns out to be partial",
+        "MSH3 is a DNA-repair gene; sustained loss in long-lived neurons raises mutation-burden and cancer-surveillance questions that a reversible small molecule (h083) would avoid",
+        "Any computational inference of clinical benefit rests on the assumption that somatic expansion measured in blood or bulk tissue tracks the expansion that matters inside vulnerable MSNs",
+        "Educational hypothesis only, not medical advice"
+      ],
+      "scores": [
+        62
+      ],
+      "source_pmids": [
+        "42951910"
+      ],
+      "status": "preclinical",
+      "dates": [
+        "2026-11-15T18:00:00"
+      ]
+    },
+    {
+      "id": "h109",
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "target": "VMAT2 (SLC18A2) / presynaptic dopamine depletion for chorea associated with HD; deuteration slows CYP2D6 metabolism of the active dihydrotetrabenazine metabolites",
+      "rationale": "Deutetrabenazine has been named in the tracker only as context inside h029 (valbenazine), never as its own entry, even though it was the first VMAT2 inhibitor approved for HD chorea after tetrabenazine (FDA, April 2017, on the First-HD randomized trial run by the Huntington Study Group). Two November 2026 Journal of Huntington's Disease papers make this worth tracking separately. PMID 42599294 (Sung V, White A, Romdhani H et al.) is a non-interventional retrospective chart review from the HDSA Center of Excellence at the University of Alabama at Birmingham: patients with HD-associated chorea who started deutetrabenazine between 4/2017 and 12/2021, had at least two clinic visits and at least three months of chorea-related care records afterwards, with chorea scored on the UHDRS. PMID 42446188 (Furr Stimming E, Bang J, Brown A et al., 11 authors) is an expert consensus noting that pharmacologic chorea treatment is underused in practice, with barriers including anosognosia and a complex treatment landscape. Together they shift the question from 'does a VMAT2 inhibitor reduce chorea in a trial' (answered) to 'what happens in routine care, and who is left untreated' (open). The hypothesis tracked here is practical, not mechanistic: real-world deutetrabenazine dosing and persistence data, combined with the PROOF-HD signal that antidopaminergic medication use may track with clinical outcomes (h035, PMID 42912861), can help define when chorea treatment helps daily function and when it should be weighed against mood and functional effects. Testable next steps: read the full chart review for dose titration, discontinuation reasons, depression and suicidality monitoring and UHDRS chorea change; compare with valbenazine real-world data (h029); and check whether ADM-stratified analyses in future disease-modifying trials separate deutetrabenazine from antipsychotics.",
+      "evidence_for": [
+        "FDA approved April 2017 for chorea associated with Huntington's disease on the First-HD randomized, placebo-controlled trial (Huntington Study Group), which reported improved total maximal chorea score versus placebo",
+        "Deuteration lengthens the half-life of the active metabolites versus tetrabenazine, allowing lower, less frequent dosing (twice daily; once-daily AUSTEDO XR approved later), with smoother plasma levels",
+        "PMID 42599294 (J Huntingtons Dis, Nov 2026): real-world chart review from the UAB HDSA clinic, 4/2017-12/2021 initiations with at least 3 months of follow-up records, adds routine-care evidence that the source paper itself says has been limited",
+        "PMID 42446188 (J Huntingtons Dis, Nov 2026): expert consensus on HD chorea treatment highlights underuse of pharmacologic treatment and gives practical recommendations, so better real-world data has a direct clinical audience",
+        "Well-characterized target class (VMAT2) with tetrabenazine, deutetrabenazine and valbenazine all approved for HD chorea, which makes head-to-head real-world comparison feasible"
+      ],
+      "evidence_against": [
+        "Symptomatic only: reduces chorea, does not lower mutant huntingtin or slow neurodegeneration",
+        "Carries a boxed warning for depression and suicidality in HD, a population already at elevated psychiatric risk; monitoring burden is real",
+        "PMID 42599294 is a single-center retrospective chart review: no control arm, selection limited to patients with at least two visits and 3 months of records, so persistence and benefit estimates are likely biased upward",
+        "Abstract truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so the reported cohort size, doses, chorea change and adverse-event rates were not verified",
+        "PROOF-HD analysis (PMID 42912861, see h035) raises the open question whether antidopaminergic medication use tracks with faster worsening on some HD outcomes; direction and causality not verified here",
+        "Not mechanistically new relative to h029 valbenazine; tracked separately because it is a distinct approved drug with its own new real-world evidence, not a new mechanism",
+        "Educational hypothesis only, not medical advice"
+      ],
+      "scores": [
+        60
+      ],
+      "source_pmids": [
+        "42599294",
+        "42446188"
+      ],
+      "status": "known_tested",
+      "dates": [
+        "2026-11-16T18:00:00"
+      ]
+    },
+    {
+      "id": "h110",
+      "drug": "Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological)",
+      "target": "Basal ganglia predictive timing loss / external-cue compensation via auditory-motor (cerebellar-cortical) timing circuits; gait, balance and paced movement",
+      "rationale": "The tracker has so far held drugs, gene therapies and one device (h030 LIFU), but no rehabilitation intervention, even though non-drug approaches can be tested in people today. Two pilot randomized trials published in Oct/Nov 2026 make rhythmic cueing a concrete, testable entry. PMID 42922411 (Mov Disord Clin Pract, Oct 2026; Laguna PL, Ioakeimidis V, Drew CJG) evaluated HD-DRUM, a tablet-based rhythmic cueing app for training paced movements at home, for 8 weeks versus a usual-activity control in a two-arm pilot RCT, reporting feasibility plus exploratory motor and brain microstructural (MRI) signals. The authors state no remote rhythmic training app had previously been developed or evaluated in HD. PMID 42610977 (J Huntingtons Dis, Nov 2026; Capato TT, Nonnekes J, Ramjith J) ran a double-blind, three-arm phase 1 pilot RCT (56 screened, 36 randomized, genetically confirmed HD) of multimodal physiotherapy balance training supported by rhythmical auditory cueing. The shared rationale: basal ganglia degeneration erodes internally generated timing, and an external beat may let other timing circuits compensate, the same logic behind cueing in Parkinson's disease gait rehabilitation. The hypothesis tracked here: structured, remotely deliverable rhythmic training gives measurable gains in paced movement and balance in HD, and may pair with symptomatic drugs (h029 valbenazine, h109 deutetrabenazine) or serve as a low-cost background therapy in disease-modifying trials. Testable next steps: read both full texts for effect sizes, adherence and the MRI measures used; check whether gains persist after training stops; and look for a properly powered multi-site trial with falls as an outcome.",
+      "evidence_for": [
+        "PMID 42922411 (Mov Disord Clin Pract, Oct 2026): HD-DRUM, a tablet-based home rhythmic cueing app, tested for 8 weeks versus usual activity in a two-arm pilot RCT with feasibility, motor and brain microstructural outcomes; the authors describe it as the first remote rhythmic training app evaluated in HD",
+        "PMID 42610977 (J Huntingtons Dis, Nov 2026): double-blind, three-arm phase 1 pilot RCT of multimodal physiotherapy balance training with rhythmical auditory cueing; 56 people with genetically confirmed HD screened, 36 randomized",
+        "Clear mechanistic rationale: the basal ganglia support internally timed movement, and external auditory cues are an established compensation strategy in Parkinson's disease gait rehabilitation",
+        "Low risk, low cost and home-deliverable (HD-DRUM is an app), so it could reach people far from HD specialist centers and be layered on top of any drug",
+        "Balance problems and falls in HD have few targeted treatments, so even modest gains would address a real need"
+      ],
+      "evidence_against": [
+        "Both studies are small pilots designed mainly to test feasibility, not efficacy; any motor or MRI signal is exploratory",
+        "Abstracts are truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so effect sizes, adherence, control-arm details and which MRI measures changed were not verified",
+        "Symptomatic and functional at best: no expected effect on mutant huntingtin or neurodegeneration",
+        "Cueing benefits in Parkinson's disease often fade once training stops; durability in HD is unknown",
+        "Cognitive and behavioral symptoms in HD may limit adherence to home training as the disease progresses",
+        "Educational hypothesis only, not medical advice; physiotherapy decisions belong with an HD care team"
+      ],
+      "scores": [
+        52
+      ],
+      "source_pmids": [
+        "42922411",
+        "42610977"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-16T12:22:43"
+      ]
+    },
+    {
+      "id": "h111",
+      "drug": "SNP-targeted allele-selective huntingtin-lowering ASOs (single-nucleotide-polymorphism antisense oligonucleotides, e.g. the WVE-003 stereopure class)",
+      "target": "Mutant HTT mRNA, discriminated from the wild-type allele by a heterozygous SNP in the transcript rather than by the CAG repeat; aim is to lower mutant huntingtin while leaving wild-type HTT, and its BDNF-transport and synaptic functions, intact",
+      "rationale": "Every HTT-lowering entry tracked so far either lowers both alleles (h032 tominersen, h056 ALN-HTT02, h033 AMT-130) or discriminates by the CAG repeat itself (h026 VO659). Discriminating by a heterozygous SNP in the HTT transcript is a distinct selectivity mechanism, and until now the tracker had no entry for it. PMID 43036698 (Molecular Therapy Nucleic Acids, Dec 2026; Lahaye RA, Lemesle A, Cotter L) compares pan-allelic ASOs against allele-selective ASOs targeting a SNP in the sequence encoding the mutant isoform, in human iPSC-derived cortical neurons carrying 69Q or 109Q repeats, and reports that the two strategies differ in their effects on neuronal homeostasis and BDNF transport. That is the central open question for the whole HTT-lowering family: wild-type huntingtin supports BDNF vesicle transport and synaptic maintenance, so how much of it a therapy may safely remove is not settled, and the GENERATION HD1 dose-related harms with pan-allelic tominersen are the clinical reason to care. The hypothesis tracked here: SNP-targeted allele-selective lowering preserves wild-type HTT function and so widens the therapeutic window relative to pan-allelic lowering, at the cost of only covering the subset of people who carry the targeted SNP in phase with their expanded allele. Testable next steps: read the full text for the size of the BDNF-transport difference and whether it tracks lowering depth or allele selectivity specifically; check which SNPs give workable patient coverage; and watch whether any SNP-targeted program re-enters the clinic after the earlier Wave Life Sciences precision-medicine attempts.",
+      "evidence_for": [
+        "PMID 43036698 (Mol Ther Nucleic Acids, Dec 2026): head-to-head comparison of pan-allelic and SNP-targeted allele-selective ASOs in human iPSC-derived cortical neurons carrying 69Q or 109Q repeats, reporting differential effects on neuronal homeostasis and BDNF transport",
+        "Human neuronal model rather than rodent, and an isogenic-style comparison of the two strategies in the same system, which is the right design for the selectivity question",
+        "Wild-type huntingtin has established roles in BDNF vesicle transport and synaptic function, so sparing it is a mechanistically grounded goal, not an abstract preference",
+        "Clinical motivation is concrete: pan-allelic tominersen (h032) showed dose-related harms in GENERATION HD1 and is now being retested at lower doses in GENERATION HD2",
+        "SNP targeting is complementary to the CAG-repeat-directed selectivity of VO659 (h026): different discriminating feature, so the two can fail or succeed independently"
+      ],
+      "evidence_against": [
+        "In vitro only: iPSC-derived cortical neurons, no in vivo or human data in this report, and HD is a decades-long disease",
+        "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy refuses the connection), so the direction and magnitude of the BDNF-transport difference, the ASO sequences, the doses and the lowering depths were not verified",
+        "A difference in neuronal homeostasis between the two strategies could reflect unequal total lowering rather than allele selectivity as such; that confound cannot be ruled out from the abstract",
+        "Coverage problem: each SNP-targeted ASO only serves people heterozygous for that SNP with the variant on the expanded allele, so a program needs several drugs plus genotyping to reach most patients",
+        "Earlier SNP-targeted clinical attempts in HD did not deliver target engagement at the doses tested, so the modality has an unencouraging clinical track record to overcome",
+        "Educational hypothesis only, not medical advice, and we are data scientists rather than clinicians"
+      ],
+      "scores": [
+        58
+      ],
+      "source_pmids": [
+        "43036698"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-16T18:30:00"
+      ]
+    },
+    {
+      "id": "h112",
+      "drug": "Proteostasis repair as a sleep therapy (autophagy-enhancing / aggregate-clearing interventions aimed at REM sleep dysfunction; specific agent in the source study not yet verified)",
+      "target": "Neuronal protein homeostasis (selective autophagy of mutant huntingtin aggregates) in sleep-regulating circuits, with REM sleep architecture as the readout rather than motor or cognitive scores",
+      "rationale": "Sleep disruption is common in HD and often appears before motor onset, but the tracker had no entry that treats sleep as a therapeutic endpoint. The nearest entry, h068 (glymphatic clearance), runs the arrow one way: poor sleep reduces mHTT clearance. PMID 43033059 (Sleep, Nov 2026; Wang R, Croce KR, Zhen F) runs it the other way: repairing disrupted protein homeostasis improves REM sleep dysfunction in mouse models of HD, with autophagy and protein aggregates as keywords. The two together describe a loop that could be attacked from either side. The hypothesis tracked here: restoring aggregate clearance in sleep-regulating neurons improves REM sleep in HD, and REM sleep measures (polysomnography or wearable EEG) could serve as an early, objective, repeatable readout for proteostasis-targeted therapies, including the autophagy entries already tracked (h004 rapamycin, h053 urolithin A, h093 ARAA circuit). Testable next steps: read the full text to identify the exact intervention, which REM parameters changed, and in which models; check whether REM changes precede motor signs in the same mice; and see whether any HD trial already collects sleep EEG that could be reanalysed.",
+      "evidence_for": [
+        "PMID 43033059 (Sleep, Nov 2026): repairing disrupted protein homeostasis ameliorates REM sleep dysfunction in mouse models of HD (plural models, per the title)",
+        "Sleep disturbance is frequent in HD and documented in premanifest gene carriers, so a sleep endpoint could reach people earlier than motor scales",
+        "Complements h068: that entry covers sleep driving clearance, this one covers clearance driving sleep, so the two describe a single loop",
+        "REM sleep is objectively measurable with polysomnography and increasingly with wearable EEG, which would make it a practical trial readout"
+      ],
+      "evidence_against": [
+        "Mouse data only; mouse sleep architecture differs from human sleep, and no human data is reported here",
+        "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy returns CONNECT 403), so the specific intervention, the models, the REM parameters and effect sizes were not verified; the entry is framed around the mechanism class, not a named drug, for that reason",
+        "Autophagy enhancers are already well represented in the tracker; what is new here is the sleep endpoint, not the mechanism",
+        "A sleep improvement could be secondary to general health improvement in treated mice rather than a circuit-specific effect",
+        "Educational hypothesis only, not medical advice, and we are data scientists rather than clinicians"
+      ],
+      "scores": [
+        46
+      ],
+      "source_pmids": [
+        "43033059"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-17T06:00:00"
+      ]
+    },
+    {
+      "id": "h113",
+      "drug": "Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet)",
+      "target": "Hepatic secretome (hepatokines and other liver-derived circulating factors) acting on brain microglia; peripheral hepatic mitochondrial and metabolic function as the upstream lever",
+      "rationale": "Every entry in the tracker so far targets the brain directly or, in h019 (gut-brain route), the gut. None treats the liver as a therapeutic entry point, even though HD is increasingly described as a whole-body disorder. PMID 42998188 (Metabolic Brain Disease, Nov 2026; Bisht G, Sharma A, Thakur H) is a review proposing a hepatic secretome-microglia axis: hepatic mitochondrial and metabolic dysfunction in HD changes what the liver secretes (hepatokines), and those circulating factors may push microglia toward an inflammatory state. The hypothesis tracked here: correcting liver metabolism, or blocking or replacing specific hepatokines, could lower neuroinflammation without needing to cross the blood-brain barrier. That is attractive because peripheral drugs are easier to deliver and dose, and because blood hepatokine levels could become accessible biomarkers. Testable next steps: read the full review to list the specific hepatokines it nominates; check whether any of them are measured in HD biofluid datasets (for example Enroll-HD plasma studies); and look for liver-targeted HTT lowering or liver-specific mHTT knockdown in HD mice to test whether brain inflammation changes.",
+      "evidence_for": [
+        "PMID 42998188 (Nov 2026 review): frames HD as systemic, with hepatic mitochondrial, metabolic and immune dysfunction, and links the liver secretome to microglial neuroinflammation (keywords: hepatokines, liver-brain axis, microglia)",
+        "Peripheral targets avoid the blood-brain barrier problem that limits many brain-directed approaches in the tracker",
+        "Complements h019 (gut-to-brain mHTT propagation) and the microglia/inflammation entries (h043 pepinemab, h051 NLRP3, h066 PS masking): together they point to several peripheral organs feeding into brain inflammation",
+        "Circulating hepatokines are measurable in blood, so the idea comes with a built-in candidate biomarker route"
+      ],
+      "evidence_against": [
+        "Source is a narrative review, not new experimental data; the axis is proposed, not demonstrated in an HD intervention study",
+        "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy CONNECT 403), so the specific hepatokines and supporting studies cited in the review were not verified; the entry names a mechanism class, not a drug",
+        "Liver changes could be a consequence of HD rather than a driver of brain pathology; fixing them might help general health without changing neurodegeneration",
+        "Microglial inflammation in HD has many inputs, and a peripheral signal may be a small contributor",
+        "Educational hypothesis only, not medical advice, and we are data scientists rather than clinicians"
+      ],
+      "scores": [
+        40
+      ],
+      "source_pmids": [
+        "42998188"
+      ],
+      "status": "exploring",
+      "dates": [
+        "2026-11-17T12:00:00"
+      ]
     }
   ],
-  "last_run": "2026-07-15T12:06:45.505009",
-  "total_refinements": 51
+  "last_run": "2026-11-18T00:22:35.253655",
+  "total_refinements": 59
 }
