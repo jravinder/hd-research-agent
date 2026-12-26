@@ -109,6 +109,8 @@ def run():
 
     with open(papers_file) as f:
         papers = json.load(f)
+    if not papers:
+        raise RuntimeError("No papers available; preserving the previous EXP-001 artifacts")
 
     print(f"\n{'='*60}")
     print(f"  HD Research Experiment #1")
@@ -131,6 +133,9 @@ def run():
             print(f"    -> Targets: {', '.join(targets[:4])}")
         print()
         time.sleep(1)
+
+    if not any("error" not in item["analysis"] for item in analyses):
+        raise RuntimeError("All paper analyses failed; preserving the previous EXP-001 artifacts")
 
     # Phase 2: Summarize findings
     print("\nPhase 2: Synthesizing findings...\n")
@@ -170,6 +175,11 @@ def run():
     print("\nPhase 3: Generating drug repurposing hypotheses...\n")
     findings_text = "; ".join(findings[:15])
     hypotheses = generate_hypotheses(findings_text)
+    if not isinstance(hypotheses, list) or not hypotheses or any(
+        not isinstance(hypothesis, dict) or "error" in hypothesis
+        for hypothesis in hypotheses
+    ):
+        raise RuntimeError("Hypothesis generation failed; preserving the previous EXP-001 artifacts")
 
     if isinstance(hypotheses, list):
         for h in hypotheses:
