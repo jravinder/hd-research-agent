@@ -20,7 +20,8 @@ class PipelinePublishLogTests(unittest.TestCase):
                 "data/corpus.json", "data/analysis_log.json",
                 "data/target_rankings.json", "data/hypotheses_tracker.json",
                 "data/data.json", "data/pipeline_log.json",
-                "wiki/targets.md", "index.html",
+                "wiki/targets.md", "wiki/hypotheses.md", "wiki/methods.md",
+                "index.html",
             ):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,6 +31,9 @@ class PipelinePublishLogTests(unittest.TestCase):
                 subprocess.run(["git", "config", key, value], cwd=root, check=True)
             subprocess.run(["git", "add", "."], cwd=root, check=True)
             subprocess.run(["git", "commit", "-qm", "baseline"], cwd=root, check=True)
+            # publish() refuses to run unless main matches origin/main.
+            subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"],
+                           cwd=root, check=True)
 
             (root / "data/pipeline_log.json").write_text('[{"run": "latest"}]\n')
             (root / "private_notes.txt").write_text("keep local\n")
