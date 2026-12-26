@@ -37,7 +37,7 @@ hd-research-agent/
 │   ├── data_fetcher.py       # Pulls from PubMed, ClinicalTrials.gov, HDBuzz, Open Targets
 │   ├── build_site.py         # Generates index.html from data.json for PR review
 │   ├── literature_agent.py   # PubMed paper fetcher + LLM analyzer
-│   ├── repurposing_scanner.py # 16 HD targets, drug hypothesis generator
+│   ├── repurposing_scanner.py # 17 HD targets, drug hypothesis generator
 │   ├── trial_tracker.py      # ClinicalTrials.gov monitor
 │   ├── autoresearch.py       # Karpathy-style overnight research loop
 │   ├── run_experiment.py     # Full experiment pipeline → report
