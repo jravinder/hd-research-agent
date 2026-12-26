@@ -137,6 +137,10 @@ def run():
 
     # Sort by score
     ranked = sorted(target_data.items(), key=lambda x: x[1]["score"], reverse=True)
+    # An empty or unusable analysis log is not evidence that previously ranked
+    # targets disappeared. Fail the pipeline instead of publishing an empty set.
+    if not ranked and RANKINGS_FILE.exists():
+        raise ValueError("Analysis produced no ranked targets; retaining existing rankings")
 
     # Build output
     rankings = {
