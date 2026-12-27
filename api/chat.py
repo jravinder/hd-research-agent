@@ -828,13 +828,18 @@ def run_agentic(user_question: str, persona: str = "learner",
     all_sources = _collect_sources(tool_results, limit=None)
     sources = all_sources[:8]
     unsupported_citations = _unsupported_pmid_citations(text, all_sources)
-    fallback = not text or looks_like_leaked_reasoning(text) or bool(unsupported_citations)
+    # A model can skip function calling and still write plausible citations.
+    # Without a tool result, none of its research claims was checked against
+    # this site's corpus, trials, targets, or reviewed experiments.
+    leaked_reasoning = looks_like_leaked_reasoning(text)
+    fallback = (not tool_results or not text or leaked_reasoning
+                or bool(unsupported_citations))
     if fallback:
         if not text and out_of_time:
             text = _source_fallback(sources) or TIMEOUT_FALLBACK
         else:
             text = _source_fallback(sources) or (
-                INCOMPLETE_FALLBACK if not text or unsupported_citations else LEAK_FALLBACK
+                LEAK_FALLBACK if leaked_reasoning else INCOMPLETE_FALLBACK
             )
     sources = _prioritize_cited(text, all_sources)
     return {
