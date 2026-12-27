@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AlphaGenome + HD: following the evidence | HD Research Hub</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<meta name="description" content="An investigation in the open: what Google DeepMind's AlphaGenome could help test about Huntington's disease modifier genes and HTT exon 1 splicing, where it cannot help, and the open questions. Every claim links to its source."/>
+<link rel="canonical" href="https://hd-research-agent.vercel.app/alphagenome.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="HD Research Hub"/>
+<meta property="og:title" content="AlphaGenome + HD: following the evidence"/>
+<meta property="og:description" content="What a DNA sequence model could help test about HD modifier genes and HTT1a, where it cannot help, and the open questions. Every claim links to its source."/>
+<meta property="og:url" content="https://hd-research-agent.vercel.app/alphagenome.html"/>
+<meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>
+  .editorial-shadow { box-shadow: 0 20px 40px rgba(30, 41, 59, 0.04); }
+  .src { color: #92400e; text-decoration: underline; text-decoration-color: #fcd34d; text-underline-offset: 3px; }
+  .src:hover { text-decoration-color: #92400e; }
+  .ext::after { content: "open_in_new"; font-family: "Material Symbols Outlined"; font-size: 0.85em; margin-left: 2px; vertical-align: -1px; }
+  .cite { font-size: 0.75em; vertical-align: super; font-weight: 600; color: #b45309; text-decoration: none; margin-left: 1px; }
+  .chapter-no { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; }
+</style>
+</head>
+<body class="bg-[#fdf9e9] text-[#1c1c13] antialiased min-h-screen" style="font-size:18px;">
+
+<header data-universal-nav="true" class="sticky top-0 z-50 bg-[#fdf9e9]/80 backdrop-blur-md shadow-sm">
+  <div class="flex justify-between items-center max-w-5xl mx-auto px-6 h-16">
+    <a href="index.html" class="text-lg font-semibold tracking-tight text-stone-900 flex items-center gap-2">
+      <span class="material-symbols-outlined text-amber-700" aria-hidden="true">arrow_back</span> HD Research Hub
+    </a>
+    <div class="flex items-center gap-3">
+      <div id="google_translate_element"></div>
+      <a href="chat.html" class="text-amber-700 text-sm font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm" aria-hidden="true">chat</span> Ask HD Research</a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 pb-20">
+
+  <section class="py-12 md:py-16">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-3">Investigation · AlphaGenome + HD</p>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-stone-900 leading-[1.1] mb-4">The case of the slow clock: following the evidence with AlphaGenome</h1>
+    <p class="text-lg text-stone-600 max-w-2xl leading-relaxed">Some people with Huntington's disease develop symptoms years earlier or later than their CAG number predicts. That gap is one of the best clues in the field. This page follows it, asks what a new DNA model from Google DeepMind could help test, and says plainly where the trail goes cold.</p>
+    <p class="text-sm text-stone-500 mt-5">By Ravinder Jilkapally, an independent data scientist working solo. Unfunded and non-commercial: no lab, no company, nothing to sell. <a href="about.html" class="src">About this site</a></p>
+  </section>
+
+  <section class="mb-12">
+    <div class="bg-white rounded-2xl editorial-shadow border border-amber-100 p-5 flex items-start gap-3">
+      <span class="material-symbols-outlined text-amber-700 mt-0.5" aria-hidden="true">lightbulb</span>
+      <p class="text-sm text-stone-600 leading-relaxed">This is a <strong>research plan and a reading of published work, not a result</strong>. No AlphaGenome scores are shown here yet. Model predictions are hypotheses to test in the lab, and AlphaGenome's own terms say they <a class="src ext" href="https://github.com/google-deepmind/alphagenome" target="_blank" rel="noopener noreferrer">must not be used for clinical decision-making</a>. For what HD means for you or your family, talk to an HD clinic or <a class="src ext" href="https://hdsa.org/" target="_blank" rel="noopener noreferrer">HDSA</a>.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 1 -->
+  <section class="mb-14" id="clue">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 1 · The clue</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">Nature already ran the experiment</h2>
+    <div class="space-y-4 text-stone-700 leading-relaxed">
+      <p>The GeM-HD Consortium compared the genomes of thousands of people with HD against the age their symptoms began. In 2015 they reported a chromosome 15 locus with two independent effects that <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4524551/" target="_blank" rel="noopener noreferrer">accelerate or delay onset by 6.1 years and 1.4 years</a>, plus a signal at the DNA repair gene MLH1.</p>
+      <p>In 2019 a larger study made the pattern hard to miss. Onset timing is influenced by <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/" target="_blank" rel="noopener noreferrer">variation at multiple DNA maintenance genes</a>, which points to a propensity of the CAG repeat to keep expanding in cells over a lifetime (somatic expansion). The genes in that study's table of modifier loci include FAN1, MSH3, LIG1, PMS1, PMS2 and MLH1.</p>
+      <p>HDBuzz puts it simply: many of these modifiers <a class="src ext" href="https://en.hdbuzz.net/349/" target="_blank" rel="noopener noreferrer">encode molecular machines whose normal job is to repair our DNA</a>, and that repair can be sloppy. If you can slow the repeat's growth, you might slow the disease. That is why this clue matters.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="mb-14" id="suspects">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 2 · The lineup</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">Four genes worth a closer look</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="bg-white rounded-xl editorial-shadow p-5">
+        <h3 class="font-bold text-stone-900">FAN1</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mt-1">A DNA repair nuclease. In an exome study, damaging FAN1 variants <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8986535/" target="_blank" rel="noopener noreferrer">clustered in its DNA-binding and nuclease domains and were associated mostly with earlier onset</a>. <a href="targets.html#fan1" class="src">FAN1 on this site</a></p>
+      </div>
+      <div class="bg-white rounded-xl editorial-shadow p-5">
+        <h3 class="font-bold text-stone-900">MSH3</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mt-1">A mismatch repair gene at one of the GeM-HD modifier loci (<a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/" target="_blank" rel="noopener noreferrer">2019</a>). It was also the strongest signal in this site's own literature screen, <a href="experiment-4.html" class="src">Experiment 4</a>. <a href="targets.html#msh3" class="src">MSH3 on this site</a></p>
+      </div>
+      <div class="bg-white rounded-xl editorial-shadow p-5">
+        <h3 class="font-bold text-stone-900">PMS1</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mt-1">Another mismatch repair gene among the 2019 modifier loci (<a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/" target="_blank" rel="noopener noreferrer">GeM-HD 2019</a>). <a href="targets.html#pms1" class="src">PMS1 on this site</a></p>
+      </div>
+      <div class="bg-white rounded-xl editorial-shadow p-5 border border-amber-200">
+        <h3 class="font-bold text-stone-900">LIG1 · rs145821638 (K845N)</h3>
+        <p class="text-sm text-stone-700 leading-relaxed mt-1">A rare variant, carried by about 0.1% of people in the study. It tags a haplotype that <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/" target="_blank" rel="noopener noreferrer">delays onset by about 7.7 years</a>. The same paper says this haplotype is tagged by a LIG1 missense change, K845N. <a href="targets.html#lig1" class="src">LIG1 on this site</a></p>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl editorial-shadow p-5 mt-4 text-sm text-stone-700 leading-relaxed">
+      <p><strong>The LIG1 lead, read carefully.</strong> HDBuzz reports that carriers of LIG1 K845N show symptoms <a class="src ext" href="https://en.hdbuzz.net/?p=47632" target="_blank" rel="noopener noreferrer">up to 7-8 years later than expected on average</a>. It also notes the newer lab work was done in cells and mice, and that the scientists <a class="src ext" href="https://en.hdbuzz.net/?p=47632" target="_blank" rel="noopener noreferrer">did not directly test the effect of LIG1 K845N in people</a>. A preprint proposes how it works: the variant <a class="src ext" href="https://www.biorxiv.org/content/10.1101/2025.07.15.664798" target="_blank" rel="noopener noreferrer">increases ligase fidelity and suppresses somatic CAG repeat expansion</a> (not yet peer reviewed). See also <a href="experiment-2.html" class="src">Experiment 2</a> on this site.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section class="mb-14" id="instrument">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 3 · A new instrument</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">What AlphaGenome is</h2>
+    <div class="space-y-4 text-stone-700 leading-relaxed">
+      <p>AlphaGenome is a DNA sequence model from Google DeepMind. It <a class="src ext" href="https://doi.org/10.1038/s41586-025-10014-0" target="_blank" rel="noopener noreferrer">takes 1 Mb of DNA sequence and predicts thousands of functional genomic tracks, up to single-base-pair resolution</a>. Those tracks include gene expression, chromatin accessibility, splice site usage and splice junctions. In the paper it <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12851941/" target="_blank" rel="noopener noreferrer">matches or exceeds the strongest available external models in 25 of 26 evaluations of variant effect prediction</a>.</p>
+      <p>In practice, you can ask it: if this one DNA letter changes, what does the model expect to happen to nearby genes in a given tissue? The <a class="src ext" href="https://github.com/google-deepmind/alphagenome" target="_blank" rel="noopener noreferrer">API is free for non-commercial use</a>, which fits an unfunded project like this one. DeepMind has also published the <a class="src ext" href="https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/" target="_blank" rel="noopener noreferrer">AlphaGenome Atlas</a>, a precomputed map of single-letter changes with a combined impact score (AVI) that also draws on AlphaMissense.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 4 -->
+  <section class="mb-14" id="can-help">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 4 · Where it could help</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">Two questions AlphaGenome is built to ask</h2>
+    <div class="space-y-4">
+      <div class="bg-white rounded-xl editorial-shadow p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <h3 class="font-bold text-stone-900 text-lg">1. The noncoding modifier variants near FAN1, MSH3, PMS1 and LIG1</h3>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-semibold">good fit</span>
+        </div>
+        <p class="text-stone-700 text-sm leading-relaxed">GWAS signals are usually tagged by variants that sit outside the protein-coding parts of genes. The 2019 study lists each modifier haplotype with its top variant and position (<a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/" target="_blank" rel="noopener noreferrer">GeM-HD 2019, Table 1</a>). For each noncoding tag variant, AlphaGenome can predict whether the change would raise or lower expression or alter splicing of the nearby repair gene, and in which tissues. A consistent pattern would be useful. For example, onset-delaying variants might lower MSH3 or PMS1 expression in brain-relevant tracks. That would be a lead to test, not proof.</p>
+        <p class="text-stone-500 text-xs mt-3">Plan: compile the full variant list from the GeM-HD tables, score each one, and publish the scores with every input and setting.</p>
+      </div>
+      <div class="bg-white rounded-xl editorial-shadow p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <h3 class="font-bold text-stone-900 text-lg">2. HTT exon 1 and the HTT1a splicing problem</h3>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">worth a look</span>
+        </div>
+        <p class="text-stone-700 text-sm leading-relaxed">The HTT gene does not always splice exon 1 to exon 2. That produces a small mRNA, HTTexon1 (<a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5431000/" target="_blank" rel="noopener noreferrer">Neueder et al., 2017</a>). This aberrant splicing depends on CAG length and makes a toxic exon 1 protein (<a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3568346/" target="_blank" rel="noopener noreferrer">Sathasivam et al., 2013</a>). Recent work shows cryptic polyadenylation sites in intron 1 can become active and produce HTT1a (<a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13548859/" target="_blank" rel="noopener noreferrer">Brain, 2026</a>). AlphaGenome predicts splice site usage and splice junctions, so it may help ask whether common variants near exon 1 and intron 1 shift that splicing balance. Treat any answer as a hypothesis for an RNA lab. <a href="hypotheses.html" class="src">HTT1a on this site</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 5 -->
+  <section class="mb-14" id="limits">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 5 · Where the trail goes cold</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">What AlphaGenome cannot tell us</h2>
+    <div class="bg-white rounded-xl editorial-shadow p-6 space-y-4 text-sm text-stone-700 leading-relaxed">
+      <p><strong>CAG repeat length.</strong> The central fact of HD is the number of CAG repeats. AlphaGenome scores changes to DNA sequence. Our reading is that it is not a tool for measuring or predicting repeat length, and the paper does not claim it is. <span class="text-stone-500">(This is our inference from what the model does, not a statement by its authors.)</span></p>
+      <p><strong>Somatic instability itself.</strong> Repeat growth happens across a lifetime, cell by cell, through DNA repair. A sequence model can suggest how a variant changes a repair gene's expression. It cannot watch the repeat grow. That still needs lab and patient data. <span class="text-stone-500">(Also our inference.)</span></p>
+      <p><strong>Coding changes like LIG1 K845N.</strong> K845N changes one amino acid. For missense changes like this, <a class="src ext" href="https://doi.org/10.1126/science.adg7492" target="_blank" rel="noopener noreferrer">AlphaMissense</a> is the matching tool: it predicts missense pathogenicity and classifies 89% of missense variants. Even so, "pathogenic" is the wrong lens for a variant that seems to <em>help</em>, so its score would need careful reading.</p>
+      <p><strong>Stated limits from the authors.</strong> Distal elements more than 100 kb away remain hard to capture, and the model <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12851941/" target="_blank" rel="noopener noreferrer">has not yet been benchmarked on personal genome prediction</a>.</p>
+      <p><strong>A molecular effect is not a clinical effect.</strong> A 2024 GeM-HD preprint describes <a class="src ext" href="https://doi.org/10.1101/2024.06.10.597797" target="_blank" rel="noopener noreferrer">a 5'-UTR variant that promotes somatic expansion in blood without influencing clinical HD</a>. A strong predicted effect may still not change onset.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 6 -->
+  <section class="mb-14" id="already">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 6 · The case file so far</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">What this site already has</h2>
+    <div class="space-y-3">
+      <div class="bg-white rounded-xl editorial-shadow p-5 text-sm text-stone-700 leading-relaxed"><strong>Open Targets client.</strong> The daily pipeline asks the <a class="src ext" href="https://platform.opentargets.org/disease/MONDO_0007739" target="_blank" rel="noopener noreferrer">Open Targets Platform</a> for the top targets associated with Huntington's disease and shows them on this site. It supplies target evidence, not variant scores.</div>
+      <div class="bg-white rounded-xl editorial-shadow p-5 text-sm text-stone-700 leading-relaxed"><strong>HDinHD client.</strong> A connector for the <a class="src ext" href="https://explorer.hdinhd.org/" target="_blank" rel="noopener noreferrer">HDinHD Explorer</a>, which requires an approved researcher account. The connector checks access and refuses to invent data. So far it has saved zero rows: see <a href="research.html?experiment=EXP-024" class="src">EXP-024</a>.</div>
+      <div class="bg-white rounded-xl editorial-shadow p-5 text-sm text-stone-700 leading-relaxed"><strong>Experiment 4.</strong> An AI screen of 75 papers on somatic CAG expansion. It ranked 42 drug candidates against 5 targets, and MSH3 knockdown was the strongest signal. <a href="experiment-4.html" class="src">Read Experiment 4</a></div>
+      <div class="bg-white rounded-xl editorial-shadow p-5 text-sm text-stone-700 leading-relaxed"><strong>LIG1 rs145821638 (K845N).</strong> Covered on <a href="targets.html#lig1" class="src">the LIG1 target page</a> and in <a href="experiment-2.html" class="src">Experiment 2</a>. This page adds the variant ID and the 2019 effect size from the primary source.</div>
+    </div>
+  </section>
+
+  <!-- Chapter 7 -->
+  <section class="mb-14" id="questions">
+    <p class="chapter-no text-xs font-semibold uppercase text-amber-700 mb-2">Chapter 7 · Open questions</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 mb-4">Help close the case</h2>
+    <ol class="list-decimal pl-6 space-y-3 text-stone-700 leading-relaxed">
+      <li>Which tissue and cell-type tracks best reflect the neurons where somatic expansion matters most, such as striatal medium spiny neurons? Which AlphaGenome outputs are closest to them?</li>
+      <li>For the noncoding tag variants at FAN1, MSH3, PMS1 and LIG1, which ones are likely causal and which only travel with the causal variant? How should we weigh linkage before scoring?</li>
+      <li>Is there public expression data (eQTL) in brain for these variants that we can use to check AlphaGenome's direction of effect?</li>
+      <li>Can a sequence model say anything useful about intron 1 polyadenylation and HTT1a, or does that need dedicated RNA models and lab assays?</li>
+      <li>How should an AlphaMissense score be read for a variant like LIG1 K845N, which appears to protect rather than harm?</li>
+      <li>Who in the HD community would review the scoring plan before it runs? Corrections are welcome. <a href="collaborate.html" class="src">Get in touch</a></li>
+    </ol>
+  </section>
+
+  <section class="mb-14">
+    <div class="bg-white rounded-2xl editorial-shadow border border-amber-100 p-6 text-sm text-stone-700 leading-relaxed">
+      <p class="font-semibold text-stone-900 mb-1">Where this is heading</p>
+      <p>No single model will cure HD. What this trail offers is a cheaper way to rank which modifier variants and splicing questions deserve a lab's time, alongside the trials already under way. For the bigger picture, read the <a href="outlook.html" class="src">honest outlook</a> and <a class="src ext" href="https://en.hdbuzz.net/" target="_blank" rel="noopener noreferrer">HDBuzz</a>.</p>
+    </div>
+  </section>
+
+  <section class="mb-6 text-xs text-stone-500 leading-relaxed">
+    <p>Sources are linked inline at each claim. Primary papers: <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4524551/" target="_blank" rel="noopener noreferrer">GeM-HD 2015</a>, <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/" target="_blank" rel="noopener noreferrer">GeM-HD 2019</a>, <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8986535/" target="_blank" rel="noopener noreferrer">FAN1 exome study 2022</a>, <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12851941/" target="_blank" rel="noopener noreferrer">AlphaGenome (Nature 2026)</a>, <a class="src ext" href="https://doi.org/10.1126/science.adg7492" target="_blank" rel="noopener noreferrer">AlphaMissense (Science 2023)</a>, <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3568346/" target="_blank" rel="noopener noreferrer">Sathasivam 2013</a>, <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5431000/" target="_blank" rel="noopener noreferrer">Neueder 2017</a>, <a class="src ext" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13548859/" target="_blank" rel="noopener noreferrer">Brain 2026</a>. This page was drafted with AI help and checked against these sources. Errors are ours: please report them through <a href="collaborate.html" class="src">Collaborate</a>.</p>
+  </section>
+
+  <section class="mb-6">
+    <div class="bg-stone-100 rounded-xl p-5 text-xs text-stone-600 leading-relaxed">
+      <strong>Disclaimer.</strong> We are data scientists, not doctors. This page is for research and education only. It is not medical advice and makes no claims about any individual's disease course. AlphaGenome and AlphaMissense are research tools, not clinical tests.
+    </div>
+  </section>
+
+</main>
+<script src="shared.js"></script>
+</body>
+</html>
