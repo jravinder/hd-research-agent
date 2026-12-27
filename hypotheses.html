@@ -104,6 +104,10 @@ body.ideas .chip:hover { border-color: var(--accent-soft); color: var(--accent);
 body.ideas .chip-exp { color: var(--accent); border-color: var(--accent-soft); }
 body.ideas .rowfoot { margin: 16px 0 0; font: 500 12px var(--micro); letter-spacing: .06em; color: #9a9aa0; }
 body.ideas .muted { color: var(--muted); }
+body.ideas .mark { display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+body.ideas .mark::before { content: "2"; margin-right: 6px; }
+body.ideas .mark.warn { color: var(--accent); }
 body.ideas a.src { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
 body.ideas .closing { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 28px; font-size: 15px; color: var(--ink-3); }
 body.ideas .crc { border: 1px solid var(--rule); padding: 22px 24px; margin: 0 0 40px; }
@@ -1057,7 +1061,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Allele-selective mechanism: CAG-repeat-length-dependent binding preferentially silences pathological allele (&gt;36Q) over wild-type (~18Q), addresses the key safety concern of wild-type HTT knockdown</li>
               <li>Cross-disease validity: single molecule works across HD (HTT), SCA1 (ATXN1), SCA3 (ATXN3), all share CAG-repeat pathology, reducing biological risk</li>
               <li>Mechanistically distinct from h014 (HTT1a isoform ASO): VO659 targets the repeat sequence, h014 targets a splice isoform, complementary, not competitive</li>
-              <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42223016/" target="_blank" rel="noopener noreferrer" class="src">42223016</a>: Systematic review of HD drug pipeline 2014-2025 identifies repeat-targeting strategies as a next-wave mechanistic class</li>
+              <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42223016/" target="_blank" rel="noopener noreferrer" class="src">42223016</a>: Systematic review of HD drug pipeline 2014-2025 identifies repeat-targeting strategies as a next-wave mechanistic class<span class="mark warn">review, not primary data</span></li>
               </ul>
             </div>
             <div>
@@ -1185,12 +1189,12 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
             <div>
               <h4 class="ev-h">What supports it</h4>
               <ul class="ev-list">
-              <li>BayesInteractomics meta-analysis (preprint 10.64898/2026.07.06.736704, July 2026): Bayesian integration of 4 independent HTT affinity-proteomics datasets conclusively identifies CREBBP as lost from the mHTT interactome, the most statistically robust HTT interactome dataset yet published</li>
+              <li>BayesInteractomics meta-analysis (preprint 10.64898/2026.07.06.736704, July 2026): Bayesian integration of 4 independent HTT affinity-proteomics datasets conclusively identifies CREBBP as lost from the mHTT interactome, the most statistically robust HTT interactome dataset yet published<span class="mark warn">review, not primary data</span></li>
               <li>mHTT-mediated CREBBP sequestration has independent validation: mHTT polyQ aggregates co-immunoprecipitate CBP; CBP overexpression rescues HD neurons in R6/2 mouse and cell models (Nucifora et al., Science 2001, foundational)</li>
               <li>Global H3K27ac depletion at BDNF and PGC-1α promoters is a confirmed finding in HD striatal neurons (Hoss et al., 2015; Thomas et al., 2021), consistent with lost CBP HAT activity</li>
               <li>CPI-1612 (Constellation Pharmaceuticals) is a CNS-penetrant CBP/p300 activator with Phase 1 oncology safety data; rodent CNS penetration confirmed</li>
               <li>Mechanistically orthogonal to h064 (HDAC inhibitors prevent deacetylation; CBP activators drive de novo acetylation) and h036 (BET bromodomain readers, not writers), fills the histone acetyltransferase-writing node not covered by any prior hypothesis h001–h069</li>
-              <li>CREBBP loss from the HTT interactome was identified across all 4 independent proteomics datasets in the meta-analysis, high reproducibility across labs and methodologies</li>
+              <li>CREBBP loss from the HTT interactome was identified across all 4 independent proteomics datasets in the meta-analysis, high reproducibility across labs and methodologies<span class="mark warn">review, not primary data</span></li>
               </ul>
             </div>
             <div>
@@ -2523,7 +2527,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <li>Cross-disease validation: same compound rescues convergent phenotype in Leigh syndrome AND HD patient fibroblasts, high mechanistic specificity for mitochondrial quality control, not general cytoprotection</li>
               <li>Mechanistically distinct from h003 (metformin/indirect AMPK) and h046 (GLP-1R/cAMP-AMPK): direct β-subunit allosteric activation bypasses AMP/ATP energy sensing entirely</li>
               <li>MK-8722 (Merck) and PF-<a href="https://pubmed.ncbi.nlm.nih.gov/06409577/" target="_blank" rel="noopener noreferrer" class="src">06409577</a> (Pfizer) are advanced-stage AMPK activators with Phase 1 human PK/safety data in metabolic disease, repurposing infrastructure exists</li>
-              <li>HD striatal neurons show Complex II-selective bioenergetic failure (3-NP model): direct AMPK activation → PGC-1α → mitochondrial biogenesis addresses the root-cause supply deficit</li>
+              <li>HD striatal neurons show Complex II-selective bioenergetic failure (3-NP model): direct AMPK activation → PGC-1α → mitochondrial biogenesis addresses the root-cause supply deficit<span class="mark warn">toxin model, not the HD mutation</span></li>
               <li>AMPK activation is complementary to h053 (Urolithin A/PINK1-Parkin mitophagy), AMPK→ULK1 axis is upstream of mitophagy initiation; combined action on biogenesis (AMPK) + clearance (Parkin) would restore full mitochondrial quality control cycle</li>
               </ul>
             </div>
@@ -2818,7 +2822,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
               <h4 class="ev-h">What supports it</h4>
               <ul class="ev-list">
               <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42268521/" target="_blank" rel="noopener noreferrer" class="src">42268521</a>: mitochondrial Complex II dysfunction is a hallmark and driver of HD neurodegeneration in striatum, HD-specific vs. Complex I in PD</li>
-              <li>3-NP (Complex II inhibitor) faithfully reproduces HD striatal pathology, confirming Complex II loss as primary, not secondary</li>
+              <li>3-NP (Complex II inhibitor) faithfully reproduces HD striatal pathology, confirming Complex II loss as primary, not secondary<span class="mark warn">toxin model, not the HD mutation</span></li>
               <li>Elamipretide stabilizes cardiolipin, the structural anchor for Complex II and III in the inner mitochondrial membrane</li>
               <li>Phase 3 safety data in Barth syndrome (primary cardiolipin disease, <a href="https://clinicaltrials.gov/study/NCT03098797" target="_blank" rel="noopener noreferrer" class="src">NCT03098797</a>), direct mechanism validation</li>
               <li>Distinct from h021 (NR/NMN): targets membrane structure, not substrate; complementary not overlapping</li>
@@ -2861,11 +2865,11 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
             <div>
               <h4 class="ev-h">What supports it</h4>
               <ul class="ev-list">
-              <li>PMC12610986 (Hale et al., 2026): MB pre-treatment significantly attenuates 3-NPA-induced mitochondrial dysfunction and oxidative stress in striatal cells expressing mutant HTT, direct HD-model evidence</li>
+              <li>PMC12610986 (Hale et al., 2026): MB pre-treatment significantly attenuates 3-NPA-induced mitochondrial dysfunction and oxidative stress in striatal cells expressing mutant HTT, direct HD-model evidence<span class="mark warn">toxin model, not the HD mutation</span></li>
               <li>Electron-bypass mechanism: MB shuttles electrons from NADH to cytochrome c, bypassing Complexes I-III; reduces electron leakage and ROS at mHTT-damaged ETC sites</li>
               <li>FDA-approved (IV methylene blue, NDA 021788 for methemoglobinemia); CNS-penetrant lipophilic cation that readily crosses the blood-brain barrier</li>
-              <li>Neuroprotective precedent across neurodegeneration: MPTP Parkinson&#x27;s model, Alzheimer&#x27;s tau-aggregate reduction, MSA oligodendroglial protection (ResearchGate 2025), consistent cross-disease neuroprotection signal</li>
-              <li>mHTT impairs Complex II activity (SDH) directly, the same enzymatic target as 3-NPA, making the 3-NPA model mechanistically relevant for predicting MB efficacy in genetic HD</li>
+              <li>Neuroprotective precedent across neurodegeneration: MPTP Parkinson&#x27;s model, Alzheimer&#x27;s tau-aggregate reduction, MSA oligodendroglial protection (ResearchGate 2025), consistent cross-disease neuroprotection signal<span class="mark warn">toxin model, not the HD mutation</span></li>
+              <li>mHTT impairs Complex II activity (SDH) directly, the same enzymatic target as 3-NPA, making the 3-NPA model mechanistically relevant for predicting MB efficacy in genetic HD<span class="mark warn">toxin model, not the HD mutation</span></li>
               <li>Mechanistically orthogonal to all h001–h068: no other tracked hypothesis uses the ETC electron-bypass approach; fills the mitochondrial &#x27;redox rescue&#x27; gap</li>
               </ul>
             </div>
@@ -3035,7 +3039,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
             <div>
               <h4 class="ev-h">What supports it</h4>
               <ul class="ev-list">
-              <li>Preprint 10.64898/2026.07.06.736704 (Seefelder Jul 2026): Bayesian meta-analysis of 4 HTT interactomes; mHTT loses Mediator, ASCOM, CREBBP, CDK9 contacts, directly implicates loss of coactivator-mediated transcription as a primary HD mechanism</li>
+              <li>Preprint 10.64898/2026.07.06.736704 (Seefelder Jul 2026): Bayesian meta-analysis of 4 HTT interactomes; mHTT loses Mediator, ASCOM, CREBBP, CDK9 contacts, directly implicates loss of coactivator-mediated transcription as a primary HD mechanism<span class="mark warn">review, not primary data</span></li>
               <li>CDK8 kinase module (CDK8/CycC + MED12/MED13) suppresses super-enhancer-driven gene programs; inhibition de-represses the same enhancer targets that Mediator tail loss silences in HD striatum</li>
               <li>Super-enhancers control many striatal identity genes (DARPP-32/PPP1R1B, PDE10A, DRD2) that are selectively silenced in HD medium spiny neurons, CDK8 inhibition is a transcription-based rescue strategy</li>
               <li>BI-1347 (Boehringer Ingelheim) and SEL120-34A have completed Phase 1 oncology trials, establishing human PK/safety framework for CDK8 inhibitors</li>
@@ -3164,7 +3168,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
             <div>
               <h4 class="ev-h">What supports it</h4>
               <ul class="ev-list">
-              <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="src">42162688</a> (2026): Systematic review confirms glutamatergic drugs are a primary HD pharmacotherapy class alongside dopaminergic agents</li>
+              <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="src">42162688</a> (2026): Systematic review confirms glutamatergic drugs are a primary HD pharmacotherapy class alongside dopaminergic agents<span class="mark warn">review, not primary data</span></li>
               <li>Glutamate excitotoxicity via extrasynaptic NMDA receptors is a well-established HD neurotoxicity mechanism (striatal MSN vulnerability)</li>
               <li>Memantine is FDA-approved (Alzheimer&#x27;s) with proven CNS penetration and known tolerable side-effect profile for chronic use</li>
               <li>Amantadine clinical trials in HD for chorea/cognitive symptoms (<a href="https://clinicaltrials.gov/study/NCT00652457" target="_blank" rel="noopener noreferrer" class="src">NCT00652457</a> and prior studies) established tolerability</li>
@@ -3382,7 +3386,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
             <div>
               <h4 class="ev-h">What supports it</h4>
               <ul class="ev-list">
-              <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="src">42162688</a> (2026): Systematic review explicitly validates cholinergic modulators as a pharmacotherapy class for HD cognitive decline, the only 2026 systematic review covering HD pharmacotherapy across all symptom domains</li>
+              <li>PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42162688/" target="_blank" rel="noopener noreferrer" class="src">42162688</a> (2026): Systematic review explicitly validates cholinergic modulators as a pharmacotherapy class for HD cognitive decline, the only 2026 systematic review covering HD pharmacotherapy across all symptom domains<span class="mark warn">review, not primary data</span></li>
               <li>Striatal cholinergic interneurons (ChAT+ TANs) are relatively spared in HD: they remain a functional acetylcholine source even at disease stages when 50-70% of SPNs are lost, a preserved pharmacological target</li>
               <li>Safety profile established: donepezil, galantamine, rivastigmine are approved for Alzheimer&#x27;s and approved or used off-label in other neurodegenerative diseases; side effect profiles well-characterised across millions of patients</li>
               <li>Galantamine&#x27;s dual mechanism (AChE inhibition + allosteric nicotinic receptor sensitization) may offer broader benefit: nicotinic α7 receptors have neuroprotective roles in cortical neurons relevant to HD cortical degeneration</li>

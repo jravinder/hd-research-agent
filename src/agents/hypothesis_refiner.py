@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from literature_agent import search_pubmed, fetch_papers
 from llm import ask_json
 from data_store import data_file_lock
+from evidence_quality import describe, supports_a_rise
 
 ROOT = Path(__file__).parent.parent.parent
 HYPOTHESES_FILE = ROOT / "data" / "hypotheses_tracker.json"
@@ -150,16 +151,50 @@ def hd_specific(papers) -> bool:
     return False
 
 
+def paper_text(paper) -> str:
+    return f"{getattr(paper, 'title', '')} {getattr(paper, 'abstract', '')}"
+
+
+def rise_worthy(papers) -> tuple[bool, str]:
+    """Whether any new paper is the kind of evidence that may raise a score.
+
+    A toxin-model study, a review, a trial that missed its endpoint and a trial
+    where patients did worse all read as positive to a model summarising
+    direction of effect. At least one paper has to be better than that.
+    """
+    reasons = []
+    for paper in papers:
+        allowed, why = supports_a_rise(paper_text(paper))
+        if allowed:
+            return True, ""
+        reasons.append(f"{getattr(paper, 'pmid', '?')}: {why}")
+    return False, "; ".join(reasons)
+
+
 def capped_score(previous: float, proposed: float, papers) -> tuple[float, str]:
-    """The score to record, and why it was held back when it was."""
-    if proposed <= previous or hd_specific(papers):
+    """The score to record, and why it was held back when it was.
+
+    Two separate reasons hold a rise back: the new papers are not about HD
+    itself, or they are not the kind of evidence a score may rise on at all.
+    When both apply the reason says both, because a reader needs to know.
+    """
+    if proposed <= previous:
+        return proposed, ""
+    rise_allowed, weak_reason = rise_worthy(papers)
+    about_hd = hd_specific(papers)
+    if rise_allowed and about_hd:
         return proposed, ""
     ceiling = previous + MAX_RISE_WITHOUT_HD_EVIDENCE
     if proposed <= ceiling:
         return proposed, ""
-    pmids = ", ".join(str(getattr(p, "pmid", "")) for p in papers)
-    return ceiling, (f"model proposed {proposed:g}, held to {ceiling:g}: no new paper "
-                     f"mentions Huntington's disease ({pmids})")
+    causes = []
+    if not about_hd:
+        pmids = ", ".join(str(getattr(p, "pmid", "")) for p in papers)
+        causes.append(f"no new paper mentions Huntington's disease ({pmids})")
+    if not rise_allowed:
+        causes.append(f"no new paper is evidence a score may rise on ({weak_reason})")
+    return ceiling, (f"model proposed {proposed:g}, held to {ceiling:g}: "
+                     + "; ".join(causes))
 
 
 def refine_hypothesis(hypothesis):
@@ -230,6 +265,7 @@ Return JSON:
         hypothesis["evaluated_pmids"] = sorted(evaluated | {str(p.pmid) for p in papers})
 
         supplied_pmids = {str(p.pmid) for p in papers}
+        labels = {str(p.pmid): describe(paper_text(p)) for p in papers}
         for key in ("evidence_for", "evidence_against"):
             entries = result.get(key, [])
             if not isinstance(entries, list):
@@ -243,6 +279,14 @@ Return JSON:
                         or not isinstance(finding, str) or not finding.strip()):
                     continue
                 evidence = {"pmid": pmid, "finding": finding.strip()[:500]}
+                label = labels.get(pmid)
+                if label:
+                    # What kind of study this came from, and whether a trial met
+                    # its endpoint. The site shows these next to the finding.
+                    evidence["model_type"] = label["model_type"]
+                    evidence["endpoint_status"] = label["endpoint_status"]
+                    if label["one_sided_p"]:
+                        evidence["one_sided_p"] = True
                 if evidence not in hypothesis[key]:
                     hypothesis[key].append(evidence)
 
