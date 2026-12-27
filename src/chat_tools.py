@@ -99,7 +99,10 @@ def _upstash_search(query: str, top_k: int = 8) -> list[dict]:
         if not kb_path.exists():
             return []
         kb_build_id = hashlib.sha256(kb_path.read_bytes()).hexdigest()
-        payload = json.dumps({"data": query, "topK": top_k, "includeMetadata": True}).encode()
+        # Filter before Upstash applies topK. Otherwise old vectors from a
+        # previous KB build can occupy every result slot and hide current work.
+        payload = json.dumps({"data": query, "topK": top_k, "includeMetadata": True,
+                              "filter": f"kb_build_id = '{kb_build_id}'"}).encode()
         req = urllib.request.Request(
             f"{UPSTASH_URL}/query-data", data=payload,
             headers={"Authorization": f"Bearer {UPSTASH_TOKEN}",

@@ -91,6 +91,31 @@ class EvidenceRetrievalTests(unittest.TestCase):
         with patch.object(ct, "_upstash_search", return_value=[{"pmid": "9", "text": "Vector hit", "score": .8}]):
             self.assertEqual(ct.search_papers("assay")["results"][0]["text"], "Vector hit")
 
+    def test_old_vectors_cannot_fill_current_build_result_slots(self):
+        self.save("corpus.json", {"papers": {}})
+        self.save("knowledge_base.json", {"chunks": []})
+        build_id = hashlib.sha256((self.root / "data" / "knowledge_base.json").read_bytes()).hexdigest()
+        calls = []
+
+        def query(request, timeout):
+            payload = json.loads(request.data)
+            calls.append(payload)
+            # Upstash applies topK before the client-side build-id check.
+            current = payload.get("filter") == f"kb_build_id = '{build_id}'"
+            result = {"score": .91, "metadata": {
+                "kb_build_id": build_id if current else "old-build",
+                "pmid": "123", "section": "Results", "text": "Current assay evidence"}}
+            return io.BytesIO(json.dumps({"result": [result]}).encode())
+
+        with patch.object(ct, "UPSTASH_URL", "https://vector.test"), \
+             patch.object(ct, "UPSTASH_TOKEN", "test"), \
+             patch.object(ct.urllib.request, "urlopen", side_effect=query):
+            results = ct._upstash_search("assay", top_k=1)
+
+        self.assertEqual([row["pmid"] for row in results], ["123"])
+        self.assertEqual(calls[0]["topK"], 1)
+        self.assertEqual(calls[0]["filter"], f"kb_build_id = '{build_id}'")
+
     def test_excerpt_includes_match_near_end_of_passage(self):
         self.save("knowledge_base.json", {"chunks": [
             {"pmid": 123, "section": "Results", "text": "Background. " * 100 + "RareAssay result."}]})
