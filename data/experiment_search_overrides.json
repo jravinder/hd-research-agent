@@ -1,0 +1,52 @@
+{
+  "_note": "Looser searches for experiments whose own query strings were long chains of words joined with AND, which PubMed resolved to a handful of papers or none. Each one keeps its experiment's question and only joins two or three concepts, with synonyms inside each. The scripts' own strings are kept in every results file under original_queries.",
+  "run_experiment_13_complement_neuroinflammation.py": [
+    "(complement[Title/Abstract] OR C1q[Title/Abstract] OR C3[Title/Abstract] OR C5a[Title/Abstract]) AND (Huntington[Title/Abstract] OR huntingtin[Title/Abstract])",
+    "(C1q[Title/Abstract] OR complement[Title/Abstract]) AND (synaptic pruning[Title/Abstract] OR synapse elimination[Title/Abstract] OR microglial engulfment[Title/Abstract])",
+    "(ANX005[Title/Abstract] OR sutimlimab[Title/Abstract] OR anti-C1q[Title/Abstract] OR PMX53[Title/Abstract] OR avacopan[Title/Abstract])",
+    "(complement[Title/Abstract] OR C3[Title/Abstract] OR C5[Title/Abstract]) AND (neurodegeneration[Title/Abstract] OR striatum[Title/Abstract] OR neuroinflammation[Title/Abstract])",
+    "complement[Title/Abstract] AND (post-mortem[Title/Abstract] OR human brain[Title/Abstract]) AND (Huntington[Title/Abstract] OR striatum[Title/Abstract])",
+    "(C3 knockout[Title/Abstract] OR complement deficient[Title/Abstract]) AND (mouse[Title/Abstract] OR model[Title/Abstract]) AND (synapse[Title/Abstract] OR neurodegeneration[Title/Abstract])"
+  ],
+  "run_experiment_15_sema4d_neuroinflammation.py": [
+    "(SEMA4D[Title/Abstract] OR semaphorin 4D[Title/Abstract] OR semaphorin-4D[Title/Abstract]) AND (Huntington[Title/Abstract] OR huntingtin[Title/Abstract])",
+    "((pepinemab[Title/Abstract] OR VX15[Title/Abstract] OR VX15/2503[Title/Abstract]) AND (Huntington[Title/Abstract] OR SIGNAL[Title/Abstract] OR neurodegeneration[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "((SEMA4D[Title/Abstract] OR semaphorin 4D[Title/Abstract]) AND (oligodendrocyte[Title/Abstract] OR white matter[Title/Abstract] OR myelin[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "(Plexin-B1[Title/Abstract] OR Plexin-B2[Title/Abstract] OR PLXNB1[Title/Abstract]) AND (neuron[Title/Abstract] OR glia[Title/Abstract] OR neurodegeneration[Title/Abstract])",
+    "(SEMA4D[Title/Abstract] OR semaphorin 4D[Title/Abstract]) AND (microglia[Title/Abstract] OR astrocyte[Title/Abstract] OR neuroinflammation[Title/Abstract])",
+    "microglial activation[Title/Abstract] AND (Huntington[Title/Abstract] OR huntingtin[Title/Abstract])",
+    "(pepinemab[Title/Abstract] OR SEMA4D[Title/Abstract]) AND (clinical trial[Title/Abstract] OR antibody[Title/Abstract] OR biomarker[Title/Abstract])"
+  ],
+  "run_experiment_19_mpc_isr_inhibition.py": [
+    "((mitochondrial pyruvate carrier[Title/Abstract] OR MPC1[Title/Abstract] OR MPC2[Title/Abstract] OR UK-5099[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "(integrated stress response[Title/Abstract] OR eIF2alpha[Title/Abstract] OR eIF2B[Title/Abstract] OR ISRIB[Title/Abstract]) AND (neurodegeneration[Title/Abstract] OR neuron[Title/Abstract] OR brain[Title/Abstract])",
+    "(mitoglitazone[Title/Abstract] OR MSDC-0602[Title/Abstract] OR MSDC-0160[Title/Abstract] OR thiazolidinedione[Title/Abstract]) AND (brain[Title/Abstract] OR neuro*[Title/Abstract])",
+    "(integrated stress response[Title/Abstract] OR eIF2alpha[Title/Abstract]) AND (Huntington[Title/Abstract] OR huntingtin[Title/Abstract] OR polyglutamine[Title/Abstract])",
+    "(pyruvate[Title/Abstract] AND mitochondria*[Title/Abstract]) AND (striatum[Title/Abstract] OR neurodegeneration[Title/Abstract])",
+    "(ISRIB[Title/Abstract] OR ISR inhibitor[Title/Abstract]) AND (cognition[Title/Abstract] OR memory[Title/Abstract] OR translation[Title/Abstract])"
+  ],
+  "run_experiment_21_cgas_sting_innate_immunity.py": [
+    "(cGAS[Title/Abstract] OR STING[Title/Abstract] OR cyclic GMP-AMP synthase[Title/Abstract]) AND (neurodegeneration[Title/Abstract] OR neuron[Title/Abstract] OR brain[Title/Abstract])",
+    "(cGAS[Title/Abstract] OR STING[Title/Abstract]) AND (Huntington[Title/Abstract] OR huntingtin[Title/Abstract] OR polyglutamine[Title/Abstract])",
+    "(mitochondrial DNA[Title/Abstract] OR mtDNA[Title/Abstract]) AND (cGAS[Title/Abstract] OR STING[Title/Abstract] OR innate immune[Title/Abstract])",
+    "((H-151[Title/Abstract] OR amlexanox[Title/Abstract] OR STING inhibitor[Title/Abstract] OR TBK1 inhibitor[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "(type I interferon[Title/Abstract] OR interferon-beta[Title/Abstract]) AND (striatum[Title/Abstract] OR Huntington[Title/Abstract] OR neuroinflammation[Title/Abstract])",
+    "(cGAS[Title/Abstract] OR STING[Title/Abstract]) AND (ALS[Title/Abstract] OR Alzheimer[Title/Abstract] OR Parkinson[Title/Abstract])"
+  ],
+  "run_experiment_22_adenosine_a2a_msnprotection.py": [
+    "(adenosine A2A[Title/Abstract] OR A2AR[Title/Abstract] OR ADORA2A[Title/Abstract]) AND (Huntington[Title/Abstract] OR huntingtin[Title/Abstract] OR striatum[Title/Abstract])",
+    "((istradefylline[Title/Abstract] OR KW-6002[Title/Abstract] OR preladenant[Title/Abstract] OR tozadenant[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "(adenosine A2A[Title/Abstract] OR A2A antagonist[Title/Abstract]) AND (neuroprotection[Title/Abstract] OR BDNF[Title/Abstract] OR excitotoxicity[Title/Abstract])",
+    "(caffeine[Title/Abstract] OR adenosine antagonist[Title/Abstract]) AND (Huntington[Title/Abstract] OR age at onset[Title/Abstract] OR neurodegeneration[Title/Abstract])",
+    "(medium spiny neuron[Title/Abstract] OR striatopallidal[Title/Abstract]) AND (cAMP[Title/Abstract] OR PKA[Title/Abstract] OR adenosine[Title/Abstract])",
+    "((PDE10A[Title/Abstract] OR phosphodiesterase 10[Title/Abstract]) AND (striatum[Title/Abstract] OR cAMP[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])"
+  ],
+  "run_experiment_23_thiamine_biotin_tca_rescue.py": [
+    "(thiamine[Title/Abstract] OR biotin[Title/Abstract] OR thiamine pyrophosphate[Title/Abstract]) AND (Huntington[Title/Abstract] OR striatum[Title/Abstract] OR neurodegeneration[Title/Abstract])",
+    "(alpha-ketoglutarate dehydrogenase[Title/Abstract] OR pyruvate dehydrogenase[Title/Abstract] OR TCA cycle[Title/Abstract]) AND (Huntington[Title/Abstract] OR striatum[Title/Abstract] OR neurodegeneration[Title/Abstract])",
+    "((SLC19A3[Title/Abstract] OR biotin-thiamine-responsive basal ganglia disease[Title/Abstract] OR thiamine transporter[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "((thiamine deficiency[Title/Abstract] OR pyrithiamine[Title/Abstract]) AND (striatum[Title/Abstract] OR excitotoxicity[Title/Abstract] OR lesion[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])",
+    "(pyruvate carboxylase[Title/Abstract] OR anaplerosis[Title/Abstract]) AND (brain[Title/Abstract] OR neuron[Title/Abstract] OR striatum[Title/Abstract])",
+    "((thiamine[Title/Abstract] OR biotin[Title/Abstract] OR NAD[Title/Abstract]) AND (supplementation[Title/Abstract] OR clinical trial[Title/Abstract]) AND (neurodegenerative[Title/Abstract] OR Huntington[Title/Abstract])) AND (brain[Title/Abstract] OR neuron*[Title/Abstract] OR neurodegener*[Title/Abstract] OR striatum[Title/Abstract] OR glia*[Title/Abstract] OR Huntington[Title/Abstract])"
+  ]
+}
