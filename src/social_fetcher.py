@@ -45,10 +45,19 @@ TIMEOUT = 25
 USER_AGENT = "hd-research-hub/1.0 (open source HD research site)"
 
 # Organisations that post about HD research. This is an editorial choice, so
-# keep it to organisations and not private individuals.
+# keep it to organisations and not private individuals. Some of these post
+# rarely; they cost one request each and appear when they do post. On 2026-12-27
+# no active national HD organisation was found on Bluesky for Canada, Australia,
+# New Zealand, Japan, China, India, South Korea or Latin America.
 ACCOUNTS = [
-    "hdbuzzfeed.bsky.social",  # HDBuzz
-    "hdfcures.bsky.social",    # Huntington's Disease Foundation
+    "hdbuzzfeed.bsky.social",      # HDBuzz, international
+    "hdyofeed.bsky.social",        # HD Youth Organization, international
+    "hdfcures.bsky.social",        # Huntington's Disease Foundation, US
+    "hdsanational.bsky.social",    # HD Society of America, US
+    "hda.org.uk",                  # HD Association, England and Wales
+    "hdai-ie.bsky.social",         # HD Association of Ireland
+    "ehdn-news.bsky.social",       # European HD Network newsletter
+    "socialhdlancos.bsky.social",  # European HD Network language coordinators
 ]
 
 # A post has to look like it is actually about the disease before it is kept.

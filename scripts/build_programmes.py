@@ -269,7 +269,7 @@ def social(feed: dict | None) -> str:
     fetched = (feed or {}).get("fetched_at", "")[:10]
     return f"""
 <h2 class="sect">What HD organisations are posting</h2>
-<p class="caution">Recent Bluesky posts from HDBuzz and the Huntington's Disease Foundation, last refreshed {esc(day(fetched))}. These are their posts, not ours. We do not check them and we do not endorse them. Treat anything here as a pointer, not a finding, and follow the link before you believe it.</p>
+<p class="caution">Recent Bluesky posts from Huntington's disease organisations, last refreshed {esc(day(fetched))}. These are their posts, not ours. We do not check them and we do not endorse them. Treat anything here as a pointer, not a finding, and follow the link before you believe it.</p>
 <ol class="social">{''.join(rows)}</ol>"""
 
 
