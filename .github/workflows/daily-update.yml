@@ -88,6 +88,9 @@ jobs:
       - name: Build claim tree from latest saved sources
         run: python scripts/build_claims.py
 
+      - name: Rebuild the programme tracker page
+        run: python scripts/build_programmes.py
+
       - name: Run tests before committing generated changes
         run: |
           shopt -s nullglob

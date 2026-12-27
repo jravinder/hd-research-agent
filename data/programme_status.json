@@ -1,0 +1,1184 @@
+{
+  "generated": "2026-12-27",
+  "note": "Curated programme status for Huntington's disease therapies, grouped by how the drug reaches the brain. Every field is sourced. Checked by hand on 27 Dec 2026 against company releases, regulators and the ClinicalTrials.gov and CTIS registries. For education only, not medical advice.",
+  "route_groups": [
+    {
+      "id": "surgery",
+      "label": "One-time brain surgery",
+      "short": "Surgery",
+      "accent": "#6D28D9",
+      "accent_soft": "#EDE9FE",
+      "icon": "neurology",
+      "how": "A surgeon uses MRI guidance to pass a thin catheter into the striatum, the part of the brain that HD damages first, and infuses a gene therapy. One dose is meant to last for life.",
+      "why": "Gene therapy cannot cross from the blood into the brain, and it cannot be given again easily, so it goes in directly.",
+      "cost": "Needs a neurosurgical centre, a few hours in theatre, and in some protocols drugs that damp the immune system."
+    },
+    {
+      "id": "spinal",
+      "label": "Spinal fluid injection",
+      "short": "Spinal fluid",
+      "accent": "#1D4ED8",
+      "accent_soft": "#DBEAFE",
+      "icon": "vaccines",
+      "how": "A needle in the lower back puts the drug into the fluid around the spinal cord and brain, the way a spinal anaesthetic is given. Repeated every few months.",
+      "why": "Antisense oligonucleotides and RNAi drugs are too large and too charged to cross the blood-brain barrier, but they spread well once they are in the spinal fluid.",
+      "cost": "A clinic visit each time, and the spinal fluid route reaches the outer brain better than the deep striatum."
+    },
+    {
+      "id": "pill",
+      "label": "A pill that crosses in",
+      "short": "Pill",
+      "accent": "#047857",
+      "accent_soft": "#D1FAE5",
+      "icon": "medication",
+      "how": "Swallowed once or twice a day. The molecule is small and fat-soluble enough to pass the blood-brain barrier on its own.",
+      "why": "This is the easiest route for patients and the cheapest to run, so a pill that works is worth a great deal.",
+      "cost": "Only small molecules qualify, so whole classes of drug are shut out. The drug also reaches every other organ, which is where side effects come from."
+    },
+    {
+      "id": "vein",
+      "label": "Into a vein",
+      "short": "Infusion",
+      "accent": "#B45309",
+      "accent_soft": "#FEF3C7",
+      "icon": "water_drop",
+      "how": "An intravenous infusion, usually in a day unit.",
+      "why": "Convenient for the hospital, but the blood-brain barrier blocks most large molecules, so very little of the dose reaches brain tissue unless the drug carries a shuttle.",
+      "cost": "Brain exposure is the open question for every drug on this route."
+    },
+    {
+      "id": "cells",
+      "label": "Cells put into the brain",
+      "short": "Cell transplant",
+      "accent": "#BE185D",
+      "accent_soft": "#FCE7F3",
+      "icon": "grain",
+      "how": "Neural stem cells are transplanted into the brain through a surgical procedure.",
+      "why": "The aim is to replace or support the neurons that HD kills rather than to lower huntingtin.",
+      "cost": "Earliest stage of all the routes here, and surgery plus long-term immune questions."
+    },
+    {
+      "id": "blocked",
+      "label": "Route is the blocker",
+      "short": "Blocked",
+      "accent": "#9F1239",
+      "accent_soft": "#FFE4E6",
+      "icon": "block",
+      "how": "The biology points at a target in the brain, but no approved way of getting the drug there exists yet.",
+      "why": "This group is here so that a promising mechanism is not mistaken for a ready drug. Delivery, not biology, is what stands in the way.",
+      "cost": "Needs a brain-penetrant small molecule, a barrier shuttle, or direct delivery before it can be tested in HD at all."
+    }
+  ],
+  "programmes": [
+    {
+      "id": "amt-130",
+      "name": "AMT-130",
+      "generic": "ifezuntirgene inilparvovec",
+      "company": "uniQure",
+      "modality": "AAV5 gene therapy carrying a microRNA against huntingtin (rAAV5-miHTT)",
+      "route": "surgery",
+      "route_detail": "MRI-guided, convection-enhanced stereotactic infusion into the caudate and putamen. One dose.",
+      "route_source": {
+        "label": "uniQure programme page",
+        "url": "https://www.uniqure.com/programs-pipeline/huntingtons-disease"
+      },
+      "stage": "Filed for approval",
+      "stage_rank": 4,
+      "headline": "The first HD therapy with a regulatory decision date. Three-year data showed slower decline than a matched external control.",
+      "trials": [
+        {
+          "nct": "NCT04120493",
+          "name": "US phase 1/2",
+          "note": "26 randomised, sham-controlled, five years of follow-up"
+        },
+        {
+          "nct": "NCT05243017",
+          "name": "European phase 1b/2",
+          "note": "14 participants, UK and Poland, CTIS 2024-511766-37-00"
+        },
+        {
+          "nct": "NCT08000239",
+          "name": "Confirmatory phase 3",
+          "note": "192 planned, 2:1 against standard of care, not yet recruiting"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "filed",
+          "label": "BLA accepted, Priority Review",
+          "detail": "Submitted 2 Sep 2026 and accepted with Priority Review. FDA target action date 1 May 2027. An advisory committee meeting is tentatively planned but not scheduled.",
+          "source": {
+            "label": "NeurologyLive, 2 Nov 2026",
+            "url": "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla"
+          }
+        },
+        "uk": {
+          "state": "filed",
+          "label": "MAA with the MHRA",
+          "detail": "A marketing authorisation application went to the MHRA on the same day as the US filing, 2 Sep 2026. No decision date has been published.",
+          "source": {
+            "label": "uniQure submission release, 2 Sep 2026",
+            "url": "https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html"
+          }
+        },
+        "eu": {
+          "state": "trial",
+          "label": "Trial authorised, no filing",
+          "detail": "No EU marketing application. The European phase 1b/2 study is authorised in CTIS as 2024-511766-37-00, with Poland as the member state concerned and the UK as the other country. EU orphan designation EU/3/17/1957.",
+          "source": {
+            "label": "EU Clinical Trials Information System",
+            "url": "https://euclinicaltrials.eu/ctis-public/view/2024-511766-37-00"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-12-15",
+        "text": "uniQure announced publication of the 36-month analysis in The Lancet Neurology.",
+        "url": "https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html",
+        "source": "uniQure press release"
+      },
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "text": "The confirmatory phase 3 study NCT08000239 appeared on ClinicalTrials.gov, 192 participants, start estimated December 2026.",
+          "url": "https://clinicaltrials.gov/study/NCT08000239",
+          "source": "ClinicalTrials.gov record"
+        },
+        {
+          "date": "2026-12-15",
+          "text": "36-month results published in The Lancet Neurology.",
+          "url": "https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html",
+          "source": "uniQure press release"
+        },
+        {
+          "date": "2026-11-02",
+          "text": "FDA accepted the BLA with Priority Review and set a target action date of 1 May 2027.",
+          "url": "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla",
+          "source": "NeurologyLive"
+        },
+        {
+          "date": "2026-09-02",
+          "text": "BLA submitted to the FDA and MAA submitted to the UK MHRA.",
+          "url": "https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html",
+          "source": "uniQure press release"
+        },
+        {
+          "date": "2025-09-24",
+          "text": "Three-year topline results reported for the first time, against a matched external control from Enroll-HD.",
+          "url": "https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html",
+          "source": "uniQure press release"
+        }
+      ],
+      "where": "UK participants had their surgery at the University Hospital of Wales in Cardiff, led by Prof Liam Gray and funded by Health and Care Research Wales. Trial visits and assessments ran at the UCL Huntington's Disease Centre and the NIHR UCLH Clinical Research Facility in London, with Prof Ed Wild as site principal investigator and Prof Sarah Tabrizi as lead scientific advisor.",
+      "where_source": {
+        "label": "NIHR UCLH BRC, 24 Sep 2025",
+        "url": "https://www.uclhospitals.brc.nihr.ac.uk/news/huntingtons-disease-gene-therapy-shows-75-cent-slowing-disease-progression"
+      },
+      "caveat": "The three-year comparison is against an external control group, not a concurrent placebo arm. That is why the FDA is weighing accelerated approval and why a confirmatory randomised study is being run.",
+      "stopped": false
+    },
+    {
+      "id": "votoplam",
+      "name": "Votoplam (PTC518)",
+      "generic": "votoplam",
+      "company": "PTC Therapeutics, with Novartis leading late-stage work",
+      "modality": "Oral small molecule that changes how huntingtin pre-mRNA is spliced, inserting a stop and lowering the protein",
+      "route": "pill",
+      "route_detail": "One capsule a day. The molecule crosses the blood-brain barrier on its own, so no procedure is needed.",
+      "route_source": {
+        "label": "Novartis trial page, INVEST-HD",
+        "url": "https://www.novartis.com/clinicaltrials/study/nct07326709"
+      },
+      "stage": "Phase 3 recruiting",
+      "stage_rank": 3,
+      "headline": "The furthest-advanced pill. A 770-person phase 3 began in March 2026 and runs to 2030.",
+      "trials": [
+        {
+          "nct": "NCT06254482",
+          "name": "PIVOT-HD extension",
+          "note": "144 participants, Novartis sponsor, no longer recruiting"
+        },
+        {
+          "nct": "NCT07326709",
+          "name": "INVEST-HD phase 3",
+          "note": "770 planned, 3:2 against placebo, cUHDRS at month 36, 31 countries"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "Phase 3 recruiting",
+          "detail": "No marketing application. INVEST-HD is open in the US.",
+          "source": {
+            "label": "INVEST-HD registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07326709"
+          }
+        },
+        "uk": {
+          "state": "trial",
+          "label": "Phase 3 sites open",
+          "detail": "INVEST-HD lists UK sites including University College Hospital London, Cardiff, Cambridge, Oxford, Southampton, Glasgow, Aberdeen, Leeds, Liverpool and Exeter.",
+          "source": {
+            "label": "INVEST-HD registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07326709"
+          }
+        },
+        "eu": {
+          "state": "trial",
+          "label": "Phase 3 sites open",
+          "detail": "The PIVOT-HD extension carries EU trial number 2023-504628-24-00 and INVEST-HD runs across 31 countries including EU member states. No marketing application.",
+          "source": {
+            "label": "PIVOT-HD extension record",
+            "url": "https://clinicaltrials.gov/study/NCT06254482"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-04-28",
+        "text": "Month-24 interim from the PIVOT-HD extension: 52 percent slower cUHDRS decline at 10 mg against weighted natural-history controls, with neurofilament light below baseline.",
+        "url": "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html",
+        "source": "PTC press release"
+      },
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "INVEST-HD registry record updated with enrolment progress.",
+          "url": "https://clinicaltrials.gov/study/NCT07326709",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        },
+        {
+          "date": "2026-11-12",
+          "text": "HDBuzz's report from the EHDN 2026 meeting notes dose-related increases in brain ventricular volume in PIVOT-HD, which is being watched.",
+          "url": "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+          "source": "HDBuzz"
+        },
+        {
+          "date": "2026-04-28",
+          "text": "Month-24 interim results from the PIVOT-HD extension.",
+          "url": "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html",
+          "source": "PTC press release"
+        },
+        {
+          "date": "2026-03-24",
+          "text": "INVEST-HD, the phase 3 study, started.",
+          "url": "https://clinicaltrials.gov/study/NCT07326709",
+          "source": "ClinicalTrials.gov record"
+        }
+      ],
+      "caveat": "The month-24 comparison uses weighted natural-history controls, not the trial's own placebo arm. INVEST-HD is the randomised test.",
+      "stopped": false
+    },
+    {
+      "id": "sky-0515",
+      "name": "SKY-0515",
+      "generic": null,
+      "company": "Skyhawk Therapeutics",
+      "modality": "Oral RNA splicing modifier that lowers both mutant huntingtin and PMS1, a DNA repair protein tied to repeat expansion",
+      "route": "pill",
+      "route_detail": "One tablet a day, brain-penetrant.",
+      "route_source": {
+        "label": "NeurologyLive, 15 Sep 2026",
+        "url": "https://www.neurologylive.com/view/sky-0515-shows-sustained-benefit-15-months-huntington-disease"
+      },
+      "stage": "Phase 2/3 recruiting",
+      "stage_rank": 3,
+      "headline": "The only clinical drug that aims at huntingtin and at repeat expansion at the same time.",
+      "trials": [
+        {
+          "nct": "NCT06873334",
+          "name": "FALCON-HD, Australia and New Zealand",
+          "note": "Enrolment complete, 12-month blinded treatment, primary completion May 2027"
+        },
+        {
+          "nct": "NCT07378644",
+          "name": "FALCON-HD worldwide",
+          "note": "About 400 planned, 18-month blinded treatment, recruiting"
+        },
+        {
+          "nct": "NCT07537075",
+          "name": "Open-label extension",
+          "note": "9 mg, enrolling by invitation"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "First US patients dosed",
+          "detail": "FDA accepted the investigational new drug application in July 2026 and the first US patients were dosed in November 2026.",
+          "source": {
+            "label": "Skyhawk release, 5 Nov 2026",
+            "url": "https://www.biospace.com/press-releases/skyhawk-therapeutics-announces-first-u-s-patients-dosed-in-pivotal-falcon-hd-study-evaluating-sky-0515-in-huntingtons-disease"
+          }
+        },
+        "uk": {
+          "state": "trial",
+          "label": "Trial authorised, sites open",
+          "detail": "A UK clinical trial authorisation was announced in July 2026. The worldwide FALCON-HD study lists University College London and Motherwell.",
+          "source": {
+            "label": "FALCON-HD worldwide record",
+            "url": "https://clinicaltrials.gov/study/NCT07378644"
+          }
+        },
+        "eu": {
+          "state": "trial",
+          "label": "Some EU sites",
+          "detail": "The worldwide study lists Germany and Spain among its countries. No marketing application.",
+          "source": {
+            "label": "FALCON-HD worldwide record",
+            "url": "https://clinicaltrials.gov/study/NCT07378644"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-11-05",
+        "text": "First US patients dosed in the pivotal FALCON-HD study, with more than 30 sites in 10 countries dosing.",
+        "url": "https://www.biospace.com/press-releases/skyhawk-therapeutics-announces-first-u-s-patients-dosed-in-pivotal-falcon-hd-study-evaluating-sky-0515-in-huntingtons-disease",
+        "source": "Skyhawk press release"
+      },
+      "updates": [
+        {
+          "date": "2026-12-16",
+          "text": "Worldwide FALCON-HD registry record updated.",
+          "url": "https://clinicaltrials.gov/study/NCT07378644",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        },
+        {
+          "date": "2026-11-05",
+          "text": "First US patients dosed in FALCON-HD.",
+          "url": "https://www.biospace.com/press-releases/skyhawk-therapeutics-announces-first-u-s-patients-dosed-in-pivotal-falcon-hd-study-evaluating-sky-0515-in-huntingtons-disease",
+          "source": "Skyhawk press release"
+        },
+        {
+          "date": "2026-09-15",
+          "text": "Final 15-month phase 1/2 analysis: cUHDRS rose 0.94 on drug against a fall of 0.65 in an external natural-history control, a 1.59-point difference, in 15 people.",
+          "url": "https://www.neurologylive.com/view/sky-0515-shows-sustained-benefit-15-months-huntington-disease",
+          "source": "NeurologyLive"
+        }
+      ],
+      "caveat": "The 15-month result comes from 15 people against an external control, not a placebo arm. FALCON-HD is the controlled test.",
+      "stopped": false
+    },
+    {
+      "id": "pridopidine",
+      "name": "Pridopidine",
+      "generic": "pridopidine",
+      "company": "Prilenia, with Ferrer in Europe",
+      "modality": "Oral sigma-1 receptor agonist, aimed at cell stress rather than huntingtin itself",
+      "route": "pill",
+      "route_detail": "A capsule twice a day.",
+      "route_source": {
+        "label": "EMA assessment page, Nurzigma",
+        "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma"
+      },
+      "stage": "New confirmatory phase 3",
+      "stage_rank": 3,
+      "headline": "Refused in Europe in 2025, now being retested in a 400-person confirmatory trial.",
+      "trials": [
+        {
+          "nct": "NCT04556656",
+          "name": "PROOF-HD",
+          "note": "Phase 3, missed its primary endpoint in 2023"
+        },
+        {
+          "nct": "NCT07609108",
+          "name": "PRECISE-HD",
+          "note": "400 participants, 52 weeks blinded then 104 weeks open label, recruiting, CTIS 2026-526093-16-00"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "Phase 3 recruiting",
+          "detail": "No marketing application in the US. PRECISE-HD is open there.",
+          "source": {
+            "label": "PRECISE-HD registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07609108"
+          }
+        },
+        "uk": {
+          "state": "trial",
+          "label": "Phase 3 sites open",
+          "detail": "PRECISE-HD lists Aberdeen, Birmingham, Cardiff, the Walton Centre in Liverpool and Newcastle. No UK marketing application.",
+          "source": {
+            "label": "PRECISE-HD registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07609108"
+          }
+        },
+        "eu": {
+          "state": "refused",
+          "label": "Application refused, then withdrawn",
+          "detail": "Filed as Nurzigma. The CHMP adopted a negative opinion on 24 Jul 2025 and Prilenia withdrew the application on 7 Nov 2025 before re-examination finished. A new confirmatory trial is now authorised in nine EU countries.",
+          "source": {
+            "label": "European Medicines Agency",
+            "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-10-22",
+        "text": "Ferrer and Prilenia announced authorisation to start PRECISE-HD across participating EU member states, up to 31 sites in nine countries.",
+        "url": "https://www.ferrer.com/en/latest/news/Authorization-EU-PRECISE-HD-Huntington-Disease/",
+        "source": "Ferrer press release"
+      },
+      "updates": [
+        {
+          "date": "2026-10-22",
+          "text": "PRECISE-HD authorised across nine EU countries.",
+          "url": "https://www.ferrer.com/en/latest/news/Authorization-EU-PRECISE-HD-Huntington-Disease/",
+          "source": "Ferrer press release"
+        },
+        {
+          "date": "2026-07-07",
+          "text": "PRECISE-HD, the confirmatory phase 3, started.",
+          "url": "https://www.businesswire.com/news/home/20260707641404/en/Prilenia-and-Ferrer-Announce-Initiation-of-the-Confirmatory-PRECISE-HD-Study-of-Pridopidine-in-Huntingtons-Disease",
+          "source": "Prilenia press release"
+        },
+        {
+          "date": "2025-11-07",
+          "text": "The European marketing application was withdrawn.",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma",
+          "source": "European Medicines Agency"
+        },
+        {
+          "date": "2025-07-24",
+          "text": "The CHMP adopted a negative opinion recommending refusal.",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma",
+          "source": "European Medicines Agency"
+        }
+      ],
+      "caveat": "PROOF-HD missed its primary and key secondary endpoints in 2023, and Europe's regulator refused the application. PRECISE-HD is a fresh attempt, not a continuation.",
+      "stopped": false
+    },
+    {
+      "id": "brezosiran",
+      "name": "Brezosiran (ALN-HTT02)",
+      "generic": "brezosiran",
+      "company": "Alnylam",
+      "modality": "RNAi targeting huntingtin exon 1, so it also lowers the short HTT1a fragment",
+      "route": "spinal",
+      "route_detail": "Intrathecal injection. The extension gives a dose every six months.",
+      "route_source": {
+        "label": "Alnylam phase 1b release, 23 Oct 2026",
+        "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease"
+      },
+      "stage": "Phase 1b, pivotal planned",
+      "stage_rank": 1,
+      "headline": "The deepest huntingtin lowering reported in spinal fluid so far, and only two injections a year.",
+      "trials": [
+        {
+          "nct": null,
+          "name": "Phase 1b single ascending dose plus open-label extension",
+          "note": "48 participants across five cohorts, Canada, Germany and the UK"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "none",
+          "label": "No trial sites listed",
+          "detail": "The phase 1b is running in Canada, Germany and the UK. A placebo-controlled pivotal study is planned for 2027, subject to regulatory alignment.",
+          "source": {
+            "label": "Alnylam release, 23 Oct 2026",
+            "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease"
+          }
+        },
+        "uk": {
+          "state": "trial",
+          "label": "Phase 1b sites open",
+          "detail": "The UK is one of the three countries running the phase 1b.",
+          "source": {
+            "label": "Alnylam release, 23 Oct 2026",
+            "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease"
+          }
+        },
+        "eu": {
+          "state": "trial",
+          "label": "Phase 1b sites open",
+          "detail": "Germany is running the phase 1b. No marketing application anywhere.",
+          "source": {
+            "label": "Alnylam release, 23 Oct 2026",
+            "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-10-23",
+        "text": "Mean mutant huntingtin in spinal fluid fell 60 to 64 percent at the highest dose by month 3, up to 83 percent in one person, with no dose-related rise in inflammatory markers, neurofilament light or ventricular volume.",
+        "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease",
+        "source": "Alnylam press release"
+      },
+      "updates": [
+        {
+          "date": "2026-10-23",
+          "text": "First phase 1b data, 48 participants, and a pivotal study planned for 2027.",
+          "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease",
+          "source": "Alnylam press release"
+        }
+      ],
+      "caveat": "Lowering huntingtin in spinal fluid is a biomarker, not a clinical benefit. Tominersen lowered it too and did not help patients.",
+      "stopped": false
+    },
+    {
+      "id": "tominersen",
+      "name": "Tominersen",
+      "generic": "tominersen",
+      "company": "Roche, licensed from Ionis",
+      "modality": "Antisense oligonucleotide against huntingtin mRNA, not selective for the mutant copy",
+      "route": "spinal",
+      "route_detail": "Intrathecal injection every 16 weeks in GENERATION HD2.",
+      "route_source": {
+        "label": "Roche community letter, 9 Jul 2026",
+        "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf"
+      },
+      "stage": "Stopped",
+      "stage_rank": 3,
+      "headline": "Hit its safety and biomarker goals and still did not slow the disease. The clearest lesson in HD so far.",
+      "trials": [
+        {
+          "nct": "NCT03761849",
+          "name": "GENERATION HD1",
+          "note": "Phase 3, dosing stopped in 2021"
+        },
+        {
+          "nct": "NCT05686551",
+          "name": "GENERATION HD2",
+          "note": "301 participants, completed 28 Oct 2026"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "stopped",
+          "label": "Programme discontinued",
+          "detail": "No filing was ever made. Roche discontinued the programme in July 2026.",
+          "source": {
+            "label": "Roche community letter, 9 Jul 2026",
+            "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf"
+          }
+        },
+        "uk": {
+          "state": "stopped",
+          "label": "Programme discontinued",
+          "detail": "Same decision applies worldwide.",
+          "source": {
+            "label": "European Huntington's Disease Network notice",
+            "url": "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/"
+          }
+        },
+        "eu": {
+          "state": "stopped",
+          "label": "Programme discontinued",
+          "detail": "Same decision applies worldwide.",
+          "source": {
+            "label": "European Huntington's Disease Network notice",
+            "url": "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-07-09",
+        "text": "Roche told the HD community it was stopping tominersen and the allele-selective RG6496. Tominersen lowered mutant huntingtin and neurofilament light against placebo but showed no meaningful clinical benefit. Everyone in GENERATION HD2 had finished the 16-month treatment period.",
+        "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+        "source": "Roche letter to the HD community"
+      },
+      "updates": [
+        {
+          "date": "2026-10-28",
+          "text": "GENERATION HD2 recorded as completed on ClinicalTrials.gov.",
+          "url": "https://clinicaltrials.gov/study/NCT05686551",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        },
+        {
+          "date": "2026-07-09",
+          "text": "Roche discontinued tominersen and RG6496.",
+          "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+          "source": "Roche letter to the HD community"
+        },
+        {
+          "date": "2021-03-22",
+          "text": "Roche stopped dosing in GENERATION HD1.",
+          "url": "https://www.roche.com/investors/updates/inv-update-2021-03-22c",
+          "source": "Roche press release"
+        }
+      ],
+      "caveat": "This is the reason every huntingtin-lowering result on this page carries a note about biomarkers. Lowering the protein is not the same as helping the person.",
+      "stopped": true
+    },
+    {
+      "id": "vo659",
+      "name": "VO659",
+      "generic": null,
+      "company": "Vico Therapeutics",
+      "modality": "Antisense oligonucleotide aimed at the expanded CAG repeat itself, also being tested in SCA1 and SCA3",
+      "route": "spinal",
+      "route_detail": "Intrathecal injection. Monthly dosing caused spinal inflammation, so dosing may move to once or twice a year.",
+      "route_source": {
+        "label": "HDBuzz EHDN 2026 report, 12 Nov 2026",
+        "url": "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/"
+      },
+      "stage": "Phase 1/2a recruiting",
+      "stage_rank": 1,
+      "headline": "Goes after the expanded repeat rather than the gene, so in theory it spares the healthy copy.",
+      "trials": [
+        {
+          "nct": "NCT05822908",
+          "name": "Phase 1/2a",
+          "note": "Recruiting"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "Phase 1/2a",
+          "detail": "Early clinical stage, no filing.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT05822908"
+          }
+        },
+        "uk": {
+          "state": "unknown",
+          "label": "Not confirmed",
+          "detail": "We have not confirmed UK sites for this study.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT05822908"
+          }
+        },
+        "eu": {
+          "state": "unknown",
+          "label": "Not confirmed",
+          "detail": "We have not confirmed EU sites for this study.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT05822908"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-11-12",
+        "text": "HDBuzz reported from EHDN 2026 that monthly dosing caused spinal inflammation and that dosing may move to once or twice a year.",
+        "url": "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+        "source": "HDBuzz"
+      },
+      "updates": [
+        {
+          "date": "2026-11-12",
+          "text": "Spinal inflammation on monthly dosing reported at EHDN 2026.",
+          "url": "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+          "source": "HDBuzz"
+        }
+      ],
+      "caveat": "A clear example of the route shaping the drug. The injection schedule, not the molecule, is what is being redesigned.",
+      "stopped": false
+    },
+    {
+      "id": "spk-10001",
+      "name": "SPK-10001 (RG6662)",
+      "generic": null,
+      "company": "Spark Therapeutics, part of Roche",
+      "modality": "AAV gene therapy lowering huntingtin",
+      "route": "surgery",
+      "route_detail": "Infusion directly into the caudate and putamen.",
+      "route_source": {
+        "label": "Registry record",
+        "url": "https://clinicaltrials.gov/study/NCT06826612"
+      },
+      "stage": "Phase 1/2 recruiting",
+      "stage_rank": 1,
+      "headline": "Roche's remaining HD bet. It survived the cut that ended tominersen.",
+      "trials": [
+        {
+          "nct": "NCT06826612",
+          "name": "Phase 1/2",
+          "note": "53 planned, four sequential parts including a placebo-surgery control, US"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "Phase 1/2 recruiting",
+          "detail": "Running in the US. No filing.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT06826612"
+          }
+        },
+        "uk": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The registry lists US sites only.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT06826612"
+          }
+        },
+        "eu": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The registry lists US sites only.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT06826612"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-07-09",
+        "text": "Roche confirmed in its community letter that this gene therapy continues even though tominersen and RG6496 were stopped.",
+        "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+        "source": "Roche letter to the HD community"
+      },
+      "updates": [
+        {
+          "date": "2026-07-09",
+          "text": "Roche confirmed the programme continues.",
+          "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+          "source": "Roche letter to the HD community"
+        },
+        {
+          "date": "2025-02-21",
+          "text": "The phase 1/2 study started.",
+          "url": "https://clinicaltrials.gov/study/NCT06826612",
+          "source": "ClinicalTrials.gov record"
+        }
+      ],
+      "caveat": "It includes a placebo-surgery control, which is rare and makes the eventual result much harder to argue with.",
+      "stopped": false
+    },
+    {
+      "id": "lts-201",
+      "name": "LTS-201",
+      "generic": null,
+      "company": "Latus Bio",
+      "modality": "AAV carrying a microRNA against MSH3, a DNA repair protein that drives CAG repeat expansion",
+      "route": "surgery",
+      "route_detail": "One-time MRI-guided infusion into brain tissue.",
+      "route_source": {
+        "label": "Registry record",
+        "url": "https://clinicaltrials.gov/study/NCT07965763"
+      },
+      "stage": "Phase 1/2, not yet recruiting",
+      "stage_rank": 1,
+      "headline": "The first drug aimed at somatic repeat expansion to reach a registered clinical trial.",
+      "trials": [
+        {
+          "nct": "NCT07965763",
+          "name": "Phase 1/2",
+          "note": "39 planned, dose escalation then expansion, US, start estimated December 2026"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "Trial registered",
+          "detail": "Not yet recruiting, start estimated December 2026.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07965763"
+          }
+        },
+        "uk": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "US only on the registry record.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07965763"
+          }
+        },
+        "eu": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "US only on the registry record.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07965763"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-12-01",
+        "text": "The trial record was last updated, still listed as not yet recruiting with a December 2026 start.",
+        "url": "https://clinicaltrials.gov/study/NCT07965763",
+        "source": "ClinicalTrials.gov record",
+        "kind": "check"
+      },
+      "updates": [
+        {
+          "date": "2026-12-01",
+          "text": "Registry record updated. First MSH3-targeting HD programme with a registered trial.",
+          "url": "https://clinicaltrials.gov/study/NCT07965763",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        }
+      ],
+      "caveat": "Genetic variants in MSH3 and its partners shift HD onset by years, which is where the idea comes from. No clinical evidence yet.",
+      "stopped": false
+    },
+    {
+      "id": "ab-1001",
+      "name": "AB-1001",
+      "generic": null,
+      "company": "AskBio, part of Bayer",
+      "modality": "AAVrh10 carrying CYP46A1, a cholesterol-handling enzyme. It does not lower huntingtin.",
+      "route": "surgery",
+      "route_detail": "One-time bilateral injection into the striatum.",
+      "route_source": {
+        "label": "Registry record",
+        "url": "https://clinicaltrials.gov/study/NCT05541627"
+      },
+      "stage": "Phase 1/2, no longer recruiting",
+      "stage_rank": 1,
+      "headline": "A different idea entirely: fix brain cholesterol handling rather than the mutant protein.",
+      "trials": [
+        {
+          "nct": "NCT05541627",
+          "name": "Phase 1/2",
+          "note": "5 participants, France"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The study ran in France.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT05541627"
+          }
+        },
+        "uk": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The study ran in France.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT05541627"
+          }
+        },
+        "eu": {
+          "state": "trial",
+          "label": "Phase 1/2 in France",
+          "detail": "Five participants, no longer recruiting.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT05541627"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-11-25",
+        "text": "Registry record updated, still listed as active and no longer recruiting.",
+        "url": "https://clinicaltrials.gov/study/NCT05541627",
+        "source": "ClinicalTrials.gov record"
+      },
+      "updates": [
+        {
+          "date": "2026-11-25",
+          "text": "Registry record updated.",
+          "url": "https://clinicaltrials.gov/study/NCT05541627",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        }
+      ],
+      "caveat": "Five people. This is a safety and feasibility study, nothing more.",
+      "stopped": false
+    },
+    {
+      "id": "er2001",
+      "name": "ER2001",
+      "generic": null,
+      "company": "ExoRNA Bioscience",
+      "modality": "siRNA against huntingtin",
+      "route": "vein",
+      "route_detail": "Intravenous infusion, which makes crossing the blood-brain barrier the central question.",
+      "route_source": {
+        "label": "Registry record",
+        "url": "https://clinicaltrials.gov/study/NCT07339514"
+      },
+      "stage": "Phase 1/2, no longer recruiting",
+      "stage_rank": 1,
+      "headline": "The only HD huntingtin-lowering drug being given into a vein rather than the brain or spinal fluid.",
+      "trials": [
+        {
+          "nct": "NCT07339514",
+          "name": "Phase 1/2",
+          "note": "China"
+        },
+        {
+          "nct": "NCT06024265",
+          "name": "Earlier study",
+          "note": "China"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The studies are registered in China.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07339514"
+          }
+        },
+        "uk": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The studies are registered in China.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07339514"
+          }
+        },
+        "eu": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "The studies are registered in China.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07339514"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-12-27",
+        "text": "Listed as active and no longer recruiting when we checked the registry.",
+        "url": "https://clinicaltrials.gov/study/NCT07339514",
+        "source": "ClinicalTrials.gov record"
+      },
+      "updates": [
+        {
+          "date": "2026-12-27",
+          "text": "Registry checked, active and no longer recruiting.",
+          "url": "https://clinicaltrials.gov/study/NCT07339514",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        }
+      ],
+      "caveat": "We have found no published data from this programme. Treat it as a registry entry, not a result.",
+      "stopped": false
+    },
+    {
+      "id": "hnsc-01",
+      "name": "Neural stem cell transplant",
+      "generic": null,
+      "company": "Investigator-led, Leslie Thompson, University of California Irvine",
+      "modality": "Human neural stem cells",
+      "route": "cells",
+      "route_detail": "Transplanted into the brain surgically.",
+      "route_source": {
+        "label": "Registry record",
+        "url": "https://clinicaltrials.gov/study/NCT07451613"
+      },
+      "stage": "Phase 1/2 recruiting",
+      "stage_rank": 1,
+      "headline": "Replacing lost neurons rather than protecting the ones that remain.",
+      "trials": [
+        {
+          "nct": "NCT07451613",
+          "name": "Phase 1/2",
+          "note": "Recruiting"
+        }
+      ],
+      "regions": {
+        "us": {
+          "state": "trial",
+          "label": "Phase 1/2 recruiting",
+          "detail": "Academic trial in the US.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07451613"
+          }
+        },
+        "uk": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "US only.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07451613"
+          }
+        },
+        "eu": {
+          "state": "none",
+          "label": "No sites",
+          "detail": "US only.",
+          "source": {
+            "label": "Registry record",
+            "url": "https://clinicaltrials.gov/study/NCT07451613"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-12-27",
+        "text": "Listed as recruiting when we checked the registry.",
+        "url": "https://clinicaltrials.gov/study/NCT07451613",
+        "source": "ClinicalTrials.gov record"
+      },
+      "updates": [
+        {
+          "date": "2026-12-27",
+          "text": "Registry checked, recruiting.",
+          "url": "https://clinicaltrials.gov/study/NCT07451613",
+          "source": "ClinicalTrials.gov record",
+          "kind": "check"
+        }
+      ],
+      "caveat": "Earliest stage on this page. Safety is the whole question.",
+      "stopped": false
+    },
+    {
+      "id": "lqt-23",
+      "name": "LQT-23",
+      "generic": null,
+      "company": "LoQus23, acquired by Eli Lilly",
+      "modality": "Oral allosteric small-molecule MSH3 inhibitor, aimed at slowing repeat expansion",
+      "route": "pill",
+      "route_detail": "Designed as a brain-penetrant pill, which is what makes it interesting next to the surgical MSH3 approach.",
+      "route_source": {
+        "label": "LoQus23 acquisition release, 23 Nov 2026",
+        "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease"
+      },
+      "stage": "Preclinical",
+      "stage_rank": 0,
+      "headline": "Lilly paid up to 725 million dollars for a repeat-expansion pill that has not reached a patient yet.",
+      "trials": [],
+      "regions": {
+        "us": {
+          "state": "preclinical",
+          "label": "Preclinical",
+          "detail": "A clinical trial application was expected by the end of 2026.",
+          "source": {
+            "label": "Acquisition release, 23 Nov 2026",
+            "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease"
+          }
+        },
+        "uk": {
+          "state": "preclinical",
+          "label": "Preclinical",
+          "detail": "LoQus23 is a Cambridge, UK company.",
+          "source": {
+            "label": "Acquisition release, 23 Nov 2026",
+            "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease"
+          }
+        },
+        "eu": {
+          "state": "preclinical",
+          "label": "Preclinical",
+          "detail": "No trial registered.",
+          "source": {
+            "label": "Acquisition release, 23 Nov 2026",
+            "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-11-23",
+        "text": "Eli Lilly acquired LoQus23 for up to 725 million dollars in cash, upfront plus development and regulatory milestones.",
+        "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease",
+        "source": "LoQus23 press release"
+      },
+      "updates": [
+        {
+          "date": "2026-11-23",
+          "text": "Acquired by Eli Lilly, still preclinical.",
+          "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease",
+          "source": "LoQus23 press release"
+        }
+      ],
+      "caveat": "Preclinical. No human data exists.",
+      "stopped": false
+    },
+    {
+      "id": "complement",
+      "name": "Approved complement inhibitors",
+      "generic": "eculizumab, ravulizumab, pegcetacoplan and others",
+      "company": "Several, approved for blood and eye diseases",
+      "modality": "Antibodies and peptides that block the complement cascade",
+      "route": "blocked",
+      "route_detail": "Given into a vein or under the skin. These are large molecules with no blood-brain barrier shuttle, so they do not reach brain tissue at useful levels.",
+      "route_source": {
+        "label": "Our experiment 13 review",
+        "url": "experiment-13.html"
+      },
+      "stage": "Not testable in HD as they are",
+      "stage_rank": 0,
+      "headline": "Complement activation shows up in HD brain tissue, but the approved drugs that block it cannot get there.",
+      "trials": [],
+      "regions": {
+        "us": {
+          "state": "blocked",
+          "label": "Approved, but not for HD",
+          "detail": "Approved for other conditions. No HD trial, because the route does not work.",
+          "source": {
+            "label": "Our experiment 13 review",
+            "url": "experiment-13.html"
+          }
+        },
+        "uk": {
+          "state": "blocked",
+          "label": "Approved, but not for HD",
+          "detail": "Same position.",
+          "source": {
+            "label": "Our experiment 13 review",
+            "url": "experiment-13.html"
+          }
+        },
+        "eu": {
+          "state": "blocked",
+          "label": "Approved, but not for HD",
+          "detail": "Same position.",
+          "source": {
+            "label": "Our experiment 13 review",
+            "url": "experiment-13.html"
+          }
+        }
+      },
+      "update": {
+        "date": "2026-12-27",
+        "text": "We put this group on the page so a reader can see that the obstacle is delivery, not biology. A complement drug for HD needs a brain-penetrant small molecule or a barrier shuttle first.",
+        "url": "experiment-13.html",
+        "source": "HD Research Hub experiment 13"
+      },
+      "updates": [
+        {
+          "date": "2026-12-27",
+          "text": "Added to the tracker as a worked example of a route blocker.",
+          "url": "experiment-13.html",
+          "source": "HD Research Hub experiment 13",
+          "kind": "check"
+        }
+      ],
+      "caveat": "This entry is our own reading of why the mechanism has not become a trial, not a company statement.",
+      "stopped": true
+    }
+  ],
+  "unverified": [
+    {
+      "claim": "Votoplam holds FDA Fast Track designation",
+      "status": "Reported in trade press only. We found no FDA or company primary source, so we are not stating it as fact."
+    },
+    {
+      "claim": "SKY-0515 has an orphan or fast track designation, or a generic name",
+      "status": "Not found."
+    },
+    {
+      "claim": "Tominersen rights have reverted from Roche to Ionis",
+      "status": "No primary source found."
+    },
+    {
+      "claim": "WVE-003, Wave Life Sciences' allele-selective ASO, is still an active priority",
+      "status": "SELECT-HD completed and Wave reported FDA alignment on accelerated approval in 2025, but the drug is absent from the Q3 2026 results release and no registrational trial appears on any registry. Status unclear."
+    },
+    {
+      "claim": "A zinc-finger repressor for HD is in the clinic",
+      "status": "No clinical-stage HD zinc-finger programme exists. A Nov 2026 peer-reviewed review lists the Sangamo approach as preclinical with no registered trial."
+    },
+    {
+      "claim": "The European AMT-130 study is open label",
+      "status": "ClinicalTrials.gov records masking as none, while the CTIS title calls it randomised and double-blind. We therefore describe it without asserting either."
+    }
+  ]
+}

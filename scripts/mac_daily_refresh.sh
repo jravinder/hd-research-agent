@@ -87,12 +87,14 @@ step "evidence synthesizer" soft "$PYTHON" src/evidence_synthesizer.py
 step "hypotheses page"      hard "$PYTHON" scripts/build_hypotheses.py
 step "refresh claims"       soft "$PYTHON" scripts/refresh_claims.py
 step "claims page"          hard "$PYTHON" scripts/build_claims.py
+step "programmes page"      hard "$PYTHON" scripts/build_programmes.py
 step "research workspace"   hard "$PYTHON" scripts/build_research_workspace.py
 
 # --- the checks that decide whether anything is committed ----------------
 step "site link check"      hard "$PYTHON" scripts/check_site_links.py --local .
 step "site checks test"     hard "$PYTHON" tests/test_site_checks.py
 step "hypotheses page test" hard "$PYTHON" tests/test_hypotheses_page.py
+step "programmes page test" hard "$PYTHON" tests/test_programmes_page.py
 
 step "vercel static output" hard "$PYTHON" scripts/prepare_vercel_static.py
 step "vercel link check"    hard "$PYTHON" scripts/check_site_links.py --local public --source-root . --skip-api
