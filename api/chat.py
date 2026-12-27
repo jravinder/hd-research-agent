@@ -27,6 +27,7 @@ import logging
 import os
 import re
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
@@ -253,7 +254,7 @@ IMAGE_UNSUPPORTED_REDIRECT = (
 # -------- Helpers --------------------------------------------------------- #
 
 def extract_pmids(text: str) -> list[str]:
-    return re.findall(r"\[(\d{4,9})\]", text or "")
+    return re.findall(r"\[(?:PMID[:\s]+)?(\d{4,9})\]", text or "", re.IGNORECASE)
 
 
 _REASONING_PATTERNS = [
@@ -762,7 +763,10 @@ def run_agentic(user_question: str, persona: str = "learner",
             round_results.append({"name": name, "args": args, "result": res})
             tool_results.append({"name": name, "args": args, "result": res})
 
-        # Compose a follow-up turn with all tool results
+        # Compose a follow-up turn with all tool results. On the final allowed
+        # tool turn, omit tool declarations so the model answers directly
+        # instead of emitting discarded follow-up calls that force a 3rd call.
+        final_turn = turns >= MAX_TOOL_TURNS
         tool_block = "\n\n".join(
             _format_tool_result_for_model(r["name"], r["args"], r["result"])
             for r in round_results
@@ -972,6 +976,7 @@ RATE_LIMIT_ERROR = "Too many questions in a short time. Please wait a minute and
 _REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL", "")
 _REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN") or os.environ.get("KV_REST_API_TOKEN", "")
 _local_hits: dict[str, list[float]] = {}
+_local_hits_lock = threading.Lock()
 ALLOWED_ORIGINS = {"https://hdresearch.xyz", "https://www.hdresearch.xyz"}
 
 
@@ -1014,13 +1019,24 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
             return any(c > limit for c, (_, limit) in zip(counts, RATE_LIMITS))
         except Exception:
             logger.warning("Shared rate limit unavailable; using per-instance count")
-    if len(_local_hits) > 10000:
-        _local_hits.clear()
     longest = max(w for w, _ in RATE_LIMITS)
-    hits = [t for t in _local_hits.get(ip, []) if now - t < longest]
-    hits.append(now)
-    _local_hits[ip] = hits[-(max(n for _, n in RATE_LIMITS) + 1):]
-    return any(sum(1 for t in hits if now - t < w) > n for w, n in RATE_LIMITS)
+    max_keep = max(n for _, n in RATE_LIMITS)
+    with _local_hits_lock:
+        if len(_local_hits) > 10000:
+            stale = [k for k, ts in _local_hits.items() if not ts or now - ts[-1] >= longest]
+            for k in stale:
+                del _local_hits[k]
+            if len(_local_hits) > 10000:
+                oldest = sorted(_local_hits, key=lambda k: _local_hits[k][-1] if _local_hits[k] else 0.0)
+                for k in oldest[: len(_local_hits) - 8000]:
+                    del _local_hits[k]
+        hits = [t for t in _local_hits.get(ip, []) if now - t < longest]
+        if any(sum(1 for t in hits if now - t < w) >= n for w, n in RATE_LIMITS):
+            _local_hits[ip] = hits[-max_keep:]
+            return True
+        hits.append(now)
+        _local_hits[ip] = hits[-max_keep:]
+        return False
 
 
 class handler(BaseHTTPRequestHandler):
