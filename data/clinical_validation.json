@@ -1,5 +1,5 @@
 {
-  "validated_at": "2026-12-26T14:06:31.610837",
+  "validated_at": "2026-12-27T08:05:42.343912",
   "source": "ClinicalTrials.gov API v2",
   "results": {
     "h001": {
@@ -1835,6 +1835,35 @@
       "other_trials": [],
       "hd_trial_count": 0,
       "verdict": "no_trials_found"
+    },
+    "h084": {
+      "drug": "Varenicline",
+      "search_terms": [
+        "Varenicline"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT04738643",
+          "title": "Improving Tobacco Treatment Rates for Cancer Patients Who Smoke",
+          "phase": "NA",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04199117",
+          "title": "Health Systems Reach Interventions Project",
+          "phase": "PHASE4",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT03059563",
+          "title": "Dopamine D2/D3 Receptor Upregulation by Varenicline in Methamphetamine Users",
+          "phase": "PHASE1",
+          "status": "TERMINATED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
     }
   }
 }
