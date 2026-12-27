@@ -1,0 +1,56 @@
+{
+  "experiment_id": "run_experiment_19_mpc_isr_inhibition",
+  "timestamp": "2026-12-26T18:22:44.429220",
+  "stage": "inputs_gathered",
+  "model": null,
+  "analysis_note": "Papers only. No model has read these, so there are no scores and no hypotheses yet.",
+  "source": "PubMed",
+  "queries": [
+    "mitochondrial pyruvate carrier huntington disease MPC inhibitor",
+    "integrated stress response ISR huntington disease eIF2alpha neurodegeneration",
+    "MSDC-0602 mitoglitazone neurodegeneration neuroprotection clinical",
+    "MPC1 MPC2 brain neuronal pyruvate metabolism neurodegeneration",
+    "huntington disease ISR eIF2B translation stress response 2024 2025 2026",
+    "mitochondrial pyruvate import TCA cycle neurodegeneration mouse model",
+    "ISR inhibitor ISRIB neurodegeneration cognitive recovery protein translation",
+    "thiazolidinedione PPARgamma sparing neuroprotection HD Parkinson Alzheimer"
+  ],
+  "total_papers": 4,
+  "papers_with_abstract": 4,
+  "year_range": "2021-2026",
+  "papers": [
+    {
+      "pmid": "42165998",
+      "title": "Inhibition of the mitochondrial pyruvate carrier attenuates the integrated stress response activation in a cellular model of Huntington's disease.",
+      "abstract": "Mitochondrial pyruvate carrier (MPC) inhibition was found protective in models of neurodegenerative diseases, such as Alzheimer's and Parkinson's. However, little is known about MPC as a potential therapeutic target in Huntington's disease (HD), a neurodegenerative disorder with dysregulation of the pro-survival pathway integrated stress response (ISR). Here, we investigate if MPC inhibition modulates the ISR and mitigates mutant huntingtin (mut-Htt) proteotoxicity in a cellular HD model. We treated cells expressing N-terminal fragments of wild-type- (wt-) or mut-Htt with two MPC inhibitors (mitoglitazone and UK5099) or solvent control. Metabolism was assessed analysing resazurin reduction, oxygen consumption, extracellular acidification, and ATP levels. ISR activation and huntingtin proteostasis were assessed using western-blot and filter-trap assays. Mut-Htt-expressing cells showed decreased resazurin reduction and ATP levels, and increased eIF2\u03b1 phosphorylation, indicating metabolic stress and ISR activation. MPC inhibitors (100 \u00b5M) increased resazurin reduction and decreased respiration. The latter was rescued by the membrane-permeant methyl pyruvate, which bypasses MPC inhibition. In wt-Htt-expressing cells, MPC inhibitors increased levels of ATP and ISR markers, suggesting metabolic adaptation and ISR activation. In mut-Htt-expressing cells, MPC inhibitors preserved ATP levels and attenuated mut-Htt-induced eIF2\u03b1 phosphorylation but without changing soluble or aggregated mut-Htt levels. This work showed that MPC inhibition differentially modulates the ISR: it activates ISR in control cells and attenuates overactive ISR in mut-Htt-expressing cells. However, MPC inhibition did not impact the proteostasis of N-terminal fragment mut-Htt. Further studies are essential to explore MPC inhibition in less severe full-length mut-Htt-expressing models to better understand its therapeutic potential in HD.",
+      "journal": "Molecular and cellular biochemistry",
+      "year": "2026",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "41595662",
+      "title": "Directional Modulation of the Integrated Stress Response in Neurodegeneration: A Systematic Review of eIF2B Activators, PERK-Pathway Agents, and ISR Prolongers.",
+      "abstract": "Background and Objectives: The integrated stress response (ISR) is a convergent node in neurodegeneration. We systematically mapped open-access mammalian in vivo evidence for synthetic ISR modulators, comparing efficacy signals, biomarker engagement, and safety across mechanisms and disease classes. Methods: Following PRISMA 2020, we searched PubMed (MEDLINE), Embase, and Scopus from inception to 22 September 2025. Inclusion required mammalian neurodegeneration models; synthetic ISR modulators (eIF2B activators, PERK inhibitors or activators, GADD34-PP1 ISR prolongers); prespecified outcomes; and full open access. Extracted data included model, dose and route, outcomes, translational biomarkers (ATF4, phosphorylated eIF2\u03b1), and safety. Results: Twelve studies met the criteria across tauopathies and Alzheimer's disease (n = 5), prion disease (n = 1), amyotrophic lateral sclerosis and Huntington's disease (n = 3), hereditary neuropathies (n = 2), demyelination (n = 1), and aging (n = 1). Among interpretable in vivo entries, 10 of 11 reported benefit in at least one domain. By class, eIF2B activation with ISRIB was positive in three of four studies, with one null Alzheimer's hAPP-J20 study; PERK inhibition was positive in all three studies; ISR prolongation with Sephin1 or IFB-088 was positive in both studies; and PERK activation was positive in both studies. Typical regimens included ISRIB 0.1-2.5 mg per kg given intraperitoneally (often two to three doses) with reduced ATF4 and phosphorylated eIF2\u03b1; oral GSK2606414 50 mg per kg twice daily for six to seven weeks, achieving brain-level exposures; continuous MK-28 delivery at approximately 1 mg per kg; and oral IFB-088 or Sephin1 given over several weeks. Safety was mechanism-linked: systemic PERK inhibition produced pancreatic and other exocrine toxicities at higher exposures, whereas ISRIB and ISR-prolonging agents were generally well-tolerated in the included reports. Conclusions: Directional ISR control yields consistent, context-dependent improvements in behavior, structure, or survival, with biomarker evidence of target engagement. Mechanism matching (down-tuning versus prolonging the ISR) and exposure-driven safety management are central for translation.",
+      "journal": "Biomedicines",
+      "year": "2026",
+      "found_by_query": 2
+    },
+    {
+      "pmid": "34347195",
+      "title": "Impaired Restoration of Global Protein Synthesis Contributes to Increased Vulnerability to Acute ER Stress Recovery in Huntington's Disease.",
+      "abstract": "Neurons are susceptible to different cellular stresses and this vulnerability has been implicated in the pathogenesis of Huntington's disease (HD). Accumulating evidence suggest that acute or chronic stress, depending on its duration and severity, can cause irreversible cellular damages to HD neurons, which contributes to neurodegeneration. In contrast, how normal and HD neurons respond during the resolution of a cellular stress remain less explored. In this study, we challenged normal and HD cells with a low-level acute ER stress and examined the molecular and cellular responses after stress removal. Using both striatal cell lines and primary neurons, we first showed the temporal activation of p-eIF2\u03b1-ATF4-GADD34 pathway in response to the acute ER stress and during recovery between normal and HD cells. HD cells were more vulnerable to cell death during stress recovery and were associated with increased number of apoptotic/necrotic cells and decreased cell proliferation. This is also supported by the Gene Ontology analysis from the RNA-seq data which indicated that \"apoptosis-related Biological Processes\" were more enriched in HD cells during stress recovery. We further showed that HD cells were defective in restoring global protein synthesis during stress recovery and promoting protein synthesis by an integrated stress response inhibitor, ISRIB, could attenuate cell death in HD cells. Together, these data suggest that normal and HD cells undergo distinct mechanisms of transcriptional reprogramming, leading to different cell fate decisions during the stress recovery.",
+      "journal": "Cellular and molecular neurobiology",
+      "year": "2022",
+      "found_by_query": 2
+    },
+    {
+      "pmid": "33994991",
+      "title": "The Potential Role of Protein Kinase R as a Regulator of Age-Related Neurodegeneration.",
+      "abstract": "There is a growing evidence describing a decline in adaptive homeostasis in aging-related diseases affecting the central nervous system (CNS), many of which are characterized by the appearance of non-native protein aggregates. One signaling pathway that allows cell adaptation is the integrated stress response (ISR), which senses stress stimuli through four kinases. ISR activation promotes translational arrest through the phosphorylation of the eukaryotic translation initiation factor 2 alpha (eIF2\u03b1) and the induction of a gene expression program to restore cellular homeostasis. However, depending on the stimulus, ISR can also induce cell death. One of the ISR sensors is the double-stranded RNA-dependent protein kinase [protein kinase R (PKR)], initially described as a viral infection sensor, and now a growing evidence supports a role for PKR on CNS physiology. PKR has been largely involved in the Alzheimer's disease (AD) pathological process. Here, we reviewed the antecedents supporting the role of PKR on the efficiency of synaptic transmission and cognition. Then, we review PKR's contribution to AD and discuss the possible participation of PKR as a player in the neurodegenerative process involved in aging-related pathologies affecting the CNS.",
+      "journal": "Frontiers in aging neuroscience",
+      "year": "2021",
+      "found_by_query": 2
+    }
+  ],
+  "hypotheses": []
+}

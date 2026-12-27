@@ -1,14 +1,16 @@
-"""Collect an experiment's papers without calling any model.
+"""Collect an experiment's papers from PubMed without calling any model.
 
-Several of the experiment scripts in src/ do two separate things: they gather
-papers from PubMed, then they ask a model to read them. This runs only the
-first half. It reuses the experiment's own search queries and its own fetching
-code, so the papers are exactly the ones that script would have read, and it
-writes them to the experiment's results file with no scores and no hypotheses.
+Each experiment script in src/ does two things: it gathers papers, then it
+asks a model to read them. This runs only the first half, so the reading can
+be done by a person or by an agent elsewhere.
 
-Someone, or something, else then does the reading.
+It takes nothing from the experiment but its list of searches. The twelve
+scripts fetch through five different code paths that return five different
+shapes, several of which ask PubMed only for the last thirty days and so find
+almost nothing now. One fetch here, one shape out, the whole literature.
 
     python src/gather_experiment_inputs.py src/run_experiment_12_kynurenine_pathway.py
+    python src/gather_experiment_inputs.py --all
 """
 
 import argparse
@@ -17,17 +19,25 @@ import json
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
+
+import requests
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-# PubMed allows three requests a second without a key. A gap of a third of a
-# second keeps us under that; an earlier run without one was refused with 429
-# part way through and silently lost a whole query's papers.
+SEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+FETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+
+# PubMed allows three requests a second without a key. A third of a second
+# between calls stays under that; a run without any pause was refused with
+# HTTP 429 part way through and quietly lost a whole search.
 PAUSE_SECONDS = 0.4
 RETRIES = 4
+
+QUERY_LIST_NAMES = ("SEARCH_QUERIES", "QUERIES", "PUBMED_QUERIES")
 
 
 def load(script_path: Path):
@@ -37,53 +47,30 @@ def load(script_path: Path):
     return module
 
 
-def results_path(module, script_path: Path) -> Path:
-    """The results file the experiment itself writes."""
-    match = re.search(r'DATA_DIR / "(experiment_[a-z0-9_]+_results\.json)"',
+def queries_of(module):
+    """Each experiment's searches. Experiment 16 pairs each with a count."""
+    for name in QUERY_LIST_NAMES:
+        found = getattr(module, name, None)
+        if found:
+            return [q[0] if isinstance(q, (tuple, list)) else q for q in found]
+    return []
+
+
+def results_path(script_path: Path) -> Path:
+    match = re.search(r'(experiment_\d+[a-z0-9_]*_results\.json)',
                       script_path.read_text())
     if not match:
         raise SystemExit(f"{script_path.name} does not name a results file")
     return ROOT / "data" / match.group(1)
 
 
-def first_of(module, names):
-    """The first of these names the experiment actually defines."""
-    for name in names:
-        value = getattr(module, name, None)
-        if value:
-            return value
-    return None
-
-
-def gatherer(module):
-    """A function(query, max_results) -> papers, built from whatever this
-    experiment uses. The scripts were written at different times and do not
-    agree on names."""
-    fetcher_class = first_of(module, ("PubMedFetcher",))
-    if fetcher_class:
-        fetcher = fetcher_class()
-        return lambda query, n: fetcher.fetch_papers(query, max_results=n,
-                                                     days=36500)
-
-    one_call = first_of(module, ("fetch_pubmed_papers",))
-    if one_call:
-        return lambda query, n: one_call(query, max_results=n)
-
-    search = first_of(module, ("search_pubmed",))
-    fetch = first_of(module, ("fetch_abstracts", "fetch_paper_details"))
-    if search and fetch:
-        def two_calls(query, n):
-            pmids = search(query, max_results=n) or []
-            time.sleep(PAUSE_SECONDS)
-            return fetch(pmids) if pmids else []
-        return two_calls
-    return None
-
-
-def with_retries(call, what):
+def get(url, params, what):
     for attempt in range(1, RETRIES + 1):
+        time.sleep(PAUSE_SECONDS)
         try:
-            return call()
+            response = requests.get(url, params=params, timeout=60)
+            response.raise_for_status()
+            return response
         except Exception as exc:
             if attempt == RETRIES:
                 print(f"  ! gave up on {what}: {exc}")
@@ -94,42 +81,78 @@ def with_retries(call, what):
     return None
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("script", help="path to an experiment script in src/")
-    parser.add_argument("--per-query", type=int, default=12)
-    args = parser.parse_args()
+def search(query, how_many):
+    response = get(SEARCH_URL, {"db": "pubmed", "term": query,
+                                "retmax": how_many, "sort": "relevance",
+                                "retmode": "json"}, "search")
+    if response is None:
+        return []
+    return response.json().get("esearchresult", {}).get("idlist", [])
 
-    script_path = Path(args.script).resolve()
+
+def fetch(pmids):
+    """Title, abstract, journal and year for each PMID."""
+    if not pmids:
+        return []
+    response = get(FETCH_URL, {"db": "pubmed", "id": ",".join(pmids),
+                               "rettype": "abstract", "retmode": "xml"},
+                   "abstracts")
+    if response is None:
+        return []
+    papers = []
+    for article in ET.fromstring(response.content).findall(".//PubmedArticle"):
+        pmid = article.find(".//PMID")
+        title = article.find(".//ArticleTitle")
+        journal = article.find(".//Journal/Title")
+        # An element with no children is falsy, so these need "is None".
+        year = article.find(".//PubDate/Year")
+        if year is None:
+            year = article.find(".//PubDate/MedlineDate")
+        if year is None:
+            year = article.find(".//ArticleDate/Year")
+        # An abstract can come in several labelled parts.
+        parts = ["".join(part.itertext())
+                 for part in article.findall(".//Abstract/AbstractText")]
+        if title is None or pmid is None:
+            continue
+        found = re.search(r"(1[89]\d\d|20\d\d)",
+                          year.text if year is not None and year.text else "")
+        papers.append({
+            "pmid": pmid.text,
+            "title": "".join(title.itertext()),
+            "abstract": " ".join(p.strip() for p in parts if p).strip(),
+            "journal": journal.text if journal is not None else "",
+            "year": found.group(1) if found else "",
+        })
+    return papers
+
+
+def gather(script_path: Path, per_query: int):
     module = load(script_path)
-    queries = first_of(module, ("SEARCH_QUERIES", "QUERIES", "PUBMED_QUERIES"))
+    queries = queries_of(module)
     if not queries:
-        raise SystemExit(f"{script_path.name} has no list of searches to run")
-    gather = gatherer(module)
-    if gather is None:
-        raise SystemExit(f"{script_path.name} has no way to fetch papers "
-                         "without a model")
+        print(f"  ! {script_path.name} has no list of searches")
+        return None
+    out = results_path(script_path)
 
-    out = results_path(module, script_path)
-    print(f"Gathering for {script_path.name}")
-    print(f"{len(queries)} searches, up to {args.per_query} papers each\n")
-
+    print(f"{script_path.name}: {len(queries)} searches, "
+          f"up to {per_query} papers each")
     papers, seen = [], set()
     for number, query in enumerate(queries, 1):
-        print(f"[{number}/{len(queries)}] {query[:90]}...")
-        time.sleep(PAUSE_SECONDS)
-        fetched = with_retries(lambda: gather(query, args.per_query),
-                               f"search {number}") or []
+        pmids = [p for p in search(query, per_query) if p not in seen]
+        fetched = fetch(pmids)
         for paper in fetched:
             if paper["pmid"] in seen:
                 continue
             seen.add(paper["pmid"])
             paper["found_by_query"] = number
             papers.append(paper)
-        added = sum(1 for p in fetched if p.get("found_by_query") == number)
-        print(f"  -> {added} new papers (total {len(papers)})")
+        print(f"  [{number}/{len(queries)}] +{len(fetched)} "
+              f"(total {len(papers)})  {query[:60]}")
 
-    years = sorted(p["year"] for p in papers if p.get("year", "?").isdigit())
+    years = sorted(p["year"] for p in papers if p["year"])
+    span = f"{years[0]}-{years[-1]}" if years else "unknown"
+    with_abstract = sum(1 for p in papers if len(p["abstract"]) > 100)
     results = {
         "experiment_id": getattr(module, "EXP_ID", script_path.stem),
         "timestamp": datetime.now().isoformat(),
@@ -138,15 +161,42 @@ def main():
         "analysis_note": "Papers only. No model has read these, so there are "
                          "no scores and no hypotheses yet.",
         "source": "PubMed",
-        "queries": list(queries),
+        "queries": queries,
         "total_papers": len(papers),
-        "year_range": f"{years[0]}-{years[-1]}" if years else "unknown",
+        "papers_with_abstract": with_abstract,
+        "year_range": span,
         "papers": papers,
         "hypotheses": [],
     }
     out.write_text(json.dumps(results, indent=2) + "\n")
-    print(f"\n{len(papers)} papers, {results['year_range']}")
-    print(f"Saved: {out}")
+    print(f"  -> {len(papers)} papers ({with_abstract} with an abstract), "
+          f"{span}\n  -> {out.name}\n")
+    return {"script": script_path.name, "file": out.name,
+            "papers": len(papers), "with_abstract": with_abstract,
+            "years": span}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("script", nargs="?", help="an experiment script in src/")
+    parser.add_argument("--all", action="store_true",
+                        help="every experiment from 12 to 23")
+    parser.add_argument("--per-query", type=int, default=15)
+    args = parser.parse_args()
+
+    if args.all:
+        scripts = sorted(ROOT.glob("src/run_experiment_1[2-9]*.py")) + \
+                  sorted(ROOT.glob("src/run_experiment_2[0-3]*.py"))
+    elif args.script:
+        scripts = [Path(args.script).resolve()]
+    else:
+        raise SystemExit("give a script, or --all")
+
+    done = [row for row in (gather(s, args.per_query) for s in scripts) if row]
+    if len(done) > 1:
+        print("=" * 60)
+        for row in done:
+            print(f"{row['papers']:>4} papers  {row['years']:<12} {row['file']}")
 
 
 if __name__ == "__main__":

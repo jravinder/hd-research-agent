@@ -1,0 +1,64 @@
+{
+  "experiment_id": "run_experiment_23_thiamine_biotin_tca_rescue",
+  "timestamp": "2026-12-26T18:23:11.888160",
+  "stage": "inputs_gathered",
+  "model": null,
+  "analysis_note": "Papers only. No model has read these, so there are no scores and no hypotheses yet.",
+  "source": "PubMed",
+  "queries": [
+    "Huntington's disease alpha-ketoglutarate dehydrogenase TCA cycle mitochondria",
+    "pyruvate dehydrogenase complex huntingtin striatum energy failure",
+    "thiamine pyrophosphate TPP neurodegeneration striatum cofactor",
+    "biotin-thiamine-responsive basal ganglia disease SLC19A3 huntington striatal",
+    "pyrithiamine thiamine deficiency striatal lesion excitotoxicity animal model",
+    "thiamine biotin supplementation Huntington disease clinical trial NCT04478734",
+    "pyruvate carboxylase biotin anaplerosis TCA huntington striatum rescue",
+    "NAD+ thiamine mitochondrial cofactor combination neuroprotection huntington"
+  ],
+  "total_papers": 5,
+  "papers_with_abstract": 5,
+  "year_range": "2010-2021",
+  "papers": [
+    {
+      "pmid": "23567191",
+      "title": "Mitochondrial diseases of the brain.",
+      "abstract": "Neurodegenerative disorders are debilitating diseases of the brain, characterized by behavioral, motor and cognitive impairments. Ample evidence underpins mitochondrial dysfunction as a central causal factor in the pathogenesis of neurodegenerative disorders including Parkinson's disease, Huntington's disease, Alzheimer's disease, Amyotrophic lateral sclerosis, Friedreich's ataxia and Charcot-Marie-Tooth disease. In this review, we discuss the role of mitochondrial dysfunction such as bioenergetics defects, mitochondrial DNA mutations, gene mutations, altered mitochondrial dynamics (mitochondrial fusion/fission, morphology, size, transport/trafficking, and movement), impaired transcription and the association of mutated proteins with mitochondria in these diseases. We highlight the therapeutic role of mitochondrial bioenergetic agents in toxin and in cellular and genetic animal models of neurodegenerative disorders. We also discuss clinical trials of bioenergetics agents in neurodegenerative disorders. Lastly, we shed light on PGC-1\u03b1, TORC-1, AMP kinase, Nrf2-ARE, and Sirtuins as novel therapeutic targets for neurodegenerative disorders.",
+      "journal": "Free radical biology & medicine",
+      "year": "2013",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "30847859",
+      "title": "Human 2-Oxoglutarate Dehydrogenase and 2-Oxoadipate Dehydrogenase Both Generate Superoxide/H2O2 in a Side Reaction and Each Could Contribute to Oxidative Stress in Mitochondria.",
+      "abstract": "According to recent findings, the human 2-oxoglutarate dehydrogenase complex (hOGDHc) could be an important source of the reactive oxygen species in the mitochondria and could contribute to mitochondrial abnormalities associated with multiple neurodegenerative diseases, including Alzheimer's disease, Huntington disease, and Parkinson's disease. The human 2-oxoadipate dehydrogenase (hE1a) is a novel protein, which is encoded by the DHTKD1 gene. Both missence and nonsense mutations were identified in the DHTKD1 that lead to alpha-aminoadipic and alpha-oxoadipic aciduria, a metabolic disorder with a wide variety of the neurological abnormalities, and Charcot-Marie-Tooth disease type 2Q, an inherited neurological disorder affecting the peripheral nervous system. Recently, the rare pathogenic mutations in DHTKD1 and an increased H2O2 production were linked to the genetic ethiology of Eosinophilic Esophagitis (EoE), a chronic allergic inflammatory esophageal disorder. In view of the importance of hOGDHc in the tricarboxylic acid cycle (TCA cycle) and hE1a on the L-lysine, L-hydroxylysine and L-tryptophan degradation pathway in mitochondria, and to enhance our current understanding of the mechanism of superoxide/H2O2 generation by hOGDHc, and by human 2-oxoadipate dehydrogenase complex (hOADHc), this review focuses on several novel and unanticipated recent findings in vitro that emerged from the Jordan group's research. Most significantly, the hE1o and hE1a now join the hE3 as being able to generate the superoxide/H2O2 in mitochondria.",
+      "journal": "Neurochemical research",
+      "year": "2019",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "21684277",
+      "title": "Bioenergetic dysfunction in Huntington's disease human cybrids.",
+      "abstract": "In this work we studied the mitochondrial-associated metabolic pathways in Huntington's disease (HD) versus control (CTR) cybrids, a cell model in which the contribution of mitochondrial defects from patients is isolated. HD cybrids exhibited an interesting increase in ATP levels, when compared to CTR cybrids. Concomitantly, we observed increased glycolytic rate in HD cybrids, as revealed by increased lactate/pyruvate ratio, which was reverted after inhibition of glycolysis. A decrease in glucose-6-phosphate dehydrogenase activity in HD cybrids further indicated decreased rate of the pentose-phosphate pathway. ATP levels of HD cybrids were significantly decreased under glycolysis inhibition, which was accompanied by a decrease in phosphocreatine. Nevertheless, pyruvate supplementation could not recover HD cybrids' ATP or phosphocreatine levels, suggesting a dysfunction in mitochondrial use of that substrate. Oligomycin also caused a decrease in ATP levels, suggesting a partial support of ATP generation by the mitochondria. Nevertheless, mitochondrial NADH/NAD(t) levels were decreased in HD cybrids, which was correlated with a decrease in pyruvate dehydrogenase activity and protein expression, suggesting decreased tricarboxylic acid cycle (TCA) input from glycolysis. Interestingly, the activity of alpha-ketoglutarate dehydrogenase, a critical enzyme complex that links the TCA to amino acid synthesis and degradation, was increased in HD cybrids. In accordance, mitochondrial levels of glutamate were increased and alanine was decreased, whereas aspartate and glutamine levels were unchanged in HD cybrids. Conversely, malate dehydrogenase activity from total cell extracts was unchanged in HD cybrids. Our results suggest that inherent dysfunction of mitochondria from HD patients affects cellular bioenergetics in an otherwise functional nuclear background.",
+      "journal": "Experimental neurology",
+      "year": "2011",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "19715758",
+      "title": "Cause and consequence: mitochondrial dysfunction initiates and propagates neuronal dysfunction, neuronal death and behavioral abnormalities in age-associated neurodegenerative diseases.",
+      "abstract": "Age-related neurodegenerative diseases are associated with mild impairment of oxidative metabolism and accumulation of abnormal proteins. Within the cell, the mitochondria appears to be a dominant site for initiation and propagation of disease processes. Shifts in metabolism in response to mild metabolic perturbations may decrease the threshold for irreversible injury in response to ordinarily sublethal metabolic insults. Mild impairment of metabolism accrue from and lead to increased reactive oxygen species (ROS). Increased ROS change cell signaling via post-transcriptional and transcriptional changes. The cause and consequences of mild impairment of mitochondrial metabolism is one focus of this review. Many experiments in tissues from humans support the notion that oxidative modification of the alpha-ketoglutarate dehydrogenase complex (KGDHC) compromises neuronal energy metabolism and enhances ROS production in Alzheimer's Disease (AD). These data suggest that cognitive decline in AD derives from the selective tricarboxylic acid (TCA) cycle abnormalities. By contrast in Huntington's Disease (HD), a movement disorder with cognitive features distinct form AD, complex II+III abnormalities may dominate. These distinct mitochondrial abnormalities culminate in oxidative stress, energy dysfunction, and aberrant homeostasis of cytosolic calcium. Cytosolic calcium, elevations even only transiently, leads to hyperactivity of a number of enzymes. One calcium-activated enzyme with demonstrated pathophysiological import in HD and AD is transglutaminase (TGase). TGase is a crosslinking enzymes that can modulate transcription, inactivate metabolic enzymes, and cause aggregation of critical proteins. Recent data indicate that TGase can silence expression of genes involved in compensating for metabolic stress. Altogether, our results suggest that increasing KGDHC via inhibition of TGase or via a host of other strategies to be described would be effective therapeutic approaches in age-associated neurodegenerative diseases.",
+      "journal": "Biochimica et biophysica acta",
+      "year": "2010",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "34586830",
+      "title": "CPEB alteration and aberrant transcriptome-polyadenylation lead to a treatable SLC19A3 deficiency in Huntington's disease.",
+      "abstract": "Huntington\u2019s disease (HD) is a hereditary neurodegenerative disorder of the basal ganglia for which disease-modifying treatments are not yet available. Although gene-silencing therapies are currently being tested, further molecular mechanisms must be explored to identify druggable targets for HD. Cytoplasmic polyadenylation element binding proteins 1 to 4 (CPEB1 to CPEB4) are RNA binding proteins that repress or activate translation of CPE-containing transcripts by shortening or elongating their poly(A) tail. Here, we found increased CPEB1 and decreased CPEB4 protein in the striatum of patients and mouse models with HD. This correlated with a reprogramming of polyadenylation in 17.3% of the transcriptome, markedly affecting neurodegeneration-associated genes including PSEN1, MAPT, SNCA, LRRK2, PINK1, DJ1, SOD1, TARDBP, FUS, and HTT and suggesting a new molecular mechanism in neurodegenerative disease etiology. We found decreased protein content of top deadenylated transcripts, including striatal atrophy\u2013linked genes not previously related to HD, such as KTN1 and the easily druggable SLC19A3 (the ThTr2 thiamine transporter). Mutations in SLC19A3 cause biotin-thiamine\u2013responsive basal ganglia disease (BTBGD), a striatal disorder that can be treated with a combination of biotin and thiamine. Similar to patients with BTBGD, patients with HD demonstrated decreased thiamine in the cerebrospinal fluid. Furthermore, patients and mice with HD showed decreased striatal concentrations of thiamine pyrophosphate (TPP), the metabolically active form of thiamine. High-dose biotin and thiamine treatment prevented TPP deficiency in HD mice and attenuated the radiological, neuropathological, and motor HD-like phenotypes, revealing an easily implementable therapy that might benefit patients with HD.",
+      "journal": "Science translational medicine",
+      "year": "2021",
+      "found_by_query": 4
+    }
+  ],
+  "hypotheses": []
+}

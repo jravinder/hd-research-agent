@@ -1,0 +1,88 @@
+{
+  "experiment_id": "run_experiment_21_cgas_sting_innate_immunity",
+  "timestamp": "2026-12-26T18:22:58.739467",
+  "stage": "inputs_gathered",
+  "model": null,
+  "analysis_note": "Papers only. No model has read these, so there are no scores and no hypotheses yet.",
+  "source": "PubMed",
+  "queries": [
+    "cGAS STING pathway huntington disease neurodegeneration innate immunity",
+    "mitochondrial DNA release cGAS activation neurodegeneration striatum",
+    "STING inhibitor H-151 neuroprotection neuroinflammation brain",
+    "amlexanox TBK1 IKK\u03b5 neurodegeneration clinical trial safety",
+    "type I interferon huntington disease striatal neurons IFN-beta neuroinflammation",
+    "cGAS STING ALS Alzheimer Parkinson mitochondrial DNA mtDNA innate immune",
+    "mutant huntingtin mitochondrial permeability mtDNA cytosol innate immune activation",
+    "STING pathway inhibition neurodegeneration HD iPSC neurons 2024 2025 2026"
+  ],
+  "total_papers": 8,
+  "papers_with_abstract": 8,
+  "year_range": "2024-2027",
+  "papers": [
+    {
+      "pmid": "42092970",
+      "title": "Mechanistic insights and therapeutic potential of targeting the cGAS-STING pathway in neurodegenerative diseases.",
+      "abstract": "The cyclic GMP-AMP synthase-stimulator of interferon genes (cGAS-STING) pathway is a central cytosolic DNA-sensing module that links DNA damage and mitochondrial dysfunction to innate immune activation. Here, we focus on canonical cGAS-STING signaling in the central nervous system (CNS) and discuss non-canonical branches only when directly relevant to neurodegeneration. We summarize structural and activation-termination mechanisms and synthesize cell-type-biased outputs across microglia, astrocytes, neurons, and oligodendroglial lineage cells. We then integrate Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, and Huntington's disease by mapping shared DNA-stress triggers to multicellular amplification loops and by grading causal evidence from genetic perturbation, pharmacological pathway interference, and correlative human datasets. Finally, we classify inhibitor modalities and emerging enabling technologies while emphasizing translational constraints, including blood-brain barrier (BBB) delivery, long-term safety, human STING-allele diversity, and pharmacodynamic biomarkers. Collectively, we propose an evidence-calibrated framework for judging when cGAS-STING is most plausibly positioned as a causal node, a permissive amplifier, or a secondary correlate in neurodegenerative disease, and where therapeutic translation should proceed cautiously.",
+      "journal": "Journal of neuroinflammation",
+      "year": "2026",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "40403503",
+      "title": "cGAS-STING and neurodegenerative diseases: A molecular crosstalk and therapeutic perspective.",
+      "abstract": "Neurodegenerative disorders such as Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), Amyotrophic Lateral Sclerosis (ALS), Multiple Sclerosis (MS) and Frontotemporal Dementia (FTD) share key pathological features, including neuroinflammation, oxidative stress, mitochondrial dysfunction, autophagic dysfunction, and DNA damage. By identifying cytosolic DNA and triggering the type I interferon response, the cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway regulates neuroinflammation. Dysregulated cGAS-STING signaling has been linked to neuroinflammation and neuronal degeneration across multiple neurodegenerative conditions. In many neurodegenerative disorders, neuroinflammation is mediated by the cGAS-STING pathway. Mitochondrial malfunction and impaired autophagy cause cytosolic DNA buildup in Huntington's, Parkinson's, and Alzheimer's diseases, which activates cGAS-STING and drives chronic inflammation. This pathway is triggered by TDP-43 pathology and nucleic acid dysregulation in ALS and FTD, which leads to neuronal destruction. Both central demyelination and peripheral immunological responses are linked to cGAS-STING activation in multiple sclerosis. Various inhibitors, such as RU.521, H-151, and naturally occurring compounds like metformin, potentially attenuate cGAS-STING-mediated neuroinflammation and associated pathologies. H-151 significantly decreased the expression of pro-inflammatory markers in murine macrophage J774 cells activated with cGAMP: TNF-\u03b1 by 68\u00a0%, IFN-\u03b2 by 84\u00a0%, and CXCL10 by 96\u00a0%. cGAS-STING inhibitors target neuroinflammation, offering a disease-modifying approach unlike current symptomatic treatments. However, challenges like blood-brain barrier penetration, off-target effects, and immune suppression hinder clinical translation, necessitating optimized drug delivery and immune modulation. With a focus on its potential for future clinical applications, this review explores the role of the cGAS-STING pathway in neurodegeneration and new treatment approaches.",
+      "journal": "International immunopharmacology",
+      "year": "2025",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "42880056",
+      "title": "Harnessing cGAS-STING in neurodegeneration: From mitochondrial DNA leakage and microglial reactivity to species-specific translational barriers.",
+      "abstract": "The cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway, a cornerstone of innate immunity, has emerged as a critical driver of sterile neuroinflammation in the aging brain. Age-related decline in mitochondrial quality control, coupled with nuclear and lysosomal erosion, fosters the aberrant accumulation of cytosolic self-DNA, establishing a permissive environment for chronic cGAS-STING activation. This review synthesizes recent breakthroughs elucidating how major neurodegenerative diseases-Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, and Huntington's disease-converge on this pathway through distinct, disease-specific triggers, ranging from PINK1/Parkin deficiency-driven mitochondrial DNA leakage to TDP-43 proteinopathy-associated retrotransposon de-repression. Critically, we evaluate the translational landscape, highlighting the profound challenge posed by species-specific pharmacology, as exemplified by the failure of the covalent inhibitor H-151 to engage human STING. We argue that the future of therapeutic intervention lies not in wholesale pathway ablation, but in nuanced, context-dependent fine-tuning that disentangles its detrimental chronic effects from its indispensable homeostatic functions. This review positions the cGAS-STING axis as a promising yet delicate frontier for combating age-related neurodegeneration.",
+      "journal": "Cytokine & growth factor reviews",
+      "year": "2026",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "42574907",
+      "title": "cGAS-STING targeting offers a novel therapeutic paradigm in hemorrhagic stroke.",
+      "abstract": "As a pivotal module of the innate immune system, the cGAS-STING signaling pathway is responsible for sensing cytosolic DNA and triggering inflammatory reactions, and it exerts a vital function in the pathological progression of hemorrhagic stroke.This review synthesizes current evidence on the involvement of cGAS-STING in both intracerebral hemorrhage (ICH) and subarachnoid hemorrhage (SAH), highlighting its activation by damage-associated molecular patterns (DAMPs) such as neutrophil extracellular traps (NETs) and mitochondrial DNA (mtDNA). In ICH, cGAS-STING activation in microglia and astrocytes drives neuroinflammation, promotes pyroptosis via inflammasome assembly, disrupts blood-brain barrier (BBB) integrity, and exacerbates secondary brain injury. In SAH, the pathway is engaged through cytosolic mtDNA release and transcellular cGAMP transfer from neurons to microglia, amplifying neuroinflammation, ferroptosis, NLRP3 inflammasome activation, and autophagic dysfunction. Therapeutic targeting of cGAS-STING with pharmacological inhibitors (e.g., RU.521, H-151), genetic interventions, and cell-based strategies demonstrates significant neuroprotection in preclinical models, attenuating inflammation, preserving BBB function, and improving neurological outcomes. Collectively, the cGAS-STING axis emerges as a pivotal integrative mechanism and promising therapeutic target for mitigating brain injury following hemorrhagic stroke.",
+      "journal": "Tissue & cell",
+      "year": "2027",
+      "found_by_query": 3
+    },
+    {
+      "pmid": "39332091",
+      "title": "Exploring the nexus of cGAS STING pathway in neurodegenerative terrain: A therapeutic odyssey.",
+      "abstract": "By detecting and responding to cytosolic DNA, the cGAS STING pathway regulates the innate immune responses bymediatinginflammatory reactions and antiviral defense. Thederegulation and modification of this system have been linked to variousneurodegenerative diseases like AD, PD and ALS. Accumulation of tau protein and A\u03b2 aggregates to activate the pathway and releases neuroinflammatory cytokines which accelerates neuronal dysfunction and cognitive impairment as the symptom of AD. Similarly, in PD Alpha-synuclein aggregates activate the cGAS STING pathway and regulate the neuroinflammation and oxidative stress. In ALS, mutation of the genes causes the activation of the pathway which leads to motor neuron degeneration. Alteration of the cGAS STING pathway also leads to mitochondrial dysfunction and impaired autophagy. Preclinical investigations of AD, PD, and ALS animal models showed that STING pathway inhibitors reduced inflammation and improved neurological outcomes and modulators of the cGAS STING pathway may treat these neurodegenerative disorders. In this review we focus on the fact thatneuroinflammation, neuronal dysfunction, and various disease progressions can be treated byaltering the cGAS STING pathway. Understanding the processes and creating specific interventions for this route may offer new treatments for these terrible illnesses.",
+      "journal": "International immunopharmacology",
+      "year": "2024",
+      "found_by_query": 6
+    },
+    {
+      "pmid": "42190894",
+      "title": "From protector to perpetrator: The cGAS-STING pathway at the intersection of neurodegeneration and neuroinflammation.",
+      "abstract": "The cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway, a cornerstone of the innate immune system designed to combat pathogens, is now implicated as a critical driver of sterile inflammation in the brain. This review synthesizes compelling evidence that in the aging and diseased central nervous system, endogenous cytosolic DNA, sourced from genomic instability, mitochondrial dysfunction, and activated retrotransposons, hijacks this pathway. Chronic cGAS-STING activation transforms microglia into inflammatory amplifiers, instigates neurotoxic astrocyte programs, and directly compromises neuronal health, creating a self-perpetuating cycle of neuroinflammation. We dissect the cell-type specific consequences within the neurovascular unit and establish the pathway's role in the pathogenesis of ALS/FTD, Alzheimer's, Parkinson's, and Huntington's diseases. Crucially, we evaluate the therapeutic potential of targeting this axis, discussing small-molecule inhibitors, oligonucleotide therapies, and upstream interventions to quell the source of immunogenic DNA. We also explicitly examine contradictory preclinical data, including the retracted PINK1-Parkin-STING report and context-dependent neurovascular findings, to provide a balanced appraisal of STING biology in the CNS. By reconciling its dual protective and pathogenic roles, this review posits cGAS-STING as a pivotal mechanism-based therapeutic node for halting the progression of neurodegenerative disorders.",
+      "journal": "Brain research bulletin",
+      "year": "2026",
+      "found_by_query": 6
+    },
+    {
+      "pmid": "42581131",
+      "title": "cGAS-STING as a Neuroimmune Traffic Molecule: Unraveling Pathogenic Mechanisms and Therapeutic Potential in Neurological Disorders.",
+      "abstract": "The cyclic GMP-AMP synthase-stimulator of interferon genes (cGAS-STING) pathway is an essential cytosolic DNA-sensing system that plays an important role in the regulation of innate immune and inflammatory responses in the central nervous system (CNS). It was first discovered as a promising antiviral defense cascade and has since been shown to execute broader functions in neuroinflammation and neurodegeneration. The pathway can become hyperactive with the release of endogenous DNA from damaged nuclei, mitochondria, or genomic instability, leading to chronic production of type I interferon (TI-IFN), various pro-inflammatory cytokines, and eventually contributing to chronic neuroinflammatory diseases. Recent studies have found that dysregulated cGAS-STING signaling is associated with several neurological disorders, such as Alzheimer's disease (AD), Parkinson's disease (PD), Huntington's disease (HD), amyotrophic lateral sclerosis (ALS), traumatic brain injury (TBI), stroke, and age-related neurodegeneration. In the CNS, chronic activation of this pathway leads to activation of microglia, oxidative stress, breakdown of the blood-brain barrier (BBB), impaired function of the synapses, and neuronal death. Mitochondrial dysfunction and cytosolic release of mitochondrial DNA (mtDNA) further promote inflammatory signaling, thus perpetuating neurodegeneration. This review highlights the molecular and pathological mechanisms of cGAS-STING signaling in a broader aspect of neurological disorders and appraises the novel therapeutics already under development to inhibit this pathway to regulate neuroinflammation and enhance neurological outcomes.",
+      "journal": "Journal of neuroimmune pharmacology : the official journal of the Society on NeuroImmune Pharmacology",
+      "year": "2026",
+      "found_by_query": 6
+    },
+    {
+      "pmid": "42934377",
+      "title": "The cGAS-STING Pathway in Neuroinflammation and Neurological Disease: Mechanisms, Disease Contexts, and Periphery-to-Brain Communication.",
+      "abstract": "Neurodegenerative disorders involve a strong inflammatory component, yet the underlying inflammatory mechanisms may be heterogeneous across disease stage, cell type, and systemic context. A key unresolved question is how cellular and systemic stress is converted into sustained neuroinflammation. The cyclic GMP-AMP synthase (cGAS)-stimulator of interferon genes (STING) pathway is an innate DNA-sensing hub that translates mislocalized self-DNA - derived from mitochondrial stress and mtDNA leakage, nuclear envelope instability, micronuclei formation, or impaired nucleic-acid disposal - into type I interferon, NF-kB, autophagy-related, and senescence-associated inflammatory programs. Rather than treating cGAS-STING as a universal disease-defining pathway, this review frames it as a context-dependent amplifier that becomes pathogenic when DNA-DAMP burden, defective mitochondrial quality control, neurovascular \"leakage\", and glial priming converge. We synthesize cell-type-specific evidence in microglia, astrocytes, neurons, and the neurovascular unit; compare mechanistic involvement across Alzheimer's disease, Parkinson's disease dementia and Lewy body disease, amyotrophic lateral sclerosis/frontotemporal dementia (ALS/FTD), vascular and acute brain injury, and systemic inflammatory encephalopathies; and organize periphery-to-brain communication axes using an explicit evidence-grading framework. A distinctive contribution of this review is a two-hit model in which systemic inflammatory stressors and barrier dysfunction first lower cognitive resilience, followed by brain-resident mitochondrial/DNA damage programs that lock in complement-linked synaptopathy. We also evaluate pharmacological and lifestyle-based modulation, emphasizing biomarker-enriched trial design, CNS exposure, compartment-specific target engagement, and immune-safety constraints. This framework aims to clarify when, where, and in whom cGAS-STING modulation may preserve synapses and cognition without unacceptable immune trade-offs.",
+      "journal": "Cellular and molecular neurobiology",
+      "year": "2026",
+      "found_by_query": 6
+    }
+  ],
+  "hypotheses": []
+}
