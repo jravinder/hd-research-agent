@@ -4,7 +4,7 @@
 
 HD Research Hub — open-source AI research platform for Huntington's Disease drug discovery. Personal research project by a data scientist exploring how AI can help accelerate HD research. Educational, not clinical.
 
-**Live site:** https://hd-research-agent.vercel.app
+**Live site:** https://hdresearch.xyz
 **Repo:** github.com/jravinder/hd-research-agent
 
 ## Tone & Philosophy
@@ -37,7 +37,7 @@ hd-research-agent/
 │   ├── data_fetcher.py       # Pulls from PubMed, ClinicalTrials.gov, HDBuzz, Open Targets
 │   ├── build_site.py         # Generates index.html from data.json for PR review
 │   ├── literature_agent.py   # PubMed paper fetcher + LLM analyzer
-│   ├── repurposing_scanner.py # 16 HD targets, drug hypothesis generator
+│   ├── repurposing_scanner.py # 17 HD targets, drug hypothesis generator
 │   ├── trial_tracker.py      # ClinicalTrials.gov monitor
 │   ├── autoresearch.py       # Karpathy-style overnight research loop
 │   ├── run_experiment.py     # Full experiment pipeline → report

@@ -1,163 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hd-research-agent.vercel.app/about.html</loc>
+    <loc>https://hdresearch.xyz/about.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/chat.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/claims.html</loc>
+    <loc>https://hdresearch.xyz/alphagenome.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/collaborate.html</loc>
+    <loc>https://hdresearch.xyz/chat.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/claims.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-1.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-10.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-11.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-12.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-13.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-14.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-15.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-16.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-17.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-18.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-19.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-2.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-20.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-21.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-22.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-23.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-24.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-25.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-26.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-3.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-4.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-7.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-8.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/experiment-9.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/guide.html</loc>
+    <loc>https://hdresearch.xyz/collaborate.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/how-it-works.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hd-research-agent.vercel.app/hypotheses.html</loc>
+    <loc>https://hdresearch.xyz/experiment-1.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/</loc>
+    <loc>https://hdresearch.xyz/experiment-10.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-11.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-12.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-13.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-14.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-15.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-16.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-17.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-18.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-19.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-2.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-20.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-21.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-22.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-23.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-24.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-25.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-26.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-3.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-4.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-7.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-8.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/experiment-9.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/guide.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/how-it-works.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/hypotheses.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/journey.html</loc>
+    <loc>https://hdresearch.xyz/journey.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/landscape.html</loc>
+    <loc>https://hdresearch.xyz/landscape.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/learn.html</loc>
+    <loc>https://hdresearch.xyz/learn.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/outlook.html</loc>
+    <loc>https://hdresearch.xyz/microbot-delivery.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/privacy.html</loc>
+    <loc>https://hdresearch.xyz/outlook.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/privacy.html</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/research.html</loc>
+    <loc>https://hdresearch.xyz/research.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/targets.html</loc>
+    <loc>https://hdresearch.xyz/targets.html</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hd-research-agent.vercel.app/terms.html</loc>
+    <loc>https://hdresearch.xyz/terms.html</loc>
     <priority>0.3</priority>
   </url>
 </urlset>

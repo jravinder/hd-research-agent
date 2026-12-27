@@ -44,6 +44,12 @@ Secondary Importance/Supportive Role. UCHL3 inhibition remains a critical suppor
 
 Focus on the intersection of lipid rafts, copper handling, and proteostasis. Specifically: Test if restoring cholesterol catabolism (CYP46A1 activation) rescues mHTT-induced accumulation of copper/mitochondrial stress markers in a manner that preserves key proteostasis enzyme localization within defined membrane domains.
 
+## Limitations
+
+- Model confidence scores are not calibrated probabilities or independent verification.
+- A literature synthesis cannot establish the timing or causal direction of these mechanisms.
+- Proposed intervention targets require experimental testing; not medical advice.
+
 ---
 
 *Disclaimer: AI-generated educational content. Not clinical advice.*

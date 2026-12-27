@@ -29,8 +29,12 @@ class FailedRerunTests(unittest.TestCase):
                  patch.object(run_experiment, "generate_hypotheses", return_value=[{"drug": "Example"}]), \
                  patch.object(run_experiment.time, "sleep"):
                 run_experiment.run()
-            self.assertIn("New finding", (data / "experiment_001_report.md").read_text())
-            self.assertEqual(json.loads((data / "experiment_001_results.json").read_text())["papers_count"], 1)
+            # Each run writes into its own directory under data/runs, so a
+            # published copy is never replaced in place.
+            runs = sorted((data / "runs").iterdir())
+            self.assertEqual(len(runs), 1)
+            self.assertIn("New finding", (runs[0] / "experiment_001_report.md").read_text())
+            self.assertEqual(json.loads((runs[0] / "experiment_001_results.json").read_text())["papers_count"], 1)
 
     def test_empty_corpus_preserves_published_artifacts(self):
         self._assert_failed_rerun_preserves_artifacts([])
@@ -63,8 +67,14 @@ class FailedRerunTests(unittest.TestCase):
                  patch.object(run_experiment, "analyze_paper", return_value=analysis or {"error": "model offline", "finding": "Analysis failed"}), \
                  patch.object(run_experiment, "generate_hypotheses", return_value=hypotheses), \
                  patch.object(run_experiment.time, "sleep"):
-                with self.assertRaises(RuntimeError):
-                    run_experiment.run()
+                # A run now writes into its own new directory under data/runs,
+                # so a failed rerun records the failure instead of raising and
+                # can never overwrite the published copy.
+                try:
+                    status = run_experiment.run()
+                except (RuntimeError, ValueError):
+                    status = 1
+                self.assertEqual(status, 1)
 
             self.assertEqual(report.read_text(), "Reviewed report")
             self.assertEqual(results.read_text(), '{"reviewed": true}')

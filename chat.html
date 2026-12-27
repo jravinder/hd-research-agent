@@ -41,16 +41,12 @@ tailwind.config = { theme: { extend: { colors: {
     </a>
     <div class="flex items-center gap-2 md:gap-3 shrink-0">
       <div id="google_translate_element" class="hidden sm:block"></div>
-      <div class="flex items-center gap-1">
-        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-        <span class="text-xs text-on-surface-variant opacity-60" id="status">Ready</span>
-      </div>
     </div>
   </div>
 </header>
 
 <!-- One unified chat panel — welcome, input, chips, fine print, conversation, all in one flow. -->
-<div class="flex-1 flex flex-col max-w-2xl mx-auto w-full px-4 md:px-6 pt-10 md:pt-16 pb-10">
+<main id="main-content" class="flex-1 flex flex-col max-w-2xl mx-auto w-full px-4 md:px-6 pt-10 md:pt-16 pb-10">
 
   <!-- Welcome — emotional, not technical. Swaps per persona. Hides on first send. -->
   <div id="welcome-block" class="text-center mb-8">
@@ -93,12 +89,14 @@ tailwind.config = { theme: { extend: { colors: {
   <!-- Quick-start chip rail (re-rendered when persona changes) -->
   <div id="chip-rail" class="flex flex-wrap gap-2 mt-4 justify-center"></div>
 
-  <!-- Fine print row — quiet model badge + tiny disclaimer -->
+  <!-- Fine print row — quiet model badge + status + tiny disclaimer -->
   <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-stone-500">
     <span class="inline-flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
       <span class="font-semibold text-amber-800">Gemini Flash-Lite</span>
       <span class="text-stone-400 font-mono hidden sm:inline" id="model-badge">gemini-3.5-flash-lite</span>
+      <span aria-hidden="true" class="text-stone-300">·</span>
+      <span class="text-stone-500" id="status" role="status" aria-live="polite">Ready</span>
     </span>
     <span>
       Not medical advice ·
@@ -117,7 +115,7 @@ tailwind.config = { theme: { extend: { colors: {
   <span id="greeting-lead" class="sr-only">Curious about HD? Ask anything in plain language.</span>
   <!-- Legacy starter-panel id kept so sendMessage's existing hide-on-send still works without JS edits -->
   <div id="starter-panel" class="hidden"></div>
-</div>
+</main>
 
 <script>
 const messagesEl = document.getElementById('messages');
@@ -350,7 +348,7 @@ function addTyping() {
       <div class="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-sm">
         <span class="material-symbols-outlined text-white text-[16px]">science</span>
       </div>
-      <div class="bg-white px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10 min-w-[320px]">
+      <div class="bg-white px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10 min-w-0 w-full sm:w-auto sm:min-w-[320px]">
         <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5 flex items-center gap-2 flex-wrap">
           <span>Model thinking</span>
           <span class="text-stone-400 font-mono normal-case tracking-normal" id="typing-model">gemini-3.5-flash-lite</span>
@@ -514,7 +512,7 @@ async function sendMessage(message) {
     if (data.corpus_size) corpusCountEl.textContent = data.corpus_size;
     // A guardrail exchange stays out of history, so the next question is screened on its own.
     if (!data.guardrail) history = boundedHistory(history.concat([
-      { role: 'user', content: sentImage ? userTurn + '\n[Image not retained in conversation history.]' : userTurn },
+      { role: 'user', content: sentImage ? (message || '[Uploaded image]') + '\n[Image not retained in conversation history.]' : userTurn },
       { role: 'assistant', content: data.response },
     ]));
     outcome = typeof data.response === 'string' && data.response.trim()

@@ -2672,6 +2672,22 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - External APIs accessible via proxy; data.json reflects 20 recent HD papers.
 - 80 total hypotheses tracked (h001-h083, gaps at h006-h008).
 
+## 2026-10-26 — Run (scheduled, cloud)
+
+**Branch:** claude/vibrant-rubin-efkzus
+**Status:** New hypothesis h090 added (SOM3355 / bevantolol, VMAT1/2 inhibitor + beta-1 blocker)
+
+### Source signal
+PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, placebo-controlled, dose-ranging study of SOM3355 in HD chorea.
+
+### What was done
+- Added **h090** to data/hypotheses_tracker.json [score: 62, status: clinical]. ID chosen above h088 to avoid colliding with unmerged h084-h088 PRs.
+- Regenerated index.html (build_site.py --no-deploy); check_site_links.py passed.
+
+### Notes
+- No open auto/improve-* PR existed; many older claude/* and codex/* PRs remain open (backlog of ~30). Not adding to them.
+- PubMed E-utilities returned 403 from the cloud proxy this run, so data.json papers were not refreshed and the abstract was truncated. Score is provisional; outcome numbers need the full text.
+- Already tracked check: SOM3355/bevantolol/berbamine absent from tracker before this run. Berbamine (PMID 42407179, Src/AKT1/NFkB) is a candidate for a future run.
 ## 2026-11-23 daily improver
 - Backlog: 2 open auto/improve-* PRs (#406, #381). Under the limit.
 - Fix: added a static "not medical advice" line to experiment-12.html to experiment-26.html. guardrail-check.sh now passes for these 15 pages. PR #409.
@@ -2684,3 +2700,10 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
 - Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
 - Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.
+
+## 2026-12-06 daily improver
+- Backlog: 1 open auto/improve-* PR (#535). Under the limit.
+- Network: PubMed and ClinicalTrials.gov were blocked by the sandbox proxy. Steps 2 and 4 did not run.
+- Link check and guardrails passed. Console errors came only from blocked CDNs.
+- Fix: targets.html PMS1 card now cites NCT06873334 and NCT07378644 for SKY-0515. Removed unsourced 62%/26% figures. PR #563.
+- Follow-up: confirm PMID 41295902 with esummary, then restore the 62% blood mHTT figure with that citation.

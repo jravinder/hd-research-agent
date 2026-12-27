@@ -7,6 +7,7 @@ injects them into the landing page. Publication happens through a reviewed PR.
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -308,6 +309,12 @@ def build_hypotheses_html(hypotheses):
         updated = ""
         if h.get("dates"):
             updated = text(str(h["dates"][-1])[:10])
+        source_links = " ".join(
+            f'<a href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/" target="_blank" rel="noopener noreferrer" '
+            f'class="text-amber-700 underline inline-flex items-center gap-0.5">PMID {pmid}'
+            f'<span class="material-symbols-outlined text-xs">open_in_new</span></a>'
+            for pmid in _hypothesis_pmids(h)[:3]
+        )
 
         cards.append(f'''
       <div class="border border-{color}-200 bg-{color}-50/30 rounded-xl p-5 hover:shadow-md transition-shadow">
@@ -324,8 +331,24 @@ def build_hypotheses_html(hypotheses):
           {f"<span>Unverified notes: {unverified}</span>" if unverified else ""}
           {f"<span>Updated: {updated}</span>" if updated else ""}
         </div>
+        {f'<div class="mt-2 text-xs text-stone-600">Sources: {source_links}</div>' if source_links else ""}
       </div>''')
     return "\n".join(cards)
+
+
+def _hypothesis_pmids(h):
+    """PubMed IDs behind a hypothesis: source_pmids first, then any PMID cited in its evidence text."""
+    pmids = []
+    for value in h.get("source_pmids") or []:
+        value = str(value).strip()
+        if value.isdigit() and value not in pmids:
+            pmids.append(value)
+    if not pmids:
+        cited = json.dumps([h.get("rationale", ""), h.get("evidence_for", []), h.get("evidence_against", [])])
+        for value in re.findall(r"PMID[:\s#]*(\d{7,8})", cited):
+            if value not in pmids:
+                pmids.append(value)
+    return pmids
 
 
 def _activity_datetime(value):
@@ -1184,18 +1207,18 @@ def build_page(data):
 <title>HD Research Hub: AI-Powered Huntington's Disease Research</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <meta name="description" content="Open-source AI research dashboard exploring how data science and machine learning can accelerate Huntington's Disease drug discovery."/>
-<link rel="canonical" href="https://hd-research-agent.vercel.app/"/>
+<link rel="canonical" href="https://hdresearch.xyz/"/>
 <!-- Open Graph / social sharing -->
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="HD Research Hub"/>
 <meta property="og:title" content="HD Research Hub: AI-Powered Huntington's Disease Research"/>
 <meta property="og:description" content="Chat with the actual research papers, explore scored drug hypotheses grounded in real clinical trials, and read open reproducible experiments. Educational, not medical advice."/>
-<meta property="og:url" content="https://hd-research-agent.vercel.app/"/>
-<meta property="og:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<meta property="og:url" content="https://hdresearch.xyz/"/>
+<meta property="og:image" content="https://hdresearch.xyz/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="HD Research Hub: AI for Huntington's Disease research"/>
 <meta name="twitter:description" content="Chat with real HD papers, scored drug hypotheses grounded in clinical trials, open experiments. Educational, not medical advice."/>
-<meta name="twitter:image" content="https://hd-research-agent.vercel.app/og-image.svg"/>
+<meta name="twitter:image" content="https://hdresearch.xyz/og-image.svg"/>
 <!-- Google Analytics -->
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -1646,6 +1669,21 @@ def build_page(data):
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">HD Reach</div>
         <div class="text-xs text-red-600 font-medium mb-2">Rehab + Exercise</div>
         <p class="text-sm text-stone-700">Evidence-based rehabilitation exercises designed for people with HD. Physical therapy, speech therapy, and occupational therapy resources.</p>
+      </a>
+      <a href="https://chdifoundation.org" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
+        <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">CHDI Foundation</div>
+        <div class="text-xs text-indigo-600 font-medium mb-2">Research Funding + Coordination</div>
+        <p class="text-sm text-stone-700">A nonprofit biomedical research organization dedicated to funding and coordinating HD drug discovery. HDSA and CHDI fund much of the HD drug discovery pipeline.</p>
+      </a>
+      <a href="https://www.hdfoundation.org" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
+        <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Hereditary Disease Foundation</div>
+        <div class="text-xs text-pink-600 font-medium mb-2">Research Funding</div>
+        <p class="text-sm text-stone-700">Funded the collaborative work that found the HD gene in 1993. Continues to fund early-stage HD research grants and fellowships worldwide.</p>
+      </a>
+      <a href="https://huntingtonstudygroup.org" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
+        <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Huntington Study Group</div>
+        <div class="text-xs text-violet-600 font-medium mb-2">Clinical Trial Network</div>
+        <p class="text-sm text-stone-700">A network of clinician-scientists across North America who design and run HD clinical trials. Many trials tracked on this site run through HSG sites.</p>
       </a>
     </div>
   </div>

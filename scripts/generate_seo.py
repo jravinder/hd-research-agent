@@ -11,7 +11,7 @@ Usage: python3 scripts/generate_seo.py
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-BASE_URL = "https://hd-research-agent.vercel.app"
+BASE_URL = "https://hdresearch.xyz"
 
 # Pages that shouldn't be indexed (utility / legal-only shells).
 EXCLUDE = {"workspace.html", "studio.html", "dashboard.html", "404.html"}  # 404 is an error page, not content.
