@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360" role="img" aria-labelledby="title desc">
+  <title id="title">Guidance is only the first step</title>
+  <desc id="desc">A carrier is steered inside a vessel. A dashed arrow marks unproven access across the vessel wall and blood-brain barrier. Release within tissue and clearance remain separate research questions.</desc>
+  <rect width="1120" height="360" fill="#f5f7f9"/>
+  <g font-family="Arial, sans-serif" letter-spacing="0">
+    <text x="32" y="42" font-size="17" font-weight="bold" fill="#29333d">Vessel</text>
+    <path d="M32 88H440 M32 212H440" stroke="#c27c83" stroke-width="12"/>
+    <path d="M50 150H160 M300 150H410" stroke="#aab4bf" stroke-width="3"/>
+    <path d="m150 142 12 8-12 8m248-16 12 8-12 8" fill="none" stroke="#aab4bf" stroke-width="3"/>
+    <rect x="184" y="122" width="96" height="56" rx="28" fill="#dce8f8" stroke="#2859a0" stroke-width="3"/>
+    <circle cx="210" cy="150" r="8" fill="#2859a0"/><circle cx="234" cy="142" r="6" fill="#d4a446"/><circle cx="250" cy="158" r="6" fill="#d4a446"/>
+    <text x="180" y="260" font-size="16" fill="#2859a0">Guided carrier</text>
+    <text x="32" y="310" font-size="14" fill="#596674">Navigation demonstrated in models</text>
+    <rect x="470" y="82" width="34" height="140" fill="#e8d8c4"/>
+    <path d="M470 82V222 M504 82V222" stroke="#ab895e" stroke-width="2"/>
+    <text x="445" y="52" font-size="15" fill="#6e5540">Barrier</text>
+    <path d="M420 150H624" stroke="#ab895e" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="m610 141 15 9-15 9" stroke="#ab895e" stroke-width="3" fill="none"/>
+    <circle cx="552" cy="150" r="20" fill="#fff" stroke="#ab895e" stroke-width="2"/>
+    <text x="546" y="157" font-size="22" fill="#6e5540">?</text>
+    <text x="435" y="260" font-size="16" fill="#6e5540">Access is unresolved</text>
+    <text x="668" y="42" font-size="17" font-weight="bold" fill="#29333d">Brain tissue</text>
+    <circle cx="730" cy="150" r="45" fill="#e3e9f0" stroke="#8795a6" stroke-width="2"/>
+    <circle cx="730" cy="150" r="16" fill="#c1cddc"/>
+    <path d="m680 135-38-20m44 53-37 28m92-96 11-37m17 109 28 32" stroke="#8795a6" stroke-width="2"/>
+    <circle cx="667" cy="133" r="5" fill="#d4a446"/><circle cx="678" cy="162" r="5" fill="#d4a446"/>
+    <text x="668" y="260" font-size="16" fill="#29333d">Release intact payload</text>
+    <path d="M828 150H1060" stroke="#8795a6" stroke-width="2" stroke-dasharray="7 7"/>
+    <path d="m1048 142 12 8-12 8" stroke="#8795a6" stroke-width="2" fill="none"/>
+    <circle cx="895" cy="142" r="9" fill="#c1cddc"/><circle cx="926" cy="157" r="6" fill="#c1cddc"/><circle cx="957" cy="144" r="4" fill="#c1cddc"/>
+    <text x="904" y="260" font-size="16" fill="#29333d">Clear materials</text>
+    <text x="668" y="310" font-size="14" fill="#596674">Target delivery is not established by navigation alone</text>
+  </g>
+</svg>
