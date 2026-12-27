@@ -1,8 +1,12 @@
 name: Daily Data Refresh
 
+# The daily schedule moved to Ravinder's Mac on 2026-12-26: a launchd agent runs
+# scripts/mac_daily_refresh.sh at 8am local time, against local Ollama, and lands
+# the data through a pull request. This workflow stays as the fallback: run it by
+# hand when the Mac is away, or put the cron line back to return the schedule here.
+#   schedule:
+#     - cron: '0 8 * * *'  # 8am UTC daily (2am CT)
 on:
-  schedule:
-    - cron: '0 8 * * *'  # 8am UTC daily (3am ET)
   workflow_dispatch:  # manual trigger
 
 permissions:

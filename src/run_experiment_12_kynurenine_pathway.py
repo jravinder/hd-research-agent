@@ -92,7 +92,7 @@ Be precise and critical. Distinguish validated tool compounds (CHDI-00340246, Ro
 Always note: preclinical vs clinical evidence, HD-specific vs general neurodegeneration, mechanism confidence."""
 
 
-def ask_llm(prompt, system="", temperature=0.2):
+def ask_llm(prompt, system="", temperature=0.2, max_tokens=800):
     messages = []
     if system:
         messages.append({"role": "user", "content": system})
@@ -102,8 +102,9 @@ def ask_llm(prompt, system="", temperature=0.2):
     resp = requests.post(
         f"{OLLAMA_BASE}/api/chat",
         json={"model": MODEL, "messages": messages, "stream": False,
-              "options": {"temperature": temperature, "num_predict": 800}},
-        timeout=120,
+              "options": {"temperature": temperature, "num_predict": max_tokens,
+                          "num_ctx": 8192}},
+        timeout=600,
     )
     resp.raise_for_status()
     return resp.json()["message"]["content"].strip()
@@ -178,14 +179,24 @@ Generate 3-5 drug hypotheses targeting the kynurenine pathway in HD. For each:
 
 Format as JSON array: [{{"drug": "...", "mechanism": "...", "evidence": "...", "score": <int>, "status": "...", "concern": "..."}}]"""
 
+    # gemma4 reasons before it answers, and that reasoning counts against the
+    # token budget. At 800 tokens the whole budget went on thinking and the
+    # answer came back empty, so this call gets a far larger one.
     try:
-        raw = ask_llm(prompt, system=SYSTEM_PROMPT)
-        m = re.search(r'\[.*\]', raw, re.DOTALL)
-        if m:
-            return json.loads(m.group())
-    except Exception:
-        pass
-    return []
+        raw = ask_llm(prompt, system=SYSTEM_PROMPT, max_tokens=2500)
+    except Exception as exc:
+        print(f"  ! The model did not answer the hypothesis question: {exc}")
+        return []
+    m = re.search(r'\[.*\]', raw, re.DOTALL)
+    if not m:
+        print(f"  ! No JSON array in the model's answer ({len(raw)} characters). "
+              "It probably ran out of tokens before it finished.")
+        return []
+    try:
+        return json.loads(m.group())
+    except json.JSONDecodeError as exc:
+        print(f"  ! The model's JSON would not parse: {exc}")
+        return []
 
 
 def main():

@@ -38,7 +38,20 @@ command -v git >/dev/null || die "git not found"
 # The network has to be up. Without it every fetch returns nothing and the run
 # would look like a quiet day instead of a failure.
 curl -sf -m 15 -o /dev/null https://api.github.com || die "no network"
-curl -sf -m 15 -o /dev/null "$OLLAMA_BASE_URL/api/tags" || say "WARNING: Ollama is not answering; the model jobs will be skipped"
+# No job here may depend on a hosted model. The analysis runs on Ravinder's own
+# machines, so a scheduled run refuses a hosted backend outright rather than
+# quietly spending an API key.
+case "$HD_LLM_BACKEND" in
+  ollama) : ;;
+  *) die "HD_LLM_BACKEND is '$HD_LLM_BACKEND'; a scheduled refresh runs on local models only" ;;
+esac
+
+# The model runs on this Mac and nowhere else: Ravinder asked for no model work
+# on the Jetson, which also answered about thirteen times slower. If Ollama is
+# not up here, the data still refreshes and the model steps simply do nothing.
+if ! curl -sf -m 15 -o /dev/null "$OLLAMA_BASE_URL/api/tags"; then
+  say "WARNING: Ollama is not answering on this Mac; the model jobs will be skipped"
+fi
 
 # Start from main exactly as it is on GitHub. Anything left behind by an
 # earlier run is thrown away, so a half-finished run never reaches a commit.

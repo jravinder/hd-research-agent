@@ -3605,3 +3605,7 @@ PMID 42895253 (Journal of Huntington's Disease, Nov 2026, "Huntington's disease 
 - Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
 - Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
 - Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.
+
+## 2026-12-27 - merge note: Berbamine renumbered h084 to h114
+
+While merging `main` into `auto/improve-20261028` (PR #381), both sides had added a hypothesis with the id h084: `main` added Varenicline (Experiment 14, already published), and this branch added Berbamine (PMID 42407179). Ids must be unique and `main`'s h084 is already referenced by published pages, so Berbamine is now **h114**. Earlier entries in this log that say "h084 berbamine" refer to h114. No other hypothesis ids changed. h085 to h090 stay reserved for other open PRs; this branch uses h091 to h114.

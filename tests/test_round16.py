@@ -68,8 +68,13 @@ class Round16Tests(unittest.TestCase):
                 patch.object(hypothesis_refiner, "ask_json", return_value=model), \
                 patch.object(hypothesis_refiner.time, "sleep"):
             hypothesis_refiner.refine_hypothesis(hypothesis)
-        self.assertEqual(hypothesis["evidence_for"], ["Legacy claim without citation",
-                         {"pmid": "12345678", "finding": "Measured effect"}])
+        # The entry also carries evidence-quality labels (model_type, endpoint_status),
+        # so the check is on what was kept and dropped, not on the whole dict.
+        kept = hypothesis["evidence_for"]
+        self.assertEqual(len(kept), 2)
+        self.assertEqual(kept[0], "Legacy claim without citation")
+        self.assertEqual(kept[1]["pmid"], "12345678")
+        self.assertEqual(kept[1]["finding"], "Measured effect")
         markup = build_site.build_hypotheses_html([hypothesis])
         self.assertIn("Cited support: 1", markup)
         self.assertIn("Unverified notes: 1", markup)
