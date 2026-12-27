@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Pull Huntington's disease posts from Bluesky's public API.
+"""Pull recent posts from Huntington's disease organisations on Bluesky.
 
 Why Bluesky and not X. X removed free read access, so pulling posts from there
-needs a paid API key and a billing relationship. Bluesky's public AppView
-answers unauthenticated requests at public.api.bsky.app, costs nothing and
-needs no key, and HD researchers, journalists and advocacy accounts post
-there. If X access is ever paid for, only ``fetch_posts`` has to change.
+needs a paid API key and a billing relationship. Bluesky's public AppView at
+public.api.bsky.app serves account feeds with no key and no cost.
+
+Why named accounts and not a search. Bluesky returns 403 for post search
+without a login (checked 2026-12-27). Account feeds are open. To follow another
+organisation, add its handle to ``ACCOUNTS``.
 
 This job needs no model, only network and a little parsing, so it belongs on
 the Jetson rather than the Mac.
@@ -17,7 +19,7 @@ Everything written here was typed by a stranger. Treat it as data:
 * the author handle is recorded exactly as the API returned it
 * the renderer escapes every field
 
-Run:  python3 src/social_fetcher.py                 # write data/social_feed.json
+Run:  python3 src/social_fetcher.py                 # write data/bluesky_feed.json
       python3 src/social_fetcher.py --limit 40      # keep more posts
       python3 src/social_fetcher.py --dry-run       # print, write nothing
 """
@@ -35,22 +37,18 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "data" / "social_feed.json"
+OUTPUT = ROOT / "data" / "bluesky_feed.json"
 
-API = "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts"
+API = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
 POST_URL = "https://bsky.app/profile/{handle}/post/{rkey}"
 TIMEOUT = 25
 USER_AGENT = "hd-research-hub/1.0 (open source HD research site)"
 
-# Searches are deliberately narrow. A bare "HD" or "huntington" pulls in
-# football clubs, video resolutions and a city in West Virginia.
-QUERIES = [
-    '"Huntington\'s disease"',
-    '"Huntington disease"',
-    "huntingtons research",
-    "AMT-130",
-    "huntingtin lowering",
-    "CAG repeat expansion",
+# Organisations that post about HD research. This is an editorial choice, so
+# keep it to organisations and not private individuals.
+ACCOUNTS = [
+    "hdbuzzfeed.bsky.social",  # HDBuzz
+    "hdfcures.bsky.social",    # Huntington's Disease Foundation
 ]
 
 # A post has to look like it is actually about the disease before it is kept.
@@ -92,14 +90,17 @@ def keep(text: str) -> bool:
     return bool(text) and bool(RELEVANT.search(text)) and not NOISE.search(text)
 
 
-def search(query: str, limit: int, session: requests.Session) -> list[dict]:
-    response = session.get(API, params={"q": query, "limit": limit,
-                                        "sort": "latest"}, timeout=TIMEOUT)
+def author_posts(account: str, limit: int, session: requests.Session) -> list[dict]:
+    """The account's own posts. Reposts carry a ``reason`` and are left out."""
+    response = session.get(API, params={"actor": account, "limit": limit,
+                                        "filter": "posts_no_replies"},
+                           timeout=TIMEOUT)
     response.raise_for_status()
-    return response.json().get("posts", [])
+    return [item["post"] for item in response.json().get("feed", [])
+            if "reason" not in item]
 
 
-def normalise(post: dict, query: str) -> dict | None:
+def normalise(post: dict) -> dict | None:
     record = post.get("record") or {}
     author = post.get("author") or {}
     handle = author.get("handle")
@@ -117,13 +118,12 @@ def normalise(post: dict, query: str) -> dict | None:
         "url": POST_URL.format(handle=handle, rkey=key),
         "likes": int(post.get("likeCount") or 0),
         "reposts": int(post.get("repostCount") or 0),
-        "matched": query,
     }
 
 
 def fetch_posts(limit: int = 25, days: int = 45,
                 session: requests.Session | None = None) -> dict:
-    """Collect recent, relevant posts. Never raises on a single query failing."""
+    """Collect recent, relevant posts. Never raises on a single account failing."""
     own = session is None
     session = session or requests.Session()
     if own:
@@ -132,14 +132,14 @@ def fetch_posts(limit: int = 25, days: int = 45,
 
     found: dict[str, dict] = {}
     errors: list[str] = []
-    for query in QUERIES:
+    for account in ACCOUNTS:
         try:
-            raw = search(query, min(limit * 2, 100), session)
-        except Exception as exc:  # a dead query must not lose the others
-            errors.append(f"{query}: {type(exc).__name__}")
+            raw = author_posts(account, min(limit * 2, 100), session)
+        except Exception as exc:  # a dead account must not lose the others
+            errors.append(f"{account}: {type(exc).__name__}")
             continue
         for post in raw:
-            entry = normalise(post, query)
+            entry = normalise(post)
             if not entry:
                 continue
             try:
@@ -155,11 +155,11 @@ def fetch_posts(limit: int = 25, days: int = 45,
     return {
         "source": "Bluesky public API, public.api.bsky.app",
         "why_not_x": ("X removed free read access, so pulling posts from there "
-                      "needs a paid API key. Bluesky's public API is free and "
-                      "needs no key."),
+                      "needs a paid API key. Bluesky account feeds are free "
+                      "and need no key."),
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window_days": days,
-        "queries": QUERIES,
+        "accounts": ACCOUNTS,
         "errors": errors,
         "posts": posts[:limit],
     }
@@ -174,17 +174,17 @@ def main() -> int:
 
     feed = fetch_posts(limit=args.limit, days=args.days)
     for error in feed["errors"]:
-        print(f"  query failed: {error}", file=sys.stderr)
+        print(f"  account failed: {error}", file=sys.stderr)
 
     if args.dry_run:
         print(json.dumps(feed, indent=2)[:4000])
         return 0
 
-    if not feed["posts"] and OUTPUT.exists():
-        # A bad network day must not blank the page. Keep what we had and say
-        # when it was last refreshed successfully.
-        print("No posts returned. Keeping the previous feed.", file=sys.stderr)
-        return 0
+    if not feed["posts"]:
+        # A bad network day must not blank the page. Keep what we had, and fail
+        # so the run log shows it.
+        print("No posts returned. Any previous feed is kept.", file=sys.stderr)
+        return 1
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(feed, indent=2, ensure_ascii=False) + "\n")

@@ -74,7 +74,7 @@ class NormaliseTests(unittest.TestCase):
     def test_a_post_becomes_a_canonical_url(self):
         entry = social_fetcher.normalise(
             post("AMT-130 results look real", handle="ed.bsky.social",
-                 key="3kabc"), "AMT-130")
+                 key="3kabc"))
         self.assertEqual(entry["url"],
                          "https://bsky.app/profile/ed.bsky.social/post/3kabc")
         self.assertEqual(entry["handle"], "ed.bsky.social")
@@ -82,15 +82,15 @@ class NormaliseTests(unittest.TestCase):
     def test_a_post_without_a_usable_id_is_dropped(self):
         broken = post("Huntington's disease")
         broken["uri"] = "at://did:plc:xyz/app.bsky.feed.like/abc"
-        self.assertIsNone(social_fetcher.normalise(broken, "q"))
+        self.assertIsNone(social_fetcher.normalise(broken))
 
     def test_an_irrelevant_post_is_dropped(self):
-        self.assertIsNone(social_fetcher.normalise(post("full HD stream"), "q"))
+        self.assertIsNone(social_fetcher.normalise(post("full HD stream")))
 
 
 class FetchTests(unittest.TestCase):
     class FakeSession:
-        """Stands in for requests.Session. One query fails on purpose."""
+        """Stands in for requests.Session. One account fails on purpose."""
 
         headers: dict = {}
 
@@ -99,34 +99,41 @@ class FetchTests(unittest.TestCase):
             self.calls = []
 
         def get(self, url, params=None, timeout=None):
-            self.calls.append(params["q"])
-            if params["q"] not in self.payloads:
+            self.calls.append(params["actor"])
+            if params["actor"] not in self.payloads:
                 raise RuntimeError("boom")
-            body = {"posts": self.payloads[params["q"]]}
+            body = {"feed": [item if "post" in item else {"post": item}
+                             for item in self.payloads[params["actor"]]]}
             return type("R", (), {"json": lambda self_: body,
                                   "raise_for_status": lambda self_: None})()
 
-    def test_one_failing_query_does_not_lose_the_others(self):
-        good = social_fetcher.QUERIES[0]
+    def test_one_failing_account_does_not_lose_the_others(self):
+        good = social_fetcher.ACCOUNTS[0]
         session = self.FakeSession({good: [post("AMT-130 data published")]})
         feed = social_fetcher.fetch_posts(session=session)
         self.assertEqual(len(feed["posts"]), 1)
-        self.assertEqual(len(feed["errors"]), len(social_fetcher.QUERIES) - 1)
+        self.assertEqual(len(feed["errors"]), len(social_fetcher.ACCOUNTS) - 1)
 
     def test_the_same_post_found_twice_appears_once(self):
-        a, b = social_fetcher.QUERIES[0], social_fetcher.QUERIES[1]
+        a, b = social_fetcher.ACCOUNTS[0], social_fetcher.ACCOUNTS[1]
         same = post("Huntington's disease trial news", key="dup")
         session = self.FakeSession({a: [same], b: [same]})
         feed = social_fetcher.fetch_posts(session=session)
         self.assertEqual(len(feed["posts"]), 1)
 
+    def test_reposts_are_left_out(self):
+        a = social_fetcher.ACCOUNTS[0]
+        repost = {"post": post("Huntington's disease"), "reason": {"by": {}}}
+        session = self.FakeSession({a: [repost]})
+        self.assertEqual(social_fetcher.fetch_posts(session=session)["posts"], [])
+
     def test_old_posts_fall_outside_the_window(self):
-        a = social_fetcher.QUERIES[0]
+        a = social_fetcher.ACCOUNTS[0]
         session = self.FakeSession({a: [post("huntingtin lowering", days_ago=400)]})
         self.assertEqual(social_fetcher.fetch_posts(session=session)["posts"], [])
 
     def test_the_feed_records_where_it_came_from(self):
-        a = social_fetcher.QUERIES[0]
+        a = social_fetcher.ACCOUNTS[0]
         session = self.FakeSession({a: [post("Huntington's disease")]})
         feed = social_fetcher.fetch_posts(session=session)
         self.assertIn("Bluesky", feed["source"])

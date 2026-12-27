@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "programme_status.json"
-SOCIAL = ROOT / "data" / "social_feed.json"
+SOCIAL = ROOT / "data" / "bluesky_feed.json"
 OUTPUT = ROOT / "programmes.html"
 
 # The decision every other date on this page is measured against.
@@ -268,8 +268,8 @@ def social(feed: dict | None) -> str:
             f'<span class="ext">&#8599;</span></a></span></li>')
     fetched = (feed or {}).get("fetched_at", "")[:10]
     return f"""
-<h2 class="sect">What the HD community is posting</h2>
-<p class="caution">Pulled from Bluesky's public feed, last refreshed {esc(day(fetched))}. X removed free read access, so these come from Bluesky rather than Twitter. These are other people's posts, not ours. We do not check them and we do not endorse them. Treat anything here as a pointer, not a finding, and follow the link before you believe it.</p>
+<h2 class="sect">What HD organisations are posting</h2>
+<p class="caution">Recent Bluesky posts from HDBuzz and the Huntington's Disease Foundation, last refreshed {esc(day(fetched))}. These are their posts, not ours. We do not check them and we do not endorse them. Treat anything here as a pointer, not a finding, and follow the link before you believe it.</p>
 <ol class="social">{''.join(rows)}</ol>"""
 
 
@@ -404,7 +404,7 @@ body.prg .feed b { font: 600 15px var(--disp); color: var(--ink); }
 
 body.prg .noflag { display: block; }
 body.prg .social { list-style: none; margin: 0; padding: 0; }
-body.prg .social li { display: grid; grid-template-columns: 104px 52px auto; gap: 4px 12px; padding: 12px 0 12px 12px; border-bottom: 1px solid var(--rule); border-left: 4px solid #0285FF; font-size: 15px; align-items: baseline; }
+body.prg .social li { display: grid; grid-template-columns: 104px 52px auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; align-items: baseline; }
 body.prg .social b { font-weight: 600; color: var(--ink); }
 body.prg .social .handle { font: 400 13px var(--micro); color: var(--muted); }
 body.prg .social time { font: 500 13px var(--micro); color: var(--ink-3); white-space: nowrap; }
@@ -429,6 +429,7 @@ body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(
   body.prg .ups li { grid-template-columns: 1fr; }
   body.prg .feed li { grid-template-columns: 1fr; }
   body.prg .social li { grid-template-columns: 1fr; }
+  body.prg .src { white-space: normal; }
   body.prg .noflag { display: none; }
   body.prg .rung { width: 14px; }
 }
