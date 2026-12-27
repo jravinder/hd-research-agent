@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T20:06:32.965777+00:00",
+  "generated_at": "2026-12-27T14:05:44.402325+00:00",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -8,23 +8,23 @@
   },
   "source_status": {
     "hypothesis_score": {
-      "source_date": "2026-12-26T13:59:03.002004",
-      "age_days": 0.3,
+      "source_date": "2026-12-27T01:58:42.474438",
+      "age_days": 0.5,
       "fresh": true
     },
     "clinical_trials": {
-      "source_date": "2026-12-26T14:06:31.610837",
+      "source_date": "2026-12-27T08:05:42.343912",
       "age_days": 0.3,
       "fresh": true
     },
     "convergence": {
-      "source_date": "2026-12-26T14:06:32.789618",
+      "source_date": "2026-12-27T08:05:44.198993",
       "age_days": 0.3,
       "fresh": true
     },
     "funding": {
       "source_date": "2026-07-03T18:31:35.252109",
-      "age_days": 176.1,
+      "age_days": 176.8,
       "fresh": false
     }
   },
@@ -33,18 +33,18 @@
     {
       "id": "h003",
       "drug": "Metformin",
-      "hypothesis_score": 90,
+      "hypothesis_score": 72,
       "trial_verdict": "in_hd_trials",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {
-        "mechanistic": 2,
+        "mechanistic": 1,
         "clinical": 2,
         "convergence": 0,
         "funding": 0
       },
       "independent_axes": 2,
-      "evidence_total": 4,
+      "evidence_total": 3,
       "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
@@ -235,23 +235,6 @@
       "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
-      "id": "h043",
-      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
-      "hypothesis_score": 70,
-      "trial_verdict": "in_hd_trials",
-      "experiments": 0,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 2,
-        "convergence": 0,
-        "funding": 0
-      },
-      "independent_axes": 2,
-      "evidence_total": 3,
-      "tier": "C \u2014 Clinically active (in a real HD trial)"
-    },
-    {
       "id": "h056",
       "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
       "hypothesis_score": 78,
@@ -388,6 +371,23 @@
       "tier": "C \u2014 Clinically active (in a real HD trial)"
     },
     {
+      "id": "h043",
+      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
+      "hypothesis_score": 60,
+      "trial_verdict": "in_hd_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 2,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "C \u2014 Clinically active (in a real HD trial)"
+    },
+    {
       "id": "h054",
       "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
       "hypothesis_score": 55,
@@ -437,23 +437,6 @@
       "independent_axes": 1,
       "evidence_total": 2,
       "tier": "C \u2014 Clinically active (in a real HD trial)"
-    },
-    {
-      "id": "h004",
-      "drug": "Rapamycin",
-      "hypothesis_score": 88,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 0,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 2,
-        "clinical": 0,
-        "convergence": 0,
-        "funding": 0
-      },
-      "independent_axes": 1,
-      "evidence_total": 2,
-      "tier": "D \u2014 Early / single-axis"
     },
     {
       "id": "h009",
@@ -511,6 +494,23 @@
       "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
       "hypothesis_score": 90,
       "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 2,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 1,
+      "evidence_total": 2,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h039",
+      "drug": "Complement cascade inhibitors (anti-C1q mAbs, C3 inhibitors, C5aR antagonists)",
+      "hypothesis_score": 85,
+      "trial_verdict": "no_trials_found",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {
@@ -677,26 +677,9 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
-      "id": "h039",
-      "drug": "Complement cascade inhibitors (anti-C1q mAbs, C3 inhibitors, C5aR antagonists)",
-      "hypothesis_score": 70,
-      "trial_verdict": "no_trials_found",
-      "experiments": 0,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 1,
-        "clinical": 0,
-        "convergence": 0,
-        "funding": 0
-      },
-      "independent_axes": 1,
-      "evidence_total": 1,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
-      "id": "h046",
-      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
-      "hypothesis_score": 74,
+      "id": "h049",
+      "drug": "cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
+      "hypothesis_score": 72,
       "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
@@ -983,6 +966,23 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
+      "id": "h004",
+      "drug": "Rapamycin",
+      "hypothesis_score": 68,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
       "id": "h016",
       "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
       "hypothesis_score": 65,
@@ -1087,7 +1087,7 @@
     {
       "id": "h044",
       "drug": "Elamipretide (SS-31 / MTP-131)",
-      "hypothesis_score": 64,
+      "hypothesis_score": 45,
       "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
@@ -1105,6 +1105,23 @@
       "id": "h045",
       "drug": "PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)",
       "hypothesis_score": 68,
+      "trial_verdict": "drug_in_other_trials",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h046",
+      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
+      "hypothesis_score": 52,
       "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
@@ -1138,24 +1155,7 @@
     {
       "id": "h048",
       "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
-      "hypothesis_score": 65,
-      "trial_verdict": "drug_in_other_trials",
-      "experiments": 0,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 0,
-        "clinical": 0,
-        "convergence": 0,
-        "funding": 0
-      },
-      "independent_axes": 0,
-      "evidence_total": 0,
-      "tier": "D \u2014 Early / single-axis"
-    },
-    {
-      "id": "h049",
-      "drug": "cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
-      "hypothesis_score": 62,
+      "hypothesis_score": 38,
       "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
@@ -1172,7 +1172,7 @@
     {
       "id": "h050",
       "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
-      "hypothesis_score": 69,
+      "hypothesis_score": 48,
       "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
@@ -1378,6 +1378,23 @@
       "drug": "m6A RNA modification enhancers (FTO/ALKBH5 inhibitors \u2014 FB23-2, IOX3)",
       "hypothesis_score": 62,
       "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
+      "id": "h084",
+      "drug": "Varenicline",
+      "hypothesis_score": 65,
+      "trial_verdict": "drug_in_other_trials",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {

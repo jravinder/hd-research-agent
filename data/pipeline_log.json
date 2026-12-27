@@ -87,5 +87,14 @@
     },
     "new_papers_found": 0,
     "papers_analyzed": 0
+  },
+  {
+    "timestamp": "2026-12-27T08:01:16.455201",
+    "mode": "discover_only",
+    "results": {
+      "Paper Scout": "ok"
+    },
+    "new_papers_found": 0,
+    "papers_analyzed": 0
   }
 ]
