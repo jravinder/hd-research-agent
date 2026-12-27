@@ -3,6 +3,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Complement Cascade &amp; Neuroinflammation in HD | HD Research Hub</title>
+<meta name="description" content="The most complete evidence chain in these twelve experiments. Human post-mortem tissue, elevated complement in premanifest patients' CSF that tracks disease burden, a mechanism for"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="shared.css" rel="stylesheet"/>
@@ -14,16 +15,47 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #13 · October 4, 2026 · version 1 · first run, no model</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #13 · December 27, 2026 · version 2 · read by Claude, no model scoring</p>
   <h1 class="text-3xl font-bold mb-6">Complement Cascade &amp; Neuroinflammation in HD</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-  <p>The script states this question. It was not tested here: Is complement-mediated synaptic pruning a tractable therapeutic target in Huntington&#x27;s Disease?</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-  <p>Checked that <code>run_experiment_13_complement_neuroinflammation.py</code> exists and was not run. No local Ollama server and no Gemini key were available, so the script was not started.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-  <p>No papers, scores, or biological findings. This run stops at the blocker.</p>
-  <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_013_blocked_report.md">data/experiment_013_blocked_report.md</a>.</p>
-  <p class="mt-6 text-sm text-stone-500">updated by recording the blocked run instead of leaving the script unpublished and empty.</p>
+  <p class="mb-6">The most complete evidence chain in these twelve experiments. Human post-mortem tissue, elevated complement in premanifest patients' CSF that tracks disease burden, a mechanism for why the cortico-striatal circuit specifically dies, and a C1q blocking antibody that prevented synapse loss and rescued cognitive deficits. What is missing is a brain-exposed anti-C1q programme; the approved complement drugs are peripheral.</p>
+  <p class="mb-4"><strong>Date:</strong> December 27, 2026</p>
+  <p class="mb-4"><strong>Corpus:</strong> 69 PubMed records, 1985 to 2025, gathered on 26 December 2026 by <code>src/gather_experiment_inputs.py</code>. This experiment's original searches returned twelve papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.</p>
+  <p class="mb-4"><strong>Who read them:</strong> Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">HD kills a specific circuit despite mutant huntingtin being expressed everywhere. The experiment asks whether the complement cascade, the system that tags synapses for microglial removal during development, explains that selectivity, and whether blocking it helps.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What the corpus supports</h2>
+  <p class="mb-4"><strong>This is the most complete evidence chain I have read across these twelve experiments.</strong> One 2023 study runs the whole way through (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/37814059/" target="_blank" rel="noopener noreferrer">PMID 37814059</a>):</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+  <li>In post-mortem human HD tissue, cortico-striatal synaptic connections are selectively lost, and complement proteins are increased and localised to those synaptic elements.</li>
+  <li>In the cerebrospinal fluid of <strong>premanifest</strong> patients, those secreted innate immune molecules are elevated and correlate with established measures of disease burden.</li>
+  <li>In genetic mouse models, complement proteins mark cortico-striatal synapses for microglial removal early in pathogenesis, and the process requires mutant huntingtin in both cortical and striatal neurons, which is a mechanism for regional selectivity rather than a restatement of it.</li>
+  <li>A C1q function-blocking antibody, or genetic removal of a microglial complement receptor, prevented synapse loss, increased excitatory input to the striatum, and rescued visual discrimination learning and cognitive flexibility deficits.</li>
+  </ul>
+  <p class="mb-4">Human tissue, a premanifest human biomarker, a selectivity mechanism, and rescue with a therapeutically relevant antibody, in one paper.</p>
+  <p class="mb-4"><strong>An independent line converges on the same pathway.</strong> Deleting Tyrobp in Q175 mice reduced microglial disease-associated gene expression, mitigated astrogliosis and motor deterioration, restored PSD-95 levels, and specifically reduced C1q and complement pathway components; the TYROBP network is overactivated in human HD putamen (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/38459557/" target="_blank" rel="noopener noreferrer">PMID 38459557</a>). Two different entry points, both ending at complement and both improving outcomes.</p>
+  <p class="mb-4"><strong>And the glial logic joins up with experiment 15.</strong> A1 neurotoxic astrocytes are induced by microglia secreting IL-1alpha, TNF and C1q, those three being necessary and sufficient, and A1 astrocytes are abundant in HD brain (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/28099414/" target="_blank" rel="noopener noreferrer">PMID 28099414</a>). C1q therefore sits upstream of the astrocyte reactivity that pepinemab is trying to calm from a different direction.</p>
+  <p class="mb-4"><strong>Clinically usable complement drugs already exist.</strong> Sutimlimab, an anti-C1s antibody, is established in cold agglutinin disease (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/33826820/" target="_blank" rel="noopener noreferrer">PMID 33826820</a>) and avacopan, an oral C5a receptor inhibitor, replaced glucocorticoids for remission induction in ANCA-associated vasculitis in a phase 3 trial (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/33596356/" target="_blank" rel="noopener noreferrer">PMID 33596356</a>). So this is not a target waiting on chemistry.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What stands between this and a trial, stated plainly</h2>
+  <p class="mb-4"><strong>The approved drugs are the wrong ones.</strong> Sutimlimab and avacopan were built for peripheral, antibody-driven and vessel-driven disease. The relevant HD target is C1q tagging synapses inside the brain, and the blood-brain barrier is named as the central obstacle to manipulating complement in the CNS (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/30886620/" target="_blank" rel="noopener noreferrer">PMID 30886620</a>). The HD result used a function-blocking antibody in mice; translating it needs a brain-exposed anti-C1q programme, not a repurposed prescription.</p>
+  <p class="mb-4"><strong>Complement is not optional machinery.</strong> The same review stresses that complement has real roles in CNS development, homeostasis and regeneration throughout life. Long-term C1q blockade in a slowly progressing disease is a different risk proposition from a 26-week course in haemolytic anaemia, and nothing here addresses it.</p>
+  <p class="mb-4"><strong>The rescued endpoints are cognitive, in young animals.</strong> Visual discrimination learning and cognitive flexibility were rescued at an early stage. Whether blocking synapse tagging later, in people who have already lost those synapses, does anything is not addressed by any paper here. As in experiments 12 and 17, the window looks early.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Three things worth doing with this</h2>
+  <p class="mb-4">Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+  <li><strong>This deserves the highest score of anything in these twelve experiments, and it should say why.</strong> Not because complement is fashionable, but because it is the only hypothesis here with human tissue, a premanifest human biomarker and a rescue experiment pointing the same way.</li>
+  <li><strong>The CSF complement measurement is the practical near-term item.</strong> It is already shown to track disease burden before symptoms, which makes it a candidate stratifier for any early-intervention trial, including trials of entirely different mechanisms.</li>
+  <li><strong>Check whether an anti-C1q programme is in HD trials now.</strong> This corpus names a &quot;therapeutically relevant&quot; antibody without naming a clinical programme, and our own searches for specific drug names returned only the peripheral complement drugs. That is a registry question, not a literature question.</li>
+  </ul>
+  <h2 class="text-xl font-bold mt-8 mb-2">Honest limits of this write-up</h2>
+  <p class="mb-4">I read abstracts, not full text. Most of the strength above rests on a single 2023 paper, which I have not seen replicated here, and the loosened searches pulled in a large tail of clinical haematology and vasculitis literature plus some records that are not papers at all, including a conference abstract book; I have not used those. Whether a brain-exposed anti-C1q antibody exists in HD development is explicitly unresolved in this write-up.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <p class="mb-4">```bash</p>
+  <p class="mb-4">python3 src/gather_experiment_inputs.py --experiment 13   # 69 papers, no model</p>
+  <p class="mb-4">```</p>
+  <p class="mb-4">Raw records, with both the original and loosened searches: <code>data/experiment_013_complement_results.json</code> on branch <code>claude/exp012-inputs-1798330495</code>.</p>
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_013_complement_report.md">data/experiment_013_complement_report.md</a>. Papers and searches: <a class="underline" href="data/experiment_013_complement_results.json">data/experiment_013_complement_results.json</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Version 2 replaces the version 1 record, which reported that this script had never been run.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-013">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>
