@@ -58,6 +58,15 @@ RELEVANT = re.compile(
     r"MSH3|PMS1|enroll-?hd|hdbuzz|\bCHDI\b",
     re.I)
 
+# Charities fundraise, and that is their business, but a page about research
+# should not read as an appeal. A post asking for money is dropped even when
+# it mentions the disease.
+FUNDRAISING = re.compile(
+    r"givingtuesday|giving tuesday|your gift|donate|donation|"
+    r"every \$\d|matching gift|match your|fundrais|\bgala\b|raffle|"
+    r"bridge campaign|giving day|\bpledge\b|chip in",
+    re.I)
+
 # And it has to not look like the other things "HD" means.
 NOISE = re.compile(
     r"\b(1080p|4k|hd ?wallpaper|hd ?stream|hd ?quality|full hd|hd video|"
@@ -87,7 +96,8 @@ def rkey(uri: str) -> str | None:
 
 
 def keep(text: str) -> bool:
-    return bool(text) and bool(RELEVANT.search(text)) and not NOISE.search(text)
+    return (bool(text) and bool(RELEVANT.search(text))
+            and not NOISE.search(text) and not FUNDRAISING.search(text))
 
 
 def author_posts(account: str, limit: int, session: requests.Session) -> list[dict]:

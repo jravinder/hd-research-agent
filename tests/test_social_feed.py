@@ -51,6 +51,27 @@ class RelevanceTests(unittest.TestCase):
         ]:
             self.assertFalse(social_fetcher.keep(text), text)
 
+    def test_fundraising_appeals_are_dropped(self):
+        # Charities fundraise, which is their business, but a page about
+        # research should not read as an appeal.
+        for text in [
+            "This GivingTuesday, help HDBuzz keep HD research news free",
+            "For every $1 you give to Huntington's disease research, $3 more",
+            "Meet our HD postdoctoral fellow. Donate to fund more like her.",
+            "Your gift moves Huntington's disease research forward",
+        ]:
+            self.assertFalse(social_fetcher.keep(text), text)
+
+    def test_research_news_that_merely_mentions_funding_is_kept(self):
+        self.assertTrue(social_fetcher.keep(
+            "Latus Bio got FDA clearance to test LTS-201, a Huntington's "
+            "disease gene therapy, with funding from its series A"))
+
+    def test_the_shipped_feed_holds_no_appeal(self):
+        feed = json.loads((ROOT / "data" / "bluesky_feed.json").read_text())
+        for entry in feed["posts"]:
+            self.assertTrue(social_fetcher.keep(entry["text"]), entry["text"][:60])
+
     def test_an_empty_post_is_dropped(self):
         self.assertFalse(social_fetcher.keep(""))
 

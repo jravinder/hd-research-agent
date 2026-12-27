@@ -109,6 +109,45 @@ class HypothesesPageTests(unittest.TestCase):
                          "hypotheses.html is stale. Run: python3 scripts/build_hypotheses.py")
 
 
+class DeliveryRouteTests(unittest.TestCase):
+    """Every tracked idea has to say whether a drug could reach the brain."""
+
+    ROUTES = json.loads((ROOT / "data" / "hypothesis_routes.json").read_text())
+
+    def test_every_tracked_hypothesis_has_a_route(self):
+        tracked = {h["id"] for h in json.loads(
+            (ROOT / "data" / "hypotheses_tracker.json").read_text())["hypotheses"]}
+        routed = set(self.ROUTES["routes"])
+        self.assertEqual(tracked - routed, set(), "ideas with no route recorded")
+        self.assertEqual(routed - tracked, set(), "routes for ideas we do not track")
+
+    def test_every_route_uses_a_known_bucket_and_says_something(self):
+        for hid, entry in self.ROUTES["routes"].items():
+            self.assertIn(entry["bucket"], self.ROUTES["buckets"], hid)
+            self.assertGreater(len(entry.get("note", "")), 30, hid)
+
+    def test_the_page_says_the_route_is_our_reading(self):
+        markup = (ROOT / "hypotheses.html").read_text()
+        self.assertIn("our reading", markup)
+        self.assertIn("not a company statement", markup)
+        self.assertIn('href="programmes.html"', markup)
+
+    def test_the_blocked_drugs_are_labelled_blocked(self):
+        # Complement inhibitors and antibodies have no way into the brain, and
+        # saying so is the point of the label.
+        self.assertEqual(self.ROUTES["routes"]["h039"]["bucket"], "no_route")
+        self.assertEqual(self.ROUTES["routes"]["h001"]["bucket"], "no_route")
+
+    def test_the_gene_therapies_need_a_procedure(self):
+        for hid in ("h033", "h034", "h032", "h056", "h071"):
+            self.assertEqual(self.ROUTES["routes"][hid]["bucket"], "brain_direct", hid)
+
+    def test_a_route_chip_is_rendered_for_a_tracked_idea(self):
+        markup = (ROOT / "hypotheses.html").read_text()
+        self.assertIn("badge route route-no_route", markup)
+        self.assertIn("How it would get in", markup)
+
+
 class TargetFallbackTests(unittest.TestCase):
     """A target question must stay grounded when the ranked table lacks the gene."""
 
