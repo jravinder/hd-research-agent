@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "programme_status.json"
+SOCIAL = ROOT / "data" / "social_feed.json"
 OUTPUT = ROOT / "programmes.html"
 
 # The decision every other date on this page is measured against.
@@ -247,6 +248,31 @@ def recent(data: dict, limit: int = 8) -> str:
     return '<ol class="feed">' + "".join(out) + "</ol>"
 
 
+def social(feed: dict | None) -> str:
+    """Posts from Bluesky. Written by strangers, so every field is escaped and
+    only the canonical post URL is ever linked, never a link inside a post."""
+    posts = (feed or {}).get("posts") or []
+    if not posts:
+        return ""
+    rows = []
+    for post in posts[:12]:
+        when = (post.get("created_at") or "")[:10]
+        flag = '<i class="new">New</i>' if fresh(when, 7) else '<i class="noflag"></i>'
+        rows.append(
+            f'<li><time datetime="{esc(when)}">{esc(day(when))}</time>{flag}'
+            f'<span><b>{esc(post.get("author", ""))}</b> '
+            f'<span class="handle">@{esc(post.get("handle", ""))}</span><br>'
+            f'{esc(post.get("text", ""))} '
+            f'<a class="src" href="{esc(post.get("url", ""))}" target="_blank" '
+            f'rel="noopener noreferrer nofollow ugc">Open the post'
+            f'<span class="ext">&#8599;</span></a></span></li>')
+    fetched = (feed or {}).get("fetched_at", "")[:10]
+    return f"""
+<h2 class="sect">What the HD community is posting</h2>
+<p class="caution">Pulled from Bluesky's public feed, last refreshed {esc(day(fetched))}. X removed free read access, so these come from Bluesky rather than Twitter. These are other people's posts, not ours. We do not check them and we do not endorse them. Treat anything here as a pointer, not a finding, and follow the link before you believe it.</p>
+<ol class="social">{''.join(rows)}</ol>"""
+
+
 def unverified(data: dict) -> str:
     rows = "".join(
         f'<li><b>{esc(item["claim"])}</b><span>{esc(item["status"])}</span></li>'
@@ -377,6 +403,13 @@ body.prg .feed li { display: grid; grid-template-columns: 104px 190px 52px auto;
 body.prg .feed b { font: 600 15px var(--disp); color: var(--ink); }
 
 body.prg .noflag { display: block; }
+body.prg .social { list-style: none; margin: 0; padding: 0; }
+body.prg .social li { display: grid; grid-template-columns: 104px 52px auto; gap: 4px 12px; padding: 12px 0 12px 12px; border-bottom: 1px solid var(--rule); border-left: 4px solid #0285FF; font-size: 15px; align-items: baseline; }
+body.prg .social b { font-weight: 600; color: var(--ink); }
+body.prg .social .handle { font: 400 13px var(--micro); color: var(--muted); }
+body.prg .social time { font: 500 13px var(--micro); color: var(--ink-3); white-space: nowrap; }
+body.prg .social span { color: var(--ink-2); line-height: 1.5; }
+body.prg .social .new { background: #0285FF; }
 body.prg .unver { list-style: none; margin: 0; padding: 0; }
 body.prg .unver li { padding: 10px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; }
 body.prg .unver b { display: block; font-weight: 600; color: var(--ink); }
@@ -395,6 +428,7 @@ body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(
   body.prg .prog-head { flex-direction: column; }
   body.prg .ups li { grid-template-columns: 1fr; }
   body.prg .feed li { grid-template-columns: 1fr; }
+  body.prg .social li { grid-template-columns: 1fr; }
   body.prg .noflag { display: none; }
   body.prg .rung { width: 14px; }
 }
@@ -413,6 +447,7 @@ def build(data: dict) -> str:
     blocks = "".join(group_block(groups[gid], by_route.get(gid, []))
                      for gid in groups if by_route.get(gid))
     checked = day(data.get("generated", str(date.today())))
+    social_block = social(json.loads(SOCIAL.read_text()) if SOCIAL.exists() else None)
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
@@ -456,6 +491,7 @@ def build(data: dict) -> str:
 <h2 class="sect">Grouped by how the drug gets in</h2>
 {blocks}
 
+{social_block}
 <h2 class="sect">What we could not verify</h2>
 <p class="caution">These claims circulate but we found no primary source for them, so they are not stated as fact anywhere above.</p>
 {unverified(data)}

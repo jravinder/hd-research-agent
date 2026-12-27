@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Pull Huntington's disease posts from Bluesky's public API.
+
+Why Bluesky and not X. X removed free read access, so pulling posts from there
+needs a paid API key and a billing relationship. Bluesky's public AppView
+answers unauthenticated requests at public.api.bsky.app, costs nothing and
+needs no key, and HD researchers, journalists and advocacy accounts post
+there. If X access is ever paid for, only ``fetch_posts`` has to change.
+
+This job needs no model, only network and a little parsing, so it belongs on
+the Jetson rather than the Mac.
+
+Everything written here was typed by a stranger. Treat it as data:
+
+* post text is cleaned of control characters and truncated
+* no link inside a post is ever rendered, only the canonical post URL
+* the author handle is recorded exactly as the API returned it
+* the renderer escapes every field
+
+Run:  python3 src/social_fetcher.py                 # write data/social_feed.json
+      python3 src/social_fetcher.py --limit 40      # keep more posts
+      python3 src/social_fetcher.py --dry-run       # print, write nothing
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "data" / "social_feed.json"
+
+API = "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts"
+POST_URL = "https://bsky.app/profile/{handle}/post/{rkey}"
+TIMEOUT = 25
+USER_AGENT = "hd-research-hub/1.0 (open source HD research site)"
+
+# Searches are deliberately narrow. A bare "HD" or "huntington" pulls in
+# football clubs, video resolutions and a city in West Virginia.
+QUERIES = [
+    '"Huntington\'s disease"',
+    '"Huntington disease"',
+    "huntingtons research",
+    "AMT-130",
+    "huntingtin lowering",
+    "CAG repeat expansion",
+]
+
+# A post has to look like it is actually about the disease before it is kept.
+RELEVANT = re.compile(
+    r"huntington|huntingtin|\bHTT\b|\bHD\b|CAG repeat|AMT-?130|tominersen|"
+    r"votoplam|PTC518|pridopidine|SKY-?0515|brezosiran|somatic expansion|"
+    r"MSH3|PMS1|enroll-?hd|hdbuzz|\bCHDI\b",
+    re.I)
+
+# And it has to not look like the other things "HD" means.
+NOISE = re.compile(
+    r"\b(1080p|4k|hd ?wallpaper|hd ?stream|hd ?quality|full hd|hd video|"
+    r"huntington beach|huntington bank|huntington park|huntington station|"
+    r"huntington ingalls|marshall thundering herd)\b",
+    re.I)
+
+MAX_TEXT = 420
+
+
+def clean(text: str) -> str:
+    """Strip anything that could break out of a text node or a log line."""
+    text = unicodedata.normalize("NFC", text or "")
+    text = "".join(ch for ch in text
+                   if ch == "\n" or not unicodedata.category(ch).startswith("C"))
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) > MAX_TEXT:
+        text = text[:MAX_TEXT].rsplit(" ", 1)[0] + "..."
+    return text
+
+
+def rkey(uri: str) -> str | None:
+    """The post id at the end of an at:// URI."""
+    match = re.search(r"/app\.bsky\.feed\.post/([A-Za-z0-9]+)$", uri or "")
+    return match.group(1) if match else None
+
+
+def keep(text: str) -> bool:
+    return bool(text) and bool(RELEVANT.search(text)) and not NOISE.search(text)
+
+
+def search(query: str, limit: int, session: requests.Session) -> list[dict]:
+    response = session.get(API, params={"q": query, "limit": limit,
+                                        "sort": "latest"}, timeout=TIMEOUT)
+    response.raise_for_status()
+    return response.json().get("posts", [])
+
+
+def normalise(post: dict, query: str) -> dict | None:
+    record = post.get("record") or {}
+    author = post.get("author") or {}
+    handle = author.get("handle")
+    key = rkey(post.get("uri", ""))
+    text = clean(record.get("text", ""))
+    created = record.get("createdAt") or post.get("indexedAt") or ""
+    if not (handle and key and keep(text)):
+        return None
+    return {
+        "id": f"{handle}/{key}",
+        "handle": handle,
+        "author": clean(author.get("displayName") or handle)[:80],
+        "text": text,
+        "created_at": created[:19],
+        "url": POST_URL.format(handle=handle, rkey=key),
+        "likes": int(post.get("likeCount") or 0),
+        "reposts": int(post.get("repostCount") or 0),
+        "matched": query,
+    }
+
+
+def fetch_posts(limit: int = 25, days: int = 45,
+                session: requests.Session | None = None) -> dict:
+    """Collect recent, relevant posts. Never raises on a single query failing."""
+    own = session is None
+    session = session or requests.Session()
+    if own:
+        session.headers["User-Agent"] = USER_AGENT
+    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+
+    found: dict[str, dict] = {}
+    errors: list[str] = []
+    for query in QUERIES:
+        try:
+            raw = search(query, min(limit * 2, 100), session)
+        except Exception as exc:  # a dead query must not lose the others
+            errors.append(f"{query}: {type(exc).__name__}")
+            continue
+        for post in raw:
+            entry = normalise(post, query)
+            if not entry:
+                continue
+            try:
+                when = datetime.fromisoformat(
+                    entry["created_at"]).replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            if when < cutoff:
+                continue
+            found.setdefault(entry["id"], entry)
+
+    posts = sorted(found.values(), key=lambda p: p["created_at"], reverse=True)
+    return {
+        "source": "Bluesky public API, public.api.bsky.app",
+        "why_not_x": ("X removed free read access, so pulling posts from there "
+                      "needs a paid API key. Bluesky's public API is free and "
+                      "needs no key."),
+        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "window_days": days,
+        "queries": QUERIES,
+        "errors": errors,
+        "posts": posts[:limit],
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=25, help="posts to keep")
+    ap.add_argument("--days", type=int, default=45, help="how far back to look")
+    ap.add_argument("--dry-run", action="store_true", help="print, write nothing")
+    args = ap.parse_args()
+
+    feed = fetch_posts(limit=args.limit, days=args.days)
+    for error in feed["errors"]:
+        print(f"  query failed: {error}", file=sys.stderr)
+
+    if args.dry_run:
+        print(json.dumps(feed, indent=2)[:4000])
+        return 0
+
+    if not feed["posts"] and OUTPUT.exists():
+        # A bad network day must not blank the page. Keep what we had and say
+        # when it was last refreshed successfully.
+        print("No posts returned. Keeping the previous feed.", file=sys.stderr)
+        return 0
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(feed, indent=2, ensure_ascii=False) + "\n")
+    print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(feed['posts'])} posts)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
