@@ -94,12 +94,13 @@ const tests = [
     assert.equal(JSON.stringify(sendContext.history), beforeFailure);
     guardrail = false;
     sendContext.pendingImageB64 = 'CURRENT_IMAGE_BYTES';
-    sendContext.pendingImageName = 'figure.png';
+    sendContext.pendingImageName = 'Jane_Doe_genetic_test.png';
     await sendContext.sendMessage('');
     assert.equal(requests.at(-1).image_b64, 'CURRENT_IMAGE_BYTES');
     await sendContext.sendMessage('What about that figure?');
     assert.ok(!('image_b64' in requests.at(-1)));
     assert.ok(!JSON.stringify(requests.at(-1).history).includes('CURRENT_IMAGE_BYTES'));
+    assert.ok(!JSON.stringify(requests.at(-1).history).includes('Jane_Doe_genetic_test.png'));
     assert.ok(requests.at(-1).history.some(t => t.content.includes('not retained')));
     const unicode = sendContext.boundedHistory([
       {role: 'user', content: '\u{1f600}'.repeat(8001)},

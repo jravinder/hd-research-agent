@@ -27,6 +27,7 @@ import logging
 import os
 import re
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
@@ -253,7 +254,7 @@ IMAGE_UNSUPPORTED_REDIRECT = (
 # -------- Helpers --------------------------------------------------------- #
 
 def extract_pmids(text: str) -> list[str]:
-    return re.findall(r"\[(\d{4,9})\]", text or "")
+    return re.findall(r"\[(?:PMID[:\s]+)?(\d{4,9})\]", text or "", re.IGNORECASE)
 
 
 _REASONING_PATTERNS = [
@@ -450,7 +451,7 @@ def _format_tool_result_for_model(name: str, args: dict, result: dict,
     return f"TOOL: {name}({json.dumps(args)})\nRESULT: {snippet}"
 
 
-def _collect_sources(tool_results: list[dict]) -> list[dict]:
+def _collect_sources(tool_results: list[dict], limit: int | None = 8) -> list[dict]:
     """Keep bounded provenance; experiment links come only from the registry."""
     sources, seen = [], set()
     registry = None
@@ -524,11 +525,25 @@ def _collect_sources(tool_results: list[dict]) -> list[dict]:
                 sources.append({"pmid": pmid, "title": str(row.get("title") or f"PubMed {pmid}")[:160],
                                 "section": section, "source_kind": kind, "excerpt": excerpt,
                                 "source_url": url})
-    return sources[:8]
+    return sources[:limit] if limit is not None else sources
+
+
+def _paper_citations(text: str) -> list[str]:
+    """Recognize both inline paper citation forms used by the assistant."""
+    return [str(int(pmid)) for pmid in re.findall(
+        r"\[(?:PMID\s*:?\s*)?(\d{4,9})\]", text or "", re.I
+    )]
+
+
+def _unsupported_pmid_citations(text: str, sources: list[dict]) -> set[str]:
+    """Find paper citations the retrieved evidence cannot substantiate."""
+    cited = set(_paper_citations(text))
+    grounded = {source["pmid"] for source in sources if source.get("pmid")}
+    return cited - grounded
 
 
 def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
-    cited = extract_pmids(response_text)
+    cited = _paper_citations(response_text)
     if not cited or not sources:
         return sources
     order = {pmid: i for i, pmid in enumerate(cited)}
@@ -748,7 +763,10 @@ def run_agentic(user_question: str, persona: str = "learner",
             round_results.append({"name": name, "args": args, "result": res})
             tool_results.append({"name": name, "args": args, "result": res})
 
-        # Compose a follow-up turn with all tool results
+        # Compose a follow-up turn with all tool results. On the final allowed
+        # tool turn, omit tool declarations so the model answers directly
+        # instead of emitting discarded follow-up calls that force a 3rd call.
+        final_turn = turns >= MAX_TOOL_TURNS
         tool_block = "\n\n".join(
             _format_tool_result_for_model(r["name"], r["args"], r["result"])
             for r in round_results
@@ -807,14 +825,23 @@ def run_agentic(user_question: str, persona: str = "learner",
     # Backstop: never show leaked rule-deliberation to a user. This is the
     # catastrophic case (a caregiver asking "is there hope?" seeing the model
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
-    sources = _collect_sources(tool_results)
-    fallback = not text or looks_like_leaked_reasoning(text)
+    all_sources = _collect_sources(tool_results, limit=None)
+    sources = all_sources[:8]
+    unsupported_citations = _unsupported_pmid_citations(text, all_sources)
+    # A model can skip function calling and still write plausible citations.
+    # Without a tool result, none of its research claims was checked against
+    # this site's corpus, trials, targets, or reviewed experiments.
+    leaked_reasoning = looks_like_leaked_reasoning(text)
+    fallback = (not tool_results or not text or leaked_reasoning
+                or bool(unsupported_citations))
     if fallback:
         if not text and out_of_time:
             text = _source_fallback(sources) or TIMEOUT_FALLBACK
         else:
-            text = _source_fallback(sources) or (INCOMPLETE_FALLBACK if not text else LEAK_FALLBACK)
-    sources = _prioritize_cited(text, sources)
+            text = _source_fallback(sources) or (
+                LEAK_FALLBACK if leaked_reasoning else INCOMPLETE_FALLBACK
+            )
+    sources = _prioritize_cited(text, all_sources)
     return {
         "response": text,
         "answer_status": "source_fallback" if fallback else "complete",
@@ -849,11 +876,12 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
     except IncompleteResponseError:
         text = ""
     text = strip_reasoning(text)
-    fallback = not text or looks_like_leaked_reasoning(text)
+    sources = _collect_sources([{"result": {"results": chunks[:5]}}])
+    fallback = (not text or looks_like_leaked_reasoning(text)
+                or bool(_unsupported_pmid_citations(text, sources)))
     if fallback:
         text = INCOMPLETE_FALLBACK
 
-    sources = _collect_sources([{"result": {"results": chunks[:5]}}])
     sources = _prioritize_cited(text, sources)
     return {
         "response": text,
@@ -953,7 +981,23 @@ RATE_LIMIT_ERROR = "Too many questions in a short time. Please wait a minute and
 _REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL", "")
 _REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN") or os.environ.get("KV_REST_API_TOKEN", "")
 _local_hits: dict[str, list[float]] = {}
+_local_hits_lock = threading.Lock()
 ALLOWED_ORIGINS = {"https://hdresearch.xyz", "https://www.hdresearch.xyz"}
+
+
+def _allowed_request_origin(headers) -> bool:
+    """Reject browser requests from other sites before any paid model call.
+
+    Browsers set Origin on cross-site POSTs, including simple text/plain posts
+    that do not need a CORS preflight. Same-host preview deployments are valid.
+    """
+    origin = headers.get("Origin")
+    if origin is None:
+        return True  # Non-browser clients do not necessarily send Origin.
+    host = headers.get("Host", "")
+    return origin in ALLOWED_ORIGINS or (bool(host) and origin == f"https://{host}") or (
+        host.startswith(("localhost:", "127.0.0.1:")) and origin == f"http://{host}"
+    )
 
 
 def _client_ip(headers, client_address=None) -> str:
@@ -980,17 +1024,31 @@ def _over_limit(ip: str, now: float | None = None) -> bool:
             return any(c > limit for c, (_, limit) in zip(counts, RATE_LIMITS))
         except Exception:
             logger.warning("Shared rate limit unavailable; using per-instance count")
-    if len(_local_hits) > 10000:
-        _local_hits.clear()
     longest = max(w for w, _ in RATE_LIMITS)
-    hits = [t for t in _local_hits.get(ip, []) if now - t < longest]
-    hits.append(now)
-    _local_hits[ip] = hits[-(max(n for _, n in RATE_LIMITS) + 1):]
-    return any(sum(1 for t in hits if now - t < w) > n for w, n in RATE_LIMITS)
+    max_keep = max(n for _, n in RATE_LIMITS)
+    with _local_hits_lock:
+        if len(_local_hits) > 10000:
+            stale = [k for k, ts in _local_hits.items() if not ts or now - ts[-1] >= longest]
+            for k in stale:
+                del _local_hits[k]
+            if len(_local_hits) > 10000:
+                oldest = sorted(_local_hits, key=lambda k: _local_hits[k][-1] if _local_hits[k] else 0.0)
+                for k in oldest[: len(_local_hits) - 8000]:
+                    del _local_hits[k]
+        hits = [t for t in _local_hits.get(ip, []) if now - t < longest]
+        if any(sum(1 for t in hits if now - t < w) >= n for w, n in RATE_LIMITS):
+            _local_hits[ip] = hits[-max_keep:]
+            return True
+        hits.append(now)
+        _local_hits[ip] = hits[-max_keep:]
+        return False
 
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
+        if not _allowed_request_origin(self.headers):
+            self._respond(403, {"error": "Cross-origin requests are not allowed."})
+            return
         if _over_limit(_client_ip(self.headers, getattr(self, "client_address", None))):
             self._respond(429, {"error": RATE_LIMIT_ERROR}, retry_after=60)
             return

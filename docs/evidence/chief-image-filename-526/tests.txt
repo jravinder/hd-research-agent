@@ -1,0 +1,26 @@
+Commands (run from repository root):
+node tests/test_chat_rendering.js
+python3 -m unittest discover -s tests -p test_chat_history.py -q
+python3 -m unittest discover -s tests -p test_chat_security.py -q
+git diff --check
+
+Output:
+PASS assistant label distinguishes research, fallback, and safety responses
+PASS source footer carries safe experiment artifacts and paper details
+PASS conversation requests retain bounded successful text turns
+PASS experiment query handoff submits the exact EXP identifier from this site only
+PASS raw model HTML is text
+PASS formatting cannot activate nested HTML
+PASS encoded HTML stays encoded
+PASS markdown and numeric citations survive
+PASS PMID-prefixed citations are linked
+PASS source titles cannot break out of attributes
+10 rendering tests, 0 failures
+----------------------------------------------------------------------
+Ran 14 tests in 0.014s
+
+OK
+----------------------------------------------------------------------
+Ran 23 tests in 0.095s
+
+OK

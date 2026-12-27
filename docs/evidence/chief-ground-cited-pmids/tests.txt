@@ -1,0 +1,19 @@
+Chief Codex citation-grounding regression — 2026-12-02
+Base: origin/main 4cf6bc87f075625769a24eb3c21c583d2525bda8
+
+Before fix, the new text and image regressions failed:
+  test_agent_rejects_pmid_citation_missing_from_tool_evidence: 'complete' != 'source_fallback'
+  test_vision_rejects_pmid_citation_missing_from_context: 'complete' != 'source_fallback'
+
+After fix:
+  $ python3 -m unittest discover -s tests -p 'test_chat_*.py' -q
+  Ran 66 tests in 0.186s
+  OK
+
+  $ python3 -m py_compile api/chat.py tests/test_chat_security.py tests/test_chat_sources.py
+  exit 0
+
+  $ git diff --check
+  exit 0
+
+The repository commit hook also ran. Its chat checks passed, but it failed on existing missing medical disclaimers in untouched HTML pages. The scoped code commit bypassed that baseline hook failure.

@@ -21,7 +21,7 @@
     "reviewed_sources": {
       "data/experiment_001_report.md": "f799200098a43225c7f279917d44f9b966ec4b3c479ded1ec0d34129cdfa8690",
       "data/experiment_001_results.json": "2b59a5655628acf150f774e6f85cc92f75177a873baf344613ed856ae669f993",
-      "experiment-1.html": "4c73f7da772b0978061b8122861c2cb023e605901f56ad7939e020cb463814b7"
+      "experiment-1.html": "fc69d00d77a9e62164609fac3bdae280540364a53af306fc0e5a62609381fa06"
     },
     "version": 1,
     "supersedes": null,
@@ -184,7 +184,7 @@
     "results": "data/experiment_006_june2026_results.json",
     "page": null,
     "reviewed_sources": {
-      "data/experiment_006_june2026_report.md": "949f9e6a3295500beaa5f7750f96b2a259f15e9aed7a206925eb0134651bc811",
+      "data/experiment_006_june2026_report.md": "4f035dc01bf9fdb465a792d53a1c18c7256a0e691cbe207d38821f21220c206a",
       "data/experiment_006_june2026_results.json": "0eaaa63a94fc065b40eff962980fe85a1be2fdcb7248c71585d814da85b3dca7"
     },
     "version": 1,
@@ -211,9 +211,9 @@
     "results": "data/experiment_007_lipid_proteostasis_results.json",
     "page": "experiment-7.html",
     "reviewed_sources": {
-      "data/experiment_007_lipid_proteostasis_report.md": "c5b16cead13c8e9222bf96a848dc99e4363e9796bba47f1c4fc4f85c99e90b07",
+      "data/experiment_007_lipid_proteostasis_report.md": "15d23d5f9e81d85bb80cf1f5da0513fba5cf294993132c99e4ec50d49c0aeae9",
       "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26",
-      "experiment-7.html": "a1cde30ca62ba2d6125fe079168593955512af4dbd859c6b46cad7161fba3cf7"
+      "experiment-7.html": "cc5c85e7d62211d7df715bf380a4653eb120ce8eaea7a1a23ebc63449af15c16"
     },
     "version": 1,
     "supersedes": null,
@@ -239,9 +239,9 @@
     "results": "data/experiment_008_epigenetic_tet1_results.json",
     "page": "experiment-8.html",
     "reviewed_sources": {
-      "data/experiment_008_epigenetic_tet1_report.md": "cb4691dfce92afc108aee5cca4cd7ba7e0e5d51be423ac5d4128858bef8bb5a8",
+      "data/experiment_008_epigenetic_tet1_report.md": "714078afb579686905d4fa849db5f058bf107fb8dc0dc56332282b229e84718c",
       "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c",
-      "experiment-8.html": "44c605e24439ea01d0c4c5292b20ba27ec117fb4c01e8b16269f57280a117df3"
+      "experiment-8.html": "a67bdad84ebe7851f342c7cc55b3bdf0ca8373186b7d34910649f321501a5309"
     },
     "version": 1,
     "supersedes": null,
@@ -267,9 +267,9 @@
     "results": "data/experiment_009_gut_brain_axis_results.json",
     "page": "experiment-9.html",
     "reviewed_sources": {
-      "data/experiment_009_gut_brain_axis_report.md": "f41ffa9f75e2a1a841b9889b7b4ae94a49eeff0706aeb6ec3303e1cf0a58142e",
+      "data/experiment_009_gut_brain_axis_report.md": "b1bf3acb5a1256d5f95d6609a181fa5e22a33df82dd689f31c58dd728b345bec",
       "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e",
-      "experiment-9.html": "bdf161fdcaeb81e483fdbe04aaa1889f900a8db0b1f6cb05ec438ca043638b26"
+      "experiment-9.html": "35e730ea33739e2ae8834c95f03c96da3eae8afa0cb41374845e9ababa5ad0b2"
     },
     "version": 1,
     "supersedes": null,
@@ -297,7 +297,7 @@
     "reviewed_sources": {
       "data/experiment_010_nad_metabolic_report.md": "6be4e2fbd1e98c782c79b85944893bd428976ee817f473158a0f7b9f3b4b6f86",
       "data/experiment_010_results.json": "cbf12be3e24e9a2b3dec4fcc70ab2a041aa1e04bd8513fc3a56a1064cf7d9511",
-      "experiment-10.html": "6b80d227187ac43781d9154c3b29c41f06a131fd6c71a3feb1bc5c44b69991a9"
+      "experiment-10.html": "96bd749dffd20d0351f0336818ae2b5f31a3354615c0ad861a229f3106db96cb"
     },
     "version": 1,
     "supersedes": null,
@@ -588,7 +588,7 @@
     "number": 17,
     "status": "published",
     "title": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD",
-    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1α signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
+    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
     "method": "Checked run_experiment_17_pde10a_striatal_rescue.py and did not execute it. No LLM backend was reachable.",
     "summary": "The script was not run. No papers were fetched and no model output was produced. This page is the finished account of that block.",
     "limitations": [
@@ -954,7 +954,7 @@
     "status": "published",
     "run_state": "completed",
     "title": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD",
-    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1α signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
+    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
     "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
     "model": "none (papers gathered without a model; abstracts read by Claude)",
     "summary": "PDE10A is the best progression biomarker in HD, falling up to 25 years before predicted onset, and one mouse study restored electrophysiology without restoring behaviour. The finding that changes the reading: de novo PDE10A mutations cause childhood chorea with bilateral striatal lesions, so losing this enzyme's effect in humans produces something like the disease.",

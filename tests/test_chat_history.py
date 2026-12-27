@@ -86,7 +86,8 @@ class ChatHistoryTests(unittest.TestCase):
                 status, body = self.send(**fields)
                 self.assertEqual(status, 200)
                 self.assertEqual(len(self.payloads[-1]["contents"]), 1)
-                self.assertEqual(body["response"], "Research context.")
+                self.assertEqual(body["answer_status"], "source_fallback")
+                self.assertNotIn("Research context.", body["response"])
 
     def test_malformed_and_privileged_history_rejected_before_provider(self):
         invalid = [None, {}, "text", 1, True, [None], ["text"], [{}],

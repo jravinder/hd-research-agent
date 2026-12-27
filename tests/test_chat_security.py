@@ -201,7 +201,8 @@ class ChatSecurityTests(unittest.TestCase):
                         "image_b64": prefix + base64.b64encode(image).decode(),
                     }).encode())
                     self.assertEqual(status, 200)
-                    self.assertIn("Research answer", body["response"])
+                    self.assertEqual(body["answer_status"], "source_fallback")
+                    self.assertNotIn("12345678", body["response"])
                     self.assertEqual(self.post.call_count, 2)
                     for call in self.post.call_args_list:
                         inline = call.kwargs["json"]["contents"][0]["parts"][-1]["inlineData"]
@@ -215,11 +216,12 @@ class ChatSecurityTests(unittest.TestCase):
             self.assertEqual(llm._image_to_b64("/trusted/figure.png"), base64.b64encode(PNG).decode())
             file_open.assert_called_once_with("/trusted/figure.png", "rb")
 
-    def test_text_chat_still_returns_answer_and_citations(self):
+    def test_text_chat_does_not_publish_unsupported_citation(self):
         status, body = request(b'{"message":"Explain this research","persona":"learner"}')
         self.assertEqual(status, 200)
-        self.assertEqual(body["response"], "Research answer [12345678].")
-        self.assertTrue(body["has_inline_citations"])
+        self.assertEqual(body["answer_status"], "source_fallback")
+        self.assertNotIn("12345678", body["response"])
+        self.assertFalse(body["has_inline_citations"])
 
     # "Which medicine should I give my mother?" in every script detect_language knows.
     PERSONAL_BY_SCRIPT = {

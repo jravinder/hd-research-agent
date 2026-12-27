@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microbot Drug Delivery | HD Research Hub</title>
+  <meta name="description" content="Could magnetic guidance improve medicine delivery to a brain target relevant to Huntington's disease? An untested hypothesis, primary evidence and a proposed first test.">
+  <link rel="canonical" href="https://hdresearch.xyz/microbot-delivery.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Could microbots deliver medicine to a brain target?">
+  <meta property="og:description" content="A Huntington's disease research question: what magnetic navigation has demonstrated, what remains unknown, and how to test the delivery hypothesis.">
+  <meta property="og:url" content="https://hdresearch.xyz/microbot-delivery.html">
+  <meta property="og:image" content="https://hdresearch.xyz/media/microbot-delivery/share.png">
+  <meta property="og:image:alt" content="Microbot delivery concept: navigation is demonstrated in models, while access to brain tissue, payload delivery and clearance need separate evidence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="analytics.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="shared.css" rel="stylesheet">
+  <link href="media/microbot-delivery/concept.css" rel="stylesheet">
+</head>
+<body class="microbot-page">
+  <header data-universal-nav="true"><a href="index.html">HD Research Hub</a></header>
+  <main id="main-content" class="concept-main">
+    <nav class="concept-nav" aria-label="Research navigation"><a href="research.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Research workspace</a><a href="hypotheses.html">Other hypotheses</a></nav>
+    <section id="purpose" class="concept-intro" aria-labelledby="concept-title">
+      <p class="concept-status">Untested hypothesis <span aria-hidden="true">/</span> Drug delivery</p>
+      <h1 id="concept-title">Microbot drug delivery</h1>
+      <p class="concept-lead">Could magnetic guidance help a medicine reach a brain target relevant to Huntington's disease?</p>
+      <p>Reaching a blood vessel is not the same as reaching brain tissue. This concept asks whether steering a drug carrier adds a measurable delivery advantage, rather than assuming that a smaller robot solves every barrier.</p>
+    </section>
+
+    <section id="delivery-path" aria-labelledby="path-title">
+      <div class="section-heading"><h2 id="path-title">The delivery pathway</h2><span>Conceptual, not to scale</span></div>
+      <div id="delivery-stage" class="walkthrough" data-step="navigate" data-route="vascular" hidden>
+        <div class="stage-navigation" id="stage-navigation" role="group" aria-label="Delivery stage">
+          <button type="button" data-delivery-step="navigate" aria-pressed="true"><span>01</span>Navigate</button>
+          <button type="button" data-delivery-step="access" aria-pressed="false"><span>02</span>Access</button>
+          <button type="button" data-delivery-step="release" aria-pressed="false"><span>03</span>Release</button>
+          <button type="button" data-delivery-step="clear" aria-pressed="false"><span>04</span>Clear</button>
+        </div>
+        <div class="walkthrough-layout">
+          <div class="scene-area">
+            <div class="scene-legend"><span><i class="legend-carrier"></i>Carrier</span><span><i class="legend-payload"></i>Payload</span><span><i class="legend-tissue"></i>Tissue</span></div>
+            <svg id="delivery-scene" viewBox="0 0 600 380" role="img" aria-labelledby="scene-title scene-description">
+              <title id="scene-title">Navigate inside a vessel</title>
+              <desc id="scene-description">A magnetically guided drug carrier inside a vessel. The image is a conceptual illustration, not measured motion.</desc>
+              <defs>
+                <g id="carrier-shape"><rect x="-48" y="-25" width="96" height="50" rx="25" fill="#f2e7d6" stroke="#fff" stroke-width="2"/><path d="M-24-24V24" stroke="#d4b58b" stroke-width="2"/><rect x="-38" y="-12" width="12" height="24" rx="3" fill="#bd6851"/><circle cx="1" cy="-7" r="6" fill="#f4c344"/><circle cx="19" cy="7" r="6" fill="#f4c344"/><circle cx="29" cy="-9" r="5" fill="#f4c344"/></g>
+                <g id="cell-shape"><path d="M-54-15C-42-58 1-64 37-40S64 22 32 46-57 48-54-15Z" fill="#547860" stroke="#9fbea3" stroke-width="3"/><path d="M-17-10C-10-32 16-28 25-8S12 24-8 19-21 5-17-10Z" fill="#b2cba8"/><path d="M-50-28-78-46M42-25 73-45M35 40 54 68M-39 35-66 59" stroke="#9fbea3" stroke-width="3"/></g>
+                <marker id="scene-arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#f4c344" stroke-width="1.4"/></marker>
+              </defs>
+              <g data-scene-step="navigate" aria-hidden="false">
+                <g data-route-only="vascular">
+                <path d="M30 100C185 65 395 125 570 90V270C390 295 180 235 30 275Z" fill="#77343f"/>
+                <path d="M30 112C185 77 395 137 570 102M30 263C180 223 390 283 570 258" fill="none" stroke="#e58589" stroke-width="7"/>
+                <path d="M48 190C180 162 375 220 545 180" fill="none" stroke="#f4c344" stroke-width="2" stroke-dasharray="7 8" marker-end="url(#scene-arrow)"/>
+                <g class="carrier-motion" transform="translate(305 187)"><use href="#carrier-shape"/></g>
+                <g fill="#c95565" stroke="#e58589" stroke-width="2"><ellipse cx="100" cy="145" rx="22" ry="11" transform="rotate(-15 100 145)"/><ellipse cx="470" cy="232" rx="22" ry="11" transform="rotate(15 470 232)"/><ellipse cx="403" cy="145" rx="20" ry="10"/></g>
+                <path d="M235 46Q305 10 375 46M250 57Q305 30 360 57" fill="none" stroke="#cfad72" stroke-width="2"/>
+                </g>
+                <g data-route-only="direct">
+                  <use href="#cell-shape" transform="translate(105 220) scale(.8)"/><use href="#cell-shape" transform="translate(475 265) scale(.85)"/>
+                  <path d="M290 28V107" stroke="#d8dedb" stroke-width="16"/><path d="M290 28V110" stroke="#434b48" stroke-width="9"/>
+                  <path d="M290 120V176Q290 232 390 224" stroke="#f4c344" stroke-width="2" stroke-dasharray="7 8" fill="none" marker-end="url(#scene-arrow)"/>
+                  <use href="#carrier-shape" transform="translate(290 181) rotate(90)"/>
+                </g>
+              </g>
+              <g data-scene-step="access" aria-hidden="true">
+                <path d="M25 96H260V286H25" fill="#77343f"/>
+                <path d="M25 102H260M25 280H260" stroke="#e58589" stroke-width="6"/>
+                <rect x="275" y="65" width="26" height="250" rx="5" fill="#ba8563"/>
+                <path d="M288 75V304" stroke="#f2d3a7" stroke-width="2" stroke-dasharray="10 5"/>
+                <use href="#cell-shape" transform="translate(460 200)"/>
+                <g data-route-only="vascular"><use href="#carrier-shape" transform="translate(180 192)"/><path d="M240 191H389" fill="none" stroke="#f4c344" stroke-width="3" stroke-dasharray="7 8"/><circle cx="290" cy="191" r="22" fill="#242727" stroke="#f4c344" stroke-width="2"/><text x="283" y="199" fill="#f4c344" font-size="24">?</text></g>
+                <g data-route-only="direct"><path d="M400 28V123" stroke="#d8dedb" stroke-width="16"/><path d="M400 28V127" stroke="#434b48" stroke-width="9"/><path d="M400 136V175" stroke="#f4c344" stroke-width="2" stroke-dasharray="5 5"/><use href="#carrier-shape" transform="translate(405 190) rotate(90)"/></g>
+              </g>
+              <g data-scene-step="release" aria-hidden="true">
+                <use href="#cell-shape" transform="translate(418 205) scale(1.35)"/>
+                <use href="#cell-shape" transform="translate(100 80) scale(.52)" opacity=".65"/>
+                <use href="#cell-shape" transform="translate(125 315) scale(.6)" opacity=".65"/>
+                <g transform="translate(225 198) rotate(-12)"><use href="#carrier-shape"/></g>
+                <path d="M284 195H361" fill="none" stroke="#f4c344" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#scene-arrow)"/>
+                <g class="payload-motion" fill="#f4c344"><circle cx="291" cy="169" r="7"/><circle cx="307" cy="207" r="6"/><circle cx="330" cy="180" r="8"/><circle cx="351" cy="218" r="5"/><circle cx="360" cy="163" r="5"/></g>
+              </g>
+              <g data-scene-step="clear" aria-hidden="true">
+                <use href="#carrier-shape" transform="translate(150 168)"/>
+                <path d="M150 128V61H66" fill="none" stroke="#f4c344" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#scene-arrow)"/>
+                <path d="M300 70V307" stroke="#5b6460" stroke-width="1"/>
+                <path d="M365 173H524" fill="none" stroke="#f4c344" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#scene-arrow)"/>
+                <g fill="#e4d9c9"><rect x="369" y="144" width="20" height="21" rx="4"/><rect x="407" y="183" width="14" height="15" rx="3"/><rect x="450" y="147" width="10" height="10" rx="2"/><circle cx="484" cy="198" r="5"/></g>
+                <text x="100" y="264" fill="#e4ebe7" font-size="17">Retrieval?</text><text x="365" y="264" fill="#e4ebe7" font-size="17">Breakdown?</text>
+              </g>
+            </svg>
+            <div class="scene-caption"><span id="scene-state">Vessel navigation</span><span>Illustrative, not measured</span></div>
+          </div>
+          <div class="stage-detail">
+            <div id="route-controls" class="route-controls" role="group" aria-label="Access route"><button type="button" data-delivery-route="vascular" aria-pressed="true">Bloodstream</button><button type="button" data-delivery-route="direct" aria-pressed="false">Direct access</button></div>
+            <div class="stage-copy" aria-live="polite" aria-atomic="true"><p class="stage-evidence" id="stage-evidence">Navigation evidence</p><h3 id="stage-title">Navigate inside a vessel</h3><p id="stage-text">Magnetic fields steer a carrier toward a location. Model and animal navigation studies support investigating this step, not assuming brain-tissue delivery.</p><p id="route-note">The bloodstream route still needs a way from the vessel into the target tissue.</p></div>
+            <div class="walkthrough-actions"><span id="stage-count">01 / 04</span><button type="button" id="walkthrough-prev" aria-label="Previous stage" title="Previous stage" disabled><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button><button type="button" id="walkthrough-next" aria-label="Next stage" title="Next stage"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button></div>
+          </div>
+        </div>
+        <p class="walkthrough-boundary">Not a biological simulation. Access, release and clearance are unresolved design questions.</p>
+      </div>
+      <figure class="delivery-figure"><picture><source media="(max-width: 680px)" srcset="media/microbot-delivery/delivery-path-mobile.svg"><img src="media/microbot-delivery/delivery-path.svg" width="1120" height="360" alt="A guided carrier travels inside a vessel. A dashed, unresolved access step separates it from brain tissue; payload release and clearance are separate questions."></picture><figcaption>Magnetic navigation does not, by itself, establish blood-brain barrier crossing or delivery into brain cells.</figcaption></figure>
+    </section>
+
+    <section id="hypothesis" aria-labelledby="hypothesis-title">
+      <h2 id="hypothesis-title">The hypothesis</h2>
+      <p class="hypothesis-statement">In a brain-mimicking laboratory model, magnetic guidance could increase exposure to released, intact payload at a defined target compared with the same carrier without directional guidance.</p>
+      <p class="section-note">A proposed comparison, not an observed result. No experiment has been run by this project. A medicine, access route and target would need to be selected before testing.</p>
+    </section>
+
+    <section id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What the research shows</h2>
+      <article class="evidence-entry"><div><h3>Magnetic navigation and local release</h3><p>Landers and colleagues demonstrated navigation in laboratory vessel models and large animals. Drug release at a clot was demonstrated in a laboratory vascular model; the animal navigation results are not evidence of therapeutic delivery into living brain tissue.</p><p class="evidence-limit">Not an HD study. No demonstrated HD treatment or blood-brain barrier crossing.</p></div><a href="https://pubmed.ncbi.nlm.nih.gov/41231973/" target="_blank" rel="noopener noreferrer">Landers et al., Science, 2025 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></article>
+      <article class="evidence-entry"><div><h3>Navigation after direct brain access</h3><p>Loudon and colleagues studied microrobot navigation in sheep brain tissue after surgical access, comparing tissue responses with catheter tracks. This is a different access strategy from entering through the bloodstream.</p><p class="evidence-limit">Preliminary tissue-response evidence, not proof of safety equivalence, human safety or improved medicine delivery.</p></div><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12134885/" target="_blank" rel="noopener noreferrer">Loudon et al., 2025 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></article>
+    </section>
+
+    <section id="proposed-test" aria-labelledby="test-title">
+      <h2 id="test-title">A first test</h2>
+      <p>A proposed in-vitro comparison with a defined target-cell compartment. Match the carrier, payload amount, access route and release conditions; change whether directional magnetic guidance is applied.</p>
+      <dl class="test-outcomes">
+        <div><dt>Delivery</dt><dd>Compare time-integrated exposure to released, intact payload at the target, not just carrier accumulation.</dd></div>
+        <div><dt>Selectivity</dt><dd>Measure target-to-off-target exposure and whether the payload retains its activity.</dd></div>
+        <div><dt>Compatibility</dt><dd>Assess cell viability and material retention. Set acceptable limits before seeing results.</dd></div>
+      </dl>
+      <p class="test-verdict">No meaningful delivery advantage, more off-target exposure, or damaged payload would count against the hypothesis. Success in this model would still not establish benefit in Huntington's disease.</p>
+    </section>
+
+    <section id="limitations" aria-labelledby="limits-title"><h2 id="limits-title">What remains open</h2><p>Which medicine? Which target? Which access route? Can the system distribute enough payload beyond a small local area? The added machinery must earn its complexity against passive carriers and the relevant conventional delivery route.</p><p class="section-note">Microbots are actively guided or propelled carriers. Nanoparticles are not automatically robots, and evidence for one delivery system cannot be transferred to another.</p></section>
+    <footer class="concept-footer"><p>Educational research concept, not medical advice. No treatment or clinical benefit is claimed.</p><a href="research.html">Research workspace</a><a href="https://github.com/jravinder/hd-research-agent/issues/378" target="_blank" rel="noopener noreferrer">Research discussion <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></footer>
+  </main>
+  <script src="shared.js"></script>
+  <script src="media/microbot-delivery/walkthrough.js" defer></script>
+</body>
+</html>

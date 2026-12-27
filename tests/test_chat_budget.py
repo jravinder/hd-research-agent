@@ -36,7 +36,9 @@ class ToolTurnTests(unittest.TestCase):
             seen.append(list(tools))
             if len(seen) == 1:
                 return "", [{"name": "get_target_info", "args": {"gene": "MSH3"}}]
-            return "<answer>MSH3 drives somatic expansion [42436050].</answer>", []
+            # No [PMID] here: this fixture returns no paper evidence, and a
+            # citation the evidence cannot support is replaced by design.
+            return "<answer>MSH3 drives somatic expansion.</answer>", []
 
         with patch.object(chat, "ask_with_tools", side_effect=fake), \
              patch.object(chat, "dispatch", return_value={"matches": []}), \
