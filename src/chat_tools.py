@@ -199,7 +199,7 @@ def get_clinical_trials(status: str = "", limit: int = 8) -> dict:
         "enrollment": t.get("enrollment", ""),
     } for t in trials[:limit]]
     stats = data.get("stats", {}) or {}
-    return {"status_filter": status, "count": len(out), "trials": out,
+    return {"status_filter": status, "count": len(trials), "trials": out,
             "summary_stats": stats}
 
 
