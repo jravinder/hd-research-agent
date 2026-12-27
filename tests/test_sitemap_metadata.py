@@ -19,7 +19,7 @@ class SitemapMetadataTests(unittest.TestCase):
             with patch.object(generate_seo, "ROOT", root):
                 generate_seo.main()
             sitemap = (root / "sitemap.xml").read_text()
-            self.assertIn("<loc>https://hd-research-agent.vercel.app/</loc>", sitemap)
+            self.assertIn("<loc>https://hdresearch.xyz/</loc>", sitemap)
             self.assertNotIn("<lastmod>", sitemap)
 
 
