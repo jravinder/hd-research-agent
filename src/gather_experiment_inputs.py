@@ -39,12 +39,25 @@ RETRIES = 4
 
 QUERY_LIST_NAMES = ("SEARCH_QUERIES", "QUERIES", "PUBMED_QUERIES")
 
+# Some experiments ask PubMed for a long chain of words joined with AND, and
+# get back a handful of papers or none, however large the real literature is.
+# This file holds looser searches for those, keeping each experiment's
+# question and only joining the two or three concepts that matter. The
+# script's own strings are still written to the results file.
+OVERRIDES_FILE = ROOT / "data" / "experiment_search_overrides.json"
+
 
 def load(script_path: Path):
     spec = importlib.util.spec_from_file_location("experiment", script_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def overrides_for(script_name):
+    if not OVERRIDES_FILE.exists():
+        return None
+    return json.loads(OVERRIDES_FILE.read_text()).get(script_name)
 
 
 def queries_of(module):
@@ -129,11 +142,16 @@ def fetch(pmids):
 
 def gather(script_path: Path, per_query: int):
     module = load(script_path)
-    queries = queries_of(module)
-    if not queries:
+    original = queries_of(module)
+    if not original:
         print(f"  ! {script_path.name} has no list of searches")
         return None
+    loosened = overrides_for(script_path.name)
+    queries = loosened or original
     out = results_path(script_path)
+    if loosened:
+        print(f"  (using {len(loosened)} looser searches in place of the "
+              f"script's {len(original)})")
 
     print(f"{script_path.name}: {len(queries)} searches, "
           f"up to {per_query} papers each")
@@ -162,6 +180,14 @@ def gather(script_path: Path, per_query: int):
                          "no scores and no hypotheses yet.",
         "source": "PubMed",
         "queries": queries,
+        "original_queries": original,
+        "searches_loosened": bool(loosened),
+        "loosening_note": (
+            "The script's own searches were long chains of words joined with "
+            "AND, which PubMed resolved to a handful of papers or none. The "
+            "searches actually run are in queries; the script's are in "
+            "original_queries. The question is unchanged."
+        ) if loosened else "",
         "total_papers": len(papers),
         "papers_with_abstract": with_abstract,
         "year_range": span,
