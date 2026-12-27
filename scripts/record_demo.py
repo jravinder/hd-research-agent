@@ -13,7 +13,7 @@ Saves to media/demo.webm. Convert to mp4 with ffmpeg if needed:
 
 Usage:
     python3 scripts/record_demo.py [URL]
-    URL defaults to https://hd-research-agent.vercel.app/chat.html
+    URL defaults to https://hdresearch.xyz/chat.html
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ def find_medical_image() -> Path | None:
 
 
 def main() -> None:
-    url = sys.argv[1] if len(sys.argv) > 1 else "https://hd-research-agent.vercel.app/chat.html"
+    url = sys.argv[1] if len(sys.argv) > 1 else "https://hdresearch.xyz/chat.html"
     figure = find_demo_image()
     medical = find_medical_image()
     print(f"recording: {url}")
