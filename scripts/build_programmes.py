@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "programme_status.json"
+GEOGRAPHY = ROOT / "data" / "trial_geography.json"
 SOCIAL = ROOT / "data" / "bluesky_feed.json"
 OUTPUT = ROOT / "programmes.html"
 
@@ -109,6 +110,81 @@ def regions(prog: dict) -> str:
     return '<div class="rgs">' + "".join(out) + "</div>"
 
 
+def countries_row(prog: dict, geo: dict) -> str:
+    """The real country list from the registry, grouped by region."""
+    entry = (geo.get("programmes") or {}).get(prog["id"]) or {}
+    countries = entry.get("countries") or {}
+    if not countries:
+        return ""
+    open_now = set(entry.get("open_to_join") or [])
+    labels = {r["id"]: r["label"] for r in geo.get("regions", [])}
+    by_region: dict[str, list[str]] = {}
+    for country in countries:
+        by_region.setdefault(region_of(country, geo), []).append(country)
+
+    blocks = []
+    for region in [r["id"] for r in geo.get("regions", [])]:
+        names = sorted(by_region.get(region, []))
+        if not names:
+            continue
+        chips = "".join(
+            f'<span class="cty{" open" if n in open_now else ""}">{esc(n)}'
+            f'<b>{countries[n]}</b></span>' for n in names)
+        blocks.append(f'<div class="cty-r"><span class="cty-rl">'
+                      f'{esc(labels.get(region, region))}</span>{chips}</div>')
+
+    note = (f"{len(open_now)} of {len(countries)} countries have a site still "
+            "taking part" if open_now else
+            "No country has a site still taking part")
+    return (f'<div class="rowlab">Where you could take part '
+            f'<span class="rowlab-n">{len(countries)} countries</span></div>'
+            f'<div class="ctys">{"".join(blocks)}</div>'
+            f'<p class="cty-note">{esc(note)}. The number after each country '
+            f'is how many sites the registry lists there, and a filled chip '
+            f'means at least one trial there is still open.</p>')
+
+
+def region_of(country: str, geo: dict) -> str:
+    return ((geo.get("world") or {}).get(country) or {}).get("region", "elsewhere")
+
+
+def world_map(geo: dict) -> str:
+    """Every country with an HD trial site, across all tracked programmes."""
+    world = geo.get("world") or {}
+    if not world:
+        return ""
+    labels = {r["id"]: r["label"] for r in geo.get("regions", [])}
+    by_region: dict[str, list[str]] = {}
+    for country, entry in world.items():
+        by_region.setdefault(entry.get("region", "elsewhere"), []).append(country)
+    most = max((len(e["programmes"]) for e in world.values()), default=1)
+
+    blocks = []
+    for region in [r["id"] for r in geo.get("regions", [])]:
+        names = sorted(by_region.get(region, []),
+                       key=lambda n: (-len(world[n]["programmes"]), n))
+        if not names:
+            continue
+        rows = "".join(
+            f'<li{" class=open" if world[n]["open"] else ""}>'
+            f'<span class="w-n">{esc(n)}</span>'
+            f'<span class="w-bar"><i style="width:'
+            f'{round(100 * len(world[n]["programmes"]) / most)}%"></i></span>'
+            f'<span class="w-v">{len(world[n]["programmes"])}</span>'
+            f'<span class="w-o">{len(world[n]["open"])} open</span></li>'
+            for n in names)
+        blocks.append(f'<div class="w-r"><h3>{esc(labels.get(region, region))}'
+                      f'<b>{len(names)}</b></h3><ul>{rows}</ul></div>')
+    countries_open = sum(1 for e in world.values() if e["open"])
+    return (f'<p class="caution">Counted from the site list on every trial '
+            f'record we track: {len(world)} countries have at least one site, '
+            f'and {countries_open} of them have a trial still open. The bar is '
+            f'how many of the tracked programmes run there. Registry site '
+            f'lists can lag what a sponsor has opened, so check the record '
+            f'before acting on this.</p>'
+            f'<div class="world">{"".join(blocks)}</div>')
+
+
 def trials(prog: dict) -> str:
     rows = []
     for t in prog.get("trials", []):
@@ -140,7 +216,7 @@ def updates(prog: dict) -> str:
     return '<ol class="ups">' + "".join(rows) + "</ol>"
 
 
-def card(prog: dict, group: dict) -> str:
+def card(prog: dict, group: dict, geo: dict) -> str:
     accent = group.get("accent", "#333")
     stopped = bool(prog.get("stopped"))
     latest = prog.get("update") or {}
@@ -160,8 +236,9 @@ def card(prog: dict, group: dict) -> str:
   <p class="headline">{esc(prog.get('headline', ''))}</p>
   <div class="rowlab">How it gets in</div>
   <p class="route">{esc(prog.get('route_detail', ''))} {link(prog.get('route_source'))}</p>
-  <div class="rowlab">Where it stands, by region</div>
+  <div class="rowlab">What the regulators have done</div>
   {regions(prog)}
+  {countries_row(prog, geo)}
   <div class="rowlab">Trials</div>
   {trials(prog)}
   <div class="rowlab">What changed</div>
@@ -172,7 +249,7 @@ def card(prog: dict, group: dict) -> str:
 </article>"""
 
 
-def group_block(group: dict, progs: list[dict]) -> str:
+def group_block(group: dict, progs: list[dict], geo: dict) -> str:
     accent = group.get("accent", "#333")
     newest = max((p.get("update", {}).get("date", "") for p in progs), default="")
     return f"""
@@ -189,11 +266,11 @@ def group_block(group: dict, progs: list[dict]) -> str:
     <p><b>What it costs.</b> {esc(group.get('cost', ''))}</p>
     {f'<p class="grp-last">Newest update in this group: <b>{esc(day(newest))}</b></p>' if newest else ''}
   </div>
-  <div class="grp-progs">{''.join(card(p, group) for p in progs)}</div>
+  <div class="grp-progs">{''.join(card(p, group, geo) for p in progs)}</div>
 </section>"""
 
 
-def scoreboard(data: dict) -> str:
+def scoreboard(data: dict, geo: dict) -> str:
     progs = data["programmes"]
     in_trials = sum(1 for p in progs if p.get("trials"))
     filed = sum(1 for p in progs
@@ -207,6 +284,8 @@ def scoreboard(data: dict) -> str:
         ("Days to the FDA decision", "&mdash;", "Target action date 1 May 2027 for AMT-130",
          ' id="pdufa-countdown"'),
         ("Delivery routes in use", f"{routes}", "Surgery, spinal fluid, pill, vein, cells, blocked", ""),
+        ("Countries with a trial", f"{len(geo.get('world') or {})}",
+         "Counted from the site list on every trial record we track", ""),
     ]
     cells = "".join(
         f'<div class="tile"><b{attr}>{v if attr else esc(v)}</b>'
@@ -379,6 +458,31 @@ body.prg .rg-bad .rg-v { color: #8d1033; }
 body.prg .rg-off { border-top-color: #c9c9c4; background: #fafaf9; }
 body.prg .rg-off .rg-v { color: var(--ink-3); }
 
+/* Country chips. A filled chip means a trial there is still open. */
+body.prg .rowlab-n { font: 500 11px var(--micro); color: var(--c); margin-left: 8px; letter-spacing: 0; text-transform: none; }
+body.prg .ctys { display: grid; gap: 7px; }
+body.prg .cty-r { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; }
+body.prg .cty-rl { font: 600 10px var(--micro); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); width: 100%; }
+body.prg .cty { display: inline-flex; align-items: baseline; gap: 5px; border: 1px solid var(--rule); padding: 3px 8px; font-size: 13px; color: var(--ink-3); }
+body.prg .cty b { font: 600 11px var(--micro); color: var(--muted); }
+body.prg .cty.open { border-color: var(--c); background: var(--cs); color: var(--ink); }
+body.prg .cty.open b { color: var(--c); }
+body.prg .cty-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); max-width: 72ch; }
+
+/* The world view: one bar per country, grouped by region. */
+body.prg .world { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px 34px; }
+body.prg .world .w-r h3 { font: 600 12px var(--micro) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 9px; padding-bottom: 7px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; }
+body.prg .world .w-r h3 b { color: var(--muted); }
+body.prg .world ul { list-style: none; margin: 0; padding: 0; }
+body.prg .world li { display: grid; grid-template-columns: 1fr 78px 26px 58px; gap: 9px; align-items: center; padding: 4px 0; font-size: 14px; color: var(--ink-3); }
+body.prg .world li.open .w-n { color: var(--ink); font-weight: 500; }
+body.prg .world .w-bar { background: #eeeeec; height: 7px; }
+body.prg .world .w-bar i { display: block; height: 7px; background: #c9c9c4; }
+body.prg .world li.open .w-bar i { background: #2563A8; }
+body.prg .world .w-v { font: 600 12px var(--micro); color: var(--ink-2); text-align: right; }
+body.prg .world .w-o { font: 500 11px var(--micro); color: var(--muted); }
+body.prg .world li.open .w-o { color: #2563A8; }
+
 body.prg .trials { list-style: none; margin: 0; padding: 0; }
 body.prg .trials li { padding: 5px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; }
 body.prg .trials li:last-child { border-bottom: none; }
@@ -429,6 +533,8 @@ body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(
   body.prg .ups li { grid-template-columns: 1fr; }
   body.prg .feed li { grid-template-columns: 1fr; }
   body.prg .social li { grid-template-columns: 1fr; }
+  body.prg .world li { grid-template-columns: 1fr 48px 24px; }
+  body.prg .world .w-o { display: none; }
   body.prg .src { white-space: normal; }
   body.prg .noflag { display: none; }
   body.prg .rung { width: 14px; }
@@ -437,6 +543,7 @@ body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(
 
 
 def build(data: dict) -> str:
+    geo = json.loads(GEOGRAPHY.read_text()) if GEOGRAPHY.exists() else {}
     groups = {g["id"]: g for g in data["route_groups"]}
     by_route: dict[str, list] = {g: [] for g in groups}
     for p in data["programmes"]:
@@ -445,7 +552,7 @@ def build(data: dict) -> str:
         progs.sort(key=lambda p: (bool(p.get("stopped")),
                                   -p.get("stage_rank", 0), p["name"]))
 
-    blocks = "".join(group_block(groups[gid], by_route.get(gid, []))
+    blocks = "".join(group_block(groups[gid], by_route.get(gid, []), geo)
                      for gid in groups if by_route.get(gid))
     checked = day(data.get("generated", str(date.today())))
     social_block = social(json.loads(SOCIAL.read_text()) if SOCIAL.exists() else None)
@@ -481,10 +588,13 @@ def build(data: dict) -> str:
 <p class="lead">The hard part is not always the biology. A drug can be right about the target and still have no way in. This page groups every programme we track by how it is delivered, then shows what each regulator has done with it.</p>
 <p class="caution">For education only, not medical advice. Nothing here is a recommendation and none of it is a substitute for a clinician. Every fact links to a company release, a regulator, a journal or a trial registry, and where we could not verify something we say so at the bottom of the page.</p>
 
-{scoreboard(data)}
+{scoreboard(data, geo)}
 <p class="caution">The countdown is to the FDA target action date of 1 May 2027 for AMT-130. <a class="src" href="{esc(PDUFA_SOURCE)}" target="_blank" rel="noopener noreferrer">Priority Review announcement<span class="ext">&#8599;</span></a></p>
 
 {legend(data)}
+
+<h2 class="sect">Every country with a Huntington's trial</h2>
+{world_map(geo)}
 
 <h2 class="sect">Newest first, across every programme</h2>
 {recent(data)}

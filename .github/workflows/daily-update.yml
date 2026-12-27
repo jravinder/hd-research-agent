@@ -88,6 +88,10 @@ jobs:
       - name: Build claim tree from latest saved sources
         run: python scripts/build_claims.py
 
+      - name: Refresh the trial country lists from the registry
+        run: python src/trial_geography.py
+        continue-on-error: true
+
       - name: Rebuild the programme tracker page
         run: python scripts/build_programmes.py
 
