@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 78 PubMed records, 2015 to 2026, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned eight papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -29,7 +29,7 @@ That matters because MLH1 and the mismatch repair machinery are where HD's genet
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **This is the clearest "someone should just run the experiment" item in the set.** H-151 or an equivalent STING inhibitor in R6/2 or Q175, with motor, cognitive and huntingtin aggregate readouts. The compounds, the models and the hypothesis all exist, and the result would be informative either way.
 2. **Measure autophagy alongside inflammation in that experiment, not afterwards.** The corpus already predicts the two will move in opposite directions, so a study that only reports cytokines would mislead us.

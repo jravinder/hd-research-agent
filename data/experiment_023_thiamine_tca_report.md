@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 87 PubMed records, 1978 to 2026, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned five papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -27,7 +27,7 @@ HD striatum has an energy problem. Thiamine is the cofactor for the rate-limitin
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **This is a measurement question before it is a treatment question.** Has anyone measured alpha-ketoglutarate dehydrogenase or pyruvate dehydrogenase activity, or thiamine pyrophosphate levels, in HD brain or blood? Alzheimer's has that data and HD apparently does not, which is a gap worth stating publicly even if the answer turns out to be no deficit.
 2. **Keep the claim modest and specific.** The defensible version is "a thiamine-dependent enzyme bottleneck is plausible in HD and unmeasured", not "a vitamin may treat HD". The second is the kind of sentence that discredits a hub like ours.

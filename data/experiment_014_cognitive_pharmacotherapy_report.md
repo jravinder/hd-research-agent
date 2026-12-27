@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 48 PubMed records, 2001 to 2025, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -33,7 +33,7 @@ That reframes the question. If the measured cognitive decline in a trial populat
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Treat antidopaminergic co-medication as a variable, not background.** This is cheap to check and affects how every cognitive result in HD should be read, including any our own pipeline cites.
 2. **Varenicline deserves a score in our tracker, and does not appear to have one.** An approved oral drug with a positive late-stage result in a genetic HD model, on motor, cognitive and affective measures at once, is exactly the shape of hypothesis this project exists to surface.

@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 70 PubMed records, 2003 to 2026, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned almost nothing, so they were loosened into their component concepts; both the original and the loosened strings are stored in the results file.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -29,7 +29,7 @@ Both cognitive confidence intervals cross zero, and the p values are one-sided. 
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Record endpoint status, not just direction, for every trial we cite.** "Showed benefit on cognitive measures" and "missed its coprimary endpoint" are both true of SIGNAL. Our hypothesis tracker should carry the second alongside the first, or it will overstate this drug, and others like it.
 2. **The late prodromal cohort is the interesting one.** The microglial PET evidence says the target is engaged before symptoms, and SIGNAL's prodromal arm was 86 people, too small to settle anything. If this mechanism works anywhere it is probably there, which is an argument about trial design rather than about the molecule.

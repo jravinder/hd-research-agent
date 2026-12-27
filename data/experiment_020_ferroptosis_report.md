@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 32 PubMed records, 2004 to 2026, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -29,7 +29,7 @@ Two diseases, two mechanisms, same direction. Brain iron is doing something the 
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Any iron hypothesis in our tracker should be scored down, hard.** Not because iron is irrelevant to HD, but because the one tractable intervention has now failed in two diseases with harm rather than null results, at the same dose, with confirmed target engagement. That is the strongest disconfirming evidence in anything I have read across these experiments.
 2. **The HD iron evidence exists, and this experiment's searches missed it.** Experiment 12 in this same set turned up a direct HD finding: iron activates IDO at an EC50 of 1.24 nM and neonatal iron supplementation worsened neurodegeneration in N171-82Q mice ([PMID 33989290](https://pubmed.ncbi.nlm.nih.gov/33989290/)). It points the same way as the trials, that iron matters, but that forcing it down is not obviously the move. Our searches should cross-check against the other experiments' corpora before concluding a topic is empty.

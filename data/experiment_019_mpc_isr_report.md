@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 88 PubMed records, 1991 to 2026, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned four papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -29,7 +29,7 @@ The coherent reading is that reduced protein synthesis is protective because the
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Score MPC inhibition as promising but directionally unresolved, and record the contradiction.** That is more useful to a reader than a number, and it is exactly the kind of conflict our hypothesis pages should be surfacing rather than averaging away.
 2. **The obvious experiment is MSDC-0160 or mitoglitazone in an HD mouse.** The Parkinson's in vivo package exists, the HD cellular result exists, and nobody has joined them.

@@ -2,7 +2,7 @@
 
 **Date:** December 27, 2026
 **Corpus:** 32 PubMed records, 1998 to 2026, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -27,7 +27,7 @@ HD has a specific mitochondrial lesion, not a vague one: complex II. The experim
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Test cardiolipin before testing a cardiolipin drug.** The question that decides whether elamipretide has any business in HD is whether cardiolipin itself is altered in HD mitochondria. Nothing in this corpus reports that, despite it being one of the experiment's own search terms. That absence is the finding, and it is a measurable gap rather than a speculative one.
 2. **HD patient fibroblasts are a cheap first assay.** The cristae phenotype is present and quantifiable in skin fibroblasts from patients ([PMID 35946926](https://pubmed.ncbi.nlm.nih.gov/35946926/)), so a membrane-targeted compound can be asked whether it restores cristae organisation in human HD cells before anyone proposes an animal study.
