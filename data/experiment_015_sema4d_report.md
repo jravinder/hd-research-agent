@@ -1,6 +1,6 @@
 # Experiment 15: pepinemab and SEMA4D, a missed endpoint that is being described as a hit
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 70 PubMed records, 2003 to 2026, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned almost nothing, so they were loosened into their component concepts; both the original and the loosened strings are stored in the results file.
 **Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
 **For education only. Not medical advice.**

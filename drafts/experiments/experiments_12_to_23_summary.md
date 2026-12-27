@@ -1,6 +1,6 @@
 # Experiments 12 to 23: what twelve never-run experiments actually found
 
-**Status:** draft for review, not published.
+**Status:** published 27 December 2026. Each experiment's own write-up is now at data/experiment_0NN_*_report.md and on its experiment page.
 **What this is:** 740 PubMed papers gathered on a Mac with no model involved, read by Claude, written up one experiment at a time. No local or hosted model scored any paper, generated any hypothesis, or changed any published drug score.
 **For education only. Not medical advice.**
 
@@ -49,4 +49,4 @@
 
 ## Honest limits
 
-Everything above is read from abstracts, not full text. Each experiment's write-up carries its own limits section, and several rest on single papers with no replication in their corpus. I have flagged where a claim is mine rather than the literature's. Nothing here has been published to the site, and no drug score has been changed.
+Everything above is read from abstracts, not full text. Each experiment's write-up carries its own limits section, and several rest on single papers with no replication in their corpus. I have flagged where a claim is mine rather than the literature's. The twelve write-ups are now published and the score changes listed in score_changes_proposed.md have been applied.

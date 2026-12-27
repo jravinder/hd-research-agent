@@ -2,7 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>GLP-1R Agonists — Neuroprotection Repurposing for HD | HD Research Hub</title>
+<title>GLP-1R Agonists: Neuroprotection Repurposing for HD | HD Research Hub</title>
+<meta name="description" content="Twelve papers that name HD are reviews; two test it, one in vitro and one a two-week mouse study with no motor benefit. A network meta-analysis of 22 randomised trials and 138,282 "/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="shared.css" rel="stylesheet"/>
@@ -14,16 +15,40 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #18 · October 4, 2026 · version 1 · first run, no model</p>
-  <h1 class="text-3xl font-bold mb-6">GLP-1R Agonists — Neuroprotection Repurposing for HD</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-  <p>The script states this question. It was not tested here: 1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models — and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-  <p>Checked that <code>run_experiment_18_glp1r_neurodegeneration.py</code> exists and was not run. No local Ollama server and no Gemini key were available, so the script was not started.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-  <p>No papers, scores, or biological findings. This run stops at the blocker.</p>
-  <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_018_blocked_report.md">data/experiment_018_blocked_report.md</a>.</p>
-  <p class="mt-6 text-sm text-stone-500">updated by recording the blocked run instead of leaving the script unpublished and empty.</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #18 · December 27, 2026 · version 2 · read by Claude, no model scoring</p>
+  <h1 class="text-3xl font-bold mb-6">GLP-1R Agonists: Neuroprotection Repurposing for HD</h1>
+  <p class="mb-6">Twelve papers that name HD are reviews; two test it, one in vitro and one a two-week mouse study with no motor benefit. A network meta-analysis of 22 randomised trials and 138,282 participants found no preventive effect for the class in any neurodegenerative condition. And the class works by appetite suppression in a disease of involuntary weight loss. Scored down from 74 to 52.</p>
+  <p class="mb-4"><strong>Date:</strong> December 27, 2026</p>
+  <p class="mb-4"><strong>Corpus:</strong> 41 PubMed records, 2011 to 2027, every one with a full abstract, gathered on 26 December 2026 by <code>src/gather_experiment_inputs.py</code> from the experiment's own eight searches.</p>
+  <p class="mb-4"><strong>Who read them:</strong> Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">GLP-1 receptor agonists are the most enthusiastically repurposed drug class in neurology right now, and HD appears in the list of target diseases in review after review. The experiment asks what evidence actually exists for HD specifically, as opposed to for neurodegeneration in general.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What the corpus supports</h2>
+  <p class="mb-4"><strong>The best clinical result in this class is real, and it is in Parkinson's.</strong> LIXIPARK randomised 156 people with early Parkinson's to lixisenatide or placebo for 12 months. MDS-UPDRS part III changed by -0.04 points on drug against 3.04 points of worsening on placebo, a 3.08 point difference, 95 percent CI 0.86 to 5.30, p = 0.007 (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/38598572/" target="_blank" rel="noopener noreferrer">PMID 38598572</a>). That is a genuine positive phase 2 on a disease-progression endpoint, which is rare.</p>
+  <p class="mb-4"><strong>There is a consistent mechanistic story.</strong> GLP-1 receptors are expressed across motor and cognitive brain regions, mapped in a reporter mouse rather than inferred from binding studies alone (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/32170734/" target="_blank" rel="noopener noreferrer">PMID 32170734</a>), and agonists raise BDNF through cAMP, PKA and CREB, engage PI3K and Akt, and suppress NLRP3 inflammasome activation in microglia (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/42311464/" target="_blank" rel="noopener noreferrer">PMID 42311464</a>). Notably, that is the same cAMP-to-CREB axis that experiment 17 finds broken in HD striatum.</p>
+  <p class="mb-4"><strong>Two papers test it in HD, and both are encouraging as far as they go.</strong> Liraglutide restored insulin sensitivity in neuronal cells overexpressing mutant huntingtin, raised endogenous antioxidant gene expression, stimulated autophagy through AMPK, and reduced huntingtin aggregate accumulation (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/30149534/" target="_blank" rel="noopener noreferrer">PMID 30149534</a>). In R6/2 mice, liraglutide with or without ghrelin normalised glucose homeostasis (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/29895889/" target="_blank" rel="noopener noreferrer">PMID 29895889</a>).</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Where the HD case is weaker than the reviews imply, stated plainly</h2>
+  <p class="mb-4"><strong>Twelve of the 41 papers mention HD. Every one of those but two is a review that names it in a list.</strong> The primary HD evidence in this entire corpus is one in vitro study and one two-week mouse study. The 2027 review in the corpus still describes HD trial data as sparse (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/43025540/" target="_blank" rel="noopener noreferrer">PMID 43025540</a>), which matches what I can see.</p>
+  <p class="mb-4"><strong>The R6/2 result is thinner than it sounds.</strong> The two-week study normalised glucose features without substantially changing body weight or body composition, and liraglutide alone actually lowered brain cortical active GLP-1 and IGF-1 while raising ADP. The authors' own conclusion is that the findings &quot;encourage further studies&quot;, and the abstract reports no motor benefit (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/29895889/" target="_blank" rel="noopener noreferrer">PMID 29895889</a>).</p>
+  <p class="mb-4"><strong>The epidemiology and the randomised evidence disagree.</strong> A propensity-matched cohort of over five million obese patients found lower risks of Alzheimer's, Lewy body and vascular dementia on GLP-1 agonists (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/39486172/" target="_blank" rel="noopener noreferrer">PMID 39486172</a>). A network meta-analysis of 22 randomised trials and 138,282 participants found no significant preventive effect for GLP-1 agonists on any neurodegenerative condition, HD included; only dapagliflozin, an SGLT2 inhibitor, reached significance, and only for Parkinson's (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/40189519/" target="_blank" rel="noopener noreferrer">PMID 40189519</a>). Cohort studies of this class carry obvious confounding by who gets prescribed them.</p>
+  <p class="mb-4"><strong>And HD is not a disease of excess weight.</strong> This is the thing none of the twelve reviews raises. People with HD lose weight involuntarily, and lower body mass is associated with faster progression; R6/2 mice are a weight-loss model. The defining pharmacology of this drug class is appetite suppression and weight loss, with nausea in 46 percent and vomiting in 13 percent of LIXIPARK participants. The one HD mouse study in the corpus co-administered ghrelin, an appetite-stimulating hormone, which reads as an implicit acknowledgement of exactly this problem.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Three things worth doing with this</h2>
+  <p class="mb-4">Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+  <li><strong>Score this hypothesis down unless the weight question is answered.</strong> Any HD proposal for this class has to say what happens to body weight in a population that is already losing it. That is a tractable question, not a vague risk: it can be read off existing R6/2 and Q175 studies if anyone measured it.</li>
+  <li><strong>The receptor-agonist framing may be the wrong one for HD.</strong> What the mechanism papers say is being gained is cAMP to CREB signalling and BDNF. Experiment 17 in this same set finds that axis broken in HD striatum, with PDE10A inhibitors reaching it directly and without appetite effects. If the target is CREB output, a GLP-1 agonist is an indirect and metabolically costly way to get there.</li>
+  <li><strong>Watch dapagliflozin instead.</strong> The one agent with a significant randomised signal in this corpus is an SGLT2 inhibitor, not a GLP-1 agonist, and no one in these 41 papers has looked at that class in HD at all.</li>
+  </ul>
+  <h2 class="text-xl font-bold mt-8 mb-2">Honest limits of this write-up</h2>
+  <p class="mb-4">I read abstracts, not full text. This corpus is dominated by reviews, roughly half of it, which inflates how much evidence appears to exist; several of the primary papers it did return are about alcohol and cocaine seeking rather than neurodegeneration, and I have not used those. The statement about weight loss in HD and its link to progression is background knowledge, not something these 41 papers establish, and it needs a citation from the HD literature before publication. Whether the R6/2 study measured motor outcomes at all cannot be settled from its abstract.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <p class="mb-4">```bash</p>
+  <p class="mb-4">python3 src/gather_experiment_inputs.py --experiment 18   # 41 papers, no model</p>
+  <p class="mb-4">```</p>
+  <p class="mb-4">Raw records: <code>data/experiment_018_glp1r_neurodegeneration_results.json</code> on branch <code>claude/exp012-inputs-1798330495</code>.</p>
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_018_glp1r_report.md">data/experiment_018_glp1r_report.md</a>. Papers and searches: <a class="underline" href="data/experiment_018_glp1r_neurodegeneration_results.json">data/experiment_018_glp1r_neurodegeneration_results.json</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Version 2 replaces the version 1 record, which reported that this script had never been run.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-018">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

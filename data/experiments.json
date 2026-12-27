@@ -466,14 +466,13 @@
     "model": "not run",
     "report": "data/experiment_012_blocked_report.md",
     "results": "data/experiment_012_blocked_results.json",
-    "page": "experiment-12.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-012-V2",
     "reviewed_sources": {
       "data/experiment_012_blocked_report.md": "2d415d59fe850740943ab1e51c0a49021d3251043c002bb8e5199cd244a6cb4e",
-      "data/experiment_012_blocked_results.json": "f0bc61a751e566458694d5af3797bfbc0505bf8184c3c927db7ca5b4d8ac52c0",
-      "experiment-12.html": "79ca1d4aa0f136a99bc9674d6a423ede7206c778a484a8be2b909dee18a5a5d0"
+      "data/experiment_012_blocked_results.json": "f0bc61a751e566458694d5af3797bfbc0505bf8184c3c927db7ca5b4d8ac52c0"
     }
   },
   {
@@ -494,14 +493,13 @@
     "model": "not run",
     "report": "data/experiment_013_blocked_report.md",
     "results": "data/experiment_013_blocked_results.json",
-    "page": "experiment-13.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-013-V2",
     "reviewed_sources": {
       "data/experiment_013_blocked_report.md": "d2025eb271103b81679e3257bc33a23e7f31da89cd9e3cc5da5999834529633b",
-      "data/experiment_013_blocked_results.json": "856a970a4db16102e864456450c316ae657e207244292dc8a81a0720414c952a",
-      "experiment-13.html": "bc419b805a81f18df9856c84e591120f98e619254d28565524c97e7e434f2e6b"
+      "data/experiment_013_blocked_results.json": "856a970a4db16102e864456450c316ae657e207244292dc8a81a0720414c952a"
     }
   },
   {
@@ -522,14 +520,13 @@
     "model": "not run",
     "report": "data/experiment_014_blocked_report.md",
     "results": "data/experiment_014_blocked_results.json",
-    "page": "experiment-14.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-014-V2",
     "reviewed_sources": {
       "data/experiment_014_blocked_report.md": "9057ce67bc3279544c98852ecf187d7749bb4c1a405d7520a265ed979081885c",
-      "data/experiment_014_blocked_results.json": "f2619e8e24d7de26b92359935c971ad26f45716cd65b54395d25cdb627842c5d",
-      "experiment-14.html": "83dba1047e6432ce8c88db4540c470598eedce7832e9e5f1934d3358f30f19e2"
+      "data/experiment_014_blocked_results.json": "f2619e8e24d7de26b92359935c971ad26f45716cd65b54395d25cdb627842c5d"
     }
   },
   {
@@ -550,14 +547,13 @@
     "model": "not run",
     "report": "data/experiment_015_blocked_report.md",
     "results": "data/experiment_015_blocked_results.json",
-    "page": "experiment-15.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-015-V2",
     "reviewed_sources": {
       "data/experiment_015_blocked_report.md": "c8e4bf13c765ac4f58b7bed35bcaf61e695f16af517e36d63588a69485621a45",
-      "data/experiment_015_blocked_results.json": "56dc743e955279e1d26462180b71eddf5b3241d05a90c6a607a4af0866b87839",
-      "experiment-15.html": "73882339c3514833abb35ce66e09a3a9368762b48ebf869d173120a01e10f74b"
+      "data/experiment_015_blocked_results.json": "56dc743e955279e1d26462180b71eddf5b3241d05a90c6a607a4af0866b87839"
     }
   },
   {
@@ -578,14 +574,13 @@
     "model": "not run",
     "report": "data/experiment_016_blocked_report.md",
     "results": "data/experiment_016_blocked_results.json",
-    "page": "experiment-16.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-016-V2",
     "reviewed_sources": {
       "data/experiment_016_blocked_report.md": "f8486fa5fa1d31b9415f0b94afb91fd47ff08daf2b7b76ebfe594e5ea7bd7122",
-      "data/experiment_016_blocked_results.json": "3a0e8aab56284b08180bd3c82382fdafd14ab42831fdc88cccc61aba6b0d6b01",
-      "experiment-16.html": "5175573ba1ffaffb85eb470182050fd19a169bb659bcc2df237b2099e64a6f09"
+      "data/experiment_016_blocked_results.json": "3a0e8aab56284b08180bd3c82382fdafd14ab42831fdc88cccc61aba6b0d6b01"
     }
   },
   {
@@ -606,14 +601,13 @@
     "model": "not run",
     "report": "data/experiment_017_blocked_report.md",
     "results": "data/experiment_017_blocked_results.json",
-    "page": "experiment-17.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-017-V2",
     "reviewed_sources": {
       "data/experiment_017_blocked_report.md": "18e2afe16e4f343ee1173e03528534942e20a753d1bcda0a4d26c94646188d92",
-      "data/experiment_017_blocked_results.json": "e9f6bdc35169d540c0a01f493eedb82c46369797784acd6986cf5251d4222e30",
-      "experiment-17.html": "c83b0e3e8d83f7416caf8e2e16b4d2d1c7a3df5690a02f2707d7488d907a3bb3"
+      "data/experiment_017_blocked_results.json": "e9f6bdc35169d540c0a01f493eedb82c46369797784acd6986cf5251d4222e30"
     }
   },
   {
@@ -634,14 +628,13 @@
     "model": "not run",
     "report": "data/experiment_018_blocked_report.md",
     "results": "data/experiment_018_blocked_results.json",
-    "page": "experiment-18.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-018-V2",
     "reviewed_sources": {
       "data/experiment_018_blocked_report.md": "4d6b63304e4f97c02759ba888511dd205d8b6dcfae859eff4002fcfe96a25620",
-      "data/experiment_018_blocked_results.json": "ee5c0f870bb787fb307722d3caf95aa44655ec4a4683ce6a2db11cb95fb980a4",
-      "experiment-18.html": "f72f18e908e8e6a3fa0e3af26361d7f80a74668426bbc8ec8be623231d4fab68"
+      "data/experiment_018_blocked_results.json": "ee5c0f870bb787fb307722d3caf95aa44655ec4a4683ce6a2db11cb95fb980a4"
     }
   },
   {
@@ -662,14 +655,13 @@
     "model": "not run",
     "report": "data/experiment_019_blocked_report.md",
     "results": "data/experiment_019_blocked_results.json",
-    "page": "experiment-19.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-019-V2",
     "reviewed_sources": {
       "data/experiment_019_blocked_report.md": "2ab765bb7424ea6c332ea4c0fe089d5652b3bb4c218e47a129332e80ca4df830",
-      "data/experiment_019_blocked_results.json": "46ab63e275b7000c00f0de938440e2102dbfe15c3aeb1ea3f50865566049deff",
-      "experiment-19.html": "36057fedbe4b4823d9dd060dad36b833ab392cf10a3728389220562f41a572e8"
+      "data/experiment_019_blocked_results.json": "46ab63e275b7000c00f0de938440e2102dbfe15c3aeb1ea3f50865566049deff"
     }
   },
   {
@@ -690,14 +682,13 @@
     "model": "not run",
     "report": "data/experiment_020_blocked_report.md",
     "results": "data/experiment_020_blocked_results.json",
-    "page": "experiment-20.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-020-V2",
     "reviewed_sources": {
       "data/experiment_020_blocked_report.md": "b3ce741eced8f45d4801bc75b224d4622ee2d69f357a63dd1d9877e6eb985b23",
-      "data/experiment_020_blocked_results.json": "0648d1d6e6f5e54cc3441cc20223d8d3306866bc4c53b7bc0a3ba4f89cd1ffd1",
-      "experiment-20.html": "6b45184ae5aec3b69662bb1bdd9b44a972e7b38c9cd100ad803c8a036409dc6d"
+      "data/experiment_020_blocked_results.json": "0648d1d6e6f5e54cc3441cc20223d8d3306866bc4c53b7bc0a3ba4f89cd1ffd1"
     }
   },
   {
@@ -718,14 +709,13 @@
     "model": "not run",
     "report": "data/experiment_021_blocked_report.md",
     "results": "data/experiment_021_blocked_results.json",
-    "page": "experiment-21.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-021-V2",
     "reviewed_sources": {
       "data/experiment_021_blocked_report.md": "258ef1071cd12d1534984e922f15ec8c95d44153f4ddb86a43a3b1cbca1bfbd6",
-      "data/experiment_021_blocked_results.json": "143f2ffcc94b66899a2eb21bb50c9a541bc7ad14641d3bfdd2bc14dfb4a7118a",
-      "experiment-21.html": "bd8e5b8a2e9fbb9d2fcde714428be8dd6d9b3ee2eabc58b9b84e8cd64de76b12"
+      "data/experiment_021_blocked_results.json": "143f2ffcc94b66899a2eb21bb50c9a541bc7ad14641d3bfdd2bc14dfb4a7118a"
     }
   },
   {
@@ -746,14 +736,13 @@
     "model": "not run",
     "report": "data/experiment_022_blocked_report.md",
     "results": "data/experiment_022_blocked_results.json",
-    "page": "experiment-22.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-022-V2",
     "reviewed_sources": {
       "data/experiment_022_blocked_report.md": "1f3bc5f2628a56b5998a926168eb284d614f52a69dd18aa3555bf2153008a6ea",
-      "data/experiment_022_blocked_results.json": "4ed87ec95fcea8110525453942bcc3a7d092625ed341570ed788ccef939116e8",
-      "experiment-22.html": "41ecc0c97acbdb08336f2b0f1c33d776487353194ac519eeb019105abcbcd13b"
+      "data/experiment_022_blocked_results.json": "4ed87ec95fcea8110525453942bcc3a7d092625ed341570ed788ccef939116e8"
     }
   },
   {
@@ -774,14 +763,13 @@
     "model": "not run",
     "report": "data/experiment_023_blocked_report.md",
     "results": "data/experiment_023_blocked_results.json",
-    "page": "experiment-23.html",
+    "page": null,
     "version": 1,
     "supersedes": null,
-    "superseded_by": null,
+    "superseded_by": "EXP-023-V2",
     "reviewed_sources": {
       "data/experiment_023_blocked_report.md": "13e21e250f1f4c57023d23c7ab712c4294e8338637a40e4b1934e77320fa203f",
-      "data/experiment_023_blocked_results.json": "04e4048c7e9f5039e4c65c88dc000ed33b20f9f531497d403da08dcb86282ace",
-      "experiment-23.html": "548d255614a4fd6f87a32b905b2973b8d29fcfac0f5d213fa8212c0bb5b7b3cf"
+      "data/experiment_023_blocked_results.json": "04e4048c7e9f5039e4c65c88dc000ed33b20f9f531497d403da08dcb86282ace"
     }
   },
   {
@@ -810,6 +798,354 @@
       "data/experiment_026_shoe_tiein_report.md": "00dd247f3b7366680cf7af8611a188e10b6f3f239e1dad2753c393d6002561dd",
       "data/experiment_026_shoe_tiein_results.json": "4ba95f082593b1f63faacafe95b437ce6f88538a2e05cb3bdf6ab5dd94b01e5c",
       "experiment-26.html": "951bf0a84c148dbca15a8db5cb21500f625c34c727d931b1aa0a7dc688519698"
+    }
+  },
+  {
+    "id": "EXP-012-V2",
+    "number": 12,
+    "version": 2,
+    "supersedes": "EXP-012",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Kynurenine Pathway Dysregulation in HD: KMO, IDO1, and QUIN/KYNA Imbalance",
+    "question": "1. How well does QUIN/KYNA imbalance explain MSN/SPN vulnerability in HD striatum? 2. Can KMO inhibition (CHDI-00340246, Ro61-8048) reduce HD pathology independently of mHTT lowering? 3. Is IDO1 inhibition (epacadostat repurposing) tractable for HD neuropsychiatric symptoms? 4. Does kynurenine pathway dysregulation interact with other HD mechanisms (NAD+/h021, neuroinflam/h001)?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "The human signal is real but early only: 3-hydroxykynurenine and quinolinic acid rise three to ten fold at grade 0 to 1 and are normal by grade 2. A purpose-built KMO inhibitor hit the pathway in HD mice, restored electrophysiology and changed no behaviour, and the 2011 JM6 result came from a sub-0.1 percent impurity. The open questions are timing and cognitive endpoints, not whether the pathway moves.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_012_kynurenine_report.md",
+    "results": "data/experiment_012_kynurenine_results.json",
+    "page": "experiment-12.html",
+    "reviewed_sources": {
+      "data/experiment_012_kynurenine_report.md": "a37188a16e880da95081a5a1fe2557348f38a91b9f686e906b1053774a494ae5",
+      "data/experiment_012_kynurenine_results.json": "1684f9988b7c6341400d603cd394fd0e6890a69ec8d5c5fc5062c72199c3037d",
+      "experiment-12.html": "edbc3f76afc8514b5baf0a820c847efcdbbc6e2cb4f2c910a77afeeeff8da275"
+    }
+  },
+  {
+    "id": "EXP-013-V2",
+    "number": 13,
+    "version": 2,
+    "supersedes": "EXP-013",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Complement Cascade & Neuroinflammation in HD",
+    "question": "Is complement-mediated synaptic pruning a tractable therapeutic target in Huntington's Disease?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "The most complete evidence chain in these twelve experiments. Human post-mortem tissue, elevated complement in premanifest patients' CSF that tracks disease burden, a mechanism for why the cortico-striatal circuit specifically dies, and a C1q blocking antibody that prevented synapse loss and rescued cognitive deficits. What is missing is a brain-exposed anti-C1q programme; the approved complement drugs are peripheral.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_013_complement_report.md",
+    "results": "data/experiment_013_complement_results.json",
+    "page": "experiment-13.html",
+    "reviewed_sources": {
+      "data/experiment_013_complement_report.md": "2dd55e2e9d3e4206e6f674d7358e02fea38ec03e1172200f9baf10479b1a1182",
+      "data/experiment_013_complement_results.json": "624fa87b324259f05ea0efbb918af6bd0324d34001a642428d6998f2e59c7464",
+      "experiment-13.html": "4b771c2fc802e2c0365f8413670924c22bf4a0f60bcb3d104f5ce5f0efdc3f94"
+    }
+  },
+  {
+    "id": "EXP-014-V2",
+    "number": 14,
+    "version": 2,
+    "supersedes": "EXP-014",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Cognitive Pharmacotherapy in Huntington's Disease",
+    "question": "Which pharmacological approaches best target cognitive decline in HD, and does the cholinergic system offer a tractable repurposing opportunity?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "Cholinesterase inhibitors have failed in HD twice over twelve years, and the corpus suggests why: HD loses the acetylcholine rather than the receptors. The unexpected finding is varenicline, an approved partial nicotinic agonist, which improved motor coordination, memory and depressive-like behaviour together in 15-month-old YAC128 mice. It is now hypothesis h084.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_014_cognitive_pharmacotherapy_report.md",
+    "results": "data/experiment_014_cognitive_pharmacotherapy_results.json",
+    "page": "experiment-14.html",
+    "reviewed_sources": {
+      "data/experiment_014_cognitive_pharmacotherapy_report.md": "c504c2fe29b71136e1dd02aeec8d7e9f4b3e3d90665f659905b834b1f7fd0245",
+      "data/experiment_014_cognitive_pharmacotherapy_results.json": "cfb03b7459e1eae22c8997ebc4172c3f9becdb27f0048d378dacb5a9e63df439",
+      "experiment-14.html": "21800ccb2a2bbc32b1732b9c95924c67ed1b8a37e6f2d0fadc153a84a56ee1cc"
+    }
+  },
+  {
+    "id": "EXP-015-V2",
+    "number": 15,
+    "version": 2,
+    "supersedes": "EXP-015",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "SEMA4D Neuroinflammation Axis in Huntington's Disease",
+    "question": "Does semaphorin 4D (SEMA4D) / Plexin-B1 signaling represent a tractable upstream neuroinflammation target in HD, and what is the evidence for pepinemab (VX15/2503) beyond the SIGNAL-HD Phase 2 trial?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "SIGNAL missed both coprimary endpoints, its cognitive p values are one-sided and both confidence intervals cross zero, and the literature now describes the trial in terms that read as a success. The drug and the target are real; the citation trail is not. Pepinemab's score moved from 70 to 60 and its endpoint status is now recorded.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_015_sema4d_report.md",
+    "results": "data/experiment_015_sema4d_neuroinflammation_results.json",
+    "page": "experiment-15.html",
+    "reviewed_sources": {
+      "data/experiment_015_sema4d_report.md": "5d6e1547af1ba310238b6b7c1e90688b2bd2a1b0e63970a4cf11af301282ee32",
+      "data/experiment_015_sema4d_neuroinflammation_results.json": "aec5bec0b9e076bd5c467bd3b2536ba743bcd4ac3a9ca8c442aa425b6ba02def",
+      "experiment-15.html": "692739dbbcc17cf7e9b07d75115f499a90c1cf6702ebdc3996626b767df31ac8"
+    }
+  },
+  {
+    "id": "EXP-016-V2",
+    "number": 16,
+    "version": 2,
+    "supersedes": "EXP-016",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Mitochondrial Membrane Stabilization in HD",
+    "question": "1. Is Complex II (succinate dehydrogenase) loss a driver or consequence of mHTT toxicity? 2. Does cardiolipin disruption precede or follow mHTT aggregation in HD neurons? 3. What is the therapeutic window for elamipretide (SS-31) in HD striatum? 4. How does inner mitochondrial membrane (IMM) stabilization compare to NAD+ restoration (h021)? 5. Can combining IMM stabilization (elamipretide) with NAD+ precursors (NR/NMN) rescue energy failure?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "The cristae phenotype is real and visible even in patient skin fibroblasts, but nothing in the corpus links cardiolipin itself to HD, and elamipretide's best human evidence is an open-label extension in eight people after the randomised crossover arm missed both primary endpoints in Barth syndrome. A gap, usefully identified.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_016_mitochondrial_membrane_report.md",
+    "results": "data/experiment_016_mitochondrial_membrane_results.json",
+    "page": "experiment-16.html",
+    "reviewed_sources": {
+      "data/experiment_016_mitochondrial_membrane_report.md": "3f30535e0be22d1b6aeefd3bddd8838766557cbd3be55d82566cca0bc1e07362",
+      "data/experiment_016_mitochondrial_membrane_results.json": "1290796f9409afa4642ce04a0483bfdde00d2f0c874ed0bc2da1fc9ce9c42b86",
+      "experiment-16.html": "fabe74ab7e22024e6bc305e9a36963d5acc196006089db9d3c1f4cad2f6a5c2a"
+    }
+  },
+  {
+    "id": "EXP-017-V2",
+    "number": 17,
+    "version": 2,
+    "supersedes": "EXP-017",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD",
+    "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1α signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "PDE10A is the best progression biomarker in HD, falling up to 25 years before predicted onset, and one mouse study restored electrophysiology without restoring behaviour. The finding that changes the reading: de novo PDE10A mutations cause childhood chorea with bilateral striatal lesions, so losing this enzyme's effect in humans produces something like the disease.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_017_pde10a_report.md",
+    "results": "data/experiment_017_pde10a_striatal_rescue_results.json",
+    "page": "experiment-17.html",
+    "reviewed_sources": {
+      "data/experiment_017_pde10a_report.md": "877c082c6e6e3935f8571947a2b7f2a79d61e4e57d0a6f85bea2b96f314c074e",
+      "data/experiment_017_pde10a_striatal_rescue_results.json": "45ad99e2a15f04626dc03ae9f0f439282159c66d58ca17a1c89c4858150b90bd",
+      "experiment-17.html": "ede61aaf1eabb2d70304444705cf55e0817970d82e1e9eb91c0d50e1868cf110"
+    }
+  },
+  {
+    "id": "EXP-018-V2",
+    "number": 18,
+    "version": 2,
+    "supersedes": "EXP-018",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "GLP-1R Agonists: Neuroprotection Repurposing for HD",
+    "question": "1. What is the evidence for GLP-1R expression and function in HD-vulnerable circuits (striatum, cortex, hippocampus)? 2. Do GLP-1R agonists (exendin-4, liraglutide, semaglutide) reduce neurodegeneration in HD mouse models, and via which pathways? 3. How does the SPARK trial (lixisenatide in PD, Lancet 2024) de-risk the HD repurposing",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "Twelve papers that name HD are reviews; two test it, one in vitro and one a two-week mouse study with no motor benefit. A network meta-analysis of 22 randomised trials and 138,282 participants found no preventive effect for the class in any neurodegenerative condition. And the class works by appetite suppression in a disease of involuntary weight loss. Scored down from 74 to 52.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_018_glp1r_report.md",
+    "results": "data/experiment_018_glp1r_neurodegeneration_results.json",
+    "page": "experiment-18.html",
+    "reviewed_sources": {
+      "data/experiment_018_glp1r_report.md": "ec188828d582598ccc2e4efb8a805d101693fcd28083007027b367f35d3c3796",
+      "data/experiment_018_glp1r_neurodegeneration_results.json": "3f9b05f46c83097005ac9a3d8eb7b250133bd85257e14f286722b2e06b9f9293",
+      "experiment-18.html": "44113f2bf256573c4d5303169f893d7aa93b9fecea784340542971ffbc681a38"
+    }
+  },
+  {
+    "id": "EXP-019-V2",
+    "number": 19,
+    "version": 2,
+    "supersedes": "EXP-019",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "MPC Inhibition & ISR Normalization in HD",
+    "question": "Does inhibiting the Mitochondrial Pyruvate Carrier (MPC) to attenuate Integrated Stress Response (ISR) overactivation represent a viable disease-modification strategy for Huntington's Disease?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "A 2026 HD cell result and an in vivo Parkinson's precedent for mitochondrial pyruvate carrier inhibition, sitting on top of an unresolved contradiction: the corpus cannot agree whether the integrated stress response should be turned up or down in HD. Worth an experiment precisely because both directions have support.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_019_mpc_isr_report.md",
+    "results": "data/experiment_019_mpc_isr_results.json",
+    "page": "experiment-19.html",
+    "reviewed_sources": {
+      "data/experiment_019_mpc_isr_report.md": "60a863d33a3d2bc3806c6cb2b57cc105c39c5e4e3668336d02ee20166fc3ffb8",
+      "data/experiment_019_mpc_isr_results.json": "87d63564fef4560244a0494054f0ed72475c8c3e691129a14b93109b68fe95d0",
+      "experiment-19.html": "23719be2ec819d619f479cb0360e9ead892605eb50aa33a9fda1d8d242169c13"
+    }
+  },
+  {
+    "id": "EXP-020-V2",
+    "number": 20,
+    "version": 2,
+    "supersedes": "EXP-020",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Ferroptosis & Iron Chelation in HD",
+    "question": "Is ferroptosis (iron-dependent, GPX4-regulated lipid peroxidation cell death) a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "Deferiprone lowered brain iron exactly as designed and made patients measurably worse in both large randomised trials: 9.3 points worse on MDS-UPDRS in early Parkinson's, and accelerated cognitive decline with increased frontal volume loss in early Alzheimer's. Target engagement confirmed, direction of effect harmful, twice. Scored down from 65 to 38.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_020_ferroptosis_report.md",
+    "results": "data/experiment_020_ferroptosis_iron_chelation_results.json",
+    "page": "experiment-20.html",
+    "reviewed_sources": {
+      "data/experiment_020_ferroptosis_report.md": "438fb2875c7abfb83ad8be5679160f4aafd3f473e75b7f1653a4bae7d0d759ba",
+      "data/experiment_020_ferroptosis_iron_chelation_results.json": "1ea5ebea32f5ba2cede479d46cdc073fb61ff6a33b485d2ebf1074b4bfa31a72",
+      "experiment-20.html": "5f383b8e513a4b4d55acc5620b6a78a2c1c80da3cf53d729b732477bf0161576"
+    }
+  },
+  {
+    "id": "EXP-021-V2",
+    "number": 21,
+    "version": 2,
+    "supersedes": "EXP-021",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "cGAS-STING Innate Immune Pathway in HD",
+    "question": "Does mHTT-driven mitochondrial DNA (mtDNA) release activate the cGAS-STING innate immune axis in HD striatal neurons, and can STING inhibitors suppress the resulting type I interferon neuroinflammatory cascade to slow HD neurodegeneration?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "One mechanism joins HD's DNA repair modifiers to its immune activation: mutant huntingtin fails to stabilise MLH1, DNA excision runs away, cytosolic DNA accumulates and cGAS-STING fires. cGAS is raised in HD striatal cells, with micronuclei in HD stem cell-derived neurons. Inhibitors exist and nobody has given one to an HD mouse. Scored up from 62 to 72.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_021_cgas_sting_report.md",
+    "results": "data/experiment_021_cgas_sting_innate_immunity_results.json",
+    "page": "experiment-21.html",
+    "reviewed_sources": {
+      "data/experiment_021_cgas_sting_report.md": "f7ff0645f4559920fe270f9e185333b5fa4ec8fd15b86508208643f8b2704009",
+      "data/experiment_021_cgas_sting_innate_immunity_results.json": "d7b78b3f674e27f0dd642d33736320553787ad3219461a5641d045aa42aa1aa2",
+      "experiment-21.html": "a7515ad5806416865dded4395e632bb57c598e021549284b0b3ce89ce7bc6383"
+    }
+  },
+  {
+    "id": "EXP-022-V2",
+    "number": 22,
+    "version": 2,
+    "supersedes": "EXP-022",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Adenosine A2A Receptor Antagonism for HD MSN Protection",
+    "question": "1. What is the mechanistic basis for A2A receptor overactivation in HD striatal MSNs? 2. Does istradefylline rescue HD phenotypes in R6/2 or zQ175 models? 3. What is the A2AR-cAMP-PKA-BDNF signaling cascade in MSN vulnerability? 4. How does A2A antagonism compare with or complement PDE10A inhibition? 5. Is there epidemiological evidence linking caffeine intake to delayed HD onset? 6. What is the druggability and CNS pharmacology of A2A antagonists? 7. Are there HD-specific A2A receptor expressio",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "The approved A2A antagonist belongs to Parkinson's. In HD the one human-relevant signal points the other way, with caffeine above 190 mg a day associated with earlier age at onset; chronic blockade lowers full-length TrkB, and receptor knockout triples extracellular glutamate. These searches also turned up the PDE10A chorea mutations that experiment 17 missed. Scored down from 69 to 48.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_022_adenosine_a2a_report.md",
+    "results": "data/experiment_022_results.json",
+    "page": "experiment-22.html",
+    "reviewed_sources": {
+      "data/experiment_022_adenosine_a2a_report.md": "f64fc7aff04bdd44da5aa88d6864c244d9738adb104184752aed68c2a79fd6c2",
+      "data/experiment_022_results.json": "941ebaa9c12379d4c50545ce73399908c2aad40962af53d2da0cbe1e28afd9bf",
+      "experiment-22.html": "283158251087b374c261cedc74cfa9a91ea849a7621ebd9fc78053b5e9d083e8"
+    }
+  },
+  {
+    "id": "EXP-023-V2",
+    "number": 23,
+    "version": 2,
+    "supersedes": "EXP-023",
+    "superseded_by": null,
+    "status": "published",
+    "run_state": "completed",
+    "title": "Thiamine + Biotin TCA Cycle Rescue in HD",
+    "question": "Can high-dose thiamine and biotin restore TCA cycle enzyme activity in HD striatum, and what is the mechanistic overlap with BTBGD?",
+    "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
+    "model": "none (papers gathered without a model; abstracts read by Claude)",
+    "summary": "Thiamine-responsive basal ganglia disease proves that a vitamin can rescue this kind of lesion, but nobody has measured thiamine-dependent enzyme activity in HD at all. This is a measurement question before it is a treatment one, and the measurement is cheap.",
+    "limitations": [
+      "Read from PubMed abstracts, not full text.",
+      "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
+      "Several conclusions rest on single papers with no replication in this corpus.",
+      "Not medical advice. We are data scientists, not doctors."
+    ],
+    "published_date": "2026-12-27",
+    "report": "data/experiment_023_thiamine_tca_report.md",
+    "results": "data/experiment_023_thiamine_biotin_tca_rescue_results.json",
+    "page": "experiment-23.html",
+    "reviewed_sources": {
+      "data/experiment_023_thiamine_tca_report.md": "c3ad32ec181e9e50aec1e9b11408a1a7df6307810d592ff59fdbabb3e381a31f",
+      "data/experiment_023_thiamine_biotin_tca_rescue_results.json": "2f99d56cb8b55ee628c7def765c6403c78a72603a9dc92090e9ded666b899115",
+      "experiment-23.html": "11ae92912ffdf2a646771091b00703dca15bebb5c86eaed4b59c0de0acc85a1b"
     }
   }
 ]

@@ -1,6 +1,6 @@
 # Experiment 12: is the kynurenine pathway still a credible target in Huntington's disease?
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 94 PubMed records, 1984 to 2027, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
 **Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
 **For education only. Not medical advice.**

@@ -2,7 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SEMA4D Neuroinflammation Axis in Huntington&#x27;s Disease | HD Research Hub</title>
+<title>SEMA4D Neuroinflammation Axis in Huntington's Disease | HD Research Hub</title>
+<meta name="description" content="SIGNAL missed both coprimary endpoints, its cognitive p values are one-sided and both confidence intervals cross zero, and the literature now describes the trial in terms that read"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="shared.css" rel="stylesheet"/>
@@ -14,16 +15,40 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #15 · October 4, 2026 · version 1 · first run, no model</p>
-  <h1 class="text-3xl font-bold mb-6">SEMA4D Neuroinflammation Axis in Huntington&#x27;s Disease</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-  <p>The script states this question. It was not tested here: Does semaphorin 4D (SEMA4D) / Plexin-B1 signaling represent a tractable upstream neuroinflammation target in HD, and what is the evidence for pepinemab (VX15/2503) beyond the SIGNAL-HD Phase 2 trial?</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-  <p>Checked that <code>run_experiment_15_sema4d_neuroinflammation.py</code> exists and was not run. No local Ollama server and no Gemini key were available, so the script was not started.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-  <p>No papers, scores, or biological findings. This run stops at the blocker.</p>
-  <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_015_blocked_report.md">data/experiment_015_blocked_report.md</a>.</p>
-  <p class="mt-6 text-sm text-stone-500">updated by recording the blocked run instead of leaving the script unpublished and empty.</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #15 · December 27, 2026 · version 2 · read by Claude, no model scoring</p>
+  <h1 class="text-3xl font-bold mb-6">SEMA4D Neuroinflammation Axis in Huntington's Disease</h1>
+  <p class="mb-6">SIGNAL missed both coprimary endpoints, its cognitive p values are one-sided and both confidence intervals cross zero, and the literature now describes the trial in terms that read as a success. The drug and the target are real; the citation trail is not. Pepinemab's score moved from 70 to 60 and its endpoint status is now recorded.</p>
+  <p class="mb-4"><strong>Date:</strong> December 27, 2026</p>
+  <p class="mb-4"><strong>Corpus:</strong> 70 PubMed records, 2003 to 2026, gathered on 26 December 2026 by <code>src/gather_experiment_inputs.py</code>. This experiment's original searches returned almost nothing, so they were loosened into their component concepts; both the original and the loosened strings are stored in the results file.</p>
+  <p class="mb-4"><strong>Who read them:</strong> Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">Pepinemab is the HD drug candidate with the most unusual mechanism: an antibody that blocks a signalling molecule to calm reactive astrocytes rather than to clear a protein. The experiment asks what the SIGNAL trial actually showed.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What the corpus supports</h2>
+  <p class="mb-4"><strong>The target is present in human HD brain, and it does what the hypothesis needs.</strong> SEMA4D is upregulated in neurons in post-mortem HD and Alzheimer's brain, with reactive astrocytes sitting in close proximity to the neurons expressing it, and antibody blockade prevents loss of GABAergic synapses and restores spatial memory in a mouse model (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/35933420/" target="_blank" rel="noopener noreferrer">PMID 35933420</a>). In YAC128 mice, anti-SEMA4D immunotherapy improved neuropathology and, in the authors' own wording, &quot;some&quot; cognitive impairment (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/25662335/" target="_blank" rel="noopener noreferrer">PMID 25662335</a>).</p>
+  <p class="mb-4"><strong>Neuroinflammation in HD genuinely starts early.</strong> PET with PK11195 shows increased microglial activation in both symptomatic and presymptomatic gene carriers, with striatal microglial activation correlating with D2 receptor dysfunction (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/17352938/" target="_blank" rel="noopener noreferrer">PMID 17352938</a>). A drug aimed at glial reactivity therefore has a defensible early window.</p>
+  <p class="mb-4"><strong>The antibody itself is well characterised and safe at dose.</strong> VX15/2503 was raised in SEMA4D-deficient mice and humanised as an IgG4 (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/26431358/" target="_blank" rel="noopener noreferrer">PMID 26431358</a>), and cancer trials in non-small cell lung cancer and melanoma establish tolerability and a recommended dose (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/33820783/" target="_blank" rel="noopener noreferrer">PMID 33820783</a>, <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/42982815/" target="_blank" rel="noopener noreferrer">PMID 42982815</a>). In SIGNAL, serious treatment-emergent adverse events were lower on drug than on placebo, 5 percent against 9 percent.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What SIGNAL showed, stated plainly</h2>
+  <p class="mb-4">SIGNAL randomised 265 gene expansion carriers, 179 early manifest and 86 late prodromal, to 18 monthly infusions. The coprimary outcomes in the early manifest cohort were a two-item cognitive assessment and clinical global impression of change. The cognitive differences at month 17 were -1.98 on one-touch stockings of Cambridge, 95 percent CI -4.00 to 0.05, one-sided p = 0.028, and 1.43 on paced tapping, 95 percent CI -0.37 to 3.23, one-sided p = 0.06. No significant treatment effect was seen on clinical global impression of change, and <strong>the study did not meet its prespecified coprimary endpoints</strong> (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/35941373/" target="_blank" rel="noopener noreferrer">PMID 35941373</a>).</p>
+  <p class="mb-4">Both cognitive confidence intervals cross zero, and the p values are one-sided. A one-sided p of 0.028 corresponds to about 0.056 two-sided, which is the conventional threshold missed rather than met.</p>
+  <p class="mb-4"><strong>The framing in the follow-up literature does not match that.</strong> A 2025 review of the same programme states that pepinemab &quot;has demonstrated a favorable safety profile and treatment benefits in fluid biomarkers, imaging endpoints, and measures of cognitive function that encourage continued development&quot; (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/40007468/" target="_blank" rel="noopener noreferrer">PMID 40007468</a>). Every individual word there may be defensible, and the trial did report secondary and exploratory signals, but a reader who sees only that sentence would not know the trial missed both coprimary endpoints. This is worth flagging because our own chatbot and hypothesis pages will cite reviews like this one, and a summary of a summary is where this kind of drift becomes a false claim.</p>
+  <p class="mb-4"><strong>The preclinical synapse result is not from an HD model.</strong> The GABAergic synapse rescue and spatial memory restoration in the astrocyte paper were obtained in the CVN Alzheimer's model; the HD contribution of that study is the immunohistochemistry showing SEMA4D upregulation (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/35933420/" target="_blank" rel="noopener noreferrer">PMID 35933420</a>). The HD efficacy evidence rests on the 2015 YAC128 study.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Three things worth doing with this</h2>
+  <p class="mb-4">Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+  <li><strong>Record endpoint status, not just direction, for every trial we cite.</strong> &quot;Showed benefit on cognitive measures&quot; and &quot;missed its coprimary endpoint&quot; are both true of SIGNAL. Our hypothesis tracker should carry the second alongside the first, or it will overstate this drug, and others like it.</li>
+  <li><strong>The late prodromal cohort is the interesting one.</strong> The microglial PET evidence says the target is engaged before symptoms, and SIGNAL's prodromal arm was 86 people, too small to settle anything. If this mechanism works anywhere it is probably there, which is an argument about trial design rather than about the molecule.</li>
+  <li><strong>Treat one-sided p values as a flag in our own reading.</strong> Nothing in the paper is hidden, but a pipeline that extracts &quot;p = 0.028&quot; without the word &quot;one-sided&quot; will record a positive trial. That is a concrete thing to guard in our extraction code.</li>
+  </ul>
+  <h2 class="text-xl font-bold mt-8 mb-2">Honest limits of this write-up</h2>
+  <p class="mb-4">I read abstracts, not full text, so the fluid biomarker and imaging results the review refers to are not assessed here; they may well be substantive. Because this experiment's searches were loosened, the tail of this corpus drifts off-topic, into semaphorin 4D in bone and vascular biology and into general microglia and carotenoid reviews, and I have not used those. The arithmetic converting a one-sided p to two-sided is mine and assumes a symmetric test.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <p class="mb-4">```bash</p>
+  <p class="mb-4">python3 src/gather_experiment_inputs.py --experiment 15   # 70 papers, no model</p>
+  <p class="mb-4">```</p>
+  <p class="mb-4">Raw records, with both the original and loosened searches: <code>data/experiment_015_sema4d_neuroinflammation_results.json</code> on branch <code>claude/exp012-inputs-1798330495</code>.</p>
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_015_sema4d_report.md">data/experiment_015_sema4d_report.md</a>. Papers and searches: <a class="underline" href="data/experiment_015_sema4d_neuroinflammation_results.json">data/experiment_015_sema4d_neuroinflammation_results.json</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Version 2 replaces the version 1 record, which reported that this script had never been run.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-015">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

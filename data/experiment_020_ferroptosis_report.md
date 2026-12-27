@@ -1,6 +1,6 @@
 # Experiment 20: ferroptosis and iron chelation, where the clinical evidence points the wrong way
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 32 PubMed records, 2004 to 2026, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
 **Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
 **For education only. Not medical advice.**

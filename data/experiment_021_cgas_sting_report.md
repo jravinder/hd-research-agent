@@ -1,6 +1,6 @@
 # Experiment 21: cGAS-STING in HD, where the DNA repair modifiers and the immune response meet
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 78 PubMed records, 2015 to 2026, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned eight papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.
 **Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
 **For education only. Not medical advice.**

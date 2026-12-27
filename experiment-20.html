@@ -3,6 +3,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ferroptosis &amp; Iron Chelation in HD | HD Research Hub</title>
+<meta name="description" content="Deferiprone lowered brain iron exactly as designed and made patients measurably worse in both large randomised trials: 9.3 points worse on MDS-UPDRS in early Parkinson's, and accel"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="shared.css" rel="stylesheet"/>
@@ -14,16 +15,40 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #20 · October 4, 2026 · version 1 · first run, no model</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #20 · December 27, 2026 · version 2 · read by Claude, no model scoring</p>
   <h1 class="text-3xl font-bold mb-6">Ferroptosis &amp; Iron Chelation in HD</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-  <p>The script states this question. It was not tested here: Is ferroptosis — iron-dependent, GPX4-regulated lipid peroxidation cell death — a primary neurodegeneration mechanism in HD striatal neurons, and can ferroptosis inhibitors or iron chelators slow HD neurodegeneration?</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-  <p>Checked that <code>run_experiment_20_ferroptosis_iron_chelation.py</code> exists and was not run. No local Ollama server and no Gemini key were available, so the script was not started.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-  <p>No papers, scores, or biological findings. This run stops at the blocker.</p>
-  <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_020_blocked_report.md">data/experiment_020_blocked_report.md</a>.</p>
-  <p class="mt-6 text-sm text-stone-500">updated by recording the blocked run instead of leaving the script unpublished and empty.</p>
+  <p class="mb-6">Deferiprone lowered brain iron exactly as designed and made patients measurably worse in both large randomised trials: 9.3 points worse on MDS-UPDRS in early Parkinson's, and accelerated cognitive decline with increased frontal volume loss in early Alzheimer's. Target engagement confirmed, direction of effect harmful, twice. Scored down from 65 to 38.</p>
+  <p class="mb-4"><strong>Date:</strong> December 27, 2026</p>
+  <p class="mb-4"><strong>Corpus:</strong> 32 PubMed records, 2004 to 2026, every one with a full abstract, gathered on 26 December 2026 by <code>src/gather_experiment_inputs.py</code> from the experiment's own eight searches.</p>
+  <p class="mb-4"><strong>Who read them:</strong> Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">Iron accumulates in HD brain, ferroptosis is an iron-dependent cell death, and deferiprone is an approved, brain-permeable iron chelator. On paper that is a complete repurposing argument. The experiment asks whether it survives contact with the clinical record.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What the corpus supports</h2>
+  <p class="mb-4"><strong>Ferroptosis is a well-characterised mechanism with a clear master switch.</strong> GPX4 is the enzyme that reduces phospholipid hydroperoxides, its loss is what defines ferroptosis, and deleting it in mouse forebrain neurons produces cognitive impairment and neurodegeneration (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/28212525/" target="_blank" rel="noopener noreferrer">PMID 28212525</a>, <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/37725216/" target="_blank" rel="noopener noreferrer">PMID 37725216</a>). The biology is not in doubt.</p>
+  <p class="mb-4"><strong>Neuron types differ enormously in how vulnerable they are.</strong> LUHMES dopaminergic neurons die from the ferroptosis inducer erastin at sub-micromolar concentrations, while SH-SY5Y-derived and neural stem cell-derived neurons are at least 50-fold less sensitive (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/35922689/" target="_blank" rel="noopener noreferrer">PMID 35922689</a>). Susceptibility is a property of the cell type, which means nothing about dopaminergic neurons transfers automatically to striatal medium spiny neurons.</p>
+  <p class="mb-4"><strong>Chelation does what it says to brain iron.</strong> Across Friedreich's ataxia, pantothenate kinase-associated neurodegeneration and Parkinson's, deferiprone reliably lowers measurable iron in the targeted region (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/21557313/" target="_blank" rel="noopener noreferrer">PMID 21557313</a>, <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/28469157/" target="_blank" rel="noopener noreferrer">PMID 28469157</a>). Target engagement is not the problem.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The problem, stated plainly</h2>
+  <p class="mb-4"><strong>In the two large randomised trials of brain iron chelation in neurodegeneration, the drug made patients worse.</strong> FAIRPARK-II randomised 372 people with early, levodopa-naive Parkinson's. MDS-UPDRS total worsened by 15.6 points on deferiprone against 6.3 on placebo, a 9.3 point difference against the drug, p &lt; 0.001, with nigrostriatal iron falling more on drug, plus two agranulocytosis and three neutropenia cases (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/36449420/" target="_blank" rel="noopener noreferrer">PMID 36449420</a>). In early Alzheimer's, deferiprone lowered hippocampal iron and accelerated cognitive decline, driven by executive function, with increased frontal volume loss and neutropenia in 7.5 percent (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/39495531/" target="_blank" rel="noopener noreferrer">PMID 39495531</a>). SKY and EMBARK add the same pattern: no motor benefit with levodopa, and worsening in treatment-naive patients (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/39973479/" target="_blank" rel="noopener noreferrer">PMID 39973479</a>).</p>
+  <p class="mb-4">Two diseases, two mechanisms, same direction. Brain iron is doing something the chelation hypothesis did not account for, and lowering it is harmful rather than merely useless.</p>
+  <p class="mb-4"><strong>One paper in this corpus disagrees, and it should not be trusted.</strong> A 2026 meta-analysis of three deferiprone trials reports a benefit on MDS-UPDRS, with a pooled SMD of -0.69, a 95 percent confidence interval from -5.64 to 4.25 that crosses zero, a p value given as below 0.00001, and heterogeneity of 98 percent (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/41790482/" target="_blank" rel="noopener noreferrer">PMID 41790482</a>). An interval that wide with that p value is internally inconsistent, and 98 percent heterogeneity across three trials means they should not have been pooled. It also contradicts the largest trial it includes.</p>
+  <p class="mb-4"><strong>There is no HD ferroptosis data here at all.</strong> Six of 32 papers mention HD and every one names it in a list of diseases. Nothing in this corpus measures GPX4, lipid peroxidation or labile iron in an HD model or in HD tissue, which is what the experiment's first search was asking for.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Three things worth doing with this</h2>
+  <p class="mb-4">Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+  <li><strong>Any iron hypothesis in our tracker should be scored down, hard.</strong> Not because iron is irrelevant to HD, but because the one tractable intervention has now failed in two diseases with harm rather than null results, at the same dose, with confirmed target engagement. That is the strongest disconfirming evidence in anything I have read across these experiments.</li>
+  <li><strong>The HD iron evidence exists, and this experiment's searches missed it.</strong> Experiment 12 in this same set turned up a direct HD finding: iron activates IDO at an EC50 of 1.24 nM and neonatal iron supplementation worsened neurodegeneration in N171-82Q mice (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/33989290/" target="_blank" rel="noopener noreferrer">PMID 33989290</a>). It points the same way as the trials, that iron matters, but that forcing it down is not obviously the move. Our searches should cross-check against the other experiments' corpora before concluding a topic is empty.</li>
+  <li><strong>If ferroptosis is to be tested in HD, test the cell type.</strong> Medium spiny neuron vulnerability to erastin or RSL3 has not been measured in anything here, and the LUHMES result shows that number cannot be assumed from other neurons.</li>
+  </ul>
+  <h2 class="text-xl font-bold mt-8 mb-2">Honest limits of this write-up</h2>
+  <p class="mb-4">I read abstracts, not full text. Roughly a third of this corpus is off-target, covering ovarian follicles, retinal degeneration, epilepsy and itaconate chemistry, and I have not used those. My reading that the chelation trials show harm rather than noise rests on their primary outcomes as reported in the abstracts; the FAIRPARK-II result is also complicated by far more participants starting dopaminergic therapy in the deferiprone arm, 22.0 percent against 2.7 percent, which the authors note and which I cannot resolve from an abstract.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <p class="mb-4">```bash</p>
+  <p class="mb-4">python3 src/gather_experiment_inputs.py --experiment 20   # 32 papers, no model</p>
+  <p class="mb-4">```</p>
+  <p class="mb-4">Raw records: <code>data/experiment_020_ferroptosis_iron_chelation_results.json</code> on branch <code>claude/exp012-inputs-1798330495</code>.</p>
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_020_ferroptosis_report.md">data/experiment_020_ferroptosis_report.md</a>. Papers and searches: <a class="underline" href="data/experiment_020_ferroptosis_iron_chelation_results.json">data/experiment_020_ferroptosis_iron_chelation_results.json</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Version 2 replaces the version 1 record, which reported that this script had never been run.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-020">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

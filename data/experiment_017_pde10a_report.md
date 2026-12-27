@@ -1,6 +1,6 @@
 # Experiment 17: PDE10A in Huntington's disease, a target that disappears as the disease advances
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 20 PubMed records, 2006 to 2025, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
 **Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
 **For education only. Not medical advice.**
