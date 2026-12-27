@@ -21,6 +21,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from evidence_quality import ENDPOINT_LABELS, MODEL_LABELS, describe  # noqa: E402
+
 DATA = ROOT / "data"
 OUTPUT = ROOT / "hypotheses.html"
 
@@ -104,6 +107,54 @@ def score_band(score: int) -> str:
     if score >= 70:
         return "mid"
     return "low"
+
+
+def evidence_marks(entry, tone: str = "for") -> str:
+    """Where a finding came from, shown next to it.
+
+    Read on 2026-12-27 across the never-run experiments: toxin-model studies and
+    genetic-model studies were being presented identically, and a trial that
+    missed its primary endpoint reads as a positive finding once it has been
+    summarised. A reader cannot tell any of that from the sentence alone, so the
+    labels recorded with the evidence are shown here.
+    """
+    entry = entry if isinstance(entry, dict) else {"finding": str(entry or "")}
+    if tone != "for":
+        # Deriving a label from a sentence is only worth the risk where a weak
+        # study could read as support. Against-evidence keeps whatever labels
+        # were recorded with it and nothing is inferred.
+        return "".join(_mark_html(entry))
+    if not entry.get("model_type") and not entry.get("endpoint_status"):
+        # Older entries are plain sentences with no labels recorded. Read the
+        # sentence itself, and show only what it says plainly: a toxin model, a
+        # review, a missed endpoint, a one-sided p value. Anything less clear
+        # stays unlabelled rather than guessed at.
+        derived = describe(str(entry.get("finding") or entry.get("text") or ""))
+        entry = dict(entry)
+        if derived["model_type"] in {"toxin_model", "review"}:
+            entry["model_type"] = derived["model_type"]
+        if derived["endpoint_status"] in {"missed", "worse_on_drug"}:
+            entry["endpoint_status"] = derived["endpoint_status"]
+        if derived["one_sided_p"]:
+            entry["one_sided_p"] = True
+    return "".join(_mark_html(entry))
+
+
+def _mark_html(entry: dict) -> list:
+    marks = []
+    model = str(entry.get("model_type") or "")
+    if model and model != "unknown":
+        marks.append((MODEL_LABELS.get(model, model),
+                      "warn" if model in {"toxin_model", "review"} else ""))
+    endpoint = str(entry.get("endpoint_status") or "")
+    endpoint_text = ENDPOINT_LABELS.get(endpoint, "")
+    if endpoint_text:
+        marks.append((endpoint_text,
+                      "warn" if endpoint in {"missed", "worse_on_drug"} else ""))
+    if entry.get("one_sided_p"):
+        marks.append(("p value reported one-sided", "warn"))
+    return [f'<span class="mark{(" " + warn) if warn else ""}">{esc(text)}</span>'
+            for text, warn in marks]
 
 
 def evidence_text(entry) -> str:
@@ -191,7 +242,7 @@ def evidence_list(entries, tone: str) -> str:
         body = evidence_text(entry).strip()
         if not body:
             continue
-        rows.append(f'<li>{linkify(body)}</li>')
+        rows.append(f'<li>{linkify(body)}{evidence_marks(entry, tone)}</li>')
     return "\n              ".join(rows)
 
 
@@ -464,6 +515,10 @@ body.ideas .chip:hover {{ border-color: var(--accent-soft); color: var(--accent)
 body.ideas .chip-exp {{ color: var(--accent); border-color: var(--accent-soft); }}
 body.ideas .rowfoot {{ margin: 16px 0 0; font: 500 12px var(--micro); letter-spacing: .06em; color: #9a9aa0; }}
 body.ideas .muted {{ color: var(--muted); }}
+body.ideas .mark {{ display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }}
+body.ideas .mark::before {{ content: "\2022"; margin-right: 6px; }}
+body.ideas .mark.warn {{ color: var(--accent); }}
 body.ideas a.src {{ color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }}
 body.ideas .closing {{ border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 28px; font-size: 15px; color: var(--ink-3); }}
 body.ideas .crc {{ border: 1px solid var(--rule); padding: 22px 24px; margin: 0 0 40px; }}
