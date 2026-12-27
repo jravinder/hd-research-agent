@@ -2684,3 +2684,10 @@ All h001-h082 confirmed. MSH3 ATPase small-molecule inhibition, MutSβ complex p
 - Backlog: 2 open auto/improve-* PRs (#381, #192). Under the limit.
 - Fix: added a Limitations section to 12 blocked reports (EXP-012 to EXP-023). guardrail-check.sh now passes for them. PR #406.
 - Still open: reports 006 to 009 fail the same check. Open PR #299 already changes them.
+
+## 2026-12-06 daily improver
+- Backlog: 1 open auto/improve-* PR (#535). Under the limit.
+- Network: PubMed and ClinicalTrials.gov were blocked by the sandbox proxy. Steps 2 and 4 did not run.
+- Link check and guardrails passed. Console errors came only from blocked CDNs.
+- Fix: targets.html PMS1 card now cites NCT06873334 and NCT07378644 for SKY-0515. Removed unsourced 62%/26% figures. PR #563.
+- Follow-up: confirm PMID 41295902 with esummary, then restore the 62% blood mHTT figure with that citation.
