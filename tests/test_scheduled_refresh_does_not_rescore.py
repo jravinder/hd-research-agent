@@ -53,9 +53,13 @@ class LocalOnlyTests(unittest.TestCase):
         self.assertIn("a scheduled refresh runs on local models only", self.script)
         self.assertIn('case "$HD_LLM_BACKEND" in', self.script)
 
-    def test_the_jetson_is_the_fallback_when_the_mac_has_no_model(self):
-        self.assertIn("HD_JETSON_OLLAMA", self.script)
-        self.assertIn("export OLLAMA_BASE_URL=\"$JETSON\"", self.script)
+    def test_the_model_is_never_sent_to_another_machine(self):
+        # Ravinder asked for no model work on the Jetson, so the script must not
+        # point a model call anywhere but this Mac's own Ollama.
+        self.assertNotIn("HD_JETSON_OLLAMA", self.script)
+        self.assertNotIn("100.117.118.119", self.script)
+        self.assertNotIn("192.168.4.124", self.script)
+        self.assertEqual(self.script.count("export OLLAMA_BASE_URL="), 1)
 
     def test_no_pipeline_module_calls_a_hosted_ai_service(self):
         hosted = ("generativelanguage", "api.openai.com", "api.anthropic.com",

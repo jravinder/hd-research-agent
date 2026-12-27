@@ -46,16 +46,11 @@ case "$HD_LLM_BACKEND" in
   *) die "HD_LLM_BACKEND is '$HD_LLM_BACKEND'; a scheduled refresh runs on local models only" ;;
 esac
 
-# The Mac's own Ollama first, the Jetson second. Either is local; if neither
-# answers, the data still refreshes and the model steps do nothing.
+# The model runs on this Mac and nowhere else: Ravinder asked for no model work
+# on the Jetson, which also answered about thirteen times slower. If Ollama is
+# not up here, the data still refreshes and the model steps simply do nothing.
 if ! curl -sf -m 15 -o /dev/null "$OLLAMA_BASE_URL/api/tags"; then
-  JETSON="${HD_JETSON_OLLAMA:-http://100.117.118.119:11434}"
-  if curl -sf -m 20 -o /dev/null "$JETSON/api/tags"; then
-    say "Ollama is not answering on the Mac; using the Jetson at $JETSON"
-    export OLLAMA_BASE_URL="$JETSON"
-  else
-    say "WARNING: no Ollama on the Mac or the Jetson; the model jobs will be skipped"
-  fi
+  say "WARNING: Ollama is not answering on this Mac; the model jobs will be skipped"
 fi
 
 # Start from main exactly as it is on GitHub. Anything left behind by an
