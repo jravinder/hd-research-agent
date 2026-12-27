@@ -1,0 +1,104 @@
+{
+  "experiment_id": "run_experiment_22_adenosine_a2a_msnprotection",
+  "timestamp": "2026-12-26T18:23:05.812836",
+  "stage": "inputs_gathered",
+  "model": null,
+  "analysis_note": "Papers only. No model has read these, so there are no scores and no hypotheses yet.",
+  "source": "PubMed",
+  "queries": [
+    "A2A receptor HD striatum MSN",
+    "istradefylline neuroprotection HD",
+    "adenosine A2A cAMP PKA MSN rescue",
+    "A2A antagonist BDNF TrkB striatum",
+    "caffeine HD onset epidemiology",
+    "A2A receptor expression post-mortem HD brain",
+    "PDE10A A2A combination striatal cAMP",
+    "istradefylline Parkinson CNS pharmacology repurposing"
+  ],
+  "total_papers": 10,
+  "papers_with_abstract": 10,
+  "year_range": "2002-2025",
+  "papers": [
+    {
+      "pmid": "23303063",
+      "title": "A G\u03b1s DREADD mouse for selective modulation of cAMP production in striatopallidal neurons.",
+      "abstract": "Here, we describe a newly generated transgenic mouse in which the Gs DREADD (rM3Ds), an engineered G protein-coupled receptor, is selectively expressed in striatopallidal medium spiny neurons (MSNs). We first show that in vitro, rM3Ds can couple to G\u03b1olf and induce cAMP accumulation in cultured neurons and HEK-T cells. The rM3Ds was then selectively and stably expressed in striatopallidal neurons by creating a transgenic mouse in which an adenosine2A (adora2a) receptor-containing bacterial artificial chromosome was employed to drive rM3Ds expression. In the adora2A-rM3Ds mouse, activation of rM3Ds by clozapine-N-oxide (CNO) induces DARPP-32 phosphorylation, consistent with the known consequence of activation of endogenous striatal G\u03b1s-coupled GPCRs. We then tested whether CNO administration would produce behavioral responses associated with striatopallidal Gs signaling and in this regard CNO dose-dependently decreases spontaneous locomotor activity and inhibits novelty induced locomotor activity. Last, we show that CNO prevented behavioral sensitization to amphetamine and increased AMPAR/NMDAR ratios in transgene-expressing neurons of the nucleus accumbens shell. These studies demonstrate the utility of adora2a-rM3Ds transgenic mice for the selective and noninvasive modulation of G\u03b1s signaling in specific neuronal populations in vivo.This unique tool provides a new resource for elucidating the roles of striatopallidal MSN G\u03b1s signaling in other neurobehavioral contexts.",
+      "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+      "year": "2013",
+      "found_by_query": 1
+    },
+    {
+      "pmid": "19804830",
+      "title": "Remodeling of striatal NMDA receptors by chronic A(2A) receptor blockade in Huntington's disease mice.",
+      "abstract": "Excitotoxicity plays a major role in the pathogenesis of Huntington disease (HD), a fatal neurodegenerative disorder. Adenosine A(2A) receptors (A(2A)Rs) modulate excitotoxicity and have been suggested to play a pathogenetic role in HD. The main aim of this study was to evaluate the effect of A(2A)R blockade on the expression and functions of NMDA receptors in the striatum of HD mice (R6/2). We found that 3 weeks' treatment with SCH 58261 (0.01 mg/kg/day i.p. from the 8th week of age) modified NR1 and NR2A/NR2B expression in the striatum of R6/2 (Western blotting) while had no effect on NMDA-induced toxicity in corticostriatal slices (electrophysiological experiments). In conclusion, in vivo A(2A)R blockade induced a remodeling of NMDA receptors in the striatum of HD mice. Even though the functional relevance of the above effect remains to be fully elucidated, these results add further evidence to the modulatory role of A(2A)Rs in HD.",
+      "journal": "Neurobiology of disease",
+      "year": "2010",
+      "found_by_query": 4
+    },
+    {
+      "pmid": "23732677",
+      "title": "Association between caffeine intake and age at onset in Huntington's disease.",
+      "abstract": "Habitual consumption of caffeine, a non-selective adenosine receptor (AR) antagonist, has been suggested to be beneficial in Parkinson's and Alzheimer's diseases. Experimental evidence support that ARs play a role in Huntington's disease (HD) raising the hypothesis that caffeine may be a life-style modifier in HD. To determine a possible relationship between caffeine consumption and age at onset (AAO) in HD, we retrospectively assessed caffeine consumption in 80 HD patients using a dietary survey and determined relationship with AAO. Following adjustment for gender, smoking status and CAG repeat length, caffeine consumption greater than 190mg/day was significantly associated with an earlier AAO. These data support an association between habitual caffeine intake and AAO in HD patients, but further studies are warranted to understand the link between these variables.",
+      "journal": "Neurobiology of disease",
+      "year": "2013",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "35010906",
+      "title": "Too Jittery to Sleep? Temporal Associations of Actigraphic Sleep and Caffeine in Adolescents.",
+      "abstract": "Caffeine consumption has been linked to poor sleep health in adolescents, but it is unknown whether poor sleep predicts caffeine consumption, and/or whether caffeine consumption predicts poor sleep, particularly when sleep is measured objectively. Data were collected from a micro-longitudinal sub-study of the age 15 wave of the Fragile Families and Child Wellbeing Study (n = 589). Adolescents wore an actigraphy device and completed daily surveys for ~1 week. Daily surveys assessed subjective sleep quality and caffeinated beverage consumption (0 = no caffeine, 1 = any caffeine). Separate mixed models assessed whether actigraphy-measured sleep duration, timing, maintenance efficiency, and subjective quality predicted next-day caffeinated beverage consumption within and between adolescents. Variability (standard deviation) of sleep duration and timing, sleep regularity index, and social jetlag were tested as additional between-person predictors. Lagged models tested whether daily caffeinated beverage consumption predicted sleep that night (n = 458). Adolescents with more variable sleep duration and midpoint had higher average odds of consuming caffeinated beverages compared to others. After adolescents consumed \u22651 caffeinated beverage, they had later sleep onset that night and wake time the next morning than usual versus when they did not consume caffeine. Curbing caffeinated beverage consumption may aid in the maintenance of regular sleep schedules and advance sleep timing in adolescents.",
+      "journal": "Nutrients",
+      "year": "2021",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "40404275",
+      "title": "The association between lifestyle factors and mortality in Huntington's disease.",
+      "abstract": "Despite the wealth of evidence suggesting a protective role of lifestyle factors on Huntington's disease (HD) onset and progression, their association with mortality has not been extensively studied. The aim of this study was to examine whether lifestyle factors such as caffeine and alcohol consumption, smoking, physical activity level, and Mediterranean diet (MeDi) adherence are associated with mortality among a Spanish cohort of patients with HD with a 9-year surveillance period. This national study was performed using a nested, observational, longitudinal design. We included subjects diagnosed with HD who participated in the European Huntington's disease network and Enrol-HD studies. Date of death and baseline lifestyle factor information, demographics, disease severity assessed by the Unified Huntington's Disease Rating Scale (UHDRS), Problem Behaviours Assessment, total functional capacity (TFC) scores, and comorbidities were collected. Adjusted Cox proportional hazards models were conducted to determine the association of lifestyle factors with mortality. We included 87 patients (52 females) with a mean age of 48.62\u00b114.43 years and CAG repeats of 43.76\u00b15.92. Sixteen deaths were recorded. After correcting for multiple comparisons, deceased patients had higher UHDRS scores at baseline and lower caffeine consumption than live patients. In multivariate Cox regression models, after adjusting for age, CAG repeats, and TFC, mortality risk was associated with lower caffeine consumption (HR 0.13, 95% CI 0.04, 0.45). This national-based study suggests that increased caffeine consumption is associated with decreased HD mortality. Our results may help guide clinicians in counselling lifestyle practices for decreasing mortality in HD.",
+      "journal": "Neurologia",
+      "year": "2025",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "30764695",
+      "title": "Early Onset Preeclampsia Is Associated With Glycocalyx Degradation and Reduced Microvascular Perfusion.",
+      "abstract": "Background The endothelial glycocalyx is a vasoprotective barrier between the blood and endothelium. We hypothesized that glycocalyx degradation is present in preeclampsia, a pregnancy-specific hypertensive disorder characterized by endothelial dysfunction and activation. Methods and Results We examined the sublingual glycocalyx noninvasively using sidestream dark field imaging in the third trimester among women with normotensive pregnancies (n=73), early (n=14) or late (n=29) onset preeclampsia, or gestational diabetes mellitus (n=21). We calculated the width of the glycocalyx that was permeable to red blood cells (called the perfused boundary region, a measure of glycocalyx degradation) and the percentage of vessels that were filled with red blood cells \u226550% of the time (a measure of microvascular perfusion). In addition, we measured circulating levels of glycocalyx components, including heparan sulfate proteoglycans, hyaluronic acid, and SDC1 (syndecan 1), in a subset of participants by ELISA . Repeated-measures ANOVA was performed to adjust for vessel diameter and caffeine intake. Women with early onset preeclampsia showed higher glycocalyx degradation, indicated by a larger perfused boundary region (mean: 2.14 [95% CI, 2.05-2.20]), than the remaining groups (mean: normotensive: 1.99 [95% CI, 1.95-2.02], P=0.002; late-onset preeclampsia: 2.01 [95% CI, 1.96-2.07], P=0.024; gestational diabetes mellitus: 1.97 [95% CI, 1.91-2.04], P=0.004). The percentage of vessels that were filled with red blood cells was significantly lower in early onset preeclampsia. These structural glycocalyx changes were accompanied by elevated plasma concentrations of the glycocalyx components, heparan sulfate proteoglycans and hyaluronic acid, in early onset preeclampsia compared with normotensive pregnancy. Conclusions Glycocalyx degradation and reduced microvascular perfusion are associated with endothelial dysfunction and activation and vascular injury in early onset preeclampsia.",
+      "journal": "Journal of the American Heart Association",
+      "year": "2019",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "11981073",
+      "title": "Insomnia in maintenance haemodialysis patients.",
+      "abstract": "Studies in the last 15 years have shown a high prevalence of sleep disorders in maintenance haemodialysis (HD) patients. To investigate whether the new technical and therapeutic advances of the last decade have had a positive impact on sleep disturbances in HD patients: 694 patients (384 males, 310 females) were surveyed using a specific questionnaire; their clinical, lifestyle and dialysis data were also recorded. Forty-five per cent of patients (n=311; 156 males, 155 females) complained of insomnia, defined either by delayed sleep onset and/or night-time waking, and were included in the insomnia group; the remainder were used as controls (control group). There was a significantly higher risk of insomnia in patients with >12 months on dialysis, in patients dialysed in the morning (P<0.003), and in patients with higher parathyroid hormone (PTH) levels (P<0.05). Body mass index, body weight gain and blood pressure did not differ between the groups, and neither did the dialysis parameters. Creatinine and urea plasma levels were higher in the control group vs the insomnia group (P<0.001), but there was no difference in haemoglobin concentrations or use of erythropoietin, calcitriol and antihypertensive drugs. Cigarette smoking, caffeine or alcohol intake were comparable in the two groups. The most frequently recorded sleep disorders were night-time waking (92%), trouble falling asleep (67%) and early morning waking (62%). Restless leg symptoms were described in 52% of patients with insomnia. The prevalence of insomnia in HD patients is still very high; elderly patients, and those with longer time on dialysis and high levels of PTH are at major risk of insomnia, whereas type of dialysis, haemoglobin levels and behavioural factors do not seem to play a critical role in determining this sleep disorder.",
+      "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+      "year": "2002",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "17956923",
+      "title": "Intrauterine exposures and risk of endometriosis.",
+      "abstract": "Intrauterine environmental exposures have been adversely associated with male reproductive health in contrast to limited investigation of such exposures and female reproductive health. To address this research gap, a cohort comprising 84 women aged 18-40 years undergoing laparoscopy was recruited prior to surgery and followed through the post-operative period for endometriosis diagnosis. Women were interviewed about environmental exposures and those of their mothers while pregnant with them (use of alcohol, caffeinated beverages and cigarettes). Endometriosis was diagnosed in 32 women from the laparoscopy cohort; 52 women had no endometriosis visualized. Using unconditional logistic regression, odds ratios (OR) and 95% confidence intervals (CIs) were estimated for the intrauterine exposures adjusting for potential confounders. No significant associations were seen between intrauterine exposure to alcohol or caffeine and a diagnosis of endometriosis. Adjusting for age, significant reductions in odds of an endometriosis diagnosis were observed for intrauterine cigarette exposure both in the absence (OR 0.22, 95% CI 0.06-0.82) or presence (OR 0.05, 95% CI 0.01-0.42) of women's current smoking. While speculative, in utero cigarette exposure may be associated with a lower risk of surgically diagnosed adult-onset endometriosis, possibly as a result of alterations in hormonal milieu or pathologic angiogensis.",
+      "journal": "Human reproduction (Oxford, England)",
+      "year": "2007",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "27016456",
+      "title": "Lifestyle and pregnancy loss in a contemporary cohort of women recruited before conception: The LIFE Study.",
+      "abstract": "To estimate pregnancy loss incidence in a contemporary cohort of couples whose lifestyles were measured during sensitive windows of reproduction to identify factors associated with pregnancy loss for the continual refinement of preconception guidance. Prospective cohort with preconception enrollment. Sixteen counties in Michigan and Texas. Three hundred forty-four couples with a singleton pregnancy followed daily through 7 postconception weeks of gestation. None. Couples daily recorded use of cigarettes, caffeinated and alcoholic beverages, and multivitamins. Women used fertility monitors for ovulation detection and digital pregnancy tests. Pregnancy loss was denoted by conversion to a negative pregnancy test, onset of menses, or clinical confirmation depending upon gestation. Using proportional hazards regression and accounting for right censoring, we estimated adjusted hazard ratios and 95% confidence intervals (aHR, 95% CI) for couples' lifestyles (cigarette smoking, alcoholic and caffeinated drinks, multivitamins) during three sensitive windows: preconception, early pregnancy, and periconception. Incidence and risk factors for pregnancy loss. Ninety-eight of 344 (28%) women with a singleton pregnancy experienced an observed pregnancy loss. In the preconception window, loss was associated with female age \u226535\u00a0years (1.96, 1.13-3.38) accounting for couples' ages, women's and men's consumption of >2 daily caffeinated beverages (1.74, 1.07-2.81; and 1.73, 1.10-2.72, respectively), and women's vitamin adherence (0.45, 0.25-0.80). The findings were similar for lifestyle during the early pregnancy and periconception windows. Couples' preconception lifestyle factors were associated with pregnancy loss, although women's multivitamin adherence dramatically reduced risk. The findings support continual refinement and implementation of preconception guidance.",
+      "journal": "Fertility and sterility",
+      "year": "2016",
+      "found_by_query": 5
+    },
+    {
+      "pmid": "32785890",
+      "title": "Non-Dopaminergic Treatments for Motor Control in Parkinson's Disease: An Update.",
+      "abstract": "Glutamatergic, noradrenergic, serotonergic, and cholinergic systems play a critical role in the basal ganglia circuitry. Targeting these non-dopaminergic receptors remains a focus of ongoing research to improve Parkinson's disease (PD) motor symptoms, without the potential side effects of dopamine replacement therapy. This review updates advancements in non-dopaminergic treatments for motor control in PD since 2013. To date, no non-dopaminergic selective drug has shown significant long-term efficacy as monotherapy in PD. The largest area of development in non-dopaminergic targets has been for motor complications of dopamine replacement therapy (motor fluctuations and dyskinesia). For treatment of motor fluctuations, safinamide, zonisamide, and istradefylline are currently approved, and novel glutamatergic and serotonergic drugs are in development. Long-acting formulations of amantadine are approved for treating dyskinesia. Several non-dopaminergic drugs have failed to show anti-dyskinetic efficacy, while some are still in development. Non-dopaminergic targets are also being pursued to treat specific motor symptoms of PD. For example, CX-8998 (a calcium channel modulator) is being evaluated for PD tremor and rivastigmine may improve gait dysfunction in PD. Drug repurposing continues to be a key strategy for non-dopaminergic targets in PD, but the field needs to increase discovery and availability of such drugs.",
+      "journal": "CNS drugs",
+      "year": "2020",
+      "found_by_query": 8
+    }
+  ],
+  "hypotheses": []
+}

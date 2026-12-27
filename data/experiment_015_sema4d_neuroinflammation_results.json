@@ -1,0 +1,40 @@
+{
+  "experiment_id": "run_experiment_15_sema4d_neuroinflammation",
+  "timestamp": "2026-12-26T18:22:12.639121",
+  "stage": "inputs_gathered",
+  "model": null,
+  "analysis_note": "Papers only. No model has read these, so there are no scores and no hypotheses yet.",
+  "source": "PubMed",
+  "queries": [
+    "SEMA4D semaphorin Plexin-B1 Huntington's disease microglia",
+    "pepinemab VX15 anti-SEMA4D neuroinflammation HD",
+    "semaphorin 4D oligodendrocyte white matter neurodegeneration",
+    "SIGNAL-HD clinical trial pepinemab Vaccinex Huntington disease",
+    "microglial activation upstream Huntington's disease neuroinflammation",
+    "Plexin-B2 oligodendrocyte precursor cell damage Huntington",
+    "SEMA4D plasma biomarker Huntington disease progression",
+    "anti-semaphorin antibody neurodegeneration neuroprotection"
+  ],
+  "total_papers": 2,
+  "papers_with_abstract": 2,
+  "year_range": "2015-2022",
+  "papers": [
+    {
+      "pmid": "25662335",
+      "title": "Anti-semaphorin 4D immunotherapy ameliorates neuropathology and some cognitive impairment in the YAC128 mouse model of Huntington disease.",
+      "abstract": "Huntington disease (HD) is an inherited, fatal neurodegenerative disease with no disease-modifying therapy currently available. In addition to characteristic motor deficits and atrophy of the caudate nucleus, signature hallmarks of HD include behavioral abnormalities, immune activation, and cortical and white matter loss. The identification and validation of novel therapeutic targets that contribute to these degenerative cellular processes may lead to new interventions that slow or even halt the course of this insidious disease. Semaphorin 4D (SEMA4D) is a transmembrane signaling molecule that modulates a variety of processes central to neuroinflammation and neurodegeneration including glial cell activation, neuronal growth cone collapse and apoptosis of neural precursors, as well as inhibition of oligodendrocyte migration, differentiation and process formation. Therefore, inhibition of SEMA4D signaling could reduce CNS inflammation, increase neuronal outgrowth and enhance oligodendrocyte maturation, which may be of therapeutic benefit in the treatment of several neurodegenerative diseases, including HD. To that end, we evaluated the preclinical therapeutic efficacy of an anti-SEMA4D monoclonal antibody, which prevents the interaction between SEMA4D and its receptors, in the YAC128 transgenic HD mouse model. Anti-SEMA4D treatment ameliorated neuropathological signatures, including striatal atrophy, cortical atrophy, and corpus callosum atrophy and prevented testicular degeneration in YAC128 mice. In parallel, a subset of behavioral symptoms was improved in anti-SEMA4D treated YAC128 mice, including reduced anxiety-like behavior and rescue of cognitive deficits. There was, however, no discernible effect on motor deficits. The preservation of brain gray and white matter and improvement in behavioral measures in YAC128 mice treated with anti-SEMA4D suggest that this approach could represent a viable therapeutic strategy for the treatment of HD. Importantly, this work provides in vivo demonstration that inhibition of pathways initiated by SEMA4D constitutes a novel approach to moderation of neurodegeneration.",
+      "journal": "Neurobiology of disease",
+      "year": "2015",
+      "found_by_query": 3
+    },
+    {
+      "pmid": "35941373",
+      "title": "Pepinemab antibody blockade of SEMA4D in early Huntington's disease: a randomized, placebo-controlled, phase 2 trial.",
+      "abstract": "SIGNAL is a multicenter, randomized, double-blind, placebo-controlled phase\u20092 study (no. NCT02481674) established to evaluate pepinemab, a semaphorin\u20094D (SEMA4D)-blocking antibody, for treatment of Huntington's disease (HD). The trial enrolled a total of 265\u2009HD gene expansion carriers with either early manifest (EM, n\u2009=\u2009179) or late prodromal (LP, n\u2009=\u200986) HD, randomized (1:1) to receive 18\u2009monthly infusions of pepinemab (n\u2009=\u200991 EM, 41\u2009LP) or placebo (n\u2009=\u200988 EM, 45\u2009LP). Pepinemab was generally well tolerated, with a relatively low frequency of serious treatment-emergent adverse events of 5% with pepinemab compared to 9% with placebo, including both EM and LP participants. Coprimary efficacy outcome measures consisted of assessments within the EM cohort of (1) a two-item HD cognitive assessment family comprising one-touch stockings of Cambridge (OTS) and paced tapping (PTAP) and (2) clinical global impression of change (CGIC). The differences between pepinemab and placebo in mean change (95% confidence interval) from baseline at month\u200917 for OTS were\u2009-1.98 (-4.00, 0.05) (one-sided P\u2009=\u20090.028), and for PTAP\u20091.43 (-0.37, 3.23) (one-sided P\u2009=\u20090.06). Similarly, because a significant treatment effect was not observed for CGIC, the coprimary endpoint, the study did not meet its prespecified primary outcomes. Nevertheless, a number of other positive outcomes and post hoc subgroup analyses-including additional cognitive measures and volumetric magnetic resonance imaging and fluorodeoxyglucose-positron-emission tomography imaging assessments-provide rationale and direction for the design of a phase\u20093 study and encourage the continued development of pepinemab in patients diagnosed with EM HD.",
+      "journal": "Nature medicine",
+      "year": "2022",
+      "found_by_query": 4
+    }
+  ],
+  "hypotheses": []
+}
