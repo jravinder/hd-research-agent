@@ -31,6 +31,7 @@ HD_TARGETS = {
     "NFkB": "NF-kB pathway — neuroinflammation in HD",
     "mTOR": "mTOR pathway — autophagy regulation, mutant HTT clearance",
     "SIRT1": "Sirtuin 1 — neuroprotection, metabolic regulation in HD",
+    "GluN2B": "NMDA receptor GluN2B (NR2B) subunit — mediates extrasynaptic excitotoxic signaling in HD striatal neurons",
 }
 
 # Known drugs with reported activity at HD targets (from literature)
@@ -47,6 +48,7 @@ KNOWN_REPURPOSING_CANDIDATES = [
     {"drug": "Cyclosporine A", "target": "Calcineurin", "status": "Preclinical HD data", "mechanism": "Immunosuppressant"},
     {"drug": "Riluzole", "target": "Glutamate", "status": "Tested in HD, modest effect", "mechanism": "Glutamate release inhibitor"},
     {"drug": "Bevantolol (SOM3355)", "target": "Chorea", "status": "Phase II (SOM Biotech, AI-discovered)", "mechanism": "Beta-blocker repurposed via AI"},
+    {"drug": "Memantine", "target": "GluN2B", "status": "Tested in small HD trials, mixed/modest results", "mechanism": "NMDA receptor antagonist (preferential GluN2B blockade)"},
 ]
 
 
