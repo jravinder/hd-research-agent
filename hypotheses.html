@@ -135,7 +135,7 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
 
   <p class="kicker">Open, scored and sourced</p>
   <h1>Drug ideas</h1>
-  <p class="lead">81 drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
+  <p class="lead">82 drug repurposing candidates for Huntington's disease, each scored 0 to 100, each with the evidence for and against it and the sources behind both.</p>
   <p class="caution">These are computational ideas, not findings. None has been tested in an animal or a person by us. The score is a triage number from a language model reading published literature, not a measure of efficacy. We are data scientists, not doctors, and nothing here is medical advice.</p>
   <p class="dates">Scores refreshed <b>2026-12-27</b> &nbsp;/&nbsp; Trial cross-reference <b>2026-12-27</b> &nbsp;/&nbsp; Counter-evidence search <b>2026-12-26</b></p>
 
@@ -173,10 +173,10 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
   </div>
 
   <div class="filters" id="filters">
-      <button type="button" data-group-filter="all" class="f-btn on">All <span class="f-n">81</span></button>
+      <button type="button" data-group-filter="all" class="f-btn on">All <span class="f-n">82</span></button>
       <button type="button" data-group-filter="clinical" class="f-btn">In or past HD trials <span class="f-n">20</span></button>
       <button type="button" data-group-filter="preclinical" class="f-btn">Preclinical <span class="f-n">22</span></button>
-      <button type="button" data-group-filter="exploring" class="f-btn">Early exploration <span class="f-n">39</span></button>
+      <button type="button" data-group-filter="exploring" class="f-btn">Early exploration <span class="f-n">40</span></button>
   </div>
 
   <label class="search">
@@ -2842,6 +2842,47 @@ body.ideas .crc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: ce
           </div>
         </details>
         <p class="rowfoot">h030 · scored 2026-07-01</p>
+      </div>
+    </article>
+
+    <article class="hyp-card row" data-group="exploring" data-score="62" id="h090">
+      <div class="num">
+        <span class="num-v">62</span>
+        <span class="num-u">/100</span>
+        <span class="num-rail low"><i style="width:62%"></i></span>
+      </div>
+      <div class="rowbody">
+        <h3>SOM3355 (bevantolol; beta-1 blocker + VMAT1/VMAT2 inhibitor, SOM Biotech)</h3>
+        <p class="target">VMAT2 / VMAT1 (presynaptic monoamine packaging) + beta-1 adrenergic receptor</p>
+        <p class="badges"><span class="badge neutral">Clinical</span></p>
+        <p class="rat">SOM3355 is a repurposed beta-blocker (bevantolol) with VMAT1/VMAT2 inhibitory activity, developed for HD chorea and other HD symptoms.</p>
+        <details>
+          <summary>Evidence and sources · 4 for, 4 against</summary>
+          <div class="detail">
+          <p class="rat">A randomised, placebo-controlled, dose-ranging phase 2b study (SOMCT03, 23 sites in 7 European countries, baseline Total Maximal Chorea score &gt;=10) was published in EClinicalMedicine in Oct 2026 (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42857615/" target="_blank" rel="noopener noreferrer" class="src">42857615</a>). Its polypharmacology is a possible alternative to the existing VMAT2 inhibitors (valbenazine, tetrabenazine, deutetrabenazine); the beta-blocker component may help with the autonomic and mood-related symptoms that VMAT2 inhibitors can worsen. This entry flags the paper for the symptomatic-chorea pipeline. The outcome numbers were not available in the truncated abstract this run used, so the score is provisional and should be updated after the full text is read.</p><div class="ev">
+            <div>
+              <h4 class="ev-h">What supports it</h4>
+              <ul class="ev-list">
+              <li>Phase 2b randomised, placebo-controlled, dose-ranging design in genetically confirmed HD (PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42857615/" target="_blank" rel="noopener noreferrer" class="src">42857615</a>)</li>
+              <li>Dual mechanism: VMAT inhibition (chorea) plus beta-1 blockade</li>
+              <li>Bevantolol has a long prior human safety record as an antihypertensive/antianginal</li>
+              <li>Related VMAT2 class is already established for HD chorea (see valbenazine entry)</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="ev-h against">What argues against it</h4>
+              <ul class="ev-list">
+              <li>Symptomatic only: no evidence of slowing disease progression</li>
+              <li>Efficacy and safety figures not verified in this run (abstract truncated)</li>
+              <li>Beta-blockade can cause bradycardia and hypotension; HD patients may be more vulnerable to depression</li>
+              <li>Crowded symptomatic-chorea space with approved comparators</li>
+              </ul>
+            </div>
+          </div><div><h4 class="ev-h">Sources</h4><div class="chips">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42857615/" target="_blank" rel="noopener noreferrer" class="chip">PMID 42857615</a></div></div>
+          </div>
+        </details>
+        <p class="rowfoot">h090 · scored 2026-10-26</p>
       </div>
     </article>
 
