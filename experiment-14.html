@@ -2,7 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Cognitive Pharmacotherapy in Huntington&#x27;s Disease | HD Research Hub</title>
+<title>Cognitive Pharmacotherapy in Huntington's Disease | HD Research Hub</title>
+<meta name="description" content="Cholinesterase inhibitors have failed in HD twice over twelve years, and the corpus suggests why: HD loses the acetylcholine rather than the receptors. The unexpected finding is va"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="shared.css" rel="stylesheet"/>
@@ -14,16 +15,42 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #14 · October 4, 2026 · version 1 · first run, no model</p>
-  <h1 class="text-3xl font-bold mb-6">Cognitive Pharmacotherapy in Huntington&#x27;s Disease</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-  <p>The script states this question. It was not tested here: Which pharmacological approaches best target cognitive decline in HD, and does the cholinergic system offer a tractable repurposing opportunity?</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-  <p>Checked that <code>run_experiment_14_cognitive_pharmacotherapy.py</code> exists and was not run. No local Ollama server and no Gemini key were available, so the script was not started.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-  <p>No papers, scores, or biological findings. This run stops at the blocker.</p>
-  <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_014_blocked_report.md">data/experiment_014_blocked_report.md</a>.</p>
-  <p class="mt-6 text-sm text-stone-500">updated by recording the blocked run instead of leaving the script unpublished and empty.</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #14 · December 27, 2026 · version 2 · read by Claude, no model scoring</p>
+  <h1 class="text-3xl font-bold mb-6">Cognitive Pharmacotherapy in Huntington's Disease</h1>
+  <p class="mb-6">Cholinesterase inhibitors have failed in HD twice over twelve years, and the corpus suggests why: HD loses the acetylcholine rather than the receptors. The unexpected finding is varenicline, an approved partial nicotinic agonist, which improved motor coordination, memory and depressive-like behaviour together in 15-month-old YAC128 mice. It is now hypothesis h084.</p>
+  <p class="mb-4"><strong>Date:</strong> December 27, 2026</p>
+  <p class="mb-4"><strong>Corpus:</strong> 48 PubMed records, 2001 to 2025, every one with a full abstract, gathered on 26 December 2026 by <code>src/gather_experiment_inputs.py</code> from the experiment's own eight searches.</p>
+  <p class="mb-4"><strong>Who read them:</strong> Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">Cognitive decline in HD starts early, sometimes before motor signs, and there is no approved treatment for it. The experiment asks whether the cholinergic drugs that are used in other dementias have a case here, and what else the literature points at.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">What the corpus supports</h2>
+  <p class="mb-4"><strong>The cholinesterase inhibitor answer is in, and it is no.</strong> A 2025 systematic review found five eligible studies in HD: three randomised trials, one extension and one retrospective case-control, covering rivastigmine, memantine and donepezil. Only two had follow-up beyond eight months, cognitive measures varied widely, and none showed a significant improvement in cognition (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/40791064/" target="_blank" rel="noopener noreferrer">PMID 40791064</a>). A 2013 review of six studies reached the same conclusion (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/24255877/" target="_blank" rel="noopener noreferrer">PMID 24255877</a>). Twelve years apart, the same answer, on a drug class borrowed from Alzheimer's.</p>
+  <p class="mb-4"><strong>The reason may be that HD's cholinergic problem is the opposite shape.</strong> Post-mortem human and mouse work suggests HD loses the agonist, acetylcholine itself, rather than the receptors, which is why blocking its breakdown does little (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/28025093/" target="_blank" rel="noopener noreferrer">PMID 28025093</a>). Striatal cholinergic interneurons supply a permissive signal that allows cortico-striatal plasticity, the cellular substrate of procedural learning, and that role is far less studied than the dopaminergic side (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/26095280/" target="_blank" rel="noopener noreferrer">PMID 26095280</a>).</p>
+  <p class="mb-4"><strong>Receptor agonism, as opposed to inhibiting breakdown, has a real result.</strong> Chronic varenicline, an approved partial nicotinic agonist, improved motor coordination, delay-dependent memory and depressive-like behaviour in 15-month-old YAC128 mice, a genetic model at late stage, with accompanying neuropathological changes (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/28025093/" target="_blank" rel="noopener noreferrer">PMID 28025093</a>). A late-stage benefit in a knock-in or transgenic model is rare in this literature, and it fits the agonist-loss account rather than contradicting it.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">The finding I did not expect</h2>
+  <p class="mb-4"><strong>The drugs HD patients are already taking may be part of the cognitive problem.</strong> Antidopaminergic medications, VMAT2 inhibitors and antipsychotics, are standard for chorea and behavioural symptoms. A 2025 review reports a mounting body of evidence associating their use with worse clinical measures of cognitive function and functional impairment, notes that it is unclear whether they affect progression or merely mimic and exacerbate the symptoms being measured, and argues that trial designs must account for concomitant use when reading Total Functional Capacity, Stroop Word Reading and Symbol Digit Modalities (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/39973394/" target="_blank" rel="noopener noreferrer">PMID 39973394</a>).</p>
+  <p class="mb-4">That reframes the question. If the measured cognitive decline in a trial population is partly iatrogenic, then the first intervention worth testing is a careful review of existing medication rather than adding another drug, and every cognitive trial in HD is being read through a confound nobody controls for.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Where the rest of the corpus is weak</h2>
+  <p class="mb-4"><strong>The nicotinic neuroprotection papers are toxin studies.</strong> Nicotine, tropisetron, PHA 543613 and vitamin D3 all protect rats against 3-nitropropionic or quinolinic acid injury (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/16140176/" target="_blank" rel="noopener noreferrer">PMID 16140176</a>, <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/38513929/" target="_blank" rel="noopener noreferrer">PMID 38513929</a>, <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/29722329/" target="_blank" rel="noopener noreferrer">PMID 29722329</a>). As in experiment 16, these are acute chemical lesions, not the HD mutation, and I would not score them as HD evidence.</p>
+  <p class="mb-4"><strong>One slice study complicates the cholinergic story.</strong> In YAC128 cortico-striatal slices, evoked dopamine was increased and endocannabinoid release reduced, while acetylcholine signalling patterns remained relatively intact (<a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/39716682/" target="_blank" rel="noopener noreferrer">PMID 39716682</a>). If acetylcholine signalling is comparatively preserved in a premanifest genetic model, the cholinergic deficit may be later or more selective than the agonist-loss argument implies.</p>
+  <p class="mb-4"><strong>A quarter of this corpus is not about HD at all.</strong> Cognitive training in ADHD, fragile X and multiple sclerosis, methylphenidate after paediatric brain injury, gaming performance on an algae supplement and the global burden of stroke all arrived through the broad final search. They are noise.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Three things worth doing with this</h2>
+  <p class="mb-4">Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+  <li><strong>Treat antidopaminergic co-medication as a variable, not background.</strong> This is cheap to check and affects how every cognitive result in HD should be read, including any our own pipeline cites.</li>
+  <li><strong>Varenicline deserves a score in our tracker, and does not appear to have one.</strong> An approved oral drug with a positive late-stage result in a genetic HD model, on motor, cognitive and affective measures at once, is exactly the shape of hypothesis this project exists to surface.</li>
+  <li><strong>Stop borrowing the Alzheimer's playbook.</strong> Cholinesterase inhibition has now failed twice over in HD across twelve years. The mechanistic reason, agonist loss rather than receptor loss, is in this corpus and points at a different class.</li>
+  </ul>
+  <h2 class="text-xl font-bold mt-8 mb-2">Honest limits of this write-up</h2>
+  <p class="mb-4">I read abstracts, not full text. The claim that antidopaminergic medication harms cognition in HD comes from one review summarising other work, and I have not read the underlying studies; it is a hypothesis worth testing, not an established effect. The varenicline study is a single paper with one dose and one mouse model, and whether its cognitive effects were genotype-specific cannot be fully resolved from the abstract, which reports some improvements as genotype-independent.</p>
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <p class="mb-4">```bash</p>
+  <p class="mb-4">python3 src/gather_experiment_inputs.py --experiment 14   # 48 papers, no model</p>
+  <p class="mb-4">```</p>
+  <p class="mb-4">Raw records: <code>data/experiment_014_cognitive_pharmacotherapy_results.json</code> on branch <code>claude/exp012-inputs-1798330495</code>.</p>
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_014_cognitive_pharmacotherapy_report.md">data/experiment_014_cognitive_pharmacotherapy_report.md</a>. Papers and searches: <a class="underline" href="data/experiment_014_cognitive_pharmacotherapy_results.json">data/experiment_014_cognitive_pharmacotherapy_results.json</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Version 2 replaces the version 1 record, which reported that this script had never been run.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-014">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

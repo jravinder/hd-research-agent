@@ -1,8 +1,8 @@
 # Experiment 17: PDE10A in Huntington's disease, a target that disappears as the disease advances
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 20 PubMed records, 2006 to 2025, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -33,7 +33,7 @@ So reducing effective PDE10A activity in humans produces chorea and striatal les
 
 ## Four things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Use the biomarker as the trial design, not just as a readout.** PDE10A PET already stratifies premanifest carriers 25 years out. A PDE10A inhibitor trial that enrols on residual striatal binding rather than on motor score is testing the drug where the target still exists.
 2. **Ask whether a fast off-rate is the HD-relevant property.** The direct and indirect pathway balance argument was made for schizophrenia. In HD, where the indirect pathway goes first, it is a different and untested question.

@@ -1,8 +1,8 @@
 # Experiment 18: GLP-1 receptor agonists in HD, and the weight-loss problem nobody raises
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 41 PubMed records, 2011 to 2027, every one with a full abstract, gathered on 26 December 2026 by `src/gather_experiment_inputs.py` from the experiment's own eight searches.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -29,7 +29,7 @@ GLP-1 receptor agonists are the most enthusiastically repurposed drug class in n
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Score this hypothesis down unless the weight question is answered.** Any HD proposal for this class has to say what happens to body weight in a population that is already losing it. That is a tractable question, not a vague risk: it can be read off existing R6/2 and Q175 studies if anyone measured it.
 2. **The receptor-agonist framing may be the wrong one for HD.** What the mechanism papers say is being gained is cAMP to CREB signalling and BDNF. Experiment 17 in this same set finds that axis broken in HD striatum, with PDE10A inhibitors reaching it directly and without appetite effects. If the target is CREB output, a GLP-1 agonist is an indirect and metabolically costly way to get there.

@@ -1,8 +1,8 @@
 # Experiment 13: complement in HD, the strongest preclinical package in this whole set
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 69 PubMed records, 1985 to 2025, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned twelve papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -36,7 +36,7 @@ Human tissue, a premanifest human biomarker, a selectivity mechanism, and rescue
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **This deserves the highest score of anything in these twelve experiments, and it should say why.** Not because complement is fashionable, but because it is the only hypothesis here with human tissue, a premanifest human biomarker and a rescue experiment pointing the same way.
 2. **The CSF complement measurement is the practical near-term item.** It is already shown to track disease burden before symptoms, which makes it a candidate stratifier for any early-intervention trial, including trials of entirely different mechanisms.

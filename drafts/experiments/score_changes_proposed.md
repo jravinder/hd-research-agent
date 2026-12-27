@@ -1,6 +1,6 @@
 # Score changes the twelve experiments imply, for you to decide
 
-**Nothing here has been applied.** The tracker is untouched. These are the changes my reading of the 740 papers argues for, with the reason and the evidence, so you can say yes, no or something else.
+**Applied on 27 December 2026**, in full, on Ravinder's go-ahead. The tracker now holds these scores; this file stays as the record of why each one moved. These are the changes my reading of the 740 papers argues for, with the reason and the evidence, so you can say yes, no or something else.
 
 ## Scores I would lower
 

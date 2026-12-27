@@ -1,8 +1,8 @@
 # Experiment 22: adenosine A2A in HD, a Parkinson's target pointing the other way
 
-**Status:** draft for review, not published.
+**Date:** December 27, 2026
 **Corpus:** 81 PubMed records, 2001 to 2025, gathered on 26 December 2026 by `src/gather_experiment_inputs.py`. This experiment's original searches returned ten papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.
-**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers and no hypothesis score was changed.
+**Who read them:** Claude, from the abstracts. No local or hosted model scored these papers. The score changes this reading argued for were applied by hand afterwards, on 27 December 2026, and are listed in each hypothesis's own evidence.
 **For education only. Not medical advice.**
 
 ## The question
@@ -31,7 +31,7 @@ The genuinely valuable result in this experiment is not about adenosine. The sea
 
 ## Three things worth doing with this
 
-Ideas drawn from the reading, not validated claims, and none has been scored into the hypothesis tracker.
+Ideas drawn from the reading, not validated claims. Where one of them moved a score, the move is recorded on that hypothesis with its evidence.
 
 1. **Score A2A antagonism in HD low, and record why.** Not for lack of a drug, but because the direction of effect looks disease-specific and the BDNF and glutamate consequences cut against HD specifically.
 2. **The caffeine and age-of-onset association is worth chasing properly.** If it holds in a modern cohort it is a modifiable exposure, which is rare in HD, and it would also be a clean natural experiment on whether adenosine antagonism helps or harms here.
