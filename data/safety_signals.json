@@ -1,0 +1,5265 @@
+{
+  "what_this_is": "Safety already on record for the approved drugs on the drug ideas list, from the FDA's own label database and from FAERS, its adverse event reporting system.",
+  "method": "Every molecule on the ideas list that reached approval is looked up by generic name. The label lookup asks whether any label for that drug carries a boxed warning, the strongest warning the FDA requires. The event lookup counts the commonest reported reactions, then marks the ones Huntington's itself produces: involuntary movement and falls, confusion and memory, mood and suicidal thinking, swallowing and weight loss.",
+  "how_to_read_this": "A FAERS count is not a rate and not a cause. Reports are voluntary, there is no record of how many people took the drug without incident, and a report does not say the drug caused what was reported. A large count can simply mean a widely used drug. Read these as a pattern worth checking before proposing a drug for a disease that already produces the same problems, and nothing more than that. One trap in particular: a drug given to people who already have a movement disorder or dementia will collect reports of movement problems and confusion whatever it does, because the people taking it already had them. Tetrabenazine, valbenazine, donepezil, rivastigmine and memantine are all on this list for that reason, and their share says more about who takes them than about the drug.",
+  "sources": [
+    {
+      "name": "openFDA drug label",
+      "url": "https://open.fda.gov/apis/drug/label/",
+      "licence": "public domain"
+    },
+    {
+      "name": "openFDA FAERS adverse events",
+      "url": "https://open.fda.gov/apis/drug/event/",
+      "licence": "public domain"
+    }
+  ],
+  "fetched_at": "2026-12-28T23:17:35Z",
+  "errors": [],
+  "drugs": {
+    "Abemaciclib": {
+      "name": "Abemaciclib",
+      "chembl_id": "CHEMBL3301610",
+      "hypotheses": [
+        "h052"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Kinase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Diarrhoea",
+            "reports": 6577
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 2834
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 2345
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 1196
+          },
+          {
+            "reaction": "Malignant Neoplasm Progression",
+            "reports": 1148
+          },
+          {
+            "reaction": "Decreased Appetite",
+            "reports": 1021
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 941
+          },
+          {
+            "reaction": "Death",
+            "reports": 811
+          },
+          {
+            "reaction": "Constipation",
+            "reports": 767
+          },
+          {
+            "reaction": "White Blood Cell Count Decreased",
+            "reports": 761
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 44177,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 262
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 185
+            },
+            {
+              "reaction": "Depression",
+              "reports": 134
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 204
+            },
+            {
+              "reaction": "Fall",
+              "reports": 177
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 172
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1021
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 542
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 114
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 2811,
+        "huntingtons_shaped_share": 0.064
+      }
+    },
+    "Acetazolamide": {
+      "name": "Acetazolamide",
+      "chembl_id": "CHEMBL20",
+      "hypotheses": [
+        "h068"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Carbonic Anhydrase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Off Label Use",
+            "reports": 741
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 706
+          },
+          {
+            "reaction": "Condition Aggravated",
+            "reports": 309
+          },
+          {
+            "reaction": "Headache",
+            "reports": 294
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 263
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 260
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 259
+          },
+          {
+            "reaction": "Metabolic Acidosis",
+            "reports": 215
+          },
+          {
+            "reaction": "Product Use In Unapproved Indication",
+            "reports": 211
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 184
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 11012,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 124
+            },
+            {
+              "reaction": "Depression",
+              "reports": 93
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 69
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 123
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 69
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 47
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 102
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 87
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 101
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 815,
+        "huntingtons_shaped_share": 0.074
+      }
+    },
+    "Amantadine": {
+      "name": "Amantadine",
+      "chembl_id": "CHEMBL660",
+      "hypotheses": [
+        "h065"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fall",
+            "reports": 2217
+          },
+          {
+            "reaction": "Hallucination",
+            "reports": 1607
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 1558
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1429
+          },
+          {
+            "reaction": "Dyskinesia",
+            "reports": 1311
+          },
+          {
+            "reaction": "Gait Disturbance",
+            "reports": 1219
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 1172
+          },
+          {
+            "reaction": "Death",
+            "reports": 1041
+          },
+          {
+            "reaction": "Tremor",
+            "reports": 1039
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 876
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 47487,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Hallucination",
+              "reports": 1607
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 731
+            },
+            {
+              "reaction": "Depression",
+              "reports": 659
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 596
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 337
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 259
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 212
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 2217
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 1311
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 1219
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 1039
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 822
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 363
+            },
+            {
+              "reaction": "Dystonia",
+              "reports": 276
+            },
+            {
+              "reaction": "Muscle Rigidity",
+              "reports": 234
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 511
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 399
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 322
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 805
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 475
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 271
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 245
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 14910,
+        "huntingtons_shaped_share": 0.314
+      }
+    },
+    "Amlexanox": {
+      "name": "Amlexanox",
+      "chembl_id": "CHEMBL1096",
+      "hypotheses": [
+        "h049"
+      ],
+      "label": {
+        "boxed_warning": null,
+        "on_label_database": false
+      },
+      "events": {
+        "reports_found": false
+      }
+    },
+    "Arimoclomol": {
+      "name": "Arimoclomol",
+      "chembl_id": "CHEMBL2107726",
+      "hypotheses": [
+        "h087"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Diarrhoea",
+            "reports": 6
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 5
+          },
+          {
+            "reaction": "Product Size Issue",
+            "reports": 4
+          },
+          {
+            "reaction": "Insomnia",
+            "reports": 3
+          },
+          {
+            "reaction": "Pneumonia Aspiration",
+            "reports": 3
+          },
+          {
+            "reaction": "Death",
+            "reports": 2
+          },
+          {
+            "reaction": "Fall",
+            "reports": 2
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 2
+          },
+          {
+            "reaction": "Gait Disturbance",
+            "reports": 2
+          },
+          {
+            "reaction": "Pneumonia",
+            "reports": 2
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 100,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 3
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 1
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 1
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 2
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 2
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 1
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Amnesia",
+              "reports": 1
+            },
+            {
+              "reaction": "Confusional State",
+              "reports": 1
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 13,
+        "huntingtons_shaped_share": 0.13
+      }
+    },
+    "Ascorbic Acid": {
+      "name": "Ascorbic Acid",
+      "chembl_id": "CHEMBL196",
+      "hypotheses": [
+        "h017"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Vitamin C [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Nausea",
+            "reports": 2636
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 2621
+          },
+          {
+            "reaction": "Pain",
+            "reports": 2373
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 2266
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 2241
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 2122
+          },
+          {
+            "reaction": "Headache",
+            "reports": 2082
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 1962
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 1738
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 1721
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 89971,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 1122
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 989
+            },
+            {
+              "reaction": "Depression",
+              "reports": 845
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 1151
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 788
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 659
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 463
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 911
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 833
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 877
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 8638,
+        "huntingtons_shaped_share": 0.096
+      }
+    },
+    "Bimekizumab": {
+      "name": "Bimekizumab",
+      "chembl_id": "CHEMBL4297700",
+      "hypotheses": [
+        "h086"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Product Dose Omission Issue",
+            "reports": 4798
+          },
+          {
+            "reaction": "Psoriasis",
+            "reports": 3204
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 2544
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 2157
+          },
+          {
+            "reaction": "Hidradenitis",
+            "reports": 2041
+          },
+          {
+            "reaction": "Condition Aggravated",
+            "reports": 1885
+          },
+          {
+            "reaction": "Psoriatic Arthropathy",
+            "reports": 1876
+          },
+          {
+            "reaction": "Injection Site Pain",
+            "reports": 1487
+          },
+          {
+            "reaction": "Inappropriate Schedule Of Product Administration",
+            "reports": 1205
+          },
+          {
+            "reaction": "Therapy Interrupted",
+            "reports": 1187
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 50313,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Depression",
+              "reports": 437
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 227
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 168
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 122
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 191
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 161
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 1306,
+        "huntingtons_shaped_share": 0.026
+      }
+    },
+    "Biotin": {
+      "name": "Biotin",
+      "chembl_id": "CHEMBL857",
+      "hypotheses": [
+        "h054"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fatigue",
+            "reports": 3275
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 2440
+          },
+          {
+            "reaction": "Headache",
+            "reports": 2316
+          },
+          {
+            "reaction": "Alopecia",
+            "reports": 2266
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 2110
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 2095
+          },
+          {
+            "reaction": "Pain",
+            "reports": 1852
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 1697
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 1614
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 1556
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 75982,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 967
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 848
+            },
+            {
+              "reaction": "Depression",
+              "reports": 768
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 1259
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 888
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 799
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 553
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 499
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 949
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 699
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Memory Impairment",
+              "reports": 547
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 8776,
+        "huntingtons_shaped_share": 0.116
+      }
+    },
+    "Brexanolone": {
+      "name": "Brexanolone",
+      "chembl_id": "CHEMBL207538",
+      "hypotheses": [
+        "h091"
+      ],
+      "label": {
+        "boxed_warning": null,
+        "on_label_database": false
+      },
+      "events": {
+        "reports_found": false
+      }
+    },
+    "Caffeine": {
+      "name": "Caffeine",
+      "chembl_id": "CHEMBL113",
+      "hypotheses": [
+        "h050"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Central Nervous System Stimulant [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 7207
+          },
+          {
+            "reaction": "Product Use In Unapproved Indication",
+            "reports": 5099
+          },
+          {
+            "reaction": "Headache",
+            "reports": 4662
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 4098
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 4084
+          },
+          {
+            "reaction": "Pain",
+            "reports": 3960
+          },
+          {
+            "reaction": "Drug Effective For Unapproved Indication",
+            "reports": 3349
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 2956
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 2871
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 2820
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 192416,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 2005
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 1977
+            },
+            {
+              "reaction": "Depression",
+              "reports": 1537
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 1468
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 1268
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 1158
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1872
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 1352
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 1863
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 1116
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 15616,
+        "huntingtons_shaped_share": 0.081
+      }
+    },
+    "Calcitriol": {
+      "name": "Calcitriol",
+      "chembl_id": "CHEMBL846",
+      "hypotheses": [
+        "h058"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Vitamin D3 Analog [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Nausea",
+            "reports": 1484
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 1211
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 1165
+          },
+          {
+            "reaction": "Chronic Kidney Disease",
+            "reports": 1117
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 1109
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 1105
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1063
+          },
+          {
+            "reaction": "Renal Failure",
+            "reports": 1058
+          },
+          {
+            "reaction": "Acute Kidney Injury",
+            "reports": 975
+          },
+          {
+            "reaction": "Death",
+            "reports": 910
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 45880,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 336
+            },
+            {
+              "reaction": "Depression",
+              "reports": 242
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 229
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 543
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 372
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 272
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 236
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 527
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 419
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 212
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3388,
+        "huntingtons_shaped_share": 0.074
+      }
+    },
+    "Colchicine": {
+      "name": "Colchicine",
+      "chembl_id": "CHEMBL107",
+      "hypotheses": [
+        "h051"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Alkaloid [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Diarrhoea",
+            "reports": 2479
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 2269
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 2067
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 1834
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1661
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 1379
+          },
+          {
+            "reaction": "Arthralgia",
+            "reports": 1367
+          },
+          {
+            "reaction": "Acute Kidney Injury",
+            "reports": 1328
+          },
+          {
+            "reaction": "Headache",
+            "reports": 1285
+          },
+          {
+            "reaction": "Toxicity To Various Agents",
+            "reports": 1269
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 63156,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 418
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 358
+            },
+            {
+              "reaction": "Completed Suicide",
+              "reports": 354
+            },
+            {
+              "reaction": "Depression",
+              "reports": 292
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 612
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 351
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 649
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 545
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3579,
+        "huntingtons_shaped_share": 0.057
+      }
+    },
+    "Decitabine": {
+      "name": "Decitabine",
+      "chembl_id": "CHEMBL1201129",
+      "hypotheses": [
+        "h017"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Nucleoside Metabolic Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Off Label Use",
+            "reports": 582
+          },
+          {
+            "reaction": "Febrile Neutropenia",
+            "reports": 505
+          },
+          {
+            "reaction": "Myelosuppression",
+            "reports": 449
+          },
+          {
+            "reaction": "Death",
+            "reports": 400
+          },
+          {
+            "reaction": "Neutropenia",
+            "reports": 382
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 374
+          },
+          {
+            "reaction": "Pneumonia",
+            "reports": 364
+          },
+          {
+            "reaction": "Product Use In Unapproved Indication",
+            "reports": 336
+          },
+          {
+            "reaction": "Thrombocytopenia",
+            "reports": 324
+          },
+          {
+            "reaction": "Pyrexia",
+            "reports": 311
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 11553,
+        "huntingtons_shaped": {
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 64
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 99
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 43
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 206,
+        "huntingtons_shaped_share": 0.018
+      }
+    },
+    "Deferiprone": {
+      "name": "Deferiprone",
+      "chembl_id": "CHEMBL70927",
+      "hypotheses": [
+        "h048"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "AGRANULOCYTOSIS AND NEUTROPENIA Deferiprone can cause agranulocytosis that can lead to serious infections and death. Neutropenia may precede the development of agranulocytosis.",
+        "drug_class": "Iron Chelator [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Off Label Use",
+            "reports": 1187
+          },
+          {
+            "reaction": "Death",
+            "reports": 238
+          },
+          {
+            "reaction": "Sickle Cell Anaemia With Crisis",
+            "reports": 218
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 178
+          },
+          {
+            "reaction": "Agranulocytosis",
+            "reports": 163
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 149
+          },
+          {
+            "reaction": "Ill-Defined Disorder",
+            "reports": 147
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 136
+          },
+          {
+            "reaction": "Neutropenia",
+            "reports": 128
+          },
+          {
+            "reaction": "Pyrexia",
+            "reports": 126
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 6272,
+        "huntingtons_shaped": {
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 55
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 17
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 55
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 48
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 18
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 193,
+        "huntingtons_shaped_share": 0.031
+      }
+    },
+    "Donepezil": {
+      "name": "Donepezil",
+      "chembl_id": "CHEMBL502",
+      "hypotheses": [
+        "h042"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fall",
+            "reports": 3198
+          },
+          {
+            "reaction": "Death",
+            "reports": 2228
+          },
+          {
+            "reaction": "Confusional State",
+            "reports": 2036
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 1888
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 1857
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1830
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 1738
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 1685
+          },
+          {
+            "reaction": "Hallucination",
+            "reports": 1639
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 1564
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 74374,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Hallucination",
+              "reports": 1639
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 1038
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 802
+            },
+            {
+              "reaction": "Depression",
+              "reports": 654
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 617
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 547
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 3198
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 1039
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 935
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 637
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 416
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 411
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1257
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 815
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 484
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 2036
+            },
+            {
+              "reaction": "Dementia",
+              "reports": 1136
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 802
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 616
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 543
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 359
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 340
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 20321,
+        "huntingtons_shaped_share": 0.273
+      }
+    },
+    "Efavirenz": {
+      "name": "Efavirenz",
+      "chembl_id": "CHEMBL223228",
+      "hypotheses": [
+        "h012"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Human Immunodeficiency Virus 1 Non-Nucleoside Analog Reverse Transcriptase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Virologic Failure",
+            "reports": 960
+          },
+          {
+            "reaction": "Drug Interaction",
+            "reports": 763
+          },
+          {
+            "reaction": "Drug Resistance",
+            "reports": 742
+          },
+          {
+            "reaction": "Viral Mutation Identified",
+            "reports": 676
+          },
+          {
+            "reaction": "Pathogen Resistance",
+            "reports": 642
+          },
+          {
+            "reaction": "Foetal Exposure During Pregnancy",
+            "reports": 622
+          },
+          {
+            "reaction": "Depression",
+            "reports": 466
+          },
+          {
+            "reaction": "Maternal Exposure During Pregnancy",
+            "reports": 433
+          },
+          {
+            "reaction": "Treatment Failure",
+            "reports": 423
+          },
+          {
+            "reaction": "Anaemia",
+            "reports": 419
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 19190,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Depression",
+              "reports": 466
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 127
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 124
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 153
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 92
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 122
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 1084,
+        "huntingtons_shaped_share": 0.056
+      }
+    },
+    "Esketamine": {
+      "name": "Esketamine",
+      "chembl_id": "CHEMBL395091",
+      "hypotheses": [
+        "h103"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "SEDATION; DISSOCIATION; RESPIRATORY DEPRESSION; ABUSE AND MISUSE; and SUICIDAL THOUGHTS AND BEHAVIORS WARNING: SEDATION; DISSOCIATION; RESPIRATORY DEPRESSION; ABUSE AND MISUSE; and SUICIDAL THOUGHTS AND BEHAVIORS See full prescribing inform...",
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Dissociation",
+            "reports": 3903
+          },
+          {
+            "reaction": "Sedation",
+            "reports": 2816
+          },
+          {
+            "reaction": "Suicidal Ideation",
+            "reports": 1446
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 1134
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 1006
+          },
+          {
+            "reaction": "Depression",
+            "reports": 956
+          },
+          {
+            "reaction": "Hypertension",
+            "reports": 917
+          },
+          {
+            "reaction": "Product Dose Omission Issue",
+            "reports": 852
+          },
+          {
+            "reaction": "Hospitalisation",
+            "reports": 850
+          },
+          {
+            "reaction": "Anxiety",
+            "reports": 775
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 28884,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 1446
+            },
+            {
+              "reaction": "Depression",
+              "reports": 956
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 775
+            },
+            {
+              "reaction": "Suicide Attempt",
+              "reports": 335
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 296
+            },
+            {
+              "reaction": "Completed Suicide",
+              "reports": 262
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 179
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 135
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 102
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 64
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 201
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 130
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 66
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 116
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 110
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 5173,
+        "huntingtons_shaped_share": 0.179
+      }
+    },
+    "Galantamine": {
+      "name": "Galantamine",
+      "chembl_id": "CHEMBL659",
+      "hypotheses": [
+        "h042"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fall",
+            "reports": 819
+          },
+          {
+            "reaction": "Cognitive Disorder",
+            "reports": 666
+          },
+          {
+            "reaction": "Constipation",
+            "reports": 655
+          },
+          {
+            "reaction": "Balance Disorder",
+            "reports": 634
+          },
+          {
+            "reaction": "Hypotension",
+            "reports": 633
+          },
+          {
+            "reaction": "Orthostatic Hypotension",
+            "reports": 627
+          },
+          {
+            "reaction": "Sedation",
+            "reports": 590
+          },
+          {
+            "reaction": "Depressed Level Of Consciousness",
+            "reports": 566
+          },
+          {
+            "reaction": "Pain",
+            "reports": 553
+          },
+          {
+            "reaction": "Creatinine Renal Clearance Decreased",
+            "reports": 533
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 13346,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Hallucination",
+              "reports": 115
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 70
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 45
+            },
+            {
+              "reaction": "Depression",
+              "reports": 45
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 42
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 36
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 819
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 634
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 72
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 66
+            },
+            {
+              "reaction": "Myoclonus",
+              "reports": 27
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 86
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 59
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 57
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 666
+            },
+            {
+              "reaction": "Confusional State",
+              "reports": 126
+            },
+            {
+              "reaction": "Dementia",
+              "reports": 85
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 54
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 32
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 28
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 25
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3189,
+        "huntingtons_shaped_share": 0.239
+      }
+    },
+    "Hyaluronidase": {
+      "name": "Hyaluronidase",
+      "chembl_id": "CHEMBL1201636",
+      "hypotheses": [
+        "h016"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Endoglycosidase [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Off Label Use",
+            "reports": 1597
+          },
+          {
+            "reaction": "No Adverse Event",
+            "reports": 1215
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1119
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 985
+          },
+          {
+            "reaction": "Headache",
+            "reports": 831
+          },
+          {
+            "reaction": "Pain",
+            "reports": 764
+          },
+          {
+            "reaction": "Rash",
+            "reports": 736
+          },
+          {
+            "reaction": "Pyrexia",
+            "reports": 720
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 704
+          },
+          {
+            "reaction": "Malaise",
+            "reports": 651
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 38380,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 331
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 297
+            },
+            {
+              "reaction": "Depression",
+              "reports": 236
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 332
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 227
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 429
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 384
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 306
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 2542,
+        "huntingtons_shaped_share": 0.066
+      }
+    },
+    "Iloperidone": {
+      "name": "Iloperidone",
+      "chembl_id": "CHEMBL14376",
+      "hypotheses": [
+        "h106"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death.",
+        "drug_class": "Atypical Antipsychotic [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 108
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 107
+          },
+          {
+            "reaction": "Insomnia",
+            "reports": 83
+          },
+          {
+            "reaction": "Weight Increased",
+            "reports": 83
+          },
+          {
+            "reaction": "Anxiety",
+            "reports": 70
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 68
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 54
+          },
+          {
+            "reaction": "Dyskinesia",
+            "reports": 51
+          },
+          {
+            "reaction": "Suicidal Ideation",
+            "reports": 49
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 48
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 2852,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 83
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 70
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 49
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 45
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 32
+            },
+            {
+              "reaction": "Depression",
+              "reports": 31
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 30
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 26
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Dyskinesia",
+              "reports": 51
+            },
+            {
+              "reaction": "Fall",
+              "reports": 38
+            },
+            {
+              "reaction": "Akathisia",
+              "reports": 29
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 27
+            },
+            {
+              "reaction": "Dystonia",
+              "reports": 25
+            },
+            {
+              "reaction": "Tardive Dyskinesia",
+              "reports": 24
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 22
+            },
+            {
+              "reaction": "Extrapyramidal Disorder",
+              "reports": 16
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 17
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 19
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 15
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 649,
+        "huntingtons_shaped_share": 0.228
+      }
+    },
+    "Istradefylline": {
+      "name": "Istradefylline",
+      "chembl_id": "CHEMBL431770",
+      "hypotheses": [
+        "h050"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Death",
+            "reports": 726
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 634
+          },
+          {
+            "reaction": "Hallucination",
+            "reports": 617
+          },
+          {
+            "reaction": "Dyskinesia",
+            "reports": 484
+          },
+          {
+            "reaction": "Condition Aggravated",
+            "reports": 464
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 423
+          },
+          {
+            "reaction": "Product Dose Omission Issue",
+            "reports": 363
+          },
+          {
+            "reaction": "Constipation",
+            "reports": 357
+          },
+          {
+            "reaction": "Fall",
+            "reports": 352
+          },
+          {
+            "reaction": "Tremor",
+            "reports": 272
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 10733,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Hallucination",
+              "reports": 617
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 229
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 87
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 61
+            },
+            {
+              "reaction": "Depression",
+              "reports": 43
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 28
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Dyskinesia",
+              "reports": 484
+            },
+            {
+              "reaction": "Fall",
+              "reports": 352
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 272
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 180
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 122
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 48
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Dysphagia",
+              "reports": 56
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 54
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 52
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 150
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 55
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 32
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 30
+            },
+            {
+              "reaction": "Dementia",
+              "reports": 29
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 26
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3007,
+        "huntingtons_shaped_share": 0.28
+      }
+    },
+    "Ixekizumab": {
+      "name": "Ixekizumab",
+      "chembl_id": "CHEMBL1743034",
+      "hypotheses": [
+        "h086"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Interleukin-17A Antagonist [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Injection Site Pain",
+            "reports": 3931
+          },
+          {
+            "reaction": "Psoriasis",
+            "reports": 3296
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 3287
+          },
+          {
+            "reaction": "Injection Site Erythema",
+            "reports": 2214
+          },
+          {
+            "reaction": "Injection Site Reaction",
+            "reports": 1798
+          },
+          {
+            "reaction": "Injection Site Swelling",
+            "reports": 1659
+          },
+          {
+            "reaction": "Incorrect Dose Administered",
+            "reports": 1199
+          },
+          {
+            "reaction": "Product Dose Omission Issue",
+            "reports": 962
+          },
+          {
+            "reaction": "Pain",
+            "reports": 950
+          },
+          {
+            "reaction": "Covid-19",
+            "reports": 923
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 52863,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 180
+            },
+            {
+              "reaction": "Depression",
+              "reports": 172
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 164
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 231
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 175
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 233
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 1155,
+        "huntingtons_shaped_share": 0.022
+      }
+    },
+    "Liraglutide": {
+      "name": "Liraglutide",
+      "chembl_id": "CHEMBL4084119",
+      "hypotheses": [
+        "h046"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "RISK OF THYROID C-CELL TUMORS WARNING: RISK OF THYROID C-CELL TUMORS Liraglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures in both genders of rats and mice.",
+        "drug_class": "GLP-1 Receptor Agonist [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Nausea",
+            "reports": 7330
+          },
+          {
+            "reaction": "Blood Glucose Increased",
+            "reports": 4107
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 3630
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 3495
+          },
+          {
+            "reaction": "Pancreatitis",
+            "reports": 2360
+          },
+          {
+            "reaction": "Decreased Appetite",
+            "reports": 2176
+          },
+          {
+            "reaction": "Weight Decreased",
+            "reports": 2166
+          },
+          {
+            "reaction": "Headache",
+            "reports": 2067
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 1939
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1703
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 84751,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 720
+            },
+            {
+              "reaction": "Depression",
+              "reports": 571
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 520
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 658
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 451
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 378
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 2176
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 2166
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 7640,
+        "huntingtons_shaped_share": 0.09
+      }
+    },
+    "Lixisenatide": {
+      "name": "Lixisenatide",
+      "chembl_id": "CHEMBL2108336",
+      "hypotheses": [
+        "h046"
+      ],
+      "label": {
+        "boxed_warning": null,
+        "on_label_database": false
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Blood Glucose Increased",
+            "reports": 467
+          },
+          {
+            "reaction": "Product Storage Error",
+            "reports": 402
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 355
+          },
+          {
+            "reaction": "Accidental Exposure To Product",
+            "reports": 340
+          },
+          {
+            "reaction": "Exposure Via Skin Contact",
+            "reports": 203
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 154
+          },
+          {
+            "reaction": "Inappropriate Schedule Of Product Administration",
+            "reports": 149
+          },
+          {
+            "reaction": "Visual Impairment",
+            "reports": 146
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 123
+          },
+          {
+            "reaction": "Blood Glucose Decreased",
+            "reports": 100
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 5479,
+        "huntingtons_shaped": {
+          "movement": [
+            {
+              "reaction": "Tremor",
+              "reports": 26
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 20
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 19
+            },
+            {
+              "reaction": "Fall",
+              "reports": 18
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 47
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 29
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Memory Impairment",
+              "reports": 21
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 180,
+        "huntingtons_shaped_share": 0.033
+      }
+    },
+    "Lonafarnib": {
+      "name": "Lonafarnib",
+      "chembl_id": "CHEMBL298734",
+      "hypotheses": [
+        "h098"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Farnesyltransferase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Product Dose Omission Issue",
+            "reports": 23
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 16
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 12
+          },
+          {
+            "reaction": "Death",
+            "reports": 4
+          },
+          {
+            "reaction": "Headache",
+            "reports": 4
+          },
+          {
+            "reaction": "Abdominal Pain Upper",
+            "reports": 3
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 3
+          },
+          {
+            "reaction": "Cardiac Operation",
+            "reports": 3
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 3
+          },
+          {
+            "reaction": "Malaise",
+            "reports": 3
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 191,
+        "huntingtons_shaped": {
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 2
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 2
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 1
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 6,
+        "huntingtons_shaped_share": 0.031
+      }
+    },
+    "Melatonin": {
+      "name": "Melatonin",
+      "chembl_id": "CHEMBL45",
+      "hypotheses": [
+        "h068"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fatigue",
+            "reports": 4592
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 3875
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 3549
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 3348
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 3122
+          },
+          {
+            "reaction": "Headache",
+            "reports": 3075
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 2669
+          },
+          {
+            "reaction": "Insomnia",
+            "reports": 2586
+          },
+          {
+            "reaction": "Fall",
+            "reports": 2512
+          },
+          {
+            "reaction": "Pain",
+            "reports": 2429
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 120084,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 2586
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 1822
+            },
+            {
+              "reaction": "Depression",
+              "reports": 1388
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 999
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 731
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 681
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 2512
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 1219
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 1131
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 980
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 729
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 1588
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1359
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 557
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 1267
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 821
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 20370,
+        "huntingtons_shaped_share": 0.17
+      }
+    },
+    "Memantine": {
+      "name": "Memantine",
+      "chembl_id": "CHEMBL807",
+      "hypotheses": [
+        "h065"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fall",
+            "reports": 1070
+          },
+          {
+            "reaction": "Death",
+            "reports": 1013
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 925
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 835
+          },
+          {
+            "reaction": "Confusional State",
+            "reports": 809
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 701
+          },
+          {
+            "reaction": "Hallucination",
+            "reports": 691
+          },
+          {
+            "reaction": "Condition Aggravated",
+            "reports": 573
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 546
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 517
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 26351,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Hallucination",
+              "reports": 691
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 380
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 287
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 238
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 201
+            },
+            {
+              "reaction": "Depression",
+              "reports": 188
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 1070
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 374
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 309
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 237
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 157
+            },
+            {
+              "reaction": "Myoclonus",
+              "reports": 106
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 353
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 283
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 220
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 809
+            },
+            {
+              "reaction": "Dementia",
+              "reports": 367
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 264
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 241
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 195
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 155
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 7125,
+        "huntingtons_shaped_share": 0.27
+      }
+    },
+    "Metformin": {
+      "name": "Metformin",
+      "chembl_id": "CHEMBL1431",
+      "hypotheses": [
+        "h003"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "LACTIC ACIDOSIS Postmarketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias.",
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Nausea",
+            "reports": 30683
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 28791
+          },
+          {
+            "reaction": "Blood Glucose Increased",
+            "reports": 27784
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 23144
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 21884
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 20048
+          },
+          {
+            "reaction": "Lactic Acidosis",
+            "reports": 19916
+          },
+          {
+            "reaction": "Acute Kidney Injury",
+            "reports": 18778
+          },
+          {
+            "reaction": "Weight Decreased",
+            "reports": 17706
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 16985
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 816724,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 6900
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 6775
+            },
+            {
+              "reaction": "Depression",
+              "reports": 6183
+            },
+            {
+              "reaction": "Completed Suicide",
+              "reports": 3911
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 11687
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 5824
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 5442
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 4839
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 17706
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 12166
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 6421
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 4096
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 91950,
+        "huntingtons_shaped_share": 0.113
+      }
+    },
+    "Methylene Blue Cation": {
+      "name": "Methylene Blue Cation",
+      "chembl_id": "CHEMBL191083",
+      "hypotheses": [
+        "h069"
+      ],
+      "label": {
+        "boxed_warning": null,
+        "on_label_database": false
+      },
+      "events": {
+        "reports_found": false
+      }
+    },
+    "Palbociclib": {
+      "name": "Palbociclib",
+      "chembl_id": "CHEMBL189963",
+      "hypotheses": [
+        "h052"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Kinase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Fatigue",
+            "reports": 15790
+          },
+          {
+            "reaction": "White Blood Cell Count Decreased",
+            "reports": 11486
+          },
+          {
+            "reaction": "Neoplasm Progression",
+            "reports": 10612
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 8591
+          },
+          {
+            "reaction": "Death",
+            "reports": 8004
+          },
+          {
+            "reaction": "Neutropenia",
+            "reports": 6803
+          },
+          {
+            "reaction": "Alopecia",
+            "reports": 6384
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 6015
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 3823
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 3677
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 209794,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 1472
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 1023
+            },
+            {
+              "reaction": "Depression",
+              "reports": 843
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 1320
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 895
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 870
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 3508
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 1991
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 799
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Memory Impairment",
+              "reports": 1342
+            },
+            {
+              "reaction": "Confusional State",
+              "reports": 722
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 14785,
+        "huntingtons_shaped_share": 0.07
+      }
+    },
+    "Panobinostat": {
+      "name": "Panobinostat",
+      "chembl_id": "CHEMBL483254",
+      "hypotheses": [
+        "h064"
+      ],
+      "label": {
+        "boxed_warning": null,
+        "on_label_database": false
+      },
+      "events": {
+        "reports_found": false
+      }
+    },
+    "Pazopanib": {
+      "name": "Pazopanib",
+      "chembl_id": "CHEMBL477772",
+      "hypotheses": [
+        "h107"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "HEPATOTOXICITY Severe and fatal hepatotoxicity has been observed in clinical trials. Monitor hepatic function and interrupt, reduce, or discontinue dosing as recommended [see Warnings and Precautions ( 5.1 )] .",
+        "drug_class": "Kinase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Death",
+            "reports": 4594
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 3613
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 2495
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 2421
+          },
+          {
+            "reaction": "Malignant Neoplasm Progression",
+            "reports": 1675
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 1489
+          },
+          {
+            "reaction": "Decreased Appetite",
+            "reports": 1437
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 1408
+          },
+          {
+            "reaction": "Hypertension",
+            "reports": 1270
+          },
+          {
+            "reaction": "Disease Progression",
+            "reports": 1018
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 49785,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 160
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 224
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 206
+            },
+            {
+              "reaction": "Fall",
+              "reports": 197
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1437
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 881
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 185
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3290,
+        "huntingtons_shaped_share": 0.066
+      }
+    },
+    "Ribociclib": {
+      "name": "Ribociclib",
+      "chembl_id": "CHEMBL3545110",
+      "hypotheses": [
+        "h052"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Neutropenia",
+            "reports": 4342
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 3986
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 3932
+          },
+          {
+            "reaction": "Malignant Neoplasm Progression",
+            "reports": 2842
+          },
+          {
+            "reaction": "Death",
+            "reports": 2554
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 2210
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 2125
+          },
+          {
+            "reaction": "White Blood Cell Count Decreased",
+            "reports": 2076
+          },
+          {
+            "reaction": "Pain",
+            "reports": 1940
+          },
+          {
+            "reaction": "Metastases To Bone",
+            "reports": 1825
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 97379,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 632
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 502
+            },
+            {
+              "reaction": "Depression",
+              "reports": 407
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 623
+            },
+            {
+              "reaction": "Fall",
+              "reports": 561
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1446
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 989
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 440
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Memory Impairment",
+              "reports": 498
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 6098,
+        "huntingtons_shaped_share": 0.063
+      }
+    },
+    "Rifaximin": {
+      "name": "Rifaximin",
+      "chembl_id": "CHEMBL1617",
+      "hypotheses": [
+        "h019"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Rifamycin Antibacterial [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Death",
+            "reports": 4264
+          },
+          {
+            "reaction": "Hospitalisation",
+            "reports": 1954
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 1258
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 1176
+          },
+          {
+            "reaction": "Therapy Interrupted",
+            "reports": 1176
+          },
+          {
+            "reaction": "Ammonia Increased",
+            "reports": 862
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 854
+          },
+          {
+            "reaction": "Hepatic Encephalopathy",
+            "reports": 836
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 815
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 752
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 39587,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 231
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 183
+            },
+            {
+              "reaction": "Depression",
+              "reports": 140
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 644
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 222
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 196
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 144
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 330
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 223
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 153
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 733
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 255
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3454,
+        "huntingtons_shaped_share": 0.087
+      }
+    },
+    "Riluzole": {
+      "name": "Riluzole",
+      "chembl_id": "CHEMBL744",
+      "hypotheses": [
+        "h005"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Benzothiazole [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Death",
+            "reports": 322
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 156
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 138
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 101
+          },
+          {
+            "reaction": "Disease Progression",
+            "reports": 96
+          },
+          {
+            "reaction": "Amyotrophic Lateral Sclerosis",
+            "reports": 92
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 92
+          },
+          {
+            "reaction": "Dyspnoea",
+            "reports": 89
+          },
+          {
+            "reaction": "Asthenia",
+            "reports": 82
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 79
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 3481,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 23
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 19
+            },
+            {
+              "reaction": "Depression",
+              "reports": 15
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 14
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 51
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 38
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 27
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 20
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 14
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Dysphagia",
+              "reports": 44
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 43
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 40
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Amnesia",
+              "reports": 11
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 359,
+        "huntingtons_shaped_share": 0.103
+      }
+    },
+    "Rivastigmine": {
+      "name": "Rivastigmine",
+      "chembl_id": "CHEMBL636",
+      "hypotheses": [
+        "h042"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Death",
+            "reports": 2376
+          },
+          {
+            "reaction": "Fall",
+            "reports": 1844
+          },
+          {
+            "reaction": "Hallucination",
+            "reports": 1511
+          },
+          {
+            "reaction": "Confusional State",
+            "reports": 1377
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 996
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 942
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 899
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 845
+          },
+          {
+            "reaction": "Gait Disturbance",
+            "reports": 767
+          },
+          {
+            "reaction": "Pneumonia",
+            "reports": 733
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 43228,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Hallucination",
+              "reports": 1511
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 568
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 538
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 477
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 416
+            },
+            {
+              "reaction": "Depression",
+              "reports": 311
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 166
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 1844
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 767
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 626
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 465
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 341
+            },
+            {
+              "reaction": "Muscle Rigidity",
+              "reports": 298
+            },
+            {
+              "reaction": "Bradykinesia",
+              "reports": 224
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 167
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 612
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 526
+            },
+            {
+              "reaction": "Dysphagia",
+              "reports": 458
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 1377
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 611
+            },
+            {
+              "reaction": "Dementia",
+              "reports": 586
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 489
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 369
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 327
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 169
+            },
+            {
+              "reaction": "Disturbance In Attention",
+              "reports": 165
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 14408,
+        "huntingtons_shaped_share": 0.333
+      }
+    },
+    "Secukinumab": {
+      "name": "Secukinumab",
+      "chembl_id": "CHEMBL1743068",
+      "hypotheses": [
+        "h086"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Interleukin-17A Antagonist [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 29381
+          },
+          {
+            "reaction": "Psoriasis",
+            "reports": 22918
+          },
+          {
+            "reaction": "Pain",
+            "reports": 16854
+          },
+          {
+            "reaction": "Arthralgia",
+            "reports": 15102
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 10786
+          },
+          {
+            "reaction": "Psoriatic Arthropathy",
+            "reports": 10387
+          },
+          {
+            "reaction": "Malaise",
+            "reports": 9598
+          },
+          {
+            "reaction": "Pruritus",
+            "reports": 9542
+          },
+          {
+            "reaction": "Rash",
+            "reports": 9297
+          },
+          {
+            "reaction": "Condition Aggravated",
+            "reports": 8697
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 519820,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 3344
+            },
+            {
+              "reaction": "Depression",
+              "reports": 2938
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 3681
+            },
+            {
+              "reaction": "Fall",
+              "reports": 2838
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 2703
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 3070
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 2897
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 3287
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 2800
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 27558,
+        "huntingtons_shaped_share": 0.053
+      }
+    },
+    "Semaglutide": {
+      "name": "Semaglutide",
+      "chembl_id": "CHEMBL2108724",
+      "hypotheses": [
+        "h046"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "RISK OF THYROID C-CELL TUMORS • In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures.",
+        "drug_class": "GLP-1 Receptor Agonist [EPC]"
+      },
+      "events": {
+        "reports_found": false
+      }
+    },
+    "Sirolimus": {
+      "name": "Sirolimus",
+      "chembl_id": "CHEMBL413",
+      "hypotheses": [
+        "h004"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "IMMUNOSUPPRESSION, USE IS NOT RECOMMENDED IN LIVER OR LUNG TRANSPLANT PATIENTS Increased susceptibility to infection and the possible development of lymphoma and other malignancies may result from immunosuppression Increased susceptibility...",
+        "drug_class": "mTOR Inhibitor Immunosuppressant [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Off Label Use",
+            "reports": 2127
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 1150
+          },
+          {
+            "reaction": "Product Use In Unapproved Indication",
+            "reports": 792
+          },
+          {
+            "reaction": "Pyrexia",
+            "reports": 535
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 531
+          },
+          {
+            "reaction": "Pneumonia",
+            "reports": 501
+          },
+          {
+            "reaction": "Drug Interaction",
+            "reports": 450
+          },
+          {
+            "reaction": "Acute Kidney Injury",
+            "reports": 444
+          },
+          {
+            "reaction": "Thrombotic Microangiopathy",
+            "reports": 386
+          },
+          {
+            "reaction": "Transplant Rejection",
+            "reports": 384
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 22768,
+        "huntingtons_shaped": {
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 153
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 111
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 264,
+        "huntingtons_shaped_share": 0.012
+      }
+    },
+    "Tetrabenazine": {
+      "name": "Tetrabenazine",
+      "chembl_id": "CHEMBL117785",
+      "hypotheses": [
+        "h109"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "DEPRESSION AND SUICIDALITY Tetrabenazine can increase the risk of depression and suicidal thoughts and behavior (suicidality) in patients with Huntington’s disease.",
+        "drug_class": "Vesicular Monoamine Transporter 2 Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Death",
+            "reports": 1220
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 1138
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 708
+          },
+          {
+            "reaction": "Depression",
+            "reports": 477
+          },
+          {
+            "reaction": "Somnolence",
+            "reports": 451
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 361
+          },
+          {
+            "reaction": "Fall",
+            "reports": 319
+          },
+          {
+            "reaction": "Hospitalisation",
+            "reports": 301
+          },
+          {
+            "reaction": "Insomnia",
+            "reports": 277
+          },
+          {
+            "reaction": "Intentional Product Use Issue",
+            "reports": 274
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 14061,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Depression",
+              "reports": 477
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 277
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 263
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 179
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 138
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 95
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 75
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 69
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Fall",
+              "reports": 319
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 224
+            },
+            {
+              "reaction": "Tremor",
+              "reports": 221
+            },
+            {
+              "reaction": "Tardive Dyskinesia",
+              "reports": 163
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 158
+            },
+            {
+              "reaction": "Dystonia",
+              "reports": 130
+            },
+            {
+              "reaction": "Parkinsonism",
+              "reports": 114
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 113
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 81
+            },
+            {
+              "reaction": "Chorea",
+              "reports": 60
+            },
+            {
+              "reaction": "Extrapyramidal Disorder",
+              "reports": 46
+            },
+            {
+              "reaction": "Akathisia",
+              "reports": 44
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Dysphagia",
+              "reports": 166
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 104
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 78
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 104
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 81
+            },
+            {
+              "reaction": "Disturbance In Attention",
+              "reports": 53
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 42
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 3874,
+        "huntingtons_shaped_share": 0.276
+      }
+    },
+    "Thiamine Ion": {
+      "name": "Thiamine Ion",
+      "chembl_id": "CHEMBL1547",
+      "hypotheses": [
+        "h054"
+      ],
+      "label": {
+        "boxed_warning": null,
+        "on_label_database": false
+      },
+      "events": {
+        "reports_found": false
+      }
+    },
+    "Tocilizumab": {
+      "name": "Tocilizumab",
+      "chembl_id": "CHEMBL1237022",
+      "hypotheses": [
+        "h001"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "RISK OF SERIOUS INFECTIONS Patients treated with tocilizumab products including TOFIDENCE are at increased risk for developing serious infections that may lead to hospitalization or death [see Warnings and Precautions (5.1) , Adverse Reacti...",
+        "drug_class": "Interleukin-6 Receptor Antagonist [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Off Label Use",
+            "reports": 9495
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 7247
+          },
+          {
+            "reaction": "Rheumatoid Arthritis",
+            "reports": 5144
+          },
+          {
+            "reaction": "Pain",
+            "reports": 4626
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 4026
+          },
+          {
+            "reaction": "Rash",
+            "reports": 3944
+          },
+          {
+            "reaction": "Contraindicated Product Administered",
+            "reports": 3631
+          },
+          {
+            "reaction": "Drug Intolerance",
+            "reports": 3392
+          },
+          {
+            "reaction": "Arthropathy",
+            "reports": 3344
+          },
+          {
+            "reaction": "Arthralgia",
+            "reports": 3305
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 215258,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Insomnia",
+              "reports": 1261
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1613
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 1280
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 4154,
+        "huntingtons_shaped_share": 0.019
+      }
+    },
+    "Tranylcypromine": {
+      "name": "Tranylcypromine",
+      "chembl_id": "CHEMBL3989843",
+      "hypotheses": [
+        "h078"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "SUICIDAL THOUGHTS AND BEHAVIORS and HYPERTENSIVE CRISIS WITH SIGNIFICANT TYRAMINE USE WARNING: SUICIDAL THOUGHTS AND BEHAVIORS and HYPERTENSIVE CRISIS WITH SIGNIFICANT TYRAMINE USE See full prescribing information for complete boxed warning...",
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Drug Interaction",
+            "reports": 146
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 125
+          },
+          {
+            "reaction": "Depression",
+            "reports": 120
+          },
+          {
+            "reaction": "Headache",
+            "reports": 92
+          },
+          {
+            "reaction": "Contraindicated Product Administered",
+            "reports": 89
+          },
+          {
+            "reaction": "Hypertensive Crisis",
+            "reports": 82
+          },
+          {
+            "reaction": "Insomnia",
+            "reports": 81
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 79
+          },
+          {
+            "reaction": "Hypertension",
+            "reports": 69
+          },
+          {
+            "reaction": "Suicidal Ideation",
+            "reports": 66
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 3445,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Depression",
+              "reports": 120
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 81
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 66
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 63
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 46
+            },
+            {
+              "reaction": "Completed Suicide",
+              "reports": 42
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 25
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 25
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 18
+            },
+            {
+              "reaction": "Suicide Attempt",
+              "reports": 18
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Tremor",
+              "reports": 51
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 49
+            },
+            {
+              "reaction": "Fall",
+              "reports": 30
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 28
+            },
+            {
+              "reaction": "Dystonia",
+              "reports": 21
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 20
+            },
+            {
+              "reaction": "Tardive Dyskinesia",
+              "reports": 19
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 20
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 37
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 30
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 23
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 18
+            },
+            {
+              "reaction": "Disturbance In Attention",
+              "reports": 18
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 17
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 885,
+        "huntingtons_shaped_share": 0.257
+      }
+    },
+    "Valbenazine": {
+      "name": "Valbenazine",
+      "chembl_id": "CHEMBL2364639",
+      "hypotheses": [
+        "h029"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "DEPRESSION AND SUICIDAL IDEATION AND BEHAVIOR IN PATIENTS WITH HUNTINGTON’S DISEASE VMAT2 inhibitors, including INGREZZA and INGREZZA SPRINKLE, can increase the risk of depression and suicidal thoughts and behavior in patients with Huntingt...",
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 2782
+          },
+          {
+            "reaction": "Somnolence",
+            "reports": 2507
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 1701
+          },
+          {
+            "reaction": "Tremor",
+            "reports": 1612
+          },
+          {
+            "reaction": "Tardive Dyskinesia",
+            "reports": 1537
+          },
+          {
+            "reaction": "Fall",
+            "reports": 1151
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 968
+          },
+          {
+            "reaction": "Death",
+            "reports": 946
+          },
+          {
+            "reaction": "Drooling",
+            "reports": 927
+          },
+          {
+            "reaction": "Dyskinesia",
+            "reports": 905
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 36453,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 690
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 586
+            },
+            {
+              "reaction": "Depression",
+              "reports": 500
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 279
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 212
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 129
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 113
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 112
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 107
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Tremor",
+              "reports": 1612
+            },
+            {
+              "reaction": "Tardive Dyskinesia",
+              "reports": 1537
+            },
+            {
+              "reaction": "Fall",
+              "reports": 1151
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 905
+            },
+            {
+              "reaction": "Parkinsonism",
+              "reports": 638
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 557
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 472
+            },
+            {
+              "reaction": "Akathisia",
+              "reports": 245
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 140
+            },
+            {
+              "reaction": "Bradykinesia",
+              "reports": 102
+            },
+            {
+              "reaction": "Dystonia",
+              "reports": 86
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Dysphagia",
+              "reports": 194
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 170
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 147
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 284
+            },
+            {
+              "reaction": "Memory Impairment",
+              "reports": 161
+            },
+            {
+              "reaction": "Disturbance In Attention",
+              "reports": 122
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 11251,
+        "huntingtons_shaped_share": 0.309
+      }
+    },
+    "Varenicline": {
+      "name": "Varenicline",
+      "chembl_id": "CHEMBL1076903",
+      "hypotheses": [
+        "h084"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "SERIOUS NEUROPSYCHIATRIC EVENTS Serious neuropsychiatric events including, but not limited to, depression, suicidal ideation, suicide attempt, and completed suicide have been reported in patients taking CHANTIX.",
+        "drug_class": null
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Nausea",
+            "reports": 14531
+          },
+          {
+            "reaction": "Depression",
+            "reports": 8699
+          },
+          {
+            "reaction": "Abnormal Dreams",
+            "reports": 7845
+          },
+          {
+            "reaction": "Drug Ineffective",
+            "reports": 6022
+          },
+          {
+            "reaction": "Anxiety",
+            "reports": 5990
+          },
+          {
+            "reaction": "Insomnia",
+            "reports": 5625
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 4637
+          },
+          {
+            "reaction": "Headache",
+            "reports": 4341
+          },
+          {
+            "reaction": "Suicidal Ideation",
+            "reports": 4228
+          },
+          {
+            "reaction": "Feeling Abnormal",
+            "reports": 4029
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 170837,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Depression",
+              "reports": 8699
+            },
+            {
+              "reaction": "Anxiety",
+              "reports": 5990
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 5625
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 4228
+            },
+            {
+              "reaction": "Aggression",
+              "reports": 2775
+            },
+            {
+              "reaction": "Suicide Attempt",
+              "reports": 2255
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 2246
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 2101
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 1025
+            },
+            {
+              "reaction": "Completed Suicide",
+              "reports": 785
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 605
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Tremor",
+              "reports": 1157
+            },
+            {
+              "reaction": "Fall",
+              "reports": 805
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 772
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 518
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Weight Decreased",
+              "reports": 1485
+            },
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 1007
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Memory Impairment",
+              "reports": 1051
+            },
+            {
+              "reaction": "Confusional State",
+              "reports": 940
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 921
+            },
+            {
+              "reaction": "Disturbance In Attention",
+              "reports": 891
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 45881,
+        "huntingtons_shaped_share": 0.269
+      }
+    },
+    "Vorinostat": {
+      "name": "Vorinostat",
+      "chembl_id": "CHEMBL98",
+      "hypotheses": [
+        "h064"
+      ],
+      "label": {
+        "boxed_warning": false,
+        "on_label_database": true,
+        "drug_class": "Histone Deacetylase Inhibitor [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Febrile Neutropenia",
+            "reports": 239
+          },
+          {
+            "reaction": "Thrombocytopenia",
+            "reports": 153
+          },
+          {
+            "reaction": "Anaemia",
+            "reports": 135
+          },
+          {
+            "reaction": "Product Use In Unapproved Indication",
+            "reports": 133
+          },
+          {
+            "reaction": "Diarrhoea",
+            "reports": 131
+          },
+          {
+            "reaction": "Nausea",
+            "reports": 129
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 126
+          },
+          {
+            "reaction": "Off Label Use",
+            "reports": 115
+          },
+          {
+            "reaction": "Vomiting",
+            "reports": 113
+          },
+          {
+            "reaction": "Sepsis",
+            "reports": 111
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 4474,
+        "huntingtons_shaped": {
+          "movement": [
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 16
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 75
+            },
+            {
+              "reaction": "Weight Decreased",
+              "reports": 52
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Confusional State",
+              "reports": 28
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 171,
+        "huntingtons_shaped_share": 0.038
+      }
+    },
+    "Zuranolone": {
+      "name": "Zuranolone",
+      "chembl_id": "CHEMBL4105630",
+      "hypotheses": [
+        "h091"
+      ],
+      "label": {
+        "boxed_warning": true,
+        "boxed_warning_opening": "IMPAIRED ABILITY TO DRIVE OR ENGAGE IN OTHER POTENTIALLY HAZARDOUS ACTIVITIES ZURZUVAE causes driving impairment due to central nervous system (CNS) depressant effects [see Warnings and Precautions ( 5.1 , 5.2 )] .",
+        "drug_class": "Neuroactive Steroid Gamma-Aminobutyric Acid A Receptor Positive Modulator [EPC]"
+      },
+      "events": {
+        "reports_found": true,
+        "top_reactions": [
+          {
+            "reaction": "Somnolence",
+            "reports": 637
+          },
+          {
+            "reaction": "Dizziness",
+            "reports": 368
+          },
+          {
+            "reaction": "Fatigue",
+            "reports": 299
+          },
+          {
+            "reaction": "Anxiety",
+            "reports": 151
+          },
+          {
+            "reaction": "Sedation",
+            "reports": 150
+          },
+          {
+            "reaction": "Feeling Abnormal",
+            "reports": 139
+          },
+          {
+            "reaction": "Suicidal Ideation",
+            "reports": 112
+          },
+          {
+            "reaction": "Tremor",
+            "reports": 106
+          },
+          {
+            "reaction": "Feeling Drunk",
+            "reports": 91
+          },
+          {
+            "reaction": "Depression",
+            "reports": 86
+          }
+        ],
+        "reports_in_the_hundred_commonest_reactions": 4301,
+        "huntingtons_shaped": {
+          "mood and behaviour": [
+            {
+              "reaction": "Anxiety",
+              "reports": 151
+            },
+            {
+              "reaction": "Suicidal Ideation",
+              "reports": 112
+            },
+            {
+              "reaction": "Depression",
+              "reports": 86
+            },
+            {
+              "reaction": "Insomnia",
+              "reports": 69
+            },
+            {
+              "reaction": "Irritability",
+              "reports": 36
+            },
+            {
+              "reaction": "Suicide Attempt",
+              "reports": 18
+            },
+            {
+              "reaction": "Agitation",
+              "reports": 16
+            },
+            {
+              "reaction": "Hallucination",
+              "reports": 12
+            },
+            {
+              "reaction": "Completed Suicide",
+              "reports": 11
+            },
+            {
+              "reaction": "Psychotic Disorder",
+              "reports": 11
+            }
+          ],
+          "movement": [
+            {
+              "reaction": "Tremor",
+              "reports": 106
+            },
+            {
+              "reaction": "Gait Disturbance",
+              "reports": 73
+            },
+            {
+              "reaction": "Balance Disorder",
+              "reports": 48
+            },
+            {
+              "reaction": "Fall",
+              "reports": 25
+            },
+            {
+              "reaction": "Muscle Spasms",
+              "reports": 17
+            },
+            {
+              "reaction": "Dyskinesia",
+              "reports": 12
+            }
+          ],
+          "swallowing and weight": [
+            {
+              "reaction": "Decreased Appetite",
+              "reports": 11
+            }
+          ],
+          "thinking and memory": [
+            {
+              "reaction": "Memory Impairment",
+              "reports": 74
+            },
+            {
+              "reaction": "Confusional State",
+              "reports": 60
+            },
+            {
+              "reaction": "Amnesia",
+              "reports": 27
+            },
+            {
+              "reaction": "Disorientation",
+              "reports": 22
+            },
+            {
+              "reaction": "Disturbance In Attention",
+              "reports": 20
+            },
+            {
+              "reaction": "Cognitive Disorder",
+              "reports": 18
+            },
+            {
+              "reaction": "Delirium",
+              "reports": 13
+            }
+          ]
+        },
+        "huntingtons_shaped_reports": 1048,
+        "huntingtons_shaped_share": 0.244
+      }
+    }
+  },
+  "by_hypothesis": {
+    "h001": [
+      "Tocilizumab"
+    ],
+    "h003": [
+      "Metformin"
+    ],
+    "h004": [
+      "Sirolimus"
+    ],
+    "h005": [
+      "Riluzole"
+    ],
+    "h012": [
+      "Efavirenz"
+    ],
+    "h016": [
+      "Hyaluronidase"
+    ],
+    "h017": [
+      "Ascorbic Acid",
+      "Decitabine"
+    ],
+    "h019": [
+      "Rifaximin"
+    ],
+    "h029": [
+      "Valbenazine"
+    ],
+    "h042": [
+      "Donepezil",
+      "Galantamine",
+      "Rivastigmine"
+    ],
+    "h046": [
+      "Liraglutide",
+      "Lixisenatide",
+      "Semaglutide"
+    ],
+    "h048": [
+      "Deferiprone"
+    ],
+    "h049": [
+      "Amlexanox"
+    ],
+    "h050": [
+      "Caffeine",
+      "Istradefylline"
+    ],
+    "h051": [
+      "Colchicine"
+    ],
+    "h052": [
+      "Abemaciclib",
+      "Palbociclib",
+      "Ribociclib"
+    ],
+    "h054": [
+      "Biotin",
+      "Thiamine Ion"
+    ],
+    "h058": [
+      "Calcitriol"
+    ],
+    "h064": [
+      "Panobinostat",
+      "Vorinostat"
+    ],
+    "h065": [
+      "Amantadine",
+      "Memantine"
+    ],
+    "h068": [
+      "Acetazolamide",
+      "Melatonin"
+    ],
+    "h069": [
+      "Methylene Blue Cation"
+    ],
+    "h078": [
+      "Tranylcypromine"
+    ],
+    "h084": [
+      "Varenicline"
+    ],
+    "h086": [
+      "Bimekizumab",
+      "Ixekizumab",
+      "Secukinumab"
+    ],
+    "h087": [
+      "Arimoclomol"
+    ],
+    "h091": [
+      "Brexanolone",
+      "Zuranolone"
+    ],
+    "h098": [
+      "Lonafarnib"
+    ],
+    "h103": [
+      "Esketamine"
+    ],
+    "h106": [
+      "Iloperidone"
+    ],
+    "h107": [
+      "Pazopanib"
+    ],
+    "h109": [
+      "Tetrabenazine"
+    ]
+  },
+  "summary": {
+    "approved_drugs_checked": 47,
+    "with_a_boxed_warning": [
+      "Deferiprone",
+      "Esketamine",
+      "Iloperidone",
+      "Liraglutide",
+      "Metformin",
+      "Pazopanib",
+      "Semaglutide",
+      "Sirolimus",
+      "Tetrabenazine",
+      "Tocilizumab",
+      "Tranylcypromine",
+      "Valbenazine",
+      "Varenicline",
+      "Zuranolone"
+    ],
+    "reports_shaped_like_huntingtons": [
+      {
+        "drug": "Rivastigmine",
+        "share": 0.333,
+        "hypotheses": [
+          "h042"
+        ]
+      },
+      {
+        "drug": "Amantadine",
+        "share": 0.314,
+        "hypotheses": [
+          "h065"
+        ]
+      },
+      {
+        "drug": "Valbenazine",
+        "share": 0.309,
+        "hypotheses": [
+          "h029"
+        ]
+      },
+      {
+        "drug": "Istradefylline",
+        "share": 0.28,
+        "hypotheses": [
+          "h050"
+        ]
+      },
+      {
+        "drug": "Tetrabenazine",
+        "share": 0.276,
+        "hypotheses": [
+          "h109"
+        ]
+      },
+      {
+        "drug": "Donepezil",
+        "share": 0.273,
+        "hypotheses": [
+          "h042"
+        ]
+      },
+      {
+        "drug": "Memantine",
+        "share": 0.27,
+        "hypotheses": [
+          "h065"
+        ]
+      },
+      {
+        "drug": "Varenicline",
+        "share": 0.269,
+        "hypotheses": [
+          "h084"
+        ]
+      },
+      {
+        "drug": "Tranylcypromine",
+        "share": 0.257,
+        "hypotheses": [
+          "h078"
+        ]
+      },
+      {
+        "drug": "Zuranolone",
+        "share": 0.244,
+        "hypotheses": [
+          "h091"
+        ]
+      },
+      {
+        "drug": "Galantamine",
+        "share": 0.239,
+        "hypotheses": [
+          "h042"
+        ]
+      },
+      {
+        "drug": "Iloperidone",
+        "share": 0.228,
+        "hypotheses": [
+          "h106"
+        ]
+      },
+      {
+        "drug": "Esketamine",
+        "share": 0.179,
+        "hypotheses": [
+          "h103"
+        ]
+      },
+      {
+        "drug": "Melatonin",
+        "share": 0.17,
+        "hypotheses": [
+          "h068"
+        ]
+      },
+      {
+        "drug": "Arimoclomol",
+        "share": 0.13,
+        "hypotheses": [
+          "h087"
+        ]
+      },
+      {
+        "drug": "Biotin",
+        "share": 0.116,
+        "hypotheses": [
+          "h054"
+        ]
+      },
+      {
+        "drug": "Metformin",
+        "share": 0.113,
+        "hypotheses": [
+          "h003"
+        ]
+      },
+      {
+        "drug": "Riluzole",
+        "share": 0.103,
+        "hypotheses": [
+          "h005"
+        ]
+      }
+    ]
+  }
+}

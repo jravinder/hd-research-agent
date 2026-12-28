@@ -86,6 +86,10 @@ jobs:
         run: python src/target_evidence.py
         continue-on-error: true
 
+      - name: Refresh safety signals from openFDA
+        run: python src/safety_signals.py
+        continue-on-error: true
+
       - name: Rebuild the hypotheses page from the tracker
         run: python scripts/build_hypotheses.py
 

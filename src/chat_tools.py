@@ -83,9 +83,18 @@ def _paper_provenance(chunk: dict, paper: dict, corpus_paper: dict) -> dict:
     section = (chunk.get("section") or "").strip()
     pmcid = str(chunk.get("pmcid") or paper.get("pmcid") or "").strip()
     kind = "abstract" if section.lower() == "abstract" else "full_text" if section else "unknown"
-    url = (f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
-           if kind == "full_text" and re.fullmatch(r"PMC[0-9]+", pmcid)
-           else f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if re.fullmatch(r"[0-9]+", pmid) else "")
+    # Where the text we quote actually came from. Some papers have a PMC id but
+    # NCBI will not serve the body, and Europe PMC does: linking those to PMC
+    # sends a reader to a page that does not hold the words we quoted.
+    text_source = str(chunk.get("text_source") or paper.get("text_source") or "").strip()
+    if kind == "full_text" and re.fullmatch(r"PMC[0-9]+", pmcid):
+        url = (f"https://europepmc.org/article/PMC/{pmcid}"
+               if text_source == "europepmc"
+               else f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/")
+    elif re.fullmatch(r"[0-9]+", pmid):
+        url = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+    else:
+        url = ""
     return {"pmid": pmid,
             "title": (chunk.get("title") or paper.get("title") or corpus_paper.get("title") or "")[:160],
             "section": section, "pmcid": pmcid, "source_kind": kind, "source_url": url}

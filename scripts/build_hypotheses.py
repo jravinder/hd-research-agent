@@ -73,6 +73,10 @@ ROUTE_FILE = "hypothesis_routes.json"
 # their source and, where they are calculated rather than measured, said to be.
 CHEM_FILE = "drug_chemistry.json"
 TARGET_FILE = "target_evidence.json"
+# Safety already on record for the approved drugs on the list, from openFDA
+# (src/safety_signals.py). Reported, not measured: the wording on the page has
+# to keep saying so, because a count of reports reads like a rate and is not.
+SAFETY_FILE = "safety_signals.json"
 
 EXPRESSION_LABELS = {
     "expressed": ("Expressed in the striatum", "clinical"),
@@ -465,6 +469,79 @@ def target_block(hid: str, targets: dict) -> tuple[str, str]:
     return chip, panel
 
 
+def safety_block(hid: str, safety: dict) -> tuple[str, str]:
+    """The boxed warning chip for the badge row, and the safety panel."""
+    names = (safety.get("by_hypothesis") or {}).get(hid) or []
+    if not names:
+        return "", ""
+    drugs = safety.get("drugs") or {}
+    chip = ""
+    rows = []
+    for name in names:
+        record = drugs.get(name) or {}
+        label = record.get("label") or {}
+        events = record.get("events") or {}
+        if label.get("boxed_warning"):
+            chip = ('<span class="badge caution">Carries a boxed '
+                    'warning</span>')
+        head = [esc(name)]
+        if label.get("drug_class"):
+            head.append(esc(str(label["drug_class"]).replace(" [EPC]", "").lower()))
+        warning = ""
+        if label.get("boxed_warning"):
+            warning = ('<span class="chem-note"><b>Boxed warning.</b> '
+                       f'{esc(label.get("boxed_warning_opening"))}</span>')
+        elif label.get("boxed_warning") is False:
+            warning = ('<span class="chem-note">No boxed warning on its '
+                       'FDA label.</span>')
+        reported = ""
+        # FAERS mixes real reactions with administrative terms and with
+        # outcomes. "Off label use" is not something that happened to a person,
+        # and "death" without a denominator is the exact number this panel
+        # warns a reader not to read as a rate. Both stay in the data file and
+        # stay out of this line.
+        skip = {"off label use", "drug ineffective", "product use issue",
+                "death", "no adverse event", "drug interaction",
+                "therapeutic response decreased", "incorrect dose administered",
+                "condition aggravated", "product dose omission issue"}
+        top = [r for r in (events.get("top_reactions") or [])
+               if str(r.get("reaction", "")).lower() not in skip]
+        if top:
+            reported = ('<span class="chem-facts">Most reported: '
+                        + esc(", ".join(f"{r['reaction'].lower()} "
+                                        f"{r['reports']:,}" for r in top[:5]))
+                        + "</span>")
+        shaped = ""
+        share = events.get("huntingtons_shaped_share")
+        if share:
+            groups = ", ".join((events.get("huntingtons_shaped") or {}).keys())
+            shaped = ('<span class="chem-facts">'
+                      f'{int(round(share * 100))}% of the commonest reports are '
+                      f'the kind Huntington\'s itself produces ({esc(groups)})'
+                      '</span>')
+        rows.append(
+            f'<li><span class="chem-name">{" · ".join(head)}</span>'
+            f'{warning}{reported}{shaped}'
+            '<span class="chem-src">'
+            '<a href="https://open.fda.gov/apis/drug/event/" target="_blank" '
+            'rel="noopener noreferrer" class="src">openFDA</a></span></li>')
+
+    panel = ('<div><h4 class="ev-h">Safety already on record</h4>'
+             '<p class="note muted">From the FDA label database and FAERS, its '
+             'adverse event reporting system. <b>A report count is not a rate '
+             'and not a cause.</b> Reports are voluntary, there is no record of '
+             'how many people took the drug without incident, and a report does '
+             'not say the drug caused what was reported. A drug already given '
+             'to people with a movement disorder or dementia collects reports '
+             'of movement problems and confusion whatever it does. The list '
+             'below leaves out the filing terms and outcomes that are not a '
+             'reaction, such as "off label use" and "death", because a count '
+             'of those with no denominator under it tells a reader nothing '
+             'true. They are all in the data file.</p>'
+             f'<ul class="chem">{"".join(rows)}</ul></div>')
+    return chip, panel
+
+
 def chemistry_section(chem: dict) -> str:
     """The page-level read on the chemistry, above the candidates.
 
@@ -552,7 +629,7 @@ def target_section_html(targets: dict) -> str:
 
 def card(h: dict, validation: dict, falsification: dict, pages: dict,
          routes: dict | None = None, chem: dict | None = None,
-         targets: dict | None = None) -> str:
+         targets: dict | None = None, safety: dict | None = None) -> str:
     """One candidate as a row in a list, not a box.
 
     The score sits in the left margin, the name and one paragraph of reasoning
@@ -576,6 +653,9 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
     target_chip, target_panel = target_block(hid, targets or {})
     if target_chip:
         badges.append(target_chip)
+    safety_chip, safety_panel = safety_block(hid, safety or {})
+    if safety_chip:
+        badges.append(safety_chip)
 
     checked = validation.get(hid) or {}
     verdict = checked.get("verdict")
@@ -645,6 +725,8 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
         detail_parts.append(chem_panel)
     if target_panel:
         detail_parts.append(target_panel)
+    if safety_panel:
+        detail_parts.append(safety_panel)
     if trial_rows:
         detail_parts.append(
             '<div><h4 class="ev-h">Huntington\'s trials of this drug</h4>'
@@ -699,9 +781,10 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
     routes = load(ROUTE_FILE)
     chem = load(CHEM_FILE)
     targets = load(TARGET_FILE)
+    safety = load(SAFETY_FILE)
     route_legend, route_counts = route_summary(routes)
     cards = "\n".join(card(h, validation, falsification, pages, routes,
-                           chem, targets)
+                           chem, targets, safety)
                       for h in ranked)
     chem_section = chemistry_section(chem)
     target_section = target_section_html(targets)
