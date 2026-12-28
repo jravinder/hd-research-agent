@@ -19,7 +19,7 @@ PUBLIC_HTML_FILES = frozenset({
     "experiment-8.html", "experiment-9.html", "guide.html", "how-it-works.html",
     "hypotheses.html", "index.html", "journey.html", "landscape.html", "learn.html",
     "microbot-delivery.html", "outlook.html", "privacy.html", "programmes.html",
-    "research.html", "studio.html", "targets.html", "terms.html", "workspace.html"
+    "research.html", "start.html", "studio.html", "targets.html", "terms.html", "workspace.html"
 })
 
 PUBLIC_MEDIA_FILES = frozenset({

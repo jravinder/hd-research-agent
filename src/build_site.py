@@ -1321,6 +1321,9 @@ def build_page(data):
       </a>
     </div>
     <div class="flex flex-wrap justify-center gap-2 pt-1">
+      <a href="start.html" class="inline-flex items-center gap-2 rounded-full border border-white bg-white px-3 py-1.5 text-[11px] font-semibold text-stone-900 transition-all hover:bg-stone-100">
+        New to Huntington's? Read the hub in this order
+      </a>
       <a href="#news" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
         <span class="text-amber-300">Latest</span>
         HDBuzz + paper updates
@@ -1764,6 +1767,7 @@ def build_page(data):
           <a href="experiment-1.html" class="text-amber-400 hover:underline">Experiment #1</a>
           <a href="chat.html" class="text-amber-400 hover:underline">Ask HD Research</a>
           <a href="journey.html" class="text-amber-400 hover:underline">Our Journey</a>
+          <a href="start.html" class="text-amber-400 hover:underline">New here? Read in this order</a>
           <a href="guide.html" class="text-amber-400 hover:underline">How to Use This</a>
         </div>
       </div>
