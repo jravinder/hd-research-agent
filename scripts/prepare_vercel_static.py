@@ -14,7 +14,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from check_site_links import LinkCollector, check_local
-from public_assets import PUBLIC_DATA_FILES, PUBLIC_ROOT_ASSETS
+from public_assets import (PUBLIC_DATA_FILES, PUBLIC_MEDIA_FILES,
+                           PUBLIC_ROOT_ASSETS, is_public_path)
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +63,14 @@ def copy_tree(source: Path, destination: Path, *, skip_names: set[str] | None = 
         copy_file(path, destination / path.relative_to(source))
 
 
+def copy_public_media(destination: Path) -> None:
+    """Publish only the media files registered in PUBLIC_MEDIA_FILES."""
+    for relative in sorted(PUBLIC_MEDIA_FILES):
+        source = ROOT / relative
+        if source.exists():
+            copy_file(source, destination / relative)
+
+
 def copy_public_data(destination: Path) -> None:
     """Publish runtime data and registered study artifacts only."""
     data = ROOT / "data"
@@ -98,8 +107,11 @@ def main() -> None:
         stage = Path(temporary) / "public"
         stage.mkdir()
 
+        # Only registered pages publish: an unlisted file at the root stays off
+        # the site even if someone leaves it in the working tree.
         for html in ROOT.glob("*.html"):
-            copy_file(html, stage / html.name)
+            if is_public_path(ROOT, Path(html.name)):
+                copy_file(html, stage / html.name)
 
         for asset_name in PUBLIC_ROOT_ASSETS - {"version.json"}:
             src = ROOT / asset_name
@@ -107,7 +119,7 @@ def main() -> None:
                 copy_file(src, stage / asset_name)
 
         copy_public_data(stage)
-        copy_tree(ROOT / "media", stage / "media", skip_names={"VIDEO_SCRIPT.md"})
+        copy_public_media(stage)
 
         revision = os.environ.get("VERCEL_GIT_COMMIT_SHA") or subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,

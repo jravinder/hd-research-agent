@@ -41,9 +41,9 @@ class SiteChecksTest(unittest.TestCase):
             path = checks.route_to_repo_path(self.root, route)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("<!doctype html><title>Research</title>")
-        self.write("experiment-11.html", '<link href="shared.css"><img src="media/figure.png">')
+        self.write("experiment-11.html", '<link href="shared.css"><img src="media/demo_figure.png">')
         self.write("shared.css", "body { color: black; }")
-        self.write("media/figure.png", "test image")
+        self.write("media/demo_figure.png", "test image")
         for route, payload in RUNTIME_DATA_FIXTURES.items():
             self.write(route.lstrip("/"), json.dumps(payload))
         self.write("data/experiments.json", "[]")
@@ -147,7 +147,7 @@ class SiteChecksTest(unittest.TestCase):
         self.assertIn("experiment-11.html", output)
 
     def test_checks_linked_assets(self):
-        for path in ("/shared.css", "/media/figure.png"):
+        for path in ("/shared.css", "/media/demo_figure.png"):
             with self.subTest(path=path):
                 self.missing = {path}
                 result, output = self.run_check()

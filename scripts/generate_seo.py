@@ -14,6 +14,8 @@ ROOT = Path(__file__).parent.parent
 BASE_URL = "https://hdresearch.xyz"
 
 # Pages that shouldn't be indexed (utility / legal-only shells).
+from public_assets import PUBLIC_HTML_FILES  # noqa: E402
+
 EXCLUDE = {"workspace.html", "studio.html", "dashboard.html", "404.html"}  # 404 is an error page, not content.
 
 # Rough priority: homepage highest, experiments + hypotheses high (shareable
@@ -29,7 +31,8 @@ def priority_for(name: str) -> str:
 
 
 def main():
-    pages = sorted(p.name for p in ROOT.glob("*.html") if p.name not in EXCLUDE)
+    pages = sorted(p.name for p in ROOT.glob("*.html")
+                   if p.name not in EXCLUDE and p.name in PUBLIC_HTML_FILES)
 
     # sitemap.xml
     urls = []
