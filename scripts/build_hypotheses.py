@@ -27,7 +27,10 @@ from evidence_quality import ENDPOINT_LABELS, MODEL_LABELS, describe  # noqa: E4
 DATA = ROOT / "data"
 OUTPUT = ROOT / "hypotheses.html"
 
-PMID_RE = re.compile(r"\b(\d{7,9})\b")
+# A PMID is 7 to 9 digits with no leading zero, standing on its own. Without the
+# guards, a drug code such as PF-06409577 or RGT-0474060 was turned into a link to
+# a PubMed record that does not exist, which the accuracy audit caught twice.
+PMID_RE = re.compile(r"(?<![\w./-])(?!0)(\d{7,9})(?![\w/-])")
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 EXP_RE = re.compile(r"\b(EXP-\d{3})\b")
 
@@ -376,7 +379,9 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
             '<p class="note"><span class="note-h">Counter-evidence search</span> '
             + linkify(str(fals["summary"])) + "</p>")
     detail_parts.append(
-        '<div><h4 class="ev-h">Sources</h4>'
+        '<div><h4 class="ev-h">Papers and trials named in this entry</h4>'
+        '<p class="note">Every identifier recorded anywhere in this entry. A chip here is not a '
+        'citation of each line above: where a line has a source, the identifier is in the line itself.</p>'
         f'<div class="chips">{experiment_html}\n            {source_html}</div></div>')
 
     # The one control that opens everything, labelled with what is inside.
