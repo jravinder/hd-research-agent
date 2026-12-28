@@ -1,7 +1,7 @@
 {
   "source": "ClinicalTrials.gov API v2, study records",
   "note": "Counted from the site list on each trial's registry record. A country appears when at least one site there is listed. Registry site lists can lag what a sponsor has actually opened, so treat this as a guide and check the record.",
-  "fetched_at": "2026-12-27T18:27:43Z",
+  "fetched_at": "2026-12-28T06:00:10Z",
   "regions": [
     {
       "id": "north_america",

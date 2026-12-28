@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "trials": {
     "NCT04120493": {
       "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
@@ -172,19 +172,19 @@
         "abstract_match": "AAV5-miHTT"
       },
       {
+        "pmid": "33498212",
+        "title": "Intrastriatal Administration of AAV5-miHTT in Non-Human Primates and Rats Is Well Tolerated and Results in miHTT Transgene Expression in Key Areas of Huntington Disease Pathology.",
+        "date": "2021-01-20",
+        "citations": 39,
+        "kind": ""
+      },
+      {
         "pmid": "41295902",
         "title": "Huntington's disease clinical trials update: October 2025.",
         "date": "2025-11-26",
         "citations": 8,
         "kind": "",
         "abstract_match": "AMT-130"
-      },
-      {
-        "pmid": "33498212",
-        "title": "Intrastriatal Administration of AAV5-miHTT in Non-Human Primates and Rats Is Well Tolerated and Results in miHTT Transgene Expression in Key Areas of Huntington Disease Pathology.",
-        "date": "2021-01-20",
-        "citations": 39,
-        "kind": ""
       },
       {
         "pmid": "41721094",
@@ -707,19 +707,19 @@
         "indexed": true
       },
       {
-        "pmid": "26604684",
-        "title": "Profile of pridopidine and its potential in the treatment of Huntington disease: the evidence to date.",
-        "date": "2015-10-28",
-        "citations": 14,
-        "kind": ""
-      },
-      {
         "pmid": "38004378",
         "title": "Huntington's Disease Drug Development: A Phase 3 Pipeline Analysis.",
         "date": "2023-10-24",
         "citations": 19,
         "kind": "",
         "abstract_match": "pridopidine"
+      },
+      {
+        "pmid": "26604684",
+        "title": "Profile of pridopidine and its potential in the treatment of Huntington disease: the evidence to date.",
+        "date": "2015-10-28",
+        "citations": 14,
+        "kind": ""
       },
       {
         "pmid": "31108174",
@@ -997,7 +997,7 @@
         "pmid": "26226924",
         "title": "Therapeutic advances in Huntington's Disease.",
         "date": "2015-07-30",
-        "citations": 46,
+        "citations": 48,
         "kind": "",
         "abstract_match": "pridopidine"
       },
