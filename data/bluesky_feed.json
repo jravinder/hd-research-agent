@@ -1,0 +1,169 @@
+{
+  "source": "Bluesky public API, public.api.bsky.app",
+  "why_not_x": "X removed free read access, so pulling posts from there needs a paid API key. Bluesky account feeds are free and need no key.",
+  "fetched_at": "2026-12-27T18:02:37Z",
+  "window_days": 45,
+  "accounts": [
+    "hdbuzzfeed.bsky.social",
+    "hdyofeed.bsky.social",
+    "hdfcures.bsky.social",
+    "hdsanational.bsky.social",
+    "hda.org.uk",
+    "hdai-ie.bsky.social",
+    "ehdn-news.bsky.social",
+    "socialhdlancos.bsky.social"
+  ],
+  "errors": [],
+  "posts": [
+    {
+      "id": "hdbuzzfeed.bsky.social/3n5gdntja6c2b",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "Do all HD biomarker roads lead to Rome? Find out in this article by Jasmijn van der Vleuten, a winner of the 2026 HDBuzz Prize for Young Science Writers → en.hdbuzz.net/do-all-bioma...",
+      "created_at": "2026-12-24T14:55:56",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n5gdntja6c2b",
+      "likes": 3,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n56q6wrgu22r",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "What if we could forecast Huntington’s disease (HD) before the storm hits? \n\nFind out more in our latest article by Veronika Bračič, a winner of the 2026 HDBuzz Prize for Young Science Writers. → en.hdbuzz.net/847-when-the...",
+      "created_at": "2026-12-21T14:18:57",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n56q6wrgu22r",
+      "likes": 2,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n4unifug6s2y",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "What do we mean by “stigma” in Huntington’s disease? A recent scoping review finds that the concept is often unclear, making it harder to measure and address.\n\nFind out more in this article by Maud Daemen, a winner of the 2026 HDBuzz Prize for Young Science Writers → en.hdbuzz.net/when-hunting...",
+      "created_at": "2026-12-17T14:03:56",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n4unifug6s2y",
+      "likes": 3,
+      "reposts": 0
+    },
+    {
+      "id": "socialhdlancos.bsky.social/3n4rx4tgb2c27",
+      "handle": "socialhdlancos.bsky.social",
+      "author": "SocialHDLancos",
+      "text": "🎥 Have you explored the EHDN YouTube channel?\n\nIt's a growing library of Huntington's disease content, free for the whole community.\n\nWatch and subscribe @european_hd_network on youtube\n\n#HuntingtonsDisease #HDCommunity #EHDN #SciComm",
+      "created_at": "2026-12-16T12:18:25",
+      "url": "https://bsky.app/profile/socialhdlancos.bsky.social/post/3n4rx4tgb2c27",
+      "likes": 0,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n4n4jyohxk2v",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "The DNA repair protein crew is trying to fix the C-A-G repeat expansion bump on the DNA road, but how do interactions between specific protein pairs affect whether C-A-G repeats expand or stay stable?\n\nFind out in this article by Ailin Heidari (HDBuzz prize winner) → en.hdbuzz.net/road-work-ah...",
+      "created_at": "2026-12-14T14:11:57",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n4n4jyohxk2v",
+      "likes": 2,
+      "reposts": 1
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n4d27r4s7s2m",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "Could treating depression and anxiety in Huntington’s disease (HD) do more than improve mood? New research links antidepressant treatment with slower HD progression and lower mortality. More in this article by Elena Zancanaro (HDBuzz Prize for Young Science Writers) en.hdbuzz.net/more-than-a-...",
+      "created_at": "2026-12-10T14:03:49",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n4d27r4s7s2m",
+      "likes": 1,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n43imhyu7s22",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "What can a rare DNA change tell us about why some brain cells are especially vulnerable in Huntington’s disease? By zooming in on those cells, researchers found out! Read all about it here → en.hdbuzz.net/hidden-in-th...",
+      "created_at": "2026-12-07T14:00:10",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n43imhyu7s22",
+      "likes": 1,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n3ox4nv3yc2c",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "Big news! Latus Bio has received the green light from the FDA to begin testing LTS-201, an experimental gene therapy for Huntington’s disease. Read more about this exciting milestone here → en.hdbuzz.net/more-shots-o... #hdresearchupdate",
+      "created_at": "2026-12-02T14:15:09",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n3ox4nv3yc2c",
+      "likes": 2,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n37trt4yrs2i",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "From exciting clinical trial advances to breakthroughs in the lab, November brought fresh hope for future treatments for Huntington’s disease.\n\nFull recap here → en.hdbuzz.net/november-202...",
+      "created_at": "2026-11-26T14:05:28",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n37trt4yrs2i",
+      "likes": 1,
+      "reposts": 0
+    },
+    {
+      "id": "hdfcures.bsky.social/3n33ae2pqjs2c",
+      "handle": "hdfcures.bsky.social",
+      "author": "Huntington's Disease Foundation",
+      "text": "A special message from our CEO, Meghan Donaldson, and the extraordinary opportunity ahead for Huntington’s disease research.",
+      "created_at": "2026-11-24T18:07:06",
+      "url": "https://bsky.app/profile/hdfcures.bsky.social/post/3n33ae2pqjs2c",
+      "likes": 0,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n2ycen2w222i",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "Does a new thinking test developed for Huntington’s disease research (HD-CAB) capture changes that matter in daily life? To find out, researchers asked people affected by HD. #hdresearch\n\nRead the article here → en.hdbuzz.net/what-thinkin...",
+      "created_at": "2026-11-23T14:05:14",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n2ycen2w222i",
+      "likes": 0,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n2oabrkldc2c",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "The Huntington’s disease (HD) clinical trial landscape has changed a lot since its inception in the 1990s. Take a look at how far the field has come and what challenges remain → en.hdbuzz.net/a-brief-hist...",
+      "created_at": "2026-11-19T14:01:13",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n2oabrkldc2c",
+      "likes": 2,
+      "reposts": 1
+    },
+    {
+      "id": "socialhdlancos.bsky.social/3n2l5vzsvbk2p",
+      "handle": "socialhdlancos.bsky.social",
+      "author": "SocialHDLancos",
+      "text": "📰 The 59th issue of EHDN News is out now!\n\nDiscover the latest updates, including highlights from the EHDN Clinical Research Congress 2026 in Kraków, introductions to our new Executive Committee members, plus much more! #HuntingtonsDisease.\n\nRead it here: ehdn.org/ehdn-newslet...",
+      "created_at": "2026-11-18T08:40:52",
+      "url": "https://bsky.app/profile/socialhdlancos.bsky.social/post/3n2l5vzsvbk2p",
+      "likes": 0,
+      "reposts": 0
+    },
+    {
+      "id": "hdfcures.bsky.social/3n2k2mgxyzc24",
+      "handle": "hdfcures.bsky.social",
+      "author": "Huntington's Disease Foundation",
+      "text": "Watch our recent webinar to hear from about the molecular basis of somatic expansion, therapeutically targeting the blood-brain barrier, & profiling protein changes of different cells & cellular compartments.\n\nhdfoundation.org/webinars-eve...\n\n#curehd #huntingtonsdisease @mit.edu @utoronto.ca",
+      "created_at": "2026-11-17T22:09:09",
+      "url": "https://bsky.app/profile/hdfcures.bsky.social/post/3n2k2mgxyzc24",
+      "likes": 0,
+      "reposts": 0
+    },
+    {
+      "id": "hdbuzzfeed.bsky.social/3n2gp6cwctk2c",
+      "handle": "hdbuzzfeed.bsky.social",
+      "author": "HDBuzz",
+      "text": "When Huntington’s disease (HD) is part of your future, how do you live in the present? New research explores the experiences of partners navigating uncertainty and hope while living with HD. \n\nFull article here → en.hdbuzz.net/a-whole-worl...",
+      "created_at": "2026-11-16T14:06:25",
+      "url": "https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n2gp6cwctk2c",
+      "likes": 2,
+      "reposts": 0
+    }
+  ]
+}

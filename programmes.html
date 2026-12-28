@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How HD drugs reach the brain, and where each one stands | HD Research Hub</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<meta name="description" content="Every Huntington's disease programme grouped by how the drug reaches the brain, with its regulatory status in the US, UK and EU, its trials and what changed most recently. Every line links to its source."/>
+<link rel="canonical" href="https://hdresearch.xyz/programmes.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="HD Research Hub"/>
+<meta property="og:title" content="How HD drugs reach the brain, and where each one stands"/>
+<meta property="og:description" content="Delivery route, regulatory status and geography for every tracked Huntington's disease programme."/>
+<meta property="og:url" content="https://hdresearch.xyz/programmes.html"/>
+<meta property="og:image" content="https://hdresearch.xyz/og-image.svg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://hdresearch.xyz/og-image.svg"/>
+<script src="analytics.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #15151a; --ink-2: #33333b; --ink-3: #55555f; --muted: #7a7a84;
+  --rule: #e7e7e3; --paper: #ffffff; --accent: #8a1c1c;
+  --disp: 'IBM Plex Sans', Inter, system-ui, sans-serif;
+  --micro: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+body.prg { background: var(--paper); color: var(--ink); font-family: var(--disp); font-size: 18px; line-height: 1.6; }
+body.prg .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 90px; }
+body.prg header[data-universal-nav], body.prg > header, body.prg nav.sticky { background: #fff !important; box-shadow: none !important; border-bottom: 1px solid var(--rule); backdrop-filter: none !important; }
+body.prg header a.text-amber-700, body.prg nav a.text-amber-700 { color: var(--ink) !important; }
+body.prg header a.bg-amber-500, body.prg nav a.bg-amber-500 { background: var(--ink) !important; border-radius: 6px; }
+body.prg header .bg-amber-50, body.prg nav .bg-amber-50 { background: #fff !important; }
+body.prg header .border-amber-200, body.prg nav .border-amber-200 { border-color: var(--rule) !important; }
+body.prg header .text-amber-800, body.prg nav .text-amber-800, body.prg header .text-amber-600, body.prg nav .text-amber-600 { color: var(--ink-3) !important; }
+
+body.prg .kicker { font: 600 12px var(--micro); letter-spacing: .17em; text-transform: uppercase; color: var(--accent); margin: 46px 0 12px; }
+body.prg h1 { font: 600 clamp(38px, 6.2vw, 62px)/1.04 var(--disp); letter-spacing: -.03em; margin: 0 0 20px; }
+body.prg .lead { font: 400 clamp(19px, 2.2vw, 22px)/1.5 var(--disp); max-width: 34em; margin: 0 0 18px; }
+body.prg .caution { font-size: 15px; color: var(--ink-3); max-width: 46em; margin: 0 0 26px; }
+
+/* Scoreboard. Big numerals, colour-banded, the way a broadcast graphic reads. */
+body.prg .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 14px; }
+body.prg .tile { background: #fff; padding: 16px 16px 14px; }
+body.prg .tile b { display: block; font: 600 clamp(30px, 4.4vw, 42px)/1 var(--micro); letter-spacing: -.03em; color: var(--ink); }
+body.prg .tile-k { display: block; font: 600 11px var(--micro); letter-spacing: .13em; text-transform: uppercase; color: var(--accent); margin: 9px 0 5px; }
+body.prg .tile-d { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+body.prg .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
+body.prg .chip { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--rule); border-left: 4px solid var(--c); padding: 7px 12px; font: 500 14px var(--disp); color: var(--ink-2); text-decoration: none; background: #fff; }
+body.prg .chip:hover { border-color: var(--c); color: var(--ink); }
+body.prg .chip i { display: none; }
+body.prg .chip b { font: 600 12px var(--micro); color: var(--c); }
+
+body.prg h2.sect { font: 600 12px var(--micro) !important; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin: 54px 0 18px; padding-top: 22px; border-top: 1px solid var(--rule); }
+
+/* Group band */
+body.prg .grp { margin: 0 0 10px; scroll-margin-top: 80px; }
+body.prg .grp-bar { display: flex; gap: 18px; align-items: flex-start; background: var(--c); color: #fff; padding: 18px 20px; }
+body.prg .grp-n { font: 600 clamp(30px, 4vw, 40px)/1 var(--micro); letter-spacing: -.03em; opacity: .55; }
+body.prg .grp-t h2 { font: 600 clamp(21px, 2.6vw, 27px)/1.15 var(--disp) !important; letter-spacing: -.02em; margin: 0 0 6px; color: #fff; }
+body.prg .grp-t p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.88); max-width: 60ch; }
+body.prg .grp-why { background: var(--cs); padding: 14px 20px; font-size: 15px; color: var(--ink-2); }
+body.prg .grp-why p { margin: 0 0 6px; max-width: 72ch; }
+body.prg .grp-why p:last-child { margin: 0; }
+body.prg .grp-why b { font: 600 11px var(--micro); letter-spacing: .1em; text-transform: uppercase; }
+body.prg .grp-last { font: 500 13px var(--micro) !important; color: var(--ink-3); }
+
+body.prg .grp-progs { display: grid; gap: 0; }
+body.prg .prog { border: 1px solid var(--rule); border-top: none; border-left: 4px solid var(--c); padding: 20px 20px 18px; }
+body.prg .prog.is-stopped { background: #fbfbfa; }
+body.prg .prog-head { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: flex-start; }
+body.prg .prog h3 { font: 600 22px/1.2 var(--disp) !important; letter-spacing: -.02em; margin: 0; color: var(--ink); }
+body.prg .newdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); vertical-align: 3px; margin-left: 6px; }
+body.prg .generic { font: 400 14px var(--micro); color: var(--muted); }
+body.prg .co { margin: 4px 0 0; font-size: 15px; color: var(--ink-3); }
+body.prg .headline { margin: 12px 0 2px; font-size: 17px; color: var(--ink-2); max-width: 62ch; }
+body.prg .modality { margin: 14px 0 0; font-size: 14px; color: var(--muted); border-top: 1px dotted var(--rule); padding-top: 10px; }
+
+/* Stage ladder */
+body.prg .track { display: flex; align-items: center; gap: 4px; }
+body.prg .rung { width: 18px; height: 9px; background: #ececea; }
+body.prg .rung.on { background: var(--c); }
+body.prg .track-label { font: 600 11px var(--micro); letter-spacing: .11em; text-transform: uppercase; color: var(--ink-2); margin-left: 8px; }
+
+body.prg .rowlab { font: 600 11px var(--micro); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 16px 0 7px; }
+body.prg .route { margin: 0; font-size: 16px; color: var(--ink-2); max-width: 70ch; }
+
+/* Region chips */
+body.prg .rgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+body.prg .rg { border: 1px solid var(--rule); border-top: 3px solid var(--rule); padding: 9px 11px 10px; }
+body.prg .rg-k { font: 600 12px var(--micro); letter-spacing: .14em; color: var(--ink); }
+body.prg .rg-full { display: none; }
+body.prg .rg-v { display: block; font: 600 14px var(--disp); margin: 3px 0 4px; }
+body.prg .rg-d { display: block; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+body.prg .rg-filed { border-top-color: #047857; background: #f2fbf6; }
+body.prg .rg-filed .rg-v { color: #046146; }
+body.prg .rg-trial { border-top-color: #1D4ED8; background: #f4f7ff; }
+body.prg .rg-trial .rg-v { color: #1b45b8; }
+body.prg .rg-pre { border-top-color: #B45309; background: #fffaf2; }
+body.prg .rg-pre .rg-v { color: #96450a; }
+body.prg .rg-bad { border-top-color: #9F1239; background: #fff5f6; }
+body.prg .rg-bad .rg-v { color: #8d1033; }
+body.prg .rg-off { border-top-color: #c9c9c4; background: #fafaf9; }
+body.prg .rg-off .rg-v { color: var(--ink-3); }
+
+/* Country chips. A filled chip means a trial there is still open. */
+body.prg .rowlab-n { font: 500 11px var(--micro); color: var(--c); margin-left: 8px; letter-spacing: 0; text-transform: none; }
+body.prg .ctys { display: grid; gap: 7px; }
+body.prg .cty-r { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; }
+body.prg .cty-rl { font: 600 10px var(--micro); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); width: 100%; }
+body.prg .cty { display: inline-flex; align-items: baseline; gap: 5px; border: 1px solid var(--rule); padding: 3px 8px; font-size: 13px; color: var(--ink-3); }
+body.prg .cty b { font: 600 11px var(--micro); color: var(--muted); }
+body.prg .cty.open { border-color: var(--c); background: var(--cs); color: var(--ink); }
+body.prg .cty.open b { color: var(--c); }
+body.prg .cty-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); max-width: 72ch; }
+
+/* The world view: one bar per country, grouped by region. */
+body.prg .world { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px 34px; }
+body.prg .world .w-r h3 { font: 600 12px var(--micro) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 9px; padding-bottom: 7px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; }
+body.prg .world .w-r h3 b { color: var(--muted); }
+body.prg .world ul { list-style: none; margin: 0; padding: 0; }
+body.prg .world li { display: grid; grid-template-columns: 1fr 78px 26px 58px; gap: 9px; align-items: center; padding: 4px 0; font-size: 14px; color: var(--ink-3); }
+body.prg .world li.open .w-n { color: var(--ink); font-weight: 500; }
+body.prg .world .w-bar { background: #eeeeec; height: 7px; }
+body.prg .world .w-bar i { display: block; height: 7px; background: #c9c9c4; }
+body.prg .world li.open .w-bar i { background: #2563A8; }
+body.prg .world .w-v { font: 600 12px var(--micro); color: var(--ink-2); text-align: right; }
+body.prg .world .w-o { font: 500 11px var(--micro); color: var(--muted); }
+body.prg .world li.open .w-o { color: #2563A8; }
+
+body.prg .trials { list-style: none; margin: 0; padding: 0; }
+body.prg .trials li { padding: 5px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; }
+body.prg .trials li:last-child { border-bottom: none; }
+body.prg .t-head { font: 500 14px var(--micro); }
+body.prg .t-head a { color: var(--c); text-decoration: none; border-bottom: 1px solid currentColor; }
+body.prg .t-note { display: block; font-size: 14px; color: var(--ink-3); margin-top: 2px; }
+body.prg .no-trials { margin: 0; font-size: 15px; color: var(--muted); }
+
+body.prg .ups { list-style: none; margin: 0; padding: 0; }
+body.prg .ups li { display: grid; grid-template-columns: 104px 52px auto; gap: 4px 12px; padding: 7px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; align-items: baseline; }
+body.prg .ups li:last-child { border-bottom: none; }
+body.prg .ups time, body.prg .feed time { font: 500 13px var(--micro); color: var(--ink-3); white-space: nowrap; }
+body.prg .ups span, body.prg .feed span { color: var(--ink-2); line-height: 1.5; }
+body.prg .new { justify-self: start; align-self: center; font: 600 10px var(--micro); letter-spacing: .12em; text-transform: uppercase; background: var(--c); color: #fff; padding: 2px 6px; font-style: normal; margin-left: 0; }
+
+body.prg .where, body.prg .caveat { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); padding: 10px 13px; background: #fafaf8; border-left: 2px solid var(--c); max-width: 76ch; }
+body.prg .caveat { background: #fff8f8; border-left-color: #9F1239; }
+body.prg .where b, body.prg .caveat b { font: 600 11px var(--micro); letter-spacing: .1em; text-transform: uppercase; }
+
+body.prg .feed { list-style: none; margin: 0; padding: 0; }
+body.prg .feed li { display: grid; grid-template-columns: 104px 190px 52px auto; gap: 4px 14px; padding: 11px 0 11px 12px; border-bottom: 1px solid var(--rule); border-left: 4px solid var(--c); font-size: 15px; align-items: baseline; }
+body.prg .feed b { font: 600 15px var(--disp); color: var(--ink); }
+
+body.prg .noflag { display: block; }
+body.prg .social { list-style: none; margin: 0; padding: 0; }
+body.prg .social li { display: grid; grid-template-columns: 104px 52px auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; align-items: baseline; }
+body.prg .social b { font-weight: 600; color: var(--ink); }
+body.prg .social .handle { font: 400 13px var(--micro); color: var(--muted); }
+body.prg .social time { font: 500 13px var(--micro); color: var(--ink-3); white-space: nowrap; }
+body.prg .social span { color: var(--ink-2); line-height: 1.5; }
+body.prg .social .new { background: #0285FF; }
+body.prg .unver { list-style: none; margin: 0; padding: 0; }
+body.prg .unver li { padding: 10px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; }
+body.prg .unver b { display: block; font-weight: 600; color: var(--ink); }
+body.prg .unver span { color: var(--ink-3); }
+
+body.prg .src { font: 500 13px var(--micro); color: var(--ink-3); text-decoration: none; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+body.prg a.src:hover { color: var(--ink); border-bottom-color: var(--ink); }
+body.prg .ext { font-size: 11px; margin-left: 2px; }
+body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+@media (max-width: 720px) {
+  body.prg { font-size: 17px; }
+  body.prg h2.sect { font-size: 11px !important; }
+  body.prg .grp-t h2 { font-size: 20px !important; }
+  body.prg .prog h3 { font-size: 20px !important; }
+  body.prg .prog-head { flex-direction: column; }
+  body.prg .ups li { grid-template-columns: 1fr; }
+  body.prg .feed li { grid-template-columns: 1fr; }
+  body.prg .social li { grid-template-columns: 1fr; }
+  body.prg .world li { grid-template-columns: 1fr 48px 24px; }
+  body.prg .world .w-o { display: none; }
+  body.prg .src { white-space: normal; }
+  body.prg .noflag { display: none; }
+  body.prg .rung { width: 14px; }
+}
+</style>
+</head>
+<body class="prg">
+<header data-universal-nav="true"></header>
+<div class="wrap">
+<p class="kicker">Programme tracker &middot; checked 27 Dec 2026</p>
+<h1>How a Huntington's drug reaches the brain, and where each one stands</h1>
+<p class="lead">The hard part is not always the biology. A drug can be right about the target and still have no way in. This page groups every programme we track by how it is delivered, then shows what each regulator has done with it.</p>
+<p class="caution">For education only, not medical advice. Nothing here is a recommendation and none of it is a substitute for a clinician. Every fact links to a company release, a regulator, a journal or a trial registry, and where we could not verify something we say so at the bottom of the page.</p>
+
+<div class="board"><div class="tile"><b>14</b><span class="tile-k">Programmes tracked</span><span class="tile-d">Grouped by how the drug reaches the brain</span></div><div class="tile"><b>12</b><span class="tile-k">With a registered trial</span><span class="tile-d">The rest are preclinical or route-blocked</span></div><div class="tile"><b>1</b><span class="tile-k">Filed with a regulator</span><span class="tile-d">AMT-130 only, in the US and the UK</span></div><div class="tile"><b id="pdufa-countdown">&mdash;</b><span class="tile-k">Days to the FDA decision</span><span class="tile-d">Target action date 1 May 2027 for AMT-130</span></div><div class="tile"><b>6</b><span class="tile-k">Delivery routes in use</span><span class="tile-d">Surgery, spinal fluid, pill, vein, cells, blocked</span></div><div class="tile"><b>35</b><span class="tile-k">Countries with a trial</span><span class="tile-d">Counted from the site list on every trial record we track</span></div></div>
+<p class="caution">The countdown is to the FDA target action date of 1 May 2027 for AMT-130. <a class="src" href="https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla" target="_blank" rel="noopener noreferrer">Priority Review announcement<span class="ext">&#8599;</span></a></p>
+
+<div class="legend" role="navigation" aria-label="Jump to a delivery route"><a class="chip" href="#route-surgery" style="--c:#16324F"><i></i>One-time brain surgery<b>4</b></a><a class="chip" href="#route-spinal" style="--c:#2563A8"><i></i>Spinal fluid injection<b>3</b></a><a class="chip" href="#route-pill" style="--c:#166A4C"><i></i>A pill that crosses in<b>4</b></a><a class="chip" href="#route-vein" style="--c:#6B7280"><i></i>Into a vein<b>1</b></a><a class="chip" href="#route-cells" style="--c:#A6365A"><i></i>Cells put into the brain<b>1</b></a><a class="chip" href="#route-blocked" style="--c:#7F1D1D"><i></i>Route is the blocker<b>1</b></a></div>
+
+<h2 class="sect">Every country with a Huntington's trial</h2>
+<p class="caution">Counted from the site list on every trial record we track: 35 countries have at least one site, and 34 of them have a trial still open. The bar is how many of the tracked programmes run there. Registry site lists can lag what a sponsor has opened, so check the record before acting on this.</p><div class="world"><div class="w-r"><h3>North America<b>2</b></h3><ul><li class=open><span class="w-n">United States</span><span class="w-bar"><i style="width:100%"></i></span><span class="w-v">8</span><span class="w-o">7 open</span></li><li class=open><span class="w-n">Canada</span><span class="w-bar"><i style="width:50%"></i></span><span class="w-v">4</span><span class="w-o">3 open</span></li></ul></div><div class="w-r"><h3>Europe and the UK<b>21</b></h3><ul><li class=open><span class="w-n">United Kingdom</span><span class="w-bar"><i style="width:75%"></i></span><span class="w-v">6</span><span class="w-o">4 open</span></li><li class=open><span class="w-n">France</span><span class="w-bar"><i style="width:62%"></i></span><span class="w-v">5</span><span class="w-o">3 open</span></li><li class=open><span class="w-n">Germany</span><span class="w-bar"><i style="width:62%"></i></span><span class="w-v">5</span><span class="w-o">4 open</span></li><li class=open><span class="w-n">Netherlands</span><span class="w-bar"><i style="width:50%"></i></span><span class="w-v">4</span><span class="w-o">3 open</span></li><li class=open><span class="w-n">Poland</span><span class="w-bar"><i style="width:50%"></i></span><span class="w-v">4</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Spain</span><span class="w-bar"><i style="width:50%"></i></span><span class="w-v">4</span><span class="w-o">3 open</span></li><li class=open><span class="w-n">Austria</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Denmark</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Italy</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Portugal</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Belgium</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Czechia</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Switzerland</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Bulgaria</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Georgia</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Greece</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Hungary</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Romania</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li><span class="w-n">Russia</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">0 open</span></li><li class=open><span class="w-n">Slovakia</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Sweden</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li></ul></div><div class="w-r"><h3>Asia Pacific<b>6</b></h3><ul><li class=open><span class="w-n">Australia</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">New Zealand</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">China</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Japan</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">South Korea</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Taiwan</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li></ul></div><div class="w-r"><h3>Latin America<b>4</b></h3><ul><li class=open><span class="w-n">Argentina</span><span class="w-bar"><i style="width:38%"></i></span><span class="w-v">3</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Brazil</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Chile</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">1 open</span></li><li class=open><span class="w-n">Colombia</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">2 open</span></li></ul></div><div class="w-r"><h3>Middle East and Africa<b>2</b></h3><ul><li class=open><span class="w-n">Israel</span><span class="w-bar"><i style="width:25%"></i></span><span class="w-v">2</span><span class="w-o">2 open</span></li><li class=open><span class="w-n">Saudi Arabia</span><span class="w-bar"><i style="width:12%"></i></span><span class="w-v">1</span><span class="w-o">1 open</span></li></ul></div></div>
+
+<h2 class="sect">Newest first, across every programme</h2>
+<ol class="feed"><li style="--c:#16324F"><time datetime="2026-12-21">21 Dec 2026</time><b>AMT-130</b><i class="new">New</i><span>The confirmatory phase 3 study NCT08000239 appeared on ClinicalTrials.gov, 192 participants, start estimated December 2026. <a class="src" href="https://clinicaltrials.gov/study/NCT08000239" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li><li style="--c:#16324F"><time datetime="2026-12-15">15 Dec 2026</time><b>AMT-130</b><i class="new">New</i><span>36-month results published in The Lancet Neurology. <a class="src" href="https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html" target="_blank" rel="noopener noreferrer">uniQure press release<span class="ext">&#8599;</span></a></span></li><li style="--c:#166A4C"><time datetime="2026-11-23">23 Nov 2026</time><b>LQT-23</b><i class="new">New</i><span>Acquired by Eli Lilly, still preclinical. <a class="src" href="https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease" target="_blank" rel="noopener noreferrer">LoQus23 press release<span class="ext">&#8599;</span></a></span></li><li style="--c:#166A4C"><time datetime="2026-11-12">12 Nov 2026</time><b>Votoplam (PTC518)</b><i class="new">New</i><span>HDBuzz&#x27;s report from the EHDN 2026 meeting notes dose-related increases in brain ventricular volume in PIVOT-HD, which is being watched. <a class="src" href="https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/" target="_blank" rel="noopener noreferrer">HDBuzz<span class="ext">&#8599;</span></a></span></li><li style="--c:#2563A8"><time datetime="2026-11-12">12 Nov 2026</time><b>VO659</b><i class="new">New</i><span>Spinal inflammation on monthly dosing reported at EHDN 2026. <a class="src" href="https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/" target="_blank" rel="noopener noreferrer">HDBuzz<span class="ext">&#8599;</span></a></span></li><li style="--c:#166A4C"><time datetime="2026-11-05">5 Nov 2026</time><b>SKY-0515</b><i class="noflag"></i><span>First US patients dosed in FALCON-HD. <a class="src" href="https://www.biospace.com/press-releases/skyhawk-therapeutics-announces-first-u-s-patients-dosed-in-pivotal-falcon-hd-study-evaluating-sky-0515-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Skyhawk press release<span class="ext">&#8599;</span></a></span></li><li style="--c:#16324F"><time datetime="2026-11-02">2 Nov 2026</time><b>AMT-130</b><i class="noflag"></i><span>FDA accepted the BLA with Priority Review and set a target action date of 1 May 2027. <a class="src" href="https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla" target="_blank" rel="noopener noreferrer">NeurologyLive<span class="ext">&#8599;</span></a></span></li><li style="--c:#2563A8"><time datetime="2026-10-23">23 Oct 2026</time><b>Brezosiran (ALN-HTT02)</b><i class="noflag"></i><span>First phase 1b data, 48 participants, and a pivotal study planned for 2027. <a class="src" href="https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Alnylam press release<span class="ext">&#8599;</span></a></span></li></ol>
+
+<h2 class="sect">Grouped by how the drug gets in</h2>
+
+<section class="grp" id="route-surgery" style="--c:#16324F;--cs:#E7EDF3">
+  <div class="grp-bar">
+    <span class="grp-n">04</span>
+    <div class="grp-t">
+      <h2>One-time brain surgery</h2>
+      <p>A surgeon uses MRI guidance to pass a thin catheter into the striatum, the part of the brain that HD damages first, and infuses a gene therapy. One dose is meant to last for life.</p>
+    </div>
+  </div>
+  <div class="grp-why">
+    <p><b>Why this route.</b> Gene therapy cannot cross from the blood into the brain, and it cannot be given again easily, so it goes in directly.</p>
+    <p><b>What it costs.</b> Needs a neurosurgical centre, a few hours in theatre, and in some protocols drugs that damp the immune system.</p>
+    <p class="grp-last">Newest update in this group: <b>15 Dec 2026</b></p>
+  </div>
+  <div class="grp-progs">
+<article class="prog" style="--c:#16324F;--cs:#E7EDF3" data-route="surgery" data-stage="Filed for approval">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>AMT-130 <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      <span class="generic">ifezuntirgene inilparvovec</span>
+      <p class="co">uniQure</p>
+    </div>
+    <div class="track" aria-label="Stage: Filed"><span class="rung on" style="--c:#16324F" title="Preclinical"></span><span class="rung on" style="--c:#16324F" title="Phase 1"></span><span class="rung on" style="--c:#16324F" title="Phase 2"></span><span class="rung on" style="--c:#16324F" title="Phase 3"></span><span class="rung on" style="--c:#16324F" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Filed</b></div>
+  </header>
+  <p class="headline">The first HD therapy with a regulatory decision date. Three-year data showed slower decline than a matched external control.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">MRI-guided, convection-enhanced stereotactic infusion into the caudate and putamen. One dose. <a class="src" href="https://www.uniqure.com/programs-pipeline/huntingtons-disease" target="_blank" rel="noopener noreferrer">uniQure programme page<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-filed"><b class="rg-k">US</b><span class="rg-v">BLA accepted, Priority Review</span><span class="rg-d">Submitted 2 Sep 2026 and accepted with Priority Review. FDA target action date 1 May 2027. An advisory committee meeting is tentatively planned but not scheduled. <a class="src" href="https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla" target="_blank" rel="noopener noreferrer">NeurologyLive, 2 Nov 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-filed"><b class="rg-k">UK</b><span class="rg-v">MAA with the MHRA</span><span class="rg-d">A marketing authorisation application went to the MHRA on the same day as the US filing, 2 Sep 2026. No decision date has been published. <a class="src" href="https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html" target="_blank" rel="noopener noreferrer">uniQure submission release, 2 Sep 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-trial"><b class="rg-k">EU</b><span class="rg-v">Trial authorised, no filing</span><span class="rg-d">No EU marketing application. The European phase 1b/2 study is authorised in CTIS as 2024-511766-37-00, with Poland as the member state concerned and the UK as the other country. EU orphan designation EU/3/17/1957. <a class="src" href="https://euclinicaltrials.eu/ctis-public/view/2024-511766-37-00" target="_blank" rel="noopener noreferrer">EU Clinical Trials Information System<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">3 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">United States<b>13</b></span></div><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty">Poland<b>2</b></span><span class="cty">United Kingdom<b>2</b></span></div></div><p class="cty-note">1 of 3 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT04120493" target="_blank" rel="noopener noreferrer">NCT04120493<span class="ext">&#8599;</span></a> US phase 1/2</span><span class="t-note">26 randomised, sham-controlled, five years of follow-up</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT05243017" target="_blank" rel="noopener noreferrer">NCT05243017<span class="ext">&#8599;</span></a> European phase 1b/2</span><span class="t-note">14 participants, UK and Poland, CTIS 2024-511766-37-00</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT08000239" target="_blank" rel="noopener noreferrer">NCT08000239<span class="ext">&#8599;</span></a> Confirmatory phase 3</span><span class="t-note">192 planned, 2:1 against standard of care, not yet recruiting</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-21">21 Dec 2026</time><i class="new">New</i><span>The confirmatory phase 3 study NCT08000239 appeared on ClinicalTrials.gov, 192 participants, start estimated December 2026. <a class="src" href="https://clinicaltrials.gov/study/NCT08000239" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-15">15 Dec 2026</time><i class="new">New</i><span>36-month results published in The Lancet Neurology. <a class="src" href="https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html" target="_blank" rel="noopener noreferrer">uniQure press release<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-02">2 Nov 2026</time><i class="noflag"></i><span>FDA accepted the BLA with Priority Review and set a target action date of 1 May 2027. <a class="src" href="https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla" target="_blank" rel="noopener noreferrer">NeurologyLive<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-09-02">2 Sep 2026</time><i class="noflag"></i><span>BLA submitted to the FDA and MAA submitted to the UK MHRA. <a class="src" href="https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html" target="_blank" rel="noopener noreferrer">uniQure press release<span class="ext">&#8599;</span></a></span></li><li><time datetime="2025-09-24">24 Sep 2025</time><i class="noflag"></i><span>Three-year topline results reported for the first time, against a matched external control from Enroll-HD. <a class="src" href="https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html" target="_blank" rel="noopener noreferrer">uniQure press release<span class="ext">&#8599;</span></a></span></li></ol>
+  <p class="where"><b>On the ground.</b> UK participants had their surgery at the University Hospital of Wales in Cardiff, led by Prof Liam Gray and funded by Health and Care Research Wales. Trial visits and assessments ran at the UCL Huntington&#x27;s Disease Centre and the NIHR UCLH Clinical Research Facility in London, with Prof Ed Wild as site principal investigator and Prof Sarah Tabrizi as lead scientific advisor. <a class="src" href="https://www.uclhospitals.brc.nihr.ac.uk/news/huntingtons-disease-gene-therapy-shows-75-cent-slowing-disease-progression" target="_blank" rel="noopener noreferrer">NIHR UCLH BRC, 24 Sep 2025<span class="ext">&#8599;</span></a></p>
+  <p class="caveat"><b>Read it carefully.</b> The three-year comparison is against an external control group, not a concurrent placebo arm. That is why the FDA is weighing accelerated approval and why a confirmatory randomised study is being run.</p>
+  <p class="modality">AAV5 gene therapy carrying a microRNA against huntingtin (rAAV5-miHTT)</p>
+</article>
+<article class="prog" style="--c:#16324F;--cs:#E7EDF3" data-route="surgery" data-stage="Phase 1/2, no longer recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>AB-1001 <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      
+      <p class="co">AskBio, part of Bayer</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#16324F" title="Preclinical"></span><span class="rung on" style="--c:#16324F" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">A different idea entirely: fix brain cholesterol handling rather than the mutant protein.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">One-time bilateral injection into the striatum. <a class="src" href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-off"><b class="rg-k">US</b><span class="rg-v">No sites</span><span class="rg-d">The study ran in France. <a class="src" href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">No sites</span><span class="rg-d">The study ran in France. <a class="src" href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-trial"><b class="rg-k">EU</b><span class="rg-v">Phase 1/2 in France</span><span class="rg-d">Five participants, no longer recruiting. <a class="src" href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">1 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty">France<b>1</b></span></div></div><p class="cty-note">No country has a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer">NCT05541627<span class="ext">&#8599;</span></a> Phase 1/2</span><span class="t-note">5 participants, France</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-11-25">25 Nov 2026</time><i class="noflag"></i><span>Registry record updated. <a class="src" href="https://clinicaltrials.gov/study/NCT05541627" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> Five people. This is a safety and feasibility study, nothing more.</p>
+  <p class="modality">AAVrh10 carrying CYP46A1, a cholesterol-handling enzyme. It does not lower huntingtin.</p>
+</article>
+<article class="prog" style="--c:#16324F;--cs:#E7EDF3" data-route="surgery" data-stage="Phase 1/2, not yet recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>LTS-201</h3>
+      
+      <p class="co">Latus Bio</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#16324F" title="Preclinical"></span><span class="rung on" style="--c:#16324F" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">The first drug aimed at somatic repeat expansion to reach a registered clinical trial.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">One-time MRI-guided infusion into brain tissue. <a class="src" href="https://clinicaltrials.gov/study/NCT07965763" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">Trial registered</span><span class="rg-d">Not yet recruiting, start estimated December 2026. <a class="src" href="https://clinicaltrials.gov/study/NCT07965763" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">No sites</span><span class="rg-d">US only on the registry record. <a class="src" href="https://clinicaltrials.gov/study/NCT07965763" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-off"><b class="rg-k">EU</b><span class="rg-v">No sites</span><span class="rg-d">US only on the registry record. <a class="src" href="https://clinicaltrials.gov/study/NCT07965763" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">1 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">United States<b>1</b></span></div></div><p class="cty-note">1 of 1 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07965763" target="_blank" rel="noopener noreferrer">NCT07965763<span class="ext">&#8599;</span></a> Phase 1/2</span><span class="t-note">39 planned, dose escalation then expansion, US, start estimated December 2026</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-01">1 Dec 2026</time><i class="noflag"></i><span>Registry record updated. First MSH3-targeting HD programme with a registered trial. <a class="src" href="https://clinicaltrials.gov/study/NCT07965763" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> Genetic variants in MSH3 and its partners shift HD onset by years, which is where the idea comes from. No clinical evidence yet.</p>
+  <p class="modality">AAV carrying a microRNA against MSH3, a DNA repair protein that drives CAG repeat expansion</p>
+</article>
+<article class="prog" style="--c:#16324F;--cs:#E7EDF3" data-route="surgery" data-stage="Phase 1/2 recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>SPK-10001 (RG6662)</h3>
+      
+      <p class="co">Spark Therapeutics, part of Roche</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#16324F" title="Preclinical"></span><span class="rung on" style="--c:#16324F" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">Roche&#x27;s remaining HD bet. It survived the cut that ended tominersen.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Infusion directly into the caudate and putamen. <a class="src" href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">Phase 1/2 recruiting</span><span class="rg-d">Running in the US. No filing. <a class="src" href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">No sites</span><span class="rg-d">The registry lists US sites only. <a class="src" href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-off"><b class="rg-k">EU</b><span class="rg-v">No sites</span><span class="rg-d">The registry lists US sites only. <a class="src" href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">1 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">United States<b>5</b></span></div></div><p class="cty-note">1 of 1 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer">NCT06826612<span class="ext">&#8599;</span></a> Phase 1/2</span><span class="t-note">53 planned, four sequential parts including a placebo-surgery control, US</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-07-09">9 Jul 2026</time><i class="noflag"></i><span>Roche confirmed the programme continues. <a class="src" href="https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf" target="_blank" rel="noopener noreferrer">Roche letter to the HD community<span class="ext">&#8599;</span></a></span></li><li><time datetime="2025-02-21">21 Feb 2025</time><i class="noflag"></i><span>The phase 1/2 study started. <a class="src" href="https://clinicaltrials.gov/study/NCT06826612" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> It includes a placebo-surgery control, which is rare and makes the eventual result much harder to argue with.</p>
+  <p class="modality">AAV gene therapy lowering huntingtin</p>
+</article></div>
+</section>
+<section class="grp" id="route-spinal" style="--c:#2563A8;--cs:#E6EFF8">
+  <div class="grp-bar">
+    <span class="grp-n">03</span>
+    <div class="grp-t">
+      <h2>Spinal fluid injection</h2>
+      <p>A needle in the lower back puts the drug into the fluid around the spinal cord and brain, the way a spinal anaesthetic is given. Repeated every few months.</p>
+    </div>
+  </div>
+  <div class="grp-why">
+    <p><b>Why this route.</b> Antisense oligonucleotides and RNAi drugs are too large and too charged to cross the blood-brain barrier, but they spread well once they are in the spinal fluid.</p>
+    <p><b>What it costs.</b> A clinic visit each time, and the spinal fluid route reaches the outer brain better than the deep striatum.</p>
+    <p class="grp-last">Newest update in this group: <b>12 Nov 2026</b></p>
+  </div>
+  <div class="grp-progs">
+<article class="prog" style="--c:#2563A8;--cs:#E6EFF8" data-route="spinal" data-stage="Phase 1b, pivotal planned">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>Brezosiran (ALN-HTT02)</h3>
+      <span class="generic">brezosiran</span>
+      <p class="co">Alnylam</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#2563A8" title="Preclinical"></span><span class="rung on" style="--c:#2563A8" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">The deepest huntingtin lowering reported in spinal fluid so far, and only two injections a year.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Intrathecal injection. The extension gives a dose every six months. <a class="src" href="https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Alnylam phase 1b release, 23 Oct 2026<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-off"><b class="rg-k">US</b><span class="rg-v">No trial sites listed</span><span class="rg-d">The phase 1b is running in Canada, Germany and the UK. A placebo-controlled pivotal study is planned for 2027, subject to regulatory alignment. <a class="src" href="https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Alnylam release, 23 Oct 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-trial"><b class="rg-k">UK</b><span class="rg-v">Phase 1b sites open</span><span class="rg-d">The UK is one of the three countries running the phase 1b. <a class="src" href="https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Alnylam release, 23 Oct 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-trial"><b class="rg-k">EU</b><span class="rg-v">Phase 1b sites open</span><span class="rg-d">Germany is running the phase 1b. No marketing application anywhere. <a class="src" href="https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Alnylam release, 23 Oct 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head">Phase 1b single ascending dose plus open-label extension</span><span class="t-note">48 participants across five cohorts, Canada, Germany and the UK</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-10-23">23 Oct 2026</time><i class="noflag"></i><span>First phase 1b data, 48 participants, and a pivotal study planned for 2027. <a class="src" href="https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Alnylam press release<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> Lowering huntingtin in spinal fluid is a biomarker, not a clinical benefit. Tominersen lowered it too and did not help patients.</p>
+  <p class="modality">RNAi targeting huntingtin exon 1, so it also lowers the short HTT1a fragment</p>
+</article>
+<article class="prog" style="--c:#2563A8;--cs:#E6EFF8" data-route="spinal" data-stage="Phase 1/2a recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>VO659 <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      
+      <p class="co">Vico Therapeutics</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#2563A8" title="Preclinical"></span><span class="rung on" style="--c:#2563A8" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">Goes after the expanded repeat rather than the gene, so in theory it spares the healthy copy.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Intrathecal injection. Monthly dosing caused spinal inflammation, so dosing may move to once or twice a year. <a class="src" href="https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/" target="_blank" rel="noopener noreferrer">HDBuzz EHDN 2026 report, 12 Nov 2026<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">Phase 1/2a</span><span class="rg-d">Early clinical stage, no filing. <a class="src" href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">Not confirmed</span><span class="rg-d">We have not confirmed UK sites for this study. <a class="src" href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-off"><b class="rg-k">EU</b><span class="rg-v">Not confirmed</span><span class="rg-d">We have not confirmed EU sites for this study. <a class="src" href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">6 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty open">Denmark<b>1</b></span><span class="cty open">France<b>3</b></span><span class="cty open">Germany<b>4</b></span><span class="cty open">Netherlands<b>2</b></span><span class="cty open">United Kingdom<b>2</b></span></div><div class="cty-r"><span class="cty-rl">Middle East and Africa</span><span class="cty open">Israel<b>2</b></span></div></div><p class="cty-note">6 of 6 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT05822908" target="_blank" rel="noopener noreferrer">NCT05822908<span class="ext">&#8599;</span></a> Phase 1/2a</span><span class="t-note">Recruiting</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-11-12">12 Nov 2026</time><i class="new">New</i><span>Spinal inflammation on monthly dosing reported at EHDN 2026. <a class="src" href="https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/" target="_blank" rel="noopener noreferrer">HDBuzz<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> A clear example of the route shaping the drug. The injection schedule, not the molecule, is what is being redesigned.</p>
+  <p class="modality">Antisense oligonucleotide aimed at the expanded CAG repeat itself, also being tested in SCA1 and SCA3</p>
+</article>
+<article class="prog is-stopped" style="--c:#2563A8;--cs:#E6EFF8" data-route="spinal" data-stage="Stopped">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>Tominersen</h3>
+      <span class="generic">tominersen</span>
+      <p class="co">Roche, licensed from Ionis</p>
+    </div>
+    <div class="track" aria-label="Stage: Stopped"><span class="rung" title="Preclinical"></span><span class="rung" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Stopped</b></div>
+  </header>
+  <p class="headline">Hit its safety and biomarker goals and still did not slow the disease. The clearest lesson in HD so far.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Intrathecal injection every 16 weeks in GENERATION HD2. <a class="src" href="https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf" target="_blank" rel="noopener noreferrer">Roche community letter, 9 Jul 2026<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-off"><b class="rg-k">US</b><span class="rg-v">Programme discontinued</span><span class="rg-d">No filing was ever made. Roche discontinued the programme in July 2026. <a class="src" href="https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf" target="_blank" rel="noopener noreferrer">Roche community letter, 9 Jul 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">Programme discontinued</span><span class="rg-d">Same decision applies worldwide. <a class="src" href="https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/" target="_blank" rel="noopener noreferrer">European Huntington&#x27;s Disease Network notice<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-off"><b class="rg-k">EU</b><span class="rg-v">Programme discontinued</span><span class="rg-d">Same decision applies worldwide. <a class="src" href="https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/" target="_blank" rel="noopener noreferrer">European Huntington&#x27;s Disease Network notice<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">19 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty">Canada<b>8</b></span><span class="cty">United States<b>38</b></span></div><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty">Austria<b>3</b></span><span class="cty">Denmark<b>3</b></span><span class="cty">France<b>15</b></span><span class="cty">Germany<b>16</b></span><span class="cty">Italy<b>9</b></span><span class="cty">Netherlands<b>2</b></span><span class="cty">Poland<b>6</b></span><span class="cty">Portugal<b>2</b></span><span class="cty">Russia<b>3</b></span><span class="cty">Spain<b>16</b></span><span class="cty">Switzerland<b>4</b></span><span class="cty">United Kingdom<b>16</b></span></div><div class="cty-r"><span class="cty-rl">Asia Pacific</span><span class="cty">Australia<b>6</b></span><span class="cty">Japan<b>5</b></span><span class="cty">New Zealand<b>5</b></span></div><div class="cty-r"><span class="cty-rl">Latin America</span><span class="cty">Argentina<b>7</b></span><span class="cty">Chile<b>1</b></span></div></div><p class="cty-note">No country has a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT03761849" target="_blank" rel="noopener noreferrer">NCT03761849<span class="ext">&#8599;</span></a> GENERATION HD1</span><span class="t-note">Phase 3, dosing stopped in 2021</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT05686551" target="_blank" rel="noopener noreferrer">NCT05686551<span class="ext">&#8599;</span></a> GENERATION HD2</span><span class="t-note">301 participants, completed 28 Oct 2026</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-10-28">28 Oct 2026</time><i class="noflag"></i><span>GENERATION HD2 recorded as completed on ClinicalTrials.gov. <a class="src" href="https://clinicaltrials.gov/study/NCT05686551" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-07-09">9 Jul 2026</time><i class="noflag"></i><span>Roche discontinued tominersen and RG6496. <a class="src" href="https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf" target="_blank" rel="noopener noreferrer">Roche letter to the HD community<span class="ext">&#8599;</span></a></span></li><li><time datetime="2021-03-22">22 Mar 2021</time><i class="noflag"></i><span>Roche stopped dosing in GENERATION HD1. <a class="src" href="https://www.roche.com/investors/updates/inv-update-2021-03-22c" target="_blank" rel="noopener noreferrer">Roche press release<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> This is the reason every huntingtin-lowering result on this page carries a note about biomarkers. Lowering the protein is not the same as helping the person.</p>
+  <p class="modality">Antisense oligonucleotide against huntingtin mRNA, not selective for the mutant copy</p>
+</article></div>
+</section>
+<section class="grp" id="route-pill" style="--c:#166A4C;--cs:#E4F2EC">
+  <div class="grp-bar">
+    <span class="grp-n">04</span>
+    <div class="grp-t">
+      <h2>A pill that crosses in</h2>
+      <p>Swallowed once or twice a day. The molecule is small and fat-soluble enough to pass the blood-brain barrier on its own.</p>
+    </div>
+  </div>
+  <div class="grp-why">
+    <p><b>Why this route.</b> This is the easiest route for patients and the cheapest to run, so a pill that works is worth a great deal.</p>
+    <p><b>What it costs.</b> Only small molecules qualify, so whole classes of drug are shut out. The drug also reaches every other organ, which is where side effects come from.</p>
+    <p class="grp-last">Newest update in this group: <b>23 Nov 2026</b></p>
+  </div>
+  <div class="grp-progs">
+<article class="prog" style="--c:#166A4C;--cs:#E4F2EC" data-route="pill" data-stage="New confirmatory phase 3">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>Pridopidine</h3>
+      <span class="generic">pridopidine</span>
+      <p class="co">Prilenia, with Ferrer in Europe</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 3"><span class="rung on" style="--c:#166A4C" title="Preclinical"></span><span class="rung on" style="--c:#166A4C" title="Phase 1"></span><span class="rung on" style="--c:#166A4C" title="Phase 2"></span><span class="rung on" style="--c:#166A4C" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 3</b></div>
+  </header>
+  <p class="headline">Refused in Europe in 2025, now being retested in a 400-person confirmatory trial.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">A capsule twice a day. <a class="src" href="https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma" target="_blank" rel="noopener noreferrer">EMA assessment page, Nurzigma<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">Phase 3 recruiting</span><span class="rg-d">No marketing application in the US. PRECISE-HD is open there. <a class="src" href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer">PRECISE-HD registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-trial"><b class="rg-k">UK</b><span class="rg-v">Phase 3 sites open</span><span class="rg-d">PRECISE-HD lists Aberdeen, Birmingham, Cardiff, the Walton Centre in Liverpool and Newcastle. No UK marketing application. <a class="src" href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer">PRECISE-HD registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-bad"><b class="rg-k">EU</b><span class="rg-v">Application refused, then withdrawn</span><span class="rg-d">Filed as Nurzigma. The CHMP adopted a negative opinion on 24 Jul 2025 and Prilenia withdrew the application on 7 Nov 2025 before re-examination finished. A new confirmatory trial is now authorised in nine EU countries. <a class="src" href="https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma" target="_blank" rel="noopener noreferrer">European Medicines Agency<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">13 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">Canada<b>9</b></span><span class="cty open">United States<b>51</b></span></div><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty">Austria<b>1</b></span><span class="cty open">Belgium<b>2</b></span><span class="cty open">Czechia<b>2</b></span><span class="cty open">France<b>7</b></span><span class="cty open">Germany<b>12</b></span><span class="cty open">Italy<b>11</b></span><span class="cty open">Netherlands<b>3</b></span><span class="cty open">Poland<b>5</b></span><span class="cty open">Portugal<b>4</b></span><span class="cty open">Spain<b>9</b></span><span class="cty open">United Kingdom<b>8</b></span></div></div><p class="cty-note">12 of 13 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT04556656" target="_blank" rel="noopener noreferrer">NCT04556656<span class="ext">&#8599;</span></a> PROOF-HD</span><span class="t-note">Phase 3, missed its primary endpoint in 2023</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07609108" target="_blank" rel="noopener noreferrer">NCT07609108<span class="ext">&#8599;</span></a> PRECISE-HD</span><span class="t-note">400 participants, 52 weeks blinded then 104 weeks open label, recruiting, CTIS 2026-526093-16-00</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-10-22">22 Oct 2026</time><i class="noflag"></i><span>PRECISE-HD authorised across nine EU countries. <a class="src" href="https://www.ferrer.com/en/latest/news/Authorization-EU-PRECISE-HD-Huntington-Disease/" target="_blank" rel="noopener noreferrer">Ferrer press release<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-07-07">7 Jul 2026</time><i class="noflag"></i><span>PRECISE-HD, the confirmatory phase 3, started. <a class="src" href="https://www.businesswire.com/news/home/20260707641404/en/Prilenia-and-Ferrer-Announce-Initiation-of-the-Confirmatory-PRECISE-HD-Study-of-Pridopidine-in-Huntingtons-Disease" target="_blank" rel="noopener noreferrer">Prilenia press release<span class="ext">&#8599;</span></a></span></li><li><time datetime="2025-11-07">7 Nov 2025</time><i class="noflag"></i><span>The European marketing application was withdrawn. <a class="src" href="https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma" target="_blank" rel="noopener noreferrer">European Medicines Agency<span class="ext">&#8599;</span></a></span></li><li><time datetime="2025-07-24">24 Jul 2025</time><i class="noflag"></i><span>The CHMP adopted a negative opinion recommending refusal. <a class="src" href="https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma" target="_blank" rel="noopener noreferrer">European Medicines Agency<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> PROOF-HD missed its primary and key secondary endpoints in 2023, and Europe&#x27;s regulator refused the application. PRECISE-HD is a fresh attempt, not a continuation.</p>
+  <p class="modality">Oral sigma-1 receptor agonist, aimed at cell stress rather than huntingtin itself</p>
+</article>
+<article class="prog" style="--c:#166A4C;--cs:#E4F2EC" data-route="pill" data-stage="Phase 2/3 recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>SKY-0515</h3>
+      
+      <p class="co">Skyhawk Therapeutics</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 3"><span class="rung on" style="--c:#166A4C" title="Preclinical"></span><span class="rung on" style="--c:#166A4C" title="Phase 1"></span><span class="rung on" style="--c:#166A4C" title="Phase 2"></span><span class="rung on" style="--c:#166A4C" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 3</b></div>
+  </header>
+  <p class="headline">The only clinical drug that aims at huntingtin and at repeat expansion at the same time.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">One tablet a day, brain-penetrant. <a class="src" href="https://www.neurologylive.com/view/sky-0515-shows-sustained-benefit-15-months-huntington-disease" target="_blank" rel="noopener noreferrer">NeurologyLive, 15 Sep 2026<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">First US patients dosed</span><span class="rg-d">FDA accepted the investigational new drug application in July 2026 and the first US patients were dosed in November 2026. <a class="src" href="https://www.biospace.com/press-releases/skyhawk-therapeutics-announces-first-u-s-patients-dosed-in-pivotal-falcon-hd-study-evaluating-sky-0515-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Skyhawk release, 5 Nov 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-trial"><b class="rg-k">UK</b><span class="rg-v">Trial authorised, sites open</span><span class="rg-d">A UK clinical trial authorisation was announced in July 2026. The worldwide FALCON-HD study lists University College London and Motherwell. <a class="src" href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer">FALCON-HD worldwide record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-trial"><b class="rg-k">EU</b><span class="rg-v">Some EU sites</span><span class="rg-d">The worldwide study lists Germany and Spain among its countries. No marketing application. <a class="src" href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer">FALCON-HD worldwide record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">12 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">Canada<b>3</b></span><span class="cty open">United States<b>7</b></span></div><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty open">Georgia<b>2</b></span><span class="cty open">Germany<b>7</b></span><span class="cty open">Spain<b>3</b></span><span class="cty open">United Kingdom<b>2</b></span></div><div class="cty-r"><span class="cty-rl">Asia Pacific</span><span class="cty open">Australia<b>18</b></span><span class="cty open">New Zealand<b>10</b></span></div><div class="cty-r"><span class="cty-rl">Latin America</span><span class="cty open">Argentina<b>6</b></span><span class="cty open">Brazil<b>10</b></span><span class="cty open">Chile<b>2</b></span><span class="cty open">Colombia<b>2</b></span></div></div><p class="cty-note">12 of 12 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT06873334" target="_blank" rel="noopener noreferrer">NCT06873334<span class="ext">&#8599;</span></a> FALCON-HD, Australia and New Zealand</span><span class="t-note">Enrolment complete, 12-month blinded treatment, primary completion May 2027</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer">NCT07378644<span class="ext">&#8599;</span></a> FALCON-HD worldwide</span><span class="t-note">About 400 planned, 18-month blinded treatment, recruiting</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07537075" target="_blank" rel="noopener noreferrer">NCT07537075<span class="ext">&#8599;</span></a> Open-label extension</span><span class="t-note">9 mg, enrolling by invitation</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-16">16 Dec 2026</time><i class="noflag"></i><span>Worldwide FALCON-HD registry record updated. <a class="src" href="https://clinicaltrials.gov/study/NCT07378644" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-05">5 Nov 2026</time><i class="noflag"></i><span>First US patients dosed in FALCON-HD. <a class="src" href="https://www.biospace.com/press-releases/skyhawk-therapeutics-announces-first-u-s-patients-dosed-in-pivotal-falcon-hd-study-evaluating-sky-0515-in-huntingtons-disease" target="_blank" rel="noopener noreferrer">Skyhawk press release<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-09-15">15 Sep 2026</time><i class="noflag"></i><span>Final 15-month phase 1/2 analysis: cUHDRS rose 0.94 on drug against a fall of 0.65 in an external natural-history control, a 1.59-point difference, in 15 people. <a class="src" href="https://www.neurologylive.com/view/sky-0515-shows-sustained-benefit-15-months-huntington-disease" target="_blank" rel="noopener noreferrer">NeurologyLive<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> The 15-month result comes from 15 people against an external control, not a placebo arm. FALCON-HD is the controlled test.</p>
+  <p class="modality">Oral RNA splicing modifier that lowers both mutant huntingtin and PMS1, a DNA repair protein tied to repeat expansion</p>
+</article>
+<article class="prog" style="--c:#166A4C;--cs:#E4F2EC" data-route="pill" data-stage="Phase 3 recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>Votoplam (PTC518)</h3>
+      <span class="generic">votoplam</span>
+      <p class="co">PTC Therapeutics, with Novartis leading late-stage work</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 3"><span class="rung on" style="--c:#166A4C" title="Preclinical"></span><span class="rung on" style="--c:#166A4C" title="Phase 1"></span><span class="rung on" style="--c:#166A4C" title="Phase 2"></span><span class="rung on" style="--c:#166A4C" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 3</b></div>
+  </header>
+  <p class="headline">The furthest-advanced pill. A 770-person phase 3 began in March 2026 and runs to 2030.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">One capsule a day. The molecule crosses the blood-brain barrier on its own, so no procedure is needed. <a class="src" href="https://www.novartis.com/clinicaltrials/study/nct07326709" target="_blank" rel="noopener noreferrer">Novartis trial page, INVEST-HD<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">Phase 3 recruiting</span><span class="rg-d">No marketing application. INVEST-HD is open in the US. <a class="src" href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer">INVEST-HD registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-trial"><b class="rg-k">UK</b><span class="rg-v">Phase 3 sites open</span><span class="rg-d">INVEST-HD lists UK sites including University College Hospital London, Cardiff, Cambridge, Oxford, Southampton, Glasgow, Aberdeen, Leeds, Liverpool and Exeter. <a class="src" href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer">INVEST-HD registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-trial"><b class="rg-k">EU</b><span class="rg-v">Phase 3 sites open</span><span class="rg-d">The PIVOT-HD extension carries EU trial number 2023-504628-24-00 and INVEST-HD runs across 31 countries including EU member states. No marketing application. <a class="src" href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer">PIVOT-HD extension record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">32 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">Canada<b>5</b></span><span class="cty open">United States<b>57</b></span></div><div class="cty-r"><span class="cty-rl">Europe and the UK</span><span class="cty open">Austria<b>3</b></span><span class="cty open">Belgium<b>1</b></span><span class="cty open">Bulgaria<b>2</b></span><span class="cty open">Czechia<b>2</b></span><span class="cty open">Denmark<b>1</b></span><span class="cty open">France<b>15</b></span><span class="cty open">Germany<b>17</b></span><span class="cty open">Greece<b>1</b></span><span class="cty open">Hungary<b>2</b></span><span class="cty open">Italy<b>14</b></span><span class="cty open">Netherlands<b>3</b></span><span class="cty open">Poland<b>3</b></span><span class="cty open">Portugal<b>4</b></span><span class="cty open">Romania<b>3</b></span><span class="cty open">Slovakia<b>3</b></span><span class="cty open">Spain<b>16</b></span><span class="cty open">Sweden<b>1</b></span><span class="cty open">Switzerland<b>2</b></span><span class="cty open">United Kingdom<b>15</b></span></div><div class="cty-r"><span class="cty-rl">Asia Pacific</span><span class="cty open">Australia<b>5</b></span><span class="cty open">China<b>10</b></span><span class="cty open">Japan<b>5</b></span><span class="cty">New Zealand<b>1</b></span><span class="cty open">South Korea<b>4</b></span><span class="cty open">Taiwan<b>4</b></span></div><div class="cty-r"><span class="cty-rl">Latin America</span><span class="cty open">Argentina<b>6</b></span><span class="cty open">Brazil<b>2</b></span><span class="cty open">Colombia<b>6</b></span></div><div class="cty-r"><span class="cty-rl">Middle East and Africa</span><span class="cty open">Israel<b>1</b></span><span class="cty open">Saudi Arabia<b>2</b></span></div></div><p class="cty-note">31 of 32 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT06254482" target="_blank" rel="noopener noreferrer">NCT06254482<span class="ext">&#8599;</span></a> PIVOT-HD extension</span><span class="t-note">144 participants, Novartis sponsor, no longer recruiting</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer">NCT07326709<span class="ext">&#8599;</span></a> INVEST-HD phase 3</span><span class="t-note">770 planned, 3:2 against placebo, cUHDRS at month 36, 31 countries</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-01">1 Dec 2026</time><i class="noflag"></i><span>INVEST-HD registry record updated with enrolment progress. <a class="src" href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-12">12 Nov 2026</time><i class="new">New</i><span>HDBuzz&#x27;s report from the EHDN 2026 meeting notes dose-related increases in brain ventricular volume in PIVOT-HD, which is being watched. <a class="src" href="https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/" target="_blank" rel="noopener noreferrer">HDBuzz<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-04-28">28 Apr 2026</time><i class="noflag"></i><span>Month-24 interim results from the PIVOT-HD extension. <a class="src" href="https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html" target="_blank" rel="noopener noreferrer">PTC press release<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-03-24">24 Mar 2026</time><i class="noflag"></i><span>INVEST-HD, the phase 3 study, started. <a class="src" href="https://clinicaltrials.gov/study/NCT07326709" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> The month-24 comparison uses weighted natural-history controls, not the trial&#x27;s own placebo arm. INVEST-HD is the randomised test.</p>
+  <p class="modality">Oral small molecule that changes how huntingtin pre-mRNA is spliced, inserting a stop and lowering the protein</p>
+</article>
+<article class="prog" style="--c:#166A4C;--cs:#E4F2EC" data-route="pill" data-stage="Preclinical">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>LQT-23 <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      
+      <p class="co">LoQus23, acquired by Eli Lilly</p>
+    </div>
+    <div class="track" aria-label="Stage: Preclinical"><span class="rung on" style="--c:#166A4C" title="Preclinical"></span><span class="rung" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Preclinical</b></div>
+  </header>
+  <p class="headline">Lilly paid up to 725 million dollars for a repeat-expansion pill that has not reached a patient yet.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Designed as a brain-penetrant pill, which is what makes it interesting next to the surgical MSH3 approach. <a class="src" href="https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease" target="_blank" rel="noopener noreferrer">LoQus23 acquisition release, 23 Nov 2026<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-pre"><b class="rg-k">US</b><span class="rg-v">Preclinical</span><span class="rg-d">A clinical trial application was expected by the end of 2026. <a class="src" href="https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease" target="_blank" rel="noopener noreferrer">Acquisition release, 23 Nov 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-pre"><b class="rg-k">UK</b><span class="rg-v">Preclinical</span><span class="rg-d">LoQus23 is a Cambridge, UK company. <a class="src" href="https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease" target="_blank" rel="noopener noreferrer">Acquisition release, 23 Nov 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-pre"><b class="rg-k">EU</b><span class="rg-v">Preclinical</span><span class="rg-d">No trial registered. <a class="src" href="https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease" target="_blank" rel="noopener noreferrer">Acquisition release, 23 Nov 2026<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  
+  <div class="rowlab">Trials</div>
+  <p class="no-trials">No registered trial yet.</p>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-11-23">23 Nov 2026</time><i class="new">New</i><span>Acquired by Eli Lilly, still preclinical. <a class="src" href="https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease" target="_blank" rel="noopener noreferrer">LoQus23 press release<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> Preclinical. No human data exists.</p>
+  <p class="modality">Oral allosteric small-molecule MSH3 inhibitor, aimed at slowing repeat expansion</p>
+</article></div>
+</section>
+<section class="grp" id="route-vein" style="--c:#6B7280;--cs:#EEEFF1">
+  <div class="grp-bar">
+    <span class="grp-n">01</span>
+    <div class="grp-t">
+      <h2>Into a vein</h2>
+      <p>An intravenous infusion, usually in a day unit.</p>
+    </div>
+  </div>
+  <div class="grp-why">
+    <p><b>Why this route.</b> Convenient for the hospital, but the blood-brain barrier blocks most large molecules, so very little of the dose reaches brain tissue unless the drug carries a shuttle.</p>
+    <p><b>What it costs.</b> Brain exposure is the open question for every drug on this route.</p>
+    <p class="grp-last">Newest update in this group: <b>27 Dec 2026</b></p>
+  </div>
+  <div class="grp-progs">
+<article class="prog" style="--c:#6B7280;--cs:#EEEFF1" data-route="vein" data-stage="Phase 1/2, no longer recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>ER2001 <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      
+      <p class="co">ExoRNA Bioscience</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#6B7280" title="Preclinical"></span><span class="rung on" style="--c:#6B7280" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">The only HD huntingtin-lowering drug being given into a vein rather than the brain or spinal fluid.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Intravenous infusion, which makes crossing the blood-brain barrier the central question. <a class="src" href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-off"><b class="rg-k">US</b><span class="rg-v">No sites</span><span class="rg-d">The studies are registered in China. <a class="src" href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">No sites</span><span class="rg-d">The studies are registered in China. <a class="src" href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-off"><b class="rg-k">EU</b><span class="rg-v">No sites</span><span class="rg-d">The studies are registered in China. <a class="src" href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">1 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">Asia Pacific</span><span class="cty">China<b>4</b></span></div></div><p class="cty-note">No country has a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer">NCT07339514<span class="ext">&#8599;</span></a> Phase 1/2</span><span class="t-note">China</span></li><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT06024265" target="_blank" rel="noopener noreferrer">NCT06024265<span class="ext">&#8599;</span></a> Earlier study</span><span class="t-note">China</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-27">27 Dec 2026</time><i class="noflag"></i><span>Registry checked, active and no longer recruiting. <a class="src" href="https://clinicaltrials.gov/study/NCT07339514" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> We have found no published data from this programme. Treat it as a registry entry, not a result.</p>
+  <p class="modality">siRNA against huntingtin</p>
+</article></div>
+</section>
+<section class="grp" id="route-cells" style="--c:#A6365A;--cs:#F8E8ED">
+  <div class="grp-bar">
+    <span class="grp-n">01</span>
+    <div class="grp-t">
+      <h2>Cells put into the brain</h2>
+      <p>Neural stem cells are transplanted into the brain through a surgical procedure.</p>
+    </div>
+  </div>
+  <div class="grp-why">
+    <p><b>Why this route.</b> The aim is to replace or support the neurons that HD kills rather than to lower huntingtin.</p>
+    <p><b>What it costs.</b> Earliest stage of all the routes here, and surgery plus long-term immune questions.</p>
+    <p class="grp-last">Newest update in this group: <b>27 Dec 2026</b></p>
+  </div>
+  <div class="grp-progs">
+<article class="prog" style="--c:#A6365A;--cs:#F8E8ED" data-route="cells" data-stage="Phase 1/2 recruiting">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>Neural stem cell transplant <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      
+      <p class="co">Investigator-led, Leslie Thompson, University of California Irvine</p>
+    </div>
+    <div class="track" aria-label="Stage: Phase 1"><span class="rung on" style="--c:#A6365A" title="Preclinical"></span><span class="rung on" style="--c:#A6365A" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Phase 1</b></div>
+  </header>
+  <p class="headline">Replacing lost neurons rather than protecting the ones that remain.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Transplanted into the brain surgically. <a class="src" href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-trial"><b class="rg-k">US</b><span class="rg-v">Phase 1/2 recruiting</span><span class="rg-d">Academic trial in the US. <a class="src" href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United States</span></div><div class="rg rg-off"><b class="rg-k">UK</b><span class="rg-v">No sites</span><span class="rg-d">US only. <a class="src" href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-off"><b class="rg-k">EU</b><span class="rg-v">No sites</span><span class="rg-d">US only. <a class="src" href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer">Registry record<span class="ext">&#8599;</span></a></span><span class="rg-full">European Union</span></div></div>
+  <div class="rowlab">Where you could take part <span class="rowlab-n">1 countries</span></div><div class="ctys"><div class="cty-r"><span class="cty-rl">North America</span><span class="cty open">United States<b>1</b></span></div></div><p class="cty-note">1 of 1 countries have a site still taking part. The number after each country is how many sites the registry lists there, and a filled chip means at least one trial there is still open.</p>
+  <div class="rowlab">Trials</div>
+  <ul class="trials"><li><span class="t-head"><a href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer">NCT07451613<span class="ext">&#8599;</span></a> Phase 1/2</span><span class="t-note">Recruiting</span></li></ul>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-27">27 Dec 2026</time><i class="noflag"></i><span>Registry checked, recruiting. <a class="src" href="https://clinicaltrials.gov/study/NCT07451613" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov record<span class="ext">&#8599;</span></a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> Earliest stage on this page. Safety is the whole question.</p>
+  <p class="modality">Human neural stem cells</p>
+</article></div>
+</section>
+<section class="grp" id="route-blocked" style="--c:#7F1D1D;--cs:#F6E7E7">
+  <div class="grp-bar">
+    <span class="grp-n">01</span>
+    <div class="grp-t">
+      <h2>Route is the blocker</h2>
+      <p>The biology points at a target in the brain, but no approved way of getting the drug there exists yet.</p>
+    </div>
+  </div>
+  <div class="grp-why">
+    <p><b>Why this route.</b> This group is here so that a promising mechanism is not mistaken for a ready drug. Delivery, not biology, is what stands in the way.</p>
+    <p><b>What it costs.</b> Needs a brain-penetrant small molecule, a barrier shuttle, or direct delivery before it can be tested in HD at all.</p>
+    <p class="grp-last">Newest update in this group: <b>27 Dec 2026</b></p>
+  </div>
+  <div class="grp-progs">
+<article class="prog is-stopped" style="--c:#7F1D1D;--cs:#F6E7E7" data-route="blocked" data-stage="Not testable in HD as they are">
+  <header class="prog-head">
+    <div class="prog-id">
+      <h3>Approved complement inhibitors <i class="newdot" title="Updated in the last six weeks"></i></h3>
+      <span class="generic">eculizumab, ravulizumab, pegcetacoplan and others</span>
+      <p class="co">Several, approved for blood and eye diseases</p>
+    </div>
+    <div class="track" aria-label="Stage: Stopped"><span class="rung" title="Preclinical"></span><span class="rung" title="Phase 1"></span><span class="rung" title="Phase 2"></span><span class="rung" title="Phase 3"></span><span class="rung" title="Filed"></span><span class="rung" title="Approved"></span><b class="track-label">Stopped</b></div>
+  </header>
+  <p class="headline">Complement activation shows up in HD brain tissue, but the approved drugs that block it cannot get there.</p>
+  <div class="rowlab">How it gets in</div>
+  <p class="route">Given into a vein or under the skin. These are large molecules with no blood-brain barrier shuttle, so they do not reach brain tissue at useful levels. <a class="src" href="experiment-13.html">Our experiment 13 review</a></p>
+  <div class="rowlab">What the regulators have done</div>
+  <div class="rgs"><div class="rg rg-bad"><b class="rg-k">US</b><span class="rg-v">Approved, but not for HD</span><span class="rg-d">Approved for other conditions. No HD trial, because the route does not work. <a class="src" href="experiment-13.html">Our experiment 13 review</a></span><span class="rg-full">United States</span></div><div class="rg rg-bad"><b class="rg-k">UK</b><span class="rg-v">Approved, but not for HD</span><span class="rg-d">Same position. <a class="src" href="experiment-13.html">Our experiment 13 review</a></span><span class="rg-full">United Kingdom</span></div><div class="rg rg-bad"><b class="rg-k">EU</b><span class="rg-v">Approved, but not for HD</span><span class="rg-d">Same position. <a class="src" href="experiment-13.html">Our experiment 13 review</a></span><span class="rg-full">European Union</span></div></div>
+  
+  <div class="rowlab">Trials</div>
+  <p class="no-trials">No registered trial yet.</p>
+  <div class="rowlab">What changed</div>
+  <ol class="ups"><li><time datetime="2026-12-27">27 Dec 2026</time><i class="noflag"></i><span>Added to the tracker as a worked example of a route blocker. <a class="src" href="experiment-13.html">HD Research Hub experiment 13</a></span></li></ol>
+  
+  <p class="caveat"><b>Read it carefully.</b> This entry is our own reading of why the mechanism has not become a trial, not a company statement.</p>
+  <p class="modality">Antibodies and peptides that block the complement cascade</p>
+</article></div>
+</section>
+
+
+<h2 class="sect">What HD organisations are posting</h2>
+<p class="caution">Recent Bluesky posts from Huntington's disease organisations, last refreshed 27 Dec 2026. These are their posts, not ours. We do not check them and we do not endorse them. Treat anything here as a pointer, not a finding, and follow the link before you believe it.</p>
+<ol class="social"><li><time datetime="2026-12-24">24 Dec 2026</time><i class="new">New</i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>Do all HD biomarker roads lead to Rome? Find out in this article by Jasmijn van der Vleuten, a winner of the 2026 HDBuzz Prize for Young Science Writers → en.hdbuzz.net/do-all-bioma... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n5gdntja6c2b" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-21">21 Dec 2026</time><i class="new">New</i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>What if we could forecast Huntington’s disease (HD) before the storm hits? 
+
+Find out more in our latest article by Veronika Bračič, a winner of the 2026 HDBuzz Prize for Young Science Writers. → en.hdbuzz.net/847-when-the... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n56q6wrgu22r" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-17">17 Dec 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>What do we mean by “stigma” in Huntington’s disease? A recent scoping review finds that the concept is often unclear, making it harder to measure and address.
+
+Find out more in this article by Maud Daemen, a winner of the 2026 HDBuzz Prize for Young Science Writers → en.hdbuzz.net/when-hunting... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n4unifug6s2y" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-16">16 Dec 2026</time><i class="noflag"></i><span><b>SocialHDLancos</b> <span class="handle">@socialhdlancos.bsky.social</span><br>🎥 Have you explored the EHDN YouTube channel?
+
+It&#x27;s a growing library of Huntington&#x27;s disease content, free for the whole community.
+
+Watch and subscribe @european_hd_network on youtube
+
+#HuntingtonsDisease #HDCommunity #EHDN #SciComm <a class="src" href="https://bsky.app/profile/socialhdlancos.bsky.social/post/3n4rx4tgb2c27" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-14">14 Dec 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>The DNA repair protein crew is trying to fix the C-A-G repeat expansion bump on the DNA road, but how do interactions between specific protein pairs affect whether C-A-G repeats expand or stay stable?
+
+Find out in this article by Ailin Heidari (HDBuzz prize winner) → en.hdbuzz.net/road-work-ah... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n4n4jyohxk2v" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-10">10 Dec 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>Could treating depression and anxiety in Huntington’s disease (HD) do more than improve mood? New research links antidepressant treatment with slower HD progression and lower mortality. More in this article by Elena Zancanaro (HDBuzz Prize for Young Science Writers) en.hdbuzz.net/more-than-a-... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n4d27r4s7s2m" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-07">7 Dec 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>What can a rare DNA change tell us about why some brain cells are especially vulnerable in Huntington’s disease? By zooming in on those cells, researchers found out! Read all about it here → en.hdbuzz.net/hidden-in-th... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n43imhyu7s22" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-12-02">2 Dec 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>Big news! Latus Bio has received the green light from the FDA to begin testing LTS-201, an experimental gene therapy for Huntington’s disease. Read more about this exciting milestone here → en.hdbuzz.net/more-shots-o... #hdresearchupdate <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n3ox4nv3yc2c" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-26">26 Nov 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>From exciting clinical trial advances to breakthroughs in the lab, November brought fresh hope for future treatments for Huntington’s disease.
+
+Full recap here → en.hdbuzz.net/november-202... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n37trt4yrs2i" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-24">24 Nov 2026</time><i class="noflag"></i><span><b>Huntington&#x27;s Disease Foundation</b> <span class="handle">@hdfcures.bsky.social</span><br>A special message from our CEO, Meghan Donaldson, and the extraordinary opportunity ahead for Huntington’s disease research. <a class="src" href="https://bsky.app/profile/hdfcures.bsky.social/post/3n33ae2pqjs2c" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-23">23 Nov 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>Does a new thinking test developed for Huntington’s disease research (HD-CAB) capture changes that matter in daily life? To find out, researchers asked people affected by HD. #hdresearch
+
+Read the article here → en.hdbuzz.net/what-thinkin... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n2ycen2w222i" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li><li><time datetime="2026-11-19">19 Nov 2026</time><i class="noflag"></i><span><b>HDBuzz</b> <span class="handle">@hdbuzzfeed.bsky.social</span><br>The Huntington’s disease (HD) clinical trial landscape has changed a lot since its inception in the 1990s. Take a look at how far the field has come and what challenges remain → en.hdbuzz.net/a-brief-hist... <a class="src" href="https://bsky.app/profile/hdbuzzfeed.bsky.social/post/3n2oabrkldc2c" target="_blank" rel="noopener noreferrer nofollow ugc">Open the post<span class="ext">&#8599;</span></a></span></li></ol>
+<h2 class="sect">What we could not verify</h2>
+<p class="caution">These claims circulate but we found no primary source for them, so they are not stated as fact anywhere above.</p>
+<ul class="unver"><li><b>Votoplam holds FDA Fast Track designation</b><span>Reported in trade press only. We found no FDA or company primary source, so we are not stating it as fact.</span></li><li><b>SKY-0515 has an orphan or fast track designation, or a generic name</b><span>Not found.</span></li><li><b>Tominersen rights have reverted from Roche to Ionis</b><span>No primary source found.</span></li><li><b>WVE-003, Wave Life Sciences&#x27; allele-selective ASO, is still an active priority</b><span>SELECT-HD completed and Wave reported FDA alignment on accelerated approval in 2025, but the drug is absent from the Q3 2026 results release and no registrational trial appears on any registry. Status unclear.</span></li><li><b>A zinc-finger repressor for HD is in the clinic</b><span>No clinical-stage HD zinc-finger programme exists. A Nov 2026 peer-reviewed review lists the Sangamo approach as preclinical with no registered trial.</span></li><li><b>The European AMT-130 study is open label</b><span>ClinicalTrials.gov records masking as none, while the CTIS title calls it randomised and double-blind. We therefore describe it without asserting either.</span></li></ul>
+
+<p class="foot">Built from <code>data/programme_status.json</code> by <code>scripts/build_programmes.py</code>. Checked by hand on 27 Dec 2026 against company releases, the FDA, the MHRA, the EMA, ClinicalTrials.gov and the EU Clinical Trials Information System. If you spot something out of date, the repository is public and corrections are welcome.</p>
+</div>
+<script src="shared.js"></script>
+<script>
+// Filled in by the browser so the checked-in page does not go stale each day.
+(function () {
+  var el = document.getElementById('pdufa-countdown');
+  if (!el) return;
+  var target = Date.UTC(2027, 4, 1);
+  var now = new Date();
+  var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  var days = Math.round((target - today) / 86400000);
+  el.textContent = days > 0 ? String(days) : 'Due';
+})();
+</script>
+</body></html>

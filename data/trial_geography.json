@@ -1,0 +1,977 @@
+{
+  "source": "ClinicalTrials.gov API v2, study records",
+  "note": "Counted from the site list on each trial's registry record. A country appears when at least one site there is listed. Registry site lists can lag what a sponsor has actually opened, so treat this as a guide and check the record.",
+  "fetched_at": "2026-12-27T18:27:43Z",
+  "regions": [
+    {
+      "id": "north_america",
+      "label": "North America"
+    },
+    {
+      "id": "europe",
+      "label": "Europe and the UK"
+    },
+    {
+      "id": "asia_pacific",
+      "label": "Asia Pacific"
+    },
+    {
+      "id": "latin_america",
+      "label": "Latin America"
+    },
+    {
+      "id": "middle_east_africa",
+      "label": "Middle East and Africa"
+    },
+    {
+      "id": "elsewhere",
+      "label": "Elsewhere"
+    }
+  ],
+  "errors": [],
+  "trials": {
+    "NCT03761849": {
+      "nct": "NCT03761849",
+      "status": "COMPLETED",
+      "recruiting": false,
+      "site_count": 96,
+      "countries": {
+        "Argentina": 3,
+        "Australia": 3,
+        "Austria": 2,
+        "Canada": 6,
+        "Chile": 1,
+        "Denmark": 2,
+        "France": 7,
+        "Germany": 8,
+        "Italy": 6,
+        "Japan": 5,
+        "Netherlands": 2,
+        "New Zealand": 3,
+        "Poland": 3,
+        "Russia": 3,
+        "Spain": 9,
+        "Switzerland": 2,
+        "United Kingdom": 11,
+        "United States": 20
+      }
+    },
+    "NCT04120493": {
+      "nct": "NCT04120493",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "recruiting": false,
+      "site_count": 12,
+      "countries": {
+        "United States": 12
+      }
+    },
+    "NCT04556656": {
+      "nct": "NCT04556656",
+      "status": "COMPLETED",
+      "recruiting": false,
+      "site_count": 58,
+      "countries": {
+        "Austria": 1,
+        "Canada": 4,
+        "Czechia": 1,
+        "France": 3,
+        "Germany": 6,
+        "Italy": 5,
+        "Netherlands": 2,
+        "Poland": 3,
+        "Spain": 4,
+        "United Kingdom": 3,
+        "United States": 26
+      }
+    },
+    "NCT05243017": {
+      "nct": "NCT05243017",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "recruiting": false,
+      "site_count": 4,
+      "countries": {
+        "Poland": 2,
+        "United Kingdom": 2
+      }
+    },
+    "NCT05541627": {
+      "nct": "NCT05541627",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "recruiting": false,
+      "site_count": 1,
+      "countries": {
+        "France": 1
+      }
+    },
+    "NCT05686551": {
+      "nct": "NCT05686551",
+      "status": "COMPLETED",
+      "recruiting": false,
+      "site_count": 69,
+      "countries": {
+        "Argentina": 4,
+        "Australia": 3,
+        "Austria": 1,
+        "Canada": 2,
+        "Denmark": 1,
+        "France": 8,
+        "Germany": 8,
+        "Italy": 3,
+        "New Zealand": 2,
+        "Poland": 3,
+        "Portugal": 2,
+        "Spain": 7,
+        "Switzerland": 2,
+        "United Kingdom": 5,
+        "United States": 18
+      }
+    },
+    "NCT05822908": {
+      "nct": "NCT05822908",
+      "status": "RECRUITING",
+      "recruiting": true,
+      "site_count": 14,
+      "countries": {
+        "Denmark": 1,
+        "France": 3,
+        "Germany": 4,
+        "Israel": 2,
+        "Netherlands": 2,
+        "United Kingdom": 2
+      }
+    },
+    "NCT06024265": {
+      "nct": "NCT06024265",
+      "status": "COMPLETED",
+      "recruiting": false,
+      "site_count": 1,
+      "countries": {
+        "China": 1
+      }
+    },
+    "NCT06254482": {
+      "nct": "NCT06254482",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "recruiting": false,
+      "site_count": 24,
+      "countries": {
+        "Australia": 2,
+        "Austria": 1,
+        "Canada": 1,
+        "France": 3,
+        "Germany": 4,
+        "Italy": 3,
+        "Netherlands": 1,
+        "New Zealand": 1,
+        "Spain": 4,
+        "United Kingdom": 4
+      }
+    },
+    "NCT06826612": {
+      "nct": "NCT06826612",
+      "status": "RECRUITING",
+      "recruiting": true,
+      "site_count": 5,
+      "countries": {
+        "United States": 5
+      }
+    },
+    "NCT06873334": {
+      "nct": "NCT06873334",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "recruiting": false,
+      "site_count": 12,
+      "countries": {
+        "Australia": 8,
+        "New Zealand": 4
+      }
+    },
+    "NCT07326709": {
+      "nct": "NCT07326709",
+      "status": "RECRUITING",
+      "recruiting": true,
+      "site_count": 192,
+      "countries": {
+        "Argentina": 6,
+        "Australia": 3,
+        "Austria": 2,
+        "Belgium": 1,
+        "Brazil": 2,
+        "Bulgaria": 2,
+        "Canada": 4,
+        "China": 10,
+        "Colombia": 6,
+        "Czechia": 2,
+        "Denmark": 1,
+        "France": 12,
+        "Germany": 13,
+        "Greece": 1,
+        "Hungary": 2,
+        "Israel": 1,
+        "Italy": 11,
+        "Japan": 5,
+        "Netherlands": 2,
+        "Poland": 3,
+        "Portugal": 4,
+        "Romania": 3,
+        "Saudi Arabia": 2,
+        "Slovakia": 3,
+        "South Korea": 4,
+        "Spain": 12,
+        "Sweden": 1,
+        "Switzerland": 2,
+        "Taiwan": 4,
+        "United Kingdom": 11,
+        "United States": 57
+      }
+    },
+    "NCT07339514": {
+      "nct": "NCT07339514",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "recruiting": false,
+      "site_count": 3,
+      "countries": {
+        "China": 3
+      }
+    },
+    "NCT07378644": {
+      "nct": "NCT07378644",
+      "status": "RECRUITING",
+      "recruiting": true,
+      "site_count": 50,
+      "countries": {
+        "Argentina": 6,
+        "Australia": 3,
+        "Brazil": 10,
+        "Canada": 3,
+        "Chile": 2,
+        "Colombia": 2,
+        "Georgia": 2,
+        "Germany": 7,
+        "New Zealand": 3,
+        "Spain": 3,
+        "United Kingdom": 2,
+        "United States": 7
+      }
+    },
+    "NCT07451613": {
+      "nct": "NCT07451613",
+      "status": "RECRUITING",
+      "recruiting": true,
+      "site_count": 1,
+      "countries": {
+        "United States": 1
+      }
+    },
+    "NCT07537075": {
+      "nct": "NCT07537075",
+      "status": "ENROLLING_BY_INVITATION",
+      "recruiting": true,
+      "site_count": 10,
+      "countries": {
+        "Australia": 7,
+        "New Zealand": 3
+      }
+    },
+    "NCT07609108": {
+      "nct": "NCT07609108",
+      "status": "RECRUITING",
+      "recruiting": true,
+      "site_count": 66,
+      "countries": {
+        "Belgium": 2,
+        "Canada": 5,
+        "Czechia": 1,
+        "France": 4,
+        "Germany": 6,
+        "Italy": 6,
+        "Netherlands": 1,
+        "Poland": 2,
+        "Portugal": 4,
+        "Spain": 5,
+        "United Kingdom": 5,
+        "United States": 25
+      }
+    },
+    "NCT07965763": {
+      "nct": "NCT07965763",
+      "status": "NOT_YET_RECRUITING",
+      "recruiting": true,
+      "site_count": 1,
+      "countries": {
+        "United States": 1
+      }
+    },
+    "NCT08000239": {
+      "nct": "NCT08000239",
+      "status": "NOT_YET_RECRUITING",
+      "recruiting": true,
+      "site_count": 1,
+      "countries": {
+        "United States": 1
+      }
+    }
+  },
+  "programmes": {
+    "ab-1001": {
+      "countries": {
+        "France": 1
+      },
+      "open_to_join": [],
+      "trials": [
+        "NCT05541627"
+      ]
+    },
+    "amt-130": {
+      "countries": {
+        "Poland": 2,
+        "United Kingdom": 2,
+        "United States": 13
+      },
+      "open_to_join": [
+        "United States"
+      ],
+      "trials": [
+        "NCT04120493",
+        "NCT05243017",
+        "NCT08000239"
+      ]
+    },
+    "er2001": {
+      "countries": {
+        "China": 4
+      },
+      "open_to_join": [],
+      "trials": [
+        "NCT07339514",
+        "NCT06024265"
+      ]
+    },
+    "hnsc-01": {
+      "countries": {
+        "United States": 1
+      },
+      "open_to_join": [
+        "United States"
+      ],
+      "trials": [
+        "NCT07451613"
+      ]
+    },
+    "lts-201": {
+      "countries": {
+        "United States": 1
+      },
+      "open_to_join": [
+        "United States"
+      ],
+      "trials": [
+        "NCT07965763"
+      ]
+    },
+    "pridopidine": {
+      "countries": {
+        "Austria": 1,
+        "Belgium": 2,
+        "Canada": 9,
+        "Czechia": 2,
+        "France": 7,
+        "Germany": 12,
+        "Italy": 11,
+        "Netherlands": 3,
+        "Poland": 5,
+        "Portugal": 4,
+        "Spain": 9,
+        "United Kingdom": 8,
+        "United States": 51
+      },
+      "open_to_join": [
+        "Belgium",
+        "Canada",
+        "Czechia",
+        "France",
+        "Germany",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "trials": [
+        "NCT04556656",
+        "NCT07609108"
+      ]
+    },
+    "sky-0515": {
+      "countries": {
+        "Argentina": 6,
+        "Australia": 18,
+        "Brazil": 10,
+        "Canada": 3,
+        "Chile": 2,
+        "Colombia": 2,
+        "Georgia": 2,
+        "Germany": 7,
+        "New Zealand": 10,
+        "Spain": 3,
+        "United Kingdom": 2,
+        "United States": 7
+      },
+      "open_to_join": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Chile",
+        "Colombia",
+        "Georgia",
+        "Germany",
+        "New Zealand",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "trials": [
+        "NCT06873334",
+        "NCT07378644",
+        "NCT07537075"
+      ]
+    },
+    "spk-10001": {
+      "countries": {
+        "United States": 5
+      },
+      "open_to_join": [
+        "United States"
+      ],
+      "trials": [
+        "NCT06826612"
+      ]
+    },
+    "tominersen": {
+      "countries": {
+        "Argentina": 7,
+        "Australia": 6,
+        "Austria": 3,
+        "Canada": 8,
+        "Chile": 1,
+        "Denmark": 3,
+        "France": 15,
+        "Germany": 16,
+        "Italy": 9,
+        "Japan": 5,
+        "Netherlands": 2,
+        "New Zealand": 5,
+        "Poland": 6,
+        "Portugal": 2,
+        "Russia": 3,
+        "Spain": 16,
+        "Switzerland": 4,
+        "United Kingdom": 16,
+        "United States": 38
+      },
+      "open_to_join": [],
+      "trials": [
+        "NCT03761849",
+        "NCT05686551"
+      ]
+    },
+    "vo659": {
+      "countries": {
+        "Denmark": 1,
+        "France": 3,
+        "Germany": 4,
+        "Israel": 2,
+        "Netherlands": 2,
+        "United Kingdom": 2
+      },
+      "open_to_join": [
+        "Denmark",
+        "France",
+        "Germany",
+        "Israel",
+        "Netherlands",
+        "United Kingdom"
+      ],
+      "trials": [
+        "NCT05822908"
+      ]
+    },
+    "votoplam": {
+      "countries": {
+        "Argentina": 6,
+        "Australia": 5,
+        "Austria": 3,
+        "Belgium": 1,
+        "Brazil": 2,
+        "Bulgaria": 2,
+        "Canada": 5,
+        "China": 10,
+        "Colombia": 6,
+        "Czechia": 2,
+        "Denmark": 1,
+        "France": 15,
+        "Germany": 17,
+        "Greece": 1,
+        "Hungary": 2,
+        "Israel": 1,
+        "Italy": 14,
+        "Japan": 5,
+        "Netherlands": 3,
+        "New Zealand": 1,
+        "Poland": 3,
+        "Portugal": 4,
+        "Romania": 3,
+        "Saudi Arabia": 2,
+        "Slovakia": 3,
+        "South Korea": 4,
+        "Spain": 16,
+        "Sweden": 1,
+        "Switzerland": 2,
+        "Taiwan": 4,
+        "United Kingdom": 15,
+        "United States": 57
+      },
+      "open_to_join": [
+        "Argentina",
+        "Australia",
+        "Austria",
+        "Belgium",
+        "Brazil",
+        "Bulgaria",
+        "Canada",
+        "China",
+        "Colombia",
+        "Czechia",
+        "Denmark",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Israel",
+        "Italy",
+        "Japan",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Saudi Arabia",
+        "Slovakia",
+        "South Korea",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "Taiwan",
+        "United Kingdom",
+        "United States"
+      ],
+      "trials": [
+        "NCT06254482",
+        "NCT07326709"
+      ]
+    }
+  },
+  "world": {
+    "Argentina": {
+      "programmes": [
+        "sky-0515",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "sky-0515",
+        "votoplam"
+      ],
+      "region": "latin_america"
+    },
+    "Australia": {
+      "programmes": [
+        "sky-0515",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "sky-0515",
+        "votoplam"
+      ],
+      "region": "asia_pacific"
+    },
+    "Austria": {
+      "programmes": [
+        "pridopidine",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Belgium": {
+      "programmes": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Brazil": {
+      "programmes": [
+        "sky-0515",
+        "votoplam"
+      ],
+      "open": [
+        "sky-0515",
+        "votoplam"
+      ],
+      "region": "latin_america"
+    },
+    "Bulgaria": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Canada": {
+      "programmes": [
+        "pridopidine",
+        "sky-0515",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "sky-0515",
+        "votoplam"
+      ],
+      "region": "north_america"
+    },
+    "Chile": {
+      "programmes": [
+        "sky-0515",
+        "tominersen"
+      ],
+      "open": [
+        "sky-0515"
+      ],
+      "region": "latin_america"
+    },
+    "China": {
+      "programmes": [
+        "er2001",
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "asia_pacific"
+    },
+    "Colombia": {
+      "programmes": [
+        "sky-0515",
+        "votoplam"
+      ],
+      "open": [
+        "sky-0515",
+        "votoplam"
+      ],
+      "region": "latin_america"
+    },
+    "Czechia": {
+      "programmes": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Denmark": {
+      "programmes": [
+        "tominersen",
+        "vo659",
+        "votoplam"
+      ],
+      "open": [
+        "vo659",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "France": {
+      "programmes": [
+        "ab-1001",
+        "pridopidine",
+        "tominersen",
+        "vo659",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "vo659",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Georgia": {
+      "programmes": [
+        "sky-0515"
+      ],
+      "open": [
+        "sky-0515"
+      ],
+      "region": "europe"
+    },
+    "Germany": {
+      "programmes": [
+        "pridopidine",
+        "sky-0515",
+        "tominersen",
+        "vo659",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "sky-0515",
+        "vo659",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Greece": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Hungary": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Israel": {
+      "programmes": [
+        "vo659",
+        "votoplam"
+      ],
+      "open": [
+        "vo659",
+        "votoplam"
+      ],
+      "region": "middle_east_africa"
+    },
+    "Italy": {
+      "programmes": [
+        "pridopidine",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Japan": {
+      "programmes": [
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "asia_pacific"
+    },
+    "Netherlands": {
+      "programmes": [
+        "pridopidine",
+        "tominersen",
+        "vo659",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "vo659",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "New Zealand": {
+      "programmes": [
+        "sky-0515",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "sky-0515"
+      ],
+      "region": "asia_pacific"
+    },
+    "Poland": {
+      "programmes": [
+        "amt-130",
+        "pridopidine",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Portugal": {
+      "programmes": [
+        "pridopidine",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Romania": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Russia": {
+      "programmes": [
+        "tominersen"
+      ],
+      "open": [],
+      "region": "europe"
+    },
+    "Saudi Arabia": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "middle_east_africa"
+    },
+    "Slovakia": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "South Korea": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "asia_pacific"
+    },
+    "Spain": {
+      "programmes": [
+        "pridopidine",
+        "sky-0515",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "sky-0515",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Sweden": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Switzerland": {
+      "programmes": [
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "Taiwan": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "asia_pacific"
+    },
+    "United Kingdom": {
+      "programmes": [
+        "amt-130",
+        "pridopidine",
+        "sky-0515",
+        "tominersen",
+        "vo659",
+        "votoplam"
+      ],
+      "open": [
+        "pridopidine",
+        "sky-0515",
+        "vo659",
+        "votoplam"
+      ],
+      "region": "europe"
+    },
+    "United States": {
+      "programmes": [
+        "amt-130",
+        "hnsc-01",
+        "lts-201",
+        "pridopidine",
+        "sky-0515",
+        "spk-10001",
+        "tominersen",
+        "votoplam"
+      ],
+      "open": [
+        "amt-130",
+        "hnsc-01",
+        "lts-201",
+        "pridopidine",
+        "sky-0515",
+        "spk-10001",
+        "votoplam"
+      ],
+      "region": "north_america"
+    }
+  }
+}

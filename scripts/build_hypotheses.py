@@ -60,6 +60,11 @@ VERDICT_LABELS = {
     "not_verified": ("Not verified", "neutral"),
 }
 
+# How a drug would actually reach the brain. Loaded from
+# data/hypothesis_routes.json, which is our own reading of each drug's class
+# rather than a company statement, and says so on the page.
+ROUTE_FILE = "hypothesis_routes.json"
+
 FALSIFICATION_LABELS = {
     "weakened": ("Counter-evidence weakens this", "caution"),
     "survives": ("Survived a counter-evidence search", "clinical"),
@@ -246,7 +251,40 @@ def evidence_list(entries, tone: str) -> str:
     return "\n              ".join(rows)
 
 
-def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
+def route_summary(routes: dict) -> tuple[str, str]:
+    """The key under the heading, and a one-line count for the paragraph."""
+    buckets = routes.get("buckets") or {}
+    tally: dict[str, int] = {}
+    for entry in (routes.get("routes") or {}).values():
+        tally[entry.get("bucket")] = tally.get(entry.get("bucket"), 0) + 1
+    order = [k for k in buckets if tally.get(k)]
+    legend = "".join(
+        f'<span><i style="background:{esc(buckets[k].get("accent", "#999"))}"></i>'
+        f'{esc(buckets[k].get("label", k))} '
+        f'<b class="f-n">{tally[k]}</b><br><span class="muted">'
+        f'{esc(buckets[k].get("blurb", ""))}</span></span>'
+        for k in order)
+    counts = ", ".join(
+        f"{tally[k]} {buckets[k].get('label', k).lower()}" for k in order)
+    return legend, counts
+
+
+def route_badge(hid: str, routes: dict) -> tuple[str, str]:
+    """The route chip for the badge row, and the sentence under the card."""
+    entry = (routes.get("routes") or {}).get(hid)
+    if not entry:
+        return "", ""
+    bucket = (routes.get("buckets") or {}).get(entry.get("bucket")) or {}
+    label = bucket.get("label", "Route not recorded")
+    chip = (f'<span class="badge route route-{esc(entry.get("bucket"))}">'
+            f'{esc(label)}</span>')
+    line = (f'<p class="route-line"><span class="route-h">How it would get in</span> '
+            f'{esc(entry.get("note", ""))}</p>')
+    return chip, line
+
+
+def card(h: dict, validation: dict, falsification: dict, pages: dict,
+         routes: dict | None = None) -> str:
     """One candidate as a row in a list, not a box.
 
     The score sits in the left margin, the name and one paragraph of reasoning
@@ -261,6 +299,9 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
         status, (status.replace("_", " ").title(), "neutral"))
 
     badges = [f'<span class="badge {status_tone}">{esc(status_label)}</span>']
+    route_chip, route_line = route_badge(hid, routes or {})
+    if route_chip:
+        badges.append(route_chip)
 
     checked = validation.get(hid) or {}
     verdict = checked.get("verdict")
@@ -324,6 +365,8 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict) -> str:
               </ul>
             </div>
           </div>""")
+    if route_line:
+        detail_parts.append(route_line)
     if trial_rows:
         detail_parts.append(
             '<div><h4 class="ev-h">Huntington\'s trials of this drug</h4>'
@@ -375,7 +418,10 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
     hypotheses = tracker.get("hypotheses") or []
     ranked = sorted(hypotheses, key=lambda h: (score_of(h), str((h.get("dates") or [""])[-1])), reverse=True)
     pages = experiment_pages()
-    cards = "\n".join(card(h, validation, falsification, pages) for h in ranked)
+    routes = load(ROUTE_FILE)
+    route_legend, route_counts = route_summary(routes)
+    cards = "\n".join(card(h, validation, falsification, pages, routes)
+                      for h in ranked)
 
     counts = {key: 0 for key, _ in STATUS_GROUPS}
     counts["all"] = len(ranked)
@@ -496,6 +542,16 @@ body.ideas .badges {{ margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px
 body.ideas .badge {{ font: 600 11px var(--micro); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }}
 body.ideas .badge.clinical {{ color: var(--clinical); }}
 body.ideas .badge.caution {{ color: var(--accent); }}
+/* The delivery route reads as a chip, because it is a different kind of fact
+   from the clinical status: it is our reading, not a registry record. */
+body.ideas .badge.route {{ border-left: 3px solid currentColor; padding-left: 7px; }}
+body.ideas .badge.route-oral_proven {{ color: #166A4C; }}
+body.ideas .badge.route-oral_unproven {{ color: #8A6A1F; }}
+body.ideas .badge.route-brain_direct {{ color: #16324F; }}
+body.ideas .badge.route-no_route {{ color: #7F1D1D; }}
+body.ideas .badge.route-not_a_drug {{ color: #6B7280; }}
+body.ideas .route-line {{ margin: 0 0 12px; font-size: 16px; color: var(--ink-2); max-width: 70ch; }}
+body.ideas .route-h {{ display: block; font: 600 11px var(--micro); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }}
 body.ideas .rat {{ margin: 0 0 14px; font-size: 17px; color: var(--ink-2); max-width: 46em; }}
 body.ideas details > summary {{ list-style: none; cursor: pointer; font-size: 15px; color: var(--accent); border-bottom: 1px solid var(--accent-soft); display: inline-block; padding-bottom: 1px; }}
 body.ideas details > summary::-webkit-details-marker {{ display: none; }}
@@ -557,6 +613,12 @@ body.ideas .crc-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: c
       {steps_html}
     </ol>
     <p class="stop">Where it stops: none of these candidates has been tested in a cell or an animal by this project. The step after scoring is a real preclinical study, and that needs people who run them. If that is you, <a href="collaborate.html" class="src">here is what we would ask</a>.</p>
+  </section>
+
+  <section class="crc">
+    <h2 class="sect">Could it even reach the brain?</h2>
+    <p class="stop">A drug can be right about the target and still have no way in. Every candidate below now carries one of five route labels, and the counts say a lot on their own: {route_counts}. The label is <b>our reading</b> of the drug's class and what has been published about its brain penetration, not a company statement and not something we measured. For the programmes that are actually in trials, grouped the same way, see the <a href="programmes.html" class="src">programme tracker</a>.</p>
+    <div class="legend">{route_legend}</div>
   </section>
 
   <h2 class="sect">The candidates</h2>
