@@ -420,10 +420,10 @@ function _hdBuildPersonaSwitcher() {
       '#mobile-nav .hd-persona-menu{position:static;min-width:0;margin-top:6px;box-shadow:none;}' +
       // Tighter spacing on desktop, so the links stop before the dropdowns
       // instead of running underneath them.
-      '}@media(min-width:1280px){#mobile-nav{display:flex!important;gap:14px;}[aria-controls="mobile-nav"]{display:none!important;}' +
+      '}@media(min-width:1280px){#mobile-nav{display:flex!important;gap:11px;}[aria-controls="mobile-nav"]{display:none!important;}' +
       'nav > div:has(#mobile-nav),nav > div > div:has(> #mobile-nav){gap:16px;}' +
       'nav > div > div:has(> #google_translate_element){gap:10px;}' +
-      'nav > div > div:has(> #mobile-nav) > :first-child{font-size:20px;flex-shrink:0;overflow:visible;}' +
+      'nav > div > div:has(> #mobile-nav) > :first-child{font-size:18px;flex-shrink:0;overflow:visible;}' +
       '#google_translate_element .goog-te-combo{width:150px;}}';
     document.head.appendChild(style);
 
