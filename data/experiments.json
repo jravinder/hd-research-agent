@@ -414,9 +414,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_024_hdinhd_report.md": "cda9b6e6a4b64fb49436ac8bd46a6e2db603a49c5a85b43410bccfcf468b5928",
+      "data/experiment_024_hdinhd_report.md": "3c891f67e0148b573369b3bce5bddd471d523d157e42e514925058569f6a5a80",
       "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a",
-      "experiment-24.html": "9f18cab38ff590c8df275926ed279445151e588d8cb384e3257e5642e8e930b1"
+      "experiment-24.html": "79ac40914aaf87f1469160834aa7a92fd4ece880b82343033aa7d43e9b417b40"
     }
   },
   {
@@ -443,9 +443,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_025_paper_refresh_report.md": "c0cbbccb67e2514ea8e7a3a6793e0530d93fd40790a0385fe18dce08c6e136ee",
+      "data/experiment_025_paper_refresh_report.md": "c5cc49684a1001ec914872b5cfa7f69a17fdb392f82176d58e0e8bde362d47bf",
       "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814",
-      "experiment-25.html": "6079b0583f05fd91c1819b1cc0c3f08780c2148d510fc48500add5f8b03cd5aa"
+      "experiment-25.html": "f64cd52c836fb2dcd813ba3eb43602e68a4485361155242c5bf5789a9bfc4590"
     }
   },
   {
@@ -795,9 +795,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_026_shoe_tiein_report.md": "00dd247f3b7366680cf7af8611a188e10b6f3f239e1dad2753c393d6002561dd",
+      "data/experiment_026_shoe_tiein_report.md": "b052631a56f49c4894b4cc0f04d7347184264676da563be917322b820ebe1845",
       "data/experiment_026_shoe_tiein_results.json": "4ba95f082593b1f63faacafe95b437ce6f88538a2e05cb3bdf6ab5dd94b01e5c",
-      "experiment-26.html": "de65d19e82eacde7b4e3f4290ca8f8b61ba68bbf92329e290aa40a02a0ca7318"
+      "experiment-26.html": "0e760bc91c5800587c26d12bb2473f83a92c613de6150422770ed8dd62a2a72e"
     }
   },
   {
