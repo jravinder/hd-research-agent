@@ -3,6 +3,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>How It Works | HD Research Hub</title>
+<meta name="description" content="How HD Research Hub collects papers, answers questions with cited sources, runs experiments and publishes the results."/>
+<link rel="canonical" href="https://hdresearch.xyz/how-it-works.html"/>
 <!-- Google Analytics -->
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -45,7 +47,7 @@ tailwind.config={theme:{extend:{colors:{
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Gemma 4 + Gemini Flash-Lite</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Google AI Studio</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Sarvam AI</span>
-      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Ollama on Jetson</span>
+      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Ollama, run locally</span>
     </div>
   </section>
 
@@ -57,14 +59,14 @@ tailwind.config={theme:{extend:{colors:{
           <span class="material-symbols-outlined text-primary">database</span>
           <h2 class="text-2xl font-bold tracking-tight">Daily Data Pipeline</h2>
         </div>
-        <p class="text-on-surface-variant max-w-xl">Papers flow in from PubMed, get analyzed by LLM on Jetson, and populate the knowledge base that powers everything.</p>
+        <p class="text-on-surface-variant max-w-xl">Papers flow in from PubMed, get analyzed by a local LLM, and populate the knowledge base that powers everything.</p>
       </div>
-      <span class="flex items-center gap-2 bg-primary-container px-3 py-1.5 rounded-lg text-on-primary-container text-xs font-bold"><span class="material-symbols-outlined text-sm">schedule</span> Daily at 8am UTC</span>
+      <span class="flex items-center gap-2 bg-primary-container px-3 py-1.5 rounded-lg text-on-primary-container text-xs font-bold"><span class="material-symbols-outlined text-sm">schedule</span> Daily at 8am US Central</span>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
       <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">api</span><h4 class="font-bold text-sm">PubMed API</h4><p class="text-xs text-on-surface-variant mt-1">12 search queries</p></div>
       <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">download</span><h4 class="font-bold text-sm">Full Text (PMC)</h4><p class="text-xs text-on-surface-variant mt-1">Open access papers</p></div>
-      <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">memory</span><h4 class="font-bold text-sm">LLM Analysis</h4><p class="text-xs text-on-surface-variant mt-1">Gemma 4 on Jetson</p></div>
+      <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">memory</span><h4 class="font-bold text-sm">LLM Analysis</h4><p class="text-xs text-on-surface-variant mt-1">Gemma 4, run locally</p></div>
       <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">storage</span><h4 class="font-bold text-sm">Knowledge Base</h4><p class="text-xs text-primary font-medium mt-1">1,571 chunks</p></div>
       <div class="bg-primary-container p-5 rounded-xl shadow-md hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-on-primary-container mb-2">public</span><h4 class="font-bold text-sm text-on-primary-container">Live Website</h4><p class="text-xs text-on-primary-container/70 mt-1">Auto-deploy via Vercel</p></div>
     </div>
@@ -128,7 +130,7 @@ tailwind.config={theme:{extend:{colors:{
         <span class="material-symbols-outlined text-primary">auto_mode</span>
         <h2 class="text-2xl font-bold tracking-tight">Autonomous Agents</h2>
       </div>
-      <p class="text-on-surface-variant max-w-xl">Four agents run on schedule, keeping the knowledge base fresh and hypotheses updated.</p>
+      <p class="text-on-surface-variant max-w-xl">Agents run on a schedule, keeping the knowledge base fresh and hypotheses updated.</p>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
       <div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/10 hover:bg-primary-container hover:text-on-primary-container transition-colors group">
@@ -215,7 +217,7 @@ tailwind.config={theme:{extend:{colors:{
         <p class="text-[10px] font-bold text-center uppercase">Next Experiment</p>
       </div>
     </div>
-    <p class="text-center text-xs text-on-surface-variant mt-6">Every cycle, the wiki grows. 117 targets, 5 hypotheses, 4 experiments compiled so far.</p>
+    <p class="text-center text-xs text-on-surface-variant mt-6">Every cycle, the wiki grows. </p>
   </section>
 
   <!-- Tech Stack -->

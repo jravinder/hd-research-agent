@@ -499,7 +499,18 @@ def experiment_count():
 
 
 def blocked_experiment_count():
-    return len({row["number"] for row in published_experiments() if row.get("run_state") == "blocked"})
+    """Numbers whose only published record is still blocked. A later completed version clears it."""
+    rows = published_experiments()
+    done = {row["number"] for row in rows if row.get("run_state") != "blocked"}
+    return len({row["number"] for row in rows if row.get("run_state") == "blocked"} - done)
+
+
+def blocked_experiment_note():
+    count = blocked_experiment_count()
+    if not count:
+        return ""
+    return (f'      <p class="text-sm text-stone-600 mt-2">{count} more scripts are written but have not '
+            'run yet. Their pages say so.</p>\n')
 
 
 def lineage_origin(exp, by_id):
@@ -1322,7 +1333,7 @@ def build_page(data):
     </div>
     <div class="flex flex-wrap justify-center gap-2 pt-1">
       <a href="#news" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
-        <span class="text-amber-300">Latest</span>
+        <span style="color:#fcd9a8">Latest</span>
         HDBuzz + paper updates
       </a>
       <a href="#trials" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-3 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-sm transition-all hover:bg-black/25">
@@ -1377,8 +1388,7 @@ def build_page(data):
     <div class="text-center mb-10">
       <div class="text-sm font-bold text-amber-700 uppercase tracking-wider mb-2">What we've learned</div>
       <h2 class="text-3xl md:text-4xl font-bold text-stone-900">{experiment_count()} experiments run. Methods, findings and limitations.</h2>
-      <p class="text-sm text-stone-600 mt-2">{blocked_experiment_count()} more scripts are written but have not run yet. Their pages say so.</p>
-      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every tracked effort is an experiment: a hypothesis, a method, a result, and a published log. The cards below are the latest complete version of each one. Older runs stay in the audit trail and are marked superseded.</p>
+{blocked_experiment_note()}      <p class="text-stone-700 mt-3 max-w-3xl mx-auto">Every tracked effort is an experiment: a hypothesis, a method, a result, and a published log. The cards below are the latest complete version of each one. Older runs stay in the audit trail and are marked superseded.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
 {build_experiments_html()}

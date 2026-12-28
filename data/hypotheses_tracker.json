@@ -1235,7 +1235,7 @@
       ],
       "evidence_against": [
         "No HD-specific clinical trial for any cGAS-STING inhibitor as of 2026 \u2014 all evidence from preclinical models; clinical validation required",
-        "Amlexanox Phase 2 NAFLD trial (NCT02093897) did not demonstrate significant efficacy vs placebo on primary endpoint, suggesting TBK1/IKK\u03b5 inhibition alone may be insufficient without more selective STING targeting",
+        "Amlexanox Phase 2 NAFLD trial (registry number not verified) did not demonstrate significant efficacy vs placebo on primary endpoint, suggesting TBK1/IKK\u03b5 inhibition alone may be insufficient without more selective STING targeting",
         "H-151 and IACS-8779 are research-stage compounds without established human PK/safety profiles \u2014 significant drug development work needed before HD trials",
         "cGAS-STING activation may be a late-stage, consequence-not-cause phenomenon in HD striatum \u2014 intervening upstream (mHTT clearance) might be more effective than downstream innate immune suppression",
         "Chronic cGAS-STING inhibition could impair antiviral immunity and tumor surveillance \u2014 especially a concern for long-duration HD therapy; therapeutic window needs careful evaluation",
@@ -1356,7 +1356,7 @@
       "id": "h053",
       "drug": "Urolithin A / mitophagy activators (PINK1-Parkin pathway)",
       "target": "PINK1-Parkin mitophagy axis \u2014 impaired mitochondrial quality control in HD striatal neurons",
-      "rationale": "HD neurons exhibit progressive mitochondrial dysfunction: mHTT impairs mitochondrial dynamics, transport, and ATP production (PMID 42268521). A key driver is defective mitophagy \u2014 the PINK1-Parkin pathway normally tags damaged mitochondria for autophagic clearance, but mHTT interaction with VDAC1 and Drp1 traps defective mitochondria in the neuron, accelerating bioenergetic collapse. Urolithin A (UA) is a gut microbiome-derived metabolite (ellagitannin \u2192 pomegranate polyphenol conversion) that is the most potent endogenous activator of PINK1-Parkin-mediated mitophagy identified to date. UA restores mitophagy flux in aged and diseased models without requiring functional PINK1/Parkin mutations \u2014 it activates the pathway through a SIRT1-LC3B-BNIP3L axis, making it relevant even where PINK1/Parkin expression is intact but the pathway is suppressed by mHTT. Phase 1/2 human data (Amazentis/Timeline Nutrition): UA (500\u20132000 mg/day oral) is safe in older adults and improves mitochondrial function and muscle endurance (PMID 31710411); separate Phase 2 in Parkinson's in progress. This mechanism is orthogonal to all existing mitochondrial hypotheses: h044 (Elamipretide) stabilises inner membrane cristae; h021 (NR/NAD+) replenishes NAD+ via SIRT1; h047 (MPC inhibitors) target pyruvate import. UA addresses mitochondrial clearance (quality control) rather than function \u2014 filling the mitophagy gap in the HD pipeline.",
+      "rationale": "HD neurons exhibit progressive mitochondrial dysfunction: mHTT impairs mitochondrial dynamics, transport, and ATP production (PMID 42268521). A key driver is defective mitophagy \u2014 the PINK1-Parkin pathway normally tags damaged mitochondria for autophagic clearance, but mHTT interaction with VDAC1 and Drp1 traps defective mitochondria in the neuron, accelerating bioenergetic collapse. Urolithin A (UA) is a gut microbiome-derived metabolite (ellagitannin \u2192 pomegranate polyphenol conversion) that is the most potent endogenous activator of PINK1-Parkin-mediated mitophagy identified to date. UA restores mitophagy flux in aged and diseased models without requiring functional PINK1/Parkin mutations \u2014 it activates the pathway through a SIRT1-LC3B-BNIP3L axis, making it relevant even where PINK1/Parkin expression is intact but the pathway is suppressed by mHTT. Phase 1/2 human data (Amazentis/Timeline Nutrition): UA (500\u20132000 mg/day oral) is safe in older adults and improves mitochondrial function and muscle endurance (PMID 35050355); separate Phase 2 in Parkinson's in progress. This mechanism is orthogonal to all existing mitochondrial hypotheses: h044 (Elamipretide) stabilises inner membrane cristae; h021 (NR/NAD+) replenishes NAD+ via SIRT1; h047 (MPC inhibitors) target pyruvate import. UA addresses mitochondrial clearance (quality control) rather than function \u2014 filling the mitophagy gap in the HD pipeline.",
       "scores": [
         68
       ],
@@ -1370,7 +1370,7 @@
         "Phase 1/2 human safety data: UA 500-2000 mg/day is well-tolerated in older adults; improves mitochondrial biogenesis markers (PGC1\u03b1) and endurance in randomised trials (Amazentis/Timeline)",
         "HD striatal neurons show elevated Drp1-S616 phosphorylation (mitochondrial fission overactivation) and reduced mitophagy flux \u2014 two defects UA directly corrects in models of mitochondrial stress",
         "Gut microbiome connection: gut dysbiosis in HD (h019) reduces urolithin-producing bacteria (Gordonibacter, Ellagibacter) \u2014 UA supplementation bypasses the dysbiotic gut and restores mitophagy signalling",
-        "Parkinson's Phase 2 trial of Urolithin A is ongoing (NCT05163028) \u2014 cross-neurodegeneration validation; if positive, HD repurposing path is short"
+        "Parkinson's Phase 2 trial of Urolithin A is ongoing (registry number not verified) \u2014 cross-neurodegeneration validation; if positive, HD repurposing path is short"
       ],
       "evidence_against": [
         "No HD-specific Urolithin A study exists as of Jul 2026 \u2014 all HD-relevant evidence is mechanistic inference from mitochondrial dysfunction data, not direct HD model or clinical data",
@@ -1733,7 +1733,7 @@
       "evidence_for": [
         "Preprint 10.64898/2026.07.01.735827 (July 2026): PS masking prevents neuronal loss in two independent Drosophila neurodegeneration models, one of which is an HD model \u2014 direct in vivo HD evidence from two distinct experimental contexts",
         "Mechanistic logic: HD neurons exposed to mHTT-stress undergo PS flip while still viable; masking PS shields them from premature microglial phagocytosis that amplifies net neuron loss beyond mHTT toxicity",
-        "Annexin-A5 (AnxA5): established PS-binding agent; multiple Phase 2/3 trials in cardiac ischaemia (NCT00542815, NCT01170650) \u2014 human safety and PK established; CNS delivery under investigation",
+        "Annexin-A5 (AnxA5): established PS-binding agent; multiple Phase 2/3 trials in cardiac ischaemia (registry numbers not verified) \u2014 human safety and PK established; CNS delivery under investigation",
         "TAM receptor kinase inhibitors (R428/bemcentinib Phase 2 oncology; UNC2025/MER inhibitor) selectively block Gas6/Protein-S-mediated phagocytic recognition \u2014 readily repurposable tool compounds",
         "Conceptually orthogonal to all existing neuroinflammation approaches: complement (h039) targets synaptic pruning; SEMA4D (h043) targets microglial activation state; PS masking targets the phagocytic recognition event itself",
         "Cross-disease validation: PS masking protected neurons in a skpA knockdown model (distinct pathway) AND the HD model \u2014 suggests a universal late-stage neuronal protection mechanism, not HD-specific rescue"
@@ -2069,7 +2069,7 @@
       "id": "h078",
       "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) \u2014 REST/CoREST de-repression",
       "target": "LSD1 (KDM1A) histone H3K4 demethylase / REST (RE1 Silencing Transcription Factor) / CoREST co-repressor complex / BDNF and striatal neuroprotective gene programs",
-      "rationale": "mHTT sequesters the REST/NRSF (RE1 Silencing Transcription Factor) co-repressor complex away from neuronal gene promoters in HD striatal neurons (Zuccato et al., Science 2003, PMID 14563922). Under normal conditions, REST/CoREST is excluded from mature neurons; in HD, the REST complex accumulates at BDNF, c-Fos, NSE, and other neuroprotective gene promoters, driving their transcriptional silencing. LSD1 (KDM1A, lysine demethylase 1) is the chromatin-modifying enzymatic subunit of the CoREST complex: it demethylates H3K4me1/me2 at REST target gene promoters, establishing and maintaining a repressive histone state. LSD1 inhibitors prevent this epigenetic silencing, de-repressing BDNF and other striatal neuroprotective programs. Clinical-stage LSD1 inhibitors include iadademstat (ORY-1001, Phase 2 AML/MDS) and pulrodemstat (CC-90011, Phase 1/2 oncology). Tranylcypromine (an MAO inhibitor) has off-target LSD1 activity. Mechanistic distinction from h037 (Smarca4/BAF complex \u2014 chromatin opening from the activation side), h064 (HDAC1/2 inhibitors \u2014 prevents histone deacetylation, distinct from H3K4 demethylation), and h070 (CBP/CREBBP acetyltransferase activation \u2014 adds H3K27ac rather than preventing H3K4me removal). LSD1 inhibition is the only approach that specifically targets the REST co-repressor enzymatic arm responsible for epigenetic silencing of striatal neuroprotective programs in HD.",
+      "rationale": "mHTT sequesters the REST/NRSF (RE1 Silencing Transcription Factor) co-repressor complex away from neuronal gene promoters in HD striatal neurons (Zuccato et al., Nature Genetics 2003, PMID 12881722). Under normal conditions, REST/CoREST is excluded from mature neurons; in HD, the REST complex accumulates at BDNF, c-Fos, NSE, and other neuroprotective gene promoters, driving their transcriptional silencing. LSD1 (KDM1A, lysine demethylase 1) is the chromatin-modifying enzymatic subunit of the CoREST complex: it demethylates H3K4me1/me2 at REST target gene promoters, establishing and maintaining a repressive histone state. LSD1 inhibitors prevent this epigenetic silencing, de-repressing BDNF and other striatal neuroprotective programs. Clinical-stage LSD1 inhibitors include iadademstat (ORY-1001, Phase 2 AML/MDS) and pulrodemstat (CC-90011, Phase 1/2 oncology). Tranylcypromine (an MAO inhibitor) has off-target LSD1 activity. Mechanistic distinction from h037 (Smarca4/BAF complex \u2014 chromatin opening from the activation side), h064 (HDAC1/2 inhibitors \u2014 prevents histone deacetylation, distinct from H3K4 demethylation), and h070 (CBP/CREBBP acetyltransferase activation \u2014 adds H3K27ac rather than preventing H3K4me removal). LSD1 inhibition is the only approach that specifically targets the REST co-repressor enzymatic arm responsible for epigenetic silencing of striatal neuroprotective programs in HD.",
       "scores": [
         65
       ],
@@ -2078,9 +2078,9 @@
       ],
       "status": "exploring",
       "evidence_for": [
-        "PMID 14563922 (Zuccato et al., Science 2003): mHTT sequesters REST/NRSF co-repressor complex from BDNF promoter \u2014 the most replicated transcriptional deregulation mechanism in HD",
+        "PMID 12881722 (Zuccato et al., Nature Genetics 2003): mHTT sequesters REST/NRSF co-repressor complex from BDNF promoter \u2014 the most replicated transcriptional deregulation mechanism in HD",
         "LSD1 (KDM1A) is the histone H3K4me1/me2 demethylase catalytic subunit of the REST/CoREST complex; its inhibition de-represses REST target genes including BDNF, c-Fos, and NSE in striatal neurons",
-        "Iadademstat (ORY-1001, Oryzon Genomics) is a selective CNS-penetrant LSD1 inhibitor in Phase 2 clinical trials (AML: NCT02842736; small-cell lung cancer: NCT03086459) demonstrating safety and target engagement",
+        "Iadademstat (ORY-1001, Oryzon Genomics) is a selective CNS-penetrant LSD1 inhibitor in Phase 2 clinical trials (AML: NCT05546580; small-cell lung cancer: NCT05420636, terminated) demonstrating safety and target engagement",
         "Pulrodemstat (CC-90011, Bristol Myers Squibb) is a selective LSD1 inhibitor in Phase 1/2 trials for hematologic malignancies with oral bioavailability and nanomolar potency",
         "Preclinical: LSD1 inhibition with tranylcypromine induces neuronal differentiation programs \u2014 mechanistic proof that LSD1 suppresses neuronal gene expression and its inhibition de-represses them",
         "REST/CoREST complex is mechanistically distinct from SWI/SNF (h037), HDAC1/2 for CDKN1A (h064), and CBP acetyltransferase (h070) \u2014 fills the epigenetic repressor arm not covered by any h001-h077"
@@ -2092,7 +2092,7 @@
         "No HD-specific LSD1 clinical trial currently exists \u2014 translational gap between oncology phase 1/2 data and neurodegenerative disease application",
         "BDNF restoration via LSD1 inhibition may partially overlap with h037 (BDNF transcriptional de-repression) and h064 (HDAC1/2 inhibition partially disrupts CoREST) \u2014 additive but not fully orthogonal"
       ],
-      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
+      "source": "PMID-12881722-ZUCCATO-REST-BDNF-HD-NATGENET2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
     },
     {
       "id": "h079",

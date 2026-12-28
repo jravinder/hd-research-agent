@@ -44,4 +44,4 @@ I read abstracts, not full text. Both key HD papers are single studies and neith
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 21   # 78 papers, no model
 ```
-Raw records, with both the original and loosened searches: `data/experiment_021_cgas_sting_innate_immunity_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records, with both the original and loosened searches: `data/experiment_021_cgas_sting_innate_immunity_results.json`.

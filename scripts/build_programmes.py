@@ -133,11 +133,14 @@ def countries_row(prog: dict, geo: dict) -> str:
         blocks.append(f'<div class="cty-r"><span class="cty-rl">'
                       f'{esc(labels.get(region, region))}</span>{chips}</div>')
 
-    note = (f"{len(open_now)} of {len(countries)} countries have a site still "
+    note = (f"{len(open_now)} of {len(countries)} "
+            f"{'country has' if len(countries) == 1 else 'countries have'} a site still "
             "taking part" if open_now else
             "No country has a site still taking part")
-    return (f'<div class="rowlab">Where you could take part '
-            f'<span class="rowlab-n">{len(countries)} countries</span></div>'
+    heading = "Where you could take part" if open_now else "Where trials ran"
+    noun = "country" if len(countries) == 1 else "countries"
+    return (f'<div class="rowlab">{heading} '
+            f'<span class="rowlab-n">{len(countries)} {noun}</span></div>'
             f'<div class="ctys">{"".join(blocks)}</div>'
             f'<p class="cty-note">{esc(note)}. The number after each country '
             f'is how many sites the registry lists there, and a filled chip '
@@ -394,7 +397,7 @@ body.prg .lead { font: 400 clamp(19px, 2.2vw, 22px)/1.5 var(--disp); max-width: 
 body.prg .caution { font-size: 15px; color: var(--ink-3); max-width: 46em; margin: 0 0 26px; }
 
 /* Scoreboard. Big numerals, colour-banded, the way a broadcast graphic reads. */
-body.prg .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 14px; }
+body.prg .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 14px; }
 body.prg .tile { background: #fff; padding: 16px 16px 14px; }
 body.prg .tile b { display: block; font: 600 clamp(30px, 4.4vw, 42px)/1 var(--micro); letter-spacing: -.03em; color: var(--ink); }
 body.prg .tile-k { display: block; font: 600 11px var(--micro); letter-spacing: .13em; text-transform: uppercase; color: var(--accent); margin: 9px 0 5px; }
@@ -526,6 +529,7 @@ body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(
 
 @media (max-width: 720px) {
   body.prg { font-size: 17px; }
+  body.prg .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.prg h2.sect { font-size: 11px !important; }
   body.prg .grp-t h2 { font-size: 20px !important; }
   body.prg .prog h3 { font-size: 20px !important; }
@@ -582,7 +586,7 @@ def build(data: dict) -> str:
 </head>
 <body class="prg">
 <header data-universal-nav="true"></header>
-<div class="wrap">
+<main class="wrap" id="main-content">
 <p class="kicker">Programme tracker &middot; checked {esc(checked)}</p>
 <h1>How a Huntington's drug reaches the brain, and where each one stands</h1>
 <p class="lead">The hard part is not always the biology. A drug can be right about the target and still have no way in. This page groups every programme we track by how it is delivered, then shows what each regulator has done with it.</p>
@@ -608,7 +612,7 @@ def build(data: dict) -> str:
 {unverified(data)}
 
 <p class="foot">Built from <code>data/programme_status.json</code> by <code>scripts/build_programmes.py</code>. Checked by hand on {esc(checked)} against company releases, the FDA, the MHRA, the EMA, ClinicalTrials.gov and the EU Clinical Trials Information System. If you spot something out of date, the repository is public and corrections are welcome.</p>
-</div>
+</main>
 <script src="shared.js"></script>
 {COUNTDOWN_JS}
 </body></html>

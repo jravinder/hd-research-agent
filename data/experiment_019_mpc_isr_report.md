@@ -44,4 +44,4 @@ I read abstracts, not full text. The ISR direction argument is my synthesis acro
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 19   # 88 papers, no model
 ```
-Raw records, with both the original and loosened searches: `data/experiment_019_mpc_isr_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records, with both the original and loosened searches: `data/experiment_019_mpc_isr_results.json`.

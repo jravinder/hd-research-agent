@@ -27,7 +27,9 @@ from evidence_quality import ENDPOINT_LABELS, MODEL_LABELS, describe  # noqa: E4
 DATA = ROOT / "data"
 OUTPUT = ROOT / "hypotheses.html"
 
-PMID_RE = re.compile(r"\b(\d{7,9})\b")
+# A bare 7 or 8 digit number is a PMID, but the tail of a compound code
+# (RGT-0474060, PF-06409577) or of a preprint DOI is not. PMIDs never start with 0.
+PMID_RE = re.compile(r"(?:(?<=PMID-)|(?<![\w.\-]))([1-9]\d{6,7})\b(?!\.\d)")
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 EXP_RE = re.compile(r"\b(EXP-\d{3})\b")
 
