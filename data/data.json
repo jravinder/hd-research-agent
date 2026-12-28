@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-27T08:01:28.665219",
+  "last_updated": "2026-12-28T02:07:43.386155",
   "papers": [
     {
       "pmid": "43113461",
@@ -15,7 +15,7 @@
         "protein aggregation",
         "redox\u2010responsive nanocarrier"
       ],
-      "hd_relevance_score": 34,
+      "hd_relevance_score": 33,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43113461/"
     },
     {
@@ -35,8 +35,37 @@
         "huntingtin (HTT)",
         "microvesicles"
       ],
-      "hd_relevance_score": 33,
+      "hd_relevance_score": 32,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43182900/"
+    },
+    {
+      "pmid": "42906305",
+      "title": "Beyond inherited repeat length: somatic expansions in Huntington disease.",
+      "abstract": "Huntington disease (HD) is a rare, genetic, autosomal dominant neurodegenerative disease, caused by an unstable CAG repeat expansion in the HTT gene. Over the past decade, somatic instability has become a major focus of investigation. Large genome-wide association studies together with work on post-mortem tissue, animal and cellular models, have brought this mechanism to the forefront, linking it to age at onset, disease severity and progression, reshaping our understanding of HD as a dynamic DN",
+      "journal": "Current opinion in genetics & development",
+      "pub_date": "2026 Dec",
+      "authors": "Heinzmann A, Humbert S, Durr A",
+      "keywords": [],
+      "hd_relevance_score": 29,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42906305/"
+    },
+    {
+      "pmid": "42833925",
+      "title": "Hope or hype: novel disease-modifying treatments for Huntington disease.",
+      "abstract": "Huntington disease research is living a gilded age for experimental disease-modifying therapies (DMTs), unique in the field of neurodegenerative movement disorders. Several studies are evaluating huntingtin-lowering approaches, using a multitude of molecules from antisense oligonucleotides, RNA interference therapies, and small molecule splicing modifiers. In parallel, somatic instability occurring during the life of gene carriers is increasingly recognized as a pathogenic mechanism driving clin",
+      "journal": "Parkinsonism & related disorders",
+      "pub_date": "2026 Dec",
+      "authors": "Garg S, Mestre TA",
+      "keywords": [
+        "Antisense oligonucleotides",
+        "Disease modifying therapies",
+        "Huntington disease",
+        "RNA interference",
+        "Somatic instability",
+        "Splicing modifiers"
+      ],
+      "hd_relevance_score": 28,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
     },
     {
       "pmid": "43176283",
@@ -55,27 +84,8 @@
         "brain cholesterol metabolism",
         "clinical trials"
       ],
-      "hd_relevance_score": 28,
+      "hd_relevance_score": 27,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43176283/"
-    },
-    {
-      "pmid": "42801535",
-      "title": "Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice.",
-      "abstract": "The accumulation of mutant huntingtin (mHTT) aggregates drives the pathology of Huntington's disease (HD), yet therapies capable of distinguishing toxic species from wild-type proteins remain elusive. Here, a synthetic gene circuit, termed ARAA, was engineered to couple the preferential recognition of aggregated polyQ species to the on-demand activation of autophagy. Utilizing a repurposed bacterial NarX-NarL system fused with a conformation-sensitive intrabody, the circuit detects pathological ",
-      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
-      "pub_date": "2026 Dec",
-      "authors": "Zhu J, Xie XX, Li L",
-      "keywords": [
-        "Huntington's disease",
-        "TFEB",
-        "autophagy",
-        "immunoliposome",
-        "neuroprotection",
-        "polyglutamine",
-        "synthetic gene circuit"
-      ],
-      "hd_relevance_score": 28,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42801535/"
     },
     {
       "pmid": "41837536",
@@ -95,6 +105,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/41837536/"
     },
     {
+      "pmid": "43104831",
+      "title": "No detectable choroid plexus enlargement in clinically premanifest Huntington's disease.",
+      "abstract": "BackgroundHuntington's disease (HD) is a progressive autosomal dominant neurodegenerative disorder caused by an expanded CAG repeat in the HTT gene, producing an elongated polyglutamine tract in the huntingtin protein. The disease is characterized by motor dysfunction, cognitive decline, and psychiatric symptoms, with early striatal neurodegeneration. HD is also associated with immune activation and neuroinflammation. The choroid plexus (ChP), a vascularized structure responsible for cerebrospin",
+      "journal": "Journal of Huntington's disease",
+      "pub_date": "2026 Nov",
+      "authors": "Rushmore RJ, Orinda J, Park A",
+      "keywords": [
+        "Huntington's disease",
+        "choroid plexus",
+        "neuroimaging",
+        "premanifest",
+        "volumetrics"
+      ],
+      "hd_relevance_score": 26,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43104831/"
+    },
+    {
       "pmid": "43070518",
       "title": "Present and emerging management strategies for chorea in Huntington's disease.",
       "abstract": "Huntington's disease (HD) is characterized by a triad of abnormal movements, cognitive dysfunction leading to dementia, and psychiatric disturbance. Chorea, the principal motor manifestation in HD, typically affects all parts of the body. The current treatment of HD remains symptomatic, although many ongoing trials are investigating disease\u2011modifying therapies. This narrative review critically evaluates the relevant literature of current management strategies for chorea and emerging therapies un",
@@ -108,38 +135,19 @@
         "disease-modifying therapy",
         "huntingtin-lowering therapy"
       ],
-      "hd_relevance_score": 27,
+      "hd_relevance_score": 26,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43070518/"
     },
     {
-      "pmid": "43186682",
-      "title": "Safety and efficacy of ifezuntirgene inilparvovec for Huntington's disease: a 3-year pooled analysis of two phase 1/2 trials versus external controls.",
-      "abstract": "Huntington's disease is a progressive neurodegenerative disorder with no approved disease-modifying therapies. Ifezuntirgene inilparvovec (AMT-130) is a potential huntingtin-lowering gene therapy being investigated in clinical trials. We report 3-year safety and efficacy outcomes from two clinical trials versus matched natural history controls. Data collected were pooled from two multicentre phase 1/2 trials: a USA-based, randomised, double-blind, sham-controlled study and a European open-label ",
-      "journal": "The Lancet. Neurology",
+      "pmid": "43149787",
+      "title": "Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington's disease.",
+      "abstract": "Huntington's disease (HD) is caused by inherited CAG-repeat expansions in HTT that continue expanding somatically in the brain, hastening disease onset, progression and severity. Therapeutically diminishing somatic expansions is expected to be clinically beneficial. However, it is unknown whether interventionally modifying CAG expansions will actually modify clinically relevant phenotypes and, if so, what the therapeutic window and time-to-benefit are. Here we show that acute (6-week) delivery o",
+      "journal": "Nature genetics",
       "pub_date": "2026 Dec",
-      "authors": "Reilmann R, Elder JB, Sung VW",
+      "authors": "Gall-Duncan T, Ko SY, Quick IK",
       "keywords": [],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43186682/"
-    },
-    {
-      "pmid": "43180412",
-      "title": "Derivation and characterization of dermal fibroblast cell line from Huntington's disease patient with reduced penetrance allele.",
-      "abstract": "Huntington's disease (HD) is an autosomal dominant neurodegenerative disorder caused by CAG-repeat expansion in the HTT gene. Alleles with 36-39 CAG repeats are classified as having reduced penetrance (RP) and are associated with a later onset, greater phenotypic heterogeneity, and atypical clinical presentation. Cellular models derived from patients carrying such alleles remain scarce, limiting our understanding of how mutations RP diapason affect cell physiology. In this study, we \u00a0established",
-      "journal": "Human cell",
-      "pub_date": "2026 Dec",
-      "authors": "Kraskovskaya N, Kashcheev R, Bulychev M",
-      "keywords": [
-        "Fibroblasts",
-        "Huntington\u2019s disease",
-        "Induced neuron",
-        "Neurodegeneration",
-        "Patient-derived cell line",
-        "Polyglutamine",
-        "Reduced penetrance allele"
-      ],
-      "hd_relevance_score": 26,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43180412/"
+      "hd_relevance_score": 25,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43149787/"
     },
     {
       "pmid": "41922802",
@@ -149,58 +157,27 @@
       "pub_date": "2026 Dec",
       "authors": "Oweis W, Nissim-Rafinia M, Dvir E",
       "keywords": [],
-      "hd_relevance_score": 26,
+      "hd_relevance_score": 25,
       "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
     },
     {
-      "pmid": "43230975",
-      "title": "Ruthenium Red Impedes Huntingtin Aggregation and Alters Its Interaction with Membranes.",
-      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by the expansion of a polyglutamine tract within the first exon of the huntingtin protein (HTT), resulting in protein aggregation, membrane dysfunction, and neuronal toxicity. N-terminal fragments of the mutant huntingtin (HTT) protein are the primary drivers of cellular toxicity in HD. As HTT fragments on the order of exon1 aggregate into fibrils and directly interact with lipid membranes, compounds that simultaneously modulate ag",
-      "journal": "ACS chemical neuroscience",
+      "pmid": "42801535",
+      "title": "Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice.",
+      "abstract": "The accumulation of mutant huntingtin (mHTT) aggregates drives the pathology of Huntington's disease (HD), yet therapies capable of distinguishing toxic species from wild-type proteins remain elusive. Here, a synthetic gene circuit, termed ARAA, was engineered to couple the preferential recognition of aggregated polyQ species to the on-demand activation of autophagy. Utilizing a repurposed bacterial NarX-NarL system fused with a conformation-sensitive intrabody, the circuit detects pathological ",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
       "pub_date": "2026 Dec",
-      "authors": "Siriwardhana C, Biswas PK, Adewoye A",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "amyloid formation",
-        "huntingtin exon1",
-        "neurodegeneration",
-        "polyglutamine disease",
-        "protein-membrane interactions"
-      ],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43230975/"
-    },
-    {
-      "pmid": "42833925",
-      "title": "Hope or hype: novel disease-modifying treatments for Huntington disease.",
-      "abstract": "Huntington disease research is living a gilded age for experimental disease-modifying therapies (DMTs), unique in the field of neurodegenerative movement disorders. Several studies are evaluating huntingtin-lowering approaches, using a multitude of molecules from antisense oligonucleotides, RNA interference therapies, and small molecule splicing modifiers. In parallel, somatic instability occurring during the life of gene carriers is increasingly recognized as a pathogenic mechanism driving clin",
-      "journal": "Parkinsonism & related disorders",
-      "pub_date": "2026 Dec",
-      "authors": "Garg S, Mestre TA",
-      "keywords": [
-        "Antisense oligonucleotides",
-        "Disease modifying therapies",
-        "Huntington disease",
-        "RNA interference",
-        "Somatic instability",
-        "Splicing modifiers"
-      ],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
-    },
-    {
-      "pmid": "42617409",
-      "title": "Current landscape and future perspectives of small-molecule therapeutics for Huntington's disease: From rational design to clinical translation.",
-      "abstract": "Huntington's disease (HD) is a devastating neurodegenerative disorder characterized by the expansion of cytosine-adenine-guanine (CAG) repeats within the huntingtin (HTT) gene. Given their therapeutic potential, small-molecule strategies have gained significant traction, leading to the design of numerous lead candidates aimed at diverse pathological hallmarks of HD. These developmental efforts target various facets of the disease, including the inhibition and degradation of mutant huntingtin (mH",
-      "journal": "European journal of medicinal chemistry",
-      "pub_date": "2026 Dec",
-      "authors": "Jiang Y, Chen X, Xu Z",
+      "authors": "Zhu J, Xie XX, Li L",
       "keywords": [
         "Huntington's disease",
-        "Mutant huntingtin and small molecules"
+        "TFEB",
+        "autophagy",
+        "immunoliposome",
+        "neuroprotection",
+        "polyglutamine",
+        "synthetic gene circuit"
       ],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42617409/"
+      "hd_relevance_score": 24,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42801535/"
     },
     {
       "pmid": "43240759",
@@ -217,30 +194,19 @@
         "Waste clearance",
         "zQ175DN mouse model"
       ],
-      "hd_relevance_score": 25,
+      "hd_relevance_score": 24,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43240759/"
     },
     {
-      "pmid": "43199673",
-      "title": "Striatal infusion of cholesterol promotes dose-dependent behavioral benefits and exerts disease-modifying effects in Huntington's disease mice.",
-      "abstract": "A variety of pathophysiological mechanisms are implicated in Huntington's disease (HD). Among them, reduced cholesterol biosynthesis has been detected in the HD mouse brain from pre-symptomatic stages, leading to diminished cholesterol synthesis, particularly in the striatum. In addition, systemic injection of cholesterol-loaded brain-permeable nanoparticles ameliorates synaptic and cognitive function in a transgenic mouse model of HD. To identify an appropriate treatment regimen and gain mechan",
-      "journal": "EMBO molecular medicine",
+      "pmid": "43186682",
+      "title": "Safety and efficacy of ifezuntirgene inilparvovec for Huntington's disease: a 3-year pooled analysis of two phase 1/2 trials versus external controls.",
+      "abstract": "Huntington's disease is a progressive neurodegenerative disorder with no approved disease-modifying therapies. Ifezuntirgene inilparvovec (AMT-130) is a potential huntingtin-lowering gene therapy being investigated in clinical trials. We report 3-year safety and efficacy outcomes from two clinical trials versus matched natural history controls. Data collected were pooled from two multicentre phase 1/2 trials: a USA-based, randomised, double-blind, sham-controlled study and a European open-label ",
+      "journal": "The Lancet. Neurology",
       "pub_date": "2026 Dec",
-      "authors": "Birolini G, Valenza M, Di Paolo E",
-      "keywords": [],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43199673/"
-    },
-    {
-      "pmid": "43226619",
-      "title": "ER2001, an In Vivo Self-Assembled Small Interfering RNA Targeting Huntingtin in Huntington's Disease.",
-      "abstract": "Huntington's disease is caused by a CAG repeat expansion in the huntingtin (HTT) gene, producing toxic mutant HTT protein. Lowering mutant HTT by nonselectively targeting HTT messenger RNA is a potential therapeutic strategy. ER2001 is a plasmid DNA-based therapeutic that uses the liver as a bioreactor for in vivo self-assembly and neuron-targeted delivery of HTT-silencing small interfering RNA via engineered extracellular vesicles. In this open-label, first-in-human, dose-escalation study, 10 p",
-      "journal": "NEJM evidence",
-      "pub_date": "2027 Jan",
-      "authors": "Wu T, Chen X, Lin L",
+      "authors": "Reilmann R, Elder JB, Sung VW",
       "keywords": [],
       "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43186682/"
     },
     {
       "pmid": "43154995",
@@ -257,8 +223,19 @@
         "neurodegeneration",
         "neuronal aging"
       ],
-      "hd_relevance_score": 24,
+      "hd_relevance_score": 23,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43154995/"
+    },
+    {
+      "pmid": "43226619",
+      "title": "ER2001, an In Vivo Self-Assembled Small Interfering RNA Targeting Huntingtin in Huntington's Disease.",
+      "abstract": "Huntington's disease is caused by a CAG repeat expansion in the huntingtin (HTT) gene, producing toxic mutant HTT protein. Lowering mutant HTT by nonselectively targeting HTT messenger RNA is a potential therapeutic strategy. ER2001 is a plasmid DNA-based therapeutic that uses the liver as a bioreactor for in vivo self-assembly and neuron-targeted delivery of HTT-silencing small interfering RNA via engineered extracellular vesicles. In this open-label, first-in-human, dose-escalation study, 10 p",
+      "journal": "NEJM evidence",
+      "pub_date": "2027 Jan",
+      "authors": "Wu T, Chen X, Lin L",
+      "keywords": [],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/"
     },
     {
       "pmid": "43138045",
@@ -277,7 +254,7 @@
         "cerebral organoids",
         "iPSCs"
       ],
-      "hd_relevance_score": 23,
+      "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43138045/"
     },
     {
@@ -293,19 +270,27 @@
         "gene therapy",
         "stem cells"
       ],
-      "hd_relevance_score": 23,
+      "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42802556/"
     },
     {
-      "pmid": "43149787",
-      "title": "Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is caused by inherited CAG-repeat expansions in HTT that continue expanding somatically in the brain, hastening disease onset, progression and severity. Therapeutically diminishing somatic expansions is expected to be clinically beneficial. However, it is unknown whether interventionally modifying CAG expansions will actually modify clinically relevant phenotypes and, if so, what the therapeutic window and time-to-benefit are. Here we show that acute (6-week) delivery o",
-      "journal": "Nature genetics",
+      "pmid": "43180412",
+      "title": "Derivation and characterization of dermal fibroblast cell line from Huntington's disease patient with reduced penetrance allele.",
+      "abstract": "Huntington's disease (HD) is an autosomal dominant neurodegenerative disorder caused by CAG-repeat expansion in the HTT gene. Alleles with 36-39 CAG repeats are classified as having reduced penetrance (RP) and are associated with a later onset, greater phenotypic heterogeneity, and atypical clinical presentation. Cellular models derived from patients carrying such alleles remain scarce, limiting our understanding of how mutations RP diapason affect cell physiology. In this study, we \u00a0established",
+      "journal": "Human cell",
       "pub_date": "2026 Dec",
-      "authors": "Gall-Duncan T, Ko SY, Quick IK",
-      "keywords": [],
-      "hd_relevance_score": 23,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43149787/"
+      "authors": "Kraskovskaya N, Kashcheev R, Bulychev M",
+      "keywords": [
+        "Fibroblasts",
+        "Huntington\u2019s disease",
+        "Induced neuron",
+        "Neurodegeneration",
+        "Patient-derived cell line",
+        "Polyglutamine",
+        "Reduced penetrance allele"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43180412/"
     },
     {
       "pmid": "42936110",
@@ -321,8 +306,19 @@
         "Neuroprotection",
         "Oxidative stress"
       ],
-      "hd_relevance_score": 23,
+      "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42936110/"
+    },
+    {
+      "pmid": "41735662",
+      "title": "Single-nucleus transcriptomics of an engineered pig model reveals microglia-T cell interactions driving Huntington's disease neurodegeneration.",
+      "abstract": "Immune cell infiltration into the central nervous system is increasingly recognized as a driver of neurodegeneration, yet its role in Huntington's disease remains unresolved. Addressing this question requires models that replicate the selective vulnerability of striatal neurons observed in patients, a challenge unmet by rodent systems. Here we use a previously established and genetically engineered pig model carrying the human huntingtin mutation with an expanded cytosine-adenine-guanine repeat,",
+      "journal": "Nature biomedical engineering",
+      "pub_date": "2026 Dec",
+      "authors": "Li J, Lin Y, Gao J",
+      "keywords": [],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41735662/"
     }
   ],
   "trials": [
@@ -1146,13 +1142,13 @@
       "score": 0.371
     },
     {
-      "symbol": "ADRA2C",
-      "name": "adrenoceptor alpha 2C",
+      "symbol": "ADRA2A",
+      "name": "adrenoceptor alpha 2A",
       "score": 0.37
     },
     {
-      "symbol": "ADRA2A",
-      "name": "adrenoceptor alpha 2A",
+      "symbol": "ADRA2C",
+      "name": "adrenoceptor alpha 2C",
       "score": 0.37
     },
     {
@@ -1225,23 +1221,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-27T08:01:28.665219",
-      "last_updated": "2026-12-27T08:01:28.665219"
+      "last_attempt": "2026-12-28T02:07:43.386155",
+      "last_updated": "2026-12-28T02:07:43.386155"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-12-27T08:01:28.665219",
-      "last_updated": "2026-12-27T08:01:28.665219"
+      "last_attempt": "2026-12-28T02:07:43.386155",
+      "last_updated": "2026-12-28T02:07:43.386155"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-27T08:01:28.665219",
-      "last_updated": "2026-12-27T08:01:28.665219"
+      "last_attempt": "2026-12-28T02:07:43.386155",
+      "last_updated": "2026-12-28T02:07:43.386155"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-27T08:01:28.665219",
-      "last_updated": "2026-12-27T08:01:28.665219"
+      "last_attempt": "2026-12-28T02:07:43.386155",
+      "last_updated": "2026-12-28T02:07:43.386155"
     }
   },
   "paper_scout_corpus": {
