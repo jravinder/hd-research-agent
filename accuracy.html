@@ -45,10 +45,10 @@ body.audit .dates b { font: 500 14px var(--micro); color: var(--ink); }
 body.audit h2 { font: 600 12px var(--micro) !important; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin: 52px 0 18px; }
 body.audit h3 { font: 600 19px var(--disp); margin: 32px 0 10px; letter-spacing: -.01em; }
 body.audit p { max-width: 44em; }
-body.audit .big-n { display: flex; flex-wrap: wrap; gap: 44px; margin: 0 0 8px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
-body.audit .big-n div { min-width: 180px; }
+body.audit .big-n { display: flex; flex-wrap: wrap; gap: 36px; margin: 0 0 8px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+body.audit .big-n div { flex: 1 1 200px; }
 body.audit .big-n b { display: block; font: 600 clamp(38px, 5vw, 54px)/1 var(--micro); letter-spacing: -.03em; }
-body.audit .big-n span { display: block; font-size: 15px; color: var(--ink-3); margin-top: 8px; max-width: 18em; }
+body.audit .big-n span { display: block; font-size: 15px; color: var(--ink-3); margin-top: 8px; max-width: 17em; }
 body.audit .scroll { overflow-x: auto; margin: 0 0 14px; }
 body.audit table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
 body.audit thead th { font: 600 11px var(--micro); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 0 0 10px 14px; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
@@ -138,7 +138,7 @@ body.audit .hidden { display: none; }
 <p class="caution"><b>Our own synthesis is our weakest category</b>, at 54% accurate. That is what we expected: the further a statement travels from a record someone else keeps, the more of it is ours to get wrong. The pattern inside it is consistent, too. Most of what fails is not invention but overreach, a hedged mechanism written as a finding, or a citation attached to a sentence the cited paper never addresses.</p>
 
 <h2>Everything that failed</h2>
-<p class="caution">10 statements are wrong and 67 are partly right, overstated, or carry a citation that does not support them. All of them are listed, newest audit first, with what we checked them against.</p>
+<p class="caution">10 statements are wrong and 67 are partly right, overstated, or carry a citation that does not support them. All of them are listed, with what we checked them against.</p>
 <h3>Wrong</h3>
 <article class="st" data-truth="inaccurate" data-cited="not_supported">
 <div class="st-h"><span class="st-page">programmes.html</span><span class="chip bad">Inaccurate</span><span class="chip bad">Source does not support it</span></div>
