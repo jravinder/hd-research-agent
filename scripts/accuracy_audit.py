@@ -29,6 +29,7 @@ import random
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from collections import Counter
@@ -371,7 +372,14 @@ def problems(audit):
             found.append(f"{r['id']}: verdict missing or not one of the allowed words")
         if not r.get("note"):
             found.append(f"{r['id']}: no reason given")
-        if (r.get("cited") == "supported" or r.get("truth") == "accurate") and not r.get("evidence"):
+        # A verdict on a cited source has to name the source that was read. Only the two
+        # verdicts that say the source carries the statement need a quote out of it: you
+        # cannot quote the absence of something, and a statement with no citation at all
+        # was judged on published knowledge, which the note has to carry instead.
+        if r.get("cited") != "no_source" and not r.get("evidence"):
+            found.append(f"{r['id']}: a source was read but none is named")
+        if r.get("cited") in ("supported", "partly") and not any(
+                item.get("quote") for item in r.get("evidence", [])):
             found.append(f"{r['id']}: passed without a quote")
     return found
 
@@ -381,20 +389,34 @@ def problems(audit):
 AGENT = "accuracy-audit/1.0 (research page checker)"
 
 
-def fetch(url, tries=4):
+def fetch(url, tries=4, raw=False):
     for attempt in range(tries):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": AGENT})
             with urllib.request.urlopen(request, timeout=40) as reply:
-                return reply.read().decode("utf-8", "replace")
+                body = reply.read()
+                return body if raw else body.decode("utf-8", "replace")
         except Exception:
             if attempt == tries - 1:
                 raise
             time.sleep(2 * (attempt + 1))
 
 
+def pdf_text(url):
+    """A PDF source, read through pdftotext (poppler). Several sources here are letters as PDFs."""
+    with tempfile.TemporaryDirectory() as folder:
+        name = Path(folder) / "source.pdf"
+        name.write_bytes(fetch(url, raw=True))
+        done = subprocess.run(["pdftotext", str(name), "-"], capture_output=True, text=True)
+        if done.returncode != 0:
+            raise RuntimeError(f"pdftotext failed: {done.stderr.strip()[:120]}")
+        return done.stdout
+
+
 def source_text(url, rev):
     """Plain text of a source: a repository file, a PubMed or PMC record, a trial, or a page."""
+    if url.lower().endswith(".pdf"):
+        return pdf_text(url)
     if url.startswith("repo:"):
         return git_show(rev, url[5:])
     pubmed = re.search(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)", url)
@@ -495,6 +517,13 @@ def main(argv=None):
                   f"  (range {low:.0%} to {high:.0%})  {dict(t[question])}")
         share, low, high = overall(tallies, question, best)
         print(f"  whole site, weighted  {share:.0%}  (range {low:.0%} to {high:.0%})")
+    print("\ncited: share supported, counting only statements that cite a source")
+    for kind, t in tallies.items():
+        sourced = t["checked"] - t["cited"]["no_source"]
+        low, high = wilson(t["cited"]["supported"], sourced)
+        print(f"  {kind:11} {t['cited']['supported']:3}/{sourced}  "
+              f"{(t['cited']['supported'] / sourced if sourced else 0):.0%}"
+              f"  (range {low:.0%} to {high:.0%})")
     return 0
 
 

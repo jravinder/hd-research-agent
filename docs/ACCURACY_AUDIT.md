@@ -46,7 +46,7 @@ A statement is never skipped because its source is hard to find.
 
 All 200 stay in the denominator for both questions. `partly`, `no_source` and `undetermined` never count as a pass.
 
-Every verdict that rests on a source carries a short quote from it. `verify` downloads the sources again and checks that each quote is really there.
+Every verdict that rests on a source names that source, and the two verdicts that say the source carries the statement, `supported` and `partly`, carry a short quote out of it. `not_supported` names the source without a quote, because an absence cannot be quoted. `no_source` means the statement cites nothing and was judged against published knowledge, which the note has to carry instead. `verify` downloads the sources again and checks that each quote is really there.
 
 ## Limits
 
