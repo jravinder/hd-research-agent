@@ -176,38 +176,55 @@ window.HDPersona = (function() {
 })();
 
 /* Inject persona-dropdown + Google-Translate styling once.
-   Both controls render as warm-amber pill triggers in the nav, with
+   Both controls render as white pill triggers in the nav, with
    matching dropdown menus below. */
 (function() {
   if (document.getElementById('hd-persona-switcher-styles')) return;
   var css = [
     /* --- Persona dropdown --- */
     '.hd-persona-dd{position:relative;display:inline-block;}',
-    '.hd-persona-trigger{display:inline-flex;align-items:center;gap:6px;background:#fef6e0;border:1px solid #f5deb3;color:#92400e;padding:6px 10px 6px 12px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease;white-space:nowrap;}',
-    '.hd-persona-trigger:hover{background:#fbecc1;border-color:#e9c97a;}',
-    '.hd-persona-trigger:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;}',
+    '.hd-persona-trigger{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d9d9d5;color:#121214;padding:6px 10px 6px 12px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;cursor:pointer;transition:background .15s ease,border-color .15s ease;white-space:nowrap;}',
+    '.hd-persona-trigger:hover{background:#f7f7f5;border-color:#6c6c73;}',
+    '.hd-persona-trigger:focus-visible{outline:2px solid #8a1c1c;outline-offset:2px;}',
     '.hd-persona-trigger .hd-persona-icon{font-size:14px;line-height:1;}',
-    '.hd-persona-trigger .hd-persona-caret{font-size:14px;line-height:1;color:#b45309;transition:transform .15s ease;}',
+    '.hd-persona-trigger .hd-persona-caret{font-size:14px;line-height:1;color:#8a1c1c;transition:transform .15s ease;}',
     '.hd-persona-dd.is-open .hd-persona-trigger .hd-persona-caret{transform:rotate(180deg);}',
-    '.hd-persona-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:#fff;border:1px solid #f5deb3;border-radius:14px;box-shadow:0 12px 36px rgba(146,64,14,0.14);padding:6px;z-index:60;display:none;}',
+    '.hd-persona-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;background:#fff;border:1px solid #d9d9d5;border-radius:14px;box-shadow:0 12px 36px rgba(18,18,20,0.14);padding:6px;z-index:60;display:none;}',
     '.hd-persona-dd.is-open .hd-persona-menu{display:block;}',
     '.hd-persona-option{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;color:#44403c;cursor:pointer;text-align:left;transition:background .12s ease,color .12s ease;}',
-    '.hd-persona-option:hover{background:#fef3c7;color:#92400e;}',
-    '.hd-persona-option:focus-visible{outline:2px solid #f59e0b;outline-offset:0;}',
-    '.hd-persona-option[aria-selected="true"]{color:#b45309;font-weight:700;}',
-    '.hd-persona-option .hd-persona-check{margin-left:auto;color:#b45309;font-size:18px;line-height:1;opacity:0;}',
+    '.hd-persona-option:hover{background:#f7f7f5;color:#121214;}',
+    '.hd-persona-option:focus-visible{outline:2px solid #8a1c1c;outline-offset:0;}',
+    '.hd-persona-option[aria-selected="true"]{color:#8a1c1c;font-weight:700;}',
+    '.hd-persona-option .hd-persona-check{margin-left:auto;color:#8a1c1c;font-size:18px;line-height:1;opacity:0;}',
     '.hd-persona-option[aria-selected="true"] .hd-persona-check{opacity:1;}',
     '.hd-persona-option .hd-persona-opt-icon{font-size:18px;line-height:1;}',
     /* --- Google Translate select polish --- */
-    '#google_translate_element .goog-te-combo{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-color:#fef6e0;background-image:url("data:image/svg+xml;utf8,<svg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'12\\\' height=\\\'8\\\' viewBox=\\\'0 0 12 8\\\'><path fill=\\\'%23b45309\\\' d=\\\'M6 8 0 0h12L6 8z\\\'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:9px 6px;border:1px solid #f5deb3 !important;border-radius:999px !important;padding:6px 26px 6px 12px !important;font-size:13px !important;font-weight:600 !important;color:#92400e !important;cursor:pointer;line-height:1;transition:background-color .15s ease,border-color .15s ease;}',
-    '#google_translate_element .goog-te-combo:hover{background-color:#fbecc1;border-color:#e9c97a !important;}',
-    '#google_translate_element .goog-te-combo:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;}',
+    '#google_translate_element .goog-te-combo{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'12\\\' height=\\\'8\\\' viewBox=\\\'0 0 12 8\\\'><path fill=\\\'%238a1c1c\\\' d=\\\'M6 8 0 0h12L6 8z\\\'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:9px 6px;border:1px solid #d9d9d5 !important;border-radius:999px !important;padding:0 26px 0 12px !important;font-size:13px !important;font-weight:600 !important;height:32px;margin:0 !important;color:#121214 !important;cursor:pointer;line-height:normal;transition:background-color .15s ease,border-color .15s ease;}',
+    '#google_translate_element .goog-te-combo:hover{background-color:#f7f7f5;border-color:#6c6c73 !important;}',
+    '#google_translate_element .goog-te-combo:focus-visible{outline:2px solid #8a1c1c;outline-offset:2px;}',
   ].join('');
   var style = document.createElement('style');
   style.id = 'hd-persona-switcher-styles';
   style.textContent = css;
   document.head.appendChild(style);
 })();
+
+/* Confirm a reading level choice. Only the home page and the chat reword
+   themselves, so on every other page the choice would look like it did nothing. */
+function _hdPersonaNotice(persona) {
+  var note = document.getElementById('hd-persona-notice');
+  if (!note) {
+    note = document.createElement('div');
+    note.id = 'hd-persona-notice';
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;width:max-content;max-width:calc(100vw - 32px);background:#121214;color:#fff;padding:12px 18px;border-radius:4px;font-size:15px;line-height:1.4;';
+    document.body.appendChild(note);
+  }
+  note.textContent = 'Reading level: ' + window.HDPersona.LABELS[persona] + '. This changes the home page and chat answers.';
+  note.hidden = false;
+  clearTimeout(_hdPersonaNotice.timer);
+  _hdPersonaNotice.timer = setTimeout(function() { note.hidden = true; }, 5000);
+}
 
 /* Build the persona switcher as a single dropdown. Same trigger/menu pattern
    at every viewport (desktop and mobile both get the dropdown — simpler than
@@ -285,10 +302,11 @@ function _hdBuildPersonaSwitcher() {
     if (!t || t === menu) return;
     var p = t.getAttribute('data-persona');
     if (!p) return;
-    window.HDPersona.set(p, { source: 'nav-switcher' });
     syncUI(p);
     closeMenu();
     trigger.focus();
+    window.HDPersona.set(p, { source: 'nav-switcher' });
+    _hdPersonaNotice(p);
   });
 
   function syncUI(active) {
@@ -393,10 +411,20 @@ function _hdBuildPersonaSwitcher() {
     style.textContent = '@media(max-width:1279px){' +
       '[aria-controls="mobile-nav"]{display:flex!important;}' +
       '#mobile-nav{display:none!important;}' +
-      '#mobile-nav.active{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;gap:12px;padding:16px;background:#fdf9e9;box-shadow:0 4px 12px rgba(0,0,0,.08);max-height:calc(100dvh - 80px);overflow-y:auto;white-space:normal;}' +
+      '#mobile-nav.active{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;gap:0;padding:12px 16px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08);max-height:calc(100dvh - 80px);overflow-y:auto;white-space:normal;}' +
       '#mobile-nav #hd-persona-slot,#mobile-nav #google_translate_element{display:block!important;}' +
-      '#mobile-nav .hd-persona-menu{position:static;min-width:0;margin-top:6px;}' +
-      '}@media(min-width:1280px){#mobile-nav{display:flex!important;}[aria-controls="mobile-nav"]{display:none!important;}}';
+      '#mobile-nav #hd-persona-slot,#mobile-nav #google_translate_element{margin-bottom:8px;}' +
+      '#mobile-nav .hd-persona-dd{display:block;}' +
+      '#mobile-nav .hd-persona-trigger,#mobile-nav .goog-te-combo{width:100%;height:44px;font-size:15px !important;}' +
+      '#mobile-nav .hd-persona-caret{margin-left:auto;}' +
+      '#mobile-nav .hd-persona-menu{position:static;min-width:0;margin-top:6px;box-shadow:none;}' +
+      // Tighter spacing on desktop, so the links stop before the dropdowns
+      // instead of running underneath them.
+      '}@media(min-width:1280px){#mobile-nav{display:flex!important;gap:14px;}[aria-controls="mobile-nav"]{display:none!important;}' +
+      'nav > div:has(#mobile-nav),nav > div > div:has(> #mobile-nav){gap:16px;}' +
+      'nav > div > div:has(> #google_translate_element){gap:10px;}' +
+      'nav > div > div:has(> #mobile-nav) > :first-child{font-size:20px;flex-shrink:0;overflow:visible;}' +
+      '#google_translate_element .goog-te-combo{width:150px;}}';
     document.head.appendChild(style);
 
     var translate = nav.querySelector('#google_translate_element');
@@ -432,6 +460,16 @@ function _hdBuildPersonaSwitcher() {
     menu.addEventListener('click', function(event) {
       if (event.target.closest('a[href]')) setOpen(false);
     });
+    // Picking a reading level or a language closes the phone menu, so the page
+    // it just changed is visible.
+    document.addEventListener('hd:persona-changed', function(event) {
+      if (!event.detail || event.detail.source !== 'nav-switcher' || !menu.classList.contains('active')) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    menu.addEventListener('change', function(event) {
+      if (event.target.closest('#google_translate_element')) setOpen(false);
+    });
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape' && menu.classList.contains('active')) {
         setOpen(false);
@@ -441,8 +479,11 @@ function _hdBuildPersonaSwitcher() {
     var mobile = window.matchMedia('(max-width:1279px)');
     function placeControls() {
       setOpen(false);
+      // The controls go above the links on phones: at the bottom of the menu
+      // their options opened below the edge of the screen.
+      var firstLink = menu.querySelector('a');
       controls.forEach(function(control) {
-        if (mobile.matches) menu.appendChild(control.element);
+        if (mobile.matches) menu.insertBefore(control.element, firstLink);
         else control.home.parentNode.insertBefore(control.element, control.home.nextSibling);
       });
     }

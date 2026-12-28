@@ -99,6 +99,9 @@ async function main() {
             await reading.click();
             await page.getByRole('option', {name: /Researcher/}).click();
             assert.equal(await page.evaluate(() => HDPersona.get()), 'researcher');
+            assert.equal(await menu.isVisible(), false, 'choosing a level closes the menu so the page is visible');
+            assert.match(await page.locator('#hd-persona-notice').innerText(), /Researcher/);
+            await toggle.click();
             await reading.click();
             await page.keyboard.press('Escape');
             assert.equal(await reading.getAttribute('aria-expanded'), 'false');

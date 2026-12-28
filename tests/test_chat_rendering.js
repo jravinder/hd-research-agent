@@ -157,6 +157,14 @@ const tests = [
     assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/12345678/"'));
     assert.ok(output.includes('</p><p class="mt-3">Next line<br>More'));
   }],
+  ['bullets become lists, mixed citations and trial numbers are linked', () => {
+    const output = context.formatResponse('**Trials**\n- One [h033, PMID: 12345678]\n- *Two* NCT01234567\n\nAfter');
+    assert.equal((output.match(/<li>/g) || []).length, 2);
+    assert.ok(output.includes('<li><em>Two</em>'), output);
+    assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/12345678/"'), output);
+    assert.ok(output.includes('href="https://clinicaltrials.gov/study/NCT01234567"'), output);
+    assert.ok(output.includes('</ul><p class="mt-3">After'), output);
+  }],
   ['PMID-prefixed citations are linked', () => {
     const output = context.formatResponse('[PMID 12345678]');
     assert.ok(output.includes('href="https://pubmed.ncbi.nlm.nih.gov/12345678/"'), output);
@@ -198,6 +206,32 @@ async function main() {
         'https://pubmed.ncbi.nlm.nih.gov/87654321/',
       ]);
       assert.equal(result.bold, 'Evidence');
+
+      // The newest question and answer sit first, on screen, with no scrolling.
+      const chat = await browser.newPage({viewport: {width: 390, height: 800}});
+      await chat.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.pathname === '/chat.html') return route.fulfill({contentType: 'text/html', body: html});
+        if (url.pathname === '/shared.css') {
+          return route.fulfill({contentType: 'text/css', body: fs.readFileSync(path.join(__dirname, '../shared.css'), 'utf8')});
+        }
+        if (url.pathname === '/api/chat') {
+          const {message} = route.request().postDataJSON();
+          return route.fulfill({json: {response: `Answer to ${message}. ` + 'Detail. '.repeat(600), answer_status: 'complete'}});
+        }
+        return route.abort();
+      });
+      await chat.goto('https://hd.test/chat.html');
+      for (const question of ['first question', 'second question']) {
+        await chat.fill('#chat-input', question);
+        await chat.press('#chat-input', 'Enter');
+        await chat.waitForFunction(q => document.querySelector('.exchange .answer')?.innerText.includes(q), question);
+      }
+      const order = await chat.locator('.exchange-question').allInnerTexts();
+      assert.deepEqual(order, ['second question', 'first question']);
+      const top = await chat.locator('.exchange').first().evaluate(el => el.getBoundingClientRect().top);
+      assert.ok(top >= 0 && top < 800, `newest exchange must be on screen, top was ${top}`);
+      assert.equal(await chat.evaluate(() => document.getElementById('typing')), null);
       console.log('PASS Chromium: no model HTML execution; citations and formatting preserved');
       for (const width of [375, 1280]) {
         await page.setViewportSize({width, height: 800});

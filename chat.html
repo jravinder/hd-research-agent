@@ -28,6 +28,19 @@ tailwind.config = { theme: { extend: { colors: {
   /* Hide native scrollbar on chip rail */
   .chip-rail::-webkit-scrollbar { display: none; }
   .chip-rail { scrollbar-width: none; -ms-overflow-style: none; }
+  /* Once a conversation starts, the starter questions fold into one row so the
+     newest answer sits right under the question box. */
+  body.chat-active main { padding-top: 1rem; }
+  body.chat-active .chip-rail { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-top: 0.5rem; }
+  body.chat-active .chip-rail button { flex-shrink: 0; white-space: nowrap; }
+  body.chat-active #messages { margin-top: 1rem; }
+  .exchange { border-top: 1px solid var(--rule); padding: 1.25rem 0 1.75rem; scroll-margin-top: 96px; }
+  .exchange-question { font-size: 1.25rem; line-height: 1.35; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; }
+  .answer-text ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.375rem; }
+  .answer-text li { margin-top: 0.375rem; }
+  @media (min-width: 1024px) {
+    .answer.has-sources { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; align-items: start; }
+  }
   .hero-input { box-shadow: inset 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(149, 83, 0, 0.06); }
 </style>
 </head>
@@ -46,7 +59,7 @@ tailwind.config = { theme: { extend: { colors: {
 </header>
 
 <!-- One unified chat panel — welcome, input, chips, fine print, conversation, all in one flow. -->
-<main id="main-content" class="flex-1 flex flex-col max-w-2xl mx-auto w-full px-4 md:px-6 pt-10 md:pt-16 pb-10">
+<main id="main-content" class="flex-1 flex flex-col max-w-6xl mx-auto w-full px-4 md:px-6 pt-10 md:pt-16 pb-10">
 
   <!-- Welcome — emotional, not technical. Swaps per persona. Hides on first send. -->
   <div id="welcome-block" class="text-center mb-8">
@@ -87,7 +100,7 @@ tailwind.config = { theme: { extend: { colors: {
   <p id="image-privacy-note" class="mt-2 text-xs text-stone-600">Research figures only. Images go to Google's hosted model for screening before analysis. Do not upload personal or medical images.</p>
 
   <!-- Quick-start chip rail (re-rendered when persona changes) -->
-  <div id="chip-rail" class="flex flex-wrap gap-2 mt-4 justify-center"></div>
+  <div id="chip-rail" class="chip-rail flex flex-wrap gap-2 mt-4 justify-center"></div>
 
   <!-- Fine print row — quiet model badge + status + tiny disclaimer -->
   <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-stone-500">
@@ -106,8 +119,8 @@ tailwind.config = { theme: { extend: { colors: {
     </span>
   </div>
 
-  <!-- Conversation -->
-  <div id="messages" class="flex-1 mt-10 space-y-6"></div>
+  <!-- Conversation, newest question and answer first -->
+  <div id="messages" class="flex-1 mt-10"></div>
 
   <!-- Hidden corpus count for shared.js + backwards compat. Renders nothing visible. -->
   <span id="corpus-count" class="sr-only">1,571</span>
@@ -197,7 +210,7 @@ function renderChips(persona) {
   if (!chipRailEl) return;
   const labels = CHIPS[persona] || CHIPS.learner;
   chipRailEl.innerHTML = labels.map(l =>
-    `<button onclick="askSuggestion(this)" class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-amber-200/60 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
+    `<button onclick="askSuggestion(this)" class="px-3 py-1.5 bg-white hover:bg-amber-50 border border-stone-200 rounded-full text-sm font-medium text-stone-700 hover:text-amber-900 transition-all active:scale-95"><span>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></button>`
   ).join('');
 }
 
@@ -267,16 +280,16 @@ function renderSources(sources) {
     const title = escapeHtml(String(source.title || (source.pmid ? 'PubMed ' + source.pmid : label)).slice(0, 160));
     return `<details class="min-w-0 text-xs py-1" style="overflow-wrap:anywhere"><summary class="cursor-pointer" title="${title}">${escapeHtml(label)}: ${title}</summary><div class="mt-1 text-on-surface-variant">${content}</div></details>`;
   }).join('');
-  return chips ? `<div class="mt-3 pt-3 border-t border-outline-variant/10"><div class="text-xs font-medium mb-1">Retrieved Sources</div>${chips}</div>` : '';
+  return chips ? `<div class="mt-4 lg:mt-0 min-w-0"><div class="text-sm font-semibold mb-1">Retrieved Sources</div>${chips}</div>` : '';
 }
 
 function renderTools(tools) {
   if (!tools || !tools.length) return '';
   const unique = [...new Set(tools)];
   const chips = unique.map((t) =>
-    `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary-container/15 text-on-primary-container text-[11px] font-semibold tracking-tight"><span class="material-symbols-outlined text-[13px]">bolt</span>${escapeHtml(t)}</span>`
+    `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[11px] font-semibold tracking-tight"><span class="material-symbols-outlined text-[13px]">bolt</span>${escapeHtml(t)}</span>`
   ).join('');
-  return `<div class="mb-2 flex flex-wrap gap-1.5"><span class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 self-center mr-1">The model called</span>${chips}</div>`;
+  return `<div class="mt-2 flex flex-wrap gap-1.5"><span class="text-xs text-stone-500 self-center mr-1">Looked in</span>${chips}</div>`;
 }
 
 function renderCitationWarning(warning) {
@@ -284,37 +297,39 @@ function renderCitationWarning(warning) {
   return `<div class="mt-3 p-3 rounded-xl bg-secondary/5 border border-secondary/20 text-secondary text-xs font-medium">${escapeHtml(warning)}</div>`;
 }
 
+// Newest first: each question starts an exchange at the top of the list, and its
+// waiting note and answer land inside that same exchange.
+let currentExchange = null;
+
+function startExchange() {
+  currentExchange = document.createElement('div');
+  currentExchange.className = 'exchange chat-bubble';
+  messagesEl.prepend(currentExchange);
+  document.body.classList.add('chat-active');
+  return currentExchange;
+}
+
 function addMessage(role, content, meta = {}) {
   const div = document.createElement('div');
-  div.className = 'chat-bubble';
 
   if (role === 'user') {
-    div.innerHTML = `
-      <div class="flex justify-end ml-12">
-        <div class="bg-primary-container text-on-primary-container px-5 py-3 rounded-2xl rounded-tr-none shadow-lg shadow-primary-container/10">
-          <p class="font-medium">${escapeHtml(content)}</p>
-        </div>
-      </div>`;
+    startExchange();
+    div.className = 'exchange-question';
+    div.textContent = content;
   } else {
+    const sources = renderSources(meta.sources);
+    div.className = sources ? 'answer has-sources' : 'answer';
     div.innerHTML = `
-      <div class="flex justify-start mr-12 items-start gap-3">
-        <div class="w-8 h-8 rounded-lg bg-surface-high flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-sm text-secondary">science</span>
-        </div>
-        <div class="bg-white text-on-surface px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10">
-          ${renderTools(meta.toolsUsed)}
-          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/50 mb-2 flex items-center gap-2">
-            <span>${responseLabel(meta)}</span>
-            ${meta.model ? `<span class="font-mono normal-case tracking-normal text-stone-400">${escapeHtml(meta.model)}</span>` : ''}
-          </div>
-          <div class="leading-relaxed">${formatResponse(content)}</div>
-          ${renderCitationWarning(meta.citationWarning)}
-          ${renderSources(meta.sources)}
-        </div>
-      </div>`;
+      <div class="min-w-0">
+        <div class="answer-text leading-relaxed">${formatResponse(content)}</div>
+        ${renderCitationWarning(meta.citationWarning)}
+        <div class="mt-4 text-xs text-stone-500">${responseLabel(meta)}${meta.model ? ` · <span class="font-mono">${escapeHtml(meta.model)}</span>` : ''}</div>
+        ${renderTools(meta.toolsUsed)}
+      </div>
+      ${sources}`;
   }
-  messagesEl.appendChild(div);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
+  (currentExchange || startExchange()).appendChild(div);
+  if (role === 'user') window.scrollTo({ top: 0 });
 }
 
 // Say what kind of answer this is; never claim "grounded" (agy/Codex r16 #5).
@@ -342,30 +357,19 @@ let _typingTimer = null;
 function addTyping() {
   const div = document.createElement('div');
   div.id = 'typing';
-  div.className = 'chat-bubble';
   div.innerHTML = `
-    <div class="flex justify-start items-start gap-3">
-      <div class="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center shrink-0 shadow-sm">
-        <span class="material-symbols-outlined text-white text-[16px]">science</span>
-      </div>
-      <div class="bg-white px-5 py-3 rounded-2xl rounded-tl-none editorial-shadow border border-outline-variant/10 min-w-0 w-full sm:w-auto sm:min-w-[320px]">
-        <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700 mb-1.5 flex items-center gap-2 flex-wrap">
-          <span>Model thinking</span>
-          <span class="text-stone-400 font-mono normal-case tracking-normal" id="typing-model">gemini-3.5-flash-lite</span>
-          <span id="typing-elapsed" class="text-stone-500 font-mono normal-case tracking-normal ml-auto">0.0s</span>
+    <div class="min-w-0">
+      <div class="flex items-center gap-3">
+        <div class="typing-dots flex gap-1 shrink-0">
+          <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
+          <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
+          <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="typing-dots flex gap-1 shrink-0">
-            <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
-            <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
-            <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
-          </div>
-          <span id="typing-phase" class="text-sm text-on-surface-variant leading-tight">${TYPING_PHASES[0].text}</span>
-        </div>
+        <span id="typing-phase" class="text-base text-on-surface-variant leading-tight">${TYPING_PHASES[0].text}</span>
       </div>
+      <div class="mt-2 text-xs text-stone-500 font-mono"><span id="typing-model">gemini-3.5-flash-lite</span> · <span id="typing-elapsed">0.0s</span></div>
     </div>`;
-  messagesEl.appendChild(div);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
+  (currentExchange || startExchange()).appendChild(div);
 
   const started = performance.now();
   if (_typingTimer) clearInterval(_typingTimer);
@@ -390,12 +394,20 @@ function removeTyping() {
 
 function formatResponse(text) {
   text = escapeHtml(text);
+  // Runs of "- item" or "* item" lines become real lists.
+  text = text.replace(/(?:^|\n+)((?:[ \t]*[-*][ \t]+[^\n]+(?:\n|$))+)\n*/g, (_, block) =>
+    '<ul>' + block.trim().split('\n').map(line => '<li>' + line.replace(/^\s*[-*]\s+/, '') + '</li>').join('') + '</ul>');
   text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  text = text.replace(/\[(PMID\s+)?(\d{1,9})\]/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$2/" data-hd-event="source_click" target="_blank" rel="noopener noreferrer" class="text-primary underline">[$1$2]</a>');
+  const link = (url, label) => `<a href="${url}" data-hd-event="source_click" target="_blank" rel="noopener noreferrer" class="text-primary underline">${label}</a>`;
+  const paper = (id, label) => link(`https://pubmed.ncbi.nlm.nih.gov/${id}/`, label);
+  text = text.replace(/\[((?:PMID\s+)?(\d{1,9}))\]/g, (_, label, id) => paper(id, `[${label}]`));
+  // Mixed citations such as [h033, PMID: 41622913] and bare trial numbers.
+  text = text.replace(/\bPMID:\s*(\d{1,9})\b/g, (label, id) => paper(id, label));
+  text = text.replace(/\bNCT\d{8}\b/g, (id) => link(`https://clinicaltrials.gov/study/${id}`, id));
   text = text.replace(/\n\n/g, '</p><p class="mt-3">');
   text = text.replace(/\n/g, '<br>');
-  return '<p>' + text + '</p>';
+  return '<p>' + text.replace(/<ul>/g, '</p><ul>').replace(/<\/ul>/g, '</ul><p class="mt-3">') + '</p>';
 }
 
 function escapeHtml(text) {
@@ -458,6 +470,12 @@ function boundedHistory(turns) {
   return recent;
 }
 
+// On a touch screen, focusing the box opens the keyboard over the answer.
+function focusInput() {
+  if (globalThis.matchMedia?.('(pointer: coarse)').matches) chatInput.blur();
+  else chatInput.focus({ preventScroll: true });
+}
+
 async function sendMessage(message) {
   message = (message || '').trim();
   if (!message && !pendingImageB64) return;
@@ -470,6 +488,7 @@ async function sendMessage(message) {
   addMessage('user', userTurn);
   chatInput.value = '';
   sendBtn.disabled = true;
+  focusInput();
   statusEl.textContent = pendingImageB64 ? 'Reading figure' : 'Calling tools';
   addTyping();
 
@@ -525,16 +544,17 @@ async function sendMessage(message) {
     globalThis.HDAnalytics?.track('chat_complete', {outcome});
     sendBtn.disabled = false;
     statusEl.textContent = outcome === 'complete' ? 'Ready' : 'Check response';
-    chatInput.focus();
+    focusInput();
   }
 }
 
 function askSuggestion(btn) {
+  if (sendBtn.disabled) return; // one question at a time, so answers stay under their own question
   sendMessage(btn.querySelector('span').textContent);
 }
 
 chatForm.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(chatInput.value); });
-chatInput.focus();
+focusInput();
 
 // Home-page persona cards link in here as chat.html?q=<question>.
 // Prefill the input. Send it only when the link came from this site, so a link

@@ -104,7 +104,8 @@ class AgyP1FixTests(unittest.TestCase):
         self.assertIn('id="status"', html.split("</header>", 1)[1])
         # The live chatbot answers with Gemini Flash-Lite (PRs #584, #585).
         self.assertIn("gemini-3.5-flash-lite", html)
-        self.assertIn("sm:min-w-[320px]", html)
+        # Nothing may force a width that a narrow phone cannot fit.
+        self.assertNotRegex(html, r'(?<!sm:)(?<!md:)(?<!lg:)\bmin-w-\[\d+px\]')
 
 
 if __name__ == "__main__":
