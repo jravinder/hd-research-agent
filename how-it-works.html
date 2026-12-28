@@ -47,7 +47,12 @@ tailwind.config={theme:{extend:{colors:{
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Gemma 4 + Gemini Flash-Lite</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Google AI Studio</span>
       <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Sarvam AI</span>
-      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Ollama, run locally</span>
+      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Ollama on a Mac</span>
+      <span class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl shadow-sm border border-outline-variant/30 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-stone-400"></span> Jetson, fetching only</span>
+    </div>
+    <div class="mt-8 bg-white rounded-2xl border border-outline-variant/30 p-6 max-w-3xl">
+      <h2 class="font-bold text-sm uppercase tracking-widest text-on-surface-variant mb-2">Where each job runs</h2>
+      <p class="text-sm text-on-surface-variant leading-relaxed">Two machines, split by whether a model is needed. The Jetson AGX Orin pulls and aggregates the public feeds, with no model loaded at all: <code class="text-xs">scripts/jetson_feeds.sh</code> sets the model backend to <code class="text-xs">none</code> and lands its work as a pull request rather than pushing to the live site. Model work runs on a Mac with Ollama serving Gemma 4 locally, which is also where the daily refresh runs. An earlier version of this page said experiments ran on the Jetson overnight. They do not, and the Jetson answered roughly thirteen times slower for model work, which is why that moved.</p>
     </div>
   </section>
 
@@ -67,7 +72,7 @@ tailwind.config={theme:{extend:{colors:{
       <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">api</span><h4 class="font-bold text-sm">PubMed API</h4><p class="text-xs text-on-surface-variant mt-1">12 search queries</p></div>
       <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">download</span><h4 class="font-bold text-sm">Full Text (PMC)</h4><p class="text-xs text-on-surface-variant mt-1">Open access papers</p></div>
       <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">memory</span><h4 class="font-bold text-sm">LLM Analysis</h4><p class="text-xs text-on-surface-variant mt-1">Gemma 4, run locally</p></div>
-      <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">storage</span><h4 class="font-bold text-sm">Knowledge Base</h4><p class="text-xs text-primary font-medium mt-1">1,571 chunks</p></div>
+      <div class="bg-white p-5 rounded-xl shadow-sm hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-secondary mb-2">storage</span><h4 class="font-bold text-sm">Knowledge Base</h4><p class="text-xs text-primary font-medium mt-1">1,741 chunks</p></div>
       <div class="bg-primary-container p-5 rounded-xl shadow-md hover:-translate-y-1 transition-transform"><span class="material-symbols-outlined text-on-primary-container mb-2">public</span><h4 class="font-bold text-sm text-on-primary-container">Live Website</h4><p class="text-xs text-on-primary-container/70 mt-1">Auto-deploy via Vercel</p></div>
     </div>
   </section>
@@ -87,7 +92,7 @@ tailwind.config={theme:{extend:{colors:{
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Input</p><h5 class="font-bold text-sm">User Question</h5><p class="text-xs text-on-surface-variant">Any language</p></div>
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Detect</p><h5 class="font-bold text-sm">Sarvam AI</h5><p class="text-xs text-on-surface-variant">22 Indian languages</p></div>
-      <div class="bg-amber-50 p-4 rounded-xl border-2 border-primary-container"><p class="text-[10px] uppercase tracking-widest text-primary mb-1">Search</p><h5 class="font-bold text-sm">Knowledge Base</h5><p class="text-xs text-on-surface-variant">1,571 full-text chunks</p></div>
+      <div class="bg-amber-50 p-4 rounded-xl border-2 border-primary-container"><p class="text-[10px] uppercase tracking-widest text-primary mb-1">Search</p><h5 class="font-bold text-sm">Knowledge Base</h5><p class="text-xs text-on-surface-variant">1,741 saved chunks from 69 papers, 29 of them full text</p></div>
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Inference</p><h5 class="font-bold text-sm">Google AI Studio</h5><p class="text-xs text-on-surface-variant">Gemini 3.5 Flash-Lite (agentic + multimodal)</p></div>
       <div class="bg-white p-4 rounded-xl border border-outline-variant/20"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Translate</p><h5 class="font-bold text-sm">Response Back</h5><p class="text-xs text-on-surface-variant">User's language</p></div>
       <div class="bg-secondary text-white p-4 rounded-xl shadow-md"><p class="text-[10px] uppercase tracking-widest text-white/60 mb-1">Output</p><h5 class="font-bold text-sm">Cited Answer</h5><p class="text-xs text-white/70">With PubMed IDs</p></div>
@@ -102,9 +107,9 @@ tailwind.config={theme:{extend:{colors:{
           <span class="material-symbols-outlined text-primary">biotech</span>
           <h2 class="text-2xl font-bold tracking-tight">Experiment Pipeline</h2>
         </div>
-        <p class="text-on-surface-variant max-w-xl">Hypothesis generation and drug repurposing scoring. Runs on the Jetson overnight.</p>
+        <p class="text-on-surface-variant max-w-xl">Hypothesis generation and drug repurposing scoring. The model steps run on a Mac with Ollama, so nothing here depends on a hosted API key.</p>
       </div>
-      <span class="flex items-center gap-2 bg-stone-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold"><span class="material-symbols-outlined text-sm">hardware</span> Jetson AGX Orin 64GB</span>
+      <span class="flex items-center gap-2 bg-stone-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold"><span class="material-symbols-outlined text-sm">hardware</span> Mac, local Ollama, Gemma 4</span>
     </div>
     <div class="flex flex-wrap justify-center gap-3 md:gap-2">
       <div class="flex flex-col items-center gap-2 w-24"><div class="w-14 h-16 rounded-full bg-white shadow-sm flex items-center justify-center"><span class="material-symbols-outlined text-primary">psychology</span></div><p class="text-[10px] font-bold text-center uppercase">Question</p></div>
@@ -147,9 +152,9 @@ tailwind.config={theme:{extend:{colors:{
       </div>
       <div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/10 hover:bg-primary-container hover:text-on-primary-container transition-colors group">
         <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container mb-3">visibility</span>
-        <h4 class="font-bold">Social Watcher</h4>
-        <p class="text-xs text-on-surface-variant group-hover:text-on-primary-container/70 mt-1 mb-3">Monitors X, Reddit, HN</p>
-        <span class="px-2 py-1 bg-surface-high group-hover:bg-on-primary-container/20 rounded text-[10px] font-bold">Daily</span>
+        <h4 class="font-bold">Bluesky Reader</h4>
+        <p class="text-xs text-on-surface-variant group-hover:text-on-primary-container/70 mt-1 mb-3">Reads 8 HD organisation feeds on Bluesky</p>
+        <span class="px-2 py-1 bg-surface-high group-hover:bg-on-primary-container/20 rounded text-[10px] font-bold">Every 4h</span>
       </div>
       <div class="bg-white p-6 rounded-2xl shadow-sm border border-outline-variant/10 hover:bg-primary-container hover:text-on-primary-container transition-colors group">
         <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container mb-3">edit_note</span>
@@ -166,9 +171,24 @@ tailwind.config={theme:{extend:{colors:{
       <div class="bg-gradient-to-br from-primary-container to-secondary-container p-6 rounded-2xl shadow-md">
         <span class="material-symbols-outlined text-on-primary-container mb-3">rocket_launch</span>
         <h4 class="font-bold text-on-primary-container">Auto-Publish</h4>
-        <p class="text-xs text-on-primary-container/70 mt-1 mb-3">Git push triggers Vercel</p>
-        <span class="px-2 py-1 bg-on-primary-container/10 rounded text-[10px] font-bold text-on-primary-container">Instant</span>
+        <p class="text-xs text-on-primary-container/70 mt-1 mb-3">A reviewed pull request publishes</p>
+        <span class="px-2 py-1 bg-on-primary-container/10 rounded text-[10px] font-bold text-on-primary-container">After review</span>
       </div>
+    </div>
+    <div class="mt-8 bg-white rounded-2xl border border-outline-variant/30 p-6">
+      <h3 class="font-bold text-sm uppercase tracking-widest text-on-surface-variant mb-2">Which community feeds we read</h3>
+      <p class="text-sm text-on-surface-variant leading-relaxed mb-3">The community feed reads posts from named Huntington's disease organisations on Bluesky. Not X: X removed free read access, so reading posts there now needs a paid API key, while Bluesky's public account feeds need no key and no account. Bluesky also refuses post search without a login, so the job follows named accounts rather than searching. Reposts, fundraising appeals and posts where "HD" means something else are filtered out in <code class="text-xs">src/social_fetcher.py</code>, and only the canonical post link is ever shown.</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1 text-sm text-on-surface-variant">
+        <li><code class="text-xs">hdbuzzfeed.bsky.social</code> HDBuzz</li>
+        <li><code class="text-xs">hdyofeed.bsky.social</code> HD Youth Organization</li>
+        <li><code class="text-xs">hdfcures.bsky.social</code> Huntington's Disease Foundation</li>
+        <li><code class="text-xs">hdsanational.bsky.social</code> HD Society of America</li>
+        <li><code class="text-xs">hda.org.uk</code> HD Association, England and Wales</li>
+        <li><code class="text-xs">hdai-ie.bsky.social</code> HD Association of Ireland</li>
+        <li><code class="text-xs">ehdn-news.bsky.social</code> European HD Network news</li>
+        <li><code class="text-xs">socialhdlancos.bsky.social</code> EHDN language coordinators</li>
+      </ul>
+      <p class="text-xs text-on-surface-variant mt-3">Honest limit: this is a reading list, not coverage. On 27 Dec 2026 no active national HD organisation was found on Bluesky for Canada, Australia, New Zealand, Japan, China, India, South Korea or Latin America, so those regions are missing from the feed.</p>
     </div>
   </section>
 

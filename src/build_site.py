@@ -57,6 +57,23 @@ def text(value):
     return escape(str(value or ""))
 
 
+def clip_words(value, limit):
+    """Shorten to at most ``limit`` characters without splitting a word.
+
+    Titles were being cut mid-word. Trim back to the last space inside the
+    budget and mark the cut with an ellipsis, so a shortened title reads as
+    shortened rather than as a typo.
+    """
+    raw = str(value or "").strip()
+    if len(raw) <= limit:
+        return raw
+    cut = raw[:limit].rstrip()
+    if " " in cut:
+        cut = cut[:cut.rindex(" ")].rstrip()
+    cut = cut.rstrip(",;:.-")
+    return (cut + "...") if cut else raw[:limit].rstrip()
+
+
 SOURCES = (
     ("papers", "PubMed", "https://pubmed.ncbi.nlm.nih.gov"),
     ("trials", "ClinicalTrials.gov", "https://clinicaltrials.gov"),
@@ -65,20 +82,31 @@ SOURCES = (
 )
 
 
-def _source_timestamp(value):
-    """Normalize known offsets without inventing a timezone for legacy data."""
+def _source_timestamp(value, naive=None, note=False):
+    """Normalize known offsets without inventing a timezone for legacy data.
+
+    The refresh writes datetime.now().isoformat(), so the stored stamps carry
+    no offset at all. Repeating "(timezone not recorded)" after every one of
+    nine stamps says the same thing nine times, so only the stamp asked to
+    carry the note (``note=True``) prints it, and naive stamps are collected in
+    the optional ``naive`` list so the caller can explain it once.
+    """
     try:
         stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except (TypeError, ValueError):
         return "Unknown"
     if stamp.tzinfo is not None:
         return stamp.astimezone(timezone.utc).strftime("%B %d, %Y at %I:%M %p UTC")
-    return stamp.strftime("%B %d, %Y at %I:%M %p (timezone not recorded)")
+    if naive is not None:
+        naive.append(value)
+    shown = stamp.strftime("%B %d, %Y at %I:%M %p")
+    return f"{shown} (timezone not recorded)" if note else shown
 
 
 def build_source_freshness(data):
     """Keep source success distinct from attempts and legacy snapshot dates."""
     statuses = data.get("source_status") or {}
+    naive = []
     rows = []
     for key, label, url in SOURCES:
         status = statuses.get(key) if isinstance(statuses, dict) else None
@@ -87,8 +115,9 @@ def build_source_freshness(data):
                 status.get("status"), "Source freshness unknown"
             )
             detail = (
-                f"{result}. Last successful refresh: {_source_timestamp(status.get('last_updated'))}. "
-                f"Last attempt: {_source_timestamp(status.get('last_attempt'))}."
+                f"{result}. Last successful refresh: "
+                f"{_source_timestamp(status.get('last_updated'), naive)}. "
+                f"Last attempt: {_source_timestamp(status.get('last_attempt'), naive)}."
             )
         else:
             detail = "Source freshness unknown; per-source refresh history not recorded."
@@ -96,11 +125,15 @@ def build_source_freshness(data):
             f'<p><a href="{url}" target="_blank" rel="noopener noreferrer" '
             f'class="text-amber-700 underline">{label}</a>: {text(detail)}</p>'
         )
-    snapshot = _source_timestamp(data.get("last_updated"))
+    snapshot = _source_timestamp(data.get("last_updated"), naive, note=True)
+    caveat = (
+        '<p>Where a time above carries no timezone, it is the local clock of the machine '
+        'that ran the refresh.</p>' if naive else ""
+    )
     return (
         '<div class="text-xs text-stone-600 mt-4 space-y-2">'
         f'<p>Snapshot recorded: {text(snapshot)}. Refreshes scheduled daily; source results below.</p>'
-        + "".join(rows) + "</div>"
+        + "".join(rows) + caveat + "</div>"
     )
 
 
@@ -132,7 +165,7 @@ def build_papers_html(papers):
         return ""
 
     tag_colors = {
-        "gene therapy": "purple", "biomarker": "blue", "drug repurposing": "orange",
+        "gene therapy": "rose", "biomarker": "blue", "drug repurposing": "orange",
         "somatic expansion": "red", "neuroinflammation": "pink", "autophagy": "green",
         "AI / ML": "amber", "clinical trial": "emerald", "protein structure": "indigo",
         "TDP-43": "amber",
@@ -140,11 +173,11 @@ def build_papers_html(papers):
 
     cards = []
     for p in papers[:6]:
-        journal = text(p.get("journal", "")[:40])
+        journal = text(clip_words(p.get("journal", ""), 40))
         date = text(p.get("pub_date", ""))
-        title = text(p.get("title", "")[:100])
+        title = text(clip_words(p.get("title", ""), 100))
         url = sanitize_url(p.get("url", "#"))
-        abstract = text(p.get("abstract", "")[:200])
+        abstract = text(clip_words(p.get("abstract", ""), 200))
         topics = _extract_topics(p)
 
         tags_html = ""
@@ -176,9 +209,9 @@ def build_trials_html(trials):
         status = t.get("status", "")
         status_color = "green" if status == "RECRUITING" else "amber" if "ACTIVE" in status else "gray"
         status_label = text(status.replace("_", " ").title())
-        intervention = text(t.get("intervention", "")[:40])
-        title = text(t.get("title", "")[:50])
-        sponsor = text(t.get("sponsor", "")[:25])
+        intervention = text(clip_words(t.get("intervention", ""), 40))
+        title = text(clip_words(t.get("title", ""), 50))
+        sponsor = text(clip_words(t.get("sponsor", ""), 25))
         nct_id = text(t.get("nct_id", ""))
         url = sanitize_url(t.get("url", "#"))
         try:
@@ -470,9 +503,9 @@ def _parse_experiment_report(md_path):
         if headline:
             break
 
-    # Cap length so cards stay tidy
-    if headline and len(headline) > 260:
-        headline = headline[:257].rstrip() + "..."
+    # Cap length so cards stay tidy, on a word boundary
+    if headline:
+        headline = clip_words(headline, 260)
     result["headline"] = headline
     return result
 
@@ -548,9 +581,22 @@ def build_experiments_html(publications=None):
         date_display = datetime.fromisoformat(exp["published_date"]).strftime("%b %d, %Y")
         origin = lineage_origin(exp, by_id)
         origin_date = datetime.fromisoformat(origin["published_date"]).strftime("%b %d, %Y")
-        first = f"First run {origin_date} · {origin.get('model') or 'model not recorded'}"
-        if origin.get("id") != exp.get("id"):
-            first += f" · this version {date_display} · {exp.get('model') or 'model not recorded'}"
+        this_model = exp.get("model") or "model not recorded"
+        # A lineage can start with a write-up that was never run. Saying
+        # "first run <date> · not run" of such a record contradicts itself, so
+        # date the write-up and date the first run that actually produced output.
+        origin_never_ran = (
+            origin.get("run_state") == "blocked"
+            or (origin.get("model") or "").strip().lower() == "not run"
+        )
+        if origin.get("id") == exp.get("id"):
+            first = f"First run {origin_date} · {this_model}"
+        elif origin_never_ran:
+            first = (f"Written {origin_date}, blocked before it ran · "
+                     f"first completed run {date_display} · {this_model}")
+        else:
+            first = (f"First run {origin_date} · {origin.get('model') or 'model not recorded'}"
+                     f" · this version {date_display} · {this_model}")
         title_clean = _clean_card_title(exp["title"])
         cards.append(
             f'''      <a href="research.html?experiment={escape(exp["id"], quote=True)}" class="block bg-white border border-stone-200 rounded-lg p-5 hover:border-amber-500 transition-colors">
@@ -919,14 +965,17 @@ def build_live_activity(data):
         edge_color, edge_label = "amber", "paused"
 
     exp_count = len({row["number"] for row in publications if row.get("run_state") != "blocked"})
-    # Active hypotheses: non-deprioritized
+    # Active hypotheses: non-deprioritized. The drug ideas page counts every
+    # tracked entry, so name both numbers here rather than leave two different
+    # totals on two pages looking like a contradiction.
     active_hyp = sum(1 for h in hyp_list if h.get("status") not in INACTIVE_HYPOTHESIS_STATUSES)
+    hyp_value = f"{active_hyp} of {len(hyp_list)} tracked"
 
     pills = [
         ("Daily refresh", daily_color, daily_label),
         ("Edge pipeline", edge_color, edge_label),
         ("Experiments run", "green", str(exp_count)),
-        ("Active hypotheses", "green" if active_hyp else "amber", str(active_hyp)),
+        ("Active hypotheses", "green" if active_hyp else "amber", hyp_value),
     ]
     pill_palette = {
         "green": ("#16a34a", "#dcfce7", "#166534"),
@@ -1207,7 +1256,7 @@ def build_page(data):
     targets_html = ""
     if targets:
         targets_html = "".join(
-            f'<div class="border border-stone-200 rounded-lg p-3 hover:border-purple-300 transition-colors"><span class="font-bold text-stone-900">{text(t.get("symbol", ""))}</span><div class="text-xs text-stone-600 mt-1">{text(t.get("name", "")[:35])}</div><div class="text-xs text-purple-500 font-medium mt-1">Score: {text(t.get("score", 0))}</div></div>'
+            f'<div class="border border-stone-200 rounded-lg p-3 hover:border-amber-300 transition-colors"><span class="font-bold text-stone-900">{text(t.get("symbol", ""))}</span><div class="text-xs text-stone-600 mt-1">{text(clip_words(t.get("name", ""), 35))}</div><div class="text-xs text-amber-700 font-medium mt-1">Score: {text(t.get("score", 0))}</div></div>'
             for t in targets[:16]
         )
 
@@ -1427,7 +1476,7 @@ def build_page(data):
           <p class="text-sm text-stone-700">Why the CAG repeat can keep growing inside cells after birth, and why that may shape when and how symptoms appear.</p>
         </button>
         <button type="button" class="topic-node active block text-left rounded-3xl border border-amber-200 bg-white/90 p-5 w-full" data-topic="htt-lowering">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-purple-700 mb-3">Therapeutic strategy</div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 mb-3">Therapeutic strategy</div>
           <h3 class="text-xl font-bold text-stone-900 mb-2">Huntingtin-lowering (ASOs and gene therapy)</h3>
           <p class="text-sm text-stone-700">Programs that try to turn down the source of the trouble: the mutant huntingtin protein itself.</p>
         </button>
@@ -1475,7 +1524,7 @@ def build_page(data):
             </div>
             <div class="py-4">
               <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-800 mb-1.5">What the evidence says</div>
-              <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.</p>
+              <p id="topic-evidence" class="text-[15px] text-stone-800 leading-relaxed">One gene therapy program, AMT-130, has gone furthest. uniQure filed it with the US Food and Drug Administration on 2 September 2026, the FDA accepted that filing with Priority Review, and the target decision date is 1 May 2027. A few other programs are right behind it.</p>
             </div>
             <div class="py-4">
               <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-stone-500 mb-1.5">Still unclear</div>
@@ -1515,8 +1564,8 @@ def build_page(data):
         <div class="text-2xl md:text-3xl font-extrabold text-orange-500">{enrollment_summary['recruiting']}</div>
         <div class="text-xs text-stone-700 font-medium mt-1">Recruiting Now</div>
       </div>
-      <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-purple-100">
-        <div class="text-2xl md:text-3xl font-extrabold text-purple-600">{len(targets)}</div>
+      <div class="stat-card bg-white rounded-xl p-5 shadow-sm border border-rose-200">
+        <div class="text-2xl md:text-3xl font-extrabold text-rose-700">{len(targets)}</div>
         <div class="text-xs text-stone-700 font-medium mt-1">Open Targets associations (cached)</div>
       </div>
     </div>
@@ -1668,7 +1717,7 @@ def build_page(data):
       </a>
       <a href="https://www.enroll-hd.org" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Enroll-HD</div>
-        <div class="text-xs text-purple-600 font-medium mb-2">Join Research</div>
+        <div class="text-xs text-rose-700 font-medium mb-2">Join Research</div>
         <p class="text-sm text-stone-700">The world's largest observational study for HD families. Your data helps researchers understand HD and design better clinical trials.</p>
       </a>
       <a href="https://www.euro-hd.net" target="_blank" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
@@ -1693,7 +1742,7 @@ def build_page(data):
       </a>
       <a href="https://huntingtonstudygroup.org" target="_blank" rel="noopener noreferrer" class="bg-white border border-stone-200 rounded-xl p-6 hover:shadow-md hover:border-amber-300 transition-all group">
         <div class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700">Huntington Study Group</div>
-        <div class="text-xs text-violet-600 font-medium mb-2">Clinical Trial Network</div>
+        <div class="text-xs text-amber-700 font-medium mb-2">Clinical Trial Network</div>
         <p class="text-sm text-stone-700">A network of clinician-scientists across North America who design and run HD clinical trials. Many trials tracked on this site run through HSG sites.</p>
       </a>
     </div>
@@ -1739,15 +1788,15 @@ def build_page(data):
         <p class="text-sm text-stone-700 mb-3">Patient and family stories drive awareness and funding. Share your experience with HDSA or on social media to help others feel less alone.</p>
         <a href="https://hdsa.org/get-involved/" target="_blank" class="text-orange-600 text-sm font-medium inline-flex items-center gap-1">HDSA Get Involved <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
-      <div class="border border-purple-200 bg-purple-50/30 rounded-2xl p-6">
+      <div class="border border-rose-200 bg-rose-50/30 rounded-2xl p-6">
         <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 bg-purple-500 rounded-xl flex items-center justify-center">
+          <div class="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center">
             <span class="material-symbols-outlined text-white text-xl">favorite</span>
           </div>
           <h3 class="text-lg font-bold text-stone-900">Donate</h3>
         </div>
         <p class="text-sm text-stone-700 mb-3">Research funding moves studies forward. HDSA and CHDI Foundation fund much of the science behind programs like AMT-130.</p>
-        <a href="https://hdsa.org/donate/" target="_blank" class="text-purple-600 text-sm font-medium inline-flex items-center gap-1">Donate to HDSA <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+        <a href="https://hdsa.org/donate/" target="_blank" class="text-rose-700 text-sm font-medium inline-flex items-center gap-1">Donate to HDSA <span class="material-symbols-outlined text-sm">open_in_new</span></a>
       </div>
       <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-6">
         <div class="flex items-center gap-3 mb-3">
@@ -1870,13 +1919,14 @@ const HD_TOPIC_EXPLORER = {{
       intro: 'Picture the huntingtin protein as a faulty thermostat that someone left turned up too high. Huntingtin-lowering programs try to turn the dial back down, so the brain has less of the harmful version to deal with in the first place.',
       what: 'A family of treatments that tries to make the brain produce less of the huntingtin protein. Some are repeat injections, some are a one-time gene therapy.',
       why: 'It tries to fix the cause, not just the symptoms. If it works, the same idea could help a lot of people at once instead of treating one symptom at a time.',
-      evidence: 'Early human results from one gene therapy program have been promising enough that the company is now talking to regulators. A few other programs are right behind them.',
+      evidence: 'One gene therapy program, AMT-130, has gone furthest. uniQure filed it with the US Food and Drug Administration on 2 September 2026, the FDA accepted that filing with Priority Review, and the target decision date is 1 May 2027. A few other programs are right behind it.',
       open: 'Whether the benefits last, which people benefit most, and how to lower the bad version without also lowering the healthy one too much.',
       actions: [
         {{ label: 'Explain HTT lowering in simple terms', href: 'chat.html?q=Explain%20what%20%22huntingtin%20lowering%22%20means%20in%20simple%20terms.', icon: 'article', kind: 'primary' }},
         {{ label: 'Explore the HD landscape', href: 'landscape.html', icon: 'explore', kind: 'secondary' }},
         {{ label: 'AI ideas worth a look', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }},
         {{ label: 'See trials in this space', href: 'https://clinicaltrials.gov/search?term=AMT-130%20OR%20tominersen%20Huntington', icon: 'open_in_new', kind: 'external' }},
+        {{ label: 'Source: FDA grants Priority Review (NeurologyLive)', href: 'https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla', icon: 'open_in_new', kind: 'external' }},
         {{ label: 'Friendly news on this from HDBuzz', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }}
       ]
     }},
@@ -1885,12 +1935,13 @@ const HD_TOPIC_EXPLORER = {{
       intro: 'Huntingtin-lowering is the line of research most families ask about, and for good reason. It is the closest the HD field has come to a treatment aimed at the cause of the disease rather than only the symptoms. Several programs are now in human trials, and one has crossed a major milestone toward potential approval.',
       what: 'A set of treatments designed to reduce the amount of the harmful huntingtin protein in the brain, using either a one-time gene therapy or medicines given through the spine over time.',
       why: 'If these work, they could slow the disease itself, not just ease a symptom here and there. That is exactly the kind of news the HD community has been waiting for.',
-      evidence: 'A gene therapy program called AMT-130 has shown encouraging early signals in people, enough that the company is now talking to regulators. Other oral and injected approaches are following close behind, so options may keep growing.',
+      evidence: 'A gene therapy program called AMT-130 has shown encouraging early signals in people. uniQure filed it with the US Food and Drug Administration on 2 September 2026, the FDA accepted that filing with Priority Review, and the target decision date is 1 May 2027. An advisory committee meeting is planned but has not been scheduled. Other oral and injected approaches are following close behind, so options may keep growing.',
       open: 'It is still early to say how long the benefits last, who benefits most, and how to lower just the harmful version without affecting healthy huntingtin too much.',
       actions: [
         {{ label: 'Ask the chatbot about treatment options', href: 'chat.html?q=What%20HD%20treatments%20are%20in%20trials%20right%20now%20and%20how%20do%20I%20learn%20about%20them%3F', icon: 'article', kind: 'primary' }},
         {{ label: 'Find recruiting HD trials', href: '#trials', icon: 'medical_services', kind: 'secondary' }},
         {{ label: 'HDSA: find help near you', href: 'https://hdsa.org/find-help/', icon: 'open_in_new', kind: 'external' }},
+        {{ label: 'Source: FDA grants Priority Review (NeurologyLive)', href: 'https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla', icon: 'open_in_new', kind: 'external' }},
         {{ label: 'AMT-130 update in plain language', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }},
         {{ label: 'HDYO support for young people', href: 'https://en.hdyo.org', icon: 'open_in_new', kind: 'external' }}
       ]
@@ -1900,14 +1951,14 @@ const HD_TOPIC_EXPLORER = {{
       intro: 'HTT-lowering remains the most clinically advanced disease-modifying axis in HD, despite the GENERATION HD1 tominersen Phase III pause. The current frontier spans CSF-delivered ASOs (tominersen reprised in GENERATION HD2 at lower doses, WVE-003 allele-selective), AAV5-miRNA gene therapy (uniQure AMT-130), oral splice modulators (PTC-518 / votoplam), and emerging zinc-finger and CRISPR approaches.',
       what: 'A heterogeneous portfolio of modalities reducing mHTT or total HTT expression via post-transcriptional knockdown (ASO, siRNA, AAV-miRNA), splice modulation (PTC-518), allele-selective targeting of SNP haplotypes, and one-time AAV-delivered gene-editing or RNAi.',
       why: 'Reducing the upstream proteotoxic burden is one of two mechanism-first strategies in HD (alongside expansion modulation). It allows convergent endpoints across CAG ranges and disease stages and is currently the only strategy with multi-year human evidence of clinical-trajectory effect.',
-      evidence: 'uniQure announced intent to file AMT-130 in 2026 based on three-year follow-up showing dose-dependent cUHDRS slowing vs propensity-matched natural-history controls and sustained NfL reductions (uniQure Q1 2026; HDBuzz May 2026). PIVOT-HD long-term extension for votoplam reported continued motor and functional separation. WVE-003 (SNP3 allele-selective) showed mHTT lowering with preserved wtHTT.',
+      evidence: 'uniQure submitted the AMT-130 BLA to the FDA on 2 September 2026, with an MAA to the UK MHRA the same day, on three-year follow-up showing dose-dependent cUHDRS slowing vs propensity-matched natural-history controls and sustained NfL reductions. The FDA accepted the BLA with Priority Review and set a target action date of 1 May 2027; an advisory committee meeting is tentatively planned but not scheduled (NeurologyLive, 2 Nov 2026). PIVOT-HD long-term extension for votoplam reported continued motor and functional separation. WVE-003 (SNP3 allele-selective) showed mHTT lowering with preserved wtHTT.',
       open: 'Durability of AAV expression and immune response beyond five years; whether allele-selective approaches improve safety over pan-HTT lowering at meaningful knockdown; CSF mHTT and NfL as surrogate endpoints in a filing; and combinatorial logic with expansion-modulating agents.',
       actions: [
         {{ label: 'Query corpus on HTT-lowering trials', href: 'chat.html?q=Compare%20AMT-130%2C%20tominersen%2C%20WVE-003%20and%20PTC-518%20by%20mechanism%2C%20modality%2C%20latest%20clinical%20readout%20and%20biomarker%20effect.', icon: 'article', kind: 'primary' }},
         {{ label: 'Landscape view', href: 'landscape.html', icon: 'explore', kind: 'secondary' }},
         {{ label: 'AI repurposing hypotheses', href: 'targets.html', icon: 'lightbulb', kind: 'secondary' }},
         {{ label: 'CT.gov: HTT-lowering programs', href: 'https://clinicaltrials.gov/search?term=AMT-130%20OR%20tominersen%20OR%20WVE-003%20OR%20PTC-518%20Huntington', icon: 'open_in_new', kind: 'external' }},
-        {{ label: 'HDBuzz: AMT-130 UK filing intent', href: 'https://en.hdbuzz.net/a-second-path-uniqure-plans-regulatory-filing-for-amt-130-in-the-uk/', icon: 'open_in_new', kind: 'external' }}
+        {{ label: 'Source: FDA Priority Review and 1 May 2027 action date', href: 'https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla', icon: 'open_in_new', kind: 'external' }}
       ]
     }}
   }},

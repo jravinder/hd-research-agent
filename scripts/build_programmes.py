@@ -33,6 +33,14 @@ PDUFA_SOURCE = "https://www.neurologylive.com/view/fda-grants-priority-review-to
 # reader can compare two programmes without reading a word.
 LADDER = ["Preclinical", "Phase 1", "Phase 2", "Phase 3", "Filed", "Approved"]
 
+# The route groups are five real ways into the brain plus one group for targets
+# that have no way in at all. That last group is the absence of a route, so it
+# is never counted as one, and a programme in it is not a halted programme:
+# `stopped` stays a separate flag, reserved for a programme a sponsor actually
+# stopped, and the blocked group gets its own label on the stage track.
+BLOCKED_ROUTE = "blocked"
+BLOCKED_LABEL = "No route in yet"
+
 # Region chip colouring. Plain words, one tone each.
 REGION_TONES = {
     "filed": ("filed", "Filed"),
@@ -81,15 +89,24 @@ def link(source: dict | None) -> str:
     return f'<a class="src" href="{esc(url)}"{attrs}>{esc(label)}{arrow}</a>'
 
 
-def track(rank: int, accent: str, stopped: bool) -> str:
-    """The stage ladder, drawn as rungs that fill up to where a drug has got."""
+def track(rank: int, accent: str, stopped: bool, blocked: bool = False) -> str:
+    """The stage ladder, drawn as rungs that fill up to where a drug has got.
+
+    A stopped programme and a route-blocked one both show an empty ladder, but
+    they are not the same thing, so they do not share a label.
+    """
     rungs = []
     for i, name in enumerate(LADDER):
-        on = (not stopped) and i <= rank
+        on = (not stopped) and (not blocked) and i <= rank
         cls = "rung on" if on else "rung"
         style = f' style="--c:{esc(accent)}"' if on else ""
         rungs.append(f'<span class="{cls}"{style} title="{esc(name)}"></span>')
-    label = "Stopped" if stopped else LADDER[min(rank, len(LADDER) - 1)]
+    if stopped:
+        label = "Stopped"
+    elif blocked:
+        label = BLOCKED_LABEL
+    else:
+        label = LADDER[min(rank, len(LADDER) - 1)]
     return (f'<div class="track" aria-label="Stage: {esc(label)}">'
             + "".join(rungs) + f'<b class="track-label">{esc(label)}</b></div>')
 
@@ -222,6 +239,7 @@ def updates(prog: dict) -> str:
 def card(prog: dict, group: dict, geo: dict) -> str:
     accent = group.get("accent", "#333")
     stopped = bool(prog.get("stopped"))
+    blocked = group.get("id") == BLOCKED_ROUTE
     latest = prog.get("update") or {}
     new = fresh(latest.get("date", "")) and latest.get("kind") != "check"
     generic = prog.get("generic")
@@ -234,7 +252,7 @@ def card(prog: dict, group: dict, geo: dict) -> str:
       {sub}
       <p class="co">{esc(prog['company'])}</p>
     </div>
-    {track(prog.get('stage_rank', 0), accent, stopped)}
+    {track(prog.get('stage_rank', 0), accent, stopped, blocked)}
   </header>
   <p class="headline">{esc(prog.get('headline', ''))}</p>
   <div class="rowlab">How it gets in</div>
@@ -279,14 +297,20 @@ def scoreboard(data: dict, geo: dict) -> str:
     filed = sum(1 for p in progs
                 if any((p.get("regions", {}).get(k) or {}).get("state") == "filed"
                        for k in ("us", "uk", "eu")))
-    routes = len({p["route"] for p in progs})
+    # The blocked group is the absence of a route, so it is not counted as one.
+    routes = len({p["route"] for p in progs} - {BLOCKED_ROUTE})
+    blocked = sum(1 for p in progs if p["route"] == BLOCKED_ROUTE)
+    route_note = "Surgery, spinal fluid, pill, vein, cells"
+    if blocked:
+        route_note += (f". One more group is listed with no route in yet: "
+                       f"{blocked} {'entry' if blocked == 1 else 'entries'}")
     tiles = [
         ("Programmes tracked", f"{len(progs)}", "Grouped by how the drug reaches the brain", ""),
         ("With a registered trial", f"{in_trials}", "The rest are preclinical or route-blocked", ""),
         ("Filed with a regulator", f"{filed}", "AMT-130 only, in the US and the UK", ""),
         ("Days to the FDA decision", "&mdash;", "Target action date 1 May 2027 for AMT-130",
          ' id="pdufa-countdown"'),
-        ("Delivery routes in use", f"{routes}", "Surgery, spinal fluid, pill, vein, cells, blocked", ""),
+        ("Delivery routes in use", f"{routes}", route_note, ""),
         ("Countries with a trial", f"{len(geo.get('world') or {})}",
          "Counted from the site list on every trial record we track", ""),
     ]

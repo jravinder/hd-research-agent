@@ -23,6 +23,8 @@ Homepage papers in `data/data.json` were already updating through October 4 via 
 
 ### Scripts that still have no saved run
 
+Note added 28 December 2026: these scripts were run on 27 December 2026. The list below is left as it stood on 4 October 2026, the day of this run, and is not rewritten.
+
 These files exist and were not executed. Each now has a published blocked account (EXP-012 through EXP-023) that records the missing model and computes no findings. They still need a model backend before any science run (`OLLAMA_BASE_URL`, or `GEMINI_API_KEY` with `HD_LLM_BACKEND=aistudio`):
 
 - `run_experiment_12_kynurenine_pathway.py`

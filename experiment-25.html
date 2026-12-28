@@ -25,6 +25,7 @@
 <p>Compared pipeline_log.json, corpus.json, and the daily workflow, then ran paper_scout in discover-only mode with a 154-day lookback. No language model was called.</p>
 <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
 <p>The corpus moved from 86 papers (last run 2026-05-05) to 156 papers. The first detail fetch hit HTTP 429 and was retried on a second pass. Zero abstracts were analyzed, because Ollama and GEMINI_API_KEY are unavailable. Scripts 12 through 23 were not executed. Each now has a blocked published account, EXP-012 through EXP-023, with no computed findings.</p>
+<p class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-stone-800">Note added 28 December 2026: scripts 12 through 23 were run on 27 December 2026. The result above is left as it stood on 4 October 2026, the day of this run, and is not rewritten.</p>
 <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_025_paper_refresh_report.md">data/experiment_025_paper_refresh_report.md</a>.</p>
 <p class="mt-6 text-sm text-stone-500">updated by running the scout and recording the rate-limit retry.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-025">Research log</a></p>

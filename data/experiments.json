@@ -21,7 +21,7 @@
     "reviewed_sources": {
       "data/experiment_001_report.md": "f799200098a43225c7f279917d44f9b966ec4b3c479ded1ec0d34129cdfa8690",
       "data/experiment_001_results.json": "2b59a5655628acf150f774e6f85cc92f75177a873baf344613ed856ae669f993",
-      "experiment-1.html": "77dab5c571b787dac74a288fb5064250a4175c0d1615667b2cc9edba88fa0b4d"
+      "experiment-1.html": "feaececf0cd6bb65a40493117938d1dbc02f76b1ec12a73ee3afa3c7ded29035"
     },
     "version": 1,
     "supersedes": null,
@@ -49,7 +49,7 @@
     "reviewed_sources": {
       "data/experiment_002_report.md": "c396b176e5202b45e5406934d7a740031e07d8dce745677d6929d1c1b59869a2",
       "data/experiment_002_results.json": "02e19f6b36d855b57a7e5918acb3b3bcad1e58740dea1b51a6b8370497302dd8",
-      "experiment-2.html": "14a58bab38099ef77e1cf0953160b254c6430637d13e8d1dbb56f31ce28b814b"
+      "experiment-2.html": "78e8cf7ce63627f11e3dc8ed1b4f6f8c91e6ba936cee4b8ceaad05fab9a6e6e1"
     },
     "version": 1,
     "supersedes": null,
@@ -211,9 +211,9 @@
     "results": "data/experiment_007_lipid_proteostasis_results.json",
     "page": "experiment-7.html",
     "reviewed_sources": {
-      "data/experiment_007_lipid_proteostasis_report.md": "15d23d5f9e81d85bb80cf1f5da0513fba5cf294993132c99e4ec50d49c0aeae9",
+      "data/experiment_007_lipid_proteostasis_report.md": "b99cdaa3a09211f3d716f0ccdd978b1ed8701bfb4c499462e5680f90f28b6c74",
       "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26",
-      "experiment-7.html": "cc5c85e7d62211d7df715bf380a4653eb120ce8eaea7a1a23ebc63449af15c16"
+      "experiment-7.html": "5b46f00ca3b32deb92f09426251fad9662e710df158e6edb1cffe9cb2d79022f"
     },
     "version": 1,
     "supersedes": null,
@@ -239,9 +239,9 @@
     "results": "data/experiment_008_epigenetic_tet1_results.json",
     "page": "experiment-8.html",
     "reviewed_sources": {
-      "data/experiment_008_epigenetic_tet1_report.md": "714078afb579686905d4fa849db5f058bf107fb8dc0dc56332282b229e84718c",
+      "data/experiment_008_epigenetic_tet1_report.md": "d836300866392f391545054bce0ff984d1b7cf565ad42d59c0d643b163d7d9ca",
       "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c",
-      "experiment-8.html": "a67bdad84ebe7851f342c7cc55b3bdf0ca8373186b7d34910649f321501a5309"
+      "experiment-8.html": "4f8c46744e50482c3046b78f441e9af9e0afec24cc0bf1ef73a7dc31a3e77398"
     },
     "version": 1,
     "supersedes": null,
@@ -267,9 +267,9 @@
     "results": "data/experiment_009_gut_brain_axis_results.json",
     "page": "experiment-9.html",
     "reviewed_sources": {
-      "data/experiment_009_gut_brain_axis_report.md": "b1bf3acb5a1256d5f95d6609a181fa5e22a33df82dd689f31c58dd728b345bec",
+      "data/experiment_009_gut_brain_axis_report.md": "37319d731e3693b89e78dd5e6c96e85a6ad657d3ef816de853ac5f5c32f10431",
       "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e",
-      "experiment-9.html": "dba1b7785aadb30a898eb692e4db77b01c28e0300076b3ea23dc52f8b391c4ce"
+      "experiment-9.html": "16582eac18590736615d7be21cb36b940dc2d89ed5081ce60c79b5874b5d8a50"
     },
     "version": 1,
     "supersedes": null,
@@ -388,7 +388,7 @@
     "reviewed_sources": {
       "data/experiment_004_v2_report.md": "9005e9ebe11ffb6b7f3ede57824517ae4c39d906513685135e2dbaf2072feffa",
       "data/experiment_004_somatic_cag_results.json": "c88ece0eb34944397c4fc4cc7f520785a7caebc2e881b58f1c66328684a55245",
-      "experiment-4.html": "6e3744d4e3bb15b0e243a08b5108340eb8e03385e8231c66528a11a0eeb4b2bd"
+      "experiment-4.html": "da69c3762a260917f06b6f80b8dc6b42bed204111641e05e286a1141939cc532"
     }
   },
   {
@@ -430,7 +430,7 @@
     "limitations": [
       "Broad queries saved some non-HD titles; they were not rescored.",
       "NCBI_API_KEY was not set.",
-      "Scripts 12-23 were not executed; their published accounts only record that block.",
+      "Scripts 12-23 were not executed on the day of this run; they were run on 27 December 2026, and their published accounts here record only the earlier block.",
       "Not medical advice."
     ],
     "run_state": "completed",
@@ -443,9 +443,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_025_paper_refresh_report.md": "e3fb7c6dd8118dd8de71cc860ac4f4078083058e0dcdcd20658e0e34e76e9b86",
+      "data/experiment_025_paper_refresh_report.md": "c0cbbccb67e2514ea8e7a3a6793e0530d93fd40790a0385fe18dce08c6e136ee",
       "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814",
-      "experiment-25.html": "0e6231beda3c2f2d0916a5b1335d9ae09817bbca30b7d188ea95a08d0906445b"
+      "experiment-25.html": "6079b0583f05fd91c1819b1cc0c3f08780c2148d510fc48500add5f8b03cd5aa"
     }
   },
   {
@@ -957,7 +957,7 @@
     "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
     "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
     "model": "none (papers gathered without a model; abstracts read by Claude)",
-    "summary": "PDE10A is the best progression biomarker in HD, falling up to 25 years before predicted onset, and one mouse study restored electrophysiology without restoring behaviour. The finding that changes the reading: de novo PDE10A mutations cause childhood chorea with bilateral striatal lesions, so losing this enzyme's effect in humans produces something like the disease.",
+    "summary": "PDE10A is the best progression biomarker in HD, falling up to 25 years before predicted onset, and unlike the kynurenine story, the mouse behaviour moved: oral TAK-063 in R6/2 mice suppressed the BDNF reduction, protected against striatal neurodegeneration and improved behavioural deficits. The finding that changes the reading: de novo PDE10A mutations cause childhood chorea with bilateral striatal lesions, so losing this enzyme's effect in humans produces something like the disease.",
     "limitations": [
       "Read from PubMed abstracts, not full text.",
       "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
@@ -971,7 +971,7 @@
     "reviewed_sources": {
       "data/experiment_017_pde10a_report.md": "946d158d40ffe649daa3f1f5609db7efc939d243f73cbf8298f748a90cba5139",
       "data/experiment_017_pde10a_striatal_rescue_results.json": "45ad99e2a15f04626dc03ae9f0f439282159c66d58ca17a1c89c4858150b90bd",
-      "experiment-17.html": "12e97e6d8240fbe01385355242e2df6983736aff19390f006bcee02f52dd72c6"
+      "experiment-17.html": "496f1ce14f1874897f05430aeee4b85271cd26052a93adf2426f09b957327034"
     }
   },
   {
