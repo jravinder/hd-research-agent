@@ -44,14 +44,47 @@ class SkipRescoreTests(unittest.TestCase):
 
 
 class LocalOnlyTests(unittest.TestCase):
-    """The fetch and analysis jobs run on Ravinder's own machines. No hosted
-    model, no hosted runner: only free public data sources, GitHub and Vercel."""
+    """The fetch jobs run on Ravinder's own machines and the local model is the
+    floor: free public data sources, GitHub and Vercel, and nothing hosted that
+    was not deliberately switched on.
+
+    Since the frontier tier landed there is one deliberate exception: with an
+    ANTHROPIC_API_KEY present, paper triage and the published hypothesis
+    reasoning go to Claude. That is key-gated, so a machine without a key still
+    runs entirely on its own model at no cost. These tests pin both halves:
+    the hosted *fallback* backend is still refused, and the frontier tier is
+    still reachable only through a key."""
 
     script = (ROOT / "scripts" / "mac_daily_refresh.sh").read_text()
 
-    def test_a_hosted_backend_stops_the_run(self):
-        self.assertIn("a scheduled refresh runs on local models only", self.script)
+    def test_a_hosted_fallback_backend_stops_the_run(self):
+        self.assertIn("the fallback backend for a scheduled refresh is the local model",
+                      self.script)
         self.assertIn('case "$HD_LLM_BACKEND" in', self.script)
+
+    def test_the_frontier_tier_is_reached_only_through_a_key(self):
+        self.assertIn('if [ -n "${ANTHROPIC_API_KEY:-}" ]; then', self.script)
+        self.assertIn("every model step runs on the local model at no cost", self.script)
+
+    def test_the_run_reports_what_it_spent(self):
+        self.assertIn("HD_MODEL_USAGE_LOG=", self.script)
+        self.assertIn("src/model_router.py --report", self.script)
+        self.assertIn("data/model_usage.json", self.script)
+
+    def test_a_keyless_router_never_reaches_a_hosted_backend(self):
+        code = (
+            "import os, sys; sys.path.insert(0, %r);"
+            "[os.environ.pop(k, None) for k in "
+            "('ANTHROPIC_API_KEY','GEMINI_API_KEY','GOOGLE_API_KEY','HD_MODEL_TIERS')];"
+            "os.environ['HD_LLM_BACKEND'] = 'ollama';"
+            "import model_router as m;"
+            "print(sorted({c.backend for t in ('triage','synthesis','judge') "
+            "for c in m.chain(t)}))"
+        ) % str(ROOT / "src")
+        out = subprocess.run([sys.executable, "-c", code], cwd=str(ROOT),
+                             capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip().splitlines()[-1], "['ollama']",
+                         out.stderr[-800:])
 
     def test_the_model_is_never_sent_to_another_machine(self):
         # Ravinder asked for no model work on the Jetson, so the script must not

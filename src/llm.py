@@ -30,6 +30,8 @@ import base64
 import json
 import os
 import re
+import sys
+import threading
 from typing import Any
 
 import requests
@@ -318,17 +320,259 @@ def _aistudio_tools(prompt: str, tools: list[dict], system: str = "",
     return text, calls
 
 
+# -------- Anthropic (Claude) backend -------------------------------------- #
+
+# Claude is the frontier tier. It is only ever reached when ANTHROPIC_API_KEY
+# is set, so a machine without a key behaves exactly as this module did before.
+#
+# Three API rules this backend has to respect, from the Claude platform docs:
+#   - temperature is rejected on the current models, so it is never sent.
+#   - thinking is always on and configured through output_config.effort, so the
+#     thinking parameter is omitted entirely.
+#   - the system prompt is cached, because the hub sends the same long prompt
+#     on every call and a cache read is a twentieth of the input price.
+
+CLAUDE_MAX_TOKENS = int(os.environ.get("HD_CLAUDE_MAX_TOKENS", "8000"))
+
+_claude_client: Any = None
+_claude_lock = threading.Lock()
+
+
+class RefusalError(RuntimeError):
+    """The provider's safety classifier declined the request."""
+
+
+def _claude() -> Any:
+    """One shared SDK client. Imported lazily so the module works without it."""
+    global _claude_client
+    with _claude_lock:
+        if _claude_client is None:
+            import anthropic  # imported here: not installed on every machine
+            _claude_client = anthropic.Anthropic(
+                max_retries=int(os.environ.get("HD_CLAUDE_RETRIES", "2")),
+            )
+        return _claude_client
+
+
+def _claude_system(system: str) -> list[dict] | None:
+    """System prompt as a cached block. Stable text first is the whole point."""
+    if not system:
+        return None
+    return [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+
+
+def _claude_user_content(prompt: str, images: list[Any] | None) -> Any:
+    if not images:
+        return prompt
+    blocks: list[dict] = []
+    for im in images:
+        b64 = _image_to_b64(im)
+        blocks.append({"type": "image", "source": {
+            "type": "base64", "media_type": _detect_image_mime(b64), "data": b64}})
+    blocks.append({"type": "text", "text": prompt})
+    return blocks
+
+
+def _claude_messages(prompt: str, history: list[dict] | None,
+                     images: list[Any] | None) -> list[dict]:
+    messages = [{"role": turn["role"], "content": turn["content"]}
+                for turn in (history or [])
+                if turn.get("role") in ("user", "assistant")]
+    messages.append({"role": "user", "content": _claude_user_content(prompt, images)})
+    return messages
+
+
+def _claude_usage(response: Any) -> dict[str, int]:
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return {}
+    out: dict[str, int] = {}
+    for field in ("input_tokens", "output_tokens",
+                  "cache_creation_input_tokens", "cache_read_input_tokens"):
+        value = getattr(usage, field, None)
+        if isinstance(value, int):
+            out[field] = value
+    return out
+
+
+def _claude_create(*, model: str, messages: list[dict], system: str,
+                   tools: list[dict] | None, effort: str | None,
+                   max_tokens: int | None, timeout: float | None) -> Any:
+    """One Messages request, with the refusal fallback where it is supported."""
+    client = _claude()
+    if timeout:
+        client = client.with_options(timeout=timeout)
+
+    kwargs: dict[str, Any] = {
+        "model": model,
+        "max_tokens": max_tokens or CLAUDE_MAX_TOKENS,
+        "messages": messages,
+    }
+    system_blocks = _claude_system(system)
+    if system_blocks:
+        kwargs["system"] = system_blocks
+    if effort:
+        kwargs["output_config"] = {"effort": effort}
+    if tools:
+        # Shared tool shape -> Anthropic's. strict keeps the arguments schema-valid
+        # without forcing a call, which the current models reject.
+        kwargs["tools"] = [{
+            "name": t["name"],
+            "description": t.get("description", ""),
+            "input_schema": t.get("parameters") or {"type": "object", "properties": {}},
+        } for t in tools]
+
+    # A safety decline otherwise just stops the turn. On Opus the API can re-run
+    # the same request on another model inside the same call; if the beta is not
+    # available to this account the request is retried plainly.
+    if model.startswith("claude-opus-"):
+        try:
+            return client.beta.messages.create(
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
+        except Exception as exc:  # beta unavailable, bad request on the beta, etc.
+            if type(exc).__name__ not in ("BadRequestError", "NotFoundError", "PermissionDeniedError"):
+                raise
+    return client.messages.create(**kwargs)
+
+
+def _claude_ask(prompt: str, system: str = "", model: str = "claude-haiku-5-5",
+                history: list[dict] | None = None, timeout: float | None = None,
+                effort: str | None = None, images: list[Any] | None = None,
+                max_tokens: int | None = None, tier: str = "default",
+                label: str = "") -> str:
+    text, _calls = _claude_tools(prompt, [], system=system, model=model,
+                                 history=history, timeout=timeout, effort=effort,
+                                 images=images, max_tokens=max_tokens,
+                                 tier=tier, label=label)
+    return text
+
+
+def _claude_tools(prompt: str, tools: list[dict], system: str = "",
+                  model: str = "claude-haiku-5-5", history: list[dict] | None = None,
+                  timeout: float | None = None, effort: str | None = None,
+                  images: list[Any] | None = None, max_tokens: int | None = None,
+                  tier: str = "default", label: str = "") -> tuple[str, list[dict]]:
+    """(Text + optional tool schemas) -> (text, tool_calls). Usage is recorded."""
+    response = _claude_create(model=model, messages=_claude_messages(prompt, history, images),
+                              system=system, tools=tools or None, effort=effort,
+                              max_tokens=max_tokens, timeout=timeout)
+
+    try:
+        from model_router import record  # type: ignore
+    except ImportError:  # pragma: no cover - import path differs under Vercel
+        from src.model_router import record  # type: ignore
+    record(tier, "anthropic", getattr(response, "model", model) or model,
+           _claude_usage(response), label=label)
+
+    stop = getattr(response, "stop_reason", None)
+    if stop == "refusal":
+        details = getattr(response, "stop_details", None)
+        raise RefusalError(f"Provider declined this request ({getattr(details, 'category', None)})")
+    if stop == "schema_enforcement_failed":
+        raise IncompleteResponseError("Provider output never matched the schema")
+
+    text_parts, calls = [], []
+    for block in getattr(response, "content", []) or []:
+        kind = getattr(block, "type", "")
+        if kind == "text":
+            text_parts.append(block.text)
+        elif kind == "tool_use":
+            args = block.input
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = {}
+            calls.append({"name": block.name, "args": args if isinstance(args, dict) else {}})
+    return "".join(text_parts).strip(), calls
+
+
+# -------- Tier dispatch ---------------------------------------------------- #
+
+def _run_tier(tier: str, *, prompt: str, system: str, tools: list[dict] | None,
+              history: list[dict] | None, images: list[Any] | None,
+              temperature: float, timeout: float | None,
+              max_output_tokens: int | None, label: str) -> tuple[str, list[dict]]:
+    """Walk a tier's candidates until one answers.
+
+    A candidate that fails is logged over, not raised, because the point of the
+    chain is that the hub keeps working when a hosted provider is down or out
+    of quota. The last candidate's failure does raise: silence would be worse
+    than an error for a pipeline that writes published pages.
+    """
+    try:
+        from model_router import chain  # type: ignore
+    except ImportError:  # pragma: no cover
+        from src.model_router import chain  # type: ignore
+
+    candidates = chain(tier)
+    last_error: Exception | None = None
+    for index, candidate in enumerate(candidates):
+        is_last = index == len(candidates) - 1
+        try:
+            if candidate.backend == "anthropic":
+                return _claude_tools(prompt, tools or [], system=system,
+                                     model=candidate.model, history=history,
+                                     timeout=timeout, effort=candidate.effort,
+                                     images=images, max_tokens=max_output_tokens,
+                                     tier=tier, label=label)
+            if candidate.backend == "aistudio":
+                model = candidate.model or None
+                if images:
+                    return _aistudio_vision(prompt, images, system=system,
+                                            temperature=temperature, model=model,
+                                            history=history), []
+                if tools:
+                    return _aistudio_tools(prompt, tools, system=system,
+                                           temperature=temperature, model=model,
+                                           history=history, timeout=timeout,
+                                           max_output_tokens=max_output_tokens)
+                return _aistudio_ask(prompt, system=system, temperature=temperature,
+                                     model=model, history=history, timeout=timeout), []
+            # ollama
+            model = candidate.model or None
+            if images:
+                return _ollama_vision(prompt, images, system=system,
+                                      temperature=temperature, model=model,
+                                      history=history), []
+            if tools:
+                return _ollama_tools(prompt, tools, system=system,
+                                     temperature=temperature, model=model,
+                                     history=history, timeout=timeout)
+            return _ollama_ask(prompt, system=system, temperature=temperature,
+                               model=model, history=history, timeout=timeout), []
+        except RefusalError:
+            raise  # a decline is an answer about the request, not a broken backend
+        except Exception as exc:
+            last_error = exc
+            if is_last:
+                raise
+            print(f"[llm] {tier}: {candidate.backend} "
+                  f"{candidate.model or ''} failed ({type(exc).__name__}), trying next",
+                  file=sys.stderr)
+    raise last_error or RuntimeError(f"no backend available for tier {tier}")
+
+
 # -------- Public entry points (backend-agnostic) -------------------------- #
 
 def ask(prompt: str, system: str = "", model: str | None = None,
         temperature: float = 0.3, history: list[dict] | None = None,
-        timeout: float | None = None) -> str:
+        timeout: float | None = None, tier: str | None = None,
+        label: str = "") -> str:
     """Text → text. History is caller-validated user/assistant text context.
 
     `timeout` bounds this one provider call, so a caller working to a deadline
     (the serverless chat has 60 seconds) can fail soft with what it already
     has instead of being cut off mid-request.
+
+    `tier` picks the routing tier ("triage", "synthesis", "judge"). Without it
+    the call goes to HD_LLM_BACKEND exactly as before.
     """
+    if tier and not model:
+        text, _ = _run_tier(tier, prompt=prompt, system=system, tools=None,
+                            history=history, images=None, temperature=temperature,
+                            timeout=timeout, max_output_tokens=None, label=label)
+        return text
     if BACKEND == "aistudio":
         return _aistudio_ask(prompt, system=system, temperature=temperature, model=model,
                              history=history, timeout=timeout)
@@ -359,17 +603,25 @@ def get_llm_client() -> _ExperimentClient:
     return _ExperimentClient()
 
 
-def ask_json(prompt: str, system: str = "", model: str | None = None) -> dict:
+def ask_json(prompt: str, system: str = "", model: str | None = None,
+             tier: str | None = None, label: str = "") -> dict:
     """Text → parsed JSON. Kept for backwards compatibility with the pipeline."""
     sys_with_json = (system or "") + "\nYou MUST respond with valid JSON only. No markdown, no explanation."
-    text = ask(prompt, system=sys_with_json, model=model, temperature=0.1)
+    text = ask(prompt, system=sys_with_json, model=model, temperature=0.1,
+               tier=tier, label=label)
     return json.loads(_strip_code_fence(text))
 
 
 def ask_vision(prompt: str, images: list[Any], system: str = "",
                model: str | None = None, temperature: float = 0.3,
-               history: list[dict] | None = None) -> str:
+               history: list[dict] | None = None, tier: str | None = None,
+               label: str = "") -> str:
     """(Text + images) → text. images can be bytes, base64 strings, or file paths."""
+    if tier and not model:
+        text, _ = _run_tier(tier, prompt=prompt, system=system, tools=None,
+                            history=history, images=images, temperature=temperature,
+                            timeout=None, max_output_tokens=None, label=label)
+        return text
     if BACKEND == "aistudio":
         return _aistudio_vision(prompt, images, system=system,
                                 temperature=temperature, model=model, history=history)
@@ -380,7 +632,8 @@ def ask_vision(prompt: str, images: list[Any], system: str = "",
 def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
                    model: str | None = None, temperature: float = 0.3,
                    history: list[dict] | None = None, timeout: float | None = None,
-                   max_output_tokens: int | None = None) -> tuple[str, list[dict]]:
+                   max_output_tokens: int | None = None, tier: str | None = None,
+                   label: str = "") -> tuple[str, list[dict]]:
     """(Text + tool schemas) → (text, tool_calls).
 
     `tools` is a list of function declarations in the shared shape:
@@ -393,6 +646,11 @@ def ask_with_tools(prompt: str, tools: list[dict], system: str = "",
     The caller is responsible for executing the tools and (optionally) feeding
     the results back via a follow-up `ask()` call to compose the final answer.
     """
+    if tier and not model:
+        return _run_tier(tier, prompt=prompt, system=system, tools=tools,
+                         history=history, images=None, temperature=temperature,
+                         timeout=timeout, max_output_tokens=max_output_tokens,
+                         label=label)
     if BACKEND == "aistudio":
         return _aistudio_tools(prompt, tools, system=system,
                                temperature=temperature, model=model, history=history,

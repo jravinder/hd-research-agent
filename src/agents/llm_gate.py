@@ -16,6 +16,11 @@ def _tagged(name):
 
 def llm_blocker():
     """Return None when a backend is reachable, else a blocker naming the secret."""
+    # The frontier tier serves every tiered job when a key is present, and it
+    # needs no local model behind it, so nothing is blocked.
+    if os.environ.get("ANTHROPIC_API_KEY", "").strip() and \
+            os.environ.get("HD_MODEL_TIERS", "").strip().lower() not in ("0", "off", "false", "no"):
+        return None
     backend = os.environ.get("HD_LLM_BACKEND", "ollama").lower()
     if backend == "aistudio":
         if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):

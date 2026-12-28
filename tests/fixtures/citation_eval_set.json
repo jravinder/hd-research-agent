@@ -1,0 +1,517 @@
+{
+ "captured_at": "2026-12-28",
+ "endpoint": "https://hdresearch.xyz/api/chat",
+ "how_graded": "Each pair was graded by reading the paper section the chat itself retrieved, not the paper title. Grading from titles alone marks supported citations as wrong: two citations that look wrong from the title are backed verbatim by the retrieved section.",
+ "labels": {
+  "supported": "the retrieved text states or clearly implies the claim",
+  "unclear": "same subject, but the retrieved excerpt does not contain the claim",
+  "unsupported": "the paper is about a different subject than the claim"
+ },
+ "cases": [
+  {
+   "question": "How is AMT-130 given to patients?",
+   "response": "**Summary**\nAMT-130 is an investigational gene therapy designed to lower huntingtin protein levels through a one-time surgical administration directly into the brain.\n\n**What the evidence here says**\n- AMT-130 is a one-time intracranially administered gene therapy that uses an adeno-associated virus vector (AAV5-miHTT) to deliver a microRNA targeting the HTT gene [PMID: 41295902].\n- It utilizes stereotactic neurosurgical delivery directly into the striatum rather than repeat injections [Target h033].\n\n**Limits / uncertainty**\n- This approach is currently being evaluated in clinical trials (such as NCT04120493 and NCT05243017) and is an unvalidated computational idea and clinical investigation, not a proven cure [PMID: 41295902, Target h033].\n- AAV-delivered treatments are permanent, meaning they cannot be easily reversed if adverse effects occur [Target h033].\n\n**Where to look next**\n- ClinicalTrials.gov (NCT04120493, NCT05243017) for active study updates.\n- uniQure Biopharma updates regarding clinical progress.\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "pmid": "41295902",
+     "title": "Huntington's disease clinical trials update: October 2025.",
+     "section": "Breaking news",
+     "source_kind": "full_text",
+     "excerpt": "The AMT-130 (NCT04120493; NCT05243017)15,16 study, sponsored by uniQure Biopharma B.V., is investigating the effects of AMT-130, a one-time intracranially administered gene therapy that uses an AAV vector (AAV5-miHTT) to deliver a microRNA targeting the HTT gene. The treatment is intended to provide long-lasting supression of HTT expression. On 24th September 2025, uniQure released positive topline results from the phase I/II clinical trial of AMT-130. 32 The prespecified analysis included 29 treated participants (17 high-dose, 12 low-dose), with 12 patients per cohort reaching 36 months of fo",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/"
+    },
+    {
+     "pmid": "41622913",
+     "title": "The HTT1a protein initiates HTT aggregation in a knock-in mouse model of Huntington's disease.",
+     "section": "Discussion",
+     "source_kind": "full_text",
+     "excerpt": "There are several HTT-lowering modalities that have progressed to clinical evaluation. Agents that only target full-length HTT (mutant and wild type) include the antisense oligonucleotide (ASO) tominersen63 and the small molecule splicing modulators branaplam64 and PTC518.65 A large phase 3 trial of tominersen was halted prematurely because it showed no benefit, and for safety reasons.66 Agents that target exon 1 HTT sequences lower both full-length HTT and HTT1a and include AMT130, a micro RNA packaged in an adeno-associated virus,67,68 ALN-HTT02, a small interfering RNA that targets exon 169",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548859/"
+    },
+    {
+     "pmid": "42035261",
+     "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
+     "section": "INTRODUCTION",
+     "source_kind": "full_text",
+     "excerpt": "Though the precise pathological mechanism by which the mutant HTT (mHTT) protein causes HD remains uncertain, there is ample evidence to suggest that lowering the mutant protein could offer therapeutic benefit10\u201312. Gene silencing has thus emerged as a promising approach for HD, with antisense oligonucleotides (ASOs)13, artificial microRNAs14\u201316, small interfering RNAs17\u201319, and short hairpin RNAs12 all used to target HTT. Notable among these is AMT-130, an adeno-associated virus (AAV)-based gene therapy developed by uniQure that utilizes a microRNA to silence HTT14,20\u201324. Though it remains un",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13197975/"
+    },
+    {
+     "pmid": "42035261",
+     "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
+     "section": "AAV5 delivery of SaCas9 to R6/2 mice provides broader functional benefits than by AAV1",
+     "source_kind": "full_text",
+     "excerpt": "We next evaluated the ability of SaCas9:42 to target HTT in vivo and improve deficits in HD mouse models. We first determined this in R6/2 mice63, which carry exon 1 of the human HTT gene with ~150 CAG repeats and a ~1 kb fragment of the HTT 5\u2019 UTR that drives expression of the pathogenic fragment. R6/2 mice display progressive neurological abnormalities, including loss of coordination, irregular movements and weight loss, and develop intranuclear inclusions in neurons that are immunoreactive for mHTT. Given the evidence to suggest that lowering total HTT protein in the striatum of adult anima",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13197975/"
+    }
+   ],
+   "citation_pairs": [
+    {
+     "pmid": "41295902",
+     "claim": "AMT-130 is a one-time intracranially administered gene therapy that uses an adeno-associated virus vector (AAV5-miHTT) to deliver a microRNA targeting the HTT gene .",
+     "gold": "supported"
+    }
+   ],
+   "cites_nothing": false
+  },
+  {
+   "question": "What is the evidence that PDE10A inhibitors help in HD?",
+   "response": "**Summary**  \nPDE10A inhibitors are an actively studied drug class in Huntington's Disease (HD). They target the striatum\u2014a brain region heavily affected in HD\u2014by boosting chemical signals that support nerve cell survival.\n\n**What the evidence here says**  \n- PDE10A is a protein found mostly in striatal medium spiny neurons, the cells most vulnerable in HD. Its levels drop years before symptoms start.\n- Compounds like Votoplam (Novartis) are currently being studied in major clinical evaluations, including large Phase 3 trials exploring whether they can slow disease progression.\n- Preclinical tests show these inhibitors can improve motor and cognitive function in mouse models.\n\n**Limits / uncertainty**  \n- Clinical data suggest a modest slowing effect rather than a reversal.\n- Final readouts for large Phase 3 studies are still years away.\n\n**Where to look next**  \n- Clinical trials such as NCT07326709.\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "pmid": "41828602",
+     "title": "A Two-Track Model of Huntington's Disease Pathology: Striatal Atrophy Mediates Maladaptive Immune Dysregulation.",
+     "section": "3. Discussion",
+     "source_kind": "full_text",
+     "excerpt": "This immune interpretation is biologically plausible given a broader literature supporting immune alterations in HD, including immune activation detectable prior to clinical onset, neuroinflammatory pathways implicated in disease progression, and evidence of microglial activation in persons with HD before clinical motor diagnosis [8,19,20,21,22,23]. The positive correlation between TNFRSF8 (CD30) and putamen volume may initially appear counterintuitive. In many neurodegenerative contexts, immune markers rise concurrently with tissue damage as part of a reactive neuroinflammatory response. Howe",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12985888/"
+    },
+    {
+     "pmid": "41699331",
+     "title": "Non-canonical cell death in neurodegeneration: emerging mechanisms and therapeutic Frontiers.",
+     "section": "Integrative framework and future perspectives",
+     "source_kind": "full_text",
+     "excerpt": "On the therapeutic front, several complementary or sequential approaches could be explored: (i) mitigating ferroptosis with radical-trapping antioxidants such as ferrostatin-1 or liproxstatin-1, together with selenium-GPX4 support and programmes that up-regulate SLC7A11; (ii) tempering necroptotic escalation via RIPK1 inhibitors; (iii) easing pyroptosis through NLRP3 modulators (e.g., MCC950); and (iv) restoring metabolic resilience with context-specific PARP inhibitors (e.g., Deferiprone) [172, 209, 241\u2013244]. The therapeutic compounds summarised in Table 3 each mapped to disease-specific biom",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12909434/"
+    },
+    {
+     "pmid": "42912861",
+     "title": "Antidopaminergic Medications and Clinical Outcomes in Huntington Disease: Evidence From the PROOF-HD Placebo-Controlled Trial.",
+     "section": "abstract",
+     "source_kind": "abstract",
+     "excerpt": "Antidopaminergic medications (ADMs), including vesicular monoamine transporter-2 (VMAT2) inhibitors and antipsychotics, are widely used to manage motor and psychiatric symptoms in Huntington disease (HD). Observational evidence suggests that ADM use may be associated with accelerated worsening of clinical outcome measures used in HD trials, but this relationship has not been examined in a controlled trial setting. We assessed the association between ADM exposure and longitudinal clinical outcome",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/42912861/"
+    },
+    {
+     "pmid": "41295902",
+     "title": "Huntington's disease clinical trials update: October 2025.",
+     "section": "Ongoing clinical trials",
+     "source_kind": "full_text",
+     "excerpt": "SKY-0515 is designed to reduce both HTT and PMS1 proteins, the latter implicated in somatic CAG repeat expansion, a mechanistic process increasingly recognised as a key driver of neuronal loss in HD.25,26 Genome-wide association and mismatch repair studies indicate that targeting PMS1 and other DNA repair genes could help prevent progressive neuronal pathogenesis in striatal and cortical regions.27,28 This important phase II/III clinical trial of SKY-0515 will assess whether HTT and PMS1 lowering can offer greater therapeutic benefit than HTT reduction alone in early-stage HD. Study Title: A R",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/"
+    }
+   ],
+   "citation_pairs": [],
+   "cites_nothing": true
+  },
+  {
+   "question": "Which HD trials are currently recruiting?",
+   "response": "**Summary** \u2014 There are currently 42 recruiting clinical trials and studies investigating different aspects of Huntington's disease (HD). These range from early-phase drug safety evaluations to observational registries and non-invasive brain stimulation.\n\n**What the evidence here says** \u2014 Active trials currently recruiting participants include:\n- **VO659 (NCT05822908):** A Phase 1/2 safety and pharmacokinetics trial testing an investigational therapy (VO659) for HD and spinocerebellar ataxias.\n- **tDCS Studies (NCT06843252, NCT05326451):** Home-based trials evaluating Transcranial Direct Current Stimulation\u2014a mild electrical stimulation method\u2014for cognitive and behavioral symptoms.\n- **Observational Initiatives (NCT02855476, NCT01574053):** Large-scale efforts like HDClarity and Enroll-HD collect cerebrospinal fluid and health data to help researchers understand disease progression and design better therapies.\n\n**Limits / uncertainty** \u2014 The listed trials are ongoing studies evaluating safety, feasibility, or tracking natural progression; they are not established treatments or cures. \n\n**Where to look next** \u2014 Visit ClinicalTrials.gov (searching by identifiers like NCT05822908) or HDSA (hdsa.org) for full eligibility criteria and study locations.\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "source_kind": "trial",
+     "nct_id": "NCT06843252",
+     "title": "Home-based TDCS (Transcranial Direct Current Stimulation) for Cognitive and Behavioral Symptoms in Huntington's Disease",
+     "section": "RECRUITING / NA",
+     "sponsor": "The University of Texas Health Science Center at San Antonio",
+     "source_url": "https://clinicaltrials.gov/study/NCT06843252"
+    },
+    {
+     "source_kind": "trial",
+     "nct_id": "NCT05822908",
+     "title": "A Safety and Pharmacokinetics Trial of VO659 in SCA1, SCA3 and HD",
+     "section": "RECRUITING / PHASE1, PHASE2",
+     "sponsor": "Vico Therapeutics B. V.",
+     "source_url": "https://clinicaltrials.gov/study/NCT05822908"
+    },
+    {
+     "source_kind": "trial",
+     "nct_id": "NCT05326451",
+     "title": "Home-based Transcranial Direct Current Stimulation Open Trial for Behavioral and Cognitive Symptoms in Huntington's Disease",
+     "section": "RECRUITING / NA",
+     "sponsor": "The University of Texas Health Science Center, Houston",
+     "source_url": "https://clinicaltrials.gov/study/NCT05326451"
+    },
+    {
+     "source_kind": "trial",
+     "nct_id": "NCT02855476",
+     "title": "HDClarity: a Multi-site Cerebrospinal Fluid Collection Initiative to Facilitate Therapeutic Development for Huntington's Disease",
+     "section": "RECRUITING / N/A",
+     "sponsor": "University College, London",
+     "source_url": "https://clinicaltrials.gov/study/NCT02855476"
+    },
+    {
+     "source_kind": "trial",
+     "nct_id": "NCT01574053",
+     "title": "Enroll -HD: A Prospective Registry Study in a Global Huntington's Disease Cohort",
+     "section": "RECRUITING / N/A",
+     "sponsor": "CHDI Foundation, Inc.",
+     "source_url": "https://clinicaltrials.gov/study/NCT01574053"
+    }
+   ],
+   "citation_pairs": [],
+   "cites_nothing": false
+  },
+  {
+   "question": "How does pridopidine work?",
+   "response": "**Summary** \u2014 Pridopidine is an investigational drug that has been studied in clinical trials for Huntington's Disease to help protect brain cells and manage symptoms. It works primarily by binding to a specific protein in the brain called the sigma-1 receptor, which acts like a cellular helper to maintain nerve cell health.\n\n**What the evidence here says** \u2014 \n- ClinicalTrials.gov records show that pridopidine has been evaluated in multiple clinical trials, including completed Phase 1 and Phase 3 studies, as well as an active, recruiting Phase 3 study (NCT07609108).\n- Researchers study it because activating the sigma-1 receptor may help support cellular function and protect neurons against stress caused by Huntington's Disease.\n\n**Limits / uncertainty** \u2014 \n- While clinical trials are actively testing its effects, ongoing studies are still determining its full efficacy and safety profile for patients.\n- Clinical trial status and findings represent active investigation rather than a guaranteed cure.\n\n**Where to look next** \u2014 \n- You can explore more about active studies on ClinicalTrials.gov using identifiers like NCT07609108.\n- For patient-friendly updates on research, visit HDBuzz (en.hdbuzz.net) or HDSA (hdsa.org).\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [],
+   "citation_pairs": [],
+   "cites_nothing": false
+  },
+  {
+   "question": "What does the complement system have to do with HD?",
+   "response": "**Summary**\nThe complement system is part of the immune system that helps clear damaged cells and pathogens. In Huntington's disease (HD), researchers study how immune dysregulation and inflammation in the brain interact with disease progression, such as how brain shrinkage relates to immune changes [PMID: 41828602]. \n\n**What the evidence here says**\n- Studies examine how immune and inflammatory pathways connect to Huntington's disease pathology, such as tracking biomarkers alongside structural changes in the brain like striatal atrophy [PMID: 41828602].\n- Research papers also utilize various model systems\u2014including worms and plant-based models\u2014to understand how cellular stress and genetic mutations drive neurodegeneration [PMID: 41977460, PMID: 41832078].\n\n**Limits / uncertainty**\n- The precise role of the complement cascade in triggering or worsening HD symptoms is still actively being investigated.\n- Much of the current data comes from observational studies or model organisms, meaning findings must be confirmed in human clinical contexts.\n\n**Where to look next**\n- Explore recent literature reviews on neuroinflammation in HD via PubMed.\n- Check ClinicalTrials.gov for updates on trials targeting immune or inflammatory pathways in neurodegenerative disorders.\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "pmid": "41828602",
+     "title": "A Two-Track Model of Huntington's Disease Pathology: Striatal Atrophy Mediates Maladaptive Immune Dysregulation.",
+     "section": "3. Discussion",
+     "source_kind": "full_text",
+     "excerpt": "To directly address these limitations and prospectively validate the disease-specificity observed in our internal structural controls, future work should extend this cross-sectional analysis using larger longitudinal datasets that include gene-negative controls and repeated CSF collection paired to structural MRI. Such designs would enable (i) mixed-effects trajectory models to quantify within-person change in TNFRSF8 and striatal volume, (ii) tests of temporal precedence using time-lagged associations, and (iii) longitudinal mediation or dynamic path models that are not identifiable from cros",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12985888/"
+    },
+    {
+     "pmid": "41977460",
+     "title": "Usefulness of C. elegans Models of Alzheimer's and Huntington's Disease to Evaluate Novel Imidazoline I2 Receptor Ligands.",
+     "section": "1. Introduction",
+     "source_kind": "full_text",
+     "excerpt": "C. elegans has emerged as a powerful model organism for investigating neurological disorders and accelerating early-stage drug discovery. Its fully mapped nervous system, extensive genetic conservation with humans, optical transparency, and short life cycle make it particularly well suited for dissecting molecular mechanisms underlying neurodegeneration and for conducting high-throughput pharmacological screening. As emphasized by Romussi [28], C. elegans models enable efficient evaluation of neuronal function, protein aggregation, lifespan effects, and behavioral phenotypes across broad neuro",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13072857/"
+    },
+    {
+     "pmid": "41832078",
+     "title": "Plant-based models of neurodegenerative CAG repeat expansion diseases.",
+     "section": "abstract",
+     "source_kind": "abstract",
+     "excerpt": "Expansion of cytosine-adenine-guanine (CAG) trinucleotide repeats causes Huntington's disease and other neurodegenerative disorders, yet no disease-modifying treatments exist. Plant-based CAG models expressing mutant huntingtin protein provide novel insights into expanded CAG-induced toxicity, complementing traditional systems for studying neurodegeneration and therapeutic discovery, and may offer unique opportunities for advancing plant biology research.",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/41832078/"
+    },
+    {
+     "pmid": "41295902",
+     "title": "Huntington's disease clinical trials update: October 2025.",
+     "section": "Introduction",
+     "source_kind": "full_text",
+     "excerpt": "AAV: adeno-associated virus; AMP: adenosine monophosphate; AMPK: AMP-activated protein kinase; ASO: antisense oligonucleotide; HD: Huntington's disease; HD-ISS: Huntington's Disease Integrated Staging System; HTT: huntingtin; MAPK: mitogen-activated protein kinase; mHTT: mutant huntingtin; miRNA: microRNA; MRI: magnetic resonance imaging; mRNA: messenger ribonucleic acid; NAC: N-acetylcysteine; NAD+: nicotinamide adenine dinucleotide (oxidised form); NMDA: N-methyl-D-aspartate; N/S: not specified; PD: Parkinson's disease; PMS1: post-meiotic segregation 1; PPAR\u03b1: peroxisome proliferator-activat",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Results",
+     "source_kind": "full_text",
+     "excerpt": "We compared ligase activity of full-length LIG1 K845N to WT in a standard ligase assay buffer containing a saturating amount of Mg2+ (~10 mM) and varying concentrations of enzyme (Fig. 1 D\u2013G). We used 34mer canonical nicked DNA substrates with different nucleotides at the 3\u2019 end of the nick (Fig. 1C and SI Appendix, Table S1). Ligase activity was quantified as the ratio of the intensity of the ligated DNA product relative to the summed intensities of the ligated DNA, aborted AMP-DNA, and unreacted substrate. Using a dA:dT (hereafter simplified to A:T) substrate, both LIG1 WT and K845N were cat",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Results",
+     "source_kind": "full_text",
+     "excerpt": "LIG1-catalyzed nick sealing completes DNA replication and repair pathways, and therefore the ability to distinguish mismatches from correctly paired bases helps to maintain genomic integrity. We next tested the promutagenic contexts that would result from polymerase incorporation errors using all 12 possible mismatches at the 3\u2019-OH side of the nicked DNA (Fig. 1F and SI Appendix, Figs. S4 and S5). Under our experimental conditions, the K845N variant showed no detectable ligation activity on any of the mismatched substrates, whereas LIG1 WT exhibited weak but detectable activity on the G:T, C:T",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Results",
+     "source_kind": "full_text",
+     "excerpt": "To extend these findings to HD patient-derived cells, we examined lymphoblastoid cell lines (LCLs) harboring only the LIG1 rs145821638 (GRCh38 - Chr19:48117686) reference C-allele (LIG1+/+) or heterozygous HD LCLs harboring the 19AM3 modifier variant A-allele (LIG1K845N/+). We treated HD patient LIG1+/+ and LIG1K845N/+ LCLs with varying concentrations of menadione, and as with HEK 293 cells, viability was measured immediately, and after 24 and 48 h of recovery. While LIG1+/+ LCLs exhibited increased viability immediately following menadione treatment without recovery (P = 0.0402) (SI Appendix,",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Materials and Methods",
+     "source_kind": "full_text",
+     "excerpt": "The ligation assays for full-length LIG1 were performed in 150 mM NaCl, 50 mM MOPS (pH 7.5), 1.0 mM DTT, 0.5 mM ATP, 10 mM MgCl2, 300 nM nicked DNA substrate. Purified LIG1 (final 5 to 40 nM) was added to ligation buffer and the mixture was incubated for 5 min at 37 \u00b0C. Ligation reactions were quenched by cooling to 4 \u00b0C followed by addition of loading buffer (90% formamide, 50 mM EDTA), heated at 95 \u00b0C for 5 min. The samples were separated on 15% denaturing urea acrylamide mini gels and the gel was scanned with iBright imaging system (Thermo Fisher Scientific). Fluorescence intensity was anal",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    }
+   ],
+   "citation_pairs": [
+    {
+     "pmid": "41828602",
+     "claim": "In Huntington's disease (HD), researchers study how immune dysregulation and inflammation in the brain interact with disease progression, such as how brain shrinkage relates to immune changes .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41828602",
+     "claim": "Studies examine how immune and inflammatory pathways connect to Huntington's disease pathology, such as tracking biomarkers alongside structural changes in the brain like striatal atrophy .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41977460",
+     "claim": "Research papers also utilize various model systems\u2014including worms and plant-based models\u2014to understand how cellular stress and genetic mutations drive neurodegeneration .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41832078",
+     "claim": "Research papers also utilize various model systems\u2014including worms and plant-based models\u2014to understand how cellular stress and genetic mutations drive neurodegeneration .",
+     "gold": "supported"
+    }
+   ],
+   "cites_nothing": false
+  },
+  {
+   "question": "Is there evidence that GLP-1 agonists help Huntington's?",
+   "response": "**Summary** \u2014 Yes, there is preclinical evidence and cross-indication clinical data suggesting GLP-1 receptor agonists (such as semaglutide, liraglutide, and lixisenatide) may offer neuroprotective benefits in Huntington's disease (HD).\n\n**What the evidence here says**\n- Preclinical studies show exendin-4 and liraglutide improve motor function and reduce striatal neurodegeneration in R6/2 and N171-82Q HD mouse models (hypothesis h046).\n- The SPARK trial (*Lancet* 2024) demonstrated lixisenatide slowed Parkinson's progression by 42% versus placebo, catalyzing translational interest in HD.\n\n**Limits / uncertainty**\n- There are no HD-specific clinical trials yet; current benefits are inferred from mouse models and Parkinson's disease data.\n- Approved GLP-1R agonists have modest blood-brain barrier penetrance, meaning central nervous system exposure at standard doses may be sub-therapeutic.\n\n**Where to look next**\n- Review unvalidated drug repurposing hypothesis **h046** for multi-axial mechanisms involving mitophagy and neuroinflammation reduction.\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "pmid": "42035261",
+     "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
+     "section": "DISCUSSION",
+     "source_kind": "full_text",
+     "excerpt": "The pan-HTT microRNA that is the basis for AMT-130 was previously evaluated in Hu21/21 mice. While no clear anxiety-like abnormalities were observed in that study96, mice intrastriatally dosed with an AAV5 vector that carried the microRNA exhibited an apparent dose-dependent decrease in latency to fall time on an accelerating rotarod and increased striatal atrophy96. Astrogliosis was also observed, but only in mice injected with either the highest dose of the miRNA-containing vector (1.3 \u00d7 1011 VGs per mouse) or a vector carrying an EGFP transgene, which also induced microgliosis. While neuroi",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13197975/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Results",
+     "source_kind": "full_text",
+     "excerpt": "LIG1-catalyzed nick sealing completes DNA replication and repair pathways, and therefore the ability to distinguish mismatches from correctly paired bases helps to maintain genomic integrity. We next tested the promutagenic contexts that would result from polymerase incorporation errors using all 12 possible mismatches at the 3\u2019-OH side of the nicked DNA (Fig. 1F and SI Appendix, Figs. S4 and S5). Under our experimental conditions, the K845N variant showed no detectable ligation activity on any of the mismatched substrates, whereas LIG1 WT exhibited weak but detectable activity on the G:T, C:T",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41828602",
+     "title": "A Two-Track Model of Huntington's Disease Pathology: Striatal Atrophy Mediates Maladaptive Immune Dysregulation.",
+     "section": "3. Discussion",
+     "source_kind": "full_text",
+     "excerpt": "This immune interpretation is biologically plausible given a broader literature supporting immune alterations in HD, including immune activation detectable prior to clinical onset, neuroinflammatory pathways implicated in disease progression, and evidence of microglial activation in persons with HD before clinical motor diagnosis [8,19,20,21,22,23]. The positive correlation between TNFRSF8 (CD30) and putamen volume may initially appear counterintuitive. In many neurodegenerative contexts, immune markers rise concurrently with tissue damage as part of a reactive neuroinflammatory response. Howe",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12985888/"
+    },
+    {
+     "pmid": "41933422",
+     "title": "Sex-related differences in Huntington's disease: a scoping review.",
+     "section": "Genetics",
+     "source_kind": "full_text",
+     "excerpt": "Other studies reported differences in age at onset and disease duration depending on the sex of the affected parent, with paternal inheritance generally linked to earlier onset, and some parent-of-origin effects weakening after excluding juvenile cases [14, 30]. There is also evidence that maternal inheritance may be associated with a slower disease course in male offspring compared with paternal inheritance in male offspring [13]. Beyond repeat length, several candidate genetic modifiers have been reported with sex-dependent effects. Variants in PPARGC1A have been associated with earlier moto",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13173938/"
+    }
+   ],
+   "citation_pairs": [],
+   "cites_nothing": true
+  },
+  {
+   "question": "How do antisense oligonucleotides lower huntingtin?",
+   "response": "**Summary**\nAntisense oligonucleotides (ASOs) are small synthetic strands of genetic material designed to lower levels of the huntingtin (HTT) protein, which is the root cause of Huntington's disease [41849610, 43036698]. Think of ASOs as molecular interceptors that find the genetic instructions for making the huntingtin protein and tag them for destruction before the harmful protein can be built.\n\n**What the evidence here says**\n* ASOs are part of a broader family of experimental huntingtin-lowering approaches being studied to reduce both normal and mutant forms of the protein [42833925, 41622913].\n* Researchers can design ASOs to be either \"pan-allelic\" (lowering both the healthy and mutant copies of the huntingtin gene) or \"allele-selective\" (targeting genetic variations unique to the mutant copy) [43036698].\n* Clinical development includes evaluations of various delivery methods and molecular targets, though clinical trial outcomes for specific agents like tominersen have varied [41622913].\n\n**Limits / uncertainty**\n* The precise long-term cellular effects of lowering normal huntingtin alongside the toxic mutant protein are still being actively investigated.\n* Some previous trials of huntingtin-lowering agents have faced challenges regarding safety and efficacy, highlighting the complexity of targeting this pathway [41622913].\n\n**Where to look next**\n* Explore active clinical trials listed on ClinicalTrials.gov involving ASOs and other gene-silencing technologies.\n* Learn more about experimental drug hypotheses and research updates via platforms like HDBuzz (en.hdbuzz.net).\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "pmid": "43036698",
+     "title": "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis and BDNF transport.",
+     "section": "abstract",
+     "source_kind": "abstract",
+     "excerpt": "Huntington's disease (HD) is a devastating genetic neurodegenerative disorder caused by the abnormal expansion of CAG-repeats, which encode a poly-glutamine stretch in the huntingtin (HTT) protein. HD patients typically carry one wild-type and one mutant allele. We compared pan-allelic (PAN) and allele-selective antisense oligonucleotides (ASOs) targeting a single-nucleotide polymorphism (SNP) in the sequence encoding the mutant isoform in human iPSC-derived cortical neurons carrying 69Q or 109Q",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/43036698/"
+    },
+    {
+     "pmid": "42833925",
+     "title": "Hope or hype: novel disease-modifying treatments for Huntington disease.",
+     "section": "abstract",
+     "source_kind": "abstract",
+     "excerpt": "Huntington disease research is living a gilded age for experimental disease-modifying therapies (DMTs), unique in the field of neurodegenerative movement disorders. Several studies are evaluating huntingtin-lowering approaches, using a multitude of molecules from antisense oligonucleotides, RNA interference therapies, and small molecule splicing modifiers. In parallel, somatic instability occurring during the life of gene carriers is increasingly recognized as a pathogenic mechanism driving clin",
+     "source_url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
+    },
+    {
+     "pmid": "41849610",
+     "title": "Self-inactivating AAV-CRISPR at different ages enables sustained amelioration of Huntington's disease deficits in BAC226Q mice.",
+     "section": "INTRODUCTION",
+     "source_kind": "full_text",
+     "excerpt": "Among these neurodegenerative diseases, HD is monogenic with near full penetrance by mHTT. HD is autosomal dominant and caused by a CAG repeat expansion (\u226536 repeats) in the first exon of the huntingtin gene (3, 4), which encodes a toxic gain-of-function mHTT protein with an expanded polyglutamine (polyQ) tract in the N-terminal region. mHTT can cause a wide range of cellular dysfunctions, which lastly lead to specific neuronal loss, mainly in medium spiny neurons in striatum and pyramidal neurons in cortex (5). Because mHTT is the cause of HD and the severity of HD symptoms is linked to mHTT ",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12998519/"
+    },
+    {
+     "pmid": "42035261",
+     "title": "Treatment of Huntington's disease with a pan-HTT-targeting CRISPR nuclease.",
+     "section": "INTRODUCTION",
+     "source_kind": "full_text",
+     "excerpt": "Though the precise pathological mechanism by which the mutant HTT (mHTT) protein causes HD remains uncertain, there is ample evidence to suggest that lowering the mutant protein could offer therapeutic benefit10\u201312. Gene silencing has thus emerged as a promising approach for HD, with antisense oligonucleotides (ASOs)13, artificial microRNAs14\u201316, small interfering RNAs17\u201319, and short hairpin RNAs12 all used to target HTT. Notable among these is AMT-130, an adeno-associated virus (AAV)-based gene therapy developed by uniQure that utilizes a microRNA to silence HTT14,20\u201324. Though it remains un",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13197975/"
+    },
+    {
+     "pmid": "41674784",
+     "title": "CRISPR-Cas technologies in neurodegenerative disorders: mechanistic insights, therapeutic potential, and translational challenges.",
+     "section": "Future directions and emerging trends",
+     "source_kind": "full_text",
+     "excerpt": "...te the identification of significant genetic associations and cellular pathways involved in disease mechanisms. The integration of CRISPR-based methodologies with other treatment strategies such as RNA interference (RNAi), antisense oligonucleotides (ASOs), and small molecule pharmaceuticals is a significant trend. This combination may mitigate CRISPR-induced risks while simultaneously enhancing therapeutic efficacy. In AD models, targeting both APP and BACE1 genes has demonstrated a synergistic reduction in \u03b2-amyloid levels (375, 376).",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12887895/"
+    },
+    {
+     "pmid": "41622913",
+     "title": "The HTT1a protein initiates HTT aggregation in a knock-in mouse model of Huntington's disease.",
+     "section": "Discussion",
+     "source_kind": "full_text",
+     "excerpt": "There are several HTT-lowering modalities that have progressed to clinical evaluation. Agents that only target full-length HTT (mutant and wild type) include the antisense oligonucleotide (ASO) tominersen63 and the small molecule splicing modulators branaplam64 and PTC518.65 A large phase 3 trial of tominersen was halted prematurely because it showed no benefit, and for safety reasons.66 Agents that target exon 1 HTT sequences lower both full-length HTT and HTT1a and include AMT130, a micro RNA packaged in an adeno-associated virus,67,68 ALN-HTT02, a small interfering RNA that targets exon 169",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548859/"
+    },
+    {
+     "pmid": "41919473",
+     "title": "Long non-coding RNAs in neurodegenerative diseases - Molecular mechanisms, liquid biopsy biomarkers, and therapeutic targets: A review.",
+     "section": "lncRNAs and protein homeostasis",
+     "source_kind": "full_text",
+     "excerpt": "Abbreviations: A\u03b2, amyloid beta; AD, Alzheimer\u2019s disease; ALS, amyotrophic lateral sclerosis; APP, amyloid precursor protein; BACE1-AS, BACE1 antisense RNA; FMRP, fragile X mental retardation protein; HD, Huntington\u2019s disease; HSC70, heat shock cognate 70; HTT, huntingtin; HTTAS-v1, huntingtin antisense splice variant 1; lncRNA, long non-coding RNA; MEG3, maternally expressed 3; MPP+, 1-methyl-4-phenylpyridinium; NDDs, neurodegenerative diseases; NEAT1, nuclear paraspeckle assembly transcript 1; NEAT1-2, nuclear paraspeckle assembly transcript 1 isoform 2; NLRP3, NLR family pyrin domain contai",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13667986/"
+    },
+    {
+     "pmid": "41919473",
+     "title": "Long non-coding RNAs in neurodegenerative diseases - Molecular mechanisms, liquid biopsy biomarkers, and therapeutic targets: A review.",
+     "section": "lncRNAs and protein homeostasis",
+     "source_kind": "full_text",
+     "excerpt": "The lncRNA BACE1-AS is upregulated in the substantia nigra of PD rat models. Downregulation of BACE1-AS reduces levels of \u03b1-syn, inducible nitric oxide synthase, and glutamine, indicating that BACE1-AS mediates oxidative stress injury in dopaminergic neurons by regulating \u03b1-syn [76]. In ALS and HD, pathogenic proteins, including superoxide dismutase 1 (SOD1), FUS, chromosome 9 open reading frame 72 (C9orf72), and TDP-43, are primarily RNA-binding proteins. HD arises from a monogenic dominant mutation in huntingtin (HTT), with its pathogenic mechanism linked to the intrinsic toxicity of the mut",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13667986/"
+    }
+   ],
+   "citation_pairs": [
+    {
+     "pmid": "41849610",
+     "claim": "Antisense oligonucleotides (ASOs) are small synthetic strands of genetic material designed to lower levels of the huntingtin (HTT) protein, which is the root cause of Huntington's disease .",
+     "gold": "unsupported"
+    },
+    {
+     "pmid": "43036698",
+     "claim": "Antisense oligonucleotides (ASOs) are small synthetic strands of genetic material designed to lower levels of the huntingtin (HTT) protein, which is the root cause of Huntington's disease .",
+     "gold": "unclear"
+    },
+    {
+     "pmid": "42833925",
+     "claim": "ASOs are part of a broader family of experimental huntingtin-lowering approaches being studied to reduce both normal and mutant forms of the protein .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41622913",
+     "claim": "ASOs are part of a broader family of experimental huntingtin-lowering approaches being studied to reduce both normal and mutant forms of the protein .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "43036698",
+     "claim": "Researchers can design ASOs to be either \"pan-allelic\" (lowering both the healthy and mutant copies of the huntingtin gene) or \"allele-selective\" (targeting genetic variations unique to the mutant copy) .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41622913",
+     "claim": "Clinical development includes evaluations of various delivery methods and molecular targets, though clinical trial outcomes for specific agents like tominersen have varied .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41622913",
+     "claim": "Some previous trials of huntingtin-lowering agents have faced challenges regarding safety and efficacy, highlighting the complexity of targeting this pathway .",
+     "gold": "supported"
+    }
+   ],
+   "cites_nothing": false
+  },
+  {
+   "question": "What is known about somatic CAG expansion in HD?",
+   "response": "**Summary**\nSomatic CAG expansion refers to the gradual lengthening of the genetic stutter (the CAG repeats) in certain brain cells over a person's lifetime. Think of it like a photocopy of a photocopy getting progressively more distorted over the years; in Huntington\u2019s disease, this ongoing expansion in vulnerable brain regions is now recognized as a key driver of nerve cell loss [41295902, 41622913].\n\n**What the evidence here says**\n- **DNA repair machinery involvement:** Studies show that specific DNA mismatch repair and replication proteins, such as PMS1 and LIG1, play a major role in either driving or suppressing this repeat expansion [41295902, 41770933].\n- **Therapeutic targeting:** Because somatic expansion contributes heavily to disease progression, researchers are actively studying ways to target these DNA repair genes alongside the huntingtin (HTT) protein itself [41295902].\n- **Genetic modifiers:** Certain genetic variants, such as specific alterations in LIG1, have been shown to enhance repair fidelity and suppress somatic CAG repeat growth, pointing toward potential new pathways for slowing disease progression [41770933].\n\n**Limits / uncertainty**\n- Many insights into somatic expansion and DNA repair come from laboratory models, cell assays, and genetic association studies that are still being translated into human therapies [41295902, 41770933].\n- Exactly how to safely modulate DNA repair pathways in patients without disrupting normal cellular housekeeping is an ongoing area of investigation.\n\n**Where to look next**\n- Clinical trials exploring dual-targeting approaches, such as testing agents like SKY-0515 that aim to lower both HTT and PMS1 [41295902].\n- Research examining how DNA ligase variants (like LIG1 K845N) influence genomic stability and cell survival [41770933].\n\n*This is AI-generated research analysis, not medical advice.*",
+   "sources": [
+    {
+     "pmid": "41295902",
+     "title": "Huntington's disease clinical trials update: October 2025.",
+     "section": "Ongoing clinical trials",
+     "source_kind": "full_text",
+     "excerpt": "SKY-0515 is designed to reduce both HTT and PMS1 proteins, the latter implicated in somatic CAG repeat expansion, a mechanistic process increasingly recognised as a key driver of neuronal loss in HD.25,26 Genome-wide association and mismatch repair studies indicate that targeting PMS1 and other DNA repair genes could help prevent progressive neuronal pathogenesis in striatal and cortical regions.27,28 This important phase II/III clinical trial of SKY-0515 will assess whether HTT and PMS1 lowering can offer greater therapeutic benefit than HTT reduction alone in early-stage HD. Study Title: A R",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/"
+    },
+    {
+     "pmid": "41295902",
+     "title": "Huntington's disease clinical trials update: October 2025.",
+     "section": "SKY-0515 (",
+     "source_kind": "full_text",
+     "excerpt": "SKY-0515 is designed to reduce both HTT and PMS1 proteins, the latter implicated in somatic CAG repeat expansion, a mechanistic process increasingly recognised as a key driver of neuronal loss in HD.25,26 Genome-wide association and mismatch repair studies indicate that targeting PMS1 and other DNA repair genes could help prevent progressive neuronal pathogenesis in striatal and cortical regions.27,28 This important phase II/III clinical trial of SKY-0515 will assess whether HTT and PMS1 lowering can offer greater therapeutic benefit than HTT reduction alone in early-stage HD.",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/"
+    },
+    {
+     "pmid": "41622913",
+     "title": "The HTT1a protein initiates HTT aggregation in a knock-in mouse model of Huntington's disease.",
+     "section": "Introduction",
+     "source_kind": "full_text",
+     "excerpt": "Somatic CAG repeat expansion can result in repeats containing several hundred CAGs in specific brain regions and cell types in people with Huntington\u2019s disease.13-17 Genome-wide association studies (GWAS) for genetic modifiers of Huntington\u2019s disease phenotypes have identified six genes that play a role in DNA mismatch repair.18-23 These modifiers most likely act by delaying somatic CAG repeat expansion, given that the ablation of specific mismatch repair genes in mouse models of Huntington\u2019s disease prevents somatic CAG repeat instability.24-26 It is now widely accepted that somatic CAG repea",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548859/"
+    },
+    {
+     "pmid": "42549268",
+     "title": "Enhancing the detection of HTT1a with neoepitope antibodies in mouse models of Huntington's disease.",
+     "section": "Introduction",
+     "source_kind": "full_text",
+     "excerpt": "The CAG repeat within the HTT gene is somatically unstable and undergoes age-dependent expansions in specific brain regions.7-10 Multiple DNA mismatch repair pathway genes have been identified as genetic modifiers of Huntington\u2019s disease that can influence the rate of somatic repeat expansion, and as a result, CAG instability is widely considered a key driver of both age of onset and the rate of disease progression.11-14 Amongst the cell types assessed, medium spiny neurons are the most susceptible to somatic instability and show the earliest and most pronounced CAG repeat expansion,10,15,16 a",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13430663/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Results",
+     "source_kind": "full_text",
+     "excerpt": "LIG1-catalyzed nick sealing completes DNA replication and repair pathways, and therefore the ability to distinguish mismatches from correctly paired bases helps to maintain genomic integrity. We next tested the promutagenic contexts that would result from polymerase incorporation errors using all 12 possible mismatches at the 3\u2019-OH side of the nicked DNA (Fig. 1F and SI Appendix, Figs. S4 and S5). Under our experimental conditions, the K845N variant showed no detectable ligation activity on any of the mismatched substrates, whereas LIG1 WT exhibited weak but detectable activity on the G:T, C:T",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Discussion",
+     "source_kind": "full_text",
+     "excerpt": "Importantly, much of this discrimination manifests as increased abortive ligation of the improper nick which will prevent binding by another ligase and ensure additional time for other repair processes to take place. Thus, the enhanced ligation fidelity of K845N is predicted to manifest in a heterozygous background (i.e., even if cells express both LIG1 WT and K845N). This is relevant in HD patients where profound clinical modification is seen in individuals heterozygous for this LIG1 variant. It should also be noted that AMP-DNA intermediates are toxic to certain primary neurons in the absenc",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Discussion",
+     "source_kind": "full_text",
+     "excerpt": "Functionally, this fidelity enhancement translated into a measurable benefit in cellular assays. HEK 293 cells expressing LIG1 K845N exhibited significantly greater viability than LIG1 WT expressing cells following treatment with the oxidative damaging drug menadione. Notably, this protective effect was most pronounced after an extended recovery period, suggesting that the benefits conferred by K845N may arise gradually, potentially through enhanced DNA repair processes that require time to manifest. Consistent with this, K845N-expressing cells also demonstrated a reduced MF. Supporting the re",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    },
+    {
+     "pmid": "41770933",
+     "title": "Huntington's disease LIG1 modifier variant increases ligase fidelity and suppresses somatic CAG repeat expansion.",
+     "section": "Discussion",
+     "source_kind": "full_text",
+     "excerpt": "In summary, our data demonstrate that the K845N variant of LIG1 confers enhanced substrate discrimination and increased repair fidelity, suppresses somatic CAG expansion and is associated with increased cell survival and decreased genome DNA MF independent of repeat expansion. As somatic expansion is a key disease driver, the suppression of somatic expansion by LIG1 K845N provides a plausible mechanistic underpinning for the HD-delaying 19AM3 modifier effect. Our findings also argue that the 19AM3 modifier effect may reflect, in part, increased cell survival due to genome-wide protection again",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974472/"
+    }
+   ],
+   "citation_pairs": [
+    {
+     "pmid": "41295902",
+     "claim": "Think of it like a photocopy of a photocopy getting progressively more distorted over the years; in Huntington\u2019s disease, this ongoing expansion in vulnerable brain regions is now recognized as a key driver of nerve cell loss .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41622913",
+     "claim": "Think of it like a photocopy of a photocopy getting progressively more distorted over the years; in Huntington\u2019s disease, this ongoing expansion in vulnerable brain regions is now recognized as a key driver of nerve cell loss .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41295902",
+     "claim": "**DNA repair machinery involvement:** Studies show that specific DNA mismatch repair and replication proteins, such as PMS1 and LIG1, play a major role in either driving or suppressing this repeat expansion .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41770933",
+     "claim": "**DNA repair machinery involvement:** Studies show that specific DNA mismatch repair and replication proteins, such as PMS1 and LIG1, play a major role in either driving or suppressing this repeat expansion .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41295902",
+     "claim": "**Therapeutic targeting:** Because somatic expansion contributes heavily to disease progression, researchers are actively studying ways to target these DNA repair genes alongside the huntingtin (HTT) protein itself .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41770933",
+     "claim": "**Genetic modifiers:** Certain genetic variants, such as specific alterations in LIG1, have been shown to enhance repair fidelity and suppress somatic CAG repeat growth, pointing toward potential new pathways for slowing disease progression .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41295902",
+     "claim": "Many insights into somatic expansion and DNA repair come from laboratory models, cell assays, and genetic association studies that are still being translated into human therapies .",
+     "gold": "unclear"
+    },
+    {
+     "pmid": "41770933",
+     "claim": "Many insights into somatic expansion and DNA repair come from laboratory models, cell assays, and genetic association studies that are still being translated into human therapies .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41295902",
+     "claim": "Clinical trials exploring dual-targeting approaches, such as testing agents like SKY-0515 that aim to lower both HTT and PMS1 .",
+     "gold": "supported"
+    },
+    {
+     "pmid": "41770933",
+     "claim": "Research examining how DNA ligase variants (like LIG1 K845N) influence genomic stability and cell survival .",
+     "gold": "supported"
+    }
+   ],
+   "cites_nothing": false
+  }
+ ]
+}

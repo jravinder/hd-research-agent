@@ -38,13 +38,30 @@ command -v git >/dev/null || die "git not found"
 # The network has to be up. Without it every fetch returns nothing and the run
 # would look like a quiet day instead of a failure.
 curl -sf -m 15 -o /dev/null https://api.github.com || die "no network"
-# No job here may depend on a hosted model. The analysis runs on Ravinder's own
-# machines, so a scheduled run refuses a hosted backend outright rather than
-# quietly spending an API key.
+# The fallback backend stays local: no scheduled job may depend on Google AI
+# Studio or any other hosted service as its base.
 case "$HD_LLM_BACKEND" in
   ollama) : ;;
-  *) die "HD_LLM_BACKEND is '$HD_LLM_BACKEND'; a scheduled refresh runs on local models only" ;;
+  *) die "HD_LLM_BACKEND is '$HD_LLM_BACKEND'; the fallback backend for a scheduled refresh is the local model" ;;
 esac
+
+# The frontier tier is the one deliberate exception, and only when a key has
+# been put there on purpose. Paper triage goes to Claude Haiku and the
+# published hypothesis reasoning to Claude Opus; with no key both fall back to
+# the local model and the run costs nothing, exactly as before. What the run
+# actually spent is written to data/model_usage.json at the end.
+if [ -f "$REPO_DIR/.env" ]; then
+  set -a; . "$REPO_DIR/.env"; set +a
+fi
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  say "frontier tier on: $("$PYTHON" src/model_router.py 2>/dev/null | tr '\n' ' ')"
+else
+  say "no ANTHROPIC_API_KEY; every model step runs on the local model at no cost"
+fi
+
+# Every hosted call in every step appends one line here, so the end of the run
+# can report what it really spent instead of an estimate.
+export HD_MODEL_USAGE_LOG="$LOG_DIR/model-usage-$(date +%Y-%m-%d-%H%M%S).jsonl"
 
 # The model runs on this Mac and nowhere else: Ravinder asked for no model work
 # on the Jetson, which also answered about thirteen times slower. If Ollama is
@@ -98,6 +115,8 @@ step "hypotheses page test" hard "$PYTHON" tests/test_hypotheses_page.py
 step "programmes page test" hard "$PYTHON" tests/test_programmes_page.py
 step "geography test"       hard "$PYTHON" tests/test_trial_geography.py
 
+step "model spend report"  soft "$PYTHON" src/model_router.py --report "$HD_MODEL_USAGE_LOG" "nightly refresh $(date '+%Y-%m-%d')"
+
 step "vercel static output" hard "$PYTHON" scripts/prepare_vercel_static.py
 step "vercel link check"    hard "$PYTHON" scripts/check_site_links.py --local public --source-root . --skip-api
 
@@ -115,6 +134,7 @@ data/evidence_brief.json
 data/evidence_brief.md
 data/research_workspace.json
 data/pipeline_log.json
+data/model_usage.json
 data/claim_sources.json
 data/hypotheses_tracker.json
 data/falsification_report.json

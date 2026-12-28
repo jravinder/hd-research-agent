@@ -2,3 +2,6 @@ requests>=2.31.0
 rich>=13.0.0
 redis>=5.0.0
 numpy>=1.24.0
+# Frontier model tier (src/model_router.py). Optional at runtime:
+# with no ANTHROPIC_API_KEY the router never imports it.
+anthropic>=1.0.0
