@@ -99,7 +99,28 @@ def statement_row(row: dict) -> str:
 </article>'''
 
 
-def build(run: dict, number: int) -> str:
+def movement(previous: dict, tallies: dict) -> str:
+    """One row per kind: what the accurate share was last run and what it is now."""
+    was = audit_tool.tally(previous)
+    rows = []
+    for kind, t in tallies.items():
+        old = was.get(kind)
+        if not old:
+            continue
+        then = old["truth"]["accurate"] / old["checked"]
+        now = t["truth"]["accurate"] / t["checked"]
+        step = now - then
+        tone = "ok" if step > 0.01 else "bad" if step < -0.01 else "mid"
+        rows.append(f'''<tr>
+<th scope="row">{esc(TYPE_LABELS[kind])}</th>
+<td class="num">{then:.0%}</td>
+<td class="num big">{now:.0%}</td>
+<td class="num"><span class="chip {tone}">{step:+.0%}</span></td>
+</tr>''')
+    return "".join(rows)
+
+
+def build(run: dict, number: int, previous: dict | None = None) -> str:
     tallies = audit_tool.tally(run)
     checked = [r for r in run["statements"] if not r.get("skip")]
     skipped = [r for r in run["statements"] if r.get("skip")]
@@ -135,6 +156,31 @@ def build(run: dict, number: int) -> str:
         skip_counts[row["skip"]] = skip_counts.get(row["skip"], 0) + 1
     skip_text = ", ".join(f"{count} {SKIP_LABELS.get(reason, reason)}"
                           for reason, count in sorted(skip_counts.items(), key=lambda kv: -kv[1]))
+
+    if previous:
+        prev_share = audit_tool.overall(audit_tool.tally(previous), "truth", "accurate")[0]
+        caution_line = (
+            "The method was written and committed before the first sample was drawn and has not "
+            "changed since. This run is a fresh random draw taken after the wrong statements the "
+            f"first run found were corrected, so it measures what that correction was worth: "
+            f"{prev_share:.0%} accurate then, {truth_share:.0%} now. The failures below are still "
+            "on the pages as this run found them, and every statement is listed, including the "
+            "ones we got wrong.")
+    else:
+        caution_line = (
+            "The method was written and committed before the sample was drawn, and nothing found "
+            "here was quietly fixed first: the failures below are still on the pages as the audit "
+            "found them, and the fixes come after the count. Every statement is listed, including "
+            "the ones we got wrong.")
+
+    moved = movement(previous, tallies) if previous else ""
+    moved_block = f'''<h2>What moved since run {number - 1}</h2>
+<div class="scroll"><table>
+<thead><tr><th>Kind</th><th>Run {number - 1}</th><th>Run {number}</th><th>Change</th></tr></thead>
+<tbody>
+{moved}
+</tbody></table></div>
+<p class="caution">The two samples are independent draws, so part of any move is chance: with 50 statements a kind, a swing of about 14 points either way is within the noise. What the fixes did directly is narrower and can be stated exactly: every statement run {number - 1} judged plainly wrong was corrected or removed, and two recurring citation faults were fixed at their source, a drug code being turned into a link to a PubMed record that does not exist, and a card-level source list being labelled as though it cited every line. That relabelling does not flatter the source column here: the method counts a source listed anywhere on the same card as one the reader can reach, so those statements counted as citing something both times.</p>''' if previous else ""
 
     frame = run["frame"]
     frame_text = ", ".join(f'{TYPE_LABELS[k].lower()} {frame["by_type"][k]:,}'
@@ -229,7 +275,7 @@ body.audit .hidden {{ display: none; }}
 <p class="kicker">Accuracy audit, run {number}</p>
 <h1>How much of this site is right?</h1>
 <p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites. {truth_share:.0%} are accurate.</p>
-<p class="caution">The method was written and committed before the sample was drawn, and nothing found here was quietly fixed first: the failures below are still on the pages as the audit found them, and the fixes come after the count. Every statement is listed, including the ones we got wrong.</p>
+<p class="caution">{caution_line}</p>
 <p class="dates">Audited revision <b>{esc(rev)}</b> &middot; sample drawn with that commit's own hash as the seed &middot; checked by Claude, which also wrote much of the text being checked</p>
 
 <div class="big-n">
@@ -246,6 +292,8 @@ body.audit .hidden {{ display: none; }}
 </tbody></table></div>
 <p class="caution">Accurate means the statement holds up, whatever it cites. Source supports it is a stricter question asked only of the statements that do cite something: whether the cited paper, registry record or file actually carries the claim. No source counts the statements that cite nothing at all, which we judged against published knowledge instead.</p>
 <p class="caution"><b>{esc(TYPE_LABELS[weakest])} is our weakest category</b>, at {pct(tallies[weakest]["truth"]["accurate"], tallies[weakest]["checked"])} accurate. That is what we expected: the further a statement travels from a record someone else keeps, the more of it is ours to get wrong. The pattern inside it is consistent, too. Most of what fails is not invention but overreach, a hedged mechanism written as a finding, or a citation attached to a sentence the cited paper never addresses.</p>
+
+{moved_block}
 
 <h2>Everything that failed</h2>
 <p class="caution">{len(wrong)} statements are wrong and {len(thin)} are partly right, overstated, or carry a citation that does not support them. All of them are listed, with what we checked them against.</p>
@@ -323,7 +371,8 @@ def render() -> str:
     if not numbers:
         raise SystemExit("no accuracy audit run found in data/")
     number = numbers[-1]
-    return build(audit_tool.load_run(number), number)
+    previous = audit_tool.load_run(numbers[-2]) if len(numbers) > 1 else None
+    return build(audit_tool.load_run(number), number, previous)
 
 
 def main() -> int:
