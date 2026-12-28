@@ -145,6 +145,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://hdresearch.xyz/map.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://hdresearch.xyz/microbot-delivery.html</loc>
     <priority>0.6</priority>
   </url>

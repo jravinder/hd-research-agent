@@ -49,12 +49,14 @@ step "trial countries" soft "$PYTHON" src/trial_geography.py
 step "claim sources"   soft "$PYTHON" scripts/refresh_claims.py
 step "claims page"     hard "$PYTHON" scripts/build_claims.py
 step "programmes page" hard "$PYTHON" scripts/build_programmes.py
+step "hub map"         hard "$PYTHON" scripts/build_map.py
 
 # Checks decide whether anything is committed at all.
 step "site link check" hard "$PYTHON" scripts/check_site_links.py --local .
 step "programmes test" hard "$PYTHON" tests/test_programmes_page.py
 step "social test"     hard "$PYTHON" tests/test_social_feed.py
 step "geography test"  hard "$PYTHON" tests/test_trial_geography.py
+step "hub map test"    hard "$PYTHON" tests/test_map_page.py
 
 if [ "$failed" -ne 0 ]; then
   echo "A required step failed. Nothing committed."
@@ -66,7 +68,7 @@ if git diff --quiet && git diff --cached --quiet; then
   exit 0
 fi
 
-git add -A data/ claims.html programmes.html
+git add -A data/ claims.html programmes.html map.html
 git -c user.name="HD Research Jetson" \
     -c user.email="noreply@hdresearch.xyz" \
     commit -q -m "Feeds refresh from the Jetson: $(date +%Y-%m-%d\ %H:%M)"

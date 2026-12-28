@@ -17,7 +17,7 @@ PUBLIC_HTML_FILES = frozenset({
     "experiment-22.html", "experiment-23.html", "experiment-24.html", "experiment-25.html",
     "experiment-26.html", "experiment-3.html", "experiment-4.html", "experiment-7.html",
     "experiment-8.html", "experiment-9.html", "guide.html", "how-it-works.html",
-    "hypotheses.html", "index.html", "journey.html", "landscape.html", "learn.html",
+    "hypotheses.html", "index.html", "journey.html", "landscape.html", "learn.html", "map.html",
     "microbot-delivery.html", "outlook.html", "privacy.html", "programmes.html",
     "research.html", "start.html", "studio.html", "targets.html", "terms.html", "workspace.html"
 })

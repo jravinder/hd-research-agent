@@ -90,6 +90,7 @@ step "claims page"          hard "$PYTHON" scripts/build_claims.py
 step "trial countries"      soft "$PYTHON" src/trial_geography.py
 step "programmes page"      hard "$PYTHON" scripts/build_programmes.py
 step "research workspace"   hard "$PYTHON" scripts/build_research_workspace.py
+step "hub map"              hard "$PYTHON" scripts/build_map.py
 
 # --- the checks that decide whether anything is committed ----------------
 step "site link check"      hard "$PYTHON" scripts/check_site_links.py --local .
@@ -97,6 +98,7 @@ step "site checks test"     hard "$PYTHON" tests/test_site_checks.py
 step "hypotheses page test" hard "$PYTHON" tests/test_hypotheses_page.py
 step "programmes page test" hard "$PYTHON" tests/test_programmes_page.py
 step "geography test"       hard "$PYTHON" tests/test_trial_geography.py
+step "hub map test"         hard "$PYTHON" tests/test_map_page.py
 
 step "vercel static output" hard "$PYTHON" scripts/prepare_vercel_static.py
 step "vercel link check"    hard "$PYTHON" scripts/check_site_links.py --local public --source-root . --skip-api
@@ -119,9 +121,12 @@ data/claim_sources.json
 data/hypotheses_tracker.json
 data/falsification_report.json
 data/falsification_report.md
+data/trial_geography.json
 index.html
 hypotheses.html
 claims.html
+programmes.html
+map.html
 "
 for f in $PUBLISH; do
   [ -e "$f" ] && git add -- "$f"
