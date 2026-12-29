@@ -2707,3 +2707,10 @@ PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, place
 - Link check and guardrails passed. Console errors came only from blocked CDNs.
 - Fix: targets.html PMS1 card now cites NCT06873334 and NCT07378644 for SKY-0515. Removed unsourced 62%/26% figures. PR #563.
 - Follow-up: confirm PMID 41295902 with esummary, then restore the 62% blood mHTT figure with that citation.
+
+## 2026-12-29 daily improver
+- Backlog: 1 open auto/improve-* PR (#602). Under the limit.
+- Network: PubMed and ClinicalTrials.gov were blocked by the sandbox proxy. Trial statuses were compared with today's registry refresh in data/.
+- Fix: the tominersen idea (h032), one related evidence line and the home page now show GENERATION HD2 (NCT05686551) as completed, with the Roche letter of 9 Jul 2026. PR #614.
+- Left alone: RG6496 (NCT07246941) is also stale. Open PRs #608 and #611 already fix it.
+- Follow-up: h032 still has an unsourced "$300M+" line. Find a source or remove it.
