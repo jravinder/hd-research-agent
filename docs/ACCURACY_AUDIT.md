@@ -72,6 +72,10 @@ python3 scripts/build_accuracy.py
 | 1 | `d50c0c3` | 3,681 statements | 62% (54 to 69) | 34% |
 | 2 | `4589d1e` | 3,692 statements | 70% (63 to 77) | 32% |
 
+Both figures are a self-check by Claude, which wrote much of the text. The two runs sampled
+different statements and their ranges overlap, so the move from 62% to 70% is a reading, not
+proof that the fixes caused it.
+
 Run 2 was drawn after the ten statements run 1 found plainly wrong had been corrected and
 after two recurring citation faults were fixed at their source: a drug code turned into a link
 to a PubMed record that does not exist, and a card's source list labelled as though it cited
