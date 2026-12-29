@@ -158,14 +158,15 @@ def build(run: dict, number: int, previous: dict | None = None) -> str:
                           for reason, count in sorted(skip_counts.items(), key=lambda kv: -kv[1]))
 
     if previous:
-        prev_share = audit_tool.overall(audit_tool.tally(previous), "truth", "accurate")[0]
+        prev_share, prev_low, prev_high = audit_tool.overall(
+            audit_tool.tally(previous), "truth", "accurate")
         caution_line = (
             "The method was written and committed before the first sample was drawn and has not "
             "changed since. This run is a fresh random draw taken after the wrong statements the "
-            f"first run found were corrected, so it measures what that correction was worth: "
-            f"{prev_share:.0%} accurate then, {truth_share:.0%} now. The failures below are still "
-            "on the pages as this run found them, and every statement is listed, including the "
-            "ones we got wrong.")
+            f"first run found were corrected: {prev_share:.0%} accurate then, {truth_share:.0%} "
+            "now, two separate samples whose ranges overlap, so read the move as a reading rather "
+            "than as proof the fixes caused it. The failures below are still on the pages as this "
+            "run found them, and every statement is listed, including the ones we got wrong.")
     else:
         caution_line = (
             "The method was written and committed before the sample was drawn, and nothing found "
@@ -180,7 +181,7 @@ def build(run: dict, number: int, previous: dict | None = None) -> str:
 <tbody>
 {moved}
 </tbody></table></div>
-<p class="caution">The two samples are independent draws, so part of any move is chance: with 50 statements a kind, a swing of about 14 points either way is within the noise. What the fixes did directly is narrower and can be stated exactly: every statement run {number - 1} judged plainly wrong was corrected or removed, and two recurring citation faults were fixed at their source, a drug code being turned into a link to a PubMed record that does not exist, and a card-level source list being labelled as though it cited every line. That relabelling does not flatter the source column here: the method counts a source listed anywhere on the same card as one the reader can reach, so those statements counted as citing something both times.</p>''' if previous else ""
+<p class="caution"><b>This comparison cannot show that the fixes caused the improvement.</b> The two runs sampled different statements and their 95% ranges overlap ({prev_low:.0%} to {prev_high:.0%} then, {truth_low:.0%} to {truth_high:.0%} now), so the difference is not statistically separable from chance: with 50 statements a kind, a swing of about 14 points either way is within the noise. What the fixes did directly is narrower and can be stated exactly: every statement run {number - 1} judged plainly wrong was corrected or removed, and two recurring citation faults were fixed at their source, a drug code being turned into a link to a PubMed record that does not exist, and a card-level source list being labelled as though it cited every line. That relabelling does not flatter the source column here: the method counts a source listed anywhere on the same card as one the reader can reach, so those statements counted as citing something both times.</p>''' if previous else ""
 
     frame = run["frame"]
     frame_text = ", ".join(f'{TYPE_LABELS[k].lower()} {frame["by_type"][k]:,}'
@@ -274,7 +275,7 @@ body.audit .hidden {{ display: none; }}
 <div class="wrap">
 <p class="kicker">Accuracy audit, run {number}</p>
 <h1>How much of this site is right?</h1>
-<p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites. {truth_share:.0%} are accurate.</p>
+<p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites. <b>{truth_share:.0%} are accurate in this self-check, and {cited_share:.0%} are fully supported by the source they cite.</b> Claude did the checking, and Claude wrote much of what was checked.</p>
 <p class="caution">{caution_line}</p>
 <p class="dates">Audited revision <b>{esc(rev)}</b> &middot; sample drawn with that commit's own hash as the seed &middot; checked by Claude, which also wrote much of the text being checked</p>
 

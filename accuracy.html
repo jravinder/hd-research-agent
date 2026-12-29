@@ -86,8 +86,8 @@ body.audit .hidden { display: none; }
 <div class="wrap">
 <p class="kicker">Accuracy audit, run 2</p>
 <h1>How much of this site is right?</h1>
-<p class="lead">We took 200 statements from across these pages at random, 50 of each kind, and checked every one against the source it cites. 70% are accurate.</p>
-<p class="caution">The method was written and committed before the first sample was drawn and has not changed since. This run is a fresh random draw taken after the wrong statements the first run found were corrected, so it measures what that correction was worth: 62% accurate then, 70% now. The failures below are still on the pages as this run found them, and every statement is listed, including the ones we got wrong.</p>
+<p class="lead">We took 200 statements from across these pages at random, 50 of each kind, and checked every one against the source it cites. <b>70% are accurate in this self-check, and 32% are fully supported by the source they cite.</b> Claude did the checking, and Claude wrote much of what was checked.</p>
+<p class="caution">The method was written and committed before the first sample was drawn and has not changed since. This run is a fresh random draw taken after the wrong statements the first run found were corrected: 62% accurate then, 70% now, two separate samples whose ranges overlap, so read the move as a reading rather than as proof the fixes caused it. The failures below are still on the pages as this run found them, and every statement is listed, including the ones we got wrong.</p>
 <p class="dates">Audited revision <b>4589d1e</b> &middot; sample drawn with that commit's own hash as the seed &middot; checked by Claude, which also wrote much of the text being checked</p>
 
 <div class="big-n">
@@ -163,7 +163,7 @@ body.audit .hidden { display: none; }
 <td class="num"><span class="chip ok">+2%</span></td>
 </tr>
 </tbody></table></div>
-<p class="caution">The two samples are independent draws, so part of any move is chance: with 50 statements a kind, a swing of about 14 points either way is within the noise. What the fixes did directly is narrower and can be stated exactly: every statement run 1 judged plainly wrong was corrected or removed, and two recurring citation faults were fixed at their source, a drug code being turned into a link to a PubMed record that does not exist, and a card-level source list being labelled as though it cited every line. That relabelling does not flatter the source column here: the method counts a source listed anywhere on the same card as one the reader can reach, so those statements counted as citing something both times.</p>
+<p class="caution"><b>This comparison cannot show that the fixes caused the improvement.</b> The two runs sampled different statements and their 95% ranges overlap (54% to 69% then, 63% to 77% now), so the difference is not statistically separable from chance: with 50 statements a kind, a swing of about 14 points either way is within the noise. What the fixes did directly is narrower and can be stated exactly: every statement run 1 judged plainly wrong was corrected or removed, and two recurring citation faults were fixed at their source, a drug code being turned into a link to a PubMed record that does not exist, and a card-level source list being labelled as though it cited every line. That relabelling does not flatter the source column here: the method counts a source listed anywhere on the same card as one the reader can reach, so those statements counted as citing something both times.</p>
 
 <h2>Everything that failed</h2>
 <p class="caution">7 statements are wrong and 57 are partly right, overstated, or carry a citation that does not support them. All of them are listed, with what we checked them against.</p>
