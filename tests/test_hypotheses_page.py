@@ -108,6 +108,13 @@ class HypothesesPageTests(unittest.TestCase):
         self.assertEqual((ROOT / "hypotheses.html").read_text(), expected,
                          "hypotheses.html is stale. Run: python3 scripts/build_hypotheses.py")
 
+    def test_a_source_url_in_the_evidence_becomes_one_link(self):
+        out = build_hypotheses.linkify("Letter (https://example.org/a/NCT05686551.pdf). See NCT05686551 — done")
+        self.assertEqual(out.count("<a "), 2)
+        self.assertIn('href="https://example.org/a/NCT05686551.pdf"', out)
+        self.assertIn('href="https://clinicaltrials.gov/study/NCT05686551"', out)
+        self.assertNotIn("—", out)
+
 
 class DeliveryRouteTests(unittest.TestCase):
     """Every tracked idea has to say whether a drug could reach the brain."""

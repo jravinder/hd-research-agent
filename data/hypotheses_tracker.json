@@ -662,7 +662,7 @@
       "id": "h032",
       "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
       "target": "HTT mRNA / non-allele-selective HTT lowering via antisense oligonucleotide / total huntingtin suppression",
-      "rationale": "Tominersen is the most clinically advanced intrathecal ASO for HD, developed by Ionis Pharmaceuticals and licensed to Hoffmann-La Roche. GENERATION HD1 (Phase 3, 2021) was halted when an independent monitoring committee observed an imbalance of adverse events \u2014 patients at higher doses and those who were younger/more functional showed worse outcomes. Post-hoc analysis revealed the failure was likely a dosing-frequency problem, not a mechanism failure: lower, less-frequent intrathecal doses showed benefit signals in older manifest patients. GENERATION HD2 (NCT05686551, Phase 2, 301 patients, started Feb 2023, ACTIVE_NOT_RECRUITING) tests an every-16-weeks dosing regimen in prodromal and early manifest HD \u2014 substantially less frequent than GENERATION HD1's every-4-/8-weeks protocol. This precision recalibration of a proven HTT-lowering mechanism is the most important untracked clinical signal in the HD pipeline. Tominersen is mechanistically distinct from all other tracked hypotheses: it targets total HTT mRNA (non-allele-selective), while h014 (HTT1a isoform-selective ASO), h023 (SKY-0515 oral splicing modifier), h026 (VO659 CAG-repeat-targeting ASO), and h031 (SRP-1005 Sarepta ASO) all use different targeting strategies or delivery mechanisms.",
+      "rationale": "Tominersen is the most clinically advanced intrathecal ASO for HD, developed by Ionis Pharmaceuticals and licensed to Hoffmann-La Roche. GENERATION HD1 (Phase 3, 2021) was halted when an independent monitoring committee observed an imbalance of adverse events \u2014 patients at higher doses and those who were younger/more functional showed worse outcomes. Post-hoc analysis revealed the failure was likely a dosing-frequency problem, not a mechanism failure: lower, less-frequent intrathecal doses showed benefit signals in older manifest patients. GENERATION HD2 (NCT05686551, Phase 2, 301 patients, started Feb 2023, COMPLETED) tested an every-16-weeks dosing regimen in prodromal and early manifest HD \u2014 substantially less frequent than GENERATION HD1's every-4-/8-weeks protocol. In July 2026 Roche ended the program. Its letter to the HD community said that tominersen lowered mutant huntingtin and neurofilament light against placebo, but showed no meaningful clinical benefit. Tominersen is mechanistically distinct from all other tracked hypotheses: it targets total HTT mRNA (non-allele-selective), while h014 (HTT1a isoform-selective ASO), h023 (SKY-0515 oral splicing modifier), h026 (VO659 CAG-repeat-targeting ASO), and h031 (SRP-1005 Sarepta ASO) all use different targeting strategies or delivery mechanisms.",
       "scores": [
         75
       ],
@@ -671,7 +671,7 @@
       ],
       "status": "terminated",
       "evidence_for": [
-        "NCT05686551 GENERATION HD2: Phase 2 RCT, 301 patients, Hoffmann-La Roche, prodromal + early manifest HD, started Feb 2023, ACTIVE_NOT_RECRUITING \u2014 full data expected 2026-2027",
+        "NCT05686551 GENERATION HD2: Phase 2 RCT, 301 patients, Hoffmann-La Roche, prodromal + early manifest HD, started Feb 2023, COMPLETED",
         "Proven mechanism: tominersen reduces mHTT in CSF by ~40% at optimal dosing \u2014 the most clinically validated HTT-lowering signal achieved in humans",
         "GENERATION HD1 post-hoc analysis: dosing frequency was the culprit, not the biology; lower-dose quarterly regimens showed benefit signals that the halted trial masked",
         "Prodromal targeting in HD2 opens a disease-prevention window \u2014 treating before symptom onset, where neurodegeneration is less advanced",
@@ -682,7 +682,7 @@
         "Non-allele-selective lowering of both wild-type and mutant HTT is a biological risk: wild-type HTT has essential roles in vesicle transport, BDNF signaling, and SPN excitability (see h020)",
         "Intrathecal delivery required every 16 weeks \u2014 patient burden vs. oral alternatives like SKY-0515 (h023)",
         "CSF HTT lowering does not perfectly predict striatal/cortical tissue lowering \u2014 CNS distribution from lumbar intrathecal injection may be incomplete in deep structures",
-        "Phase 2 efficacy data not yet published; GENERATION HD2 enrollment closed but results pending",
+        "GENERATION HD2 showed no meaningful clinical benefit against placebo (Roche letter to the HD community, 9 Jul 2026: https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf). The registry now lists NCT05686551 as completed",
         "HDBuzz July 2026: Roche officially ended tominersen (RG6042) and RG6496 programmes after disappointing GENERATION HD2 results \u2014 confirms non-allele-selective HTT lowering approach insufficient at safe doses"
       ],
       "source": "NCT05686551-GENERATION-HD2-ROCHE-IONIS-TOMINERSEN-2023"
@@ -3002,7 +3002,7 @@
         "PMID 43036698 (Mol Ther Nucleic Acids, Dec 2026): head-to-head comparison of pan-allelic and SNP-targeted allele-selective ASOs in human iPSC-derived cortical neurons carrying 69Q or 109Q repeats, reporting differential effects on neuronal homeostasis and BDNF transport",
         "Human neuronal model rather than rodent, and an isogenic-style comparison of the two strategies in the same system, which is the right design for the selectivity question",
         "Wild-type huntingtin has established roles in BDNF vesicle transport and synaptic function, so sparing it is a mechanistically grounded goal, not an abstract preference",
-        "Clinical motivation is concrete: pan-allelic tominersen (h032) showed dose-related harms in GENERATION HD1 and is now being retested at lower doses in GENERATION HD2",
+        "Clinical motivation is concrete: pan-allelic tominersen (h032) showed dose-related harms in GENERATION HD1 and showed no meaningful clinical benefit in GENERATION HD2 (NCT05686551, completed)",
         "SNP targeting is complementary to the CAG-repeat-directed selectivity of VO659 (h026): different discriminating feature, so the two can fail or succeed independently"
       ],
       "evidence_against": [

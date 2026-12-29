@@ -29,6 +29,7 @@ OUTPUT = ROOT / "hypotheses.html"
 
 PMID_RE = re.compile(r"\b(\d{7,9})\b")
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
+URL_RE = re.compile(r"(https://[^\s<>\"')]+)")
 EXP_RE = re.compile(r"\b(EXP-\d{3})\b")
 
 # Status label and colour band. Clinical reality first: what a reader wants to
@@ -172,12 +173,19 @@ def evidence_text(entry) -> str:
 
 
 def linkify(text_value: str) -> str:
-    """Escape, then link bare PMIDs and NCT numbers back to their source.
+    """Escape, then link URLs, bare PMIDs and NCT numbers back to their source.
 
     Tracker prose carries em dashes from the model. The house style has none,
     so they are rendered as commas. Nothing else about the text changes.
     """
-    out = esc(str(text_value or "").replace(" — ", ", ").replace("—", ", "))
+    # A URL links as a whole, so an ID inside it is never linked a second time.
+    head, *rest = URL_RE.split(str(text_value or ""), maxsplit=1)
+    if rest:
+        url, tail = rest
+        host = url.split("/")[2]
+        return (f'{linkify(head)}<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" '
+                f'class="src">{esc(host)}</a>{linkify(tail)}')
+    out = esc(head.replace(" — ", ", ").replace("—", ", "))
     out = NCT_RE.sub(
         lambda m: f'<a href="https://clinicaltrials.gov/study/{m.group(1)}" target="_blank" '
                   f'rel="noopener noreferrer" class="src">{m.group(1)}</a>',
