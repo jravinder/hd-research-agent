@@ -2078,7 +2078,7 @@
       ],
       "status": "exploring",
       "evidence_for": [
-        "PMID 12881722 (Zuccato et al., Nature Genetics 2003): huntingtin interacts with REST/NRSF to modulate transcription of NRSE-controlled neuronal genes, including BDNF \u2014 the most replicated transcriptional deregulation mechanism in HD",
+        "PMID 12881722 (Zuccato et al., Nature Genetics 2003): wild-type huntingtin sequesters REST/NRSF in the cytoplasm, keeping it off the NRSE site so BDNF transcription can run, and in HD that control is lost and REST/NRSF accumulates in the nucleus, the most replicated transcriptional deregulation mechanism in HD",
         "LSD1 (KDM1A) is the histone H3K4me1/me2 demethylase catalytic subunit of the REST/CoREST complex; its inhibition de-represses REST target genes including BDNF, c-Fos, and NSE in striatal neurons",
         "Iadademstat (ORY-1001, Oryzon Genomics) is a selective CNS-penetrant LSD1 inhibitor in clinical trials (AML, phase 1: NCT05546580; small-cell lung cancer, phase 2, terminated: NCT05420636) demonstrating safety and target engagement",
         "Pulrodemstat (CC-90011, Bristol Myers Squibb) is a selective LSD1 inhibitor in Phase 1/2 trials for hematologic malignancies with oral bioavailability and nanomolar potency",
