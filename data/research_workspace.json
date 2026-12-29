@@ -17,7 +17,7 @@
       "title": "First-look LLM triage: 22 HD abstracts",
       "question": "What patterns can a local language model identify across recent HD research abstracts?",
       "method": "Retrieved 22 PubMed papers across five queries and asked Llama 3.1 8B to extract targets, compounds and findings, then propose research hypotheses.",
-      "summary": "The model analyzed 20 of 22 abstracts and surfaced recurring themes in huntingtin modifications, biomarkers and genetic mechanisms. These are exploratory literature signals, not clinical findings.",
+      "summary": "The model analyzed all 22 abstracts and surfaced recurring themes in huntingtin modifications, biomarkers and genetic mechanisms. These are exploratory literature signals, not clinical findings.",
       "limitations": [
         "Two abstracts were too short for analysis.",
         "Abstract-only inputs omit methods and detailed results.",

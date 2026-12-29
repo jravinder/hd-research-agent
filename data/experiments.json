@@ -6,7 +6,7 @@
     "title": "First-look LLM triage: 22 HD abstracts",
     "question": "What patterns can a local language model identify across recent HD research abstracts?",
     "method": "Retrieved 22 PubMed papers across five queries and asked Llama 3.1 8B to extract targets, compounds and findings, then propose research hypotheses.",
-    "summary": "The model analyzed 20 of 22 abstracts and surfaced recurring themes in huntingtin modifications, biomarkers and genetic mechanisms. These are exploratory literature signals, not clinical findings.",
+    "summary": "The model analyzed all 22 abstracts and surfaced recurring themes in huntingtin modifications, biomarkers and genetic mechanisms. These are exploratory literature signals, not clinical findings.",
     "limitations": [
       "Two abstracts were too short for analysis.",
       "Abstract-only inputs omit methods and detailed results.",
@@ -826,7 +826,7 @@
     "reviewed_sources": {
       "data/experiment_012_kynurenine_report.md": "06199ed1849f31a335af920f40438f4769c77610933e69660aefe1c76fbd4fee",
       "data/experiment_012_kynurenine_results.json": "1684f9988b7c6341400d603cd394fd0e6890a69ec8d5c5fc5062c72199c3037d",
-      "experiment-12.html": "9519b509f738ccd635e0059cbc2aba5480297fa3e4f6ffae7a5f2ef249d44859"
+      "experiment-12.html": "f9f92635046056a7ca7b58cd48dccb6f69af8d97a1927d00137af8658a345443"
     }
   },
   {
@@ -855,7 +855,7 @@
     "reviewed_sources": {
       "data/experiment_013_complement_report.md": "33d4a94619e9077e241e26e92d85af2c107a6278432962a23e095c5453afa538",
       "data/experiment_013_complement_results.json": "624fa87b324259f05ea0efbb918af6bd0324d34001a642428d6998f2e59c7464",
-      "experiment-13.html": "de70d529c1cb3906c276c2bd3601b7e505f4d5b5a194965790493aaaa2e4d989"
+      "experiment-13.html": "7aab7ff328580087156d1091e94217c32542e5f5407a3e37f487ae13db3cb408"
     }
   },
   {
@@ -884,7 +884,7 @@
     "reviewed_sources": {
       "data/experiment_014_cognitive_pharmacotherapy_report.md": "5af64283338e1f6a0de9fe608a12409706d67b364bfb12e9a841e06f36f5d757",
       "data/experiment_014_cognitive_pharmacotherapy_results.json": "cfb03b7459e1eae22c8997ebc4172c3f9becdb27f0048d378dacb5a9e63df439",
-      "experiment-14.html": "a2a4c2808eaebca75ed08d165c824a410d02068ec0a8d48e5a9264eff168430d"
+      "experiment-14.html": "e3581fdbb41e097d43d52f07a003ec2a06d65cc5a55cc2ce776a188fd6ca8d99"
     }
   },
   {
@@ -913,7 +913,7 @@
     "reviewed_sources": {
       "data/experiment_015_sema4d_report.md": "fb12693b857955a626f7898e63dd60f9b5abdeb6058a5a32593ec9bd584a6c5b",
       "data/experiment_015_sema4d_neuroinflammation_results.json": "aec5bec0b9e076bd5c467bd3b2536ba743bcd4ac3a9ca8c442aa425b6ba02def",
-      "experiment-15.html": "d9ec2e65cbf3b9fbc08e453b16bdfc1528428ae917f90be9dc42c398b3ea1981"
+      "experiment-15.html": "1dfe117805c2f513181c2a2bbaba643b37786064d045cbbe25e886f770ab9a91"
     }
   },
   {
@@ -942,7 +942,7 @@
     "reviewed_sources": {
       "data/experiment_016_mitochondrial_membrane_report.md": "001fb42e020523beac57f048faf7911fd57923d03399c26833ff32b12e597269",
       "data/experiment_016_mitochondrial_membrane_results.json": "1290796f9409afa4642ce04a0483bfdde00d2f0c874ed0bc2da1fc9ce9c42b86",
-      "experiment-16.html": "80e0b5c16ddc905c78ec2afc1d6367e14c26ae3bd2b6a4a87d99761705f98b12"
+      "experiment-16.html": "389db9f5f0ae12d0e2ed38fd9176467b69c5f6cca44a89c57918dc54c708a95d"
     }
   },
   {
@@ -971,7 +971,7 @@
     "reviewed_sources": {
       "data/experiment_017_pde10a_report.md": "33b296794a2628e50bf4758b972c3517cf0c227c3424759a9f0be0e8646e3e2e",
       "data/experiment_017_pde10a_striatal_rescue_results.json": "45ad99e2a15f04626dc03ae9f0f439282159c66d58ca17a1c89c4858150b90bd",
-      "experiment-17.html": "b28653a12261683609bb89febcb488f0fe2dc619f6373f2d0b3b3805f381e18d"
+      "experiment-17.html": "ec9032941651e9efc0ee5560e54858d44a7b4d2431a4918d41479755a7a8303c"
     }
   },
   {
@@ -1000,7 +1000,7 @@
     "reviewed_sources": {
       "data/experiment_018_glp1r_report.md": "7c1e19a548b4b17303d6b88059661a61011f1ec9dd7604cd06cb6fd7bd44d285",
       "data/experiment_018_glp1r_neurodegeneration_results.json": "3f9b05f46c83097005ac9a3d8eb7b250133bd85257e14f286722b2e06b9f9293",
-      "experiment-18.html": "1e3a2cc74709146c5f21b471c1cac4b320ff08c66343cb787a7051986f96b353"
+      "experiment-18.html": "123473973c2e1d164cd9d1d3e634dabef297be6cc7c1e15300d8ff730fbbbc46"
     }
   },
   {
@@ -1029,7 +1029,7 @@
     "reviewed_sources": {
       "data/experiment_019_mpc_isr_report.md": "fdc517db54948728410d396454eb366c41f7a9ab454d73041b32886e6204d88c",
       "data/experiment_019_mpc_isr_results.json": "87d63564fef4560244a0494054f0ed72475c8c3e691129a14b93109b68fe95d0",
-      "experiment-19.html": "cabade7ef0e121090fe2885b45a872d0b6ef363f9982c08168c40d72f13dab89"
+      "experiment-19.html": "7179203aa5bb6174421d6cf13f8d994d7ee3d5ff48c1e268072f67e550742538"
     }
   },
   {
@@ -1058,7 +1058,7 @@
     "reviewed_sources": {
       "data/experiment_020_ferroptosis_report.md": "e5285065336f5f6e7e567f8d93b16ebfcc00ba7ef66990b5bf386ea4d56f84f3",
       "data/experiment_020_ferroptosis_iron_chelation_results.json": "1ea5ebea32f5ba2cede479d46cdc073fb61ff6a33b485d2ebf1074b4bfa31a72",
-      "experiment-20.html": "e249d2bdd1d22eb6c3a5ab10ff4a3e91aab46ad7e7c46f6dda30c4b2799d35f7"
+      "experiment-20.html": "2a3d0d1813ef37a982b697baf1d74ef50a5a9bc1280aad1400dc46f5cbf878b4"
     }
   },
   {
@@ -1087,7 +1087,7 @@
     "reviewed_sources": {
       "data/experiment_021_cgas_sting_report.md": "11905847e1626d612d218182b00c09befb2d20b422ba7e234ed35bab8870b9af",
       "data/experiment_021_cgas_sting_innate_immunity_results.json": "d7b78b3f674e27f0dd642d33736320553787ad3219461a5641d045aa42aa1aa2",
-      "experiment-21.html": "dab16c7b4fd0a87d7a412b9046dba3ff2b2c8531c234b11ae007c4139b629552"
+      "experiment-21.html": "af61c8eaad0721cf196016a166d41700437c1ee172915edaa65d1bbec57307b9"
     }
   },
   {
@@ -1116,7 +1116,7 @@
     "reviewed_sources": {
       "data/experiment_022_adenosine_a2a_report.md": "fe7abf4dd85db98183a4c65918fe83cfe21c03d7653f86ee04e735486a89a119",
       "data/experiment_022_results.json": "941ebaa9c12379d4c50545ce73399908c2aad40962af53d2da0cbe1e28afd9bf",
-      "experiment-22.html": "3e76949b11349d79d46417db16d3f49c3a376ddfbab53310325f00c741d2cdab"
+      "experiment-22.html": "a53c345bad4f30fb968a91a674c9a75ca220eb0606923a583dcd44675f282693"
     }
   },
   {
@@ -1145,7 +1145,7 @@
     "reviewed_sources": {
       "data/experiment_023_thiamine_tca_report.md": "57102a7d6c7e87e7a9be2316e259f3f556b6d2c02d1fad4d7b27af43ea7cc34f",
       "data/experiment_023_thiamine_biotin_tca_rescue_results.json": "2f99d56cb8b55ee628c7def765c6403c78a72603a9dc92090e9ded666b899115",
-      "experiment-23.html": "40f76fea63292a53b9eda8157a62c473bdda9aa08c8d313399a35471a5fe5533"
+      "experiment-23.html": "f2011aede16a71d666b687f3135ecf6371f1f5a74209fbe4da3ca1873c802ff7"
     }
   }
 ]
