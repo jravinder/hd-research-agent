@@ -499,10 +499,10 @@
       "verdict": "in_hd_trials"
     },
     "h028": {
-      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "drug": "AB-1001 (AAVrh10 gene therapy carrying CYP46A1, AskBio/Bayer)",
       "search_terms": [
         "AB-1001",
-        "AskBio/Bayer"
+        "CYP46A1"
       ],
       "trials": [
         {
