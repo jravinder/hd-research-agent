@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-29",
   "trials": {
     "NCT04120493": {
       "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
@@ -53,7 +53,7 @@
     "NCT07326709": {
       "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
       "posted": "2026-01-08",
-      "updated": "2026-12-03",
+      "updated": "2026-12-28",
       "status": "RECRUITING",
       "changes": []
     },
@@ -172,19 +172,19 @@
         "abstract_match": "AAV5-miHTT"
       },
       {
+        "pmid": "33498212",
+        "title": "Intrastriatal Administration of AAV5-miHTT in Non-Human Primates and Rats Is Well Tolerated and Results in miHTT Transgene Expression in Key Areas of Huntington Disease Pathology.",
+        "date": "2021-01-20",
+        "citations": 39,
+        "kind": ""
+      },
+      {
         "pmid": "41295902",
         "title": "Huntington's disease clinical trials update: October 2025.",
         "date": "2025-11-26",
         "citations": 8,
         "kind": "",
         "abstract_match": "AMT-130"
-      },
-      {
-        "pmid": "33498212",
-        "title": "Intrastriatal Administration of AAV5-miHTT in Non-Human Primates and Rats Is Well Tolerated and Results in miHTT Transgene Expression in Key Areas of Huntington Disease Pathology.",
-        "date": "2021-01-20",
-        "citations": 39,
-        "kind": ""
       },
       {
         "pmid": "41721094",
@@ -383,7 +383,7 @@
         "pmid": "28968245",
         "title": "Clinical Trials Corner: September 2017.",
         "date": "2017-10-03",
-        "citations": 34,
+        "citations": 35,
         "kind": "",
         "indexed": true,
         "abstract_match": "IONIS-HTTRx"
@@ -732,7 +732,7 @@
         "pmid": "32508327",
         "title": "Additional Safety and Exploratory Efficacy Data at 48 and 60 Months from Open-HART, an Open-Label Extension Study of Pridopidine in Huntington Disease.",
         "date": "2020-06-08",
-        "citations": 19,
+        "citations": 22,
         "kind": "",
         "indexed": true
       },
@@ -780,17 +780,17 @@
         "kind": ""
       },
       {
-        "pmid": "28449367",
-        "title": "Metoprolol-pridopidine drug-drug interaction and food effect assessments of pridopidine, a new drug for treatment of Huntington's disease.",
-        "date": "2017-06-21",
-        "citations": 5,
-        "kind": ""
-      },
-      {
         "pmid": "29692729",
         "title": "Pridopidine Reverses Phencyclidine-Induced Memory Impairment.",
         "date": "2018-04-10",
         "citations": 11,
+        "kind": ""
+      },
+      {
+        "pmid": "28449367",
+        "title": "Metoprolol-pridopidine drug-drug interaction and food effect assessments of pridopidine, a new drug for treatment of Huntington's disease.",
+        "date": "2017-06-21",
+        "citations": 5,
         "kind": ""
       },
       {
@@ -997,7 +997,7 @@
         "pmid": "26226924",
         "title": "Therapeutic advances in Huntington's Disease.",
         "date": "2015-07-30",
-        "citations": 46,
+        "citations": 48,
         "kind": "",
         "abstract_match": "pridopidine"
       },

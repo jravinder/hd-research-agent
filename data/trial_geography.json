@@ -1,7 +1,7 @@
 {
   "source": "ClinicalTrials.gov API v2, study records",
   "note": "Counted from the site list on each trial's registry record. A country appears when at least one site there is listed. Registry site lists can lag what a sponsor has actually opened, so treat this as a guide and check the record.",
-  "fetched_at": "2026-12-27T18:27:43Z",
+  "fetched_at": "2026-12-29T06:00:10Z",
   "regions": [
     {
       "id": "north_america",
@@ -190,26 +190,27 @@
       "nct": "NCT07326709",
       "status": "RECRUITING",
       "recruiting": true,
-      "site_count": 192,
+      "site_count": 195,
       "countries": {
         "Argentina": 6,
         "Australia": 3,
         "Austria": 2,
         "Belgium": 1,
-        "Brazil": 2,
+        "Brazil": 4,
         "Bulgaria": 2,
         "Canada": 4,
         "China": 10,
         "Colombia": 6,
         "Czechia": 2,
         "Denmark": 1,
-        "France": 12,
+        "France": 11,
         "Germany": 13,
         "Greece": 1,
         "Hungary": 2,
         "Israel": 1,
         "Italy": 11,
         "Japan": 5,
+        "Mexico": 2,
         "Netherlands": 2,
         "Poland": 3,
         "Portugal": 4,
@@ -505,20 +506,21 @@
         "Australia": 5,
         "Austria": 3,
         "Belgium": 1,
-        "Brazil": 2,
+        "Brazil": 4,
         "Bulgaria": 2,
         "Canada": 5,
         "China": 10,
         "Colombia": 6,
         "Czechia": 2,
         "Denmark": 1,
-        "France": 15,
+        "France": 14,
         "Germany": 17,
         "Greece": 1,
         "Hungary": 2,
         "Israel": 1,
         "Italy": 14,
         "Japan": 5,
+        "Mexico": 2,
         "Netherlands": 3,
         "New Zealand": 1,
         "Poland": 3,
@@ -553,6 +555,7 @@
         "Israel",
         "Italy",
         "Japan",
+        "Mexico",
         "Netherlands",
         "Poland",
         "Portugal",
@@ -798,6 +801,15 @@
         "votoplam"
       ],
       "region": "asia_pacific"
+    },
+    "Mexico": {
+      "programmes": [
+        "votoplam"
+      ],
+      "open": [
+        "votoplam"
+      ],
+      "region": "north_america"
     },
     "Netherlands": {
       "programmes": [
