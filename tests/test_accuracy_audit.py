@@ -160,6 +160,25 @@ class Page(unittest.TestCase):
         self.assertIn("accuracy.html", accuracy_audit.SKIP_PAGES)
 
 
+
+class Metadata(unittest.TestCase):
+    """What a search result or a shared link says has to match the headline."""
+
+    def test_the_page_metadata_carries_both_numbers(self):
+        page = (ROOT / "accuracy.html").read_text()
+        head = page.split("</head>")[0]
+        run = json.loads((ROOT / "data" / "accuracy_audit_002.json").read_text())
+        tallies = accuracy_audit.tally(run)
+        truth = accuracy_audit.overall(tallies, "truth", "accurate")[0]
+        cited = accuracy_audit.overall(tallies, "cited", "supported")[0]
+        for tag in ('<title>', 'name="description"', 'property="og:title"',
+                    'property="og:description"', 'name="twitter:title"'):
+            self.assertIn(tag, head, f"{tag} is missing from the page head")
+        self.assertIn(f"{truth:.0%}", head.split("</title>")[0])
+        for marker in (f"{truth:.0%}", f"{cited:.0%}", "self-check"):
+            self.assertIn(marker, head, f"the page metadata does not say {marker}")
+
+
 class SecondRun(unittest.TestCase):
     """Run 2 is a fresh draw after the fixes. Run 1 must stay as it was."""
 

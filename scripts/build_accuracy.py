@@ -191,17 +191,19 @@ def build(run: dict, number: int, previous: dict | None = None) -> str:
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Accuracy audit: how much of this site is right? | HD Research Hub</title>
+<title>Accuracy audit: {truth_share:.0%} accurate in our own self-check | HD Research Hub</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="We sampled {len(checked)} statements from across the HD Research Hub at random and checked each one against its cited source. {truth_share:.0%} are accurate. Here is the method, every failure, and the full sample."/>
+<meta name="description" content="We sampled {len(checked)} statements from across the HD Research Hub at random and checked each one against its cited source. {truth_share:.0%} are accurate in Claude's self-check, and {cited_share:.0%} are fully supported by the source they cite. Here is the method, every failure, and the full sample."/>
 <link rel="canonical" href="https://hdresearch.xyz/accuracy.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="HD Research Hub"/>
-<meta property="og:title" content="How much of this site is right?"/>
-<meta property="og:description" content="An audit of our own accuracy: {len(checked)} statements sampled at random, each checked against its source, with every failure published."/>
+<meta property="og:title" content="{truth_share:.0%} accurate in Claude's self-check, {cited_share:.0%} fully supported by cited sources"/>
+<meta property="og:description" content="An audit of our own accuracy: {len(checked)} statements sampled at random, each checked against its source. {truth_share:.0%} accurate in this self-check, {cited_share:.0%} fully supported by the source cited, every failure published."/>
 <meta property="og:url" content="https://hdresearch.xyz/accuracy.html"/>
 <meta property="og:image" content="https://hdresearch.xyz/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{truth_share:.0%} accurate in Claude's self-check, {cited_share:.0%} fully supported by cited sources"/>
+<meta name="twitter:description" content="{len(checked)} statements from the HD Research Hub sampled at random and checked against the source each one cites. Method, every failure and the full sample."/>
 <meta name="twitter:image" content="https://hdresearch.xyz/og-image.svg"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
