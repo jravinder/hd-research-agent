@@ -425,33 +425,21 @@
       "verdict": "in_hd_trials"
     },
     "h025": {
-      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "drug": "hNSC-01 human neural stem cells, striatal transplantation (NCT07451613)",
       "search_terms": [
-        "ER2001",
-        "neural stem cell"
+        "hNSC-01",
+        "human neural stem cells"
       ],
       "trials": [
         {
-          "nct_id": "NCT07339514",
-          "title": "A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington's Disease.",
+          "nct_id": "NCT07451613",
+          "title": "Safety and Tolerability Study of Human Neural Stem Cells for Huntington's Disease",
           "phase": "PHASE1, PHASE2",
-          "status": "ACTIVE_NOT_RECRUITING"
-        },
-        {
-          "nct_id": "NCT07344519",
-          "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection Repetitive Treatment in Adults With Early Manifest H",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT06024265",
-          "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection in Adults With Early Manifest Huntington's Disease",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
+          "status": "RECRUITING"
         }
       ],
       "other_trials": [],
-      "hd_trial_count": 3,
+      "hd_trial_count": 1,
       "verdict": "in_hd_trials"
     },
     "h026": {
