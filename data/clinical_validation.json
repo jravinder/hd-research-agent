@@ -425,33 +425,21 @@
       "verdict": "in_hd_trials"
     },
     "h025": {
-      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "drug": "hNSC-01 (human neural stem cells, striatal transplantation)",
       "search_terms": [
-        "ER2001",
-        "neural stem cell"
+        "hNSC-01",
+        "human neural stem cells"
       ],
       "trials": [
         {
-          "nct_id": "NCT07339514",
-          "title": "A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington's Disease.",
+          "nct_id": "NCT07451613",
+          "title": "Safety and Tolerability Study of Human Neural Stem Cells for Huntington's Disease",
           "phase": "PHASE1, PHASE2",
-          "status": "ACTIVE_NOT_RECRUITING"
-        },
-        {
-          "nct_id": "NCT07344519",
-          "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection Repetitive Treatment in Adults With Early Manifest H",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT06024265",
-          "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection in Adults With Early Manifest Huntington's Disease",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
+          "status": "RECRUITING"
         }
       ],
       "other_trials": [],
-      "hd_trial_count": 3,
+      "hd_trial_count": 1,
       "verdict": "in_hd_trials"
     },
     "h026": {
@@ -614,7 +602,7 @@
       "verdict": "in_hd_trials"
     },
     "h032": {
-      "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
+      "drug": "Tominersen (RG6042 / IONIS-HTTRx) — GENERATION HD2 optimized dosing",
       "search_terms": [
         "Tominersen",
         "RG6042",
@@ -832,7 +820,7 @@
       "verdict": "drug_in_other_trials"
     },
     "h043": {
-      "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
+      "drug": "Pepinemab (VX15/2503) — anti-SEMA4D monoclonal antibody",
       "search_terms": [
         "Pepinemab",
         "VX15/2503"
@@ -1160,7 +1148,7 @@
       "verdict": "drug_in_other_trials"
     },
     "h054": {
-      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) \u2014 high-dose metabolic cofactor rescue",
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) — high-dose metabolic cofactor rescue",
       "search_terms": [
         "Thiamine",
         "Vitamin B1",
@@ -1348,7 +1336,7 @@
       "verdict": "drug_in_other_trials"
     },
     "h061": {
-      "drug": "Direct AMPK \u03b2-subunit activators (A769662 / MK-8722 / PF-06409577)",
+      "drug": "Direct AMPK β-subunit activators (A769662 / MK-8722 / PF-06409577)",
       "search_terms": [
         "A769662",
         "MK-8722",
@@ -1378,9 +1366,9 @@
       "verdict": "no_trials_found"
     },
     "h063": {
-      "drug": "Pol\u03b2 / BER gap-fill inhibitors (pamoic acid, NSC-124854, PCNA inhibitors)",
+      "drug": "Polβ / BER gap-fill inhibitors (pamoic acid, NSC-124854, PCNA inhibitors)",
       "search_terms": [
-        "Pol\u03b2",
+        "Polβ",
         "pamoic acid",
         "NSC-124854"
       ],
@@ -1619,10 +1607,10 @@
       "verdict": "no_trials_found"
     },
     "h073": {
-      "drug": "MLH3 (MutL\u03b3) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors)",
+      "drug": "MLH3 (MutLγ) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors)",
       "search_terms": [
         "MLH3",
-        "MutL\u03b3",
+        "MutLγ",
         "NTRC compound series"
       ],
       "trials": [],
@@ -1631,7 +1619,7 @@
       "verdict": "no_trials_found"
     },
     "h074": {
-      "drug": "PKC-\u03b1/\u03b21 inhibitors (GO6976 / Enzastaurin)",
+      "drug": "PKC-α/β1 inhibitors (GO6976 / Enzastaurin)",
       "search_terms": [
         "GO6976",
         "Enzastaurin"
@@ -1727,7 +1715,7 @@
       "verdict": "no_trials_found"
     },
     "h078": {
-      "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) \u2014 REST/CoREST de-repression",
+      "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) — REST/CoREST de-repression",
       "search_terms": [
         "iadademstat",
         "pulrodemstat",
@@ -1815,7 +1803,7 @@
       "verdict": "no_trials_found"
     },
     "h082": {
-      "drug": "m6A RNA modification enhancers (FTO/ALKBH5 inhibitors \u2014 FB23-2, IOX3)",
+      "drug": "m6A RNA modification enhancers (FTO/ALKBH5 inhibitors — FB23-2, IOX3)",
       "search_terms": [
         "IOX3"
       ],
@@ -1825,9 +1813,9 @@
       "verdict": "no_trials_found"
     },
     "h083": {
-      "drug": "MSH3 ATPase inhibitors / MutS\u03b2 (MSH2-MSH3) complex disruptors",
+      "drug": "MSH3 ATPase inhibitors / MutSβ (MSH2-MSH3) complex disruptors",
       "search_terms": [
-        "MutS\u03b2",
+        "MutSβ",
         "MSH2-MSH3"
       ],
       "trials": [],
@@ -1856,7 +1844,7 @@
         },
         {
           "nct_id": "NCT00803868",
-          "title": "Pilot Study of Varenicline (Chantix\u00ae) in the Treatment of Friedreich's Ataxia",
+          "title": "Pilot Study of Varenicline (Chantix®) in the Treatment of Friedreich's Ataxia",
           "phase": "PHASE2, PHASE3",
           "status": "TERMINATED"
         }
@@ -1992,7 +1980,7 @@
       "verdict": "in_hd_trials"
     },
     "h091": {
-      "drug": "Allopregnanolone / GPER1 and ER\u03b2 neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
+      "drug": "Allopregnanolone / GPER1 and ERβ neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
       "search_terms": [
         "Allopregnanolone",
         "brexanolone",
@@ -2142,7 +2130,7 @@
       "verdict": "drug_in_other_trials"
     },
     "h100": {
-      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3\u03b1-selective vs GSK-3\u03b2-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
+      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3α-selective vs GSK-3β-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
       "search_terms": [
         "BRD3731 class"
       ],
