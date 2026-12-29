@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T08:05:44.198993",
+  "generated_at": "2026-12-29T08:08:08.611297",
   "method": "convergence = 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 0 / none 0)",
   "note": "Experiment mentions are descriptive, not independent replication: a report can mention a candidate negatively. No experiment bonus is awarded until findings have a verified direction.",
   "ranked": [
@@ -212,6 +212,26 @@
       "convergence_score": 48.6
     },
     {
+      "id": "h090",
+      "drug": "SOM3355 (bevantolol; beta-1 blocker + VMAT1/VMAT2 inhibitor, SOM Biotech)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.6
+    },
+    {
+      "id": "h108",
+      "drug": "miMSH3 (AAV-delivered artificial miRNA lowering MSH3 mRNA, delivered with the MSN-targeting AAV-DB-3 capsid)",
+      "hypothesis_score": 62,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.6
+    },
+    {
       "id": "h043",
       "drug": "Pepinemab (VX15/2503) \u2014 anti-SEMA4D monoclonal antibody",
       "hypothesis_score": 60,
@@ -220,6 +240,16 @@
         15
       ],
       "experiment_count": 2,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "in_hd_trials",
+      "convergence_score": 48.0
+    },
+    {
+      "id": "h109",
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "hypothesis_score": 60,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
       "corroborating_experiment_count": 0,
       "clinical_verdict": "in_hd_trials",
       "convergence_score": 48.0
@@ -381,6 +411,16 @@
         6
       ],
       "experiment_count": 1,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 22.5
+    },
+    {
+      "id": "h088",
+      "drug": "Divalent siRNA MSH3+HTT co-silencing (dual-target combination RNAi)",
+      "hypothesis_score": 75,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
       "corroborating_experiment_count": 0,
       "clinical_verdict": "no_trials_found",
       "convergence_score": 22.5
@@ -709,6 +749,16 @@
       "convergence_score": 19.8
     },
     {
+      "id": "h087",
+      "drug": "Arimoclomol (HSF1 co-inducer / heat-shock response amplifier)",
+      "hypothesis_score": 66,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 19.8
+    },
+    {
       "id": "h016",
       "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
       "hypothesis_score": 65,
@@ -736,6 +786,16 @@
         14
       ],
       "experiment_count": 1,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 19.5
+    },
+    {
+      "id": "h086",
+      "drug": "IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers",
+      "hypothesis_score": 65,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
       "corroborating_experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 19.5
@@ -823,6 +883,56 @@
       "convergence_score": 17.7
     },
     {
+      "id": "h085",
+      "drug": "Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs)",
+      "hypothesis_score": 58,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 17.4
+    },
+    {
+      "id": "h089",
+      "drug": "SIDT2 pathway activators / RNautophagy-DNautophagy enhancers",
+      "hypothesis_score": 58,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "not_checked",
+      "convergence_score": 17.4
+    },
+    {
+      "id": "h098",
+      "drug": "Rhes-pathway inhibitors (farnesyltransferase inhibitor lonafarnib; Rhes SUMOylation blockers)",
+      "hypothesis_score": 58,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 17.4
+    },
+    {
+      "id": "h111",
+      "drug": "SNP-targeted allele-selective huntingtin-lowering ASOs (single-nucleotide-polymorphism antisense oligonucleotides, e.g. the WVE-003 stereopure class)",
+      "hypothesis_score": 58,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 17.4
+    },
+    {
+      "id": "h114",
+      "drug": "Berbamine (BBM)",
+      "hypothesis_score": 58,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 17.4
+    },
+    {
       "id": "h046",
       "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
       "hypothesis_score": 52,
@@ -833,6 +943,46 @@
       "convergence_score": 15.6
     },
     {
+      "id": "h091",
+      "drug": "Allopregnanolone / GPER1 and ER\u03b2 neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
+      "hypothesis_score": 52,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 15.6
+    },
+    {
+      "id": "h105",
+      "drug": "LIG1 fidelity modulation (DNA ligase 1 high-fidelity mimetics, K845N-like substrate discrimination)",
+      "hypothesis_score": 52,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 15.6
+    },
+    {
+      "id": "h110",
+      "drug": "Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological)",
+      "hypothesis_score": 52,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 15.6
+    },
+    {
+      "id": "h100",
+      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3\u03b1-selective vs GSK-3\u03b2-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
+      "hypothesis_score": 50,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 15.0
+    },
+    {
       "id": "h050",
       "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
       "hypothesis_score": 48,
@@ -841,6 +991,46 @@
       "corroborating_experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 14.4
+    },
+    {
+      "id": "h099",
+      "drug": "Border-associated macrophage (BAM) preservation / CSF-flow support (CSF1R-sparing immunomodulation; caution flag on pan-macrophage CSF1R-inhibitor depletion such as PLX3397/PLX5622)",
+      "hypothesis_score": 48,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 14.4
+    },
+    {
+      "id": "h101",
+      "drug": "miR-196a replacement therapy (AAV-delivered miR-196a or synthetic miR-196a mimic)",
+      "hypothesis_score": 48,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "not_checked",
+      "convergence_score": 14.4
+    },
+    {
+      "id": "h104",
+      "drug": "Class II HDAC modulation: HDAC6-selective inhibitors (tubastatin A, ricolinostat/ACY-1215) and HDAC4 reduction",
+      "hypothesis_score": 46,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 13.8
+    },
+    {
+      "id": "h112",
+      "drug": "Proteostasis repair as a sleep therapy (autophagy-enhancing / aggregate-clearing interventions aimed at REM sleep dysfunction; specific agent in the source study not yet verified)",
+      "hypothesis_score": 46,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 13.8
     },
     {
       "id": "h044",
@@ -855,6 +1045,92 @@
       "convergence_score": 13.5
     },
     {
+      "id": "h092",
+      "drug": "Rab11 pathway modulators (Rab11 GEF/GAP activity restorers, recycling-endosome trafficking enhancers)",
+      "hypothesis_score": 44,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "not_checked",
+      "convergence_score": 13.2
+    },
+    {
+      "id": "h096",
+      "drug": "CAG/CTG repeat contraction via targeted Cas9 nickase (repeat-targeted nickase editing)",
+      "hypothesis_score": 44,
+      "experiments_mentioning": [
+        1,
+        2,
+        4,
+        21,
+        22
+      ],
+      "experiment_count": 5,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 13.2
+    },
+    {
+      "id": "h102",
+      "drug": "Lycium barbarum glycopeptide (LbGP; goji berry-derived glycoconjugate)",
+      "hypothesis_score": 44,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 13.2
+    },
+    {
+      "id": "h106",
+      "drug": "Iloperidone (FDA-approved atypical antipsychotic, proposed sigma-1 receptor modulation) for juvenile-onset HD",
+      "hypothesis_score": 44,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 13.2
+    },
+    {
+      "id": "h093",
+      "drug": "Aggregate-responsive synthetic autophagy gene circuit (ARAA; conformation-sensitive intrabody driving TFEB-linked autophagy)",
+      "hypothesis_score": 41,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 12.3
+    },
+    {
+      "id": "h097",
+      "drug": "Astrocytic mu-crystallin (Crym) restoration (astrocyte-targeted gene or expression-restoring approach)",
+      "hypothesis_score": 40,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 12.0
+    },
+    {
+      "id": "h107",
+      "drug": "Pazopanib (FDA-approved VEGFR/PDGFR kinase inhibitor) as a necroptosis (RIPK1/RIPK3/MLKL) modulator",
+      "hypothesis_score": 40,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 12.0
+    },
+    {
+      "id": "h113",
+      "drug": "Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet)",
+      "hypothesis_score": 40,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 12.0
+    },
+    {
       "id": "h048",
       "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
       "hypothesis_score": 38,
@@ -865,6 +1141,36 @@
       "corroborating_experiment_count": 0,
       "clinical_verdict": "drug_in_other_trials",
       "convergence_score": 11.4
+    },
+    {
+      "id": "h094",
+      "drug": "Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE pathway activator)",
+      "hypothesis_score": 38,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 11.4
+    },
+    {
+      "id": "h103",
+      "drug": "Esketamine (intranasal; NMDA receptor modulator) for treatment-resistant depression in HD",
+      "hypothesis_score": 38,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "drug_in_other_trials",
+      "convergence_score": 11.4
+    },
+    {
+      "id": "h095",
+      "drug": "Miro1 (RHOT1) modulators (mitochondrial trafficking and mitophagy restorers; Miro1 reducers/stabilizers)",
+      "hypothesis_score": 34,
+      "experiments_mentioning": [],
+      "experiment_count": 0,
+      "corroborating_experiment_count": 0,
+      "clinical_verdict": "no_trials_found",
+      "convergence_score": 10.2
     }
   ]
 }
