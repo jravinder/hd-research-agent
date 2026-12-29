@@ -72,7 +72,9 @@ python3 scripts/build_accuracy.py
 | 1 | `d50c0c3` | 3,681 statements | 62% (54 to 69) | 34% |
 | 2 | `4589d1e` | 3,692 statements | 70% (63 to 77) | 32% |
 
-Both figures are a self-check by Claude, which wrote much of the text. The two runs sampled
+Both figures are a self-check by Claude, which wrote much of the text. Not every sampled
+statement cites anything: 38 of run 2's 200 named no source a reader could reach, which counts
+as a miss in the cited column, and 7 of those could not be judged true or false either. The two runs sampled
 different statements and their ranges overlap, so the move from 62% to 70% is a reading, not
 proof that the fixes caused it.
 

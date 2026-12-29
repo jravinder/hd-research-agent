@@ -127,6 +127,11 @@ def build(run: dict, number: int, previous: dict | None = None) -> str:
     rev = run["revision"][:7]
 
     truth_share, truth_low, truth_high = audit_tool.overall(tallies, "truth", "accurate")
+    # Some sampled statements name no source a reader can reach. The page has always
+    # counted them as a miss in the cited column; it now says so in the opening line too.
+    no_source = sum(t["cited"]["no_source"] for t in tallies.values())
+    undet = sum(1 for r in checked
+                if r["truth"] == "undetermined" and r["cited"] == "no_source")
     cited_share, cited_low, cited_high = audit_tool.overall(tallies, "cited", "supported")
 
     weakest = min(tallies, key=lambda k: tallies[k]["truth"]["accurate"] / tallies[k]["checked"])
@@ -193,17 +198,17 @@ def build(run: dict, number: int, previous: dict | None = None) -> str:
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Accuracy audit: {truth_share:.0%} accurate in our own self-check | HD Research Hub</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="We sampled {len(checked)} statements from across the HD Research Hub at random and checked each one against its cited source. {truth_share:.0%} are accurate in Claude's self-check, and {cited_share:.0%} are fully supported by the source they cite. Here is the method, every failure, and the full sample."/>
+<meta name="description" content="We sampled {len(checked)} statements from across the HD Research Hub at random and checked each one against its cited source, or recorded that it cites none ({no_source} of {len(checked)}). {truth_share:.0%} are accurate in Claude's self-check, and {cited_share:.0%} are fully supported by the source they cite. Here is the method, every failure, and the full sample."/>
 <link rel="canonical" href="https://hdresearch.xyz/accuracy.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="HD Research Hub"/>
 <meta property="og:title" content="{truth_share:.0%} accurate in Claude's self-check, {cited_share:.0%} fully supported by cited sources"/>
-<meta property="og:description" content="An audit of our own accuracy: {len(checked)} statements sampled at random, each checked against its source. {truth_share:.0%} accurate in this self-check, {cited_share:.0%} fully supported by the source cited, every failure published."/>
+<meta property="og:description" content="An audit of our own accuracy: {len(checked)} statements sampled at random, each checked against its source or recorded as citing none. {truth_share:.0%} accurate in this self-check, {cited_share:.0%} fully supported by the source cited, every failure published."/>
 <meta property="og:url" content="https://hdresearch.xyz/accuracy.html"/>
 <meta property="og:image" content="https://hdresearch.xyz/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="{truth_share:.0%} accurate in Claude's self-check, {cited_share:.0%} fully supported by cited sources"/>
-<meta name="twitter:description" content="{len(checked)} statements from the HD Research Hub sampled at random and checked against the source each one cites. Method, every failure and the full sample."/>
+<meta name="twitter:description" content="{len(checked)} statements from the HD Research Hub sampled at random and checked against the source each one cites, or recorded as citing none. Method, every failure and the full sample."/>
 <meta name="twitter:image" content="https://hdresearch.xyz/og-image.svg"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -277,7 +282,7 @@ body.audit .hidden {{ display: none; }}
 <div class="wrap">
 <p class="kicker">Accuracy audit, run {number}</p>
 <h1>How much of this site is right?</h1>
-<p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites. <b>{truth_share:.0%} are accurate in this self-check, and {cited_share:.0%} are fully supported by the source they cite.</b> Claude did the checking, and Claude wrote much of what was checked.</p>
+<p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites, or recorded that it cites none: {no_source} of the {len(checked)} named no source a reader could reach, so they count as a miss in the cited column and {undet} of them could not be judged true or false either. <b>{truth_share:.0%} are accurate in this self-check, and {cited_share:.0%} are fully supported by the source they cite.</b> Claude did the checking, and Claude wrote much of what was checked.</p>
 <p class="caution">{caution_line}</p>
 <p class="dates">Audited revision <b>{esc(rev)}</b> &middot; sample drawn with that commit's own hash as the seed &middot; checked by Claude, which also wrote much of the text being checked</p>
 

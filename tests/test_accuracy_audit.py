@@ -164,6 +164,16 @@ class Page(unittest.TestCase):
 class Metadata(unittest.TestCase):
     """What a search result or a shared link says has to match the headline."""
 
+    def test_the_page_says_how_many_statements_cited_nothing(self):
+        """38 of the 200 named no source, so "checked against its citation" alone misleads."""
+        page = (ROOT / "accuracy.html").read_text()
+        run = json.loads((ROOT / "data" / "accuracy_audit_002.json").read_text())
+        checked = [r for r in run["statements"] if not r.get("skip")]
+        none = sum(1 for r in checked if r["cited"] == "no_source")
+        lead = page.split('class="lead"')[1].split("</p>")[0]
+        self.assertIn("cites none", lead)
+        self.assertIn(f"{none} of the {len(checked)}", lead)
+
     def test_the_page_metadata_carries_both_numbers(self):
         page = (ROOT / "accuracy.html").read_text()
         head = page.split("</head>")[0]
