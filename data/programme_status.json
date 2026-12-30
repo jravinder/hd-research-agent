@@ -635,9 +635,9 @@
       ],
       "regions": {
         "us": {
-          "state": "trial",
-          "label": "Phase 1/2a",
-          "detail": "Early clinical stage, no filing.",
+          "state": "none",
+          "label": "No sites",
+          "detail": "The registry record lists sites in Denmark, France, Germany, Israel, the Netherlands and the UK, and none in the United States.",
           "source": {
             "label": "Registry record",
             "url": "https://clinicaltrials.gov/study/NCT05822908"
@@ -655,7 +655,7 @@
         "eu": {
           "state": "trial",
           "label": "Phase 1/2a sites open",
-          "detail": "The registry record lists sites in Denmark, France, Germany and the Netherlands, the Dutch sites active and no longer recruiting.",
+          "detail": "The registry record lists sites in Denmark, France, Germany and the Netherlands, the Dutch sites active and no longer recruiting. There are also recruiting sites in Israel, outside all three regulators.",
           "source": {
             "label": "Registry record",
             "url": "https://clinicaltrials.gov/study/NCT05822908"
@@ -1164,7 +1164,7 @@
         }
       ],
       "caveat": "This entry is our own reading of why the mechanism has not become a trial, not a company statement.",
-      "stopped": true
+      "stopped": false
     }
   ],
   "unverified": [

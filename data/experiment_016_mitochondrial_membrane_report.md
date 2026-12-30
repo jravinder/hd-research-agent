@@ -42,4 +42,4 @@ I read abstracts, not full text. The searches that were meant to find cardiolipi
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 16   # 32 papers, no model
 ```
-Raw records: `data/experiment_016_mitochondrial_membrane_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records: `data/experiment_016_mitochondrial_membrane_results.json`.

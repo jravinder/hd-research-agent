@@ -3,8 +3,11 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>HDinHD access, not a downloaded catalog | HD Research Hub</title>
+<meta name="description" content="Can this hub pull HDinHD research data without an account? We asked three public URLs and followed the redirects. It cannot: the explorer sends a logged-out visitor to a login page, and the run saved zero rows."/>
+<link rel="canonical" href="https://hdresearch.xyz/experiment-24.html"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="shared.css" rel="stylesheet"/>
 </head>
 <body class="bg-[#fdf9e9] text-[#1c1c13]" style="font-size:18px;">
@@ -14,16 +17,55 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #24 · October 4, 2026 · version 1</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #24 · October 4, 2026 · version 1 · web request only, no model</p>
   <h1 class="text-3xl font-bold mb-6">HDinHD access, not a downloaded catalog</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-<p>An unauthenticated client could pull perturbation studies, omics, gene sets, animal models, and GeM-HD genetics from HDinHD.</p>
-<h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-<p>Requested the Enroll-HD description, the account form, and explorer.hdinhd.org, and followed redirects. No login. No catalog download. The OAuth client id in the redirect was redacted before saving.</p>
-<h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-<p>The description and account form returned HTTP 200. Explorer redirected to the HDinHD login page. Ingest produced 0 rows. A future token (<code>HDINHD_TOKEN</code>) can flow through <code>src/hdinhd.py</code>; until then the only local catalog is a synthetic test fixture, labeled as not HDinHD data.</p>
-<p class="mt-4 text-sm text-stone-600">Public description: <a class="underline" href="https://enroll-hd.org/for-researchers/hdinhd/">enroll-hd.org/for-researchers/hdinhd</a>. Full write-up: <a class="underline" href="data/experiment_024_hdinhd_report.md">data/experiment_024_hdinhd_report.md</a>.</p>
-<p class="mt-6 text-sm text-stone-500">updated by publishing the logged-out probe.</p>
+  <p class="mb-6">HDinHD is a Huntington's disease research data portal, described on the Enroll-HD pages for researchers, that collects things this hub would genuinely like to read: experiments where a gene or drug was perturbed, omics datasets, curated gene sets, animal model records, and summaries from the GeM-HD genetics study. This run asked a simple infrastructure question and got a clear no. The portal's data explorer sends a logged-out visitor to a login page, so nothing was downloaded and nothing was added to this site.</p>
+  <p class="mb-4"><strong>Date:</strong> October 4, 2026</p>
+  <p class="mb-4"><strong>What was used:</strong> three public web addresses, requested once each, with redirects followed. No account, no password, no catalog download.</p>
+  <p class="mb-4"><strong>Who ran it:</strong> a plain HTTP client in <code>src/hdinhd.py</code>. No local or hosted language model was called, so there is no model reasoning on this page.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">Every data source behind this site is a free public API that needs no sign-in. Before building anything on HDinHD, we wanted to know whether it belongs in that group. So: can a script with no account and no credential read HDinHD's perturbation studies, omics datasets, gene sets, animal models and GeM-HD genetics, the way it already reads PubMed and ClinicalTrials.gov?</p>
+  <p class="mb-4">Two words are worth unpacking before the method. <strong>GeM-HD</strong> is the Genetic Modifiers of Huntington's Disease work, the large genetics effort that looks for other genes that shift when symptoms begin. <strong>Ingest</strong> is our word for taking rows from an outside source, normalizing them into this project's own shape, and saving them where later experiments and the chatbot can read them.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What we did</h2>
+  <p class="mb-4">On October 4, 2026 the client requested three public URLs and followed every redirect to its destination:</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+    <li>the public description of HDinHD on the Enroll-HD site,</li>
+    <li>the HDinHD account application form,</li>
+    <li>the HDinHD data explorer at explorer.hdinhd.org.</li>
+  </ul>
+  <p class="mb-4">It did not submit the account form, did not log in, and did not download any catalog rows. The responses were saved to <code>data/hdinhd_access.json</code>. The redirect to the login page carries an OAuth client id, the identifier a site hands to its own sign-in service, and that id was replaced with the word <code>redacted</code> before the file was saved.</p>
+  <p class="mb-4">The saved probe was then passed to the normalizer, <code>src/hdinhd.py</code>, to see how many usable rows it would produce. That normalizer accepts a catalog only when the caller hands it records; it will not invent any. The tests for it run against <code>tests/fixtures/hdinhd_catalog.json</code>, a small made-up file that is labeled synthetic in the file itself and is not HDinHD data.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What came back</h2>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+    <li><strong>Description page:</strong> HTTP 200, meaning the page loaded normally, and it stayed at <a class="underline" href="https://enroll-hd.org/for-researchers/hdinhd/" target="_blank" rel="noopener noreferrer">enroll-hd.org/for-researchers/hdinhd</a>. Not blocked.</li>
+    <li><strong>Account application form:</strong> HTTP 200 at <a class="underline" href="https://www.hdinhd.org/account-application/" target="_blank" rel="noopener noreferrer">hdinhd.org/account-application</a>. Not blocked.</li>
+    <li><strong>Data explorer:</strong> the request ended at the HDinHD WordPress login page, with a redirect on to an OAuth authorize address. Recorded as blocked.</li>
+    <li><strong>Rows added to this project:</strong> 0.</li>
+  </ul>
+  <p class="mb-4">The blocker, in the probe's own words, is that the HDinHD Explorer requires an approved account and OAuth sign-in. Getting one means applying through the account form and accepting the data-use agreement, which is a manual step a person has to take. No <code>HDINHD_TOKEN</code> or equivalent secret is configured in this project, so no catalog rows were fetched.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">Three degrees of possibility</h2>
+  <p class="mb-4">The run recorded what is reachable today and what is not, so that a later experiment does not have to re-test it:</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+    <li><strong>Public description only. Available now.</strong> The Enroll-HD page names the collections: perturbation studies, omics, gene sets, animal models and GeM-HD genome-wide association summaries. The counts printed on that page are promotional copy, and they were deliberately not copied into this project as data.</li>
+    <li><strong>Approved researcher account. Not available now.</strong> Once an account is approved, a person can use Explorer in a browser. We found no documented anonymous bulk API for any of those five tables.</li>
+    <li><strong>Future credentialed ingest. Not available now.</strong> If an export or a session cookie is ever offered through an <code>HDINHD_TOKEN</code> environment variable, the <code>ingest_catalog()</code> function already accepts that shape and knows five record kinds: perturbation, omics, gene_set, animal_model and gem_hd. Nothing is downloaded until that credential exists.</li>
+  </ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What this does not show</h2>
+  <p class="mb-4">A logged-out request cannot see what sits behind the account, so this says nothing about how much data an approved researcher can export, or in what format. It is not evidence that HDinHD is closed or unhelpful; it is a portal with an application process and a data-use agreement, which is a normal and reasonable arrangement for curated research data. It also tells you nothing scientific about Huntington's disease: no paper was read, no number was analyzed, and no finding was produced. The only local catalog file in this repository is the synthetic test fixture, which exists to test code and must never be read as HDinHD content. Until a credential exists, experiments on this site must not cite HDinHD tables.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <pre class="mb-4 p-4 overflow-x-auto text-sm"><code>python3 -c "import sys; sys.path.insert(0,'src'); import hdinhd; \
+  hdinhd.write_access_log(hdinhd.probe_access(), 'data/hdinhd_access_live.json')"</code></pre>
+  <p class="mb-4">That writes a fresh probe to a separate live file and leaves the reviewed record in place. Reviewed record: <code>data/hdinhd_access.json</code>.</p>
+
+  <p class="mt-6 text-sm text-stone-600">Public description: <a class="underline" href="https://enroll-hd.org/for-researchers/hdinhd/" target="_blank" rel="noopener noreferrer">enroll-hd.org/for-researchers/hdinhd</a>. Account form: <a class="underline" href="https://www.hdinhd.org/account-application/" target="_blank" rel="noopener noreferrer">hdinhd.org/account-application</a>. Full write-up: <a class="underline" href="data/experiment_024_hdinhd_report.md">data/experiment_024_hdinhd_report.md</a>. Saved responses: <a class="underline" href="data/hdinhd_access.json">data/hdinhd_access.json</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Published from the logged-out probe. No HDinHD rows were invented.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-024">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

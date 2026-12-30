@@ -99,13 +99,39 @@ def statement_row(row: dict) -> str:
 </article>'''
 
 
-def build(run: dict, number: int) -> str:
+def movement(previous: dict, tallies: dict) -> str:
+    """One row per kind: what the accurate share was last run and what it is now."""
+    was = audit_tool.tally(previous)
+    rows = []
+    for kind, t in tallies.items():
+        old = was.get(kind)
+        if not old:
+            continue
+        then = old["truth"]["accurate"] / old["checked"]
+        now = t["truth"]["accurate"] / t["checked"]
+        step = now - then
+        tone = "ok" if step > 0.01 else "bad" if step < -0.01 else "mid"
+        rows.append(f'''<tr>
+<th scope="row">{esc(TYPE_LABELS[kind])}</th>
+<td class="num">{then:.0%}</td>
+<td class="num big">{now:.0%}</td>
+<td class="num"><span class="chip {tone}">{step:+.0%}</span></td>
+</tr>''')
+    return "".join(rows)
+
+
+def build(run: dict, number: int, previous: dict | None = None) -> str:
     tallies = audit_tool.tally(run)
     checked = [r for r in run["statements"] if not r.get("skip")]
     skipped = [r for r in run["statements"] if r.get("skip")]
     rev = run["revision"][:7]
 
     truth_share, truth_low, truth_high = audit_tool.overall(tallies, "truth", "accurate")
+    # Some sampled statements name no source a reader can reach. The page has always
+    # counted them as a miss in the cited column; it now says so in the opening line too.
+    no_source = sum(t["cited"]["no_source"] for t in tallies.values())
+    undet = sum(1 for r in checked
+                if r["truth"] == "undetermined" and r["cited"] == "no_source")
     cited_share, cited_low, cited_high = audit_tool.overall(tallies, "cited", "supported")
 
     weakest = min(tallies, key=lambda k: tallies[k]["truth"]["accurate"] / tallies[k]["checked"])
@@ -136,6 +162,32 @@ def build(run: dict, number: int) -> str:
     skip_text = ", ".join(f"{count} {SKIP_LABELS.get(reason, reason)}"
                           for reason, count in sorted(skip_counts.items(), key=lambda kv: -kv[1]))
 
+    if previous:
+        prev_share, prev_low, prev_high = audit_tool.overall(
+            audit_tool.tally(previous), "truth", "accurate")
+        caution_line = (
+            "The method was written and committed before the first sample was drawn and has not "
+            "changed since. This run is a fresh random draw taken after the wrong statements the "
+            f"first run found were corrected: {prev_share:.0%} accurate then, {truth_share:.0%} "
+            "now, two separate samples whose ranges overlap, so read the move as a reading rather "
+            "than as proof the fixes caused it. The failures below are still on the pages as this "
+            "run found them, and every statement is listed, including the ones we got wrong.")
+    else:
+        caution_line = (
+            "The method was written and committed before the sample was drawn, and nothing found "
+            "here was quietly fixed first: the failures below are still on the pages as the audit "
+            "found them, and the fixes come after the count. Every statement is listed, including "
+            "the ones we got wrong.")
+
+    moved = movement(previous, tallies) if previous else ""
+    moved_block = f'''<h2>What moved since run {number - 1}</h2>
+<div class="scroll"><table>
+<thead><tr><th>Kind</th><th>Run {number - 1}</th><th>Run {number}</th><th>Change</th></tr></thead>
+<tbody>
+{moved}
+</tbody></table></div>
+<p class="caution"><b>This comparison cannot show that the fixes caused the improvement.</b> The two runs sampled different statements and their 95% ranges overlap ({prev_low:.0%} to {prev_high:.0%} then, {truth_low:.0%} to {truth_high:.0%} now), so the difference is not statistically separable from chance: with 50 statements a kind, a swing of about 14 points either way is within the noise. What the fixes did directly is narrower and can be stated exactly: every statement run {number - 1} judged plainly wrong was corrected or removed, and two recurring citation faults were fixed at their source, a drug code being turned into a link to a PubMed record that does not exist, and a card-level source list being labelled as though it cited every line. That relabelling does not flatter the source column here: the method counts a source listed anywhere on the same card as one the reader can reach, so those statements counted as citing something both times.</p>''' if previous else ""
+
     frame = run["frame"]
     frame_text = ", ".join(f'{TYPE_LABELS[k].lower()} {frame["by_type"][k]:,}'
                            for k in audit_tool.TYPES)
@@ -144,17 +196,19 @@ def build(run: dict, number: int) -> str:
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Accuracy audit: how much of this site is right? | HD Research Hub</title>
+<title>Accuracy audit: {truth_share:.0%} accurate in our own self-check | HD Research Hub</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<meta name="description" content="We sampled {len(checked)} statements from across the HD Research Hub at random and checked each one against its cited source. {truth_share:.0%} are accurate. Here is the method, every failure, and the full sample."/>
+<meta name="description" content="We sampled {len(checked)} statements from across the HD Research Hub at random and checked each one against its cited source, or recorded that it cites none ({no_source} of {len(checked)}). {truth_share:.0%} are accurate in Claude's self-check, and {cited_share:.0%} are fully supported by the source they cite. Here is the method, every failure, and the full sample."/>
 <link rel="canonical" href="https://hdresearch.xyz/accuracy.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="HD Research Hub"/>
-<meta property="og:title" content="How much of this site is right?"/>
-<meta property="og:description" content="An audit of our own accuracy: {len(checked)} statements sampled at random, each checked against its source, with every failure published."/>
+<meta property="og:title" content="{truth_share:.0%} accurate in Claude's self-check, {cited_share:.0%} fully supported by cited sources"/>
+<meta property="og:description" content="An audit of our own accuracy: {len(checked)} statements sampled at random, each checked against its source or recorded as citing none. {truth_share:.0%} accurate in this self-check, {cited_share:.0%} fully supported by the source cited, every failure published."/>
 <meta property="og:url" content="https://hdresearch.xyz/accuracy.html"/>
 <meta property="og:image" content="https://hdresearch.xyz/og-image.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{truth_share:.0%} accurate in Claude's self-check, {cited_share:.0%} fully supported by cited sources"/>
+<meta name="twitter:description" content="{len(checked)} statements from the HD Research Hub sampled at random and checked against the source each one cites, or recorded as citing none. Method, every failure and the full sample."/>
 <meta name="twitter:image" content="https://hdresearch.xyz/og-image.svg"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -228,8 +282,8 @@ body.audit .hidden {{ display: none; }}
 <div class="wrap">
 <p class="kicker">Accuracy audit, run {number}</p>
 <h1>How much of this site is right?</h1>
-<p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites. {truth_share:.0%} are accurate.</p>
-<p class="caution">The method was written and committed before the sample was drawn, and nothing found here was quietly fixed first: the failures below are still on the pages as the audit found them, and the fixes come after the count. Every statement is listed, including the ones we got wrong.</p>
+<p class="lead">We took {len(checked)} statements from across these pages at random, {run["per_type"]} of each kind, and checked every one against the source it cites, or recorded that it cites none: {no_source} of the {len(checked)} named no source a reader could reach, so they count as a miss in the cited column and {undet} of them could not be judged true or false either. <b>{truth_share:.0%} are accurate in this self-check, and {cited_share:.0%} are fully supported by the source they cite.</b> Claude did the checking, and Claude wrote much of what was checked.</p>
+<p class="caution">{caution_line}</p>
 <p class="dates">Audited revision <b>{esc(rev)}</b> &middot; sample drawn with that commit's own hash as the seed &middot; checked by Claude, which also wrote much of the text being checked</p>
 
 <div class="big-n">
@@ -246,6 +300,8 @@ body.audit .hidden {{ display: none; }}
 </tbody></table></div>
 <p class="caution">Accurate means the statement holds up, whatever it cites. Source supports it is a stricter question asked only of the statements that do cite something: whether the cited paper, registry record or file actually carries the claim. No source counts the statements that cite nothing at all, which we judged against published knowledge instead.</p>
 <p class="caution"><b>{esc(TYPE_LABELS[weakest])} is our weakest category</b>, at {pct(tallies[weakest]["truth"]["accurate"], tallies[weakest]["checked"])} accurate. That is what we expected: the further a statement travels from a record someone else keeps, the more of it is ours to get wrong. The pattern inside it is consistent, too. Most of what fails is not invention but overreach, a hedged mechanism written as a finding, or a citation attached to a sentence the cited paper never addresses.</p>
+
+{moved_block}
 
 <h2>Everything that failed</h2>
 <p class="caution">{len(wrong)} statements are wrong and {len(thin)} are partly right, overstated, or carry a citation that does not support them. All of them are listed, with what we checked them against.</p>
@@ -323,7 +379,8 @@ def render() -> str:
     if not numbers:
         raise SystemExit("no accuracy audit run found in data/")
     number = numbers[-1]
-    return build(audit_tool.load_run(number), number)
+    previous = audit_tool.load_run(numbers[-2]) if len(numbers) > 1 else None
+    return build(audit_tool.load_run(number), number, previous)
 
 
 def main() -> int:

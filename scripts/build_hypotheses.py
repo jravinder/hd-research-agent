@@ -27,10 +27,11 @@ from evidence_quality import ENDPOINT_LABELS, MODEL_LABELS, describe  # noqa: E4
 DATA = ROOT / "data"
 OUTPUT = ROOT / "hypotheses.html"
 
-# A PMID is 7 to 9 digits with no leading zero, standing on its own. Without the
-# guards, a drug code such as PF-06409577 or RGT-0474060 was turned into a link to
-# a PubMed record that does not exist, which the accuracy audit caught twice.
-PMID_RE = re.compile(r"(?<![\w./-])(?!0)(\d{7,9})(?![\w/-])")
+# A PMID is 7 to 9 digits with no leading zero, standing on its own, or written
+# after the PMID- prefix a source key uses. Without the guards, a drug code such as
+# PF-06409577 or RGT-0474060, or the tail of a preprint DOI, was turned into a link
+# to a PubMed record that does not exist, which the accuracy audit caught twice.
+PMID_RE = re.compile(r"(?:(?<=PMID-)|(?<![\w.\-/]))([1-9]\d{6,8})\b(?!\.\d)")
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
 URL_RE = re.compile(r"(https://[^\s<>\"')]+)")
 EXP_RE = re.compile(r"\b(EXP-\d{3})\b")

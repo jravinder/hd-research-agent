@@ -42,4 +42,4 @@ I read abstracts, not full text. After loosening, this corpus is overwhelmingly 
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 23   # 87 papers, no model
 ```
-Raw records, with both the original and loosened searches: `data/experiment_023_thiamine_biotin_tca_rescue_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records, with both the original and loosened searches: `data/experiment_023_thiamine_biotin_tca_rescue_results.json`.
