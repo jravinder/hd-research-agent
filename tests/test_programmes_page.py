@@ -139,6 +139,15 @@ class RenderTests(unittest.TestCase):
 
 
 class FreshnessTests(unittest.TestCase):
+    """Freshness is measured against the data's own date, which the tests set."""
+
+    def setUp(self):
+        self.anchor = build_programmes.ANCHOR
+        build_programmes.ANCHOR = date.today()
+
+    def tearDown(self):
+        build_programmes.ANCHOR = self.anchor
+
     def test_recent_dates_are_flagged_and_old_ones_are_not(self):
         self.assertTrue(build_programmes.fresh(str(date.today())))
         self.assertTrue(build_programmes.fresh(str(date.today() - timedelta(days=10))))
@@ -147,6 +156,11 @@ class FreshnessTests(unittest.TestCase):
 
     def test_a_future_date_is_not_flagged_as_new(self):
         self.assertFalse(build_programmes.fresh(str(date.today() + timedelta(days=5))))
+
+    def test_the_anchor_follows_the_data_file(self):
+        build_programmes.render()
+        data = json.loads((ROOT / "data" / "programme_status.json").read_text())
+        self.assertEqual(str(build_programmes.ANCHOR), data["generated"])
 
 
 class RealDataTests(unittest.TestCase):
