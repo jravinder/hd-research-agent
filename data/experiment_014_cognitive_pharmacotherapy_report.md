@@ -48,4 +48,4 @@ I read abstracts, not full text. The claim that antidopaminergic medication harm
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 14   # 48 papers, no model
 ```
-Raw records: `data/experiment_014_cognitive_pharmacotherapy_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records: `data/experiment_014_cognitive_pharmacotherapy_results.json`.
