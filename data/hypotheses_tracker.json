@@ -440,8 +440,8 @@
     {
       "id": "h024",
       "drug": "Votoplam (Novartis)",
-      "target": "HTT protein aggregation / PDE10A pathway / striatal neuroprotection",
-      "rationale": "Votoplam is Novartis's HD candidate with the largest active clinical program: Phase 3 trial NCT07326709 (770 patients, started March 2026), plus Phase 2 extension NCT06254482 (144 patients). HDBuzz May 2026: 2-year votoplam data suggests disease progression may slow. With 770 patients enrolled, this is the biggest HD drug trial currently running. If positive, it would be the first disease-modifying treatment approved for HD.",
+      "target": "HTT pre-mRNA splicing / huntingtin protein lowering",
+      "rationale": "Votoplam (PTC518) is an oral huntingtin mRNA splice modulator from PTC Therapeutics and Novartis (https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/). It lowers the huntingtin protein. Phase 3 trial NCT07326709 started in March 2026 and plans to include 770 patients. That is the largest planned enrollment among the active HD drug trials we track. The Phase 2 extension NCT06254482 has 144 patients. In April 2026, PTC reported slower decline at month 24 in the extension (https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html). That comparison used natural-history controls, not a placebo group. The Phase 3 trial is the randomised test. An earlier version of this card named the PDE10A pathway as a target. We found no source for that, so we removed it.",
       "scores": [
         76
       ],
@@ -450,15 +450,16 @@
       ],
       "status": "in_trials",
       "evidence_for": [
-        "NCT07326709: Phase 3 RCT, 770 patients (the largest active HD drug trial), started March 2026",
+        "NCT07326709: Phase 3 RCT, 770 patients planned (the largest planned enrollment among the active HD drug trials we track), started March 2026",
         "NCT06254482: Phase 2 extension, 144 patients (ACTIVE_NOT_RECRUITING)",
-        "HDBuzz May 2026: 2-year data suggests disease progression may slow",
+        "PIVOT-HD (NCT05358717) met its primary endpoint: dose-dependent lowering of huntingtin protein in blood at week 12 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12847458/)",
+        "PTC press release, April 2026: slower decline at month 24 in the extension study, against natural-history controls (https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html)",
         "Novartis backing: substantial resources for trial execution and regulatory navigation"
       ],
       "evidence_against": [
-        "Phase 2 data showed slowing rather than reversal \u2014 modest effect size",
-        "Mechanism of action not publicly detailed \u2014 reduces interpretability for combination strategies",
-        "770-patient Phase 3 is still recruiting \u2014 final readout is years away"
+        "The month-24 result compares patients with natural-history controls, not with a placebo group, so it cannot prove a benefit",
+        "Lower huntingtin in blood is a biomarker result. It does not yet show that patients do better",
+        "The Phase 3 trial NCT07326709 is still recruiting, so its result is years away"
       ],
       "source": "NCT07326709-NCT06254482-HDBUZZ-MAY2026"
     },
