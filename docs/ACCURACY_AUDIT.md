@@ -64,3 +64,28 @@ python3 scripts/accuracy_audit.py verify --run 2
 python3 scripts/accuracy_audit.py report --run 2
 python3 scripts/build_accuracy.py
 ```
+
+## Runs so far
+
+| Run | Revision | Frame | Accurate (weighted) | Cited source supports it |
+|-----|----------|-------|---------------------|--------------------------|
+| 1 | `d50c0c3` | 3,681 statements | 62% (54 to 69) | 34% |
+| 2 | `4589d1e` | 3,692 statements | 70% (63 to 77) | 32% |
+
+Both figures are a self-check by Claude, which wrote much of the text. Not every sampled
+statement cites anything: 38 of run 2's 200 named no source a reader could reach, which counts
+as a miss in the cited column, and 7 of those could not be judged true or false either. The two runs sampled
+different statements and their ranges overlap, so the move from 62% to 70% is a reading, not
+proof that the fixes caused it.
+
+Run 2 was drawn after the ten statements run 1 found plainly wrong had been corrected and
+after two recurring citation faults were fixed at their source: a drug code turned into a link
+to a PubMed record that does not exist, and a card's source list labelled as though it cited
+every line beneath it. The method did not change between the runs, and run 1's data file is
+never edited.
+
+Two things to keep in mind when reading the move. The samples are independent draws, so part
+of any change is chance, and at 50 statements a kind that is about 14 points either way. And
+the relabelled source lists do not flatter the source column: the rule has always counted a
+source listed anywhere on the same card as one the reader can reach, so those statements
+counted as citing something in both runs.

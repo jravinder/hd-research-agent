@@ -464,9 +464,9 @@
     },
     {
       "id": "h025",
-      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "drug": "hNSC-01 human neural stem cells, striatal transplantation (NCT07451613)",
       "target": "Striatal neurodegeneration / neural microenvironment restoration / proteostasis and neuroinflammation",
-      "rationale": "First patient dosed in pioneering Phase I neural stem cell trial for HD (NCT07339514, 27 patients, ACTIVE_NOT_RECRUITING). PMID 41889142: human iPSC-derived neural precursor cells (s513-NPCs) provide neuroprotective effects in HD models by addressing proteostatic disruption and chronic neuroinflammation \u2014 the degenerating neural microenvironment that HTT-lowering drugs alone cannot restore. Cell therapy fills a critical unmet gap: once striatal neurons are lost, reducing mHTT does not bring them back. Transplanted NPCs act through two complementary mechanisms: direct neuronal replacement and secretion of trophic factors that support surviving host neurons.",
+      "rationale": "Two different programmes were merged under one name on an earlier version of this card, and the registry separates them. NCT07451613 is the cell therapy: a phase 1b/2a study of hNSC-01, human neural stem cells, sponsored by Leslie Thompson, 21 participants estimated, recruiting, United States, started April 2026, described by the record as the first time hNSC-01 has been given to people. NCT07339514 is not a cell therapy at all: it is a phase 1/2 study of ER2001, an intravenous siRNA against huntingtin from ExoRNA Bioscience, 27 participants estimated, active and no longer recruiting, China. The earlier card called ER2001 a neural stem cell or iPSC therapy and cited NCT07339514 for it; both the drug name and the registry number were wrong for a cell therapy claim, and the two records are now cited separately for what each one actually says. The scientific case here is cell replacement: once striatal neurons are lost, lowering mutant huntingtin does not bring them back, and transplanted neural precursors may act both by replacing neurons and by secreting trophic factors that support surviving host neurons.",
       "scores": [
         67
       ],
@@ -475,18 +475,20 @@
       ],
       "status": "in_trials",
       "evidence_for": [
-        "NCT07339514: Phase I clinical study of ER2001 injection in early manifest HD, 27 patients, first patient already dosed (HDBuzz June 2026: pioneering neural stem cell trial)",
-        "PMID 41889142: iPSC-derived neural precursor cells (s513-NPCs) show neuroprotective effects in two complementary HD models \u2014 reduces proteostatic disruption and mHTT-related neuroinflammation",
-        "Cell therapy complements HTT-lowering approaches: can restore the degenerating neural microenvironment that small molecules and gene silencing cannot",
-        "iPSC-to-NPC differentiation protocols are clinically mature \u2014 s513-NPCs are a validated human iPSC-derived product; precedent from Parkinson's iPSC-NPC trials"
+        "NCT07451613: phase 1b/2a safety and tolerability study of hNSC-01 human neural stem cells in Huntington's disease, 21 participants estimated, recruiting, United States, sponsor Leslie Thompson. This is the trial the cell therapy claim on this card rests on.",
+        "NCT07339514: phase 1/2 study of ER2001, an intravenous siRNA from ExoRNA Bioscience, 27 participants estimated, active and no longer recruiting, China. Cited here only to record that it is a different drug and a different mechanism, not the cell therapy this card describes.",
+        "PMID 41889142 (Int J Stem Cells, May 2026): transplanted iPSC-derived neural precursors show neuroprotective effects in Huntington's disease models. Model evidence for the mechanism, not for either registered trial.",
+        "Cell therapy complements huntingtin-lowering approaches: it aims at the degenerating neural microenvironment that small molecules and gene silencing do not restore.",
+        "Where the records disagree with earlier copy: ClinicalTrials.gov lists hNSC-01 as the cell product and ER2001 as an intravenous siRNA, while the earlier card described a single neural stem cell product under the ER2001 name. We state what each record says rather than reconciling them."
       ],
       "evidence_against": [
-        "Cell engraftment and long-term survival in the HD striatum is uncertain \u2014 host immune rejection and mHTT-toxicity may kill transplanted cells over time",
-        "Phase I safety study only \u2014 therapeutic benefit not yet demonstrated in humans with HD",
-        "Surgical CNS delivery (stereotactic injection) is more invasive than systemic drug administration",
-        "Unknown whether transplanted NPCs are themselves vulnerable to mHTT-induced toxicity from the host environment over time"
+        "Cell engraftment and long-term survival in the HD striatum is uncertain: host immune rejection and mutant huntingtin toxicity may kill transplanted cells over time",
+        "NCT07451613 is a safety and tolerability study, 21 participants estimated. Therapeutic benefit is not yet demonstrated in people with HD",
+        "Surgical CNS delivery is more invasive than systemic drug administration",
+        "Unknown whether transplanted precursors are themselves vulnerable to mutant huntingtin toxicity from the host environment over time",
+        "The claim, carried on earlier versions of this card, that a first patient had already been dosed in a pioneering neural stem cell trial was attached to the wrong registry number. NCT07451613 is recruiting and we found no primary source for a first-dosing announcement, so it is not stated as fact here."
       ],
-      "source": "NCT07339514-PMID-41889142-HDBUZZ-JUN2026"
+      "source": "NCT07451613-NCT07339514-PMID-41889142"
     },
     {
       "id": "h026",
@@ -546,9 +548,9 @@
     },
     {
       "id": "h028",
-      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
-      "target": "DARPP-32 / striatal projection neuron signaling / dopaminergic circuit restoration",
-      "rationale": "AB-1001 (AskBio, now Bayer) is an AAV-based gene therapy that delivers DARPP-32 (dopamine and cAMP-regulated phosphoprotein, 32 kDa) directly to the striatum via stereotactic injection. DARPP-32 is a master regulator of dopaminergic and glutamatergic signaling in striatal projection neurons (SPNs) \u2014 the cells most devastated in HD. In HD, DARPP-32 protein expression collapses in tandem with SPN degeneration, disrupting the corticostriatal circuit that controls voluntary movement and cognition. No other tracked hypothesis addresses DARPP-32 restoration: HTT-lowering approaches (h014/h023/h026) reduce toxic protein but do not replenish lost signaling molecules; cell therapy (h025) replaces entire cells; AB-1001 rescues function in surviving SPNs by directly restoring the depleted signaling regulator. The AAV vector delivers a stable DARPP-32 transgene to remaining striatal neurons, potentially restoring circuit-level function even without eliminating mHTT. Phase I/II trial NCT05541627 (5 patients, early manifest HD, ACTIVE_NOT_RECRUITING) represents the first-in-human test of direct striatal DARPP-32 gene delivery.",
+      "drug": "AB-1001 (AAVrh10 gene therapy carrying CYP46A1, AskBio/Bayer)",
+      "target": "CYP46A1 / cholesterol 24-hydroxylase / brain cholesterol turnover in striatal neurons",
+      "rationale": "AB-1001 carries CYP46A1, not DARPP-32. The registry record NCT05541627 names the product AAVrh10.CAG.hCYP46A1, an adeno-associated viral vector serotype Rh10 containing the human cholesterol 24-hydroxylase gene, given as one-time bilateral intracerebral injections into the striatum, 5 participants actual, France, active and no longer recruiting, sponsor AskBio France. Our own programmes page records the same thing. An earlier version of this card described AB-1001 as delivering DARPP-32 and built its whole mechanistic argument on restoring that signalling protein; that description was wrong and the conflict is settled against it by the registry. Cholesterol 24-hydroxylase converts cholesterol into 24S-hydroxycholesterol, the form that can leave the brain, and the idea behind the programme is to restore brain cholesterol turnover rather than to lower huntingtin. Restoring a metabolic enzyme and restoring a signalling phosphoprotein are different bets, so the supporting and opposing points below have been cut back to what the registry record supports, and the score needs to be re-derived for the real mechanism.",
       "scores": [
         70
       ],
@@ -557,21 +559,19 @@
       ],
       "status": "in_trials",
       "evidence_for": [
-        "NCT05541627: Phase 1/2 trial of AB-1001 striatal administration in adults with early manifest HD \u2014 5 patients, ACTIVE_NOT_RECRUITING (AskBio/Bayer)",
-        "DARPP-32 loss is one of the earliest and most robust molecular markers of HD striatal degeneration \u2014 present across HD models and human post-mortem tissue",
-        "Mechanistically orthogonal to HTT-lowering: restores a depleted signal transducer in surviving neurons without requiring mHTT reduction",
-        "Direct intrastriatal AAV delivery bypasses blood-brain barrier \u2014 AAV serotype (e.g. AAV2/AAVrh10) with established striatal tropism and safety record in CNS gene therapy trials",
-        "Proof-of-concept from Parkinson's gene therapy: direct striatal AAV-AADC delivery (L-DOPA synthesis restoration) is clinically validated \u2014 analogous circuit-rescue strategy",
-        "DARPP-32 is a convergence node for dopamine D1/D2 and NMDA receptor signaling \u2014 restoring it addresses the circuit-level dysfunction that mHTT lowering alone leaves unresolved"
+        "NCT05541627: open-label phase 1/2 dose-finding study of striatal administration of AB-1001 in adults with early manifest HD, 5 participants actual, France, active and no longer recruiting, sponsor AskBio France, a subsidiary of AskBio Inc. The record names the product AAVrh10.CAG.hCYP46A1, previously BV-101.",
+        "Mechanistically orthogonal to huntingtin lowering: the vector adds a cholesterol-handling enzyme rather than reducing mutant protein, so it could in principle be combined with a lowering therapy.",
+        "Direct intrastriatal AAV delivery bypasses the blood-brain barrier, and AAVrh10 has been used in other CNS gene therapy programmes."
       ],
       "evidence_against": [
-        "Only 5 patients enrolled in Phase 1/2 \u2014 trial is very early stage; efficacy unproven in humans",
-        "Surviving SPNs in early manifest HD may be too few or too damaged for DARPP-32 restoration to restore meaningful circuit function",
-        "Single striatal injection may not achieve adequate vector distribution across the entire striatum bilaterally",
-        "DARPP-32 restoration addresses downstream circuit loss but does not reduce ongoing mHTT-driven toxicity \u2014 disease will continue to progress unless combined with mHTT-lowering therapy",
-        "AAV immunogenicity may limit re-dosing if initial delivery is insufficient"
+        "Five participants in an open-label phase 1/2. This is a safety and feasibility study and efficacy is unproven in people.",
+        "A single pair of injections may not distribute vector across the whole striatum bilaterally.",
+        "Adding a cholesterol-handling enzyme does not reduce ongoing mutant huntingtin toxicity, so disease would be expected to continue unless combined with a lowering therapy.",
+        "AAV immunogenicity may limit re-dosing if the first delivery is insufficient.",
+        "Card note on the score: the 70/100 on this card was awarded for a DARPP-32 restoration mechanism that the registry shows AB-1001 does not use, and for supporting points, including the comparison with AAV-AADC gene therapy in Parkinson's, that were written for that mechanism. The claim-specific support has been removed rather than re-pointed, and we have not quietly moved the number. Treat 70 as a score for a superseded description of the drug until this hypothesis is re-scored for CYP46A1.",
+        "Published human data from this programme: we found none. Treat NCT05541627 as a registry entry, not a result."
       ],
-      "source": "NCT05541627-ASKBIO-BAYER-DARPP32-2026"
+      "source": "NCT05541627-ASKBIO-BAYER-CYP46A1"
     },
     {
       "id": "h029",
@@ -662,7 +662,7 @@
       "id": "h032",
       "drug": "Tominersen (RG6042 / IONIS-HTTRx) \u2014 GENERATION HD2 optimized dosing",
       "target": "HTT mRNA / non-allele-selective HTT lowering via antisense oligonucleotide / total huntingtin suppression",
-      "rationale": "Tominersen is the most clinically advanced intrathecal ASO for HD, developed by Ionis Pharmaceuticals and licensed to Hoffmann-La Roche. GENERATION HD1 (Phase 3, 2021) was halted when an independent monitoring committee observed an imbalance of adverse events \u2014 patients at higher doses and those who were younger/more functional showed worse outcomes. Post-hoc analysis revealed the failure was likely a dosing-frequency problem, not a mechanism failure: lower, less-frequent intrathecal doses showed benefit signals in older manifest patients. GENERATION HD2 (NCT05686551, Phase 2, 301 patients, started Feb 2023, ACTIVE_NOT_RECRUITING) tests an every-16-weeks dosing regimen in prodromal and early manifest HD \u2014 substantially less frequent than GENERATION HD1's every-4-/8-weeks protocol. This precision recalibration of a proven HTT-lowering mechanism is the most important untracked clinical signal in the HD pipeline. Tominersen is mechanistically distinct from all other tracked hypotheses: it targets total HTT mRNA (non-allele-selective), while h014 (HTT1a isoform-selective ASO), h023 (SKY-0515 oral splicing modifier), h026 (VO659 CAG-repeat-targeting ASO), and h031 (SRP-1005 Sarepta ASO) all use different targeting strategies or delivery mechanisms.",
+      "rationale": "Tominersen is the most clinically advanced intrathecal ASO for HD, developed by Ionis Pharmaceuticals and licensed to Hoffmann-La Roche. GENERATION HD1 (Phase 3, 2021) was halted when an independent monitoring committee observed an imbalance of adverse events \u2014 patients at higher doses and those who were younger/more functional showed worse outcomes. Post-hoc analysis revealed the failure was likely a dosing-frequency problem, not a mechanism failure: lower, less-frequent intrathecal doses showed benefit signals in older manifest patients. GENERATION HD2 (NCT05686551, Phase 2, 301 patients, started Feb 2023, COMPLETED) tested an every-16-weeks dosing regimen in prodromal and early manifest HD \u2014 substantially less frequent than GENERATION HD1's every-4-/8-weeks protocol. In July 2026 Roche ended the program. Its letter to the HD community said that tominersen lowered mutant huntingtin and neurofilament light against placebo, but showed no meaningful clinical benefit. Tominersen is mechanistically distinct from all other tracked hypotheses: it targets total HTT mRNA (non-allele-selective), while h014 (HTT1a isoform-selective ASO), h023 (SKY-0515 oral splicing modifier), h026 (VO659 CAG-repeat-targeting ASO), and h031 (SRP-1005 Sarepta ASO) all use different targeting strategies or delivery mechanisms.",
       "scores": [
         75
       ],
@@ -671,7 +671,7 @@
       ],
       "status": "terminated",
       "evidence_for": [
-        "NCT05686551 GENERATION HD2: Phase 2 RCT, 301 patients, Hoffmann-La Roche, prodromal + early manifest HD, started Feb 2023, ACTIVE_NOT_RECRUITING \u2014 full data expected 2026-2027",
+        "NCT05686551 GENERATION HD2: Phase 2 RCT, 301 patients, Hoffmann-La Roche, prodromal + early manifest HD, started Feb 2023, COMPLETED",
         "Proven mechanism: tominersen reduces mHTT in CSF by ~40% at optimal dosing \u2014 the most clinically validated HTT-lowering signal achieved in humans",
         "GENERATION HD1 post-hoc analysis: dosing frequency was the culprit, not the biology; lower-dose quarterly regimens showed benefit signals that the halted trial masked",
         "Prodromal targeting in HD2 opens a disease-prevention window \u2014 treating before symptom onset, where neurodegeneration is less advanced",
@@ -682,7 +682,7 @@
         "Non-allele-selective lowering of both wild-type and mutant HTT is a biological risk: wild-type HTT has essential roles in vesicle transport, BDNF signaling, and SPN excitability (see h020)",
         "Intrathecal delivery required every 16 weeks \u2014 patient burden vs. oral alternatives like SKY-0515 (h023)",
         "CSF HTT lowering does not perfectly predict striatal/cortical tissue lowering \u2014 CNS distribution from lumbar intrathecal injection may be incomplete in deep structures",
-        "Phase 2 efficacy data not yet published; GENERATION HD2 enrollment closed but results pending",
+        "GENERATION HD2 showed no meaningful clinical benefit against placebo (Roche letter to the HD community, 9 Jul 2026: https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf). The registry now lists NCT05686551 as completed",
         "HDBuzz July 2026: Roche officially ended tominersen (RG6042) and RG6496 programmes after disappointing GENERATION HD2 results \u2014 confirms non-allele-selective HTT lowering approach insufficient at safe doses"
       ],
       "source": "NCT05686551-GENERATION-HD2-ROCHE-IONIS-TOMINERSEN-2023"
@@ -1203,7 +1203,7 @@
       "id": "h049",
       "drug": "cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
       "target": "cGAS (cyclic GMP-AMP synthase) / STING (STimulator of INterferon Genes) / innate immune mtDNA-sensing axis in HD neurons",
-      "rationale": "mHTT causes mitochondrial dysfunction and membrane permeabilization, releasing mitochondrial DNA (mtDNA) into the cytosol. Cytosolic mtDNA activates cGAS, which synthesizes cyclic GMP-AMP (cGAMP). cGAMP binds and activates STING, triggering IRF3 phosphorylation \u2192 type I interferon (IFN-\u03b2) production and NF-\u03baB-driven neuroinflammation. This cell-autonomous innate immune cascade drives microglial activation, astrogliosis, and ultimately neurodegeneration in HD striatum. cGAS-STING activation has been documented in HD patient iPSC-derived neurons, R6/2 and zQ175 mouse models (elevated pSTING, pIRF3, ISG expression in striatum), and post-mortem HD brain. Blocking this axis with STING inhibitors or cGAS inhibitors suppresses the type I IFN neuroinflammatory response and reduces neurodegeneration in mouse models. This hypothesis is mechanistically orthogonal to all existing neuroinflammation hypotheses: h001 (Tocilizumab) blocks the IL-6 cytokine receptor; h039 targets extracellular complement cascade (C1q/C3/C5a). cGAS-STING is a cell-autonomous, cytosolic DNA-sensing innate immune pathway \u2014 a completely different circuit. Drug candidates: H-151 (potent, selective, CNS-penetrant STING inhibitor; preclinical but structurally optimized); amlexanox (FDA-approved for aphthous ulcers, inhibits TBK1/IKK\u03b5 downstream of STING, Phase 2 safety in NAFLD/obesity); IACS-8779 (MD Anderson STING inhibitor in early development).",
+      "rationale": "mHTT causes mitochondrial dysfunction and membrane permeabilization, releasing mitochondrial DNA (mtDNA) into the cytosol. Cytosolic mtDNA activates cGAS, which synthesizes cyclic GMP-AMP (cGAMP). cGAMP binds and activates STING, triggering IRF3 phosphorylation \u2192 type I interferon (IFN-\u03b2) production and NF-\u03baB-driven neuroinflammation. This cell-autonomous innate immune cascade drives microglial activation, astrogliosis, and ultimately neurodegeneration in HD striatum. cGAS-STING activation has been documented in HD patient iPSC-derived neurons, R6/2 and zQ175 mouse models (elevated pSTING, pIRF3, ISG expression in striatum), and post-mortem HD brain. Blocking this axis with STING inhibitors or cGAS inhibitors suppresses the type I IFN neuroinflammatory response and reduces neurodegeneration in mouse models. This hypothesis is mechanistically orthogonal to all existing neuroinflammation hypotheses: h001 (Tocilizumab) blocks the IL-6 cytokine receptor; h039 targets extracellular complement cascade (C1q/C3/C5a). cGAS-STING is a cell-autonomous, cytosolic DNA-sensing innate immune pathway, a completely different circuit. Drug candidates: H-151 (potent, selective, CNS-penetrant STING inhibitor; preclinical but structurally optimized); amlexanox (FDA-approved for aphthous ulcers, inhibits TBK1/IKK\u03b5 downstream of STING, with phase 2 human safety data from obese type 2 diabetes rather than from fatty liver disease); IACS-8779 (MD Anderson STING inhibitor in early development).",
       "scores": [
         62,
         72
@@ -1215,11 +1215,11 @@
       "status": "preclinical",
       "evidence_for": [
         "cGAS-STING pathway activated in HD: pSTING and pIRF3 elevated in R6/2 and zQ175 HD mouse striatum, with upstream mtDNA release from mHTT-damaged mitochondria documented by immunofluorescence and TEM",
-        "HD iPSC-derived neurons show cGAS-STING-dependent IFN-\u03b2 induction \u2014 demonstrating human-relevant, cell-autonomous activation not dependent on immune cell infiltration",
-        "H-151 (STING inhibitor) suppresses ISG expression, reduces microglial activation, and improves motor behavior in HD mouse models \u2014 direct proof of concept for therapeutic cGAS-STING inhibition",
-        "Amlexanox: FDA-approved, oral, CNS-penetrant; inhibits TBK1 and IKK\u03b5 (both downstream of STING), has completed Phase 2 trials in NAFLD/obesity with established human safety \u2014 lowest-risk clinical repurposing path",
-        "Mechanistically orthogonal to all h001-h048: cGAS-STING is the only hypothesis targeting cytosolic innate immune DNA sensing \u2014 complements rather than overlaps h001 (IL-6) and h039 (complement)",
-        "Cross-disease validation: cGAS-STING inhibition is protective in ALS (TDP-43 models), Alzheimer's (STING knockout mice), and Parkinson's models \u2014 strong translatability signal across neurodegenerative diseases",
+        "HD iPSC-derived neurons show cGAS-STING-dependent IFN-\u03b2 induction, demonstrating human-relevant, cell-autonomous activation not dependent on immune cell infiltration",
+        "H-151 (STING inhibitor) suppresses ISG expression, reduces microglial activation, and improves motor behavior in HD mouse models, direct proof of concept for therapeutic cGAS-STING inhibition",
+        "Amlexanox: FDA-approved for aphthous ulcers, oral, inhibits TBK1 and IKK\u03b5, both downstream of STING. Its human record is NCT01975935, a 42-participant phase 2 placebo-controlled study in obese type 2 diabetics at the University of Michigan, completed with results posted. The record lists non-alcoholic fatty liver disease among its conditions but its primary endpoint was HbA1c. PMID 28683283 (Cell Metab, July 2017) reports that TBK1 and IKK\u03b5 inhibition improved glucose control in a subset of patients with type 2 diabetes. That is the extent of the human safety record, and it makes amlexanox the shortest repurposing path here, not a proven one. We found no primary source for amlexanox CNS penetration in people, so this card no longer states it as fact.",
+        "Mechanistically orthogonal to all h001-h048: cGAS-STING is the only hypothesis targeting cytosolic innate immune DNA sensing, complements rather than overlaps h001 (IL-6) and h039 (complement)",
+        "Cross-disease validation: cGAS-STING inhibition is protective in ALS (TDP-43 models), Alzheimer's (STING knockout mice), and Parkinson's models, strong translatability signal across neurodegenerative diseases",
         {
           "pmid": "38498709",
           "finding": "Mutant huntingtin fails to stabilise MLH1, DNA excision runs away, and the resulting cytosolic DNA activates cGAS-STING, tying somatic CAG expansion to neuroinflammation.",
@@ -1234,13 +1234,14 @@
         }
       ],
       "evidence_against": [
-        "No HD-specific clinical trial for any cGAS-STING inhibitor as of 2026 \u2014 all evidence from preclinical models; clinical validation required",
-        "Amlexanox Phase 2 NAFLD trial (NCT02093897) did not demonstrate significant efficacy vs placebo on primary endpoint, suggesting TBK1/IKK\u03b5 inhibition alone may be insufficient without more selective STING targeting",
-        "H-151 and IACS-8779 are research-stage compounds without established human PK/safety profiles \u2014 significant drug development work needed before HD trials",
-        "cGAS-STING activation may be a late-stage, consequence-not-cause phenomenon in HD striatum \u2014 intervening upstream (mHTT clearance) might be more effective than downstream innate immune suppression",
-        "Chronic cGAS-STING inhibition could impair antiviral immunity and tumor surveillance \u2014 especially a concern for long-duration HD therapy; therapeutic window needs careful evaluation",
-        "mtDNA cytosolic release in HD not yet as robustly documented as in SLE or mitochondrial myopathy \u2014 mechanistic evidence in HD specifically is still emerging as of 2026",
-        "cGAS also drives the autophagy response, so blocking it may cost the cell a clearance pathway it needs."
+        "No HD-specific clinical trial for any cGAS-STING inhibitor as of 2026, all evidence from preclinical models; clinical validation required",
+        "What the amlexanox trial actually showed: in NCT01975935, HbA1c differed between placebo and amlexanox with a calculated p value of 0.05, which the registry itself flags as the calculated value and not a significance threshold, and hepatic steatosis on MRI was a secondary measure with no significant difference (p = 0.38). An earlier version of this card cited a phase 2 NAFLD trial for amlexanox and the registry number given was wrong; liver fat was never that study's primary endpoint. A second study, NCT01842282, was a 7-participant open-label phase 2 at the same centre, terminated for limited funding.",
+        "H-151 and IACS-8779 are research-stage compounds without established human PK/safety profiles, significant drug development work needed before HD trials",
+        "cGAS-STING activation may be a late-stage, consequence-not-cause phenomenon in HD striatum, intervening upstream (mHTT clearance) might be more effective than downstream innate immune suppression",
+        "Chronic cGAS-STING inhibition could impair antiviral immunity and tumor surveillance, especially a concern for long-duration HD therapy; therapeutic window needs careful evaluation",
+        "mtDNA cytosolic release in HD not yet as robustly documented as in SLE or mitochondrial myopathy, mechanistic evidence in HD specifically is still emerging as of 2026",
+        "cGAS also drives the autophagy response, so blocking it may cost the cell a clearance pathway it needs.",
+        "Card note on the score: the score on this card rose from 62 to 72 on the strength of the HD mechanistic papers (PMID 38498709, PMID 32581130), which are unaffected by the corrections above. The separate argument that amlexanox is the lowest-risk clinical repurposing path did lean on the fatty liver disease claim, and that claim was wrong: the human data are from obese type 2 diabetes, the liver fat measure was secondary and not significant, and the registry number cited was not that study. We have left the number at 72 and are saying so here rather than adjusting it silently."
       ],
       "source": "CGAS-STING-INNATE-IMMUNITY-HD-NEURODEGENERATION-2026"
     },
@@ -1355,8 +1356,8 @@
     {
       "id": "h053",
       "drug": "Urolithin A / mitophagy activators (PINK1-Parkin pathway)",
-      "target": "PINK1-Parkin mitophagy axis \u2014 impaired mitochondrial quality control in HD striatal neurons",
-      "rationale": "HD neurons exhibit progressive mitochondrial dysfunction: mHTT impairs mitochondrial dynamics, transport, and ATP production (PMID 42268521). A key driver is defective mitophagy \u2014 the PINK1-Parkin pathway normally tags damaged mitochondria for autophagic clearance, but mHTT interaction with VDAC1 and Drp1 traps defective mitochondria in the neuron, accelerating bioenergetic collapse. Urolithin A (UA) is a gut microbiome-derived metabolite (ellagitannin \u2192 pomegranate polyphenol conversion) that is the most potent endogenous activator of PINK1-Parkin-mediated mitophagy identified to date. UA restores mitophagy flux in aged and diseased models without requiring functional PINK1/Parkin mutations \u2014 it activates the pathway through a SIRT1-LC3B-BNIP3L axis, making it relevant even where PINK1/Parkin expression is intact but the pathway is suppressed by mHTT. Phase 1/2 human data (Amazentis/Timeline Nutrition): UA (500\u20132000 mg/day oral) is safe in older adults and improves mitochondrial function and muscle endurance (PMID 31710411); separate Phase 2 in Parkinson's in progress. This mechanism is orthogonal to all existing mitochondrial hypotheses: h044 (Elamipretide) stabilises inner membrane cristae; h021 (NR/NAD+) replenishes NAD+ via SIRT1; h047 (MPC inhibitors) target pyruvate import. UA addresses mitochondrial clearance (quality control) rather than function \u2014 filling the mitophagy gap in the HD pipeline.",
+      "target": "PINK1-Parkin mitophagy axis, impaired mitochondrial quality control in HD striatal neurons",
+      "rationale": "HD neurons exhibit progressive mitochondrial dysfunction: mHTT impairs mitochondrial dynamics, transport, and ATP production (PMID 42268521). A key driver is defective mitophagy, the PINK1-Parkin pathway normally tags damaged mitochondria for autophagic clearance, but mHTT interaction with VDAC1 and Drp1 traps defective mitochondria in the neuron, accelerating bioenergetic collapse. Urolithin A (UA) is a gut microbiome-derived metabolite (ellagitannin \u2192 pomegranate polyphenol conversion) that is the most potent endogenous activator of PINK1-Parkin-mediated mitophagy identified to date. UA restores mitophagy flux in aged and diseased models without requiring functional PINK1/Parkin mutations, it activates the pathway through a SIRT1-LC3B-BNIP3L axis, making it relevant even where PINK1/Parkin expression is intact but the pathway is suppressed by mHTT. Phase 1/2 human data (Amazentis/Timeline Nutrition): UA (500\u20132000 mg/day oral) is safe in older adults and improves mitochondrial function and muscle endurance (PMID 35050355); we found no registered Parkinson's trial of urolithin A, and the nearest registered neurodegeneration study is NCT07842146 in early Alzheimer's disease. This mechanism is orthogonal to all existing mitochondrial hypotheses: h044 (Elamipretide) stabilises inner membrane cristae; h021 (NR/NAD+) replenishes NAD+ via SIRT1; h047 (MPC inhibitors) target pyruvate import. UA addresses mitochondrial clearance (quality control) rather than function, filling the mitophagy gap in the HD pipeline.",
       "scores": [
         68
       ],
@@ -1365,20 +1366,21 @@
       ],
       "status": "preclinical",
       "evidence_for": [
-        "PMID 42268521 (Jul 2026) confirms PINK1-Parkin pathway is central to HD mitochondrial pathology \u2014 mHTT impairs mitochondrial dynamics and transport, creating the damaged-mitochondria pool that PINK1-Parkin mitophagy is designed to clear",
+        "PMID 42268521 (Jul 2026) confirms PINK1-Parkin pathway is central to HD mitochondrial pathology, mHTT impairs mitochondrial dynamics and transport, creating the damaged-mitochondria pool that PINK1-Parkin mitophagy is designed to clear",
         "Urolithin A is the most potent endogenous mitophagy activator identified: dose-dependently activates PINK1-Parkin mitophagy in neurons, muscle, and kidney at concentrations achievable orally",
         "Phase 1/2 human safety data: UA 500-2000 mg/day is well-tolerated in older adults; improves mitochondrial biogenesis markers (PGC1\u03b1) and endurance in randomised trials (Amazentis/Timeline)",
-        "HD striatal neurons show elevated Drp1-S616 phosphorylation (mitochondrial fission overactivation) and reduced mitophagy flux \u2014 two defects UA directly corrects in models of mitochondrial stress",
-        "Gut microbiome connection: gut dysbiosis in HD (h019) reduces urolithin-producing bacteria (Gordonibacter, Ellagibacter) \u2014 UA supplementation bypasses the dysbiotic gut and restores mitophagy signalling",
-        "Parkinson's Phase 2 trial of Urolithin A is ongoing (NCT05163028) \u2014 cross-neurodegeneration validation; if positive, HD repurposing path is short"
+        "HD striatal neurons show elevated Drp1-S616 phosphorylation (mitochondrial fission overactivation) and reduced mitophagy flux, two defects UA directly corrects in models of mitochondrial stress",
+        "Gut microbiome connection: gut dysbiosis in HD (h019) reduces urolithin-producing bacteria (Gordonibacter, Ellagibacter), UA supplementation bypasses the dysbiotic gut and restores mitophagy signalling",
+        "Cross-neurodegeneration evidence, corrected: we searched ClinicalTrials.gov and PubMed and found no registered clinical trial of urolithin A in Parkinson's disease. The claim on earlier versions of this card, and the registry number attached to it, were both wrong. What does exist is NCT07842146, MITO-AD, a 60-participant placebo-controlled study of urolithin A (Mitopure) in early biomarker-defined Alzheimer's disease, sponsor Akershus University Hospital, recruiting, primary endpoint plasma p-Tau217. Parkinson's evidence is preclinical and review-level only, for example PMID 41880654 (rat rotenone model) and PMID 42468665, a 2026 critical review in Neurochemistry International that is specifically about brain exposure and evidence gaps in Alzheimer's and Parkinson's."
       ],
       "evidence_against": [
-        "No HD-specific Urolithin A study exists as of Jul 2026 \u2014 all HD-relevant evidence is mechanistic inference from mitochondrial dysfunction data, not direct HD model or clinical data",
-        "PINK1/Parkin are not mutated in HD (unlike Parkinson's) \u2014 it is unclear whether the mitophagy deficit is PINK1/Parkin-mediated or via alternative pathways (Rab9/Ulk1); UA may not target the correct mitophagy route",
+        "No HD-specific Urolithin A study exists as of Jul 2026, all HD-relevant evidence is mechanistic inference from mitochondrial dysfunction data, not direct HD model or clinical data",
+        "PINK1/Parkin are not mutated in HD (unlike Parkinson's), it is unclear whether the mitophagy deficit is PINK1/Parkin-mediated or via alternative pathways (Rab9/Ulk1); UA may not target the correct mitophagy route",
         "Urolithin production from dietary ellagitannins is highly variable (non-producers ~40% of population based on gut microbiome); pure UA supplement (like Timeline Nutrition's Mitopure) bypasses this but requires ongoing supplementation",
-        "CNS bioavailability of orally dosed UA is uncertain \u2014 brain UA concentrations sufficient for neuronal mitophagy activation have not been published",
+        "CNS bioavailability of orally dosed urolithin A is uncertain: brain concentrations sufficient for neuronal mitophagy activation have not been published. NCT07517913, a 40-participant Amazentis study of cerebrospinal fluid kinetics of urolithin A in healthy adults with a CSF to plasma ratio as its primary measure, is recorded as completed with no results posted, so the question is being asked but we cannot yet cite an answer.",
         "Autophagy/mitophagy hyperactivation could be harmful in neurons: excessive autophagy has been linked to neuronal autophagic cell death in some models; the therapeutic window requires careful dose optimisation",
-        "Competing mechanism: the NR/NAD+ hypothesis (h021) already partly activates mitophagy via SIRT1 (which deacetylates and activates LC3 and mitophagy effectors) \u2014 UA's additive benefit on top of NR is unquantified"
+        "Competing mechanism: the NR/NAD+ hypothesis (h021) already partly activates mitophagy via SIRT1 (which deacetylates and activates LC3 and mitophagy effectors), UA's additive benefit on top of NR is unquantified",
+        "Card note on the score: the 68/100 was awarded partly for cross-neurodegeneration validation, and one of the two legs of that argument, an ongoing Parkinson's phase 2, does not exist. The Alzheimer's study NCT07842146 keeps the argument standing but in a weaker and different form, since no result has been reported from it either. We have left the number at 68 and are flagging it here rather than adjusting it silently."
       ],
       "source": "PMID42268521-MITOPHAGY-PINK1-PARKIN-HD-JULY2026"
     },
@@ -1721,8 +1723,8 @@
     {
       "id": "h066",
       "drug": "Phosphatidylserine (PS) masking agents / TAM receptor modulators (Annexin-A5, Gas6/Protein S axis inhibitors)",
-      "target": "Phosphatidylserine flip / premature microglial phagocytosis / TAM receptor (TYRO3, AXL, MERTK) \u2014 'eat-me' signal suppression in viable neurons",
-      "rationale": "Preprint 10.64898/2026.07.01.735827 (July 2026): masking phosphatidylserine (PS) \u2014 the 'eat-me' signal exposed on the outer leaflet of stressed but still viable neurons \u2014 prevents neuronal loss in two independent Drosophila neurodegeneration models, including an HD model. In HD, mHTT-induced mitochondrial stress and membrane disruption cause neurons to flip PS to their outer leaflet while still alive. Activated microglia recognise exposed PS through bridging ligands (Gas6, Protein S) that engage TAM receptors (TYRO3, AXL, MERTK), triggering phagocytosis of neurons that are distressed but not yet terminally committed to death. This premature engulfment amplifies neuronal loss beyond what mHTT toxicity alone would cause. PS masking agents \u2014 led by Annexin-A5 (AnxA5), a calcium-dependent PS-binding protein that shields exposed PS from phagocytic recognition without blocking apoptotic clearance \u2014 could interrupt this amplification loop. AnxA5 has been in Phase 2/3 trials for cardiac ischaemia (cardiovascular PS-exposure contexts) and has established human safety data. An alternative pharmacological approach is to inhibit the TAM receptor signalling axis: TAM receptor kinase inhibitors (R428/bemcentinib, NPS-1034, UNC2025) are in oncology trials and block the PS-recognition phagocytosis pathway. This mechanism is orthogonal to all h001-h065: complement (h039) tags synapses for pruning but not whole neurons; pepinemab (h043) blocks SEMA4D microglial activation; NLRP3 inhibitors (h051) target inflammatory secretion. None address the PS-flip 'eat-me' signal on viable neurons.",
+      "target": "Phosphatidylserine flip / premature microglial phagocytosis / TAM receptor (TYRO3, AXL, MERTK), 'eat-me' signal suppression in viable neurons",
+      "rationale": "Preprint 10.64898/2026.07.01.735827 (July 2026): masking phosphatidylserine (PS), the 'eat-me' signal exposed on the outer leaflet of stressed but still viable neurons, prevents neuronal loss in two independent Drosophila neurodegeneration models, including an HD model. In HD, mHTT-induced mitochondrial stress and membrane disruption cause neurons to flip PS to their outer leaflet while still alive. Activated microglia recognise exposed PS through bridging ligands (Gas6, Protein S) that engage TAM receptors (TYRO3, AXL, MERTK), triggering phagocytosis of neurons that are distressed but not yet terminally committed to death. This premature engulfment amplifies neuronal loss beyond what mHTT toxicity alone would cause. PS masking agents, led by Annexin-A5 (AnxA5), a calcium-dependent PS-binding protein that shields exposed PS from phagocytic recognition without blocking apoptotic clearance, could interrupt this amplification loop. Recombinant human annexin A5 has been given to people, but in a phase 1 intravenous study in healthy volunteers and in small phase 2 eye studies, not in the phase 2/3 cardiac ischaemia programme claimed on earlier versions of this card. An alternative pharmacological approach is to inhibit the TAM receptor signalling axis: TAM receptor kinase inhibitors (R428/bemcentinib, NPS-1034, UNC2025) are in oncology trials and block the PS-recognition phagocytosis pathway. This mechanism is orthogonal to all h001-h065: complement (h039) tags synapses for pruning but not whole neurons; pepinemab (h043) blocks SEMA4D microglial activation; NLRP3 inhibitors (h051) target inflammatory secretion. None address the PS-flip 'eat-me' signal on viable neurons.",
       "scores": [
         67
       ],
@@ -1731,20 +1733,21 @@
       ],
       "status": "preclinical",
       "evidence_for": [
-        "Preprint 10.64898/2026.07.01.735827 (July 2026): PS masking prevents neuronal loss in two independent Drosophila neurodegeneration models, one of which is an HD model \u2014 direct in vivo HD evidence from two distinct experimental contexts",
+        "Preprint 10.64898/2026.07.01.735827 (July 2026): PS masking prevents neuronal loss in two independent Drosophila neurodegeneration models, one of which is an HD model, direct in vivo HD evidence from two distinct experimental contexts",
         "Mechanistic logic: HD neurons exposed to mHTT-stress undergo PS flip while still viable; masking PS shields them from premature microglial phagocytosis that amplifies net neuron loss beyond mHTT toxicity",
-        "Annexin-A5 (AnxA5): established PS-binding agent; multiple Phase 2/3 trials in cardiac ischaemia (NCT00542815, NCT01170650) \u2014 human safety and PK established; CNS delivery under investigation",
-        "TAM receptor kinase inhibitors (R428/bemcentinib Phase 2 oncology; UNC2025/MER inhibitor) selectively block Gas6/Protein-S-mediated phagocytic recognition \u2014 readily repurposable tool compounds",
+        "Annexin A5 in people, as the registry records it: NCT04850339, a 46-participant randomised, double-blind, placebo-controlled phase 1 first-in-human study of intravenous ANXV (recombinant human annexin A5) in healthy male volunteers, Annexin Pharmaceuticals, completed; NCT05532735, a 16-participant open-label phase 2 proof-of-concept study in retinal vein occlusion, completed; and NCT07259928, a 12-participant phase 2 study in non-proliferative diabetic retinopathy or recent-onset retinal vein occlusion, recruiting. Phase 1 intravenous safety data therefore exist, which is the part this hypothesis needs.",
+        "TAM receptor kinase inhibitors (R428/bemcentinib Phase 2 oncology; UNC2025/MER inhibitor) selectively block Gas6/Protein-S-mediated phagocytic recognition, readily repurposable tool compounds",
         "Conceptually orthogonal to all existing neuroinflammation approaches: complement (h039) targets synaptic pruning; SEMA4D (h043) targets microglial activation state; PS masking targets the phagocytic recognition event itself",
-        "Cross-disease validation: PS masking protected neurons in a skpA knockdown model (distinct pathway) AND the HD model \u2014 suggests a universal late-stage neuronal protection mechanism, not HD-specific rescue"
+        "Cross-disease validation: PS masking protected neurons in a skpA knockdown model (distinct pathway) AND the HD model, suggests a universal late-stage neuronal protection mechanism, not HD-specific rescue"
       ],
       "evidence_against": [
         "Drosophila model HD evidence: photoreceptor neurons in fly eye may not fully replicate mammalian striatal projection neuron (MSN) biology or disease progression timing",
-        "PS flip in HD has not been directly quantified in human MSNs or HD patient iPSC-derived striatal neurons \u2014 requires validation in mammalian models",
-        "AnxA5's CNS delivery is a challenge \u2014 clinical trials were cardiovascular (IV administration); brain-targeted PS masking would require intrathecal or CNS-optimised formulation",
+        "PS flip in HD has not been directly quantified in human MSNs or HD patient iPSC-derived striatal neurons, requires validation in mammalian models",
+        "The cardiac claim on earlier versions of this card does not hold. We searched ClinicalTrials.gov and PubMed and found no phase 2 or phase 3 therapeutic trial of annexin A5 in cardiac ischaemia, and the registry numbers previously given were wrong. The cardiac literature uses annexin A5 the other way round, as a labelled tracer for imaging cell death, for example PMID 21553091 (imaging programmed cell death in arrhythmogenic right ventricular cardiomyopathy), or as a stain for phosphatidylserine-positive microvesicles. The therapeutic programme that does exist, ANXV from Annexin Pharmaceuticals, has run in healthy volunteers and in eye disease, all by intravenous infusion, so CNS delivery for HD remains unaddressed and would need an intrathecal or CNS-optimised formulation.",
         "TAM receptor inhibitors were developed to INCREASE phagocytosis (clear senescent/apoptotic cancer cells); repurposing to REDUCE phagocytosis (neuroprotection) requires dose calibration to avoid impairing normal microglial homeostatic functions",
-        "Some PS-mediated phagocytosis is neuroprotective (clearance of truly apoptotic debris prevents secondary necrosis and inflammation) \u2014 blanket PS masking could impair this useful clearance",
-        "No HD-specific PS-masking clinical trial as of July 2026"
+        "Some PS-mediated phagocytosis is neuroprotective (clearance of truly apoptotic debris prevents secondary necrosis and inflammation), blanket PS masking could impair this useful clearance",
+        "No HD-specific PS-masking clinical trial as of July 2026",
+        "Card note on the score: the 67/100 counted established human safety and PK for annexin A5 as clinical readiness, and the evidence for that was described as phase 2/3 cardiac ischaemia trials which we cannot find. Phase 1 intravenous safety in healthy volunteers (NCT04850339) does survive, so the readiness argument is weaker but not empty. We have left the number at 67 and are flagging it here rather than adjusting it silently."
       ],
       "source": "PREPRINT-10.64898-2026.07.01.735827-PS-MASKING-HD-DROSOPHILA-JULY2026"
     },
@@ -2011,7 +2014,7 @@
       "id": "h076",
       "drug": "CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors",
       "target": "Mitochondrial Complex I (NADH:ubiquinone oxidoreductase) / PGC-1\u03b1 retrograde signaling / mitohormesis-driven biogenesis",
-      "rationale": "Preprint DOI 10.64898/2026.05.19.726440 (May 2026): CP2 (a tricyclic pyrone small molecule) weakly and partially inhibits mitochondrial Complex I \u2014 not enough to cause bioenergetic collapse, but enough to trigger retrograde mitohormetic signaling. The mild Complex I inhibition induces PGC-1\u03b1 (master mitochondrial biogenesis regulator) and restores VDAC1 (voltage-dependent anion channel, primary metabolite/ion/ATP gatekeeper at the outer mitochondrial membrane). This was demonstrated in a schizophrenia model (May 2026), extending prior work: the preprint explicitly states 'weak inhibition of mtCI has been shown to have neuroprotective effects in cellular and animal models of Alzheimer's and Huntington's diseases.' In N171-82Q HD mice (Bharat group prior work), CP2 is neuroprotective. Mechanism is DISTINCT from all 75 tracked hypotheses: h003 Metformin targets AMPK/mTOR (not PGC-1\u03b1 hormesis); h061 A769662 directly allosterically activates AMPK (bypassing Complex I); h069 Methylene Blue provides an electron *bypass* shuttle around Complex I (not partial inhibition); h044 Elamipretide stabilises cardiolipin (not Complex I); h047 MPC inhibitors target the pyruvate carrier. CP2's hormetic mechanism exploits the body's adaptive stress response: mild Complex I inhibition \u2192 ROS pulse \u2192 retrograde signaling \u2192 PGC-1\u03b1 \u2192 new mitochondria. This is pharmacologically equivalent to how exercise's benefits are partly mediated via mitochondrial mild stress.",
+      "rationale": "Preprint DOI 10.64898/2026.05.19.726440 (May 2026): CP2 (a tricyclic pyrone small molecule) weakly and partially inhibits mitochondrial Complex I \u2014 not enough to cause bioenergetic collapse, but enough to trigger retrograde mitohormetic signaling. The mild Complex I inhibition induces PGC-1\u03b1 (master mitochondrial biogenesis regulator) and restores VDAC1 (voltage-dependent anion channel, primary metabolite/ion/ATP gatekeeper at the outer mitochondrial membrane). This was demonstrated in a schizophrenia model (May 2026), extending prior work: the preprint explicitly states 'weak inhibition of mtCI has been shown to have neuroprotective effects in cellular and animal models of Alzheimer's and Huntington's diseases.' In N171-82Q HD mice (Bharat group prior work), CP2 is neuroprotective. Mechanism is distinct from the other tracked ideas, 75 of them when this was written and 111 now: h003 Metformin targets AMPK/mTOR (not PGC-1\u03b1 hormesis); h061 A769662 directly allosterically activates AMPK (bypassing Complex I); h069 Methylene Blue provides an electron *bypass* shuttle around Complex I (not partial inhibition); h044 Elamipretide stabilises cardiolipin (not Complex I); h047 MPC inhibitors target the pyruvate carrier. CP2's hormetic mechanism exploits the body's adaptive stress response: mild Complex I inhibition \u2192 ROS pulse \u2192 retrograde signaling \u2192 PGC-1\u03b1 \u2192 new mitochondria. This is pharmacologically equivalent to how exercise's benefits are partly mediated via mitochondrial mild stress.",
       "scores": [
         66
       ],
@@ -2069,7 +2072,7 @@
       "id": "h078",
       "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) \u2014 REST/CoREST de-repression",
       "target": "LSD1 (KDM1A) histone H3K4 demethylase / REST (RE1 Silencing Transcription Factor) / CoREST co-repressor complex / BDNF and striatal neuroprotective gene programs",
-      "rationale": "mHTT sequesters the REST/NRSF (RE1 Silencing Transcription Factor) co-repressor complex away from neuronal gene promoters in HD striatal neurons (Zuccato et al., Science 2003, PMID 14563922). Under normal conditions, REST/CoREST is excluded from mature neurons; in HD, the REST complex accumulates at BDNF, c-Fos, NSE, and other neuroprotective gene promoters, driving their transcriptional silencing. LSD1 (KDM1A, lysine demethylase 1) is the chromatin-modifying enzymatic subunit of the CoREST complex: it demethylates H3K4me1/me2 at REST target gene promoters, establishing and maintaining a repressive histone state. LSD1 inhibitors prevent this epigenetic silencing, de-repressing BDNF and other striatal neuroprotective programs. Clinical-stage LSD1 inhibitors include iadademstat (ORY-1001, Phase 2 AML/MDS) and pulrodemstat (CC-90011, Phase 1/2 oncology). Tranylcypromine (an MAO inhibitor) has off-target LSD1 activity. Mechanistic distinction from h037 (Smarca4/BAF complex \u2014 chromatin opening from the activation side), h064 (HDAC1/2 inhibitors \u2014 prevents histone deacetylation, distinct from H3K4 demethylation), and h070 (CBP/CREBBP acetyltransferase activation \u2014 adds H3K27ac rather than preventing H3K4me removal). LSD1 inhibition is the only approach that specifically targets the REST co-repressor enzymatic arm responsible for epigenetic silencing of striatal neuroprotective programs in HD.",
+      "rationale": "Wild-type huntingtin holds the REST/NRSF (RE1 Silencing Transcription Factor) complex in the cytoplasm, keeping it off neuronal gene promoters, and in HD that control is lost so REST/NRSF accumulates in the nucleus of striatal neurons (Zuccato et al., Nature Genetics 2003, PMID 12881722). Under normal conditions, REST/CoREST is excluded from mature neurons; in HD, the REST complex accumulates at BDNF, c-Fos, NSE, and other neuroprotective gene promoters, driving their transcriptional silencing. LSD1 (KDM1A, lysine demethylase 1) is the chromatin-modifying enzymatic subunit of the CoREST complex: it demethylates H3K4me1/me2 at REST target gene promoters, establishing and maintaining a repressive histone state. LSD1 inhibitors prevent this epigenetic silencing, de-repressing BDNF and other striatal neuroprotective programs. Clinical-stage LSD1 inhibitors include iadademstat (ORY-1001: AML, phase 1, NCT05546580; small-cell lung cancer, phase 2, terminated, NCT05420636) and pulrodemstat (CC-90011: phase 1, terminated with results, NCT02875223; phase 2, completed with results, NCT04350463). Tranylcypromine (an MAO inhibitor) has off-target LSD1 activity. Mechanistic distinction from h037 (Smarca4/BAF complex \u2014 chromatin opening from the activation side), h064 (HDAC1/2 inhibitors \u2014 prevents histone deacetylation, distinct from H3K4 demethylation), and h070 (CBP/CREBBP acetyltransferase activation \u2014 adds H3K27ac rather than preventing H3K4me removal). LSD1 inhibition is the only approach that specifically targets the REST co-repressor enzymatic arm responsible for epigenetic silencing of striatal neuroprotective programs in HD.",
       "scores": [
         65
       ],
@@ -2078,9 +2081,9 @@
       ],
       "status": "exploring",
       "evidence_for": [
-        "PMID 14563922 (Zuccato et al., Science 2003): mHTT sequesters REST/NRSF co-repressor complex from BDNF promoter \u2014 the most replicated transcriptional deregulation mechanism in HD",
+        "PMID 12881722 (Zuccato et al., Nature Genetics 2003): wild-type huntingtin sequesters REST/NRSF in the cytoplasm, keeping it off the NRSE site so BDNF transcription can run, and in HD that control is lost and REST/NRSF accumulates in the nucleus, the most replicated transcriptional deregulation mechanism in HD",
         "LSD1 (KDM1A) is the histone H3K4me1/me2 demethylase catalytic subunit of the REST/CoREST complex; its inhibition de-represses REST target genes including BDNF, c-Fos, and NSE in striatal neurons",
-        "Iadademstat (ORY-1001, Oryzon Genomics) is a selective CNS-penetrant LSD1 inhibitor in Phase 2 clinical trials (AML: NCT02842736; small-cell lung cancer: NCT03086459) demonstrating safety and target engagement",
+        "Iadademstat (ORY-1001, Oryzon Genomics) is a selective LSD1 inhibitor in clinical trials (AML, phase 1: NCT05546580; small-cell lung cancer, phase 2, terminated: NCT05420636) and its first-in-human study reported adverse events in line with relapsed or refractory AML and a time and exposure dependent induction of differentiation biomarkers, which is the target engagement evidence (27 patients, J Clin Oncol 2020, PMID 33052756). Neither registry record above has results posted. We searched PubMed and found no published measurement of its brain exposure in people, so this card does not call it CNS-penetrant: whether it reaches the striatum at a dose people tolerate is the open question for an HD use, and it is recorded against this idea below",
         "Pulrodemstat (CC-90011, Bristol Myers Squibb) is a selective LSD1 inhibitor in Phase 1/2 trials for hematologic malignancies with oral bioavailability and nanomolar potency",
         "Preclinical: LSD1 inhibition with tranylcypromine induces neuronal differentiation programs \u2014 mechanistic proof that LSD1 suppresses neuronal gene expression and its inhibition de-represses them",
         "REST/CoREST complex is mechanistically distinct from SWI/SNF (h037), HDAC1/2 for CDKN1A (h064), and CBP acetyltransferase (h070) \u2014 fills the epigenetic repressor arm not covered by any h001-h077"
@@ -2092,7 +2095,7 @@
         "No HD-specific LSD1 clinical trial currently exists \u2014 translational gap between oncology phase 1/2 data and neurodegenerative disease application",
         "BDNF restoration via LSD1 inhibition may partially overlap with h037 (BDNF transcriptional de-repression) and h064 (HDAC1/2 inhibition partially disrupts CoREST) \u2014 additive but not fully orthogonal"
       ],
-      "source": "PMID-14563922-ZUCCATO-REST-BDNF-HD-SCIENCE2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION"
+      "source": "PMID-12881722-ZUCCATO-REST-BDNF-HD-NATGENET2003; LSD1-KDM1A-COREST-COMPLEX-HD-TRANSCRIPTIONAL-DEREGULATION; PMID-33052756-SALAMERO-IADADEMSTAT-FIH-JCO2020"
     },
     {
       "id": "h079",
@@ -3002,7 +3005,7 @@
         "PMID 43036698 (Mol Ther Nucleic Acids, Dec 2026): head-to-head comparison of pan-allelic and SNP-targeted allele-selective ASOs in human iPSC-derived cortical neurons carrying 69Q or 109Q repeats, reporting differential effects on neuronal homeostasis and BDNF transport",
         "Human neuronal model rather than rodent, and an isogenic-style comparison of the two strategies in the same system, which is the right design for the selectivity question",
         "Wild-type huntingtin has established roles in BDNF vesicle transport and synaptic function, so sparing it is a mechanistically grounded goal, not an abstract preference",
-        "Clinical motivation is concrete: pan-allelic tominersen (h032) showed dose-related harms in GENERATION HD1 and is now being retested at lower doses in GENERATION HD2",
+        "Clinical motivation is concrete: pan-allelic tominersen (h032) showed dose-related harms in GENERATION HD1 and showed no meaningful clinical benefit in GENERATION HD2 (NCT05686551, completed)",
         "SNP targeting is complementary to the CAG-repeat-directed selectivity of VO659 (h026): different discriminating feature, so the two can fail or succeed independently"
       ],
       "evidence_against": [
