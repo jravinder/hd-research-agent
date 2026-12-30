@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "trials": {
     "NCT04120493": {
       "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
@@ -327,7 +327,14 @@
         "pmid": "37221972",
         "title": "Development of a population pharmacokinetic model to characterize the pharmacokinetics of intrathecally administered tominersen in cerebrospinal fluid and plasma.",
         "date": "2023-06-13",
-        "citations": 5,
+        "citations": 7,
+        "kind": ""
+      },
+      {
+        "pmid": "35774187",
+        "title": "Changes in brain activity with tominersen in early-manifest Huntington's disease.",
+        "date": "2022-06-09",
+        "citations": 15,
         "kind": ""
       },
       {
@@ -337,13 +344,6 @@
         "citations": 5,
         "kind": "",
         "abstract_match": "tominersen"
-      },
-      {
-        "pmid": "35774187",
-        "title": "Changes in brain activity with tominersen in early-manifest Huntington's disease.",
-        "date": "2022-06-09",
-        "citations": 15,
-        "kind": ""
       },
       {
         "pmid": "37483021",
@@ -648,19 +648,19 @@
         "kind": ""
       },
       {
+        "pmid": "33797036",
+        "title": "The Sigma-1 Receptor Mediates Pridopidine Rescue of Mitochondrial Function in Huntington Disease Models.",
+        "date": "2021-04-01",
+        "citations": 62,
+        "kind": ""
+      },
+      {
         "pmid": "41003150",
         "title": "Efficacy and Safety of VMAT-2 Inhibitors and Dopamine Stabilizers for Huntington's Chorea: A Systematic Review, Meta-Analysis, and Trial Sequential Analysis.",
         "date": "2025-09-22",
         "citations": 0,
         "kind": "",
         "abstract_match": "pridopidine"
-      },
-      {
-        "pmid": "33797036",
-        "title": "The Sigma-1 Receptor Mediates Pridopidine Rescue of Mitochondrial Function in Huntington Disease Models.",
-        "date": "2021-04-01",
-        "citations": 62,
-        "kind": ""
       },
       {
         "pmid": "39969346",
@@ -707,19 +707,19 @@
         "indexed": true
       },
       {
+        "pmid": "26604684",
+        "title": "Profile of pridopidine and its potential in the treatment of Huntington disease: the evidence to date.",
+        "date": "2015-10-28",
+        "citations": 15,
+        "kind": ""
+      },
+      {
         "pmid": "38004378",
         "title": "Huntington's Disease Drug Development: A Phase 3 Pipeline Analysis.",
         "date": "2023-10-24",
         "citations": 19,
         "kind": "",
         "abstract_match": "pridopidine"
-      },
-      {
-        "pmid": "26604684",
-        "title": "Profile of pridopidine and its potential in the treatment of Huntington disease: the evidence to date.",
-        "date": "2015-10-28",
-        "citations": 15,
-        "kind": ""
       },
       {
         "pmid": "31108174",
