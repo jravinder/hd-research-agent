@@ -1,8 +1,8 @@
 # HD Drug Candidate Evidence Brief
 
-_Generated 2026-12-29. Axes available: hypothesis_score, clinical_trials, convergence, funding._
+_Generated 2026-12-30. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
-_Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-29; convergence 2026-12-29; funding 2026-07-03 (older than 45 days)._
+_Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-30; convergence 2026-12-30; funding 2026-07-03 (older than 45 days)._
 
 > Tiers use corroborating signals as of the source dates above. Experiment mentions alone do not establish support.
 
@@ -14,7 +14,7 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-29; converge
 | C | Votoplam (Novartis) | 76 | in hd trials | 0 | — | 2/4 |
 | C | VO659 (CAG-repeat-targeting ASO, Vico Th | 74 | in hd trials | 0 | — | 2/4 |
 | C | N-Acetyl Cysteine (NAC) | 74 | in hd trials | 0 | — | 2/4 |
-| C | AB-1001 (AAV-delivered DARPP-32 gene the | 70 | in hd trials | 0 | — | 2/4 |
+| C | AB-1001 (AAVrh10 gene therapy carrying C | 70 | in hd trials | 0 | — | 2/4 |
 | C | Valbenazine (INGREZZA, NBI-98854) | 70 | in hd trials | 0 | — | 2/4 |
 | C | Tominersen (RG6042 / IONIS-HTTRx) — GENE | 75 | in hd trials | 0 | — | 2/4 |
 | C | AMT-130 (uniQure AAV5-miHTT gene therapy | 80 | in hd trials | 0 | — | 2/4 |
@@ -24,7 +24,6 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-29; converge
 | C | hNSC-01 (human neural stem cells) | 75 | in hd trials | 0 | — | 2/4 |
 | C | Lithium | 55 | in hd trials | 0 | — | 1/4 |
 | C | Riluzole | 45 | in hd trials | 0 | — | 1/4 |
-| C | ER2001 (neural stem cell / iPSC-derived  | 67 | in hd trials | 0 | — | 1/4 |
 | C | Low-Intensity Focused Ultrasound (LIFU)  | 63 | in hd trials | 0 | — | 1/4 |
 | C | SRP-1005 (Sarepta Therapeutics HD candid | 65 | in hd trials | 0 | — | 1/4 |
 | C | RG6496 (Roche/Hoffmann-La Roche HD candi | 62 | in hd trials | 0 | — | 1/4 |
@@ -71,6 +70,7 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-29; converge
 | D | ECM-targeting agents (hyaluronidase, mat | 65 | drug in other trials | 0 | — | 0/4 |
 | D | HD-specific kinase inhibitors (MXRA8 pat | 68 | not checked | 0 | — | 0/4 |
 | D | SPN excitability modulators (KATP channe | 66 | no trials found | 0 | — | 0/4 |
+| D | hNSC-01 human neural stem cells, striata | 67 | no trials found | 0 | — | 0/4 |
 | D | CAG-repeat RNA condensate modulators (Ca | 68 | no trials found | 0 | — | 0/4 |
 | D | WWOX-ATM DNA damage repair modulators (W | 63 | not checked | 0 | — | 0/4 |
 | D | Cholinergic modulators for HD cognitive  | 59 | drug in other trials | 0 | — | 0/4 |
@@ -93,7 +93,7 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-29; converge
 | D | CDK8/CycC (Mediator kinase module) inhib | 62 | no trials found | 0 | — | 0/4 |
 | D | m6A RNA modification enhancers (FTO/ALKB | 62 | no trials found | 0 | — | 0/4 |
 | D | Varenicline | 65 | drug in other trials | 0 | — | 0/4 |
-| D | Recombinant/soluble alpha-Klotho (rKL) a | 58 | drug in other trials | 0 | — | 0/4 |
+| D | Recombinant/soluble alpha-Klotho (rKL) a | 58 | no trials found | 0 | — | 0/4 |
 | D | IL17A neutralizing antibodies (secukinum | 65 | drug in other trials | 0 | — | 0/4 |
 | D | Arimoclomol (HSF1 co-inducer / heat-shoc | 66 | drug in other trials | 0 | — | 0/4 |
 | D | SIDT2 pathway activators / RNautophagy-D | 58 | not checked | 0 | — | 0/4 |
