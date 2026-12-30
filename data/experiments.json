@@ -21,7 +21,7 @@
     "reviewed_sources": {
       "data/experiment_001_report.md": "f799200098a43225c7f279917d44f9b966ec4b3c479ded1ec0d34129cdfa8690",
       "data/experiment_001_results.json": "2b59a5655628acf150f774e6f85cc92f75177a873baf344613ed856ae669f993",
-      "experiment-1.html": "fc69d00d77a9e62164609fac3bdae280540364a53af306fc0e5a62609381fa06"
+      "experiment-1.html": "3f4d846a6443f53ef043c148bcd2449baf716afd02e538c599b50e0b0579d287"
     },
     "version": 1,
     "supersedes": null,
@@ -49,7 +49,7 @@
     "reviewed_sources": {
       "data/experiment_002_report.md": "c396b176e5202b45e5406934d7a740031e07d8dce745677d6929d1c1b59869a2",
       "data/experiment_002_results.json": "02e19f6b36d855b57a7e5918acb3b3bcad1e58740dea1b51a6b8370497302dd8",
-      "experiment-2.html": "c9f77a9673a0a3d28a83ce6c0f52644cbbc97b7e0377d43ff611a0b7dc228618"
+      "experiment-2.html": "78e8cf7ce63627f11e3dc8ed1b4f6f8c91e6ba936cee4b8ceaad05fab9a6e6e1"
     },
     "version": 1,
     "supersedes": null,
@@ -104,7 +104,7 @@
     "reviewed_sources": {
       "data/experiment_003_gemma4_report.md": "1cdbe22fc175d44e06569e97bf30c58048b6e07b761604031f62999d75f0352c",
       "data/experiment_003_gemma4_results.json": "028f7f88a26e8681074eba6989e39a7439cea59822f80dff9d36066586a17880",
-      "experiment-3.html": "b3dcd28e63ec56b8455cd7413aa69dff43ee720e2e81b51afd24ed48b0997487"
+      "experiment-3.html": "4995b1a9a684c7da776b04c14744e2c89daa8eb22394427adc0fbd3fc305ce34"
     },
     "version": 1,
     "supersedes": null,
@@ -211,9 +211,9 @@
     "results": "data/experiment_007_lipid_proteostasis_results.json",
     "page": "experiment-7.html",
     "reviewed_sources": {
-      "data/experiment_007_lipid_proteostasis_report.md": "15d23d5f9e81d85bb80cf1f5da0513fba5cf294993132c99e4ec50d49c0aeae9",
+      "data/experiment_007_lipid_proteostasis_report.md": "b99cdaa3a09211f3d716f0ccdd978b1ed8701bfb4c499462e5680f90f28b6c74",
       "data/experiment_007_lipid_proteostasis_results.json": "c8951f95b3f09c84fcf3d464e8a07d966e8180d1fd43b3438b230fdaa479ca26",
-      "experiment-7.html": "cc5c85e7d62211d7df715bf380a4653eb120ce8eaea7a1a23ebc63449af15c16"
+      "experiment-7.html": "5b46f00ca3b32deb92f09426251fad9662e710df158e6edb1cffe9cb2d79022f"
     },
     "version": 1,
     "supersedes": null,
@@ -239,9 +239,9 @@
     "results": "data/experiment_008_epigenetic_tet1_results.json",
     "page": "experiment-8.html",
     "reviewed_sources": {
-      "data/experiment_008_epigenetic_tet1_report.md": "714078afb579686905d4fa849db5f058bf107fb8dc0dc56332282b229e84718c",
+      "data/experiment_008_epigenetic_tet1_report.md": "d836300866392f391545054bce0ff984d1b7cf565ad42d59c0d643b163d7d9ca",
       "data/experiment_008_epigenetic_tet1_results.json": "9b7e165e5283dd5cb95ccfb06510c7075a097e9353a1ba9126106f6e80a8fc3c",
-      "experiment-8.html": "a67bdad84ebe7851f342c7cc55b3bdf0ca8373186b7d34910649f321501a5309"
+      "experiment-8.html": "5ead5ec2255ab3dfc3a22aaaa2589621d1d413a2cc9b439d3a149294a8671e6d"
     },
     "version": 1,
     "supersedes": null,
@@ -267,9 +267,9 @@
     "results": "data/experiment_009_gut_brain_axis_results.json",
     "page": "experiment-9.html",
     "reviewed_sources": {
-      "data/experiment_009_gut_brain_axis_report.md": "b1bf3acb5a1256d5f95d6609a181fa5e22a33df82dd689f31c58dd728b345bec",
+      "data/experiment_009_gut_brain_axis_report.md": "37319d731e3693b89e78dd5e6c96e85a6ad657d3ef816de853ac5f5c32f10431",
       "data/experiment_009_gut_brain_axis_results.json": "4a90d23136cd46f7baa286bf1dc5946be2a684bf4ffc3c3a5f47d9484041824e",
-      "experiment-9.html": "35e730ea33739e2ae8834c95f03c96da3eae8afa0cb41374845e9ababa5ad0b2"
+      "experiment-9.html": "16582eac18590736615d7be21cb36b940dc2d89ed5081ce60c79b5874b5d8a50"
     },
     "version": 1,
     "supersedes": null,
@@ -388,7 +388,7 @@
     "reviewed_sources": {
       "data/experiment_004_v2_report.md": "9005e9ebe11ffb6b7f3ede57824517ae4c39d906513685135e2dbaf2072feffa",
       "data/experiment_004_somatic_cag_results.json": "c88ece0eb34944397c4fc4cc7f520785a7caebc2e881b58f1c66328684a55245",
-      "experiment-4.html": "3d4f0529521f1de2f30a60b7997527240f9600dc50ce16e99dab00c4c14721cb"
+      "experiment-4.html": "bf166234b7c42c945f7861de8c25bb6bc6d5e16933b0d6396bbec47127e91ef1"
     }
   },
   {
@@ -414,9 +414,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_024_hdinhd_report.md": "cda9b6e6a4b64fb49436ac8bd46a6e2db603a49c5a85b43410bccfcf468b5928",
+      "data/experiment_024_hdinhd_report.md": "3c891f67e0148b573369b3bce5bddd471d523d157e42e514925058569f6a5a80",
       "data/hdinhd_access.json": "c1965c4d00274bde0f5e16f2e1d6242f3a488c6408364139fe1b51bcab1fad5a",
-      "experiment-24.html": "aa36fa1325536c6f769cff2c4b56d1dc64854f3b030cf2615d8b571ffa13632b"
+      "experiment-24.html": "79ac40914aaf87f1469160834aa7a92fd4ece880b82343033aa7d43e9b417b40"
     }
   },
   {
@@ -430,7 +430,7 @@
     "limitations": [
       "Broad queries saved some non-HD titles; they were not rescored.",
       "NCBI_API_KEY was not set.",
-      "Scripts 12-23 were not executed; their published accounts only record that block.",
+      "Scripts 12-23 were not executed on the day of this run; they were run on 27 December 2026, and their published accounts here record only the earlier block.",
       "Not medical advice."
     ],
     "run_state": "completed",
@@ -443,9 +443,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_025_paper_refresh_report.md": "e3fb7c6dd8118dd8de71cc860ac4f4078083058e0dcdcd20658e0e34e76e9b86",
+      "data/experiment_025_paper_refresh_report.md": "c5cc49684a1001ec914872b5cfa7f69a17fdb392f82176d58e0e8bde362d47bf",
       "data/experiment_025_paper_refresh_results.json": "5d065b3e4dd64407c914f71053b1fa32f0c11c342eb30de03c289525e1e22814",
-      "experiment-25.html": "cbdfef7f8a9d252a5d0ef00794be96c705e6f5552eff29edd780f45875f7e086"
+      "experiment-25.html": "f64cd52c836fb2dcd813ba3eb43602e68a4485361155242c5bf5789a9bfc4590"
     }
   },
   {
@@ -795,9 +795,9 @@
     "supersedes": null,
     "superseded_by": null,
     "reviewed_sources": {
-      "data/experiment_026_shoe_tiein_report.md": "00dd247f3b7366680cf7af8611a188e10b6f3f239e1dad2753c393d6002561dd",
+      "data/experiment_026_shoe_tiein_report.md": "b052631a56f49c4894b4cc0f04d7347184264676da563be917322b820ebe1845",
       "data/experiment_026_shoe_tiein_results.json": "4ba95f082593b1f63faacafe95b437ce6f88538a2e05cb3bdf6ab5dd94b01e5c",
-      "experiment-26.html": "951bf0a84c148dbca15a8db5cb21500f625c34c727d931b1aa0a7dc688519698"
+      "experiment-26.html": "0e760bc91c5800587c26d12bb2473f83a92c613de6150422770ed8dd62a2a72e"
     }
   },
   {
@@ -824,9 +824,9 @@
     "results": "data/experiment_012_kynurenine_results.json",
     "page": "experiment-12.html",
     "reviewed_sources": {
-      "data/experiment_012_kynurenine_report.md": "06199ed1849f31a335af920f40438f4769c77610933e69660aefe1c76fbd4fee",
+      "data/experiment_012_kynurenine_report.md": "4fc8650ace36c325cba02ec177740c92a63ceb86606c79b930a536d3ff05f428",
       "data/experiment_012_kynurenine_results.json": "1684f9988b7c6341400d603cd394fd0e6890a69ec8d5c5fc5062c72199c3037d",
-      "experiment-12.html": "9519b509f738ccd635e0059cbc2aba5480297fa3e4f6ffae7a5f2ef249d44859"
+      "experiment-12.html": "b4c1afaef33375470545e4b391330b9f3bca4e9972053a464f886fec9b1c149c"
     }
   },
   {
@@ -853,9 +853,9 @@
     "results": "data/experiment_013_complement_results.json",
     "page": "experiment-13.html",
     "reviewed_sources": {
-      "data/experiment_013_complement_report.md": "33d4a94619e9077e241e26e92d85af2c107a6278432962a23e095c5453afa538",
+      "data/experiment_013_complement_report.md": "6eff32a4bf7f0491d6e3031b3fa3dc93aa5d50c44420fd01a4ada7a338391c94",
       "data/experiment_013_complement_results.json": "624fa87b324259f05ea0efbb918af6bd0324d34001a642428d6998f2e59c7464",
-      "experiment-13.html": "de70d529c1cb3906c276c2bd3601b7e505f4d5b5a194965790493aaaa2e4d989"
+      "experiment-13.html": "bbc88340120ce1b2072d67527973b060ece182ab08b97dfd1ba0b56c1405810e"
     }
   },
   {
@@ -882,9 +882,9 @@
     "results": "data/experiment_014_cognitive_pharmacotherapy_results.json",
     "page": "experiment-14.html",
     "reviewed_sources": {
-      "data/experiment_014_cognitive_pharmacotherapy_report.md": "5af64283338e1f6a0de9fe608a12409706d67b364bfb12e9a841e06f36f5d757",
+      "data/experiment_014_cognitive_pharmacotherapy_report.md": "b0d3ed24a116655c47ac47f1161fd6ba905b686f26171081132349008e89c059",
       "data/experiment_014_cognitive_pharmacotherapy_results.json": "cfb03b7459e1eae22c8997ebc4172c3f9becdb27f0048d378dacb5a9e63df439",
-      "experiment-14.html": "a2a4c2808eaebca75ed08d165c824a410d02068ec0a8d48e5a9264eff168430d"
+      "experiment-14.html": "b73af8c609b42f069fb326509ef3272ffee50e06b608a8cf035925cd8d700ca5"
     }
   },
   {
@@ -911,9 +911,9 @@
     "results": "data/experiment_015_sema4d_neuroinflammation_results.json",
     "page": "experiment-15.html",
     "reviewed_sources": {
-      "data/experiment_015_sema4d_report.md": "fb12693b857955a626f7898e63dd60f9b5abdeb6058a5a32593ec9bd584a6c5b",
+      "data/experiment_015_sema4d_report.md": "a81a0ee4338179b50a409843a80f8747b82b48efede38f6c865ea2928b49d497",
       "data/experiment_015_sema4d_neuroinflammation_results.json": "aec5bec0b9e076bd5c467bd3b2536ba743bcd4ac3a9ca8c442aa425b6ba02def",
-      "experiment-15.html": "d9ec2e65cbf3b9fbc08e453b16bdfc1528428ae917f90be9dc42c398b3ea1981"
+      "experiment-15.html": "73be32c1c0528eb3bac46e57e84ba7d67bf8858c05c63febc6d907658a78b484"
     }
   },
   {
@@ -940,9 +940,9 @@
     "results": "data/experiment_016_mitochondrial_membrane_results.json",
     "page": "experiment-16.html",
     "reviewed_sources": {
-      "data/experiment_016_mitochondrial_membrane_report.md": "001fb42e020523beac57f048faf7911fd57923d03399c26833ff32b12e597269",
+      "data/experiment_016_mitochondrial_membrane_report.md": "8ee1057ff3c591d7ee3d06e567032abe7df148083c5d81729850a43edabaf29f",
       "data/experiment_016_mitochondrial_membrane_results.json": "1290796f9409afa4642ce04a0483bfdde00d2f0c874ed0bc2da1fc9ce9c42b86",
-      "experiment-16.html": "80e0b5c16ddc905c78ec2afc1d6367e14c26ae3bd2b6a4a87d99761705f98b12"
+      "experiment-16.html": "617b03c86dea6953414e89d1975f90f6df65794180fc5dda7a88c094b12b7e31"
     }
   },
   {
@@ -957,7 +957,7 @@
     "question": "1. Is PDE10A loss in HD striatum a driver of MSN dysfunction or a downstream consequence? 2. Do PDE10A inhibitors restore DARPP-32/CREB/PGC-1\u03b1 signaling in HD preclinical models? 3. What is the presymptomatic therapeutic window for PDE10A targeting in HD? 4. How does the cAMP/cGMP axis interact with existing hypotheses (h020 MSN excitability, h021 NAD+/SIRT1, h037 BDNF/TrkB)? 5. Can PDE10A PET imaging serve as a progression biomarker for HD clinical trials?",
     "method": "Gathered the script's own PubMed searches with src/gather_experiment_inputs.py on a Mac, with no model involved, then read every abstract and wrote the findings up. Where the original searches resolved to near zero they were loosened into their component concepts, and both sets of strings are stored in the results file.",
     "model": "none (papers gathered without a model; abstracts read by Claude)",
-    "summary": "PDE10A is the best progression biomarker in HD, falling up to 25 years before predicted onset, and one mouse study restored electrophysiology without restoring behaviour. The finding that changes the reading: de novo PDE10A mutations cause childhood chorea with bilateral striatal lesions, so losing this enzyme's effect in humans produces something like the disease.",
+    "summary": "PDE10A is the best progression biomarker in HD, falling up to 25 years before predicted onset, and unlike the kynurenine story, the mouse behaviour moved: oral TAK-063 in R6/2 mice suppressed the BDNF reduction, protected against striatal neurodegeneration and improved behavioural deficits. The finding that changes the reading: de novo PDE10A mutations cause childhood chorea with bilateral striatal lesions, so losing this enzyme's effect in humans produces something like the disease.",
     "limitations": [
       "Read from PubMed abstracts, not full text.",
       "Claude read the papers. No local or hosted model scored them and no model generated the findings.",
@@ -969,9 +969,9 @@
     "results": "data/experiment_017_pde10a_striatal_rescue_results.json",
     "page": "experiment-17.html",
     "reviewed_sources": {
-      "data/experiment_017_pde10a_report.md": "33b296794a2628e50bf4758b972c3517cf0c227c3424759a9f0be0e8646e3e2e",
+      "data/experiment_017_pde10a_report.md": "946d158d40ffe649daa3f1f5609db7efc939d243f73cbf8298f748a90cba5139",
       "data/experiment_017_pde10a_striatal_rescue_results.json": "45ad99e2a15f04626dc03ae9f0f439282159c66d58ca17a1c89c4858150b90bd",
-      "experiment-17.html": "b28653a12261683609bb89febcb488f0fe2dc619f6373f2d0b3b3805f381e18d"
+      "experiment-17.html": "496f1ce14f1874897f05430aeee4b85271cd26052a93adf2426f09b957327034"
     }
   },
   {
@@ -998,9 +998,9 @@
     "results": "data/experiment_018_glp1r_neurodegeneration_results.json",
     "page": "experiment-18.html",
     "reviewed_sources": {
-      "data/experiment_018_glp1r_report.md": "7c1e19a548b4b17303d6b88059661a61011f1ec9dd7604cd06cb6fd7bd44d285",
+      "data/experiment_018_glp1r_report.md": "959bcae9523d7b6b5a8ddf5857b1f1a24108b316ecdadda03fbd2326388021ed",
       "data/experiment_018_glp1r_neurodegeneration_results.json": "3f9b05f46c83097005ac9a3d8eb7b250133bd85257e14f286722b2e06b9f9293",
-      "experiment-18.html": "1e3a2cc74709146c5f21b471c1cac4b320ff08c66343cb787a7051986f96b353"
+      "experiment-18.html": "df8f7d1477d2481dc86f364d11e098089001fc95afdb4626e52461aad59fadf1"
     }
   },
   {
@@ -1027,9 +1027,9 @@
     "results": "data/experiment_019_mpc_isr_results.json",
     "page": "experiment-19.html",
     "reviewed_sources": {
-      "data/experiment_019_mpc_isr_report.md": "fdc517db54948728410d396454eb366c41f7a9ab454d73041b32886e6204d88c",
+      "data/experiment_019_mpc_isr_report.md": "f8c26302818fea4c50a35164e563b4d93787668c873f092037230ff96c856c63",
       "data/experiment_019_mpc_isr_results.json": "87d63564fef4560244a0494054f0ed72475c8c3e691129a14b93109b68fe95d0",
-      "experiment-19.html": "cabade7ef0e121090fe2885b45a872d0b6ef363f9982c08168c40d72f13dab89"
+      "experiment-19.html": "67d83240acac296628389400b4fe25da1c38fe2e5bad39c049601a50f92b50c3"
     }
   },
   {
@@ -1056,9 +1056,9 @@
     "results": "data/experiment_020_ferroptosis_iron_chelation_results.json",
     "page": "experiment-20.html",
     "reviewed_sources": {
-      "data/experiment_020_ferroptosis_report.md": "e5285065336f5f6e7e567f8d93b16ebfcc00ba7ef66990b5bf386ea4d56f84f3",
+      "data/experiment_020_ferroptosis_report.md": "a3f253011b5b81e9f98b4dfafe105085a9a93db5492c9b9ee0e427d776d69fb5",
       "data/experiment_020_ferroptosis_iron_chelation_results.json": "1ea5ebea32f5ba2cede479d46cdc073fb61ff6a33b485d2ebf1074b4bfa31a72",
-      "experiment-20.html": "e249d2bdd1d22eb6c3a5ab10ff4a3e91aab46ad7e7c46f6dda30c4b2799d35f7"
+      "experiment-20.html": "cb767a89d4308d8634542ea6114a65e5b5ca9e4020f486a3aabf0cd4248396a8"
     }
   },
   {
@@ -1085,9 +1085,9 @@
     "results": "data/experiment_021_cgas_sting_innate_immunity_results.json",
     "page": "experiment-21.html",
     "reviewed_sources": {
-      "data/experiment_021_cgas_sting_report.md": "11905847e1626d612d218182b00c09befb2d20b422ba7e234ed35bab8870b9af",
+      "data/experiment_021_cgas_sting_report.md": "73b7fe0b0356f75b6e07c66c033fb115b4aa5050ca7f5f14e955b33cbae91135",
       "data/experiment_021_cgas_sting_innate_immunity_results.json": "d7b78b3f674e27f0dd642d33736320553787ad3219461a5641d045aa42aa1aa2",
-      "experiment-21.html": "dab16c7b4fd0a87d7a412b9046dba3ff2b2c8531c234b11ae007c4139b629552"
+      "experiment-21.html": "63b60756d35e6bac3fe60a81008efc6fa146a368ddd8d987efb4cc113bff982f"
     }
   },
   {
@@ -1114,9 +1114,9 @@
     "results": "data/experiment_022_results.json",
     "page": "experiment-22.html",
     "reviewed_sources": {
-      "data/experiment_022_adenosine_a2a_report.md": "fe7abf4dd85db98183a4c65918fe83cfe21c03d7653f86ee04e735486a89a119",
+      "data/experiment_022_adenosine_a2a_report.md": "b64ac5060e89908d98a554a2ad72b6dbb94b44ebd116cc3335e568195f84bd67",
       "data/experiment_022_results.json": "941ebaa9c12379d4c50545ce73399908c2aad40962af53d2da0cbe1e28afd9bf",
-      "experiment-22.html": "3e76949b11349d79d46417db16d3f49c3a376ddfbab53310325f00c741d2cdab"
+      "experiment-22.html": "632cc4c1a471334955921cb3f187537cd7a5f1e1463bfcbc5f4d63310bf21931"
     }
   },
   {
@@ -1143,9 +1143,9 @@
     "results": "data/experiment_023_thiamine_biotin_tca_rescue_results.json",
     "page": "experiment-23.html",
     "reviewed_sources": {
-      "data/experiment_023_thiamine_tca_report.md": "57102a7d6c7e87e7a9be2316e259f3f556b6d2c02d1fad4d7b27af43ea7cc34f",
+      "data/experiment_023_thiamine_tca_report.md": "e613f6a7b11a1e8acfd9897daa128ddca57c9aca35079a897d91aefbc2399a2f",
       "data/experiment_023_thiamine_biotin_tca_rescue_results.json": "2f99d56cb8b55ee628c7def765c6403c78a72603a9dc92090e9ded666b899115",
-      "experiment-23.html": "40f76fea63292a53b9eda8157a62c473bdda9aa08c8d313399a35471a5fe5533"
+      "experiment-23.html": "a56300a42edddd1574d58f61af139641b51c1722e149860c65431667498008c3"
     }
   }
 ]

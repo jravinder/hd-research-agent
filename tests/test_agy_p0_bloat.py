@@ -72,12 +72,13 @@ def test_public_repo_has_no_private_credit_plans_and_trimmed_vercel_bundle():
 
 
 def test_dashboard_avoids_full_kb_fetch_and_hardcoded_active_status():
+    # The dashboard was retired on 2026-12-28 and now only redirects, so it
+    # fetches nothing, which covers the original concern outright.
     html = (ROOT / "dashboard.html").read_text()
     assert "<title>" in html
     assert 'href="shared.css"' in html
-    assert "fetch('data/knowledge_base.json')" not in html
-    assert "fetch('data/research_workspace.json')" in html
-    assert "fetch('data/pipeline_component_status.json')" in html
+    assert "fetch(" not in html
+    assert "url=index.html" in html
 
 
 if __name__ == "__main__":

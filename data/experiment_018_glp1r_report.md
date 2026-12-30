@@ -44,4 +44,4 @@ I read abstracts, not full text. This corpus is dominated by reviews, roughly ha
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 18   # 41 papers, no model
 ```
-Raw records: `data/experiment_018_glp1r_neurodegeneration_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records: `data/experiment_018_glp1r_neurodegeneration_results.json`.

@@ -3,6 +3,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Experiment #9: Gut-Brain Axis in HD | HD Research Hub</title>
+<meta name="description" content="An AI reading of 35 papers on the gut-brain axis in Huntington's disease. It produced a hypothesis, not a validated finding."/>
+<link rel="canonical" href="https://hdresearch.xyz/experiment-9.html"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -102,25 +104,26 @@
   </section>
 
   <section class="mb-16">
-    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Top Findings</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">What the Model Said</h2>
     <div class="space-y-4">
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">01</div>
-        <p class="text-stone-700 leading-relaxed">HD is fundamentally a <strong>systemic disorder</strong> requiring intervention at the gut barrier and metabolic level, not just the CNS.</p>
+        <p class="text-stone-700 leading-relaxed">Reading the corpus, the model concluded that HD is best framed as a <strong>systemic disorder</strong> needing intervention at the gut barrier and metabolic level rather than the CNS alone. That is its framing of the papers, not a settled view of the disease, and nothing in this run tests it.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">02</div>
-        <p class="text-stone-700 leading-relaxed">The <strong>Parkinson's model</strong> strongly validates that upstream metabolic failure and gut dysbiosis drive protein-propagation pathology, concepts highly conserved between PD and HD.</p>
+        <p class="text-stone-700 leading-relaxed">It leaned on <strong>Parkinson's disease</strong>, where upstream metabolic failure and gut dysbiosis are studied alongside protein-propagation pathology, and judged the concepts to carry over to HD. This is an analogy between two different diseases. Evidence in Parkinson's is not evidence in HD, and the model's word "validates" was too strong for what it had.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6 flex gap-4">
         <div class="text-2xl font-extrabold text-amber-300 shrink-0">03</div>
-        <p class="text-stone-700 leading-relaxed">A multi-pronged approach: restore gut barrier/metabolism (butyrate, rifaximin), enhance proteostasis (CYP46A1), and provide symptomatic support (SPN excitability modulation).</p>
+        <p class="text-stone-700 leading-relaxed">It proposed a multi-pronged approach: restore gut barrier and metabolism (butyrate, rifaximin), support proteostasis (CYP46A1), and add symptomatic support (SPN excitability modulation). A list of directions to read about, not a protocol anyone has tried.</p>
       </div>
     </div>
   </section>
 
   <section class="mb-16">
     <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Drug Candidates</h2>
+    <p class="text-stone-600 mb-6">Every score below is the model's own number on its own scale, not a measured probability and not a trial result. These are research candidates to read about, not treatments.</p>
     <div class="bg-white rounded-xl editorial-shadow overflow-hidden">
       <table class="w-full text-sm">
         <thead class="bg-amber-50 text-amber-800">
@@ -139,12 +142,12 @@
     <h2 class="text-2xl font-bold tracking-tight text-stone-900 mb-6">Novel Hypotheses Generated</h2>
     <div class="space-y-4">
       <div class="bg-white rounded-xl editorial-shadow p-6">
-        <div class="flex items-center gap-3 mb-3"><span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">95/100</span><span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">High Confidence</span></div>
+        <div class="flex items-center gap-3 mb-3"><span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">95/100</span><span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Model's own score</span></div>
         <p class="text-stone-800 font-medium mb-2">Gut-derived metabolites directly impair mitochondrial function in striatal neurons via receptor signalling (e.g., TLRs).</p>
         <p class="text-stone-500 text-sm"><strong>How to test:</strong> Treat primary HD neuronal cultures with defined microbial supernatants (dysbiotic vs. eubiotic); measure mitochondrial membrane potential and ROS.</p>
       </div>
       <div class="bg-white rounded-xl editorial-shadow p-6">
-        <div class="flex items-center gap-3 mb-3"><span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">90/100</span><span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Strong Signal</span></div>
+        <div class="flex items-center gap-3 mb-3"><span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1 rounded-full">90/100</span><span class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Model's own score</span></div>
         <p class="text-stone-800 font-medium mb-2">Targeting the gut-derived inflammatory signal (LPS/DAMPs) will reduce mHTT seeding efficiency in the CNS.</p>
         <p class="text-stone-500 text-sm"><strong>How to test:</strong> In mice, administer barrier enhancers (zinc, butyrate) before inducing HD pathology; quantify striatal mHTT spread.</p>
       </div>
@@ -152,9 +155,10 @@
   </section>
 
   <section class="mb-16 bg-[#f8f4e4] rounded-2xl p-8">
-    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-4">What's Next</span>
-    <h2 class="text-2xl font-bold text-stone-900 mb-4">Experiment #10: Gut → Mitochondria metabolic link</h2>
-    <p class="text-stone-700 leading-relaxed">Quantify the direct metabolic link between gut dysbiosis and mitochondrial failure. Measure key metabolites (succinate, fumarate) and respiratory-chain activity in striatal neurons from HD models on a high-inflammatory/dysbiotic diet.</p>
+    <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase mb-4">What was planned next, on June 29, 2026</span>
+    <h2 class="text-2xl font-bold text-stone-900 mb-4">Planned: gut to mitochondria metabolic link</h2>
+    <p class="text-stone-700 leading-relaxed">The plan recorded on the day of this run was to quantify the metabolic link between gut dysbiosis and mitochondrial failure: measure metabolites (succinate, fumarate) and respiratory-chain activity in striatal neurons from HD models on a high-inflammatory diet.</p>
+    <p class="text-stone-700 leading-relaxed mt-4"><strong>What actually ran next:</strong> <a class="text-amber-700 underline" href="experiment-10.html">Experiment #10 on July 2, 2026</a> took up NAD+ metabolism and mitochondrial research. It covers the mitochondrial half of this plan and not the gut half, and it is another literature synthesis rather than the tissue measurement described above.</p>
   </section>
 
   <section class="mb-16">
@@ -162,9 +166,9 @@
     <div class="bg-white rounded-xl editorial-shadow p-6">
       <div class="space-y-3 text-sm">
         <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 1–6</span><span class="text-stone-600">Foundation → somatic CAG → copper → June 2026 lipid raft signal</span></div>
-        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 7</span><span class="text-stone-600">Lipid-proteostasis cascade: lipid disruption is first</span></div>
-        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 8</span><span class="text-stone-600">Epigenetic TET1 suppression: parallel pre-symptomatic hit; ascorbate</span></div>
-        <div class="flex items-center gap-3"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold w-28 text-center shrink-0">Exp 9 ←</span><span class="text-stone-900 font-medium">Gut-brain axis: the upstream trigger; butyrate + rifaximin candidates</span></div>
+        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 7</span><span class="text-stone-600">Lipid-proteostasis cascade: a proposed lipid-first ordering, not demonstrated</span></div>
+        <div class="flex items-center gap-3"><span class="bg-stone-100 text-stone-600 px-3 py-1 rounded-full font-medium w-28 text-center shrink-0">Exp 8</span><span class="text-stone-600">Epigenetic TET1 suppression proposed as a parallel early hit; ascorbate</span></div>
+        <div class="flex items-center gap-3"><span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold w-28 text-center shrink-0">Exp 9 ←</span><span class="text-stone-900 font-medium">Gut-brain axis proposed as the upstream trigger; butyrate + rifaximin candidates</span></div>
       </div>
     </div>
   </section>

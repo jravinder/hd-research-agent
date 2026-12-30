@@ -109,6 +109,32 @@ class HypothesesPageTests(unittest.TestCase):
                          "hypotheses.html is stale. Run: python3 scripts/build_hypotheses.py")
 
 
+    def test_a_source_url_in_the_evidence_becomes_one_link(self):
+        out = build_hypotheses.linkify("Letter (https://example.org/a/NCT05686551.pdf). See NCT05686551 — done")
+        self.assertEqual(out.count("<a "), 2)
+        self.assertIn('href="https://example.org/a/NCT05686551.pdf"', out)
+        self.assertIn('href="https://clinicaltrials.gov/study/NCT05686551"', out)
+        self.assertNotIn("—", out)
+
+
+class ValidationKeyTests(unittest.TestCase):
+    """The trial cross-reference is joined to a hypothesis by its drug string."""
+
+    def test_every_validation_entry_names_the_same_drug_as_its_hypothesis(self):
+        # convergence_analyzer and evidence_synthesizer match a validation entry to its
+        # hypothesis by comparing these two strings, so a drug renamed in the tracker and
+        # not here drops that hypothesis's trials from both analyses while the page still
+        # looks right. That is how the corrected stem cell card kept rendering ER2001.
+        tracker = json.loads((ROOT / "data" / "hypotheses_tracker.json").read_text())
+        validation = json.loads((ROOT / "data" / "clinical_validation.json").read_text())
+        drugs = {h["id"]: h["drug"] for h in tracker["hypotheses"]}
+        for hid, entry in validation["results"].items():
+            with self.subTest(hypothesis=hid):
+                self.assertEqual(
+                    entry.get("drug"), drugs.get(hid),
+                    f"{hid}: clinical_validation.json names a different drug from the "
+                    "tracker. Re-run src/clinical_validator.py for it, or correct the entry.")
+
 class DeliveryRouteTests(unittest.TestCase):
     """Every tracked idea has to say whether a drug could reach the brain."""
 

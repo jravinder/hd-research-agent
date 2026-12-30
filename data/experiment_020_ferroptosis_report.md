@@ -44,4 +44,4 @@ I read abstracts, not full text. Roughly a third of this corpus is off-target, c
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 20   # 32 papers, no model
 ```
-Raw records: `data/experiment_020_ferroptosis_iron_chelation_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records: `data/experiment_020_ferroptosis_iron_chelation_results.json`.

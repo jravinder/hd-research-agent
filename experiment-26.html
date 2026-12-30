@@ -2,9 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>What the shoe note connects to | HD Research Hub</title>
+<title>What the footwear design study covers | HD Research Hub</title>
+<meta name="description" content="Is there a shoe manufacturing project behind this site, or only the unbuilt footwear design study in Experiment 11? We searched the code and the records. There is only the design study, and the manufacturers it names are examples, not partners."/>
+<link rel="canonical" href="https://hdresearch.xyz/experiment-26.html"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="shared.css" rel="stylesheet"/>
 </head>
 <body class="bg-[#fdf9e9] text-[#1c1c13]" style="font-size:18px;">
@@ -15,15 +18,48 @@
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
   <p class="text-sm text-stone-500 mb-2">Experiment #26 · October 4, 2026 · version 1 · first run, no model</p>
-  <h1 class="text-3xl font-bold mb-6">What the shoe-building note actually connects to</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-  <p>If there is a manufacturing project, it would show up as something other than the unbuilt footwear design study already on this site.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-  <p>Searched this repo and GitHub code under jravinder for shoe and footwear, then read Experiment #11, its September 13, 2026 source audit, and the collaboration brief. Fetched the public Formlabs page that audit already cites. No new shoe was drawn or built.</p>
-  <h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-  <p>The tie-in is Experiment #11, published July 15, 2026, merged in <a class="underline" href="https://github.com/jravinder/hd-research-agent/pull/282">pull request 282</a>. It is an inspectable design hypothesis, not a product and not for wear. The report's factory names are capability examples. The audit says they are not partners, and it corrects TripleCell to New Balance and Formlabs. The 2019 Formlabs page confirms that New Balance partnership and does not mention this project. Other shoe mentions in this project's repositories are a sports-vision distractor, a benchmark question, and a school-supply test line.</p>
-  <p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_026_shoe_tiein_report.md">data/experiment_026_shoe_tiein_report.md</a>. The design study itself stays at <a class="underline" href="experiment-11.html">experiment-11.html</a>.</p>
-  <p class="mt-6 text-sm text-stone-500">updated by searching the repo, GitHub, and the Formlabs page. No manufacturing relationship was invented.</p>
+  <h1 class="text-3xl font-bold mb-6">What the footwear design study covers, and what it does not</h1>
+  <p class="mb-6">A note in this project's own working records mentioned "shoe building", which reads as though a shoe were being manufactured somewhere. One of the experiments on this site really is about footwear, so the wording matters: a reader could easily come away thinking a Huntington's disease shoe is in production, or that the companies named in that experiment are working on it. This run went looking for any such project and did not find one. There is one footwear item here, Experiment #11, and it is an unbuilt design study that nobody should wear.</p>
+  <p class="mb-4"><strong>Date:</strong> October 4, 2026</p>
+  <p class="mb-4"><strong>What was used:</strong> this repository, public code search on GitHub, this project's own published records, and one public web page already cited in those records.</p>
+  <p class="mb-4"><strong>Who ran it:</strong> searches and reading, by hand. No local or hosted language model was called. No shoe was designed, rendered or built in this run, and Experiment #11 was not rewritten.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">Is there a shoe manufacturing project connected to this site, perhaps under a different name, with a factory or a partner behind it? Or is the only footwear work the unbuilt design study that is already published here as Experiment #11?</p>
+  <p class="mb-4">For anyone arriving here first, <a class="underline" href="experiment-11.html">Experiment #11</a> is a footwear concept for chorea-related instability. Chorea is the involuntary, unpredictable movement that is characteristic of Huntington's disease. The experiment asks one narrow question, how an assumed outsole width changes a simplified sideways-stability calculation, and shows an inspectable 3D concept with that calculation attached. Its own page states the limits in its own words: unbuilt, not validated, not for wear, and the model's zero is a boundary in a simplified calculation rather than a threshold for falling. No prototype and no gait-lab or human study exists.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What we did</h2>
+  <p class="mb-4">Concretely, so anyone can repeat it:</p>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+    <li>Searched this repository for the words shoe, footwear and manufacturing language, and opened every hit.</li>
+    <li>Searched public code on GitHub under the owner <code>jravinder</code> for <code>shoe</code> and <code>footwear</code>, and opened the only Huntington-related hits.</li>
+    <li>Read this project's own records for the design study: <code>data/experiment_011_chorea_footwear_report.md</code>, the September 13, 2026 source audit that accompanied it, <code>src/design/collaboration_brief.py</code>, and <code>AGENT_STATUS.md</code>.</li>
+    <li>Checked pull request 282 on <code>jravinder/hd-research-agent</code> with <code>gh pr view 282</code> to confirm what was merged and when.</li>
+    <li>Fetched the one public page that the source audit already cites, a 2019 Formlabs post about New Balance.</li>
+  </ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What came back</h2>
+  <p class="mb-4"><strong>The only Huntington-related footwear project is Experiment #11 in this repository.</strong> Its registry date is July 15, 2026, its page is <a class="underline" href="experiment-11.html">experiment-11.html</a>, and its recorded state is a design study. The model field says "AI-assisted design study; model not recorded", meaning nobody wrote down which model assisted the drawings. It is unbuilt, unvalidated and not for wear.</p>
+  <p class="mb-4"><strong>The work was published openly.</strong> Pull request 282, titled "feat: inspectable EXP-011 shoe concept lab with verified evidence boundaries", merged as commit <code>e3bb9d1</code> on September 13, 2026 (<a class="underline" href="https://github.com/jravinder/hd-research-agent/pull/282" target="_blank" rel="noopener noreferrer">pull request 282</a>). <code>AGENT_STATUS.md</code> records the same thing and repeats that the shoe is illustrative and not for wear.</p>
+  <p class="mb-4"><strong>The company names in the design study are examples of what is technically possible, not partners.</strong> The original report ends with a capability map: a table of stages, each paired with organizations that already do that kind of work. It names Adidas 4D and Futurecraft, New Balance with 3D Systems (TripleCell), and Materialise Phits. The September 13, 2026 source audit states that this map is not a manufacturing specification and not a partnership, and corrects one detail: TripleCell was developed with Formlabs, not 3D Systems. Experiment #11 carries the same point in its own published limitations, that named organizations are capability examples and not partners or endorsements.</p>
+  <p class="mb-4"><strong>The Formlabs page supports the correction and nothing more.</strong> That page, dated June 28, 2019, describes New Balance's own TripleCell platform and its Formlabs partnership, including small-scale manufacturing in Lawrence, Massachusetts. It does not mention Huntington's disease and it does not mention this project. It creates no relationship with Experiment #11.</p>
+  <p class="mb-4"><strong>The collaboration brief says the same in code.</strong> <code>src/design/collaboration_brief.py</code> states that the brief is not a medical device, not a product, not a partnership, and not a solicitation to buy or wear anything.</p>
+  <p class="mb-4"><strong>The other matches for "shoe" are coincidences.</strong> Three unrelated repositories under the same owner use the word: <code>sports-ai</code> uses "white shoe" as a distractor in ball tracking, <code>brainbox</code> has a public benchmark question about shoes, and <code>schoolsupply-run</code> has a test line reading "Gym shoes, non-marking". None of them is Huntington's work and none is manufacturing.</p>
+  <p class="mb-4">No factory agreement, purchase order, prototype or partner confirmation was found anywhere.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What this does not show</h2>
+  <p class="mb-4">This run searched public project records and the references they already cite. It cannot prove that no agreement exists anywhere; it can only report that nothing of the kind appears in this project, in its public code, or in its published history. New Balance, Formlabs, Adidas and Materialise were not contacted, and nothing here should be read as a statement about what any of them is doing. Nothing in this run tested, measured or validated any shoe, so it adds no support whatsoever to the Experiment #11 concept; it only clarifies the concept's status. This is not a product recommendation and not medical advice, and no footwear discussed here should change what anyone wears.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <pre class="mb-4 p-4 overflow-x-auto text-sm"><code>grep -ril -e shoe -e footwear . | grep -v '^./.git'   # local hits, no model
+gh search code --owner jravinder shoe
+gh search code --owner jravinder footwear
+gh pr view 282 --repo jravinder/hd-research-agent</code></pre>
+  <p class="mb-4">Raw record of this run: <code>data/experiment_026_shoe_tiein_results.json</code>.</p>
+
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_026_shoe_tiein_report.md">data/experiment_026_shoe_tiein_report.md</a>. Run record: <a class="underline" href="data/experiment_026_shoe_tiein_results.json">data/experiment_026_shoe_tiein_results.json</a>. The design study itself stays at <a class="underline" href="experiment-11.html">experiment-11.html</a>, with its report at <a class="underline" href="data/experiment_011_chorea_footwear_report.md">data/experiment_011_chorea_footwear_report.md</a>. Page fetched: <a class="underline" href="https://formlabs.com/blog/new-balance-formlabs-drive-footwear-performance-customization/" target="_blank" rel="noopener noreferrer">Formlabs on New Balance TripleCell</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Published from the repository search, the public code search, and the Formlabs page named in the existing audit. No manufacturing relationship was found, and none was invented.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-026">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

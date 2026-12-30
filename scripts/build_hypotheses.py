@@ -27,8 +27,13 @@ from evidence_quality import ENDPOINT_LABELS, MODEL_LABELS, describe  # noqa: E4
 DATA = ROOT / "data"
 OUTPUT = ROOT / "hypotheses.html"
 
-PMID_RE = re.compile(r"\b(\d{7,9})\b")
+# A PMID is 7 to 9 digits with no leading zero, standing on its own, or written
+# after the PMID- prefix a source key uses. Without the guards, a drug code such as
+# PF-06409577 or RGT-0474060, or the tail of a preprint DOI, was turned into a link
+# to a PubMed record that does not exist, which the accuracy audit caught twice.
+PMID_RE = re.compile(r"(?:(?<=PMID-)|(?<![\w.\-/]))([1-9]\d{6,8})\b(?!\.\d)")
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
+URL_RE = re.compile(r"(https://[^\s<>\"')]+)")
 EXP_RE = re.compile(r"\b(EXP-\d{3})\b")
 
 # Status label and colour band. Clinical reality first: what a reader wants to
@@ -172,12 +177,19 @@ def evidence_text(entry) -> str:
 
 
 def linkify(text_value: str) -> str:
-    """Escape, then link bare PMIDs and NCT numbers back to their source.
+    """Escape, then link URLs, bare PMIDs and NCT numbers back to their source.
 
     Tracker prose carries em dashes from the model. The house style has none,
     so they are rendered as commas. Nothing else about the text changes.
     """
-    out = esc(str(text_value or "").replace(" — ", ", ").replace("—", ", "))
+    # A URL links as a whole, so an ID inside it is never linked a second time.
+    head, *rest = URL_RE.split(str(text_value or ""), maxsplit=1)
+    if rest:
+        url, tail = rest
+        host = url.split("/")[2]
+        return (f'{linkify(head)}<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" '
+                f'class="src">{esc(host)}</a>{linkify(tail)}')
+    out = esc(head.replace(" — ", ", ").replace("—", ", "))
     out = NCT_RE.sub(
         lambda m: f'<a href="https://clinicaltrials.gov/study/{m.group(1)}" target="_blank" '
                   f'rel="noopener noreferrer" class="src">{m.group(1)}</a>',
@@ -376,7 +388,9 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
             '<p class="note"><span class="note-h">Counter-evidence search</span> '
             + linkify(str(fals["summary"])) + "</p>")
     detail_parts.append(
-        '<div><h4 class="ev-h">Sources</h4>'
+        '<div><h4 class="ev-h">Papers and trials named in this entry</h4>'
+        '<p class="note">Every identifier recorded anywhere in this entry. A chip here is not a '
+        'citation of each line above: where a line has a source, the identifier is in the line itself.</p>'
         f'<div class="chips">{experiment_html}\n            {source_html}</div></div>')
 
     # The one control that opens everything, labelled with what is inside.
