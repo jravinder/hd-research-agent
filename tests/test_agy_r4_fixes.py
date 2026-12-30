@@ -52,7 +52,9 @@ class FramingTests(unittest.TestCase):
 
     def test_studio_shell_is_retired(self):
         html = (ROOT / "studio.html").read_text()
-        self.assertIn('url=dashboard.html', html)
+        # Pointed at the dashboard until 2026-12-28, when the dashboard was
+        # retired in turn; both now land on the home page.
+        self.assertIn('url=index.html', html)
         for stale in ("Auto-refresh active", "gemma4:26b", "65 papers", "42 candidates"):
             self.assertNotIn(stale, html)
         self.assertIn("not medical advice", html)
