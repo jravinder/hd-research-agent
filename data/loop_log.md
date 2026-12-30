@@ -2707,3 +2707,10 @@ PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, place
 - Link check and guardrails passed. Console errors came only from blocked CDNs.
 - Fix: targets.html PMS1 card now cites NCT06873334 and NCT07378644 for SKY-0515. Removed unsourced 62%/26% figures. PR #563.
 - Follow-up: confirm PMID 41295902 with esummary, then restore the 62% blood mHTT figure with that citation.
+
+## 2026-12-30 daily improver
+- Backlog: 2 open auto/improve-* PRs (#614, #602). Under the limit.
+- Network: PubMed and ClinicalTrials.gov were blocked. Trial statuses in the hypothesis tracker matched the 2026-12-30 registry pull in data.json where that pull has the trial.
+- Fix: the votoplam card (h024) named an unsourced PDE10A target. It now says huntingtin mRNA splice modulator, with sources. PR #617.
+- Follow-up: h071 (hNSC-01) has no source link and repeats the first-dosing claim that h025 says has no primary source.
+- Follow-up: h001 to h005, h010 to h014, h022, h045, h051, h069, h072 and h074 also have no source link.
