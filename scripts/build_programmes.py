@@ -33,6 +33,14 @@ PDUFA_SOURCE = "https://www.neurologylive.com/view/fda-grants-priority-review-to
 # reader can compare two programmes without reading a word.
 LADDER = ["Preclinical", "Phase 1", "Phase 2", "Phase 3", "Filed", "Approved"]
 
+# The route groups are five real ways into the brain plus one group for targets
+# that have no way in at all. That last group is the absence of a route, so it
+# is never counted as one, and a programme in it is not a halted programme:
+# `stopped` stays a separate flag, reserved for a programme a sponsor actually
+# stopped, and the blocked group gets its own label on the stage track.
+BLOCKED_ROUTE = "blocked"
+BLOCKED_LABEL = "No route in yet"
+
 # Region chip colouring. Plain words, one tone each.
 REGION_TONES = {
     "filed": ("filed", "Filed"),
@@ -87,15 +95,24 @@ def link(source: dict | None) -> str:
     return f'<a class="src" href="{esc(url)}"{attrs}>{esc(label)}{arrow}</a>'
 
 
-def track(rank: int, accent: str, stopped: bool) -> str:
-    """The stage ladder, drawn as rungs that fill up to where a drug has got."""
+def track(rank: int, accent: str, stopped: bool, blocked: bool = False) -> str:
+    """The stage ladder, drawn as rungs that fill up to where a drug has got.
+
+    A stopped programme and a route-blocked one both show an empty ladder, but
+    they are not the same thing, so they do not share a label.
+    """
     rungs = []
     for i, name in enumerate(LADDER):
-        on = (not stopped) and i <= rank
+        on = (not stopped) and (not blocked) and i <= rank
         cls = "rung on" if on else "rung"
         style = f' style="--c:{esc(accent)}"' if on else ""
         rungs.append(f'<span class="{cls}"{style} title="{esc(name)}"></span>')
-    label = "Stopped" if stopped else LADDER[min(rank, len(LADDER) - 1)]
+    if stopped:
+        label = "Stopped"
+    elif blocked:
+        label = BLOCKED_LABEL
+    else:
+        label = LADDER[min(rank, len(LADDER) - 1)]
     return (f'<div class="track" aria-label="Stage: {esc(label)}">'
             + "".join(rungs) + f'<b class="track-label">{esc(label)}</b></div>')
 
@@ -139,11 +156,14 @@ def countries_row(prog: dict, geo: dict) -> str:
         blocks.append(f'<div class="cty-r"><span class="cty-rl">'
                       f'{esc(labels.get(region, region))}</span>{chips}</div>')
 
-    note = (f"{len(open_now)} of {len(countries)} countries have a site still "
+    note = (f"{len(open_now)} of {len(countries)} "
+            f"{'country has' if len(countries) == 1 else 'countries have'} a site still "
             "taking part" if open_now else
             "No country has a site still taking part")
-    return (f'<div class="rowlab">Where you could take part '
-            f'<span class="rowlab-n">{len(countries)} countries</span></div>'
+    heading = "Where you could take part" if open_now else "Where trials ran"
+    noun = "country" if len(countries) == 1 else "countries"
+    return (f'<div class="rowlab">{heading} '
+            f'<span class="rowlab-n">{len(countries)} {noun}</span></div>'
             f'<div class="ctys">{"".join(blocks)}</div>'
             f'<p class="cty-note">{esc(note)}. The number after each country '
             f'is how many sites the registry lists there, and a filled chip '
@@ -225,6 +245,7 @@ def updates(prog: dict) -> str:
 def card(prog: dict, group: dict, geo: dict) -> str:
     accent = group.get("accent", "#333")
     stopped = bool(prog.get("stopped"))
+    blocked = group.get("id") == BLOCKED_ROUTE
     latest = prog.get("update") or {}
     new = fresh(latest.get("date", "")) and latest.get("kind") != "check"
     generic = prog.get("generic")
@@ -237,7 +258,7 @@ def card(prog: dict, group: dict, geo: dict) -> str:
       {sub}
       <p class="co">{esc(prog['company'])}</p>
     </div>
-    {track(prog.get('stage_rank', 0), accent, stopped)}
+    {track(prog.get('stage_rank', 0), accent, stopped, blocked)}
   </header>
   <p class="headline">{esc(prog.get('headline', ''))}</p>
   <div class="rowlab">How it gets in</div>
@@ -282,14 +303,20 @@ def scoreboard(data: dict, geo: dict) -> str:
     filed = sum(1 for p in progs
                 if any((p.get("regions", {}).get(k) or {}).get("state") == "filed"
                        for k in ("us", "uk", "eu")))
-    routes = len({p["route"] for p in progs})
+    # The blocked group is the absence of a route, so it is not counted as one.
+    routes = len({p["route"] for p in progs} - {BLOCKED_ROUTE})
+    blocked = sum(1 for p in progs if p["route"] == BLOCKED_ROUTE)
+    route_note = "Surgery, spinal fluid, pill, vein, cells"
+    if blocked:
+        route_note += (f". One more group is listed with no route in yet: "
+                       f"{blocked} {'entry' if blocked == 1 else 'entries'}")
     tiles = [
         ("Programmes tracked", f"{len(progs)}", "Grouped by how the drug reaches the brain", ""),
         ("With a registered trial", f"{in_trials}", "The rest are preclinical or route-blocked", ""),
         ("Filed with a regulator", f"{filed}", "AMT-130 only, in the US and the UK", ""),
         ("Days to the FDA decision", "&mdash;", "Target action date 1 May 2027 for AMT-130",
          ' id="pdufa-countdown"'),
-        ("Delivery routes in use", f"{routes}", "Surgery, spinal fluid, pill, vein, cells, blocked", ""),
+        ("Delivery routes in use", f"{routes}", route_note, ""),
         ("Countries with a trial", f"{len(geo.get('world') or {})}",
          "Counted from the site list on every trial record we track", ""),
     ]
@@ -400,7 +427,7 @@ body.prg .lead { font: 400 clamp(19px, 2.2vw, 22px)/1.5 var(--disp); max-width: 
 body.prg .caution { font-size: 15px; color: var(--ink-3); max-width: 46em; margin: 0 0 26px; }
 
 /* Scoreboard. Big numerals, colour-banded, the way a broadcast graphic reads. */
-body.prg .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 14px; }
+body.prg .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 14px; }
 body.prg .tile { background: #fff; padding: 16px 16px 14px; }
 body.prg .tile b { display: block; font: 600 clamp(30px, 4.4vw, 42px)/1 var(--micro); letter-spacing: -.03em; color: var(--ink); }
 body.prg .tile-k { display: block; font: 600 11px var(--micro); letter-spacing: .13em; text-transform: uppercase; color: var(--accent); margin: 9px 0 5px; }
@@ -532,6 +559,7 @@ body.prg .foot { margin: 46px 0 0; padding-top: 20px; border-top: 1px solid var(
 
 @media (max-width: 720px) {
   body.prg { font-size: 17px; }
+  body.prg .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.prg h2.sect { font-size: 11px !important; }
   body.prg .grp-t h2 { font-size: 20px !important; }
   body.prg .prog h3 { font-size: 20px !important; }
@@ -588,7 +616,7 @@ def build(data: dict) -> str:
 </head>
 <body class="prg">
 <header data-universal-nav="true"></header>
-<div class="wrap">
+<main class="wrap" id="main-content">
 <p class="kicker">Programme tracker &middot; checked {esc(checked)}</p>
 <h1>How a Huntington's drug reaches the brain, and where each one stands</h1>
 <p class="lead">The hard part is not always the biology. A drug can be right about the target and still have no way in. This page groups every programme we track by how it is delivered, then shows what each regulator has done with it.</p>
@@ -614,7 +642,7 @@ def build(data: dict) -> str:
 {unverified(data)}
 
 <p class="foot">Built from <code>data/programme_status.json</code> by <code>scripts/build_programmes.py</code>. Checked by hand on {esc(checked)} against company releases, the FDA, the MHRA, the EMA, ClinicalTrials.gov and the EU Clinical Trials Information System. If you spot something out of date, the repository is public and corrections are welcome.</p>
-</div>
+</main>
 <script src="shared.js"></script>
 {COUNTDOWN_JS}
 </body></html>

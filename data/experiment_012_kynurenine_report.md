@@ -43,4 +43,4 @@ I read abstracts, not full text, so quantitative details beyond what abstracts r
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 12   # 94 papers, no model
 ```
-Raw records: `data/experiment_012_kynurenine_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records: `data/experiment_012_kynurenine_results.json`.

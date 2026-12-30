@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:08:08.799417+00:00",
+  "generated_at": "2026-12-30T14:09:39.240462+00:00",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -9,22 +9,22 @@
   "source_status": {
     "hypothesis_score": {
       "source_date": "2026-12-27T01:58:42.474438",
-      "age_days": 2.5,
+      "age_days": 3.5,
       "fresh": true
     },
     "clinical_trials": {
-      "source_date": "2026-12-29T08:08:05.833962",
+      "source_date": "2026-12-30T08:09:35.718360",
       "age_days": 0.3,
       "fresh": true
     },
     "convergence": {
-      "source_date": "2026-12-29T08:08:08.611297",
+      "source_date": "2026-12-30T08:09:39.015063",
       "age_days": 0.3,
       "fresh": true
     },
     "funding": {
       "source_date": "2026-07-03T18:31:35.252109",
-      "age_days": 178.8,
+      "age_days": 179.8,
       "fresh": false
     }
   },
@@ -134,7 +134,7 @@
     },
     {
       "id": "h028",
-      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "drug": "AB-1001 (AAVrh10 gene therapy carrying CYP46A1, AskBio/Bayer)",
       "hypothesis_score": 70,
       "trial_verdict": "in_hd_trials",
       "experiments": 0,
@@ -289,23 +289,6 @@
       "id": "h005",
       "drug": "Riluzole",
       "hypothesis_score": 45,
-      "trial_verdict": "in_hd_trials",
-      "experiments": 0,
-      "funding_theme_match": false,
-      "axes": {
-        "mechanistic": 0,
-        "clinical": 2,
-        "convergence": 0,
-        "funding": 0
-      },
-      "independent_axes": 1,
-      "evidence_total": 2,
-      "tier": "C \u2014 Clinically active (in a real HD trial)"
-    },
-    {
-      "id": "h025",
-      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
-      "hypothesis_score": 67,
       "trial_verdict": "in_hd_trials",
       "experiments": 0,
       "funding_theme_match": false,
@@ -1102,6 +1085,23 @@
       "tier": "D \u2014 Early / single-axis"
     },
     {
+      "id": "h025",
+      "drug": "hNSC-01 human neural stem cells, striatal transplantation (NCT07451613)",
+      "hypothesis_score": 67,
+      "trial_verdict": "no_trials_found",
+      "experiments": 0,
+      "funding_theme_match": false,
+      "axes": {
+        "mechanistic": 0,
+        "clinical": 0,
+        "convergence": 0,
+        "funding": 0
+      },
+      "independent_axes": 0,
+      "evidence_total": 0,
+      "tier": "D \u2014 Early / single-axis"
+    },
+    {
       "id": "h036",
       "drug": "CAG-repeat RNA condensate modulators (Cas13 RNA-targeting / small-molecule CAG binders)",
       "hypothesis_score": 68,
@@ -1479,7 +1479,7 @@
       "id": "h085",
       "drug": "Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs)",
       "hypothesis_score": 58,
-      "trial_verdict": "drug_in_other_trials",
+      "trial_verdict": "no_trials_found",
       "experiments": 0,
       "funding_theme_match": false,
       "axes": {

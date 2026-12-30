@@ -14,13 +14,22 @@ import build_site  # noqa: E402
 
 
 class DashboardScriptTests(unittest.TestCase):
-    def test_every_element_the_script_writes_exists_or_is_guarded(self):
+    def test_every_element_a_page_script_writes_exists_or_is_guarded(self):
         # agy r3 #2: a missing #hero-kb-stats threw, and .catch showed "Unavailable".
+        # The dashboard was retired on 2026-12-28, so this now checks every page
+        # that still writes into its own elements.
+        for page in sorted(ROOT.glob("*.html")):
+            html = page.read_text()
+            defined = set(re.findall(r'id="([^"]+)"', html))
+            unguarded = [i for i in re.findall(r"getElementById\('([^']+)'\)\.textContent", html)
+                         if i not in defined]
+            self.assertEqual(unguarded, [], f"{page.name} writes to elements it does not define")
+
+    def test_the_dashboard_is_retired_and_points_at_the_home_page(self):
         html = (ROOT / "dashboard.html").read_text()
-        defined = set(re.findall(r'id="([^"]+)"', html))
-        unguarded = [i for i in re.findall(r"getElementById\('([^']+)'\)\.textContent", html)
-                     if i not in defined]
-        self.assertEqual(unguarded, [])
+        self.assertIn("url=index.html", html)
+        self.assertIn("retired", html)
+        self.assertIn("not medical advice", html)
 
 
 class DailyCatalogJobTests(unittest.TestCase):
