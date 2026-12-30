@@ -3,8 +3,6 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>About. HD Research Hub</title>
-<meta name="description" content="Who builds HD Research Hub, why it exists, and how the project treats AI output as something to check rather than trust."/>
-<link rel="canonical" href="https://hdresearch.xyz/about.html"/>
 <!-- Google Analytics -->
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -38,7 +36,7 @@
 
       <p>I want to apply agent workflows to hard, real problems. HD is one of the hardest. Recent progress in therapies, computational biology, and trial design makes it worth testing where open tools can actually help. I wanted to see whether autonomous agents and public data could improve literature review, hypothesis triage, and research communication without pretending to replace domain experts.</p>
 
-      <p>So I built research agents that scan PubMed, track clinical trials, generate repurposing hypotheses, and publish what they find openly, with methodology and limitations visible. The research agents run on a small home computer (an NVIDIA Jetson) and a Mac. The public chat uses Google's hosted Gemini Flash-Lite model.</p>
+      <p>So I built research agents that scan PubMed, track clinical trials, generate repurposing hypotheses, and publish what they find openly, with methodology and limitations visible. The research agents run on a small home computer (an NVIDIA Jetson) or a laptop. The public chat on this site answers with Google's hosted Gemini 3.5 Flash-Lite, which is fast enough to reply inside a web request. The overnight research pipeline still runs Gemma 4 on the Jetson, so the two are not the same model.</p>
 
       <p>This is an experiment in applying AI to a real problem. The output should be treated as triage material for researchers to inspect, not conclusions to trust. We publish what works and what does not because that is the only way this becomes useful infrastructure instead of marketing.</p>
 
@@ -109,8 +107,8 @@
       </div>
 
       <div class="flex gap-4 items-start">
-        <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0">
-          <span class="material-symbols-outlined text-rose-700">favorite</span>
+        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-purple-600">favorite</span>
         </div>
         <div>
           <div class="font-bold text-stone-900">Publish Honestly</div>
@@ -144,13 +142,13 @@
       </div>
       <div class="border border-orange-200 bg-orange-50/30 rounded-xl p-5">
         <div class="font-bold text-stone-900 mb-1">AI/ML Engineers + Data Scientists</div>
-        <p class="text-sm text-gray-500">Run our agents with different models. Add new data sources. Build better hypothesis scoring. Fork, improve, open a PR, or build something entirely new on top of our data.</p>
+        <p class="text-sm text-gray-500">Run our agents with different models. Add new data sources. Build better hypothesis scoring. Fork, improve, PR. or build something entirely new on top of our data.</p>
       </div>
       <div class="border border-green-200 bg-green-50/30 rounded-xl p-5">
         <div class="font-bold text-stone-900 mb-1">Organizations + Foundations</div>
         <p class="text-sm text-gray-500">If you work in HD research, drug discovery, or health AI and want to explore how open-source tools can complement your work, let's talk. We're looking for partners, not customers.</p>
       </div>
-      <div class="border border-rose-200 bg-rose-50/30 rounded-xl p-5">
+      <div class="border border-purple-200 bg-purple-50/30 rounded-xl p-5">
         <div class="font-bold text-stone-900 mb-1">Students + Educators</div>
         <p class="text-sm text-gray-500">Use this as a teaching example of applied AI. Our experiment reports walk through every step. We're happy to guest-lecture, mentor, or help integrate this into coursework.</p>
       </div>

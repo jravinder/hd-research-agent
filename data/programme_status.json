@@ -351,6 +351,12 @@
           "source": "Skyhawk press release"
         },
         {
+          "date": "2026-10-22",
+          "text": "FDA granted orphan drug designation for the treatment of Huntington's disease to Skyhawk Therapeutics. The designation record lists the compound by its chemical name rather than SKY-0515.",
+          "url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=1076425",
+          "source": "FDA Office of Orphan Products Development"
+        },
+        {
           "date": "2026-09-15",
           "text": "Final 15-month phase 1/2 analysis: cUHDRS rose 0.94 on drug against a fall of 0.65 in an external natural-history control, a 1.59-point difference, in 15 people.",
           "url": "https://www.neurologylive.com/view/sky-0515-shows-sustained-benefit-15-months-huntington-disease",
@@ -629,27 +635,27 @@
       ],
       "regions": {
         "us": {
-          "state": "trial",
-          "label": "Phase 1/2a",
-          "detail": "Early clinical stage, no filing.",
+          "state": "none",
+          "label": "No sites",
+          "detail": "The registry record lists sites in Denmark, France, Germany, Israel, the Netherlands and the UK, and none in the United States.",
           "source": {
             "label": "Registry record",
             "url": "https://clinicaltrials.gov/study/NCT05822908"
           }
         },
         "uk": {
-          "state": "unknown",
-          "label": "Not confirmed",
-          "detail": "We have not confirmed UK sites for this study.",
+          "state": "trial",
+          "label": "Phase 1/2a sites open",
+          "detail": "The registry record lists recruiting sites in London and Oxford.",
           "source": {
             "label": "Registry record",
             "url": "https://clinicaltrials.gov/study/NCT05822908"
           }
         },
         "eu": {
-          "state": "unknown",
-          "label": "Not confirmed",
-          "detail": "We have not confirmed EU sites for this study.",
+          "state": "trial",
+          "label": "Phase 1/2a sites open",
+          "detail": "The registry record lists sites in Denmark, France, Germany and the Netherlands, the Dutch sites active and no longer recruiting. There are also recruiting sites in Israel, outside all three regulators.",
           "source": {
             "label": "Registry record",
             "url": "https://clinicaltrials.gov/study/NCT05822908"
@@ -955,9 +961,15 @@
           "url": "https://clinicaltrials.gov/study/NCT07339514",
           "source": "ClinicalTrials.gov record",
           "kind": "check"
+        },
+        {
+          "date": "2026-12-22",
+          "text": "First-in-human results published in NEJM Evidence: 10 participants, four ascending dose groups, 144 adverse events of which one was severe, a subdural haematoma after a fall.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/",
+          "source": "NEJM Evid 2027;6(1):EVIDoa2600124"
         }
       ],
-      "caveat": "We have found no published data from this programme. Treat it as a registry entry, not a result.",
+      "caveat": "First-in-human results are published: an open-label dose escalation in 10 people with early manifest HD, eight intravenous infusions over 13 weeks (NEJM Evidence, 22 December 2026). It is a small, uncontrolled safety study, so read it as a first safety readout, not as efficacy.",
       "stopped": false
     },
     {
@@ -1161,8 +1173,8 @@
       "status": "Reported in trade press only. We found no FDA or company primary source, so we are not stating it as fact."
     },
     {
-      "claim": "SKY-0515 has an orphan or fast track designation, or a generic name",
-      "status": "Not found."
+      "claim": "SKY-0515 has a generic name",
+      "status": "Not found. The compound is listed by its chemical name, not a generic name."
     },
     {
       "claim": "Tominersen rights have reverted from Roche to Ionis",

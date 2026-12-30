@@ -68,13 +68,19 @@ def day(value: str) -> str:
         return value
 
 
+# The New flag is measured against the data file's own generated date, not against
+# today. Anchored to today, the checked-in page went stale by the clock rather than
+# by a change, and the staleness check failed the morning after any build.
+ANCHOR = date.today()
+
+
 def fresh(value: str, within: int = 45) -> bool:
-    """True when a dated update landed recently enough to flag."""
+    """True when a dated update landed recently enough, as of the data's own date."""
     try:
         when = date.fromisoformat(value)
     except ValueError:
         return False
-    return 0 <= (date.today() - when).days <= within
+    return 0 <= (ANCHOR - when).days <= within
 
 
 def link(source: dict | None) -> str:
@@ -644,7 +650,13 @@ def build(data: dict) -> str:
 
 
 def render() -> str:
-    return build(json.loads(DATA.read_text()))
+    data = json.loads(DATA.read_text())
+    global ANCHOR
+    try:
+        ANCHOR = date.fromisoformat(str(data.get("generated", "")))
+    except ValueError:
+        ANCHOR = date.today()
+    return build(data)
 
 
 def main() -> int:
