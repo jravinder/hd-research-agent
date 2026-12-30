@@ -9,7 +9,7 @@ from pathlib import Path
 # unlisted file (private notes, a scan, a draft page) cannot reach the site by
 # accident. Add a new page here in the same change that creates it.
 PUBLIC_HTML_FILES = frozenset({
-    "404.html", "about.html", "alphagenome.html", "chat.html", "claims.html",
+    "404.html", "about.html", "accuracy.html", "alphagenome.html", "chat.html", "claims.html",
     "collaborate.html", "dashboard.html", "experiment-1.html", "experiment-10.html",
     "experiment-11.html", "experiment-12.html", "experiment-13.html", "experiment-14.html",
     "experiment-15.html", "experiment-16.html", "experiment-17.html", "experiment-18.html",
