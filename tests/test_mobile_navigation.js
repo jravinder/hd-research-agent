@@ -99,6 +99,9 @@ async function main() {
             await reading.click();
             await page.getByRole('option', {name: /Researcher/}).click();
             assert.equal(await page.evaluate(() => HDPersona.get()), 'researcher');
+            assert.equal(await menu.isVisible(), false, 'choosing a level closes the menu so the page is visible');
+            assert.match(await page.locator('#hd-persona-notice').innerText(), /Researcher/);
+            await toggle.click();
             await reading.click();
             await page.keyboard.press('Escape');
             assert.equal(await reading.getAttribute('aria-expanded'), 'false');
@@ -110,6 +113,10 @@ async function main() {
             await page.setViewportSize({width: 1280, height: 800});
             await page.waitForFunction(() => !document.querySelector('#mobile-nav').contains(document.querySelector('#google_translate_element')));
             assert.equal(await reading.isVisible(), true);
+            // 'Researcher' is the longest label, chosen above.
+            const gap = await page.evaluate(() => document.querySelector('.hd-persona-trigger').getBoundingClientRect().left
+              - document.querySelector('#mobile-nav a:last-of-type').getBoundingClientRect().right);
+            assert.ok(gap >= 12, `desktop links must stop before the dropdown, gap was ${gap}px`);
             assert.equal(await translate.evaluate(el => getComputedStyle(el).display !== 'none'), true);
             await page.setViewportSize({width: 375, height: 800});
             await page.waitForFunction(() => document.querySelector('#mobile-nav').contains(document.querySelector('#google_translate_element')));
