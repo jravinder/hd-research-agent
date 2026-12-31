@@ -1,0 +1,3131 @@
+{
+  "what_this_is": "Measured structure and computed descriptors for every molecule named in a tracked drug idea, from ChEMBL and PubChem. The descriptors are computed from the structure, so they are predictions about how a molecule behaves, not measurements in people or animals.",
+  "method": "Molecule names are parsed out of each idea and looked up by exact name, case ignored, in ChEMBL first and PubChem second. Nothing is matched on a near miss, so an idea that names a mechanism rather than a compound carries no chemistry. The brain-likeness score is the Wager CNS-MPO desirability sum over the four parameters both databases hold, out of 4: molecular weight, calculated logP, polar surface area and hydrogen bond donors. The published six-parameter score also uses logD at pH 7.4 and the most basic pKa, which are not available for most of these molecules, so a score here is not comparable with a published CNS-MPO.",
+  "sources": [
+    {
+      "name": "ChEMBL",
+      "url": "https://www.ebi.ac.uk/chembl/",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "name": "PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "licence": "public domain"
+    },
+    {
+      "name": "Wager et al. 2010, ACS Chem. Neurosci. 1:435, CNS-MPO",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22860217/"
+    }
+  ],
+  "fetched_at": "2026-12-28T22:54:33Z",
+  "errors": [
+    "PubChem answered busy five times in a row, so the rest of the run used ChEMBL only. Molecules only PubChem carries are missing from this file. (60 names)",
+    "pubchem.ncbi.nlm.nih.gov answered HTTP 503. (5 names)"
+  ],
+  "ideas": {
+    "h001": {
+      "drug": "Tocilizumab",
+      "molecules": [
+        {
+          "name": "Tocilizumab",
+          "database_name": "Tocilizumab",
+          "molecule_type": "Antibody",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1237022",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1237022/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an antibody, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        }
+      ]
+    },
+    "h002": {
+      "drug": "Lithium",
+      "molecules": [
+        {
+          "name": "Lithium",
+          "database_name": "Lithium",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "Li",
+          "mw": 6.94,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1201333",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201333/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": null,
+            "tpsa": null,
+            "hbd": null
+          },
+          "mpo_score": null,
+          "verdict": "Not enough descriptors in the public databases to score this molecule."
+        }
+      ]
+    },
+    "h003": {
+      "drug": "Metformin",
+      "molecules": [
+        {
+          "name": "Metformin",
+          "database_name": "Metformin",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C4H11N5",
+          "mw": 129.17,
+          "clogp": -1.03,
+          "tpsa": 88.99,
+          "hbd": 4,
+          "hba": 2,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.25,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1431",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1431/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.0
+          },
+          "mpo_score": 3.0,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h004": {
+      "drug": "Rapamycin",
+      "molecules": [
+        {
+          "name": "Rapamycin",
+          "database_name": "Sirolimus",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C51H79NO13",
+          "mw": 914.19,
+          "clogp": 6.18,
+          "tpsa": 195.43,
+          "hbd": 3,
+          "hba": 13,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 0,
+          "lipinski_violations": 3,
+          "qed": 0.16,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL413",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL413/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 0.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 0.17,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h005": {
+      "drug": "Riluzole",
+      "molecules": [
+        {
+          "name": "Riluzole",
+          "database_name": "Riluzole",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C8H5F3N2OS",
+          "mw": 234.2,
+          "clogp": 2.78,
+          "tpsa": 48.14,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.82,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL744",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL744/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.83,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h009": {
+      "drug": "anle138b",
+      "molecules": [
+        {
+          "name": "anle138b",
+          "database_name": "Emrusolmin",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C16H11BrN2O2",
+          "mw": 343.18,
+          "clogp": 4.23,
+          "tpsa": 47.14,
+          "hbd": 1,
+          "hba": 3,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.76,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4748063",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4748063/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.38,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.21,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h010": {
+      "drug": "Tcid (UCHL3 inhibitor)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Tcid"
+      ]
+    },
+    "h011": {
+      "drug": "Lipid modulators / cholesterol regulators",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h012": {
+      "drug": "CYP46A1 activators (efavirenz)",
+      "molecules": [
+        {
+          "name": "efavirenz",
+          "database_name": "Efavirenz",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C14H9ClF3NO2",
+          "mw": 315.68,
+          "clogp": 4.07,
+          "tpsa": 38.33,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.73,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL223228",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL223228/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.46,
+            "tpsa": 0.92,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.21,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h013": {
+      "drug": "Somatic CRISPR editing of Msh3",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h014": {
+      "drug": "HTT1a-selective ASO/RNA therapy",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h015": {
+      "drug": "Axonal transport restorers (kinesin/dynein modulators)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "kinesin"
+      ]
+    },
+    "h016": {
+      "drug": "ECM-targeting agents (hyaluronidase, matrix metalloprotease modulators)",
+      "molecules": [
+        {
+          "name": "hyaluronidase",
+          "database_name": "Hyaluronidase",
+          "molecule_type": "Enzyme",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1201636",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201636/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an enzyme, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        }
+      ]
+    },
+    "h017": {
+      "drug": "TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
+      "molecules": [
+        {
+          "name": "ascorbate",
+          "database_name": "Ascorbic Acid",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C6H8O6",
+          "mw": 176.12,
+          "clogp": -1.41,
+          "tpsa": 107.22,
+          "hbd": 4,
+          "hba": 6,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.39,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL196",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL196/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.43,
+            "hbd": 0.0
+          },
+          "mpo_score": 2.43,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "decitabine",
+          "database_name": "Decitabine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C8H12N4O4",
+          "mw": 228.21,
+          "clogp": -2.14,
+          "tpsa": 123.49,
+          "hbd": 3,
+          "hba": 8,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.53,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1201129",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201129/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 2.17,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h018": {
+      "drug": "HD-specific kinase inhibitors (MXRA8 pathway modulators)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h019": {
+      "drug": "Rifaximin / gut microbiome modulators (sodium butyrate, probiotics)",
+      "molecules": [
+        {
+          "name": "Rifaximin",
+          "database_name": "Rifaximin",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C43H51N3O11",
+          "mw": 785.89,
+          "clogp": 6.16,
+          "tpsa": 198.38,
+          "hbd": 5,
+          "hba": 13,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 4,
+          "lipinski_violations": 3,
+          "qed": 0.11,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1617",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1617/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 0.0,
+            "hbd": 0.0
+          },
+          "mpo_score": 0.0,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        },
+        {
+          "name": "sodium butyrate",
+          "database_name": "Sodium Butyrate",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C4H7NaO2",
+          "mw": 110.09,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL62381",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL62381/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": null,
+            "tpsa": null,
+            "hbd": null
+          },
+          "mpo_score": null,
+          "verdict": "Not enough descriptors in the public databases to score this molecule."
+        }
+      ]
+    },
+    "h020": {
+      "drug": "SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h021": {
+      "drug": "Nicotinamide Riboside (NR) / NMN",
+      "molecules": [
+        {
+          "name": "Nicotinamide Riboside",
+          "database_name": "Nicotinamide Riboside",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C11H15N2O5+",
+          "mw": 255.25,
+          "clogp": -2.32,
+          "tpsa": 116.89,
+          "hbd": 4,
+          "hba": 5,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.45,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL438497",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL438497/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.1,
+            "hbd": 0.0
+          },
+          "mpo_score": 2.1,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h022": {
+      "drug": "PROTACs (Proteolysis Targeting Chimeras) for selective mHTT degradation",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Chimeras"
+      ]
+    },
+    "h023": {
+      "drug": "SKY-0515 (oral RNA splicing modifier)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "SKY-0515"
+      ]
+    },
+    "h024": {
+      "drug": "Votoplam (Novartis)",
+      "molecules": [
+        {
+          "name": "Votoplam",
+          "database_name": "Votoplam",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C21H25N9O",
+          "mw": 419.49,
+          "clogp": 2.66,
+          "tpsa": 119.46,
+          "hbd": 2,
+          "hba": 10,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.52,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4850295",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4850295/",
+          "mpo_parts": {
+            "mw": 0.58,
+            "clogp": 1.0,
+            "tpsa": 0.02,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.1,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h025": {
+      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "ER2001"
+      ]
+    },
+    "h026": {
+      "drug": "VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "VO659"
+      ]
+    },
+    "h027": {
+      "drug": "N-Acetyl Cysteine (NAC)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "N-Acetyl Cysteine"
+      ]
+    },
+    "h028": {
+      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "AB-1001"
+      ]
+    },
+    "h029": {
+      "drug": "Valbenazine (INGREZZA, NBI-98854)",
+      "molecules": [
+        {
+          "name": "Valbenazine",
+          "database_name": "Valbenazine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C24H38N2O4",
+          "mw": 418.58,
+          "clogp": 3.56,
+          "tpsa": 74.02,
+          "hbd": 1,
+          "hba": 6,
+          "rotatable_bonds": 7,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.68,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2364639",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2364639/",
+          "mpo_parts": {
+            "mw": 0.58,
+            "clogp": 0.72,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.13,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people.",
+          "also_known_as": [
+            "INGREZZA",
+            "NBI-98854"
+          ]
+        }
+      ]
+    },
+    "h030": {
+      "drug": "Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h031": {
+      "drug": "SRP-1005 (Sarepta Therapeutics HD candidate)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "SRP-1005"
+      ]
+    },
+    "h032": {
+      "drug": "Tominersen (RG6042 / IONIS-HTTRx) — GENERATION HD2 optimized dosing",
+      "molecules": [
+        {
+          "name": "Tominersen",
+          "database_name": "Tominersen",
+          "molecule_type": "Oligonucleotide",
+          "max_phase": 3.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4297581",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297581/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an oligonucleotide, which needs injection into the spinal fluid or a delivery vehicle. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it.",
+          "also_known_as": [
+            "RG6042"
+          ]
+        }
+      ]
+    },
+    "h033": {
+      "drug": "AMT-130 (uniQure AAV5-miHTT gene therapy)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "AMT-130"
+      ]
+    },
+    "h034": {
+      "drug": "SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "SPK-10001"
+      ]
+    },
+    "h035": {
+      "drug": "Pridopidine (ACR16, Huntexil)",
+      "molecules": [
+        {
+          "name": "Pridopidine",
+          "database_name": "Pridopidine",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C15H23NO2S",
+          "mw": 281.42,
+          "clogp": 2.68,
+          "tpsa": 37.38,
+          "hbd": 0,
+          "hba": 3,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.85,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL596802",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL596802/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.87,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.87,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people.",
+          "also_known_as": [
+            "ACR16",
+            "Huntexil"
+          ]
+        }
+      ]
+    },
+    "h036": {
+      "drug": "CAG-repeat RNA condensate modulators (Cas13 RNA-targeting / small-molecule CAG binders)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "RNA-targeting"
+      ]
+    },
+    "h037": {
+      "drug": "BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "7,8-DHF",
+        "LM22A-4",
+        "Smarca4"
+      ]
+    },
+    "h038": {
+      "drug": "Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h039": {
+      "drug": "Complement cascade inhibitors (anti-C1q mAbs, C3 inhibitors, C5aR antagonists)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h040": {
+      "drug": "RG6496 (Roche/Hoffmann-La Roche HD candidate)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "RG6496"
+      ]
+    },
+    "h041": {
+      "drug": "WWOX-ATM DNA damage repair modulators (WWOX inhibitors / ATM pathway stabilizers)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h042": {
+      "drug": "Cholinergic modulators for HD cognitive decline (Donepezil / Galantamine / Rivastigmine)",
+      "molecules": [
+        {
+          "name": "Donepezil",
+          "database_name": "Donepezil",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C24H29NO3",
+          "mw": 379.5,
+          "clogp": 4.36,
+          "tpsa": 38.77,
+          "hbd": 0,
+          "hba": 4,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.75,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL502",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL502/",
+          "mpo_parts": {
+            "mw": 0.86,
+            "clogp": 0.32,
+            "tpsa": 0.94,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.12,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "Galantamine",
+          "database_name": "Galantamine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C17H21NO3",
+          "mw": 287.36,
+          "clogp": 1.85,
+          "tpsa": 41.93,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.8,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL659",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL659/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.83,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "Rivastigmine",
+          "database_name": "Rivastigmine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C14H22N2O2",
+          "mw": 250.34,
+          "clogp": 2.76,
+          "tpsa": 32.78,
+          "hbd": 0,
+          "hba": 3,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.82,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL636",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL636/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.64,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.64,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h043": {
+      "drug": "Pepinemab (VX15/2503) — anti-SEMA4D monoclonal antibody",
+      "molecules": [
+        {
+          "name": "Pepinemab",
+          "database_name": "Pepinemab",
+          "molecule_type": "Antibody",
+          "max_phase": 2.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4297884",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297884/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an antibody, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it.",
+          "also_known_as": [
+            "VX15"
+          ]
+        }
+      ]
+    },
+    "h044": {
+      "drug": "Elamipretide (SS-31 / MTP-131)",
+      "molecules": [
+        {
+          "name": "Elamipretide",
+          "database_name": "Elamipretide",
+          "molecule_type": "Protein",
+          "max_phase": 3.0,
+          "formula": "C32H49N9O5",
+          "mw": 639.8,
+          "clogp": -0.55,
+          "tpsa": 264.56,
+          "hbd": 10,
+          "hba": 8,
+          "rotatable_bonds": 19,
+          "aromatic_rings": 2,
+          "lipinski_violations": 2,
+          "qed": 0.05,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3833370",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3833370/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is a protein, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it.",
+          "also_known_as": [
+            "SS-31",
+            "MTP-131"
+          ]
+        }
+      ]
+    },
+    "h045": {
+      "drug": "PDE10A inhibitors (TAK-063 / MP-10 / BI 10257)",
+      "molecules": [
+        {
+          "name": "TAK-063",
+          "database_name": "Balipodect",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C23H17FN6O2",
+          "mw": 428.43,
+          "clogp": 3.42,
+          "tpsa": 79.76,
+          "hbd": 0,
+          "hba": 8,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 5,
+          "lipinski_violations": 0,
+          "qed": 0.43,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3989972",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3989972/",
+          "mpo_parts": {
+            "mw": 0.51,
+            "clogp": 0.79,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.3,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "MP-10",
+          "database_name": "Mardepodect",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C25H20N4O",
+          "mw": 392.46,
+          "clogp": 5.28,
+          "tpsa": 52.83,
+          "hbd": 0,
+          "hba": 5,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 5,
+          "lipinski_violations": 1,
+          "qed": 0.41,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL562318",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL562318/",
+          "mpo_parts": {
+            "mw": 0.77,
+            "clogp": 0.0,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 2.77,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h046": {
+      "drug": "GLP-1R agonists (semaglutide / liraglutide / lixisenatide)",
+      "molecules": [
+        {
+          "name": "semaglutide",
+          "database_name": "Semaglutide",
+          "molecule_type": "Protein",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2108724",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2108724/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is a protein, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "liraglutide",
+          "database_name": "Liraglutide",
+          "molecule_type": "Protein",
+          "max_phase": 4.0,
+          "formula": "C172H265N43O51",
+          "mw": 3751.26,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4084119",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4084119/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is a protein, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "lixisenatide",
+          "database_name": "Lixisenatide",
+          "molecule_type": "Protein",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2108336",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2108336/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is a protein, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        }
+      ]
+    },
+    "h047": {
+      "drug": "MPC inhibitors (mitoglitazone / UK-5099 / MSDC-0602K)",
+      "molecules": [
+        {
+          "name": "mitoglitazone",
+          "database_name": "Mitoglitazone",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C19H18N2O4S",
+          "mw": 370.43,
+          "clogp": 2.8,
+          "tpsa": 85.36,
+          "hbd": 1,
+          "hba": 6,
+          "rotatable_bonds": 7,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.75,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL146624",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL146624/",
+          "mpo_parts": {
+            "mw": 0.93,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.76,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h048": {
+      "drug": "Ferroptosis inhibitors / iron chelators (Ferrostatin-1, Liproxstatin-1, Deferiprone, GPX4 activators)",
+      "molecules": [
+        {
+          "name": "Deferiprone",
+          "database_name": "Deferiprone",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C7H9NO2",
+          "mw": 139.15,
+          "clogp": 0.4,
+          "tpsa": 42.23,
+          "hbd": 1,
+          "hba": 3,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.56,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL70927",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL70927/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.83,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h049": {
+      "drug": "cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
+      "molecules": [
+        {
+          "name": "amlexanox",
+          "database_name": "Amlexanox",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C16H14N2O4",
+          "mw": 298.3,
+          "clogp": 2.75,
+          "tpsa": 106.42,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.7,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1096",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1096/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.45,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.95,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h050": {
+      "drug": "Adenosine A2A receptor antagonists (istradefylline / caffeine / SCH-58261)",
+      "molecules": [
+        {
+          "name": "istradefylline",
+          "database_name": "Istradefylline",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C20H24N4O4",
+          "mw": 384.44,
+          "clogp": 2.12,
+          "tpsa": 80.28,
+          "hbd": 0,
+          "hba": 8,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.65,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL431770",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL431770/",
+          "mpo_parts": {
+            "mw": 0.83,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.83,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "caffeine",
+          "database_name": "Caffeine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C8H10N4O2",
+          "mw": 194.19,
+          "clogp": -1.03,
+          "tpsa": 61.82,
+          "hbd": 0,
+          "hba": 6,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.54,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL113",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL113/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 4.0,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "SCH-58261",
+          "database_name": "Sch-58261",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C18H15N7O",
+          "mw": 345.37,
+          "clogp": 2.56,
+          "tpsa": 100.06,
+          "hbd": 1,
+          "hba": 8,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 5,
+          "lipinski_violations": 0,
+          "qed": 0.54,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL17127",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL17127/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.66,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.49,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h051": {
+      "drug": "NLRP3 inflammasome inhibitors (MCC950 / colchicine / VX-765)",
+      "molecules": [
+        {
+          "name": "MCC950",
+          "database_name": "Mcc950",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C20H24N2O5S",
+          "mw": 404.49,
+          "clogp": 2.99,
+          "tpsa": 108.64,
+          "hbd": 3,
+          "hba": 5,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.73,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3183703",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3183703/",
+          "mpo_parts": {
+            "mw": 0.68,
+            "clogp": 1.0,
+            "tpsa": 0.38,
+            "hbd": 0.17
+          },
+          "mpo_score": 2.23,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "colchicine",
+          "database_name": "Colchicine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C22H25NO6",
+          "mw": 399.44,
+          "clogp": 2.87,
+          "tpsa": 83.09,
+          "hbd": 1,
+          "hba": 6,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.83,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL107",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL107/",
+          "mpo_parts": {
+            "mw": 0.72,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.55,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "VX-765",
+          "database_name": "Belnacasan",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C24H33ClN4O6",
+          "mw": 509.0,
+          "clogp": 1.85,
+          "tpsa": 140.06,
+          "hbd": 3,
+          "hba": 7,
+          "rotatable_bonds": 7,
+          "aromatic_rings": 1,
+          "lipinski_violations": 1,
+          "qed": 0.38,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2107819",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2107819/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 1.0,
+            "tpsa": 0.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 1.17,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h052": {
+      "drug": "CDK4/6 inhibitors (palbociclib / abemaciclib / ribociclib)",
+      "molecules": [
+        {
+          "name": "palbociclib",
+          "database_name": "Palbociclib",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C24H29N7O2",
+          "mw": 447.54,
+          "clogp": 2.97,
+          "tpsa": 105.04,
+          "hbd": 2,
+          "hba": 9,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.58,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL189963",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL189963/",
+          "mpo_parts": {
+            "mw": 0.37,
+            "clogp": 1.0,
+            "tpsa": 0.5,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.37,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "abemaciclib",
+          "database_name": "Abemaciclib",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C27H32F2N8",
+          "mw": 506.61,
+          "clogp": 4.94,
+          "tpsa": 75.0,
+          "hbd": 1,
+          "hba": 8,
+          "rotatable_bonds": 7,
+          "aromatic_rings": 4,
+          "lipinski_violations": 1,
+          "qed": 0.38,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3301610",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3301610/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.03,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 1.86,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        },
+        {
+          "name": "ribociclib",
+          "database_name": "Ribociclib",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C23H30N8O",
+          "mw": 434.55,
+          "clogp": 2.8,
+          "tpsa": 91.21,
+          "hbd": 2,
+          "hba": 8,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.64,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3545110",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3545110/",
+          "mpo_parts": {
+            "mw": 0.47,
+            "clogp": 1.0,
+            "tpsa": 0.96,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.93,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h053": {
+      "drug": "Urolithin A / mitophagy activators (PINK1-Parkin pathway)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Urolithin A"
+      ]
+    },
+    "h054": {
+      "drug": "Thiamine (Vitamin B1) + Biotin (Vitamin B7) — high-dose metabolic cofactor rescue",
+      "molecules": [
+        {
+          "name": "Thiamine",
+          "database_name": "Thiamine Ion",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C12H17N4OS+",
+          "mw": 265.36,
+          "clogp": 0.61,
+          "tpsa": 75.91,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.79,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1547",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1547/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.5,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "Biotin",
+          "database_name": "Biotin",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C10H16N2O3S",
+          "mw": 244.32,
+          "clogp": 0.8,
+          "tpsa": 78.43,
+          "hbd": 3,
+          "hba": 3,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.49,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL857",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL857/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 3.17,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h055": {
+      "drug": "Cortistatin (CST14/CST17)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Cortistatin"
+      ]
+    },
+    "h056": {
+      "drug": "ALN-HTT02 (Alnylam siRNA / RNAi therapy)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "ALN-HTT02"
+      ]
+    },
+    "h057": {
+      "drug": "Genistein (soy isoflavone)",
+      "molecules": [
+        {
+          "name": "Genistein",
+          "database_name": "Genistein",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C15H10O5",
+          "mw": 270.24,
+          "clogp": 2.58,
+          "tpsa": 90.9,
+          "hbd": 3,
+          "hba": 5,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.63,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL44",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL44/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.97,
+            "hbd": 0.17
+          },
+          "mpo_score": 3.14,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h058": {
+      "drug": "Calcitriol / Vitamin D3 (CYP27A1-VDR axis activators)",
+      "molecules": [
+        {
+          "name": "Calcitriol",
+          "database_name": "Calcitriol",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C27H44O3",
+          "mw": 416.65,
+          "clogp": 5.7,
+          "tpsa": 60.69,
+          "hbd": 3,
+          "hba": 3,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 0,
+          "lipinski_violations": 1,
+          "qed": 0.52,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL846",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL846/",
+          "mpo_parts": {
+            "mw": 0.6,
+            "clogp": 0.0,
+            "tpsa": 1.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 1.77,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h059": {
+      "drug": "MDM2 inhibitors (Nutlin-3a / Idasanutlin / Navtemadlin)",
+      "molecules": [
+        {
+          "name": "Idasanutlin",
+          "database_name": "Idasanutlin",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C31H29Cl2F2N3O4",
+          "mw": 616.49,
+          "clogp": 6.94,
+          "tpsa": 111.45,
+          "hbd": 3,
+          "hba": 5,
+          "rotatable_bonds": 7,
+          "aromatic_rings": 3,
+          "lipinski_violations": 2,
+          "qed": 0.27,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2402737",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2402737/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 0.28,
+            "hbd": 0.17
+          },
+          "mpo_score": 0.45,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        },
+        {
+          "name": "Navtemadlin",
+          "database_name": "Navtemadlin",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C28H35Cl2NO5S",
+          "mw": 568.56,
+          "clogp": 6.38,
+          "tpsa": 91.75,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 9,
+          "aromatic_rings": 2,
+          "lipinski_violations": 2,
+          "qed": 0.38,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3125702",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3125702/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 0.94,
+            "hbd": 0.83
+          },
+          "mpo_score": 1.77,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h060": {
+      "drug": "Engineered extracellular vesicles (EVs) / exosomes for HD drug delivery",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h061": {
+      "drug": "Direct AMPK β-subunit activators (A769662 / MK-8722 / PF-06409577)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "A769662",
+        "MK-8722",
+        "PF-06409577"
+      ]
+    },
+    "h062": {
+      "drug": "FAN1 (FANCD2/FANCI-Associated Nuclease 1) pathway stabilizers",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "FANCD2"
+      ]
+    },
+    "h063": {
+      "drug": "Polβ / BER gap-fill inhibitors (pamoic acid, NSC-124854, PCNA inhibitors)",
+      "molecules": [
+        {
+          "name": "pamoic acid",
+          "database_name": "Pamoic Acid",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C23H16O6",
+          "mw": 388.38,
+          "clogp": 4.39,
+          "tpsa": 115.06,
+          "hbd": 4,
+          "hba": 4,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.41,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL177880",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL177880/",
+          "mpo_parts": {
+            "mw": 0.8,
+            "clogp": 0.31,
+            "tpsa": 0.16,
+            "hbd": 0.0
+          },
+          "mpo_score": 1.27,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h064": {
+      "drug": "HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat)",
+      "molecules": [
+        {
+          "name": "vorinostat",
+          "database_name": "Vorinostat",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C14H20N2O3",
+          "mw": 264.32,
+          "clogp": 2.47,
+          "tpsa": 78.43,
+          "hbd": 3,
+          "hba": 3,
+          "rotatable_bonds": 8,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.38,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL98",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL98/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 3.17,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "panobinostat",
+          "database_name": "Panobinostat",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C21H23N3O2",
+          "mw": 349.43,
+          "clogp": 3.33,
+          "tpsa": 77.15,
+          "hbd": 4,
+          "hba": 3,
+          "rotatable_bonds": 7,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.23,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL483254",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL483254/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.83,
+            "tpsa": 1.0,
+            "hbd": 0.0
+          },
+          "mpo_score": 2.83,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "entinostat",
+          "database_name": "Entinostat",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C21H20N4O3",
+          "mw": 376.42,
+          "clogp": 3.34,
+          "tpsa": 106.34,
+          "hbd": 3,
+          "hba": 5,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.57,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL27759",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL27759/",
+          "mpo_parts": {
+            "mw": 0.88,
+            "clogp": 0.83,
+            "tpsa": 0.46,
+            "hbd": 0.17
+          },
+          "mpo_score": 2.34,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h065": {
+      "drug": "Memantine / amantadine (NMDA receptor antagonists)",
+      "molecules": [
+        {
+          "name": "Memantine",
+          "database_name": "Memantine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C12H21N",
+          "mw": 179.31,
+          "clogp": 2.69,
+          "tpsa": 26.02,
+          "hbd": 1,
+          "hba": 1,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.61,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL807",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL807/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.3,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.13,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "amantadine",
+          "database_name": "Amantadine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C10H17N",
+          "mw": 151.25,
+          "clogp": 1.91,
+          "tpsa": 26.02,
+          "hbd": 1,
+          "hba": 1,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.56,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL660",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL660/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.3,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.13,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h066": {
+      "drug": "Phosphatidylserine (PS) masking agents / TAM receptor modulators (Annexin-A5, Gas6/Protein S axis inhibitors)",
+      "molecules": [
+        {
+          "name": "Phosphatidylserine",
+          "database_name": "Phosphatidyl Serine",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C42H82NO10P",
+          "mw": 792.09,
+          "clogp": 11.51,
+          "tpsa": 171.68,
+          "hbd": 3,
+          "hba": 9,
+          "rotatable_bonds": 42,
+          "aromatic_rings": 0,
+          "lipinski_violations": 2,
+          "qed": 0.03,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4297669",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297669/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 0.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 0.17,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h067": {
+      "drug": "POLD1 inhibitors / PMS1 pathway modulators (aphidicolin analogues, MLH1-PMS1 complex disruptors)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h068": {
+      "drug": "Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators)",
+      "molecules": [
+        {
+          "name": "melatonin",
+          "database_name": "Melatonin",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C13H16N2O2",
+          "mw": 232.28,
+          "clogp": 1.86,
+          "tpsa": 54.12,
+          "hbd": 2,
+          "hba": 2,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.84,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL45",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL45/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.5,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "acetazolamide",
+          "database_name": "Acetazolamide",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C4H6N4O3S2",
+          "mw": 222.25,
+          "clogp": -0.86,
+          "tpsa": 115.04,
+          "hbd": 2,
+          "hba": 6,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.63,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL20",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL20/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.17,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.67,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h069": {
+      "drug": "Methylene Blue (methylthioninium chloride)",
+      "molecules": [
+        {
+          "name": "Methylene Blue",
+          "database_name": "Methylene Blue Cation",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C16H18N3S+",
+          "mw": 284.41,
+          "clogp": 2.5,
+          "tpsa": 19.14,
+          "hbd": 0,
+          "hba": 3,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.51,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL191083",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL191083/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.0,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people.",
+          "also_known_as": [
+            "methylthioninium chloride"
+          ]
+        }
+      ]
+    },
+    "h070": {
+      "drug": "CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30)",
+      "molecules": [
+        {
+          "name": "CPI-1612",
+          "database_name": "Cpi-1612",
+          "molecule_type": "Unknown",
+          "max_phase": null,
+          "formula": "C27H26N6O",
+          "mw": 450.55,
+          "clogp": 4.43,
+          "tpsa": 95.63,
+          "hbd": 2,
+          "hba": 6,
+          "rotatable_bonds": 8,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.41,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4641354",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4641354/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is of an unrecorded type. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "SGC-CBP30",
+          "database_name": "Sgc-Cbp30",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C28H33ClN4O3",
+          "mw": 509.05,
+          "clogp": 5.48,
+          "tpsa": 65.55,
+          "hbd": 0,
+          "hba": 7,
+          "rotatable_bonds": 8,
+          "aromatic_rings": 4,
+          "lipinski_violations": 2,
+          "qed": 0.31,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3622373",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3622373/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 2.0,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h071": {
+      "drug": "hNSC-01 (human neural stem cells)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "hNSC-01"
+      ]
+    },
+    "h072": {
+      "drug": "RGT-0474060 (Rgenta Therapeutics oral PMS1 splicing modifier)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "RGT-0474060"
+      ]
+    },
+    "h073": {
+      "drug": "MLH3 (MutLγ) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "MutLγ"
+      ]
+    },
+    "h074": {
+      "drug": "PKC-α/β1 inhibitors (GO6976 / Enzastaurin)",
+      "molecules": [
+        {
+          "name": "Enzastaurin",
+          "database_name": "Enzastaurin",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C32H29N5O2",
+          "mw": 515.62,
+          "clogp": 4.93,
+          "tpsa": 72.16,
+          "hbd": 1,
+          "hba": 6,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 5,
+          "lipinski_violations": 1,
+          "qed": 0.34,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL300138",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL300138/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.04,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 1.87,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h075": {
+      "drug": "CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone)",
+      "molecules": [
+        {
+          "name": "roscovitine",
+          "database_name": "Seliciclib",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C19H26N6O",
+          "mw": 354.46,
+          "clogp": 3.2,
+          "tpsa": 87.89,
+          "hbd": 3,
+          "hba": 7,
+          "rotatable_bonds": 8,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.58,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL14762",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL14762/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.9,
+            "tpsa": 1.0,
+            "hbd": 0.17
+          },
+          "mpo_score": 3.07,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "kenpaullone",
+          "database_name": "Kenpaullone",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C16H11BrN2O",
+          "mw": 327.18,
+          "clogp": 4.09,
+          "tpsa": 44.89,
+          "hbd": 2,
+          "hba": 1,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.64,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL296586",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL296586/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.46,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.96,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h076": {
+      "drug": "CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h077": {
+      "drug": "ZDHHC17 (HIP14) activators / neuronal palmitoylation restorers",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h078": {
+      "drug": "LSD1/KDM1A inhibitors (iadademstat / pulrodemstat / tranylcypromine) — REST/CoREST de-repression",
+      "molecules": [
+        {
+          "name": "iadademstat",
+          "database_name": "Iadademstat",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C15H22N2",
+          "mw": 230.35,
+          "clogp": 2.4,
+          "tpsa": 38.05,
+          "hbd": 2,
+          "hba": 2,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.84,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3781751",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3781751/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.9,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.4,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "pulrodemstat",
+          "database_name": "Pulrodemstat",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C24H23F2N5O2",
+          "mw": 451.48,
+          "clogp": 3.2,
+          "tpsa": 97.17,
+          "hbd": 1,
+          "hba": 7,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.65,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4651180",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4651180/",
+          "mpo_parts": {
+            "mw": 0.35,
+            "clogp": 0.9,
+            "tpsa": 0.76,
+            "hbd": 0.83
+          },
+          "mpo_score": 2.84,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "tranylcypromine",
+          "database_name": "Tranylcypromine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C18H22N2",
+          "mw": 266.39,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3989843",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3989843/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": null,
+            "tpsa": null,
+            "hbd": null
+          },
+          "mpo_score": null,
+          "verdict": "Not enough descriptors in the public databases to score this molecule."
+        }
+      ]
+    },
+    "h079": {
+      "drug": "Neuroprotective flavonoids (quercetin / luteolin) as CDKN1A/p21 MSN protectors",
+      "molecules": [
+        {
+          "name": "quercetin",
+          "database_name": "Quercetin",
+          "molecule_type": "Small molecule",
+          "max_phase": 3.0,
+          "formula": "C15H10O7",
+          "mw": 302.24,
+          "clogp": 1.99,
+          "tpsa": 131.36,
+          "hbd": 5,
+          "hba": 7,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.43,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL50",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL50/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.0,
+            "hbd": 0.0
+          },
+          "mpo_score": 2.0,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "luteolin",
+          "database_name": "Luteolin",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C15H10O6",
+          "mw": 286.24,
+          "clogp": 2.28,
+          "tpsa": 111.13,
+          "hbd": 4,
+          "hba": 6,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.51,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL151",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL151/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.3,
+            "hbd": 0.0
+          },
+          "mpo_score": 2.3,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h080": {
+      "drug": "HTT polyQ multimerization inhibitors / TG2 crosslinking blockers (C2-8, cystamine, Z-DON / KCC009)",
+      "molecules": [
+        {
+          "name": "cystamine",
+          "database_name": "Cystamine",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C4H12N2S2",
+          "mw": 152.29,
+          "clogp": 0.29,
+          "tpsa": 52.04,
+          "hbd": 2,
+          "hba": 4,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.44,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL61350",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL61350/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.5,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h081": {
+      "drug": "CDK8/CycC (Mediator kinase module) inhibitors (BI-1347 / cortistatin A / SEL120-34A)",
+      "molecules": [
+        {
+          "name": "BI-1347",
+          "database_name": "Bi-1347",
+          "molecule_type": "Unknown",
+          "max_phase": null,
+          "formula": "C22H20N4O",
+          "mw": 356.43,
+          "clogp": 3.85,
+          "tpsa": 51.02,
+          "hbd": 0,
+          "hba": 4,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.56,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4455382",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4455382/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is of an unrecorded type. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "cortistatin A",
+          "database_name": "Cortistatin A",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C30H36N2O3",
+          "mw": 472.63,
+          "clogp": 4.35,
+          "tpsa": 65.82,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.68,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL393800",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL393800/",
+          "mpo_parts": {
+            "mw": 0.2,
+            "clogp": 0.33,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.03,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        },
+        {
+          "name": "SEL120-34A",
+          "database_name": "Sel-120 Free Base",
+          "molecule_type": "Small molecule",
+          "max_phase": 1.0,
+          "formula": "C15H18Br2N4",
+          "mw": 414.14,
+          "clogp": 3.23,
+          "tpsa": 33.09,
+          "hbd": 1,
+          "hba": 4,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.78,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4225966",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4225966/",
+          "mpo_parts": {
+            "mw": 0.61,
+            "clogp": 0.89,
+            "tpsa": 0.65,
+            "hbd": 0.83
+          },
+          "mpo_score": 2.98,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h082": {
+      "drug": "m6A RNA modification enhancers (FTO/ALKBH5 inhibitors — FB23-2, IOX3)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h083": {
+      "drug": "MSH3 ATPase inhibitors / MutSβ (MSH2-MSH3) complex disruptors",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "MutSβ"
+      ]
+    },
+    "h084": {
+      "drug": "Varenicline",
+      "molecules": [
+        {
+          "name": "Varenicline",
+          "database_name": "Varenicline",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C13H13N3",
+          "mw": 211.27,
+          "clogp": 1.8,
+          "tpsa": 37.81,
+          "hbd": 1,
+          "hba": 3,
+          "rotatable_bonds": 0,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.72,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1076903",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1076903/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.89,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.72,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h085": {
+      "drug": "Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "alpha-Klotho"
+      ]
+    },
+    "h086": {
+      "drug": "IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers",
+      "molecules": [
+        {
+          "name": "secukinumab",
+          "database_name": "Secukinumab",
+          "molecule_type": "Antibody",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1743068",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1743068/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an antibody, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "ixekizumab",
+          "database_name": "Ixekizumab",
+          "molecule_type": "Antibody",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1743034",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1743034/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an antibody, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "bimekizumab",
+          "database_name": "Bimekizumab",
+          "molecule_type": "Antibody",
+          "max_phase": 4.0,
+          "formula": null,
+          "mw": null,
+          "clogp": null,
+          "tpsa": null,
+          "hbd": null,
+          "hba": null,
+          "rotatable_bonds": null,
+          "aromatic_rings": null,
+          "lipinski_violations": null,
+          "qed": null,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4297700",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297700/",
+          "mpo_parts": {},
+          "mpo_score": null,
+          "verdict": "Not a small molecule: this is an antibody, far too large to cross on its own. Size and polarity descriptors do not apply, and the route into the brain is the whole question for it."
+        },
+        {
+          "name": "tideglusib",
+          "database_name": "Tideglusib",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C19H14N2O2S",
+          "mw": 334.4,
+          "clogp": 3.26,
+          "tpsa": 44.0,
+          "hbd": 0,
+          "hba": 5,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.58,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3545157",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3545157/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.87,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.87,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "AZD1080",
+          "database_name": "Azd-1080",
+          "molecule_type": "Small molecule",
+          "max_phase": 1.0,
+          "formula": "C19H18N4O2",
+          "mw": 334.38,
+          "clogp": 2.64,
+          "tpsa": 85.17,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.77,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL1969664",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1969664/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.5,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h087": {
+      "drug": "Arimoclomol (HSF1 co-inducer / heat-shock response amplifier)",
+      "molecules": [
+        {
+          "name": "Arimoclomol",
+          "database_name": "Arimoclomol",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C14H20ClN3O3",
+          "mw": 313.79,
+          "clogp": 1.08,
+          "tpsa": 72.0,
+          "hbd": 1,
+          "hba": 5,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.37,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2107726",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2107726/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.83,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h088": {
+      "drug": "Divalent siRNA MSH3+HTT co-silencing (dual-target combination RNAi)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h089": {
+      "drug": "SIDT2 pathway activators / RNautophagy-DNautophagy enhancers",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h090": {
+      "drug": "SOM3355 (bevantolol; beta-1 blocker + VMAT1/VMAT2 inhibitor, SOM Biotech)",
+      "molecules": [
+        {
+          "name": "SOM3355",
+          "database_name": "Bevantolol",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C20H27NO4",
+          "mw": 345.44,
+          "clogp": 2.58,
+          "tpsa": 59.95,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 10,
+          "aromatic_rings": 2,
+          "lipinski_violations": 0,
+          "qed": 0.65,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL314010",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL314010/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.5,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people.",
+          "also_known_as": [
+            "bevantolol"
+          ]
+        }
+      ]
+    },
+    "h091": {
+      "drug": "Allopregnanolone / GPER1 and ERβ neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
+      "molecules": [
+        {
+          "name": "Allopregnanolone",
+          "database_name": "Brexanolone",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C21H34O2",
+          "mw": 318.5,
+          "clogp": 4.6,
+          "tpsa": 37.3,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 1,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.77,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL207538",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL207538/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.2,
+            "tpsa": 0.86,
+            "hbd": 0.83
+          },
+          "mpo_score": 2.89,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed.",
+          "also_known_as": [
+            "brexanolone"
+          ]
+        },
+        {
+          "name": "zuranolone",
+          "database_name": "Zuranolone",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C25H35N3O2",
+          "mw": 409.57,
+          "clogp": 4.34,
+          "tpsa": 78.91,
+          "hbd": 1,
+          "hba": 5,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.81,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL4105630",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4105630/",
+          "mpo_parts": {
+            "mw": 0.65,
+            "clogp": 0.33,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 2.81,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h092": {
+      "drug": "Rab11 pathway modulators (Rab11 GEF/GAP activity restorers, recycling-endosome trafficking enhancers)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Rab11 GEF"
+      ]
+    },
+    "h093": {
+      "drug": "Aggregate-responsive synthetic autophagy gene circuit (ARAA; conformation-sensitive intrabody driving TFEB-linked autophagy)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h094": {
+      "drug": "Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE pathway activator)",
+      "molecules": [
+        {
+          "name": "Withaferin A",
+          "database_name": "Withaferin A",
+          "molecule_type": "Small molecule",
+          "max_phase": 1.0,
+          "formula": "C28H38O6",
+          "mw": 470.61,
+          "clogp": 3.35,
+          "tpsa": 96.36,
+          "hbd": 2,
+          "hba": 6,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 0,
+          "lipinski_violations": 0,
+          "qed": 0.49,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL517080",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL517080/",
+          "mpo_parts": {
+            "mw": 0.21,
+            "clogp": 0.82,
+            "tpsa": 0.79,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.32,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h095": {
+      "drug": "Miro1 (RHOT1) modulators (mitochondrial trafficking and mitophagy restorers; Miro1 reducers/stabilizers)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Miro1"
+      ]
+    },
+    "h096": {
+      "drug": "CAG/CTG repeat contraction via targeted Cas9 nickase (repeat-targeted nickase editing)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h097": {
+      "drug": "Astrocytic mu-crystallin (Crym) restoration (astrocyte-targeted gene or expression-restoring approach)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "Astrocytic mu-crystallin",
+        "Crym"
+      ]
+    },
+    "h098": {
+      "drug": "Rhes-pathway inhibitors (farnesyltransferase inhibitor lonafarnib; Rhes SUMOylation blockers)",
+      "molecules": [
+        {
+          "name": "lonafarnib",
+          "database_name": "Lonafarnib",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C27H31Br2ClN4O2",
+          "mw": 638.83,
+          "clogp": 5.91,
+          "tpsa": 79.53,
+          "hbd": 1,
+          "hba": 3,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 2,
+          "lipinski_violations": 2,
+          "qed": 0.45,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL298734",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL298734/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 1.83,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h099": {
+      "drug": "Border-associated macrophage (BAM) preservation / CSF-flow support (CSF1R-sparing immunomodulation; caution flag on pan-macrophage CSF1R-inhibitor depletion such as PLX3397/PLX5622)",
+      "molecules": [
+        {
+          "name": "PLX5622",
+          "database_name": "Plx-5622",
+          "molecule_type": "Small molecule",
+          "max_phase": 1.0,
+          "formula": "C21H19F2N5O",
+          "mw": 395.41,
+          "clogp": 4.15,
+          "tpsa": 75.72,
+          "hbd": 2,
+          "hba": 5,
+          "rotatable_bonds": 6,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.48,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL3639728",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3639728/",
+          "mpo_parts": {
+            "mw": 0.75,
+            "clogp": 0.42,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 2.67,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h100": {
+      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3α-selective vs GSK-3β-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "BRD0705"
+      ]
+    },
+    "h101": {
+      "drug": "miR-196a replacement therapy (AAV-delivered miR-196a or synthetic miR-196a mimic)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "AAV-delivered miR-196a",
+        "mimic"
+      ]
+    },
+    "h102": {
+      "drug": "Lycium barbarum glycopeptide (LbGP; goji berry-derived glycoconjugate)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h103": {
+      "drug": "Esketamine (intranasal; NMDA receptor modulator) for treatment-resistant depression in HD",
+      "molecules": [
+        {
+          "name": "Esketamine",
+          "database_name": "Esketamine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C13H16ClNO",
+          "mw": 237.73,
+          "clogp": 2.9,
+          "tpsa": 29.1,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 2,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.86,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL395091",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL395091/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 0.46,
+            "hbd": 0.83
+          },
+          "mpo_score": 3.29,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        }
+      ]
+    },
+    "h104": {
+      "drug": "Class II HDAC modulation: HDAC6-selective inhibitors (tubastatin A, ricolinostat/ACY-1215) and HDAC4 reduction",
+      "molecules": [
+        {
+          "name": "tubastatin A",
+          "database_name": "Tubastatin A",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C20H21N3O2",
+          "mw": 335.41,
+          "clogp": 2.8,
+          "tpsa": 57.5,
+          "hbd": 2,
+          "hba": 4,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.57,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2018302",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2018302/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 1.0,
+            "tpsa": 1.0,
+            "hbd": 0.5
+          },
+          "mpo_score": 3.5,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people."
+        },
+        {
+          "name": "ricolinostat",
+          "database_name": "Ricolinostat",
+          "molecule_type": "Small molecule",
+          "max_phase": 2.0,
+          "formula": "C24H27N5O3",
+          "mw": 433.51,
+          "clogp": 4.13,
+          "tpsa": 107.45,
+          "hbd": 3,
+          "hba": 6,
+          "rotatable_bonds": 11,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.24,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL2364628",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2364628/",
+          "mpo_parts": {
+            "mw": 0.47,
+            "clogp": 0.44,
+            "tpsa": 0.42,
+            "hbd": 0.17
+          },
+          "mpo_score": 1.5,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here.",
+          "also_known_as": [
+            "ACY-1215"
+          ]
+        }
+      ]
+    },
+    "h105": {
+      "drug": "LIG1 fidelity modulation (DNA ligase 1 high-fidelity mimetics, K845N-like substrate discrimination)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h106": {
+      "drug": "Iloperidone (FDA-approved atypical antipsychotic, proposed sigma-1 receptor modulation) for juvenile-onset HD",
+      "molecules": [
+        {
+          "name": "Iloperidone",
+          "database_name": "Iloperidone",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C24H27FN2O4",
+          "mw": 426.49,
+          "clogp": 4.83,
+          "tpsa": 64.8,
+          "hbd": 0,
+          "hba": 6,
+          "rotatable_bonds": 8,
+          "aromatic_rings": 3,
+          "lipinski_violations": 0,
+          "qed": 0.38,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL14376",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL14376/",
+          "mpo_parts": {
+            "mw": 0.53,
+            "clogp": 0.08,
+            "tpsa": 1.0,
+            "hbd": 1.0
+          },
+          "mpo_score": 2.61,
+          "verdict": "Borderline on structure. Some properties favour crossing into the brain and some work against it, so brain exposure has to be measured rather than assumed."
+        }
+      ]
+    },
+    "h107": {
+      "drug": "Pazopanib (FDA-approved VEGFR/PDGFR kinase inhibitor) as a necroptosis (RIPK1/RIPK3/MLKL) modulator",
+      "molecules": [
+        {
+          "name": "Pazopanib",
+          "database_name": "Pazopanib",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C21H23N7O2S",
+          "mw": 437.53,
+          "clogp": 3.14,
+          "tpsa": 119.03,
+          "hbd": 2,
+          "hba": 8,
+          "rotatable_bonds": 5,
+          "aromatic_rings": 4,
+          "lipinski_violations": 0,
+          "qed": 0.49,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL477772",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL477772/",
+          "mpo_parts": {
+            "mw": 0.45,
+            "clogp": 0.93,
+            "tpsa": 0.03,
+            "hbd": 0.5
+          },
+          "mpo_score": 1.91,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    },
+    "h108": {
+      "drug": "miMSH3 (AAV-delivered artificial miRNA lowering MSH3 mRNA, delivered with the MSN-targeting AAV-DB-3 capsid)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "miMSH3"
+      ]
+    },
+    "h109": {
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "molecules": [
+        {
+          "name": "Deutetrabenazine",
+          "database_name": "Tetrabenazine",
+          "molecule_type": "Small molecule",
+          "max_phase": 4.0,
+          "formula": "C19H27NO3",
+          "mw": 317.43,
+          "clogp": 3.24,
+          "tpsa": 38.77,
+          "hbd": 0,
+          "hba": 4,
+          "rotatable_bonds": 4,
+          "aromatic_rings": 1,
+          "lipinski_violations": 0,
+          "qed": 0.85,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL117785",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL117785/",
+          "mpo_parts": {
+            "mw": 1.0,
+            "clogp": 0.88,
+            "tpsa": 0.94,
+            "hbd": 1.0
+          },
+          "mpo_score": 3.82,
+          "verdict": "Size, greasiness, polar surface and hydrogen bond donors are all in the range that tends to cross into the brain. That is a structural prediction, not a measurement in people.",
+          "also_known_as": [
+            "AUSTEDO",
+            "AUSTEDO XR",
+            "SD-809"
+          ]
+        }
+      ]
+    },
+    "h110": {
+      "drug": "Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h111": {
+      "drug": "SNP-targeted allele-selective huntingtin-lowering ASOs (single-nucleotide-polymorphism antisense oligonucleotides, e.g. the WVE-003 stereopure class)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h112": {
+      "drug": "Proteostasis repair as a sleep therapy (autophagy-enhancing / aggregate-clearing interventions aimed at REM sleep dysfunction; specific agent in the source study not yet verified)",
+      "molecules": [],
+      "no_chemistry_reason": "The compounds this idea names are not in ChEMBL or PubChem under those names. That is usual for gene and cell therapies and for development codes that have not been published with a structure.",
+      "names_tried": [
+        "autophagy-enhancing"
+      ]
+    },
+    "h113": {
+      "drug": "Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet)",
+      "molecules": [],
+      "no_chemistry_reason": "This idea names a mechanism, a pathway or a procedure rather than one compound, so there is no structure to look up.",
+      "names_tried": []
+    },
+    "h114": {
+      "drug": "Berbamine (BBM)",
+      "molecules": [
+        {
+          "name": "Berbamine",
+          "database_name": "Berbamine",
+          "molecule_type": "Small molecule",
+          "max_phase": null,
+          "formula": "C37H40N2O6",
+          "mw": 608.74,
+          "clogp": 6.86,
+          "tpsa": 72.86,
+          "hbd": 1,
+          "hba": 8,
+          "rotatable_bonds": 3,
+          "aromatic_rings": 4,
+          "lipinski_violations": 2,
+          "qed": 0.27,
+          "source": "ChEMBL",
+          "source_id": "CHEMBL504323",
+          "source_url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL504323/",
+          "mpo_parts": {
+            "mw": 0.0,
+            "clogp": 0.0,
+            "tpsa": 1.0,
+            "hbd": 0.83
+          },
+          "mpo_score": 1.83,
+          "verdict": "Structure works against crossing into the brain. A molecule can still get in despite this, through a transporter or at high dose, but the burden of proof sits here."
+        }
+      ]
+    }
+  },
+  "summary": {
+    "ideas_total": 111,
+    "ideas_with_chemistry": 57,
+    "molecules_scored": 73,
+    "score_bands": {
+      "favourable": 35,
+      "borderline": 24,
+      "unfavourable": 14
+    },
+    "route_disagreements": [
+      {
+        "id": "h019",
+        "bucket": "oral_proven",
+        "molecule": "Rifaximin",
+        "mpo_score": 0.0,
+        "note": "Labelled a pill that reaches the brain, but the best structure in it scores poorly for crossing. Worth re-reading the evidence behind the label."
+      },
+      {
+        "id": "h047",
+        "bucket": "oral_unproven",
+        "molecule": "Mitoglitazone",
+        "mpo_score": 3.76,
+        "note": "Labelled unsettled, but the structure is strongly brain-like. A measured exposure study would probably settle it."
+      },
+      {
+        "id": "h051",
+        "bucket": "oral_unproven",
+        "molecule": "Colchicine",
+        "mpo_score": 3.55,
+        "note": "Labelled unsettled, but the structure is strongly brain-like. A measured exposure study would probably settle it."
+      },
+      {
+        "id": "h058",
+        "bucket": "oral_proven",
+        "molecule": "Calcitriol",
+        "mpo_score": 1.77,
+        "note": "Labelled a pill that reaches the brain, but the best structure in it scores poorly for crossing. Worth re-reading the evidence behind the label."
+      },
+      {
+        "id": "h098",
+        "bucket": "oral_proven",
+        "molecule": "Lonafarnib",
+        "mpo_score": 1.83,
+        "note": "Labelled a pill that reaches the brain, but the best structure in it scores poorly for crossing. Worth re-reading the evidence behind the label."
+      },
+      {
+        "id": "h104",
+        "bucket": "oral_unproven",
+        "molecule": "Tubastatin A",
+        "mpo_score": 3.5,
+        "note": "Labelled unsettled, but the structure is strongly brain-like. A measured exposure study would probably settle it."
+      }
+    ]
+  }
+}
