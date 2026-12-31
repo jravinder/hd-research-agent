@@ -2707,3 +2707,12 @@ PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, place
 - Link check and guardrails passed. Console errors came only from blocked CDNs.
 - Fix: targets.html PMS1 card now cites NCT06873334 and NCT07378644 for SKY-0515. Removed unsourced 62%/26% figures. PR #563.
 - Follow-up: confirm PMID 41295902 with esummary, then restore the 62% blood mHTT figure with that citation.
+
+## 2026-12-28 (daily improver)
+- Backlog: 0 open auto/improve-* PRs. Under the limit.
+- Network: PubMed and ClinicalTrials.gov were blocked by the sandbox proxy. Steps 2.2 and 2.4 could not run.
+- Link check and guardrails passed before the change, so step 2.1 found nothing.
+- Fix (step 2.3): experiment-4.html quoted an unsourced 78.1% striatal expansion reduction. Replaced it with the qualitative result and a link to data/experiment_004_somatic_cag_results.json. Added the standard write-up and results links. PR #602.
+- Re-pinned the reviewed hash for experiment-4.html in data/experiments.json.
+- Verified: build_site --no-deploy, check_site_links --local, pytest (802 passed).
+- Follow-up: confirm PMID 38267530 with esummary, then restore the 78.1% figure with that citation.
