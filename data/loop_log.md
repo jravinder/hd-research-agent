@@ -2714,3 +2714,8 @@ PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, place
 - Fix: the votoplam card (h024) named an unsourced PDE10A target. It now says huntingtin mRNA splice modulator, with sources. PR #617.
 - Follow-up: h071 (hNSC-01) has no source link and repeats the first-dosing claim that h025 says has no primary source.
 - Follow-up: h001 to h005, h010 to h014, h022, h045, h051, h069, h072 and h074 also have no source link.
+
+## 2026-12-31
+
+- Backlog full, waiting for review: 3 open auto/improve-* PRs (#617, #614, #602). No new branch and no new PR today.
+- Next day picks up from the follow-ups logged on 2026-12-30: h071 (hNSC-01) and the hypothesis cards with no source link.
