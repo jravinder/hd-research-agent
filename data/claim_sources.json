@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "trials": {
     "NCT04120493": {
       "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
@@ -392,7 +392,7 @@
         "pmid": "39027419",
         "title": "Preclinical evaluation of stereopure antisense oligonucleotides for allele-selective lowering of mutant <i>HTT</i>.",
         "date": "2024-06-11",
-        "citations": 17,
+        "citations": 27,
         "kind": "",
         "abstract_match": "tominersen"
       },
@@ -769,7 +769,7 @@
         "pmid": "30575996",
         "title": "Pridopidine, a clinic-ready compound, reduces 3,4-dihydroxyphenylalanine-induced dyskinesia in Parkinsonian macaques.",
         "date": "2018-12-21",
-        "citations": 37,
+        "citations": 38,
         "kind": ""
       },
       {
@@ -1013,7 +1013,7 @@
         "pmid": "28671135",
         "title": "Fifteen Years of Clinical Trials in Huntington's Disease: A Very Low Clinical Drug Development Success Rate.",
         "date": "2017-07-03",
-        "citations": 53,
+        "citations": 58,
         "kind": "",
         "indexed": true,
         "abstract_match": "pridopidine"

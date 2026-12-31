@@ -1,23 +1,6 @@
 {
-  "last_updated": "2026-12-30T08:03:34.694940",
+  "last_updated": "2026-12-31T08:04:46.400592",
   "papers": [
-    {
-      "pmid": "43113461",
-      "title": "Redox-Responsive Amphiphilic Peptide-Conjugated Mesoporous Silica Nanoparticles for Modulating Mutant Huntingtin Aggregation and Toxicity.",
-      "abstract": "Protein misfolding and aggregation are central pathological hallmarks of many neurodegenerative diseases, yet effective disease-modifying therapies remain limited. In Huntington's disease (HD), mutant huntingtin (mHTT) forms toxic aggregates that disrupt cellular homeostasis and neuronal function. Targeted modulation of protein aggregation therefore represents an attractive therapeutic strategy. Here, we developed a redox-responsive mesoporous silica nanoparticle (MSN) platform for peptide-based",
-      "journal": "Small (Weinheim an der Bergstrasse, Germany)",
-      "pub_date": "2026 Nov",
-      "authors": "Saputra OA, Ho YY, Chiu TT",
-      "keywords": [
-        "amphiphilic peptide",
-        "huntington disease",
-        "mesoporous silica nanoparticles",
-        "protein aggregation",
-        "redox\u2010responsive nanocarrier"
-      ],
-      "hd_relevance_score": 33,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43113461/"
-    },
     {
       "pmid": "43182900",
       "title": "Extracellular vesicles and unconventional secretion of huntingtin.",
@@ -68,26 +51,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
     },
     {
-      "pmid": "43176283",
-      "title": "CYP46A1 and Cholesterol Metabolism Dysregulation in Neurodegenerative Diseases: Mechanisms and Therapeutic Perspectives, with a Focus on Huntington's Disease.",
-      "abstract": "CYP46A1, the neuronal cholesterol 24-hydroxylase, plays a central role in maintaining brain cholesterol homeostasis by converting cholesterol into 24S-hydroxycholesterol (24-OHC), facilitating its turnover and excretion. Brain cholesterol metabolism is tightly coordinated between neurons and astrocytes, the latter supplying cholesterol necessary for neuronal function. Dysregulation of CYP46A1 and 24-OHC metabolism has been implicated in multiple neurodegenerative diseases, including Alzheimer's ",
-      "journal": "International journal of molecular sciences",
-      "pub_date": "2026 Nov",
-      "authors": "Parsai LH, Betuing S, Cartier N",
-      "keywords": [
-        "24S-hydroxycholesterol",
-        "Alzheimer\u2019s disease",
-        "CYP46A1",
-        "Huntington\u2019s disease",
-        "Parkinson\u2019s disease",
-        "astrocyte\u2013neuron crosstalk",
-        "brain cholesterol metabolism",
-        "clinical trials"
-      ],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43176283/"
-    },
-    {
       "pmid": "41837536",
       "title": "Metabolic-based therapeutic strategies to treat Huntington's disease.",
       "abstract": "Huntington's disease is an autosomal dominant neurodegenerative disorder marked by progressive motor, cognitive, and psychiatric decline. Huntington's disease arises from the expansion of particular DNA sequences (cytosine/adenosine/guanine repeats that encode glutamine) within the huntingtin ( HTT ) gene. This expansion leads to the synthesis of a mutant huntingtin protein (mhtt) featuring an excessively long polyglutamine segment, which is harmful and prone to form aggregates or clusters withi",
@@ -122,17 +85,6 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43070518/"
     },
     {
-      "pmid": "41922802",
-      "title": "ATF3-dependent formation of inclusion bodies in polyQ-expressing human iPSC-derived neurons confers cellular protection.",
-      "abstract": "Huntington's disease (HD) is an incurable, neurodegenerative disorder. While the causative mutation - CAG expansions within the coding region of the Huntingtin (HTT) gene - has been identified over 30 years ago, the pathological mechanisms underlying HD are still not clear. The abnormal CAG track encodes a polyglutamine (polyQ) expanded protein, which leads to HTT protein misfolding. These polyQ aggregates can form insoluble inclusion bodies (IBs); however, whether IBs are protective or detrimen",
-      "journal": "Cell death and differentiation",
-      "pub_date": "2026 Dec",
-      "authors": "Oweis W, Nissim-Rafinia M, Dvir E",
-      "keywords": [],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
-    },
-    {
       "pmid": "43149787",
       "title": "Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington's disease.",
       "abstract": "Huntington's disease (HD) is caused by inherited CAG-repeat expansions in HTT that continue expanding somatically in the brain, hastening disease onset, progression and severity. Therapeutically diminishing somatic expansions is expected to be clinically beneficial. However, it is unknown whether interventionally modifying CAG expansions will actually modify clinically relevant phenotypes and, if so, what the therapeutic window and time-to-benefit are. Here we show that acute (6-week) delivery o",
@@ -142,6 +94,17 @@
       "keywords": [],
       "hd_relevance_score": 25,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43149787/"
+    },
+    {
+      "pmid": "41922802",
+      "title": "ATF3-dependent formation of inclusion bodies in polyQ-expressing human iPSC-derived neurons confers cellular protection.",
+      "abstract": "Huntington's disease (HD) is an incurable, neurodegenerative disorder. While the causative mutation - CAG expansions within the coding region of the Huntingtin (HTT) gene - has been identified over 30 years ago, the pathological mechanisms underlying HD are still not clear. The abnormal CAG track encodes a polyglutamine (polyQ) expanded protein, which leads to HTT protein misfolding. These polyQ aggregates can form insoluble inclusion bodies (IBs); however, whether IBs are protective or detrimen",
+      "journal": "Cell death and differentiation",
+      "pub_date": "2026 Dec",
+      "authors": "Oweis W, Nissim-Rafinia M, Dvir E",
+      "keywords": [],
+      "hd_relevance_score": 25,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
     },
     {
       "pmid": "42801535",
@@ -311,6 +274,23 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/41735662/"
     },
     {
+      "pmid": "41742388",
+      "title": "The therapeutic potential of laquinimod for Huntington's disease: A systematic review of preclinical and clinical studies.",
+      "abstract": "Neuroinflammation is a central contributor to Huntington's disease (HD) pathogenesis and represents a promising therapeutic target. Laquinimod, an oral immunomodulator with demonstrated neuroprotective effects in preclinical models, has been investigated as a potential treatment for HD. This review critically appraises its preclinical and clinical evidence. A systematic search (January 2025) was conducted in PubMed, Scopus, Embase, Cochrane Library, and Web of Science using terms including \"Hunt",
+      "journal": "Neurodegenerative disease management",
+      "pub_date": "2026 Dec",
+      "authors": "Eissazade N, Mosavari H, Hemmati D",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "immunomodulation",
+        "laquinimod",
+        "neurodegeneration",
+        "neuroinflammation"
+      ],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41742388/"
+    },
+    {
       "pmid": "42860925",
       "title": "Plasma Lipid Remodeling across Preclinical Burden, Disease Onset, and Early Motor Severity in Huntington's Disease.",
       "abstract": "Huntington's disease (HD) evolves silently for years before motor onset, yet the systemic metabolic alterations accompanying cumulative exposure to mutant huntingtin and disease progression remain poorly understood. We aimed to identify plasma metabolic signatures associated with disease burden, disease onset and motor severity in HD. Mutation carriers with 36 or more cytosine-adenine-guanine (CAG) repeats in the HTT gene were prospectively recruited and classified as premanifest or early manife",
@@ -327,6 +307,22 @@
       ],
       "hd_relevance_score": 21,
       "url": "https://pubmed.ncbi.nlm.nih.gov/42860925/"
+    },
+    {
+      "pmid": "43192484",
+      "title": "Design, synthesis and biological evaluation of novel 7-arylaminoquinazolines as potential autophagy inducers.",
+      "abstract": "Autophagy plays a dual and context-dependent role in cancer, contributing to cell survival under metabolic and therapeutic stress while, in some settings, promoting cell death. Consequently, pharmacological modulation of autophagy and its regulatory pathways have attracted considerable interest as a potential approach to cancer and neurodegenerative disease therapy. This research is focused on the design, synthesis and biological evaluation of three series of novel 7-arylaminoquinazoline derivat",
+      "journal": "European journal of medicinal chemistry",
+      "pub_date": "2027 Feb",
+      "authors": "Zapevalova MV, Guseva EA, Golubeva JA",
+      "keywords": [
+        "AMPK-pathway",
+        "Autophagy",
+        "Quinazolines",
+        "ULK1"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43192484/"
     }
   ],
   "trials": [
@@ -1053,6 +1049,12 @@
   ],
   "hdbuzz": [
     {
+      "title": "2026: A year of progress and possibility in Huntington\u2019s disease research",
+      "link": "https://en.hdbuzz.net/850-2026-a-year-of-progress-and-possibility-in-huntingtons-disease-research/",
+      "pub_date": "Thu, 31 Dec 2026 13:00:00 +0000",
+      "description": "From major clinical trial updates and an expanding pipeline of potential medicines to exciting scientific discoveries, we look back at what made 2026 a remarkable year for Huntington\u2019s disease research."
+    },
+    {
       "title": "2026 HDBuzz Prize: Huntingtin in motion: can one change affect the whole protein?",
       "link": "https://en.hdbuzz.net/849-huntingtin-in-motion-can-one-change-affect-the-whole-protein/",
       "pub_date": "Mon, 28 Dec 2026 13:00:00 +0000",
@@ -1105,12 +1107,6 @@
       "link": "https://en.hdbuzz.net/754-knowledge-is-power-help-us-share-it/",
       "pub_date": "Mon, 30 Nov 2026 13:00:00 +0000",
       "description": "Knowledge is power. This GivingTuesday, help HDBuzz keep independent, trustworthy Huntington\u2019s disease research news freely accessible to everyone, everywhere. Together, we can empower our global HD community."
-    },
-    {
-      "title": "November 2026: This Month in Huntington\u2019s Disease Research",
-      "link": "https://en.hdbuzz.net/742-november-2026-this-month-in-huntingtons-disease-research/",
-      "pub_date": "Thu, 26 Nov 2026 13:00:00 +0000",
-      "description": "November brought plenty of excitement in HD research as clinical trials march on, while in the lab, advances in our understanding of HD are helping lay the groundwork for the treatments of tomorrow."
     }
   ],
   "targets": [
@@ -1150,13 +1146,13 @@
       "score": 0.371
     },
     {
-      "symbol": "ADRA2C",
-      "name": "adrenoceptor alpha 2C",
+      "symbol": "ADRA2A",
+      "name": "adrenoceptor alpha 2A",
       "score": 0.37
     },
     {
-      "symbol": "ADRA2A",
-      "name": "adrenoceptor alpha 2A",
+      "symbol": "ADRA2C",
+      "name": "adrenoceptor alpha 2C",
       "score": 0.37
     },
     {
@@ -1229,23 +1225,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-30T08:03:34.694940",
-      "last_updated": "2026-12-30T08:03:34.694940"
+      "last_attempt": "2026-12-31T08:04:46.400592",
+      "last_updated": "2026-12-31T08:04:46.400592"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-12-30T08:03:34.694940",
-      "last_updated": "2026-12-30T08:03:34.694940"
+      "last_attempt": "2026-12-31T08:04:46.400592",
+      "last_updated": "2026-12-31T08:04:46.400592"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-30T08:03:34.694940",
-      "last_updated": "2026-12-30T08:03:34.694940"
+      "last_attempt": "2026-12-31T08:04:46.400592",
+      "last_updated": "2026-12-31T08:04:46.400592"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-30T08:03:34.694940",
-      "last_updated": "2026-12-30T08:03:34.694940"
+      "last_attempt": "2026-12-31T08:04:46.400592",
+      "last_updated": "2026-12-31T08:04:46.400592"
     }
   },
   "paper_scout_corpus": {
@@ -6484,10 +6480,24 @@
           "status": "not_analyzed",
           "reason": "discover-only scout; LLM analysis was not requested"
         }
+      },
+      "43258223": {
+        "pmid": "43258223",
+        "title": "X-linked dystonia-parkinsonism: Molecular mechanisms, deep brain stimulation, and lessons for repeat expansion disorders.",
+        "abstract": "Repeat expansion disorders pose a therapeutic challenge that extends from the genetic lesion to the function of affected neural systems. Strategies intended to alter the underlying disease process must be developed alongside treatments that reduce symptoms and disability. This review examines these complementary approaches through X-linked dystonia-parkinsonism, with focused comparisons to Huntington's disease (HD) and SCA27B. In X-linked dystonia-parkinsonism, a variable hexanucleotide repeat i",
+        "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+        "date": "2026 Dec",
+        "authors": "Klein C, Rosales R, Oropilla JQ, Diesta CC, Br\u00fcggemann N",
+        "query": "huntington disease treatment",
+        "discovered": "2026-12-31T08:04:18.662935",
+        "analysis": {
+          "status": "not_analyzed",
+          "reason": "discover-only scout; LLM analysis was not requested"
+        }
       }
     },
-    "last_run": "2026-12-30T08:03:24.952874",
-    "total_runs": 31,
+    "last_run": "2026-12-31T08:04:34.839858",
+    "total_runs": 32,
     "last_lookback_days": 60,
     "last_mode": "discover_only"
   }

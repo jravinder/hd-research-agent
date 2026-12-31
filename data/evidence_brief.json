@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:09:39.240462+00:00",
+  "generated_at": "2026-12-31T14:10:50.002447+00:00",
   "axes_available": {
     "hypothesis_score": true,
     "clinical_trials": true,
@@ -9,22 +9,22 @@
   "source_status": {
     "hypothesis_score": {
       "source_date": "2026-12-27T01:58:42.474438",
-      "age_days": 3.5,
+      "age_days": 4.5,
       "fresh": true
     },
     "clinical_trials": {
-      "source_date": "2026-12-30T08:09:35.718360",
+      "source_date": "2026-12-31T08:10:46.530289",
       "age_days": 0.3,
       "fresh": true
     },
     "convergence": {
-      "source_date": "2026-12-30T08:09:39.015063",
+      "source_date": "2026-12-31T08:10:49.779575",
       "age_days": 0.3,
       "fresh": true
     },
     "funding": {
       "source_date": "2026-07-03T18:31:35.252109",
-      "age_days": 179.8,
+      "age_days": 180.8,
       "fresh": false
     }
   },
