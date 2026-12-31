@@ -577,7 +577,7 @@
       "id": "h029",
       "drug": "Valbenazine (INGREZZA, NBI-98854)",
       "target": "VMAT2 (SLC18A2, vesicular monoamine transporter 2) / presynaptic dopamine depletion / striatal hyperkinesia",
-      "rationale": "In HD, excess striatal dopaminergic tone relative to depleted GABAergic and cholinergic signaling drives chorea \u2014 the hyperkinetic involuntary movements that define the motor phase. Valbenazine (INGREZZA, Neurocrine Biosciences) is a highly selective VMAT2 inhibitor that blocks vesicular packaging of monoamines, depleting presynaptic dopamine release without directly binding postsynaptic dopamine receptors. Compared to tetrabenazine (Xenazine, the original VMAT2 inhibitor approved in 2008), valbenazine is more selective for VMAT2 over VMAT1 and has a substantially longer half-life enabling once-daily dosing versus thrice-daily. Its active metabolite \u03b1-dihydrotetrabenazine has lower D2/D3 receptor affinity than tetrabenazine's active metabolite, reducing the psychiatric adverse effects (depression, akathisia) that limit tetrabenazine use. Valbenazine was FDA approved for HD-associated chorea in August 2023 following the KINECT-HD randomized controlled trial, which demonstrated significant reduction in Unified Huntington's Disease Rating Scale Total Motor Score. No other tracked hypothesis targets the VMAT2/monoamine vesicular regulation axis: h020 modulates SPN ion channels downstream of dopamine receptors; h019 targets the gut-brain axis; h028 restores DARPP-32 signaling \u2014 all operate orthogonally to presynaptic dopamine packaging.",
+      "rationale": "In HD, excess striatal dopaminergic tone relative to depleted GABAergic and cholinergic signaling drives chorea \u2014 the hyperkinetic involuntary movements that define the motor phase. Valbenazine (INGREZZA, Neurocrine Biosciences) is a highly selective VMAT2 inhibitor that blocks vesicular packaging of monoamines, depleting presynaptic dopamine release without directly binding postsynaptic dopamine receptors. Compared to tetrabenazine (Xenazine, the original VMAT2 inhibitor approved in 2008), valbenazine is more selective for VMAT2 over VMAT1 and has a substantially longer half-life enabling once-daily dosing versus thrice-daily. Its active metabolite \u03b1-dihydrotetrabenazine has lower D2/D3 receptor affinity than tetrabenazine's active metabolite, reducing the psychiatric adverse effects (depression, akathisia) that limit tetrabenazine use. Valbenazine was FDA approved for HD-associated chorea in August 2023 following the KINECT-HD randomised controlled trial (NCT04102579), whose primary endpoint was the Unified Huntington's Disease Rating Scale Total Maximal Chorea score, not the Total Motor Score: least-squares mean change was -4.6 with valbenazine against -1.4 with placebo, a difference of -3.2 points (95% CI -4.4 to -2.0, p<0.0001; PMID 37210099). No other tracked hypothesis targets the VMAT2/monoamine vesicular regulation axis: h020 modulates SPN ion channels downstream of dopamine receptors; h019 targets the gut-brain axis; h028 adds a cholesterol-handling enzyme, CYP46A1 \u2014 all operate orthogonally to presynaptic dopamine packaging.",
       "scores": [
         70
       ],
@@ -586,7 +586,7 @@
       ],
       "status": "known_tested",
       "evidence_for": [
-        "FDA approved August 2023 for chorea associated with Huntington's Disease (NDA 209241): KINECT-HD RCT demonstrated statistically significant UHDRS Total Motor Score reduction vs. placebo",
+        "FDA approved August 2023 for chorea associated with Huntington's Disease (NDA 209241): the KINECT-HD trial (NCT04102579, 128 randomised) met its primary endpoint, the UHDRS Total Maximal Chorea score, by -3.2 points against placebo (PMID 37210099, Lancet Neurology 2023)",
         "NCT06312189: Phase 3 long-term safety and tolerability study of valbenazine in HD-associated chorea \u2014 ENROLLING_BY_INVITATION, Neurocrine Biosciences, Canada",
         "Superior tolerability over tetrabenazine: once-daily vs. thrice-daily dosing; more selective VMAT2/VMAT1 ratio; lower D2/D3 receptor affinity \u2014 fewer psychiatric adverse effects in a population already at high depression risk",
         "VMAT2 is the proximal regulator of presynaptic monoamine vesicular release \u2014 well-characterized target with 15+ years of clinical validation in the tetrabenazine/deutetrabenazine class",
@@ -599,7 +599,7 @@
         "VMAT2 inhibition can worsen depression and cause parkinsonism \u2014 adverse effect monitoring burden is significant given HD's psychiatric comorbidity profile",
         "Score held at 70 rather than higher because the mechanistic class (VMAT2 inhibition) is not disease-modifying and largely supersedes rather than supplements the existing evidence base"
       ],
-      "source": "NCT06312189-FDA-NDA209241-KINECT-HD-VALBENAZINE-NEUROCRINE-2023"
+      "source": "NCT06312189-FDA-NDA209241-KINECT-HD-VALBENAZINE-NEUROCRINE-2023; NCT04102579-PMID-37210099-FURRSTIMMING-KINECT-HD-LANCETNEUROL2023"
     },
     {
       "id": "h030",
