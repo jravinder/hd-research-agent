@@ -149,6 +149,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://hdresearch.xyz/map.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://hdresearch.xyz/microbot-delivery.html</loc>
     <priority>0.6</priority>
   </url>
@@ -167,6 +171,10 @@
   <url>
     <loc>https://hdresearch.xyz/research.html</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hdresearch.xyz/start.html</loc>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hdresearch.xyz/targets.html</loc>

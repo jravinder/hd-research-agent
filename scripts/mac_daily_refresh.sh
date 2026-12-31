@@ -93,6 +93,7 @@ step "target evidence"      soft "$PYTHON" src/target_evidence.py
 step "safety signals"       soft "$PYTHON" src/safety_signals.py
 step "programmes page"      hard "$PYTHON" scripts/build_programmes.py
 step "research workspace"   hard "$PYTHON" scripts/build_research_workspace.py
+step "hub map"              hard "$PYTHON" scripts/build_map.py
 
 # --- the checks that decide whether anything is committed ----------------
 step "site link check"      hard "$PYTHON" scripts/check_site_links.py --local .
@@ -100,6 +101,7 @@ step "site checks test"     hard "$PYTHON" tests/test_site_checks.py
 step "hypotheses page test" hard "$PYTHON" tests/test_hypotheses_page.py
 step "programmes page test" hard "$PYTHON" tests/test_programmes_page.py
 step "geography test"       hard "$PYTHON" tests/test_trial_geography.py
+step "hub map test"         hard "$PYTHON" tests/test_map_page.py
 step "chemistry test"       hard "$PYTHON" -m pytest -q tests/test_drug_chemistry.py
 step "target test"          hard "$PYTHON" -m pytest -q tests/test_target_evidence.py
 step "safety test"          hard "$PYTHON" -m pytest -q tests/test_safety_signals.py
@@ -125,9 +127,12 @@ data/claim_sources.json
 data/hypotheses_tracker.json
 data/falsification_report.json
 data/falsification_report.md
+data/trial_geography.json
 index.html
 hypotheses.html
 claims.html
+programmes.html
+map.html
 "
 for f in $PUBLISH; do
   [ -e "$f" ] && git add -- "$f"
