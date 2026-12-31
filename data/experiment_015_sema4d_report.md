@@ -44,4 +44,4 @@ I read abstracts, not full text, so the fluid biomarker and imaging results the 
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 15   # 70 papers, no model
 ```
-Raw records, with both the original and loosened searches: `data/experiment_015_sema4d_neuroinflammation_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records, with both the original and loosened searches: `data/experiment_015_sema4d_neuroinflammation_results.json`.

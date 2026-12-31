@@ -27,10 +27,11 @@ class MapPageTests(unittest.TestCase):
             for prog in status["programmes"]:
                 self.assertIn(f'>{build_map.esc(prog["name"].split(" (")[0])}<', view)
 
-    def test_stopped_programmes_end_in_a_cross_not_a_dot(self):
+    def test_stopped_and_blocked_programmes_end_in_a_cross_not_a_dot(self):
         status = self.data["programmes"]
         svg = build_map.diagram(status, self.data["geography"])
-        stopped = sum(bool(p.get("stopped")) for p in status["programmes"])
+        stopped = sum(bool(p.get("stopped")) or p["route"] == "blocked"
+                      for p in status["programmes"])
         self.assertEqual(svg.count("stroke-dasharray"), stopped)
         self.assertEqual(svg.count("<circle"), len(status["programmes"]) - stopped)
 

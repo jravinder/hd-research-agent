@@ -1,8 +1,8 @@
 # HD Drug Candidate Evidence Brief
 
-_Generated 2026-12-27. Axes available: hypothesis_score, clinical_trials, convergence, funding._
+_Generated 2026-12-30. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
-_Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-27; convergence 2026-12-27; funding 2026-07-03 (older than 45 days)._
+_Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-30; convergence 2026-12-30; funding 2026-07-03 (older than 45 days)._
 
 > Tiers use corroborating signals as of the source dates above. Experiment mentions alone do not establish support.
 
@@ -14,7 +14,7 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-27; converge
 | C | Votoplam (Novartis) | 76 | in hd trials | 0 | — | 2/4 |
 | C | VO659 (CAG-repeat-targeting ASO, Vico Th | 74 | in hd trials | 0 | — | 2/4 |
 | C | N-Acetyl Cysteine (NAC) | 74 | in hd trials | 0 | — | 2/4 |
-| C | AB-1001 (AAV-delivered DARPP-32 gene the | 70 | in hd trials | 0 | — | 2/4 |
+| C | AB-1001 (AAVrh10 gene therapy carrying C | 70 | in hd trials | 0 | — | 2/4 |
 | C | Valbenazine (INGREZZA, NBI-98854) | 70 | in hd trials | 0 | — | 2/4 |
 | C | Tominersen (RG6042 / IONIS-HTTRx) — GENE | 75 | in hd trials | 0 | — | 2/4 |
 | C | AMT-130 (uniQure AAV5-miHTT gene therapy | 80 | in hd trials | 0 | — | 2/4 |
@@ -24,7 +24,6 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-27; converge
 | C | hNSC-01 (human neural stem cells) | 75 | in hd trials | 0 | — | 2/4 |
 | C | Lithium | 55 | in hd trials | 0 | — | 1/4 |
 | C | Riluzole | 45 | in hd trials | 0 | — | 1/4 |
-| C | ER2001 (neural stem cell / iPSC-derived  | 67 | in hd trials | 0 | — | 1/4 |
 | C | Low-Intensity Focused Ultrasound (LIFU)  | 63 | in hd trials | 0 | — | 1/4 |
 | C | SRP-1005 (Sarepta Therapeutics HD candid | 65 | in hd trials | 0 | — | 1/4 |
 | C | RG6496 (Roche/Hoffmann-La Roche HD candi | 62 | in hd trials | 0 | — | 1/4 |
@@ -32,6 +31,9 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-27; converge
 | C | Thiamine (Vitamin B1) + Biotin (Vitamin  | 55 | in hd trials | 0 | — | 1/4 |
 | C | Memantine / amantadine (NMDA receptor an | 62 | in hd trials | 0 | — | 1/4 |
 | C | Glymphatic clearance enhancers (melatoni | 62 | in hd trials | 0 | — | 1/4 |
+| C | SOM3355 (bevantolol; beta-1 blocker + VM | 62 | in hd trials | 0 | — | 1/4 |
+| C | miMSH3 (AAV-delivered artificial miRNA l | 62 | in hd trials | 0 | — | 1/4 |
+| C | Deutetrabenazine (AUSTEDO / AUSTEDO XR,  | 60 | in hd trials | 0 | — | 1/4 |
 | D | anle138b | 90 | drug in other trials | 0 | — | 1/4 |
 | D | CYP46A1 activators (efavirenz) | 88 | drug in other trials | 0 | — | 1/4 |
 | D | HTT1a-selective ASO/RNA therapy | 85 | not checked | 0 | — | 1/4 |
@@ -63,10 +65,12 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-27; converge
 | D | CDK5/p25 axis inhibitors (roscovitine /  | 71 | drug in other trials | 0 | — | 1/4 |
 | D | Neuroprotective flavonoids (quercetin /  | 71 | drug in other trials | 0 | — | 1/4 |
 | D | MSH3 ATPase inhibitors / MutSβ (MSH2-MSH | 76 | no trials found | 0 | — | 1/4 |
+| D | Divalent siRNA MSH3+HTT co-silencing (du | 75 | no trials found | 0 | — | 1/4 |
 | D | Rapamycin | 68 | drug in other trials | 0 | — | 0/4 |
 | D | ECM-targeting agents (hyaluronidase, mat | 65 | drug in other trials | 0 | — | 0/4 |
 | D | HD-specific kinase inhibitors (MXRA8 pat | 68 | not checked | 0 | — | 0/4 |
 | D | SPN excitability modulators (KATP channe | 66 | no trials found | 0 | — | 0/4 |
+| D | hNSC-01 human neural stem cells, striata | 67 | no trials found | 0 | — | 0/4 |
 | D | CAG-repeat RNA condensate modulators (Ca | 68 | no trials found | 0 | — | 0/4 |
 | D | WWOX-ATM DNA damage repair modulators (W | 63 | not checked | 0 | — | 0/4 |
 | D | Cholinergic modulators for HD cognitive  | 59 | drug in other trials | 0 | — | 0/4 |
@@ -89,5 +93,31 @@ _Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-27; converge
 | D | CDK8/CycC (Mediator kinase module) inhib | 62 | no trials found | 0 | — | 0/4 |
 | D | m6A RNA modification enhancers (FTO/ALKB | 62 | no trials found | 0 | — | 0/4 |
 | D | Varenicline | 65 | drug in other trials | 0 | — | 0/4 |
+| D | Recombinant/soluble alpha-Klotho (rKL) a | 58 | no trials found | 0 | — | 0/4 |
+| D | IL17A neutralizing antibodies (secukinum | 65 | drug in other trials | 0 | — | 0/4 |
+| D | Arimoclomol (HSF1 co-inducer / heat-shoc | 66 | drug in other trials | 0 | — | 0/4 |
+| D | SIDT2 pathway activators / RNautophagy-D | 58 | not checked | 0 | — | 0/4 |
+| D | Allopregnanolone / GPER1 and ERβ neuroen | 52 | drug in other trials | 0 | — | 0/4 |
+| D | Rab11 pathway modulators (Rab11 GEF/GAP  | 44 | not checked | 0 | — | 0/4 |
+| D | Aggregate-responsive synthetic autophagy | 41 | no trials found | 0 | — | 0/4 |
+| D | Withaferin A (Withania somnifera steroid | 38 | drug in other trials | 0 | — | 0/4 |
+| D | Miro1 (RHOT1) modulators (mitochondrial  | 34 | no trials found | 0 | — | 0/4 |
+| D | CAG/CTG repeat contraction via targeted  | 44 | no trials found | 0 | — | 0/4 |
+| D | Astrocytic mu-crystallin (Crym) restorat | 40 | no trials found | 0 | — | 0/4 |
+| D | Rhes-pathway inhibitors (farnesyltransfe | 58 | no trials found | 0 | — | 0/4 |
+| D | Border-associated macrophage (BAM) prese | 48 | drug in other trials | 0 | — | 0/4 |
+| D | Isozyme-selective GSK-3 inhibitors (GSK- | 50 | no trials found | 0 | — | 0/4 |
+| D | miR-196a replacement therapy (AAV-delive | 48 | not checked | 0 | — | 0/4 |
+| D | Lycium barbarum glycopeptide (LbGP; goji | 44 | no trials found | 0 | — | 0/4 |
+| D | Esketamine (intranasal; NMDA receptor mo | 38 | drug in other trials | 0 | — | 0/4 |
+| D | Class II HDAC modulation: HDAC6-selectiv | 46 | no trials found | 0 | — | 0/4 |
+| D | LIG1 fidelity modulation (DNA ligase 1 h | 52 | no trials found | 0 | — | 0/4 |
+| D | Iloperidone (FDA-approved atypical antip | 44 | drug in other trials | 0 | — | 0/4 |
+| D | Pazopanib (FDA-approved VEGFR/PDGFR kina | 40 | drug in other trials | 0 | — | 0/4 |
+| D | Rhythmic auditory cueing (RAC) training: | 52 | drug in other trials | 0 | — | 0/4 |
+| D | SNP-targeted allele-selective huntingtin | 58 | no trials found | 0 | — | 0/4 |
+| D | Proteostasis repair as a sleep therapy ( | 46 | no trials found | 0 | — | 0/4 |
+| D | Liver-brain axis modulation (hepatokine  | 40 | no trials found | 0 | — | 0/4 |
+| D | Berbamine (BBM) | 58 | drug in other trials | 0 | — | 0/4 |
 
 *AI-assisted synthesis for education. Not medical advice.*

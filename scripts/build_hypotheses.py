@@ -27,8 +27,13 @@ from evidence_quality import ENDPOINT_LABELS, MODEL_LABELS, describe  # noqa: E4
 DATA = ROOT / "data"
 OUTPUT = ROOT / "hypotheses.html"
 
-PMID_RE = re.compile(r"\b(\d{7,9})\b")
+# A PMID is 7 to 9 digits with no leading zero, standing on its own, or written
+# after the PMID- prefix a source key uses. Without the guards, a drug code such as
+# PF-06409577 or RGT-0474060, or the tail of a preprint DOI, was turned into a link
+# to a PubMed record that does not exist, which the accuracy audit caught twice.
+PMID_RE = re.compile(r"(?:(?<=PMID-)|(?<![\w.\-/]))([1-9]\d{6,8})\b(?!\.\d)")
 NCT_RE = re.compile(r"\b(NCT\d{8})\b")
+URL_RE = re.compile(r"(https://[^\s<>\"')]+)")
 EXP_RE = re.compile(r"\b(EXP-\d{3})\b")
 
 # Status label and colour band. Clinical reality first: what a reader wants to
@@ -64,6 +69,26 @@ VERDICT_LABELS = {
 # data/hypothesis_routes.json, which is our own reading of each drug's class
 # rather than a company statement, and says so on the page.
 ROUTE_FILE = "hypothesis_routes.json"
+
+# Measured structure and computed descriptors for every molecule a tracked idea
+# names, from ChEMBL and PubChem (src/chem_fetcher.py), and target-level
+# evidence from Open Targets and the Human Protein Atlas
+# (src/target_evidence.py). These are the first numbers on this page that come
+# from a database rather than from our own reading, so they are labelled with
+# their source and, where they are calculated rather than measured, said to be.
+CHEM_FILE = "drug_chemistry.json"
+TARGET_FILE = "target_evidence.json"
+# Safety already on record for the approved drugs on the list, from openFDA
+# (src/safety_signals.py). Reported, not measured: the wording on the page has
+# to keep saying so, because a count of reports reads like a rate and is not.
+SAFETY_FILE = "safety_signals.json"
+
+EXPRESSION_LABELS = {
+    "expressed": ("Expressed in the striatum", "clinical"),
+    "low": ("Low in the striatum", "caution"),
+    "no_detectable_expression": ("Not detected in the striatum", "caution"),
+    "not_recorded": ("Brain expression not recorded", "neutral"),
+}
 
 FALSIFICATION_LABELS = {
     "weakened": ("Counter-evidence weakens this", "caution"),
@@ -172,12 +197,19 @@ def evidence_text(entry) -> str:
 
 
 def linkify(text_value: str) -> str:
-    """Escape, then link bare PMIDs and NCT numbers back to their source.
+    """Escape, then link URLs, bare PMIDs and NCT numbers back to their source.
 
     Tracker prose carries em dashes from the model. The house style has none,
     so they are rendered as commas. Nothing else about the text changes.
     """
-    out = esc(str(text_value or "").replace(" — ", ", ").replace("—", ", "))
+    # A URL links as a whole, so an ID inside it is never linked a second time.
+    head, *rest = URL_RE.split(str(text_value or ""), maxsplit=1)
+    if rest:
+        url, tail = rest
+        host = url.split("/")[2]
+        return (f'{linkify(head)}<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" '
+                f'class="src">{esc(host)}</a>{linkify(tail)}')
+    out = esc(head.replace(" — ", ", ").replace("—", ", "))
     out = NCT_RE.sub(
         lambda m: f'<a href="https://clinicaltrials.gov/study/{m.group(1)}" target="_blank" '
                   f'rel="noopener noreferrer" class="src">{m.group(1)}</a>',
@@ -283,8 +315,333 @@ def route_badge(hid: str, routes: dict) -> tuple[str, str]:
     return chip, line
 
 
+def _n(value, digits: int = 0) -> str:
+    """A number for reading, or an em-free dash when there is none."""
+    if value is None:
+        return "not recorded"
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return esc(value)
+    if digits == 0 and abs(number - round(number)) < 0.05:
+        return str(int(round(number)))
+    return f"{number:.{max(digits, 1)}f}"
+
+
+def chemistry_block(hid: str, chem: dict) -> tuple[str, str]:
+    """The chemistry chip for the badge row, and the panel in the detail.
+
+    The route label above it is our own reading of a drug's class. This is the
+    molecule's own structure, so it is the one thing on the card that can
+    contradict us.
+    """
+    entry = (chem.get("ideas") or {}).get(hid)
+    if not entry:
+        return "", ""
+    molecules = entry.get("molecules") or []
+    if not molecules:
+        reason = entry.get("no_chemistry_reason") or ""
+        if not reason:
+            return "", ""
+        return "", ('<div><h4 class="ev-h">Chemistry</h4>'
+                    f'<p class="note muted">{esc(reason)}</p></div>')
+
+    best = None
+    for molecule in molecules:
+        score = molecule.get("mpo_score")
+        if score is not None and (best is None or score > best):
+            best = score
+    chip = ""
+    if best is not None:
+        tone = "clinical" if best >= 3.0 else ("caution" if best < 2.0 else "neutral")
+        chip = (f'<span class="badge {tone}" title="Computed from structure, '
+                f'not measured">Brain-likeness {_n(best, 1)} of 4</span>')
+
+    rows = []
+    for molecule in molecules:
+        facts = [
+            f"MW {_n(molecule.get('mw'))}",
+            f"logP {_n(molecule.get('clogp'), 2)}",
+            f"polar surface {_n(molecule.get('tpsa'))}",
+            f"H-bond donors {_n(molecule.get('hbd'))}",
+        ]
+        if molecule.get("rotatable_bonds") is not None:
+            facts.append(f"rotatable bonds {_n(molecule.get('rotatable_bonds'))}")
+        if molecule.get("lipinski_violations") is not None:
+            facts.append(
+                f"Lipinski violations {_n(molecule.get('lipinski_violations'))}")
+        kind = str(molecule.get("molecule_type") or "").lower()
+        phase = molecule.get("max_phase")
+        head = [esc(molecule.get("database_name"))]
+        if kind:
+            head.append(esc(kind))
+        if phase:
+            head.append("reached approval" if float(phase) >= 4
+                        else f"reached phase {int(float(phase))}")
+        also = molecule.get("also_known_as") or []
+        if also:
+            head.append("also " + esc(", ".join(also)))
+        score = molecule.get("mpo_score")
+        score_line = (f'<span class="chem-score">Brain-likeness '
+                      f'<b class="f-n">{_n(score, 1)}</b> of 4</span>'
+                      if score is not None else "")
+        url = molecule.get("source_url") or ""
+        link = (f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" '
+                f'class="src">{esc(molecule.get("source"))} '
+                f'{esc(molecule.get("source_id"))}</a>' if url else
+                esc(molecule.get("source")))
+        rows.append(
+            f'<li><span class="chem-name">{" · ".join(head)}</span>'
+            f'<span class="chem-facts">{esc(" · ".join(facts))}</span>'
+            f'{score_line}'
+            f'<span class="chem-note">{esc(molecule.get("verdict"))}</span>'
+            f'<span class="chem-src">{link}</span></li>')
+
+    panel = ('<div><h4 class="ev-h">Chemistry</h4>'
+             '<p class="note muted">Structure from the public databases. The '
+             'descriptors are computed from that structure, so they predict how '
+             'the molecule behaves and do not measure it. Brain-likeness is the '
+             'Wager CNS-MPO desirability sum over the four parameters both '
+             'databases hold, out of 4, not the published six.</p>'
+             f'<ul class="chem">{"".join(rows)}</ul></div>')
+    return chip, panel
+
+
+def target_block(hid: str, targets: dict) -> tuple[str, str]:
+    """The expression chip for the badge row, and the target panel."""
+    entry = (targets.get("by_hypothesis") or {}).get(hid)
+    if not entry:
+        return "", ""
+    genes = [g for g in (entry.get("genes") or [])
+             if (targets.get("by_gene") or {}).get(g)]
+    if not genes:
+        reasons = entry.get("no_gene_found") or []
+        if not reasons:
+            return "", ""
+        lines = "".join(
+            f'<li>{esc(r.get("term"))}: {esc(r.get("reason"))}</li>'
+            for r in reasons)
+        return "", ('<div><h4 class="ev-h">The target</h4>'
+                    '<p class="note muted">No single gene to look up behind '
+                    'this one.</p>'
+                    f'<ul class="ev-list">{lines}</ul></div>')
+
+    chip = ""
+    worst = None
+    rows = []
+    for symbol in genes:
+        gene = (targets.get("by_gene") or {})[symbol]
+        verdict = gene.get("expression_verdict") or {}
+        status = str(verdict.get("status") or "not_recorded")
+        order = ["no_detectable_expression", "low", "not_recorded", "expressed"]
+        if worst is None or order.index(status) < order.index(worst):
+            worst = status
+        association = (gene.get("hd_association") or {}).get("score")
+        urls = gene.get("source_urls") or {}
+        facts = [
+            f"striatum {_n(verdict.get('striatum_ntpm'), 1)} nTPM",
+            f"cortex {_n(verdict.get('cortex_ntpm'), 1)} nTPM",
+        ]
+        tract = (gene.get("tractability") or {}).get("small_molecule") or []
+        rows.append(
+            f'<li><span class="chem-name">{esc(symbol)} · '
+            f'{esc(gene.get("approved_name"))}</span>'
+            f'<span class="chem-facts">{esc(" · ".join(facts))}</span>'
+            f'<span class="chem-note">{esc(verdict.get("note"))}</span>'
+            f'<span class="chem-facts">Huntington\'s association '
+            f'{_n(association, 2)} of 1'
+            + (f' · small molecule tractability: {esc(", ".join(tract).lower())}'
+               if tract else "")
+            + (f' · {esc(gene.get("drug_and_clinical_candidates"))} drugs or '
+               f'clinical candidates against it'
+               if gene.get("drug_and_clinical_candidates") else "")
+            + '</span><span class="chem-src">'
+            + (f'<a href="{esc(urls.get("hd_association"))}" target="_blank" '
+               f'rel="noopener noreferrer" class="src">Open Targets</a> '
+               if urls.get("hd_association") else "")
+            + (f'<a href="{esc(urls.get("expression"))}" target="_blank" '
+               f'rel="noopener noreferrer" class="src">Protein Atlas</a>'
+               if urls.get("expression") else "")
+            + "</span></li>")
+
+    if worst in EXPRESSION_LABELS and worst != "expressed":
+        label, tone = EXPRESSION_LABELS[worst]
+        chip = f'<span class="badge {tone}">{esc(label)}</span>'
+
+    panel = ('<div><h4 class="ev-h">The target</h4>'
+             '<p class="note muted">Gene-level evidence from Open Targets and '
+             'the Human Protein Atlas. The association score is how strongly '
+             'the public evidence ties the gene to Huntington\'s, 0 to 1, and '
+             'most of it comes from papers rather than from human genetics. '
+             'The brain numbers are RNA, not protein, and the atlas groups '
+             'caudate, putamen and nucleus accumbens together as basal '
+             'ganglia, which is the closest public read-out for the striatum.'
+             '</p>'
+             f'<ul class="chem">{"".join(rows)}</ul></div>')
+    return chip, panel
+
+
+def safety_block(hid: str, safety: dict) -> tuple[str, str]:
+    """The boxed warning chip for the badge row, and the safety panel."""
+    names = (safety.get("by_hypothesis") or {}).get(hid) or []
+    if not names:
+        return "", ""
+    drugs = safety.get("drugs") or {}
+    chip = ""
+    rows = []
+    for name in names:
+        record = drugs.get(name) or {}
+        label = record.get("label") or {}
+        events = record.get("events") or {}
+        if label.get("boxed_warning"):
+            chip = ('<span class="badge caution">Carries a boxed '
+                    'warning</span>')
+        head = [esc(name)]
+        if label.get("drug_class"):
+            head.append(esc(str(label["drug_class"]).replace(" [EPC]", "").lower()))
+        warning = ""
+        if label.get("boxed_warning"):
+            warning = ('<span class="chem-note"><b>Boxed warning.</b> '
+                       f'{esc(label.get("boxed_warning_opening"))}</span>')
+        elif label.get("boxed_warning") is False:
+            warning = ('<span class="chem-note">No boxed warning on its '
+                       'FDA label.</span>')
+        reported = ""
+        # FAERS mixes real reactions with administrative terms and with
+        # outcomes. "Off label use" is not something that happened to a person,
+        # and "death" without a denominator is the exact number this panel
+        # warns a reader not to read as a rate. Both stay in the data file and
+        # stay out of this line.
+        skip = {"off label use", "drug ineffective", "product use issue",
+                "death", "no adverse event", "drug interaction",
+                "therapeutic response decreased", "incorrect dose administered",
+                "condition aggravated", "product dose omission issue"}
+        top = [r for r in (events.get("top_reactions") or [])
+               if str(r.get("reaction", "")).lower() not in skip]
+        if top:
+            reported = ('<span class="chem-facts">Most reported: '
+                        + esc(", ".join(f"{r['reaction'].lower()} "
+                                        f"{r['reports']:,}" for r in top[:5]))
+                        + "</span>")
+        shaped = ""
+        share = events.get("huntingtons_shaped_share")
+        if share:
+            groups = ", ".join((events.get("huntingtons_shaped") or {}).keys())
+            shaped = ('<span class="chem-facts">'
+                      f'{int(round(share * 100))}% of the commonest reports are '
+                      f'the kind Huntington\'s itself produces ({esc(groups)})'
+                      '</span>')
+        rows.append(
+            f'<li><span class="chem-name">{" · ".join(head)}</span>'
+            f'{warning}{reported}{shaped}'
+            '<span class="chem-src">'
+            '<a href="https://open.fda.gov/apis/drug/event/" target="_blank" '
+            'rel="noopener noreferrer" class="src">openFDA</a></span></li>')
+
+    panel = ('<div><h4 class="ev-h">Safety already on record</h4>'
+             '<p class="note muted">From the FDA label database and FAERS, its '
+             'adverse event reporting system. <b>A report count is not a rate '
+             'and not a cause.</b> Reports are voluntary, there is no record of '
+             'how many people took the drug without incident, and a report does '
+             'not say the drug caused what was reported. A drug already given '
+             'to people with a movement disorder or dementia collects reports '
+             'of movement problems and confusion whatever it does. The list '
+             'below leaves out the filing terms and outcomes that are not a '
+             'reaction, such as "off label use" and "death", because a count '
+             'of those with no denominator under it tells a reader nothing '
+             'true. They are all in the data file.</p>'
+             f'<ul class="chem">{"".join(rows)}</ul></div>')
+    return chip, panel
+
+
+def chemistry_section(chem: dict) -> str:
+    """The page-level read on the chemistry, above the candidates.
+
+    The route labels are our reading. This section is where the molecules get
+    to answer back, so it leads with the disagreements rather than the counts.
+    """
+    summary = chem.get("summary") or {}
+    if not summary.get("molecules_scored"):
+        return ""
+    bands = summary.get("score_bands") or {}
+    rows = ""
+    for item in summary.get("route_disagreements") or []:
+        rows += (f'<li><a href="#{esc(item.get("id"))}" class="src">'
+                 f'{esc(item.get("id"))}</a> '
+                 f'<b>{esc(item.get("molecule"))}</b> '
+                 f'<span class="muted">scores {_n(item.get("mpo_score"), 1)} '
+                 f'of 4.</span> {esc(item.get("note"))}</li>')
+    disagree = (f'<h3 class="ev-h">Where the structure argues with our label</h3>'
+                f'<ul class="ev-list">{rows}</ul>' if rows else "")
+    fetched = str(chem.get("fetched_at") or "")[:10]
+    return f"""
+  <section class="crc" aria-labelledby="chem-heading">
+    <h2 class="sect" id="chem-heading">What the molecules themselves say</h2>
+    <p class="stop">Every molecule a candidate names is now looked up in
+      <a href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noopener noreferrer" class="src">ChEMBL</a>
+      and <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="src">PubChem</a>,
+      and its size, greasiness, polar surface and hydrogen bond donors are read
+      off the structure. {summary.get("ideas_with_chemistry", 0)} of
+      {summary.get("ideas_total", 0)} candidates resolved to at least one real
+      compound, {summary.get("molecules_scored", 0)} of them scored:
+      <b class="f-n">{bands.get("favourable", 0)}</b> look favourable for
+      crossing into the brain, <b class="f-n">{bands.get("borderline", 0)}</b>
+      borderline, <b class="f-n">{bands.get("unfavourable", 0)}</b> against.
+      These are <b>computed predictions, not measurements</b>: nobody dosed an
+      animal to get them. The rest name a mechanism, a gene therapy or a
+      procedure, which has no structure to look up.</p>
+    {disagree}
+    <p class="dates">Chemistry refreshed <b>{esc(fetched or "not recorded")}</b></p>
+  </section>"""
+
+
+def target_section_html(targets: dict) -> str:
+    """The page-level read on the targets, above the candidates."""
+    summary = targets.get("summary") or {}
+    if not summary.get("genes_resolved"):
+        return ""
+    low = summary.get("genes_poorly_expressed_in_striatum_and_cortex") or []
+    strong = summary.get("genes_with_strong_hd_genetic_association") or []
+    low_rows = "".join(
+        f'<li><b>{esc(item.get("gene"))}</b> '
+        f'<span class="muted">striatum {_n(item.get("striatum_ntpm"), 1)} nTPM, '
+        f'cortex {_n(item.get("cortex_ntpm"), 1)} nTPM</span> '
+        f'{" ".join(f"<a href=#{esc(h)} class=src>{esc(h)}</a>" for h in (item.get("hypotheses") or []))}'
+        f'</li>' for item in low)
+    strong_names = ", ".join(
+        esc(item.get("gene") if isinstance(item, dict) else item)
+        for item in strong)
+    fetched = str(targets.get("fetched_at") or "")[:10]
+    return f"""
+  <section class="crc" aria-labelledby="target-heading">
+    <h2 class="sect" id="target-heading">Is the target even there?</h2>
+    <p class="stop">A drug can reach the brain and still find nothing to act on.
+      Every gene a candidate names is now looked up in
+      <a href="https://platform.opentargets.org/" target="_blank" rel="noopener noreferrer" class="src">Open Targets</a>
+      for how strongly the public evidence ties it to Huntington's, and in the
+      <a href="https://www.proteinatlas.org/" target="_blank" rel="noopener noreferrer" class="src">Human Protein Atlas</a>
+      for whether it is switched on in the striatum and the cortex, the two
+      places Huntington's damages first.
+      {summary.get("genes_resolved", 0)} genes resolved across
+      {summary.get("ideas_with_a_resolved_gene", 0)} of
+      {summary.get("ideas_tracked", 0)} candidates. Only
+      <b>{strong_names or "none"}</b> clears a strong human genetic association,
+      which is normal: most of this list is mechanism-led work, and saying so
+      is more useful than implying otherwise.</p>
+    <h3 class="ev-h">Genes the atlas reads as low or absent in the striatum</h3>
+    <p class="note muted">A prompt to check, not a verdict. These are bulk RNA
+      numbers, and a protein can sit in a small population of cells, or in nerve
+      terminals, and still read low across a whole region. VMAT2 (SLC18A2) is
+      the clearest case: it reads low here and yet two approved Huntington's
+      chorea drugs act on it.</p>
+    <ul class="ev-list two">{low_rows}</ul>
+    <p class="dates">Target data refreshed <b>{esc(fetched or "not recorded")}</b></p>
+  </section>"""
+
+
 def card(h: dict, validation: dict, falsification: dict, pages: dict,
-         routes: dict | None = None) -> str:
+         routes: dict | None = None, chem: dict | None = None,
+         targets: dict | None = None, safety: dict | None = None) -> str:
     """One candidate as a row in a list, not a box.
 
     The score sits in the left margin, the name and one paragraph of reasoning
@@ -302,6 +659,15 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
     route_chip, route_line = route_badge(hid, routes or {})
     if route_chip:
         badges.append(route_chip)
+    chem_chip, chem_panel = chemistry_block(hid, chem or {})
+    if chem_chip:
+        badges.append(chem_chip)
+    target_chip, target_panel = target_block(hid, targets or {})
+    if target_chip:
+        badges.append(target_chip)
+    safety_chip, safety_panel = safety_block(hid, safety or {})
+    if safety_chip:
+        badges.append(safety_chip)
 
     checked = validation.get(hid) or {}
     verdict = checked.get("verdict")
@@ -367,6 +733,12 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
           </div>""")
     if route_line:
         detail_parts.append(route_line)
+    if chem_panel:
+        detail_parts.append(chem_panel)
+    if target_panel:
+        detail_parts.append(target_panel)
+    if safety_panel:
+        detail_parts.append(safety_panel)
     if trial_rows:
         detail_parts.append(
             '<div><h4 class="ev-h">Huntington\'s trials of this drug</h4>'
@@ -376,7 +748,9 @@ def card(h: dict, validation: dict, falsification: dict, pages: dict,
             '<p class="note"><span class="note-h">Counter-evidence search</span> '
             + linkify(str(fals["summary"])) + "</p>")
     detail_parts.append(
-        '<div><h4 class="ev-h">Sources</h4>'
+        '<div><h4 class="ev-h">Papers and trials named in this entry</h4>'
+        '<p class="note">Every identifier recorded anywhere in this entry. A chip here is not a '
+        'citation of each line above: where a line has a source, the identifier is in the line itself.</p>'
         f'<div class="chips">{experiment_html}\n            {source_html}</div></div>')
 
     # The one control that opens everything, labelled with what is inside.
@@ -419,9 +793,15 @@ def build(tracker: dict, validation: dict, falsification: dict) -> str:
     ranked = sorted(hypotheses, key=lambda h: (score_of(h), str((h.get("dates") or [""])[-1])), reverse=True)
     pages = experiment_pages()
     routes = load(ROUTE_FILE)
+    chem = load(CHEM_FILE)
+    targets = load(TARGET_FILE)
+    safety = load(SAFETY_FILE)
     route_legend, route_counts = route_summary(routes)
-    cards = "\n".join(card(h, validation, falsification, pages, routes)
+    cards = "\n".join(card(h, validation, falsification, pages, routes,
+                           chem, targets, safety)
                       for h in ranked)
+    chem_section = chemistry_section(chem)
+    target_section = target_section_html(targets)
 
     counts = {key: 0 for key, _ in STATUS_GROUPS}
     counts["all"] = len(ranked)
@@ -563,6 +943,20 @@ body.ideas .ev-h {{ font: 600 11px var(--micro); letter-spacing: .14em; text-tra
 body.ideas .ev-h.against {{ color: var(--accent); }}
 body.ideas .ev-list {{ margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--ink-3); }}
 body.ideas .ev-list li {{ margin-bottom: 8px; }}
+body.ideas .ev-list.two {{ columns: 2; column-gap: 32px; }}
+@media (max-width: 760px) {{ body.ideas .ev-list.two {{ columns: 1; }} }}
+/* Chemistry and target facts: a stack of short lines per molecule or gene, so
+   the numbers line up down the page and the sentence under them carries the
+   meaning. Numerals in the mono face, as everywhere else on this page. */
+body.ideas ul.chem {{ list-style: none; margin: 0; padding: 0; }}
+body.ideas ul.chem li {{ padding: 10px 0; border-top: 1px solid var(--rule); }}
+body.ideas ul.chem li:first-child {{ border-top: 0; }}
+body.ideas .chem-name {{ display: block; font-weight: 600; font-size: 16px; }}
+body.ideas .chem-facts {{ display: block; font: 400 14px var(--micro); color: var(--ink-3); margin-top: 2px; }}
+body.ideas .chem-score {{ display: block; font: 400 14px var(--micro); color: var(--accent); margin-top: 2px; }}
+body.ideas .chem-note {{ display: block; font-size: 15px; color: var(--ink-2); margin-top: 4px; max-width: 70ch; }}
+body.ideas .chem-src {{ display: block; margin-top: 4px; font-size: 14px; }}
+body.ideas .chem-src a {{ margin-right: 12px; }}
 body.ideas .note {{ margin: 0; font-size: 15px; color: var(--ink-3); border-left: 2px solid var(--rule); padding-left: 16px; }}
 body.ideas .note-h {{ font: 600 11px var(--micro); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-right: 8px; }}
 body.ideas .chips {{ display: flex; flex-wrap: wrap; gap: 8px; }}
@@ -620,6 +1014,8 @@ body.ideas .crc-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: c
     <p class="stop">A drug can be right about the target and still have no way in. Every candidate below now carries one of five route labels, and the counts say a lot on their own: {route_counts}. The label is <b>our reading</b> of the drug's class and what has been published about its brain penetration, not a company statement and not something we measured. For the programmes that are actually in trials, grouped the same way, see the <a href="programmes.html" class="src">programme tracker</a>.</p>
     <div class="legend">{route_legend}</div>
   </section>
+{chem_section}
+{target_section}
 
   <h2 class="sect">The candidates</h2>
 

@@ -78,6 +78,18 @@ jobs:
         run: python src/evidence_synthesizer.py
         continue-on-error: true
 
+      - name: Refresh the drug chemistry from ChEMBL and PubChem
+        run: python src/chem_fetcher.py
+        continue-on-error: true
+
+      - name: Refresh target evidence from Open Targets and the Protein Atlas
+        run: python src/target_evidence.py
+        continue-on-error: true
+
+      - name: Refresh safety signals from openFDA
+        run: python src/safety_signals.py
+        continue-on-error: true
+
       - name: Rebuild the hypotheses page from the tracker
         run: python scripts/build_hypotheses.py
 

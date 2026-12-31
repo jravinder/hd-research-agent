@@ -49,4 +49,4 @@ I read abstracts, not full text. Twenty papers is a small corpus, and three of t
 ```bash
 python3 src/gather_experiment_inputs.py --experiment 17   # 20 papers, no model
 ```
-Raw records: `data/experiment_017_pde10a_striatal_rescue_results.json` on branch `claude/exp012-inputs-1798330495`.
+Raw records: `data/experiment_017_pde10a_striatal_rescue_results.json`.

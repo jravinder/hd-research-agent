@@ -1,0 +1,4861 @@
+{
+ "revision": "d50c0c3dcbed15a52c14d5fd1b51cc69ee948e66",
+ "seed": "d50c0c3dcbed15a52c14d5fd1b51cc69ee948e66",
+ "per_type": 50,
+ "frame": {
+  "total": 3681,
+  "by_type": {
+   "registry": 645,
+   "literature": 1207,
+   "records": 197,
+   "synthesis": 1632
+  }
+ },
+ "statements": [
+  {
+   "page": "about.html",
+   "context": "About",
+   "text": "So I built research agents that scan PubMed, track clinical trials, generate repurposing hypotheses, and publish what they find openly, with methodology and limitations visible.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "5d5e381649",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The site does run PubMed and trial fetchers, a hypothesis generator and public write-ups. No link is given beside the sentence, but the repository shows all four.",
+   "evidence": [
+    {
+     "url": "repo:src/data_fetcher.py",
+     "quote": "ClinicalTrials.gov"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / N-Acetyl Cysteine (NAC) / What argues against it",
+   "text": "Phase 2 efficacy data not yet available; premanifest trials are slow because participants are healthy and outcomes take years to manifest",
+   "type": "registry",
+   "card": "h027",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT05509153"
+   ],
+   "id": "56d6a68fdc",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "NCT05509153 is a phase 2 still recruiting with no results posted, so no efficacy data exists yet.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT05509153",
+     "quote": "RECRUITING"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Into a vein / ER2001",
+   "text": "We have found no published data from this programme.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT07339514",
+    "https://clinicaltrials.gov/study/NCT06024265"
+   ],
+   "id": "3b3018eada",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "ER2001's first-in-human results were published in NEJM Evidence on 22 December 2026, five days before this page was built. The programme does have published data.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/",
+     "quote": "ER2001, an In Vivo Self-Assembled Small Interfering RNA Targeting Huntingtin"
+    }
+   ]
+  },
+  {
+   "page": "targets.html",
+   "context": "Somatic Expansion Targets / PMS1 Post-Meiotic Segregation 1",
+   "text": "SKY-0515 (Skyhawk) already in Phase 2/3 clinical trial (FALCON-HD, NCT06873334).",
+   "type": "registry",
+   "card": "pms1",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06873334"
+   ],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT07378644",
+    "https://www.uniprot.org/uniprotkb/P54277"
+   ],
+   "id": "901ca931fa",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited record is FALCON-HD, phase 2/3.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06873334",
+     "quote": "Falcon-HD"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / A pill that crosses in / Votoplam (PTC518)",
+   "text": "EU: Phase 3 sites open: The PIVOT-HD extension carries EU trial number 2023-504628-24-00 and INVEST-HD runs across 31 countries including EU member states.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06254482"
+   ],
+   "links_in_card": [
+    "https://www.novartis.com/clinicaltrials/study/nct07326709",
+    "https://clinicaltrials.gov/study/NCT07326709",
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+    "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html"
+   ],
+   "id": "d930d02941",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The EU trial number is on the PIVOT-HD extension record as cited. INVEST-HD's registry record now lists sites in 32 countries, not 31, and the same page says 32 elsewhere.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06254482",
+     "quote": "2023-504628-24-00"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery / LTS-201",
+   "text": "AAV carrying a microRNA against MSH3, a DNA repair protein that drives CAG repeat expansion",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT07965763"
+   ],
+   "id": "62c5ba84d3",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The registry describes LTS-201 as an AAV-miRNA gene therapy lowering MSH3.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07965763",
+     "quote": "DB3-miMSH3"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+   "text": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer): In HD trials",
+   "type": "registry",
+   "card": "h028",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT05541627"
+   ],
+   "id": "a0982fdc0a",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "AB-1001 is indeed in an HD trial, but the drug name in the same sentence calls it DARPP-32 gene therapy. The registry record says the vector carries CYP46A1, cholesterol 24-hydroxylase.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT05541627",
+     "quote": "hCYP46A1"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / RG6496 (Roche/Hoffmann-La Roche HD candidate)",
+   "text": "NCT07246941 (Phase 1, RECRUITING, 2026) places RG6496 as a completely distinct compound from both tominersen (RG6042, total-HTT-lowering intrathecal ASO, h032) and SPK-10001 (intraparenchymal AAV gene therapy, h034), Roche is running THREE parallel HD programs simultaneously.",
+   "type": "registry",
+   "card": "h040",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT07246941"
+   ],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06826612"
+   ],
+   "id": "cbdcb760b2",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "The cited record is active and not recruiting, started November 2025, and Roche discontinued POINT-HD in July 2026, so RG6496 is not a third parallel programme.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07246941",
+     "quote": "ACTIVE_NOT_RECRUITING"
+    },
+    {
+     "url": "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/",
+     "quote": "POINT-HD"
+    }
+   ]
+  },
+  {
+   "page": "guide.html",
+   "context": "How to Use HD Research Hub / Common Questions / Where does the data come from?",
+   "text": "All data comes from public sources: PubMed (research papers), ClinicalTrials.gov (clinical trials), HDBuzz (community news), and Open Targets (gene-target associations).",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org"
+   ],
+   "id": "eeb542dd43",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Those four are sources, but the site also pulls preprints from bioRxiv and medRxiv, NIH funding records and a Bluesky feed, so the list is out of date.",
+   "evidence": [
+    {
+     "url": "repo:src/social_fetcher.py",
+     "quote": "bsky"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery / SPK-10001 (RG6662)",
+   "text": "It includes a placebo-surgery control, which is rare and makes the eventual result much harder to argue with.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06826612",
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf"
+   ],
+   "id": "83825c31ea",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The registry lists a placebo surgery control arm.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06826612",
+     "quote": "Placebo Surgery Control"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection / VO659",
+   "text": "Antisense oligonucleotide aimed at the expanded CAG repeat itself, also being tested in SCA1 and SCA3",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+    "https://clinicaltrials.gov/study/NCT05822908"
+   ],
+   "id": "2e436dace0",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The registry record covers SCA1, SCA3 and HD.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT05822908",
+     "quote": "Spinocerebellar Ataxia Type 1"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery / SPK-10001 (RG6662)",
+   "text": "It survived the cut that ended tominersen.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06826612",
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf"
+   ],
+   "id": "e8d0897168",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Roche's own letter says the Spark gene therapy study is ongoing as planned while tominersen and RG6496 stop.",
+   "evidence": [
+    {
+     "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+     "quote": "is ongoing as planned"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Route is the blocker / Approved complement inhibitors",
+   "text": "No HD trial, because the route does not work.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "bb873f2dc4",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "True of the approved complement drugs this card names. But a complement-directed antibody, ANX005 against C1q, has run an HD study, so the flat statement that the route stops any HD trial overstates it.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT04514367",
+     "quote": "Huntington"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands",
+   "text": "35 Countries with a trial Counted from the site list on every trial record we track",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b034345558",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Our own geography file, built from the registry site lists, holds 35 countries.",
+   "evidence": [
+    {
+     "url": "repo:data/trial_geography.json",
+     "quote": "Argentina"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / GLP-1R agonists (semaglutide / liraglutide / lixisenatide) / What supports it",
+   "text": "SPARK trial (Lancet 2024): lixisenatide 42% slower Parkinson's progression vs placebo, first GLP-1 neuroprotection Phase 2 success; catalyzes HD translation",
+   "type": "registry",
+   "card": "h046",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/40189519/"
+   ],
+   "id": "eb824d323c",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "The trial is LIXIPARK, published in the New England Journal of Medicine in 2024, not the Lancet, and not named SPARK. It reported a 3.08 point difference on MDS-UPDRS part III, not 42 percent slower progression. The paper cited beside the claim is a different network meta-analysis.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38598572/",
+     "quote": "Trial of Lixisenatide in Early Parkinson"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38598572/",
+     "quote": "difference, 3.08"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Iloperidone (FDA-approved atypical antipsychotic, proposed sigma-1 receptor modulation) for juvenile-onset HD / What supports it",
+   "text": "Iloperidone is FDA-approved (schizophrenia), so human pharmacokinetics and safety are already characterized",
+   "type": "registry",
+   "card": "h106",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42037491/"
+   ],
+   "id": "17df0cb9f7",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The FDA label confirms iloperidone is approved for schizophrenia.",
+   "evidence": [
+    {
+     "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22iloperidone%22&limit=1",
+     "quote": "indicated for"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection / Tominersen",
+   "text": "Where you could take part 19 countries",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+    "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/",
+    "https://clinicaltrials.gov/study/NCT03761849",
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://www.roche.com/investors/updates/inv-update-2021-03-22c"
+   ],
+   "id": "41916b8171",
+   "cited": "supported",
+   "truth": "partly",
+   "note": "The count of 19 countries matches our geography file, but both tominersen studies are finished and the programme was discontinued in July 2026, so nobody can take part anywhere.",
+   "evidence": [
+    {
+     "url": "repo:data/trial_geography.json",
+     "quote": "tominersen"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779) / What supports it",
+   "text": "Amlexanox: FDA-approved, oral, CNS-penetrant; inhibits TBK1 and IKKε (both downstream of STING), has completed Phase 2 trials in NAFLD/obesity with established human safety, lowest-risk clinical repurposing path",
+   "type": "registry",
+   "card": "h049",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02093897",
+    "https://pubmed.ncbi.nlm.nih.gov/38498709/",
+    "https://pubmed.ncbi.nlm.nih.gov/32581130/"
+   ],
+   "id": "36489178d6",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "Amlexanox reached phase 2 in obesity and diabetes, but the trial cited beside the claim is a haemophilia A study of a factor VIII product. Amlexanox's US approval was a topical oral paste, not an oral systemic drug, and no source is offered for CNS penetration.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT02093897",
+     "quote": "Hemophilia A"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / A pill that crosses in / Votoplam (PTC518)",
+   "text": "The month-24 comparison uses weighted natural-history controls, not the trial's own placebo arm.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://www.novartis.com/clinicaltrials/study/nct07326709",
+    "https://clinicaltrials.gov/study/NCT07326709",
+    "https://clinicaltrials.gov/study/NCT06254482",
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+    "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html"
+   ],
+   "id": "6dad3e0038",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "PTC's own release describes a propensity weighted natural history cohort.",
+   "evidence": [
+    {
+     "url": "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html",
+     "quote": "propensity weighted natural history cohort"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection / Brezosiran (ALN-HTT02)",
+   "text": "A placebo-controlled pivotal study is planned for 2027, subject to regulatory alignment.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease"
+   ],
+   "links_in_card": [],
+   "id": "952079b566",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Alnylam's release says exactly this.",
+   "evidence": [
+    {
+     "url": "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease",
+     "quote": "placebo-controlled pivotal study planned for 2027, pending regulatory alignment"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery / LTS-201",
+   "text": "One-time MRI-guided infusion into brain tissue.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT07965763"
+   ],
+   "links_in_card": [],
+   "id": "dc0475088f",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The registry describes a one time MRI-guided stereotaxic infusion.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07965763",
+     "quote": "One time MRI-guided stereotaxic infusion"
+    }
+   ]
+  },
+  {
+   "page": "experiment-22.html",
+   "context": "Adenosine A2A Receptor Antagonism for HD MSN Protection / The question",
+   "text": "The experiment asks whether that approval transfers.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "649a58b10d",
+   "skip": "not_a_claim",
+   "note": "States the experiment's question, not a claim about the world.",
+   "evidence": []
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery / AMT-130",
+   "text": "MRI-guided, convection-enhanced stereotactic infusion into the caudate and putamen.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://www.uniqure.com/programs-pipeline/huntingtons-disease"
+   ],
+   "links_in_card": [
+    "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla",
+    "https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html",
+    "https://euclinicaltrials.eu/ctis-public/view/2024-511766-37-00",
+    "https://clinicaltrials.gov/study/NCT04120493",
+    "https://clinicaltrials.gov/study/NCT05243017",
+    "https://clinicaltrials.gov/study/NCT08000239",
+    "https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html",
+    "https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html",
+    "https://www.uclhospitals.brc.nihr.ac.uk/news/huntingtons-disease-gene-therapy-shows-75-cent-slowing-disease-progression"
+   ],
+   "id": "c98ee14bc3",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "uniQure's programme page describes MRI-guided, convection-enhanced stereotactic delivery into the caudate and putamen.",
+   "evidence": [
+    {
+     "url": "https://www.uniqure.com/programs-pipeline/huntingtons-disease",
+     "quote": "convection-enhanced stereotactic neurosurgical delivery"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection",
+   "text": "Antisense oligonucleotides and RNAi drugs are too large and too charged to cross the blood-brain barrier, but they spread well once they are in the spinal fluid.",
+   "type": "registry",
+   "card": "route-spinal",
+   "links_beside": [],
+   "links_in_card": [
+    "https://www.biospace.com/press-releases/alnylam-announces-positive-initial-phase-1b-data-for-brezosiran-aln-htt02-demonstrating-deep-and-durable-huntingtin-lowering-in-huntingtons-disease",
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+    "https://clinicaltrials.gov/study/NCT05822908",
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+    "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/",
+    "https://clinicaltrials.gov/study/NCT03761849",
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://www.roche.com/investors/updates/inv-update-2021-03-22c"
+   ],
+   "id": "22e91c5f90",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "The size and charge argument is standard and right. That these drugs spread well once in the spinal fluid is our own gloss and is the contested part: distribution from spinal fluid into deep brain tissue is limited, which is one reading of the tominersen result.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / TET1 activators / DNMT inhibitors (ascorbate, decitabine)",
+   "text": "TET1 activators / DNMT inhibitors (ascorbate, decitabine): In trials for other conditions",
+   "type": "registry",
+   "card": "h017",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42322611/"
+   ],
+   "id": "c7bc47fd2d",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Our own trial cross-reference records ascorbate and decitabine in trials for other conditions.",
+   "evidence": [
+    {
+     "url": "repo:data/clinical_validation.json",
+     "quote": "drug_in_other_trials"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / hNSC-01 (human neural stem cells)",
+   "text": "hNSC-01 (human neural stem cells): In a real HD trial",
+   "type": "registry",
+   "card": "h071",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT07451613"
+   ],
+   "id": "a53a7bfad7",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "NCT07451613 is an HD trial of hNSC-01, recruiting.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07451613",
+     "quote": "hNSC-01"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands",
+   "text": "One-time brain surgery 4 Spinal fluid injection 3 A pill that crosses in 4 Into a vein 1 Cells put into the brain 1 Route is the blocker 1",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "0acd217dd7",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The six counts add to the 14 programmes in our own data file and match the route of each.",
+   "evidence": [
+    {
+     "url": "repo:data/programme_status.json",
+     "quote": "route_groups"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection / Tominersen",
+   "text": "This is the reason every huntingtin-lowering result on this page carries a note about biomarkers.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+    "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/",
+    "https://clinicaltrials.gov/study/NCT03761849",
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://www.roche.com/investors/updates/inv-update-2021-03-22c"
+   ],
+   "id": "1e290c2e39",
+   "skip": "judgement",
+   "note": "Explains why the page is written the way it is.",
+   "evidence": []
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / A pill that crosses in / Pridopidine",
+   "text": "12 of 13 countries have a site still taking part.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://www.ema.europa.eu/en/medicines/human/EPAR/nurzigma",
+    "https://clinicaltrials.gov/study/NCT07609108",
+    "https://clinicaltrials.gov/study/NCT04556656",
+    "https://www.ferrer.com/en/latest/news/Authorization-EU-PRECISE-HD-Huntington-Disease/",
+    "https://www.businesswire.com/news/home/20260707641404/en/Prilenia-and-Ferrer-Announce-Initiation-of-the-Confirmatory-PRECISE-HD-Study-of-Pridopidine-in-Huntingtons-Disease"
+   ],
+   "id": "06a607e716",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Our geography file lists 13 countries for pridopidine, 12 of them with an open site.",
+   "evidence": [
+    {
+     "url": "repo:data/trial_geography.json",
+     "quote": "pridopidine"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / What we could not verify",
+   "text": "SKY-0515 has an orphan or fast track designation, or a generic name Not found.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "5839630899",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "The FDA's orphan drug database shows an orphan designation for Skyhawk's HD compound, designated 22 October 2026. The page says we found none.",
+   "evidence": [
+    {
+     "url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=1076425",
+     "quote": "Sponsor: Skyhawk Therapeutics"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / PKC-α/β1 inhibitors (GO6976 / Enzastaurin)",
+   "text": "PKC-α/β1 inhibitors (GO6976 / Enzastaurin): In trials for other conditions",
+   "type": "registry",
+   "card": "h074",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "d029116c05",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Enzastaurin's oncology trials are in our cross-reference.",
+   "evidence": [
+    {
+     "url": "repo:data/clinical_validation.json",
+     "quote": "Enzastaurin"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Route is the blocker / Approved complement inhibitors",
+   "text": "This entry is our own reading of why the mechanism has not become a trial, not a company statement.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "0f96bd60a8",
+   "skip": "judgement",
+   "note": "A disclosure about the entry itself.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Pridopidine (ACR16, Huntexil)",
+   "text": "Pridopidine (ACR16, Huntexil): In a real HD trial",
+   "type": "registry",
+   "card": "h035",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02006472",
+    "https://clinicaltrials.gov/study/NCT00724048",
+    "https://clinicaltrials.gov/study/NCT00665223",
+    "https://clinicaltrials.gov/study/NCT03019289",
+    "https://clinicaltrials.gov/study/NCT07609108"
+   ],
+   "id": "8050bd7f3a",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Five HD trials of pridopidine, one recruiting now.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07609108",
+     "quote": "RECRUITING"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Tominersen (RG6042 / IONIS-HTTRx), GENERATION HD2 optimized dosing",
+   "text": "Tominersen (RG6042 / IONIS-HTTRx), GENERATION HD2 optimized dosing: In a real HD trial",
+   "type": "registry",
+   "card": "h032",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://clinicaltrials.gov/study/NCT03342053",
+    "https://clinicaltrials.gov/study/NCT03842969"
+   ],
+   "id": "77fc3e98c0",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "Tominersen was in HD trials, but GENERATION HD2 is completed and Roche discontinued the programme in July 2026, so the present tense badge is wrong.",
+   "evidence": [
+    {
+     "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+     "quote": "discontinue"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection / Tominersen",
+   "text": "Hit its safety and biomarker goals and still did not slow the disease.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+    "https://ehdn.org/discontinuation-of-generation-hd2-tominersen-and-point-hd-rg6496/",
+    "https://clinicaltrials.gov/study/NCT03761849",
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://www.roche.com/investors/updates/inv-update-2021-03-22c"
+   ],
+   "id": "fbef026103",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Roche's letter reports safety and biomarker objectives met and no meaningful clinical effect.",
+   "evidence": [
+    {
+     "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+     "quote": "no meaningful impact on clinical efficacy"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor) / What supports it",
+   "text": "FDA approved April 2017 for chorea associated with Huntington's disease on the First-HD randomized, placebo-controlled trial (Huntington Study Group), which reported improved total maximal chorea score versus placebo",
+   "type": "registry",
+   "card": "h109",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42599294/",
+    "https://pubmed.ncbi.nlm.nih.gov/42446188/",
+    "https://pubmed.ncbi.nlm.nih.gov/42912861/"
+   ],
+   "id": "a154797171",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "The approval and the indication are right and verifiable in the FDA label. The three papers cited beside the sentence do not carry the April 2017 approval date or the First-HD result, so the reader cannot check it from what is offered.",
+   "evidence": [
+    {
+     "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22deutetrabenazine%22&limit=1",
+     "quote": "chorea associated with Huntington"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / A pill that crosses in / Votoplam (PTC518)",
+   "text": "NCT06254482 PIVOT-HD extension: 144 participants, Novartis sponsor, no longer recruiting",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06254482"
+   ],
+   "links_in_card": [
+    "https://www.novartis.com/clinicaltrials/study/nct07326709",
+    "https://clinicaltrials.gov/study/NCT07326709",
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+    "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html"
+   ],
+   "id": "283f61eebf",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "144 participants, Novartis, active and not recruiting.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06254482",
+     "quote": "count: 144"
+    }
+   ]
+  },
+  {
+   "page": "collaborate.html",
+   "context": "Collaborate on open HD R&D / Ways to collaborate / Validate in a lab or cohort",
+   "text": "Take a computational hypothesis into the real world, wet-lab, gait lab, or an HD cohort (e.g. via Enroll-HD / CHDI / an HDSA Center of Excellence).",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "693dfe16c0",
+   "skip": "not_a_claim",
+   "note": "An invitation to collaborate.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor) / What supports it",
+   "text": "Well-characterized target class (VMAT2) with tetrabenazine, deutetrabenazine and valbenazine all approved for HD chorea, which makes head-to-head real-world comparison feasible",
+   "type": "registry",
+   "card": "h109",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42599294/",
+    "https://pubmed.ncbi.nlm.nih.gov/42446188/",
+    "https://pubmed.ncbi.nlm.nih.gov/42912861/"
+   ],
+   "id": "b46d63fea4",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "All three VMAT2 inhibitors are indeed approved for HD chorea, in the FDA labels. The cited consensus paper supports the class statement but not the approvals.",
+   "evidence": [
+    {
+     "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22valbenazine%22&limit=1",
+     "quote": "chorea associated with Huntington"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
+   "text": "Spark Therapeutics brought the first AAV gene therapy to FDA approval (Luxturna / SPK-RPE65 for Leber congenital amaurosis), establishing deep manufacturing and regulatory expertise.",
+   "type": "registry",
+   "card": "h034",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06826612"
+   ],
+   "id": "63a76dfd8e",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Luxturna was the first AAV gene therapy approved in the US and came from Spark. Its approved indication is biallelic RPE65 mutation-associated retinal dystrophy rather than Leber congenital amaurosis as written, and nothing beside the sentence sources it.",
+   "evidence": [
+    {
+     "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22voretigene%20neparvovec%22&limit=1",
+     "quote": "RPE65"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / SPK-10001 (Spark Therapeutics / Roche AAV gene therapy) / What argues against it",
+   "text": "Early stage: Phase 1/2 with 53 patients versus Votoplam h024 (770-patient Phase 3) and SKY-0515 h023 (1,000+ patient Phase 2/3), furthest from clinical approval in active drug pipeline",
+   "type": "registry",
+   "card": "h034",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06826612"
+   ],
+   "id": "80f04542a0",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "53 and 770 are right. SKY-0515's 1,000-plus is a sum across three records, including a 500-person extension, so it is not one phase 2/3 of that size.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06873334",
+     "quote": "count: 120"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Pridopidine (ACR16, Huntexil)",
+   "text": "Pridopidine is oral, once-daily, and showed excellent tolerability across HART (Phase 2) and PRIDE-HD (Phase 3).",
+   "type": "registry",
+   "card": "h035",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02006472",
+    "https://clinicaltrials.gov/study/NCT00724048",
+    "https://clinicaltrials.gov/study/NCT00665223",
+    "https://clinicaltrials.gov/study/NCT03019289",
+    "https://clinicaltrials.gov/study/NCT07609108"
+   ],
+   "id": "c6f36a6eed",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "PRIDE-HD is registered as phase 2, not phase 3, and pridopidine was dosed twice daily in it and in PROOF-HD, not once daily.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT02006472",
+     "quote": "PHASE2"
+    },
+    {
+     "url": "https://clinicaltrials.gov/study/NCT04556656",
+     "quote": "45mg twice daily"
+    }
+   ]
+  },
+  {
+   "page": "claims.html",
+   "context": "HD claim tree / Tominersen Roche / Origin of the claim",
+   "text": "22 Mar 2021 · Tominersen Roche stops tominersen dosing in the GENERATION HD1 trial ↗ Roche press release",
+   "type": "registry",
+   "card": "NCT02519036",
+   "links_beside": [
+    "https://www.roche.com/investors/updates/inv-update-2021-03-22c"
+   ],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/32202594/",
+    "https://pubmed.ncbi.nlm.nih.gov/29480210/",
+    "https://pubmed.ncbi.nlm.nih.gov/28968245/",
+    "https://clinicaltrials.gov/study/NCT02519036",
+    "https://clinicaltrials.gov/study/NCT03761849",
+    "https://pubmed.ncbi.nlm.nih.gov/41287980/",
+    "https://pubmed.ncbi.nlm.nih.gov/37221972/",
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://pubmed.ncbi.nlm.nih.gov/35774187/"
+   ],
+   "id": "f21b9d597f",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Roche's March 2021 release announces the decision to discontinue dosing in GENERATION HD1.",
+   "evidence": [
+    {
+     "url": "https://www.roche.com/investors/updates/inv-update-2021-03-22c",
+     "quote": "discontinue dosing in the Phase III GENERATION HD1"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Nicotinamide Riboside (NR) / NMN / What supports it",
+   "text": "NCT06853743: Phase 2 RCT of NR in HD, 120 patients, Oslo University Hospital (recruiting 2025)",
+   "type": "registry",
+   "card": "h021",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06853743"
+   ],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+    "https://pubmed.ncbi.nlm.nih.gov/41850723/"
+   ],
+   "id": "d2b79e1006",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Registry: phase 2, 120 participants, Oslo University Hospital, recruiting.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06853743",
+     "quote": "Oslo University Hospital"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators)",
+   "text": "Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators): In a real HD trial",
+   "type": "registry",
+   "card": "h068",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42430835/",
+    "https://clinicaltrials.gov/study/NCT04421339"
+   ],
+   "id": "dd7eb83a74",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "A melatonin pilot study in HD gene carriers is registered, which is what the badge claims.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT04421339",
+     "quote": "Melatonin for Huntington"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / A pill that crosses in / LQT-23",
+   "text": "23 Nov 2026 New Acquired by Eli Lilly, still preclinical.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease"
+   ],
+   "links_in_card": [],
+   "id": "97eb632127",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The acquisition release describes LoQus23 as a preclinical company acquired by Lilly in November 2026.",
+   "evidence": [
+    {
+     "url": "https://www.biospace.com/press-releases/loqus23-therapeutics-acquired-by-lilly-to-accelerate-development-of-novel-small-molecule-therapy-for-huntingtons-disease",
+     "quote": "acquired by Eli Lilly and Company"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Route is the blocker / Approved complement inhibitors",
+   "text": "Given into a vein or under the skin.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "abd1d653e4",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "True of eculizumab and ravulizumab. Pegcetacoplan, named on the same card, is also given as an eye injection for geographic atrophy, and approved oral complement inhibitors now exist, so the flat description does not cover the group.",
+   "evidence": [
+    {
+     "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22iptacopan%22&limit=1",
+     "quote": "orally twice daily"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery",
+   "text": "Gene therapy cannot cross from the blood into the brain, and it cannot be given again easily, so it goes in directly.",
+   "type": "registry",
+   "card": "route-surgery",
+   "links_beside": [],
+   "links_in_card": [
+    "https://www.uniqure.com/programs-pipeline/huntingtons-disease",
+    "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla",
+    "https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html",
+    "https://euclinicaltrials.eu/ctis-public/view/2024-511766-37-00",
+    "https://clinicaltrials.gov/study/NCT04120493",
+    "https://clinicaltrials.gov/study/NCT05243017",
+    "https://clinicaltrials.gov/study/NCT08000239",
+    "https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html",
+    "https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html",
+    "https://www.uclhospitals.brc.nihr.ac.uk/news/huntingtons-disease-gene-therapy-shows-75-cent-slowing-disease-progression",
+    "https://clinicaltrials.gov/study/NCT05541627",
+    "https://clinicaltrials.gov/study/NCT07965763"
+   ],
+   "id": "bd90ec0a20",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Right about why AMT-130 is infused directly. As written it is too strong: systemic AAV capsids do reach the brain, which is why intravenous gene therapy is studied at all.",
+   "evidence": []
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / A pill that crosses in / Votoplam (PTC518)",
+   "text": "US: Phase 3 recruiting: No marketing application.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT07326709"
+   ],
+   "links_in_card": [
+    "https://www.novartis.com/clinicaltrials/study/nct07326709",
+    "https://clinicaltrials.gov/study/NCT06254482",
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/",
+    "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html"
+   ],
+   "id": "4d01804b7d",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "INVEST-HD is recruiting in the US and no marketing application has been reported.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07326709",
+     "quote": "RECRUITING"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / SPK-10001 (Spark Therapeutics / Roche AAV gene therapy)",
+   "text": "SPK-10001 is Hoffmann-La Roche's (via Spark Therapeutics) AAV-based gene therapy for HD currently in Phase 1/2 (NCT06826612, 53 patients, recruiting, started Feb 2025).",
+   "type": "registry",
+   "card": "h034",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06826612"
+   ],
+   "links_in_card": [],
+   "id": "946c80ab83",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Every detail matches the registry record.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06826612",
+     "quote": "count: 53"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779) / What argues against it",
+   "text": "No HD-specific clinical trial for any cGAS-STING inhibitor as of 2026, all evidence from preclinical models; clinical validation required",
+   "type": "registry",
+   "card": "h049",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02093897",
+    "https://pubmed.ncbi.nlm.nih.gov/38498709/",
+    "https://pubmed.ncbi.nlm.nih.gov/32581130/"
+   ],
+   "id": "d6c4daf1b3",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "A registry search for cGAS, STING, amlexanox and H-151 in HD returns nothing.",
+   "evidence": [
+    {
+     "url": "repo:data/clinical_validation.json",
+     "quote": "H-151"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor) / What supports it",
+   "text": "Deuteration lengthens the half-life of the active metabolites versus tetrabenazine, allowing lower, less frequent dosing (twice daily; once-daily AUSTEDO XR approved later), with smoother plasma levels",
+   "type": "registry",
+   "card": "h109",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42599294/",
+    "https://pubmed.ncbi.nlm.nih.gov/42446188/",
+    "https://pubmed.ncbi.nlm.nih.gov/42912861/"
+   ],
+   "id": "75cdaa4b4f",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "The dosing claim is right in the FDA label, which gives Austedo twice daily and Austedo XR once daily. The cited papers do not carry it.",
+   "evidence": [
+    {
+     "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:%22deutetrabenazine%22&limit=1",
+     "quote": "6 mg twice daily"
+    }
+   ]
+  },
+  {
+   "page": "claims.html",
+   "context": "HD claim tree / Actual developments, newest first",
+   "text": "The first announcement sets the date for earlier research.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "3949ab2c9c",
+   "skip": "not_a_claim",
+   "note": "Part of the instructions for reading the page.",
+   "evidence": []
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / Spinal fluid injection / VO659",
+   "text": "UK: Not confirmed: We have not confirmed UK sites for this study.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT05822908"
+   ],
+   "links_in_card": [
+    "https://en.hdbuzz.net/716-ehdn-2026-part-2-whats-the-latest-news-for-huntingtons-disease-clinical-trials/"
+   ],
+   "id": "a73b335f65",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "The registry record cited lists two recruiting United Kingdom sites for this study, so the UK column should not read unconfirmed.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT05822908",
+     "quote": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "page": "programmes.html",
+   "context": "How a Huntington's drug reaches the brain, and where each one stands / One-time brain surgery / AMT-130",
+   "text": "2 Sep 2026 BLA submitted to the FDA and MAA submitted to the UK MHRA.",
+   "type": "registry",
+   "card": "",
+   "links_beside": [
+    "https://www.globenewswire.com/news-release/2026/09/02/3354993/0/en/uniqure-announces-submission-of-biologics-license-application-for-ifezuntirgene-inilparvovec-amt-130-in-huntington-s-disease.html"
+   ],
+   "links_in_card": [
+    "https://www.uniqure.com/programs-pipeline/huntingtons-disease",
+    "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla",
+    "https://euclinicaltrials.eu/ctis-public/view/2024-511766-37-00",
+    "https://clinicaltrials.gov/study/NCT04120493",
+    "https://clinicaltrials.gov/study/NCT05243017",
+    "https://clinicaltrials.gov/study/NCT08000239",
+    "https://www.globenewswire.com/news-release/2026/12/15/3421438/0/en/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology.html",
+    "https://www.globenewswire.com/news-release/2025/09/24/3155348/0/en/uniqure-announces-positive-topline-results-from-pivotal-phase-i-ii-study-of-amt-130-in-patients-with-huntington-s-disease.html",
+    "https://www.uclhospitals.brc.nihr.ac.uk/news/huntingtons-disease-gene-therapy-shows-75-cent-slowing-disease-progression"
+   ],
+   "id": "647e7ffd20",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The BLA submission in September 2026 is confirmed by the NeurologyLive report. The MHRA application on the same day rests on a uniQure release that refuses automated readers, and we found no second source for it.",
+   "evidence": [
+    {
+     "url": "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla",
+     "quote": "submitted the BLA in September 2026"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CYP46A1 activators (efavirenz) / What supports it",
+   "text": "Efavirenz already CNS-penetrant, repurposing path exists",
+   "type": "literature",
+   "card": "h012",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "cf369d08f9",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Efavirenz's brain exposure is well established, it is one of the antiretrovirals chosen for central nervous system penetration, but nothing beside the line points at a source.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease / Where the rest of the corpus is weak",
+   "text": "Nicotine, tropisetron, PHA 543613 and vitamin D3 all protect rats against 3-nitropropionic or quinolinic acid injury (PMID 16140176, PMID 38513929, PMID 29722329).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/16140176/",
+    "https://pubmed.ncbi.nlm.nih.gov/38513929/",
+    "https://pubmed.ncbi.nlm.nih.gov/29722329/"
+   ],
+   "links_in_card": [],
+   "id": "b3735e5c55",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The three cited papers cover nicotine, tropisetron and PHA 543613 in 3-nitropropionic acid or quinolinic acid rats. None of them is about vitamin D3, which the sentence also names.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16140176/",
+     "quote": "Neuroprotective effect of nicotine against 3-nitropropionic acid"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29722329/",
+     "quote": "PHA 543613"
+    }
+   ]
+  },
+  {
+   "page": "experiment-21.html",
+   "context": "cGAS-STING Innate Immune Pathway in HD / What the corpus supports",
+   "text": "Depleting cGAS reduced inflammatory gene expression and the autophagy upregulation; reinstating it brought both back.",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/32581130/"
+   ],
+   "links_in_card": [],
+   "id": "b93decbc14",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper reports both the depletion and the reinstatement experiment.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32581130/",
+     "quote": "Depletion of cGAS diminishes cGAS activity"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / WWOX-ATM DNA damage repair modulators (WWOX inhibitors / ATM pathway stabilizers) / What argues against it",
+   "text": "'Contributes to DNA damage' could mean WWOX activity is pathogenic OR that WWOX loss impairs DDR, full paper needed",
+   "type": "literature",
+   "card": "h041",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42395553/"
+   ],
+   "id": "ca96e4ad62",
+   "skip": "judgement",
+   "note": "Says what the reader cannot tell from the abstract.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-20.html",
+   "context": "Ferroptosis & Iron Chelation in HD / What the corpus supports",
+   "text": "Across Friedreich's ataxia, pantothenate kinase-associated neurodegeneration and Parkinson's, deferiprone reliably lowers measurable iron in the targeted region (PMID 21557313, PMID 28469157).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/21557313/",
+    "https://pubmed.ncbi.nlm.nih.gov/28469157/"
+   ],
+   "links_in_card": [],
+   "id": "98faa91d0f",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Both cited trials report deferiprone lowering measurable brain iron, in PKAN and in Parkinson's.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21557313/",
+     "quote": "deferiprone"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28469157/",
+     "quote": "Brain iron chelation by deferiprone"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / TET1 activators / DNMT inhibitors (ascorbate, decitabine) / What argues against it",
+   "text": "Finding not replicated in mouse models, pig-specific or species difference unclear",
+   "type": "literature",
+   "card": "h017",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42322611/"
+   ],
+   "id": "937e3658c3",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper says the TET1 fall was not seen in HD mice and gives a species reason.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42322611/",
+     "quote": "a change not observed in HD mice"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor) / What supports it",
+   "text": "PMID 42446188 (J Huntingtons Dis, Nov 2026): expert consensus on HD chorea treatment highlights underuse of pharmacologic treatment and gives practical recommendations, so better real-world data has a direct clinical audience",
+   "type": "literature",
+   "card": "h109",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/42446188/"
+   ],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42599294/",
+    "https://pubmed.ncbi.nlm.nih.gov/42912861/"
+   ],
+   "id": "60d5b08109",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited consensus paper says pharmacologic treatment of chorea remains underused and gives practical recommendations.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42446188/",
+     "quote": "remains underutilized in clinical"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Berbamine (BBM) / What argues against it",
+   "text": "3-NP is a toxin model that only partly mirrors HD genetics",
+   "type": "literature",
+   "card": "h114",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42407179/"
+   ],
+   "id": "c72f20c3f0",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The counter-argument misdescribes the study it sits beside: the berbamine work used both 3-nitropropionic acid mice and B6-hHTT130-N transgenic mice, so it is not toxin-model-only.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42407179/",
+     "quote": "B6-hHTT130-N"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Cholinergic modulators for HD cognitive decline (Donepezil / Galantamine / Rivastigmine) / What argues against it",
+   "text": "AChE inhibitors produce well-known GI side effects (nausea, diarrhea, vomiting) at therapeutic doses, tolerability in HD patients already experiencing weight loss and dysphagia is a concern",
+   "type": "literature",
+   "card": "h042",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42162688/"
+   ],
+   "id": "8cf17bd813",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The gastrointestinal side effects of cholinesterase inhibitors are well established, though the cited review is about efficacy rather than tolerability.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-15.html",
+   "context": "SEMA4D Neuroinflammation Axis in Huntington's Disease / What the corpus supports",
+   "text": "PET with PK11195 shows increased microglial activation in both symptomatic and presymptomatic gene carriers, with striatal microglial activation correlating with D2 receptor dysfunction (PMID 17352938).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/17352938/"
+   ],
+   "links_in_card": [],
+   "id": "4e97d26a6e",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited PET study reports exactly this, including the correlation with D2 receptor dysfunction.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/17352938/",
+     "quote": "correlates with the severity of striatal dopamine D2 receptor dysfunction"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Arimoclomol (HSF1 co-inducer / heat-shock response amplifier) / What argues against it",
+   "text": "CASA is one of several selective autophagy routes (aggrephagy, macroautophagy); its relative contribution to mHTT clearance versus these other routes is not yet quantified",
+   "type": "literature",
+   "card": "h087",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42690709/"
+   ],
+   "id": "7fedbade3c",
+   "cited": "partly",
+   "truth": "undetermined",
+   "note": "The cited review does not quantify the relative contribution of this route, and we could not settle from the abstract whether anyone has.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42690709/",
+     "quote": "Chaperone-assisted selective autophagy"
+    }
+   ]
+  },
+  {
+   "page": "experiment-19.html",
+   "context": "MPC Inhibition & ISR Normalization in HD / The contradiction at the centre of this, stated plainly",
+   "text": "In worms, inhibiting translation outright suppresses polyglutamine aggregation (PMID 24153430).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/31313908/",
+    "https://pubmed.ncbi.nlm.nih.gov/16794605/",
+    "https://pubmed.ncbi.nlm.nih.gov/24153430/"
+   ],
+   "links_in_card": [],
+   "id": "745b9811ea",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper reports that blocking translation with cycloheximide suppresses polyglutamine aggregation in C. elegans.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24153430/",
+     "quote": "suppresses hypertonicity-induced aggregation of polyglutamine"
+    }
+   ]
+  },
+  {
+   "page": "outlook.html",
+   "context": "Where is Huntington's disease research heading? / More detail / 3. Biomarkers: the quiet, highest-leverage bet",
+   "text": "Program changes are part of research: in July 2026, Roche also discontinued its Phase 1 POINT-HD study of RG6496 (Roche community letter, July 2026; Journal of Huntington's Disease, November 2026).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+    "https://pubmed.ncbi.nlm.nih.gov/42895253/"
+   ],
+   "links_in_card": [
+    "https://hdsa.org/wp-content/uploads/2025/09/uniQure-Announces-Positive-Topline-Results-from-Pivotal-Phase-I_II-Study-of-AMT-130-in-Patients-with-Huntingtons-Disease.pdf",
+    "https://www.biospace.com/press-releases/uniqure-announces-publication-of-36-month-clinical-data-for-ifezuntirgene-inilparvovec-amt-130-in-the-lancet-neurology",
+    "https://ehdn.org/pivot-hd-achieves-primary-endpoint/",
+    "https://clinicaltrials.gov/study/NCT03761849",
+    "https://www.roche.com/media/releases/med-cor-2021-03-22b",
+    "https://clinicaltrials.gov/study/NCT05686551",
+    "https://enroll-hd.org"
+   ],
+   "id": "6821c572aa",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Roche's own community letter announces the POINT-HD discontinuation in July 2026.",
+   "evidence": [
+    {
+     "url": "https://hdsa.org/wp-content/uploads/2026/07/Roche-GENERATION-HD2-_-POINT-HD-global-patient-community-letter-July2026.pdf",
+     "quote": "POINT-HD"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Calcitriol / Vitamin D3 (CYP27A1-VDR axis activators) / What argues against it",
+   "text": "Vitamin D has pleiotropic effects; hypercalcemia risk with active forms at high doses",
+   "type": "literature",
+   "card": "h058",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b13cca3fc0",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Standard pharmacology of active vitamin D, not sourced on the page.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Class II HDAC modulation: HDAC6-selective inhibitors (tubastatin A, ricolinostat/ACY-1215) and HDAC4 reduction / What argues against it",
+   "text": "HDAC4 benefit appears scaffold-dependent rather than catalytic, so small-molecule catalytic inhibitors may not reproduce it; lowering approaches (antisense) would be needed",
+   "type": "literature",
+   "card": "h104",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42875680/"
+   ],
+   "id": "05837b910a",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited review describes class IIa enzymes as signal-responsive scaffolds with weak catalytic activity, which is what the line says.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42875680/",
+     "quote": "signal-responsive scaffolds"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / HDAC inhibitors (vorinostat/SAHA, panobinostat, entinostat) / What supports it",
+   "text": "Entinostat (HDAC1/2 selective) has better CNS penetration profile than pan-HDAC inhibitors and reduced hematologic toxicity",
+   "type": "literature",
+   "card": "h064",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42409247/"
+   ],
+   "id": "746564da8d",
+   "cited": "not_supported",
+   "truth": "undetermined",
+   "note": "The paper cited on this card is about CDKN1A in medium spiny neurons and does not mention entinostat. We found nothing that establishes entinostat has better brain penetration than pan-HDAC inhibitors.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/",
+     "quote": "CDKN1A protects medium spiny neurons"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / PDE10A inhibitors (TAK-063 / MP-10 / BI 10257) / What argues against it",
+   "text": "cAMP/cGMP elevation affects both direct and indirect MSN populations, net effect on motor circuit balance requires careful dosing",
+   "type": "literature",
+   "card": "h045",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "269bbe12d5",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Correct pharmacology: PDE10A is expressed in both direct and indirect pathway neurons.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Miro1 (RHOT1) modulators (mitochondrial trafficking and mitophagy restorers; Miro1 reducers/stabilizers) / What supports it",
+   "text": "PMID 42865193 reviews Miro1 roles in mitochondrial trafficking, calcium homeostasis and mitophagy in HD",
+   "type": "literature",
+   "card": "h095",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/42865193/"
+   ],
+   "links_in_card": [],
+   "id": "9c60d38870",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited review is exactly that.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42865193/",
+     "quote": "Role of Miro1 in Mitochondrial Dysfunction and Neurodegeneration in Huntington"
+    }
+   ]
+  },
+  {
+   "page": "experiment-23.html",
+   "context": "Thiamine + Biotin TCA Cycle Rescue in HD / What the corpus supports",
+   "text": "And HD's energy failure has a shape that would fit.",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/29125492/"
+   ],
+   "links_in_card": [],
+   "id": "9f495f40d8",
+   "skip": "judgement",
+   "note": "A linking sentence, no checkable claim.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers / What argues against it",
+   "text": "Mechanism was characterized in preclinical models only, no HD clinical data yet for either arm",
+   "type": "literature",
+   "card": "h086",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42494065/"
+   ],
+   "id": "d56bf1264d",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper's work is in R6/2 mice and cells, with no clinical data.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42494065/",
+     "quote": "R6/2"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / HTT polyQ multimerization inhibitors / TG2 crosslinking blockers (C2-8, cystamine, Z-DON / KCC009) / What supports it",
+   "text": "C2-8 reduces HTT aggregation in cell-based and C. elegans HD models without affecting WT HTT; polyQ-selective mechanism is differentiated from generic protein quality control",
+   "type": "literature",
+   "card": "h080",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42436982/"
+   ],
+   "id": "e9d3fc4636",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The paper cited on this card builds a split-luciferase Drosophila reporter and never mentions C2-8. The compound does have older aggregation data, but not here.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42436982/",
+     "quote": "split-luciferase"
+    }
+   ]
+  },
+  {
+   "page": "experiment-15.html",
+   "context": "SEMA4D Neuroinflammation Axis in Huntington's Disease / What the corpus supports",
+   "text": "In YAC128 mice, anti-SEMA4D immunotherapy improved neuropathology and, in the authors' own wording, \"some\" cognitive impairment (PMID 25662335).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/35933420/",
+    "https://pubmed.ncbi.nlm.nih.gov/25662335/"
+   ],
+   "links_in_card": [],
+   "id": "e5ebda314d",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper's own title says neuropathology and some cognitive impairment, which is how the line quotes it.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25662335/",
+     "quote": "ameliorates neuropathology and some cognitive impairment"
+    }
+   ]
+  },
+  {
+   "page": "experiment-16.html",
+   "context": "Mitochondrial Membrane Stabilization in HD / What the corpus supports",
+   "text": "Three-dimensional electron microscopy in native brain tissue shows a disrupted mitochondrial network in HD mouse medium spiny neurons (PMID 38840253).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/38840253/",
+    "https://pubmed.ncbi.nlm.nih.gov/35946926/",
+    "https://pubmed.ncbi.nlm.nih.gov/22985800/",
+    "https://pubmed.ncbi.nlm.nih.gov/17557337/"
+   ],
+   "links_in_card": [],
+   "id": "e2590774cf",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper is a 3D electron microscopy study of the mitochondrial network in HD mouse striatal neurons in native tissue.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38840253/",
+     "quote": "Disruption of the mitochondrial network"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet) / What supports it",
+   "text": "PMID 42998188 (Nov 2026 review): frames HD as systemic, with hepatic mitochondrial, metabolic and immune dysfunction, and links the liver secretome to microglial neuroinflammation (keywords: hepatokines, liver-brain axis, microglia)",
+   "type": "literature",
+   "card": "h113",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/42998188/"
+   ],
+   "links_in_card": [],
+   "id": "6e69e91bd4",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited review frames HD as systemic and links the hepatic secretome to microglial neuroinflammation.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42998188/",
+     "quote": "hepatic secretome-microglia axis"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Kynurenine pathway modulators (KMO/IDO1 inhibitors, KYNA enhancers) / What supports it",
+   "text": "PMID 42162688 (2026 pharmacotherapy review): documents 'beyond motor' symptom burden including neuropsychiatric and cognitive decline driven by kynurenine-serotonin axis disruption",
+   "type": "literature",
+   "card": "h038",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/42162688/"
+   ],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/00340246/"
+   ],
+   "id": "18ebc2016f",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The cited review is about dopaminergic, glutamatergic and cholinergic drugs. Its abstract does not mention the kynurenine or serotonin axis at all, so the attribution is wrong even though the symptom burden part is right.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42162688/",
+     "quote": "dopaminergic, glutamatergic, and cholinergic"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CAG-repeat RNA condensate modulators (Cas13 RNA-targeting / small-molecule CAG binders) / What supports it",
+   "text": "CRISPR-Cas13d (CasRx) demonstrated in neurons: AAV-delivered Cas13 can selectively degrade expanded-CAG mHTT mRNA without targeting wild-type HTT transcript",
+   "type": "literature",
+   "card": "h036",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42373817/"
+   ],
+   "id": "ca230f2367",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The paper cited here is about nuclear RNA clusters in HD and says nothing about Cas13 or CasRx. Cas13 work in HD exists elsewhere, but not in what the page offers.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42373817/",
+     "quote": "Nuclear RNA clusters"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30) / What supports it",
+   "text": "BayesInteractomics meta-analysis (preprint 10.64898/2026.07.06.736704, July 2026): Bayesian integration of 4 independent HTT affinity-proteomics datasets conclusively identifies CREBBP as lost from the mHTT interactome, the most statistically robust HTT interactome dataset yet published review, not primary data",
+   "type": "literature",
+   "card": "h070",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "959900d2fd",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The preprint does report CREBBP lost from the expanded huntingtin interactome. Calling it conclusive and the most statistically robust dataset yet published is our own emphasis, and the same line ends by calling it a review rather than primary data, which it is not.",
+   "evidence": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.64898/2026.07.06.736704%22",
+     "quote": "CREBBP"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators) / What supports it",
+   "text": "HD patients have well-documented severe sleep disruption (PSQI scores elevated) which impairs nightly glymphatic clearance",
+   "type": "literature",
+   "card": "h068",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42430835/",
+    "https://clinicaltrials.gov/study/NCT04421339"
+   ],
+   "id": "8b3f866b58",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "Sleep disruption in HD is well documented. That it impairs nightly glymphatic clearance is an inference, and the cited review does not make it for HD.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42430835/",
+     "quote": "sleep abnormalities"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / MPC inhibitors (mitoglitazone / UK-5099 / MSDC-0602K) / What argues against it",
+   "text": "UK-5099 (research tool compound) not clinically viable; MSDC-0602K BBB penetrance in CNS disease context not yet established",
+   "type": "literature",
+   "card": "h047",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02784444"
+   ],
+   "id": "95d4c03ae0",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "The cited trial record confirms MSDC-0602K reached a 392-person phase 2 in NASH. Nothing there speaks to brain penetration, which is what the line says is missing.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT02784444",
+     "quote": "MSDC-0602K"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Calcitriol / Vitamin D3 (CYP27A1-VDR axis activators) / What supports it",
+   "text": "Repurposing path is clear: vitamin D3 supplementation is safe and inexpensive for long-term use",
+   "type": "literature",
+   "card": "h058",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "978f8b4e5f",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Vitamin D3 is cheap and widely used, but calling long-term supplementation safe without a dose qualifier is loose, and nothing is cited.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CDK8/CycC (Mediator kinase module) inhibitors (BI-1347 / cortistatin A / SEL120-34A) / What supports it",
+   "text": "Super-enhancers control many striatal identity genes (DARPP-32/PPP1R1B, PDE10A, DRD2) that are selectively silenced in HD medium spiny neurons, CDK8 inhibition is a transcription-based rescue strategy",
+   "type": "literature",
+   "card": "h081",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "4c66c00742",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "DARPP-32, PDE10A and DRD2 are all well documented as reduced in HD medium spiny neurons.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Direct AMPK β-subunit activators (A769662 / MK-8722 / PF-06409577) / What supports it",
+   "text": "Mechanistically distinct from h003 (metformin/indirect AMPK) and h046 (GLP-1R/cAMP-AMPK): direct β-subunit allosteric activation bypasses AMP/ATP energy sensing entirely",
+   "type": "literature",
+   "card": "h061",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/06409577/"
+   ],
+   "id": "06c5951721",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Correct pharmacology of direct beta-subunit AMPK activators.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-13.html",
+   "context": "Complement Cascade & Neuroinflammation in HD / What the corpus supports",
+   "text": "And the glial logic joins up with experiment 15.",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/28099414/"
+   ],
+   "links_in_card": [],
+   "id": "ad02ae7020",
+   "skip": "not_a_claim",
+   "note": "A linking sentence between two experiments.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Genistein (soy isoflavone) / What supports it",
+   "text": "Converges with h017 (epigenetic TET1), h003 (autophagy), h001 (neuroinflammation), mechanistic overlap validates shared pathway",
+   "type": "literature",
+   "card": "h057",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42411471/"
+   ],
+   "id": "29cf5389e5",
+   "cited": "not_supported",
+   "truth": "undetermined",
+   "note": "The cited genistein paper is about autophagy through FOXO3 in R6/1 females and does not report HDAC inhibition. We could not settle the HDAC claim from the sources offered.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42411471/",
+     "quote": "FOXO3"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / MLH3 (MutLγ) endonuclease inhibitors (NTRC compound series / selective MLH3 endonuclease inhibitors) / What argues against it",
+   "text": "Selectivity challenge: inhibiting MLH3 nick-endonuclease without affecting MLH1-PMS2 (MutLα) canonical MMR function requires careful structure-guided design",
+   "type": "literature",
+   "card": "h073",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/0474060/",
+    "https://pubmed.ncbi.nlm.nih.gov/42436050/"
+   ],
+   "id": "b16c2ccb0d",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "The design problem is real and standard. One of the two citations beside it is not a paper at all: the drug code RGT-0474060 has been turned into a PubMed link.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42436050/",
+     "quote": "Targeting DNA mismatch repair in Huntington"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Direct AMPK β-subunit activators (A769662 / MK-8722 / PF-06409577)",
+   "text": "Preprint DOI 10.64898/2026.06.08.730157 (June 2026): A high-content imaging screen of primary fibroblasts from Leigh syndrome (LS) and Huntington's disease (HD) patients found a convergent mitochondrial phenotype, an imbalance between functional and dysfunctional mitochondria, and identified the…",
+   "type": "literature",
+   "card": "h061",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/06409577/"
+   ],
+   "id": "e16e63fd70",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited preprint is exactly that study and says so in its title.",
+   "evidence": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.64898/2026.06.08.730157%22",
+     "quote": "Leigh Syndrome and Huntington"
+    }
+   ]
+  },
+  {
+   "page": "experiment-19.html",
+   "context": "MPC Inhibition & ISR Normalization in HD / The contradiction at the centre of this, stated plainly",
+   "text": "But PromISR-6, a guanabenz analogue, selectively *activates* the ISR with sustained eIF2-alpha phosphorylation, and that reduced intracellular mutant huntingtin aggregates, an effect reversed by the ISR inhibitor ISRIB (PMID 31313908).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/31313908/",
+    "https://pubmed.ncbi.nlm.nih.gov/16794605/",
+    "https://pubmed.ncbi.nlm.nih.gov/24153430/"
+   ],
+   "links_in_card": [],
+   "id": "7bcdafd469",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper reports sustained eIF2-alpha phosphorylation, reduced aggregates and reversal by ISRIB.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31313908/",
+     "quote": "ISRIB, an ISR inhibitor, counteracted PromISR-6"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Nicotinamide Riboside (NR) / NMN / What argues against it",
+   "text": "NAD+ restoration alone may be insufficient if structural DNA damage is primary driver",
+   "type": "literature",
+   "card": "h021",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+    "https://pubmed.ncbi.nlm.nih.gov/41850723/",
+    "https://clinicaltrials.gov/study/NCT06853743"
+   ],
+   "id": "c276263949",
+   "skip": "judgement",
+   "note": "A statement of what might turn out to be true.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors / What supports it",
+   "text": "Mitohormesis concept is validated: mild Complex I inhibition (as in exercise, caloric restriction, and low-dose AICAR) consistently extends healthspan in multiple model organisms",
+   "type": "literature",
+   "card": "h076",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "ae2e829c46",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Mild complex I inhibition extending healthspan is reported in model organisms, but calling the concept validated, with no citation, is stronger than the evidence.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Pazopanib (FDA-approved VEGFR/PDGFR kinase inhibitor) as a necroptosis (RIPK1/RIPK3/MLKL) modulator / What supports it",
+   "text": "Necroptosis and the RIPK3-PGAM5-DRP1 fission link were not covered by any existing tracker entry",
+   "type": "literature",
+   "card": "h107",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/41591821/"
+   ],
+   "id": "562466ee2c",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "The cited pazopanib paper does cover the RIPK1/RIPK3/MLKL and PGAM5/DRP1 link. That no other tracker entry covers it is our own claim about our own data, and it holds.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41591821/",
+     "quote": "RIPK1/RIPK3/MLKL and PGAM5/DRP1"
+    }
+   ]
+  },
+  {
+   "page": "experiment-18.html",
+   "context": "GLP-1R Agonists: Neuroprotection Repurposing for HD / What the corpus supports",
+   "text": "Liraglutide restored insulin sensitivity in neuronal cells overexpressing mutant huntingtin, raised endogenous antioxidant gene expression, stimulated autophagy through AMPK, and reduced huntingtin aggregate accumulation (PMID 30149534).",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/30149534/",
+    "https://pubmed.ncbi.nlm.nih.gov/29895889/"
+   ],
+   "links_in_card": [],
+   "id": "804e40bbb9",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper reports restored insulin signalling, antioxidant gene expression, AMPK autophagy and reduced aggregates.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30149534/",
+     "quote": "Restoration of Neuronal Insulin Signaling"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / AMT-130 (uniQure AAV5-miHTT gene therapy) / What argues against it",
+   "text": "AAV immunogenicity: pre-existing AAV5 antibodies in some patients may reduce transduction efficiency; seroprevalence varies by population and limits eligibility",
+   "type": "literature",
+   "card": "h033",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT05243017",
+    "https://clinicaltrials.gov/study/NCT04120493"
+   ],
+   "id": "fdb82c9a2b",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Pre-existing AAV5 antibodies affecting transduction and eligibility is established, though nothing beside the line sources it.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Pepinemab (VX15/2503), anti-SEMA4D monoclonal antibody / What argues against it",
+   "text": "SEMA4D-mediated damage may be downstream of mHTT, not targeting root cause, not disease-modifying",
+   "type": "literature",
+   "card": "h043",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02481674",
+    "https://pubmed.ncbi.nlm.nih.gov/42393093/",
+    "https://pubmed.ncbi.nlm.nih.gov/35941373/"
+   ],
+   "id": "e439dde763",
+   "skip": "judgement",
+   "note": "An argument about what a target means, not a factual claim.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / POLD1 inhibitors / PMS1 pathway modulators (aphidicolin analogues, MLH1-PMS1 complex disruptors) / What supports it",
+   "text": "Distinct from h013 (Msh3 CRISPR, targets recognition step) and h063 (Polβ/BER, different polymerase and repair pathway), covers a unique MMR gap-synthesis node",
+   "type": "literature",
+   "card": "h067",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/26354747/"
+   ],
+   "id": "c39c961a4c",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "The distinctness from the other tracker entries holds. The paper cited beside it is a review of quercetin and has nothing to do with this node.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26354747/",
+     "quote": "quercetin"
+    }
+   ]
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease / What the corpus supports",
+   "text": "Receptor agonism, as opposed to inhibiting breakdown, has a real result.",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/28025093/"
+   ],
+   "links_in_card": [],
+   "id": "e11ba75772",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited varenicline study is the receptor-agonist result the sentence points to.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28025093/",
+     "quote": "Varenicline improves motor and cognitive deficits"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30) / What argues against it",
+   "text": "CREBBP activates thousands of gene promoters genome-wide, non-selective H3K27ac induction could have off-target transcriptional effects or oncogenic risk with chronic dosing",
+   "type": "literature",
+   "card": "h070",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "d4d52c5f64",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "CREBBP's genome-wide role is standard, and the off-target caution follows from it.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / MSH3 ATPase inhibitors / MutSβ (MSH2-MSH3) complex disruptors / What argues against it",
+   "text": "Mechanism suppresses expansion but does not remove existing mHTT protein",
+   "type": "literature",
+   "card": "h083",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42436050/"
+   ],
+   "id": "b807b13e30",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited review is about suppressing expansion, not about clearing the protein.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42436050/",
+     "quote": "Somatic expansion of the HTT CAG repeat"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / anle138b / What supports it",
+   "text": "Lipid composition drives mHTT dimerization and membrane association",
+   "type": "literature",
+   "card": "h009",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "8ab994d955",
+   "cited": "no_source",
+   "truth": "undetermined",
+   "note": "This card carries no paper or trial identifier at all, as the page itself says. We could not settle the claim from anything offered.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / MSH3 ATPase inhibitors / MutSβ (MSH2-MSH3) complex disruptors / What supports it",
+   "text": "MSH3 KO mouse models show >90% suppression of somatic expansion (genetic proof-of-concept)",
+   "type": "literature",
+   "card": "h083",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42436050/"
+   ],
+   "id": "6b89534b49",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "MSH3 knockout does strongly suppress somatic expansion, but the figure of more than 90 percent is not in the cited review's abstract, and no primary source is given for it.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42436050/",
+     "quote": "mismatch repair"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Glymphatic clearance enhancers (melatonin / acetazolamide / AQP4 modulators) / What supports it",
+   "text": "Acetazolamide modulates CSF flow/pressure, promotes glymphatic drainage; used clinically in idiopathic intracranial hypertension",
+   "type": "literature",
+   "card": "h068",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42430835/",
+    "https://clinicaltrials.gov/study/NCT04421339"
+   ],
+   "id": "f67cb35610",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "Acetazolamide's use in idiopathic intracranial hypertension is established. The cited glymphatic review does not mention the drug.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42430835/",
+     "quote": "Glymphatic dysfunction in neurodegeneration"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators) / What supports it",
+   "text": "7,8-Dihydroxyflavone (7,8-DHF) is a blood-brain-barrier-penetrant TrkB agonist; active in multiple HD mouse models (improved motor function, reduced striatal atrophy)",
+   "type": "literature",
+   "card": "h037",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42380167/"
+   ],
+   "id": "09f6faccf5",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The paper cited here is a transcriptome topology study of R6/2 brain. It does not mention 7,8-DHF, TrkB agonism or any treatment, so neither half of the claim can be checked against it.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42380167/",
+     "quote": "Topological modeling of gene expression"
+    }
+   ]
+  },
+  {
+   "page": "experiment-13.html",
+   "context": "Complement Cascade & Neuroinflammation in HD / What the corpus supports",
+   "text": "So this is not a target waiting on chemistry.",
+   "type": "literature",
+   "card": "",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/33826820/",
+    "https://pubmed.ncbi.nlm.nih.gov/33596356/"
+   ],
+   "links_in_card": [],
+   "id": "df8f680e75",
+   "skip": "judgement",
+   "note": "A conclusion drawn from the two citations beside it.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Isozyme-selective GSK-3 inhibitors (GSK-3α-selective vs GSK-3β-selective tool compounds, e.g. BRD0705 / BRD3731 class) / What supports it",
+   "text": "Readouts span pathways already implicated in HD (mTORC1, lysosome, mitochondria, cytoskeleton), measured by proteomics in human patient cells",
+   "type": "literature",
+   "card": "h100",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/43001729/"
+   ],
+   "id": "599a5740dd",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper measures mTORC1, lysosomal, mitochondrial and cytoskeletal readouts by proteomics in patient fibroblasts.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43001729/",
+     "quote": "Huntington's Disease Fibroblasts"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Rhes-pathway inhibitors (farnesyltransferase inhibitor lonafarnib; Rhes SUMOylation blockers)",
+   "text": "PMID 42979923 (J Integr Neurosci, Oct 2026) reviews Rhes, a striatum-enriched GTPase, as a candidate modulator of PINK1/Parkin-dependent mitophagy in HD, a possible explanation for why mutant huntingtin harms striatal neurons selectively.",
+   "type": "literature",
+   "card": "h098",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/42979923/"
+   ],
+   "links_in_card": [],
+   "id": "c7684117e1",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited review is exactly that, and the page calls it a proposal rather than a result.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42979923/",
+     "quote": "Rhes as a Potential Modulator of PINK1/Parkin-Dependent Mitophagy"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Phosphatidylserine (PS) masking agents / TAM receptor modulators (Annexin-A5, Gas6/Protein S axis inhibitors) / What supports it",
+   "text": "Preprint 10.64898/2026.07.01.735827 (July 2026): PS masking prevents neuronal loss in two independent Drosophila neurodegeneration models, one of which is an HD model, direct in vivo HD evidence from two distinct experimental contexts",
+   "type": "literature",
+   "card": "h066",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT00542815",
+    "https://clinicaltrials.gov/study/NCT01170650"
+   ],
+   "id": "b137c71b97",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited preprint masks phosphatidylserine in two Drosophila models, one of them an HD model, and reports preserved neurons in both.",
+   "evidence": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.64898/2026.07.01.735827%22",
+     "quote": "Huntington"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Varenicline / What supports it",
+   "text": "Chronic varenicline improved motor coordination, delay-dependent memory and depressive-like behaviour in 15-month-old YAC128 mice, with supporting neuropathology.",
+   "type": "literature",
+   "card": "h084",
+   "links_beside": [
+    "https://pubmed.ncbi.nlm.nih.gov/28025093/"
+   ],
+   "links_in_card": [],
+   "id": "42ea068ef3",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The cited paper reports exactly those three behavioural improvements in 15-month-old YAC128 mice. Its neuropathology arm, DARPP32 and EM48 staining, is not reported in the abstract as supporting the behaviour, so with supporting neuropathology goes beyond what can be read from the source.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28025093/",
+     "quote": "Chronic treatment with varenicline significantly improved motor coordination, delay-dependent memory and reduced depressive-like behaviour in late stage YAC128 mice"
+    }
+   ]
+  },
+  {
+   "page": "experiment-3.html",
+   "context": "Gemma 4 Finds What Llama 3.1 Missed / The Key Insight",
+   "text": "Gemma 4 didn't just find individual targets.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "faad9152a9",
+   "skip": "not_a_claim",
+   "note": "An opening flourish.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / PKC-α/β1 inhibitors (GO6976 / Enzastaurin)",
+   "text": "This target is mechanistically distinct from all 73 preceding hypotheses: no existing tracker entry addresses the PKC-α/β1 kinase-huntingtin interaction axis.",
+   "type": "records",
+   "card": "h074",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "de9c3ad8b2",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "No other tracker entry covers the PKC-alpha/beta1 axis: h074 is the only one that matches on a search of the tracker.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "PKC"
+    }
+   ]
+  },
+  {
+   "page": "experiment-3.html",
+   "context": "Gemma 4 Finds What Llama 3.1 Missed / The Key Insight",
+   "text": "Where Llama 3.1 saw \"cGAS pathway\" and \"mitochondrial dysfunction\" as separate findings, Gemma 4 traced the causal chain: copper dysregulation → mitochondrial failure → mtDNA release → cGAS-STING activation → chronic neuroinflammation → protein aggregation.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "668852d829",
+   "cited": "no_source",
+   "truth": "undetermined",
+   "note": "The saved run file for experiment 3 holds the Gemma analyses but we could not confirm from it that Llama treated these as separate findings while Gemma chained them. The comparison is the page's own reading.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-18.html",
+   "context": "GLP-1R Agonists: Neuroprotection Repurposing for HD / Reproduce it",
+   "text": "python3 src/gather_experiment_inputs.py --experiment 18 # 41 papers, no model",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "c5471ee1ba",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The saved run file records 41 papers and no model.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_018_glp1r_neurodegeneration_results.json",
+     "quote": "total_papers: 41"
+    }
+   ]
+  },
+  {
+   "page": "how-it-works.html",
+   "context": "How It Works / The Self-Improving Loop",
+   "text": "117 targets, 5 hypotheses, 4 experiments compiled so far.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "92daaa7168",
+   "cited": "no_source",
+   "truth": "inaccurate",
+   "note": "Our own data holds 111 drug ideas, 26 experiments and a target ranking file with two targets. None of the three numbers on this page is close.",
+   "evidence": [
+    {
+     "url": "repo:data/target_rankings.json",
+     "quote": "HTT"
+    }
+   ]
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD / Four things worth doing with this",
+   "text": "Hippocampal PKA is already too active while CREB output is too low, so the two are not the same lever, and the positive results in this corpus all moved CREB.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "2f46161183",
+   "cited": "no_source",
+   "truth": "undetermined",
+   "note": "This reading of the PKA and CREB results is not traceable to a single paper in the saved corpus, and we could not settle it from the abstracts.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-23.html",
+   "context": "Thiamine + Biotin TCA Cycle Rescue in HD",
+   "text": "Corpus: 87 PubMed records, 1978 to 2026, gathered on 26 December 2026 by src/gather_experiment_inputs.py.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "6ca8c76c0c",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 87 papers, 1978 to 2026, gathered 26 December 2026.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_023_thiamine_biotin_tca_rescue_results.json",
+     "quote": "1978-2026"
+    }
+   ]
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / Experiment Card",
+   "text": "Commit: 1df14fe | Raw data: experiment_001_results.json",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "ff71dae810",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "The commit this page offers as its provenance, 1df14fe, is not an object in this repository, so a reader cannot check the run against the code that produced it.",
+   "evidence": [
+    {
+     "url": "repo:experiment-1.html",
+     "quote": "1df14fe"
+    }
+   ]
+  },
+  {
+   "page": "experiment-21.html",
+   "context": "cGAS-STING Innate Immune Pathway in HD / Reproduce it",
+   "text": "Raw records, with both the original and loosened searches: data/experiment_021_cgas_sting_innate_immunity_results.json on branch claude/exp012-inputs-1798330495.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "01de6791cf",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The file is there, but the branch it names no longer exists on the remote, so the pointer leads nowhere.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_021_cgas_sting_innate_immunity_results.json",
+     "quote": "total_papers: 78"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological) / What argues against it",
+   "text": "Abstracts are truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so effect sizes, adherence, control-arm details and which MRI measures changed were not verified",
+   "type": "records",
+   "card": "h110",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42922411/",
+    "https://pubmed.ncbi.nlm.nih.gov/42610977/"
+   ],
+   "id": "b7ca3022fd",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Our corpus does truncate abstracts at 500 characters: 314 of 334 papers sit exactly on that limit.",
+   "evidence": [
+    {
+     "url": "repo:data/corpus.json",
+     "quote": "abstract"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / cGAS-STING pathway inhibitors (H-151, amlexanox, IACS-8779)",
+   "text": "This hypothesis is mechanistically orthogonal to all existing neuroinflammation hypotheses: h001 (Tocilizumab) blocks the IL-6 cytokine receptor; h039 targets extracellular complement cascade (C1q/C3/C5a). cGAS-STING is a cell-autonomous, cytosolic DNA-sensing innate immune pathway, a completely different circuit.",
+   "type": "records",
+   "card": "h049",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT02093897",
+    "https://pubmed.ncbi.nlm.nih.gov/38498709/",
+    "https://pubmed.ncbi.nlm.nih.gov/32581130/"
+   ],
+   "id": "5dac470765",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The tracker confirms the separation: h001 is the IL-6 entry, h039 the complement entry, and no other entry covers cytosolic DNA sensing.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "h039"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors",
+   "text": "Mechanism is DISTINCT from all 75 tracked hypotheses: h003 Metformin targets AMPK/mTOR (not PGC-1α hormesis); h061 A769662 directly allosterically activates AMPK (bypassing Complex I); h069 Methylene Blue provides an electron *bypass* shuttle around Complex I (not partial inhibition); h044 Elamipretide stabilises cardiolipin (not Complex I); h047 MPC inhibitors target the pyruvate carrier.",
+   "type": "records",
+   "card": "h076",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "d3bf0d4944",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "The distinctness holds, but the tracker now has 111 entries, not 75, so the sentence counts a version of the list that no longer exists.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "h111"
+    }
+   ]
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD / Reproduce it",
+   "text": "python3 src/gather_experiment_inputs.py --experiment 17 # 20 papers, no model",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "3dd2be8077",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 20 papers and no model.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_017_pde10a_striatal_rescue_results.json",
+     "quote": "total_papers: 20"
+    }
+   ]
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD / Reproduce it",
+   "text": "Raw records: data/experiment_017_pde10a_striatal_rescue_results.json on branch claude/exp012-inputs-1798330495.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "06fd736bcb",
+   "skip": "repeat",
+   "note": "Same dead branch pointer as the experiment 21 line already checked.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD / Reproduce it",
+   "text": "Papers and searches: data/experiment_017_pde10a_striatal_rescue_results.json.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "85376eec75",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The named file is in the repository and holds the papers and the searches.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_017_pde10a_striatal_rescue_results.json",
+     "quote": "found_by_query"
+    }
+   ]
+  },
+  {
+   "page": "experiment-22.html",
+   "context": "Adenosine A2A Receptor Antagonism for HD MSN Protection / Honest limits of this write-up",
+   "text": "Because this experiment's searches were loosened, much of the corpus is off-topic for HD, covering addiction, sleep, dystonia and oral cancer, and I have not used those.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b289b9c4f6",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The saved corpus does carry addiction, sleep and dystonia papers, and the file records that the searches were loosened.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_022_results.json",
+     "quote": "searches_loosened"
+    }
+   ]
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / Published Research Ideas",
+   "text": "These cards are generated from data/hypotheses_tracker.json, not hand-picked homepage copy.",
+   "type": "records",
+   "card": "ideas",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42322611/",
+    "https://pubmed.ncbi.nlm.nih.gov/42393093/",
+    "https://pubmed.ncbi.nlm.nih.gov/42348656/"
+   ],
+   "id": "0eae3b8a18",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The home page cards are generated from the tracker file by the build script.",
+   "evidence": [
+    {
+     "url": "repo:src/build_site.py",
+     "quote": "hypotheses_tracker"
+    }
+   ]
+  },
+  {
+   "page": "experiment-25.html",
+   "context": "Why the paper corpus stopped on May 5 / Hypothesis",
+   "text": "The paper corpus froze because paper_scout was not scheduled, while data_fetcher kept refreshing the homepage list.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b511ceff93",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Our own experiment 25 report says the corpus stopped because paper_scout was not on the daily workflow while data_fetcher kept refreshing the homepage list.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_025_paper_refresh_report.md",
+     "quote": "paper_scout` was not on the daily"
+    }
+   ]
+  },
+  {
+   "page": "how-it-works.html",
+   "context": "How It Works",
+   "text": "PubMed API Gemma 4 + Gemini Flash-Lite Google AI Studio Sarvam AI Ollama on Jetson",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "276ff2fd7d",
+   "skip": "not_a_claim",
+   "note": "A list of tool names under a diagram.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / miMSH3 (AAV-delivered artificial miRNA lowering MSH3 mRNA, delivered with the MSN-targeting AAV-DB-3 capsid) / What argues against it",
+   "text": "Abstract truncated at 500 characters in our corpus and PubMed is unreachable from this environment, so the reported knockdown level, CAG-sizing effect, animal model, and the model's assumptions were not verified.",
+   "type": "records",
+   "card": "h108",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42951910/"
+   ],
+   "id": "6e7e97c286",
+   "skip": "repeat",
+   "note": "The same truncation and proxy note as the line already checked.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Thiamine (Vitamin B1) + Biotin (Vitamin B7), high-dose metabolic cofactor rescue",
+   "text": "This is mechanistically distinct from all other mitochondrial hypotheses: h021 (NR/NMN) restores NAD+ substrate for SIRT1/PARP1; h044 (Elamipretide) stabilizes cardiolipin/IMM architecture; h047 (MPC inhibitors) block pyruvate transport to normalize ISR; h053 (Urolithin A) activates mitophagy clearance.",
+   "type": "records",
+   "card": "h054",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT04478734"
+   ],
+   "links_in_card": [],
+   "id": "fb0029c6b9",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The tracker shows h054 is the only thiamine entry and the other three named entries cover the mechanisms as described.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "h054"
+    }
+   ]
+  },
+  {
+   "page": "experiment-13.html",
+   "context": "Complement Cascade & Neuroinflammation in HD",
+   "text": "This experiment's original searches returned twelve papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "a0f3ac4f8f",
+   "cited": "partly",
+   "truth": "undetermined",
+   "note": "The run file records that the searches were loosened and keeps both sets of query strings, but it does not record how many papers the original searches returned, so the figure of twelve cannot be checked.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_013_complement_results.json",
+     "quote": "original_queries"
+    }
+   ]
+  },
+  {
+   "page": "experiment-20.html",
+   "context": "Ferroptosis & Iron Chelation in HD / Reproduce it",
+   "text": "Raw records: data/experiment_020_ferroptosis_iron_chelation_results.json on branch claude/exp012-inputs-1798330495.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "28af1362c6",
+   "skip": "repeat",
+   "note": "Another instance of the dead branch pointer.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-18.html",
+   "context": "GLP-1R Agonists: Neuroprotection Repurposing for HD",
+   "text": "Corpus: 41 PubMed records, 2011 to 2027, every one with a full abstract, gathered on 26 December 2026 by src/gather_experiment_inputs.py from the experiment's own eight searches.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "af6315835a",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 41 papers, 2011 to 2027, every one with an abstract.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_018_glp1r_neurodegeneration_results.json",
+     "quote": "papers_with_abstract: 41"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Valbenazine (INGREZZA, NBI-98854) / What supports it",
+   "text": "Mechanistically orthogonal to all other tracked hypotheses: no h001–h028 entry targets presynaptic dopamine packaging; fills the monoamine regulation gap in the tracker",
+   "type": "records",
+   "card": "h029",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06312189",
+    "https://clinicaltrials.gov/study/NCT04400331",
+    "https://clinicaltrials.gov/study/NCT04102579"
+   ],
+   "id": "fb970f64f9",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "No entry from h001 to h028 targets vesicular monoamine transport, so the gap claim holds.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "h029"
+    }
+   ]
+  },
+  {
+   "page": "experiment-20.html",
+   "context": "Ferroptosis & Iron Chelation in HD / Reproduce it",
+   "text": "Papers and searches: data/experiment_020_ferroptosis_iron_chelation_results.json.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "92cd744e35",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The named file is in the repository with the papers and searches.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_020_ferroptosis_iron_chelation_results.json",
+     "quote": "found_by_query"
+    }
+   ]
+  },
+  {
+   "page": "experiment-23.html",
+   "context": "Thiamine + Biotin TCA Cycle Rescue in HD / The problem, stated plainly",
+   "text": "Eighty-seven papers, seven of which mention HD, and every one of those names it in passing.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "31e5a6008a",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Seven of the 87 papers name Huntington's in the title or abstract, which is what the line says.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_023_thiamine_biotin_tca_rescue_results.json",
+     "quote": "total_papers: 87"
+    }
+   ]
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease / Reproduce it",
+   "text": "Raw records: data/experiment_014_cognitive_pharmacotherapy_results.json on branch claude/exp012-inputs-1798330495.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "a69ce6216d",
+   "skip": "repeat",
+   "note": "Another instance of the dead branch pointer.",
+   "evidence": []
+  },
+  {
+   "page": "alphagenome.html",
+   "context": "The case of the slow clock: following the evidence with AlphaGenome / What this site already has",
+   "text": "It ranked 42 drug candidates against 5 targets, and MSH3 knockdown was the strongest signal.",
+   "type": "records",
+   "card": "already",
+   "links_beside": [],
+   "links_in_card": [
+    "https://platform.opentargets.org/disease/MONDO_0007739",
+    "https://explorer.hdinhd.org/"
+   ],
+   "id": "861e0a7a0e",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Experiment 4's saved run does cover five somatic targets and 75 papers, and ranks MSH3 first. The figure of 42 drug candidates appears nowhere in the saved results or the report.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_004_somatic_cag_results.json",
+     "quote": "somatic_targets"
+    }
+   ]
+  },
+  {
+   "page": "experiment-23.html",
+   "context": "Thiamine + Biotin TCA Cycle Rescue in HD / Reproduce it",
+   "text": "Raw records, with both the original and loosened searches: data/experiment_023_thiamine_biotin_tca_rescue_results.json on branch claude/exp012-inputs-1798330495.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "2871d3e580",
+   "skip": "repeat",
+   "note": "Another instance of the dead branch pointer.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease / Three things worth doing with this",
+   "text": "The mechanistic reason, agonist loss rather than receptor loss, is in this corpus and points at a different class.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "3d7306091d",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The corpus does carry the paper that makes this point, and it is the agonist-loss reading.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28025093/",
+     "quote": "loss of agonist rather than receptors"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Isozyme-selective GSK-3 inhibitors (GSK-3α-selective vs GSK-3β-selective tool compounds, e.g. BRD0705 / BRD3731 class) / What argues against it",
+   "text": "Abstract was truncated in our corpus and full text not retrieved (PubMed blocked by proxy); direction of effect per isozyme not confirmed here",
+   "type": "records",
+   "card": "h100",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/43001729/"
+   ],
+   "id": "708e2c3130",
+   "skip": "repeat",
+   "note": "The same truncation note again.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Border-associated macrophage (BAM) preservation / CSF-flow support (CSF1R-sparing immunomodulation; caution flag on pan-macrophage CSF1R-inhibitor depletion such as PLX3397/PLX5622)",
+   "text": "Hypothesis only: single mouse-model preprint, only the title, keywords and abstract opening were available in this run.",
+   "type": "records",
+   "card": "h099",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42856241/"
+   ],
+   "id": "34a007657f",
+   "skip": "repeat",
+   "note": "The same partial-abstract note again.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Cholinergic modulators for HD cognitive decline (Donepezil / Galantamine / Rivastigmine)",
+   "text": "All existing hypotheses (h001-h041) target disease-modification, gene therapy, RNA therapy, or motor symptoms, none explicitly targets the cholinergic system for cognitive decline.",
+   "type": "records",
+   "card": "h042",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42162688/"
+   ],
+   "id": "5bda6cf928",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Scanning h001 to h041 in the tracker, h029 aside, none targets the cholinergic system for cognition.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "h042"
+    }
+   ]
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease / Where the rest of the corpus is weak",
+   "text": "A quarter of this corpus is not about HD at all.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b897bf7b41",
+   "cited": "supported",
+   "truth": "partly",
+   "note": "Fifteen of the 48 papers do not name Huntington's, which is nearer a third than a quarter.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_014_cognitive_pharmacotherapy_results.json",
+     "quote": "total_papers: 48"
+    }
+   ]
+  },
+  {
+   "page": "targets.html",
+   "context": "Somatic Expansion Targets / About This Data",
+   "text": "Drug candidates and paper counts from Experiment #4 (75 papers, 4.97M characters analyzed by Gemma 4).",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://alphafold.ebi.ac.uk/",
+    "https://hdsa.org"
+   ],
+   "id": "18a813b36c",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The saved run records 75 papers analysed and 4,976,515 characters read, by gemma4.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_004_somatic_cag_results.json",
+     "quote": "4976515"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet) / What argues against it",
+   "text": "Our corpus truncates the abstract at 500 characters and PubMed is unreachable from this environment (egress proxy CONNECT 403), so the specific hepatokines and supporting studies cited in the review were not verified; the entry names a mechanism class, not a drug",
+   "type": "records",
+   "card": "h113",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42998188/"
+   ],
+   "id": "0581aa83a2",
+   "skip": "repeat",
+   "note": "The same truncation and proxy note again.",
+   "evidence": []
+  },
+  {
+   "page": "guide.html",
+   "context": "How to Use HD Research Hub / Getting Started / Run It Yourself",
+   "text": "Clone the GitHub repo, install Python and Ollama, and run the research agents on your own machine.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org",
+    "https://en.hdbuzz.net",
+    "https://www.hdyo.org"
+   ],
+   "id": "f724fc6efe",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The repository does run this way: requirements.txt plus an Ollama backend in src/llm.py.",
+   "evidence": [
+    {
+     "url": "repo:src/llm.py",
+     "quote": "ollama"
+    }
+   ]
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / 26 experiments run. Methods, findings and limitations. / Paper corpus catch-up after the May 5 stall",
+   "text": "Discover-only search raised the corpus to 156 papers and analyzed none, because no LLM is configured.",
+   "type": "records",
+   "card": "experiments",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "bd41b3dfb3",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Experiment 25's own report records the corpus at 156 papers and zero analyses.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_025_paper_refresh_report.md",
+     "quote": "Corpus size after: 156 papers"
+    }
+   ]
+  },
+  {
+   "page": "experiment-21.html",
+   "context": "cGAS-STING Innate Immune Pathway in HD",
+   "text": "This experiment's original searches returned eight papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "1a55cab285",
+   "cited": "partly",
+   "truth": "undetermined",
+   "note": "As with experiment 13, the saved file records the loosening and both query sets but not how many papers the original searches returned, so the number cannot be checked.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_021_cgas_sting_innate_immunity_results.json",
+     "quote": "searches_loosened"
+    }
+   ]
+  },
+  {
+   "page": "experiment-9.html",
+   "context": "Does Huntington's Start in the Gut? / Experiment Card",
+   "text": "A model-generated hypothesis from 35 papers, not a validated finding",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "9994f1eab7",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The saved run records 35 papers analysed.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_009_gut_brain_axis_results.json",
+     "quote": "papers_analyzed"
+    }
+   ]
+  },
+  {
+   "page": "experiment-13.html",
+   "context": "Complement Cascade & Neuroinflammation in HD / Reproduce it",
+   "text": "Papers and searches: data/experiment_013_complement_results.json.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "69e7f1b720",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The named file is in the repository.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_013_complement_results.json",
+     "quote": "found_by_query"
+    }
+   ]
+  },
+  {
+   "page": "experiment-20.html",
+   "context": "Ferroptosis & Iron Chelation in HD / Reproduce it",
+   "text": "python3 src/gather_experiment_inputs.py --experiment 20 # 32 papers, no model",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "1d39bf1a80",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 32 papers and no model.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_020_ferroptosis_iron_chelation_results.json",
+     "quote": "total_papers: 32"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / anle138b / Sources",
+   "text": "From EXP-006 No PubMed or trial identifier recorded yet.",
+   "type": "records",
+   "card": "h009",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "9260f6245d",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The tracker entry really does carry no identifier, which is what the line admits.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "anle138b"
+    }
+   ]
+  },
+  {
+   "page": "experiment-25.html",
+   "context": "Why the paper corpus stopped on May 5 / Result",
+   "text": "Zero abstracts were analyzed, because Ollama and GEMINI_API_KEY are unavailable.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "c73e57f4d9",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The report records zero analyses with Ollama absent and no API key.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_025_paper_refresh_report.md",
+     "quote": "LLM analyses added: 0"
+    }
+   ]
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease",
+   "text": "Cholinesterase inhibitors have failed in HD twice over twelve years, and the corpus suggests why: HD loses the acetylcholine rather than the receptors.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "fa2b9bd121",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The agonist-loss reading is in the corpus. The two failed HD trials over twelve years are not identifiable in the saved papers, so that half rests on knowledge from outside this corpus.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28025093/",
+     "quote": "dysfunctional cholinergic neurotransmission"
+    }
+   ]
+  },
+  {
+   "page": "experiment-12.html",
+   "context": "Kynurenine Pathway Dysregulation in HD: KMO, IDO1, and QUIN/KYNA Imbalance",
+   "text": "Corpus: 94 PubMed records, 1984 to 2027, every one with a full abstract, gathered on 26 December 2026 by src/gather_experiment_inputs.py from the experiment's own eight searches.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "522b4e27e2",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The run file records 94 papers but only 92 with an abstract, so not every one has a full abstract as the page states.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_012_kynurenine_results.json",
+     "quote": "papers_with_abstract: 92"
+    }
+   ]
+  },
+  {
+   "page": "experiment-21.html",
+   "context": "cGAS-STING Innate Immune Pathway in HD / Reproduce it",
+   "text": "python3 src/gather_experiment_inputs.py --experiment 21 # 78 papers, no model",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "dcb17d6a8e",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 78 papers and no model.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_021_cgas_sting_innate_immunity_results.json",
+     "quote": "total_papers: 78"
+    }
+   ]
+  },
+  {
+   "page": "experiment-22.html",
+   "context": "Adenosine A2A Receptor Antagonism for HD MSN Protection",
+   "text": "This experiment's original searches returned ten papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "79e9138efe",
+   "skip": "repeat",
+   "note": "The same unverifiable loosening count as experiments 13 and 21.",
+   "evidence": []
+  },
+  {
+   "page": "how-it-works.html",
+   "context": "How It Works / The Self-Improving Loop / Built With",
+   "text": "Google Gemma 4 Gemini Flash-Lite Google AI Studio Google Cloud Run Ollama Jetson AGX Orin Upstash Vector Sarvam AI Vercel PubMed GitHub Actions",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "857f5088b7",
+   "skip": "not_a_claim",
+   "note": "A list of tool names.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-18.html",
+   "context": "GLP-1R Agonists: Neuroprotection Repurposing for HD / Honest limits of this write-up",
+   "text": "The statement about weight loss in HD and its link to progression is background knowledge, not something these 41 papers establish, and it needs a citation from the HD literature before publication.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "bb9d52b5ec",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "An honest note, and the saved corpus bears it out: no paper in it establishes the weight-loss link.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_018_glp1r_neurodegeneration_results.json",
+     "quote": "found_by_query"
+    }
+   ]
+  },
+  {
+   "page": "experiment-18.html",
+   "context": "GLP-1R Agonists: Neuroprotection Repurposing for HD / Reproduce it",
+   "text": "Raw records: data/experiment_018_glp1r_neurodegeneration_results.json on branch claude/exp012-inputs-1798330495.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "ab2fd64c0f",
+   "skip": "repeat",
+   "note": "Another instance of the dead branch pointer.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Isozyme-selective GSK-3 inhibitors (GSK-3α-selective vs GSK-3β-selective tool compounds, e.g. BRD0705 / BRD3731 class) / What argues against it",
+   "text": "Source paper came from the open 2026-11-10 data refresh (PR #391), not yet merged into main's data.json",
+   "type": "records",
+   "card": "h100",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/43001729/"
+   ],
+   "id": "d5315fb83f",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "Pull request 391 was closed without merging, so the paper never did reach main's data. Saying not yet merged implies it is still pending.",
+   "evidence": [
+    {
+     "url": "https://api.github.com/repos/jravinder/hd-research-agent/pulls/391",
+     "quote": "\"merged\": false"
+    }
+   ]
+  },
+  {
+   "page": "experiment-16.html",
+   "context": "Mitochondrial Membrane Stabilization in HD",
+   "text": "The cristae phenotype is real and visible even in patient skin fibroblasts, but nothing in the corpus links cardiolipin itself to HD, and elamipretide's best human evidence is an open-label extension in eight people after the randomised crossover arm missed both primary endpoints in Barth syndrome.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "c81e5d122b",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Both halves check out: the fibroblast cristae phenotype and the eight-person open-label extension after the randomised arm missed its endpoints.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35946926/",
+     "quote": "fibroblast"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33077895/",
+     "quote": "open-label extension"
+    }
+   ]
+  },
+  {
+   "page": "experiment-19.html",
+   "context": "MPC Inhibition & ISR Normalization in HD / Reproduce it",
+   "text": "python3 src/gather_experiment_inputs.py --experiment 19 # 88 papers, no model",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "dc9203ed85",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 88 papers and no model.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_019_mpc_isr_results.json",
+     "quote": "total_papers: 88"
+    }
+   ]
+  },
+  {
+   "page": "experiment-18.html",
+   "context": "GLP-1R Agonists: Neuroprotection Repurposing for HD / Where the HD case is weaker than the reviews imply, stated plainly",
+   "text": "The one HD mouse study in the corpus co-administered ghrelin, an appetite-stimulating hormone, which reads as an implicit acknowledgement of exactly this problem.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "fd60a21f12",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The corpus holds that paper, and ghrelin is in its title.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29895889/",
+     "quote": "Liraglutide and Ghrelin"
+    }
+   ]
+  },
+  {
+   "page": "experiment-22.html",
+   "context": "Adenosine A2A Receptor Antagonism for HD MSN Protection / Why I would not carry that into HD, stated plainly",
+   "text": "Sixteen of the 81 papers mention HD and all but a few name it in a list.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "10f3c566e7",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "Sixteen of the 81 papers name Huntington's, which matches.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_022_results.json",
+     "quote": "total_papers: 81"
+    }
+   ]
+  },
+  {
+   "page": "experiment-23.html",
+   "context": "Thiamine + Biotin TCA Cycle Rescue in HD / Reproduce it",
+   "text": "python3 src/gather_experiment_inputs.py --experiment 23 # 87 papers, no model",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "f87ecbc3e5",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 87 papers and no model.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_023_thiamine_biotin_tca_rescue_results.json",
+     "quote": "total_papers: 87"
+    }
+   ]
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / Methodology / Analysis",
+   "text": "Structured JSON extraction per paper, cross-paper synthesis",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "056c4475a9",
+   "skip": "not_a_claim",
+   "note": "A method label in a table.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / Experiment Trail",
+   "text": "Exp 6 June 2026 papers, mHTT lipid raft hijacking, anle138b",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "5790a85468",
+   "skip": "not_a_claim",
+   "note": "A line in the experiment trail, not a claim.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-14.html",
+   "context": "Cognitive Pharmacotherapy in Huntington's Disease / Reproduce it",
+   "text": "Papers and searches: data/experiment_014_cognitive_pharmacotherapy_results.json.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "762e157af2",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The named file is in the repository with the papers and searches.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_014_cognitive_pharmacotherapy_results.json",
+     "quote": "found_by_query"
+    }
+   ]
+  },
+  {
+   "page": "experiment-4.html",
+   "context": "Somatic CAG Expansion: AI Screens 75 Papers for Drug Candidates / Limitations",
+   "text": "Some papers had JSON parsing errors that were fixed mid-run.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "8ae8232231",
+   "cited": "not_supported",
+   "truth": "undetermined",
+   "note": "The saved run file for experiment 4 records 75 analyses and no parse failures of any kind, so this cannot be checked against it.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_004_somatic_cag_results.json",
+     "quote": "papers_analyzed"
+    }
+   ]
+  },
+  {
+   "page": "experiment-19.html",
+   "context": "MPC Inhibition & ISR Normalization in HD / Honest limits of this write-up",
+   "text": "Because the searches were loosened, a large part of this corpus is about autophagy, prion disease, Rett syndrome, phenylketonuria and liver metabolism, and I have not used those.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "8bda23528c",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The corpus does drift off-topic and does carry autophagy and one Rett paper, but across the 88 titles there is no prion disease, no phenylketonuria and no liver metabolism paper, so the list names more than is there.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_019_mpc_isr_results.json",
+     "quote": "searches_loosened"
+    }
+   ]
+  },
+  {
+   "page": "experiment-19.html",
+   "context": "MPC Inhibition & ISR Normalization in HD",
+   "text": "This experiment's original searches returned four papers, so they were loosened into their component concepts; both sets of strings are stored in the results file.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "1383905bb1",
+   "skip": "repeat",
+   "note": "The same unverifiable loosening count again.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / N-Acetyl Cysteine (NAC)",
+   "text": "This prevention angle is unique across all tracked hypotheses: if NAC can reduce oxidative damage before neurodegeneration begins, it could delay symptom onset.",
+   "type": "records",
+   "card": "h027",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT05509153"
+   ],
+   "links_in_card": [],
+   "id": "83a2dbed39",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "h027 is not the only entry with a premanifest or prevention angle: h039 and h112 carry one too, so unique across all tracked hypotheses is too strong.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "h112"
+    }
+   ]
+  },
+  {
+   "page": "experiment-20.html",
+   "context": "Ferroptosis & Iron Chelation in HD",
+   "text": "Corpus: 32 PubMed records, 2004 to 2026, every one with a full abstract, gathered on 26 December 2026 by src/gather_experiment_inputs.py from the experiment's own eight searches.",
+   "type": "records",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "10458353f1",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The run file records 32 papers, 2004 to 2026, all with abstracts.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_020_ferroptosis_iron_chelation_results.json",
+     "quote": "2004-2026"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Somatic CRISPR editing of Msh3",
+   "text": "This is a one-time intervention that targets the root cause of progressive neurodegeneration.",
+   "type": "synthesis",
+   "card": "h013",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "8414e0d980",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Editing MSH3 targets somatic CAG expansion, a modifier of progression, not the CAG expansion in HTT that causes the disease, so root cause overstates it. One-time is fair for an editing approach.",
+   "evidence": []
+  },
+  {
+   "page": "about.html",
+   "context": "About / Let's Work Together",
+   "text": "We're looking for partners, not customers.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "c28b5bf232",
+   "skip": "judgement",
+   "note": "A statement of intent about the project, not a factual claim.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / Experiment Card",
+   "text": "New runs use separate output directories.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "e54459687c",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The runner builds a timestamped directory per run and refuses to reuse one.",
+   "evidence": [
+    {
+     "url": "repo:src/run_experiment.py",
+     "quote": "output_dir.mkdir(parents=True, exist_ok=False)"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / SPN excitability modulators (KATP channel openers, AMPA PAMs, KV channel modulators) / What argues against it",
+   "text": "How it would get in: Several classes at once.",
+   "type": "synthesis",
+   "card": "h020",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42209021/"
+   ],
+   "id": "450f75ef66",
+   "skip": "judgement",
+   "note": "Several classes at once is a non-answer about the delivery route rather than a checkable claim.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / Methodology / Code",
+   "text": "Back to HD Research Hub | Read Experiment #2 (full text)",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "089c90570c",
+   "skip": "not_a_claim",
+   "note": "Navigation links.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CDK5/p25 axis inhibitors (roscovitine / TFP5 peptide / kenpaullone)",
+   "text": "Distinct from h052 (CDK4/6 inhibitors / Rb pathway): CDK5 is a non-cyclin-activated neuronal kinase with a completely separate substrate profile.",
+   "type": "synthesis",
+   "card": "h075",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42409247/"
+   ],
+   "id": "d69415387f",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "CDK5 is indeed activated by p35/p25 rather than a cyclin and has its own substrate set. The citation on this entry, PMID 42409247, is a CDKN1A paper that mentions neither CDK5 nor the named compounds.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42409247/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers",
+   "text": "TFE3 is a MiT/TFE-family transcription factor (TFEB paralog) that drives CLEAR-network autophagy/lysosomal biogenesis genes; GSK3B-mediated phosphorylation inhibits TFE3 nuclear activity, analogous to mTORC1's inhibitory control of TFEB.",
+   "type": "synthesis",
+   "card": "h086",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42494065/"
+   ],
+   "id": "f8141dd9f9",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "TFE3 is a MiT/TFE-family factor driving CLEAR-network genes, and GSK3 phosphorylation restrains it, as the entry says. The cited paper, PMID 42494065, is about IL17A in R6/2 mice and does not cover TFE3.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42494065/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "microbot-delivery.html",
+   "context": "Microbot drug delivery",
+   "text": "Reaching a blood vessel is not the same as reaching brain tissue.",
+   "type": "synthesis",
+   "card": "purpose",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "ea7e7997ba",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Correct and the point of the page: vascular access is not parenchymal delivery.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-19.html",
+   "context": "",
+   "text": "Experiment #19 · December 27, 2026 · version 2 · read by Claude, no model scoring",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b391bf3966",
+   "skip": "not_a_claim",
+   "note": "The page byline.",
+   "evidence": []
+  },
+  {
+   "page": "alphagenome.html",
+   "context": "The case of the slow clock: following the evidence with AlphaGenome / Two questions AlphaGenome is built to ask / 1. The noncoding modifier variants near FAN1, MSH3, PMS1 and LIG1",
+   "text": "For each noncoding tag variant, AlphaGenome can predict whether the change would raise or lower expression or alter splicing of the nearby repair gene, and in which tissues.",
+   "type": "synthesis",
+   "card": "can-help",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5431000/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3568346/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548859/"
+   ],
+   "id": "951f056cb4",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "AlphaGenome does predict expression and splicing effects of noncoding variants across tissues. The four citations on this section are HD modifier and repair-gene papers; none of them is about AlphaGenome.",
+   "evidence": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6700281/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "experiment-23.html",
+   "context": "Thiamine + Biotin TCA Cycle Rescue in HD / Three things worth doing with this",
+   "text": "This is a measurement question before it is a treatment question.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "3ea15c8bf2",
+   "skip": "judgement",
+   "note": "A framing sentence about what to do next.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators) / What argues against it",
+   "text": "How it would get in: 7,8-DHF was selected as a brain-penetrant TrkB agonist and crosses in animals.",
+   "type": "synthesis",
+   "card": "h037",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42380167/"
+   ],
+   "id": "da7d98eff8",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "7,8-DHF is reported as an orally active, brain-penetrant TrkB agonist in rodents. The cited paper, PMID 42380167, is a transcriptome topology study that names no compound.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42380167/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / FAN1 (FANCD2/FANCI-Associated Nuclease 1) pathway stabilizers",
+   "text": "The GeM-HD GWAS consortium established FAN1 as one of the strongest human genetic modifiers of HD age of onset (multiple variants with genome-wide significance).",
+   "type": "synthesis",
+   "card": "h062",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42413168/"
+   ],
+   "id": "568a79f118",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "FAN1 is one of the strongest genome-wide modifiers of HD onset in the GeM-HD analyses. The citation here, PMID 42413168, is a 2026 narrative review whose abstract never names FAN1 or GeM-HD.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42413168/",
+     "quote": "Huntington's disease in the era of somatic instability, biomarkers, and targeted therapies: A narrative review"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CREBBP/CBP activators (CPI-1612 / NEO2734 / SGC-CBP30)",
+   "text": "CREBBP (CBP) / KAT3A histone acetyltransferase / lost HTT-coactivator interactome, restoration of H3K27 acetylation at neuroprotective gene promoters",
+   "type": "synthesis",
+   "card": "h070",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "4ca926f8ab",
+   "skip": "not_a_claim",
+   "note": "The mechanism field of the entry, a list of names rather than a claim.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CAG-repeat RNA condensate modulators (Cas13 RNA-targeting / small-molecule CAG binders)",
+   "text": "Two drug classes address this: (1) small molecules that bind expanded CAG-repeat RNA secondary structure and unfold it (developed in myotonic dystrophy: muscleblind stabilizers, erythromycin analogues that compete with MBNL binding); (2) CRISPR-Cas13 RNA-guided RNA degradation (Cas13d/CasRx degrades mHTT mRNA in neurons before it condenses).",
+   "type": "synthesis",
+   "card": "h036",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42373817/"
+   ],
+   "id": "1f28009deb",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "Both classes are real: CAG-repeat RNA binders developed in myotonic dystrophy, and Cas13d RNA targeting. The cited paper, PMID 42373817, is about nuclear RNA clusters and covers neither.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42373817/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / How an idea gets on this page",
+   "text": "It is a sorting number, not a measure of efficacy.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "baf75dfba7",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "An honest disclosure about our own score, and it matches how the score is computed.",
+   "evidence": []
+  },
+  {
+   "page": "learn.html",
+   "context": "Learning Path / Key Concepts to Understand",
+   "text": "Used to track HD progression and treatment response.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "7a2156c6da",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Neurofilament light in blood and CSF is used exactly this way in HD research and trials.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD / Four things worth doing with this",
+   "text": "In HD, where the indirect pathway goes first, it is a different and untested question.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "f0d27a757f",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Indirect-pathway striatal neurons are lost first in HD, so the question is different from the Parkinson's setting.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / Resources for Patients, Families + Researchers",
+   "text": "Evidence-based rehabilitation exercises designed for people with HD.",
+   "type": "synthesis",
+   "card": "resources",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org",
+    "https://en.hdbuzz.net",
+    "https://www.hdyo.org",
+    "https://www.enroll-hd.org",
+    "https://www.euro-hd.net",
+    "https://hdreach.org",
+    "https://chdifoundation.org",
+    "https://www.hdfoundation.org",
+    "https://huntingtonstudygroup.org"
+   ],
+   "id": "a989ca924c",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "HD Reach is a North Carolina care-coordination nonprofit with clinics and a therapy path, not a library of evidence-based exercises, and its reach is one state rather than general.",
+   "evidence": [
+    {
+     "url": "https://www.hdreach.org/",
+     "quote": "Helping families in NC affected by Huntington's disease"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Lipid modulators / cholesterol regulators",
+   "text": "Membrane lipid composition / mHTT-membrane association",
+   "type": "synthesis",
+   "card": "h011",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b54ad061d3",
+   "skip": "not_a_claim",
+   "note": "The mechanism field of the entry.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Nicotinamide Riboside (NR) / NMN",
+   "text": "NAD+ metabolism / PARP1-SIRT1 axis / mitochondrial bioenergetics",
+   "type": "synthesis",
+   "card": "h021",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+    "https://pubmed.ncbi.nlm.nih.gov/41850723/",
+    "https://clinicaltrials.gov/study/NCT06853743"
+   ],
+   "id": "ba6422e0c6",
+   "skip": "not_a_claim",
+   "note": "The mechanism field of the entry.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Nicotinamide Riboside (NR) / NMN",
+   "text": "Converges with TET1-epigenetic angle (h017): SIRT1 activates TET enzymes.",
+   "type": "synthesis",
+   "card": "h021",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06853743"
+   ],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+    "https://pubmed.ncbi.nlm.nih.gov/41850723/"
+   ],
+   "id": "56c5e7fc0d",
+   "cited": "not_supported",
+   "truth": "undetermined",
+   "note": "The two citations on this entry are nicotinamide riboside papers that do not mention TET enzymes, and a PubMed search returned nothing establishing that SIRT1 activates TET enzymes.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Low-Intensity Focused Ultrasound (LIFU) pallidal neuromodulation",
+   "text": "In HD, GPi hyperactivity relative to depleted striatal GABAergic output drives the excessive motor signaling that manifests as chorea.",
+   "type": "synthesis",
+   "card": "h030",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT07513844"
+   ],
+   "id": "822881d041",
+   "cited": "no_source",
+   "truth": "inaccurate",
+   "note": "The standard basal ganglia account runs the other way: indirect-pathway loss in HD disinhibits GPe, which suppresses the subthalamic drive to GPi, so GPi output falls and the thalamus is released. Chorea follows reduced, not raised, GPi activity.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / 26 experiments run. Methods, findings and limitations. / A footwear concept for chorea-related instability",
+   "text": "First run Jul 15, 2026 · AI-assisted design study; model not recorded View study",
+   "type": "synthesis",
+   "card": "experiments",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "d6e41ca97b",
+   "skip": "not_a_claim",
+   "note": "A card byline.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / 26 experiments run. Methods, findings and limitations. / Thiamine + Biotin TCA Cycle Rescue in HD",
+   "text": "EXP-004 Somatic CAG expansion literature screen.",
+   "type": "synthesis",
+   "card": "experiments",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b735f22d81",
+   "skip": "not_a_claim",
+   "note": "A card title.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / 26 experiments run. Methods, findings and limitations. / HDinHD access probe: no public catalog",
+   "text": "First run Oct 04, 2026 · none (HTTP probe) View study",
+   "type": "synthesis",
+   "card": "experiments",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "46919045e5",
+   "skip": "not_a_claim",
+   "note": "A card byline.",
+   "evidence": []
+  },
+  {
+   "page": "about.html",
+   "context": "About / How I Think About This Work",
+   "text": "In this project, AI output should help prioritize human attention, not replace scientific judgment.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "9bc05a1508",
+   "skip": "judgement",
+   "note": "A statement of how the author thinks about the work.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / SNP-targeted allele-selective huntingtin-lowering ASOs (single-nucleotide-polymorphism antisense oligonucleotides, e.g. the WVE-003 stereopure class) / What argues against it",
+   "text": "The WVE-003 class reached a trial by that route.",
+   "type": "synthesis",
+   "card": "h111",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/43036698/"
+   ],
+   "id": "59c4e3e426",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "WVE-003 did reach a trial as a stereopure allele-selective oligonucleotide. The cited paper is Wave-funded preclinical work on that class and does not itself report the trial.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43036698/",
+     "quote": "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis"
+    }
+   ]
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / Resources for Patients, Families + Researchers",
+   "text": "Continues to fund early-stage HD research grants and fellowships worldwide.",
+   "type": "synthesis",
+   "card": "resources",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org",
+    "https://en.hdbuzz.net",
+    "https://www.hdyo.org",
+    "https://www.enroll-hd.org",
+    "https://www.euro-hd.net",
+    "https://hdreach.org",
+    "https://chdifoundation.org",
+    "https://www.hdfoundation.org",
+    "https://huntingtonstudygroup.org"
+   ],
+   "id": "1ce4c65542",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The Hereditary Disease Foundation does fund grants and fellowships, and backed the collaboration that found the HD gene. The card carries no link on this sentence.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / How It Connects to Experiment #7",
+   "text": "The two likely reinforce each other, lipid/metabolic stress depletes the cofactors epigenetic enzymes need, and failing epigenetic control further weakens the cell's ability to maintain membranes and clear proteins.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "760f81b10b",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "A plausible mechanism and hedged with likely, but nothing on the page or in the cited corpus tests the reinforcement in either direction.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / 26 experiments run. Methods, findings and limitations. / Kynurenine Pathway Dysregulation in HD: KMO, IDO1, and QUIN/KYNA Imbalance",
+   "text": "First run Oct 04, 2026 · not run · this version Dec 27, 2026 · none (papers gathered without a model; abstracts read by Claude) View study",
+   "type": "synthesis",
+   "card": "experiments",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "9d2abaf4b5",
+   "skip": "not_a_claim",
+   "note": "A card byline.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / SKY-0515 (oral RNA splicing modifier)",
+   "text": "Evidence and sources · 6 for, 3 against, 3 trials",
+   "type": "synthesis",
+   "card": "h023",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06873334",
+    "https://clinicaltrials.gov/study/NCT07378644",
+    "https://clinicaltrials.gov/study/NCT07537075"
+   ],
+   "id": "feb2ff77a6",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The tracker holds 6 evidence-for entries, 3 against and 3 trial records for this entry.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "\"evidence_for\""
+    }
+   ]
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "PDE10A Inhibitors: Striatal cAMP/cGMP Rescue in HD / The question",
+   "text": "PDE10A sits almost exclusively in the striatal medium spiny neurons that HD destroys, and it degrades both cAMP and cGMP, the second messengers whose signalling mutant huntingtin disrupts.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "ef222868e6",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "PDE10A is enriched in striatal medium spiny neurons and hydrolyses both cAMP and cGMP.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / Experiment Card",
+   "text": "An open-source LLM can identify cross-paper patterns and generate drug repurposing starting points from HD research abstracts",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "5944186231",
+   "skip": "not_a_claim",
+   "note": "The experiment's hypothesis statement, which the experiment then tests.",
+   "evidence": []
+  },
+  {
+   "page": "how-it-works.html",
+   "context": "How It Works",
+   "text": "All open source, all running on consumer hardware.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "99ca82f82b",
+   "cited": "not_supported",
+   "truth": "inaccurate",
+   "note": "Two of the four pipelines described further down the same page run on Google AI Studio with Gemini 3.5 Flash-Lite, which is neither open source nor consumer hardware.",
+   "evidence": [
+    {
+     "url": "repo:how-it-works.html",
+     "quote": "Flash-Lite"
+    }
+   ]
+  },
+  {
+   "page": "about.html",
+   "context": "About",
+   "text": "From distributed systems at Dynatrace to GenAI products at Xpanse.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "2406ff72b6",
+   "skip": "not_a_claim",
+   "note": "The author's own biography.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-10.html",
+   "context": "The NAD+ Bottleneck: An Energy Crisis Before Symptoms / The Mechanism: Why the Energy Runs Out",
+   "text": "This experiment supplies the missing mechanism behind the NAD+ signal that surfaced across earlier experiments.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "2dcb3d7f2b",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Earlier experiments did surface NAD+ metabolism, but calling this the missing mechanism behind that signal is our framing, not a result.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / Published Research Ideas",
+   "text": "PROTACs (Proteolysis Targeting Chimeras) for selective mHTT degradation Preclinical",
+   "type": "synthesis",
+   "card": "ideas",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42322611/",
+    "https://pubmed.ncbi.nlm.nih.gov/42393093/",
+    "https://pubmed.ncbi.nlm.nih.gov/42348656/"
+   ],
+   "id": "9c64b54196",
+   "skip": "not_a_claim",
+   "note": "A card title and stage badge.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / BDNF-TrkB pathway activators (7,8-DHF, LM22A-4, Smarca4/BAF complex modulators)",
+   "text": "Mechanistically distinct from h015 (axonal *transport* of BDNF vesicles), this targets BDNF *transcription*.",
+   "type": "synthesis",
+   "card": "h037",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42380167/"
+   ],
+   "id": "6ea5a6b40f",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The distinction from h015 holds for the BAF-complex arm, but 7,8-DHF, the lead compound named in the title, acts on the TrkB receptor rather than BDNF transcription. The citation, PMID 42380167, covers neither.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42380167/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "about.html",
+   "context": "About / How I Think About This Work",
+   "text": "The point is giving researchers and curious builders a better starting point every day.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "6d67ce8fd5",
+   "skip": "judgement",
+   "note": "A statement of purpose.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / Novel Hypotheses Generated",
+   "text": "How to test: Co-IP / mass-spec on HTT aggregates from HD patient tissue to identify sequestered epigenetic modifiers.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "11ca20233e",
+   "skip": "judgement",
+   "note": "A proposed experiment, not a claim about the world.",
+   "evidence": []
+  },
+  {
+   "page": "about.html",
+   "context": "About / How I Think About This Work",
+   "text": "Use Automation Where It Saves Real Time",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "54a5756e84",
+   "skip": "not_a_claim",
+   "note": "A heading.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CAG/CTG repeat contraction via targeted Cas9 nickase (repeat-targeted nickase editing) / What argues against it",
+   "text": "How it would get in: Gene editing has to be delivered, which means an AAV or a nanoparticle put into the brain.",
+   "type": "synthesis",
+   "card": "h096",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42905851/"
+   ],
+   "id": "4d27ec123b",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The cited paper delivers the nickase to mouse striatum by AAV, which is the route the sentence describes.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42905851/",
+     "quote": "Injection of the Cas9 nickase into the striatum of the R6/1 mouse model of HD using adeno-associated viral vectors"
+    }
+   ]
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / How It Connects to Experiment #7",
+   "text": "Experiment #7 found lipid raft disruption is the first event in HD.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "991e7af1e3",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Experiment 7 generated lipid raft disruption as a model-written hypothesis. Saying it found that this is the first event in HD reports a hypothesis as a result.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / 26 experiments run. Methods, findings and limitations. / NAD+ metabolism and mitochondrial research",
+   "text": "First run Jul 02, 2026 · gemma4:latest View study",
+   "type": "synthesis",
+   "card": "experiments",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "499dd12b35",
+   "skip": "not_a_claim",
+   "note": "A card byline.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-17.html",
+   "context": "",
+   "text": "Experiment #17 · December 27, 2026 · version 2 · read by Claude, no model scoring",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "43acb14606",
+   "skip": "not_a_claim",
+   "note": "The page byline.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / MSH3 ATPase inhibitors / MutSβ (MSH2-MSH3) complex disruptors",
+   "text": "MSH2-MSH3 (MutSβ) heterodimer ATPase, somatic CAG expansion driver",
+   "type": "synthesis",
+   "card": "h083",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42436050/"
+   ],
+   "id": "cb16999320",
+   "skip": "not_a_claim",
+   "note": "The mechanism field of the entry.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / CP2 (tricyclic pyrone compound) / weak mitochondrial Complex I hormetic inhibitors",
+   "text": "This was demonstrated in a schizophrenia model (May 2026), extending prior work: the preprint explicitly states 'weak inhibition of mtCI has been shown to have neuroprotective effects in cellular and animal models of Alzheimer's and Huntington's diseases.'",
+   "type": "synthesis",
+   "card": "h076",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "a38bf748d9",
+   "cited": "no_source",
+   "truth": "undetermined",
+   "note": "The sentence quotes a May 2026 preprint but the page links nothing, so neither the quote nor the schizophrenia model behind it can be checked from here.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Direct AMPK β-subunit activators (A769662 / MK-8722 / PF-06409577) / What argues against it",
+   "text": "How it would get in: The direct AMPK activators were made for metabolic disease.",
+   "type": "synthesis",
+   "card": "h061",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/06409577/"
+   ],
+   "id": "5fd5dda822",
+   "cited": "not_supported",
+   "truth": "accurate",
+   "note": "A-769662, MK-8722 and PF-06409577 were indeed developed for metabolic disease. The citation on this entry is pubmed.ncbi.nlm.nih.gov/06409577/, which is the compound code PF-06409577 turned into a PubMed link and is not a paper.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/06409577/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "experiment-22.html",
+   "context": "Adenosine A2A Receptor Antagonism for HD MSN Protection / Honest limits of this write-up",
+   "text": "The caffeine and age-of-onset finding reaches me through a review rather than the primary study, so neither the cohort nor the effect size is verified here, and age-of-onset associations in HD are heavily confounded by CAG length.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "8dd80c8632",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "A correct and self-aware limitation: the finding does come through a review, and HD onset associations are confounded by CAG length.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE pathway activator) / What argues against it",
+   "text": "How it would get in: Withaferin A is a plant compound taken by mouth.",
+   "type": "synthesis",
+   "card": "h094",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42891785/"
+   ],
+   "id": "1256a84314",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The cited review confirms Withaferin A is a steroidal lactone from Withania somnifera, but states that its bioavailability, dosing and CNS exposure are insufficiently characterised, so taken by mouth as a route claim is not established.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42891785/",
+     "quote": "its bioavailability, pharmacokinetic behavior, optimal dose, long-term toxicity, central nervous system exposure and possible drug interactions remain insufficiently characterized"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / N-Acetyl Cysteine (NAC)",
+   "text": "The mechanism complements HTT-lowering approaches: reducing oxidative damage while mHTT is still present could buy time for gene silencing therapies to take effect.",
+   "type": "synthesis",
+   "card": "h027",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT05509153"
+   ],
+   "links_in_card": [],
+   "id": "89bfc7f213",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Hedged with could, and the complementarity is a reasonable argument, but no study tests NAC alongside HTT lowering.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-10.html",
+   "context": "The NAD+ Bottleneck: An Energy Crisis Before Symptoms / Top Drug Hypotheses / SIRT1 activators (resveratrol analogs)",
+   "text": "Activate the downstream effector without full NAD+ restoration.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "cd58af29b1",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "A fair description of what a SIRT1 activator strategy does relative to NAD+ repletion.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-15.html",
+   "context": "SEMA4D Neuroinflammation Axis in Huntington's Disease / What SIGNAL showed, stated plainly",
+   "text": "A one-sided p of 0.028 corresponds to about 0.056 two-sided, which is the conventional threshold missed rather than met.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "423d81cce5",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The arithmetic is right: a one-sided 0.028 doubles to about 0.056, and the sentence draws the correct conclusion from it.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-3.html",
+   "context": "Gemma 4 Finds What Llama 3.1 Missed / The Key Insight",
+   "text": "It found the connections between them.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "2411cdd255",
+   "skip": "not_a_claim",
+   "note": "A sentence fragment.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / Top Findings",
+   "text": "The lipid-proteostasis cascade (Exp 7) and epigenetic failure are interconnected: lipid stress → proteotoxic burden → impaired TET/DNA methylation → transcriptional dysregulation.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "9fe72c4579",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Each link in the chain has some support in the literature, but the cascade as stated is a model-generated synthesis that no cited work tests end to end.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Valbenazine (INGREZZA, NBI-98854)",
+   "text": "VMAT2 (SLC18A2, vesicular monoamine transporter 2) / presynaptic dopamine depletion / striatal hyperkinesia",
+   "type": "synthesis",
+   "card": "h029",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT06312189",
+    "https://clinicaltrials.gov/study/NCT04400331",
+    "https://clinicaltrials.gov/study/NCT04102579"
+   ],
+   "id": "a86b9ac3d3",
+   "skip": "not_a_claim",
+   "note": "The mechanism field of the entry.",
+   "evidence": []
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / Ways to Get Involved / Share Feedback or Ideas",
+   "text": "See something interesting in our hypotheses?",
+   "type": "synthesis",
+   "card": "involved",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/search?cond=Huntington+Disease&aggFilters=status:rec",
+    "https://hdsa.org/get-involved/",
+    "https://hdsa.org/donate/"
+   ],
+   "id": "8ca053cb25",
+   "skip": "not_a_claim",
+   "note": "An invitation to send feedback.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-13.html",
+   "context": "Complement Cascade & Neuroinflammation in HD / Three things worth doing with this",
+   "text": "Not because complement is fashionable, but because it is the only hypothesis here with human tissue, a premanifest human biomarker and a rescue experiment pointing the same way.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "f44d645be2",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Complement is the strongest-evidenced line in that write-up, but only hypothesis here with all three is too absolute: other entries also carry human tissue plus a rescue experiment.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / Experiment Card",
+   "text": "If we feed recent HD research papers to an open-source LLM running on a $1,000 edge device, what patterns does it find?",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "4e7be5e8d4",
+   "skip": "not_a_claim",
+   "note": "The experiment's question.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / PDE10A inhibitors (TAK-063 / MP-10 / BI 10257) / What argues against it",
+   "text": "How it would get in: PDE10A inhibitors were designed to be brain-penetrant and have been imaged in the human brain.",
+   "type": "synthesis",
+   "card": "h045",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "4bb3b06daa",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "PDE10A inhibitors were designed for CNS exposure and PDE10A PET ligands have been used in people.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Varenicline",
+   "text": "HD appears to lose acetylcholine rather than its receptors, which is also why cholinesterase inhibitors have failed twice.",
+   "type": "synthesis",
+   "card": "h084",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/28025093/"
+   ],
+   "id": "af5107d148",
+   "cited": "partly",
+   "truth": "partly",
+   "note": "The cited paper does carry the first half, that HD loses the agonist rather than the receptors. It says nothing about cholinesterase inhibitors, so failed twice is an unsourced count attached to a sourced premise.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28025093/",
+     "quote": "dysfunctional cholinergic neurotransmission, through a loss of agonist rather than receptors"
+    }
+   ]
+  },
+  {
+   "page": "experiment-1.html",
+   "context": "What Can an LLM Learn from 22 HD Research Papers? / What Worked / Cross-paper patterns",
+   "text": "Found TDP-43/HD connection and post-translational modification targets.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "a67e8b17b5",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "The corpus does contain TDP-43 papers, so the connection was available to find, but the page gives no record of the model naming post-translational modification targets.",
+   "evidence": [
+    {
+     "url": "repo:data/experiment_001_results.json",
+     "quote": "TDP-43"
+    }
+   ]
+  },
+  {
+   "page": "index.html",
+   "context": "Helping people make sense of Huntington's disease. / Who This Is For",
+   "text": "Want to learn how AI applies to drug discovery?",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [
+    "https://hdsa.org",
+    "https://en.hdbuzz.net",
+    "https://www.hdyo.org"
+   ],
+   "id": "edbc752493",
+   "skip": "not_a_claim",
+   "note": "A question in a who-this-is-for list.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / Top Findings",
+   "text": "Ascorbate (Vitamin C) is the most mechanistically sound, low-risk candidate, it's a direct cofactor for TET enzymes, so restoring levels could reactivate DNA demethylation.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "fb183be63a",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Ascorbate is a genuine cofactor for TET enzymes. Most mechanistically sound, low-risk candidate is the model's ranking, not a measured result.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Rab11 pathway modulators (Rab11 GEF/GAP activity restorers, recycling-endosome trafficking enhancers)",
+   "text": "Review-level hypothesis; no selective drug-like Rab11 modulators exist yet.",
+   "type": "synthesis",
+   "card": "h092",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42786547/"
+   ],
+   "id": "474da1a918",
+   "cited": "partly",
+   "truth": "accurate",
+   "note": "The cited review covers Rab11 dysfunction in HD and ways to target Rab proteins; it names no selective drug-like Rab11 modulator, which is what the sentence says.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42786547/",
+     "quote": "Defective membrane dynamics in Huntington's disease: A role of Rab11 dysfunction"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological)",
+   "text": "Basal ganglia predictive timing loss / external-cue compensation via auditory-motor (cerebellar-cortical) timing circuits; gait, balance and paced movement",
+   "type": "synthesis",
+   "card": "h110",
+   "links_beside": [],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42922411/",
+    "https://pubmed.ncbi.nlm.nih.gov/42610977/"
+   ],
+   "id": "468571256d",
+   "skip": "not_a_claim",
+   "note": "The mechanism field of the entry.",
+   "evidence": []
+  },
+  {
+   "page": "targets.html",
+   "context": "Somatic Expansion Targets / FAN1 Fanconi Anemia-Associated Nuclease 1",
+   "text": "Works via PCNA-mediated assembly to target the expanded strand, directing nuclease activity to remove loops (contraction).",
+   "type": "synthesis",
+   "card": "fan1",
+   "links_beside": [],
+   "links_in_card": [
+    "https://www.uniprot.org/uniprotkb/Q9Y2M0"
+   ],
+   "id": "182f5b5d78",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "The cited UniProt entry has FAN1 recruited by monoubiquitinated FANCD2 and lists its partners as FANCD2, FANCI, MLH1, MLH3 and PMS2, with no PCNA interaction at all, so PCNA-mediated assembly is not what the source says. Nothing there covers targeting the expanded strand or producing contractions either.",
+   "evidence": [
+    {
+     "url": "https://rest.uniprot.org/uniprotkb/Q9Y2M0.txt",
+     "quote": "recruited at sites of DNA damage by monoubiquitinated"
+    }
+   ]
+  },
+  {
+   "page": "experiment-2.html",
+   "context": "Deep Full-Text Analysis of 16 HD Papers / Promising Targets (from full text)",
+   "text": "Multiple therapeutic approaches targeting it directly.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "0db460facc",
+   "skip": "not_a_claim",
+   "note": "A sentence fragment.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Nicotinamide Riboside (NR) / NMN",
+   "text": "NAD+ depletion silences SIRT1-mediated neuroprotection, creating a metabolic-epigenetic collapse cycle.",
+   "type": "synthesis",
+   "card": "h021",
+   "links_beside": [
+    "https://clinicaltrials.gov/study/NCT06853743"
+   ],
+   "links_in_card": [
+    "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+    "https://pubmed.ncbi.nlm.nih.gov/41850723/"
+   ],
+   "id": "c55dd70ac1",
+   "cited": "not_supported",
+   "truth": "partly",
+   "note": "SIRT1 does depend on NAD+, so depletion blunts it. Metabolic-epigenetic collapse cycle is our framing, and the two cited papers do not describe a cycle.",
+   "evidence": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42109206/",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / VO659 (CAG-repeat-targeting ASO, Vico Therapeutics) / What argues against it",
+   "text": "How it would get in: An antisense drug given into the spinal fluid.",
+   "type": "synthesis",
+   "card": "h026",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT05822908",
+    "https://pubmed.ncbi.nlm.nih.gov/42223016/"
+   ],
+   "id": "1276cfcaf0",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The registry record for the cited trial gives VO659 as an intrathecally administered antisense oligonucleotide.",
+   "evidence": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT05822908",
+     "quote": "intrathecal"
+    }
+   ]
+  },
+  {
+   "page": "collaborate.html",
+   "context": "Collaborate on open HD R&D / What we bring to the table",
+   "text": "• A drug-hypothesis tracker cross-referenced to real trials",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "9c66a97393",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "The tracker does carry a trial cross-reference for every entry, held in data/clinical_validation.json.",
+   "evidence": [
+    {
+     "url": "repo:data/clinical_validation.json",
+     "quote": "validated_at"
+    }
+   ]
+  },
+  {
+   "page": "experiment-26.html",
+   "context": "What the shoe-building note actually connects to / Result",
+   "text": "The 2019 Formlabs page confirms that New Balance partnership and does not mention this project.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "704cea6777",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Formlabs and New Balance did announce a 3D-printed midsole partnership in 2019. The page names the Formlabs page as its source but links nothing on this sentence.",
+   "evidence": []
+  },
+  {
+   "page": "targets.html",
+   "context": "Somatic Expansion Targets / LIG1 DNA Ligase 1",
+   "text": "K845N enhances discrimination against mismatched substrates (increases repair fidelity).",
+   "type": "synthesis",
+   "card": "lig1",
+   "links_beside": [],
+   "links_in_card": [
+    "https://www.uniprot.org/uniprotkb/P18858"
+   ],
+   "id": "ca48d15627",
+   "cited": "not_supported",
+   "truth": "undetermined",
+   "note": "The cited UniProt entry for LIG1 lists mutagenesis at K568, D600, R641, K642, R643 and K644 and has no K845N, and no source on the page establishes what K845N does.",
+   "evidence": [
+    {
+     "url": "https://rest.uniprot.org/uniprotkb/P18858.txt",
+     "quote": "MUTAGENESIS OF LYS-568; ASP-600; ARG-641; LYS-642; ARG-643 AND LYS-644"
+    }
+   ]
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Methylene Blue (methylthioninium chloride)",
+   "text": "mHTT directly impairs mitochondrial Complex II (succinate dehydrogenase) activity in striatal neurons, causing ATP depletion and ROS accumulation, the same mechanism exploited by 3-nitropropionic acid (3-NPA) in the classic HD striatal cell model.",
+   "type": "synthesis",
+   "card": "h069",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "f67f55f0c1",
+   "cited": "no_source",
+   "truth": "accurate",
+   "note": "Complex II deficits in HD striatum are well documented and 3-nitropropionic acid is a succinate dehydrogenase inhibitor used to model them.",
+   "evidence": []
+  },
+  {
+   "page": "collaborate.html",
+   "context": "Collaborate on open HD R&D / Ways to collaborate / Test a falsifiable hypothesis",
+   "text": "If you have a lab or cohort, try to break one.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "b3f96faeef",
+   "skip": "judgement",
+   "note": "An invitation to collaborators.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / HTT1a-selective ASO/RNA therapy",
+   "text": "Isoform-selective lowering preserves full-length HTT function while eliminating the toxic truncated species.",
+   "type": "synthesis",
+   "card": "h014",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "607ac18a41",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "The rationale for HTT1a-selective lowering is as stated, but preserves and eliminating describe a hoped-for result from preclinical work, not a demonstrated one.",
+   "evidence": []
+  },
+  {
+   "page": "hypotheses.html",
+   "context": "Drug ideas / Clinical reality check / Thiamine (Vitamin B1) + Biotin (Vitamin B7), high-dose metabolic cofactor rescue",
+   "text": "Evidence and sources · 7 for, 6 against, 1 trial",
+   "type": "synthesis",
+   "card": "h054",
+   "links_beside": [],
+   "links_in_card": [
+    "https://clinicaltrials.gov/study/NCT04478734"
+   ],
+   "id": "027d4ce186",
+   "cited": "supported",
+   "truth": "accurate",
+   "note": "The tracker holds 7 evidence-for entries, 6 against and the one trial record for this entry.",
+   "evidence": [
+    {
+     "url": "repo:data/hypotheses_tracker.json",
+     "quote": "NCT04478734"
+    }
+   ]
+  },
+  {
+   "page": "experiment-2.html",
+   "context": "Deep Full-Text Analysis of 16 HD Papers / New Hypotheses (from full-text analysis) / cGAS mtDNA Inhibition",
+   "text": "Inhibiting cGAS-mediated mitochondrial DNA release may reduce neuroinflammation across HD, AD, and PD.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "1a621999c8",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Hedged as may, and cGAS-STING activation is documented in all three diseases, but no cited work shows that inhibiting mtDNA release reduces neuroinflammation across them.",
+   "evidence": []
+  },
+  {
+   "page": "experiment-8.html",
+   "context": "Does HD's Damage Start in the Epigenome, Before Symptoms? / Novel Hypotheses Generated",
+   "text": "PolyQ (polyglutamine repeat) HTT aggregates directly sequester epigenetic enzymes (DNMTs, HDACs), causing a secondary failure in DNA repair and chromatin remodeling.",
+   "type": "synthesis",
+   "card": "",
+   "links_beside": [],
+   "links_in_card": [],
+   "id": "638ca2f254",
+   "cited": "no_source",
+   "truth": "partly",
+   "note": "Sequestration of transcriptional coactivators such as CBP by polyQ aggregates is documented; the specific DNMT and HDAC sequestration and the DNA-repair consequence are the model's extrapolation, and the page labels this a generated hypothesis.",
+   "evidence": []
+  }
+ ]
+}

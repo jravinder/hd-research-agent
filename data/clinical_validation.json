@@ -1,5 +1,5 @@
 {
-  "validated_at": "2026-12-27T08:05:42.343912",
+  "validated_at": "2026-12-30T08:09:35.718360",
   "source": "ClinicalTrials.gov API v2",
   "results": {
     "h001": {
@@ -10,22 +10,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT04688021",
-          "title": "A Single-arm Trial of Prophylactic Tocilizumab for Acute GVHD Prevention After Haploidentical HSCT.",
-          "phase": "PHASE2",
-          "status": "UNKNOWN"
+          "nct_id": "NCT00144586",
+          "title": "Long-term Treatment Study of MRA for Rheumatoid Arthritis (RA) From Study MRA220JP or MRA221JP",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT04479358",
-          "title": "Low-dose Tocilizumab Versus Standard of Care in Hospitalized Patients With COVID-19",
-          "phase": "PHASE2",
+          "nct_id": "NCT05219513",
+          "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Efficacy of RO7443904 in Combination With Glofitamab",
+          "phase": "PHASE1",
           "status": "TERMINATED"
         },
         {
-          "nct_id": "NCT05070247",
-          "title": "A Study of TAK-500 With or Without Pembrolizumab in Adults With Select Locally Advanced or Metastatic Solid Tumors",
-          "phase": "PHASE1, PHASE2",
-          "status": "TERMINATED"
+          "nct_id": "NCT06381661",
+          "title": "Adaptive Platform Trial for Personnalisation of Sepsis Treatment in Children and Adults: a Multi-national, Treatable Tra",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
         }
       ],
       "hd_trial_count": 0,
@@ -73,21 +73,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT02803892",
-          "title": "Monotherapy With Rapamycin in Long-standing Type 1 Diabetes",
+          "nct_id": "NCT03253913",
+          "title": "Resveratrol and Sirolimus in Lymphangioleiomyomatosis Trial",
           "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT00376688",
-          "title": "Temsirolimus in Treating Patients With Locally Advanced or Metastatic Breast Cancer",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
+          "nct_id": "NCT01658007",
+          "title": "Pilot Study Of Sirolimus Plus Multiagent Chemotherapy For Relapsed/Refractory Acute Lymphoblastic Leukemia/Lymphoma",
+          "phase": "EARLY_PHASE1",
+          "status": "TERMINATED"
         },
         {
-          "nct_id": "NCT04448873",
-          "title": "Guided Discontinuation Versus Maintenance Treatment of Sirolimus in Pediatric Patients With Kaposiform Hemangioendotheli",
-          "phase": "PHASE4",
+          "nct_id": "NCT00112840",
+          "title": "CCI-779 and Bevacizumab in Treating Patients With Metastatic or Unresectable Kidney Cancer",
+          "phase": "PHASE1, PHASE2",
           "status": "COMPLETED"
         }
       ],
@@ -119,8 +119,8 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT05532358",
-          "title": "A Drug-Drug Interaction Study to Assess the CYP1A2 and CYP3A4 Interaction Potential of TEV-56286 (anle138b)",
+          "nct_id": "NCT04685265",
+          "title": "A Study to Assess the Safety, Tolerability, Pharmacokinetics and Pharmacodynamics of anle138b in Parkinson's Disease",
           "phase": "PHASE1",
           "status": "COMPLETED"
         },
@@ -167,21 +167,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT00002234",
-          "title": "Safety and Effectiveness of Giving an Anti-HIV Drug Combination of Adefovir Dipivoxil Plus Didanosine Plus Efavirenz Plu",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT00775606",
-          "title": "Immune Reconstitution of Lopinavir/Ritonavir-Based vs Efavirenz-based HAART in Advanced HIV Disease",
-          "phase": "PHASE4",
-          "status": "TERMINATED"
-        },
-        {
           "nct_id": "NCT00280969",
           "title": "Comparing the Effectiveness Between Ritonavir Boosted Atazanavir and Efavirenz for the First HIV Treatment",
           "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT00960570",
+          "title": "Drug-Drug Interaction Study Between Fenofibric Acid and Efavirenz",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT01618305",
+          "title": "Evaluating the Response to Two Antiretroviral Medication Regimens in HIV-Infected Pregnant Women, Who Begin Antiretrovir",
+          "phase": "PHASE4",
           "status": "COMPLETED"
         }
       ],
@@ -223,22 +223,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT07697274",
-          "title": "Hyaluronidase for Sclerodactyly in Systemic Sclerosis Trial",
-          "phase": "EARLY_PHASE1",
-          "status": "WITHDRAWN"
+          "nct_id": "NCT05513586",
+          "title": "A Study to Evaluate the Long-term Safety of TAK-771 in Japanese Primary Immunodeficiency Disease (PID) Participants",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT04549844",
-          "title": "Peribulbar Block for Prevention of Oculocardiac Reflex",
+          "nct_id": "NCT04024462",
+          "title": "A Two-Arm Study to Evaluate the Pharmacokinetics, Efficacy, and Safety of Subcutaneous Administration of the Fixed-Dose ",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04373603",
+          "title": "Use of Tranexamic Acid in Facial Fillers",
           "phase": "PHASE4",
-          "status": "UNKNOWN"
-        },
-        {
-          "nct_id": "NCT04802759",
-          "title": "A Study Evaluating the Efficacy and Safety of Multiple Treatment Combinations in Participants With Breast Cancer",
-          "phase": "PHASE1, PHASE2",
-          "status": "RECRUITING"
+          "status": "WITHDRAWN"
         }
       ],
       "hd_trial_count": 0,
@@ -253,22 +253,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT04150042",
-          "title": "SHARON: A Clinical Trial for Metastatic Cancer Using Chemotherapy and Patients' Own Stem Cells",
-          "phase": "PHASE1",
-          "status": "RECRUITING"
-        },
-        {
-          "nct_id": "NCT01873820",
-          "title": "Tolerance of Two Forms of Vitamin C in Acid-sensitive Adults",
-          "phase": "NA",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT06018883",
-          "title": "Vitamin C to Chemotherapy Related Anemia in Pancreatic Cancer",
-          "phase": "PHASE3",
+          "nct_id": "NCT03799094",
+          "title": "Vitamin C and Tyrosine Kinase Inhibitor in Lung Cancer Patients With Epidermal Growth Factor Receptor Mutations",
+          "phase": "PHASE1, PHASE2",
           "status": "UNKNOWN"
+        },
+        {
+          "nct_id": "NCT04877587",
+          "title": "Gemcitabine With Ascorbate Including Adolescents",
+          "phase": "EARLY_PHASE1",
+          "status": "WITHDRAWN"
+        },
+        {
+          "nct_id": "NCT00312481",
+          "title": "MOVIPREP\u00ae Versus PICOLAX\u00ae Pilot Study",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 0,
@@ -291,22 +291,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT06727422",
-          "title": "Efficacy of Rifaximin With NAC in IBS-D",
+          "nct_id": "NCT01603108",
+          "title": "Rifaximin to Prevent Recurrent HCV-Related Fibrosis After Liver Transplant",
           "phase": "PHASE2",
-          "status": "RECRUITING"
-        },
-        {
-          "nct_id": "NCT02964195",
-          "title": "Efficacy of Rifaximin in Treatment of Cirrhotic Gastroesophageal Variceal Bleeding",
-          "phase": "NA",
           "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT02836353",
-          "title": "Metabolic Consequences of Gastrointestinal Surgery",
-          "phase": "NA",
-          "status": "TERMINATED"
+          "nct_id": "NCT02738905",
+          "title": "Impact of Rifaximin Therapy on Intestinal Byproducts in End-Stage Renal Disease",
+          "phase": "EARLY_PHASE1",
+          "status": "WITHDRAWN"
+        },
+        {
+          "nct_id": "NCT04730245",
+          "title": "Microbiota Modification for the Treatment of Motor Complication of Parkinson\u00b4s Disease",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 0,
@@ -359,16 +359,16 @@
       ],
       "trials": [
         {
-          "nct_id": "NCT07537075",
-          "title": "An Extension of SKY-0515 in Participants With Huntington's Disease",
-          "phase": "PHASE2, PHASE3",
-          "status": "ENROLLING_BY_INVITATION"
-        },
-        {
           "nct_id": "NCT07378644",
           "title": "Study to Evaluate the Pharmacodynamics, Safety and Efficacy of SKY-0515 in Participants With Huntington's Disease",
           "phase": "PHASE2, PHASE3",
           "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT07537075",
+          "title": "An Extension of SKY-0515 in Participants With Huntington's Disease",
+          "phase": "PHASE2, PHASE3",
+          "status": "ENROLLING_BY_INVITATION"
         },
         {
           "nct_id": "NCT06873334",
@@ -389,77 +389,51 @@
       ],
       "trials": [
         {
-          "nct_id": "NCT07326709",
-          "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
-          "phase": "PHASE3",
-          "status": "RECRUITING"
-        },
-        {
           "nct_id": "NCT06254482",
           "title": "An Extension Study to Evaluate the Long-Term Safety and Efficacy of Votoplam in Participants With Huntington's Disease (",
           "phase": "PHASE2",
           "status": "ACTIVE_NOT_RECRUITING"
+        },
+        {
+          "nct_id": "NCT07326709",
+          "title": "A Study to Investigate the Efficacy, Safety and Tolerability of Votoplam in Participants With Huntington's Disease",
+          "phase": "PHASE3",
+          "status": "RECRUITING"
         }
       ],
       "other_trials": [
         {
-          "nct_id": "NCT00703079",
-          "title": "Impact of Somatostatin Analogs vs. Surgery on Glucose Metabolism in Acromegaly",
-          "phase": "N/A",
+          "nct_id": "NCT00518180",
+          "title": "A Study to Evaluate Safety and Immune Response of Novartis Meningococcal ACWY Conjugate Vaccine In Adolescents",
+          "phase": "PHASE3",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT01494727",
-          "title": "Phase I Study to Compare the Safety, Pharmacokinetic Profiles of CJ Amlodipine/Valsartan 10/160mg and Novartis Exforge 1",
-          "phase": "PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT01755559",
-          "title": "Efficacy of Three ACTs for the Treatment of Falciparum Malaria in Maradi Niger",
+          "nct_id": "NCT02677181",
+          "title": "Efficacy and Safety Study of ATG for Prophylaxis of aGVHD in Matched Sibling Donor PBSCT",
           "phase": "PHASE4",
           "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT05362799",
+          "title": "Different Induction Protocols in PCOS After Clomiphene Citrate Failed Pregnancy in Non-IVF Cycles",
+          "phase": "PHASE4",
+          "status": "UNKNOWN"
         }
       ],
       "hd_trial_count": 2,
       "verdict": "in_hd_trials"
     },
     "h025": {
-      "drug": "ER2001 (neural stem cell / iPSC-derived neural precursor therapy)",
+      "drug": "hNSC-01 human neural stem cells, striatal transplantation (NCT07451613)",
       "search_terms": [
-        "ER2001",
-        "neural stem cell"
+        "hNSC-01 human neural stem cells, striatal transplantation",
+        "NCT07451613"
       ],
-      "trials": [
-        {
-          "nct_id": "NCT07344519",
-          "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection Repetitive Treatment in Adults With Early Manifest H",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT07339514",
-          "title": "A Phase I Clinical Study of ER2001 Injection for the Treatment of Early Manifest Huntington's Disease.",
-          "phase": "PHASE1, PHASE2",
-          "status": "ACTIVE_NOT_RECRUITING"
-        },
-        {
-          "nct_id": "NCT06024265",
-          "title": "The Safety and Tolerability Study With ER2001 Intravenous Injection in Adults With Early Manifest Huntington's Disease",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
-        }
-      ],
-      "other_trials": [
-        {
-          "nct_id": "NCT05901818",
-          "title": "Safety and Efficacy of Autologous iNSC-DAP in the Treatment of Parkinson's Disease",
-          "phase": "PHASE1",
-          "status": "RECRUITING"
-        }
-      ],
-      "hd_trial_count": 3,
-      "verdict": "in_hd_trials"
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
     },
     "h026": {
       "drug": "VO659 (CAG-repeat-targeting ASO, Vico Therapeutics)",
@@ -496,21 +470,15 @@
       ],
       "other_trials": [
         {
-          "nct_id": "NCT05986318",
-          "title": "Reducing Respiratory Symptoms of Pulmonary Irradiation in Interstitial Lung Disease",
-          "phase": "PHASE2",
-          "status": "RECRUITING"
+          "nct_id": "NCT02629536",
+          "title": "Effect on Migraine Frequency of Combined Anti-oxidant Therapy: The MIGRANT Study.",
+          "phase": "PHASE3",
+          "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT07301294",
-          "title": "Microbiological Characteristics of Biofilm on Double J Ureteral Stents After Lithotripsy.",
-          "phase": "PHASE4",
-          "status": "NOT_YET_RECRUITING"
-        },
-        {
-          "nct_id": "NCT00866866",
-          "title": "The Use of Oral N-Acetyl Cysteine for the Treatment of Chronic Sinonasal Symptoms",
-          "phase": "PHASE4",
+          "nct_id": "NCT02493933",
+          "title": "Phytoestrogen, NO Donors, N-acetyl Cysteine Add Therapy to Clomiphene Citrate to Improve Pregnancy Rate in PCO Patients",
+          "phase": "PHASE1",
           "status": "UNKNOWN"
         }
       ],
@@ -518,7 +486,7 @@
       "verdict": "in_hd_trials"
     },
     "h028": {
-      "drug": "AB-1001 (AAV-delivered DARPP-32 gene therapy, AskBio/Bayer)",
+      "drug": "AB-1001 (AAVrh10 gene therapy carrying CYP46A1, AskBio/Bayer)",
       "search_terms": [
         "AB-1001",
         "AskBio/Bayer"
@@ -544,10 +512,10 @@
       ],
       "trials": [
         {
-          "nct_id": "NCT04400331",
-          "title": "Open-Label Rollover Study for Continuing Valbenazine Administration for the Treatment of Chorea Associated With Huntingt",
+          "nct_id": "NCT04102579",
+          "title": "Efficacy, Safety, and Tolerability of Valbenazine for the Treatment of Chorea Associated With Huntington Disease",
           "phase": "PHASE3",
-          "status": "TERMINATED"
+          "status": "COMPLETED"
         },
         {
           "nct_id": "NCT06312189",
@@ -556,24 +524,24 @@
           "status": "ENROLLING_BY_INVITATION"
         },
         {
-          "nct_id": "NCT04102579",
-          "title": "Efficacy, Safety, and Tolerability of Valbenazine for the Treatment of Chorea Associated With Huntington Disease",
+          "nct_id": "NCT04400331",
+          "title": "Open-Label Rollover Study for Continuing Valbenazine Administration for the Treatment of Chorea Associated With Huntingt",
           "phase": "PHASE3",
-          "status": "COMPLETED"
+          "status": "TERMINATED"
         }
       ],
       "other_trials": [
         {
-          "nct_id": "NCT05207085",
-          "title": "Efficacy of Valbenazine for the Treatment of Trichotillomania in Adults",
-          "phase": "PHASE2",
-          "status": "RECRUITING"
-        },
-        {
-          "nct_id": "NCT03698331",
-          "title": "The Potential for Clinical Dependence and Withdrawal Symptoms Associated With Valbenazine",
+          "nct_id": "NCT03891862",
+          "title": "Persistence of Effect and Safety of Valbenazine for the Treatment of Tardive Dyskinesia",
           "phase": "PHASE4",
           "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT07111988",
+          "title": "Valbenazine in Obsessive Compulsive Disorder",
+          "phase": "PHASE2",
+          "status": "NOT_YET_RECRUITING"
         },
         {
           "nct_id": "NCT05157100",
@@ -707,22 +675,16 @@
       ],
       "trials": [
         {
-          "nct_id": "NCT00665223",
-          "title": "A Study of Treatment With Pridopidine (ACR16) in Participants With Huntington's Disease",
-          "phase": "PHASE3",
+          "nct_id": "NCT00724048",
+          "title": "A Study of Pridopidine (ACR16) for the Treatment of Participants With Huntington's Disease",
+          "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT03019289",
-          "title": "A Study to Evaluate Sigma-1 and Dopamine-2 Receptor Occupancy by Pridopidine in the Human Brain of Healthy Volunteers an",
-          "phase": "PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT07609108",
-          "title": "Pridopidine Phase 3 Study in Huntington's Disease",
-          "phase": "PHASE3",
-          "status": "RECRUITING"
+          "nct_id": "NCT02494778",
+          "title": "A Study Evaluating if Pridopidine is Safe, Efficacious, and Tolerable in Patients With Huntington's Disease",
+          "phase": "PHASE2",
+          "status": "TERMINATED"
         },
         {
           "nct_id": "NCT02006472",
@@ -731,8 +693,14 @@
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT00724048",
-          "title": "A Study of Pridopidine (ACR16) for the Treatment of Participants With Huntington's Disease",
+          "nct_id": "NCT00665223",
+          "title": "A Study of Treatment With Pridopidine (ACR16) in Participants With Huntington's Disease",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT01306929",
+          "title": "Open-label Extension Study of Pridopidine (ACR16) in the Symptomatic Treatment of Huntington Disease",
           "phase": "PHASE2",
           "status": "COMPLETED"
         }
@@ -817,21 +785,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT01877538",
-          "title": "Study to Investigate the Ability of [11C]Donepezil PET to Image the Parasympathetic Nervous System",
-          "phase": "N/A",
+          "nct_id": "NCT00070161",
+          "title": "Phase II Studies Of Donepezil And Ginkgo Biloba In Irradiated Brain Tumor",
+          "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT06041789",
-          "title": "Effect of Acetylcholinesterase Inhibitors on Bone Metabolism",
-          "phase": "PHASE2",
-          "status": "RECRUITING"
+          "nct_id": "NCT06774261",
+          "title": "Phenserine on the Alzheimer's Treatment Horizon, Study 1",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT04308304",
-          "title": "MK-1942/Donepezil Interactions in Participants With Alzheimer's Disease (MK-1942-005)",
-          "phase": "PHASE1",
+          "nct_id": "NCT01018875",
+          "title": "Efficacy and Safety Study of ABT-288 in Subjects With Mild-to-Moderate Alzheimer's Disease",
+          "phase": "PHASE2",
           "status": "COMPLETED"
         }
       ],
@@ -866,21 +834,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT02814097",
-          "title": "A Study to Evaluate the Effects of 4 Weeks Treatment With Subcutaneous Elamipretide on Left Ventricular Function in Subj",
+          "nct_id": "NCT07275424",
+          "title": "Study of Healthy Aging and Physical Function With Elamipretide",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT02788747",
+          "title": "Effect of Elamipretide on Left Ventricular Function in Subjects With Stable Heart Failure With Reduced Ejection Fraction",
           "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT03098797",
-          "title": "A Trial to Evaluate Safety, Tolerability and Efficacy of Elamipretide in Subjects With Barth Syndrome",
-          "phase": "PHASE2, PHASE3",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT02367014",
-          "title": "Safety, Tolerability, and Efficacy of MTP-131 for the Treatment of Mitochondrial Myopathy",
-          "phase": "PHASE1, PHASE2",
+          "nct_id": "NCT02805790",
+          "title": "Safety, Tolerability, Efficacy of MTP-131 for Treatment of Mitochondrial Disease in Subjects From the MMPOWER Study",
+          "phase": "PHASE2",
           "status": "COMPLETED"
         }
       ],
@@ -897,6 +865,12 @@
       "trials": [],
       "other_trials": [
         {
+          "nct_id": "NCT02370602",
+          "title": "An [^11C]T-773 Positron Emission Tomography (PET) Study to Determine Phosphodiesterase10A Occupancy by TAK-063",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
           "nct_id": "NCT01879722",
           "title": "Safety, Tolerability and Pharmacokinetic Study of Multiple Rising Doses of TAK- 063 in Participants With Stable Schizoph",
           "phase": "PHASE1",
@@ -905,12 +879,6 @@
         {
           "nct_id": "NCT01892189",
           "title": "Effects of TAK-063 on Preventing Ketamine-Induced Brain Activity Changes as Well as Psychotic-Like Symptoms in Healthy M",
-          "phase": "PHASE1",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT02370602",
-          "title": "An [^11C]T-773 Positron Emission Tomography (PET) Study to Determine Phosphodiesterase10A Occupancy by TAK-063",
           "phase": "PHASE1",
           "status": "COMPLETED"
         }
@@ -928,22 +896,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT07293325",
-          "title": "Semaglutide and Tirzepatide for Genetic Aging Delay in Adults With Obesity",
-          "phase": "NA",
-          "status": "RECRUITING"
+          "nct_id": "NCT05035082",
+          "title": "A Research Study Comparing RYBELSUS\u00ae to Other Blood Sugar Lowering Tablets in People Living in America With Type 2 Diabe",
+          "phase": "PHASE4",
+          "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT05890976",
-          "title": "Research Study Looking at How Well Semaglutide Tablets Taken Once Daily Work in Chinese Adults Who Are Above a Healthy W",
+          "nct_id": "NCT06065540",
+          "title": "A Research Study to See How Well CagriSema Compared to Semaglutide, Cagrilintide and Placebo Lowers Blood Sugar and Body",
           "phase": "PHASE3",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT07554417",
-          "title": "Combatting Muscle Loss in Obese Adult Patients on GLP-1 Medications Through Dietary Counseling and Exercise During Treat",
-          "phase": "PHASE4",
-          "status": "NOT_YET_RECRUITING"
+          "nct_id": "NCT04238962",
+          "title": "A Research Study to Compare Two Different Forms of Once-weekly Semaglutide in Two Different Injection Pens",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 0,
@@ -959,14 +927,14 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT01374438",
-          "title": "3-month Study of MSDC-0160 Effects on Brain Glucose Utilization, Cognition & Safety in Subjects With Alzheimer's Disease",
+          "nct_id": "NCT01103414",
+          "title": "Study to Evaluate the Safety, Tolerability and Efficacy of Three Dose Levels of Mitoglitazone in Type 2 Diabetic Patient",
           "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT01103414",
-          "title": "Study to Evaluate the Safety, Tolerability and Efficacy of Three Dose Levels of Mitoglitazone in Type 2 Diabetic Patient",
+          "nct_id": "NCT01374438",
+          "title": "3-month Study of MSDC-0160 Effects on Brain Glucose Utilization, Cognition & Safety in Subjects With Alzheimer's Disease",
           "phase": "PHASE2",
           "status": "COMPLETED"
         },
@@ -991,21 +959,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT03802916",
-          "title": "Safety and Acceptability of Deferiprone Delayed Release Tablets in Patients With Systemic Iron Overload",
-          "phase": "PHASE2",
+          "nct_id": "NCT00529152",
+          "title": "Safety and Efficacy of Ferriprox\u2122 (Deferiprone) Oral Solution in Iron Overloaded Pediatric Patients",
+          "phase": "PHASE3",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT02880033",
-          "title": "Oxidative Stress and Apoptosis of Energy Metabolism by Deferiprone From the Circulating Lymphocytes",
+          "nct_id": "NCT02198508",
+          "title": "Clinical Trial of Deferasirox Combination Treatment With Deferiprone In Thalassaemia Patients",
           "phase": "NA",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT00350662",
-          "title": "Study With Deferiprone and/or Desferrioxamine in Iron Overloaded Patients",
-          "phase": "PHASE3",
+          "nct_id": "NCT01740713",
+          "title": "Pharmacokinetic Study of Deferiprone in Paediatric Patients",
+          "phase": "PHASE2",
           "status": "COMPLETED"
         }
       ],
@@ -1028,16 +996,16 @@
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT01975935",
-          "title": "Efficacy of Amlexanox vs. Placebo in Type 2 Diabetic Patients",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
-        },
-        {
           "nct_id": "NCT01842282",
           "title": "Amlexanox for Type 2 Diabetes and Obesity",
           "phase": "PHASE2",
           "status": "TERMINATED"
+        },
+        {
+          "nct_id": "NCT01975935",
+          "title": "Efficacy of Amlexanox vs. Placebo in Type 2 Diabetic Patients",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 0,
@@ -1053,15 +1021,9 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT01968031",
-          "title": "A 12-week Randomized Study to Evaluate Oral Istradefylline in Subjects With Moderate to Severe Parkinson's Disease",
+          "nct_id": "NCT02610231",
+          "title": "Long Term Study of Istradefylline in Subjects With Moderate to Severe Parkinson's Disease",
           "phase": "PHASE3",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT02174250",
-          "title": "The Effect of Rifampin on the Metabolism of Istradefylline in Healthy Volunteers.",
-          "phase": "PHASE1",
           "status": "COMPLETED"
         },
         {
@@ -1069,6 +1031,12 @@
           "title": "Long-Term Safety Study of KW-6002 (Istradefylline) in Parkinson's Disease Patients",
           "phase": "PHASE3",
           "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT05217498",
+          "title": "Combining Low Oxygen Therapy and an Adenosine A2a Receptor Antagonist to Improve Functional Mobility After Spinal Cord I",
+          "phase": "PHASE1, PHASE2",
+          "status": "NOT_YET_RECRUITING"
         }
       ],
       "hd_trial_count": 0,
@@ -1084,22 +1052,22 @@
       "trials": [],
       "other_trials": [
         {
+          "nct_id": "NCT03913442",
+          "title": "Colchicine for the Treatment of Osteoarthritis of the Knee",
+          "phase": "PHASE4",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04224545",
+          "title": "COlchicine in Cardiac Surgery",
+          "phase": "PHASE4",
+          "status": "COMPLETED"
+        },
+        {
           "nct_id": "NCT02177266",
           "title": "Colchicine to Prevent Post-Pericardiotomy Syndrome and Atrial Fibrillation",
           "phase": "PHASE3",
           "status": "TERMINATED"
-        },
-        {
-          "nct_id": "NCT07536373",
-          "title": "Colchicine in Chronic Limb-Threatening Ischemia",
-          "phase": "PHASE3",
-          "status": "RECRUITING"
-        },
-        {
-          "nct_id": "NCT04601883",
-          "title": "Colchicine as Treatment for People With Hand Osteoarthritis",
-          "phase": "PHASE4",
-          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 0,
@@ -1115,22 +1083,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT04553133",
-          "title": "PF-07104091 as a Single Agent and in Combination Therapy",
+          "nct_id": "NCT01918176",
+          "title": "Drug Interaction Study To Investigate The Potential Effect Of Proton Pump Inhibitor On The Pharmacokinetics Of Palbocicl",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04931342",
+          "title": "A Study Evaluating the Efficacy and Safety of Biomarker-Driven Therapies in Patients With Persistent or Recurrent Rare E",
           "phase": "PHASE2",
           "status": "ACTIVE_NOT_RECRUITING"
         },
         {
-          "nct_id": "NCT04654208",
-          "title": "Swedish Ibrance Registries Insights (SIRI)",
-          "phase": "N/A",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT05067530",
-          "title": "Cyclin dEpendent Kinase in tRiple nEGatIVe brEast canceR - a \"Window of Opportunity\" Study",
-          "phase": "PHASE2",
-          "status": "UNKNOWN"
+          "nct_id": "NCT02605486",
+          "title": "Palbociclib in Combination With Bicalutamide for the Treatment of AR(+) Metastatic Breast Cancer (MBC)",
+          "phase": "PHASE1, PHASE2",
+          "status": "ACTIVE_NOT_RECRUITING"
         }
       ],
       "hd_trial_count": 0,
@@ -1145,20 +1113,20 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT07925853",
-          "title": "Bioavailability of Two Mitopure Formulations",
-          "phase": "NA",
+          "nct_id": "NCT06324214",
+          "title": "Oral Supplementation During PR Participation in COPD",
+          "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT07451496",
-          "title": "PRecision gerOMedicinE: Tailored Healthy agEing With Lifestyle, sUpplements and drugS (PROMETHEUS)",
+          "nct_id": "NCT07948954",
+          "title": "Urolithin A During Bedrest in Older Adults",
           "phase": "NA",
-          "status": "ACTIVE_NOT_RECRUITING"
+          "status": "NOT_YET_RECRUITING"
         },
         {
-          "nct_id": "NCT05921266",
-          "title": "Urolithin A Supplementation in Middle-aged Adults With Obesity",
+          "nct_id": "NCT05735886",
+          "title": "Urolithin A Supplementation to Boost Immune Health",
           "phase": "NA",
           "status": "COMPLETED"
         }
@@ -1183,22 +1151,22 @@
       ],
       "other_trials": [
         {
-          "nct_id": "NCT03717896",
-          "title": "Thiamine as Adjunctive Therapy for Diabetic Ketoacidosis",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT00680706",
-          "title": "Thiamine and Acute Decompensated Heart Failure: Pilot Study",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
+          "nct_id": "NCT06326996",
+          "title": "Thiamine Intervention and Coronary Artery Bypass Grafting",
+          "phase": "EARLY_PHASE1",
+          "status": "RECRUITING"
         },
         {
           "nct_id": "NCT00562835",
           "title": "Steroids in Patients With Early ARDS",
           "phase": "PHASE2, PHASE3",
           "status": "UNKNOWN"
+        },
+        {
+          "nct_id": "NCT04137276",
+          "title": "Effect of Intravenous Vitamin C on SOFA Score Among Septic Patients",
+          "phase": "NA",
+          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 1,
@@ -1242,22 +1210,22 @@
       "trials": [],
       "other_trials": [
         {
+          "nct_id": "NCT00290758",
+          "title": "Genistein in Preventing Breast Cancer in Women at High Risk for Breast Cancer",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        },
+        {
           "nct_id": "NCT01489813",
           "title": "Study of Genistein in Reducing Side Effects of Superficial Bladder Cancer Treatment",
           "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT00118040",
-          "title": "Phase II Study of Isoflavone G-2535 (Genistein) in Patients With Bladder Cancer",
-          "phase": "PHASE2",
+          "nct_id": "NCT00287690",
+          "title": "Isoflavones and the Coronary Circulation in Men and Women With Coronary Artery Disease",
+          "phase": "PHASE2, PHASE3",
           "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT07033767",
-          "title": "Exploring a Natural Solution for Childhood Obesity",
-          "phase": "PHASE1, PHASE2",
-          "status": "NOT_YET_RECRUITING"
         }
       ],
       "hd_trial_count": 0,
@@ -1272,22 +1240,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT00560300",
-          "title": "Regulation of Bone Formation in Renal Osteodystrophy",
-          "phase": "PHASE2",
+          "nct_id": "NCT00823303",
+          "title": "Paricalcitol Versus Calcitriol for Efficacy and Safety in Stage 3/4 Chronic Kidney Disease (CKD) With Secondary Hyperpar",
+          "phase": "PHASE4",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT01969656",
-          "title": "Safety Study of an Oral Vitamin D Analog in Postmenopausal Women",
-          "phase": "PHASE1",
+          "nct_id": "NCT04801303",
+          "title": "Evaluation of the Effects of Calcitriol's in the Neurological Symptoms of Friedreich's Ataxia Patients",
+          "phase": "PHASE4",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT00009802",
-          "title": "Calcitriol Plus Paclitaxel in Treating Patients With Advanced Solid Tumors",
-          "phase": "PHASE1",
-          "status": "COMPLETED"
+          "nct_id": "NCT00459563",
+          "title": "Vitamin D and Blood Pressure",
+          "phase": "NA",
+          "status": "WITHDRAWN"
         }
       ],
       "hd_trial_count": 0,
@@ -1303,8 +1271,8 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT03566485",
-          "title": "Atezolizumab and Cobimetinib or Idasanutlin in Participants With Stage IV or Unresectable Recurrent Estrogen Receptor Po",
+          "nct_id": "NCT03555149",
+          "title": "A Study Evaluating the Efficacy and Safety of Multiple Immunotherapy-Based Treatment Combinations in Patients With Metas",
           "phase": "PHASE1, PHASE2",
           "status": "TERMINATED"
         },
@@ -1315,10 +1283,10 @@
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT03158389",
-          "title": "NCT Neuro Master Match - N\u00b2M\u00b2 (NOA-20)",
+          "nct_id": "NCT02624986",
+          "title": "A Study of Idasanutlin in Combination With Obinutuzumab in Relapsed/Refractory (R/R) Follicular Lymphoma (FL) and in Com",
           "phase": "PHASE1, PHASE2",
-          "status": "COMPLETED"
+          "status": "TERMINATED"
         }
       ],
       "hd_trial_count": 0,
@@ -1333,22 +1301,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT07240974",
-          "title": "Safety and Efficacy of ZZSW-01 in Relapsed/Refractory B-cell Malignancies",
-          "phase": "EARLY_PHASE1",
+          "nct_id": "NCT06846047",
+          "title": "Therapeutic Effects of Electrical Vestibular Stimulation (EVS) on Balance and Gait",
+          "phase": "NA",
           "status": "RECRUITING"
         },
         {
-          "nct_id": "NCT05940610",
-          "title": "The Safety and Efficacy of MSC-EVs in Acute/Acute-on-Chronic Liver Failure",
-          "phase": "PHASE1, PHASE2",
-          "status": "WITHDRAWN"
+          "nct_id": "NCT06466850",
+          "title": "Mesenchymal Stem Cells Derived Exosomes in Osteoarthritis Patients",
+          "phase": "NA",
+          "status": "RECRUITING"
         },
         {
-          "nct_id": "NCT07267910",
-          "title": "Measuring Vestibular Organ Function With Weak Alternating Current Stimulation",
-          "phase": "NA",
-          "status": "ENROLLING_BY_INVITATION"
+          "nct_id": "NCT07806045",
+          "title": "Nebulized UC-EVs for Recurrent or Refractory IMIDs With Lung Involvement",
+          "phase": "EARLY_PHASE1",
+          "status": "NOT_YET_RECRUITING"
         }
       ],
       "hd_trial_count": 0,
@@ -1413,22 +1381,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT00878904",
-          "title": "Panobinostat and Epirubicin in Treating Patients With Metastatic Malignant Solid Tumors",
-          "phase": "PHASE1",
-          "status": "COMPLETED"
+          "nct_id": "NCT01451268",
+          "title": "Phase I/II Study With Oral Panobinostat Maintenance Therapy Following Allogeneic Stem Cell Transplantation in Patients W",
+          "phase": "PHASE1, PHASE2",
+          "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT00993642",
-          "title": "ERB-B4 After Treatment With HDAC Inhibitor in ER+ Tamoxifen Refractory Breast Cancer",
-          "phase": "EARLY_PHASE1",
-          "status": "WITHDRAWN"
+          "nct_id": "NCT00445068",
+          "title": "Efficacy and Safety of LBH589B in Adult Patients With Multiple Myeloma",
+          "phase": "PHASE2",
+          "status": "TERMINATED"
         },
         {
-          "nct_id": "NCT00532675",
-          "title": "Safety Study of LBH589 When Given in Combination With Lenalidomide and Dexamethasone in Adult Patients With Multiple Mye",
+          "nct_id": "NCT01324635",
+          "title": "Panobinostat and Stereotactic Radiation Therapy in Treating Patients With Brain Tumors",
           "phase": "PHASE1",
-          "status": "COMPLETED"
+          "status": "TERMINATED"
         }
       ],
       "hd_trial_count": 0,
@@ -1480,20 +1448,20 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT07521449",
-          "title": "Effects of Phosphatidylserine and DHA on Cognitive Performance in Children With ADHD",
+          "nct_id": "NCT07533032",
+          "title": "Dose-Response Effect of Phosphatidylserine on eSport Performance",
           "phase": "NA",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT02276716",
-          "title": "The Nutritional Supplement Phosphatidylserine in Patients With Familial Dysautonomia",
+          "nct_id": "NCT00382616",
+          "title": "Supplementation of Phosphatidylserine (PS) and n-3 Long Chain Fatty Acids (EPA, DHA) in Children With ADHD",
           "phase": "PHASE2",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT07604519",
-          "title": "Multi-Ingredient Supplementation in Professional Football Players",
+          "nct_id": "NCT05177978",
+          "title": "The Cognitive Effects of 6- and 12-weeks Administration of a Food Supplement Containing Phosphatidylserine in Healthy Ch",
           "phase": "NA",
           "status": "COMPLETED"
         }
@@ -1528,22 +1496,22 @@
       ],
       "other_trials": [
         {
-          "nct_id": "NCT05473364",
-          "title": "Acetazolamide in Persons With Type 1 Diabetes - Dose Finding",
-          "phase": "PHASE1, PHASE2",
-          "status": "COMPLETED"
+          "nct_id": "NCT04611373",
+          "title": "Clinical Study on the Efficacy of Acetazolamide Combined With Levamisole in the Treatment of HCC",
+          "phase": "PHASE3",
+          "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT03490916",
-          "title": "Effect of Acetazolamide on Subclinical High-Altitude Pulmonary Edema Detected by Lung Ultrasonography",
-          "phase": "PHASE4",
-          "status": "TERMINATED"
+          "nct_id": "NCT06535529",
+          "title": "Acetazolamide Versus Dapagliflozin in Acute Decompensated Heart Failure Patients",
+          "phase": "PHASE3",
+          "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT03107429",
-          "title": "Effect of Acetazolamide on Intraocular Pressure After Being in the Trendelenburg Position.",
-          "phase": "NA",
-          "status": "COMPLETED"
+          "nct_id": "NCT05707442",
+          "title": "Stent Implantation Versus Medical Therapy for Idiopathic IntracraniaL Hypertension (SIMPLE)",
+          "phase": "PHASE3",
+          "status": "RECRUITING"
         }
       ],
       "hd_trial_count": 1,
@@ -1558,22 +1526,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT01836094",
-          "title": "Effects of USP Methylene Blue on Cognitive and fMRI Brain Activity",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
+          "nct_id": "NCT05367869",
+          "title": "Impact of Intraoperative Spraying Methylene Blue In Thyroidectomy",
+          "phase": "NA",
+          "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT02303886",
-          "title": "Methylene Blue Intravenously and Chronic Neuropathic Pain",
-          "phase": "NA",
-          "status": "COMPLETED"
+          "nct_id": "NCT04089072",
+          "title": "Methylene Blue as a Third-line Vasopressor in Septic Shock",
+          "phase": "PHASE2",
+          "status": "UNKNOWN"
         },
         {
-          "nct_id": "NCT04842968",
-          "title": "Ex Vivo Intraarterial Methylene Blue Injection Improve Nodal Staging Accuracy in Colorectal Cancer",
-          "phase": "NA",
-          "status": "COMPLETED"
+          "nct_id": "NCT02869815",
+          "title": "ICG and Blue Dye Guided Sentinel Lymph Node Biopsy in Patients Underwent Neoadjuvant Therapy",
+          "phase": "N/A",
+          "status": "UNKNOWN"
         }
       ],
       "hd_trial_count": 0,
@@ -1646,22 +1614,22 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT00052273",
-          "title": "LY317615 Plus Capecitabine in Treating Patients With Advanced Solid Tumors",
+          "nct_id": "NCT00685633",
+          "title": "Bicalutamide With or Without Enzastaurin in Treating Patients With Prostate Cancer",
+          "phase": "PHASE2",
+          "status": "WITHDRAWN"
+        },
+        {
+          "nct_id": "NCT00332202",
+          "title": "PRELUDE:Study to Investigate the Prevention of Relapse in Lymphoma Using Daily Enzastaurin",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT00452257",
+          "title": "A Study of Enzastaurin in Patients With Leukemia",
           "phase": "PHASE1",
           "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT00309140",
-          "title": "An Open Label Study of Oral Enzastaurin in Participants With Cancer",
-          "phase": "PHASE2",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT05463679",
-          "title": "Investigate Efficacy, Safety, and Pharmacokinetics of Enzastaurin for the Prevention of Arterial Events in Patients With",
-          "phase": "PHASE3",
-          "status": "SUSPENDED"
         }
       ],
       "hd_trial_count": 0,
@@ -1677,14 +1645,14 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT02160730",
-          "title": "Treatment of Cushing's Disease With R-roscovitine",
+          "nct_id": "NCT02649751",
+          "title": "Evaluation of (R)-Roscovitine Safety and Effects in Subjects With Cystic Fibrosis, Homozygous for the F508del-CFTR Mutat",
           "phase": "PHASE2",
           "status": "TERMINATED"
         },
         {
-          "nct_id": "NCT02649751",
-          "title": "Evaluation of (R)-Roscovitine Safety and Effects in Subjects With Cystic Fibrosis, Homozygous for the F508del-CFTR Mutat",
+          "nct_id": "NCT02160730",
+          "title": "Treatment of Cushing's Disease With R-roscovitine",
           "phase": "PHASE2",
           "status": "TERMINATED"
         }
@@ -1710,6 +1678,12 @@
           "nct_id": "NCT02157948",
           "title": "A Double-blind Study to Assess the Efficacy and Safety of Denosumab Produced by Two Different Processes in Postmenopausa",
           "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT05722158",
+          "title": "Bioavailability of Different Collagen-based Treatments After Oral Intake",
+          "phase": "NA",
           "status": "COMPLETED"
         }
       ],
@@ -1737,21 +1711,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT05420636",
-          "title": "Iadademstat in Combination With Paclitaxel in Relapsed/Refractory SCLC and Extrapulmonary High Grade NET",
-          "phase": "PHASE2",
-          "status": "TERMINATED"
-        },
-        {
-          "nct_id": "NCT07113691",
-          "title": "Iadademstat + SBRT With Atezo in ES-SCLC",
-          "phase": "PHASE1",
+          "nct_id": "NCT06287775",
+          "title": "Testing the Combination of an Anti-cancer Drug, Iadademstat, With Other Anti-cancer Drugs (Atezolizumab or Durvalumab) a",
+          "phase": "PHASE1, PHASE2",
           "status": "RECRUITING"
         },
         {
           "nct_id": "NCT06661915",
           "title": "A Randomized Study of ASTX727 With or Without Iadademstat in Advanced Myeloproliferative Neoplasms (MPNs)",
           "phase": "PHASE2",
+          "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT06502145",
+          "title": "Iadademstat With Hypomethylating Agent in Patients With Myelodysplastic Syndrome",
+          "phase": "PHASE1",
           "status": "RECRUITING"
         }
       ],
@@ -1768,21 +1742,21 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT02226484",
-          "title": "Can Quercetin Increase Claudin-4 and Improve Esophageal Barrier Function in GERD?",
+          "nct_id": "NCT01912820",
+          "title": "Effect of Quercetin on Green Tea Polyphenol Uptake in Prostate Tissue From Patients With Prostate Cancer Undergoing Surg",
           "phase": "PHASE1",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT01881919",
-          "title": "Effect of Quercetin Supplements on Healthy Males: a Four-Week Randomized Cross-Over Trial",
-          "phase": "EARLY_PHASE1",
-          "status": "COMPLETED"
+          "nct_id": "NCT06230861",
+          "title": "Effects of Quercetin on Cardiometabolic Outcomes",
+          "phase": "NA",
+          "status": "RECRUITING"
         },
         {
-          "nct_id": "NCT00065676",
-          "title": "Investigating the Use of Quercetin on Glucose Absorption in Obesity, and Obesity With Type 2 Diabetes",
-          "phase": "PHASE2",
+          "nct_id": "NCT04578158",
+          "title": "Trial to Study the Adjuvant Benefits of Quercetin Phytosome in Patients With COVID-19",
+          "phase": "PHASE3",
           "status": "COMPLETED"
         }
       ],
@@ -1844,22 +1818,590 @@
       "trials": [],
       "other_trials": [
         {
-          "nct_id": "NCT04738643",
-          "title": "Improving Tobacco Treatment Rates for Cancer Patients Who Smoke",
-          "phase": "NA",
-          "status": "COMPLETED"
-        },
-        {
-          "nct_id": "NCT04199117",
-          "title": "Health Systems Reach Interventions Project",
+          "nct_id": "NCT00548470",
+          "title": "Varenicline Effects In Schizophrenic Smokers",
           "phase": "PHASE4",
           "status": "COMPLETED"
         },
         {
-          "nct_id": "NCT03059563",
-          "title": "Dopamine D2/D3 Receptor Upregulation by Varenicline in Methamphetamine Users",
+          "nct_id": "NCT00567320",
+          "title": "Efficacy of Varenicline in Methadone-Stabilized Cocaine Users",
+          "phase": "NA",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT06966362",
+          "title": "Varenicline for Smoking Reduction in Veterans Not Ready To Quit",
+          "phase": "PHASE4",
+          "status": "RECRUITING"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h085": {
+      "drug": "Recombinant/soluble alpha-Klotho (rKL) and Klotho-inducing agents (statins, vitamin D analogs)",
+      "search_terms": [
+        "Recombinant/soluble alpha-Klotho",
+        "rKL",
+        "statins",
+        "vitamin D analogs"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h086": {
+      "drug": "IL17A neutralizing antibodies (secukinumab / ixekizumab / bimekizumab) and GSK3B inhibitors (tideglusib / AZD1080) as TFE3 autophagy-lysosomal restorers",
+      "search_terms": [
+        "IL17A neutralizing antibodies",
+        "secukinumab",
+        "ixekizumab",
+        "bimekizumab"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT06130540",
+          "title": "Study to Evaluate the Pharmacokinetics, Safety and Tolerability of Intravenous Secukinumab in Patients With GCA or PMR",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT01539213",
+          "title": "Distribution of Secukinumab (AIN457) Into Dermal Interstitial Fluid After a Single Subcutaneous Administration of 300 mg",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT01544595",
+          "title": "Extension Study of Secukinumab Prefilled Syringes in Subjects With Moderate to Severe Chronic Plaque-type Psoriasis Comp",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h087": {
+      "drug": "Arimoclomol (HSF1 co-inducer / heat-shock response amplifier)",
+      "search_terms": [
+        "Arimoclomol",
+        "HSF1 co-inducer",
+        "heat-shock response amplifier"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT02612129",
+          "title": "Arimoclomol Prospective Study in Participants Diagnosed With Niemann-Pick Disease Type C",
+          "phase": "PHASE2, PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT03746587",
+          "title": "Study of Arimoclomol in Patients Diagnosed With Gaucher Disease Type 1 or 3",
+          "phase": "PHASE2",
+          "status": "TERMINATED"
+        },
+        {
+          "nct_id": "NCT00244244",
+          "title": "A Multicenter, Dose Ranging Safety and Pharmacokinetics Study of Arimoclomol in ALS",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h088": {
+      "drug": "Divalent siRNA MSH3+HTT co-silencing (dual-target combination RNAi)",
+      "search_terms": [
+        "Divalent siRNA MSH3+HTT co-silencing",
+        "dual-target combination RNAi"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h089": {
+      "drug": "SIDT2 pathway activators / RNautophagy-DNautophagy enhancers",
+      "search_terms": [],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "not_checked"
+    },
+    "h090": {
+      "drug": "SOM3355 (bevantolol; beta-1 blocker + VMAT1/VMAT2 inhibitor, SOM Biotech)",
+      "search_terms": [
+        "SOM3355",
+        "bevantolol",
+        "SOM Biotech"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT03575676",
+          "title": "Efficacy and Safety of SOM3355 in Huntington's Disease Chorea",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT05475483",
+          "title": "Efficacy and Safety on SOM3355 in Huntington's Disease Chorea",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 2,
+      "verdict": "in_hd_trials"
+    },
+    "h091": {
+      "drug": "Allopregnanolone / GPER1 and ER\u03b2 neuroendocrine modulators (brexanolone, zuranolone, SERMs)",
+      "search_terms": [
+        "Allopregnanolone",
+        "brexanolone",
+        "zuranolone",
+        "SERMs"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT02221622",
+          "title": "Allopregnanolone for Mild Cognitive Impairment Due to Alzheimer's Disease or Mild AD",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT07161700",
+          "title": "An Open-Label Extension Study to Evaluate the Safety and Tolerability of SPT-300 (GlyphAllo) in Participants With Major ",
+          "phase": "PHASE2",
+          "status": "ENROLLING_BY_INVITATION"
+        },
+        {
+          "nct_id": "NCT07065240",
+          "title": "A Study to Evaluate the Efficacy and Safety of SPT-300 (GlyphAllo) in Participants With Major Depressive Disorder, With ",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h092": {
+      "drug": "Rab11 pathway modulators (Rab11 GEF/GAP activity restorers, recycling-endosome trafficking enhancers)",
+      "search_terms": [],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "not_checked"
+    },
+    "h093": {
+      "drug": "Aggregate-responsive synthetic autophagy gene circuit (ARAA; conformation-sensitive intrabody driving TFEB-linked autophagy)",
+      "search_terms": [
+        "Aggregate-responsive synthetic autophagy gene circuit",
+        "ARAA"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h094": {
+      "drug": "Withaferin A (Withania somnifera steroidal lactone; Nrf2/ARE pathway activator)",
+      "search_terms": [
+        "Withaferin A",
+        "Nrf2/ARE pathway activator"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT05610735",
+          "title": "Combination Therapy for Recurrent Ovarian Cancer",
+          "phase": "PHASE1, PHASE2",
+          "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT07708987",
+          "title": "Study of Standardized Withaferin-A for the Treatment of Steroid Refractory Acute Graft Versus Host Disease.",
+          "phase": "PHASE2",
+          "status": "RECRUITING"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h095": {
+      "drug": "Miro1 (RHOT1) modulators (mitochondrial trafficking and mitophagy restorers; Miro1 reducers/stabilizers)",
+      "search_terms": [
+        "Miro1",
+        "RHOT1",
+        "Miro1 reducers/stabilizers"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h096": {
+      "drug": "CAG/CTG repeat contraction via targeted Cas9 nickase (repeat-targeted nickase editing)",
+      "search_terms": [
+        "CAG/CTG repeat contraction via targeted Cas9 nickase",
+        "repeat-targeted nickase editing"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h097": {
+      "drug": "Astrocytic mu-crystallin (Crym) restoration (astrocyte-targeted gene or expression-restoring approach)",
+      "search_terms": [
+        "Astrocytic mu-crystallin",
+        "Crym"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h098": {
+      "drug": "Rhes-pathway inhibitors (farnesyltransferase inhibitor lonafarnib; Rhes SUMOylation blockers)",
+      "search_terms": [
+        "farnesyltransferase inhibitor lonafarnib"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h099": {
+      "drug": "Border-associated macrophage (BAM) preservation / CSF-flow support (CSF1R-sparing immunomodulation; caution flag on pan-macrophage CSF1R-inhibitor depletion such as PLX3397/PLX5622)",
+      "search_terms": [
+        "Border-associated macrophage",
+        "BAM",
+        "CSF1R-sparing immunomodulation"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT05610111",
+          "title": "Adaptive Biobehavioral Control (ABC) in a Closed-Loop System",
+          "phase": "NA",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT03972020",
+          "title": "Mindful-life: Mindfulness Based Intervention vs Cognitive Behavioral Therapy in Patients With Breast Cancer",
+          "phase": "NA",
+          "status": "UNKNOWN"
+        },
+        {
+          "nct_id": "NCT04784637",
+          "title": "Adaptive Biobehavioral Control (ABC) of Automated Insulin Delivery",
+          "phase": "NA",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h100": {
+      "drug": "Isozyme-selective GSK-3 inhibitors (GSK-3\u03b1-selective vs GSK-3\u03b2-selective tool compounds, e.g. BRD0705 / BRD3731 class)",
+      "search_terms": [
+        "BRD3731 class"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h101": {
+      "drug": "miR-196a replacement therapy (AAV-delivered miR-196a or synthetic miR-196a mimic)",
+      "search_terms": [],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "not_checked"
+    },
+    "h102": {
+      "drug": "Lycium barbarum glycopeptide (LbGP; goji berry-derived glycoconjugate)",
+      "search_terms": [
+        "Lycium barbarum glycopeptide",
+        "LbGP",
+        "goji berry-derived glycoconjugate"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h103": {
+      "drug": "Esketamine (intranasal; NMDA receptor modulator) for treatment-resistant depression in HD",
+      "search_terms": [
+        "Esketamine",
+        "intranasal",
+        "NMDA receptor modulator"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT02918318",
+          "title": "A Study to Evaluate the Efficacy, Safety and Tolerability of Fixed Doses of Intranasal Esketamine in Japanese Participan",
+          "phase": "PHASE2",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT02493868",
+          "title": "A Study of Intranasal Esketamine Plus an Oral Antidepressant for Relapse Prevention in Adult Participants With Treatment",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT05283408",
+          "title": "The Clinical Study of Dexmedetomidine and Esketamine Combined Infusion Undergoing Modified Radical Mastectomy",
+          "phase": "NA",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h104": {
+      "drug": "Class II HDAC modulation: HDAC6-selective inhibitors (tubastatin A, ricolinostat/ACY-1215) and HDAC4 reduction",
+      "search_terms": [
+        "tubastatin A",
+        "ricolinostat/ACY-1215"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h105": {
+      "drug": "LIG1 fidelity modulation (DNA ligase 1 high-fidelity mimetics, K845N-like substrate discrimination)",
+      "search_terms": [
+        "LIG1 fidelity modulation",
+        "K845N-like substrate discrimination"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h106": {
+      "drug": "Iloperidone (FDA-approved atypical antipsychotic, proposed sigma-1 receptor modulation) for juvenile-onset HD",
+      "search_terms": [
+        "Iloperidone",
+        "FDA-approved atypical antipsychotic"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT01529294",
+          "title": "Single-dose Iloperidone Pharmacokinetics in Patients With Mild or Moderate Liver Disease, Compared to Healthy Volunteers",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT02600741",
+          "title": "Family Intervention in Recent Onset Schizophrenia Treatment (FIRST)",
+          "phase": "N/A",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT01917318",
+          "title": "Iloperidone for Symptoms of Arousal in Post Traumatic Stress Disorder (PTSD)",
+          "phase": "PHASE2",
+          "status": "TERMINATED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h107": {
+      "drug": "Pazopanib (FDA-approved VEGFR/PDGFR kinase inhibitor) as a necroptosis (RIPK1/RIPK3/MLKL) modulator",
+      "search_terms": [
+        "Pazopanib",
+        "RIPK1/RIPK3/MLKL"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT01716546",
+          "title": "Trial of Panitumumab Cisplatin, Fluourouracil and Docetaxel in Locally Advanced or Metastatic Gastric Cancer",
+          "phase": "PHASE1, PHASE2",
+          "status": "TERMINATED"
+        },
+        {
+          "nct_id": "NCT00720941",
+          "title": "Pazopanib Versus Sunitinib in the Treatment of Locally Advanced and/or Metastatic Renal Cell Carcinoma",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT00549328",
+          "title": "Monotherapy Pazopanib in Subjects With Advanced Non-Small Cell Lung Cancer",
+          "phase": "PHASE2",
+          "status": "TERMINATED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h108": {
+      "drug": "miMSH3 (AAV-delivered artificial miRNA lowering MSH3 mRNA, delivered with the MSN-targeting AAV-DB-3 capsid)",
+      "search_terms": [
+        "miMSH3"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT07965763",
+          "title": "A Safety and Efficacy Study With AAV-miRNA Gene Therapy (LTS-201) in Adults With Huntington's Disease",
+          "phase": "PHASE1, PHASE2",
+          "status": "NOT_YET_RECRUITING"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 1,
+      "verdict": "in_hd_trials"
+    },
+    "h109": {
+      "drug": "Deutetrabenazine (AUSTEDO / AUSTEDO XR, SD-809; deuterated VMAT2 inhibitor)",
+      "search_terms": [
+        "Deutetrabenazine",
+        "AUSTEDO",
+        "AUSTEDO XR",
+        "SD-809"
+      ],
+      "trials": [
+        {
+          "nct_id": "NCT01897896",
+          "title": "Alternatives for Reducing Chorea in Huntington Disease",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04713982",
+          "title": "Impact of Deutetrabenazine on Functional Speech and Gait Dynamics in Huntington Disease",
+          "phase": "PHASE2, PHASE3",
+          "status": "ACTIVE_NOT_RECRUITING"
+        },
+        {
+          "nct_id": "NCT01795859",
+          "title": "First Time Use of SD-809 in Huntington Disease",
+          "phase": "PHASE3",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT04301726",
+          "title": "Efficacy of Deutetrabenazine to Control Symptoms of Dysphagia Associated with HD",
           "phase": "PHASE1",
           "status": "TERMINATED"
+        },
+        {
+          "nct_id": "NCT07601516",
+          "title": "Real World Effectiveness and Safety of Deutetrabenazine in Adult Chinese Participants With Huntington's Disease (HD) Cho",
+          "phase": "PHASE4",
+          "status": "COMPLETED"
+        }
+      ],
+      "other_trials": [],
+      "hd_trial_count": 6,
+      "verdict": "in_hd_trials"
+    },
+    "h110": {
+      "drug": "Rhythmic auditory cueing (RAC) training: tablet-based HD-DRUM paced-movement app and RAC-supported multimodal physiotherapy (non-pharmacological)",
+      "search_terms": [
+        "Rhythmic auditory cueing",
+        "RAC",
+        "non-pharmacological"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT07846189",
+          "title": "Rhythmic Entrainment and Alertness in Lewy Body Dementia",
+          "phase": "NA",
+          "status": "NOT_YET_RECRUITING"
+        },
+        {
+          "nct_id": "NCT01169584",
+          "title": "Safety Study of Recombinant Vaccinia Virus to Treat Refractory Solid Tumors in Pediatric Patients",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        },
+        {
+          "nct_id": "NCT00625456",
+          "title": "Safety Study of Recombinant Vaccinia Virus to Treat Refractory Solid Tumors",
+          "phase": "PHASE1",
+          "status": "COMPLETED"
+        }
+      ],
+      "hd_trial_count": 0,
+      "verdict": "drug_in_other_trials"
+    },
+    "h111": {
+      "drug": "SNP-targeted allele-selective huntingtin-lowering ASOs (single-nucleotide-polymorphism antisense oligonucleotides, e.g. the WVE-003 stereopure class)",
+      "search_terms": [
+        "SNP-targeted allele-selective huntingtin-lowering ASOs",
+        "single-nucleotide-polymorphism antisense oligonucleotides"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h112": {
+      "drug": "Proteostasis repair as a sleep therapy (autophagy-enhancing / aggregate-clearing interventions aimed at REM sleep dysfunction; specific agent in the source study not yet verified)",
+      "search_terms": [
+        "autophagy-enhancing"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h113": {
+      "drug": "Liver-brain axis modulation (hepatokine / hepatic secretome targeting to calm microglial inflammation; mechanism class, no specific agent named yet)",
+      "search_terms": [
+        "Liver-brain axis modulation",
+        "hepatokine",
+        "mechanism class"
+      ],
+      "trials": [],
+      "other_trials": [],
+      "hd_trial_count": 0,
+      "verdict": "no_trials_found"
+    },
+    "h114": {
+      "drug": "Berbamine (BBM)",
+      "search_terms": [
+        "Berbamine",
+        "BBM"
+      ],
+      "trials": [],
+      "other_trials": [
+        {
+          "nct_id": "NCT07668960",
+          "title": "Evaluation of the Safety, Tolerability, Immunogenicity and Preliminary Efficacy of BBM-C101 Injection in Patients With C",
+          "phase": "PHASE1, PHASE2",
+          "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT07626944",
+          "title": "Effects of Binaural Beats and Spatialized Music on Behavioural and Psychological Symptoms of Dementia in Assisted Living",
+          "phase": "NA",
+          "status": "RECRUITING"
+        },
+        {
+          "nct_id": "NCT05975853",
+          "title": "Effects of Binaural Beat Music on Elderly Sleep",
+          "phase": "NA",
+          "status": "COMPLETED"
         }
       ],
       "hd_trial_count": 0,

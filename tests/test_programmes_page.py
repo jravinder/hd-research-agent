@@ -61,7 +61,7 @@ PROBE = {
             "company": "Several", "modality": "Antibody",
             "route": "blocked", "route_detail": "No brain exposure.",
             "route_source": {"label": "Our review", "url": "experiment-13.html"},
-            "stage": "Not testable", "stage_rank": 0, "stopped": True,
+            "stage": "Not testable", "stage_rank": 0, "stopped": False,
             "headline": "Blocked by delivery.",
             "trials": [],
             "regions": {
@@ -76,6 +76,27 @@ PROBE = {
                        "url": "experiment-13.html", "source": "Experiment 13"},
             "updates": [{"date": "2026-12-27", "text": "Added as a route blocker.",
                          "url": "experiment-13.html", "source": "Experiment 13"}],
+        },
+        {
+            "id": "probe-c", "name": "Probe C", "generic": None,
+            "company": "Someone", "modality": "Oral",
+            "route": "pill", "route_detail": "A tablet, no longer taken.",
+            "route_source": {"label": "Registry", "url": "https://clinicaltrials.gov/study/NCT00000002"},
+            "stage": "Stopped", "stage_rank": 3, "stopped": True,
+            "headline": "The sponsor stopped it.",
+            "trials": [],
+            "regions": {
+                "us": {"state": "stopped", "label": "Stopped", "detail": "Halted.",
+                       "source": {"label": "Release", "url": "https://example.org/e"}},
+                "uk": {"state": "stopped", "label": "Stopped", "detail": "Halted.",
+                       "source": {"label": "Release", "url": "https://example.org/e"}},
+                "eu": {"state": "stopped", "label": "Stopped", "detail": "Halted.",
+                       "source": {"label": "Release", "url": "https://example.org/e"}},
+            },
+            "update": {"date": "2026-11-01", "text": "Development stopped.",
+                       "url": "https://example.org/e", "source": "Press release"},
+            "updates": [{"date": "2026-11-01", "text": "Development stopped.",
+                         "url": "https://example.org/e", "source": "Press release"}],
         },
     ],
     "unverified": [{"claim": "Probe A holds Fast Track", "status": "Trade press only."}],
@@ -109,9 +130,26 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Negative opinion.", self.markup)
 
     def test_stopped_programmes_show_an_empty_ladder(self):
-        stopped = self.markup.split('data-route="blocked"')[1]
+        stopped = self.markup.split('data-stage="Stopped"')[1]
         self.assertIn("Stage: Stopped", self.markup)
         self.assertNotIn('class="rung on"', stopped.split("</article>")[0])
+
+    def test_a_route_blocked_programme_is_not_labelled_stopped(self):
+        # No route to the brain is not the same thing as a halted programme,
+        # so the blocked group gets its own label on the stage track.
+        card = self.markup.split('data-route="blocked"')[1].split("</article>")[0]
+        self.assertIn("No route in yet", card)
+        self.assertNotIn("Stopped", card)
+        self.assertNotIn('class="rung on"', card)
+
+    def test_the_route_count_leaves_out_the_blocked_group(self):
+        # One real route is in use here (pill). The blocked group is the
+        # absence of a route, so it is counted and labelled separately.
+        board = self.markup.split('class="board"')[1].split("</div></div>")[0]
+        self.assertIn("Delivery routes in use", board)
+        tile = board.split("Delivery routes in use")[0].split('<div class="tile">')[-1]
+        self.assertIn(">1<", tile)
+        self.assertIn("no route in yet", board)
 
     def test_untrusted_text_is_escaped(self):
         self.assertNotIn("<script>alert", self.markup)
@@ -139,6 +177,15 @@ class RenderTests(unittest.TestCase):
 
 
 class FreshnessTests(unittest.TestCase):
+    """Freshness is measured against the data's own date, which the tests set."""
+
+    def setUp(self):
+        self.anchor = build_programmes.ANCHOR
+        build_programmes.ANCHOR = date.today()
+
+    def tearDown(self):
+        build_programmes.ANCHOR = self.anchor
+
     def test_recent_dates_are_flagged_and_old_ones_are_not(self):
         self.assertTrue(build_programmes.fresh(str(date.today())))
         self.assertTrue(build_programmes.fresh(str(date.today() - timedelta(days=10))))
@@ -147,6 +194,11 @@ class FreshnessTests(unittest.TestCase):
 
     def test_a_future_date_is_not_flagged_as_new(self):
         self.assertFalse(build_programmes.fresh(str(date.today() + timedelta(days=5))))
+
+    def test_the_anchor_follows_the_data_file(self):
+        build_programmes.render()
+        data = json.loads((ROOT / "data" / "programme_status.json").read_text())
+        self.assertEqual(str(build_programmes.ANCHOR), data["generated"])
 
 
 class RealDataTests(unittest.TestCase):
@@ -196,6 +248,18 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(by_id["lqt-23"]["stage_rank"], 0)
         self.assertFalse(by_id["lqt-23"]["stopped"])
         self.assertTrue(by_id["tominersen"]["stopped"])
+
+    def test_route_blocked_is_not_confused_with_stopped(self):
+        # `stopped` means a sponsor stopped the work. Having no way into the
+        # brain is a different thing and must not borrow that flag.
+        for p in DATA["programmes"]:
+            if p["route"] == build_programmes.BLOCKED_ROUTE:
+                self.assertFalse(p.get("stopped"), p["name"])
+
+    def test_the_real_data_has_five_delivery_routes_plus_the_blocked_group(self):
+        groups = {g["id"] for g in DATA["route_groups"]}
+        self.assertIn(build_programmes.BLOCKED_ROUTE, groups)
+        self.assertEqual(len(groups - {build_programmes.BLOCKED_ROUTE}), 5)
 
     def test_the_tracker_includes_the_filed_programme_and_a_stopped_one(self):
         states = {p["id"]: p["regions"]["us"]["state"] for p in DATA["programmes"]}

@@ -3,8 +3,11 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Why the paper corpus stopped on May 5 | HD Research Hub</title>
+<meta name="description" content="Did HD papers stop arriving because PubMed had nothing new, or because the paper scout was never scheduled? It was the schedule. A discovery-only run took the collection from 86 to 156 papers."/>
+<link rel="canonical" href="https://hdresearch.xyz/experiment-25.html"/>
 <script src="analytics.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="shared.css" rel="stylesheet"/>
 </head>
 <body class="bg-[#fdf9e9] text-[#1c1c13]" style="font-size:18px;">
@@ -14,16 +17,44 @@
   </div>
 </header>
 <main class="max-w-3xl mx-auto px-6 py-10">
-  <p class="text-sm text-stone-500 mb-2">Experiment #25 · October 4, 2026 · version 1</p>
+  <p class="text-sm text-stone-500 mb-2">Experiment #25 · October 4, 2026 · version 1 · PubMed search only, no model</p>
   <h1 class="text-3xl font-bold mb-6">Why the paper corpus stopped on May 5</h1>
-  <h2 class="text-xl font-bold mt-6 mb-2">Hypothesis</h2>
-<p>The paper corpus froze because paper_scout was not scheduled, while data_fetcher kept refreshing the homepage list.</p>
-<h2 class="text-xl font-bold mt-6 mb-2">Method</h2>
-<p>Compared pipeline_log.json, corpus.json, and the daily workflow, then ran paper_scout in discover-only mode with a 154-day lookback. No language model was called.</p>
-<h2 class="text-xl font-bold mt-6 mb-2">Result</h2>
-<p>The corpus moved from 86 papers (last run 2026-05-05) to 156 papers. The first detail fetch hit HTTP 429 and was retried on a second pass. Zero abstracts were analyzed, because Ollama and GEMINI_API_KEY are unavailable. Scripts 12 through 23 were not executed. Each now has a blocked published account, EXP-012 through EXP-023, with no computed findings.</p>
-<p class="mt-4 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_025_paper_refresh_report.md">data/experiment_025_paper_refresh_report.md</a>.</p>
-<p class="mt-6 text-sm text-stone-500">updated by running the scout and recording the rate-limit retry.</p>
+  <p class="mb-6">The homepage kept showing fresh Huntington's disease papers all summer, but the larger paper collection behind the chatbot had not grown since May 5, 2026. This run worked out why, fixed the cause, and caught the collection up from 86 papers to 156. It is a plumbing experiment, not a science experiment: no paper was analyzed and no finding was produced.</p>
+  <p class="mb-4"><strong>Date:</strong> October 4, 2026</p>
+  <p class="mb-4"><strong>What was used:</strong> this project's own logs, its daily workflow file, and the PubMed search API.</p>
+  <p class="mb-4"><strong>Who ran it:</strong> the paper scout script in discovery-only mode. No local or hosted language model was called, so no abstract was read or scored.</p>
+  <p class="mb-4"><strong>For education only. Not medical advice.</strong></p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">The question</h2>
+  <p class="mb-4">Two different pieces of software fetch papers for this site, and it matters which one you are looking at. <strong>The data fetcher</strong> (<code>src/data_fetcher.py</code>) refreshes the roughly 20 recent papers shown on the homepage. <strong>The paper scout</strong> (<code>src/agents/paper_scout.py</code>) builds the much larger searchable collection in <code>data/corpus.json</code>, which the chatbot and later experiments read. The homepage looked healthy while the collection underneath had gone quiet since May 5.</p>
+  <p class="mb-4">So the question was: had Huntington's research genuinely gone quiet, which would be surprising, or was the scout simply never being run? Put plainly, was this an empty PubMed or an empty schedule?</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What we did</h2>
+  <p class="mb-4">First, read before writing. We compared three things without changing any of them: <code>data/pipeline_log.json</code>, which records every agent run; <code>data/corpus.json</code>, the paper collection itself; and <code>.github/workflows/daily-update.yml</code>, the file that tells GitHub Actions what to run each morning.</p>
+  <p class="mb-4">The last paper-scout entry in the log was 2026-05-05. The daily workflow called the preprint scout and <code>build_site.py --refresh-data</code>, which in turn runs the data fetcher, and it did not call the paper scout at all. That is the whole explanation, visible in one file.</p>
+  <p class="mb-4">Then we ran the scout in <strong>discovery-only</strong> mode, which searches PubMed and saves the titles and abstracts it finds without calling a language model on them. The lookback window was set to 154 days so that June through September were covered rather than skipped. The first query's detail fetch came back as HTTP 429, the response a server sends when a client is asking too quickly, and that query was dropped. The literature agent now waits and retries after a 429, and sends an <code>NCBI_API_KEY</code> when that secret is present, so a second discovery-only pass picked up the dropped query.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What came back</h2>
+  <ul class="list-disc pl-6 space-y-2 mb-4">
+    <li><strong>Before this run:</strong> 86 papers, last run 2026-05-05T15:34:46.</li>
+    <li><strong>First pass:</strong> 47 new papers, with one query lost to HTTP 429.</li>
+    <li><strong>Second pass, after the retry:</strong> 23 more papers.</li>
+    <li><strong>After this run:</strong> 156 papers, last run 2026-10-04T17:36:49.877464, mode discover_only.</li>
+    <li><strong>Abstracts analyzed by a model:</strong> 0. Ollama was not running on this machine and no <code>GEMINI_API_KEY</code> was set, so each new paper stayed marked <code>not_analyzed</code> rather than being given a made-up finding.</li>
+  </ul>
+  <p class="mb-4">The homepage papers in <code>data/data.json</code> had been updating through October 4 the whole time. The stale object was the scout corpus, which is exactly the part the chatbot and the experiments depend on.</p>
+  <p class="mb-4">The same check also showed that the experiment scripts numbered 12 through 23 existed in the repository but had never been executed. Each of them has a published record here, EXP-012 through EXP-023, that says so and computes no findings. They need a model backend before any science run, which means either <code>OLLAMA_BASE_URL</code> pointing at a running Ollama, or a <code>GEMINI_API_KEY</code> with <code>HD_LLM_BACKEND=aistudio</code>.</p>
+  <p class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-stone-800">Note added 28 December 2026: scripts 12 through 23 were run on 27 December 2026. The result above is left as it stood on 4 October 2026, the day of this run, and is not rewritten.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">What this does not show</h2>
+  <p class="mb-4">Seventy new papers is a count of search hits, not a measure of quality or of progress in the field. Nothing in this run read those papers, so none of them has been judged relevant, reliable or interesting, and none of them changed a drug score or a hypothesis on this site. Several of the scout's queries are deliberately broad, so some of the saved titles are not Huntington-specific; those were left in place rather than deleted, and they were not re-scored. <code>NCBI_API_KEY</code> was not set for this run, so the pacing depended on retries alone, and a larger catch-up could hit the rate limit again. And none of this is a clinical result of any kind.</p>
+
+  <h2 class="text-xl font-bold mt-8 mb-2">Reproduce it</h2>
+  <pre class="mb-4 p-4 overflow-x-auto text-sm"><code>python3 src/agents/paper_scout.py --discover-only --days 154   # PubMed search, no model</code></pre>
+  <p class="mb-4">Raw record of this run: <code>data/experiment_025_paper_refresh_results.json</code>.</p>
+
+  <p class="mt-6 text-sm text-stone-600">Full write-up: <a class="underline" href="data/experiment_025_paper_refresh_report.md">data/experiment_025_paper_refresh_report.md</a>. Run record: <a class="underline" href="data/experiment_025_paper_refresh_results.json">data/experiment_025_paper_refresh_results.json</a>. Search source: <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed</a>.</p>
+  <p class="mt-6 text-sm text-stone-500">Published from the scout run, including the rate-limit retry. No paper findings were invented.</p>
   <p class="mt-8 text-sm"><a class="text-amber-800 underline" href="research.html?experiment=EXP-025">Research log</a></p>
   <p class="disclaimer mt-8 text-sm text-stone-500">This is an educational research record, not medical advice. We are data scientists, not doctors. For HD support, visit <a class="underline" href="https://hdsa.org" target="_blank" rel="noopener noreferrer">HDSA.org</a>.</p>
 </main>

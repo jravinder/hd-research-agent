@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_programmes import LADDER, REGION_TONES, day, esc  # noqa: E402
+from build_programmes import BLOCKED_ROUTE, LADDER, REGION_TONES, day, esc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "map.html"
@@ -59,6 +59,11 @@ def region_word(prog: dict, key: str) -> str:
     return REGION_TONES.get(state, REGION_TONES["unknown"])[1]
 
 
+def halted(prog: dict) -> bool:
+    """Stopped by its sponsor, or with no way into the brain at all."""
+    return bool(prog.get("stopped")) or prog["route"] == BLOCKED_ROUTE
+
+
 def places(prog: dict, geo: dict) -> int:
     return len(((geo.get("programmes") or {}).get(prog["id"]) or {}).get("countries") or {})
 
@@ -90,7 +95,7 @@ def diagram(status: dict, geo: dict) -> str:
             f'<text class="m-route">{label}</text></a>')
         first = mid - (len(progs) - 1) * ROW / 2 - 3
         for i, prog in enumerate(progs):
-            row, stopped = first + i * ROW, bool(prog.get("stopped"))
+            row, stopped = first + i * ROW, halted(prog)
             line = STOPPED if stopped else colour
             end = STAGE_X + prog.get("stage_rank", 0) * STAGE_STEP
             dash = ' stroke-dasharray="5 5"' if stopped else ""
@@ -134,7 +139,7 @@ def phone_list(status: dict, geo: dict) -> str:
     for group, progs in grouped(status):
         rows = []
         for prog in progs:
-            stopped, rank = bool(prog.get("stopped")), prog.get("stage_rank", 0)
+            stopped, rank = halted(prog), prog.get("stage_rank", 0)
             rungs = "".join(f'<i class="{"on" if i <= rank else ""}"></i>' for i in range(len(LADDER)))
             where = ", ".join(f"{n}: {region_word(prog, k)}" for k, n in REGIONS)
             count = places(prog, geo)
@@ -296,7 +301,7 @@ def build(d: dict) -> str:
 {layers(d)}
 
 <h2>Follow one programme across</h2>
-<p class="note">Each line starts at the way the drug gets into the brain and runs to the furthest stage it has reached. A dashed line ending in a cross has stopped or cannot go ahead as it is. A combined Phase 1/2 is drawn at Phase 1, and a Phase 2/3 at Phase 3. Programme records were checked {esc(checked)}, and their sources are on the <a href="programmes.html">programme tracker</a>.</p>
+<p class="note">Each line starts at the way the drug gets into the brain and runs to the furthest stage it has reached. A dashed line ending in a cross was stopped, or has no route into the brain yet. A combined Phase 1/2 is drawn at Phase 1, and a Phase 2/3 at Phase 3. Programme records were checked {esc(checked)}, and their sources are on the <a href="programmes.html">programme tracker</a>.</p>
 {diagram(d["programmes"], d["geography"])}
 {phone_list(d["programmes"], d["geography"])}
 
