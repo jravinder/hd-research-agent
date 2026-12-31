@@ -46,15 +46,22 @@ git fetch origin main --quiet && git checkout -q -B "$BRANCH" origin/main || {
 step "bluesky feed"    soft "$PYTHON" src/social_fetcher.py --limit 25
 step "public data"     hard "$PYTHON" src/data_fetcher.py
 step "trial countries" soft "$PYTHON" src/trial_geography.py
+step "drug chemistry"  soft "$PYTHON" src/chem_fetcher.py
+step "target evidence" soft "$PYTHON" src/target_evidence.py
+step "safety signals"  soft "$PYTHON" src/safety_signals.py
 step "claim sources"   soft "$PYTHON" scripts/refresh_claims.py
 step "claims page"     hard "$PYTHON" scripts/build_claims.py
 step "programmes page" hard "$PYTHON" scripts/build_programmes.py
+step "drug ideas page" hard "$PYTHON" scripts/build_hypotheses.py
 
 # Checks decide whether anything is committed at all.
 step "site link check" hard "$PYTHON" scripts/check_site_links.py --local .
 step "programmes test" hard "$PYTHON" tests/test_programmes_page.py
 step "social test"     hard "$PYTHON" tests/test_social_feed.py
 step "geography test"  hard "$PYTHON" tests/test_trial_geography.py
+step "chemistry test"  hard "$PYTHON" -m pytest -q tests/test_drug_chemistry.py
+step "target test"     hard "$PYTHON" -m pytest -q tests/test_target_evidence.py
+step "safety test"     hard "$PYTHON" -m pytest -q tests/test_safety_signals.py
 
 if [ "$failed" -ne 0 ]; then
   echo "A required step failed. Nothing committed."
@@ -66,7 +73,7 @@ if git diff --quiet && git diff --cached --quiet; then
   exit 0
 fi
 
-git add -A data/ claims.html programmes.html
+git add -A data/ claims.html programmes.html hypotheses.html
 git -c user.name="HD Research Jetson" \
     -c user.email="noreply@hdresearch.xyz" \
     commit -q -m "Feeds refresh from the Jetson: $(date +%Y-%m-%d\ %H:%M)"
