@@ -1,8 +1,8 @@
 # HD Drug Candidate Evidence Brief
 
-_Generated 2026-12-30. Axes available: hypothesis_score, clinical_trials, convergence, funding._
+_Generated 2026-12-31. Axes available: hypothesis_score, clinical_trials, convergence, funding._
 
-_Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-30; convergence 2026-12-30; funding 2026-07-03 (older than 45 days)._
+_Source dates: hypothesis_score 2026-12-27; clinical_trials 2026-12-31; convergence 2026-12-31; funding 2026-07-03 (older than 45 days)._
 
 > Tiers use corroborating signals as of the source dates above. Experiment mentions alone do not establish support.
 

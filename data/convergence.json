@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:09:39.015063",
+  "generated_at": "2026-12-31T08:10:49.779575",
   "method": "convergence = 0.30*hypothesis_score + trial_bonus (HD trial 30 / other-disease 0 / none 0)",
   "note": "Experiment mentions are descriptive, not independent replication: a report can mention a candidate negatively. No experiment bonus is awarded until findings have a verified direction.",
   "ranked": [
