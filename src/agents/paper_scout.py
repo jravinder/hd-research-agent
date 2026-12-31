@@ -184,7 +184,8 @@ Return JSON:
   "novel_insight": "what is new or surprising here, or null"
 }}"""
     try:
-        return ask_json(prompt, system="You are a biomedical research analyst specializing in Huntington's disease.")
+        return ask_json(prompt, system="You are a biomedical research analyst specializing in Huntington's disease.",
+                        tier="triage", label="paper triage")
     except Exception as e:
         return None
 

@@ -114,7 +114,8 @@ Return JSON array:
   }}
 ]"""
 
-    candidates = ask_json(prompt, system="You are a drug repurposing AI for neurodegenerative diseases. Be scientifically rigorous.")
+    candidates = ask_json(prompt, system="You are a drug repurposing AI for neurodegenerative diseases. Be scientifically rigorous.",
+                          tier="synthesis", label="repurposing candidates")
     if not isinstance(candidates, list):
         return candidates
     for candidate in candidates:

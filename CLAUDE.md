@@ -73,6 +73,13 @@ python3 autoresearch.py --hours=8 --delay=5
 
 # Check active HD trials
 python3 trial_tracker.py
+
+# Show which model serves each tier, and whether a key is present
+python3 src/model_router.py
+
+# Grade the citation support check against hand-graded real answers
+python3 scripts/eval_citations.py            # frozen set
+python3 scripts/eval_citations.py --live     # ask the deployed chat now
 ```
 
 ## Infrastructure
@@ -80,7 +87,10 @@ python3 trial_tracker.py
 - **LLM:** two backends, one `src/llm.py` interface
   - **Edge (research pipeline):** Ollama on Jetson AGX Orin (192.168.4.124:11434) or local Mac (localhost:11434), model `gemma4:latest` (8B Q4_K_M, vision-capable)
   - **Hosted (live chatbot):** Google AI Studio / Gemini API, model `gemini-3.5-flash-lite` (`HD_CHAT_MODEL` in `api/chat.py`). Gemma 4 took 35 to 50 seconds for one call there, past the 60 second Vercel limit, so chat timed out; Flash-Lite is on the same free tier
-- **Backend switch:** `HD_LLM_BACKEND=ollama|aistudio` selects which one `src/llm.py` uses. Pipeline sets `ollama`; `api/chat.py` sets `aistudio`. Override the Ollama model via `HD_AGENT_MODEL`, the pipeline's AI Studio model via `HD_AISTUDIO_MODEL`, and the chatbot's via `HD_CHAT_MODEL`.
+  - **Frontier (research tiers):** Claude via the official `anthropic` SDK, routed by `src/model_router.py`. `triage` (paper reading and field extraction) goes to `claude-haiku-5-5` at low effort; `synthesis` (the hypothesis reasoning and scoring the site publishes) goes to `claude-opus-5-6`; `judge` (the citation support check) goes to `claude-haiku-5-5`. **Entirely key-gated:** with no `ANTHROPIC_API_KEY` every tier falls back to AI Studio and then the local model, which is how the hub ran before, at no cost. `HD_MODEL_TIERS=off` turns it off even with a key. Per-tier overrides: `HD_TRIAGE_MODEL`, `HD_SYNTHESIS_MODEL`, `HD_JUDGE_MODEL` and the matching `_EFFORT` variables.
+- **Citation support check** (`src/claim_support.py`): the old check only asked whether a cited PMID came back from a search, which passes even when the paper is about something else. This one reads the retrieved section against the sentence it is cited on and returns supported / unclear / unsupported. It ships in `HD_CITATION_SUPPORT_MODE=report`, which records verdicts and changes no answer. Only move it to `strip` once `scripts/eval_citations.py` reports zero false strikes on the hand-graded set: most citations on the live site are sound, so a trigger-happy judge would delete more good citations than bad ones.
+- **Model spend:** every hosted call records its own token counts. Set `HD_MODEL_USAGE_LOG` to a path and each call appends a line; `python3 src/model_router.py --report <log>` rolls it up into `data/model_usage.json`. The nightly refresh does both, so "what did last night cost" is measured, not estimated. Prices in `CLAUDE_PRICES` were verified against platform.claude.com on 2026-12-28; re-check before quoting them.
+- **Backend switch:** `HD_LLM_BACKEND=ollama|aistudio` selects which of the two older backends `src/llm.py` uses. It no longer hides the Claude tier, which has its own switch above. Pipeline sets `ollama`; `api/chat.py` sets `aistudio`. Override the Ollama model via `HD_AGENT_MODEL`, the pipeline's AI Studio model via `HD_AISTUDIO_MODEL`, and the chatbot's via `HD_CHAT_MODEL`.
 - **Hosting:** Vercel (auto-deploys on git push)
 - **CI:** GitHub Actions daily at 8am UTC
 - **No litellm** — removed due to TeamPCP supply chain attack (CVE in 1.82.7/1.82.8). Uses direct `requests` to Ollama `/api/chat` and to the Gemini API `generateContent` endpoint.

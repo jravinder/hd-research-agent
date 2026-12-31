@@ -542,6 +542,55 @@ def _unsupported_pmid_citations(text: str, sources: list[dict]) -> set[str]:
     return cited - grounded
 
 
+# A citation that was retrieved can still be the wrong paper for the sentence
+# it sits on. This gate reads each cited section against its own sentence and
+# judges whether that paper backs that claim. It costs one extra model call, so
+# it only runs when the request still has time for one.
+#
+# Two modes, and the default is deliberate:
+#
+#   report  run the check, attach the verdicts, change nothing in the answer.
+#   strip   also remove the citations judged unsupported.
+#
+# It ships in `report`. A gate that deletes citations has to be measured before
+# it is trusted with a live answer: of 22 hand-graded citations from the real
+# site only one was genuinely wrong, so a judge that is even slightly
+# trigger-happy would delete more sound citations than bad ones and the site
+# would look more careful while being less useful. Run
+# `scripts/eval_citations.py` first; when it reports zero false strikes, set
+# HD_CITATION_SUPPORT_MODE=strip.
+SUPPORT_CHECK_MODE = os.environ.get("HD_CITATION_SUPPORT_MODE", "report").strip().lower()
+SUPPORT_CHECK = SUPPORT_CHECK_MODE in ("report", "strip")
+SUPPORT_CHECK_MIN_SECONDS = float(os.environ.get("HD_SUPPORT_MIN_SECONDS", "6"))
+
+
+def _support_gate(text: str, all_sources: list[dict],
+                  seconds_left: float) -> tuple[str, dict]:
+    """Judge every citation, and in `strip` mode remove the unsupported ones.
+
+    Never raises into the request path: a failed check leaves the answer as the
+    model wrote it and says so, which is the same position the hub was in
+    before this existed.
+    """
+    if not SUPPORT_CHECK:
+        return text, {"checked": False, "reason": f"support check off (mode {SUPPORT_CHECK_MODE})"}
+    if seconds_left < SUPPORT_CHECK_MIN_SECONDS:
+        return text, {"checked": False, "reason": "not enough time budget"}
+    try:
+        from src.claim_support import apply_verdicts, check  # type: ignore
+        result = check(text, all_sources, timeout=min(seconds_left, 20.0))
+        result["mode"] = SUPPORT_CHECK_MODE
+        if SUPPORT_CHECK_MODE != "strip":
+            result["citations_removed"] = 0
+            return text, result
+        cleaned, removed = apply_verdicts(text, result)
+        result["citations_removed"] = removed
+        return cleaned, result
+    except Exception as exc:  # noqa: BLE001 - the answer matters more than the check
+        logger.warning("citation support check failed: %s", type(exc).__name__)
+        return text, {"checked": False, "reason": f"support check errored ({type(exc).__name__})"}
+
+
 def _prioritize_cited(response_text: str, sources: list[dict]) -> list[dict]:
     cited = _paper_citations(response_text)
     if not cited or not sources:
@@ -827,6 +876,9 @@ def run_agentic(user_question: str, persona: str = "learner",
     # argue with its own guardrail). Swap in a warm, useful, non-personal answer.
     all_sources = _collect_sources(tool_results, limit=None)
     sources = all_sources[:8]
+    # Drop citations that point at a paper about something else, before the
+    # retrieval check below decides whether the answer can stand at all.
+    text, citation_check = _support_gate(text, all_sources, remaining())
     unsupported_citations = _unsupported_pmid_citations(text, all_sources)
     # A model can skip function calling and still write plausible citations.
     # Without a tool result, none of its research claims was checked against
@@ -847,6 +899,7 @@ def run_agentic(user_question: str, persona: str = "learner",
         "answer_status": "source_fallback" if fallback else "complete",
         "tools_used": tools_used,
         "sources": sources,
+        "citation_check": citation_check,
     }
 
 
@@ -877,6 +930,7 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
         text = ""
     text = strip_reasoning(text)
     sources = _collect_sources([{"result": {"results": chunks[:5]}}])
+    text, citation_check = _support_gate(text, sources, SUPPORT_CHECK_MIN_SECONDS * 2)
     fallback = (not text or looks_like_leaked_reasoning(text)
                 or bool(_unsupported_pmid_citations(text, sources)))
     if fallback:
@@ -888,6 +942,7 @@ def run_vision(user_question: str, image_b64: str | bytes, persona: str = "learn
         "answer_status": "source_fallback" if fallback else "complete",
         "tools_used": ["ask_vision", "search_papers"],
         "sources": sources,
+        "citation_check": citation_check,
     }
 
 

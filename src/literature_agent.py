@@ -165,7 +165,8 @@ Return JSON with:
 }}"""
 
     try:
-        return ask_json(prompt, system="You are a neuroscience research analyst specializing in Huntington's disease.")
+        return ask_json(prompt, system="You are a neuroscience research analyst specializing in Huntington's disease.",
+                        tier="triage", label="paper analysis")
     except Exception as e:
         return {"error": str(e), "key_finding": "Analysis failed"}
 
@@ -201,7 +202,7 @@ class PaperAnalyzer:
 
     def analyze_paper(self, paper: dict) -> str:
         prompt = f"Paper: {paper.get('title', '')}\nAbstract: {paper.get('abstract', '')}"
-        return ask(prompt, system=self.system_prompt)
+        return ask(prompt, system=self.system_prompt, tier="synthesis", label="literature synthesis")
 
 
 def run(query: str = "huntington disease treatment", days: int = 30, max_results: int = 15, analyze: bool = True):

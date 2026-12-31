@@ -245,7 +245,8 @@ Return JSON:
 }}"""
 
     try:
-        result = ask_json(prompt, system="You are a pharmacology expert evaluating drug repurposing hypotheses for HD.")
+        result = ask_json(prompt, system="You are a pharmacology expert evaluating drug repurposing hypotheses for HD.",
+                          tier="synthesis", label="hypothesis scoring")
 
         score = result.get("new_score")
         if (isinstance(score, bool) or not isinstance(score, (int, float))
