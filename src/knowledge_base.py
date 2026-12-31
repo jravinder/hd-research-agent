@@ -30,6 +30,10 @@ CORPUS_FILE = DATA_DIR / "corpus.json"
 PMC_ID_CONV = "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/"
 PMC_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
+# Europe PMC is a second chance at full text, asked only where NCBI gave nothing.
+EUROPE_PMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+EUROPE_PMC_FULLTEXT = "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+
 
 def get_pmc_ids(pmids):
     """Convert PMIDs to PMCIDs (only open access papers have these)."""
@@ -61,6 +65,58 @@ def fetch_full_text(pmcid):
             return resp.text
     except Exception as e:
         print(f"  Fetch error for {pmcid}: {e}")
+    return None
+
+
+def get_europepmc_ids(pmids, batch_size=20, page_size=100, delay=0.5):
+    """Look up PMCIDs on Europe PMC for PMIDs that NCBI's idconv did not resolve.
+
+    Only records Europe PMC marks as held there (inEPMC "Y") or open access
+    (isOpenAccess "Y") are accepted, because any other record has no full text
+    to fetch. A failed batch is reported and skipped: the run carries on.
+    """
+    pmc_map = {}
+    pmids = [str(p) for p in pmids if str(p).strip()]
+    for i in range(0, len(pmids), batch_size):
+        batch = pmids[i:i+batch_size]
+        query = " OR ".join(f"EXT_ID:{pmid}" for pmid in batch)
+        try:
+            resp = requests.get(EUROPE_PMC_SEARCH, params={
+                "query": query, "format": "json",
+                "resultType": "core", "pageSize": str(page_size),
+            }, timeout=15)
+            if resp.ok:
+                results = (resp.json().get("resultList") or {}).get("result") or []
+                for rec in results:
+                    pmid = str(rec.get("pmid") or "")
+                    pmcid = rec.get("pmcid")
+                    available = (rec.get("inEPMC") == "Y" or rec.get("isOpenAccess") == "Y")
+                    if pmid in batch and pmcid and available:
+                        pmc_map[pmid] = pmcid
+            else:
+                print(f"  Europe PMC search returned {resp.status_code} for {len(batch)} ids")
+        except Exception as e:
+            print(f"  Europe PMC ID lookup error: {e}")
+        time.sleep(delay)
+    return pmc_map
+
+
+def fetch_europepmc_full_text(pmcid):
+    """Fetch full text XML from Europe PMC. Returns None when there is none.
+
+    Europe PMC answers 500 with a JSON error body for an article it holds no
+    full text for, so anything that is not XML is treated as no full text.
+    """
+    if not pmcid:
+        return None
+    try:
+        resp = requests.get(EUROPE_PMC_FULLTEXT.format(pmcid=pmcid), timeout=30)
+        if resp.ok and resp.text.lstrip().startswith("<"):
+            return resp.text
+        if not resp.ok:
+            print(f"  Europe PMC has no full text for {pmcid} (HTTP {resp.status_code})")
+    except Exception as e:
+        print(f"  Europe PMC fetch error for {pmcid}: {e}")
     return None
 
 
@@ -195,6 +251,9 @@ def build_kb(max_new=None):
             "date": source.get("date", ""),
             "sections": list(dict.fromkeys(c.get("section", "") for c in cached_chunks)),
             "chunk_count": len(cached_chunks),
+            # Older exports predate text_source; their full text came from PMC.
+            "text_source": next((c["text_source"] for c in cached_chunks
+                                 if c.get("text_source")), "pmc"),
         }
 
     if max_new is not None:
@@ -212,6 +271,12 @@ def build_kb(max_new=None):
     # Find which have full text on PMC
     print("Checking PMC for full text availability...")
     pmc_map = get_pmc_ids(lookup_pmids)
+    # Europe PMC is asked only about the PMIDs NCBI could not resolve.
+    unresolved = [pmid for pmid in lookup_pmids if pmid not in pmc_map]
+    europepmc_map = get_europepmc_ids(unresolved) if unresolved else {}
+    if europepmc_map:
+        print(f"Europe PMC added {len(europepmc_map)} PMCID(s) NCBI did not return")
+    pmc_map.update(europepmc_map)
     if max_new is not None:
         upgrades = {k: v for k, v in abstract_only.items() if k in pmc_map}
         papers = {**new_papers, **dict(list(upgrades.items())[:max_new])}
@@ -225,6 +290,15 @@ def build_kb(max_new=None):
         print(f"\n  [{pmcid or pmid}] {title}")
         xml_text = fetch_full_text(pmcid) if pmcid else None
         sections = parse_pmc_xml(xml_text) if xml_text else []
+        text_source = "pmc" if sections else None
+        if not sections and pmcid:
+            # Second chance: NCBI returned nothing usable for this PMCID.
+            europepmc_xml = fetch_europepmc_full_text(pmcid)
+            europepmc_sections = parse_pmc_xml(europepmc_xml) if europepmc_xml else []
+            if europepmc_sections:
+                print(f"    Full text from Europe PMC for {pmcid}")
+                sections = europepmc_sections
+                text_source = "europepmc"
         chunks = chunk_sections(sections)
 
         if chunks:
@@ -237,6 +311,7 @@ def build_kb(max_new=None):
                 "date": paper_info.get("date", ""),
                 "sections": [s["section"] for s in sections],
                 "chunk_count": len(chunks),
+                "text_source": text_source,
             }
             chunks_by_pmid[pmid] = [{
                 "pmid": pmid,
@@ -244,6 +319,7 @@ def build_kb(max_new=None):
                 "section": chunk["section"],
                 "text": chunk["text"],
                 "title": paper_info.get("title", ""),
+                "text_source": text_source,
             } for chunk in chunks]
             time.sleep(1)  # Rate limit PMC
             continue
@@ -262,6 +338,7 @@ def build_kb(max_new=None):
                 "section": "Abstract",
                 "text": abstract,
                 "title": paper_info.get("title", ""),
+                "text_source": "abstract",
             }]
             kb["papers"][pmid] = {
                 "pmid": pmid,
@@ -271,6 +348,7 @@ def build_kb(max_new=None):
                 "date": paper_info.get("date", ""),
                 "sections": ["Abstract"],
                 "chunk_count": 1,
+                "text_source": "abstract",
             }
 
     kb["chunks"] = [chunk for chunks in chunks_by_pmid.values() for chunk in chunks]
@@ -287,6 +365,11 @@ def build_kb(max_new=None):
         "abstract_only_papers": len(indexed_pmids - full_text_pmids),
         "total_chunks": total_chunks,
         "total_characters": total_chars,
+        "full_text_sources": {
+            source: len({c["pmid"] for c in kb["chunks"]
+                         if c.get("pmcid") and (c.get("text_source") or "pmc") == source})
+            for source in ("pmc", "europepmc")
+        },
     }
 
     # Replace only after the complete merged KB has been serialized successfully.
