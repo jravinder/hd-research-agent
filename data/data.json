@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31T08:04:46.400592",
+  "last_updated": "2027-01-01T06:00:08.232212",
   "papers": [
     {
       "pmid": "43182900",
@@ -22,108 +22,21 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43182900/"
     },
     {
-      "pmid": "42906305",
-      "title": "Beyond inherited repeat length: somatic expansions in Huntington disease.",
-      "abstract": "Huntington disease (HD) is a rare, genetic, autosomal dominant neurodegenerative disease, caused by an unstable CAG repeat expansion in the HTT gene. Over the past decade, somatic instability has become a major focus of investigation. Large genome-wide association studies together with work on post-mortem tissue, animal and cellular models, have brought this mechanism to the forefront, linking it to age at onset, disease severity and progression, reshaping our understanding of HD as a dynamic DN",
-      "journal": "Current opinion in genetics & development",
-      "pub_date": "2026 Dec",
-      "authors": "Heinzmann A, Humbert S, Durr A",
-      "keywords": [],
-      "hd_relevance_score": 29,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42906305/"
-    },
-    {
-      "pmid": "42833925",
-      "title": "Hope or hype: novel disease-modifying treatments for Huntington disease.",
-      "abstract": "Huntington disease research is living a gilded age for experimental disease-modifying therapies (DMTs), unique in the field of neurodegenerative movement disorders. Several studies are evaluating huntingtin-lowering approaches, using a multitude of molecules from antisense oligonucleotides, RNA interference therapies, and small molecule splicing modifiers. In parallel, somatic instability occurring during the life of gene carriers is increasingly recognized as a pathogenic mechanism driving clin",
-      "journal": "Parkinsonism & related disorders",
-      "pub_date": "2026 Dec",
-      "authors": "Garg S, Mestre TA",
-      "keywords": [
-        "Antisense oligonucleotides",
-        "Disease modifying therapies",
-        "Huntington disease",
-        "RNA interference",
-        "Somatic instability",
-        "Splicing modifiers"
-      ],
-      "hd_relevance_score": 28,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42833925/"
-    },
-    {
-      "pmid": "41837536",
-      "title": "Metabolic-based therapeutic strategies to treat Huntington's disease.",
-      "abstract": "Huntington's disease is an autosomal dominant neurodegenerative disorder marked by progressive motor, cognitive, and psychiatric decline. Huntington's disease arises from the expansion of particular DNA sequences (cytosine/adenosine/guanine repeats that encode glutamine) within the huntingtin ( HTT ) gene. This expansion leads to the synthesis of a mutant huntingtin protein (mhtt) featuring an excessively long polyglutamine segment, which is harmful and prone to form aggregates or clusters withi",
-      "journal": "Neural regeneration research",
-      "pub_date": "2026 Dec",
-      "authors": "Moraes MC, Buhari MO, Vieira LB",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "bioenergetic deficits",
-        "metabolic dysfunction",
-        "mitochondrial impairment",
-        "neurodegeneration"
-      ],
-      "hd_relevance_score": 27,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41837536/"
-    },
-    {
-      "pmid": "43070518",
-      "title": "Present and emerging management strategies for chorea in Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is characterized by a triad of abnormal movements, cognitive dysfunction leading to dementia, and psychiatric disturbance. Chorea, the principal motor manifestation in HD, typically affects all parts of the body. The current treatment of HD remains symptomatic, although many ongoing trials are investigating disease\u2011modifying therapies. This narrative review critically evaluates the relevant literature of current management strategies for chorea and emerging therapies un",
-      "journal": "Expert opinion on pharmacotherapy",
-      "pub_date": "2026 Dec",
-      "authors": "Guiloff AE, Barker RA, Ionescu RB",
-      "keywords": [
-        "Chorea",
-        "Huntington\u2019s disease",
-        "VMAT2 inhibitors",
-        "disease-modifying therapy",
-        "huntingtin-lowering therapy"
-      ],
-      "hd_relevance_score": 26,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43070518/"
-    },
-    {
-      "pmid": "43149787",
-      "title": "Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington's disease.",
-      "abstract": "Huntington's disease (HD) is caused by inherited CAG-repeat expansions in HTT that continue expanding somatically in the brain, hastening disease onset, progression and severity. Therapeutically diminishing somatic expansions is expected to be clinically beneficial. However, it is unknown whether interventionally modifying CAG expansions will actually modify clinically relevant phenotypes and, if so, what the therapeutic window and time-to-benefit are. Here we show that acute (6-week) delivery o",
-      "journal": "Nature genetics",
-      "pub_date": "2026 Dec",
-      "authors": "Gall-Duncan T, Ko SY, Quick IK",
-      "keywords": [],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43149787/"
-    },
-    {
-      "pmid": "41922802",
-      "title": "ATF3-dependent formation of inclusion bodies in polyQ-expressing human iPSC-derived neurons confers cellular protection.",
-      "abstract": "Huntington's disease (HD) is an incurable, neurodegenerative disorder. While the causative mutation - CAG expansions within the coding region of the Huntingtin (HTT) gene - has been identified over 30 years ago, the pathological mechanisms underlying HD are still not clear. The abnormal CAG track encodes a polyglutamine (polyQ) expanded protein, which leads to HTT protein misfolding. These polyQ aggregates can form insoluble inclusion bodies (IBs); however, whether IBs are protective or detrimen",
-      "journal": "Cell death and differentiation",
-      "pub_date": "2026 Dec",
-      "authors": "Oweis W, Nissim-Rafinia M, Dvir E",
-      "keywords": [],
-      "hd_relevance_score": 25,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41922802/"
-    },
-    {
-      "pmid": "42801535",
-      "title": "Huntingtin Aggregate-Responsive Autophagy Gene Circuit Mitigates Disease Pathology in R6/2 Mice.",
-      "abstract": "The accumulation of mutant huntingtin (mHTT) aggregates drives the pathology of Huntington's disease (HD), yet therapies capable of distinguishing toxic species from wild-type proteins remain elusive. Here, a synthetic gene circuit, termed ARAA, was engineered to couple the preferential recognition of aggregated polyQ species to the on-demand activation of autophagy. Utilizing a repurposed bacterial NarX-NarL system fused with a conformation-sensitive intrabody, the circuit detects pathological ",
-      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
-      "pub_date": "2026 Dec",
-      "authors": "Zhu J, Xie XX, Li L",
+      "pmid": "43009033",
+      "title": "Miro1 and mitochondrial dysfunction in Huntington's disease: Emerging mechanistic links and therapeutic perspectives.",
+      "abstract": "Huntington's disease (HD) is a chronic, hereditary, and ultimately fatal neurological disorder that is transmitted in an autosomal dominant manner through an abnormal expansion of trinucleotide CAG repeats in the huntingtin gene, which encodes a mutant protein with an expanded polyglutamine tract. HD occurs in approximately 5-10 individuals per 100,000 people worldwide, and is associated with increasing motor dysfunction, cognitive decline and profound neuropsychiatric disorder with a selective ",
+      "journal": "Mitochondrion",
+      "pub_date": "2027 Jan",
+      "authors": "Gupta S, Mandal S, Dipa P",
       "keywords": [
         "Huntington's disease",
-        "TFEB",
-        "autophagy",
-        "immunoliposome",
-        "neuroprotection",
-        "polyglutamine",
-        "synthetic gene circuit"
+        "Miro1",
+        "Mitochondrial dysfunction",
+        "Mitochondrial trafficking",
+        "Neurodegeneration"
       ],
-      "hd_relevance_score": 24,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42801535/"
+      "hd_relevance_score": 27,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43009033/"
     },
     {
       "pmid": "43230975",
@@ -162,6 +75,34 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43240759/"
     },
     {
+      "pmid": "43199673",
+      "title": "Striatal infusion of cholesterol promotes dose-dependent behavioral benefits and exerts disease-modifying effects in Huntington's disease mice.",
+      "abstract": "A variety of pathophysiological mechanisms are implicated in Huntington's disease (HD). Among them, reduced cholesterol biosynthesis has been detected in the HD mouse brain from pre-symptomatic stages, leading to diminished cholesterol synthesis, particularly in the striatum. In addition, systemic injection of cholesterol-loaded brain-permeable nanoparticles ameliorates synaptic and cognitive function in a transgenic mouse model of HD. To identify an appropriate treatment regimen and gain mechan",
+      "journal": "EMBO molecular medicine",
+      "pub_date": "2026 Dec",
+      "authors": "Birolini G, Valenza M, Di Paolo E",
+      "keywords": [],
+      "hd_relevance_score": 24,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43199673/"
+    },
+    {
+      "pmid": "42494065",
+      "title": "IL17A disrupts autophagy-lysosomal function and lysosome reformation through the GSK3B-TFE3 signaling pathway in Huntington disease.",
+      "abstract": "Huntington disease (HD) is a progressive neurodegenerative disease caused by an expanded CAG repeat in the HTT (huntingtin) gene, leading to the accumulation of mutant HTT (mHTT). IL17A (interleukin 17A), a proinflammatory cytokine primarily secreted by Th17 and \u03b3\u03b4 T cells, has been implicated in immune-mediated neurodegeneration. However, the role of IL17A in the pathogenesis of HD remains poorly understood. Here, we identify IL17A as a critical pathogenic factor in HD that promotes neuroinflam",
+      "journal": "Autophagy",
+      "pub_date": "2027 Jan",
+      "authors": "Chen KP, Ju TC",
+      "keywords": [
+        "Autophagy-lysosomal pathway (ALP)",
+        "Huntington disease (HD)",
+        "glycogen synthase kinase 3B (GSK3B)",
+        "interleukin 17A (IL17A)",
+        "transcription factor E3 (TFE3)"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42494065/"
+    },
+    {
       "pmid": "43154995",
       "title": "Power-cut in Huntington disease: mitophagy and mitochondrial quality-control failure in human induced neurons.",
       "abstract": "Mitochondria sustain the energetic and stress-adaptive demands of neurons, and defects in their maintenance have wide-ranging consequences in neurodegenerative diseases. Huntington disease (HD) is associated with profound mitochondrial dysfunction driven by both toxic effects of mutant huntingtin (mHTT) and disruption of physiological HTT (huntingtin) functions. Increasing evidence indicates that impaired mitochondrial quality control (MQC), including mitophagy-related processes, contributes to ",
@@ -180,6 +121,22 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43154995/"
     },
     {
+      "pmid": "43221673",
+      "title": "Identification and Characterization of a Small Molecule Ligand for the Huntingtin-HAP40 Complex.",
+      "abstract": "Huntington's disease (HD) is caused by a CAG repeat expansion mutation, resulting in a polyglutamine expansion in the huntingtin (HTT) protein. However, the explicit molecular functions of HTT and opportunities for pharmacological modulation remain incompletely understood. Here, we report the discovery of a small molecule ligand for the full-length HTT protein in complex with its partner, HAP40, identified by affinity selection mass spectrometry and characterized by surface plasmon resonance, hy",
+      "journal": "Journal of medicinal chemistry",
+      "pub_date": "2026 Dec",
+      "authors": "Leung R, Wolf E, Fanti R",
+      "keywords": [
+        "Huntington\u2019s disease",
+        "cryo-electron microscopy",
+        "hit discovery",
+        "polyglutamine"
+      ],
+      "hd_relevance_score": 23,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43221673/"
+    },
+    {
       "pmid": "43226619",
       "title": "ER2001, an In Vivo Self-Assembled Small Interfering RNA Targeting Huntingtin in Huntington's Disease.",
       "abstract": "Huntington's disease is caused by a CAG repeat expansion in the huntingtin (HTT) gene, producing toxic mutant HTT protein. Lowering mutant HTT by nonselectively targeting HTT messenger RNA is a potential therapeutic strategy. ER2001 is a plasmid DNA-based therapeutic that uses the liver as a bioreactor for in vivo self-assembly and neuron-targeted delivery of HTT-silencing small interfering RNA via engineered extracellular vesicles. In this open-label, first-in-human, dose-escalation study, 10 p",
@@ -189,6 +146,26 @@
       "keywords": [],
       "hd_relevance_score": 22,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43226619/"
+    },
+    {
+      "pmid": "43138045",
+      "title": "Mutant Huntingtin disrupts global DNA methylation in human iPSC-derived cerebral organoids.",
+      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion (>39) in the HTT gene. Although typically late-onset, HD exhibits early neurodevelopmental alterations, with DNA methylation serving as a key epigenetic mechanism. Here, we sought to explore neurodevelopmental changes in DNA methylation using cerebral organoids derived from juvenile (72Q and 180Q) isogenic HD pluripotent stem cells. HD organoids display extensive, CAG-length-dependent global DNA hypomethylat",
+      "journal": "Cell reports",
+      "pub_date": "2026 Dec",
+      "authors": "Pushett A, Maman M, Dvir E",
+      "keywords": [
+        "CP: molecular biology",
+        "CP: stem cell research",
+        "DNA methylation",
+        "DNMT3B",
+        "ESCs",
+        "Huntington\u2019s disease",
+        "cerebral organoids",
+        "iPSCs"
+      ],
+      "hd_relevance_score": 22,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43138045/"
     },
     {
       "pmid": "42802556",
@@ -226,87 +203,41 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43180412/"
     },
     {
-      "pmid": "43138045",
-      "title": "Mutant Huntingtin disrupts global DNA methylation in human iPSC-derived cerebral organoids.",
-      "abstract": "Huntington's disease (HD) is a neurodegenerative disorder caused by CAG repeat expansion (>39) in the HTT gene. Although typically late-onset, HD exhibits early neurodevelopmental alterations, with DNA methylation serving as a key epigenetic mechanism. Here, we sought to explore neurodevelopmental changes in DNA methylation using cerebral organoids derived from juvenile (72Q and 180Q) isogenic HD pluripotent stem cells. HD organoids display extensive, CAG-length-dependent global DNA hypomethylat",
-      "journal": "Cell reports",
+      "pmid": "43226110",
+      "title": "Mitochondrial dysregulation in neurodegenerative disorders: pathogenic mechanisms, biomarkers, and therapeutic innovations.",
+      "abstract": "To provide an integrated overview of mitochondrial dysfunction in major neurodegenerative diseases, focusing on underlying mechanisms, biomarkers, experimental assessment techniques, and mitochondria-targeted therapeutic strategies. This review examines mitochondrial organization and bioenergetics, disease-associated mitochondrial abnormalities, neuroinflammatory interaction, age-related mitochondrial decline, emerging biomarkers, and experimental approaches for evaluating mitochondrial structur",
+      "journal": "The Journal of pharmacy and pharmacology",
       "pub_date": "2026 Dec",
-      "authors": "Pushett A, Maman M, Dvir E",
+      "authors": "Chauhan A, Awasthi A",
       "keywords": [
-        "CP: molecular biology",
-        "CP: stem cell research",
-        "DNA methylation",
-        "DNMT3B",
-        "ESCs",
+        "ATP",
+        "Alzheimer",
+        "Huntington\u2019s",
+        "Parkinson",
+        "amyotrophic lateral sclerosis",
+        "mitochondrial dysregulation",
+        "neurodegeneration"
+      ],
+      "hd_relevance_score": 21,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43226110/"
+    },
+    {
+      "pmid": "43258223",
+      "title": "X-linked dystonia-parkinsonism: Molecular mechanisms, deep brain stimulation, and lessons for repeat expansion disorders.",
+      "abstract": "Repeat expansion disorders pose a therapeutic challenge that extends from the genetic lesion to the function of affected neural systems. Strategies intended to alter the underlying disease process must be developed alongside treatments that reduce symptoms and disability. This review examines these complementary approaches through X-linked dystonia-parkinsonism, with focused comparisons to Huntington's disease (HD) and SCA27B. In X-linked dystonia-parkinsonism, a variable hexanucleotide repeat i",
+      "journal": "Neurotherapeutics : the journal of the American Society for Experimental NeuroTherapeutics",
+      "pub_date": "2026 Dec",
+      "authors": "Klein C, Rosales R, Oropilla JQ",
+      "keywords": [
+        "Deep brain stimulation",
         "Huntington\u2019s disease",
-        "cerebral organoids",
-        "iPSCs"
+        "Repeat expansion",
+        "SCA27B",
+        "Somatic instability",
+        "X-linked dystonia-parkinsonism"
       ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43138045/"
-    },
-    {
-      "pmid": "42936110",
-      "title": "Neuroprotective roles of Klotho signaling in Huntington's disease: From molecular insights to clinical translation.",
-      "abstract": "Huntington's Disease (HD) is an autosomal dominant neurodegenerative disorder caused by CAG repeat expansion in the HTT gene, producing toxic mutant huntingtin (mHTT) protein. This leads to progressive motor dysfunction, cognitive decline, and psychiatric disturbances. Despite advances in understanding mHTT toxicity, potentially disease-modifying therapies remain scarce, underscoring the need for novel approaches targeting core pathophysiological mechanisms. Klotho, a multifunctional anti-aging ",
-      "journal": "IBRO neuroscience reports",
-      "pub_date": "2026 Dec",
-      "authors": "Gupta V, Kumar D, Begam M",
-      "keywords": [
-        "Huntington's disease",
-        "Klotho signaling",
-        "Mitochondrial dysfunction",
-        "Neuroprotection",
-        "Oxidative stress"
-      ],
-      "hd_relevance_score": 22,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42936110/"
-    },
-    {
-      "pmid": "41735662",
-      "title": "Single-nucleus transcriptomics of an engineered pig model reveals microglia-T cell interactions driving Huntington's disease neurodegeneration.",
-      "abstract": "Immune cell infiltration into the central nervous system is increasingly recognized as a driver of neurodegeneration, yet its role in Huntington's disease remains unresolved. Addressing this question requires models that replicate the selective vulnerability of striatal neurons observed in patients, a challenge unmet by rodent systems. Here we use a previously established and genetically engineered pig model carrying the human huntingtin mutation with an expanded cytosine-adenine-guanine repeat,",
-      "journal": "Nature biomedical engineering",
-      "pub_date": "2026 Dec",
-      "authors": "Li J, Lin Y, Gao J",
-      "keywords": [],
-      "hd_relevance_score": 21,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41735662/"
-    },
-    {
-      "pmid": "41742388",
-      "title": "The therapeutic potential of laquinimod for Huntington's disease: A systematic review of preclinical and clinical studies.",
-      "abstract": "Neuroinflammation is a central contributor to Huntington's disease (HD) pathogenesis and represents a promising therapeutic target. Laquinimod, an oral immunomodulator with demonstrated neuroprotective effects in preclinical models, has been investigated as a potential treatment for HD. This review critically appraises its preclinical and clinical evidence. A systematic search (January 2025) was conducted in PubMed, Scopus, Embase, Cochrane Library, and Web of Science using terms including \"Hunt",
-      "journal": "Neurodegenerative disease management",
-      "pub_date": "2026 Dec",
-      "authors": "Eissazade N, Mosavari H, Hemmati D",
-      "keywords": [
-        "Huntington\u2019s disease",
-        "immunomodulation",
-        "laquinimod",
-        "neurodegeneration",
-        "neuroinflammation"
-      ],
-      "hd_relevance_score": 21,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41742388/"
-    },
-    {
-      "pmid": "42860925",
-      "title": "Plasma Lipid Remodeling across Preclinical Burden, Disease Onset, and Early Motor Severity in Huntington's Disease.",
-      "abstract": "Huntington's disease (HD) evolves silently for years before motor onset, yet the systemic metabolic alterations accompanying cumulative exposure to mutant huntingtin and disease progression remain poorly understood. We aimed to identify plasma metabolic signatures associated with disease burden, disease onset and motor severity in HD. Mutation carriers with 36 or more cytosine-adenine-guanine (CAG) repeats in the HTT gene were prospectively recruited and classified as premanifest or early manife",
-      "journal": "Movement disorders : official journal of the Movement Disorder Society",
-      "pub_date": "2026 Dec",
-      "authors": "Bendimerad M, Bonneau D, Scherer-Gagou C",
-      "keywords": [
-        "Huntington's disease",
-        "docosahexaenoic acid",
-        "enrichment analysis",
-        "lipidomics",
-        "metabolomics",
-        "palmitoleic acid"
-      ],
-      "hd_relevance_score": 21,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42860925/"
+      "hd_relevance_score": 20,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43258223/"
     },
     {
       "pmid": "43192484",
@@ -323,6 +254,97 @@
       ],
       "hd_relevance_score": 19,
       "url": "https://pubmed.ncbi.nlm.nih.gov/43192484/"
+    },
+    {
+      "pmid": "43036698",
+      "title": "Allele-selective and pan-allelic huntingtin lowering differentially affect neuronal homeostasis and BDNF transport.",
+      "abstract": "Huntington's disease (HD) is a devastating genetic neurodegenerative disorder caused by the abnormal expansion of CAG-repeats, which encode a poly-glutamine stretch in the huntingtin (HTT) protein. HD patients typically carry one wild-type and one mutant allele. We compared pan-allelic (PAN) and allele-selective antisense oligonucleotides (ASOs) targeting a single-nucleotide polymorphism (SNP) in the sequence encoding the mutant isoform in human iPSC-derived cortical neurons carrying 69Q or 109Q",
+      "journal": "Molecular therapy. Nucleic acids",
+      "pub_date": "2026 Dec",
+      "authors": "Lahaye RA, Lemesle A, Cotter L",
+      "keywords": [
+        "BDNF transport",
+        "HTT lowering",
+        "Huntington\u2019s disease",
+        "MT: Oligonucleotides: therapies and applications",
+        "antisense oligonucleotides",
+        "huntingtin",
+        "pluripotent stem cell",
+        "synapse"
+      ],
+      "hd_relevance_score": 19,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43036698/"
+    },
+    {
+      "pmid": "43189719",
+      "title": "Gut Microbiota and Dysbiosis in Neurodegenerative Diseases: Molecular Mechanisms and Therapeutic Interventions.",
+      "abstract": "Neurodegenerative diseases involve interactions among the brain, gut, immune system, and host metabolism. Growing evidence suggests that gut microbiota dysbiosis is involved in Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, and Huntington's disease, although no universal taxonomic signature has emerged. Instead, these disorders show partial functional convergence, including loss of short-chain fatty acid-associated taxa and barrier-supporting functions, together with in",
+      "journal": "MedComm",
+      "pub_date": "2026 Dec",
+      "authors": "Wu W, Jin F, Qi P",
+      "keywords": [
+        "gut dysbiosis",
+        "gut microbiota",
+        "microbial metabolites",
+        "microbiota\u2013gut\u2013brain axis",
+        "neurodegenerative diseases",
+        "neuroinflammation"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43189719/"
+    },
+    {
+      "pmid": "43217598",
+      "title": "Treatment patterns in patients with Huntington disease-related chorea using tetrabenazine or deutetrabenazine and antipsychotics.",
+      "abstract": "To investigate real-world data on treatment patterns of vesicular monoamine transporter 2 inhibitors (VMAT2i) in combination with antipsychotics (APs) in patients with Huntington disease (HD)-related chorea. Data were collected from charts of patients with HD-related chorea who received VMAT2i deutetrabenazine (DTBZ) or tetrabenazine (TBZ) in combination with APs at Vanderbilt University Medical Center. Treatment patterns, including the sequence of treatment regimens, were described. The duratio",
+      "journal": "Neurodegenerative disease management",
+      "pub_date": "2026 Dec",
+      "authors": "Claassen DO, Romdhani H, Ayyagari R",
+      "keywords": [
+        "Huntington\u2018s disease",
+        "antipsychotics",
+        "chart review",
+        "chorea",
+        "deutetrabenazine",
+        "tetrabenazine"
+      ],
+      "hd_relevance_score": 18,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217598/"
+    },
+    {
+      "pmid": "42647820",
+      "title": "Heat shock-induced autophagy has cargo selectivity in Saccharomyces cerevisiae.",
+      "abstract": "Mechanisms aimed at recovering from heat-induced damage are closely associated with the organism's ability to survive extreme temperature exposure. In such a scenario, we show that autophagy, as a cytoprotective mechanism, ensures recovery and viability after induced heat stress in Saccharomyces cerevisiae. Our findings indicate that heat shock triggers the targeted degradation of ubiquitinated protein aggregates, mediated by the macroaggrephagy receptor Cue5. Moreover, heat stress induces the t",
+      "journal": "Autophagy",
+      "pub_date": "2027 Jan",
+      "authors": "Dialynaki D, Huang Y, Klionsky DJ",
+      "keywords": [
+        "Aggrephagy",
+        "Cct2",
+        "Cue5",
+        "autophagy",
+        "heat stress",
+        "polyQ-HTT"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42647820/"
+    },
+    {
+      "pmid": "42922411",
+      "title": "HD-DRUM Rhythmic Training in Huntington's Disease: Feasibility, Motor, and Brain Microstructural Pilot Signals.",
+      "abstract": "Rhythmic cuing may benefit motor functions in Huntington's disease (HD) by compensating for the loss of predictive timing associated with basal ganglia degeneration. To our knowledge no remote rhythmic training application has been developed or evaluated that seeks to improve function in HD. HD-DRUM is a tablet-based rhythmic cuing application for the training of paced movements. Feasibility of 8\u2009weeks at-home HD-DRUM compared with usual-activity control was assessed in a two-arm, pilot randomiz",
+      "journal": "Movement disorders clinical practice",
+      "pub_date": "2027 Jan",
+      "authors": "Laguna PL, Ioakeimidis V, Drew CJG",
+      "keywords": [
+        "Huntington's disease",
+        "brain microstructure",
+        "paced tapping",
+        "randomized controlled feasibility trial",
+        "rhythmic training"
+      ],
+      "hd_relevance_score": 17,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42922411/"
     }
   ],
   "trials": [
@@ -1146,13 +1168,13 @@
       "score": 0.371
     },
     {
-      "symbol": "ADRA2A",
-      "name": "adrenoceptor alpha 2A",
+      "symbol": "ADRA2C",
+      "name": "adrenoceptor alpha 2C",
       "score": 0.37
     },
     {
-      "symbol": "ADRA2C",
-      "name": "adrenoceptor alpha 2C",
+      "symbol": "ADRA2A",
+      "name": "adrenoceptor alpha 2A",
       "score": 0.37
     },
     {
@@ -1225,23 +1247,23 @@
   "source_status": {
     "papers": {
       "status": "ok",
-      "last_attempt": "2026-12-31T08:04:46.400592",
-      "last_updated": "2026-12-31T08:04:46.400592"
+      "last_attempt": "2027-01-01T06:00:08.232212",
+      "last_updated": "2027-01-01T06:00:08.232212"
     },
     "trials": {
       "status": "ok",
-      "last_attempt": "2026-12-31T08:04:46.400592",
-      "last_updated": "2026-12-31T08:04:46.400592"
+      "last_attempt": "2027-01-01T06:00:08.232212",
+      "last_updated": "2027-01-01T06:00:08.232212"
     },
     "hdbuzz": {
       "status": "ok",
-      "last_attempt": "2026-12-31T08:04:46.400592",
-      "last_updated": "2026-12-31T08:04:46.400592"
+      "last_attempt": "2027-01-01T06:00:08.232212",
+      "last_updated": "2027-01-01T06:00:08.232212"
     },
     "targets": {
       "status": "ok",
-      "last_attempt": "2026-12-31T08:04:46.400592",
-      "last_updated": "2026-12-31T08:04:46.400592"
+      "last_attempt": "2027-01-01T06:00:08.232212",
+      "last_updated": "2027-01-01T06:00:08.232212"
     }
   },
   "paper_scout_corpus": {

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "trials": {
     "NCT04120493": {
       "title": "Safety and Proof-of-Concept (POC) Study With AMT-130 in Adults With Early Manifest Huntington's Disease",
@@ -754,7 +754,7 @@
         "pmid": "37166702",
         "title": "Targeting Sigma Receptors for the Treatment of Neurodegenerative and Neurodevelopmental Disorders.",
         "date": "2023-05-11",
-        "citations": 59,
+        "citations": 64,
         "kind": "",
         "abstract_match": "pridopidine"
       },
