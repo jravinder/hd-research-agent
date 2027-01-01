@@ -3815,7 +3815,6 @@
         "note": "The gene is expressed in striatum or cortex at a level the Protein Atlas reports plainly."
       },
       "hypotheses": [
-        "h024",
         "h045"
       ],
       "source_urls": {
@@ -6005,10 +6004,9 @@
     },
     "h024": {
       "drug": "Votoplam (Novartis)",
-      "target": "HTT protein aggregation / PDE10A pathway / striatal neuroprotection",
+      "target": "HTT pre-mRNA splicing / huntingtin protein lowering",
       "genes": [
-        "HTT",
-        "PDE10A"
+        "HTT"
       ],
       "no_gene_found": []
     },
