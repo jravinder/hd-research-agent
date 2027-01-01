@@ -2719,3 +2719,6 @@ PMID 42857615 (EClinicalMedicine, Oct 2026): SOMCT03 phase 2b, randomised, place
 
 - Backlog full, waiting for review: 3 open auto/improve-* PRs (#617, #614, #602). No new branch and no new PR today.
 - Next day picks up from the follow-ups logged on 2026-12-30: h071 (hNSC-01) and the hypothesis cards with no source link.
+
+## 2027-01-01 daily improver
+- backlog full, waiting for review: 3 open auto/improve-* PRs (#617, #614, #602). No new PR opened.
